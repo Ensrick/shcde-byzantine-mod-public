@@ -12,8 +12,8 @@ author picks them.
 
 ## Costs (current version)
 
-**Keep it super simple (author, 2026-09-24): Byzantine units function like mercenaries** (gold,
-no armoury weapons), except the Cataphract and Hoplite below. The weapon-based cost ideas below are deferred to a later mod.
+**Mixed costs (author, 2026-09-24):** some Byzantine units are money-only, like mercenaries; some
+cost armoury weapons and armour. Kept simple: no new production chains in this mod. The weapon-based cost ideas below are deferred to a later mod.
 
 **Likely exception: the Cataphract** (author, 2026-09-24, "might want"): may still require
 **metal armour + mace + bow** from the armoury, because the author is attached to a heavy
