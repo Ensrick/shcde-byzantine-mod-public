@@ -10,6 +10,11 @@ author picks them.
 - Entirely original content (no Firefly assets).
 - Voice acting: ElevenLabs. Textures: the author (image generation + Photoshop).
 
+## Costs
+
+- Units should, between them, make use of the Crusader armoury weapons.
+- Some units can cost gold only (there are no javelins in the armoury, which is fine).
+
 ## Naming
 
 - Simple English names that players recognise.
@@ -27,6 +32,7 @@ author picks them.
 
 ### Conscript constraints
 
+- Cost: **gold or resources only**, no armoury weapons.
 - Rejected: a popularity cost (it would need its own entry in the popularity overview).
 - Must not allow a free army to be raised almost instantly and thrown away.
 - Unique ability: not yet chosen.
@@ -48,6 +54,6 @@ slows them.
 ## Open
 
 - The remaining unit slots.
-- The Conscript's unique ability and cost.
+- The Conscript's unique ability and exact cost.
 - The Lord model.
 - The four AI lords.
