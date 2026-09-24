@@ -32,6 +32,7 @@ Rules (author, 2026-09-24):
 | Cataphract | **Mace + bow + horse** (author, 2026-09-24). The horse comes from the stables, like Knights. No armour. |
 | Sentinel | **Bow + gold** (author, 2026-09-24) |
 | Border Rider | **Gold only** (author, 2026-09-24) |
+| Icon Bearer | **Gold only** (author, 2026-09-24, tentative: "I think") |
 | Varangian | Gold only |
 | Fire Siphoner | Gold + pitch (pitch from the stockpile) |
 
@@ -107,6 +108,5 @@ weapon-based cost decisions made for this mod are parked here until then:
 
 ## Open
 
-- The Icon Bearer's cost.
 - Gold prices and exact stats for every unit.
 - The Lord model.
