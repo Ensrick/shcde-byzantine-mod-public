@@ -23,7 +23,7 @@ assets are used (unlike CrusaderDE-Expansion-mod, which Firefly declined on 2026
 | Tier | Name | Role | Notes |
 |---|---|---|---|
 | Highest | **Varangian Guard** | Elite axeman | Norse/Anglo-Saxon imperial bodyguard, two-handed Dane axe. Strongest infantry. |
-| Top | **Cataphract** | Heavy cavalry | Rider and horse fully armoured; lance and mace; slower than a Knight, very arrow-resistant. |
+| Top | **Cataphract** | Heavy cavalry, **the author's cavalry of choice** | Rider and horse fully armoured; slower than a Knight, very arrow-resistant. Recruitment requires a **mace** (as the Knight requires a sword). Visual variant: most spawn with a mace, some with a lance, mirroring how Knights randomly appear with a sword or lance (author's in-game observation, 2026-09-24). |
 | Special | **Fire Siphon** (or Siphoneer) | One-man Greek fire sprayer | Historical *cheirosiphon* (hand siphon, Leo VI's *Tactica*). Short-range flame spray. Most expensive and risky unit: bursts into flames when killed, burning nearby friends. Must be one man, not a crew. |
 
 ### Candidates for the remaining four slots
@@ -36,7 +36,7 @@ assets are used (unlike CrusaderDE-Expansion-mod, which Firefly declined on 2026
 | Standard Bearer | Aura unit buffing nearby troops | Yes, cheap (radius check per tick) | Speed, attack or fear resistance. No aura units exist in Stronghold. |
 | Plumbatarius (Dart Thrower) | Throws weighted darts, then melee | Yes, costly (weapon switching) | Late Roman / early Byzantine *plumbatae*. |
 | Border Rider | Fast light cavalry raider | No | Historical *akritai* frontier guards. Bow and lance; raids farms. |
-| Immortals | Elite heavy cavalry | No | John Tzimiskes' *Athanatoi*. Overlaps with Cataphract. |
+| Immortals | Elite heavy cavalry | No | John Tzimiskes' *Athanatoi*. Overlaps with Cataphract; likely dropped now the Cataphract is the chosen cavalry. |
 | Excubitor | Palace guard, protects the Lord | Maybe | Defensive heavy infantry. |
 
 One suggested seven: Varangian Guard, Cataphract, Fire Siphon, Dart Archer, Standard Bearer,
