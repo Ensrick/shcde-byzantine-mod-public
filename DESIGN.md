@@ -17,6 +17,8 @@ author picks them.
 - **Author's idea (2026-09-24):** when the player has a Byzantine lord selected, Byzantine troops
   require weapons (armoury); when they don't, the same troops cost gold instead (like hiring
   mercenaries). To confirm technically: that the game exposes which lord a player has chosen.
+- **Pike (author, 2026-09-24):** only when a Byzantine lord is selected, the armoury's halberd-style
+  pike item is replaced by a true pike. Same goods item, new art; a big change, judged worth it.
 
 ## Naming
 
