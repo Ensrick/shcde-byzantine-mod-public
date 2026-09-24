@@ -10,7 +10,8 @@ author picks them.
 - **Caltrops** (defensive building).
 - **Unique seaside landscape objects** (author, 2026-09-24).
 - A custom Lord model.
-- 4 Byzantine-themed AI lords, loosely based on history.
+- **4 Byzantine-themed AI lords**, loosely based on history, **ranging from easy to difficult**
+  (author, 2026-09-24).
 - Entirely original content (no Firefly assets).
 - Voice acting: ElevenLabs. Textures: the author (image generation + Photoshop).
 
