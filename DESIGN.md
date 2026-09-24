@@ -17,7 +17,8 @@ cost armoury weapons and armour. Kept simple: no new production chains in this m
 
 **Likely exception: the Cataphract** (author, 2026-09-24, "might want"): may still require
 **metal armour + mace + bow** from the armoury, because the author is attached to a heavy
-mace + bow + heavy armour unit. Also requires **the stable** (a horse), like the Knight.
+mace + bow + heavy armour unit. Also requires **a horse** for each Cataphract, taken from the stables exactly like Knights (not
+just owning a stable).
 
 **Hoplite requires weapons too** (author, 2026-09-24): **spear + leather armour** from the armoury.
 
