@@ -23,6 +23,8 @@ mace + bow + heavy armour unit. Also requires **the stable** (a horse), like the
 
 **Fire Siphoner** (author, 2026-09-24): **gold + pitch** (pitch from the stockpile).
 
+**Varangian** (author, 2026-09-24): **gold only**.
+
 ## Naming
 
 - Simple English names that players recognise.
