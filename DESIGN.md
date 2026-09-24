@@ -29,15 +29,8 @@ author picks them.
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. Requires **a lot of gold + pitch** (leather probably not). |
 | Tier 2 | **Javelineer** | Confirmed for the tier 2 slot. |
 | Open | **Dart Bowman** | The archer; named "Dart Bowman" so it sounds different from existing archers. |
-| Lowest | **Conscript** | Sits between the Slave and the Spearman, and must not be useless: it needs something unique that makes it useful, the way Slaves can burn buildings. The name fits the Romans. |
 
-### Conscript constraints
-
-- Cost: **gold or resources only**, no armoury weapons.
-- Rejected: a popularity cost (it would need its own entry in the popularity overview).
-- Must not allow a free army to be raised almost instantly and thrown away.
-- Unique ability: not yet chosen.
-- The name is reserved for this mod; the Conscript planned for CrusaderDE-Expansion-mod is abandoned.
+Dropped: **Conscript** (2026-09-24; the term fits Late Rome better than middle Byzantium).
 
 ## Buildings
 
@@ -54,7 +47,6 @@ slows them.
 
 ## Open
 
-- The remaining unit slots.
-- The Conscript's unique ability and exact cost.
+- The remaining two unit slots.
 - The Lord model.
 - The four AI lords.
