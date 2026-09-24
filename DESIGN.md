@@ -78,7 +78,9 @@ Goal: costs little or no gold, but has an economic cost, plus one unique use (as
 buildings; Spearmen have almost nothing).
 
 Cost ideas:
-1. **Unpopular draft:** each living Conscript lowers popularity slightly, like taxes.
+1. **Unpopular draft:** each living Conscript lowers popularity slightly, like taxes. **Problem
+   (author):** needs its own entry in the popularity overview or players cannot see why popularity
+   drops; adding a panel line is extra UI work. Likely dropped in favour of visible costs.
 2. **Taken from the workforce:** each is a peasant pulled from the campfire.
 3. **Sent home:** disbanding returns him as a peasant; a temporary army for a siege.
 4. **Food upkeep** while under arms.
@@ -88,7 +90,8 @@ Unique-use ideas:
 2. **Strength in numbers:** fights harder with more Conscripts nearby.
 3. **Tear down wooden defences** (palisades, wooden walls) faster than other troops.
 
-Suggested combination: unpopular draft + sent home as the cost; laying caltrops as the unique use.
+Suggested combination: taken from the workforce + sent home as the cost (both visible without new
+UI; food upkeep optional); laying caltrops as the unique use.
 
 **Other lowest-tier options considered** (close to a Levy or Militiaman):
 - **Levy:** poorly armed local recruit (club or farm tool), cheaper and weaker than the Spearman.
