@@ -65,8 +65,16 @@ use it as a reference and write our own; AI lords need separate handling.
 | Border Rider | Fast light cavalry raider | No | Historical *akritai* frontier guards. Bow and lance; raids farms. |
 | Immortals | Elite heavy cavalry | No | John Tzimiskes' *Athanatoi*. Overlaps with Cataphract; likely dropped now the Cataphract is the chosen cavalry. |
 | Excubitor | Palace guard, protects the Lord | Maybe | Defensive heavy infantry. |
+| **Javelineer** | Cheap skirmisher: a few javelins, then weak melee | No | Historical *psiloi* / *akontistai*. **Author: good, for the tier 2 slot of the seven** (2026-09-24). No javelin unit exists in game. |
 
-One suggested seven: Varangian Guard, Cataphract, Fire Siphon, Dart Archer, Standard Bearer,
+**Lowest tier (tier 1) options** - the author wants something close to a Levy or Militiaman:
+- **Levy:** poorly armed local recruit (club or farm tool), cheaper and weaker than the Spearman.
+- **Militiaman:** the *thematic* part-time soldier-farmers.
+- **Irregular:** loosely organised local fighters.
+- **Call-to-arms twist (mechanic idea):** thematic militia defending their home; peasants take up
+  arms when enemies come near, instead of being recruited normally.
+
+One suggested seven (before Javelineer): Varangian Guard, Cataphract, Fire Siphon, Dart Archer, Standard Bearer,
 Plumbatarius, Shieldman.
 
 ### Lord
