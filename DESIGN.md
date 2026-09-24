@@ -90,7 +90,7 @@ base game treats Richard, Saladin and Frederick (author, 2026-09-24).
 
 The two generic lords play off each other: the pen-pusher versus the soldier, in the style of the
 base game's Rat, Snake, Pig and Wolf.
-| Very Hard | Open. Basil II was dropped (author, 2026-09-24): he died in 1025, before the Crusades, so he does not fit the game's crusade theme. |
+| Very Hard | **Alexios I Komnenos** (emperor 1081-1118; his appeal for Western help started the First Crusade, and he then managed the crusader armies passing through Constantinople). Chosen as the best-known crusade-era Byzantine (author, 2026-09-24). Basil II was considered and dropped: he died in 1025, before the Crusades. |
 
 ## Later: production mod (author idea, 2026-09-24)
 
@@ -109,5 +109,4 @@ weapon-based cost decisions made for this mod are parked here until then:
 - The Icon Bearer's cost and effect.
 - The Border Rider's cost and role.
 - Gold prices and exact stats for every unit.
-- The Very Hard AI lord.
 - The Lord model.
