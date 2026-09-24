@@ -12,12 +12,14 @@ author picks them.
 
 ## Costs (current version)
 
-**Keep it super simple (author, 2026-09-24): all Byzantine units function like mercenaries** (gold,
-no armoury weapons). The weapon-based cost ideas below are deferred to a later mod.
+**Keep it super simple (author, 2026-09-24): Byzantine units function like mercenaries** (gold,
+no armoury weapons), except the Cataphract and Hoplite below. The weapon-based cost ideas below are deferred to a later mod.
 
 **Likely exception: the Cataphract** (author, 2026-09-24, "might want"): may still require
 **metal armour + mace + bow** from the armoury, because the author is attached to a heavy
 mace + bow + heavy armour unit. Also requires **the stable** (a horse), like the Knight.
+
+**Hoplite requires weapons too** (author, 2026-09-24): **spear + leather armour** from the armoury.
 
 ## Naming
 
