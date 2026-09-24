@@ -16,7 +16,7 @@ author picks them.
 cost armoury items. Kept simple: no new production chains in this mod.
 
 Rules (author, 2026-09-24):
-- **No metal (heavy) armour requirement for any unit in the Byzantine barracks.** The armoury's
+- **No metal (heavy) armour requirement for any unit in the Imperial Garrison** (the Byzantine barracks). The armoury's
   metal armour item looks like a Crusader item (a shield with a cross).
 - **No crossbows or swords** for Byzantine units: as drawn in this game they look too Western.
 
@@ -52,6 +52,11 @@ Skirmisher, which throws javelins), Dart Bowman.
 Dropped: **Conscript** (2026-09-24; the term fits Late Rome better than middle Byzantium).
 
 ## Buildings
+
+### Imperial Garrison
+
+The Byzantine barracks, where Byzantine units are recruited (author, 2026-09-24). Joins the game's
+Arabian Camp and Bedouin Outpost as a faction recruitment building.
 
 ### Caltrops
 
