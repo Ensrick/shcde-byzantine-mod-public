@@ -35,20 +35,19 @@ Rules (author, 2026-09-24):
 
 ## Units
 
-**Official lineup (author, 2026-09-24):** Hoplite, Vanguard, Cataphract, Varangian, Fire Siphoner.
-Two of the seven slots are open.
+**Official lineup (author, 2026-09-24):** Hoplite, Vanguard, Sentinel, Cataphract, Varangian,
+Fire Siphoner. One of the seven slots is open.
 
 | Tier | Unit | Confirmed |
 |---|---|---|
 | Tier 1 (cheapest) | **Hoplite** | The Byzantine army's main infantry (historical *skoutatos*; the manuals call them *hoplitai*). Useful front-liner: strong against ranged, durable, not high damage. Moves at about crossbowman speed, unlike the light, fast Crusader Spearman. Looks like the real thing: padded coat, large shield, spear. |
 | Heavy | **Vanguard** | Heavy infantry, good anti-cavalry, but not only for fighting cavalry (historical *menavlatoi*, who stood in front of the line). Equipment (author, 2026-09-24): **long spear, light shield and javelins** (the author found many depictions with javelins). Must feel unique compared to the Hoplite. |
+| Ranged | **Sentinel** | Armoured foot archer: the game has no heavy foot archers, all bow archers are very light. Melee weapon: **hand axe**. Cost open. |
 | Highest | **Varangian** | Elite axeman (shortened from "Varangian Guard"). |
 | Top | **Cataphract** | The author's cavalry of choice. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. Open: whether every Cataphract uses both bow and mace, or each spawns as a bow or mace rider. |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. |
 
-Not in the official lineup yet (discussed earlier): Dart Bowman.
-
-Out for now: **Javelineer** (author, 2026-09-24; it also overlapped the Crusader DE Skirmisher).
+Out: **Dart Bowman** (author, 2026-09-24: too niche). Out for now: **Javelineer** (author, 2026-09-24; it also overlapped the Crusader DE Skirmisher).
 
 Dropped: **Conscript** (2026-09-24; the term fits Late Rome better than middle Byzantium).
 
@@ -84,7 +83,8 @@ weapon-based cost decisions made for this mod are parked here until then:
 
 ## Open
 
-- The two remaining unit slots.
+- The remaining unit slot.
+- The Sentinel's cost.
 - Gold prices and exact stats for every unit.
 - The Lord model.
 - The four AI lords.
