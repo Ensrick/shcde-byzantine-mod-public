@@ -22,14 +22,18 @@ author picks them.
 
 ## Units
 
+**Official lineup (author, 2026-09-24):** Hoplite, Cataphract, Varangian Guard, Fire Siphoner.
+Three of the seven slots are open.
+
 | Tier | Unit | Confirmed |
 |---|---|---|
+| Tier 1 (cheapest) | **Hoplite** | The Byzantine army's main infantry (historical *skoutatos*; the manuals call them *hoplitai*). Useful front-liner: strong against ranged, durable, not high damage. Moves at about crossbowman speed, unlike the light, fast Crusader Spearman. Requires **leather armour** (the game's stand-in for a padded gambeson), while looking like the real thing: padded coat, large shield, spear. |
 | Highest | **Varangian Guard** | Elite axeman. |
 | Top | **Cataphract** | The author's cavalry of choice. Requires **metal armour + a mace + a bow** from the armoury. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. Open: whether every Cataphract uses both bow and mace, or each spawns as a bow or mace rider. |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. Requires **a lot of gold + pitch** (leather probably not). |
-| Tier 1 (cheapest) | **Heavy spear-and-shield infantry** (name open) | The Byzantine army's main infantry (historical *skoutatos*). Useful front-liner: strong against ranged, durable, not high damage. Moves at about crossbowman speed, unlike the light, fast Crusader Spearman. Requires **leather armour** (the game's stand-in for a padded gambeson), while looking like the real thing: padded coat, large shield, spear. |
-| Tier 2 | **Javelineer** | Confirmed for the tier 2 slot. |
-| Open | **Dart Bowman** | The archer; named "Dart Bowman" so it sounds different from existing archers. |
+
+Not in the official lineup yet (discussed earlier): Javelineer (tier 2 idea; overlaps the Crusader DE
+Skirmisher, which throws javelins), Dart Bowman.
 
 Dropped: **Conscript** (2026-09-24; the term fits Late Rome better than middle Byzantium).
 
@@ -48,7 +52,7 @@ slows them.
 
 ## Open
 
-- The remaining unit slot.
-- The heavy spear-and-shield infantry's name, and whether it also requires a spear from the armoury.
+- The three remaining unit slots.
+- Whether the Hoplite also requires a spear from the armoury.
 - The Lord model.
 - The four AI lords.
