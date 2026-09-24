@@ -89,6 +89,15 @@ Unique-use ideas:
 1. **Lay caltrops in the field** (ties to the Caltrops building): the only way to place them mid-battle.
 2. **Strength in numbers:** fights harder with more Conscripts nearby.
 3. **Tear down wooden defences** (palisades, wooden walls) faster than other troops.
+4. **Dig field defences:** ditches or sharpened anti-cavalry stakes (Roman marching-camp *sudes*).
+5. **Clear traps:** walk ahead and disarm killing pits and caltrops, losing men doing it.
+6. **Push siege engines:** rams and siege towers move faster with Conscripts pushing.
+7. **Pick up fallen weapons:** walking over a dead soldier's weapon turns him into that unit (most
+   novel, most complex).
+8. **Human screen:** absorbs some arrows aimed at adjacent archers.
+
+Name note (author, 2026-09-24): "Conscript" fits the Romans better than "Levy" (Levy is the more
+feudal word; Conscript reads as state-enforced, i.e. Roman).
 
 **Exploit to prevent (author):** a free unit lets players raise an army almost instantly at no expense
 and throw it away (arrow sponges, moat filling, trap triggering). The workforce cost alone does not
