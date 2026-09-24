@@ -5,7 +5,7 @@ author picks them.
 
 ## Scope
 
-- 7 Byzantine units, plus a custom Lord model.
+- 8 Byzantine units (raised from 7 on 2026-09-24), plus a custom Lord model.
 - 4 Byzantine-themed AI lords, loosely based on history.
 - Entirely original content (no Firefly assets).
 - Voice acting: ElevenLabs. Textures: the author (image generation + Photoshop).
@@ -37,13 +37,14 @@ Rules (author, 2026-09-24):
 ## Units
 
 **Official lineup (author, 2026-09-24):** Hoplite, Vanguard, Sentinel, Cataphract, Varangian,
-Fire Siphoner, Icon Bearer. All seven slots filled.
+Fire Siphoner, Icon Bearer, Border Rider. Eight units, matching Crusader DE's eight Bedouin units.
 
 | Tier | Unit | Confirmed |
 |---|---|---|
 | Tier 1 (cheapest) | **Hoplite** | The Byzantine army's main infantry (historical *skoutatos*; the manuals call them *hoplitai*). Useful front-liner: strong against ranged, durable, not high damage. Moves at about crossbowman speed, unlike the light, fast Crusader Spearman. Looks like the real thing: padded coat, large shield, spear. |
 | Heavy | **Vanguard** | Heavy infantry, good anti-cavalry, but not only for fighting cavalry (historical *menavlatoi*, who stood in front of the line). Equipment (author, 2026-09-24): **long spear, light shield and javelins** (the author found many depictions with javelins). The javelins are its **ranged attack: 4 javelins** (the Crusader DE Skirmisher throws one). The javelins are **good against cavalry**. Must feel unique compared to the Hoplite. |
 | Ranged | **Sentinel** | Armoured foot archer: the game has no heavy foot archers, all bow archers are very light. Melee weapon: **hand axe**. |
+| Light cavalry | **Border Rider** | Frontier cavalry (historical *akritai*). Cost and exact role open. |
 | Support | **Icon Bearer** | Carries a holy icon into battle (Byzantine armies carried icons). Support unit. Cost and exact effect open. |
 | Highest | **Varangian** | Elite axeman (shortened from "Varangian Guard"). |
 | Top | **Cataphract** | The author's cavalry of choice. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. Open: whether every Cataphract uses both bow and mace, or each spawns as a bow or mace rider. |
@@ -86,6 +87,7 @@ weapon-based cost decisions made for this mod are parked here until then:
 ## Open
 
 - The Icon Bearer's cost and effect.
+- The Border Rider's cost and role.
 - Gold prices and exact stats for every unit.
 - The Lord model.
 - The four AI lords.
