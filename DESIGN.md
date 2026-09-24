@@ -24,7 +24,7 @@ Rules (author, 2026-09-24):
 |---|---|
 | Hoplite | Spear + leather armour |
 | Vanguard | **No weapon requirements**, gold (author, 2026-09-24: of the two infantry units, only the Hoplite needs weapons). |
-| Cataphract | **Horse + bow + gold** (author, 2026-09-24). The horse comes from the stables, like Knights. No armour; no mace requirement. |
+| Cataphract | **Mace + bow + horse** (author, 2026-09-24). The horse comes from the stables, like Knights. No armour. |
 | Sentinel | **Bow + gold** (author, 2026-09-24) |
 | Varangian | Gold only |
 | Fire Siphoner | Gold + pitch (pitch from the stockpile) |
