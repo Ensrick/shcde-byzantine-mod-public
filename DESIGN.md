@@ -41,7 +41,7 @@ Two of the seven slots are open.
 | Tier | Unit | Confirmed |
 |---|---|---|
 | Tier 1 (cheapest) | **Hoplite** | The Byzantine army's main infantry (historical *skoutatos*; the manuals call them *hoplitai*). Useful front-liner: strong against ranged, durable, not high damage. Moves at about crossbowman speed, unlike the light, fast Crusader Spearman. Looks like the real thing: padded coat, large shield, spear. |
-| Heavy | **Vanguard** | Heavy infantry, good anti-cavalry, but not only for fighting cavalry (historical *menavlatoi*, who stood in front of the line). |
+| Heavy | **Vanguard** | Heavy infantry, good anti-cavalry, but not only for fighting cavalry (historical *menavlatoi*, who stood in front of the line). Equipment (author, 2026-09-24): **long spear, light shield and javelins** (the author found many depictions with javelins). Must feel unique compared to the Hoplite. |
 | Highest | **Varangian** | Elite axeman (shortened from "Varangian Guard"). |
 | Top | **Cataphract** | The author's cavalry of choice. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. Open: whether every Cataphract uses both bow and mace, or each spawns as a bow or mace rider. |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. |
