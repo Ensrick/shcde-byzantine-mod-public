@@ -24,11 +24,12 @@ assets are used (unlike CrusaderDE-Expansion-mod, which Firefly declined on 2026
 |---|---|---|---|
 | Highest | **Varangian Guard** | Elite axeman | Norse/Anglo-Saxon imperial bodyguard, two-handed Dane axe. Strongest infantry. |
 | Top | **Cataphract** | Heavy cavalry, **the author's cavalry of choice** | Rider and horse fully armoured; slower than a Knight, very arrow-resistant. Recruitment requires **metal armour + a mace** from the armoury (as the Knight requires a sword). Horse requirement (Knights also need a horse from the stables): open. Visual variant: most spawn with a mace, some with a lance, mirroring how Knights randomly appear with a sword or lance (author's in-game observation, 2026-09-24). |
-| Special | **Fire Siphon** (or Siphoneer) | One-man Greek fire sprayer | Historical *cheirosiphon* (hand siphon, Leo VI's *Tactica*). Short-range flame spray. Most expensive and risky unit: bursts into flames when killed, burning nearby friends. Must be one man, not a crew. Recruitment requires **leather armour + pitch** (author, 2026-09-24). See the Fire Siphon section. |
+| Special | **Fire Siphon** (or Siphoneer) | One-man Greek fire sprayer | Historical *cheirosiphon* (hand siphon, Leo VI's *Tactica*). Short-range flame spray. Most expensive and risky unit: bursts into flames when killed, burning nearby friends. Must be one man, not a crew. Recruitment requires **a lot of gold + pitch** (author, 2026-09-24; leather armour probably dropped). See the Fire Siphon section. |
 
 ### Fire Siphon detail
 
-Decided: one man; recruitment costs **leather armour** (armoury) **+ pitch** (stockpile).
+Decided: one man; recruitment costs **a lot of gold + pitch** (stockpile). Leather armour was
+considered and is now probably dropped (author, 2026-09-24).
 
 Proposed, not yet decided:
 - **Role:** close-range area denial; strongest on walls against ladders, siege towers, rams and packed
@@ -88,6 +89,17 @@ A one-tile ground trap, placed in fields like killing pits.
 - **Build route:** carry it on an existing trap (likely the killing pit), with new art and behaviour.
   The effect itself is a per-tick check of enemies on caltrop tiles; the Expansion mod already
   writes unit HP and speed per tick, so that part is proven.
+
+## Naval (idea, feasibility unknown)
+
+The author is considering naval units and buildings (2026-09-24). Byzantium was a sea power
+(dromons, Greek fire at sea), so it fits the theme. Feasibility is the question: Stronghold Crusader
+has no boats or water movement; water and moats are obstacles to land units [confirm for DE]. True
+naval units would mean water pathfinding and movement the engine does not have, far beyond any
+other item here. Cheaper directions to consider first:
+- Coastal buildings that work on land: a harbour or fishing wharf as an economic building.
+- Naval-flavoured decoration or scenery: moored dromons as map objects.
+- A shore-bound siege piece (e.g. a coastal Greek fire siphon emplacement).
 
 ## AI lords
 
