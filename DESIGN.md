@@ -67,7 +67,30 @@ use it as a reference and write our own; AI lords need separate handling.
 | Excubitor | Palace guard, protects the Lord | Maybe | Defensive heavy infantry. |
 | **Javelineer** | Cheap skirmisher: a few javelins, then weak melee | No | Historical *psiloi* / *akontistai*. **Author: good, for the tier 2 slot of the seven** (2026-09-24). No javelin unit exists in game. |
 
-**Lowest tier (tier 1) options** - the author wants something close to a Levy or Militiaman:
+### Conscript (lowest tier, chosen name, 2026-09-24)
+
+The author's pick for the lowest tier: between the Slave and the Spearman, and not quite useless.
+Players do not associate conscripts with Crusaders, so it reads as Byzantine. **The name is now
+reserved for this mod**; the Stronghold Crusader 2 Conscript planned for CrusaderDE-Expansion-mod is
+abandoned.
+
+Goal: costs little or no gold, but has an economic cost, plus one unique use (as Slaves can burn
+buildings; Spearmen have almost nothing).
+
+Cost ideas:
+1. **Unpopular draft:** each living Conscript lowers popularity slightly, like taxes.
+2. **Taken from the workforce:** each is a peasant pulled from the campfire.
+3. **Sent home:** disbanding returns him as a peasant; a temporary army for a siege.
+4. **Food upkeep** while under arms.
+
+Unique-use ideas:
+1. **Lay caltrops in the field** (ties to the Caltrops building): the only way to place them mid-battle.
+2. **Strength in numbers:** fights harder with more Conscripts nearby.
+3. **Tear down wooden defences** (palisades, wooden walls) faster than other troops.
+
+Suggested combination: unpopular draft + sent home as the cost; laying caltrops as the unique use.
+
+**Other lowest-tier options considered** (close to a Levy or Militiaman):
 - **Levy:** poorly armed local recruit (club or farm tool), cheaper and weaker than the Spearman.
 - **Militiaman:** the *thematic* part-time soldier-farmers.
 - **Irregular:** loosely organised local fighters.
