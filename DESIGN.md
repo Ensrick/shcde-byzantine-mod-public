@@ -24,7 +24,7 @@ Rules (author, 2026-09-24):
 |---|---|
 | Hoplite | Spear + leather armour |
 | Vanguard | Spear (metal armour removed; remaining cost open) |
-| Cataphract | Mace + bow + a horse from the stables, like Knights (metal armour removed). Kept because the author is attached to a heavy mace + bow unit. |
+| Cataphract | **Horse + bow + gold** (author, 2026-09-24). The horse comes from the stables, like Knights. No armour; no mace requirement. |
 | Varangian | Gold only |
 | Fire Siphoner | Gold + pitch (pitch from the stockpile) |
 
