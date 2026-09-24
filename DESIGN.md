@@ -46,6 +46,11 @@ Open questions:
 
 Technical note: native recruitment draws weapons/armour from the armoury; taking pitch from the
 stockpile at recruitment is new code (a check plus a stockpile deduction around the purchase).
+Proven route: Serp's UnitCosts mod adds material costs to recruitment (human players only): it hooks
+the make-troop action to refuse when goods are short, deducts with the SE call
+`GamePlayerManagerAPI.Instance.RemoveGood(player, good, amount)` on successful recruit
+(`UnitCostsRuntime.cs:1079`), and updates the recruit tooltip and card availability. Unlicensed, so
+use it as a reference and write our own; AI lords need separate handling.
 
 ### Candidates for the remaining four slots
 
