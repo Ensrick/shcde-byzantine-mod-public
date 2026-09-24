@@ -15,6 +15,8 @@ author picks them.
 - **Everything made from scratch; no Firefly assets, no copyright risk** (author, 2026-09-24):
   models, textures, animations, sprites, icons, portraits, UI images and audio are all original.
   Nothing from Firefly's files (art, sound or UI graphics, modified or not) is shipped.
+  Firefly's assets **may be used as reference** (scale, style, frame counts, layout), but everything
+  shipped is our own work.
 - Voice acting: ElevenLabs. Textures: the author (image generation + Photoshop).
 
 ## Costs (current version)
