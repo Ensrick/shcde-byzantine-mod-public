@@ -17,7 +17,7 @@ no armoury weapons). The weapon-based cost ideas below are deferred to a later m
 
 **Likely exception: the Cataphract** (author, 2026-09-24, "might want"): may still require
 **metal armour + mace + bow** from the armoury, because the author is attached to a heavy
-mace + bow + heavy armour unit.
+mace + bow + heavy armour unit. Also requires **the stable** (a horse), like the Knight.
 
 ## Naming
 
