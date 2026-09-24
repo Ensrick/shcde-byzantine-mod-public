@@ -77,6 +77,18 @@ slows them.
 - Moored dromons as map scenery (seaside landscape objects are now in scope; see Scope).
 - Coastal Greek fire emplacement.
 
+## AI lords
+
+Four Byzantine-themed lords, easy to difficult; two are historic figures, caricatured the way the
+base game treats Richard, Saladin and Frederick (author, 2026-09-24).
+
+| Difficulty | Lord |
+|---|---|
+| Easy | **Isaac II Angelos** (emperor 1185-1195; Third Crusade era, clashed with Frederick Barbarossa) |
+| Medium | Open |
+| Hard | Open |
+| Very Hard | **Basil II "the Bulgar-Slayer"** (emperor 976-1025; chosen despite predating the Crusades) |
+
 ## Later: production mod (author idea, 2026-09-24)
 
 A possible future mod adding custom production for ALL unit types, with new economic buildings. The
@@ -95,4 +107,4 @@ weapon-based cost decisions made for this mod are parked here until then:
 - The Border Rider's cost and role.
 - Gold prices and exact stats for every unit.
 - The Lord model.
-- The four AI lords.
+- The Medium and Hard AI lords.
