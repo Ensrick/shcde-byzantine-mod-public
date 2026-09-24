@@ -28,6 +28,9 @@ just owning a stable).
 
 **Vanguard** (author, 2026-09-24): **metal armour + spear** from the armoury.
 
+**No crossbows or swords** for Byzantine units (author, 2026-09-24): as drawn in this game they look
+too Western. The author also notes the armoury's metal armour item looks like a Crusader item.
+
 ## Naming
 
 - Simple English names that players recognise.
