@@ -12,7 +12,9 @@ author picks them.
 - A custom Lord model.
 - **4 Byzantine-themed AI lords**, loosely based on history, **ranging from easy to difficult**
   (author, 2026-09-24).
-- Entirely original content (no Firefly assets).
+- **Everything made from scratch; no Firefly assets, no copyright risk** (author, 2026-09-24):
+  models, textures, animations, sprites, icons, portraits, UI images and audio are all original.
+  Nothing from Firefly's files (art, sound or UI graphics, modified or not) is shipped.
 - Voice acting: ElevenLabs. Textures: the author (image generation + Photoshop).
 
 ## Costs (current version)
@@ -111,7 +113,8 @@ weapon-based cost decisions made for this mod are parked here until then:
 
 - Gold prices and exact stats for every unit.
 - The Lord model.
-- Which stock unit each Byzantine unit is built on (decides its animations).
+- Which stock unit's game behaviour each Byzantine unit runs on (logic only, never its art; decides
+  which animation slots our original animations must fill).
 - Cataphract: keep the lance variant? (The Border Rider now also carries a lance.)
 - Sentinel: small round shield, yes or no.
 - Team colour: which part of each unit shows the player's colour.
