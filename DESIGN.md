@@ -1,0 +1,99 @@
+# Byzantine mod for Stronghold Crusader: Definitive Edition - design
+
+Status: **ideas stage** (started 2026-09-24). Nothing built yet.
+
+An entirely original mod: 7 Byzantine troops, a custom Lord model, 4 Byzantine-themed AI lords and a
+caltrop trap. All art, models and audio are original or from clearly licensed sources, so no Firefly
+assets are used (unlike CrusaderDE-Expansion-mod, which Firefly declined on 2026-09-24).
+
+## Naming rules
+
+- Simple English names that players recognise.
+- Must not clash with an existing in-game unit. Taken (from the game's `eChimps` list): Spearman,
+  Pikeman, Archer, Crossbowman, Maceman, Swordsman, Knight, Horse Archer, Slinger, Assassin, Slave,
+  Fire Thrower (Arabian grenadier, already throws fire pots), Camel Lancer, Ambusher, Skirmisher,
+  Sapper, Demolisher, Healer, Eunuch.
+- Unconfirmed: whether the Arabian archer displays as "Arabian Archer" or "Arabian Bowman". Check in
+  game before using "Bowman".
+
+## Units
+
+### Decided
+
+| Tier | Name | Role | Notes |
+|---|---|---|---|
+| Highest | **Varangian Guard** | Elite axeman | Norse/Anglo-Saxon imperial bodyguard, two-handed Dane axe. Strongest infantry. |
+| Top | **Cataphract** | Heavy cavalry | Rider and horse fully armoured; lance and mace; slower than a Knight, very arrow-resistant. |
+| Special | **Fire Siphon** (or Siphoneer) | One-man Greek fire sprayer | Historical *cheirosiphon* (hand siphon, Leo VI's *Tactica*). Short-range flame spray. Most expensive and risky unit: bursts into flames when killed, burning nearby friends. Must be one man, not a crew. |
+
+### Candidates for the remaining four slots
+
+| Name | Role | New mechanic? | Notes |
+|---|---|---|---|
+| Shieldman | Line infantry, big oval shield + spear | No | Historical *skoutatos*. Very tough against arrows. Good pilot unit. |
+| Spear Guard | Heavy anti-cavalry spear | No | Historical *menavlatos* (menavlion spear). |
+| Dart Archer | Rapid volleys of short darts | Light (archer numbers) | Historical *solenarion* arrow-guide firing "mice" darts. Less damage per hit, many more hits. |
+| Standard Bearer | Aura unit buffing nearby troops | Yes, cheap (radius check per tick) | Speed, attack or fear resistance. No aura units exist in Stronghold. |
+| Plumbatarius (Dart Thrower) | Throws weighted darts, then melee | Yes, costly (weapon switching) | Late Roman / early Byzantine *plumbatae*. |
+| Border Rider | Fast light cavalry raider | No | Historical *akritai* frontier guards. Bow and lance; raids farms. |
+| Immortals | Elite heavy cavalry | No | John Tzimiskes' *Athanatoi*. Overlaps with Cataphract. |
+| Excubitor | Palace guard, protects the Lord | Maybe | Defensive heavy infantry. |
+
+One suggested seven: Varangian Guard, Cataphract, Fire Siphon, Dart Archer, Standard Bearer,
+Plumbatarius, Shieldman.
+
+### Lord
+
+A custom Byzantine Lord model (the 8th model). Details open.
+
+## Buildings
+
+### Caltrops (decided, in)
+
+A one-tile ground trap, placed in fields like killing pits.
+
+- **Effect:** light damage each tick an enemy stands on it, plus a heavy slow (about half speed) on
+  the tile and briefly after leaving. Holds enemies under archer fire; not a killer on its own.
+- **Affects:** enemies only.
+- **Visibility:** visible to everyone (unlike killing pits), so it shapes enemy paths.
+- **Cost:** cheap (small iron or gold cost), to be tuned.
+- **Counterplay ideas:** cavalry takes more damage, heavy armour less. Optional wear-out after enough
+  crossings, needing re-laying.
+- **Build route:** carry it on an existing trap (likely the killing pit), with new art and behaviour.
+  The effect itself is a per-tick check of enemies on caltrop tiles; the Expansion mod already
+  writes unit HP and speed per tick, so that part is proven.
+
+## AI lords
+
+Four Byzantine-themed AI lords, loosely based on history. Names and personalities open. Built with
+the game's official Castle and CPU Lord editor; portraits from image generation; voices from
+ElevenLabs; lord media can be shared via Nexus (Firefly announcement, 2026-02-10).
+
+## Production approach
+
+- **Bodies and animation:** start from a free-licence rigged and animated low-poly base (for example
+  Quaternius CC0 packs), not from-scratch anatomy or hand-keyed cycles. Verify every licence before
+  use and record it in a credits file.
+- **Gear:** armour, shields and weapons modelled in Blender by script, parented to the rig's bones.
+- **Textures:** the author (image generation + Photoshop).
+- **Custom animations:** only where needed (menavlion brace, siphon spray, dart throw).
+- **Render pipeline:** reuse the Expansion mod's Blender -> 8-direction sprite sheet -> atlas
+  pipeline, Barracks card, portrait, save/load and identity code (the author's own code).
+- **Pilot:** build one unit end to end first (Shieldman: simplest infantry) before committing to all
+  eight models.
+
+## Difficulty, hardest first
+
+1. Fire Siphon (flame effect, custom spray animation).
+2. Cataphract and any cavalry (rider + horse animation, horse armour).
+3. New-mechanic units (Plumbatarius weapon switch, Standard Bearer aura).
+4. Standard infantry and the Lord.
+5. AI lords (officially supported editor).
+
+## Open questions
+
+- Final four unit picks.
+- Lord model concept.
+- The four AI lords: which historical figures or archetypes.
+- Costs, stats and which Barracks the units recruit from.
+- Whether "Bowman" is free (see Naming rules).
