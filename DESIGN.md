@@ -23,7 +23,7 @@ assets are used (unlike CrusaderDE-Expansion-mod, which Firefly declined on 2026
 | Tier | Name | Role | Notes |
 |---|---|---|---|
 | Highest | **Varangian Guard** | Elite axeman | Norse/Anglo-Saxon imperial bodyguard, two-handed Dane axe. Strongest infantry. |
-| Top | **Cataphract** | Heavy cavalry, **the author's cavalry of choice** | Rider and horse fully armoured; slower than a Knight, very arrow-resistant. Recruitment requires a **mace** (as the Knight requires a sword). Visual variant: most spawn with a mace, some with a lance, mirroring how Knights randomly appear with a sword or lance (author's in-game observation, 2026-09-24). |
+| Top | **Cataphract** | Heavy cavalry, **the author's cavalry of choice** | Rider and horse fully armoured; slower than a Knight, very arrow-resistant. Recruitment requires **metal armour + a mace** from the armoury (as the Knight requires a sword). Horse requirement (Knights also need a horse from the stables): open. Visual variant: most spawn with a mace, some with a lance, mirroring how Knights randomly appear with a sword or lance (author's in-game observation, 2026-09-24). |
 | Special | **Fire Siphon** (or Siphoneer) | One-man Greek fire sprayer | Historical *cheirosiphon* (hand siphon, Leo VI's *Tactica*). Short-range flame spray. Most expensive and risky unit: bursts into flames when killed, burning nearby friends. Must be one man, not a crew. |
 
 ### Candidates for the remaining four slots
