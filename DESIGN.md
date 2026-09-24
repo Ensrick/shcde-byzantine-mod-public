@@ -46,8 +46,9 @@ Two of the seven slots are open.
 | Top | **Cataphract** | The author's cavalry of choice. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. Open: whether every Cataphract uses both bow and mace, or each spawns as a bow or mace rider. |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. |
 
-Not in the official lineup yet (discussed earlier): Javelineer (tier 2 idea; overlaps the Crusader DE
-Skirmisher, which throws javelins), Dart Bowman.
+Not in the official lineup yet (discussed earlier): Dart Bowman.
+
+Out for now: **Javelineer** (author, 2026-09-24; it also overlapped the Crusader DE Skirmisher).
 
 Dropped: **Conscript** (2026-09-24; the term fits Late Rome better than middle Byzantium).
 
