@@ -66,6 +66,22 @@ Out: **Dart Bowman** (author, 2026-09-24: too niche). Out for now: **Javelineer*
 
 Dropped: **Conscript** (2026-09-24; the term fits Late Rome better than middle Byzantium).
 
+### Behaviour bases
+
+Each unit runs on the closest stock unit's game logic; all art is our own. Chosen by Claude on the
+author's delegation (2026-09-24: "just pick the closest relative"). Stats and extras are ours.
+
+| Unit | Runs on | Why |
+|---|---|---|
+| Hoplite | Pikeman | Slow, durable, arrow-resistant spear infantry |
+| Vanguard | Skirmisher | Throws javelins, then fights in melee (ammo raised from 1 to 4) |
+| Sentinel | Archer | Bow behaviour; armour, speed and hand-axe melee tuned by us |
+| Cataphract | Horse Archer | Every Cataphract shoots; horse payment from the stables added by our code (as the Expansion mod's Hobilar does) |
+| Border Rider | Horse Archer | Mounted archer with melee; stealth added by our code |
+| Varangian | Swordsman | Slow, heavy, high-damage elite infantry |
+| Fire Siphoner | Fire Thrower | Short-range fire attack; spray behaviour and pitch cost ours |
+| Icon Bearer | Healer | Support unit that accompanies the army; the armour aura is our code |
+
 ## Buildings
 
 ### Imperial Garrison
@@ -115,8 +131,6 @@ weapon-based cost decisions made for this mod are parked here until then:
 
 - Gold prices and exact stats for every unit.
 - The Lord model.
-- Which stock unit's game behaviour each Byzantine unit runs on (logic only, never its art; decides
-  which animation slots our original animations must fill).
 - Cataphract: keep the lance variant? (The Border Rider now also carries a lance.)
 - Sentinel: small round shield, yes or no.
 - Team colour: which part of each unit shows the player's colour.
