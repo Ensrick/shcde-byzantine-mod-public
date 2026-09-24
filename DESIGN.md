@@ -28,6 +28,7 @@ author picks them.
 | Top | **Cataphract** | The author's cavalry of choice. Requires **metal armour + a mace** from the armoury. Uses a mace; some spawn with a lance instead, like Knights appearing with a sword or lance. |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. Requires **a lot of gold + pitch** (leather probably not). |
 | Tier 2 | **Javelineer** | Confirmed for the tier 2 slot. |
+| Open | **Dart Bowman** | The archer; named "Dart Bowman" so it sounds different from existing archers. |
 | Lowest | **Conscript** | Sits between the Slave and the Spearman, and must not be useless: it needs something unique that makes it useful, the way Slaves can burn buildings. The name fits the Romans. |
 
 ### Conscript constraints
