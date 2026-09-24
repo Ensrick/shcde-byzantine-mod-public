@@ -111,3 +111,10 @@ weapon-based cost decisions made for this mod are parked here until then:
 
 - Gold prices and exact stats for every unit.
 - The Lord model.
+- Which stock unit each Byzantine unit is built on (decides its animations).
+- Cataphract: keep the lance variant? (The Border Rider now also carries a lance.)
+- Sentinel: small round shield, yes or no.
+- Team colour: which part of each unit shows the player's colour.
+- Visual style guide: period, palette, shield and armour styles.
+- Which seaside landscape objects.
+- Voice line scripts (units and lords).
