@@ -24,7 +24,28 @@ assets are used (unlike CrusaderDE-Expansion-mod, which Firefly declined on 2026
 |---|---|---|---|
 | Highest | **Varangian Guard** | Elite axeman | Norse/Anglo-Saxon imperial bodyguard, two-handed Dane axe. Strongest infantry. |
 | Top | **Cataphract** | Heavy cavalry, **the author's cavalry of choice** | Rider and horse fully armoured; slower than a Knight, very arrow-resistant. Recruitment requires **metal armour + a mace** from the armoury (as the Knight requires a sword). Horse requirement (Knights also need a horse from the stables): open. Visual variant: most spawn with a mace, some with a lance, mirroring how Knights randomly appear with a sword or lance (author's in-game observation, 2026-09-24). |
-| Special | **Fire Siphon** (or Siphoneer) | One-man Greek fire sprayer | Historical *cheirosiphon* (hand siphon, Leo VI's *Tactica*). Short-range flame spray. Most expensive and risky unit: bursts into flames when killed, burning nearby friends. Must be one man, not a crew. |
+| Special | **Fire Siphon** (or Siphoneer) | One-man Greek fire sprayer | Historical *cheirosiphon* (hand siphon, Leo VI's *Tactica*). Short-range flame spray. Most expensive and risky unit: bursts into flames when killed, burning nearby friends. Must be one man, not a crew. Recruitment requires **leather armour + pitch** (author, 2026-09-24). See the Fire Siphon section. |
+
+### Fire Siphon detail
+
+Decided: one man; recruitment costs **leather armour** (armoury) **+ pitch** (stockpile).
+
+Proposed, not yet decided:
+- **Role:** close-range area denial; strongest on walls against ladders, siege towers, rams and packed
+  infantry; weak in open field battles.
+- **Attack:** 2-3 tile cone; sets units on fire (damage continues after the spray, like burning
+  pitch); can ignite buildings and siege engines.
+- **Fuel:** limited sprays, then refill (see open questions).
+- **Risk:** friendly fire in the spray; bursts into flames when killed; light armour, weak in melee.
+- **Counters:** archers and crossbowmen at range; the game's existing fire-fighting (wells, water pots).
+
+Open questions:
+1. Refill from the stockpile's pitch, or fixed fuel for the unit's life?
+2. Recruited at the Barracks or somewhere special (e.g. Engineer's Guild)?
+3. Can it fight once out of fuel (e.g. dagger)?
+
+Technical note: native recruitment draws weapons/armour from the armoury; taking pitch from the
+stockpile at recruitment is new code (a check plus a stockpile deduction around the purchase).
 
 ### Candidates for the remaining four slots
 
