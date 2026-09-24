@@ -21,6 +21,8 @@ mace + bow + heavy armour unit. Also requires **the stable** (a horse), like the
 
 **Hoplite requires weapons too** (author, 2026-09-24): **spear + leather armour** from the armoury.
 
+**Fire Siphoner** (author, 2026-09-24): **gold + pitch** (pitch from the stockpile).
+
 ## Naming
 
 - Simple English names that players recognise.
@@ -67,9 +69,6 @@ weapon-based cost decisions made for this mod are parked here until then:
   Otherwise Byzantine troops cost gold. (Needs the game to expose which lord a player chose.)
 - Byzantine lord selected: the armoury's halberd-style pike item is shown as a true pike (same item,
   new art).
-- Hoplite: leather armour (stand-in for a padded gambeson).
-- Cataphract: metal armour + mace + bow.
-- Fire Siphoner: a lot of gold + pitch.
 - Javelineer and Varangian have no matching armoury item (no javelins, no axes).
 
 ## Open
