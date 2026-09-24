@@ -5,7 +5,11 @@ author picks them.
 
 ## Scope
 
-- 8 Byzantine units (raised from 7 on 2026-09-24), plus a custom Lord model.
+- **8 new combat units** (raised from 7 on 2026-09-24), costed as a **hybrid of the mercenary
+  (gold) and Crusader-style (armoury) economies**; recruited at the Imperial Garrison.
+- **Caltrops** (defensive building).
+- **Unique seaside landscape objects** (author, 2026-09-24).
+- A custom Lord model.
 - 4 Byzantine-themed AI lords, loosely based on history.
 - Entirely original content (no Firefly assets).
 - Voice acting: ElevenLabs. Textures: the author (image generation + Photoshop).
@@ -69,7 +73,7 @@ slows them.
 ## Naval ideas (kept by the author for later)
 
 - Harbour or fishing wharf.
-- Moored dromons as map scenery.
+- Moored dromons as map scenery (seaside landscape objects are now in scope; see Scope).
 - Coastal Greek fire emplacement.
 
 ## Later: production mod (author idea, 2026-09-24)
