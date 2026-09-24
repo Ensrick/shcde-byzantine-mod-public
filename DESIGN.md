@@ -27,6 +27,7 @@ author picks them.
 | Highest | **Varangian Guard** | Elite axeman. |
 | Top | **Cataphract** | The author's cavalry of choice. Requires **metal armour + a mace + a bow** from the armoury. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. Open: whether every Cataphract uses both bow and mace, or each spawns as a bow or mace rider. |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. Requires **a lot of gold + pitch** (leather probably not). |
+| Tier 1 (cheapest) | **Heavy spear-and-shield infantry** (name open) | The Byzantine army's main infantry (historical *skoutatos*). Useful front-liner: strong against ranged, durable, not high damage. Moves at about crossbowman speed, unlike the light, fast Crusader Spearman. Requires **leather armour** (the game's stand-in for a padded gambeson), while looking like the real thing: padded coat, large shield, spear. |
 | Tier 2 | **Javelineer** | Confirmed for the tier 2 slot. |
 | Open | **Dart Bowman** | The archer; named "Dart Bowman" so it sounds different from existing archers. |
 
@@ -47,6 +48,7 @@ slows them.
 
 ## Open
 
-- The remaining two unit slots.
+- The remaining unit slot.
+- The heavy spear-and-shield infantry's name, and whether it also requires a spear from the armoury.
 - The Lord model.
 - The four AI lords.
