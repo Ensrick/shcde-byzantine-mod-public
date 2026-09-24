@@ -85,8 +85,11 @@ base game treats Richard, Saladin and Frederick (author, 2026-09-24).
 | Difficulty | Lord |
 |---|---|
 | Easy | **Isaac II Angelos** (emperor 1185-1195; Third Crusade era, clashed with Frederick Barbarossa) |
-| Medium | Open |
-| Hard | Open |
+| Medium | **The Logothete** (generic personality): a scheming court bureaucrat, polite and oily, forever counting coins. Economy-first: builds a rich, well-defended castle, attacks late and cautiously; favours Hoplites, Sentinels and Icon Bearers. |
+| Hard | **The Strategos** (generic personality): a scarred frontier general, blunt and contemptuous of the capital's courtiers. Aggressive from early on, cavalry-heavy (Cataphracts and Border Riders), raids the enemy economy constantly. |
+
+The two generic lords play off each other: the pen-pusher versus the soldier, in the style of the
+base game's Rat, Snake, Pig and Wolf.
 | Very Hard | **Basil II "the Bulgar-Slayer"** (emperor 976-1025; chosen despite predating the Crusades) |
 
 ## Later: production mod (author idea, 2026-09-24)
@@ -107,4 +110,3 @@ weapon-based cost decisions made for this mod are parked here until then:
 - The Border Rider's cost and role.
 - Gold prices and exact stats for every unit.
 - The Lord model.
-- The Medium and Hard AI lords.
