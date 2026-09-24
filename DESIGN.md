@@ -14,6 +14,9 @@ author picks them.
 
 - Units should, between them, make use of the Crusader armoury weapons.
 - Some units can cost gold only (there are no javelins in the armoury, which is fine).
+- **Author's idea (2026-09-24):** when the player has a Byzantine lord selected, Byzantine troops
+  require weapons (armoury); when they don't, the same troops cost gold instead (like hiring
+  mercenaries). To confirm technically: that the game exposes which lord a player has chosen.
 
 ## Naming
 
