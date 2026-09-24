@@ -24,6 +24,7 @@ Rules (author, 2026-09-24):
 - **No metal (heavy) armour requirement for any unit in the Imperial Garrison** (the Byzantine barracks). The armoury's
   metal armour item looks like a Crusader item (a shield with a cross).
 - **No crossbows or swords** for Byzantine units: as drawn in this game they look too Western.
+  **Exception:** the Icon Bearer costs a sword (author, 2026-09-24).
 
 | Unit | Cost |
 |---|---|
@@ -32,7 +33,7 @@ Rules (author, 2026-09-24):
 | Cataphract | **Mace + bow + horse** (author, 2026-09-24). The horse comes from the stables, like Knights. No armour. |
 | Sentinel | **Bow + gold** (author, 2026-09-24) |
 | Border Rider | **Gold only** (author, 2026-09-24) |
-| Icon Bearer | **Gold only** (author, 2026-09-24, tentative: "I think") |
+| Icon Bearer | **Sword** from the armoury (author, 2026-09-24; replaces the tentative gold-only cost) |
 | Varangian | Gold only |
 | Fire Siphoner | Gold + pitch (pitch from the stockpile) |
 
@@ -52,7 +53,7 @@ Fire Siphoner, Icon Bearer, Border Rider. Eight units, matching Crusader DE's ei
 | Heavy | **Vanguard** | Heavy infantry, good anti-cavalry, but not only for fighting cavalry (historical *menavlatoi*, who stood in front of the line). Equipment (author, 2026-09-24): **long spear, light shield and javelins** (the author found many depictions with javelins). The javelins are its **ranged attack: 4 javelins** (the Crusader DE Skirmisher throws one). The javelins are **good against cavalry**. Must feel unique compared to the Hoplite. |
 | Ranged | **Sentinel** | Armoured foot archer: the game has no heavy foot archers, all bow archers are very light. Melee weapon: **hand axe**. |
 | Light cavalry | **Border Rider** | Frontier cavalry (historical *akritai*). A **horse archer with some melee capability** (author, 2026-09-24). Equipment: **bow, lance, small shield**. **Mid-strength** troops. **Stealth mechanic similar to the Ranger's** in CrusaderDE-Expansion-mod, reflecting their ambush role; a stealthy mounted unit is unique. Kept despite the akritai mostly predating the Crusades. |
-| Support | **Icon Bearer** | Carries a holy icon into battle (Byzantine armies carried icons). Support unit giving **bonuses similar to the Sergeant-at-arms in Stronghold Crusader 2** (author, 2026-09-24). Equipment: **a sword and the icon** carried as a standard (author, 2026-09-24). The sword is a Byzantine-style model only; the unit costs gold, so the "no swords" armoury rule is not affected. Reference: in SC2 the Sergeant's "Buff Units" ability doubles the armour of allied units near him, but not his own ([Stronghold Wiki](https://stronghold.fandom.com/wiki/Sergeant-at-arms), [gamepressure](https://guides.gamepressure.com/strongholdcrusader2/guide.asp?ID=28044)). Cost open. |
+| Support | **Icon Bearer** | Carries a holy icon into battle (Byzantine armies carried icons). Support unit giving **bonuses similar to the Sergeant-at-arms in Stronghold Crusader 2** (author, 2026-09-24). Equipment: **a sword and the icon** carried as a standard (author, 2026-09-24). The sword is modelled Byzantine-style (*spathion*). Reference: in SC2 the Sergeant's "Buff Units" ability doubles the armour of allied units near him, but not his own ([Stronghold Wiki](https://stronghold.fandom.com/wiki/Sergeant-at-arms), [gamepressure](https://guides.gamepressure.com/strongholdcrusader2/guide.asp?ID=28044)). Cost open. |
 | Highest | **Varangian** | Elite axeman (shortened from "Varangian Guard"). |
 | Top | **Cataphract** | The author's cavalry of choice. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. **Every Cataphract has a bow** (author, 2026-09-24). |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. |
