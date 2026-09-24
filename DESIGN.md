@@ -96,7 +96,7 @@ The author is considering naval units and buildings (2026-09-24). Byzantium was 
 (dromons, Greek fire at sea), so it fits the theme. Feasibility is the question: Stronghold Crusader
 has no boats or water movement; water and moats are obstacles to land units [confirm for DE]. True
 naval units would mean water pathfinding and movement the engine does not have, far beyond any
-other item here. Cheaper directions to consider first:
+other item here. Cheaper directions, **kept as ideas by the author (2026-09-24)**:
 - Coastal buildings that work on land: a harbour or fishing wharf as an economic building.
 - Naval-flavoured decoration or scenery: moored dromons as map objects.
 - A shore-bound siege piece (e.g. a coastal Greek fire siphon emplacement).
