@@ -19,6 +19,9 @@ author picks them.
   mercenaries). To confirm technically: that the game exposes which lord a player has chosen.
 - **Pike (author, 2026-09-24):** only when a Byzantine lord is selected, the armoury's halberd-style
   pike item is replaced by a true pike. Same goods item, new art; a big change, judged worth it.
+- **Crusader troops for Byzantine lords (author, 2026-09-24):** with a Byzantine lord selected,
+  Crusader (European) troops are bought with gold instead of armoury weapons. The rule is
+  symmetrical: each side's troops need weapons for their own lord and gold for the other.
 
 ## Naming
 
