@@ -31,6 +31,7 @@ Rules (author, 2026-09-24):
 | Vanguard | **No weapon requirements**, gold (author, 2026-09-24: of the two infantry units, only the Hoplite needs weapons). |
 | Cataphract | **Mace + bow + horse** (author, 2026-09-24). The horse comes from the stables, like Knights. No armour. |
 | Sentinel | **Bow + gold** (author, 2026-09-24) |
+| Border Rider | **Gold only** (author, 2026-09-24) |
 | Varangian | Gold only |
 | Fire Siphoner | Gold + pitch (pitch from the stockpile) |
 
@@ -49,7 +50,7 @@ Fire Siphoner, Icon Bearer, Border Rider. Eight units, matching Crusader DE's ei
 | Tier 1 (cheapest) | **Hoplite** | The Byzantine army's main infantry (historical *skoutatos*; the manuals call them *hoplitai*). Useful front-liner: strong against ranged, durable, not high damage. Moves at about crossbowman speed, unlike the light, fast Crusader Spearman. Looks like the real thing: padded coat, large shield, spear. |
 | Heavy | **Vanguard** | Heavy infantry, good anti-cavalry, but not only for fighting cavalry (historical *menavlatoi*, who stood in front of the line). Equipment (author, 2026-09-24): **long spear, light shield and javelins** (the author found many depictions with javelins). The javelins are its **ranged attack: 4 javelins** (the Crusader DE Skirmisher throws one). The javelins are **good against cavalry**. Must feel unique compared to the Hoplite. |
 | Ranged | **Sentinel** | Armoured foot archer: the game has no heavy foot archers, all bow archers are very light. Melee weapon: **hand axe**. |
-| Light cavalry | **Border Rider** | Frontier cavalry (historical *akritai*). A **horse archer with some melee capability** (author, 2026-09-24). Equipment: **bow, lance, small shield**. **Mid-strength** troops. **Stealth mechanic similar to the Ranger's** in CrusaderDE-Expansion-mod, reflecting their ambush role; a stealthy mounted unit is unique. Kept despite the akritai mostly predating the Crusades. Cost open. |
+| Light cavalry | **Border Rider** | Frontier cavalry (historical *akritai*). A **horse archer with some melee capability** (author, 2026-09-24). Equipment: **bow, lance, small shield**. **Mid-strength** troops. **Stealth mechanic similar to the Ranger's** in CrusaderDE-Expansion-mod, reflecting their ambush role; a stealthy mounted unit is unique. Kept despite the akritai mostly predating the Crusades. |
 | Support | **Icon Bearer** | Carries a holy icon into battle (Byzantine armies carried icons). Support unit giving **bonuses similar to the Sergeant-at-arms in Stronghold Crusader 2** (author, 2026-09-24). Reference: in SC2 the Sergeant's "Buff Units" ability doubles the armour of allied units near him, but not his own ([Stronghold Wiki](https://stronghold.fandom.com/wiki/Sergeant-at-arms), [gamepressure](https://guides.gamepressure.com/strongholdcrusader2/guide.asp?ID=28044)). Cost open. |
 | Highest | **Varangian** | Elite axeman (shortened from "Varangian Guard"). |
 | Top | **Cataphract** | The author's cavalry of choice. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. **Every Cataphract has a bow** (author, 2026-09-24). |
@@ -106,6 +107,6 @@ weapon-based cost decisions made for this mod are parked here until then:
 
 ## Open
 
-- The Icon Bearer's and Border Rider's costs.
+- The Icon Bearer's cost.
 - Gold prices and exact stats for every unit.
 - The Lord model.
