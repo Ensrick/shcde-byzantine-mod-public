@@ -25,6 +25,8 @@ mace + bow + heavy armour unit. Also requires **the stable** (a horse), like the
 
 **Varangian** (author, 2026-09-24): **gold only**.
 
+**Vanguard** (author, 2026-09-24): **metal armour + spear** from the armoury.
+
 ## Naming
 
 - Simple English names that players recognise.
