@@ -90,6 +90,15 @@ Unique-use ideas:
 2. **Strength in numbers:** fights harder with more Conscripts nearby.
 3. **Tear down wooden defences** (palisades, wooden walls) faster than other troops.
 
+**Exploit to prevent (author):** a free unit lets players raise an army almost instantly at no expense
+and throw it away (arrow sponges, moat filling, trap triggering). The workforce cost alone does not
+stop this, because dead peasants are replaced while popularity holds. Throttles:
+1. **Small gold cost** (cheap, not free).
+2. **Population cap:** Conscripts limited to a share of population (e.g. 1 per 5 people).
+3. **Muster delay:** they gather before becoming soldiers, so no instant mid-siege armies.
+4. **Draft cooldown** between batches (cruder).
+Suggested: 1 + 2.
+
 Suggested combination: taken from the workforce + sent home as the cost (both visible without new
 UI; food upkeep optional); laying caltrops as the unique use.
 
