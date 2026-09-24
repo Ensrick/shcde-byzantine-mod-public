@@ -13,24 +13,20 @@ author picks them.
 ## Costs (current version)
 
 **Mixed costs (author, 2026-09-24):** some Byzantine units are money-only, like mercenaries; some
-cost armoury weapons and armour. Kept simple: no new production chains in this mod. The weapon-based cost ideas below are deferred to a later mod.
+cost armoury items. Kept simple: no new production chains in this mod.
 
-**Likely exception: the Cataphract** (author, 2026-09-24, "might want"): may still require
-**metal armour + mace + bow** from the armoury, because the author is attached to a heavy
-mace + bow + heavy armour unit. Also requires **a horse** for each Cataphract, taken from the stables exactly like Knights (not
-just owning a stable).
+Rules (author, 2026-09-24):
+- **No metal (heavy) armour requirement for any unit in the Byzantine barracks.** The armoury's
+  metal armour item looks like a Crusader item (a shield with a cross).
+- **No crossbows or swords** for Byzantine units: as drawn in this game they look too Western.
 
-**Hoplite requires weapons too** (author, 2026-09-24): **spear + leather armour** from the armoury.
-
-**Fire Siphoner** (author, 2026-09-24): **gold + pitch** (pitch from the stockpile).
-
-**Varangian** (author, 2026-09-24): **gold only**.
-
-**Vanguard** (author, 2026-09-24): **metal armour + spear** from the armoury.
-
-**No crossbows or swords** for Byzantine units (author, 2026-09-24): as drawn in this game they look
-too Western. The author also notes the armoury's metal armour item looks like a Crusader item: it is shown as a
-shield with a cross.
+| Unit | Cost |
+|---|---|
+| Hoplite | Spear + leather armour |
+| Vanguard | Spear (metal armour removed; remaining cost open) |
+| Cataphract | Mace + bow + a horse from the stables, like Knights (metal armour removed). Kept because the author is attached to a heavy mace + bow unit. |
+| Varangian | Gold only |
+| Fire Siphoner | Gold + pitch (pitch from the stockpile) |
 
 ## Naming
 
