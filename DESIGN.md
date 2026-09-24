@@ -21,7 +21,7 @@ author picks them.
 |---|---|---|
 | Highest | **Varangian Guard** | Elite axeman. |
 | Top | **Cataphract** | The author's cavalry of choice. Requires **metal armour + a mace** from the armoury. Uses a mace; some spawn with a lance instead, like Knights appearing with a sword or lance. |
-| Most expensive | **Fire thrower unit** (name open) | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. Requires **a lot of gold + pitch** (leather probably not). |
+| Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. Requires **a lot of gold + pitch** (leather probably not). |
 | Tier 2 | **Javelineer** | Confirmed for the tier 2 slot. |
 | Lowest | **Conscript** | Sits between the Slave and the Spearman, and must not be useless: it needs something unique that makes it useful, the way Slaves can burn buildings. The name fits the Romans. |
 
@@ -48,7 +48,6 @@ slows them.
 ## Open
 
 - The remaining unit slots.
-- The fire thrower unit's name.
 - The Conscript's unique ability and cost.
 - The Lord model.
 - The four AI lords.
