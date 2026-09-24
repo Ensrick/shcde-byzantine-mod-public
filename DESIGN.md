@@ -85,6 +85,5 @@ weapon-based cost decisions made for this mod are parked here until then:
 
 - The two remaining unit slots.
 - Gold prices and exact stats for every unit.
-- Where the units are recruited.
 - The Lord model.
 - The four AI lords.
