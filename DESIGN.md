@@ -15,6 +15,10 @@ author picks them.
 **Keep it super simple (author, 2026-09-24): all Byzantine units function like mercenaries** (gold,
 no armoury weapons). The weapon-based cost ideas below are deferred to a later mod.
 
+**Likely exception: the Cataphract** (author, 2026-09-24, "might want"): may still require
+**metal armour + mace + bow** from the armoury, because the author is attached to a heavy
+mace + bow + heavy armour unit.
+
 ## Naming
 
 - Simple English names that players recognise.
