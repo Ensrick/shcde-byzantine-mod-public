@@ -1,0 +1,43 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\playbook_walk_pilot\\Playbook_Walk_Pilot_CANDIDATE.blend",
+  "contact_marker": "right_toe",
+  "marker_index": 1008,
+  "virtual_actor_travel_per_frame_y_m": -0.043521419167518616,
+  "contact_frames": [
+    0,
+    1
+  ],
+  "toe_off_frame": 2,
+  "solves": [
+    {
+      "frame": 1,
+      "target_error_m": 6.169265196352898e-08,
+      "ankle_correction_m": 0.032568547369016265,
+      "marker_after": [
+        -0.15450933575630188,
+        0.3078734278678894,
+        -0.0030000056140124798
+      ]
+    },
+    {
+      "frame": 2,
+      "target_error_m": 1.909746429500891e-07,
+      "ankle_correction_m": 0.04621542884149747,
+      "marker_after": [
+        -0.1545093059539795,
+        0.35139477252960205,
+        0.0020001186057925224
+      ]
+    },
+    {
+      "frame": 3,
+      "target_error_m": 1.4675941767984784e-07,
+      "ankle_correction_m": 0.023323791399185945,
+      "marker_after": [
+        -0.15410587191581726,
+        0.37515461444854736,
+        0.02021215297281742
+      ]
+    }
+  ]
+}

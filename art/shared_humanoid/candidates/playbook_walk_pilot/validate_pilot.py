@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 import math
+from statistics import median
 import sys
 
 import bpy
@@ -24,6 +25,15 @@ def boot_min(feet, side):
         sign = 1 if side == "l" else -1
         return min((evaluated.matrix_world @ vert.co).z for vert in mesh.vertices
                    if feet.data.vertices[vert.index].co.x * sign > 0.015)
+    finally:
+        evaluated.to_mesh_clear()
+
+
+def fixed_marker(feet, index):
+    evaluated = feet.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    mesh = evaluated.to_mesh()
+    try:
+        return evaluated.matrix_world @ mesh.vertices[index].co
     finally:
         evaluated.to_mesh_clear()
 
@@ -70,13 +80,42 @@ def main():
     ground = bpy.data.objects["Ground"].location.z
     keyed = []
     half = []
+    contact_markers = []
     for frame in range(32):
         scene.frame_set(frame)
         keyed.extend(boot_min(feet, side) for side in ("l", "r"))
+        contact_markers.append({"right_toe": fixed_marker(feet, 1008),
+                                "left_heel": fixed_marker(feet, 13),
+                                "left_toe": fixed_marker(feet, 69)})
         scene.frame_set(frame, subframe=0.5)
         half.extend(boot_min(feet, side) for side in ("l", "r"))
     scene.frame_set(32)
     keyed.extend(boot_min(feet, side) for side in ("l", "r"))
+    contact_markers.append({"right_toe": fixed_marker(feet, 1008),
+                            "left_heel": fixed_marker(feet, 13),
+                            "left_toe": fixed_marker(feet, 69)})
+    # Source is an in-place walk; infer the actor's world travel from the
+    # fixed right-toe vertex during clean support frames.  A changing
+    # "lowest-sole centre" would jump when contact rolls heel to toe.
+    actor_y = median([-(contact_markers[f+1]["right_toe"].y
+                       - contact_markers[f]["right_toe"].y) for f in range(21, 30)])
+    travel = Vector((0, actor_y, 0))
+    right_contact = []
+    for f in (*range(21, 32), 0, 1, 2):
+        a, b = contact_markers[f]["right_toe"], contact_markers[f+1]["right_toe"]
+        active = max(a.z, b.z) <= ground + 0.005
+        right_contact.append({"from": f, "to": f+1, "active": active,
+                              "world_drift_xy_m": (b-a+travel).xy.length})
+    right_drift = max(row["world_drift_xy_m"] for row in right_contact if row["active"])
+    left_toe_contact = []
+    for f in range(4, 16):
+        a, b = contact_markers[f]["left_toe"], contact_markers[f+1]["left_toe"]
+        active = max(a.z, b.z) <= ground + 0.005
+        left_toe_contact.append({"from":f,"to":f+1,"active":active,
+                                 "world_drift_xy_m":(b-a+travel).xy.length})
+    left_toe_drift = max(row["world_drift_xy_m"] for row in left_toe_contact if row["active"])
+    left_heel_drift = (contact_markers[1]["left_heel"]
+                       - contact_markers[0]["left_heel"] + travel).xy.length
     ac.play(deform, baked)
     bone_spikes = []
     quaternion_sign_flips = []
@@ -105,6 +144,18 @@ def main():
         "half_frame_penetration_m": max(0.0, ground-min(half)),
         "rotation_spikes_over_45deg": bone_spikes,
         "quaternion_sign_flips": quaternion_sign_flips,
+        "phase_aware_contact": {
+            "right_toe_marker_index": 1008, "left_heel_marker_index": 13,
+            "left_toe_marker_index": 69,
+            "virtual_actor_travel_per_frame_y_m": actor_y,
+            "right_toe_intervals": right_contact,
+            "max_active_right_toe_drift_m": right_drift,
+            "left_toe_intervals": left_toe_contact,
+            "max_active_left_toe_drift_m": left_toe_drift,
+            "left_heel_landing_drift_0_1_m": left_heel_drift,
+            "stance_drift_under_1cm": (right_drift <= 0.010 and left_toe_drift <= 0.010
+                                         and left_heel_drift <= 0.010),
+        },
         "render": str(HERE / "review" / "playbook_walk_six_cycles_30fps.mp4"),
     }
     OUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
@@ -112,6 +163,7 @@ def main():
     print("RAW_SEAM", json.dumps(report["raw_seam"]))
     print("LAYERED_SEAM", json.dumps(report["layered_seam"]))
     print("FINAL_SEAM", json.dumps(report["final_seam"]))
+    print("PHASE_AWARE_CONTACT", json.dumps(report["phase_aware_contact"]))
     assert max_bake_error < 1e-4
     assert min(keyed) >= ground - 0.001
     assert min(half) >= ground - 0.001

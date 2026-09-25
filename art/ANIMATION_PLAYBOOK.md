@@ -1,8 +1,11 @@
 # Animation playbook for the shared humanoid
 
-> **Status:** researched recommendations, 2026-09-25. The helper self-test passes, but no unit action
-> has yet completed this entire pipeline; the donor catalogue, grip controls and review set remain
-> to be built. This file covers **how** to animate. What each
+> **Status:** researched method with one isolated, unequipped walk pilot, 2026-09-25. The helper
+> self-test passes, and the walk pilot retargets a donor, layers a posture, corrects a planted-foot
+> contact, bakes and renders all eight facings. Its body-velocity seam remains above the starting
+> target, so it is not approved for production. No spear, shield, grip, combat action or game export
+> has completed the pipeline; the donor catalogue and equipped-unit controls remain to be built.
+> This file covers **how** to animate. What each
 > unit is, wears and does stays in [`DESIGN.md`](../DESIGN.md). The author's live instructions come
 > first, then DESIGN.md, then this playbook.
 >
@@ -57,7 +60,7 @@ become the method for finished animations.
 | The hand and fingers warp | Rotating finger bones or twisting a skinned forearm (`ANIMATION_NOTES.md:40-45`) | Never key finger bones; use fixed grip poses; give future bodies mitten hands ([5.4](#54-weapons-shields-and-other-props)) |
 | Raw library actions distort the shoulders | UAL rest transforms differ from the Peasant rig in 64 of 65 bones (`ANIMATION_AUTHORING_GUIDE.md:15-19`) | Check rest orientations and retarget in world space ([5.2](#52-retarget-library-motion-onto-our-rig)) |
 | Props go through the ground in a death | Raw `Death01` with spear and shield still attached to the bones (`ANIMATION_NOTES.md:68-76`) | Release props before impact, clamp to the ground, pose the landing ([5.4](#54-weapons-shields-and-other-props)) |
-| A hitch at the walk loop | Leg speed jumps at the donor's loop seam (`ANIMATION_NOTES.md:47-51`) | Match velocity at the seam as well as position ([5.5](#55-polish-passes)) |
+| A hitch at the walk loop | The donor crosses a foot-contact transition at the seam; the V1 pilot also slides the planted right toe 32.6 mm in one frame | Label contact phases, correct planted-marker drift, then review the body seam at speed ([walk pilot](shared_humanoid/candidates/playbook_walk_pilot/v2/README.md)) |
 
 ## 3. How the author describes a move
 
@@ -1027,7 +1030,9 @@ From the paused Expansion mod's sprite work, paths in `..\ranger-sprite-prototyp
 - **How it was verified:** each helper was run headless in Blender 4.4.0 on 2026-09-25, and
   [`tools/anim_cookbook_selftest.py`](tools/anim_cookbook_selftest.py) re-checks all of them against
   the CC0 files in `shared_humanoid/assets/`.
-- **Status:** no builder imports it yet.
+- **Status:** the isolated [walk pilot](shared_humanoid/candidates/playbook_walk_pilot/README.md)
+  imports the retarget, layer and bake helpers; the V2 contact trial remains unapproved. No
+  equipped combat builder has used the full pipeline yet.
 - **When to re-run the self-test:** after any Blender upgrade. It writes only to a temporary folder.
 
 ```powershell

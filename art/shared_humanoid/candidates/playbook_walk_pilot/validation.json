@@ -73,5 +73,175 @@
   "half_frame_penetration_m": 0.0008411291055381298,
   "rotation_spikes_over_45deg": [],
   "quaternion_sign_flips": [],
+  "phase_aware_contact": {
+    "right_toe_marker_index": 1008,
+    "left_heel_marker_index": 13,
+    "left_toe_marker_index": 69,
+    "virtual_actor_travel_per_frame_y_m": -0.04353662580251694,
+    "right_toe_intervals": [
+      {
+        "from": 21,
+        "to": 22,
+        "active": true,
+        "world_drift_xy_m": 0.00024150979223638012
+      },
+      {
+        "from": 22,
+        "to": 23,
+        "active": true,
+        "world_drift_xy_m": 0.00032342226960899607
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "active": true,
+        "world_drift_xy_m": 0.00039914371369795205
+      },
+      {
+        "from": 24,
+        "to": 25,
+        "active": true,
+        "world_drift_xy_m": 0.00032835863941421917
+      },
+      {
+        "from": 25,
+        "to": 26,
+        "active": true,
+        "world_drift_xy_m": 0.00036585330963134766
+      },
+      {
+        "from": 26,
+        "to": 27,
+        "active": true,
+        "world_drift_xy_m": 0.0003876009729321088
+      },
+      {
+        "from": 27,
+        "to": 28,
+        "active": true,
+        "world_drift_xy_m": 0.00038771359286807124
+      },
+      {
+        "from": 28,
+        "to": 29,
+        "active": true,
+        "world_drift_xy_m": 0.00027035703829287396
+      },
+      {
+        "from": 29,
+        "to": 30,
+        "active": true,
+        "world_drift_xy_m": 0.00024047385347414043
+      },
+      {
+        "from": 30,
+        "to": 31,
+        "active": true,
+        "world_drift_xy_m": 0.00019860303416225635
+      },
+      {
+        "from": 31,
+        "to": 32,
+        "active": true,
+        "world_drift_xy_m": 0.00015478104040759412
+      },
+      {
+        "from": 0,
+        "to": 1,
+        "active": true,
+        "world_drift_xy_m": 0.03258364976307329
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "active": true,
+        "world_drift_xy_m": 0.013638125999073837
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "active": false,
+        "world_drift_xy_m": 0.0033272237330908023
+      }
+    ],
+    "max_active_right_toe_drift_m": 0.03258364976307329,
+    "left_toe_intervals": [
+      {
+        "from": 4,
+        "to": 5,
+        "active": true,
+        "world_drift_xy_m": 0.00014251474772522088
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "active": true,
+        "world_drift_xy_m": 0.0002201018030914868
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "active": true,
+        "world_drift_xy_m": 0.0003028327292564544
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "active": true,
+        "world_drift_xy_m": 0.00030521765442374327
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "active": true,
+        "world_drift_xy_m": 0.0002868422826715186
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "active": true,
+        "world_drift_xy_m": 0.0003740479165672296
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "active": true,
+        "world_drift_xy_m": 0.000476182846329358
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "active": true,
+        "world_drift_xy_m": 0.0005667738695207256
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "active": true,
+        "world_drift_xy_m": 0.0004376996544647841
+      },
+      {
+        "from": 13,
+        "to": 14,
+        "active": true,
+        "world_drift_xy_m": 0.0004010809966595088
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "active": true,
+        "world_drift_xy_m": 0.00030002699405698094
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "active": true,
+        "world_drift_xy_m": 0.000190244548456858
+      }
+    ],
+    "max_active_left_toe_drift_m": 0.0005667738695207256,
+    "left_heel_landing_drift_0_1_m": 0.008495073740089683,
+    "stance_drift_under_1cm": false
+  },
   "render": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\playbook_walk_pilot\\review\\playbook_walk_six_cycles_30fps.mp4"
 }

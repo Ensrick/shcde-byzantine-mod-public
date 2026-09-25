@@ -44,14 +44,20 @@ sole penetrates **0.84 mm**, below the pilot's 1 mm tolerance. No frame-to-frame
 local rotation exceeds 45°, and no quaternion sign flip was found. The loop's
 first and final pose coincide within 0.1 µm at the sampled landmarks.
 
-The **velocity seam fails the playbook's 20% target**. The UAL1 donor itself
-has a discontinuity in foot velocity at the seam. Retiming it to 32 display
-frames leaves a 44–56 mm/frame velocity jump at the two feet, about 102–128%
-of the larger adjacent step. The pelvis/head jumps are 3.4–3.5 mm/frame,
-about 32–38%. That could read as a hitch. We did **not** silently smooth the
-last few poses because doing so can change a planted foot or pull a leg into
-the ground. The six-cycle preview supports human review, but a contact-aware
-seam pass is needed before this becomes a production walk.
+The seam is a **contact transition**: the left heel lands at frame 0 while the
+right toe remains planted and then lifts. A foot-bone velocity impulse at
+touchdown is not by itself a failure. The phase-aware check instead tracks
+fixed sole vertices with an inferred actor travel of −43.54 mm/frame in Y.
+The V1 right toe slides **32.6 mm** from frames 0–1 and **13.6 mm** from
+frames 1–2 while still in contact, exceeding the playbook's 10 mm planted
+contact limit. The left toe's longer support phase stays below 0.57 mm/frame,
+and the left heel lands with 8.5 mm drift, within that limit.
+The pelvis and head have 3.4–3.5 mm/frame seam speed differences (38% and
+32% of their larger adjacent step), above the playbook's 20% smooth-region
+starting target, though only a fraction of a native sprite pixel. The
+six-cycle preview supports visual review. The separate [V2 contact trial](v2/README.md)
+pins the right toe through its stance-to-toe-off transition without changing
+the approved body or this V1 action.
 
 We checked `Walk_Formal_Loop` as an alternate official UAL1 donor. It has
 essentially the same foot velocity seam (about 1.01–1.22 times the adjacent
