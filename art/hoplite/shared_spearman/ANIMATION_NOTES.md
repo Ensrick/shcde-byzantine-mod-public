@@ -35,3 +35,10 @@ verify it through idle/walk before using a shield-heavy attack pose. Keep
 experiments in a separate derived file until the full action passes frame-by-
 frame geometry and visual review. There is no attack, death, sprite export, or
 game import in this asset yet.
+
+A headless grip probe tested hand rotation, small forearm moves, and replacement
+leather handles. Hand rotation hid or distorted the closed fist; a close-fitting
+handle looked like a clip around it, and compact support bars either crossed
+the hand or vanished behind it. The saved clean forearm-band attachment is
+preferable until the fist pose and handle can be redesigned together. Do not
+repeat those isolated pose/handle adjustments as if they were a finished grip.
