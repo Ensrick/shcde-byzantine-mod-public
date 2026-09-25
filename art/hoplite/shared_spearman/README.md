@@ -57,8 +57,10 @@ describe and validate whole-body movement before another action is made.
 | `Byzantine_Walk_Carry` | UAL1 Standard `Walk_Loop`, retargeted as `Walk_Loop_Shared_Upright` | Pelvis and legs follow the donor, while the torso carries spear and shield; loop timing still needs polish. |
 | `Byzantine_Spear_Underarm_Thrust` | No full-body donor; project-authored weapon-path test | Only the spear arm moves. Preserve as a proof, but rebuild from a suitable full-body clip before accepting it as a finished attack. |
 
-The local donor file is `../../shared_humanoid/assets/UAL1_Standard.glb`.
-UAL2 has not yet been imported or checked against this model's rest pose.
+The original donor file is `../../shared_humanoid/assets/UAL1_Standard.glb`.
+The [UAL2 Standard source](../../shared_humanoid/UAL2_SOURCE.md) has since been
+added and checked: its 65-bone animation rig exactly matches UAL1's, so it can
+use the same retarget mapping to this Peasant body.
 
 The saved file opens on the standing pose. To play an action in Blender, select
 `Shared_Humanoid_CC0_Rig` and choose it in the Action Editor. The guard idle
