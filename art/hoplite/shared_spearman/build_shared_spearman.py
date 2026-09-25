@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from armor_module import apply_torso_armor
 from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
+from walk_carry import bake_walk_carry, validate_walk_carry
 
 SHARED_BLEND = HERE.parent.parent / "shared_humanoid" / "shared_humanoid.blend"
 HOPLITE_BLEND = HERE.parent / "hoplite.blend"
@@ -268,6 +269,7 @@ def render_views(scene):
         ("front.png", (0.0, -5.0, 2.1)),
         ("three_quarter.png", (-2.7, -5.0, 2.2)),
         ("side.png", (5.0, 0.0, 2.1)),
+        ("back.png", (0.0, 5.0, 2.1)),
     ):
         camera.location = Vector(location)
         camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
@@ -277,6 +279,30 @@ def render_views(scene):
     # Open the saved scene on the view that shows face, shield and spear together.
     camera.location = Vector((-2.7, -5.0, 2.2))
     camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def render_walk_views(scene, rig, action):
+    """Render two walk frames, then restore the saved standing carry pose."""
+    camera = scene.camera
+    original_frame = scene.frame_current
+    standing = {bone.name: bone.matrix_basis.copy() for bone in rig.pose.bones}
+    try:
+        rig.animation_data_create().action = action
+        rig.animation_data.action_slot = action.slots[0]
+        camera.data.ortho_scale = 3.30
+        camera.location = Vector((-2.7, -5.0, 2.2))
+        camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+        for frame in (8, 20):
+            scene.frame_set(frame)
+            scene.render.filepath = str(REVIEW / f"walk_f{frame:02d}_three_quarter.png")
+            bpy.ops.render.render(write_still=True)
+            print("RENDER", scene.render.filepath)
+    finally:
+        rig.animation_data_clear()
+        scene.frame_set(original_frame)
+        for bone in rig.pose.bones:
+            bone.matrix_basis = standing[bone.name]
+        bpy.context.view_layer.update()
 
 
 def render_armor_detail(scene, equipment, attachments):
@@ -385,6 +411,12 @@ def main():
     band, rivets = add_shield_forearm_band(
         equipment["Shield"], bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"]
     )
+    walk = bake_walk_carry(rig)
+    walk_stats = validate_walk_carry(
+        rig, walk, equipment["Spear"], equipment["Shield"], band,
+        bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"],
+        bpy.data.objects["Ground"],
+    )
     attachments = (band, *rivets)
     assert before == lower_body_fingerprint(rig), "The source trousers, boots or leg pose changed"
     assert source_arms_digest == mesh_digest(bpy.data.objects["Male_Peasant_Arms"]), "The source hands changed"
@@ -394,7 +426,8 @@ def main():
     scene["source_skirt_and_buckle_fingerprint"] = json.dumps(skirt_and_buckle_before, sort_keys=True)
     scene["source_shared_blend"] = "../../shared_humanoid/shared_humanoid.blend"
     scene["source_hoplite_blend"] = "../hoplite.blend"
-    scene["proof_kind"] = "Static standing equipment and garment preview"
+    scene["proof_kind"] = "Standing equipment and walk-carry art preview"
+    scene["walk_carry_metrics"] = json.dumps(walk_stats, sort_keys=True)
 
     render_views(scene)
     render_armor_detail(scene, equipment, attachments)
@@ -402,6 +435,7 @@ def main():
         scene, equipment["Shield"], bpy.data.objects["Byzantine_Padded_Sleeve_L"], band, rivets
     )
     render_bent_sleeve(scene, rig, equipment, attachments)
+    render_walk_views(scene, rig, walk)
     for image in bpy.data.images:
         if image.source == "FILE" and image.users and image.packed_file is None:
             image.pack()

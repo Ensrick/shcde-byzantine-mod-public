@@ -1,6 +1,6 @@
-# Shared-body standing spearman preview
+# Shared-body spearman art preview
 
-`shared_spearman.blend` is a **derived, static art preview**. Its 65-bone body,
+`shared_spearman.blend` is a **derived art preview**. Its 65-bone body,
 tunic, trousers, boots and soldier stance come from
 [`../../shared_humanoid/shared_humanoid.blend`](../../shared_humanoid/shared_humanoid.blend).
 The spear, shield and helmet are the project-authored meshes from
@@ -18,12 +18,21 @@ this derived copy because it cut through the padded sleeve; the narrow hand
 grip remains. A fitted 30 mm leather band and two iron rivets connect its back
 to the padded sleeve, with about 7 mm of clearance. The board and band have no
 mesh intersections with the left sleeve or arm in this saved stance. The
-original open hand is kept.
-The fist does not yet close around the surviving narrow grip; the forearm band
+original open hand is kept. The fist does not yet close around the surviving narrow grip; the forearm band
 is the secure visual attachment in this preview. A final grip pose needs a
 joint hand-and-handle adjustment during animation work.
-This scene has no walk, attack or game sprite export; the band needs another
-contact check when animation poses are added.
+The `Byzantine_Walk_Carry` action moves the legs while holding the upper body
+in this carry pose. A small lift at the right elbow raises both hand and spear
+so the butt clears the ground throughout its 33 frames. Every frame is checked
+for shield board/band clearance from the sleeve and arm. There is still no
+attack, death, or game sprite export.
+
+The saved file opens on the standing pose. To play the walk in Blender, select
+`Shared_Humanoid_CC0_Rig`, choose `Byzantine_Walk_Carry` in the Action Editor,
+and set the timeline to frames 0–32. The builder creates the action from the
+shared upright walk while holding the spine and shield arm in the carry pose;
+the right forearm lift is keyed with the hand and spear, so the shaft does not
+slide through the grip.
 
 Both arms now have dark quilted padded sleeves from beneath the white shoulder
 caps to the wrists. They use the Hoplite's original quilt texture with a dark
@@ -47,13 +56,13 @@ Run from the repository root with Blender 4.4:
 ```
 
 The first command writes this directory's `.blend` and `review/front.png`,
-`review/three_quarter.png`, `review/side.png`, a shield-and-spear-hidden
+`review/three_quarter.png`, `review/side.png`, `review/back.png`, a shield-and-spear-hidden
 `review/armor_detail.png`, a rear close-up `review/shield_strap_rear.png`, and
-a gear-hidden `review/sleeve_bend.png` check. The second reopens the saved
+a gear-hidden `review/sleeve_bend.png` check, and walk frames 8 and 20. The second reopens the saved
 file and checks the equipment bone parents, packed image textures, preview
 files, fitted nonintersecting shield board and band, skinned sleeves and torso armor,
-unchanged source hand geometry, white skirt and buckle, and lower-body mesh
-geometry and leg pose. The
+unchanged source hand geometry, white skirt and buckle, lower-body mesh
+geometry and standing leg pose, and all 33 frames of the carry walk. The
 build script opens the two parent scenes as inputs and saves only here.
 
 ## Asset provenance

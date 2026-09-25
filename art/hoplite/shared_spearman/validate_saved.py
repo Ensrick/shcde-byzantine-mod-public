@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_shared_spearman import lower_body_fingerprint, mesh_digest, tunic_skirt_and_buckle_fingerprint
 from shield_attachment import collision_count
+from walk_carry import ACTION_NAME as WALK_ACTION_NAME, validate_walk_carry
 
 
 assert Path(bpy.data.filepath).resolve() == (HERE / "shared_spearman.blend").resolve()
@@ -68,13 +69,25 @@ assert collision_count(shield, bpy.data.objects["Male_Peasant_Arms"]) == 0
 print("VALID_SHIELD_BAND_AND_RIVETS")
 print("VALID_SHIELD_BOARD_CLEAR_OF_SLEEVE_AND_ARM")
 
+walk = bpy.data.actions[WALK_ACTION_NAME]
+assert walk.use_fake_user and len(walk.slots) == 1
+walk_stats = validate_walk_carry(
+    rig, walk, bpy.data.objects["Byzantine_Right_Hand_Spear"], shield, band,
+    bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"],
+    bpy.data.objects["Ground"],
+)
+assert json.loads(scene["walk_carry_metrics"]) == walk_stats
+assert not rig.animation_data or rig.animation_data.action is None
+print("VALID_WALK_CARRY", walk_stats)
+
 for image in bpy.data.images:
     if image.source == "FILE" and image.users:
         assert image.packed_file, image.name
 print("VALID_PACKED_IMAGES")
 
-for name in ("front.png", "three_quarter.png", "side.png", "armor_detail.png",
-             "shield_strap_rear.png", "sleeve_bend.png"):
+for name in ("front.png", "three_quarter.png", "side.png", "back.png", "armor_detail.png",
+             "shield_strap_rear.png", "sleeve_bend.png", "walk_f08_three_quarter.png",
+             "walk_f20_three_quarter.png"):
     assert (HERE / "review" / name).is_file(), name
 print("VALID_REVIEW_IMAGES")
 print("VALID_LOWER_BODY_UNCHANGED")
