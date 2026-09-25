@@ -1,21 +1,24 @@
 """Bring the shared spearman's right palm to the fixed spear shaft.
 
-The source hand mesh stays intact.  Moving the wrist requires a small change
-to the right arm pose; the spear world matrix is then restored exactly so its
-approved standing position is unchanged.  Modest finger curls and an opposing
-thumb turn complete the first grip proof.
+The source hand mesh and finger pose stay intact.  Moving the wrist requires
+a small change to the right arm pose; the spear world matrix is then restored
+exactly so its approved standing position is unchanged.
 """
 
 from math import radians, sqrt
 
-from mathutils import Matrix, Quaternion, Vector
+from mathutils import Matrix, Vector
 
 import bpy
 
 
 WRIST_BACK_SHIFT_M = 0.025
-FINGER_ROOT_FLEX_DEGREES = {"index": 18.0, "middle": 12.0, "ring": 8.0, "pinky": 3.0}
-FINGER_TIP_SWING_DEGREES = {"index": -20.0, "middle": -18.0, "ring": -12.0, "pinky": -10.0}
+FOREARM_PRONATION_DEGREES = 30.0
+FINGER_NAMES = tuple(
+    f"{digit}_{segment:02d}_r"
+    for digit in ("index", "middle", "ring", "pinky", "thumb")
+    for segment in (1, 2, 3)
+)
 
 
 def matrix_error(left, right):
@@ -36,28 +39,15 @@ def _aim_bone_at_local(bone, target):
     bpy.context.view_layer.update()
 
 
-def _flex_local_x(bone, degrees):
-    bone.rotation_quaternion = bone.rotation_quaternion @ Quaternion((1, 0, 0), radians(degrees))
-
-
-def _swing_about_armature_z(bone, degrees):
-    head = bone.head.copy()
-    bone.matrix = (
-        Matrix.Translation(head)
-        @ Matrix.Rotation(radians(degrees), 4, "Z")
-        @ Matrix.Translation(-head)
-        @ bone.matrix
-    )
-
-
 def pose_right_spear_grip(rig, spear):
-    """Bring the hand and fingers around the fixed shaft in the standing pose."""
+    """Re-aim the right arm; leave the source hand and fixed shaft intact."""
     assert rig.type == "ARMATURE"
     assert spear.parent == rig and spear.parent_bone == "hand_r"
     assert not rig.animation_data or rig.animation_data.action is None
     assert not rig.get("right_spear_grip_pose_applied"), "Apply grip only once"
 
     fixed_spear = spear.matrix_world.copy()
+    original_fingers = {name: rig.pose.bones[name].matrix_basis.copy() for name in FINGER_NAMES}
     upperarm = rig.pose.bones["upperarm_r"]
     forearm = rig.pose.bones["lowerarm_r"]
     hand = rig.pose.bones["hand_r"]
@@ -82,38 +72,41 @@ def pose_right_spear_grip(rig, spear):
     _aim_bone_at_local(forearm, target)
     hand.matrix = Matrix.Translation(hand.head) @ original_hand_orientation.to_4x4()
     bpy.context.view_layer.update()
+    # Turn the whole forearm so the source fist closes around the shaft.
+    # Its finger bones and mesh remain untouched.
+    forearm_head = forearm.head.copy()
+    forearm_axis = (forearm.tail - forearm_head).normalized()
+    forearm.matrix = (
+        Matrix.Translation(forearm_head)
+        @ Matrix.Rotation(radians(FOREARM_PRONATION_DEGREES), 4, forearm_axis)
+        @ Matrix.Translation(-forearm_head)
+        @ forearm.matrix
+    )
+    bpy.context.view_layer.update()
     spear.matrix_world = fixed_spear
-    bpy.context.view_layer.update()
-
-    for digit, degrees in FINGER_ROOT_FLEX_DEGREES.items():
-        _flex_local_x(rig.pose.bones[f"{digit}_01_r"], degrees)
-    bpy.context.view_layer.update()
-    for digit, degrees in FINGER_TIP_SWING_DEGREES.items():
-        _swing_about_armature_z(rig.pose.bones[f"{digit}_03_r"], degrees)
-        bpy.context.view_layer.update()
-    _flex_local_x(rig.pose.bones["thumb_01_r"], 8.0)
-    _flex_local_x(rig.pose.bones["thumb_03_r"], 8.0)
-    _swing_about_armature_z(rig.pose.bones["thumb_01_r"], -60.0)
     bpy.context.view_layer.update()
 
     actual = rig.matrix_world @ hand.head - old_wrist
     assert 0.015 <= actual.y <= 0.035, actual
     assert abs(actual.x) < 0.015 and abs(actual.z) < 0.015, actual
     assert matrix_error(spear.matrix_world, fixed_spear) < 1e-6
+    assert all(matrix_error(rig.pose.bones[name].matrix_basis, original_fingers[name]) < 1e-6
+               for name in FINGER_NAMES), "Finger pose changed"
     rig["right_spear_grip_wrist_shift_y_m"] = round(actual.y, 6)
+    rig["right_spear_grip_forearm_pronation_deg"] = FOREARM_PRONATION_DEGREES
+    rig["source_finger_pose_preserved"] = True
     rig["right_spear_grip_pose_applied"] = True
     return actual
 
 
 def validate_right_spear_grip(rig, spear):
-    """Check that the thumb and index end on opposite sides of the shaft."""
+    """Record untouched fingertip positions relative to the fixed shaft."""
     assert rig["right_spear_grip_pose_applied"] is True
+    assert rig["source_finger_pose_preserved"] is True
     assert 0.020 <= rig["right_spear_grip_wrist_shift_y_m"] <= 0.030
+    assert rig["right_spear_grip_forearm_pronation_deg"] == FOREARM_PRONATION_DEGREES
     tips = {
         digit: spear.matrix_world.inverted() @ (rig.matrix_world @ rig.pose.bones[f"{digit}_03_r"].tail)
         for digit in ("index", "middle", "ring", "pinky", "thumb")
     }
-    assert tips["index"].x > 0.005, tips["index"]
-    assert tips["thumb"].x < -0.010, tips["thumb"]
-    assert abs(tips["middle"].x) < 0.010, tips["middle"]
     return {digit: tuple(round(value, 5) for value in point) for digit, point in tips.items()}

@@ -11,8 +11,8 @@ shared walk, the full `spine_01` subtree holds the spear-and-shield carry pose,
 and the right forearm raises its hand and spear together by about 5 cm. The
 standing pose remains the saved default. Run `validate_saved.py` after edits;
 it checks all 61 idle and 33 walk frames for spear-ground clearance and
-shield/arm separation. It also checks that the right fingers retain their
-grip pose throughout idle, walk and thrust.
+shield/arm separation. It also checks that the original right finger pose is
+preserved throughout idle, walk and thrust.
 
 The first attack is a low underarm jab built by [`spear_thrust.py`](spear_thrust.py),
 not a retargeted donor action. The right hand moves outward while the spear is
@@ -20,8 +20,9 @@ upright, then pitches the shaft forward before a roughly 17 cm tip advance.
 The same path returns the spear to the saved standing pose; the left shield
 arm stays in its guard. The spear remains rigidly attached to `hand_r` with
 about 6.8–7.4 cm from shaft grip point to the **wrist bone's head** after the
-fitted grip; this is not the distance to the fingertips. The standing thumb
-and index tips end on opposite sides of the shaft, and the spear's approved
+arm adjustment; this is not the distance to the fingertips. A 30-degree
+forearm pronation turns the source fist around the shaft. The source hand mesh
+and all individual finger poses are unchanged, and the spear's approved
 standing world position is unchanged. Validation checks
 all 37 keyed frames and 36 half-frame positions for intersections with the
 padded sleeves, body, cuirass, and shield, plus shield-board/band contacts with
@@ -34,10 +35,12 @@ no game-ready sprite atlas or in-game import is claimed.
 
 The grip close-ups are `review/spear_grip_front_detail.png`,
 `review/spear_grip_oblique_detail.png`, and
-`review/spear_grip_opposite_detail.png`. They show a first visible wrap at
-preview scale. The current source hand is a pre-closed fist, so the shaft and
-some interior finger surfaces still overlap in an extreme close-up; a final
-hand-mesh fitting pass may be needed for a collision-clean model.
+`review/spear_grip_opposite_detail.png`. They show the original closed-fist
+hand around the shaft after adjusting only the arm. A previous attempt to
+rotate individual finger bones warped the hand and was rejected. Keep their
+source pose intact. The shaft and some interior hand surfaces still overlap
+in an extreme close-up; a final hand-mesh fitting pass may be needed for a
+collision-clean model.
 
 Frames 0 and 32 have identical bone poses and deformed equipment/garment
 positions. The inherited shared walk changes leg speed rather sharply at the

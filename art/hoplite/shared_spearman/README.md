@@ -11,9 +11,10 @@ as saved in the shared source.
 
 The right hand holds the 2.86 m spear upright, with its butt just above the
 ground. [`hand_grip.py`](hand_grip.py) brings the wrist about 2.5 cm toward the
-shaft with a two-bone arm adjustment, then curls the fingers and turns the
-thumb to the opposite side. It restores the spear's original standing world
-position. The imported helmet is refitted on this derived model by
+shaft with a two-bone arm adjustment, then pronates the forearm 30 degrees to
+put the source fist around the shaft. The hand mesh and individual finger poses
+stay unchanged. It restores the spear's original standing world position. The
+imported helmet is refitted on this derived model by
 [`helmet_fit.py`](helmet_fit.py): its bowl is narrower and less swollen, its
 point is slightly lower, and its cheek mail is shorter and closer to the face.
 The rear mail remains long enough to cover the nape. The brow leaves the eyes
