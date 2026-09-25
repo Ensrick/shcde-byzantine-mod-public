@@ -13,9 +13,15 @@ The right hand holds the 2.86 m spear upright, with its butt just above the
 ground. The helmet brow sits close to the existing head and leaves the eyes
 visible. The left forearm is turned behind the tall red shield; its forward
 placement keeps the hand and sleeve from breaking through the painted face.
-The shield follows the forearm bone. A fitted 30 mm leather band and two iron
-rivets connect its back to the padded sleeve, with about 7 mm of clearance and
-no mesh intersections in this saved stance. The original open hand is kept.
+The shield follows the forearm bone. Its source broad rear bar is removed from
+this derived copy because it cut through the padded sleeve; the narrow hand
+grip remains. A fitted 30 mm leather band and two iron rivets connect its back
+to the padded sleeve, with about 7 mm of clearance. The board and band have no
+mesh intersections with the left sleeve or arm in this saved stance. The
+original open hand is kept.
+The fist does not yet close around the surviving narrow grip; the forearm band
+is the secure visual attachment in this preview. A final grip pose needs a
+joint hand-and-handle adjustment during animation work.
 This scene has no walk, attack or game sprite export; the band needs another
 contact check when animation poses are added.
 
@@ -45,7 +51,7 @@ The first command writes this directory's `.blend` and `review/front.png`,
 `review/armor_detail.png`, a rear close-up `review/shield_strap_rear.png`, and
 a gear-hidden `review/sleeve_bend.png` check. The second reopens the saved
 file and checks the equipment bone parents, packed image textures, preview
-files, fitted nonintersecting shield band, skinned sleeves and torso armor,
+files, fitted nonintersecting shield board and band, skinned sleeves and torso armor,
 unchanged source hand geometry, white skirt and buckle, and lower-body mesh
 geometry and leg pose. The
 build script opens the two parent scenes as inputs and saves only here.

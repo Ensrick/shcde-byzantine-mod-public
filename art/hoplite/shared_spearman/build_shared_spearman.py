@@ -18,7 +18,7 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from armor_module import apply_torso_armor
-from shield_attachment import add_shield_forearm_band
+from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
 
 SHARED_BLEND = HERE.parent.parent / "shared_humanoid" / "shared_humanoid.blend"
 HOPLITE_BLEND = HERE.parent / "hoplite.blend"
@@ -381,6 +381,7 @@ def main():
     assert gorget.name == "Byzantine_Mail_Gorget"
     equipment = append_gear(scene)
     attach_equipment(rig, equipment)
+    prepare_shield_forearm_mount(equipment["Shield"])
     band, rivets = add_shield_forearm_band(
         equipment["Shield"], bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"]
     )

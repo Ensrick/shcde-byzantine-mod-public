@@ -4,8 +4,9 @@ The band is a derived mesh in shield-local coordinates. It follows the shield,
 which itself follows ``lowerarm_l``. No source mesh or hand pose is changed.
 """
 
+import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 
@@ -27,6 +28,36 @@ def collision_count(first, second):
 
     identity = Matrix.Identity(4)
     return len(_bvh_in_space(first, identity).overlap(_bvh_in_space(second, identity)))
+
+
+def prepare_shield_forearm_mount(shield):
+    """Remove the source shield's broad rear bar and clear the padded arm.
+
+    The source Hoplite shield has both a narrow hand grip and a broad forearm
+    bar. The latter passes through this body's padded sleeve. Only the five
+    faces of that bar are removed from the appended, unit-specific copy. A
+    fitted band below replaces it; the source Hoplite scene is untouched.
+    """
+    material_index = list(shield.data.materials).index(bpy.data.materials["belt_leather"])
+    mesh = bmesh.new()
+    mesh.from_mesh(shield.data)
+    broad_bar = [
+        face for face in mesh.faces
+        if face.material_index == material_index
+        and any(abs(vertex.co.x - 0.16) < 1e-5 or abs(vertex.co.x + 0.12) < 1e-5
+                for vertex in face.verts)
+    ]
+    assert len(broad_bar) == 5, f"Expected five broad-bar faces, found {len(broad_bar)}"
+    bmesh.ops.delete(mesh, geom=broad_bar, context="FACES")
+    mesh.to_mesh(shield.data)
+    mesh.free()
+    shield.data.update()
+    # Shift along shield-local depth, enough to clear the wooden back without
+    # changing its front silhouette or the guarding arm pose.
+    shield.matrix_world = shield.matrix_world @ Matrix.Translation((0, -0.015, 0))
+    shield["broad_source_forearm_bar_removed"] = True
+    shield["local_depth_clearance_m"] = 0.015
+    bpy.context.view_layer.update()
 
 
 def _board_back_y(x, z):

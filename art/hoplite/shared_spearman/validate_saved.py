@@ -61,7 +61,12 @@ for label in ("lower", "upper"):
     assert rivet.type == "MESH" and rivet.parent == shield
 assert collision_count(band, bpy.data.objects["Byzantine_Padded_Sleeve_L"]) == 0
 assert collision_count(band, bpy.data.objects["Male_Peasant_Arms"]) == 0
+assert shield["broad_source_forearm_bar_removed"] is True
+assert abs(shield["local_depth_clearance_m"] - 0.015) < 1e-6
+assert collision_count(shield, bpy.data.objects["Byzantine_Padded_Sleeve_L"]) == 0
+assert collision_count(shield, bpy.data.objects["Male_Peasant_Arms"]) == 0
 print("VALID_SHIELD_BAND_AND_RIVETS")
+print("VALID_SHIELD_BOARD_CLEAR_OF_SLEEVE_AND_ARM")
 
 for image in bpy.data.images:
     if image.source == "FILE" and image.users:
