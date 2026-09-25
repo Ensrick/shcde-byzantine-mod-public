@@ -281,9 +281,9 @@ def skeleton(pose):
         J["knee." + s] = V((0.105 * sx, -0.015, 0.52))
         J["calf." + s] = V((0.11 * sx, 0.020, 0.33))
         J["ankle." + s] = V((0.115 * sx, 0.02, 0.085))
-        J["heel." + s] = V((0.115 * sx, 0.055, 0.035))
-        J["ball." + s] = V((0.12 * sx, -0.085, 0.03))
-        J["toe." + s] = V((0.125 * sx, -0.14, 0.025))
+        J["heel." + s] = V((0.115 * sx, 0.065, 0.035))
+        J["ball." + s] = V((0.12 * sx, -0.11, 0.03))
+        J["toe." + s] = V((0.125 * sx, -0.185, 0.025))
         J["shoulder." + s] = V((0.185 * sx, 0.01, 1.425))
 
     if pose == "rest":
@@ -308,7 +308,9 @@ def skeleton(pose):
         J["shoulder.R"] = V((-0.185, 0.01, 1.425))
         J["elbow.R"] = V((-0.30, 0.075, 1.155))
         J["wrist.R"] = V((-0.335, -0.155, 1.09))
-        J["knuckle.R"] = V((-0.338, -0.245, 1.10))
+        # The fist is broad enough to read at sprite size, but its inner edge
+        # must still meet rather than swallow the spear shaft.
+        J["knuckle.R"] = V((-0.350, -0.245, 1.10))
         J["finger_mid.R"] = V((-0.322, -0.282, 1.10))
         J["finger_tip.R"] = V((-0.281, -0.238, 1.10))
         J["thumb_base.R"] = V((-0.318, -0.19, 1.115))
@@ -317,11 +319,13 @@ def skeleton(pose):
         J["shoulder.L"] = V((0.185, 0.01, 1.425))
         J["elbow.L"] = V((0.255, -0.115, 1.19))
         J["wrist.L"] = V((0.035, -0.295, 1.17))
-        J["knuckle.L"] = V((-0.045, -0.291, 1.17))
-        J["finger_mid.L"] = V((-0.075, -0.290, 1.165))
-        J["finger_tip.L"] = V((-0.078, -0.265, 1.14))
-        J["thumb_base.L"] = V((0.005, -0.28, 1.19))
-        J["thumb_tip.L"] = V((-0.035, -0.295, 1.19))
+        # Keep the enlarged grip behind the shield face rather than letting
+        # its knuckles break through the painted front.
+        J["knuckle.L"] = V((-0.045, -0.241, 1.17))
+        J["finger_mid.L"] = V((-0.075, -0.240, 1.165))
+        J["finger_tip.L"] = V((-0.078, -0.215, 1.14))
+        J["thumb_base.L"] = V((0.005, -0.230, 1.19))
+        J["thumb_tip.L"] = V((-0.035, -0.245, 1.19))
         J["spear_grip"] = grip
         # slightly wider, weight-bearing stance for the guard pose
         for s, sx in (("L", 1), ("R", -1)):
@@ -364,10 +368,12 @@ for _s in ("L", "R"):
         ("hip." + _s, "pelvis", 0.095, 0.090),
         ("thigh_upper." + _s, "hip." + _s, 0.100, 0.095),
         ("thigh_mid." + _s, "thigh_upper." + _s, 0.090, 0.086),
-        ("knee_pre." + _s, "thigh_mid." + _s, 0.068, 0.067),
-        ("knee." + _s, "knee_pre." + _s, 0.066, 0.068),
-        ("knee_post." + _s, "knee." + _s, 0.065, 0.066),
-        ("calf." + _s, "knee_post." + _s, 0.069, 0.068),
+        # These lower-leg stations are an internal deforming core. The tall
+        # boot provides the visible kneecap, calf and ankle silhouette.
+        ("knee_pre." + _s, "thigh_mid." + _s, 0.055, 0.055),
+        ("knee." + _s, "knee_pre." + _s, 0.054, 0.054),
+        ("knee_post." + _s, "knee." + _s, 0.050, 0.051),
+        ("calf." + _s, "knee_post." + _s, 0.049, 0.050),
         # The boot is the visible lower leg and foot. The trouser mesh ends
         # inside its upper section instead of competing with its leather skin.
         # The visible padded/mail sleeve is the arm surface. Omit the hidden
@@ -378,13 +384,13 @@ for _s in ("L", "R"):
 HAND_NODES = {}
 for _s in ("L", "R"):
     HAND_NODES[_s] = [
-        ("hand_root." + _s, None, 0.027, 0.023),
-        ("wrist." + _s, "hand_root." + _s, 0.029, 0.022),
-        ("knuckle." + _s, "wrist." + _s, 0.040, 0.017),
-        ("finger_mid." + _s, "knuckle." + _s, 0.036, 0.015),
-        ("finger_tip." + _s, "finger_mid." + _s, 0.030, 0.012),
-        ("thumb_base." + _s, "wrist." + _s, 0.015, 0.015),
-        ("thumb_tip." + _s, "thumb_base." + _s, 0.011, 0.011),
+        ("hand_root." + _s, None, 0.033, 0.028),
+        ("wrist." + _s, "hand_root." + _s, 0.035, 0.027),
+        ("knuckle." + _s, "wrist." + _s, 0.054, 0.025),
+        ("finger_mid." + _s, "knuckle." + _s, 0.048, 0.022),
+        ("finger_tip." + _s, "finger_mid." + _s, 0.041, 0.019),
+        ("thumb_base." + _s, "wrist." + _s, 0.020, 0.019),
+        ("thumb_tip." + _s, "thumb_base." + _s, 0.015, 0.015),
     ]
 
 # Deform regions (future bones) as joint segments, used for starter vertex groups.
@@ -632,8 +638,8 @@ def build_grip_mitten(J, col, suffix):
     stations = [(-0.037, 0.010), (-0.037, -0.007), (-0.026, -0.024),
                 (-0.007, -0.030), (0.012, -0.023), (0.025, -0.007)]
     path = [g + V((x, y, 0.0)) for x, y in stations]
-    radii = [(0.022, 0.014), (0.026, 0.016), (0.027, 0.015),
-             (0.026, 0.014), (0.023, 0.012), (0.015, 0.009)]
+    radii = [(0.027, 0.017), (0.032, 0.019), (0.033, 0.019),
+             (0.032, 0.017), (0.028, 0.015), (0.018, 0.011)]
     mb.loft(frame_rings(path, radii, 12), "skin", closed=True,
             u_range=(0.0, 0.25), v_range=(0.0, 0.25), cap_start=True, cap_end=True)
     return mb.build("GripMitten" + suffix, col)
@@ -891,16 +897,16 @@ def build_helmet(col, suffix):
     band = [ring(0.091, 0.106, z0 - 0.018), ring(0.097, 0.112, z0 - 0.012), ring(0.098, 0.113, z0 + 0.012),
             ring(0.092, 0.107, z0 + 0.020)]
     mb.loft(band, "helmet_iron", closed=True, u_range=(0.0, 1.0), v_range=(0.0, 0.12))
-    # rounded-conical dome (ogive), raised along four seams (spangen-like ridges)
+    # The bowl first swells above the brow, then its silhouette changes
+    # curvature as it narrows into a point. The old ellipse-like ogive kept
+    # stretching the round dome upward, giving it a cucumber shape.
     dome = []
-    steps = 10
-    # A pointed bowl silhouette must survive conversion to a ~75 px sprite;
-    # a tiny separate finial did not. Carry the point in the helmet itself.
-    H = 0.160
-    for k in range(steps + 1):
+    profile = (1.00, 1.06, 1.11, 1.12, 1.10, 1.00,
+               0.80, 0.56, 0.36, 0.18, 0.015)
+    steps = len(profile) - 1
+    H = 0.135
+    for k, f in enumerate(profile):
         t = k / steps
-        # Rounded bowl with a small point; avoids the previous tall cone.
-        f = max(0.04, math.sqrt(max(0.0, 1.0 - t * t)) * (1.0 - 0.06 * t))
         z = z0 + 0.020 + H * t
         r = []
         for j in range(n):
@@ -938,14 +944,19 @@ def build_helmet(col, suffix):
 BOOT_NODES = []
 for _s in ("L", "R"):
     BOOT_NODES += [
-        ("calf." + _s, None, 0.078, 0.081),
-        ("boot_upper." + _s, "calf." + _s, 0.080, 0.082),
-        ("boot_mid." + _s, "boot_upper." + _s, 0.065, 0.067),
-        ("boot_lower." + _s, "boot_mid." + _s, 0.056, 0.058),
-        ("ankle." + _s, "boot_lower." + _s, 0.053, 0.054),
-        ("heel." + _s, "ankle." + _s, 0.042, 0.04),
-        ("ball." + _s, "ankle." + _s, 0.048, 0.03),
-        ("toe." + _s, "ball." + _s, 0.038, 0.024),
+        # The root is hidden under the mail skirt instead of ending in an
+        # exposed flat calf cap. A narrower below-knee station, full calf,
+        # and distinct ankle describe a bent human leg through the leather.
+        ("boot_knee." + _s, None, 0.075, 0.077),
+        ("boot_below_knee." + _s, "boot_knee." + _s, 0.067, 0.069),
+        ("calf." + _s, "boot_below_knee." + _s, 0.080, 0.081),
+        ("boot_mid." + _s, "calf." + _s, 0.067, 0.069),
+        ("boot_lower." + _s, "boot_mid." + _s, 0.055, 0.058),
+        ("ankle." + _s, "boot_lower." + _s, 0.050, 0.053),
+        ("heel." + _s, "ankle." + _s, 0.046, 0.041),
+        ("instep." + _s, "ankle." + _s, 0.059, 0.039),
+        ("ball." + _s, "instep." + _s, 0.060, 0.033),
+        ("toe." + _s, "ball." + _s, 0.043, 0.027),
     ]
 
 
@@ -954,14 +965,17 @@ def build_boots(J, col, suffix):
     for s in ("L", "R"):
         nodes = [nd for nd in BOOT_NODES if nd[0].endswith("." + s)]
         Jb = dict(J)
-        Jb["calf." + s] = J["calf." + s] + V((0, 0.006, 0.03))
-        calf, ankle = Jb["calf." + s], J["ankle." + s]
-        Jb["boot_upper." + s] = calf.lerp(ankle, 0.20) + V((0, 0.012, 0))
-        Jb["boot_mid." + s] = calf.lerp(ankle, 0.50) + V((0, 0.005, 0))
-        Jb["boot_lower." + s] = calf.lerp(ankle, 0.78)
+        knee, ankle = J["knee." + s], J["ankle." + s]
+        Jb["boot_knee." + s] = knee + V((0, -0.008, 0.015))
+        Jb["boot_below_knee." + s] = knee.lerp(ankle, 0.20) + V((0, 0.006, 0))
+        Jb["calf." + s] = J["calf." + s] + V((0, 0.012, 0.025))
+        calf = Jb["calf." + s]
+        Jb["boot_mid." + s] = calf.lerp(ankle, 0.43) + V((0, 0.008, 0))
+        Jb["boot_lower." + s] = calf.lerp(ankle, 0.72)
         Jb["heel." + s] = J["heel." + s] + V((0, 0.01, -0.005))
+        Jb["instep." + s] = ankle.lerp(J["ball." + s], 0.55) + V((0, -0.012, 0.005))
         Jb["ball." + s] = J["ball." + s] + V((0, -0.005, 0.0))
-        Jb["toe." + s] = J["toe." + s] + V((0, -0.012, 0.0))
+        Jb["toe." + s] = J["toe." + s] + V((0, -0.004, 0.0))
         obs.append(skin_object("Boot." + s + suffix, nodes, Jb, col, subdiv=2))
     # flatten soles to the ground, add material, join
     bpy.ops.object.select_all(action="DESELECT")
