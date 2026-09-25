@@ -28,8 +28,9 @@ DEFAULT_POSTURE_OFFSETS = {
 }
 DEFAULT_IDLE_FRAME = 16
 DEFAULT_IDLE_ACTION = "Idle_Loop_Shared_Soldier"
-SOLDIER_STANCE_THIGH_ANGLE = -1.0
+SOLDIER_STANCE_THIGH_ANGLE = 1.0
 SOLDIER_NECK_LIFT = -8.0
+MODEL_HEIGHT_SCALE = 0.9
 
 
 def import_gltf(path):
@@ -144,7 +145,7 @@ def make_soldier_idle(rig, soldier):
             bone.rotation_quaternion = Quaternion((1, 0, 0, 0))
             if name == "pelvis":
                 bone.location = (0, 0, 0)
-        # A small inward thigh angle leaves a natural gap between the boots.
+        # A small outward thigh angle leaves a natural gap between the boots.
         # Knees and toes stay forward; lower legs and feet stay near rest pose.
         rig.pose.bones["thigh_l"].rotation_quaternion = Quaternion(
             (0, 0, 1), radians(-SOLDIER_STANCE_THIGH_ANGLE)
@@ -159,6 +160,26 @@ def make_soldier_idle(rig, soldier):
         rig.pose.bones["pelvis"].keyframe_insert(data_path="location", frame=frame)
         neck.keyframe_insert(data_path="rotation_quaternion", frame=frame)
     return soldier
+
+
+def scale_height_and_ground(rig):
+    """Shorten the whole skinned figure without changing rig-local transforms."""
+    root = bpy.data.objects.new("Shared_Humanoid_Height", None)
+    bpy.context.collection.objects.link(root)
+    rig_world = rig.matrix_world.copy()
+    rig.parent = root
+    rig.matrix_world = rig_world
+    root.scale = (1, 1, MODEL_HEIGHT_SCALE)
+    bpy.context.view_layer.update()
+
+    feet = bpy.data.objects["Male_Peasant_Feet"]
+    evaluated = feet.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    mesh = evaluated.to_mesh()
+    sole_z = min((evaluated.matrix_world @ vertex.co).z for vertex in mesh.vertices)
+    evaluated.to_mesh_clear()
+    root.location.z += bpy.data.objects["Ground"].location.z - sole_z
+    bpy.context.view_layer.update()
+    return root
 
 
 def studio():
@@ -270,6 +291,8 @@ def main():
     )
     make_soldier_idle(rig, soldier_idle)
     scene = studio()
+    activate(rig, soldier_idle, DEFAULT_IDLE_FRAME)
+    scale_height_and_ground(rig)
     activate(rig, idle, 16)
     render_view("idle_front.png", (0, -5.0, 1.9))
     render_view("idle_three_quarter.png", (2.4, -4.8, 2.0))

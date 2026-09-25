@@ -3,6 +3,10 @@
 import bpy
 
 rig = bpy.data.objects["Shared_Humanoid_CC0_Rig"]
+height_root = bpy.data.objects["Shared_Humanoid_Height"]
+assert rig.parent is height_root
+assert tuple(round(value, 3) for value in height_root.scale) == (1.0, 1.0, 0.9)
+assert tuple(round(value, 3) for value in rig.scale) == (1.0, 1.0, 1.0)
 assert len(rig.data.bones) == 65
 assert {obj.name for obj in bpy.data.objects if obj.name.startswith("Male_Peasant_")} == {
     "Male_Peasant_Arms", "Male_Peasant_Body", "Male_Peasant_Legs", "Male_Peasant_Feet"
@@ -82,7 +86,7 @@ for frame in (0, 16, 30, 45, 60):
     assert abs(neck_difference - 0.139626) < 0.001
     left = rig.pose.bones["foot_l"]
     right = rig.pose.bones["foot_r"]
-    assert 0.065 < left.head.x < 0.09 and -0.09 < right.head.x < -0.065
+    assert 0.095 < left.head.x < 0.12 and -0.12 < right.head.x < -0.095
     assert abs(left.head.y - right.head.y) < 0.015
     assert abs(left.head.z - right.head.z) < 0.015
     assert abs(left.tail.x - left.head.x) < 0.02
@@ -100,5 +104,8 @@ for side in (-1, 1):
     heel = [point.z for point in boot if point.y > 0.11]
     assert abs(min(toe) - min(heel)) < 0.004
     assert abs(min(point.z for point in boot) - ground_z) < 0.004
+left_inner = min(point.x for point in points if point.x > 0)
+right_inner = max(point.x for point in points if point.x < 0)
+assert 0.03 < left_inner - right_inner < 0.06
 evaluated.to_mesh_clear()
 print("SHARED HUMANOID VALID", len(rig.data.bones), "bones", len(bpy.data.actions), "actions")
