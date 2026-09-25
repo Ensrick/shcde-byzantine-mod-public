@@ -1,0 +1,31 @@
+{
+ "schema": "gear_loadout/1",
+ "unit": "byzantine_spearman",
+ "name": "spearman_mail_hauberk",
+ "frames": [
+  "attachment_frames.json",
+  "gear_frames.json"
+ ],
+ "slots": {
+  "main_hand": {
+   "item": "spear",
+   "attach": "socket",
+   "socket": "right_palm_shaft_grip"
+  },
+  "off_hand": {
+   "item": "shield",
+   "attach": "socket",
+   "socket": "left_forearm_shield_strap"
+  },
+  "head": {
+   "item": "helmet",
+   "attach": "socket",
+   "socket": "head_helmet_seat"
+  },
+  "torso": {
+   "item": "mail_hauberk",
+   "attach": "skinned"
+  },
+  "back": null
+ }
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "gear-swap demo candidate (scratch); not approved for production",
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "left_forearm_shield_strap": {
+      "bone_role": "left_forearm",
+      "description": "Forearm axis where it passes through the shield's fitted strap band; +Z board up, +Y shield front.",
+      "translation_m": [
+        7e-09,
+        0.048773974,
+        -8.3e-08
+      ],
+      "rotation_wxyz": [
+        0.696008444,
+        0.007809557,
+        -0.043954808,
+        0.716644466
+      ]
+    },
+    "upper_back_shield_sling": {
+      "bone_role": "upper_spine",
+      "description": "Shield slung on the back: board top near 1.46 m, bottom tilted out 12 deg, strap point 48 mm behind the back surface; clear of the body at the standing pose (+10 mm) and at sampled idle/walk/thrust frames; +Y (shield front) faces backwards.",
+      "translation_m": [
+        0.000124952,
+        -0.133243471,
+        -0.229628563
+      ],
+      "rotation_wxyz": [
+        0.809420407,
+        -0.587229431,
+        -4.7466e-05,
+        -0.000641278
+      ]
+    },
+    "head_helmet_seat": {
+      "bone_role": "head",
+      "description": "Helmet seat 0.10 m up the Head bone (about eye level); +Z up, +Y the way the face looks.",
+      "translation_m": [
+        -4e-09,
+        0.099999629,
+        1.2e-08
+      ],
+      "rotation_wxyz": [
+        0.07139498,
+        -0.064690761,
+        0.714665473,
+        0.692799568
+      ]
+    }
+  },
+  "prop_sockets": {
+    "shield_strap_center": {
+      "object": "Byzantine_Left_Forearm_Shield",
+      "description": "Where the forearm passes through the strap band; +Z board up, +Y front face.",
+      "translation_m": [
+        0.083810247,
+        0.076833777,
+        0.119958244
+      ],
+      "rotation_wxyz": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "helmet_seat": {
+      "object": "Byzantine_Fitted_Helmet",
+      "description": "Matches head_helmet_seat for the approved fitted helmet.",
+      "translation_m": [
+        -0.000937915,
+        0.011619885,
+        1.683999538
+      ],
+      "rotation_wxyz": [
+        3.7e-08,
+        2e-09,
+        -1.7e-07,
+        1.0
+      ]
+    },
+    "axe_haft_grip": {
+      "object": "Gear_Axe",
+      "description": "Haft centreline 0.12 m above the butt; +Z towards the head; blade faces forward in right_palm_shaft_grip at the standing pose.",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.119999997
+      ],
+      "rotation_wxyz": [
+        1.95e-07,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "mace_haft_grip": {
+      "object": "Gear_Mace",
+      "description": "Haft centreline 0.10 m above the butt; +Z towards the head.",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.100000001
+      ],
+      "rotation_wxyz": [
+        1.95e-07,
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "calibration": {
+    "source_blend": "art/hoplite/shared_spearman/shared_spearman.blend",
+    "pose": "saved standing pose (no action)",
+    "shield_strap_point_world_m": [
+      0.18459,
+      -0.19922,
+      1.15257
+    ],
+    "back_board_top_world_m": 1.46,
+    "back_offset_from_surface_m": 0.0475,
+    "back_tilt_deg": 12,
+    "back_tilt_search": [
+      [
+        0,
+        0.0425,
+        194
+      ],
+      [
+        2,
+        0.0275,
+        192
+      ],
+      [
+        4,
+        0.015,
+        185
+      ],
+      [
+        6,
+        0.0225,
+        141
+      ],
+      [
+        8,
+        0.03,
+        117
+      ],
+      [
+        10,
+        0.0375,
+        62
+      ],
+      [
+        12,
+        0.0475,
+        0
+      ]
+    ],
+    "blade_turn_about_z_deg": 180.0
+  }
+}

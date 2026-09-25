@@ -345,9 +345,12 @@ the clavicles) so no joint snaps.
 
 ### 5.4 Weapons, shields and other props
 
-**Sockets.** Each prop gets named empties parented to it: `<prop>.grip_main`, `<prop>.grip_off`
-(for two-handed weapons), `<prop>.tip`, `<prop>.butt`, `<shield>.grip`, `<shield>.strap`. Checks,
-IK targets and release constraints all refer to sockets, never to hard-coded offsets.
+**Sockets.** Every prop attaches through named frames: a bone-local body socket plus a matching
+prop socket (`<item>_main_grip`, `<item>_off_grip` for two-handed weapons, `shield_strap_center`),
+aligned with Sol's `attachment_sockets.align_by_names`. Checks, IK targets and release constraints
+all refer to sockets, never to hard-coded offsets. The socket list, plain-language position
+nudges, loadout files for swapping gear, armour layering and the historical placement of each item
+are in [`GEAR_AND_OUTFITS.md`](GEAR_AND_OUTFITS.md).
 
 **Static grip gate, before any action.** Fit the actual prop and a fixed hand pose together before
 parenting them. The shaft must occupy a palm-space grasp, with the thumb and fingers enclosing it

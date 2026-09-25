@@ -1,0 +1,49 @@
+{
+ "schema": "gear_items/1",
+ "items": {
+  "spear": {
+   "object": "Byzantine_Right_Hand_Spear",
+   "kind": "prop",
+   "prop_socket": "spear_main_grip"
+  },
+  "axe": {
+   "object": "Gear_Axe",
+   "kind": "prop",
+   "prop_socket": "axe_haft_grip"
+  },
+  "mace": {
+   "object": "Gear_Mace",
+   "kind": "prop",
+   "prop_socket": "mace_haft_grip"
+  },
+  "shield": {
+   "object": "Byzantine_Left_Forearm_Shield",
+   "kind": "prop",
+   "prop_socket": "shield_strap_center",
+   "parts": [
+    "Shield_Leather_Forearm_Band",
+    "Shield_Band_lower_Rivet",
+    "Shield_Band_upper_Rivet"
+   ],
+   "parts_on": [
+    "left_forearm_shield_strap"
+   ]
+  },
+  "helmet": {
+   "object": "Byzantine_Fitted_Helmet",
+   "kind": "prop",
+   "prop_socket": "helmet_seat"
+  },
+  "quilted_cuirass": {
+   "object": "Byzantine_Quilted_Cuirass",
+   "kind": "skinned"
+  },
+  "mail_hauberk": {
+   "object": "Gear_Mail_Hauberk",
+   "kind": "skinned",
+   "hides": [
+    "torso_under_hauberk"
+   ]
+  }
+ }
+}

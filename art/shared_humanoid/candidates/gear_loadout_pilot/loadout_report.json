@@ -1,0 +1,5272 @@
+{
+ "blender": "4.4.0",
+ "rig_world_scale": [
+  1.0,
+  1.0,
+  0.9
+ ],
+ "hauberk": {
+  "verts": 1104,
+  "faces": 1048,
+  "max_influences": 4,
+  "max_weight_sum_error": 1e-07,
+  "groups": 65,
+  "body_verts_hidden": 1046,
+  "body_verts_total": 2932,
+  "build_s": 0.08
+ },
+ "deform_weights_unchanged": true,
+ "loadouts": {
+  "spearman": {
+   "drift_mm_deg": {
+    "Byzantine_Right_Hand_Spear": [
+     0.00025506679368948477,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.0002443972150513042,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0005203435162024565,
+     0.0
+    ]
+   },
+   "length_m": {
+    "Byzantine_Right_Hand_Spear": {
+     "standing": 2.86,
+     "min": 2.86,
+     "max": 3.1706
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.0914,
+     "max": 1.0931
+    },
+    "Byzantine_Fitted_Helmet": {
+     "standing": 0.4051,
+     "min": 0.4043,
+     "max": 0.4061
+    }
+   },
+   "pairs": {
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+     "standing": 230,
+     "Byzantine_Spear_Guard_Idle": [
+      230,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      230,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      230,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 13,
+     "Byzantine_Spear_Guard_Idle": [
+      13,
+      4
+     ],
+     "Byzantine_Walk_Carry": [
+      13,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      13,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+     "standing": 113,
+     "Byzantine_Spear_Guard_Idle": [
+      236,
+      25
+     ],
+     "Byzantine_Walk_Carry": [
+      113,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      113,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+     "standing": 103,
+     "Byzantine_Spear_Guard_Idle": [
+      107,
+      18
+     ],
+     "Byzantine_Walk_Carry": [
+      103,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      103,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+     "standing": 97,
+     "Byzantine_Spear_Guard_Idle": [
+      98,
+      13
+     ],
+     "Byzantine_Walk_Carry": [
+      97,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      97,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+     "standing": 303,
+     "Byzantine_Spear_Guard_Idle": [
+      316,
+      54
+     ],
+     "Byzantine_Walk_Carry": [
+      303,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      318,
+      15
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+     "standing": 401,
+     "Byzantine_Spear_Guard_Idle": [
+      404,
+      47
+     ],
+     "Byzantine_Walk_Carry": [
+      399,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      401,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+     "standing": 14,
+     "Byzantine_Spear_Guard_Idle": [
+      34,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      14,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      14,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+     "standing": 208,
+     "Byzantine_Spear_Guard_Idle": [
+      211,
+      14
+     ],
+     "Byzantine_Walk_Carry": [
+      208,
+      9
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      209,
+      1
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Leather_Forearm_Band": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Band_lower_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Band_upper_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    }
+   },
+   "swap": "start",
+   "apply_loadout_s": 0.008,
+   "validate_s": 4.1,
+   "sheet": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\c--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\gear_tests\\out\\gear\\sheet_spearman.png"
+  },
+  "axeman": {
+   "drift_mm_deg": {
+    "Gear_Axe": [
+     0.00024755668231600747,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.0002443972150513042,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0005203435162024565,
+     0.0
+    ]
+   },
+   "length_m": {
+    "Gear_Axe": {
+     "standing": 0.7941,
+     "min": 0.794,
+     "max": 0.8792
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.0914,
+     "max": 1.0931
+    },
+    "Byzantine_Fitted_Helmet": {
+     "standing": 0.4051,
+     "min": 0.4043,
+     "max": 0.4061
+    }
+   },
+   "pairs": {
+    "Gear_Axe|Male_Peasant_Arms": {
+     "standing": 266,
+     "Byzantine_Spear_Guard_Idle": [
+      266,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      266,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      266,
+      0
+     ]
+    },
+    "Gear_Axe|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 13,
+     "Byzantine_Spear_Guard_Idle": [
+      13,
+      4
+     ],
+     "Byzantine_Walk_Carry": [
+      13,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      13,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+     "standing": 113,
+     "Byzantine_Spear_Guard_Idle": [
+      236,
+      25
+     ],
+     "Byzantine_Walk_Carry": [
+      113,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      113,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+     "standing": 103,
+     "Byzantine_Spear_Guard_Idle": [
+      107,
+      18
+     ],
+     "Byzantine_Walk_Carry": [
+      103,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      103,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+     "standing": 97,
+     "Byzantine_Spear_Guard_Idle": [
+      98,
+      13
+     ],
+     "Byzantine_Walk_Carry": [
+      97,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      97,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+     "standing": 303,
+     "Byzantine_Spear_Guard_Idle": [
+      316,
+      54
+     ],
+     "Byzantine_Walk_Carry": [
+      303,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      318,
+      15
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+     "standing": 401,
+     "Byzantine_Spear_Guard_Idle": [
+      404,
+      47
+     ],
+     "Byzantine_Walk_Carry": [
+      399,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      401,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+     "standing": 14,
+     "Byzantine_Spear_Guard_Idle": [
+      34,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      14,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      14,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+     "standing": 208,
+     "Byzantine_Spear_Guard_Idle": [
+      211,
+      14
+     ],
+     "Byzantine_Walk_Carry": [
+      208,
+      9
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      209,
+      1
+     ]
+    },
+    "Gear_Axe|Shield_Leather_Forearm_Band": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Shield_Band_lower_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Axe|Shield_Band_upper_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    }
+   },
+   "swap": "spear -> axe",
+   "apply_loadout_s": 0.009,
+   "validate_s": 4.1,
+   "sheet": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\c--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\gear_tests\\out\\gear\\sheet_axeman.png"
+  },
+  "maceman_shield_on_back": {
+   "drift_mm_deg": {
+    "Gear_Mace": [
+     0.00024073562653964027,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0005203435162024565,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.00024057884656433987,
+     0.0
+    ]
+   },
+   "length_m": {
+    "Gear_Mace": {
+     "standing": 0.6602,
+     "min": 0.6602,
+     "max": 0.7322
+    },
+    "Byzantine_Fitted_Helmet": {
+     "standing": 0.4051,
+     "min": 0.4043,
+     "max": 0.4061
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.0906,
+     "max": 1.093
+    }
+   },
+   "pairs": {
+    "Gear_Mace|Male_Peasant_Arms": {
+     "standing": 263,
+     "Byzantine_Spear_Guard_Idle": [
+      263,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      263,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      263,
+      0
+     ]
+    },
+    "Gear_Mace|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+     "standing": 103,
+     "Byzantine_Spear_Guard_Idle": [
+      107,
+      18
+     ],
+     "Byzantine_Walk_Carry": [
+      103,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      103,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+     "standing": 97,
+     "Byzantine_Spear_Guard_Idle": [
+      98,
+      13
+     ],
+     "Byzantine_Walk_Carry": [
+      97,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      97,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+     "standing": 303,
+     "Byzantine_Spear_Guard_Idle": [
+      316,
+      54
+     ],
+     "Byzantine_Walk_Carry": [
+      303,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      318,
+      15
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+     "standing": 401,
+     "Byzantine_Spear_Guard_Idle": [
+      404,
+      47
+     ],
+     "Byzantine_Walk_Carry": [
+      399,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      401,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+     "standing": 14,
+     "Byzantine_Spear_Guard_Idle": [
+      34,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      14,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      14,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+     "standing": 208,
+     "Byzantine_Spear_Guard_Idle": [
+      211,
+      14
+     ],
+     "Byzantine_Walk_Carry": [
+      208,
+      9
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      209,
+      1
+     ]
+    }
+   },
+   "swap": "axe -> mace; shield forearm -> back",
+   "apply_loadout_s": 0.009,
+   "validate_s": 4.0,
+   "sheet": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\c--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\gear_tests\\out\\gear\\sheet_maceman_shield_on_back.png"
+  },
+  "maceman": {
+   "drift_mm_deg": {
+    "Gear_Mace": [
+     0.00024073562653964027,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.0002443972150513042,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0005203435162024565,
+     0.0
+    ]
+   },
+   "length_m": {
+    "Gear_Mace": {
+     "standing": 0.6602,
+     "min": 0.6602,
+     "max": 0.7322
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.0914,
+     "max": 1.0931
+    },
+    "Byzantine_Fitted_Helmet": {
+     "standing": 0.4051,
+     "min": 0.4043,
+     "max": 0.4061
+    }
+   },
+   "pairs": {
+    "Gear_Mace|Male_Peasant_Arms": {
+     "standing": 263,
+     "Byzantine_Spear_Guard_Idle": [
+      263,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      263,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      263,
+      0
+     ]
+    },
+    "Gear_Mace|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 13,
+     "Byzantine_Spear_Guard_Idle": [
+      13,
+      4
+     ],
+     "Byzantine_Walk_Carry": [
+      13,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      13,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+     "standing": 113,
+     "Byzantine_Spear_Guard_Idle": [
+      236,
+      25
+     ],
+     "Byzantine_Walk_Carry": [
+      113,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      113,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+     "standing": 103,
+     "Byzantine_Spear_Guard_Idle": [
+      107,
+      18
+     ],
+     "Byzantine_Walk_Carry": [
+      103,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      103,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+     "standing": 97,
+     "Byzantine_Spear_Guard_Idle": [
+      98,
+      13
+     ],
+     "Byzantine_Walk_Carry": [
+      97,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      97,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+     "standing": 303,
+     "Byzantine_Spear_Guard_Idle": [
+      316,
+      54
+     ],
+     "Byzantine_Walk_Carry": [
+      303,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      318,
+      15
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+     "standing": 401,
+     "Byzantine_Spear_Guard_Idle": [
+      404,
+      47
+     ],
+     "Byzantine_Walk_Carry": [
+      399,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      401,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+     "standing": 14,
+     "Byzantine_Spear_Guard_Idle": [
+      34,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      14,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      14,
+      0
+     ]
+    },
+    "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+     "standing": 208,
+     "Byzantine_Spear_Guard_Idle": [
+      211,
+      14
+     ],
+     "Byzantine_Walk_Carry": [
+      208,
+      9
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      209,
+      1
+     ]
+    },
+    "Gear_Mace|Shield_Leather_Forearm_Band": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Shield_Band_lower_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mace|Shield_Band_upper_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    }
+   },
+   "swap": "shield back -> forearm",
+   "apply_loadout_s": 0.008,
+   "validate_s": 4.1,
+   "sheet": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\c--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\gear_tests\\out\\gear\\sheet_maceman.png"
+  },
+  "spearman_bareheaded_unarmoured": {
+   "drift_mm_deg": {
+    "Byzantine_Right_Hand_Spear": [
+     0.00025506679368948477,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.0002443972150513042,
+     0.0
+    ]
+   },
+   "length_m": {
+    "Byzantine_Right_Hand_Spear": {
+     "standing": 2.86,
+     "min": 2.86,
+     "max": 3.1706
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.0914,
+     "max": 1.0931
+    }
+   },
+   "pairs": {
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+     "standing": 230,
+     "Byzantine_Spear_Guard_Idle": [
+      230,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      230,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      230,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 13,
+     "Byzantine_Spear_Guard_Idle": [
+      13,
+      4
+     ],
+     "Byzantine_Walk_Carry": [
+      13,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      13,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Leather_Forearm_Band": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Band_lower_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Band_upper_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    }
+   },
+   "swap": "helmet off; cuirass off",
+   "apply_loadout_s": 0.006,
+   "validate_s": 3.6,
+   "sheet": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\c--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\gear_tests\\out\\gear\\sheet_spearman_bareheaded_unarmoured.png"
+  },
+  "spearman_mail_hauberk": {
+   "drift_mm_deg": {
+    "Byzantine_Right_Hand_Spear": [
+     0.00025506679368948477,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.0002443972150513042,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0005203435162024565,
+     0.0
+    ]
+   },
+   "length_m": {
+    "Byzantine_Right_Hand_Spear": {
+     "standing": 2.86,
+     "min": 2.86,
+     "max": 3.1706
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.0914,
+     "max": 1.0931
+    },
+    "Byzantine_Fitted_Helmet": {
+     "standing": 0.4051,
+     "min": 0.4043,
+     "max": 0.4061
+    }
+   },
+   "pairs": {
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+     "standing": 230,
+     "Byzantine_Spear_Guard_Idle": [
+      230,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      230,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      230,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Gear_Mail_Hauberk": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 13,
+     "Byzantine_Spear_Guard_Idle": [
+      13,
+      4
+     ],
+     "Byzantine_Walk_Carry": [
+      13,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      13,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Gear_Mail_Hauberk": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Gear_Mail_Hauberk": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Gear_Mail_Hauberk": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Gear_Mail_Hauberk": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+     "standing": 103,
+     "Byzantine_Spear_Guard_Idle": [
+      107,
+      18
+     ],
+     "Byzantine_Walk_Carry": [
+      103,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      103,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+     "standing": 97,
+     "Byzantine_Spear_Guard_Idle": [
+      98,
+      13
+     ],
+     "Byzantine_Walk_Carry": [
+      97,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      97,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Gear_Mail_Hauberk": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mail_Hauberk|Male_Peasant_Body": {
+     "standing": 79,
+     "Byzantine_Spear_Guard_Idle": [
+      79,
+      7
+     ],
+     "Byzantine_Walk_Carry": [
+      86,
+      11
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      84,
+      14
+     ]
+    },
+    "Gear_Mail_Hauberk|Male_Peasant_Arms": {
+     "standing": 155,
+     "Byzantine_Spear_Guard_Idle": [
+      160,
+      10
+     ],
+     "Byzantine_Walk_Carry": [
+      146,
+      10
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      155,
+      0
+     ]
+    },
+    "Gear_Mail_Hauberk|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mail_Hauberk|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Gear_Mail_Hauberk|Byzantine_Padded_Sleeve_R": {
+     "standing": 152,
+     "Byzantine_Spear_Guard_Idle": [
+      152,
+      14
+     ],
+     "Byzantine_Walk_Carry": [
+      146,
+      8
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      152,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Leather_Forearm_Band": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Band_lower_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Shield_Band_upper_Rivet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Fitted_Helmet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ]
+    }
+   },
+   "swap": "cuirass -> weight-transferred mail hauberk (Mask hides the body under it)",
+   "apply_loadout_s": 0.01,
+   "validate_s": 4.0,
+   "hauberk_max_edge_strain": 0.8199,
+   "sheet": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\c--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\gear_tests\\out\\gear\\sheet_spearman_mail_hauberk.png"
+  }
+ }
+}
