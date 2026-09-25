@@ -23,6 +23,8 @@ author picks them.
 - **One shared base "man" model** (author, 2026-09-24 and clarified 2026-09-25): complete the
   neutral tunic body, rig and common actions first; every Byzantine unit derives from it with
   modular gear and unit-specific actions. This base is **not yet a Hoplite model**.
+  **Outfits and weapons must be easy to swap** on the base model, with proper ways to attach
+  weapons, armour and other gear (author, 2026-09-25).
 
 ## Costs (current version)
 
