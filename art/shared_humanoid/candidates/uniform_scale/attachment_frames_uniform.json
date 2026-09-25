@@ -1,0 +1,76 @@
+{
+ "schema_version": 1,
+ "status": "isolated candidate; static grip only; not approved for production; re-expressed for the uniform-scale candidate rig",
+ "units": "meters",
+ "quaternion_order": "wxyz",
+ "body_sockets": {
+  "right_palm_shaft_grip": {
+   "bone_role": "right_hand",
+   "description": "Centerline of a vertical 33 mm spear shaft, inside the original curled right fingers. Use for spear-like props; never use the wrist joint as a grip.",
+   "translation_m": [
+    -0.043138597,
+    0.09393622,
+    0.022649337
+   ],
+   "rotation_wxyz": [
+    0.070730828,
+    -0.109200388,
+    0.103391767,
+    -0.986094594
+   ]
+  }
+ },
+ "body_landmarks": {
+  "right_wrist_joint": {
+   "bone_role": "right_hand",
+   "point_bone_local_m": [
+    9e-09,
+    -1.5e-08,
+    4e-09
+   ],
+   "description": "The hand_r bone head is the wrist. This is an anatomical marker, not an attachment socket."
+  }
+ },
+ "prop_sockets": {
+  "spear_main_grip": {
+   "object": "Byzantine_Right_Hand_Spear",
+   "description": "Spear shaft centerline 0.985 m above butt; +Z runs toward the tip. Shaft radius at hand is 0.0165 m.",
+   "translation_m": [
+    0.0,
+    0.0,
+    0.985000014
+   ],
+   "rotation_wxyz": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "keepout": {
+  "right_wrist_region": {
+   "bone_role": "right_hand",
+   "hand_local_y_below_m": 0.064731,
+   "description": "Proximal hand and wrist surface; the spear shaft must not intersect this region. Curled-finger overlap is separately inspected."
+  }
+ },
+ "calibration": {
+  "source_blend": "art/hoplite/shared_spearman/shared_spearman.blend",
+  "standing_frame": 16,
+  "visual_candidate": "palm_final",
+  "visual_world_delta_m": [
+   0.010999999940395355,
+   -0.061000000685453415,
+   -0.006000000052154064
+  ],
+  "source_shaft_radius_m": 0.0165
+ },
+ "migration": {
+  "from": "art/shared_humanoid/candidates/attachment_socket_pilot/attachment_frames.json",
+  "from_sha256": "ed0e64e5f054334e11506428bf1fc8b5a55e9a526d3ec7ddca5aeb33bce17e79",
+  "rig": "uniform-scale candidate (standing pose = rest, height 0.9 baked, all scales 1)",
+  "candidate_blend": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+  "method": "Each body socket's standing world frame on the approved rig (sheared by the (1,1,0.9) parent) is Gram-Schmidt orthonormalised (origin and +Z exact, +Y made perpendicular), as gear_kit.true_size_matrix does, and re-expressed in the new bone frame. Prop sockets are unchanged: prop meshes keep their authored object space."
+ }
+}

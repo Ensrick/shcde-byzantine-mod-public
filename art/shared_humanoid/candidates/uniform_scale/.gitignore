@@ -1,0 +1,6 @@
+# Re-run outputs: raw per-frame arrays, the literal reference blend, logs, and the individual review
+# panels (the composed sheets in review/ are the reviewed copies).
+out/
+review/_panels/
+*.blend1
+__pycache__/

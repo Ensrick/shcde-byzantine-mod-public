@@ -1,0 +1,5492 @@
+{
+ "blender": "4.4.0",
+ "variant": "contact",
+ "candidate": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+ "candidate_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+ "approved": "art/hoplite/shared_spearman/shared_spearman.blend",
+ "approved_sha256_measured": "8b19bf3c76c0bf21e31fbb7dd58b1498893e9d84041a85c0d04193b058f58fdc",
+ "approved_sha256_now": "8b19bf3c76c0bf21e31fbb7dd58b1498893e9d84041a85c0d04193b058f58fdc",
+ "structure": {
+  "objects": {
+   "Shared_Humanoid_Height": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Shared_Humanoid_CC0_Rig": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Shared_Humanoid_Rectangular_Buckle": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Male_Peasant_Legs": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Male_Peasant_Feet": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Male_Peasant_Body": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Male_Peasant_Arms": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "CC0_Head_Only": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "CC0_Eyes": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "CC0_Eyebrows": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Byzantine_Right_Hand_Spear": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     0.9999999387452245,
+     1.0000001342603821
+    ]
+   },
+   "Byzantine_Quilted_Cuirass": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Byzantine_Padded_Sleeve_R": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Byzantine_Padded_Sleeve_L": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Byzantine_Mail_Gorget": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Byzantine_Mail_Front_Slit_Liner": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     1.0,
+     1.0
+    ]
+   },
+   "Byzantine_Left_Forearm_Shield": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     0.9999996984236746,
+     1.0000000745392719
+    ]
+   },
+   "Shield_Leather_Forearm_Band": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     0.9999996965533114,
+     1.0000000746301456
+    ]
+   },
+   "Shield_Band_upper_Rivet": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     0.9999996984236746,
+     1.0000000745392719
+    ]
+   },
+   "Shield_Band_lower_Rivet": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     0.9999996984236746,
+     1.0000000745392719
+    ]
+   },
+   "Byzantine_Fitted_Helmet": {
+    "scale": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "world_singular_values": [
+     0.9999997014929946,
+     1.0000000000892824
+    ]
+   }
+  },
+  "rig_action": null,
+  "standing_pose_is_rest_max_basis_error": 0.0,
+  "actions": {
+   "Byzantine_Spear_Guard_Idle": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "Byzantine_Spear_Underarm_Thrust": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "Byzantine_Walk_Carry": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "Idle_Loop_Shared_Retargeted": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "Idle_Loop_Shared_Soldier": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "Idle_Loop_Shared_Upright": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "Walk_Loop_Shared_Retargeted": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   },
+   "Walk_Loop_Shared_Upright": {
+    "fcurves": 263,
+    "slots": 1,
+    "fake_user": true,
+    "interpolation": [
+     "BEZIER"
+    ]
+   }
+  }
+ },
+ "standing_geometry": {
+  "Shared_Humanoid_Rectangular_Buckle": {
+   "vertices": 88,
+   "max_vertex_error_mm": 8.587666400217131e-05,
+   "normal_angle_deg_max": 0.008444652225195897,
+   "normal_angle_deg_p99": 0.008262728937489826
+  },
+  "Male_Peasant_Legs": {
+   "vertices": 656,
+   "max_vertex_error_mm": 0.0001417597309452223,
+   "normal_angle_deg_max": 2.5887429669537205,
+   "normal_angle_deg_p99": 1.7536253047783716
+  },
+  "Male_Peasant_Feet": {
+   "vertices": 1878,
+   "max_vertex_error_mm": 7.453859251297482e-05,
+   "normal_angle_deg_max": 5.1632678798332385,
+   "normal_angle_deg_p99": 3.632175154029288
+  },
+  "Male_Peasant_Body": {
+   "vertices": 2932,
+   "max_vertex_error_mm": 0.00018118472296031605,
+   "normal_angle_deg_max": 5.587278336600706,
+   "normal_angle_deg_p99": 3.260000605829454
+  },
+  "Male_Peasant_Arms": {
+   "vertices": 3315,
+   "max_vertex_error_mm": 0.0002979299763073157,
+   "normal_angle_deg_max": 7.440334676583676,
+   "normal_angle_deg_p99": 2.8889827491113396
+  },
+  "CC0_Head_Only": {
+   "vertices": 1603,
+   "max_vertex_error_mm": 0.0002935476384266381,
+   "normal_angle_deg_max": 6.128838468497007,
+   "normal_angle_deg_p99": 3.6952554508216204
+  },
+  "CC0_Eyes": {
+   "vertices": 556,
+   "max_vertex_error_mm": 0.00029133154699524915,
+   "normal_angle_deg_max": 1.215630877956892,
+   "normal_angle_deg_p99": 1.199428658537993
+  },
+  "CC0_Eyebrows": {
+   "vertices": 646,
+   "max_vertex_error_mm": 0.00029159123471345083,
+   "normal_angle_deg_max": 3.9563652040103956,
+   "normal_angle_deg_p99": 2.4567570207339013
+  },
+  "Byzantine_Right_Hand_Spear": {
+   "vertices": 179,
+   "max_vertex_error_mm": 0.0019592464779462134,
+   "normal_angle_deg_max": 6.769084468202945e-05,
+   "normal_angle_deg_p99": 6.764236903609548e-05
+  },
+  "Byzantine_Quilted_Cuirass": {
+   "vertices": 912,
+   "max_vertex_error_mm": 0.0001814450495867313,
+   "normal_angle_deg_max": 4.407719068644864,
+   "normal_angle_deg_p99": 4.374615724337909
+  },
+  "Byzantine_Padded_Sleeve_R": {
+   "vertices": 1152,
+   "max_vertex_error_mm": 0.17165458172730808,
+   "normal_angle_deg_max": 3.0737658824476126,
+   "normal_angle_deg_p99": 2.1017814187571284
+  },
+  "Byzantine_Padded_Sleeve_L": {
+   "vertices": 1152,
+   "max_vertex_error_mm": 0.1669088101683014,
+   "normal_angle_deg_max": 3.187112694603565,
+   "normal_angle_deg_p99": 2.2174288058495213
+  },
+  "Byzantine_Mail_Gorget": {
+   "vertices": 68,
+   "max_vertex_error_mm": 0.0002971143423205589,
+   "normal_angle_deg_max": 0.0330519974987908,
+   "normal_angle_deg_p99": 0.03255783458436647
+  },
+  "Byzantine_Mail_Front_Slit_Liner": {
+   "vertices": 24,
+   "max_vertex_error_mm": 7.200240759175358e-05,
+   "normal_angle_deg_max": 1.7434551215247057e-05,
+   "normal_angle_deg_p99": 1.7434551215247057e-05
+  },
+  "Byzantine_Left_Forearm_Shield": {
+   "vertices": 1258,
+   "max_vertex_error_mm": 3.7710402221707655,
+   "normal_angle_deg_max": 1.2705534541505903,
+   "normal_angle_deg_p99": 1.0340290312427511
+  },
+  "Shield_Leather_Forearm_Band": {
+   "vertices": 532,
+   "max_vertex_error_mm": 2.299075220290458,
+   "normal_angle_deg_max": 1.2705537595655239,
+   "normal_angle_deg_p99": 1.255212431778014
+  },
+  "Shield_Band_upper_Rivet": {
+   "vertices": 62,
+   "max_vertex_error_mm": 2.042177657264959,
+   "normal_angle_deg_max": 1.2017639761232326,
+   "normal_angle_deg_p99": 1.2017639761232326
+  },
+  "Shield_Band_lower_Rivet": {
+   "vertices": 62,
+   "max_vertex_error_mm": 2.287998747236389,
+   "normal_angle_deg_max": 1.2017639761232326,
+   "normal_angle_deg_p99": 1.2017639761232326
+  },
+  "Byzantine_Fitted_Helmet": {
+   "vertices": 806,
+   "max_vertex_error_mm": 0.0005730009997760836,
+   "normal_angle_deg_max": 9.512203281431655e-05,
+   "normal_angle_deg_p99": 9.424439089212761e-05
+  }
+ },
+ "standing_joints_max_error_mm": 0.00024131141216608354,
+ "actions": {
+  "Byzantine_Spear_Guard_Idle": {
+   "frames": 61,
+   "joint_direction_deg": {
+    "max": 0.6873742934698425,
+    "mean": 0.14444848920751063,
+    "p95": 0.4988918098714449,
+    "worst": "thumb_01_r->thumb_02_r @ f0"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 0.4377165637384126,
+    "mean": 0.01932945636993637
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 0.7889965571218964,
+     "mean_mm": 0.39375541259104685,
+     "worst_frame": 28
+    },
+    "hand_r": {
+     "max_mm": 0.6260676767476694,
+     "mean_mm": 0.29717193935233077,
+     "worst_frame": 26
+    },
+    "lowerarm_l": {
+     "max_mm": 2.0038850708315383,
+     "mean_mm": 0.9507158770775267,
+     "worst_frame": 28
+    },
+    "lowerarm_r": {
+     "max_mm": 0.13165746312449209,
+     "mean_mm": 0.07620763428348538,
+     "worst_frame": 52
+    },
+    "calf_l": {
+     "max_mm": 1.0536712127723508e-05,
+     "mean_mm": 1.0536712127723513e-05,
+     "worst_frame": 0
+    },
+    "calf_r": {
+     "max_mm": 3.0719530773294425e-05,
+     "mean_mm": 3.0719530773294425e-05,
+     "worst_frame": 0
+    },
+    "foot_l": {
+     "max_mm": 3.0719530773294425e-05,
+     "mean_mm": 3.0719530773294425e-05,
+     "worst_frame": 0
+    },
+    "foot_r": {
+     "max_mm": 6.006850114687196e-05,
+     "mean_mm": 6.006850114687195e-05,
+     "worst_frame": 0
+    },
+    "ball_l": {
+     "max_mm": 2.5809568279517847e-05,
+     "mean_mm": 2.580956827951784e-05,
+     "worst_frame": 0
+    },
+    "ball_r": {
+     "max_mm": 0.00014121749565768887,
+     "mean_mm": 0.0001412174956576889,
+     "worst_frame": 0
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 0.0,
+    "new": 2.9802322387695312e-05
+   },
+   "props": {
+    "old": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09678281962191235,
+        0.09679666682431393
+       ],
+       "y": [
+        0.03799220772936064,
+        0.03799998823426653
+       ],
+       "z": [
+        2.859999442108173,
+        2.8610964905912835
+       ]
+      },
+      "singular_values": [
+       0.9938962502387441,
+       1.006139079765707
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.6119819733104545,
+        0.6119993695511861
+       ],
+       "y": [
+        0.37027274683702693,
+        0.37034865268766426
+       ],
+       "z": [
+        1.0918079334715791,
+        1.0929647014950585
+       ]
+      },
+      "singular_values": [
+       0.9867689094871416,
+       1.0136350279743507
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.2832817721404502,
+        0.2832829767289748
+       ],
+       "y": [
+        0.36809048790152943,
+        0.3698692212482591
+       ],
+       "z": [
+        0.4049012129356901,
+        0.4057918438705494
+       ]
+      },
+      "singular_values": [
+       0.9962326153253578,
+       1.0037798167162293
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.9867689118951279,
+       1.0136350249104868
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.002997895729802549,
+       0.0070155245344969384
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.002997895729802549,
+       0.0070155245344969384
+      ]
+     }
+    },
+    "new": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09679677417840642,
+        0.09679684180896372
+       ],
+       "y": [
+        0.037999978976662,
+        0.03800001911247581
+       ],
+       "z": [
+        2.8600019589369805,
+        2.860003506200961
+       ]
+      },
+      "singular_values": [
+       0.9999997256576919,
+       1.0000002692149743
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.61199985838502,
+        0.6120001618649693
+       ],
+       "y": [
+        0.3702551555018844,
+        0.37025533633217034
+       ],
+       "z": [
+        1.0919996134778926,
+        1.0920002548282757
+       ]
+      },
+      "singular_values": [
+       0.9999994553640154,
+       1.000000309693033
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.28328372297551013,
+        0.283283821021449
+       ],
+       "y": [
+        0.3685014910075848,
+        0.3685017505116905
+       ],
+       "z": [
+        0.40510356859034835,
+        0.40510391458578876
+       ]
+      },
+      "singular_values": [
+       0.9999995298933947,
+       1.0000001769531595
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.9999994524284239,
+       1.0000003095548864
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.9999994553640154,
+       1.000000309693033
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.9999994553640154,
+       1.000000309693033
+      ]
+     }
+    }
+   },
+   "prop_pose_vs_old": {
+    "spear_axis_deg_max": 7.294645231227028e-06,
+    "spear_grip_mm_max": 0.937588171935309,
+    "shield_up_deg_max": 0.31828211172919285,
+    "shield_front_deg_max": 1.272742223048236,
+    "helmet_up_deg_max": 0.01315365275817897,
+    "helmet_front_deg_max": 0.42039870143492014
+   },
+   "feet_lowest_z": {
+    "old": {
+     "left": [
+      -0.004000000284331451,
+      -0.004000000284331451
+     ],
+     "right": [
+      -0.003999995255189681,
+      -0.003999995255189681
+     ],
+     "both_min": -0.004000000284331451
+    },
+    "new": {
+     "left": [
+      -0.003999995533376932,
+      -0.003999995533376932
+     ],
+     "right": [
+      -0.003999920794740319,
+      -0.003999920794740319
+     ],
+     "both_min": -0.003999995533376932
+    },
+    "new_minus_old_mm": [
+     4.750954518684125e-06,
+     7.446044936187945e-05
+    ],
+    "sole_below_ground_mm": {
+     "old_keyed": 2.843314507450234e-07,
+     "old_half": 2.843314507450234e-07,
+     "new_keyed": -4.466623067939102e-06,
+     "new_half": -4.466623067939102e-06
+    },
+    "ground_z": -0.004
+   },
+   "intersections": {
+    "pairs_checked": 58,
+    "nonzero": {
+     "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+      "old_max": 112,
+      "new_max": 112,
+      "approved_baseline": [
+       112,
+       0
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+      "old_max": 13,
+      "new_max": 13,
+      "approved_baseline": [
+       13,
+       4
+      ]
+     },
+     "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+      "old_max": 276,
+      "new_max": 236,
+      "approved_baseline": [
+       276,
+       24
+      ]
+     },
+     "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+      "old_max": 107,
+      "new_max": 107,
+      "approved_baseline": [
+       107,
+       18
+      ]
+     },
+     "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+      "old_max": 98,
+      "new_max": 98,
+      "approved_baseline": [
+       98,
+       13
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 404,
+      "new_max": 403,
+      "approved_baseline": [
+       404,
+       47
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 316,
+      "new_max": 317,
+      "approved_baseline": [
+       316,
+       54
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+      "old_max": 34,
+      "new_max": 30,
+      "approved_baseline": [
+       34,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 211,
+      "new_max": 211,
+      "approved_baseline": [
+       211,
+       14
+      ]
+     }
+    },
+    "pairs_with_any_frame_worse": {
+     "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+      "old_max": 276,
+      "new_max": 236,
+      "frames_worse": 16,
+      "frames_better": 43
+     },
+     "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+      "old_max": 107,
+      "new_max": 107,
+      "frames_worse": 5,
+      "frames_better": 26
+     },
+     "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+      "old_max": 98,
+      "new_max": 98,
+      "frames_worse": 3,
+      "frames_better": 9
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 404,
+      "new_max": 403,
+      "frames_worse": 19,
+      "frames_better": 32
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 316,
+      "new_max": 317,
+      "frames_worse": 30,
+      "frames_better": 23
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 211,
+      "new_max": 211,
+      "frames_worse": 15,
+      "frames_better": 11
+     }
+    },
+    "total_old": 86616,
+    "total_new": 85745
+   },
+   "skin_vertex_shift_vs_old": {
+    "Byzantine_Mail_Front_Slit_Liner": {
+     "max_mm": 0.0001205898734042421,
+     "p95_mm": 0.00012057300773449242
+    },
+    "Byzantine_Mail_Gorget": {
+     "max_mm": 0.6135062575340271,
+     "p95_mm": 0.49294535666704176
+    },
+    "Byzantine_Padded_Sleeve_L": {
+     "max_mm": 2.543891429901123,
+     "p95_mm": 1.7577954053878782
+    },
+    "Byzantine_Padded_Sleeve_R": {
+     "max_mm": 0.9606372117996216,
+     "p95_mm": 0.7068493813276291
+    },
+    "Byzantine_Quilted_Cuirass": {
+     "max_mm": 1.1499488353729248,
+     "p95_mm": 0.7880304306745526
+    },
+    "CC0_Eyebrows": {
+     "max_mm": 0.8369314670562744,
+     "p95_mm": 0.7455836832523346
+    },
+    "CC0_Eyes": {
+     "max_mm": 0.7328325510025024,
+     "p95_mm": 0.6777411103248596
+    },
+    "CC0_Head_Only": {
+     "max_mm": 1.4960967302322388,
+     "p95_mm": 0.6573167979717254
+    },
+    "Male_Peasant_Arms": {
+     "max_mm": 2.665820598602295,
+     "p95_mm": 1.3829292058944702
+    },
+    "Male_Peasant_Body": {
+     "max_mm": 2.2722630500793457,
+     "p95_mm": 0.8370853066444397
+    },
+    "Male_Peasant_Feet": {
+     "max_mm": 0.00011397196794860065,
+     "p95_mm": 9.42432161536999e-05
+    },
+    "Male_Peasant_Legs": {
+     "max_mm": 0.011863826774060726,
+     "p95_mm": 0.00014919776003807783
+    },
+    "Shared_Humanoid_Rectangular_Buckle": {
+     "max_mm": 0.04404827952384949,
+     "p95_mm": 0.04094872288405895
+    }
+   }
+  },
+  "Byzantine_Spear_Underarm_Thrust": {
+   "frames": 37,
+   "joint_direction_deg": {
+    "max": 7.282925474266156,
+    "mean": 0.553328211773294,
+    "p95": 4.102203785196859,
+    "worst": "hand_r->thumb_01_r @ f10"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 1.30488571098559,
+    "mean": 0.02274507702398679
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 0.0002504824917616582,
+     "mean_mm": 0.0002504824917616583,
+     "worst_frame": 0
+    },
+    "hand_r": {
+     "max_mm": 17.58086225879269,
+     "mean_mm": 4.668259203310656,
+     "worst_frame": 17
+    },
+    "lowerarm_l": {
+     "max_mm": 0.00029085906290923265,
+     "mean_mm": 0.00029085906290923265,
+     "worst_frame": 0
+    },
+    "lowerarm_r": {
+     "max_mm": 16.817021497972732,
+     "mean_mm": 4.381335714228633,
+     "worst_frame": 17
+    },
+    "calf_l": {
+     "max_mm": 1.0536712127723508e-05,
+     "mean_mm": 1.0536712127723507e-05,
+     "worst_frame": 0
+    },
+    "calf_r": {
+     "max_mm": 3.0719530773294425e-05,
+     "mean_mm": 3.071953077329443e-05,
+     "worst_frame": 0
+    },
+    "foot_l": {
+     "max_mm": 3.0719530773294425e-05,
+     "mean_mm": 3.071953077329443e-05,
+     "worst_frame": 0
+    },
+    "foot_r": {
+     "max_mm": 6.006850114687196e-05,
+     "mean_mm": 6.0068501146871934e-05,
+     "worst_frame": 0
+    },
+    "ball_l": {
+     "max_mm": 2.5809568279517847e-05,
+     "mean_mm": 2.5809568279517847e-05,
+     "worst_frame": 0
+    },
+    "ball_r": {
+     "max_mm": 0.00014121749565768887,
+     "mean_mm": 0.00014121749565768892,
+     "worst_frame": 0
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       36,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 0.0,
+    "new": 0.0
+   },
+   "props": {
+    "old": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09103405997123618,
+        0.09679665858727156
+       ],
+       "y": [
+        0.036414643138333744,
+        0.037999995899274185
+       ],
+       "z": [
+        2.8599993876613192,
+        3.170620689058296
+       ]
+      },
+      "singular_values": [
+       0.9011110921524529,
+       1.1097390736671222
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.6119930022767474,
+        0.6119930022767474
+       ],
+       "y": [
+        0.37031890369036125,
+        0.37031890369036125
+       ],
+       "z": [
+        1.092291363002313,
+        1.092291363002313
+       ]
+      },
+      "singular_values": [
+       0.9890833489173,
+       1.011265081917946
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.2832828804049196,
+        0.2832828804049196
+       ],
+       "y": [
+        0.36850125077538787,
+        0.36850125077538787
+       ],
+       "z": [
+        0.40510306511472777,
+        0.40510306511472777
+       ]
+      },
+      "singular_values": [
+       0.9999968350374738,
+       0.999999940850704
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.9890833513655262,
+       1.0112650789178803
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.0029997895845579672,
+       0.007008905593404772
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.0029997895845579672,
+       0.007008905593404772
+      ]
+     }
+    },
+    "new": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09679672352957419,
+        0.09679693039237493
+       ],
+       "y": [
+        0.03799995971285122,
+        0.038000040897219735
+       ],
+       "z": [
+        2.8600025947432317,
+        2.8600034224807485
+       ]
+      },
+      "singular_values": [
+       0.9999997884215097,
+       1.0000003278485576
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.6119999967055084,
+        0.6119999967055084
+       ],
+       "y": [
+        0.37025522966550073,
+        0.37025522966550073
+       ],
+       "z": [
+        1.092000171248061,
+        1.092000171248061
+       ]
+      },
+      "singular_values": [
+       0.9999997587697222,
+       1.0000001993745096
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.2832837746324099,
+        0.2832837746324099
+       ],
+       "y": [
+        0.3685016248193582,
+        0.3685016248193582
+       ],
+       "z": [
+        0.40510376285360544,
+        0.40510376285360544
+       ]
+      },
+      "singular_values": [
+       0.9999997606682989,
+       1.0000000004800635
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.9999997582613577,
+       1.0000001981284135
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.9999997587697222,
+       1.0000001993745096
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.9999997587697222,
+       1.0000001993745096
+      ]
+     }
+    }
+   },
+   "prop_pose_vs_old": {
+    "spear_axis_deg_max": 1.8685748614844558e-05,
+    "spear_grip_mm_max": 15.47439163955708,
+    "shield_up_deg_max": 2.5269392327350655e-05,
+    "shield_front_deg_max": 1.2641884344057526,
+    "helmet_up_deg_max": 3.419360788524891e-05,
+    "helmet_front_deg_max": 6.871154180064738e-05
+   },
+   "feet_lowest_z": {
+    "old": {
+     "left": [
+      -0.004000000284331451,
+      -0.004000000284331451
+     ],
+     "right": [
+      -0.003999995255189681,
+      -0.003999995255189681
+     ],
+     "both_min": -0.004000000284331451
+    },
+    "new": {
+     "left": [
+      -0.003999995533376932,
+      -0.003999995533376932
+     ],
+     "right": [
+      -0.003999920794740319,
+      -0.003999920794740319
+     ],
+     "both_min": -0.003999995533376932
+    },
+    "new_minus_old_mm": [
+     4.750954518684125e-06,
+     7.446044936187945e-05
+    ],
+    "sole_below_ground_mm": {
+     "old_keyed": 2.843314507450234e-07,
+     "old_half": 2.843314507450234e-07,
+     "new_keyed": -4.466623067939102e-06,
+     "new_half": -4.466623067939102e-06
+    },
+    "ground_z": -0.004
+   },
+   "intersections": {
+    "pairs_checked": 58,
+    "nonzero": {
+     "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+      "old_max": 113,
+      "new_max": 113,
+      "approved_baseline": [
+       113,
+       9
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+      "old_max": 13,
+      "new_max": 13,
+      "approved_baseline": [
+       13,
+       0
+      ]
+     },
+     "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+      "old_max": 139,
+      "new_max": 129,
+      "approved_baseline": [
+       139,
+       0
+      ]
+     },
+     "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+      "old_max": 103,
+      "new_max": 103,
+      "approved_baseline": [
+       103,
+       0
+      ]
+     },
+     "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+      "old_max": 97,
+      "new_max": 97,
+      "approved_baseline": [
+       97,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 401,
+      "new_max": 401,
+      "approved_baseline": [
+       401,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 318,
+      "new_max": 323,
+      "approved_baseline": [
+       318,
+       15
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+      "old_max": 14,
+      "new_max": 14,
+      "approved_baseline": [
+       14,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 209,
+      "new_max": 209,
+      "approved_baseline": [
+       209,
+       1
+      ]
+     }
+    },
+    "pairs_with_any_frame_worse": {
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 401,
+      "new_max": 401,
+      "frames_worse": 11,
+      "frames_better": 8
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 318,
+      "new_max": 323,
+      "frames_worse": 13,
+      "frames_better": 2
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 209,
+      "new_max": 209,
+      "frames_worse": 24,
+      "frames_better": 2
+     }
+    },
+    "total_old": 42382,
+    "total_new": 42243
+   },
+   "skin_vertex_shift_vs_old": {
+    "Byzantine_Mail_Front_Slit_Liner": {
+     "max_mm": 0.0001205898734042421,
+     "p95_mm": 0.00012057300773449242
+    },
+    "Byzantine_Mail_Gorget": {
+     "max_mm": 0.0004826228541787714,
+     "p95_mm": 0.00047969529987312853
+    },
+    "Byzantine_Padded_Sleeve_L": {
+     "max_mm": 0.16736045479774475,
+     "p95_mm": 0.16316668689250946
+    },
+    "Byzantine_Padded_Sleeve_R": {
+     "max_mm": 19.896636962890625,
+     "p95_mm": 17.00809497833252
+    },
+    "Byzantine_Quilted_Cuirass": {
+     "max_mm": 0.0003588674881029874,
+     "p95_mm": 0.00024030287750065327
+    },
+    "CC0_Eyebrows": {
+     "max_mm": 0.0002443120174575597,
+     "p95_mm": 0.00013723032316192985
+    },
+    "CC0_Eyes": {
+     "max_mm": 0.00024586915969848633,
+     "p95_mm": 0.00013374777336139232
+    },
+    "CC0_Head_Only": {
+     "max_mm": 9.904252052307129,
+     "p95_mm": 0.0022997597698122263
+    },
+    "Male_Peasant_Arms": {
+     "max_mm": 19.47391700744629,
+     "p95_mm": 11.861567783355703
+    },
+    "Male_Peasant_Body": {
+     "max_mm": 20.75456428527832,
+     "p95_mm": 3.8579723119735543
+    },
+    "Male_Peasant_Feet": {
+     "max_mm": 0.00011397196794860065,
+     "p95_mm": 9.42432161536999e-05
+    },
+    "Male_Peasant_Legs": {
+     "max_mm": 0.00023926110588945448,
+     "p95_mm": 0.00012052983220200986
+    },
+    "Shared_Humanoid_Rectangular_Buckle": {
+     "max_mm": 0.00012780514953192323,
+     "p95_mm": 0.0001233853108715266
+    }
+   }
+  },
+  "Byzantine_Walk_Carry": {
+   "frames": 33,
+   "joint_direction_deg": {
+    "max": 6.255917492490852,
+    "mean": 0.2799284146830921,
+    "p95": 1.55736042311279,
+    "worst": "thigh_l->calf_l @ f18"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 6.255917492490852,
+    "mean": 0.5148252217103917
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 0.10688798535353722,
+     "mean_mm": 0.05833339273293637,
+     "worst_frame": 16
+    },
+    "hand_r": {
+     "max_mm": 3.0063407029490548,
+     "mean_mm": 2.8033005775923248,
+     "worst_frame": 32
+    },
+    "lowerarm_l": {
+     "max_mm": 0.10585497960183628,
+     "mean_mm": 0.049147724220308255,
+     "worst_frame": 16
+    },
+    "lowerarm_r": {
+     "max_mm": 0.32825913063300144,
+     "mean_mm": 0.18997820398976145,
+     "worst_frame": 32
+    },
+    "calf_l": {
+     "max_mm": 42.19681723398523,
+     "mean_mm": 23.377930096407397,
+     "worst_frame": 18
+    },
+    "calf_r": {
+     "max_mm": 31.244001053015737,
+     "mean_mm": 21.088685139332615,
+     "worst_frame": 31
+    },
+    "foot_l": {
+     "max_mm": 18.956591948082444,
+     "mean_mm": 5.92766038224005,
+     "worst_frame": 21
+    },
+    "foot_r": {
+     "max_mm": 18.914461141465424,
+     "mean_mm": 7.084366584882112,
+     "worst_frame": 5
+    },
+    "ball_l": {
+     "max_mm": 6.145432592599023,
+     "mean_mm": 0.8394908962031452,
+     "worst_frame": 21
+    },
+    "ball_r": {
+     "max_mm": 6.12513721020041,
+     "mean_mm": 0.9016020904325927,
+     "worst_frame": 5
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.34418281657499644,
+       1.0325484497249893
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       16,
+       19,
+       0.12857831735326308,
+       1.0286265388261047
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.38126775541804453,
+       1.0167140144481188
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.0071705590028582475,
+       0.17209341606859793
+      ],
+      [
+       19,
+       32,
+       0.5638548670524334,
+       1.0409628314814154
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.3444573935728547,
+       1.033372180718564
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       16,
+       20,
+       0.1700614899935858,
+       1.0203689399615148
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.38126757658307087,
+       1.0167135375548557
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.006604672491776424,
+       0.15851213980263418
+      ],
+      [
+       19,
+       32,
+       0.5626497512594683,
+       1.0387380023251722
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 0.0,
+    "new": 4.7706993203109864e-05
+   },
+   "props": {
+    "old": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09677981889106568,
+        0.09679662722159424
+       ],
+       "y": [
+        0.037999958742819105,
+        0.03800000038209495
+       ],
+       "z": [
+        2.8599997281019522,
+        2.860648304232247
+       ]
+      },
+      "singular_values": [
+       0.9954957818023998,
+       1.0045213387922238
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.6118907341024532,
+        0.6119995158938769
+       ],
+       "y": [
+        0.3702781692093617,
+        0.3703543558875786
+       ],
+       "z": [
+        1.0917139605111967,
+        1.0933424390405884
+       ]
+      },
+      "singular_values": [
+       0.9855728526871219,
+       1.0147540475961307
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.28323368488772205,
+        0.28328283340645344
+       ],
+       "y": [
+        0.36850115425141194,
+        0.36854014580086225
+       ],
+       "z": [
+        0.404298967779889,
+        0.40607436445742834
+       ]
+      },
+      "singular_values": [
+       0.9954949886053608,
+       1.0045205387388212
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.9855728550948003,
+       1.0147540447012575
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.0029974294344018823,
+       0.007035909084589669
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.0029974294344018823,
+       0.007035909084589669
+      ]
+     }
+    },
+    "new": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09679674858145453,
+        0.09679683513195156
+       ],
+       "y": [
+        0.03799998374870967,
+        0.038000021573102685
+       ],
+       "z": [
+        2.860002012762811,
+        2.860003703785852
+       ]
+      },
+      "singular_values": [
+       0.9999996219754714,
+       1.0000003758389993
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.611999830883201,
+        0.6120000768138564
+       ],
+       "y": [
+        0.37025515381188134,
+        0.3702553693461665
+       ],
+       "z": [
+        1.091999542264097,
+        1.0920002330803633
+       ]
+      },
+      "singular_values": [
+       0.9999995537350497,
+       1.0000002399028047
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.2832836775006293,
+        0.2832838226111597
+       ],
+       "y": [
+        0.3685015193036141,
+        0.36850176721817696
+       ],
+       "z": [
+        0.40510358583265305,
+        0.4051039019414423
+       ]
+      },
+      "singular_values": [
+       0.9999996001674987,
+       1.0000002139015396
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.9999995508486063,
+       1.000000239250715
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.9999995537350497,
+       1.0000002399028047
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.9999995537350497,
+       1.0000002399028047
+      ]
+     }
+    }
+   },
+   "prop_pose_vs_old": {
+    "spear_axis_deg_max": 7.871404088081626e-06,
+    "spear_grip_mm_max": 2.9861253407187673,
+    "shield_up_deg_max": 0.48120815828430297,
+    "shield_front_deg_max": 1.2788633839357046,
+    "helmet_up_deg_max": 0.018569757042427085,
+    "helmet_front_deg_max": 0.024712096754772483
+   },
+   "feet_lowest_z": {
+    "old": {
+     "left": [
+      -0.014324038762261182,
+      0.09218698801725722
+     ],
+     "right": [
+      -0.014132275072011757,
+      0.09217801602834008
+     ],
+     "both_min": -0.014324038762261182
+    },
+    "new": {
+     "left": [
+      -0.014323824550956488,
+      0.09225831786170602
+     ],
+     "right": [
+      -0.014142439235001802,
+      0.09216565499082208
+     ],
+     "both_min": -0.014323824550956488
+    },
+    "new_minus_old_mm": [
+     -12.785664890092363,
+     3.9812738104871848
+    ],
+    "sole_below_ground_mm": {
+     "old_keyed": 10.324038762261182,
+     "old_half": 8.739047736601172,
+     "new_keyed": 10.323824550956488,
+     "new_half": 8.541392352432013
+    },
+    "ground_z": -0.004
+   },
+   "intersections": {
+    "pairs_checked": 58,
+    "nonzero": {
+     "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+      "old_max": 112,
+      "new_max": 112,
+      "approved_baseline": [
+       112,
+       0
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+      "old_max": 13,
+      "new_max": 13,
+      "approved_baseline": [
+       13,
+       0
+      ]
+     },
+     "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+      "old_max": 139,
+      "new_max": 129,
+      "approved_baseline": [
+       139,
+       0
+      ]
+     },
+     "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+      "old_max": 103,
+      "new_max": 105,
+      "approved_baseline": [
+       103,
+       0
+      ]
+     },
+     "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+      "old_max": 97,
+      "new_max": 97,
+      "approved_baseline": [
+       97,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 399,
+      "new_max": 400,
+      "approved_baseline": [
+       399,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 303,
+      "new_max": 307,
+      "approved_baseline": [
+       303,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+      "old_max": 14,
+      "new_max": 14,
+      "approved_baseline": [
+       14,
+       0
+      ]
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 208,
+      "new_max": 208,
+      "approved_baseline": [
+       208,
+       9
+      ]
+     }
+    },
+    "pairs_with_any_frame_worse": {
+     "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+      "old_max": 103,
+      "new_max": 105,
+      "frames_worse": 15,
+      "frames_better": 2
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 399,
+      "new_max": 400,
+      "frames_worse": 16,
+      "frames_better": 14
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 303,
+      "new_max": 307,
+      "frames_worse": 13,
+      "frames_better": 16
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 208,
+      "new_max": 208,
+      "frames_worse": 12,
+      "frames_better": 14
+     }
+    },
+    "total_old": 45708,
+    "total_new": 45108
+   },
+   "skin_vertex_shift_vs_old": {
+    "Byzantine_Mail_Front_Slit_Liner": {
+     "max_mm": 1.6362054347991943,
+     "p95_mm": 1.2732048034667969
+    },
+    "Byzantine_Mail_Gorget": {
+     "max_mm": 0.7121239304542542,
+     "p95_mm": 0.5152841627597808
+    },
+    "Byzantine_Padded_Sleeve_L": {
+     "max_mm": 0.6560803055763245,
+     "p95_mm": 0.4965633600950241
+    },
+    "Byzantine_Padded_Sleeve_R": {
+     "max_mm": 4.907200336456299,
+     "p95_mm": 4.272480487823486
+    },
+    "Byzantine_Quilted_Cuirass": {
+     "max_mm": 2.228872299194336,
+     "p95_mm": 1.683896392583847
+    },
+    "CC0_Eyebrows": {
+     "max_mm": 0.7976737022399902,
+     "p95_mm": 0.6136344462633129
+    },
+    "CC0_Eyes": {
+     "max_mm": 0.6969843506813049,
+     "p95_mm": 0.5408735692501068
+    },
+    "CC0_Head_Only": {
+     "max_mm": 0.980842649936676,
+     "p95_mm": 0.6249929904937744
+    },
+    "Male_Peasant_Arms": {
+     "max_mm": 4.226274013519287,
+     "p95_mm": 2.9832041263580322
+    },
+    "Male_Peasant_Body": {
+     "max_mm": 34.69977951049805,
+     "p95_mm": 1.8357625007629395
+    },
+    "Male_Peasant_Feet": {
+     "max_mm": 37.90566635131836,
+     "p95_mm": 22.454932117462157
+    },
+    "Male_Peasant_Legs": {
+     "max_mm": 44.97862243652344,
+     "p95_mm": 29.29387378692624
+    },
+    "Shared_Humanoid_Rectangular_Buckle": {
+     "max_mm": 0.7846293449401855,
+     "p95_mm": 0.6880939364433288
+    }
+   }
+  },
+  "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": {
+   "frames": 33,
+   "joint_direction_deg": {
+    "max": 6.196290162624206,
+    "mean": 0.38663876370989153,
+    "p95": 1.5027070920054855,
+    "worst": "thigh_l->calf_l @ f16"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 6.196290162624206,
+    "mean": 0.5354663344590133
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 1.1119167500310705,
+     "mean_mm": 0.49627460332116274,
+     "worst_frame": 22
+    },
+    "hand_r": {
+     "max_mm": 3.0063407029490548,
+     "mean_mm": 2.5011463747272202,
+     "worst_frame": 32
+    },
+    "lowerarm_l": {
+     "max_mm": 1.5986969425467583,
+     "mean_mm": 0.7028928674998852,
+     "worst_frame": 6
+    },
+    "lowerarm_r": {
+     "max_mm": 0.6716504986120722,
+     "mean_mm": 0.364772484187078,
+     "worst_frame": 21
+    },
+    "calf_l": {
+     "max_mm": 41.790058459366676,
+     "mean_mm": 24.104857315494936,
+     "worst_frame": 16
+    },
+    "calf_r": {
+     "max_mm": 31.244014983386677,
+     "mean_mm": 21.479682656890493,
+     "worst_frame": 31
+    },
+    "foot_l": {
+     "max_mm": 18.354990331724885,
+     "mean_mm": 5.776948047708673,
+     "worst_frame": 21
+    },
+    "foot_r": {
+     "max_mm": 18.60032947360058,
+     "mean_mm": 6.988957236982678,
+     "worst_frame": 32
+    },
+    "ball_l": {
+     "max_mm": 5.543544889823208,
+     "mean_mm": 0.7329796433613633,
+     "worst_frame": 21
+    },
+    "ball_r": {
+     "max_mm": 5.49501925719491,
+     "mean_mm": 0.8368852810865386,
+     "worst_frame": 5
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.34418285399496074,
+       1.0325485619848822
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       15,
+       21,
+       0.20216353362268694,
+       0.8086541344907479
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.38126775541804453,
+       1.0167140144481188
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.0071704393450336195,
+       0.17209054428080686
+      ],
+      [
+       19,
+       32,
+       0.5638549565731145,
+       1.0409629967503653
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.34746409544110285,
+       1.0423922863233086
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       15,
+       22,
+       0.246694747561206,
+       0.8458105630669921
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.3812675616607047,
+       1.016713497761879
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.006608548707921634,
+       0.15860516899011923
+      ],
+      [
+       19,
+       32,
+       0.5626499897647547,
+       1.038738442642624
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 0.0,
+    "new": 0.00012334311851220804
+   },
+   "props": {
+    "old": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09678029599020148,
+        0.09678206188544085
+       ],
+       "y": [
+        0.03799995998809625,
+        0.03800000796629931
+       ],
+       "z": [
+        2.860496343363656,
+        2.8605592307740437
+       ]
+      },
+      "singular_values": [
+       0.9955635458047523,
+       1.0044531831177967
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.6115302229419242,
+        0.6119994976453483
+       ],
+       "y": [
+        0.370275063203025,
+        0.37041809827010685
+       ],
+       "z": [
+        1.0912513871528224,
+        1.0943615170338048
+       ]
+      },
+      "singular_values": [
+       0.9828377297194463,
+       1.01749406929327
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.2832322122300165,
+        0.28328284652247393
+       ],
+       "y": [
+        0.3682577003586887,
+        0.3722844314392087
+       ],
+       "z": [
+        0.40429896893166356,
+        0.4071950648725635
+       ]
+      },
+      "singular_values": [
+       0.989410825701723,
+       1.010700677213861
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.982837732137496,
+       1.0174940664097538
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.0029953281874273777,
+       0.007067253658821098
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.0029953281874273777,
+       0.007067253658821098
+      ]
+     }
+    },
+    "new": {
+     "Byzantine_Right_Hand_Spear": {
+      "spans_m": {
+       "x": [
+        0.09679677893027791,
+        0.09679683007694989
+       ],
+       "y": [
+        0.03799997761872991,
+        0.03800002220302241
+       ],
+       "z": [
+        2.8600022936263296,
+        2.8600035596651914
+       ]
+      },
+      "singular_values": [
+       0.999999702627516,
+       1.0000003345737312
+      ]
+     },
+     "Byzantine_Left_Forearm_Shield": {
+      "spans_m": {
+       "x": [
+        0.6119998300777333,
+        0.6120001705497496
+       ],
+       "y": [
+        0.37025514123511394,
+        0.37025534965076345
+       ],
+       "z": [
+        1.0919996876766929,
+        1.0920002354257266
+       ]
+      },
+      "singular_values": [
+       0.9999994983301314,
+       1.0000003272714977
+      ]
+     },
+     "Byzantine_Fitted_Helmet": {
+      "spans_m": {
+       "x": [
+        0.28328369259660663,
+        0.28328384099552706
+       ],
+       "y": [
+        0.36850152550345466,
+        0.368501776419208
+       ],
+       "z": [
+        0.40510366859570535,
+        0.4051039709105999
+       ]
+      },
+      "singular_values": [
+       0.9999995687719475,
+       1.0000003295320883
+      ]
+     },
+     "Shield_Leather_Forearm_Band": {
+      "singular_values": [
+       0.9999994960691492,
+       1.0000003263645945
+      ]
+     },
+     "Shield_Band_lower_Rivet": {
+      "singular_values": [
+       0.9999994983301314,
+       1.0000003272714977
+      ]
+     },
+     "Shield_Band_upper_Rivet": {
+      "singular_values": [
+       0.9999994983301314,
+       1.0000003272714977
+      ]
+     }
+    }
+   },
+   "prop_pose_vs_old": {
+    "spear_axis_deg_max": 9.234973977599935e-06,
+    "spear_grip_mm_max": 2.9861946069360847,
+    "shield_up_deg_max": 1.1653075893429252,
+    "shield_front_deg_max": 1.2990114406299875,
+    "helmet_up_deg_max": 0.029817452980284216,
+    "helmet_front_deg_max": 1.1486380969931798
+   },
+   "feet_lowest_z": {
+    "old": {
+     "left": [
+      -0.003597221349138202,
+      0.09229003177935713
+     ],
+     "right": [
+      -0.004131687942475815,
+      0.09231480868447584
+     ],
+     "both_min": -0.004131687942475815
+    },
+    "new": {
+     "left": [
+      -0.003584550227969885,
+      0.09252800652757287
+     ],
+     "right": [
+      -0.0038074813783168793,
+      0.092462292406708
+     ],
+     "both_min": -0.0038074813783168793
+    },
+    "new_minus_old_mm": [
+     -12.797193918506977,
+     0.8147939800498272
+    ],
+    "sole_below_ground_mm": {
+     "old_keyed": -1.0051688329409356,
+     "old_half": 0.13168794247581453,
+     "new_keyed": -1.0015794970095158,
+     "new_half": -0.1925186216831208
+    },
+    "ground_z": -0.004
+   },
+   "intersections": {
+    "pairs_checked": 58,
+    "nonzero": {
+     "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+      "old_max": 112,
+      "new_max": 112,
+      "approved_baseline": null
+     },
+     "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+      "old_max": 13,
+      "new_max": 13,
+      "approved_baseline": null
+     },
+     "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+      "old_max": 146,
+      "new_max": 126,
+      "approved_baseline": null
+     },
+     "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+      "old_max": 103,
+      "new_max": 107,
+      "approved_baseline": null
+     },
+     "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+      "old_max": 97,
+      "new_max": 97,
+      "approved_baseline": null
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 404,
+      "new_max": 403,
+      "approved_baseline": null
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 304,
+      "new_max": 309,
+      "approved_baseline": null
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+      "old_max": 14,
+      "new_max": 14,
+      "approved_baseline": null
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 211,
+      "new_max": 209,
+      "approved_baseline": null
+     }
+    },
+    "pairs_with_any_frame_worse": {
+     "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+      "old_max": 112,
+      "new_max": 112,
+      "frames_worse": 1,
+      "frames_better": 0
+     },
+     "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+      "old_max": 146,
+      "new_max": 126,
+      "frames_worse": 4,
+      "frames_better": 26
+     },
+     "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+      "old_max": 103,
+      "new_max": 107,
+      "frames_worse": 11,
+      "frames_better": 17
+     },
+     "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+      "old_max": 97,
+      "new_max": 97,
+      "frames_worse": 6,
+      "frames_better": 15
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Arms": {
+      "old_max": 404,
+      "new_max": 403,
+      "frames_worse": 12,
+      "frames_better": 15
+     },
+     "Byzantine_Quilted_Cuirass|Male_Peasant_Body": {
+      "old_max": 304,
+      "new_max": 309,
+      "frames_worse": 14,
+      "frames_better": 18
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_L": {
+      "old_max": 14,
+      "new_max": 14,
+      "frames_worse": 1,
+      "frames_better": 6
+     },
+     "Byzantine_Quilted_Cuirass|Byzantine_Padded_Sleeve_R": {
+      "old_max": 211,
+      "new_max": 209,
+      "frames_worse": 4,
+      "frames_better": 21
+     }
+    },
+    "total_old": 43138,
+    "total_new": 41958
+   },
+   "skin_vertex_shift_vs_old": {
+    "Byzantine_Mail_Front_Slit_Liner": {
+     "max_mm": 1.636212944984436,
+     "p95_mm": 1.2732048034667969
+    },
+    "Byzantine_Mail_Gorget": {
+     "max_mm": 1.7205578088760376,
+     "p95_mm": 1.256322532892227
+    },
+    "Byzantine_Padded_Sleeve_L": {
+     "max_mm": 2.5120997428894043,
+     "p95_mm": 1.7281297147274017
+    },
+    "Byzantine_Padded_Sleeve_R": {
+     "max_mm": 4.907073497772217,
+     "p95_mm": 3.9605581760406494
+    },
+    "Byzantine_Quilted_Cuirass": {
+     "max_mm": 3.444185256958008,
+     "p95_mm": 2.6210960745811462
+    },
+    "CC0_Eyebrows": {
+     "max_mm": 2.4083330631256104,
+     "p95_mm": 2.1110053062438965
+    },
+    "CC0_Eyes": {
+     "max_mm": 2.1670289039611816,
+     "p95_mm": 1.9034704446792587
+    },
+    "CC0_Head_Only": {
+     "max_mm": 2.611490488052368,
+     "p95_mm": 1.8569080352783203
+    },
+    "Male_Peasant_Arms": {
+     "max_mm": 5.453336715698242,
+     "p95_mm": 2.9306917667388914
+    },
+    "Male_Peasant_Body": {
+     "max_mm": 34.35102462768555,
+     "p95_mm": 1.821070373058319
+    },
+    "Male_Peasant_Feet": {
+     "max_mm": 37.52387619018555,
+     "p95_mm": 22.61006994247436
+    },
+    "Male_Peasant_Legs": {
+     "max_mm": 44.47209548950195,
+     "p95_mm": 29.64411163330078
+    },
+    "Shared_Humanoid_Rectangular_Buckle": {
+     "max_mm": 0.779026210308075,
+     "p95_mm": 0.6871417373418808
+    }
+   }
+  },
+  "Idle_Loop_Shared_Retargeted": {
+   "frames": 61,
+   "joint_direction_deg": {
+    "max": 9.109236612771033,
+    "mean": 3.0217422440065267,
+    "p95": 6.846207289957642,
+    "worst": "hand_l->pinky_01_l @ f45"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 4.15552782511422,
+    "mean": 0.790950197220341
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 30.4109805689406,
+     "mean_mm": 29.53683456459829,
+     "worst_frame": 44
+    },
+    "hand_r": {
+     "max_mm": 13.207294405398384,
+     "mean_mm": 12.74692660066042,
+     "worst_frame": 48
+    },
+    "lowerarm_l": {
+     "max_mm": 12.091008526360332,
+     "mean_mm": 11.23815740978029,
+     "worst_frame": 13
+    },
+    "lowerarm_r": {
+     "max_mm": 6.43590920565346,
+     "mean_mm": 5.562362754525106,
+     "worst_frame": 29
+    },
+    "calf_l": {
+     "max_mm": 18.55843609208332,
+     "mean_mm": 18.27903322248951,
+     "worst_frame": 30
+    },
+    "calf_r": {
+     "max_mm": 28.313930063681724,
+     "mean_mm": 26.606276793596226,
+     "worst_frame": 9
+    },
+    "foot_l": {
+     "max_mm": 0.08754862041776516,
+     "mean_mm": 0.08134831792979585,
+     "worst_frame": 21
+    },
+    "foot_r": {
+     "max_mm": 2.4604243081242463,
+     "mean_mm": 0.8798470720588071,
+     "worst_frame": 0
+    },
+    "ball_l": {
+     "max_mm": 0.07941220342746262,
+     "mean_mm": 0.07315925484612039,
+     "worst_frame": 21
+    },
+    "ball_r": {
+     "max_mm": 0.2729265732461491,
+     "mean_mm": 0.16022364836774358,
+     "worst_frame": 0
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       60,
+       8.142881298011349e-06,
+       3.257152519204539e-06
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       2.013336028220976e-05,
+       8.053344112883905e-06
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       8.422847588349924e-06,
+       3.3691390353399697e-06
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       1.702557928369638e-05,
+       6.810231713478552e-06
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       60,
+       8.154765124769006e-06,
+       3.2619060499076025e-06
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       3.6712844569107318e-06,
+       1.4685137827642925e-06
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       8.432964588633973e-06,
+       3.3731858354535892e-06
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       2.2660213024517056e-05,
+       9.064085209806821e-06
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 3.688421563981662,
+    "new": 3.8957117309989417
+   }
+  },
+  "Idle_Loop_Shared_Soldier": {
+   "frames": 61,
+   "joint_direction_deg": {
+    "max": 8.14452857826673,
+    "mean": 2.476529575773099,
+    "p95": 5.8313240709456915,
+    "worst": "thumb_03_l->thumb_04_leaf_l @ f44"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 2.045025818341919,
+    "mean": 0.12018744853668763
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 27.945782086430334,
+     "mean_mm": 27.50506362956938,
+     "worst_frame": 44
+    },
+    "hand_r": {
+     "max_mm": 11.31423452614524,
+     "mean_mm": 10.962199855830894,
+     "worst_frame": 53
+    },
+    "lowerarm_l": {
+     "max_mm": 13.303798662247196,
+     "mean_mm": 12.830592089279646,
+     "worst_frame": 14
+    },
+    "lowerarm_r": {
+     "max_mm": 3.392242853016864,
+     "mean_mm": 2.562291822787031,
+     "worst_frame": 0
+    },
+    "calf_l": {
+     "max_mm": 1.0536712127723508e-05,
+     "mean_mm": 1.0536712127723513e-05,
+     "worst_frame": 0
+    },
+    "calf_r": {
+     "max_mm": 3.0719530773294425e-05,
+     "mean_mm": 3.0719530773294425e-05,
+     "worst_frame": 0
+    },
+    "foot_l": {
+     "max_mm": 3.0719530773294425e-05,
+     "mean_mm": 3.0719530773294425e-05,
+     "worst_frame": 0
+    },
+    "foot_r": {
+     "max_mm": 6.006850114687196e-05,
+     "mean_mm": 6.006850114687195e-05,
+     "worst_frame": 0
+    },
+    "ball_l": {
+     "max_mm": 2.5809568279517847e-05,
+     "mean_mm": 2.580956827951784e-05,
+     "worst_frame": 0
+    },
+    "ball_r": {
+     "max_mm": 0.0001484985010921564,
+     "mean_mm": 0.00014599192545078232,
+     "worst_frame": 0
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 3.8775392851532926,
+    "new": 4.044902613171561
+   }
+  },
+  "Idle_Loop_Shared_Upright": {
+   "frames": 61,
+   "joint_direction_deg": {
+    "max": 8.036634664721639,
+    "mean": 2.5265087784647036,
+    "p95": 5.268589214710403,
+    "worst": "thumb_03_l->thumb_04_leaf_l @ f45"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 4.15552782511422,
+    "mean": 0.7182096157618623
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 26.746096788584826,
+     "mean_mm": 26.18404909039954,
+     "worst_frame": 47
+    },
+    "hand_r": {
+     "max_mm": 9.976038379707381,
+     "mean_mm": 9.453964884336498,
+     "worst_frame": 52
+    },
+    "lowerarm_l": {
+     "max_mm": 13.43830011164332,
+     "mean_mm": 13.156991824118995,
+     "worst_frame": 46
+    },
+    "lowerarm_r": {
+     "max_mm": 2.5848190767492736,
+     "mean_mm": 1.9529648705723905,
+     "worst_frame": 29
+    },
+    "calf_l": {
+     "max_mm": 18.55843609208332,
+     "mean_mm": 18.27903322248951,
+     "worst_frame": 30
+    },
+    "calf_r": {
+     "max_mm": 28.313930063681724,
+     "mean_mm": 26.606276793596226,
+     "worst_frame": 9
+    },
+    "foot_l": {
+     "max_mm": 0.08754862041776516,
+     "mean_mm": 0.08134831792979585,
+     "worst_frame": 21
+    },
+    "foot_r": {
+     "max_mm": 2.4604243081242463,
+     "mean_mm": 0.8798470720588071,
+     "worst_frame": 0
+    },
+    "ball_l": {
+     "max_mm": 0.07941220342746262,
+     "mean_mm": 0.07315925484612039,
+     "worst_frame": 21
+    },
+    "ball_r": {
+     "max_mm": 0.2729265732461491,
+     "mean_mm": 0.16022364836774358,
+     "worst_frame": 0
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       60,
+       8.142881298011349e-06,
+       3.257152519204539e-06
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       2.013336028220976e-05,
+       8.053344112883905e-06
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       8.422847588349924e-06,
+       3.3691390353399697e-06
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       1.702557928369638e-05,
+       6.810231713478552e-06
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       60,
+       8.154765124769006e-06,
+       3.2619060499076025e-06
+      ]
+     ],
+     "foot_r": [
+      [
+       0,
+       60,
+       3.6712844569107318e-06,
+       1.4685137827642925e-06
+      ]
+     ],
+     "ball_l": [
+      [
+       0,
+       60,
+       8.432964588633973e-06,
+       3.3731858354535892e-06
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       60,
+       2.2660213024517056e-05,
+       9.064085209806821e-06
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 3.62448309704351,
+    "new": 3.710069614038547
+   }
+  },
+  "Walk_Loop_Shared_Retargeted": {
+   "frames": 33,
+   "joint_direction_deg": {
+    "max": 12.865211521386318,
+    "mean": 2.670358812299801,
+    "p95": 7.127388375074137,
+    "worst": "thumb_03_l->thumb_04_leaf_l @ f26"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 6.2559348878416206,
+    "mean": 0.7519443248124676
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 31.262092858044287,
+     "mean_mm": 26.46658999544033,
+     "worst_frame": 1
+    },
+    "hand_r": {
+     "max_mm": 16.334978227481,
+     "mean_mm": 12.311374456498763,
+     "worst_frame": 16
+    },
+    "lowerarm_l": {
+     "max_mm": 12.021294305258964,
+     "mean_mm": 11.294866584644486,
+     "worst_frame": 10
+    },
+    "lowerarm_r": {
+     "max_mm": 4.075886156838062,
+     "mean_mm": 3.2849401121112183,
+     "worst_frame": 20
+    },
+    "calf_l": {
+     "max_mm": 42.19693396948007,
+     "mean_mm": 23.377921694191137,
+     "worst_frame": 18
+    },
+    "calf_r": {
+     "max_mm": 31.24402937191519,
+     "mean_mm": 21.08867150611322,
+     "worst_frame": 31
+    },
+    "foot_l": {
+     "max_mm": 18.956531466334596,
+     "mean_mm": 5.927640475460143,
+     "worst_frame": 21
+    },
+    "foot_r": {
+     "max_mm": 18.914490939389932,
+     "mean_mm": 7.084370750305975,
+     "worst_frame": 5
+    },
+    "ball_l": {
+     "max_mm": 6.145343184764704,
+     "mean_mm": 0.8394689707751867,
+     "worst_frame": 21
+    },
+    "ball_r": {
+     "max_mm": 6.125181913520859,
+     "mean_mm": 0.9015959285434828,
+     "worst_frame": 5
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.34418266745552345,
+       1.0325480023665703
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       16,
+       19,
+       0.12857831742435502,
+       1.0286265393948402
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.38126778523094723,
+       1.0167140939491928
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.007170529551399668,
+       0.17209270923359204
+      ],
+      [
+       19,
+       32,
+       0.563854896786137,
+       1.0409628863744067
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.3444573861224689,
+       1.0333721583674067
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       16,
+       20,
+       0.17006146759331897,
+       1.0203688055599138
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.3812676957816294,
+       1.0167138554176784
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.006604642984994781,
+       0.15851143163987474
+      ],
+      [
+       19,
+       32,
+       0.5626498108419199,
+       1.0387381123235444
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 0.0,
+    "new": 0.0002546311540996292
+   }
+  },
+  "Walk_Loop_Shared_Upright": {
+   "frames": 33,
+   "joint_direction_deg": {
+    "max": 10.81245830614304,
+    "mean": 2.050514954552555,
+    "p95": 5.907553501341244,
+    "worst": "thumb_03_l->thumb_04_leaf_l @ f28"
+   },
+   "joint_direction_deg_without_fingers": {
+    "max": 6.2559348878416206,
+    "mean": 0.6434327237148427
+   },
+   "end_effector_error": {
+    "hand_l": {
+     "max_mm": 30.026122695979105,
+     "mean_mm": 21.699404423915887,
+     "worst_frame": 2
+    },
+    "hand_r": {
+     "max_mm": 15.448671585529949,
+     "mean_mm": 8.785705542927822,
+     "worst_frame": 18
+    },
+    "lowerarm_l": {
+     "max_mm": 14.607073615030558,
+     "mean_mm": 12.059174071194645,
+     "worst_frame": 32
+    },
+    "lowerarm_r": {
+     "max_mm": 7.251342897179191,
+     "mean_mm": 2.461812176500103,
+     "worst_frame": 1
+    },
+    "calf_l": {
+     "max_mm": 42.19693396948007,
+     "mean_mm": 23.377921694191137,
+     "worst_frame": 18
+    },
+    "calf_r": {
+     "max_mm": 31.24402937191519,
+     "mean_mm": 21.08867150611322,
+     "worst_frame": 31
+    },
+    "foot_l": {
+     "max_mm": 18.956531466334596,
+     "mean_mm": 5.927640475460143,
+     "worst_frame": 21
+    },
+    "foot_r": {
+     "max_mm": 18.914490939389932,
+     "mean_mm": 7.084370750305975,
+     "worst_frame": 5
+    },
+    "ball_l": {
+     "max_mm": 6.145343184764704,
+     "mean_mm": 0.8394689707751867,
+     "worst_frame": 21
+    },
+    "ball_r": {
+     "max_mm": 6.125181913520859,
+     "mean_mm": 0.9015959285434828,
+     "worst_frame": 5
+    }
+   },
+   "stances": {
+    "old": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.34418266745552345,
+       1.0325480023665703
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       16,
+       19,
+       0.12857831742435502,
+       1.0286265393948402
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.38126778523094723,
+       1.0167140939491928
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.007170529551399668,
+       0.17209270923359204
+      ],
+      [
+       19,
+       32,
+       0.563854896786137,
+       1.0409628863744067
+      ]
+     ]
+    },
+    "new": {
+     "foot_l": [
+      [
+       0,
+       8,
+       0.3444573861224689,
+       1.0333721583674067
+      ],
+      [
+       32,
+       32,
+       0.0,
+       0.0
+      ]
+     ],
+     "foot_r": [
+      [
+       16,
+       20,
+       0.17006146759331897,
+       1.0203688055599138
+      ]
+     ],
+     "ball_l": [
+      [
+       4,
+       13,
+       0.3812676957816294,
+       1.0167138554176784
+      ]
+     ],
+     "ball_r": [
+      [
+       0,
+       1,
+       0.006604642984994781,
+       0.15851143163987474
+      ],
+      [
+       19,
+       32,
+       0.5626498108419199,
+       1.0387381123235444
+      ]
+     ]
+    }
+   },
+   "loop_closure_mm": {
+    "old": 0.0,
+    "new": 8.33000234328132e-05
+   }
+  }
+ },
+ "prop_spans_all_actions_m": {
+  "actions": 9,
+  "samples": 817,
+  "spans": {
+   "Byzantine_Right_Hand_Spear": {
+    "x": [
+     0.09679672352957419,
+     0.09679693039237493
+    ],
+    "y": [
+     0.03799995057152115,
+     0.038000048627915596
+    ],
+    "z": [
+     2.8600019589369805,
+     2.86000430889572
+    ]
+   },
+   "Byzantine_Left_Forearm_Shield": {
+    "x": [
+     0.6119998016158905,
+     0.6120001927105029
+    ],
+    "y": [
+     0.37025514123511394,
+     0.37025544696834817
+    ],
+    "z": [
+     1.091999542264097,
+     1.0920003051469733
+    ]
+   },
+   "Byzantine_Fitted_Helmet": {
+    "x": [
+     0.2832836775006293,
+     0.28328384611513774
+    ],
+    "y": [
+     0.3685014910075848,
+     0.36850183790420366
+    ],
+    "z": [
+     0.40510356859034835,
+     0.4051039709105999
+    ]
+   }
+  }
+ },
+ "manifest_migration_check": {
+  "right_palm_shaft_grip": {
+   "origin_mm": 6.664001874625056e-05,
+   "deg": 0.0
+  },
+  "left_forearm_shield_strap": {
+   "origin_mm": 1.4901161193847656e-05,
+   "deg": 0.0
+  },
+  "upper_back_shield_sling": {
+   "origin_mm": 2.546585164964199e-07,
+   "deg": 0.0
+  },
+  "head_helmet_seat": {
+   "origin_mm": 0.00011947751610025744,
+   "deg": 0.0
+  }
+ },
+ "manifest_vs_saved_placement": {
+  "Byzantine_Left_Forearm_Shield": {
+   "body_socket": "left_forearm_shield_strap",
+   "origin_mm": 1.5424216657917644,
+   "deg": 0.0
+  },
+  "Byzantine_Fitted_Helmet": {
+   "body_socket": "head_helmet_seat",
+   "origin_mm": 0.002397018119560222,
+   "deg": 0.0
+  },
+  "Byzantine_Right_Hand_Spear": {
+   "body_socket": "right_palm_shaft_grip",
+   "origin_mm": 62.273575649689924,
+   "deg": 0.0
+  }
+ },
+ "loadout": {
+  "new": {
+   "drift_mm_deg": {
+    "Byzantine_Right_Hand_Spear": [
+     0.00017943374184954607,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.00024027400458748784,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0002391796647683366,
+     360.00001001791264
+    ]
+   },
+   "length_m": {
+    "Byzantine_Right_Hand_Spear": {
+     "standing": 2.86,
+     "min": 2.86,
+     "max": 2.86
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.092,
+     "max": 1.092
+    },
+    "Byzantine_Fitted_Helmet": {
+     "standing": 0.4051,
+     "min": 0.4051,
+     "max": 0.4051
+    }
+   },
+   "pairs": {
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+     "standing": 230,
+     "Byzantine_Spear_Guard_Idle": [
+      230,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      230,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      230,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      230,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 13,
+     "Byzantine_Spear_Guard_Idle": [
+      13,
+      6
+     ],
+     "Byzantine_Walk_Carry": [
+      13,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      13,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      13,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+     "standing": 113,
+     "Byzantine_Spear_Guard_Idle": [
+      236,
+      7
+     ],
+     "Byzantine_Walk_Carry": [
+      113,
+      7
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      113,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      110,
+      1
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+     "standing": 103,
+     "Byzantine_Spear_Guard_Idle": [
+      107,
+      44
+     ],
+     "Byzantine_Walk_Carry": [
+      105,
+      9
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      103,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      107,
+      19
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+     "standing": 97,
+     "Byzantine_Spear_Guard_Idle": [
+      98,
+      43
+     ],
+     "Byzantine_Walk_Carry": [
+      97,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      97,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      97,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    }
+   },
+   "tag": "new",
+   "frames": [
+    "art/shared_humanoid/candidates/uniform_scale/attachment_frames_uniform.json",
+    "art/shared_humanoid/candidates/uniform_scale/gear_frames_uniform.json"
+   ],
+   "drift_mm_deg_wrapped": {
+    "Byzantine_Right_Hand_Spear": [
+     0.00017943374184954607,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.00024027400458748784,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0002391796647683366,
+     1.0017912643434101e-05
+    ]
+   }
+  },
+  "old": {
+   "drift_mm_deg": {
+    "Byzantine_Right_Hand_Spear": [
+     0.00025506679368948477,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.0003591767189858541,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0005203435162024565,
+     0.0
+    ]
+   },
+   "length_m": {
+    "Byzantine_Right_Hand_Spear": {
+     "standing": 2.86,
+     "min": 2.86,
+     "max": 3.1706
+    },
+    "Byzantine_Left_Forearm_Shield": {
+     "standing": 1.092,
+     "min": 1.091,
+     "max": 1.0941
+    },
+    "Byzantine_Fitted_Helmet": {
+     "standing": 0.4051,
+     "min": 0.4043,
+     "max": 0.4072
+    }
+   },
+   "pairs": {
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Arms": {
+     "standing": 230,
+     "Byzantine_Spear_Guard_Idle": [
+      230,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      230,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      230,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      230,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Right_Hand_Spear|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Body": {
+     "standing": 13,
+     "Byzantine_Spear_Guard_Idle": [
+      13,
+      4
+     ],
+     "Byzantine_Walk_Carry": [
+      13,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      13,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      13,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Left_Forearm_Shield|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Leather_Forearm_Band|Byzantine_Quilted_Cuirass": {
+     "standing": 113,
+     "Byzantine_Spear_Guard_Idle": [
+      236,
+      25
+     ],
+     "Byzantine_Walk_Carry": [
+      113,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      113,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      118,
+      3
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_lower_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Body": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|CC0_Head_Only": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Shield_Band_upper_Rivet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Arms": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Body": {
+     "standing": 103,
+     "Byzantine_Spear_Guard_Idle": [
+      107,
+      18
+     ],
+     "Byzantine_Walk_Carry": [
+      103,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      103,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      103,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Legs": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Male_Peasant_Feet": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|CC0_Head_Only": {
+     "standing": 97,
+     "Byzantine_Spear_Guard_Idle": [
+      98,
+      13
+     ],
+     "Byzantine_Walk_Carry": [
+      97,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      97,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      97,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_L": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Padded_Sleeve_R": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Mail_Gorget": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    },
+    "Byzantine_Fitted_Helmet|Byzantine_Quilted_Cuirass": {
+     "standing": 0,
+     "Byzantine_Spear_Guard_Idle": [
+      0,
+      0
+     ],
+     "Byzantine_Walk_Carry": [
+      0,
+      0
+     ],
+     "Byzantine_Spear_Underarm_Thrust": [
+      0,
+      0
+     ],
+     "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": [
+      0,
+      0
+     ]
+    }
+   },
+   "tag": "old",
+   "frames": [
+    "art/shared_humanoid/candidates/attachment_socket_pilot/attachment_frames.json",
+    "art/shared_humanoid/candidates/gear_loadout_pilot/gear_frames.json"
+   ],
+   "drift_mm_deg_wrapped": {
+    "Byzantine_Right_Hand_Spear": [
+     0.00025506679368948477,
+     0.0
+    ],
+    "Byzantine_Left_Forearm_Shield": [
+     0.0003591767189858541,
+     0.0
+    ],
+    "Byzantine_Fitted_Helmet": [
+     0.0005203435162024565,
+     0.0
+    ]
+   }
+  }
+ },
+ "failures": [],
+ "validate_s": 15.6
+}
