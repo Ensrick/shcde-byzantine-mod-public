@@ -13,7 +13,7 @@ assert {obj.name for obj in bpy.data.objects if obj.name.startswith("Male_Peasan
 }
 body = bpy.data.objects["Male_Peasant_Body"]
 assert body.get("shared_tunic_hem_extended") is True
-assert len(body.data.vertices) == 2956
+assert len(body.data.vertices) == 2932
 assert min(vertex.co.z for vertex in body.data.vertices) < 0.70
 buckle = bpy.data.objects["Shared_Humanoid_Rectangular_Buckle"]
 assert buckle.parent is rig and len(buckle.data.polygons) > 0

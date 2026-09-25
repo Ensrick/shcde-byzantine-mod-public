@@ -1,4 +1,4 @@
-"""Extend the CC0 Peasant tunic into a loose, rigged knee-near skirt.
+"""Lengthen the Peasant tunic and add a straighter lower cloth layer.
 
 Call :func:`extend_tunic_hem` after importing Male_Peasant.gltf and before
 rendering or saving the shared humanoid.  This module changes the existing
@@ -8,17 +8,16 @@ not depend on the source mesh's vertex indices.  Blender 4.4 is supported.
 
 from __future__ import annotations
 
-from math import atan2, cos, sin
-
 import bmesh
 from mathutils import Vector
 
 
-HEM_Z = 0.670  # Rig-local, before the shared model's global 0.9 Z scaling.
+HEM_Z = 0.665  # Rig-local, before the shared model's global 0.9 Z scaling.
+OUTER_SKIRT_ANCHOR_Z = 1.100
 
 
 def _hem_chains(bm):
-    """Find the source tunic's two open front flaps and one back hem."""
+    """Find the full boundaries of the source front and back cloth panels."""
     boundary = {
         edge
         for edge in bm.edges
@@ -69,30 +68,69 @@ def _hem_chains(bm):
 
 
 def _fabric_uv(co, row):
-    # A linen-only patch of the source Peasant atlas.  The old brown hem UV is
-    # remapped below so it does not leave a misplaced dark stripe mid-skirt.
+    # A linen-only patch of the source Peasant atlas for the lower layer.
     return Vector((0.230 + 0.30 * co.x, (0.555, 0.470, 0.395)[row]))
+
+
+def _lengthen_outer_skirt(chains):
+    """Stretch the original cloth islands below the belt, keeping their trim."""
+    islands = []
+    visited = set()
+    for chain in chains:
+        seed = chain[0]
+        if seed in visited:
+            continue
+        island = {seed}
+        pending = [seed]
+        visited.add(seed)
+        while pending:
+            vertex = pending.pop()
+            for edge in vertex.link_edges:
+                neighbor = edge.other_vert(vertex)
+                if neighbor not in visited:
+                    visited.add(neighbor)
+                    island.add(neighbor)
+                    pending.append(neighbor)
+        islands.append(island)
+    if sorted(len(island) for island in islands) != [491, 593]:
+        raise ValueError("Could not isolate the original tunic cloth panels")
+    for island in islands:
+        for vertex in island:
+            if vertex.co.z < OUTER_SKIRT_ANCHOR_Z:
+                # The source upper skirt remains the visible outer layer.
+                # Its back is shorter in the original, so it needs more
+                # lengthening to finish at a similar mid-thigh level.
+                stretch = 1.55 + 0.45 * min(1.0, max(0.0, (vertex.co.y + 0.10) / 0.24))
+                depth = min(1.0, max(0.0, (OUTER_SKIRT_ANCHOR_Z - vertex.co.z) / 0.17))
+                if abs(vertex.co.x) > 0.03:
+                    vertex.co.x += (0.022 if vertex.co.x > 0 else -0.022) * depth
+                if vertex.co.y < -0.02:
+                    vertex.co.y -= 0.060 * depth
+                elif vertex.co.y > 0.03:
+                    vertex.co.y += 0.035 * depth
+                vertex.co.z = OUTER_SKIRT_ANCHOR_Z + (
+                    vertex.co.z - OUTER_SKIRT_ANCHOR_Z
+                ) * stretch
+
+
+def _lower_hem_arc(chain):
+    # Each source outline has two edge segments on either side of the actual
+    # hem.  Extruding those side/slit edges creates faces over the upper skirt.
+    # The middle arc alone follows the bottom of each original cloth panel.
+    return chain[2:-2]
 
 
 def _new_position(original, fraction):
     x, y, z = original
-    angle = atan2(y - 0.025, x)
-    wave = 0.006 * cos(4.0 * angle + 0.4)
     front = y < 0.0
-    # Keep a shallow front split, open enough for leg motion, rather than
-    # pulling the source's two front flaps together into a closed cylinder.
-    center_split = (0.075 * max(0.0, 1.0 - abs(x) / 0.075)) if front else 0.0
-    target_z = HEM_Z + 0.20 * (z - 0.950) + center_split + wave
-    flare = 1.0 + 0.30 * fraction
-    out_y = 0.025 + (y - 0.025) * flare + (-0.010 if front else 0.006) * fraction
-    if front:
-        # Let the longer front flaps hang just ahead of the thighs during the
-        # walk cycle, rather than intersecting the trousers at full stride.
-        out_y -= 0.035 * fraction * min(1.0, max(0.0, -out_y / 0.10))
+    # A level hem gives the front slit square corners.  Keep the lower layer
+    # close to the upper skirt's width instead of making a bell silhouette.
+    radial = 1.0 + 0.04 * fraction + 0.04 * fraction * fraction
+    out_y = y - 0.020 * fraction if front else y + 0.018 * fraction - 0.004 * fraction * fraction
     return Vector((
-        x * flare,
+        x * radial,
         out_y,
-        z + (target_z - z) * fraction,
+        z + (HEM_Z - z) * fraction,
     ))
 
 
@@ -123,7 +161,7 @@ def _quad(bm, edge, a, b, new_a, new_b, uv_layer, row_a, row_b):
 
 
 def extend_tunic_hem(body):
-    """Lengthen ``Male_Peasant_Body`` close to the knees.
+    """Lengthen the original skirt and its lower layer close to the knees.
 
     Returns a count dictionary.  The new surface shares the source armature,
     material, UV atlas, and vertex groups; it is attached to the old hem.
@@ -144,20 +182,12 @@ def extend_tunic_hem(body):
 
     try:
         chains = _hem_chains(bm)
-        original_verts = {vertex for chain in chains for vertex in chain}
-        original_faces = {face for vertex in original_verts for face in vertex.link_faces}
-
-        # The imported short tunic puts a dark edging exactly on its old hem.
-        # Once this edge becomes an internal seam, remap only its border UVs
-        # onto the source atlas's linen patch.  Belt/placket UVs stay intact.
-        for face in original_faces:
-            for loop in face.loops:
-                if loop.vert in original_verts:
-                    loop[uv_layer].uv = _fabric_uv(loop.vert.co, 0)
+        _lengthen_outer_skirt(chains)
 
         added_vertices = 0
         added_faces = 0
-        for chain in chains:
+        for outline in chains:
+            chain = _lower_hem_arc(outline)
             middle = {}
             bottom = {}
             for source in chain:
