@@ -1,0 +1,219 @@
+"""Build a plain CC0 tunic-and-trousers human for Hoplite anatomy tests.
+
+Run with Blender in background mode. This isolated proof never writes game data.
+"""
+
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+
+HERE = Path(__file__).resolve().parent
+OUTFIT = HERE.parent / "assembled_proof" / "assets" / "Male_Peasant.gltf"
+BASE = HERE.parent / "human_base_proof" / "assets"
+REVIEW = HERE / "review"
+REVIEW.mkdir(parents=True, exist_ok=True)
+
+
+def import_gltf(path):
+    previous = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    items = list(set(bpy.data.objects) - previous)
+    valid = []
+    for obj in items:
+        if obj.type == "MESH" and obj.name.startswith("Icosphere"):
+            bpy.data.objects.remove(obj, do_unlink=True)
+        else:
+            valid.append(obj)
+    return valid
+
+
+def bind_to_rig(obj, rig):
+    world = obj.matrix_world.copy()
+    obj.parent = rig
+    obj.matrix_world = world
+    for modifier in obj.modifiers:
+        if modifier.type == "ARMATURE":
+            modifier.object = rig
+            modifier.use_deform_preserve_volume = True
+
+
+def retain_head_only(body, cutoff=1.535):
+    """Keep the face and neck, removing the base mesh under the tunic."""
+    bm = bmesh.new()
+    bm.from_mesh(body.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < cutoff], context="VERTS")
+    bm.to_mesh(body.data)
+    bm.free()
+    body.data.update()
+
+
+def flat_material(name, color):
+    material = bpy.data.materials.new(name)
+    material.diffuse_color = (*color, 1)
+    material.use_nodes = True
+    shader = material.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Base Color"].default_value = (*color, 1)
+    shader.inputs["Roughness"].default_value = 0.82
+    return material
+
+
+def set_action(rig, name):
+    action = bpy.data.actions[name]
+    rig.animation_data_create()
+    for track in rig.animation_data.nla_tracks:
+        track.mute = True
+    rig.animation_data.action = action
+    rig.animation_data.action_slot = action.slots[0]
+    return action
+
+
+def bake_rotations(target_rig, source_rig, source_name, target_name):
+    """Preserve target rest positions; raw UAL actions distort outfit shoulders."""
+    source_action = set_action(source_rig, source_name)
+    target_action = bpy.data.actions.new(target_name)
+    target_action.use_fake_user = True
+    target_rig.animation_data_create().action = target_action
+    scene = bpy.context.scene
+    for frame in range(round(source_action.frame_range[1]) + 1):
+        scene.frame_set(frame)
+        for name, source in source_rig.pose.bones.items():
+            target = target_rig.pose.bones[name]
+            target.rotation_mode = "QUATERNION"
+            target.rotation_quaternion = source.rotation_quaternion.copy()
+            target.location = source.location.copy() if name == "pelvis" else (0, 0, 0)
+            target.scale = (1, 1, 1)
+            target.keyframe_insert(data_path="rotation_quaternion", frame=frame)
+            if name == "pelvis":
+                target.keyframe_insert(data_path="location", frame=frame)
+    return target_action
+
+
+def activate(rig, action, frame):
+    rig.animation_data.action = action
+    rig.animation_data.action_slot = action.slots[0]
+    bpy.context.scene.frame_set(frame)
+
+
+def studio():
+    scene = bpy.context.scene
+    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.render.resolution_x = 800
+    scene.render.resolution_y = 1000
+    scene.render.resolution_percentage = 100
+    scene.render.image_settings.file_format = "PNG"
+    scene.render.image_settings.color_mode = "RGBA"
+    scene.render.image_settings.compression = 15
+    scene.render.film_transparent = False
+    scene.view_settings.view_transform = "AgX"
+    world = bpy.data.worlds.new("Neutral studio")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs["Color"].default_value = (0.60, 0.65, 0.68, 1)
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.6
+    scene.world = world
+    for name, location, power, size in (
+        ("Key", (-3.5, -4.0, 5.5), 460, 3.0),
+        ("Fill", (3.5, -2.0, 3.0), 180, 4.0),
+        ("Rim", (0.0, 3.0, 4.0), 290, 3.0),
+    ):
+        light = bpy.data.lights.new(name, "AREA")
+        light.energy = power
+        light.shape = "DISK"
+        light.size = size
+        obj = bpy.data.objects.new(name, light)
+        bpy.context.collection.objects.link(obj)
+        obj.location = location
+        obj.rotation_euler = (Vector((0, 0, 0.9)) - obj.location).to_track_quat("-Z", "Y").to_euler()
+    ground = flat_material("Ground", (0.28, 0.32, 0.34))
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -0.012))
+    bpy.context.object.name = "Ground"
+    bpy.context.object.data.materials.append(ground)
+    camera_data = bpy.data.cameras.new("Review camera")
+    camera_data.type = "ORTHO"
+    camera_data.ortho_scale = 2.5
+    camera = bpy.data.objects.new("Review camera", camera_data)
+    bpy.context.collection.objects.link(camera)
+    scene.camera = camera
+    return scene
+
+
+def render_view(name, location):
+    scene = bpy.context.scene
+    camera = scene.camera
+    camera.location = location
+    camera.rotation_euler = (Vector((0, 0, 0.98)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+    scene.render.filepath = str(REVIEW / name)
+    bpy.ops.render.render(write_still=True)
+    print("RENDER", scene.render.filepath)
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    outfit = import_gltf(OUTFIT)
+    rig = next(obj for obj in outfit if obj.type == "ARMATURE")
+    rig.name = "Plain_Peasant_CC0_Rig"
+    required = {"Male_Peasant_Arms", "Male_Peasant_Body", "Male_Peasant_Legs", "Male_Peasant_Feet"}
+    assert required == {obj.name for obj in outfit if obj.type == "MESH"}
+    assert len(rig.data.bones) == 65
+
+    base = import_gltf(BASE / "Superhero_Male_FullBody.gltf")
+    base_rig = next(obj for obj in base if obj.type == "ARMATURE")
+    assert {b.name for b in base_rig.data.bones} == {b.name for b in rig.data.bones}
+    for obj in base:
+        if obj.type != "MESH":
+            continue
+        if obj.name == "SuperHero_Male":
+            retain_head_only(obj)
+            obj.name = "CC0_Head_Only"
+            obj.data.materials.clear()
+            obj.data.materials.append(flat_material("Warm tan skin", (0.48, 0.31, 0.22)))
+        elif obj.name in ("Eyes", "Eyebrows"):
+            obj.name = "CC0_" + obj.name
+            if obj.name == "CC0_Eyebrows":
+                obj.data.materials.clear()
+                obj.data.materials.append(flat_material("Dark eyebrows", (0.10, 0.06, 0.04)))
+        else:
+            bpy.data.objects.remove(obj, do_unlink=True)
+            continue
+        bind_to_rig(obj, rig)
+    bpy.data.objects.remove(base_rig, do_unlink=True)
+
+    actions = import_gltf(BASE / "UAL1_Standard.glb")
+    source_rig = next(obj for obj in actions if obj.type == "ARMATURE")
+    assert {b.name for b in source_rig.data.bones} == {b.name for b in rig.data.bones}
+    for obj in actions:
+        if obj.type == "MESH":
+            obj.hide_render = True
+    source_rig.hide_render = True
+
+    idle = bake_rotations(rig, source_rig, "Idle_Loop", "Idle_Loop_Plain_Body_Retargeted")
+    walk = bake_rotations(rig, source_rig, "Walk_Loop", "Walk_Loop_Plain_Body_Retargeted")
+    scene = studio()
+    activate(rig, idle, 16)
+    render_view("idle_front.png", (0, -5.0, 1.9))
+    render_view("idle_three_quarter.png", (2.4, -4.8, 2.0))
+    render_view("idle_back.png", (0, 5.0, 1.9))
+    activate(rig, walk, 8)
+    render_view("walk_frame8.png", (2.4, -4.8, 2.0))
+    activate(rig, walk, 20)
+    render_view("walk_frame20.png", (2.4, -4.8, 2.0))
+
+    for obj in actions:
+        bpy.data.objects.remove(obj, do_unlink=True)
+    for action in list(bpy.data.actions):
+        if action not in (idle, walk):
+            bpy.data.actions.remove(action)
+    bpy.ops.outliner.orphans_purge(do_recursive=True)
+    for image in bpy.data.images:
+        if image.source == "FILE" and image.users:
+            image.pack()
+    activate(rig, idle, 16)
+    render_view("saved_pose_preview.png", (2.4, -4.8, 2.0))
+    bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "plain_body_proof.blend"))
+    print("SAVED", HERE / "plain_body_proof.blend")
+
+
+if __name__ == "__main__":
+    main()
