@@ -4,6 +4,9 @@ This is an **isolated candidate** made from the approved
 `art/hoplite/shared_spearman/shared_spearman.blend`. It changes only the spear's
 attachment frame and adds render-hidden scene markers. The body, hand/finger
 mesh, rig, actions, armor, helmet, shield and approved blend remain unchanged.
+The author rejected its visible grasp: the lower fingers still pass through
+the shaft and the knuckles are tilted. Keep this file as a wrist-placement
+baseline, **not** a finished hand grip.
 
 The source spear was placed relative to `hand_r.head`, which is the wrist.
 Its shaft center was only 35 mm along the hand's local palm direction. The
@@ -18,8 +21,12 @@ In the [front](review/palm_final_front.png), [wrist side](review/palm_final_wris
 [finger side](review/palm_final_finger_side.png), and [top](review/palm_final_top.png)
 standing close-ups, the shaft runs through the curled-finger area rather than
 emerging from the wrist. The [old wrist-side view](review/source_wrist_side.png)
-shows the original error. Some finger/shaft geometry overlaps, as the author
-currently permits; **this is not a collision-clean grasp**.
+shows the original error. This candidate's finger/shaft overlap exceeds the
+author's tolerance. The strict [`validate_grasp.py`](validate_grasp.py) reports
+a 33.56° knuckle-to-shaft angle and sampled maximum intrusion of 8.29 mm for
+the ring finger and 6.24 mm for the pinky (also deeper intrusion for the
+index and middle). It deliberately exits with failure here. See
+[`grasp_quality.json`](grasp_quality.json).
 
 `validate_candidate.py` reopened the saved `.blend` and tested every keyed and
 half-frame sample of the existing idle (121 samples), walk (65), and underarm
@@ -63,6 +70,8 @@ $pilot = 'art/shared_humanoid/candidates/attachment_socket_pilot'
 & $blenderExe --background -t 2 --factory-startup --python-exit-code 1 $source --python "$pilot/calibrate_frames.py"
 & $blenderExe --background -t 2 --factory-startup --python-exit-code 1 $source --python "$pilot/build_candidate.py"
 & $blenderExe --background -t 2 --factory-startup --python-exit-code 1 "$pilot/Byzantine_Spear_PalmSocket_CANDIDATE.blend" --python "$pilot/validate_candidate.py"
+# Expected to fail for this rejected grip; it writes grasp_quality.json first:
+& $blenderExe --background -t 2 --factory-startup --python-exit-code 1 "$pilot/Byzantine_Spear_PalmSocket_CANDIDATE.blend" --python "$pilot/validate_grasp.py"
 & $blenderExe --background -t 2 --factory-startup --python-exit-code 1 "$pilot/Byzantine_Spear_PalmSocket_CANDIDATE.blend" --python "$pilot/test_fresh_prop.py"
 & $blenderExe --background -t 2 --factory-startup --python-exit-code 1 "$pilot/Byzantine_Spear_PalmSocket_CANDIDATE.blend" --python "$pilot/render_action_grip.py"
 ```

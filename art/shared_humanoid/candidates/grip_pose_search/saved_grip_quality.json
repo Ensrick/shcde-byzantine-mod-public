@@ -1,0 +1,78 @@
+{
+  "knuckle_axis_error_deg": 2.8048410883278314,
+  "max_knuckle_error_deg": 10.0,
+  "grip_half_span_m": 0.07,
+  "finger_intrusion": {
+    "index": {
+      "sampled_vertices": 176,
+      "sampled_vertices_in_grip_span": 176,
+      "inside_shaft_vertices": 0,
+      "surface_contact_vertices": 1,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0
+    },
+    "middle": {
+      "sampled_vertices": 175,
+      "sampled_vertices_in_grip_span": 175,
+      "inside_shaft_vertices": 3,
+      "surface_contact_vertices": 5,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.001711652450927928
+    },
+    "ring": {
+      "sampled_vertices": 187,
+      "sampled_vertices_in_grip_span": 187,
+      "inside_shaft_vertices": 0,
+      "surface_contact_vertices": 3,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0
+    },
+    "pinky": {
+      "sampled_vertices": 200,
+      "sampled_vertices_in_grip_span": 177,
+      "inside_shaft_vertices": 0,
+      "surface_contact_vertices": 4,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0
+    },
+    "thumb": {
+      "sampled_vertices": 220,
+      "sampled_vertices_in_grip_span": 220,
+      "inside_shaft_vertices": 10,
+      "surface_contact_vertices": 23,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0011380985274505283
+    }
+  },
+  "palm_forearm_intrusion": {
+    "palm": {
+      "sampled_vertices": 194,
+      "sampled_vertices_in_grip_span": 163,
+      "inside_shaft_vertices": 0,
+      "surface_contact_vertices": 0,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0,
+      "min_sampled_surface_clearance_m": 0.04632537430524826
+    },
+    "forearm": {
+      "sampled_vertices": 341,
+      "sampled_vertices_in_grip_span": 165,
+      "inside_shaft_vertices": 0,
+      "surface_contact_vertices": 0,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0,
+      "min_sampled_surface_clearance_m": 0.08963425076007843
+    }
+  },
+  "max_allowed_sampled_finger_overlap_m": 0.002,
+  "max_allowed_sampled_palm_overlap_m": 0.002,
+  "min_required_forearm_clearance_m": 0.0,
+  "passes_numeric_grip_gate": true,
+  "numeric_limitations": "Vertex and finite centerline samples are not continuous collision proof; surface contact is not proof of a secure wrap; skin weights and face selection only approximate anatomy. Review close-ups.",
+  "world_vertical_knuckle_error_deg": 4.326037341497799,
+  "spear_axis_world_vertical_error_deg": 1.7512244312547152,
+  "socket_world_position_error_m": 1.228781230931777e-07,
+  "marker_world_position_error_m": 6.664001874625056e-08,
+  "source_blend": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\grip_pose_search\\Byzantine_Spear_AlignedKnuckles_CANDIDATE.blend",
+  "static_only": true
+}

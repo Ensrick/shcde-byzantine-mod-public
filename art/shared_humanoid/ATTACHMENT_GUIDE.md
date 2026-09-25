@@ -61,15 +61,28 @@ shows this exact call and adds the three readable scene markers.
    handle placement on the **evaluated skinned mesh**, not just bone positions.
 5. Reopen the saved candidate and test the grip at every keyed frame and
    half-frame of each action. Validate socket drift, wrist/forearm keep-out,
-   and any deliberately tolerated overlap with the curled fingers. Then review
+   **knuckle-row alignment** and per-finger intrusion with
+   [`grip_quality.py`](../tools/grip_quality.py). Its initial limits are 10°
+   for alignment and 2 mm maximum sampled overlap per finger. Then review
    game-size frames and all eight facings before calling the asset ready.
 
-The current `right_palm_shaft_grip` is a **static candidate for this 33 mm
-spear**, not a universal hand socket. The user's current tolerance allows some
-finger/haft overlap. It does not allow the shaft through the wrist. The
+The first `right_palm_shaft_grip` is a **rejected visual candidate for this
+33 mm spear**, not a universal hand socket. Its wrist clearance passes, but
+the author observed excessive lower-finger intersection and a diagonal
+knuckle row. The [strict grasp report](candidates/attachment_socket_pilot/grasp_quality.json)
+quantifies both failures. The user's tolerance allows a little finger/haft
+overlap, not a shaft through the fingers or wrist. The
 [pilot README](candidates/attachment_socket_pilot/README.md) records the
 geometry measurement and the remaining visual review. No shield-hand grip,
 bow grip, sword draw, or new attack has been approved by this work.
+
+The [aligned-knuckle candidate](candidates/grip_pose_search/README.md) corrects
+this **at the standing pose** with a coupled shoulder/elbow/wrist solve and
+small coordinated finger-bone opening. Its saved file passes the numeric grip
+preflight and includes a new hand-local socket, but the idle, walk, thrust,
+and sprite facings still need transfer and review. Never infer animation
+approval from a one-frame geometry result. The [Claude handoff](CLAUDE_GRIP_HANDOFF.md)
+sets out the remaining work.
 
 Do not change `anatomy_map.json` merely to add sockets: the approved spearman
 blend records its hash. Keep attachment frames in a separate manifest until

@@ -1,0 +1,13 @@
+__pycache__/
+*.blend1
+*.csv
+arm_ik_report.json
+inspect_*.py
+render_best.py
+render_finger_bases.py
+render_thumb.py
+scan_*.py
+review/*.png
+!review/grip_front.png
+!review/grip_finger_side.png
+!review/grip_wrist_side.png

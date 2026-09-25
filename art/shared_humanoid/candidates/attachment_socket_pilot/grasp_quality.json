@@ -1,0 +1,72 @@
+{
+  "knuckle_axis_error_deg": 33.55788735462072,
+  "max_knuckle_error_deg": 10.0,
+  "grip_half_span_m": 0.07,
+  "finger_intrusion": {
+    "index": {
+      "sampled_vertices": 176,
+      "sampled_vertices_in_grip_span": 176,
+      "inside_shaft_vertices": 83,
+      "surface_contact_vertices": 24,
+      "deep_penetration_vertices": 68,
+      "deepest_sampled_overlap_m": 0.013763232403557674
+    },
+    "middle": {
+      "sampled_vertices": 175,
+      "sampled_vertices_in_grip_span": 175,
+      "inside_shaft_vertices": 34,
+      "surface_contact_vertices": 14,
+      "deep_penetration_vertices": 27,
+      "deepest_sampled_overlap_m": 0.014722860248829222
+    },
+    "ring": {
+      "sampled_vertices": 187,
+      "sampled_vertices_in_grip_span": 187,
+      "inside_shaft_vertices": 34,
+      "surface_contact_vertices": 20,
+      "deep_penetration_vertices": 24,
+      "deepest_sampled_overlap_m": 0.00829366060224433
+    },
+    "pinky": {
+      "sampled_vertices": 200,
+      "sampled_vertices_in_grip_span": 200,
+      "inside_shaft_vertices": 5,
+      "surface_contact_vertices": 7,
+      "deep_penetration_vertices": 4,
+      "deepest_sampled_overlap_m": 0.006236642963714916
+    },
+    "thumb": {
+      "sampled_vertices": 220,
+      "sampled_vertices_in_grip_span": 220,
+      "inside_shaft_vertices": 26,
+      "surface_contact_vertices": 23,
+      "deep_penetration_vertices": 15,
+      "deepest_sampled_overlap_m": 0.004740531451314053
+    }
+  },
+  "palm_forearm_intrusion": {
+    "palm": {
+      "sampled_vertices": 194,
+      "sampled_vertices_in_grip_span": 194,
+      "inside_shaft_vertices": 0,
+      "surface_contact_vertices": 0,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0,
+      "min_sampled_surface_clearance_m": 0.004837123587727546
+    },
+    "forearm": {
+      "sampled_vertices": 341,
+      "sampled_vertices_in_grip_span": 215,
+      "inside_shaft_vertices": 0,
+      "surface_contact_vertices": 0,
+      "deep_penetration_vertices": 0,
+      "deepest_sampled_overlap_m": 0.0,
+      "min_sampled_surface_clearance_m": 0.07370611643791199
+    }
+  },
+  "max_allowed_sampled_finger_overlap_m": 0.002,
+  "max_allowed_sampled_palm_overlap_m": 0.002,
+  "min_required_forearm_clearance_m": 0.0,
+  "passes_numeric_grip_gate": false,
+  "numeric_limitations": "Vertex and finite centerline samples are not continuous collision proof; surface contact is not proof of a secure wrap; skin weights and face selection only approximate anatomy. Review close-ups."
+}
