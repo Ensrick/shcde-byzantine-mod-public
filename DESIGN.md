@@ -19,6 +19,8 @@ author picks them.
   shipped is our own work.
 - Voice acting: ElevenLabs. Textures: the author (ChatGPT, other image tools, Photoshop).
 - **Units must look and feel historically accurate** (author, 2026-09-24).
+- **One shared base "man" model** (author, 2026-09-24): the body built for the Hoplite is the basis
+  for every unit; gear is modular on top of it.
 
 ## Costs (current version)
 
