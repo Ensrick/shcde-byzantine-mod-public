@@ -12,6 +12,7 @@ from build_shared_spearman import lower_body_fingerprint, mesh_digest, tunic_ski
 from guard_idle import ACTION_NAME as IDLE_ACTION_NAME, validate_guard_idle
 from mail_slit_liner import LINER_NAME, validate_mail_slit_liner
 from shield_attachment import collision_count
+from spear_thrust import ACTION_NAME as THRUST_ACTION_NAME, validate_spear_thrust
 from walk_carry import ACTION_NAME as WALK_ACTION_NAME, validate_walk_carry
 
 
@@ -78,7 +79,15 @@ walk_stats = validate_walk_carry(
     bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"],
     bpy.data.objects["Ground"],
 )
-assert json.loads(scene["walk_carry_metrics"]) == walk_stats
+recorded_walk_stats = json.loads(scene["walk_carry_metrics"])
+assert recorded_walk_stats.keys() == walk_stats.keys()
+for key, expected in recorded_walk_stats.items():
+    actual = walk_stats[key]
+    if isinstance(expected, float):
+        # Reopening a Blender file can move a measured vertex by about 1 µm.
+        assert abs(expected - actual) <= 2e-6, (key, expected, actual)
+    else:
+        assert expected == actual, (key, expected, actual)
 assert not rig.animation_data or rig.animation_data.action is None
 print("VALID_WALK_CARRY", walk_stats)
 
@@ -112,6 +121,29 @@ assert not rig.animation_data or rig.animation_data.action is None
 print("VALID_GUARD_IDLE", idle_stats)
 print("VALID_IDLE_MAIL_UNDERLAYER", idle_mail_stats)
 
+thrust = bpy.data.actions[THRUST_ACTION_NAME]
+assert thrust.use_fake_user and len(thrust.slots) == 1
+thrust_stats = validate_spear_thrust(
+    rig, thrust, bpy.data.objects["Byzantine_Right_Hand_Spear"], shield, band,
+    bpy.data.objects["Byzantine_Padded_Sleeve_R"],
+    bpy.data.objects["Byzantine_Padded_Sleeve_L"], body,
+    bpy.data.objects["Byzantine_Quilted_Cuirass"],
+    bpy.data.objects["Male_Peasant_Arms"], bpy.data.objects["Ground"],
+)
+recorded_thrust_stats = json.loads(scene["spear_thrust_metrics"])
+assert recorded_thrust_stats.keys() == thrust_stats.keys()
+for key, expected in recorded_thrust_stats.items():
+    actual = thrust_stats[key]
+    if isinstance(expected, float):
+        assert abs(expected - actual) <= 2e-6, (key, expected, actual)
+    else:
+        assert expected == actual, (key, expected, actual)
+thrust_mail_stats = validate_mail_slit_liner(rig, liner, thrust, range(37))
+assert json.loads(scene["thrust_mail_liner_metrics"]) == thrust_mail_stats
+assert not rig.animation_data or rig.animation_data.action is None
+print("VALID_SPEAR_THRUST", thrust_stats)
+print("VALID_THRUST_MAIL_UNDERLAYER", thrust_mail_stats)
+
 for image in bpy.data.images:
     if image.source == "FILE" and image.users:
         assert image.packed_file, image.name
@@ -120,7 +152,9 @@ print("VALID_PACKED_IMAGES")
 for name in ("front.png", "three_quarter.png", "side.png", "back.png", "armor_detail.png",
              "shield_strap_rear.png", "sleeve_bend.png", "walk_f08_three_quarter.png",
              "walk_f20_three_quarter.png", "idle_f00_three_quarter.png",
-             "idle_f16_three_quarter.png", "idle_f45_three_quarter.png"):
+             "idle_f16_three_quarter.png", "idle_f45_three_quarter.png",
+             "thrust_f12_three_quarter.png", "thrust_f17_three_quarter.png",
+             "thrust_f21_three_quarter.png"):
     assert (HERE / "review" / name).is_file(), name
 print("VALID_REVIEW_IMAGES")
 print("VALID_LOWER_BODY_UNCHANGED")

@@ -29,15 +29,21 @@ loop, and all 61 frames keep the shield and spear clear. The
 `Byzantine_Walk_Carry` action moves the legs while holding the upper body
 in this carry pose. A small lift at the right elbow raises both hand and spear
 so the butt clears the ground throughout its 33 frames. Every frame is checked
-for shield board/band clearance from the sleeve and arm. There is still no
-attack, death, or game sprite export.
+for shield board/band clearance from the sleeve and arm. The separate
+`Byzantine_Spear_Underarm_Thrust` action adds a first spear attack: the right
+hand stages outward, pitches the spear, jabs forward, recoils, and returns to
+the saved standing pose over frames 0–36. The left arm keeps its normal shield
+guard. The spear tip advances about 17 cm during the jab. All 37 frames and
+their 36 half-frame intervals are checked for spear, sleeve, armor, body, and
+shield intersections. This is an animation proof, not a game-ready sprite set;
+death, hit, and block actions remain to be made.
 
-The [animation handoff](ANIMATION_NOTES.md) records the tested donor actions
-and the remaining grip, thrust, and death work.
+The [animation handoff](ANIMATION_NOTES.md) records the tested donor actions,
+the attack's limits, and the remaining grip and death work.
 
 The saved file opens on the standing pose. To play an action in Blender, select
 `Shared_Humanoid_CC0_Rig` and choose it in the Action Editor. The guard idle
-uses frames 0–60; the walk uses 0–32. The builder creates the walk from the
+uses frames 0–60; the walk uses 0–32, and the thrust uses 0–36. The builder creates the walk from the
 shared upright walk while holding the spine and shield arm in the carry pose;
 the right forearm lift is keyed with the hand and spear, so the shaft does not
 slide through the grip.
@@ -58,8 +64,8 @@ The [mail slit liner](mail_slit_liner.py) reuses the Hoplite's chainmail
 material on a small skinned panel visible between the cream front skirt edges.
 The source Hoplite mail skirt and mail sleeves were not fitted because they
 would cover the approved two-layer tunic and wrist-length padded sleeves. The
-liner clears the body, cuirass, and legs in standing and every carry-walk and
-guard-idle frame.
+liner clears the body, cuirass, and legs in standing and every carry-walk,
+guard-idle, and spear-thrust frame.
 
 ## Rebuild and inspect
 
@@ -73,13 +79,16 @@ Run from the repository root with Blender 4.4:
 The first command writes this directory's `.blend` and `review/front.png`,
 `review/three_quarter.png`, `review/side.png`, `review/back.png`, a shield-and-spear-hidden
 `review/armor_detail.png`, a rear close-up `review/shield_strap_rear.png`, and
-a gear-hidden `review/sleeve_bend.png` check, walk frames 8 and 20, and guard
-idle frames 0, 16, and 45. The second reopens the saved
+a gear-hidden `review/sleeve_bend.png` check, walk frames 8 and 20, guard
+idle frames 0, 16, and 45, and thrust windup, peak, and recoil frames 12, 17,
+and 21. The second reopens the saved
 file and checks the equipment bone parents, packed image textures, preview
 files, fitted nonintersecting shield board and band, skinned sleeves and torso armor,
 unchanged source hand geometry, white skirt and buckle, lower-body mesh
 geometry and standing leg pose, all 33 frames of the carry walk, and the
-front mail panel in standing, walking, and all 61 guard-idle frames. The
+front mail panel in standing, walking, all 61 guard-idle frames, and all 37
+thrust frames. The thrust validator also checks the 36 half-frame positions
+between its keyed frames for prop and garment collisions. The
 build script opens the two parent scenes as inputs and saves only here.
 
 ## Asset provenance

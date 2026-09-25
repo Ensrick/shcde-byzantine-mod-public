@@ -21,6 +21,7 @@ from armor_module import apply_torso_armor
 from guard_idle import bake_guard_idle, validate_guard_idle
 from mail_slit_liner import add_mail_slit_liner, validate_mail_slit_liner
 from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
+from spear_thrust import bake_spear_thrust, validate_spear_thrust
 from walk_carry import bake_walk_carry, validate_walk_carry
 
 SHARED_BLEND = HERE.parent.parent / "shared_humanoid" / "shared_humanoid.blend"
@@ -428,6 +429,15 @@ def main():
         bpy.data.objects["Ground"],
     )
     idle_mail_stats = validate_mail_slit_liner(rig, mail_liner, idle, range(61))
+    thrust = bake_spear_thrust(rig, equipment["Spear"])
+    thrust_stats = validate_spear_thrust(
+        rig, thrust, equipment["Spear"], equipment["Shield"], band,
+        bpy.data.objects["Byzantine_Padded_Sleeve_R"],
+        bpy.data.objects["Byzantine_Padded_Sleeve_L"],
+        bpy.data.objects["Male_Peasant_Body"], cuirass,
+        bpy.data.objects["Male_Peasant_Arms"], bpy.data.objects["Ground"],
+    )
+    thrust_mail_stats = validate_mail_slit_liner(rig, mail_liner, thrust, range(37))
     attachments = (band, *rivets)
     assert before == lower_body_fingerprint(rig), "The source trousers, boots or leg pose changed"
     assert source_arms_digest == mesh_digest(bpy.data.objects["Male_Peasant_Arms"]), "The source hands changed"
@@ -437,11 +447,13 @@ def main():
     scene["source_skirt_and_buckle_fingerprint"] = json.dumps(skirt_and_buckle_before, sort_keys=True)
     scene["source_shared_blend"] = "../../shared_humanoid/shared_humanoid.blend"
     scene["source_hoplite_blend"] = "../hoplite.blend"
-    scene["proof_kind"] = "Standing equipment, guard idle, and walk-carry art preview"
+    scene["proof_kind"] = "Standing equipment, guard idle, walk carry, and spear thrust art preview"
     scene["walk_carry_metrics"] = json.dumps(walk_stats, sort_keys=True)
     scene["mail_liner_metrics"] = json.dumps(mail_stats, sort_keys=True)
     scene["guard_idle_metrics"] = json.dumps(idle_stats, sort_keys=True)
     scene["idle_mail_liner_metrics"] = json.dumps(idle_mail_stats, sort_keys=True)
+    scene["spear_thrust_metrics"] = json.dumps(thrust_stats, sort_keys=True)
+    scene["thrust_mail_liner_metrics"] = json.dumps(thrust_mail_stats, sort_keys=True)
 
     render_views(scene)
     render_armor_detail(scene, equipment, attachments)
@@ -451,6 +463,7 @@ def main():
     render_bent_sleeve(scene, rig, equipment, attachments)
     render_action_views(scene, rig, walk, (8, 20), "walk")
     render_action_views(scene, rig, idle, (0, 16, 45), "idle")
+    render_action_views(scene, rig, thrust, (12, 17, 21), "thrust")
     for image in bpy.data.images:
         if image.source == "FILE" and image.users and image.packed_file is None:
             image.pack()
