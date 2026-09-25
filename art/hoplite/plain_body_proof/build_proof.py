@@ -60,6 +60,18 @@ def flat_material(name, color):
     return material
 
 
+def atlas_material(name, path, roughness=0.82):
+    """Restore the source atlas on the model's existing active UV map."""
+    material = flat_material(name, (0.5, 0.5, 0.5))
+    nodes = material.node_tree.nodes
+    image_node = nodes.new("ShaderNodeTexImage")
+    image_node.image = bpy.data.images.load(str(path), check_existing=True)
+    shader = nodes.get("Principled BSDF")
+    shader.inputs["Roughness"].default_value = roughness
+    material.node_tree.links.new(image_node.outputs["Color"], shader.inputs["Base Color"])
+    return material
+
+
 def set_action(rig, name):
     action = bpy.data.actions[name]
     rig.animation_data_create()
@@ -139,11 +151,11 @@ def studio():
     return scene
 
 
-def render_view(name, location):
+def render_view(name, location, target=(0, 0, 0.98)):
     scene = bpy.context.scene
     camera = scene.camera
     camera.location = location
-    camera.rotation_euler = (Vector((0, 0, 0.98)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+    camera.rotation_euler = (Vector(target) - camera.location).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = str(REVIEW / name)
     bpy.ops.render.render(write_still=True)
     print("RENDER", scene.render.filepath)
@@ -168,11 +180,13 @@ def main():
             retain_head_only(obj)
             obj.name = "CC0_Head_Only"
             obj.data.materials.clear()
-            obj.data.materials.append(flat_material("Warm tan skin", (0.48, 0.31, 0.22)))
+            obj.data.materials.append(atlas_material("CC0 Superhero Male skin", BASE / "T_Superhero_Male_Dark.png"))
         elif obj.name in ("Eyes", "Eyebrows"):
             obj.name = "CC0_" + obj.name
-            if obj.name == "CC0_Eyebrows":
-                obj.data.materials.clear()
+            obj.data.materials.clear()
+            if obj.name == "CC0_Eyes":
+                obj.data.materials.append(atlas_material("CC0 brown eyes", BASE / "T_Eye_Brown.png", 0.38))
+            else:
                 obj.data.materials.append(flat_material("Dark eyebrows", (0.10, 0.06, 0.04)))
         else:
             bpy.data.objects.remove(obj, do_unlink=True)
@@ -195,6 +209,9 @@ def main():
     render_view("idle_front.png", (0, -5.0, 1.9))
     render_view("idle_three_quarter.png", (2.4, -4.8, 2.0))
     render_view("idle_back.png", (0, 5.0, 1.9))
+    scene.camera.data.ortho_scale = 0.9
+    render_view("head_closeup.png", (0.9, -2.1, 1.85), (0, 0, 1.65))
+    scene.camera.data.ortho_scale = 2.5
     activate(rig, walk, 8)
     render_view("walk_frame8.png", (2.4, -4.8, 2.0))
     activate(rig, walk, 20)

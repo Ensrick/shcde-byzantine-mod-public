@@ -4,10 +4,10 @@ This is a **standalone anatomical reference**, not yet the Byzantine Hoplite mes
 
 ## Sources and license
 
-- [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html): `Superhero_Male_FullBody.gltf` and `.bin` from the Standard archive. The included archive license is [LICENSE_BaseCharacters.txt](assets/LICENSE_BaseCharacters.txt) (CC0 1.0; models by Quaternius).
+- [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html): `Superhero_Male_FullBody.gltf`, `.bin`, `T_Superhero_Male_Dark.png` and `T_Eye_Brown.png` from the Standard archive. The included archive license is [LICENSE_BaseCharacters.txt](assets/LICENSE_BaseCharacters.txt) (CC0 1.0; models by Quaternius).
 - [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html): `UAL1_Standard.glb` from the Standard archive. The included archive license is [LICENSE_AnimationLibrary.txt](assets/LICENSE_AnimationLibrary.txt) (CC0 1.0; models by Quaternius).
 
-The `Superhero_Male_FullBody.gltf` copy here has only its material, texture, image, and sampler JSON removed; the vertex data and skin weights in its `.bin` remain unchanged. The animation `.glb` is unchanged. This keeps the proof self-contained without shipping unused texture maps. The original downloads and license files identify the model as CC0, rather than MIT. CC0 satisfies the need for a freely modifiable, redistributable starting body.
+The `Superhero_Male_FullBody.gltf` copy here has only its material, texture, image, and sampler JSON removed; the vertex data, UVs and skin weights in its `.bin` remain unchanged. The animation `.glb` is unchanged. The two original atlases are retained separately for the [plain tunic body](../plain_body_proof/README.md), which reconnects them to the head and eyes. The original downloads and license files identify the model as CC0, rather than MIT. CC0 satisfies the need for a freely modifiable, redistributable starting body.
 
 ## Rebuild and inspect without opening the desktop
 

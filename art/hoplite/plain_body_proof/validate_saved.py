@@ -8,6 +8,15 @@ assert {obj.name for obj in bpy.data.objects if obj.name.startswith("Male_Peasan
     "Male_Peasant_Arms", "Male_Peasant_Body", "Male_Peasant_Legs", "Male_Peasant_Feet"
 }
 assert "CC0_Head_Only" in bpy.data.objects
+for object_name, atlas_name in (
+    ("CC0_Head_Only", "T_Superhero_Male_Dark.png"),
+    ("CC0_Eyes", "T_Eye_Brown.png"),
+):
+    material = bpy.data.objects[object_name].data.materials[0]
+    assert any(
+        node.type == "TEX_IMAGE" and node.image and node.image.name == atlas_name
+        for node in material.node_tree.nodes
+    ), (object_name, atlas_name)
 assert "Idle_Loop_Plain_Body_Retargeted" in bpy.data.actions
 assert "Walk_Loop_Plain_Body_Retargeted" in bpy.data.actions
 assert len(bpy.data.actions) == 2
