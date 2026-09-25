@@ -74,6 +74,7 @@ Run from the repository root with Blender 4.4:
 ```powershell
 & 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup --python art/hoplite/shared_spearman/build_shared_spearman.py
 & 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup art/hoplite/shared_spearman/shared_spearman.blend --python art/hoplite/shared_spearman/validate_saved.py
+& 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup art/hoplite/shared_spearman/shared_spearman.blend --python art/hoplite/shared_spearman/render_thrust_preview.py
 ```
 
 The first command writes this directory's `.blend` and `review/front.png`,
@@ -90,6 +91,10 @@ front mail panel in standing, walking, all 61 guard-idle frames, and all 37
 thrust frames. The thrust validator also checks the 36 half-frame positions
 between its keyed frames for prop and garment collisions. The
 build script opens the two parent scenes as inputs and saves only here.
+The third command loads the saved scene and writes
+`review/thrust_preview_30fps.mp4`: three loops of the 37-frame thrust at 30 fps
+(H.264, 720 × 880, 3.7 seconds). It uses Blender's video editor to repeat a
+temporary single-pass render and does not modify the `.blend` file.
 
 ## Asset provenance
 
