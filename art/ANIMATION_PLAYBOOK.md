@@ -1,6 +1,8 @@
 # Animation playbook for the shared humanoid
 
-> **Status:** researched recommendations, 2026-09-25. This file covers **how** to animate. What each
+> **Status:** researched recommendations, 2026-09-25. The helper self-test passes, but no unit action
+> has yet completed this entire pipeline; the donor catalogue, grip controls and review set remain
+> to be built. This file covers **how** to animate. What each
 > unit is, wears and does stays in [`DESIGN.md`](../DESIGN.md). The author's live instructions come
 > first, then DESIGN.md, then this playbook.
 >
@@ -344,6 +346,16 @@ the clavicles) so no joint snaps.
 (for two-handed weapons), `<prop>.tip`, `<prop>.butt`, `<shield>.grip`, `<shield>.strap`. Checks,
 IK targets and release constraints all refer to sockets, never to hard-coded offsets.
 
+**Static grip gate, before any action.** Fit the actual prop and a fixed hand pose together before
+parenting them. The shaft must occupy a palm-space grasp, with the thumb and fingers enclosing it
+from both true side views; it must not enter the wrist or forearm. Check a forbidden wrist volume
+and the evaluated hand mesh, then save the approved hand pose and prop socket. A small
+hand-to-socket distance alone is insufficient: it also passes when a shaft is parented to a hand
+but pierces its wrist. The current spearman spear was initially placed from the `hand_r` wrist bone
+head with a fixed offset, and its deformation checks did not catch the invalid grip. Do not carry
+that attachment into new actions. If the existing closed fist cannot accommodate the shaft,
+author a separate continuous grip hand around the real shaft before animating it.
+
 **One-handed long weapons** (Hoplite spear, Icon Bearer's icon pole): the hand leads and the prop
 stays rigid in `hand_r`, as it does now. Design and check the tip path: a thrust travels in a
 nearly straight line along the shaft.
@@ -498,6 +510,7 @@ prints a number, not only pass or fail, so `changes.md` can report it.
 | Hand mesh stretch **(have)** | under 2% edge strain |
 | Foot sliding while planted | under 1 cm drift per contact |
 | Hand-to-socket drift during a grip | under 5 mm |
+| Wrist/forearm exclusion and true grasp | shaft outside the forbidden wrist volume; thumb and finger contact on opposing sides at static pose, all keyed frames and half-frames; confirm both true side views |
 | Joint limits | knee 0-140°, elbow 0-145°, wrist within ±70°, neck turn within ±70°; no knee or elbow bent backward past 5° |
 | Rotation spikes | no bone turns more than 45° in one frame outside the strike; no quaternion sign flips |
 | Loop seam | first and last pose within 0.5°; speed across the seam within 20% |
