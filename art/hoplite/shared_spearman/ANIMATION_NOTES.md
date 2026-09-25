@@ -18,14 +18,15 @@ The first attack is a low underarm jab built by [`spear_thrust.py`](spear_thrust
 not a retargeted donor action. The right hand moves outward while the spear is
 upright, then pitches the shaft forward before a roughly 17 cm tip advance.
 The same path returns the spear to the saved standing pose; the left shield
-arm stays in its guard. The spear remains rigidly attached to `hand_r` with
-about 6.8–7.4 cm from shaft grip point to the **wrist bone's head** after the
-arm adjustment; this is not the distance to the fingertips. A 30-degree
-forearm pronation turns the source fist around the shaft. The source hand mesh
-and all individual finger poses are unchanged, and the spear's approved
-standing world position is unchanged. Validation checks
-all 37 keyed frames and 36 half-frame positions for intersections with the
-padded sleeves, body, cuirass, and shield, plus shield-board/band contacts with
+arm stays in its guard. The spear remains rigidly attached to `hand_r`. The
+shaft-to-wrist-head distance is about 4.5 cm in the standing pose; this is not
+the distance to the fingertips. The standing grip is led by a 30-degree elbow
+swing; the wrist stays in place, the hand inherits the forearm orientation,
+and all individual finger poses are unchanged. The
+spear moves 15 mm left from its first placement to meet the source fist.
+Validation checks all 37 keyed frames and 36 half-frame positions for
+intersections with the padded sleeves, body, cuirass, and shield, plus
+shield-board/band contacts with
 the left sleeve and arm. The butt stays at least 14 mm above the review ground.
 Frames 0 and 36 match exactly. Review `review/thrust_f12_three_quarter.png`
 for windup, `review/thrust_f17_three_quarter.png` for peak jab, and
@@ -36,11 +37,12 @@ no game-ready sprite atlas or in-game import is claimed.
 The grip close-ups are `review/spear_grip_front_detail.png`,
 `review/spear_grip_oblique_detail.png`, and
 `review/spear_grip_opposite_detail.png`. They show the original closed-fist
-hand around the shaft after adjusting only the arm. A previous attempt to
-rotate individual finger bones warped the hand and was rejected. Keep their
-source pose intact. The shaft and some interior hand surfaces still overlap
-in an extreme close-up; a final hand-mesh fitting pass may be needed for a
-collision-clean model.
+hand around the shaft after the elbow adjustment and small spear shift. An
+earlier attempt to rotate individual finger bones warped the hand; rotating
+the forearm in place also stretched its skinned fingers and palm. Both were
+rejected. Keep the original finger pose. The shaft and some interior hand
+surfaces still overlap in an extreme close-up; a final fitting pass may be
+needed for a collision-clean model.
 
 Frames 0 and 32 have identical bone poses and deformed equipment/garment
 positions. The inherited shared walk changes leg speed rather sharply at the

@@ -14,9 +14,9 @@ from shield_attachment import collision_count
 ACTION_NAME = "Byzantine_Spear_Underarm_Thrust"
 LAST_FRAME = 36
 STAGE_HAND = Vector((-0.42, -0.15, 1.02))
-STRIKE_HAND = Vector((-0.42, -0.30, 1.11))
-STAGE_AXIS = Vector((0.2, -1.0, 0.25)).normalized()
-STRIKE_AXIS = Vector((0.3, -1.0, 0.25)).normalized()
+STRIKE_HAND = Vector((-0.48, -0.26, 1.11))
+STAGE_AXIS = Vector((0.2, -1.0, 0.35)).normalized()
+STRIKE_AXIS = Vector((0.4, -1.0, 0.15)).normalized()
 UP_AXIS = Vector((0.0, 0.0, 1.0))
 
 
@@ -230,8 +230,8 @@ def validate_spear_thrust(rig, action, spear, shield, fitted_band,
         assert max_seam_error < 1e-5, max_seam_error
         assert max_shield_error < 1e-5, max_shield_error
         # This measures the shaft from the wrist bone's head, not from the
-        # fingers.  The fitted palm reaches the shaft with a longer offset.
-        assert 0.060 <= grip_min <= grip_max <= 0.080, (grip_min, grip_max)
+        # fingers. The bound follows the fitted standing shaft placement.
+        assert 0.040 <= grip_min <= grip_max <= 0.046, (grip_min, grip_max)
         assert min_clearance >= 0.005, (min_clearance_frame, min_clearance)
         assert tip_advance >= 0.10, tip_advance
     finally:

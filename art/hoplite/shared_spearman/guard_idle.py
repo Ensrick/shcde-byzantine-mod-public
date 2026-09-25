@@ -27,7 +27,7 @@ def _motion_amount(name):
     # A little more motion in the shield arm makes the guard read at sprite
     # scale; the right arm stays quiet enough to keep the long spear upright.
     if name.startswith(("clavicle_", "upperarm_", "lowerarm_", "hand_")):
-        return 0.85 if name.endswith("_l") else 0.65
+        return 0.85 if name.endswith("_l") else 0.60
     if name in {"spine_02", "spine_03", "neck_01"}:
         return 0.75
     if name == "Head":

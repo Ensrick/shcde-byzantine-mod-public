@@ -10,10 +10,11 @@ standing carry pose and bone-parents the spear to `hand_r`, shield to
 as saved in the shared source.
 
 The right hand holds the 2.86 m spear upright, with its butt just above the
-ground. [`hand_grip.py`](hand_grip.py) brings the wrist about 2.5 cm toward the
-shaft with a two-bone arm adjustment, then pronates the forearm 30 degrees to
-put the source fist around the shaft. The hand mesh and individual finger poses
-stay unchanged. It restores the spear's original standing world position. The
+ground. [`hand_grip.py`](hand_grip.py) swings the elbow 30 degrees around the
+shoulder-to-wrist axis while keeping the wrist in place. The hand follows the
+forearm without rotating any individual finger. Moving the spear 15 mm left
+brings its shaft into the source fist. The builder checks that the evaluated
+finger and palm meshes stretch less than 2 percent. The
 imported helmet is refitted on this derived model by
 [`helmet_fit.py`](helmet_fit.py): its bowl is narrower and less swollen, its
 point is slightly lower, and its cheek mail is shorter and closer to the face.

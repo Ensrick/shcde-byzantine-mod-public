@@ -1,8 +1,7 @@
-"""Bring the shared spearman's right palm to the fixed spear shaft.
+"""Align the source fist and spear by changing the elbow bend.
 
-The source hand mesh and finger pose stay intact.  Moving the wrist requires
-a small change to the right arm pose; the spear world matrix is then restored
-exactly so its approved standing position is unchanged.
+The wrist stays in place, and the hand follows the forearm naturally. Neither
+the hand mesh nor any individual finger pose is edited.
 """
 
 from math import radians, sqrt
@@ -12,8 +11,8 @@ from mathutils import Matrix, Vector
 import bpy
 
 
-WRIST_BACK_SHIFT_M = 0.025
-FOREARM_PRONATION_DEGREES = 30.0
+ELBOW_SWING_DEGREES = 30.0
+SPEAR_X_SHIFT_M = -0.015
 FINGER_NAMES = tuple(
     f"{digit}_{segment:02d}_r"
     for digit in ("index", "middle", "ring", "pinky", "thumb")
@@ -39,23 +38,54 @@ def _aim_bone_at_local(bone, target):
     bpy.context.view_layer.update()
 
 
+def _evaluated_arm_vertices(arms):
+    evaluated = arms.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    mesh = evaluated.to_mesh()
+    try:
+        return [evaluated.matrix_world @ vertex.co for vertex in mesh.vertices]
+    finally:
+        evaluated.to_mesh_clear()
+
+
+def _maximum_edge_strain(arms, before, after, prefixes):
+    """Catch skinning stretch even when every finger bone pose is unchanged."""
+    names = {group.index: group.name for group in arms.vertex_groups}
+    selected = {
+        vertex.index for vertex in arms.data.vertices
+        if sum(group.weight for group in vertex.groups
+               if names[group.group].endswith("_r")
+               and names[group.group].startswith(prefixes)) > 0.7
+    }
+    edges = [tuple(edge.vertices) for edge in arms.data.edges
+             if all(index in selected for index in edge.vertices)]
+    assert len(edges) > 100, (prefixes, len(edges))
+    strains = []
+    for first, second in edges:
+        original = (before[first] - before[second]).length
+        if original > 1e-6:
+            strains.append(abs((after[first] - after[second]).length / original - 1.0))
+    assert strains
+    return max(strains)
+
+
 def pose_right_spear_grip(rig, spear):
-    """Re-aim the right arm; leave the source hand and fixed shaft intact."""
+    """Swing the elbow while keeping the wrist and source fingers unchanged."""
     assert rig.type == "ARMATURE"
     assert spear.parent == rig and spear.parent_bone == "hand_r"
     assert not rig.animation_data or rig.animation_data.action is None
     assert not rig.get("right_spear_grip_pose_applied"), "Apply grip only once"
 
     fixed_spear = spear.matrix_world.copy()
+    arms = bpy.data.objects["Male_Peasant_Arms"]
+    before_vertices = _evaluated_arm_vertices(arms)
     original_fingers = {name: rig.pose.bones[name].matrix_basis.copy() for name in FINGER_NAMES}
     upperarm = rig.pose.bones["upperarm_r"]
     forearm = rig.pose.bones["lowerarm_r"]
     hand = rig.pose.bones["hand_r"]
-    original_hand_orientation = hand.matrix.to_3x3().copy()
     old_wrist = rig.matrix_world @ hand.head
     shoulder = upperarm.head.copy()
     elbow = forearm.head.copy()
-    target = rig.matrix_world.inverted() @ (old_wrist + Vector((0.0, WRIST_BACK_SHIFT_M, 0.0)))
+    target = hand.head.copy()
     first_length = upperarm.length
     second_length = forearm.length
     span = target - shoulder
@@ -67,44 +97,44 @@ def pose_right_spear_grip(rig, spear):
     bend_direction = elbow - shoulder
     bend_direction -= axis * bend_direction.dot(axis)
     assert bend_direction.length > 1e-5
-    desired_elbow = shoulder + axis * projection + bend_direction.normalized() * bend_height
+    swung_bend = Matrix.Rotation(radians(ELBOW_SWING_DEGREES), 3, axis) @ bend_direction
+    desired_elbow = shoulder + axis * projection + swung_bend.normalized() * bend_height
     _aim_bone_at_local(upperarm, desired_elbow)
     _aim_bone_at_local(forearm, target)
-    hand.matrix = Matrix.Translation(hand.head) @ original_hand_orientation.to_4x4()
     bpy.context.view_layer.update()
-    # Turn the whole forearm so the source fist closes around the shaft.
-    # Its finger bones and mesh remain untouched.
-    forearm_head = forearm.head.copy()
-    forearm_axis = (forearm.tail - forearm_head).normalized()
-    forearm.matrix = (
-        Matrix.Translation(forearm_head)
-        @ Matrix.Rotation(radians(FOREARM_PRONATION_DEGREES), 4, forearm_axis)
-        @ Matrix.Translation(-forearm_head)
-        @ forearm.matrix
-    )
-    bpy.context.view_layer.update()
-    spear.matrix_world = fixed_spear
+    spear.matrix_world = Matrix.Translation(Vector((SPEAR_X_SHIFT_M, 0.0, 0.0))) @ fixed_spear
     bpy.context.view_layer.update()
 
     actual = rig.matrix_world @ hand.head - old_wrist
-    assert 0.015 <= actual.y <= 0.035, actual
-    assert abs(actual.x) < 0.015 and abs(actual.z) < 0.015, actual
-    assert matrix_error(spear.matrix_world, fixed_spear) < 1e-6
+    assert actual.length < 1e-5, actual
+    assert matrix_error(spear.matrix_world,
+                        Matrix.Translation(Vector((SPEAR_X_SHIFT_M, 0.0, 0.0))) @ fixed_spear) < 1e-6
     assert all(matrix_error(rig.pose.bones[name].matrix_basis, original_fingers[name]) < 1e-6
                for name in FINGER_NAMES), "Finger pose changed"
-    rig["right_spear_grip_wrist_shift_y_m"] = round(actual.y, 6)
-    rig["right_spear_grip_forearm_pronation_deg"] = FOREARM_PRONATION_DEGREES
+    after_vertices = _evaluated_arm_vertices(arms)
+    finger_strain = _maximum_edge_strain(
+        arms, before_vertices, after_vertices, ("thumb", "index", "middle", "ring", "pinky"))
+    palm_strain = _maximum_edge_strain(arms, before_vertices, after_vertices, ("hand",))
+    assert finger_strain < 0.02 and palm_strain < 0.02, (finger_strain, palm_strain)
+    rig["right_spear_grip_elbow_swing_deg"] = ELBOW_SWING_DEGREES
+    rig["right_spear_grip_wrist_shift_m"] = round(actual.length, 7)
+    rig["right_spear_grip_spear_x_shift_m"] = SPEAR_X_SHIFT_M
+    rig["right_spear_grip_finger_max_edge_strain"] = round(finger_strain, 6)
+    rig["right_spear_grip_palm_max_edge_strain"] = round(palm_strain, 6)
     rig["source_finger_pose_preserved"] = True
     rig["right_spear_grip_pose_applied"] = True
     return actual
 
 
 def validate_right_spear_grip(rig, spear):
-    """Record untouched fingertip positions relative to the fixed shaft."""
+    """Record untouched fingertip positions relative to the fitted shaft."""
     assert rig["right_spear_grip_pose_applied"] is True
     assert rig["source_finger_pose_preserved"] is True
-    assert 0.020 <= rig["right_spear_grip_wrist_shift_y_m"] <= 0.030
-    assert rig["right_spear_grip_forearm_pronation_deg"] == FOREARM_PRONATION_DEGREES
+    assert rig["right_spear_grip_elbow_swing_deg"] == ELBOW_SWING_DEGREES
+    assert rig["right_spear_grip_wrist_shift_m"] < 1e-5
+    assert rig["right_spear_grip_spear_x_shift_m"] == SPEAR_X_SHIFT_M
+    assert rig["right_spear_grip_finger_max_edge_strain"] < 0.02
+    assert rig["right_spear_grip_palm_max_edge_strain"] < 0.02
     tips = {
         digit: spear.matrix_world.inverted() @ (rig.matrix_world @ rig.pose.bones[f"{digit}_03_r"].tail)
         for digit in ("index", "middle", "ring", "pinky", "thumb")
