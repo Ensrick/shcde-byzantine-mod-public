@@ -10,7 +10,10 @@ standing carry pose and bone-parents the spear to `hand_r`, shield to
 as saved in the shared source.
 
 The right hand holds the 2.86 m spear upright, with its butt just above the
-ground. The helmet brow sits close to the existing head and leaves the eyes
+ground. The imported helmet is refitted on this derived model by
+[`helmet_fit.py`](helmet_fit.py): its bowl is narrower and less swollen, its
+point is slightly lower, and its cheek mail is shorter and closer to the face.
+The rear mail remains long enough to cover the nape. The brow leaves the eyes
 visible. The left forearm is turned behind the tall red shield; its forward
 placement keeps the hand and sleeve from breaking through the painted face.
 The shield follows the forearm bone. Its source broad rear bar is removed from
@@ -81,7 +84,8 @@ Run from the repository root with Blender 4.4:
 
 The first command writes this directory's `.blend` and `review/front.png`,
 `review/three_quarter.png`, `review/side.png`, `review/back.png`, a shield-and-spear-hidden
-`review/armor_detail.png`, a rear close-up `review/shield_strap_rear.png`, and
+`review/armor_detail.png`, front, three-quarter and rear `review/helmet_*_detail.png`
+close-ups, a rear close-up `review/shield_strap_rear.png`, and
 a gear-hidden `review/sleeve_bend.png` check, walk frames 8 and 20, guard
 idle frames 0, 16, and 45, and thrust windup, peak, and recoil frames 12, 17,
 and 21. The second reopens the saved

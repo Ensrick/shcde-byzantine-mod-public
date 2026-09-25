@@ -55,6 +55,13 @@ for name, bone, source in (
     assert obj["source_object"] == source
     print("VALID_PROP", name, bone)
 
+helmet = bpy.data.objects["Byzantine_Fitted_Helmet"]
+assert helmet["derived_head_fit"] == "narrower bowl, shorter dome and mail curtain"
+assert abs(helmet["mail_hem_raise_m"] - 0.045) < 1e-6
+assert abs(helmet["dome_height_factor"] - 0.88) < 1e-6
+assert abs(helmet["bowl_radius_factor"] - 0.90) < 1e-6
+print("VALID_DERIVED_HELMET_FIT")
+
 shield = bpy.data.objects["Byzantine_Left_Forearm_Shield"]
 band = bpy.data.objects["Shield_Leather_Forearm_Band"]
 assert band.type == "MESH" and band.parent == shield
@@ -150,6 +157,8 @@ for image in bpy.data.images:
 print("VALID_PACKED_IMAGES")
 
 for name in ("front.png", "three_quarter.png", "side.png", "back.png", "armor_detail.png",
+             "helmet_front_detail.png", "helmet_three_quarter_detail.png",
+             "helmet_back_detail.png",
              "shield_strap_rear.png", "sleeve_bend.png", "walk_f08_three_quarter.png",
              "walk_f20_three_quarter.png", "idle_f00_three_quarter.png",
              "idle_f16_three_quarter.png", "idle_f45_three_quarter.png",

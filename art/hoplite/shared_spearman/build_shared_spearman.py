@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from armor_module import apply_torso_armor
 from guard_idle import bake_guard_idle, validate_guard_idle
+from helmet_fit import refit_helmet
 from mail_slit_liner import add_mail_slit_liner, validate_mail_slit_liner
 from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
 from spear_thrust import bake_spear_thrust, validate_spear_thrust
@@ -248,8 +249,9 @@ def attach_equipment(rig, objects):
 
     helmet = objects["Helmet"]
     helmet.name = "Byzantine_Fitted_Helmet"
+    refit_helmet(helmet)
     # Source vertices are model-space around the taller procedural Hoplite.
-    # This offset seats its brow just above the shared body's eyebrows.
+    # The derived fit seats its brow close to the forehead without hiding the eyes.
     helmet_world = Matrix.Translation(Vector((0.0, -0.018, -0.150)))
     parent_to_bone(helmet, rig, "Head", helmet_world, "Helmet")
     bpy.context.view_layer.update()
@@ -322,6 +324,34 @@ def render_armor_detail(scene, equipment, attachments):
         scene.render.filepath = str(REVIEW / "armor_detail.png")
         bpy.ops.render.render(write_still=True)
         print("RENDER", scene.render.filepath)
+    finally:
+        for obj in gear:
+            obj.hide_render = visibility[obj.name]
+        camera.data.ortho_scale = 3.30
+        camera.location = Vector((-2.7, -5.0, 2.2))
+        camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+
+
+def render_helmet_detail(scene, equipment, attachments):
+    """Close views of the fitted bowl, face opening, and shortened aventail."""
+    camera = scene.camera
+    gear = (equipment["Spear"], equipment["Shield"], *attachments)
+    visibility = {obj.name: obj.hide_render for obj in gear}
+    try:
+        for obj in gear:
+            obj.hide_render = True
+        camera.data.ortho_scale = 1.05
+        target = Vector((0, 0, 1.52))
+        for name, location in (
+            ("helmet_front_detail.png", (0.0, -4.0, 1.8)),
+            ("helmet_three_quarter_detail.png", (-2.2, -4.0, 1.9)),
+            ("helmet_back_detail.png", (0.0, 4.0, 1.8)),
+        ):
+            camera.location = Vector(location)
+            camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+            scene.render.filepath = str(REVIEW / name)
+            bpy.ops.render.render(write_still=True)
+            print("RENDER", scene.render.filepath)
     finally:
         for obj in gear:
             obj.hide_render = visibility[obj.name]
@@ -457,6 +487,7 @@ def main():
 
     render_views(scene)
     render_armor_detail(scene, equipment, attachments)
+    render_helmet_detail(scene, equipment, attachments)
     render_shield_strap_rear(
         scene, equipment["Shield"], bpy.data.objects["Byzantine_Padded_Sleeve_L"], band, rivets
     )
