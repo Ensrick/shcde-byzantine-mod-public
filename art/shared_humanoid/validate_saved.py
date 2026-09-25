@@ -22,10 +22,11 @@ expected_actions = {
     "Walk_Loop_Shared_Retargeted",
     "Idle_Loop_Shared_Upright",
     "Walk_Loop_Shared_Upright",
+    "Idle_Loop_Shared_Soldier",
 }
 assert {action.name for action in bpy.data.actions} == expected_actions
-assert rig.animation_data.action.name == "Idle_Loop_Shared_Upright"
-assert len(bpy.data.actions) == 4
+assert rig.animation_data.action.name == "Idle_Loop_Shared_Soldier"
+assert len(bpy.data.actions) == 5
 assert not any("Ranger" in obj.name or "Bracer" in obj.name for obj in bpy.data.objects)
 assert not any(
     any(word in obj.name.lower() for word in ("shield", "spear", "helmet", "hoplite"))
@@ -60,6 +61,27 @@ for original_name, upright_name, frame in (
     upright_spine = rig.pose.bones["spine_02"].rotation_quaternion.copy()
     assert abs(original_spine.rotation_difference(upright_spine).angle - 0.139626) < 0.001
 
-assert scene.frame_start == round(bpy.data.actions["Idle_Loop_Shared_Upright"].frame_range[0])
-assert scene.frame_end == round(bpy.data.actions["Idle_Loop_Shared_Upright"].frame_range[1])
+upright = bpy.data.actions["Idle_Loop_Shared_Upright"]
+soldier = bpy.data.actions["Idle_Loop_Shared_Soldier"]
+assert scene.frame_start == round(soldier.frame_range[0])
+assert scene.frame_end == round(soldier.frame_range[1])
+for frame in (0, 16, 30, 45, 60):
+    rig.animation_data.action = upright
+    rig.animation_data.action_slot = upright.slots[0]
+    scene.frame_set(frame)
+    upper_body_rotation = rig.pose.bones["spine_01"].rotation_quaternion.copy()
+    rig.animation_data.action = soldier
+    rig.animation_data.action_slot = soldier.slots[0]
+    scene.frame_set(frame)
+    chest_difference = upper_body_rotation.rotation_difference(
+        rig.pose.bones["spine_01"].rotation_quaternion
+    ).angle
+    assert chest_difference < 0.001
+    left = rig.pose.bones["foot_l"]
+    right = rig.pose.bones["foot_r"]
+    assert left.head.x > 0.14 and right.head.x < -0.14
+    assert abs(left.head.y - right.head.y) < 0.015
+    assert abs(left.head.z - right.head.z) < 0.015
+    assert abs(left.tail.x - left.head.x) < 0.02
+    assert abs(right.tail.x - right.head.x) < 0.02
 print("SHARED HUMANOID VALID", len(rig.data.bones), "bones", len(bpy.data.actions), "actions")

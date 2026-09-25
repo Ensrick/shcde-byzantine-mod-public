@@ -27,7 +27,8 @@ DEFAULT_POSTURE_OFFSETS = {
     "Head": 0.0,
 }
 DEFAULT_IDLE_FRAME = 16
-DEFAULT_IDLE_ACTION = "Idle_Loop_Shared_Upright"
+DEFAULT_IDLE_ACTION = "Idle_Loop_Shared_Soldier"
+SOLDIER_STANCE_THIGH_ANGLE = 5.0
 
 
 def import_gltf(path):
@@ -126,6 +127,34 @@ def activate(rig, action, frame):
     rig.animation_data.action = action
     rig.animation_data.action_slot = action.slots[0]
     bpy.context.scene.frame_set(frame)
+
+
+def make_soldier_idle(rig, soldier):
+    """Square the idle legs while retaining upper-body animation channels."""
+    activate(rig, soldier, round(soldier.frame_range[0]))
+    leg_names = (
+        "pelvis", "thigh_l", "calf_l", "foot_l", "ball_l",
+        "thigh_r", "calf_r", "foot_r", "ball_r",
+    )
+    for frame in range(round(soldier.frame_range[0]), round(soldier.frame_range[1]) + 1):
+        bpy.context.scene.frame_set(frame)
+        for name in leg_names:
+            bone = rig.pose.bones[name]
+            bone.rotation_quaternion = Quaternion((1, 0, 0, 0))
+            if name == "pelvis":
+                bone.location = (0, 0, 0)
+        # The slight splay produces a shoulder-width stance; knees and boots
+        # still point forward. The lower legs and feet stay near rest pose.
+        rig.pose.bones["thigh_l"].rotation_quaternion = Quaternion(
+            (0, 0, 1), radians(-SOLDIER_STANCE_THIGH_ANGLE)
+        )
+        rig.pose.bones["thigh_r"].rotation_quaternion = Quaternion(
+            (0, 0, 1), radians(SOLDIER_STANCE_THIGH_ANGLE)
+        )
+        for name in leg_names:
+            rig.pose.bones[name].keyframe_insert(data_path="rotation_quaternion", frame=frame)
+        rig.pose.bones["pelvis"].keyframe_insert(data_path="location", frame=frame)
+    return soldier
 
 
 def studio():
@@ -229,6 +258,12 @@ def main():
     upright_walk = bake_rotations(
         rig, source_rig, "Walk_Loop", "Walk_Loop_Shared_Upright", DEFAULT_POSTURE_OFFSETS
     )
+    # Bake a separate action. Copying a Blender 4.4 layered action can leave
+    # its channel data shared with the source, corrupting the comparison idle.
+    soldier_idle = bake_rotations(
+        rig, source_rig, "Idle_Loop", DEFAULT_IDLE_ACTION, DEFAULT_POSTURE_OFFSETS
+    )
+    make_soldier_idle(rig, soldier_idle)
     scene = studio()
     activate(rig, idle, 16)
     render_view("idle_front.png", (0, -5.0, 1.9))
@@ -239,6 +274,11 @@ def main():
     render_view("idle_upright_three_quarter.png", (2.4, -4.8, 2.0))
     render_view("idle_upright_side.png", (5.0, 0, 1.9))
     render_view("idle_upright_back.png", (0, 5.0, 1.9))
+    activate(rig, soldier_idle, DEFAULT_IDLE_FRAME)
+    render_view("idle_soldier_front.png", (0, -5.0, 1.9))
+    render_view("idle_soldier_three_quarter.png", (2.4, -4.8, 2.0))
+    render_view("idle_soldier_side.png", (5.0, 0, 1.9))
+    render_view("idle_soldier_back.png", (0, 5.0, 1.9))
     scene.camera.data.ortho_scale = 0.9
     render_view("head_closeup.png", (0.9, -2.1, 1.85), (0, 0, 1.65))
     scene.camera.data.ortho_scale = 2.5
@@ -256,15 +296,15 @@ def main():
     for obj in actions:
         bpy.data.objects.remove(obj, do_unlink=True)
     for action in list(bpy.data.actions):
-        if action not in (idle, walk, upright_idle, upright_walk):
+        if action not in (idle, walk, upright_idle, upright_walk, soldier_idle):
             bpy.data.actions.remove(action)
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     for image in bpy.data.images:
         if image.source == "FILE" and image.users:
             image.pack()
     activate(rig, bpy.data.actions[DEFAULT_IDLE_ACTION], DEFAULT_IDLE_FRAME)
-    scene.frame_start = round(upright_idle.frame_range[0])
-    scene.frame_end = round(upright_idle.frame_range[1])
+    scene.frame_start = round(soldier_idle.frame_range[0])
+    scene.frame_end = round(soldier_idle.frame_range[1])
     render_view("saved_pose_preview.png", (2.4, -4.8, 2.0))
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "shared_humanoid.blend"))
     print("SAVED", HERE / "shared_humanoid.blend")
