@@ -1,0 +1,115 @@
+{
+  "rest_pose": {
+    "Body": 4620,
+    "Mail": 1248,
+    "Coat": 2900,
+    "Armor": 1344,
+    "Belt": 298,
+    "Helmet": 1446,
+    "Boots": 1664
+  },
+  "hold_preview": {
+    "Body_hold": 4964,
+    "Mail_hold": 1248,
+    "Coat_hold": 2900,
+    "Armor_hold": 1344,
+    "Belt_hold": 298,
+    "Helmet_hold": 1446,
+    "Boots_hold": 1664
+  },
+  "props": {
+    "Spear": 312,
+    "Shield": 2516
+  },
+  "total_rest_plus_props": 16348,
+  "materials": {
+    "Body": [
+      "skin",
+      "undershirt",
+      "trousers",
+      "hair",
+      "eye_dark"
+    ],
+    "Mail": [
+      "mail"
+    ],
+    "Coat": [
+      "coat_padded",
+      "coat_trim"
+    ],
+    "Armor": [
+      "armor_leather",
+      "armor_edge"
+    ],
+    "Belt": [
+      "belt_leather",
+      "brass"
+    ],
+    "Helmet": [
+      "helmet_iron",
+      "mail"
+    ],
+    "Boots": [
+      "boots_leather"
+    ],
+    "Spear": [
+      "spear_iron",
+      "spear_wood"
+    ],
+    "Shield": [
+      "team_colour",
+      "shield_rim",
+      "shield_boss_iron",
+      "shield_back_wood",
+      "belt_leather"
+    ]
+  },
+  "dimensions_m": {
+    "Body": [
+      1.102,
+      0.227,
+      1.769
+    ],
+    "Mail": [
+      1.027,
+      0.358,
+      0.954
+    ],
+    "Coat": [
+      0.854,
+      0.351,
+      0.807
+    ],
+    "Armor": [
+      0.476,
+      0.33,
+      0.365
+    ],
+    "Belt": [
+      0.352,
+      0.278,
+      0.064
+    ],
+    "Helmet": [
+      0.32,
+      0.27,
+      0.384
+    ],
+    "Boots": [
+      0.335,
+      0.221,
+      0.347
+    ],
+    "Spear": [
+      0.097,
+      0.038,
+      2.86
+    ],
+    "Shield": [
+      0.612,
+      0.217,
+      1.092
+    ]
+  },
+  "blender": "4.4.0"
+}
