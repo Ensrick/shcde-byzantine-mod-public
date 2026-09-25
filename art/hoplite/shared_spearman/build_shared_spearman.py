@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from armor_module import apply_torso_armor
 from guard_idle import bake_guard_idle, validate_guard_idle
+from hand_grip import pose_right_spear_grip, validate_right_spear_grip
 from helmet_fit import refit_helmet
 from mail_slit_liner import add_mail_slit_liner, validate_mail_slit_liner
 from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
@@ -360,6 +361,34 @@ def render_helmet_detail(scene, equipment, attachments):
         camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
 
 
+def render_spear_grip_detail(scene, rig, equipment, attachments):
+    """Inspect the right fingers and thumb against the fixed spear shaft."""
+    camera = scene.camera
+    hidden = (equipment["Shield"], *attachments)
+    visibility = {obj.name: obj.hide_render for obj in hidden}
+    try:
+        for obj in hidden:
+            obj.hide_render = True
+        target = equipment["Spear"].matrix_world @ Vector((0.0, 0.0, 0.985))
+        camera.data.ortho_scale = 0.30
+        for name, offset in (
+            ("spear_grip_front_detail.png", (0.0, -2.0, 0.25)),
+            ("spear_grip_oblique_detail.png", (-1.4, -2.0, 0.3)),
+            ("spear_grip_opposite_detail.png", (1.4, -2.0, 0.3)),
+        ):
+            camera.location = target + Vector(offset)
+            camera.rotation_euler = (target - camera.location).to_track_quat("-Z", "Y").to_euler()
+            scene.render.filepath = str(REVIEW / name)
+            bpy.ops.render.render(write_still=True)
+            print("RENDER", scene.render.filepath)
+    finally:
+        for obj in hidden:
+            obj.hide_render = visibility[obj.name]
+        camera.data.ortho_scale = 3.30
+        camera.location = Vector((-2.7, -5.0, 2.2))
+        camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+
+
 def render_shield_strap_rear(scene, shield, sleeve, band, rivets):
     """Show the band surrounding the padded sleeve and its two rear rivets."""
     camera = scene.camera
@@ -441,6 +470,8 @@ def main():
     mail_liner = add_mail_slit_liner(rig)
     equipment = append_gear(scene)
     attach_equipment(rig, equipment)
+    pose_right_spear_grip(rig, equipment["Spear"])
+    grip_stats = validate_right_spear_grip(rig, equipment["Spear"])
     prepare_shield_forearm_mount(equipment["Shield"])
     band, rivets = add_shield_forearm_band(
         equipment["Shield"], bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"]
@@ -484,10 +515,12 @@ def main():
     scene["idle_mail_liner_metrics"] = json.dumps(idle_mail_stats, sort_keys=True)
     scene["spear_thrust_metrics"] = json.dumps(thrust_stats, sort_keys=True)
     scene["thrust_mail_liner_metrics"] = json.dumps(thrust_mail_stats, sort_keys=True)
+    scene["right_spear_grip_metrics"] = json.dumps(grip_stats, sort_keys=True)
 
     render_views(scene)
     render_armor_detail(scene, equipment, attachments)
     render_helmet_detail(scene, equipment, attachments)
+    render_spear_grip_detail(scene, rig, equipment, attachments)
     render_shield_strap_rear(
         scene, equipment["Shield"], bpy.data.objects["Byzantine_Padded_Sleeve_L"], band, rivets
     )

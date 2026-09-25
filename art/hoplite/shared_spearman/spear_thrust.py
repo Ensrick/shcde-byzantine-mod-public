@@ -229,7 +229,9 @@ def validate_spear_thrust(rig, action, spear, shield, fitted_band,
         assert max_end_error < 1e-5, max_end_error
         assert max_seam_error < 1e-5, max_seam_error
         assert max_shield_error < 1e-5, max_shield_error
-        assert 0.035 <= grip_min <= grip_max <= 0.065, (grip_min, grip_max)
+        # This measures the shaft from the wrist bone's head, not from the
+        # fingers.  The fitted palm reaches the shaft with a longer offset.
+        assert 0.060 <= grip_min <= grip_max <= 0.080, (grip_min, grip_max)
         assert min_clearance >= 0.005, (min_clearance_frame, min_clearance)
         assert tip_advance >= 0.10, tip_advance
     finally:

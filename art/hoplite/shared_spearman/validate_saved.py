@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_shared_spearman import lower_body_fingerprint, mesh_digest, tunic_skirt_and_buckle_fingerprint
 from guard_idle import ACTION_NAME as IDLE_ACTION_NAME, validate_guard_idle
+from hand_grip import matrix_error, validate_right_spear_grip
 from mail_slit_liner import LINER_NAME, validate_mail_slit_liner
 from shield_attachment import collision_count
 from spear_thrust import ACTION_NAME as THRUST_ACTION_NAME, validate_spear_thrust
@@ -61,6 +62,9 @@ assert abs(helmet["mail_hem_raise_m"] - 0.045) < 1e-6
 assert abs(helmet["dome_height_factor"] - 0.88) < 1e-6
 assert abs(helmet["bowl_radius_factor"] - 0.90) < 1e-6
 print("VALID_DERIVED_HELMET_FIT")
+grip_stats = validate_right_spear_grip(rig, bpy.data.objects["Byzantine_Right_Hand_Spear"])
+assert json.loads(scene["right_spear_grip_metrics"]) == {key: list(value) for key, value in grip_stats.items()}
+print("VALID_RIGHT_SPEAR_GRIP", grip_stats)
 
 shield = bpy.data.objects["Byzantine_Left_Forearm_Shield"]
 band = bpy.data.objects["Shield_Leather_Forearm_Band"]
@@ -151,6 +155,28 @@ assert not rig.animation_data or rig.animation_data.action is None
 print("VALID_SPEAR_THRUST", thrust_stats)
 print("VALID_THRUST_MAIL_UNDERLAYER", thrust_mail_stats)
 
+finger_names = [f"{digit}_{segment:02d}_r"
+                for digit in ("index", "middle", "ring", "pinky", "thumb")
+                for segment in (1, 2, 3)]
+standing_fingers = {name: rig.pose.bones[name].matrix_basis.copy() for name in finger_names}
+standing_pose = {bone.name: bone.matrix_basis.copy() for bone in rig.pose.bones}
+saved_frame = scene.frame_current
+try:
+    for action, last in ((idle, 60), (walk, 32), (thrust, 36)):
+        rig.animation_data_create().action = action
+        rig.animation_data.action_slot = action.slots[0]
+        for frame in range(last + 1):
+            scene.frame_set(frame)
+            for name in finger_names:
+                assert matrix_error(rig.pose.bones[name].matrix_basis, standing_fingers[name]) < 1e-5, (action.name, frame, name)
+finally:
+    rig.animation_data_clear()
+    scene.frame_set(saved_frame)
+    for bone in rig.pose.bones:
+        bone.matrix_basis = standing_pose[bone.name]
+    bpy.context.view_layer.update()
+print("VALID_GRIP_HELD_IN_IDLE_WALK_AND_THRUST")
+
 for image in bpy.data.images:
     if image.source == "FILE" and image.users:
         assert image.packed_file, image.name
@@ -159,6 +185,8 @@ print("VALID_PACKED_IMAGES")
 for name in ("front.png", "three_quarter.png", "side.png", "back.png", "armor_detail.png",
              "helmet_front_detail.png", "helmet_three_quarter_detail.png",
              "helmet_back_detail.png",
+             "spear_grip_front_detail.png", "spear_grip_oblique_detail.png",
+             "spear_grip_opposite_detail.png",
              "shield_strap_rear.png", "sleeve_bend.png", "walk_f08_three_quarter.png",
              "walk_f20_three_quarter.png", "idle_f00_three_quarter.png",
              "idle_f16_three_quarter.png", "idle_f45_three_quarter.png",
