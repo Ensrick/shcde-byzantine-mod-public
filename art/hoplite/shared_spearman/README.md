@@ -61,6 +61,10 @@ The original donor file is `../../shared_humanoid/assets/UAL1_Standard.glb`.
 The [UAL2 Standard source](../../shared_humanoid/UAL2_SOURCE.md) has since been
 added and checked: its 65-bone animation rig exactly matches UAL1's, so it can
 use the same retarget mapping to this Peasant body.
+The separate [UAL2 carry-walk study](candidates/ual2_walk/README.md) adds
+natural upper-body motion and corrects heel/toe ground contact in its V2
+candidate. It is available for visual QA; the approved walk in this `.blend`
+has not been replaced.
 
 The saved file opens on the standing pose. To play an action in Blender, select
 `Shared_Humanoid_CC0_Rig` and choose it in the Action Editor. The guard idle

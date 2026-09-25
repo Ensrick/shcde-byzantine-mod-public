@@ -88,3 +88,23 @@ handle looked like a clip around it, and compact support bars either crossed
 the hand or vanished behind it. The saved clean forearm-band attachment is
 preferable until the fist pose and handle can be redesigned together. Do not
 repeat those isolated pose/handle adjustments as if they were a finished grip.
+
+## UAL2 continuation
+
+The official free UAL2 Standard file and its CC0 license are recorded in the
+[shared body's UAL2 inventory](../../shared_humanoid/UAL2_SOURCE.md). Its 65-bone
+animation rig matches UAL1 exactly, so the existing name/rest-pose retargeting
+method applies. The separate [carry-walk candidates](candidates/ual2_walk/README.md)
+compare a complete UAL2 gait with a UAL1 lower-body/UAL2 upper-body blend. The
+recommended V2 candidate corrects heel/toe ground penetration and passes
+equipment clearance, but is still isolated for visual QA; the old horizontal
+heel-strike timing hitch remains. No approved action was replaced.
+
+For a later active shield block, UAL2 Standard `Shield_OneShot` is the best
+library donor found so far: its frames 0–20 full-body motion raises the left arm
+across the chest and returns. The file contains no actual shield or weapon
+mesh, so fit the oval shield and upright spear on our equipped model, preserving
+guard entry/exit and checking all facings. Do not create the block or another
+combat action before the user describes the intended movement. The current
+guard idle remains the approved idle; UAL2 `Idle_Shield_Loop` is not needed as
+a replacement.
