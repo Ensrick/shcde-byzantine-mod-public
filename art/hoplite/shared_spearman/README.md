@@ -48,6 +48,17 @@ death, hit, and block actions remain to be made.
 
 The [animation handoff](ANIMATION_NOTES.md) records the tested donor actions,
 the attack's limits, and the remaining grip and death work.
+The [animation authoring guide](ANIMATION_AUTHORING_GUIDE.md) defines how to
+describe and validate whole-body movement before another action is made.
+
+| Saved action | Full-body source | Adaptation and status |
+| --- | --- | --- |
+| `Byzantine_Spear_Guard_Idle` | UAL1 Standard `Idle_Loop`, retargeted as `Idle_Loop_Shared_Soldier` | Subtle whole-body motion is transferred around the equipped guard pose; collision-checked art proof. |
+| `Byzantine_Walk_Carry` | UAL1 Standard `Walk_Loop`, retargeted as `Walk_Loop_Shared_Upright` | Pelvis and legs follow the donor, while the torso carries spear and shield; loop timing still needs polish. |
+| `Byzantine_Spear_Underarm_Thrust` | No full-body donor; project-authored weapon-path test | Only the spear arm moves. Preserve as a proof, but rebuild from a suitable full-body clip before accepting it as a finished attack. |
+
+The local donor file is `../../shared_humanoid/assets/UAL1_Standard.glb`.
+UAL2 has not yet been imported or checked against this model's rest pose.
 
 The saved file opens on the standing pose. To play an action in Blender, select
 `Shared_Humanoid_CC0_Rig` and choose it in the Action Editor. The guard idle

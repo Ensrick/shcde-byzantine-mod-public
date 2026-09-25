@@ -12,6 +12,7 @@ from build_shared_spearman import lower_body_fingerprint, mesh_digest, tunic_ski
 from guard_idle import ACTION_NAME as IDLE_ACTION_NAME, validate_guard_idle
 from hand_grip import matrix_error, validate_right_spear_grip
 from mail_slit_liner import LINER_NAME, validate_mail_slit_liner
+from semantic_rig import anatomy_map_sha256, load_anatomy_map, validate_semantic_rig
 from shield_attachment import collision_count
 from spear_thrust import ACTION_NAME as THRUST_ACTION_NAME, validate_spear_thrust
 from walk_carry import ACTION_NAME as WALK_ACTION_NAME, validate_walk_carry
@@ -21,6 +22,9 @@ assert Path(bpy.data.filepath).resolve() == (HERE / "shared_spearman.blend").res
 scene = bpy.context.scene
 rig = bpy.data.objects["Shared_Humanoid_CC0_Rig"]
 assert len(rig.data.bones) == 65
+assert scene["anatomy_map_sha256"] == anatomy_map_sha256()
+assert validate_semantic_rig(rig, load_anatomy_map())
+print("VALID_SEMANTIC_ANATOMY_MAP_AND_BONE_COLLECTIONS")
 assert not rig.animation_data or not rig.animation_data.action
 assert json.loads(scene["source_lower_body_fingerprint"]) == lower_body_fingerprint(rig)
 assert scene["source_arms_geometry_sha256"] == mesh_digest(bpy.data.objects["Male_Peasant_Arms"])

@@ -22,6 +22,7 @@ from guard_idle import bake_guard_idle, validate_guard_idle
 from hand_grip import pose_right_spear_grip, validate_right_spear_grip
 from helmet_fit import refit_helmet
 from mail_slit_liner import add_mail_slit_liner, validate_mail_slit_liner
+from semantic_rig import anatomy_map_sha256, load_anatomy_map, organize_bone_collections, validate_semantic_rig
 from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
 from spear_thrust import bake_spear_thrust, validate_spear_thrust
 from walk_carry import bake_walk_carry, validate_walk_carry
@@ -458,6 +459,8 @@ def main():
     before = lower_body_fingerprint(rig)
     source_arms_digest = mesh_digest(bpy.data.objects["Male_Peasant_Arms"])
     skirt_and_buckle_before = tunic_skirt_and_buckle_fingerprint()
+    anatomy_map = load_anatomy_map()
+    organize_bone_collections(rig, anatomy_map)
 
     # This file is a posed still, not a replacement for the source animation.
     rig.animation_data_clear()
@@ -470,6 +473,7 @@ def main():
     mail_liner = add_mail_slit_liner(rig)
     equipment = append_gear(scene)
     attach_equipment(rig, equipment)
+    validate_semantic_rig(rig, anatomy_map)
     pose_right_spear_grip(rig, equipment["Spear"])
     grip_stats = validate_right_spear_grip(rig, equipment["Spear"])
     prepare_shield_forearm_mount(equipment["Shield"])
@@ -508,6 +512,7 @@ def main():
     scene["source_skirt_and_buckle_fingerprint"] = json.dumps(skirt_and_buckle_before, sort_keys=True)
     scene["source_shared_blend"] = "../../shared_humanoid/shared_humanoid.blend"
     scene["source_hoplite_blend"] = "../hoplite.blend"
+    scene["anatomy_map_sha256"] = anatomy_map_sha256()
     scene["proof_kind"] = "Standing equipment, guard idle, walk carry, and spear thrust art preview"
     scene["walk_carry_metrics"] = json.dumps(walk_stats, sort_keys=True)
     scene["mail_liner_metrics"] = json.dumps(mail_stats, sort_keys=True)
