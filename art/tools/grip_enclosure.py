@@ -9,7 +9,8 @@ evaluated world mesh, so the rig's non-uniform height scale is included:
     finger wrap    index/middle/ring/pinky: proximal or middle phalanx pad within 3 mm
     wrap coverage  angle around the shaft axis where palm or finger skin is within 3 mm
     thumb          wraps the opposite way round the shaft to the fingers, and touches
-                   the shaft or the index/middle finger
+                   the shaft or the index/middle finger without sinking more than
+                   2 mm into that finger
     knuckle row    index-to-pinky knuckle line within 10 degrees of the shaft axis
     overlap        no digit or palm vertex more than 2 mm inside the shaft
     no crossing    the shaft does not pass through palm or wrist, and no finger or
@@ -75,17 +76,37 @@ def hand_world_frame(rig, side="r"):
                        {d: world @ bones[f"{d}_01_{side}"].head for d in FINGERS}, side)
 
 
+def _signed_angle(first, second, axis):
+    """Angle from `first` to `second` about `axis`, both projected perpendicular to it."""
+    a = first - axis * first.dot(axis)
+    b = second - axis * second.dot(axis)
+    return atan2(a.cross(b).dot(axis), a.dot(b))
+
+
+def _parent_direction(bones, digit, segment, side):
+    """Rest direction a joint's bone would have if the joint were straight."""
+    if segment == 1:  # the metacarpal line: wrist joint to this finger's knuckle
+        return (bones[f"{digit}_01_{side}"].head_local - bones[f"hand_{side}"].head_local).normalized()
+    parent = bones[f"{digit}_{segment - 1:02d}_{side}"]
+    return (parent.tail_local - parent.head_local).normalized()
+
+
 def flexion_axes(rig, arm_mesh, side="r"):
     """Bone-local unit axis per digit joint; a positive rotation about it curls the digit.
 
-    Uses rest geometry only (edit bones and the unposed mesh):
-    - fingers: axis = d x n, where d is the bone's rest direction and n the rest
-      palm normal, so a positive angle turns d toward the palm;
-    - thumb: the thumb is pronated relative to the fingers, so the palm normal
-      does not give its flexion plane. Its axis is the width of the distal
-      phalanx (largest principal axis of its rest vertices across the bone,
-      i.e. across the nail), made perpendicular to each thumb bone and signed
-      so that a positive angle moves the bone toward the palm centroid.
+    Uses rest geometry only (edit bones and the unposed mesh), and works for a
+    straight T-pose rest and for a curled rest such as a standing fist:
+    - fingers: the index-to-pinky knuckle row made perpendicular to the bone,
+      pointing pinky-to-index for a right hand (the reverse for a left), so a
+      positive angle turns the bone toward the palm;
+    - thumb: it is pronated relative to the fingers, so the knuckle row does not
+      give its plane. Its axis is the width of the distal phalanx (largest
+      principal axis of its rest vertices across the bone, i.e. across the
+      nail), made perpendicular to each thumb bone. The sign makes a curled rest
+      thumb (interphalangeal joint bent more than 15 degrees) read as flexion;
+      a straight rest thumb flexes toward the palm centroid.
+    A rest pose whose finger middle joints are bent against the palm normal
+    raises ValueError: the side is probably wrong.
     """
     bones = rig.data.bones
     frame = hand_rest_frame(rig, side)
@@ -99,19 +120,58 @@ def flexion_axes(rig, arm_mesh, side="r"):
     across = rest[ids] - np.array(distal.head_local)
     across -= np.outer(across @ d3, d3)
     nail_width = Vector(np.linalg.eigh(np.cov(across.T))[1][:, -1])
-    axes = {}
+    handed = -1.0 if side == "r" else 1.0
+    axes_armature = {}
     for digit in DIGITS:
         for segment in (1, 2, 3):
             bone = bones[f"{digit}_{segment:02d}_{side}"]
             d = (bone.tail_local - bone.head_local).normalized()
-            if digit == "thumb":
-                axis = (nail_width - d * nail_width.dot(d)).normalized()
-                if axis.cross(d).dot(palm_centroid - bone.head_local) < 0:
-                    axis.negate()
-            else:
-                axis = d.cross(frame["palm"])
-            axes[bone.name] = (bone.matrix_local.to_3x3().inverted() @ axis.normalized()).normalized()
-    return axes
+            reference = nail_width if digit == "thumb" else frame["row"] * handed
+            axes_armature[bone.name] = (reference - d * reference.dot(d)).normalized()
+    thumb_ip = f"thumb_03_{side}"
+    ip_curl = degrees(_signed_angle(_parent_direction(bones, "thumb", 3, side),
+                                    (distal.tail_local - distal.head_local).normalized(),
+                                    axes_armature[thumb_ip]))
+    if abs(ip_curl) > 15.0:
+        flip = ip_curl < 0
+    else:
+        thumb_mcp = bones[f"thumb_02_{side}"]
+        d2 = (thumb_mcp.tail_local - thumb_mcp.head_local).normalized()
+        flip = axes_armature[thumb_mcp.name].cross(d2).dot(palm_centroid - thumb_mcp.head_local) < 0
+    for segment in (1, 2, 3):
+        if flip:
+            axes_armature[f"thumb_{segment:02d}_{side}"].negate()
+    for digit in FINGERS:
+        name = f"{digit}_02_{side}"
+        curl = degrees(_signed_angle(_parent_direction(bones, digit, 2, side),
+                                     (bones[name].tail_local - bones[name].head_local).normalized(),
+                                     axes_armature[name]))
+        if curl < -15.0:
+            raise ValueError(f"{name} rests bent {curl:.1f} deg against the palm: wrong side?")
+    return {name: (bones[name].matrix_local.to_3x3().inverted() @ axis).normalized()
+            for name, axis in axes_armature.items()}
+
+
+def rest_curl_deg(rig, axes, side="r"):
+    """Signed rest bend of each digit joint about its flexion axis, from straight.
+
+    Straight means in line with the parent phalanx, or for a finger's knuckle
+    with the wrist-to-knuckle line. thumb_01 has no straight reference and
+    reports 0. Setting a joint's flexion to -curl straightens it.
+    """
+    bones = rig.data.bones
+    out = {}
+    for digit in DIGITS:
+        for segment in (1, 2, 3):
+            name = f"{digit}_{segment:02d}_{side}"
+            if digit == "thumb" and segment == 1:
+                out[name] = 0.0
+                continue
+            bone = bones[name]
+            axis = (bone.matrix_local.to_3x3() @ axes[name]).normalized()
+            out[name] = degrees(_signed_angle(_parent_direction(bones, digit, segment, side),
+                                              (bone.tail_local - bone.head_local).normalized(), axis))
+    return out
 
 
 def pad_direction_local(axis_local):
@@ -468,7 +528,8 @@ def check_enclosure(rig, arm_mesh, prop, *, side="r", grip_center_local_m=None,
                            <= lim["finger_contact_max_gap_m"] for d in FINGERS),
         "wrap_coverage": covered_deg >= lim["min_wrap_coverage_deg"],
         "thumb": (min(thumb_shaft_gap, thumb["index_middle_gap_m"]) <= lim["thumb_contact_max_gap_m"]
-                  and thumb_counter_sweep >= lim["min_thumb_counter_sweep_deg"]),
+                  and thumb_counter_sweep >= lim["min_thumb_counter_sweep_deg"]
+                  and thumb["index_middle_gap_m"] >= -lim["max_digit_overlap_m"]),
         "knuckle_row": row_error <= lim["max_knuckle_error_deg"],
         "overlap": (all(fingers[d]["overlap_m"] <= lim["max_digit_overlap_m"] for d in DIGITS)
                     and palm_overlap <= lim["max_palm_overlap_m"]),
