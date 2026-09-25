@@ -28,7 +28,8 @@ DEFAULT_POSTURE_OFFSETS = {
 }
 DEFAULT_IDLE_FRAME = 16
 DEFAULT_IDLE_ACTION = "Idle_Loop_Shared_Soldier"
-SOLDIER_STANCE_THIGH_ANGLE = 5.0
+SOLDIER_STANCE_THIGH_ANGLE = -1.0
+SOLDIER_NECK_LIFT = -8.0
 
 
 def import_gltf(path):
@@ -143,17 +144,20 @@ def make_soldier_idle(rig, soldier):
             bone.rotation_quaternion = Quaternion((1, 0, 0, 0))
             if name == "pelvis":
                 bone.location = (0, 0, 0)
-        # The slight splay produces a shoulder-width stance; knees and boots
-        # still point forward. The lower legs and feet stay near rest pose.
+        # A small inward thigh angle leaves a natural gap between the boots.
+        # Knees and toes stay forward; lower legs and feet stay near rest pose.
         rig.pose.bones["thigh_l"].rotation_quaternion = Quaternion(
             (0, 0, 1), radians(-SOLDIER_STANCE_THIGH_ANGLE)
         )
         rig.pose.bones["thigh_r"].rotation_quaternion = Quaternion(
             (0, 0, 1), radians(SOLDIER_STANCE_THIGH_ANGLE)
         )
+        neck = rig.pose.bones["neck_01"]
+        neck.rotation_quaternion = Quaternion((1, 0, 0), radians(SOLDIER_NECK_LIFT)) @ neck.rotation_quaternion
         for name in leg_names:
             rig.pose.bones[name].keyframe_insert(data_path="rotation_quaternion", frame=frame)
         rig.pose.bones["pelvis"].keyframe_insert(data_path="location", frame=frame)
+        neck.keyframe_insert(data_path="rotation_quaternion", frame=frame)
     return soldier
 
 
@@ -187,7 +191,8 @@ def studio():
         obj.location = location
         obj.rotation_euler = (Vector((0, 0, 0.9)) - obj.location).to_track_quat("-Z", "Y").to_euler()
     ground = flat_material("Ground", (0.28, 0.32, 0.34))
-    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -0.012))
+    # The source boots' soles sit near z=-0.004 in the neutral stance.
+    bpy.ops.mesh.primitive_plane_add(size=200, location=(0, 0, -0.004))
     bpy.context.object.name = "Ground"
     bpy.context.object.data.materials.append(ground)
     camera_data = bpy.data.cameras.new("Review camera")

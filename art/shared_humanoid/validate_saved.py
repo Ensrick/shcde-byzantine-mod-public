@@ -70,6 +70,7 @@ for frame in (0, 16, 30, 45, 60):
     rig.animation_data.action_slot = upright.slots[0]
     scene.frame_set(frame)
     upper_body_rotation = rig.pose.bones["spine_01"].rotation_quaternion.copy()
+    old_neck = rig.pose.bones["neck_01"].rotation_quaternion.copy()
     rig.animation_data.action = soldier
     rig.animation_data.action_slot = soldier.slots[0]
     scene.frame_set(frame)
@@ -77,11 +78,27 @@ for frame in (0, 16, 30, 45, 60):
         rig.pose.bones["spine_01"].rotation_quaternion
     ).angle
     assert chest_difference < 0.001
+    neck_difference = old_neck.rotation_difference(rig.pose.bones["neck_01"].rotation_quaternion).angle
+    assert abs(neck_difference - 0.139626) < 0.001
     left = rig.pose.bones["foot_l"]
     right = rig.pose.bones["foot_r"]
-    assert left.head.x > 0.14 and right.head.x < -0.14
+    assert 0.065 < left.head.x < 0.09 and -0.09 < right.head.x < -0.065
     assert abs(left.head.y - right.head.y) < 0.015
     assert abs(left.head.z - right.head.z) < 0.015
     assert abs(left.tail.x - left.head.x) < 0.02
     assert abs(right.tail.x - right.head.x) < 0.02
+scene.frame_set(16)
+feet = bpy.data.objects["Male_Peasant_Feet"]
+evaluated = feet.evaluated_get(bpy.context.evaluated_depsgraph_get())
+mesh = evaluated.to_mesh()
+points = [evaluated.matrix_world @ vertex.co for vertex in mesh.vertices]
+ground_z = bpy.data.objects["Ground"].location.z
+for side in (-1, 1):
+    boot = [point for point in points if point.x * side > 0]
+    assert boot
+    toe = [point.z for point in boot if point.y < -0.01]
+    heel = [point.z for point in boot if point.y > 0.11]
+    assert abs(min(toe) - min(heel)) < 0.004
+    assert abs(min(point.z for point in boot) - ground_z) < 0.004
+evaluated.to_mesh_clear()
 print("SHARED HUMANOID VALID", len(rig.data.bones), "bones", len(bpy.data.actions), "actions")

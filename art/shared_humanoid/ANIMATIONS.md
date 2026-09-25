@@ -2,7 +2,7 @@
 
 The included [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) `UAL1_Standard.glb` contains **43 actions**. The library advertises more actions across its other versions; this list is the exact free Standard file included in this repository. Matching bone names alone do not make an action usable on the Peasant rig: actions need rotation retargeting and visual checks for feet, hands, cloth, and equipment.
 
-The shared starter saves retargeted `Idle_Loop` and `Walk_Loop`, two project-authored upright posture variants, and a soldier-style idle with straight, forward-facing legs. The soldier idle is the default; the earlier actions remain for comparison. Its walk is still the upright walk, with no soldier-specific leg changes. The stock standing candidates were rendered on the same tunic body: `Idle_Loop` bends forward, `Idle_Torch_Loop` raises the right hand but is not a neutral pose, and `Sword_Idle` crouches deeper. There is **no spear or shield action** in this free file.
+The shared starter saves retargeted `Idle_Loop` and `Walk_Loop`, two project-authored upright posture variants, and a soldier-style idle with straight, forward-facing legs, close parallel feet, and a level gaze. The soldier idle is the default; the earlier actions remain for comparison. Its walk is still the upright walk, with no soldier-specific leg changes. The stock standing candidates were rendered on the same tunic body: `Idle_Loop` bends forward, `Idle_Torch_Loop` raises the right hand but is not a neutral pose, and `Sword_Idle` crouches deeper. There is **no spear or shield action** in this free file.
 
 | Group | Exact source action names |
 | --- | --- |
