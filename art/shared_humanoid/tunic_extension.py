@@ -1,4 +1,4 @@
-"""Extend the CC0 Peasant tunic into a loose, rigged upper-thigh skirt.
+"""Extend the CC0 Peasant tunic into a loose, rigged knee-near skirt.
 
 Call :func:`extend_tunic_hem` after importing Male_Peasant.gltf and before
 rendering or saving the shared humanoid.  This module changes the existing
@@ -14,7 +14,7 @@ import bmesh
 from mathutils import Vector
 
 
-HEM_Z = 0.805  # Rig-local, before the shared model's global 0.9 Z scaling.
+HEM_Z = 0.670  # Rig-local, before the shared model's global 0.9 Z scaling.
 
 
 def _hem_chains(bm):
@@ -83,10 +83,15 @@ def _new_position(original, fraction):
     # pulling the source's two front flaps together into a closed cylinder.
     center_split = (0.075 * max(0.0, 1.0 - abs(x) / 0.075)) if front else 0.0
     target_z = HEM_Z + 0.20 * (z - 0.950) + center_split + wave
-    flare = 1.0 + 0.17 * fraction
+    flare = 1.0 + 0.30 * fraction
+    out_y = 0.025 + (y - 0.025) * flare + (-0.010 if front else 0.006) * fraction
+    if front:
+        # Let the longer front flaps hang just ahead of the thighs during the
+        # walk cycle, rather than intersecting the trousers at full stride.
+        out_y -= 0.035 * fraction * min(1.0, max(0.0, -out_y / 0.10))
     return Vector((
         x * flare,
-        0.025 + (y - 0.025) * flare + (-0.010 if front else 0.006) * fraction,
+        out_y,
         z + (target_z - z) * fraction,
     ))
 
@@ -118,7 +123,7 @@ def _quad(bm, edge, a, b, new_a, new_b, uv_layer, row_a, row_b):
 
 
 def extend_tunic_hem(body):
-    """Lengthen ``Male_Peasant_Body`` to roughly halfway from belt to knee.
+    """Lengthen ``Male_Peasant_Body`` close to the knees.
 
     Returns a count dictionary.  The new surface shares the source armature,
     material, UV atlas, and vertex groups; it is attached to the old hem.
