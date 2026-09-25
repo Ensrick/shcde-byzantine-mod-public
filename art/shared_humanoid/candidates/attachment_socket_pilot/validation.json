@@ -1,0 +1,44 @@
+{
+  "candidate": "Byzantine_Spear_PalmSocket_CANDIDATE.blend",
+  "shaft_radius_m": 0.0165,
+  "actions": {
+    "Byzantine_Spear_Guard_Idle": {
+      "frames": [
+        0,
+        60
+      ],
+      "sample_count_including_half_frames": 121,
+      "min_wrist_surface_clearance_m": 0.003613267004489898,
+      "min_clearance_frame": 23.0,
+      "max_socket_position_error_m": 2.4027400458748785e-07,
+      "max_socket_angle_error_deg": 0.0,
+      "max_scene_marker_error_m": 2.457562461863554e-07
+    },
+    "Byzantine_Walk_Carry": {
+      "frames": [
+        0,
+        32
+      ],
+      "sample_count_including_half_frames": 65,
+      "min_wrist_surface_clearance_m": 0.003610309123992919,
+      "min_clearance_frame": 16.0,
+      "max_socket_position_error_m": 2.5636927089222153e-07,
+      "max_socket_angle_error_deg": 0.0,
+      "max_scene_marker_error_m": 2.4755668231600746e-07
+    },
+    "Byzantine_Spear_Underarm_Thrust": {
+      "frames": [
+        0,
+        36
+      ],
+      "sample_count_including_half_frames": 73,
+      "min_wrist_surface_clearance_m": 0.0035289711356163017,
+      "min_clearance_frame": 15.5,
+      "max_socket_position_error_m": 2.4755668231600746e-07,
+      "max_socket_angle_error_deg": 0.0,
+      "max_scene_marker_error_m": 2.457562461863554e-07
+    }
+  },
+  "finger_overlap": "visually reviewed; some overlap allowed; not collision-clean",
+  "original_wrist_placement_clearance_m": -0.016377604423090816
+}

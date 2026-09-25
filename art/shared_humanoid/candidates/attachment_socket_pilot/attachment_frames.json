@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "isolated candidate; static grip only; not approved for production",
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "right_palm_shaft_grip": {
+      "bone_role": "right_hand",
+      "description": "Centerline of a vertical 33 mm spear shaft, inside the original curled right fingers. Use for spear-like props; never use the wrist joint as a grip.",
+      "translation_m": [
+        -0.04225339,
+        0.093811564,
+        0.02490893
+      ],
+      "rotation_wxyz": [
+        0.068077207,
+        -0.120107815,
+        0.114293486,
+        -0.983807206
+      ]
+    }
+  },
+  "body_landmarks": {
+    "right_wrist_joint": {
+      "bone_role": "right_hand",
+      "point_bone_local_m": [
+        0,
+        0,
+        0
+      ],
+      "description": "The hand_r bone head is the wrist. This is an anatomical marker, not an attachment socket."
+    }
+  },
+  "prop_sockets": {
+    "spear_main_grip": {
+      "object": "Byzantine_Right_Hand_Spear",
+      "description": "Spear shaft centerline 0.985 m above butt; +Z runs toward the tip. Shaft radius at hand is 0.0165 m.",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.985000014
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "keepout": {
+    "right_wrist_region": {
+      "bone_role": "right_hand",
+      "hand_local_y_below_m": 0.065,
+      "description": "Proximal hand and wrist surface; the spear shaft must not intersect this region. Curled-finger overlap is separately inspected."
+    }
+  },
+  "calibration": {
+    "source_blend": "art/hoplite/shared_spearman/shared_spearman.blend",
+    "standing_frame": 16,
+    "visual_candidate": "palm_final",
+    "visual_world_delta_m": [
+      0.010999999940395355,
+      -0.061000000685453415,
+      -0.006000000052154064
+    ],
+    "source_shaft_radius_m": 0.0165
+  }
+}
