@@ -128,7 +128,7 @@ class MeshBuilder:
 
     def loft(self, rings, mat, closed=True, u_range=(0.0, 1.0), v_range=(0.0, 1.0),
              smooth=True, skip=None, cap_start=False, cap_end=False, mat_fn=None,
-             flip=False):
+             flip=False, uv_fn=None):
         """Connect rings (lists of equal length) with quads.
 
         UV: u across the ring (seam duplicated in UV only), v along the rings by arc length.
@@ -159,7 +159,7 @@ class MeshBuilder:
                     f.reverse()
                     uv.reverse()
                 m = mat_fn(i, j) if mat_fn else mat
-                self.add_face(f, uv, m, smooth)
+                self.add_face(f, uv_fn(i, j, m, uv) if uv_fn else uv, m, smooth)
         if cap_start:
             self._cap(idx[0], rings[0], mat, reverse=not flip, smooth=smooth)
         if cap_end:
@@ -279,7 +279,7 @@ def skeleton(pose):
     for s, sx in (("L", 1), ("R", -1)):
         J["hip." + s] = V((0.095 * sx, 0.0, 0.93))
         J["knee." + s] = V((0.105 * sx, -0.015, 0.52))
-        J["calf." + s] = V((0.11 * sx, 0.012, 0.33))
+        J["calf." + s] = V((0.11 * sx, 0.020, 0.33))
         J["ankle." + s] = V((0.115 * sx, 0.02, 0.085))
         J["heel." + s] = V((0.115 * sx, 0.055, 0.035))
         J["ball." + s] = V((0.12 * sx, -0.085, 0.03))
@@ -330,6 +330,23 @@ def skeleton(pose):
         for k in ("knee.L", "calf.L", "ankle.L", "heel.L", "ball.L", "toe.L"):
             J[k] = J[k] + V((0, -0.06, 0))
         J["knee.L"] = J["knee.L"] + V((0, -0.01, 0))
+    # Extra silhouette stations are generated from the pose's actual joint
+    # landmarks. They create deformable cross-sections near bends, rather than
+    # asking one long Skin-modifier tube to span each limb.
+    for s in ("L", "R"):
+        sh, el, wr = (J[k + "." + s] for k in ("shoulder", "elbow", "wrist"))
+        hip, knee, ankle = (J[k + "." + s] for k in ("hip", "knee", "ankle"))
+        J["bicep." + s] = sh.lerp(el, 0.26)
+        J["upper_arm_mid." + s] = sh.lerp(el, 0.57)
+        J["elbow_pre." + s] = sh.lerp(el, 0.84)
+        J["elbow_post." + s] = el.lerp(wr, 0.16)
+        J["forearm_mid." + s] = el.lerp(wr, 0.48)
+        J["forearm_end." + s] = el.lerp(wr, 0.82)
+        J["thigh_upper." + s] = hip.lerp(knee, 0.28)
+        J["thigh_mid." + s] = hip.lerp(knee, 0.60)
+        J["knee_pre." + s] = hip.lerp(knee, 0.85) + V((0, -0.005, 0))
+        J["knee_post." + s] = knee.lerp(ankle, 0.15) + V((0, -0.006, 0))
+        J["shin_lower." + s] = knee.lerp(ankle, 0.78)
     return J
 
 
@@ -344,16 +361,17 @@ BODY_NODES = [
 ]
 for _s in ("L", "R"):
     BODY_NODES += [
-        ("hip." + _s, "pelvis", 0.088, 0.088),
-        ("knee." + _s, "hip." + _s, 0.054, 0.056),
-        ("calf." + _s, "knee." + _s, 0.056, 0.058),
-        ("ankle." + _s, "calf." + _s, 0.038, 0.04),
-        ("heel." + _s, "ankle." + _s, 0.032, 0.032),
-        ("ball." + _s, "ankle." + _s, 0.038, 0.022),
-        ("toe." + _s, "ball." + _s, 0.03, 0.016),
-        ("shoulder." + _s, "upperchest", 0.052, 0.052),
-        ("elbow." + _s, "shoulder." + _s, 0.041, 0.041),
-        ("wrist." + _s, "elbow." + _s, 0.029, 0.024),
+        ("hip." + _s, "pelvis", 0.095, 0.090),
+        ("thigh_upper." + _s, "hip." + _s, 0.100, 0.095),
+        ("thigh_mid." + _s, "thigh_upper." + _s, 0.090, 0.086),
+        ("knee_pre." + _s, "thigh_mid." + _s, 0.068, 0.067),
+        ("knee." + _s, "knee_pre." + _s, 0.066, 0.068),
+        ("knee_post." + _s, "knee." + _s, 0.065, 0.066),
+        ("calf." + _s, "knee_post." + _s, 0.069, 0.068),
+        # The boot is the visible lower leg and foot. The trouser mesh ends
+        # inside its upper section instead of competing with its leather skin.
+        # The visible padded/mail sleeve is the arm surface. Omit the hidden
+        # body tubes so there is no competing layer to poke through at bends.
     ]
 
 # Hands are built separately at a higher density than the core body (the core sits under the coat).
@@ -397,15 +415,21 @@ def seg_dist(p, a, b):
 
 
 def assign_region_groups(ob, J, allowed=None):
-    """Hard-assign each vertex to its nearest region: starter weights for later rigging."""
+    """Hard-assign each vertex to a nearby semantic region for later rigging.
+
+    An optional callable chooses candidates by vertex index. This keeps the
+    coat torso and skirt on the trunk, while the continuous sleeves retain
+    arm labels without splitting the garment into intersecting meshes.
+    """
     J = dict(J)
     J["head_top"] = V((0, 0, 1.80))
-    names = [r for r in REGIONS if allowed is None or r in allowed]
+    names = list(REGIONS) if callable(allowed) else [r for r in REGIONS if allowed is None or r in allowed]
     groups = {r: ob.vertex_groups.new(name=r) for r in names}
     buckets = {r: [] for r in names}
     for v in ob.data.vertices:
         p = ob.matrix_world @ v.co
-        best = min(names, key=lambda r: seg_dist(p, J[REGIONS[r][0]], J[REGIONS[r][1]]))
+        candidates = allowed(v.index) if callable(allowed) else names
+        best = min(candidates, key=lambda r: seg_dist(p, J[REGIONS[r][0]], J[REGIONS[r][1]]))
         buckets[best].append(v.index)
     for r, ids in buckets.items():
         if ids:
@@ -548,8 +572,8 @@ def build_body(J, col, suffix):
         J["hand_root." + s] = J["wrist." + s] + (J["elbow." + s] - J["wrist." + s]).normalized() * 0.035
         nodes = HAND_NODES[s]
         if s == "R" and suffix == "_hold":
-            # The broad Skin-modifier finger made a mitten across the shaft.
-            # Keep its palm/thumb, then append four narrow curled fingers below.
+            # Keep the palm and thumb, then add one compact curled finger mass.
+            # Separate finger tubes looked uncanny at the intended sprite scale.
             nodes = [nd for nd in nodes if not nd[0].startswith(("finger_mid", "finger_tip"))]
         hands.append(skin_object("Hand." + s + suffix, nodes, J, col, subdiv=2))
     bpy.ops.object.select_all(action="DESELECT")
@@ -588,7 +612,7 @@ def build_body(J, col, suffix):
     bpy.ops.object.join()
     ob.select_set(False)
     if suffix == "_hold":
-        fingers = build_grip_fingers(J, col, suffix)
+        fingers = build_grip_mitten(J, col, suffix)
         bpy.ops.object.select_all(action="DESELECT")
         fingers.select_set(True)
         ob.select_set(True)
@@ -598,19 +622,21 @@ def build_body(J, col, suffix):
     return ob
 
 
-def build_grip_fingers(J, col, suffix):
-    """Four short fingers follow the spear shaft instead of engulfing it."""
+def build_grip_mitten(J, col, suffix):
+    """One fist-shaped finger mass curls around the spear; the thumb stays distinct."""
     mb = MeshBuilder()
     g = J["spear_grip"]
-    for k in range(4):
-        dz = (k - 1.5) * 0.013
-        stations = [(-0.034, 0.008), (-0.032, -0.012), (-0.012, -0.025),
-                    (0.012, -0.018), (0.024, 0.002), (0.018, 0.016)]
-        path = [g + V((x, y, dz)) for x, y in stations]
-        radii = [(r, r) for r in (0.010, 0.0095, 0.009, 0.008, 0.007, 0.005)]
-        mb.loft(frame_rings(path, radii, 8), "skin", closed=True,
-                u_range=(0.0, 0.25), v_range=(0.0, 0.25), cap_start=True, cap_end=True)
-    return mb.build("GripFingers" + suffix, col)
+    # Start inside the Skin-modifier palm at the knuckles, cup the front of the
+    # 33 mm shaft, and stop at its far side. A broad, tapered cross-section
+    # reads as a closed fist without four independently moving sausages.
+    stations = [(-0.037, 0.010), (-0.037, -0.007), (-0.026, -0.024),
+                (-0.007, -0.030), (0.012, -0.023), (0.025, -0.007)]
+    path = [g + V((x, y, 0.0)) for x, y in stations]
+    radii = [(0.022, 0.014), (0.026, 0.016), (0.027, 0.015),
+             (0.026, 0.014), (0.023, 0.012), (0.015, 0.009)]
+    mb.loft(frame_rings(path, radii, 12), "skin", closed=True,
+            u_range=(0.0, 0.25), v_range=(0.0, 0.25), cap_start=True, cap_end=True)
+    return mb.build("GripMitten" + suffix, col)
 
 
 def coat_ring_table():
@@ -632,8 +658,10 @@ def coat_ring_table():
         (1.36, 0.200, 0.132, -0.004, 2.8),
         (1.40, 0.198, 0.122, 0.000, 2.8),
         (1.435, 0.180, 0.106, 0.004, 2.6),
-        (1.46, 0.140, 0.090, 0.006, 2.4),
-        (1.48, 0.100, 0.080, 0.006, 2.2),
+        # The high back stays under the sleeve roots; otherwise their open
+        # bases reveal daylight beside the mail aventail from behind.
+        (1.46, 0.160, 0.100, 0.006, 2.4),
+        (1.48, 0.130, 0.090, 0.006, 2.2),
         (1.49, 0.082, 0.072, 0.006, 2.0),
     ]
 
@@ -648,29 +676,39 @@ def coat_rings_bulked():
 
 
 def build_mail(J, col, suffix):
-    """Visible hauberk skirt and sleeves beneath the separate padded armour layers."""
+    """Visible hauberk skirt; sleeve mail is part of the continuous Coat arm."""
     mb = MeshBuilder()
     n = 48
     skirt = []
+    skirt_z = []
     # The upper rings sit inside the coat. The lower half remains visible around
     # the thighs, so this reads as mail rather than a brown robe at sprite size.
     for z, a, b in ((0.51, 0.228, 0.178), (0.56, 0.231, 0.179),
                     (0.64, 0.221, 0.168), (0.72, 0.208, 0.158),
                     (0.80, 0.196, 0.148), (0.88, 0.185, 0.138)):
+        skirt_z.append(z)
         skirt.append([V((*(superellipse(a, b, -math.pi / 2 + TAU * j / n, 2.3).to_2d()), z))
                       for j in range(n)])
-    mb.loft(skirt, "mail", closed=True, u_range=(0.0, 1.0), v_range=(0.0, 0.65))
-    for s, sx in (("L", 1), ("R", -1)):
-        sh, el, wr = (J[k + "." + s] for k in ("shoulder", "elbow", "wrist"))
-        path = catmull([sh, el, wr - (wr - el).normalized() * 0.025], 6)
-        radii = []
-        for i in range(len(path)):
-            t = i / (len(path) - 1)
-            r = lerp(0.062, 0.045, t)
-            radii.append((r, r * 0.96))
-        mb.loft(frame_rings(path, radii, 16), "mail", closed=True,
-                u_range=(0.0, 0.50), v_range=(0.65, 1.0))
-    return mb.build("Mail" + suffix, col)
+    # Independent left/right panels share their rest silhouette but can open
+    # at the front and back as a thigh swings forward. Merely omitting seam
+    # faces left shared vertices that still tether the panels together.
+    looped = [ring + [ring[0]] for ring in skirt]
+    for side, first, last, u_range in (("L", 0, n // 2, (0.0, 0.5)),
+                                       ("R", n // 2, n, (0.5, 1.0))):
+        panel = []
+        for z, ring in zip(skirt_z, looped):
+            edge_gap = 0.012 * max(0.0, min(1.0, (0.88 - z) / 0.37))
+            points = [V(p) for p in ring[first:last + 1]]
+            direction = 1 if side == "L" else -1
+            points[0].x += direction * edge_gap
+            points[-1].x += direction * edge_gap
+            panel.append(points)
+        mb.loft(panel, "mail", closed=False, u_range=u_range, v_range=(0.0, 0.65))
+        if side == "L":
+            left_panel_end = len(mb.verts)
+    ob = mb.build("Mail" + suffix, col)
+    ob["left_panel_end"] = left_panel_end
+    return ob
 
 
 def build_coat(J, col, suffix):
@@ -736,30 +774,53 @@ def build_coat(J, col, suffix):
     mb.loft(crings, "coat_padded", closed=True, u_range=(0.0, 0.5), v_range=(0.71, 0.80),
             mat_fn=lambda i, j: "coat_trim" if i >= 3 else "coat_padded")
 
-    # sleeves: padded tubes with horizontal quilting bands, trim cuff
+    # One deforming surface per arm: padded upper sleeve, cuff, then mail
+    # forearm. A single loft prevents the old body/mail/padding tubes from
+    # intersecting during elbow rotation. Material changes carry the seam.
+    torso_end = len(mb.verts)
+    left_sleeve_end = None
     for s, sx in (("L", 1), ("R", -1)):
         sh, el, wr = J["shoulder." + s], J["elbow." + s], J["wrist." + s]
         start = sh + (sh - el).normalized() * 0.03 + V((-0.03 * sx, 0, 0.0))
-        # End the padded layer above the elbow. Mail wraps the forearm.
-        sleeve_end = el + (wr - el) * 0.10
-        path = catmull([start, sh, sleeve_end], 6)
+        controls = [start, sh, sh.lerp(el, 0.22), sh.lerp(el, 0.55),
+                    sh.lerp(el, 0.84), el, el.lerp(wr, 0.12),
+                    el.lerp(wr, 0.35), el.lerp(wr, 0.62),
+                    el.lerp(wr, 0.88), wr - (wr - el).normalized() * 0.02]
+        path = catmull(controls, 3)
         L = len(path)
+        knots = (0.074, 0.078, 0.082, 0.072, 0.063, 0.059,
+                 0.057, 0.055, 0.052, 0.048, 0.045)
         radii = []
         for i in range(L):
             t = i / (L - 1)
-            r = lerp(0.078, 0.066, min(1, t * 2)) if t < 0.5 else lerp(0.066, 0.059, (t - 0.5) * 2)
+            q = min(len(knots) - 2, int(t * (len(knots) - 1)))
+            r = lerp(knots[q], knots[q + 1], t * (len(knots) - 1) - q)
             radii.append((r, r * 0.95))
-        prof = lambda i, j, th: 1.0 + (0.035 if (i % 2 == 0 and 0 < i < L - 2) else 0.0)
+        # Broad quilting reads at native size; tiny finger-like geometry does not.
+        prof = lambda i, j, th: 1.0 + (0.035 if (i % 2 == 0 and 0 < i < 15) else 0.0)
         rings = frame_rings(path, radii, 16, profile=prof)
         u0 = 0.5 if s == "L" else 0.75
+        mail_start = 19
+
+        def arm_uv(i, j, material, uv):
+            if material != "mail":
+                return uv
+            # Chain links need the same UV density as the skirt and the old
+            # forearm mesh, even though this is now one continuous arm loft.
+            q0 = (i - mail_start) / (L - 1 - mail_start)
+            q1 = (i + 1 - mail_start) / (L - 1 - mail_start)
+            a, b = 0.5 * j / 16, 0.5 * (j + 1) / 16
+            v0, v1 = 0.65 + 0.35 * q0, 0.65 + 0.35 * q1
+            return [(a, v0), (b, v0), (b, v1), (a, v1)]
+
         mb.loft(rings, "coat_padded", closed=True, u_range=(u0, u0 + 0.25), v_range=(0.80, 0.95),
-                mat_fn=lambda i, j, L=L: "coat_trim" if i >= L - 3 else "coat_padded")
-        # cuff roll
-        d = (sleeve_end - el).normalized()
-        cuff_path = [path[-1] - d * 0.03, path[-1] - d * 0.012, path[-1]]
-        cr = frame_rings(cuff_path, [(0.064, 0.061), (0.066, 0.063), (0.059, 0.056)], 16)
-        mb.loft(cr, "coat_trim", closed=True, u_range=(u0, u0 + 0.25), v_range=(0.95, 1.0))
+                mat_fn=lambda i, j: "coat_padded" if i < 16 else
+                ("coat_trim" if i < mail_start else "mail"), uv_fn=arm_uv)
+        if s == "L":
+            left_sleeve_end = len(mb.verts)
     ob = mb.build("Coat" + suffix, col)
+    ob["torso_end"] = torso_end
+    ob["left_sleeve_end"] = left_sleeve_end
     return ob
 
 
@@ -833,11 +894,13 @@ def build_helmet(col, suffix):
     # rounded-conical dome (ogive), raised along four seams (spangen-like ridges)
     dome = []
     steps = 10
-    H = 0.125
+    # A pointed bowl silhouette must survive conversion to a ~75 px sprite;
+    # a tiny separate finial did not. Carry the point in the helmet itself.
+    H = 0.160
     for k in range(steps + 1):
         t = k / steps
         # Rounded bowl with a small point; avoids the previous tall cone.
-        f = math.sqrt(max(0.0, 1.0 - t * t)) * (1.0 - 0.06 * t)
+        f = max(0.04, math.sqrt(max(0.0, 1.0 - t * t)) * (1.0 - 0.06 * t))
         z = z0 + 0.020 + H * t
         r = []
         for j in range(n):
@@ -845,15 +908,7 @@ def build_helmet(col, suffix):
             ridge = 1.0 + (0.035 if j % 8 == 0 and k < steps else 0.0)
             r.append(V((math.cos(th) * 0.091 * f * ridge, math.sin(th) * 0.106 * f * ridge + yc - 0.004 * t, z)))
         dome.append(r)
-    dome[-1] = [V((0, yc - 0.004, z0 + 0.020 + H))] * n  # collapse, then replaced by cap below
-    dome = dome[:-1]
     mb.loft(dome, "helmet_iron", closed=True, u_range=(0.0, 1.0), v_range=(0.12, 0.6), cap_end=True)
-    # finial knob
-    kn = 10
-    kr = [(0.008, 0.0), (0.011, 0.006), (0.006, 0.012), (0.002, 0.016)]
-    krings = [[V((math.cos(TAU * j / kn) * r, math.sin(TAU * j / kn) * r + yc - 0.008, z0 + 0.020 + H - 0.012 + dz))
-               for j in range(kn)] for r, dz in kr]
-    mb.loft(krings, "helmet_iron", closed=True, u_range=(0.0, 0.2), v_range=(0.6, 0.65), cap_end=True)
     # mail aventail: hangs from under the band round the sides and back, face left open
     an = 25
     arings = []
@@ -883,8 +938,11 @@ def build_helmet(col, suffix):
 BOOT_NODES = []
 for _s in ("L", "R"):
     BOOT_NODES += [
-        ("calf." + _s, None, 0.066, 0.068),
-        ("ankle." + _s, "calf." + _s, 0.05, 0.052),
+        ("calf." + _s, None, 0.078, 0.081),
+        ("boot_upper." + _s, "calf." + _s, 0.080, 0.082),
+        ("boot_mid." + _s, "boot_upper." + _s, 0.065, 0.067),
+        ("boot_lower." + _s, "boot_mid." + _s, 0.056, 0.058),
+        ("ankle." + _s, "boot_lower." + _s, 0.053, 0.054),
         ("heel." + _s, "ankle." + _s, 0.042, 0.04),
         ("ball." + _s, "ankle." + _s, 0.048, 0.03),
         ("toe." + _s, "ball." + _s, 0.038, 0.024),
@@ -896,7 +954,11 @@ def build_boots(J, col, suffix):
     for s in ("L", "R"):
         nodes = [nd for nd in BOOT_NODES if nd[0].endswith("." + s)]
         Jb = dict(J)
-        Jb["calf." + s] = J["calf." + s] + V((0, 0, 0.03))
+        Jb["calf." + s] = J["calf." + s] + V((0, 0.006, 0.03))
+        calf, ankle = Jb["calf." + s], J["ankle." + s]
+        Jb["boot_upper." + s] = calf.lerp(ankle, 0.20) + V((0, 0.012, 0))
+        Jb["boot_mid." + s] = calf.lerp(ankle, 0.50) + V((0, 0.005, 0))
+        Jb["boot_lower." + s] = calf.lerp(ankle, 0.78)
         Jb["heel." + s] = J["heel." + s] + V((0, 0.01, -0.005))
         Jb["ball." + s] = J["ball." + s] + V((0, -0.005, 0.0))
         Jb["toe." + s] = J["toe." + s] + V((0, -0.012, 0.0))
@@ -1070,10 +1132,20 @@ def build_figure(J, col, suffix):
     parts["Belt"] = build_belt(col, suffix)
     parts["Helmet"] = build_helmet(col, suffix)
     parts["Boots"] = build_boots(J, col, suffix)
+    torso_end = parts["Coat"]["torso_end"]
+    left_sleeve_end = parts["Coat"]["left_sleeve_end"]
+
+    def coat_regions(vertex_index):
+        if vertex_index < torso_end:
+            return ("pelvis", "spine", "chest", "neck")
+        side = "L" if vertex_index < left_sleeve_end else "R"
+        return ("chest", "shoulder." + side, "upper_arm." + side,
+                "forearm." + side, "hand." + side)
+
     allowed = {
         "Body": None,
-        "Mail": None,
-        "Coat": None,
+        "Mail": {"pelvis", "spine", "chest"},
+        "Coat": coat_regions,
         "Armor": {"pelvis", "spine", "chest"},
         "Belt": {"pelvis", "spine"},
         "Helmet": {"head"},

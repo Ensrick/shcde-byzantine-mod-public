@@ -9,6 +9,7 @@ Writes to art/hoplite/review/:
   closeup_draft.png  faster 600x750 closeup with --only closeup --draft
   full_equipment.png entire spear and shield from a three-quarter orthographic view
   apose.png          rest (rigging) pose: front, side, back, orthographic
+  body_anatomy.png   the reusable body without equipment: front, side, back
   side.png/back.png  extra static gear-position checks via --only side/back
   scale_compare.png  ours next to native DE Pikeman/Spearman sprites (only when --native is given;
                      contains Firefly pixels: local only, git-ignored)
@@ -269,8 +270,13 @@ def job_equipment_angle(cam, turn, name, azim):
     sc.cycles.use_denoising = False
 
 
-def job_apose(cam, turn):
+def job_apose(cam, turn, body_only=False):
     set_pose("rest", turn)
+    hidden = {}
+    if body_only:
+        for ob in bpy.data.collections["Hoplite"].objects:
+            hidden[ob.name] = ob.hide_render
+            ob.hide_render = ob.name != "Body"
     sc = bpy.context.scene
     sc.cycles.samples = 64
     ppm = 300
@@ -279,12 +285,15 @@ def job_apose(cam, turn):
     for i, az in enumerate((0.0, 90.0, 180.0)):
         turn.rotation_euler = (0, 0, math.radians(-az))
         aim_ortho(cam, (0, 0, 0.98), h / ppm, w, h, elev=math.radians(5))
-        outs.append(render(os.path.join(TMP, f"apose_{i}.png")))
+        stem = "body" if body_only else "apose"
+        outs.append(render(os.path.join(TMP, f"{stem}_{i}.png")))
     turn.rotation_euler = (0, 0, 0)
     sheet = canvas(3 * w, h, (0.55, 0.57, 0.6))
     for i, f in enumerate(outs):
         paste(sheet, load_rgba(f), i * w, 0)
-    save_rgba(sheet, os.path.join(OUT, "apose.png"))
+    save_rgba(sheet, os.path.join(OUT, "body_anatomy.png" if body_only else "apose.png"))
+    for name, old in hidden.items():
+        bpy.data.objects[name].hide_render = old
 
 
 def job_scale(cam, turn, frames):
@@ -329,9 +338,12 @@ def main():
         job_equipment_angle(cam, turn, "back", 180)
     if ONLY in (None, "apose"):
         job_apose(cam, turn)
+    if ONLY == "body":
+        job_apose(cam, turn, body_only=True)
     if NATIVE_DIR and frames:
         job_scale(cam, turn, frames)
     print("review renders written to", OUT)
 
 
-main()
+if __name__ == "__main__":
+    main()

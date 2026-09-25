@@ -1,27 +1,27 @@
 {
   "rest_pose": {
-    "Body": 4620,
-    "Mail": 1248,
-    "Coat": 2900,
+    "Body": 3640,
+    "Mail": 480,
+    "Coat": 3924,
     "Armor": 1344,
     "Belt": 298,
-    "Helmet": 1446,
-    "Boots": 1664
+    "Helmet": 1440,
+    "Boots": 1952
   },
   "hold_preview": {
-    "Body_hold": 4964,
-    "Mail_hold": 1248,
-    "Coat_hold": 2900,
+    "Body_hold": 3752,
+    "Mail_hold": 480,
+    "Coat_hold": 3924,
     "Armor_hold": 1344,
     "Belt_hold": 298,
-    "Helmet_hold": 1446,
-    "Boots_hold": 1664
+    "Helmet_hold": 1440,
+    "Boots_hold": 1952
   },
   "props": {
     "Spear": 312,
     "Shield": 2516
   },
-  "total_rest_plus_props": 16348,
+  "total_rest_plus_props": 15906,
   "materials": {
     "Body": [
       "skin",
@@ -35,7 +35,8 @@
     ],
     "Coat": [
       "coat_padded",
-      "coat_trim"
+      "coat_trim",
+      "mail"
     ],
     "Armor": [
       "armor_leather",
@@ -67,16 +68,16 @@
   "dimensions_m": {
     "Body": [
       1.102,
-      0.227,
-      1.769
+      0.219,
+      1.439
     ],
     "Mail": [
-      1.027,
+      0.462,
       0.358,
-      0.954
+      0.37
     ],
     "Coat": [
-      0.854,
+      1.033,
       0.351,
       0.807
     ],
@@ -93,12 +94,12 @@
     "Helmet": [
       0.32,
       0.27,
-      0.384
+      0.417
     ],
     "Boots": [
-      0.335,
-      0.221,
-      0.347
+      0.364,
+      0.253,
+      0.354
     ],
     "Spear": [
       0.097,
