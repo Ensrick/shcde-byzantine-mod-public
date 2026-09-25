@@ -19,11 +19,15 @@ Assigning its actions directly distorts the shoulders. The shared-body builder
 therefore copies sampled local rotations and pelvis motion onto the Peasant rig
 while retaining its rest positions. Keep that retarget-and-bake step and verify
 each action on the equipped unit; matching names are not a finished animation.
-UAL2 skeleton compatibility must be checked against its actual downloaded
-file before reusing the UAL1 mapping.
+The locally downloaded UAL2 Standard skeleton has the same 65 bone names,
+parents, and rest transforms as UAL1 Standard. The UAL1-to-Peasant mapping can
+therefore be reused for UAL2, followed by the same equipped-model checks. The
+[UAL2 source inventory](../../shared_humanoid/UAL2_SOURCE.md) records the exact
+43 clips in the free Standard file and their asset provenance.
 
 Start each new action with a complete donor motion. Retarget the entire clip,
-then adjust its body mechanics, timing, equipment paths, and contact points.
+then make non-destructive, localized adjustments to its body mechanics, timing,
+equipment paths, and contact points; keep the source clip unchanged.
 Do not construct a new attack by posing only one bone or one limb. If neither
 library has a suitable spear, javelin, shield-block, or rider motion, adapt the
 nearest full-body clip or use a filmed reference from the author. Record the
@@ -98,9 +102,17 @@ reference; a fencing lunge is only a broad analogy for coordinated movement.
    foot contact and sliding, joint-angle ranges, spear-hand transform, body/
    equipment intersections at frames and half-frames, mesh edge strain, start/
    end continuity, and any exact contact constraints from the brief.
-6. Inspect animation playback at normal speed and at final sprite scale. A
-   numerical pass establishes mechanical consistency; a human review decides
-   whether the action reads as natural and fits the unit.
+6. Inspect animation playback at normal speed and render all eight game
+   facings at final sprite size. A numerical pass establishes mechanical
+   consistency; a human review decides whether the action reads as natural
+   and fits the unit.
+
+When no donor clip covers the move, start with roughly three to five whole-body
+target poses: planted feet, pelvis and chest targets, weapon-hand path, shield
+orientation, and head direction. Solve joint chains and balance from those
+targets, then add recovery and follow-through. This is an authoring plan, not
+an implemented solver in the current scripts; the user will describe each
+missing action before its first prototype.
 
 Do not add permanent IK constraints or replace the weighted skeleton as part
 of an action experiment. Non-deforming wrist, elbow-pole, foot, shield, and
@@ -122,6 +134,10 @@ checked against the approved source geometry.
   precedent: it supplies the model with skeleton names, parents, axes, units,
   and existing animation before requesting `bpy` code. Its published process
   does not establish that generated motion is anatomically convincing.
+- [Iterative Motion Editing with Natural Language](https://arxiv.org/abs/2312.11538)
+  studies localized edits to an existing motion using kinematic operators and
+  constrained motion generation. It supports the clip-first design, but its
+  research implementation is not a drop-in Blender add-on for this project.
 - This [fencing lunge kinematic-chain study](https://ojs.ub.uni-konstanz.de/cpa/article/view/6606)
   shows why leg-joint sequencing matters in a weapon lunge. Applying its
   specific timing to a spear-and-shield fighter would be an inference, so use
