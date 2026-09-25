@@ -45,6 +45,45 @@ and the [frame 3](review_v2/contact_f03_side.png) and
 [frame 19](review_v2/contact_f19_side.png) side views. The sprite-scale stills
 are also in `review_v2/`.
 
+## Longer playback and spear-grip audit
+
+The [six-cycle V2 preview](review_v2/mixed_v2_walk_six_loops_30fps.mp4) repeats
+the 32 displayed frames six times at 30 fps, for 6.4 seconds of uninterrupted
+review. It is the same V2 motion, not a slowed or altered animation. Three
+frame-0 close-ups show the [front](review_v2/grip_audit_f00_front.png),
+[wrist-facing side](review_v2/grip_audit_f00_wrist_side.png), and
+[finger-facing side](review_v2/grip_audit_f00_finger_side.png). The shield is
+hidden in the finger-facing diagnostic image only so it cannot obscure the
+right hand; the saved blend still has its shield.
+
+The user's observation about the spear passing through the wrist identifies a
+real grip problem. At this scale the shaft appears to enter near the base of
+the hand rather than being enclosed by the curled fingers. The evaluated mesh
+audit classifies 92 crossing face pairs in the approved carry walk at every
+keyed frame: 40 thumb, 26 palm, 26 fingers, and **zero forearm-dominant** pairs.
+V2 has 91–92 pairs with the same distribution. Thus the visible defect is in
+the palm/thumb web, not a literal forearm penetration; the new walk did not
+introduce it. Face-pair counts depend on tessellation and do not by themselves
+prove a believable grip.
+
+We tested attachment-only offsets in an isolated headless scene. Moving the
+shaft 4 cm toward the curled fingers worsened the face-pair count from 92 to
+234. Combined small X/Y offsets reduced that count, but side views showed the
+shaft resting outside the finger curl or at the thumb tip. Those trials were
+rejected; no V3 grip file or approved model was saved. The next pass must fit
+the rigid hand/forearm orientation and spear together without deforming the
+individual fingers, then inspect front, both sides, all facings, and the full
+walk at sprite scale.
+
+Reproduce the two diagnostic views and the longer loop with these headless
+Blender 4.4 commands, using the saved V2 blend as input:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup art/hoplite/shared_spearman/candidates/ual2_walk/Byzantine_Walk_Carry_MIXED_V2_CANDIDATE.blend --python art/hoplite/shared_spearman/candidates/ual2_walk/render_grip_audit.py
+& 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup art/hoplite/shared_spearman/candidates/ual2_walk/Byzantine_Walk_Carry_MIXED_V2_CANDIDATE.blend --python art/hoplite/shared_spearman/candidates/ual2_walk/audit_spear_grip.py
+& 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup art/hoplite/shared_spearman/candidates/ual2_walk/Byzantine_Walk_Carry_MIXED_V2_CANDIDATE.blend --python art/hoplite/shared_spearman/candidates/ual2_walk/render_loop_preview.py
+```
+
 ## Rebuild and validate (headless Blender 4.4)
 
 From the repository root:

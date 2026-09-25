@@ -44,6 +44,14 @@ rejected. Keep the original finger pose. The shaft and some interior hand
 surfaces still overlap in an extreme close-up; a final fitting pass may be
 needed for a collision-clean model.
 
+The [V2 walk grip audit](candidates/ual2_walk/README.md#longer-playback-and-spear-grip-audit)
+confirms that this overlap is inherited from the approved carry pose. It
+affects thumb, palm, and finger mesh faces throughout the walk, with no
+forearm-dominant overlap in the diagnostic. Small shaft offsets alone did not
+put the haft convincingly inside the curled hand, so the next grip pass needs
+coordinated rigid hand/forearm orientation and attachment fitting; preserve
+the source finger shapes.
+
 Frames 0 and 32 have identical bone poses and deformed equipment/garment
 positions. The inherited shared walk changes leg speed rather sharply at the
 loop boundary, so animation polish should ease that timing while preserving
