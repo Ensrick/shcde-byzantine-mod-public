@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "status": "isolated STATIC power-grip candidate; not approved for animation or production",
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "right_palm_power_grip": {
+      "bone_role": "right_hand",
+      "description": "Axis of the 33 mm spear shaft inside the wrapped right fist of the grip_wrap_solver pose, parallel to the index-to-pinky knuckle row; +Z runs toward the index side. Valid only with that finger pose. The wrist joint remains a landmark, never the grip socket.",
+      "translation_m": [
+        -0.030977011,
+        0.086925134,
+        -0.00217096
+      ],
+      "rotation_wxyz": [
+        0.041097011,
+        -0.007956857,
+        0.129096299,
+        0.990748167
+      ]
+    }
+  },
+  "body_landmarks": {
+    "right_wrist_joint": {
+      "bone_role": "right_hand",
+      "point_bone_local_m": [
+        0,
+        0,
+        0
+      ],
+      "description": "The hand_r bone head is the wrist. This is an anatomical marker, not an attachment socket."
+    }
+  },
+  "prop_sockets": {
+    "spear_main_grip": {
+      "object": "Byzantine_Right_Hand_Spear",
+      "description": "Spear shaft centerline 0.985 m above butt; +Z runs toward the tip. Shaft radius at hand is 0.0165 m.",
+      "translation_m": [
+        0.0,
+        0.0,
+        0.985000014
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "keepout": {
+    "right_wrist_region": {
+      "bone_role": "right_hand",
+      "hand_local_y_below_m": 0.065,
+      "description": "Proximal hand and wrist surface; the spear shaft must not intersect this region. Curled-finger overlap is separately inspected."
+    }
+  },
+  "hand_pose": {
+    "description": "Pose-bone quaternions (w, x, y, z) of hand_r and the solved digits. Rotations only; the socket above assumes exactly these. hand_r differs from the source candidate only by the upright-wrist turn about the wrist joint.",
+    "rotation_wxyz": {
+      "hand_r": [
+        0.829720199,
+        0.526670396,
+        0.091226257,
+        0.16081132
+      ],
+      "index_01_r": [
+        0.844893634,
+        0.534931302,
+        0.000741465,
+        -0.001663833
+      ],
+      "index_02_r": [
+        0.789649963,
+        0.613557458,
+        -9.6882e-05,
+        0.000121759
+      ],
+      "index_03_r": [
+        0.946709692,
+        0.322060317,
+        -0.002631466,
+        0.00330103
+      ],
+      "middle_01_r": [
+        0.729051948,
+        0.684447348,
+        0.001584076,
+        -0.003554725
+      ],
+      "middle_02_r": [
+        0.820096433,
+        0.572224677,
+        -0.000483297,
+        0.000606119
+      ],
+      "middle_03_r": [
+        0.917108417,
+        0.398625553,
+        -0.001935698,
+        0.002428682
+      ],
+      "ring_01_r": [
+        0.673656404,
+        0.739023328,
+        0.002291235,
+        -0.005142424
+      ],
+      "ring_02_r": [
+        0.864445925,
+        0.502721369,
+        -0.001308616,
+        0.001642225
+      ],
+      "ring_03_r": [
+        0.87859112,
+        0.477568567,
+        -0.001509065,
+        0.00189302
+      ],
+      "pinky_01_r": [
+        0.891594112,
+        0.446803242,
+        0.019265899,
+        -0.071102984
+      ],
+      "pinky_02_r": [
+        0.73023808,
+        0.682703614,
+        0.018799195,
+        -0.017747581
+      ],
+      "pinky_03_r": [
+        0.974124372,
+        0.225961551,
+        -0.002993135,
+        0.003755216
+      ],
+      "thumb_01_r": [
+        0.999733746,
+        0.006861409,
+        0.001811339,
+        -0.021955207
+      ],
+      "thumb_02_r": [
+        0.998281777,
+        0.010379567,
+        -0.034732372,
+        0.046036869
+      ],
+      "thumb_03_r": [
+        0.906822085,
+        0.415229917,
+        -0.049829759,
+        0.052676193
+      ]
+    },
+    "upright_wrist": {
+      "knuckle_row_from_vertical_before_deg": 3.894857317591826,
+      "wrist_turn_deg": 3.8886119633694958,
+      "wrist_joint_moved_m": 0.0
+    },
+    "flexion_deg_about_rest_axes": {
+      "index_01_r": 64.677,
+      "index_02_r": 75.69,
+      "index_03_r": 37.568,
+      "middle_01_r": 86.385,
+      "middle_02_r": 69.806,
+      "middle_03_r": 46.979,
+      "ring_01_r": 95.299,
+      "ring_02_r": 60.353,
+      "ring_03_r": 57.046,
+      "pinky_01_r": 53.313,
+      "pinky_02_r": 86.159,
+      "pinky_03_r": 26.113,
+      "thumb_01_r": 1.32,
+      "thumb_02_r": -0.0,
+      "thumb_03_r": 46.912
+    },
+    "flexion_axes_bone_local": {
+      "index_01_r": [
+        0.999921,
+        -0.0,
+        -0.012587
+      ],
+      "index_02_r": [
+        0.999922,
+        -0.0,
+        -0.012506
+      ],
+      "index_03_r": [
+        0.999922,
+        -0.0,
+        -0.012478
+      ],
+      "middle_01_r": [
+        0.99993,
+        -0.0,
+        -0.01185
+      ],
+      "middle_02_r": [
+        0.999926,
+        -0.0,
+        -0.012161
+      ],
+      "middle_03_r": [
+        0.999929,
+        -0.0,
+        -0.011946
+      ],
+      "ring_01_r": [
+        0.999901,
+        -0.0,
+        -0.014044
+      ],
+      "ring_02_r": [
+        0.999896,
+        -0.0,
+        -0.014407
+      ],
+      "ring_03_r": [
+        0.999903,
+        -0.0,
+        -0.013895
+      ],
+      "pinky_01_r": [
+        0.999936,
+        -0.0,
+        -0.011321
+      ],
+      "pinky_02_r": [
+        0.999939,
+        -0.0,
+        -0.011083
+      ],
+      "pinky_03_r": [
+        0.999938,
+        -0.0,
+        -0.011154
+      ],
+      "thumb_01_r": [
+        0.975528,
+        -0.0,
+        -0.219875
+      ],
+      "thumb_02_r": [
+        0.975513,
+        -0.0,
+        -0.219942
+      ],
+      "thumb_03_r": [
+        0.975501,
+        -0.0,
+        -0.219994
+      ]
+    }
+  },
+  "calibration": {
+    "source_blend": "art/shared_humanoid/candidates/grip_pose_search/Byzantine_Spear_AlignedKnuckles_CANDIDATE.blend",
+    "standing_frame": 16,
+    "arm_solution": "unchanged from source (upperarm_r, lowerarm_r, hand_r)",
+    "shaft_back_from_knuckle_line_m": 0.02,
+    "shaft_palmar_depth_from_knuckle_centre_m": 0.024192,
+    "contact_gap_m": 0.00025,
+    "palm_gap_m": 0.00025,
+    "crease_fraction": 0.35,
+    "source_shaft_radius_m": 0.0165,
+    "static_only": true
+  }
+}
