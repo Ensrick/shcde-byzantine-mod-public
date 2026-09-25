@@ -18,6 +18,7 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from armor_module import apply_torso_armor
+from mail_slit_liner import add_mail_slit_liner, validate_mail_slit_liner
 from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
 from walk_carry import bake_walk_carry, validate_walk_carry
 
@@ -405,6 +406,7 @@ def main():
     cuirass, gorget = apply_torso_armor(rig, HOPLITE_BLEND)
     assert cuirass.name == "Byzantine_Quilted_Cuirass"
     assert gorget.name == "Byzantine_Mail_Gorget"
+    mail_liner = add_mail_slit_liner(rig)
     equipment = append_gear(scene)
     attach_equipment(rig, equipment)
     prepare_shield_forearm_mount(equipment["Shield"])
@@ -417,6 +419,7 @@ def main():
         bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"],
         bpy.data.objects["Ground"],
     )
+    mail_stats = validate_mail_slit_liner(rig, mail_liner, walk)
     attachments = (band, *rivets)
     assert before == lower_body_fingerprint(rig), "The source trousers, boots or leg pose changed"
     assert source_arms_digest == mesh_digest(bpy.data.objects["Male_Peasant_Arms"]), "The source hands changed"
@@ -428,6 +431,7 @@ def main():
     scene["source_hoplite_blend"] = "../hoplite.blend"
     scene["proof_kind"] = "Standing equipment and walk-carry art preview"
     scene["walk_carry_metrics"] = json.dumps(walk_stats, sort_keys=True)
+    scene["mail_liner_metrics"] = json.dumps(mail_stats, sort_keys=True)
 
     render_views(scene)
     render_armor_detail(scene, equipment, attachments)

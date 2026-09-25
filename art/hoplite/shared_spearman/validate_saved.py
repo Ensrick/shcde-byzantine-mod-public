@@ -9,6 +9,7 @@ import bpy
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_shared_spearman import lower_body_fingerprint, mesh_digest, tunic_skirt_and_buckle_fingerprint
+from mail_slit_liner import LINER_NAME, validate_mail_slit_liner
 from shield_attachment import collision_count
 from walk_carry import ACTION_NAME as WALK_ACTION_NAME, validate_walk_carry
 
@@ -79,6 +80,14 @@ walk_stats = validate_walk_carry(
 assert json.loads(scene["walk_carry_metrics"]) == walk_stats
 assert not rig.animation_data or rig.animation_data.action is None
 print("VALID_WALK_CARRY", walk_stats)
+
+liner = bpy.data.objects[LINER_NAME]
+assert liner.type == "MESH" and liner.parent == rig
+assert len(liner.data.vertices) == 24 and len(liner.data.polygons) == 14
+assert liner["source_material"] == "../hoplite.blend:mail"
+mail_stats = validate_mail_slit_liner(rig, liner, walk)
+assert json.loads(scene["mail_liner_metrics"]) == mail_stats
+print("VALID_MAIL_UNDERLAYER", mail_stats)
 
 for image in bpy.data.images:
     if image.source == "FILE" and image.users:

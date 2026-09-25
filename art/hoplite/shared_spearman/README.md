@@ -47,6 +47,11 @@ second visible hem layer, belt and rectangular buckle remain visible. A small
 mail throat bib covers the helmet aventail's open face area. It spans only the
 front 96 degrees, leaving a four-degree clearance at either side before the
 helmet's side and rear mail begins.
+The [mail slit liner](mail_slit_liner.py) reuses the Hoplite's chainmail
+material on a small skinned panel visible between the cream front skirt edges.
+The source Hoplite mail skirt and mail sleeves were not fitted because they
+would cover the approved two-layer tunic and wrist-length padded sleeves. The
+liner clears the body, cuirass, and legs in standing and every carry-walk frame.
 
 ## Rebuild and inspect
 
@@ -64,7 +69,8 @@ a gear-hidden `review/sleeve_bend.png` check, and walk frames 8 and 20. The seco
 file and checks the equipment bone parents, packed image textures, preview
 files, fitted nonintersecting shield board and band, skinned sleeves and torso armor,
 unchanged source hand geometry, white skirt and buckle, lower-body mesh
-geometry and standing leg pose, and all 33 frames of the carry walk. The
+geometry and standing leg pose, all 33 frames of the carry walk, and the
+front mail panel in standing and walking poses. The
 build script opens the two parent scenes as inputs and saves only here.
 
 ## Asset provenance
