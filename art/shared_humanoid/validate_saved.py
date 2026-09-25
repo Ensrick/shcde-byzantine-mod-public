@@ -11,6 +11,13 @@ assert len(rig.data.bones) == 65
 assert {obj.name for obj in bpy.data.objects if obj.name.startswith("Male_Peasant_")} == {
     "Male_Peasant_Arms", "Male_Peasant_Body", "Male_Peasant_Legs", "Male_Peasant_Feet"
 }
+body = bpy.data.objects["Male_Peasant_Body"]
+assert body.get("shared_tunic_hem_extended") is True
+assert len(body.data.vertices) == 2956
+assert min(vertex.co.z for vertex in body.data.vertices) < 0.83
+buckle = bpy.data.objects["Shared_Humanoid_Rectangular_Buckle"]
+assert buckle.parent is rig and len(buckle.data.polygons) > 0
+assert any(modifier.type == "ARMATURE" and modifier.object is rig for modifier in buckle.modifiers)
 assert "CC0_Head_Only" in bpy.data.objects
 for object_name, atlas_name in (
     ("CC0_Head_Only", "T_Superhero_Male_Dark.png"),

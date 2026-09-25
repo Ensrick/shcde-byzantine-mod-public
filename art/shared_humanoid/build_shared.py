@@ -5,6 +5,7 @@ Run with Blender in background mode. This neutral asset never writes game data.
 
 from pathlib import Path
 from math import radians
+import sys
 
 import bmesh
 import bpy
@@ -12,6 +13,10 @@ from mathutils import Quaternion, Vector
 
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from buckle_replacement import replace_diamond_buckle
+from tunic_extension import extend_tunic_hem
+
 ASSETS = HERE / "assets"
 OUTFIT = ASSETS / "Male_Peasant.gltf"
 BASE = ASSETS
@@ -243,6 +248,8 @@ def main():
     required = {"Male_Peasant_Arms", "Male_Peasant_Body", "Male_Peasant_Legs", "Male_Peasant_Feet"}
     assert required == {obj.name for obj in outfit if obj.type == "MESH"}
     assert len(rig.data.bones) == 65
+    replace_diamond_buckle(bpy.data.objects["Male_Peasant_Body"], rig)
+    extend_tunic_hem(bpy.data.objects["Male_Peasant_Body"])
 
     base = import_gltf(BASE / "Superhero_Male_FullBody.gltf")
     base_rig = next(obj for obj in base if obj.type == "ARMATURE")
