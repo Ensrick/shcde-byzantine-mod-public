@@ -39,7 +39,7 @@ Rules (author, 2026-09-24):
 |---|---|
 | Hoplite | Spear + leather armour |
 | Vanguard | **No weapon requirements**, gold (author, 2026-09-24: of the two infantry units, only the Hoplite needs weapons). |
-| Cataphract | **Mace + bow + horse** (author, 2026-09-24). The horse comes from the stables, like Knights. No armour. |
+| Cataphract | **Mace + horse**. The horse comes from the stables, like Knights. No bow or armour (bow removed by author, 2026-09-25). |
 | Sentinel | **Bow + gold** (author, 2026-09-24) |
 | Border Rider | **Gold only** (author, 2026-09-24) |
 | Icon Bearer | **Sword** from the armoury (author, 2026-09-24; replaces the tentative gold-only cost) |
@@ -64,7 +64,7 @@ Fire Siphoner, Icon Bearer, Border Rider. Eight units, matching Crusader DE's ei
 | Light cavalry | **Border Rider** | Frontier cavalry (historical *akritai*). A **horse archer with some melee capability** (author, 2026-09-24). Equipment: **bow, lance, small shield**. **Mid-strength** troops. **Stealth mechanic similar to the Ranger's** in CrusaderDE-Expansion-mod, reflecting their ambush role; a stealthy mounted unit is unique. Kept despite the akritai mostly predating the Crusades. |
 | Support | **Icon Bearer** | Carries a holy icon into battle (Byzantine armies carried icons). Support unit giving **bonuses similar to the Sergeant-at-arms in Stronghold Crusader 2** (author, 2026-09-24). Equipment: **a sword and the icon** carried as a standard (author, 2026-09-24). The sword is modelled Byzantine-style (*spathion*). Reference: in SC2 the Sergeant's "Buff Units" ability doubles the armour of allied units near him, but not his own ([Stronghold Wiki](https://stronghold.fandom.com/wiki/Sergeant-at-arms), [gamepressure](https://guides.gamepressure.com/strongholdcrusader2/guide.asp?ID=28044)). Cost open. |
 | Highest | **Varangian** | Elite axeman (shortened from "Varangian Guard"). |
-| Top | **Cataphract** | The author's cavalry of choice. Uses bows as well as a mace; some spawn with a lance instead of the mace, like Knights appearing with a sword or lance. **Every Cataphract has a bow** (author, 2026-09-24). |
+| Top | **Cataphract** | The author's heavy melee cavalry of choice. Uses a mace; a lance variant remains under consideration. **No bow** (author, 2026-09-25); mounted archery is reserved for a future Arabian Mamluk. |
 | Most expensive | **Fire Siphoner** | One man, not a crew (crews only for siege equipment). The most expensive and risky unit. |
 
 Out: **Dart Bowman** (author, 2026-09-24: too niche). Out for now: **Javelineer** (author, 2026-09-24; it also overlapped the Crusader DE Skirmisher).
@@ -81,7 +81,7 @@ author's delegation (2026-09-24: "just pick the closest relative"). Stats and ex
 | Hoplite | Pikeman | Slow, durable, arrow-resistant spear infantry |
 | Vanguard | Skirmisher | Throws javelins, then fights in melee (ammo raised from 1 to 4) |
 | Sentinel | Archer | Bow behaviour; armour, speed and hand-axe melee tuned by us |
-| Cataphract | Horse Archer | Every Cataphract shoots; horse payment from the stables added by our code (as the Expansion mod's Hobilar does) |
+| Cataphract | Knight | Closest mounted melee base; horse payment from the stables added by our code (as the Expansion mod's Hobilar does) |
 | Border Rider | Horse Archer | Mounted archer with melee; stealth added by our code |
 | Varangian | Swordsman | Slow, heavy, high-damage elite infantry |
 | Fire Siphoner | Fire Thrower | Short-range fire attack; spray behaviour and pitch cost ours |
@@ -104,6 +104,10 @@ slows them.
 - Harbour or fishing wharf.
 - Moored dromons as map scenery (seaside landscape objects are now in scope; see Scope).
 - Coastal Greek fire emplacement.
+
+## Later: Arabian units
+
+- **Mamluk**: future Arabian lineup addition with mounted archery (author, 2026-09-25). Its equipment, costs and stats are undecided. It is not one of the eight Byzantine units.
 
 ## AI lords
 
