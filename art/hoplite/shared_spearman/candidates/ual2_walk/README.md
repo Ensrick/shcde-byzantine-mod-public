@@ -57,23 +57,25 @@ hidden in the finger-facing diagnostic image only so it cannot obscure the
 right hand; the saved blend still has its shield.
 
 The user's observation about the spear passing through the wrist identifies a
-real grip problem. At this scale the shaft appears to enter near the base of
-the hand rather than being enclosed by the curled fingers. The evaluated mesh
-audit classifies 92 crossing face pairs in the approved carry walk at every
-keyed frame: 40 thumb, 26 palm, 26 fingers, and **zero forearm-dominant** pairs.
-V2 has 91–92 pairs with the same distribution. Thus the visible defect is in
-the palm/thumb web, not a literal forearm penetration; the new walk did not
-introduce it. Face-pair counts depend on tessellation and do not by themselves
-prove a believable grip.
+real grip failure. The shaft enters the hand at its wrist-side base instead of
+being enclosed by the curled fingers. The placement code in
+`../../build_shared_spearman.py` starts from the `hand_r` bone head (the wrist)
+and adds a fixed offset; it never fits a shaft to a palm grasp point. The mesh
+audit reports 92 crossing face pairs in each keyed frame of the approved walk
+and 91–92 in V2. Its labels (thumb, palm, fingers, forearm) use the highest
+skin weight on each intersecting triangle, **not anatomical position or
+penetration depth**. Consequently, its "zero forearm-dominant" count cannot
+rule out wrist-region penetration. The new walk inherited this defect.
 
 We tested attachment-only offsets in an isolated headless scene. Moving the
 shaft 4 cm toward the curled fingers worsened the face-pair count from 92 to
 234. Combined small X/Y offsets reduced that count, but side views showed the
 shaft resting outside the finger curl or at the thumb tip. Those trials were
-rejected; no V3 grip file or approved model was saved. The next pass must fit
-the rigid hand/forearm orientation and spear together without deforming the
-individual fingers, then inspect front, both sides, all facings, and the full
-walk at sprite scale.
+rejected; no V3 grip file or approved model was saved. A separate wrist-target
+trial also failed visual review. The next pass must first author a fixed hand
+grip around the actual shaft and a named palm-space grip socket, checking an
+explicit forbidden wrist volume and thumb/finger contact from both sides.
+Only after the static grip passes should it be reused through idle and walk.
 
 Reproduce the two diagnostic views and the longer loop with these headless
 Blender 4.4 commands, using the saved V2 blend as input:

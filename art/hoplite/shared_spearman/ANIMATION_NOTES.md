@@ -36,8 +36,9 @@ no game-ready sprite atlas or in-game import is claimed.
 
 The grip close-ups are `review/spear_grip_front_detail.png`,
 `review/spear_grip_oblique_detail.png`, and
-`review/spear_grip_opposite_detail.png`. They show the original closed-fist
-hand around the shaft after the elbow adjustment and small spear shift. An
+`review/spear_grip_opposite_detail.png`. They show the original closed fist
+near the shaft after the elbow adjustment and small spear shift, but **do not
+establish a valid grasp**: the shaft enters the hand at its wrist-side base. An
 earlier attempt to rotate individual finger bones warped the hand; rotating
 the forearm in place also stretched its skinned fingers and palm. Both were
 rejected. Keep the original finger pose. The shaft and some interior hand
@@ -45,12 +46,13 @@ surfaces still overlap in an extreme close-up; a final fitting pass may be
 needed for a collision-clean model.
 
 The [V2 walk grip audit](candidates/ual2_walk/README.md#longer-playback-and-spear-grip-audit)
-confirms that this overlap is inherited from the approved carry pose. It
-affects thumb, palm, and finger mesh faces throughout the walk, with no
-forearm-dominant overlap in the diagnostic. Small shaft offsets alone did not
-put the haft convincingly inside the curled hand, so the next grip pass needs
-coordinated rigid hand/forearm orientation and attachment fitting; preserve
-the source finger shapes.
+confirms that this overlap is inherited from the approved carry pose. Its
+skin-weight labels cannot distinguish wrist-region penetration from other
+hand contact. The root placement uses the `hand_r` bone head at the wrist and
+a fixed offset, rather than fitting the spear to a palm grip. Small shaft
+offsets and a wrist-target trial did not solve the visual defect. The next
+pass needs a separately authored fixed hand grip and palm-space socket around
+the actual shaft, reviewed from both sides before any animation is changed.
 
 Frames 0 and 32 have identical bone poses and deformed equipment/garment
 positions. The inherited shared walk changes leg speed rather sharply at the
