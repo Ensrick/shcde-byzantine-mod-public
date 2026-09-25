@@ -1,0 +1,7254 @@
+{
+ "blender": "4.4.0",
+ "body": "art/shared_humanoid/shared_humanoid.blend",
+ "render": {
+  "engine": "Workbench, studio light, texture colour, 8x AA",
+  "fps": 30,
+  "three_quarter": {
+   "camera": "gear_kit.three_quarter_camera",
+   "px_per_m": 180.0,
+   "unit_facing": "-Y (front)"
+  },
+  "game": {
+   "camera": "gear_kit.game_camera (ortho, 30 deg, from -Y)",
+   "px_per_m": 60.0,
+   "unit_facing": "native facing 1 (right), unit turned +90 deg"
+  }
+ },
+ "axes": "fwd = the unit's forward (-Y), right = the unit's right (-X), up = +Z; metres, frame 0 of the displayed timeline is the reference; chest/hip twist + = right shoulder/hip forward",
+ "candidates": [
+  {
+   "group": "idle",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Idle_Shield_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    75
+   ],
+   "fps": 30,
+   "duration_s": 2.5,
+   "frames_shown": [
+    0,
+    9,
+    19,
+    28,
+    38,
+    47,
+    56,
+    66
+   ],
+   "first_last_diff_deg": 0.384,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Idle_Shield_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.002,
+      0.0
+     ],
+     "right": [
+      -0.0,
+      0.008
+     ],
+     "up": [
+      -0.008,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.003,
+      0.009
+     ],
+     "right": [
+      -0.001,
+      0.009
+     ],
+     "up": [
+      -0.009,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.011,
+      0.022
+     ],
+     "right": [
+      -0.005,
+      0.015
+     ],
+     "up": [
+      -0.013,
+      0.001
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.034
+     ],
+     "right": [
+      -0.0,
+      0.009
+     ],
+     "up": [
+      -0.019,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.196,
+      -0.169
+     ],
+     "peak_speed_m_s": 0.1,
+     "peak_speed_at": 65,
+     "max_fwd_at": 57
+    },
+    "hand_l": {
+     "fwd": [
+      -0.003,
+      0.007
+     ],
+     "right": [
+      -0.0,
+      0.011
+     ],
+     "up": [
+      -0.026,
+      0.01
+     ],
+     "reach_from_chest_fwd": [
+      0.374,
+      0.376
+     ],
+     "peak_speed_m_s": 0.1,
+     "peak_speed_at": 52,
+     "max_fwd_at": 60
+    },
+    "chest_twist_deg": [
+     -0.04,
+     0.061
+    ],
+    "hip_twist_deg": [
+     -0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     9.209,
+     12.624
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 59,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 58,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.807,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f000.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f009.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f019.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f028.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f038.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f047.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f056.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_3q_f066.png"
+    ],
+    "game": [
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f000.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f009.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f019.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f028.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f038.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f047.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f056.png",
+     "_work/frames/idle_UAL2_Idle_Shield_Loop_game_f066.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     114.2,
+     301.6
+    ],
+    "game": [
+     33.7,
+     89.5
+    ]
+   }
+  },
+  {
+   "group": "idle",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Idle_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    75
+   ],
+   "fps": 30,
+   "duration_s": 2.5,
+   "frames_shown": [
+    0,
+    9,
+    19,
+    28,
+    38,
+    47,
+    56,
+    66
+   ],
+   "first_last_diff_deg": 0.39,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Idle_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.002,
+      0.0
+     ],
+     "right": [
+      -0.0,
+      0.008
+     ],
+     "up": [
+      -0.008,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.003,
+      0.009
+     ],
+     "right": [
+      -0.0,
+      0.009
+     ],
+     "up": [
+      -0.009,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.012,
+      0.023
+     ],
+     "right": [
+      -0.002,
+      0.012
+     ],
+     "up": [
+      -0.013,
+      0.001
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.034
+     ],
+     "right": [
+      -0.012,
+      0.009
+     ],
+     "up": [
+      -0.022,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.102,
+      -0.075
+     ],
+     "peak_speed_m_s": 0.11,
+     "peak_speed_at": 28,
+     "max_fwd_at": 57
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.029
+     ],
+     "right": [
+      -0.0,
+      0.019
+     ],
+     "up": [
+      -0.024,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      0.08,
+      0.104
+     ],
+     "peak_speed_m_s": 0.1,
+     "peak_speed_at": 7,
+     "max_fwd_at": 18
+    },
+    "chest_twist_deg": [
+     -0.043,
+     0.094
+    ],
+    "hip_twist_deg": [
+     -0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     10.646,
+     14.268
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 59,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 58,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.807,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f000.png",
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f009.png",
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f019.png",
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f028.png",
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f038.png",
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f047.png",
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f056.png",
+     "_work/frames/idle_UAL1_Idle_Loop_3q_f066.png"
+    ],
+    "game": [
+     "_work/frames/idle_UAL1_Idle_Loop_game_f000.png",
+     "_work/frames/idle_UAL1_Idle_Loop_game_f009.png",
+     "_work/frames/idle_UAL1_Idle_Loop_game_f019.png",
+     "_work/frames/idle_UAL1_Idle_Loop_game_f028.png",
+     "_work/frames/idle_UAL1_Idle_Loop_game_f038.png",
+     "_work/frames/idle_UAL1_Idle_Loop_game_f047.png",
+     "_work/frames/idle_UAL1_Idle_Loop_game_f056.png",
+     "_work/frames/idle_UAL1_Idle_Loop_game_f066.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     114.2,
+     301.6
+    ],
+    "game": [
+     33.7,
+     89.5
+    ]
+   }
+  },
+  {
+   "group": "idle",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Sword_Idle",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    50
+   ],
+   "fps": 30,
+   "duration_s": 1.667,
+   "frames_shown": [
+    0,
+    6,
+    12,
+    19,
+    25,
+    31,
+    38,
+    44
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Sword_Idle",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.001,
+      0.001
+     ],
+     "right": [
+      -0.0,
+      0.061
+     ],
+     "up": [
+      -0.0,
+      0.027
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.002,
+      0.002
+     ],
+     "right": [
+      -0.0,
+      0.061
+     ],
+     "up": [
+      -0.0,
+      0.027
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.006,
+      0.006
+     ],
+     "right": [
+      -0.001,
+      0.063
+     ],
+     "up": [
+      -0.001,
+      0.028
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.028,
+      0.003
+     ],
+     "right": [
+      -0.005,
+      0.062
+     ],
+     "up": [
+      -0.0,
+      0.021
+     ],
+     "reach_from_chest_fwd": [
+      -0.339,
+      -0.31
+     ],
+     "peak_speed_m_s": 0.23,
+     "peak_speed_at": 33,
+     "max_fwd_at": 2
+    },
+    "hand_l": {
+     "fwd": [
+      -0.003,
+      0.003
+     ],
+     "right": [
+      -0.0,
+      0.041
+     ],
+     "up": [
+      -0.001,
+      0.034
+     ],
+     "reach_from_chest_fwd": [
+      0.426,
+      0.434
+     ],
+     "peak_speed_m_s": 0.14,
+     "peak_speed_at": 8,
+     "max_fwd_at": 18
+    },
+    "chest_twist_deg": [
+     -0.08,
+     0.084
+    ],
+    "hip_twist_deg": [
+     -0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     14.4,
+     15.781
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 15,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 14,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.028,
+    "pelvis_z": {
+     "start": 0.672,
+     "min": 0.672,
+     "end": 0.672
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f000.png",
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f006.png",
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f012.png",
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f019.png",
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f025.png",
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f031.png",
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f038.png",
+     "_work/frames/idle_UAL1_Sword_Idle_3q_f044.png"
+    ],
+    "game": [
+     "_work/frames/idle_UAL1_Sword_Idle_game_f000.png",
+     "_work/frames/idle_UAL1_Sword_Idle_game_f006.png",
+     "_work/frames/idle_UAL1_Sword_Idle_game_f012.png",
+     "_work/frames/idle_UAL1_Sword_Idle_game_f019.png",
+     "_work/frames/idle_UAL1_Sword_Idle_game_f025.png",
+     "_work/frames/idle_UAL1_Sword_Idle_game_f031.png",
+     "_work/frames/idle_UAL1_Sword_Idle_game_f038.png",
+     "_work/frames/idle_UAL1_Sword_Idle_game_f044.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     114.2,
+     301.6
+    ],
+    "game": [
+     33.7,
+     89.5
+    ]
+   }
+  },
+  {
+   "group": "idle",
+   "library": "approved spearman action (shared_spearman.blend)",
+   "lib": "spearman",
+   "clip": "Byzantine_Spear_Guard_Idle",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    60
+   ],
+   "fps": 30,
+   "duration_s": 2.0,
+   "frames_shown": [
+    0,
+    8,
+    15,
+    22,
+    30,
+    38,
+    45,
+    52
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": null,
+   "action_on_rig": "Byzantine_Spear_Guard_Idle",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.002,
+      0.002
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.0,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.008,
+      0.008
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.0,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.015
+     ],
+     "right": [
+      -0.013,
+      0.0
+     ],
+     "up": [
+      -0.001,
+      0.003
+     ],
+     "reach_from_chest_fwd": [
+      0.162,
+      0.177
+     ],
+     "peak_speed_m_s": 0.06,
+     "peak_speed_at": 22,
+     "max_fwd_at": 16
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.019
+     ],
+     "right": [
+      -0.0,
+      0.004
+     ],
+     "up": [
+      0.0,
+      0.007
+     ],
+     "reach_from_chest_fwd": [
+      0.287,
+      0.306
+     ],
+     "peak_speed_m_s": 0.06,
+     "peak_speed_at": 6,
+     "max_fwd_at": 46
+    },
+    "chest_twist_deg": [
+     -0.017,
+     0.005
+    ],
+    "hip_twist_deg": [
+     0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     2.252,
+     3.875
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 0,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 0,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.004,
+    "pelvis_z": {
+     "start": 0.854,
+     "min": 0.854,
+     "end": 0.854
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f000.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f008.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f015.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f022.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f030.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f038.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f045.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_3q_f052.png"
+    ],
+    "game": [
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f000.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f008.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f015.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f022.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f030.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f038.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f045.png",
+     "_work/frames/idle_spearman_Byzantine_Spear_Guard_Idle_game_f052.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     114.2,
+     301.6
+    ],
+    "game": [
+     33.7,
+     89.5
+    ]
+   }
+  },
+  {
+   "group": "walk",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Walk_Carry_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    60
+   ],
+   "fps": 30,
+   "duration_s": 2.0,
+   "frames_shown": [
+    0,
+    8,
+    15,
+    22,
+    30,
+    38,
+    45,
+    52
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Walk_Carry_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      -0.0
+     ],
+     "right": [
+      -0.06,
+      0.015
+     ],
+     "up": [
+      -0.013,
+      0.087
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.002,
+      0.014
+     ],
+     "right": [
+      -0.046,
+      0.02
+     ],
+     "up": [
+      -0.012,
+      0.089
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.007,
+      0.071
+     ],
+     "right": [
+      -0.024,
+      0.05
+     ],
+     "up": [
+      -0.014,
+      0.086
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.038,
+      0.004
+     ],
+     "right": [
+      -0.027,
+      0.052
+     ],
+     "up": [
+      -0.083,
+      0.048
+     ],
+     "reach_from_chest_fwd": [
+      0.289,
+      0.341
+     ],
+     "peak_speed_m_s": 0.55,
+     "peak_speed_at": 28,
+     "max_fwd_at": 4
+    },
+    "hand_l": {
+     "fwd": [
+      -0.005,
+      0.043
+     ],
+     "right": [
+      -0.025,
+      0.053
+     ],
+     "up": [
+      -0.039,
+      0.085
+     ],
+     "reach_from_chest_fwd": [
+      0.293,
+      0.348
+     ],
+     "peak_speed_m_s": 0.53,
+     "peak_speed_at": 58,
+     "max_fwd_at": 34
+    },
+    "chest_twist_deg": [
+     -10.939,
+     1.025
+    ],
+    "hip_twist_deg": [
+     -1.647,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     -12.092,
+     -4.54
+    ],
+    "foot_l": {
+     "max_move_m": 0.688,
+     "at": 37,
+     "fwd_at_max": -0.688,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.665,
+     "at": 30,
+     "fwd_at_max": 0.665,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.05,
+    "pelvis_z": {
+     "start": 0.733,
+     "min": 0.72,
+     "end": 0.733
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f000.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f008.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f015.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f022.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f030.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f038.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f045.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_3q_f052.png"
+    ],
+    "game": [
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f000.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f008.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f015.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f022.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f030.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f038.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f045.png",
+     "_work/frames/walk_UAL2_Walk_Carry_Loop_game_f052.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     74.1,
+     300.2
+    ],
+    "game": [
+     36.0,
+     90.2
+    ]
+   }
+  },
+  {
+   "group": "walk",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Walk_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    40
+   ],
+   "fps": 30,
+   "duration_s": 1.333,
+   "frames_shown": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Walk_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      -0.0
+     ],
+     "right": [
+      -0.062,
+      0.014
+     ],
+     "up": [
+      -0.005,
+      0.045
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.004
+     ],
+     "right": [
+      -0.041,
+      0.023
+     ],
+     "up": [
+      -0.005,
+      0.045
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.002,
+      0.019
+     ],
+     "right": [
+      -0.021,
+      0.056
+     ],
+     "up": [
+      -0.007,
+      0.043
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.33,
+      0.015
+     ],
+     "right": [
+      -0.068,
+      0.033
+     ],
+     "up": [
+      -0.074,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.102,
+      0.244
+     ],
+     "peak_speed_m_s": 0.96,
+     "peak_speed_at": 6,
+     "max_fwd_at": 2
+    },
+    "hand_l": {
+     "fwd": [
+      -0.01,
+      0.32
+     ],
+     "right": [
+      -0.089,
+      0.008
+     ],
+     "up": [
+      -0.004,
+      0.08
+     ],
+     "reach_from_chest_fwd": [
+      -0.088,
+      0.243
+     ],
+     "peak_speed_m_s": 0.89,
+     "peak_speed_at": 27,
+     "max_fwd_at": 22,
+     "fwd_10_to_90_frames": [
+      8,
+      19
+     ]
+    },
+    "chest_twist_deg": [
+     -19.136,
+     0.87
+    ],
+    "hip_twist_deg": [
+     -4.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     15.312,
+     17.35
+    ],
+    "foot_l": {
+     "max_move_m": 0.687,
+     "at": 25,
+     "fwd_at_max": -0.687,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.665,
+     "at": 20,
+     "fwd_at_max": 0.665,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.031,
+    "pelvis_z": {
+     "start": 0.809,
+     "min": 0.804,
+     "end": 0.809
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f000.png",
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f005.png",
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f010.png",
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f015.png",
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f020.png",
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f025.png",
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f030.png",
+     "_work/frames/walk_UAL1_Walk_Loop_3q_f035.png"
+    ],
+    "game": [
+     "_work/frames/walk_UAL1_Walk_Loop_game_f000.png",
+     "_work/frames/walk_UAL1_Walk_Loop_game_f005.png",
+     "_work/frames/walk_UAL1_Walk_Loop_game_f010.png",
+     "_work/frames/walk_UAL1_Walk_Loop_game_f015.png",
+     "_work/frames/walk_UAL1_Walk_Loop_game_f020.png",
+     "_work/frames/walk_UAL1_Walk_Loop_game_f025.png",
+     "_work/frames/walk_UAL1_Walk_Loop_game_f030.png",
+     "_work/frames/walk_UAL1_Walk_Loop_game_f035.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     74.1,
+     300.2
+    ],
+    "game": [
+     36.0,
+     90.2
+    ]
+   }
+  },
+  {
+   "group": "walk",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Walk_Formal_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    40
+   ],
+   "fps": 30,
+   "duration_s": 1.333,
+   "frames_shown": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+   ],
+   "first_last_diff_deg": 1.199,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Walk_Formal_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.0
+     ],
+     "right": [
+      -0.038,
+      0.005
+     ],
+     "up": [
+      0.0,
+      0.033
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.001,
+      0.004
+     ],
+     "right": [
+      -0.022,
+      0.01
+     ],
+     "up": [
+      0.0,
+      0.033
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.002,
+      0.02
+     ],
+     "right": [
+      -0.014,
+      0.019
+     ],
+     "up": [
+      -0.0,
+      0.029
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.109,
+      0.007
+     ],
+     "right": [
+      -0.039,
+      0.013
+     ],
+     "up": [
+      0.0,
+      0.041
+     ],
+     "reach_from_chest_fwd": [
+      -0.089,
+      0.03
+     ],
+     "peak_speed_m_s": 0.37,
+     "peak_speed_at": 34,
+     "max_fwd_at": 3
+    },
+    "hand_l": {
+     "fwd": [
+      -0.018,
+      0.054
+     ],
+     "right": [
+      -0.046,
+      0.007
+     ],
+     "up": [
+      0.0,
+      0.037
+     ],
+     "reach_from_chest_fwd": [
+      -0.04,
+      0.036
+     ],
+     "peak_speed_m_s": 0.27,
+     "peak_speed_at": 14,
+     "max_fwd_at": 22,
+     "fwd_10_to_90_frames": [
+      13,
+      19
+     ]
+    },
+    "chest_twist_deg": [
+     -14.343,
+     0.324
+    ],
+    "hip_twist_deg": [
+     -4.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     12.952,
+     15.191
+    ],
+    "foot_l": {
+     "max_move_m": 0.687,
+     "at": 25,
+     "fwd_at_max": -0.687,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.665,
+     "at": 20,
+     "fwd_at_max": 0.665,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.031,
+    "pelvis_z": {
+     "start": 0.813,
+     "min": 0.813,
+     "end": 0.813
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f000.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f005.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f010.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f015.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f020.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f025.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f030.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_3q_f035.png"
+    ],
+    "game": [
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f000.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f005.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f010.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f015.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f020.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f025.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f030.png",
+     "_work/frames/walk_UAL1_Walk_Formal_Loop_game_f035.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     74.1,
+     300.2
+    ],
+    "game": [
+     36.0,
+     90.2
+    ]
+   }
+  },
+  {
+   "group": "walk",
+   "library": "Sol's V2 mixed walk candidate (ual2_walk)",
+   "lib": "v2walk",
+   "clip": "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    32
+   ],
+   "fps": 30,
+   "duration_s": 1.067,
+   "frames_shown": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": null,
+   "action_on_rig": "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.001
+     ],
+     "right": [
+      -0.058,
+      0.013
+     ],
+     "up": [
+      -0.004,
+      0.042
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.006
+     ],
+     "right": [
+      -0.034,
+      0.023
+     ],
+     "up": [
+      -0.004,
+      0.042
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.002,
+      0.022
+     ],
+     "right": [
+      -0.02,
+      0.041
+     ],
+     "up": [
+      -0.004,
+      0.043
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.03,
+      -0.0
+     ],
+     "right": [
+      -0.038,
+      0.025
+     ],
+     "up": [
+      -0.021,
+      0.024
+     ],
+     "reach_from_chest_fwd": [
+      0.166,
+      0.201
+     ],
+     "peak_speed_m_s": 0.35,
+     "peak_speed_at": 22,
+     "max_fwd_at": 0
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.005
+     ],
+     "right": [
+      -0.023,
+      0.043
+     ],
+     "up": [
+      -0.01,
+      0.035
+     ],
+     "reach_from_chest_fwd": [
+      0.302,
+      0.308
+     ],
+     "peak_speed_m_s": 0.34,
+     "peak_speed_at": 15,
+     "max_fwd_at": 24
+    },
+    "chest_twist_deg": [
+     -6.324,
+     0.184
+    ],
+    "hip_twist_deg": [
+     -4.144,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     2.98,
+     5.243
+    ],
+    "foot_l": {
+     "max_move_m": 0.68,
+     "at": 20,
+     "fwd_at_max": -0.68,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.663,
+     "at": 16,
+     "fwd_at_max": 0.663,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.003,
+    "pelvis_z": {
+     "start": 0.812,
+     "min": 0.808,
+     "end": 0.812
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f000.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f004.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f008.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f012.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f016.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f020.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f024.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_3q_f028.png"
+    ],
+    "game": [
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f000.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f004.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f008.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f012.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f016.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f020.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f024.png",
+     "_work/frames/walk_v2walk_CANDIDATE_Byzantine_Walk_Carry_Mixed_V2_game_f028.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     74.1,
+     300.2
+    ],
+    "game": [
+     36.0,
+     90.2
+    ]
+   }
+  },
+  {
+   "group": "run",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Jog_Fwd_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    28
+   ],
+   "fps": 30,
+   "duration_s": 0.933,
+   "frames_shown": [
+    0,
+    4,
+    7,
+    10,
+    14,
+    18,
+    21,
+    24
+   ],
+   "first_last_diff_deg": 0.649,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Jog_Fwd_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      0.038
+     ],
+     "up": [
+      -0.123,
+      0.113
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.01,
+      0.007
+     ],
+     "right": [
+      -0.0,
+      0.02
+     ],
+     "up": [
+      -0.119,
+      0.114
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.03,
+      0.024
+     ],
+     "right": [
+      -0.0,
+      0.165
+     ],
+     "up": [
+      -0.099,
+      0.12
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.665,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      0.272
+     ],
+     "up": [
+      -0.112,
+      0.239
+     ],
+     "reach_from_chest_fwd": [
+      -0.249,
+      0.414
+     ],
+     "peak_speed_m_s": 3.98,
+     "peak_speed_at": 3,
+     "max_fwd_at": 0
+    },
+    "hand_l": {
+     "fwd": [
+      -0.002,
+      0.657
+     ],
+     "right": [
+      -0.064,
+      0.215
+     ],
+     "up": [
+      -0.235,
+      0.112
+     ],
+     "reach_from_chest_fwd": [
+      -0.244,
+      0.42
+     ],
+     "peak_speed_m_s": 3.84,
+     "peak_speed_at": 16,
+     "max_fwd_at": 14,
+     "fwd_10_to_90_frames": [
+      2,
+      10
+     ]
+    },
+    "chest_twist_deg": [
+     -79.577,
+     0.0
+    ],
+    "hip_twist_deg": [
+     0.0,
+     1.047
+    ],
+    "lean_fwd_deg": [
+     29.11,
+     36.057
+    ],
+    "foot_l": {
+     "max_move_m": 1.246,
+     "at": 14,
+     "fwd_at_max": -1.246,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 1.247,
+     "at": 13,
+     "fwd_at_max": 1.247,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.009,
+    "pelvis_z": {
+     "start": 0.769,
+     "min": 0.646,
+     "end": 0.769
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f000.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f004.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f007.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f010.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f014.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f018.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f021.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_3q_f024.png"
+    ],
+    "game": [
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f000.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f004.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f007.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f010.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f014.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f018.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f021.png",
+     "_work/frames/run_UAL1_Jog_Fwd_Loop_game_f024.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     112.0,
+     281.4
+    ],
+    "game": [
+     58.5,
+     87.5
+    ]
+   }
+  },
+  {
+   "group": "run",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Sprint_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    20
+   ],
+   "fps": 30,
+   "duration_s": 0.667,
+   "frames_shown": [
+    0,
+    2,
+    5,
+    8,
+    10,
+    12,
+    15,
+    18
+   ],
+   "first_last_diff_deg": 0.649,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Sprint_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      0.038
+     ],
+     "up": [
+      -0.07,
+      0.063
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.007,
+      0.004
+     ],
+     "right": [
+      -0.0,
+      0.008
+     ],
+     "up": [
+      -0.065,
+      0.065
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.023,
+      0.015
+     ],
+     "right": [
+      -0.0,
+      0.075
+     ],
+     "up": [
+      -0.049,
+      0.071
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.527,
+      0.0
+     ],
+     "right": [
+      -0.0,
+      0.171
+     ],
+     "up": [
+      -0.044,
+      0.222
+     ],
+     "reach_from_chest_fwd": [
+      -0.179,
+      0.344
+     ],
+     "peak_speed_m_s": 3.97,
+     "peak_speed_at": 11,
+     "max_fwd_at": 20
+    },
+    "hand_l": {
+     "fwd": [
+      -0.003,
+      0.523
+     ],
+     "right": [
+      -0.036,
+      0.165
+     ],
+     "up": [
+      -0.224,
+      0.02
+     ],
+     "reach_from_chest_fwd": [
+      -0.171,
+      0.359
+     ],
+     "peak_speed_m_s": 3.42,
+     "peak_speed_at": 2,
+     "max_fwd_at": 10,
+     "fwd_10_to_90_frames": [
+      2,
+      7
+     ]
+    },
+    "chest_twist_deg": [
+     -50.198,
+     0.0
+    ],
+    "hip_twist_deg": [
+     0.0,
+     4.075
+    ],
+    "lean_fwd_deg": [
+     43.374,
+     48.777
+    ],
+    "foot_l": {
+     "max_move_m": 1.017,
+     "at": 6,
+     "fwd_at_max": -1.017,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 1.046,
+     "at": 8,
+     "fwd_at_max": 1.046,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": 0.003,
+    "pelvis_z": {
+     "start": 0.806,
+     "min": 0.737,
+     "end": 0.806
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f000.png",
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f002.png",
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f005.png",
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f008.png",
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f010.png",
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f012.png",
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f015.png",
+     "_work/frames/run_UAL1_Sprint_Loop_3q_f018.png"
+    ],
+    "game": [
+     "_work/frames/run_UAL1_Sprint_Loop_game_f000.png",
+     "_work/frames/run_UAL1_Sprint_Loop_game_f002.png",
+     "_work/frames/run_UAL1_Sprint_Loop_game_f005.png",
+     "_work/frames/run_UAL1_Sprint_Loop_game_f008.png",
+     "_work/frames/run_UAL1_Sprint_Loop_game_f010.png",
+     "_work/frames/run_UAL1_Sprint_Loop_game_f012.png",
+     "_work/frames/run_UAL1_Sprint_Loop_game_f015.png",
+     "_work/frames/run_UAL1_Sprint_Loop_game_f018.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     112.0,
+     281.4
+    ],
+    "game": [
+     58.5,
+     87.5
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Punch_Jab",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    26
+   ],
+   "fps": 30,
+   "duration_s": 0.867,
+   "frames_shown": [
+    0,
+    4,
+    7,
+    11,
+    15,
+    19,
+    22,
+    26
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Punch_Jab",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.016,
+      0.068
+     ],
+     "right": [
+      -0.007,
+      0.014
+     ],
+     "up": [
+      0.0,
+      0.001
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.015,
+      0.089
+     ],
+     "right": [
+      -0.007,
+      0.017
+     ],
+     "up": [
+      0.0,
+      0.004
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.023,
+      0.073
+     ],
+     "right": [
+      -0.003,
+      0.057
+     ],
+     "up": [
+      0.0,
+      0.005
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.185,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      0.096
+     ],
+     "up": [
+      -0.027,
+      0.012
+     ],
+     "reach_from_chest_fwd": [
+      -0.089,
+      0.183
+     ],
+     "peak_speed_m_s": 3.83,
+     "peak_speed_at": 5,
+     "max_fwd_at": 0
+    },
+    "hand_l": {
+     "fwd": [
+      -0.023,
+      0.445
+     ],
+     "right": [
+      -0.058,
+      0.053
+     ],
+     "up": [
+      -0.065,
+      0.007
+     ],
+     "reach_from_chest_fwd": [
+      0.319,
+      0.703
+     ],
+     "peak_speed_m_s": 11.3,
+     "peak_speed_at": 4,
+     "max_fwd_at": 6,
+     "fwd_10_to_90_frames": [
+      5,
+      6
+     ]
+    },
+    "chest_twist_deg": [
+     -42.805,
+     0.0
+    ],
+    "hip_twist_deg": [
+     -9.179,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     3.395,
+     5.405
+    ],
+    "foot_l": {
+     "max_move_m": 0.008,
+     "at": 6,
+     "fwd_at_max": 0.001,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.008,
+     "at": 6,
+     "fwd_at_max": 0.002,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.034,
+    "pelvis_z": {
+     "start": 0.766,
+     "min": 0.766,
+     "end": 0.766
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f000.png",
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f004.png",
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f007.png",
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f011.png",
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f015.png",
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f019.png",
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f022.png",
+     "_work/frames/attack_UAL1_Punch_Jab_3q_f026.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL1_Punch_Jab_game_f000.png",
+     "_work/frames/attack_UAL1_Punch_Jab_game_f004.png",
+     "_work/frames/attack_UAL1_Punch_Jab_game_f007.png",
+     "_work/frames/attack_UAL1_Punch_Jab_game_f011.png",
+     "_work/frames/attack_UAL1_Punch_Jab_game_f015.png",
+     "_work/frames/attack_UAL1_Punch_Jab_game_f019.png",
+     "_work/frames/attack_UAL1_Punch_Jab_game_f022.png",
+     "_work/frames/attack_UAL1_Punch_Jab_game_f026.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Punch_Cross",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    30
+   ],
+   "fps": 30,
+   "duration_s": 1.0,
+   "frames_shown": [
+    0,
+    4,
+    9,
+    13,
+    17,
+    21,
+    26,
+    30
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Punch_Cross",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.007
+     ],
+     "right": [
+      -0.0,
+      0.028
+     ],
+     "up": [
+      0.0,
+      0.026
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.058
+     ],
+     "right": [
+      -0.0,
+      0.023
+     ],
+     "up": [
+      0.0,
+      0.027
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.099
+     ],
+     "right": [
+      -0.134,
+      0.0
+     ],
+     "up": [
+      -0.003,
+      0.004
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.018,
+      0.522
+     ],
+     "right": [
+      -0.13,
+      0.013
+     ],
+     "up": [
+      -0.073,
+      0.064
+     ],
+     "reach_from_chest_fwd": [
+      0.166,
+      0.648
+     ],
+     "peak_speed_m_s": 8.32,
+     "peak_speed_at": 5,
+     "max_fwd_at": 9,
+     "fwd_10_to_90_frames": [
+      6,
+      7
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.038,
+      0.032
+     ],
+     "right": [
+      -0.133,
+      0.001
+     ],
+     "up": [
+      -0.05,
+      0.004
+     ],
+     "reach_from_chest_fwd": [
+      0.25,
+      0.356
+     ],
+     "peak_speed_m_s": 2.0,
+     "peak_speed_at": 6,
+     "max_fwd_at": 24
+    },
+    "chest_twist_deg": [
+     -0.0,
+     57.267
+    ],
+    "hip_twist_deg": [
+     -0.008,
+     19.023
+    ],
+    "lean_fwd_deg": [
+     4.521,
+     14.04
+    ],
+    "foot_l": {
+     "max_move_m": 0.016,
+     "at": 9,
+     "fwd_at_max": -0.001,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.136,
+     "at": 9,
+     "fwd_at_max": 0.028,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.034,
+    "pelvis_z": {
+     "start": 0.766,
+     "min": 0.766,
+     "end": 0.766
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f000.png",
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f004.png",
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f009.png",
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f013.png",
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f017.png",
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f021.png",
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f026.png",
+     "_work/frames/attack_UAL1_Punch_Cross_3q_f030.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL1_Punch_Cross_game_f000.png",
+     "_work/frames/attack_UAL1_Punch_Cross_game_f004.png",
+     "_work/frames/attack_UAL1_Punch_Cross_game_f009.png",
+     "_work/frames/attack_UAL1_Punch_Cross_game_f013.png",
+     "_work/frames/attack_UAL1_Punch_Cross_game_f017.png",
+     "_work/frames/attack_UAL1_Punch_Cross_game_f021.png",
+     "_work/frames/attack_UAL1_Punch_Cross_game_f026.png",
+     "_work/frames/attack_UAL1_Punch_Cross_game_f030.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Sword_Regular_A",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    13
+   ],
+   "fps": 30,
+   "duration_s": 0.433,
+   "frames_shown": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11,
+    13
+   ],
+   "first_last_diff_deg": 134.262,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Sword_Regular_A",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.023,
+      0.148
+     ],
+     "right": [
+      -0.0,
+      0.043
+     ],
+     "up": [
+      -0.288,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.317
+     ],
+     "right": [
+      -0.0,
+      0.132
+     ],
+     "up": [
+      -0.363,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.046,
+      0.447
+     ],
+     "right": [
+      -0.027,
+      0.273
+     ],
+     "up": [
+      -0.536,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.198,
+      0.828
+     ],
+     "right": [
+      -0.64,
+      0.268
+     ],
+     "up": [
+      -0.36,
+      0.37
+     ],
+     "reach_from_chest_fwd": [
+      -0.445,
+      0.556
+     ],
+     "peak_speed_m_s": 23.25,
+     "peak_speed_at": 7,
+     "max_fwd_at": 7,
+     "fwd_10_to_90_frames": [
+      1,
+      7
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.339,
+      0.656
+     ],
+     "right": [
+      -0.107,
+      0.646
+     ],
+     "up": [
+      -0.385,
+      0.048
+     ],
+     "reach_from_chest_fwd": [
+      -0.278,
+      0.455
+     ],
+     "peak_speed_m_s": 20.85,
+     "peak_speed_at": 6,
+     "max_fwd_at": 3,
+     "fwd_10_to_90_frames": [
+      1,
+      3
+     ]
+    },
+    "chest_twist_deg": [
+     -178.681,
+     175.76
+    ],
+    "hip_twist_deg": [
+     0.0,
+     135.108
+    ],
+    "lean_fwd_deg": [
+     9.738,
+     54.399
+    ],
+    "foot_l": {
+     "max_move_m": 0.803,
+     "at": 11,
+     "fwd_at_max": -0.802,
+     "end_offset_fwd": -0.785,
+     "end_offset_right": 0.045
+    },
+    "foot_r": {
+     "max_move_m": 0.712,
+     "at": 5,
+     "fwd_at_max": 0.71,
+     "end_offset_fwd": 0.405,
+     "end_offset_right": 0.101
+    },
+    "sole_min_z": -0.031,
+    "pelvis_z": {
+     "start": 0.811,
+     "min": 0.523,
+     "end": 0.523
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f000.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f002.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f004.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f006.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f007.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f009.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f011.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_3q_f013.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f000.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f002.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f004.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f006.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f007.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f009.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f011.png",
+     "_work/frames/attack_UAL2_Sword_Regular_A_game_f013.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Sword_Regular_B",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    16
+   ],
+   "fps": 30,
+   "duration_s": 0.533,
+   "frames_shown": [
+    0,
+    2,
+    5,
+    7,
+    9,
+    11,
+    14,
+    16
+   ],
+   "first_last_diff_deg": 140.69,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Sword_Regular_B",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.012,
+      0.038
+     ],
+     "right": [
+      -0.033,
+      0.093
+     ],
+     "up": [
+      -0.089,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.021,
+      0.229
+     ],
+     "right": [
+      -0.054,
+      0.044
+     ],
+     "up": [
+      -0.159,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.066,
+      0.509
+     ],
+     "right": [
+      -0.251,
+      0.239
+     ],
+     "up": [
+      -0.378,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      1.096
+     ],
+     "right": [
+      -0.153,
+      0.953
+     ],
+     "up": [
+      -0.413,
+      0.01
+     ],
+     "reach_from_chest_fwd": [
+      -0.376,
+      0.541
+     ],
+     "peak_speed_m_s": 25.52,
+     "peak_speed_at": 7,
+     "max_fwd_at": 7,
+     "fwd_10_to_90_frames": [
+      3,
+      7
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.012,
+      0.955
+     ],
+     "right": [
+      -0.395,
+      -0.0
+     ],
+     "up": [
+      -0.506,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.289,
+      0.455
+     ],
+     "peak_speed_m_s": 8.42,
+     "peak_speed_at": 7,
+     "max_fwd_at": 11,
+     "fwd_10_to_90_frames": [
+      4,
+      8
+     ]
+    },
+    "chest_twist_deg": [
+     -170.503,
+     175.717
+    ],
+    "hip_twist_deg": [
+     -136.736,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     -0.698,
+     62.932
+    ],
+    "foot_l": {
+     "max_move_m": 0.177,
+     "at": 12,
+     "fwd_at_max": -0.16,
+     "end_offset_fwd": -0.135,
+     "end_offset_right": -0.051
+    },
+    "foot_r": {
+     "max_move_m": 0.078,
+     "at": 11,
+     "fwd_at_max": -0.025,
+     "end_offset_fwd": 0.005,
+     "end_offset_right": -0.071
+    },
+    "sole_min_z": -0.028,
+    "pelvis_z": {
+     "start": 0.521,
+     "min": 0.432,
+     "end": 0.496
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f000.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f002.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f005.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f007.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f009.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f011.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f014.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_3q_f016.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f000.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f002.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f005.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f007.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f009.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f011.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f014.png",
+     "_work/frames/attack_UAL2_Sword_Regular_B_game_f016.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Sword_Regular_C",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    60
+   ],
+   "fps": 30,
+   "duration_s": 2.0,
+   "frames_shown": [
+    0,
+    9,
+    17,
+    26,
+    34,
+    43,
+    51,
+    60
+   ],
+   "first_last_diff_deg": 118.796,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Sword_Regular_C",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.034,
+      0.146
+     ],
+     "right": [
+      -0.05,
+      0.198
+     ],
+     "up": [
+      -0.0,
+      0.304
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.227,
+      0.043
+     ],
+     "right": [
+      -0.072,
+      0.103
+     ],
+     "up": [
+      0.0,
+      0.422
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.385,
+      0.049
+     ],
+     "right": [
+      -0.188,
+      -0.0
+     ],
+     "up": [
+      -0.004,
+      0.582
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.222,
+      0.946
+     ],
+     "right": [
+      -1.084,
+      0.19
+     ],
+     "up": [
+      -0.594,
+      0.38
+     ],
+     "reach_from_chest_fwd": [
+      -0.485,
+      0.572
+     ],
+     "peak_speed_m_s": 26.52,
+     "peak_speed_at": 19,
+     "max_fwd_at": 20,
+     "fwd_10_to_90_frames": [
+      2,
+      20
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.867,
+      0.174
+     ],
+     "right": [
+      -0.223,
+      0.937
+     ],
+     "up": [
+      0.0,
+      0.942
+     ],
+     "reach_from_chest_fwd": [
+      -0.4,
+      0.658
+     ],
+     "peak_speed_m_s": 16.45,
+     "peak_speed_at": 18,
+     "max_fwd_at": 17,
+     "fwd_10_to_90_frames": [
+      14,
+      16
+     ]
+    },
+    "chest_twist_deg": [
+     -154.029,
+     172.349
+    ],
+    "hip_twist_deg": [
+     -173.948,
+     152.58
+    ],
+    "lean_fwd_deg": [
+     11.899,
+     60.394
+    ],
+    "foot_l": {
+     "max_move_m": 1.392,
+     "at": 18,
+     "fwd_at_max": 1.351,
+     "end_offset_fwd": 0.908,
+     "end_offset_right": 0.032
+    },
+    "foot_r": {
+     "max_move_m": 0.935,
+     "at": 26,
+     "fwd_at_max": -0.924,
+     "end_offset_fwd": -0.389,
+     "end_offset_right": -0.032
+    },
+    "sole_min_z": -0.065,
+    "pelvis_z": {
+     "start": 0.517,
+     "min": 0.517,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f000.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f009.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f017.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f026.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f034.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f043.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f051.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_3q_f060.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f000.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f009.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f017.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f026.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f034.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f043.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f051.png",
+     "_work/frames/attack_UAL2_Sword_Regular_C_game_f060.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Shield_OneShot",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    25
+   ],
+   "fps": 30,
+   "duration_s": 0.833,
+   "frames_shown": [
+    0,
+    4,
+    7,
+    11,
+    14,
+    18,
+    21,
+    25
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Shield_OneShot",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.047,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      0.001
+     ],
+     "up": [
+      -0.043,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.05,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      0.003
+     ],
+     "up": [
+      -0.043,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.072,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      0.045
+     ],
+     "up": [
+      -0.042,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.254,
+      0.0
+     ],
+     "right": [
+      -0.085,
+      -0.0
+     ],
+     "up": [
+      -0.012,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.314,
+      -0.102
+     ],
+     "peak_speed_m_s": 2.37,
+     "peak_speed_at": 2,
+     "max_fwd_at": 25
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.382
+     ],
+     "right": [
+      -0.0,
+      0.536
+     ],
+     "up": [
+      -0.009,
+      0.292
+     ],
+     "reach_from_chest_fwd": [
+      0.081,
+      0.48
+     ],
+     "peak_speed_m_s": 7.6,
+     "peak_speed_at": 2,
+     "max_fwd_at": 18,
+     "fwd_10_to_90_frames": [
+      1,
+      17
+     ]
+    },
+    "chest_twist_deg": [
+     -30.269,
+     0.0
+    ],
+    "hip_twist_deg": [
+     0.0,
+     12.434
+    ],
+    "lean_fwd_deg": [
+     8.88,
+     11.844
+    ],
+    "foot_l": {
+     "max_move_m": 0.01,
+     "at": 5,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.011,
+     "at": 6,
+     "fwd_at_max": -0.002,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.773,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f000.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f004.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f007.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f011.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f014.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f018.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f021.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_3q_f025.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f000.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f004.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f007.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f011.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f014.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f018.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f021.png",
+     "_work/frames/attack_UAL2_Shield_OneShot_game_f025.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Shield_Dash",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    33
+   ],
+   "fps": 30,
+   "duration_s": 1.1,
+   "frames_shown": [
+    0,
+    5,
+    9,
+    14,
+    19,
+    24,
+    28,
+    33
+   ],
+   "first_last_diff_deg": 91.628,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Shield_Dash",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.181,
+      0.294
+     ],
+     "right": [
+      -0.001,
+      0.075
+     ],
+     "up": [
+      0.0,
+      0.376
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.181,
+      0.396
+     ],
+     "right": [
+      -0.029,
+      -0.0
+     ],
+     "up": [
+      -0.013,
+      0.407
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.565
+     ],
+     "right": [
+      -0.285,
+      -0.0
+     ],
+     "up": [
+      -0.0,
+      0.556
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.059,
+      0.441
+     ],
+     "right": [
+      -0.0,
+      0.66
+     ],
+     "up": [
+      -0.192,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.542,
+      -0.102
+     ],
+     "peak_speed_m_s": 11.8,
+     "peak_speed_at": 1,
+     "max_fwd_at": 3,
+     "fwd_10_to_90_frames": [
+      2,
+      3
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.149,
+      0.691
+     ],
+     "right": [
+      -0.758,
+      -0.0
+     ],
+     "up": [
+      -0.025,
+      0.323
+     ],
+     "reach_from_chest_fwd": [
+      0.081,
+      0.502
+     ],
+     "peak_speed_m_s": 10.68,
+     "peak_speed_at": 1,
+     "max_fwd_at": 3,
+     "fwd_10_to_90_frames": [
+      1,
+      3
+     ]
+    },
+    "chest_twist_deg": [
+     0.0,
+     94.667
+    ],
+    "hip_twist_deg": [
+     -1.531,
+     66.253
+    ],
+    "lean_fwd_deg": [
+     11.844,
+     42.655
+    ],
+    "foot_l": {
+     "max_move_m": 0.473,
+     "at": 15,
+     "fwd_at_max": 0.406,
+     "end_offset_fwd": 0.069,
+     "end_offset_right": 0.394
+    },
+    "foot_r": {
+     "max_move_m": 0.384,
+     "at": 30,
+     "fwd_at_max": 0.351,
+     "end_offset_fwd": 0.349,
+     "end_offset_right": -0.157
+    },
+    "sole_min_z": -0.039,
+    "pelvis_z": {
+     "start": 0.44,
+     "min": 0.44,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f000.png",
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f005.png",
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f009.png",
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f014.png",
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f019.png",
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f024.png",
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f028.png",
+     "_work/frames/attack_UAL2_Shield_Dash_3q_f033.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL2_Shield_Dash_game_f000.png",
+     "_work/frames/attack_UAL2_Shield_Dash_game_f005.png",
+     "_work/frames/attack_UAL2_Shield_Dash_game_f009.png",
+     "_work/frames/attack_UAL2_Shield_Dash_game_f014.png",
+     "_work/frames/attack_UAL2_Shield_Dash_game_f019.png",
+     "_work/frames/attack_UAL2_Shield_Dash_game_f024.png",
+     "_work/frames/attack_UAL2_Shield_Dash_game_f028.png",
+     "_work/frames/attack_UAL2_Shield_Dash_game_f033.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Sword_Dash",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    47
+   ],
+   "fps": 30,
+   "duration_s": 1.567,
+   "frames_shown": [
+    0,
+    7,
+    13,
+    20,
+    27,
+    34,
+    40,
+    47
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Sword_Dash",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.049,
+      0.044
+     ],
+     "right": [
+      -0.046,
+      0.18
+     ],
+     "up": [
+      -0.384,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.235
+     ],
+     "right": [
+      -0.056,
+      0.07
+     ],
+     "up": [
+      -0.458,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.078,
+      0.417
+     ],
+     "right": [
+      -0.362,
+      0.173
+     ],
+     "up": [
+      -0.658,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.12,
+      0.87
+     ],
+     "right": [
+      -0.788,
+      0.459
+     ],
+     "up": [
+      -0.278,
+      0.072
+     ],
+     "reach_from_chest_fwd": [
+      -0.421,
+      0.545
+     ],
+     "peak_speed_m_s": 25.16,
+     "peak_speed_at": 9,
+     "max_fwd_at": 9,
+     "fwd_10_to_90_frames": [
+      1,
+      9
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.234,
+      0.557
+     ],
+     "right": [
+      -0.107,
+      0.219
+     ],
+     "up": [
+      -0.514,
+      0.015
+     ],
+     "reach_from_chest_fwd": [
+      -0.214,
+      0.418
+     ],
+     "peak_speed_m_s": 8.82,
+     "peak_speed_at": 9,
+     "max_fwd_at": 10,
+     "fwd_10_to_90_frames": [
+      8,
+      10
+     ]
+    },
+    "chest_twist_deg": [
+     -20.784,
+     133.416
+    ],
+    "hip_twist_deg": [
+     -4.294,
+     118.397
+    ],
+    "lean_fwd_deg": [
+     8.009,
+     62.566
+    ],
+    "foot_l": {
+     "max_move_m": 0.928,
+     "at": 26,
+     "fwd_at_max": -0.928,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.506,
+     "at": 6,
+     "fwd_at_max": 0.496,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.432,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f000.png",
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f007.png",
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f013.png",
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f020.png",
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f027.png",
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f034.png",
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f040.png",
+     "_work/frames/attack_UAL2_Sword_Dash_3q_f047.png"
+    ],
+    "game": [
+     "_work/frames/attack_UAL2_Sword_Dash_game_f000.png",
+     "_work/frames/attack_UAL2_Sword_Dash_game_f007.png",
+     "_work/frames/attack_UAL2_Sword_Dash_game_f013.png",
+     "_work/frames/attack_UAL2_Sword_Dash_game_f020.png",
+     "_work/frames/attack_UAL2_Sword_Dash_game_f027.png",
+     "_work/frames/attack_UAL2_Sword_Dash_game_f034.png",
+     "_work/frames/attack_UAL2_Sword_Dash_game_f040.png",
+     "_work/frames/attack_UAL2_Sword_Dash_game_f047.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     159.5,
+     291.8
+    ],
+    "game": [
+     60.5,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "hit",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Hit_Chest",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    10
+   ],
+   "fps": 30,
+   "duration_s": 0.333,
+   "frames_shown": [
+    0,
+    1,
+    3,
+    4,
+    6,
+    7,
+    9,
+    10
+   ],
+   "first_last_diff_deg": 13.47,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Hit_Chest",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.029,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.02
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.059
+     ],
+     "right": [
+      -0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.023
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.218
+     ],
+     "right": [
+      -0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.015
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.095,
+      0.061
+     ],
+     "right": [
+      -0.001,
+      0.0
+     ],
+     "up": [
+      0.0,
+      0.041
+     ],
+     "reach_from_chest_fwd": [
+      -0.112,
+      0.086
+     ],
+     "peak_speed_m_s": 1.09,
+     "peak_speed_at": 1,
+     "max_fwd_at": 3,
+     "fwd_10_to_90_frames": [
+      1,
+      3
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.082,
+      0.064
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.044,
+      0.025
+     ],
+     "reach_from_chest_fwd": [
+      0.07,
+      0.259
+     ],
+     "peak_speed_m_s": 1.06,
+     "peak_speed_at": 1,
+     "max_fwd_at": 3,
+     "fwd_10_to_90_frames": [
+      1,
+      3
+     ]
+    },
+    "chest_twist_deg": [
+     -1.524,
+     0.0
+    ],
+    "hip_twist_deg": [
+     -0.211,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     -8.812,
+     12.906
+    ],
+    "foot_l": {
+     "max_move_m": 0.001,
+     "at": 8,
+     "fwd_at_max": -0.001,
+     "end_offset_fwd": -0.001,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.001,
+     "at": 8,
+     "fwd_at_max": -0.001,
+     "end_offset_fwd": -0.001,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.027,
+    "pelvis_z": {
+     "start": 0.796,
+     "min": 0.796,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f000.png",
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f001.png",
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f003.png",
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f004.png",
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f006.png",
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f007.png",
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f009.png",
+     "_work/frames/hit_UAL1_Hit_Chest_3q_f010.png"
+    ],
+    "game": [
+     "_work/frames/hit_UAL1_Hit_Chest_game_f000.png",
+     "_work/frames/hit_UAL1_Hit_Chest_game_f001.png",
+     "_work/frames/hit_UAL1_Hit_Chest_game_f003.png",
+     "_work/frames/hit_UAL1_Hit_Chest_game_f004.png",
+     "_work/frames/hit_UAL1_Hit_Chest_game_f006.png",
+     "_work/frames/hit_UAL1_Hit_Chest_game_f007.png",
+     "_work/frames/hit_UAL1_Hit_Chest_game_f009.png",
+     "_work/frames/hit_UAL1_Hit_Chest_game_f010.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     151.5,
+     294.7
+    ],
+    "game": [
+     69.5,
+     94.2
+    ]
+   }
+  },
+  {
+   "group": "hit",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Hit_Head",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    13
+   ],
+   "fps": 30,
+   "duration_s": 0.433,
+   "frames_shown": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11,
+    13
+   ],
+   "first_last_diff_deg": 13.702,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Hit_Head",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.027,
+      -0.0
+     ],
+     "right": [
+      -0.006,
+      -0.0
+     ],
+     "up": [
+      -0.002,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.024,
+      0.011
+     ],
+     "right": [
+      -0.006,
+      0.0
+     ],
+     "up": [
+      -0.002,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.011,
+      0.073
+     ],
+     "right": [
+      -0.006,
+      0.0
+     ],
+     "up": [
+      -0.013,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.036,
+      0.025
+     ],
+     "right": [
+      -0.006,
+      0.0
+     ],
+     "up": [
+      -0.005,
+      0.012
+     ],
+     "reach_from_chest_fwd": [
+      -0.112,
+      -0.019
+     ],
+     "peak_speed_m_s": 0.38,
+     "peak_speed_at": 5,
+     "max_fwd_at": 4
+    },
+    "hand_l": {
+     "fwd": [
+      -0.037,
+      0.025
+     ],
+     "right": [
+      -0.006,
+      0.0
+     ],
+     "up": [
+      -0.019,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      0.07,
+      0.164
+     ],
+     "peak_speed_m_s": 0.41,
+     "peak_speed_at": 5,
+     "max_fwd_at": 4
+    },
+    "chest_twist_deg": [
+     -0.011,
+     0.004
+    ],
+    "hip_twist_deg": [
+     0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     8.067,
+     12.906
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 3,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 3,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.813,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/hit_UAL1_Hit_Head_3q_f000.png",
+     "_work/frames/hit_UAL1_Hit_Head_3q_f002.png",
+     "_work/frames/hit_UAL1_Hit_Head_3q_f004.png",
+     "_work/frames/hit_UAL1_Hit_Head_3q_f006.png",
+     "_work/frames/hit_UAL1_Hit_Head_3q_f007.png",
+     "_work/frames/hit_UAL1_Hit_Head_3q_f009.png",
+     "_work/frames/hit_UAL1_Hit_Head_3q_f011.png",
+     "_work/frames/hit_UAL1_Hit_Head_3q_f013.png"
+    ],
+    "game": [
+     "_work/frames/hit_UAL1_Hit_Head_game_f000.png",
+     "_work/frames/hit_UAL1_Hit_Head_game_f002.png",
+     "_work/frames/hit_UAL1_Hit_Head_game_f004.png",
+     "_work/frames/hit_UAL1_Hit_Head_game_f006.png",
+     "_work/frames/hit_UAL1_Hit_Head_game_f007.png",
+     "_work/frames/hit_UAL1_Hit_Head_game_f009.png",
+     "_work/frames/hit_UAL1_Hit_Head_game_f011.png",
+     "_work/frames/hit_UAL1_Hit_Head_game_f013.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     151.5,
+     294.7
+    ],
+    "game": [
+     69.5,
+     94.2
+    ]
+   }
+  },
+  {
+   "group": "hit",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Hit_Knockback",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    25
+   ],
+   "fps": 30,
+   "duration_s": 0.833,
+   "frames_shown": [
+    0,
+    4,
+    7,
+    11,
+    14,
+    18,
+    21,
+    25
+   ],
+   "first_last_diff_deg": 164.483,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Hit_Knockback",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.073,
+      0.088
+     ],
+     "right": [
+      -0.002,
+      0.004
+     ],
+     "up": [
+      -0.551,
+      0.236
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.688,
+      -0.0
+     ],
+     "right": [
+      -0.032,
+      0.0
+     ],
+     "up": [
+      -0.712,
+      0.312
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -1.232,
+      -0.0
+     ],
+     "right": [
+      -0.108,
+      -0.0
+     ],
+     "up": [
+      -0.526,
+      0.606
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -1.059,
+      0.029
+     ],
+     "right": [
+      -0.051,
+      0.067
+     ],
+     "up": [
+      -0.391,
+      0.896
+     ],
+     "reach_from_chest_fwd": [
+      -0.279,
+      0.466
+     ],
+     "peak_speed_m_s": 15.31,
+     "peak_speed_at": 6,
+     "max_fwd_at": 1
+    },
+    "hand_l": {
+     "fwd": [
+      -1.204,
+      0.012
+     ],
+     "right": [
+      -0.035,
+      0.07
+     ],
+     "up": [
+      -0.501,
+      0.908
+     ],
+     "reach_from_chest_fwd": [
+      -0.185,
+      0.521
+     ],
+     "peak_speed_m_s": 13.43,
+     "peak_speed_at": 6,
+     "max_fwd_at": 1
+    },
+    "chest_twist_deg": [
+     -1.94,
+     3.383
+    ],
+    "hip_twist_deg": [
+     -1.521,
+     16.228
+    ],
+    "lean_fwd_deg": [
+     -87.71,
+     77.543
+    ],
+    "foot_l": {
+     "max_move_m": 0.267,
+     "at": 25,
+     "fwd_at_max": 0.262,
+     "end_offset_fwd": 0.262,
+     "end_offset_right": -0.052
+    },
+    "foot_r": {
+     "max_move_m": 0.993,
+     "at": 6,
+     "fwd_at_max": 0.993,
+     "end_offset_fwd": 0.92,
+     "end_offset_right": 0.01
+    },
+    "sole_min_z": -0.086,
+    "pelvis_z": {
+     "start": 0.559,
+     "min": 0.009,
+     "end": 0.027
+    },
+    "pelvis_below_0.35m_at": 7
+   },
+   "images": {
+    "3q": [
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f000.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f004.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f007.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f011.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f014.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f018.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f021.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_3q_f025.png"
+    ],
+    "game": [
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f000.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f004.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f007.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f011.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f014.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f018.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f021.png",
+     "_work/frames/hit_UAL2_Hit_Knockback_game_f025.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     151.5,
+     294.7
+    ],
+    "game": [
+     69.5,
+     94.2
+    ]
+   }
+  },
+  {
+   "group": "death",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Death01",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    72
+   ],
+   "fps": 30,
+   "duration_s": 2.4,
+   "frames_shown": [
+    0,
+    10,
+    21,
+    31,
+    41,
+    51,
+    62,
+    72
+   ],
+   "first_last_diff_deg": 134.334,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Death01",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.515,
+      -0.0
+     ],
+     "right": [
+      -0.054,
+      -0.0
+     ],
+     "up": [
+      -0.794,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.893,
+      -0.0
+     ],
+     "right": [
+      -0.045,
+      0.004
+     ],
+     "up": [
+      -1.078,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -1.262,
+      0.021
+     ],
+     "right": [
+      -0.024,
+      0.031
+     ],
+     "up": [
+      -1.276,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -1.411,
+      0.044
+     ],
+     "right": [
+      -0.022,
+      0.222
+     ],
+     "up": [
+      -0.865,
+      0.029
+     ],
+     "reach_from_chest_fwd": [
+      -0.609,
+      0.483
+     ],
+     "peak_speed_m_s": 7.22,
+     "peak_speed_at": 29,
+     "max_fwd_at": 21
+    },
+    "hand_l": {
+     "fwd": [
+      -1.389,
+      0.105
+     ],
+     "right": [
+      -0.099,
+      0.141
+     ],
+     "up": [
+      -0.821,
+      0.013
+     ],
+     "reach_from_chest_fwd": [
+      -0.433,
+      0.453
+     ],
+     "peak_speed_m_s": 5.51,
+     "peak_speed_at": 27,
+     "max_fwd_at": 17,
+     "fwd_10_to_90_frames": [
+      4,
+      15
+     ]
+    },
+    "chest_twist_deg": [
+     -13.168,
+     14.777
+    ],
+    "hip_twist_deg": [
+     -17.929,
+     12.456
+    ],
+    "lean_fwd_deg": [
+     -82.241,
+     22.313
+    ],
+    "foot_l": {
+     "max_move_m": 0.176,
+     "at": 45,
+     "fwd_at_max": 0.173,
+     "end_offset_fwd": 0.171,
+     "end_offset_right": -0.03
+    },
+    "foot_r": {
+     "max_move_m": 0.559,
+     "at": 45,
+     "fwd_at_max": 0.559,
+     "end_offset_fwd": 0.559,
+     "end_offset_right": -0.001
+    },
+    "sole_min_z": -0.067,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.022,
+     "end": 0.032
+    },
+    "pelvis_below_0.35m_at": 26
+   },
+   "images": {
+    "3q": [
+     "_work/frames/death_UAL1_Death01_3q_f000.png",
+     "_work/frames/death_UAL1_Death01_3q_f010.png",
+     "_work/frames/death_UAL1_Death01_3q_f021.png",
+     "_work/frames/death_UAL1_Death01_3q_f031.png",
+     "_work/frames/death_UAL1_Death01_3q_f041.png",
+     "_work/frames/death_UAL1_Death01_3q_f051.png",
+     "_work/frames/death_UAL1_Death01_3q_f062.png",
+     "_work/frames/death_UAL1_Death01_3q_f072.png"
+    ],
+    "game": [
+     "_work/frames/death_UAL1_Death01_game_f000.png",
+     "_work/frames/death_UAL1_Death01_game_f010.png",
+     "_work/frames/death_UAL1_Death01_game_f021.png",
+     "_work/frames/death_UAL1_Death01_game_f031.png",
+     "_work/frames/death_UAL1_Death01_game_f041.png",
+     "_work/frames/death_UAL1_Death01_game_f051.png",
+     "_work/frames/death_UAL1_Death01_game_f062.png",
+     "_work/frames/death_UAL1_Death01_game_f072.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     251.9,
+     291.0
+    ],
+    "game": [
+     108.9,
+     86.1
+    ]
+   }
+  },
+  {
+   "group": "death",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "LayToIdle",
+   "loops": false,
+   "reversed": true,
+   "frame_range": [
+    0,
+    46
+   ],
+   "fps": 30,
+   "duration_s": 1.533,
+   "frames_shown": [
+    46,
+    39,
+    33,
+    26,
+    20,
+    13,
+    7,
+    0
+   ],
+   "first_last_diff_deg": 94.166,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_LayToIdle",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.17,
+      -0.0
+     ],
+     "right": [
+      -0.043,
+      0.009
+     ],
+     "up": [
+      -0.821,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.564,
+      0.003
+     ],
+     "right": [
+      -0.192,
+      -0.0
+     ],
+     "up": [
+      -1.114,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.943,
+      0.025
+     ],
+     "right": [
+      -0.425,
+      -0.0
+     ],
+     "up": [
+      -1.309,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.437,
+      0.38
+     ],
+     "right": [
+      -0.495,
+      0.013
+     ],
+     "up": [
+      -0.87,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.104,
+      0.396
+     ],
+     "peak_speed_m_s": 4.09,
+     "peak_speed_at": 19,
+     "max_fwd_at": 30,
+     "fwd_10_to_90_frames": [
+      44,
+      35
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.51,
+      -0.0
+     ],
+     "right": [
+      -0.095,
+      0.033
+     ],
+     "up": [
+      -0.841,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.268,
+      0.355
+     ],
+     "peak_speed_m_s": 1.91,
+     "peak_speed_at": 36,
+     "max_fwd_at": 46
+    },
+    "chest_twist_deg": [
+     0.0,
+     76.934
+    ],
+    "hip_twist_deg": [
+     0.0,
+     36.742
+    ],
+    "lean_fwd_deg": [
+     -81.742,
+     14.496
+    ],
+    "foot_l": {
+     "max_move_m": 0.517,
+     "at": 0,
+     "fwd_at_max": 0.515,
+     "end_offset_fwd": 0.515,
+     "end_offset_right": 0.039
+    },
+    "foot_r": {
+     "max_move_m": 0.93,
+     "at": 0,
+     "fwd_at_max": 0.928,
+     "end_offset_fwd": 0.928,
+     "end_offset_right": -0.067
+    },
+    "sole_min_z": -0.111,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": -0.005,
+     "end": 0.014
+    },
+    "pelvis_below_0.35m_at": 29
+   },
+   "images": {
+    "3q": [
+     "_work/frames/death_UAL2_LayToIdle_3q_f046.png",
+     "_work/frames/death_UAL2_LayToIdle_3q_f039.png",
+     "_work/frames/death_UAL2_LayToIdle_3q_f033.png",
+     "_work/frames/death_UAL2_LayToIdle_3q_f026.png",
+     "_work/frames/death_UAL2_LayToIdle_3q_f020.png",
+     "_work/frames/death_UAL2_LayToIdle_3q_f013.png",
+     "_work/frames/death_UAL2_LayToIdle_3q_f007.png",
+     "_work/frames/death_UAL2_LayToIdle_3q_f000.png"
+    ],
+    "game": [
+     "_work/frames/death_UAL2_LayToIdle_game_f046.png",
+     "_work/frames/death_UAL2_LayToIdle_game_f039.png",
+     "_work/frames/death_UAL2_LayToIdle_game_f033.png",
+     "_work/frames/death_UAL2_LayToIdle_game_f026.png",
+     "_work/frames/death_UAL2_LayToIdle_game_f020.png",
+     "_work/frames/death_UAL2_LayToIdle_game_f013.png",
+     "_work/frames/death_UAL2_LayToIdle_game_f007.png",
+     "_work/frames/death_UAL2_LayToIdle_game_f000.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     251.9,
+     291.0
+    ],
+    "game": [
+     108.9,
+     86.1
+    ]
+   }
+  },
+  {
+   "group": "dig",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "TreeChopping_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    29
+   ],
+   "fps": 30,
+   "duration_s": 0.967,
+   "frames_shown": [
+    0,
+    4,
+    7,
+    11,
+    14,
+    18,
+    22,
+    25
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_TreeChopping_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.041
+     ],
+     "right": [
+      -0.0,
+      0.056
+     ],
+     "up": [
+      -0.019,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.105
+     ],
+     "right": [
+      -0.002,
+      0.026
+     ],
+     "up": [
+      -0.026,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.295
+     ],
+     "right": [
+      -0.091,
+      0.041
+     ],
+     "up": [
+      -0.098,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.944
+     ],
+     "right": [
+      -0.333,
+      0.209
+     ],
+     "up": [
+      -0.504,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.317,
+      0.522
+     ],
+     "peak_speed_m_s": 15.38,
+     "peak_speed_at": 3,
+     "max_fwd_at": 8,
+     "fwd_10_to_90_frames": [
+      2,
+      4
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.63,
+      0.0
+     ],
+     "right": [
+      -0.363,
+      -0.0
+     ],
+     "up": [
+      -0.189,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.253,
+      0.482
+     ],
+     "peak_speed_m_s": 6.83,
+     "peak_speed_at": 3,
+     "max_fwd_at": 1
+    },
+    "chest_twist_deg": [
+     0.0,
+     78.744
+    ],
+    "hip_twist_deg": [
+     0.0,
+     35.88
+    ],
+    "lean_fwd_deg": [
+     -0.31,
+     25.44
+    ],
+    "foot_l": {
+     "max_move_m": 0.03,
+     "at": 8,
+     "fwd_at_max": -0.011,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.03,
+     "at": 8,
+     "fwd_at_max": -0.016,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.021,
+    "pelvis_z": {
+     "start": 0.728,
+     "min": 0.709,
+     "end": 0.728
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f000.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f004.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f007.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f011.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f014.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f018.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f022.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_3q_f025.png"
+    ],
+    "game": [
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f000.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f004.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f007.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f011.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f014.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f018.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f022.png",
+     "_work/frames/dig_UAL2_TreeChopping_Loop_game_f025.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     122.4,
+     299.9
+    ],
+    "game": [
+     43.4,
+     86.2
+    ]
+   }
+  },
+  {
+   "group": "dig",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Farm_Harvest",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    75
+   ],
+   "fps": 30,
+   "duration_s": 2.5,
+   "frames_shown": [
+    0,
+    11,
+    21,
+    32,
+    43,
+    54,
+    64,
+    75
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Farm_Harvest",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.144,
+      -0.0
+     ],
+     "right": [
+      -0.037,
+      -0.0
+     ],
+     "up": [
+      -0.158,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.017,
+      0.202
+     ],
+     "right": [
+      -0.029,
+      0.006
+     ],
+     "up": [
+      -0.431,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.387
+     ],
+     "right": [
+      -0.046,
+      0.034
+     ],
+     "up": [
+      -0.793,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.469
+     ],
+     "right": [
+      -0.164,
+      0.002
+     ],
+     "up": [
+      -0.63,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.102,
+      0.202
+     ],
+     "peak_speed_m_s": 2.25,
+     "peak_speed_at": 38,
+     "max_fwd_at": 39,
+     "fwd_10_to_90_frames": [
+      4,
+      25
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.146,
+      0.155
+     ],
+     "right": [
+      -0.089,
+      0.007
+     ],
+     "up": [
+      -0.36,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.213,
+      0.121
+     ],
+     "peak_speed_m_s": 1.06,
+     "peak_speed_at": 15,
+     "max_fwd_at": 12,
+     "fwd_10_to_90_frames": [
+      3,
+      10
+     ]
+    },
+    "chest_twist_deg": [
+     0.0,
+     17.669
+    ],
+    "hip_twist_deg": [
+     0.0,
+     12.025
+    ],
+    "lean_fwd_deg": [
+     11.844,
+     95.72
+    ],
+    "foot_l": {
+     "max_move_m": 0.038,
+     "at": 24,
+     "fwd_at_max": 0.036,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.036,
+     "at": 24,
+     "fwd_at_max": 0.034,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.658,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f000.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f011.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f021.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f032.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f043.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f054.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f064.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_3q_f075.png"
+    ],
+    "game": [
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f000.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f011.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f021.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f032.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f043.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f054.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f064.png",
+     "_work/frames/dig_UAL2_Farm_Harvest_game_f075.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     122.4,
+     299.9
+    ],
+    "game": [
+     43.4,
+     86.2
+    ]
+   }
+  },
+  {
+   "group": "dig",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Farm_PlantSeed",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    83
+   ],
+   "fps": 30,
+   "duration_s": 2.767,
+   "frames_shown": [
+    0,
+    12,
+    24,
+    36,
+    47,
+    59,
+    71,
+    83
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Farm_PlantSeed",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.009
+     ],
+     "right": [
+      -0.055,
+      0.002
+     ],
+     "up": [
+      -0.478,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.196
+     ],
+     "right": [
+      -0.063,
+      0.005
+     ],
+     "up": [
+      -0.547,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.384
+     ],
+     "right": [
+      -0.106,
+      0.003
+     ],
+     "up": [
+      -0.717,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.67
+     ],
+     "right": [
+      -0.144,
+      0.0
+     ],
+     "up": [
+      -0.554,
+      0.006
+     ],
+     "reach_from_chest_fwd": [
+      -0.104,
+      0.369
+     ],
+     "peak_speed_m_s": 1.58,
+     "peak_speed_at": 38,
+     "max_fwd_at": 44,
+     "fwd_10_to_90_frames": [
+      5,
+      40
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.14,
+      0.058
+     ],
+     "right": [
+      -0.046,
+      0.0
+     ],
+     "up": [
+      -0.463,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.254,
+      0.08
+     ],
+     "peak_speed_m_s": 1.21,
+     "peak_speed_at": 61,
+     "max_fwd_at": 17,
+     "fwd_10_to_90_frames": [
+      9,
+      15
+     ]
+    },
+    "chest_twist_deg": [
+     0.0,
+     20.757
+    ],
+    "hip_twist_deg": [
+     0.0,
+     9.397
+    ],
+    "lean_fwd_deg": [
+     11.844,
+     53.001
+    ],
+    "foot_l": {
+     "max_move_m": 0.01,
+     "at": 25,
+     "fwd_at_max": 0.007,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.083,
+     "at": 22,
+     "fwd_at_max": -0.083,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.066,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.338,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": 30
+   },
+   "images": {
+    "3q": [
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f000.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f012.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f024.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f036.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f047.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f059.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f071.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_3q_f083.png"
+    ],
+    "game": [
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f000.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f012.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f024.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f036.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f047.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f059.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f071.png",
+     "_work/frames/dig_UAL2_Farm_PlantSeed_game_f083.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     122.4,
+     299.9
+    ],
+    "game": [
+     43.4,
+     86.2
+    ]
+   }
+  },
+  {
+   "group": "dig",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Fixing_Kneeling",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    156
+   ],
+   "fps": 30,
+   "duration_s": 5.2,
+   "frames_shown": [
+    0,
+    22,
+    45,
+    67,
+    89,
+    111,
+    134,
+    156
+   ],
+   "first_last_diff_deg": 0.912,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Fixing_Kneeling",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.182
+     ],
+     "right": [
+      -0.049,
+      0.005
+     ],
+     "up": [
+      -0.461,
+      0.017
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.319
+     ],
+     "right": [
+      -0.041,
+      0.001
+     ],
+     "up": [
+      -0.535,
+      0.005
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.502
+     ],
+     "right": [
+      -0.084,
+      0.0
+     ],
+     "up": [
+      -0.797,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.634
+     ],
+     "right": [
+      -0.27,
+      0.029
+     ],
+     "up": [
+      -0.601,
+      0.002
+     ],
+     "reach_from_chest_fwd": [
+      -0.202,
+      0.311
+     ],
+     "peak_speed_m_s": 2.24,
+     "peak_speed_at": 132,
+     "max_fwd_at": 54,
+     "fwd_10_to_90_frames": [
+      6,
+      40
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.502
+     ],
+     "right": [
+      -0.001,
+      0.202
+     ],
+     "up": [
+      -0.549,
+      0.005
+     ],
+     "reach_from_chest_fwd": [
+      0.081,
+      0.359
+     ],
+     "peak_speed_m_s": 1.94,
+     "peak_speed_at": 138,
+     "max_fwd_at": 103,
+     "fwd_10_to_90_frames": [
+      5,
+      25
+     ]
+    },
+    "chest_twist_deg": [
+     0.0,
+     26.079
+    ],
+    "hip_twist_deg": [
+     -0.0,
+     15.654
+    ],
+    "lean_fwd_deg": [
+     12.906,
+     66.618
+    ],
+    "foot_l": {
+     "max_move_m": 0.013,
+     "at": 71,
+     "fwd_at_max": 0.003,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.09,
+     "at": 71,
+     "fwd_at_max": -0.089,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.077,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.354,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f000.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f022.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f045.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f067.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f089.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f111.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f134.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_3q_f156.png"
+    ],
+    "game": [
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f000.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f022.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f045.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f067.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f089.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f111.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f134.png",
+     "_work/frames/dig_UAL1_Fixing_Kneeling_game_f156.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     122.4,
+     299.9
+    ],
+    "game": [
+     43.4,
+     86.2
+    ]
+   }
+  },
+  {
+   "group": "attack_overhead",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "OverhandThrow",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    40
+   ],
+   "fps": 30,
+   "duration_s": 1.333,
+   "frames_shown": [
+    0,
+    6,
+    11,
+    17,
+    23,
+    29,
+    34,
+    40
+   ],
+   "first_last_diff_deg": 59.853,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_OverhandThrow",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.34
+     ],
+     "right": [
+      -0.061,
+      0.037
+     ],
+     "up": [
+      -0.241,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.024,
+      0.507
+     ],
+     "right": [
+      -0.157,
+      0.0
+     ],
+     "up": [
+      -0.348,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.147,
+      0.629
+     ],
+     "right": [
+      -0.378,
+      0.0
+     ],
+     "up": [
+      -0.576,
+      0.003
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.417,
+      1.151
+     ],
+     "right": [
+      -0.528,
+      0.141
+     ],
+     "up": [
+      -0.56,
+      0.544
+     ],
+     "reach_from_chest_fwd": [
+      -0.517,
+      0.616
+     ],
+     "peak_speed_m_s": 19.83,
+     "peak_speed_at": 8,
+     "max_fwd_at": 12,
+     "fwd_10_to_90_frames": [
+      9,
+      11
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.235,
+      0.531
+     ],
+     "right": [
+      -0.234,
+      0.307
+     ],
+     "up": [
+      -0.16,
+      0.344
+     ],
+     "reach_from_chest_fwd": [
+      -0.471,
+      0.581
+     ],
+     "peak_speed_m_s": 17.55,
+     "peak_speed_at": 8,
+     "max_fwd_at": 8,
+     "fwd_10_to_90_frames": [
+      2,
+      6
+     ]
+    },
+    "chest_twist_deg": [
+     -58.906,
+     67.711
+    ],
+    "hip_twist_deg": [
+     -20.003,
+     55.233
+    ],
+    "lean_fwd_deg": [
+     -9.856,
+     62.343
+    ],
+    "foot_l": {
+     "max_move_m": 0.248,
+     "at": 18,
+     "fwd_at_max": 0.242,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.153,
+     "at": 15,
+     "fwd_at_max": 0.044,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.028,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.574,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f000.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f006.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f011.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f017.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f023.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f029.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f034.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_3q_f040.png"
+    ],
+    "game": [
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f000.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f006.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f011.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f017.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f023.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f029.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f034.png",
+     "_work/frames/attack_overhead_UAL2_OverhandThrow_game_f040.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     143.0,
+     289.6
+    ],
+    "game": [
+     53.7,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "attack_overhead",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Sword_Attack",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    46
+   ],
+   "fps": 30,
+   "duration_s": 1.533,
+   "frames_shown": [
+    0,
+    7,
+    13,
+    20,
+    26,
+    33,
+    39,
+    46
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Sword_Attack",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.008,
+      0.041
+     ],
+     "right": [
+      -0.0,
+      0.11
+     ],
+     "up": [
+      -0.202,
+      0.055
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.028,
+      0.121
+     ],
+     "right": [
+      -0.023,
+      0.064
+     ],
+     "up": [
+      -0.224,
+      0.056
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.12,
+      0.147
+     ],
+     "right": [
+      -0.307,
+      0.022
+     ],
+     "up": [
+      -0.271,
+      0.092
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.301,
+      1.134
+     ],
+     "right": [
+      -0.798,
+      0.218
+     ],
+     "up": [
+      -0.348,
+      0.563
+     ],
+     "reach_from_chest_fwd": [
+      -0.587,
+      0.701
+     ],
+     "peak_speed_m_s": 27.85,
+     "peak_speed_at": 11,
+     "max_fwd_at": 13,
+     "fwd_10_to_90_frames": [
+      11,
+      12
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.841,
+      0.196
+     ],
+     "right": [
+      -0.273,
+      0.484
+     ],
+     "up": [
+      -0.004,
+      0.333
+     ],
+     "reach_from_chest_fwd": [
+      -0.525,
+      0.65
+     ],
+     "peak_speed_m_s": 13.56,
+     "peak_speed_at": 10,
+     "max_fwd_at": 8,
+     "fwd_10_to_90_frames": [
+      3,
+      7
+     ]
+    },
+    "chest_twist_deg": [
+     -29.356,
+     153.032
+    ],
+    "hip_twist_deg": [
+     -8.089,
+     70.541
+    ],
+    "lean_fwd_deg": [
+     3.925,
+     30.43
+    ],
+    "foot_l": {
+     "max_move_m": 0.868,
+     "at": 18,
+     "fwd_at_max": -0.868,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": 0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.595,
+     "at": 16,
+     "fwd_at_max": 0.593,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.03,
+    "pelvis_z": {
+     "start": 0.687,
+     "min": 0.485,
+     "end": 0.687
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f000.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f007.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f013.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f020.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f026.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f033.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f039.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_3q_f046.png"
+    ],
+    "game": [
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f000.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f007.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f013.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f020.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f026.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f033.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f039.png",
+     "_work/frames/attack_overhead_UAL1_Sword_Attack_game_f046.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     143.0,
+     289.6
+    ],
+    "game": [
+     53.7,
+     85.8
+    ]
+   }
+  },
+  {
+   "group": "death_forward",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Roll",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    44
+   ],
+   "fps": 30,
+   "duration_s": 1.467,
+   "frames_shown": [
+    0,
+    6,
+    13,
+    19,
+    25,
+    31,
+    38,
+    44
+   ],
+   "first_last_diff_deg": 104.353,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Roll",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.017,
+      0.339
+     ],
+     "right": [
+      -0.022,
+      0.006
+     ],
+     "up": [
+      -0.449,
+      0.612
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.205,
+      0.311
+     ],
+     "right": [
+      -0.038,
+      0.017
+     ],
+     "up": [
+      -0.682,
+      0.416
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.708,
+      0.343
+     ],
+     "right": [
+      -0.058,
+      0.026
+     ],
+     "up": [
+      -0.809,
+      0.471
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.24,
+      0.788
+     ],
+     "right": [
+      -0.105,
+      -0.0
+     ],
+     "up": [
+      -0.236,
+      0.551
+     ],
+     "reach_from_chest_fwd": [
+      -0.339,
+      0.437
+     ],
+     "peak_speed_m_s": 14.56,
+     "peak_speed_at": 1,
+     "max_fwd_at": 4,
+     "fwd_10_to_90_frames": [
+      1,
+      3
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.409,
+      0.915
+     ],
+     "right": [
+      -0.012,
+      0.201
+     ],
+     "up": [
+      -0.453,
+      0.66
+     ],
+     "reach_from_chest_fwd": [
+      -0.27,
+      0.63
+     ],
+     "peak_speed_m_s": 11.84,
+     "peak_speed_at": 1,
+     "max_fwd_at": 7,
+     "fwd_10_to_90_frames": [
+      1,
+      5
+     ]
+    },
+    "chest_twist_deg": [
+     -5.463,
+     19.97
+    ],
+    "hip_twist_deg": [
+     -3.921,
+     13.267
+    ],
+    "lean_fwd_deg": [
+     -157.449,
+     177.826
+    ],
+    "foot_l": {
+     "max_move_m": 1.057,
+     "at": 9,
+     "fwd_at_max": -1.054,
+     "end_offset_fwd": -0.003,
+     "end_offset_right": -0.004
+    },
+    "foot_r": {
+     "max_move_m": 0.624,
+     "at": 8,
+     "fwd_at_max": -0.624,
+     "end_offset_fwd": -0.002,
+     "end_offset_right": -0.004
+    },
+    "sole_min_z": -0.032,
+    "pelvis_z": {
+     "start": 0.462,
+     "min": 0.013,
+     "end": 0.815
+    },
+    "pelvis_below_0.35m_at": 19
+   },
+   "images": {
+    "3q": [
+     "_work/frames/death_forward_UAL1_Roll_3q_f000.png",
+     "_work/frames/death_forward_UAL1_Roll_3q_f006.png",
+     "_work/frames/death_forward_UAL1_Roll_3q_f013.png",
+     "_work/frames/death_forward_UAL1_Roll_3q_f019.png",
+     "_work/frames/death_forward_UAL1_Roll_3q_f025.png",
+     "_work/frames/death_forward_UAL1_Roll_3q_f031.png",
+     "_work/frames/death_forward_UAL1_Roll_3q_f038.png",
+     "_work/frames/death_forward_UAL1_Roll_3q_f044.png"
+    ],
+    "game": [
+     "_work/frames/death_forward_UAL1_Roll_game_f000.png",
+     "_work/frames/death_forward_UAL1_Roll_game_f006.png",
+     "_work/frames/death_forward_UAL1_Roll_game_f013.png",
+     "_work/frames/death_forward_UAL1_Roll_game_f019.png",
+     "_work/frames/death_forward_UAL1_Roll_game_f025.png",
+     "_work/frames/death_forward_UAL1_Roll_game_f031.png",
+     "_work/frames/death_forward_UAL1_Roll_game_f038.png",
+     "_work/frames/death_forward_UAL1_Roll_game_f044.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     182.7,
+     292.2
+    ],
+    "game": [
+     74.6,
+     86.5
+    ]
+   }
+  },
+  {
+   "group": "death_forward",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Swim_Fwd_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    40
+   ],
+   "fps": 30,
+   "duration_s": 1.333,
+   "frames_shown": [
+    0,
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Swim_Fwd_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.002
+     ],
+     "right": [
+      -0.0,
+      0.001
+     ],
+     "up": [
+      -0.001,
+      0.013
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.004,
+      0.001
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.014,
+      0.009
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.019,
+      0.008
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.043,
+      0.047
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.398,
+      0.64
+     ],
+     "right": [
+      -0.127,
+      0.393
+     ],
+     "up": [
+      -0.0,
+      0.25
+     ],
+     "reach_from_chest_fwd": [
+      -0.333,
+      0.702
+     ],
+     "peak_speed_m_s": 4.54,
+     "peak_speed_at": 25,
+     "max_fwd_at": 16,
+     "fwd_10_to_90_frames": [
+      2,
+      11
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.434,
+      0.605
+     ],
+     "right": [
+      -0.377,
+      0.102
+     ],
+     "up": [
+      -0.003,
+      0.25
+     ],
+     "reach_from_chest_fwd": [
+      -0.333,
+      0.702
+     ],
+     "peak_speed_m_s": 4.53,
+     "peak_speed_at": 25,
+     "max_fwd_at": 16,
+     "fwd_10_to_90_frames": [
+      2,
+      11
+     ]
+    },
+    "chest_twist_deg": [
+     -0.0,
+     0.0
+    ],
+    "hip_twist_deg": [
+     -0.033,
+     0.222
+    ],
+    "lean_fwd_deg": [
+     81.584,
+     89.288
+    ],
+    "foot_l": {
+     "max_move_m": 0.38,
+     "at": 12,
+     "fwd_at_max": -0.181,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.388,
+     "at": 11,
+     "fwd_at_max": -0.182,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.405,
+    "pelvis_z": {
+     "start": -0.102,
+     "min": -0.103,
+     "end": -0.102
+    },
+    "pelvis_below_0.35m_at": 0
+   },
+   "images": {
+    "3q": [
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f000.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f005.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f010.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f015.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f020.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f025.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f030.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_3q_f035.png"
+    ],
+    "game": [
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f000.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f005.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f010.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f015.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f020.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f025.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f030.png",
+     "_work/frames/death_forward_UAL1_Swim_Fwd_Loop_game_f035.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     182.7,
+     292.2
+    ],
+    "game": [
+     74.6,
+     86.5
+    ]
+   }
+  },
+  {
+   "group": "celebrate",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Yes",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    75
+   ],
+   "fps": 30,
+   "duration_s": 2.5,
+   "frames_shown": [
+    0,
+    11,
+    21,
+    32,
+    43,
+    54,
+    64,
+    75
+   ],
+   "first_last_diff_deg": 0.224,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Yes",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.013
+     ],
+     "right": [
+      -0.0,
+      0.008
+     ],
+     "up": [
+      -0.008,
+      0.014
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.008,
+      0.006
+     ],
+     "right": [
+      -0.0,
+      0.009
+     ],
+     "up": [
+      -0.008,
+      0.015
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.032,
+      0.013
+     ],
+     "right": [
+      -0.0,
+      0.013
+     ],
+     "up": [
+      -0.01,
+      0.021
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.085
+     ],
+     "right": [
+      -0.011,
+      0.009
+     ],
+     "up": [
+      -0.009,
+      0.019
+     ],
+     "reach_from_chest_fwd": [
+      -0.102,
+      -0.017
+     ],
+     "peak_speed_m_s": 0.26,
+     "peak_speed_at": 6,
+     "max_fwd_at": 17,
+     "fwd_10_to_90_frames": [
+      4,
+      13
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.009,
+      0.482
+     ],
+     "right": [
+      -0.0,
+      0.168
+     ],
+     "up": [
+      -0.006,
+      0.511
+     ],
+     "reach_from_chest_fwd": [
+      0.071,
+      0.558
+     ],
+     "peak_speed_m_s": 2.61,
+     "peak_speed_at": 5,
+     "max_fwd_at": 27,
+     "fwd_10_to_90_frames": [
+      2,
+      15
+     ]
+    },
+    "chest_twist_deg": [
+     -0.063,
+     0.211
+    ],
+    "hip_twist_deg": [
+     -0.0,
+     0.041
+    ],
+    "lean_fwd_deg": [
+     7.503,
+     12.86
+    ],
+    "foot_l": {
+     "max_move_m": 0.001,
+     "at": 10,
+     "fwd_at_max": -0.001,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.003,
+     "at": 10,
+     "fwd_at_max": 0.003,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.021,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.807,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/celebrate_UAL2_Yes_3q_f000.png",
+     "_work/frames/celebrate_UAL2_Yes_3q_f011.png",
+     "_work/frames/celebrate_UAL2_Yes_3q_f021.png",
+     "_work/frames/celebrate_UAL2_Yes_3q_f032.png",
+     "_work/frames/celebrate_UAL2_Yes_3q_f043.png",
+     "_work/frames/celebrate_UAL2_Yes_3q_f054.png",
+     "_work/frames/celebrate_UAL2_Yes_3q_f064.png",
+     "_work/frames/celebrate_UAL2_Yes_3q_f075.png"
+    ],
+    "game": [
+     "_work/frames/celebrate_UAL2_Yes_game_f000.png",
+     "_work/frames/celebrate_UAL2_Yes_game_f011.png",
+     "_work/frames/celebrate_UAL2_Yes_game_f021.png",
+     "_work/frames/celebrate_UAL2_Yes_game_f032.png",
+     "_work/frames/celebrate_UAL2_Yes_game_f043.png",
+     "_work/frames/celebrate_UAL2_Yes_game_f054.png",
+     "_work/frames/celebrate_UAL2_Yes_game_f064.png",
+     "_work/frames/celebrate_UAL2_Yes_game_f075.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     101.3,
+     295.2
+    ],
+    "game": [
+     49.7,
+     87.3
+    ]
+   }
+  },
+  {
+   "group": "celebrate",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Idle_Rail_Call",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    75
+   ],
+   "fps": 30,
+   "duration_s": 2.5,
+   "frames_shown": [
+    0,
+    11,
+    21,
+    32,
+    43,
+    54,
+    64,
+    75
+   ],
+   "first_last_diff_deg": 0.859,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Idle_Rail_Call",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      0.002
+     ],
+     "right": [
+      -0.011,
+      -0.0
+     ],
+     "up": [
+      -0.003,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.005,
+      -0.0
+     ],
+     "right": [
+      -0.002,
+      0.0
+     ],
+     "up": [
+      0.0,
+      0.002
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.014,
+      0.0
+     ],
+     "right": [
+      -0.002,
+      0.0
+     ],
+     "up": [
+      0.0,
+      0.014
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.183
+     ],
+     "right": [
+      -0.0,
+      0.072
+     ],
+     "up": [
+      0.0,
+      0.275
+     ],
+     "reach_from_chest_fwd": [
+      0.316,
+      0.5
+     ],
+     "peak_speed_m_s": 1.05,
+     "peak_speed_at": 5,
+     "max_fwd_at": 11,
+     "fwd_10_to_90_frames": [
+      2,
+      9
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.005
+     ],
+     "right": [
+      -0.003,
+      0.0
+     ],
+     "up": [
+      0.0,
+      0.002
+     ],
+     "reach_from_chest_fwd": [
+      0.218,
+      0.227
+     ],
+     "peak_speed_m_s": 0.01,
+     "peak_speed_at": 56,
+     "max_fwd_at": 39
+    },
+    "chest_twist_deg": [
+     -0.303,
+     0.0
+    ],
+    "hip_twist_deg": [
+     -4.065,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     50.879,
+     52.978
+    ],
+    "foot_l": {
+     "max_move_m": 0.003,
+     "at": 38,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.003,
+     "at": 38,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": 0.008,
+    "pelvis_z": {
+     "start": 0.859,
+     "min": 0.856,
+     "end": 0.859
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f000.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f011.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f021.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f032.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f043.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f054.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f064.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_3q_f075.png"
+    ],
+    "game": [
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f000.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f011.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f021.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f032.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f043.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f054.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f064.png",
+     "_work/frames/celebrate_UAL2_Idle_Rail_Call_game_f075.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     101.3,
+     295.2
+    ],
+    "game": [
+     49.7,
+     87.3
+    ]
+   }
+  },
+  {
+   "group": "celebrate",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Idle_Torch_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    38
+   ],
+   "fps": 30,
+   "duration_s": 1.267,
+   "frames_shown": [
+    0,
+    5,
+    10,
+    14,
+    19,
+    24,
+    28,
+    33
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Idle_Torch_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.002,
+      0.0
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.008,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.005,
+      0.006
+     ],
+     "right": [
+      -0.001,
+      0.002
+     ],
+     "up": [
+      -0.009,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.021,
+      0.012
+     ],
+     "right": [
+      -0.005,
+      0.003
+     ],
+     "up": [
+      -0.01,
+      0.003
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.042
+     ],
+     "right": [
+      -0.013,
+      0.0
+     ],
+     "up": [
+      -0.023,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.112,
+      -0.075
+     ],
+     "peak_speed_m_s": 0.13,
+     "peak_speed_at": 6,
+     "max_fwd_at": 19
+    },
+    "hand_l": {
+     "fwd": [
+      -0.004,
+      0.016
+     ],
+     "right": [
+      -0.002,
+      0.001
+     ],
+     "up": [
+      -0.0,
+      0.059
+     ],
+     "reach_from_chest_fwd": [
+      0.497,
+      0.506
+     ],
+     "peak_speed_m_s": 0.25,
+     "peak_speed_at": 4,
+     "max_fwd_at": 23
+    },
+    "chest_twist_deg": [
+     -0.088,
+     0.041
+    ],
+    "hip_twist_deg": [
+     -0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     10.796,
+     14.198
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 20,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 20,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.807,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f000.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f005.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f010.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f014.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f019.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f024.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f028.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_3q_f033.png"
+    ],
+    "game": [
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f000.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f005.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f010.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f014.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f019.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f024.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f028.png",
+     "_work/frames/celebrate_UAL1_Idle_Torch_Loop_game_f033.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     101.3,
+     295.2
+    ],
+    "game": [
+     49.7,
+     87.3
+    ]
+   }
+  },
+  {
+   "group": "celebrate",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "Idle_Lantern_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    75
+   ],
+   "fps": 30,
+   "duration_s": 2.5,
+   "frames_shown": [
+    0,
+    9,
+    19,
+    28,
+    38,
+    47,
+    56,
+    66
+   ],
+   "first_last_diff_deg": 0.247,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_Idle_Lantern_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.002,
+      0.0
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.008,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.003,
+      0.009
+     ],
+     "right": [
+      -0.001,
+      0.002
+     ],
+     "up": [
+      -0.009,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.012,
+      0.023
+     ],
+     "right": [
+      -0.003,
+      0.005
+     ],
+     "up": [
+      -0.013,
+      0.001
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.007,
+      0.014
+     ],
+     "right": [
+      -0.002,
+      0.005
+     ],
+     "up": [
+      -0.022,
+      0.006
+     ],
+     "reach_from_chest_fwd": [
+      0.384,
+      0.393
+     ],
+     "peak_speed_m_s": 0.11,
+     "peak_speed_at": 55,
+     "max_fwd_at": 63
+    },
+    "hand_l": {
+     "fwd": [
+      -0.001,
+      0.029
+     ],
+     "right": [
+      -0.007,
+      0.014
+     ],
+     "up": [
+      -0.023,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      0.077,
+      0.105
+     ],
+     "peak_speed_m_s": 0.1,
+     "peak_speed_at": 26,
+     "max_fwd_at": 18
+    },
+    "chest_twist_deg": [
+     -0.046,
+     0.091
+    ],
+    "hip_twist_deg": [
+     -0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     10.646,
+     14.248
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 20,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 58,
+     "fwd_at_max": 0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": 0.0
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.807,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f000.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f009.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f019.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f028.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f038.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f047.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f056.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_3q_f066.png"
+    ],
+    "game": [
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f000.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f009.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f019.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f028.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f038.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f047.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f056.png",
+     "_work/frames/celebrate_UAL2_Idle_Lantern_Loop_game_f066.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     101.3,
+     295.2
+    ],
+    "game": [
+     49.7,
+     87.3
+    ]
+   }
+  },
+  {
+   "group": "sit",
+   "library": "UAL2 Standard (CC0)",
+   "lib": "UAL2",
+   "clip": "LayToIdle",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    46
+   ],
+   "fps": 30,
+   "duration_s": 1.533,
+   "frames_shown": [
+    0,
+    7,
+    13,
+    20,
+    26,
+    33,
+    39,
+    46
+   ],
+   "first_last_diff_deg": 94.166,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL2_LayToIdle.001",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.007,
+      0.163
+     ],
+     "right": [
+      -0.046,
+      0.006
+     ],
+     "up": [
+      -0.019,
+      0.802
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.567
+     ],
+     "right": [
+      -0.186,
+      0.006
+     ],
+     "up": [
+      0.0,
+      1.114
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.968
+     ],
+     "right": [
+      -0.397,
+      0.028
+     ],
+     "up": [
+      0.0,
+      1.309
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.302,
+      0.515
+     ],
+     "right": [
+      -0.493,
+      0.014
+     ],
+     "up": [
+      0.0,
+      0.87
+     ],
+     "reach_from_chest_fwd": [
+      -0.104,
+      0.396
+     ],
+     "peak_speed_m_s": 4.09,
+     "peak_speed_at": 18,
+     "max_fwd_at": 30,
+     "fwd_10_to_90_frames": [
+      22,
+      28
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.223,
+      0.287
+     ],
+     "right": [
+      -0.128,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.841
+     ],
+     "reach_from_chest_fwd": [
+      -0.268,
+      0.355
+     ],
+     "peak_speed_m_s": 1.91,
+     "peak_speed_at": 35,
+     "max_fwd_at": 46,
+     "fwd_10_to_90_frames": [
+      37,
+      44
+     ]
+    },
+    "chest_twist_deg": [
+     -13.64,
+     63.295
+    ],
+    "hip_twist_deg": [
+     -13.324,
+     23.418
+    ],
+    "lean_fwd_deg": [
+     -81.742,
+     14.496
+    ],
+    "foot_l": {
+     "max_move_m": 0.53,
+     "at": 25,
+     "fwd_at_max": -0.526,
+     "end_offset_fwd": -0.515,
+     "end_offset_right": -0.039
+    },
+    "foot_r": {
+     "max_move_m": 0.933,
+     "at": 40,
+     "fwd_at_max": -0.93,
+     "end_offset_fwd": -0.928,
+     "end_offset_right": 0.067
+    },
+    "sole_min_z": -0.111,
+    "pelvis_z": {
+     "start": 0.014,
+     "min": -0.005,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": 0
+   },
+   "images": {
+    "3q": [
+     "_work/frames/sit_UAL2_LayToIdle_3q_f000.png",
+     "_work/frames/sit_UAL2_LayToIdle_3q_f007.png",
+     "_work/frames/sit_UAL2_LayToIdle_3q_f013.png",
+     "_work/frames/sit_UAL2_LayToIdle_3q_f020.png",
+     "_work/frames/sit_UAL2_LayToIdle_3q_f026.png",
+     "_work/frames/sit_UAL2_LayToIdle_3q_f033.png",
+     "_work/frames/sit_UAL2_LayToIdle_3q_f039.png",
+     "_work/frames/sit_UAL2_LayToIdle_3q_f046.png"
+    ],
+    "game": [
+     "_work/frames/sit_UAL2_LayToIdle_game_f000.png",
+     "_work/frames/sit_UAL2_LayToIdle_game_f007.png",
+     "_work/frames/sit_UAL2_LayToIdle_game_f013.png",
+     "_work/frames/sit_UAL2_LayToIdle_game_f020.png",
+     "_work/frames/sit_UAL2_LayToIdle_game_f026.png",
+     "_work/frames/sit_UAL2_LayToIdle_game_f033.png",
+     "_work/frames/sit_UAL2_LayToIdle_game_f039.png",
+     "_work/frames/sit_UAL2_LayToIdle_game_f046.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     136.1,
+     290.4
+    ],
+    "game": [
+     69.6,
+     85.4
+    ]
+   }
+  },
+  {
+   "group": "sit",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Sitting_Enter",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    39
+   ],
+   "fps": 30,
+   "duration_s": 1.3,
+   "frames_shown": [
+    0,
+    6,
+    11,
+    17,
+    22,
+    28,
+    33,
+    39
+   ],
+   "first_last_diff_deg": 98.275,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Sitting_Enter",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.262,
+      0.004
+     ],
+     "right": [
+      -0.0,
+      0.003
+     ],
+     "up": [
+      -0.323,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.23,
+      0.139
+     ],
+     "right": [
+      -0.005,
+      0.004
+     ],
+     "up": [
+      -0.33,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.211,
+      0.267
+     ],
+     "right": [
+      -0.028,
+      0.003
+     ],
+     "up": [
+      -0.38,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.244
+     ],
+     "right": [
+      -0.105,
+      -0.0
+     ],
+     "up": [
+      -0.267,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      -0.1,
+      0.163
+     ],
+     "peak_speed_m_s": 1.34,
+     "peak_speed_at": 4,
+     "max_fwd_at": 9,
+     "fwd_10_to_90_frames": [
+      2,
+      7
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.15,
+      0.087
+     ],
+     "right": [
+      -0.006,
+      0.122
+     ],
+     "up": [
+      -0.255,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      0.008,
+      0.163
+     ],
+     "peak_speed_m_s": 0.84,
+     "peak_speed_at": 16,
+     "max_fwd_at": 8,
+     "fwd_10_to_90_frames": [
+      2,
+      7
+     ]
+    },
+    "chest_twist_deg": [
+     0.0,
+     14.722
+    ],
+    "hip_twist_deg": [
+     0.0,
+     13.324
+    ],
+    "lean_fwd_deg": [
+     11.755,
+     40.156
+    ],
+    "foot_l": {
+     "max_move_m": 0.05,
+     "at": 39,
+     "fwd_at_max": 0.001,
+     "end_offset_fwd": 0.001,
+     "end_offset_right": 0.05
+    },
+    "foot_r": {
+     "max_move_m": 0.426,
+     "at": 21,
+     "fwd_at_max": 0.423,
+     "end_offset_fwd": 0.42,
+     "end_offset_right": 0.047
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.816,
+     "min": 0.492,
+     "end": 0.493
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f000.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f006.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f011.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f017.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f022.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f028.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f033.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_3q_f039.png"
+    ],
+    "game": [
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f000.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f006.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f011.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f017.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f022.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f028.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f033.png",
+     "_work/frames/sit_UAL1_Sitting_Enter_game_f039.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     136.1,
+     290.4
+    ],
+    "game": [
+     69.6,
+     85.4
+    ]
+   }
+  },
+  {
+   "group": "sit",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Sitting_Idle_Loop",
+   "loops": true,
+   "reversed": false,
+   "frame_range": [
+    0,
+    50
+   ],
+   "fps": 30,
+   "duration_s": 1.667,
+   "frames_shown": [
+    0,
+    6,
+    12,
+    19,
+    25,
+    31,
+    38,
+    44
+   ],
+   "first_last_diff_deg": 0.0,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Sitting_Idle_Loop",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.0,
+      -0.0
+     ],
+     "right": [
+      -0.0,
+      -0.0
+     ],
+     "up": [
+      0.0,
+      0.0
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.004
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.001,
+      0.0
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.016
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.006,
+      0.0
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.0,
+      0.001
+     ],
+     "right": [
+      -0.0,
+      0.0
+     ],
+     "up": [
+      -0.002,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      0.137,
+      0.139
+     ],
+     "peak_speed_m_s": 0.0,
+     "peak_speed_at": 39,
+     "max_fwd_at": 29
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.001
+     ],
+     "right": [
+      -0.0,
+      -0.0
+     ],
+     "up": [
+      -0.001,
+      0.0
+     ],
+     "reach_from_chest_fwd": [
+      0.158,
+      0.16
+     ],
+     "peak_speed_m_s": 0.0,
+     "peak_speed_at": 39,
+     "max_fwd_at": 29
+    },
+    "chest_twist_deg": [
+     0.0,
+     0.099
+    ],
+    "hip_twist_deg": [
+     0.0,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     18.095,
+     19.724
+    ],
+    "foot_l": {
+     "max_move_m": 0.0,
+     "at": 0,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": -0.0,
+     "end_offset_right": -0.0
+    },
+    "foot_r": {
+     "max_move_m": 0.0,
+     "at": 3,
+     "fwd_at_max": -0.0,
+     "end_offset_fwd": 0.0,
+     "end_offset_right": -0.0
+    },
+    "sole_min_z": -0.014,
+    "pelvis_z": {
+     "start": 0.493,
+     "min": 0.493,
+     "end": 0.493
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f000.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f006.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f012.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f019.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f025.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f031.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f038.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_3q_f044.png"
+    ],
+    "game": [
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f000.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f006.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f012.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f019.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f025.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f031.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f038.png",
+     "_work/frames/sit_UAL1_Sitting_Idle_Loop_game_f044.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     136.1,
+     290.4
+    ],
+    "game": [
+     69.6,
+     85.4
+    ]
+   }
+  },
+  {
+   "group": "sit",
+   "library": "UAL1 Standard (CC0)",
+   "lib": "UAL1",
+   "clip": "Sitting_Exit",
+   "loops": false,
+   "reversed": false,
+   "frame_range": [
+    0,
+    31
+   ],
+   "fps": 30,
+   "duration_s": 1.033,
+   "frames_shown": [
+    0,
+    4,
+    9,
+    13,
+    18,
+    22,
+    27,
+    31
+   ],
+   "first_last_diff_deg": 98.275,
+   "retarget_error": {
+    "single_child_deg": 0.0,
+    "worst_deg": 6.216
+   },
+   "action_on_rig": "AUD_UAL1_Sitting_Exit",
+   "metrics": {
+    "pelvis": {
+     "fwd": [
+      -0.015,
+      0.266
+     ],
+     "right": [
+      -0.003,
+      0.0
+     ],
+     "up": [
+      0.0,
+      0.323
+     ]
+    },
+    "spine_03": {
+     "fwd": [
+      -0.0,
+      0.362
+     ],
+     "right": [
+      -0.0,
+      0.009
+     ],
+     "up": [
+      -0.032,
+      0.327
+     ]
+    },
+    "Head": {
+     "fwd": [
+      -0.0,
+      0.453
+     ],
+     "right": [
+      -0.0,
+      0.03
+     ],
+     "up": [
+      -0.2,
+      0.332
+     ]
+    },
+    "hand_r": {
+     "fwd": [
+      -0.011,
+      0.264
+     ],
+     "right": [
+      -0.0,
+      0.105
+     ],
+     "up": [
+      -0.027,
+      0.266
+     ],
+     "reach_from_chest_fwd": [
+      -0.1,
+      0.14
+     ],
+     "peak_speed_m_s": 1.69,
+     "peak_speed_at": 27,
+     "max_fwd_at": 20,
+     "fwd_10_to_90_frames": [
+      5,
+      16
+     ]
+    },
+    "hand_l": {
+     "fwd": [
+      -0.0,
+      0.235
+     ],
+     "right": [
+      -0.121,
+      0.002
+     ],
+     "up": [
+      -0.032,
+      0.248
+     ],
+     "reach_from_chest_fwd": [
+      0.003,
+      0.162
+     ],
+     "peak_speed_m_s": 1.46,
+     "peak_speed_at": 17,
+     "max_fwd_at": 25,
+     "fwd_10_to_90_frames": [
+      9,
+      22
+     ]
+    },
+    "chest_twist_deg": [
+     -13.402,
+     1.365
+    ],
+    "hip_twist_deg": [
+     -13.324,
+     0.0
+    ],
+    "lean_fwd_deg": [
+     11.755,
+     56.457
+    ],
+    "foot_l": {
+     "max_move_m": 0.05,
+     "at": 31,
+     "fwd_at_max": -0.001,
+     "end_offset_fwd": -0.001,
+     "end_offset_right": -0.05
+    },
+    "foot_r": {
+     "max_move_m": 0.423,
+     "at": 31,
+     "fwd_at_max": -0.42,
+     "end_offset_fwd": -0.42,
+     "end_offset_right": -0.047
+    },
+    "sole_min_z": -0.019,
+    "pelvis_z": {
+     "start": 0.493,
+     "min": 0.493,
+     "end": 0.816
+    },
+    "pelvis_below_0.35m_at": null
+   },
+   "images": {
+    "3q": [
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f000.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f004.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f009.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f013.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f018.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f022.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f027.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_3q_f031.png"
+    ],
+    "game": [
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f000.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f004.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f009.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f013.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f018.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f022.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f027.png",
+     "_work/frames/sit_UAL1_Sitting_Exit_game_f031.png"
+    ]
+   },
+   "pivot_px": {
+    "3q": [
+     136.1,
+     290.4
+    ],
+    "game": [
+     69.6,
+     85.4
+    ]
+   }
+  }
+ ]
+}
