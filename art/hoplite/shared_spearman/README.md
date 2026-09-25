@@ -26,6 +26,8 @@ in this carry pose. A small lift at the right elbow raises both hand and spear
 so the butt clears the ground throughout its 33 frames. Every frame is checked
 for shield board/band clearance from the sleeve and arm. There is still no
 attack, death, or game sprite export.
+The [animation handoff](ANIMATION_NOTES.md) records the tested donor actions
+and the remaining grip, thrust, and death work.
 
 The saved file opens on the standing pose. To play the walk in Blender, select
 `Shared_Humanoid_CC0_Rig`, choose `Byzantine_Walk_Carry` in the Action Editor,
