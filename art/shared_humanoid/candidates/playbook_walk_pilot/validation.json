@@ -1,0 +1,77 @@
+{
+  "bake_max_bone_head_error_m": 8.925783116741143e-07,
+  "raw_seam": {
+    "pelvis": {
+      "jump_m_per_frame": 0.0019639016668680917,
+      "jump_over_peak_step": 0.27817170402925523,
+      "closing_position_error_m": 0.0
+    },
+    "Head": {
+      "jump_m_per_frame": 0.001892852351288624,
+      "jump_over_peak_step": 0.2220321473031142,
+      "closing_position_error_m": 1.862645149230957e-09
+    },
+    "foot_l": {
+      "jump_m_per_frame": 0.042358358443597,
+      "jump_over_peak_step": 1.2169313802892499,
+      "closing_position_error_m": 0.0
+    },
+    "foot_r": {
+      "jump_m_per_frame": 0.035351015560797054,
+      "jump_over_peak_step": 1.0181093726980117,
+      "closing_position_error_m": 5.960464477539063e-08
+    }
+  },
+  "layered_seam": {
+    "pelvis": {
+      "jump_m_per_frame": 0.00340409412011068,
+      "jump_over_peak_step": 0.3792566341413199,
+      "closing_position_error_m": 0.0
+    },
+    "Head": {
+      "jump_m_per_frame": 0.0034573465433510595,
+      "jump_over_peak_step": 0.31850722431038647,
+      "closing_position_error_m": 1.0536712127723509e-08
+    },
+    "foot_l": {
+      "jump_m_per_frame": 0.05554636610066996,
+      "jump_over_peak_step": 1.2768961690308804,
+      "closing_position_error_m": 0.0
+    },
+    "foot_r": {
+      "jump_m_per_frame": 0.04380662267966489,
+      "jump_over_peak_step": 1.0137634277698577,
+      "closing_position_error_m": 5.960464477539063e-08
+    }
+  },
+  "final_seam": {
+    "pelvis": {
+      "jump_m_per_frame": 0.0034040389077502732,
+      "jump_over_peak_step": 0.3792504808722889,
+      "closing_position_error_m": 0.0
+    },
+    "Head": {
+      "jump_m_per_frame": 0.0034578691700194474,
+      "jump_over_peak_step": 0.31854615572260014,
+      "closing_position_error_m": 1.4901161193847656e-08
+    },
+    "foot_l": {
+      "jump_m_per_frame": 0.05554625319602699,
+      "jump_over_peak_step": 1.2768957771504985,
+      "closing_position_error_m": 8.024520884654677e-08
+    },
+    "foot_r": {
+      "jump_m_per_frame": 0.04413411274188939,
+      "jump_over_peak_step": 1.0210446956129668,
+      "closing_position_error_m": 6.143906154658885e-08
+    }
+  },
+  "ground_z_m": -0.004000000189989805,
+  "keyed_min_boot_z_m": -0.0030002195853739977,
+  "half_frame_min_boot_z_m": -0.004841129295527935,
+  "keyed_penetration_m": 0.0,
+  "half_frame_penetration_m": 0.0008411291055381298,
+  "rotation_spikes_over_45deg": [],
+  "quaternion_sign_flips": [],
+  "render": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\playbook_walk_pilot\\review\\playbook_walk_six_cycles_30fps.mp4"
+}
