@@ -17,11 +17,42 @@ for object_name, atlas_name in (
         node.type == "TEX_IMAGE" and node.image and node.image.name == atlas_name
         for node in material.node_tree.nodes
     ), (object_name, atlas_name)
-assert "Idle_Loop_Plain_Body_Retargeted" in bpy.data.actions
-assert "Walk_Loop_Plain_Body_Retargeted" in bpy.data.actions
-assert len(bpy.data.actions) == 2
+expected_actions = {
+    "Idle_Loop_Plain_Body_Retargeted",
+    "Walk_Loop_Plain_Body_Retargeted",
+    "Idle_Loop_Plain_Body_Upright",
+    "Walk_Loop_Plain_Body_Upright",
+}
+assert {action.name for action in bpy.data.actions} == expected_actions
+assert rig.animation_data.action.name == "Idle_Loop_Plain_Body_Upright"
+assert len(bpy.data.actions) == 4
 assert not any("Ranger" in obj.name or "Bracer" in obj.name for obj in bpy.data.objects)
+for object_name in ("Male_Peasant_Arms", "Male_Peasant_Body", "Male_Peasant_Legs", "Male_Peasant_Feet"):
+    obj = bpy.data.objects[object_name]
+    assert obj.data.uv_layers, object_name
+    assert any(
+        node.type == "TEX_IMAGE" and node.image
+        for material in obj.data.materials if material.use_nodes
+        for node in material.node_tree.nodes
+    ), object_name
 for image in bpy.data.images:
     if image.source == "FILE" and image.users:
         assert image.packed_file is not None, image.name
+scene = bpy.context.scene
+for original_name, upright_name, frame in (
+    ("Idle_Loop_Plain_Body_Retargeted", "Idle_Loop_Plain_Body_Upright", 16),
+    ("Walk_Loop_Plain_Body_Retargeted", "Walk_Loop_Plain_Body_Upright", 20),
+):
+    original = bpy.data.actions[original_name]
+    upright = bpy.data.actions[upright_name]
+    assert tuple(original.frame_range) == tuple(upright.frame_range)
+    rig.animation_data.action = original
+    rig.animation_data.action_slot = original.slots[0]
+    scene.frame_set(frame)
+    original_spine = rig.pose.bones["spine_02"].rotation_quaternion.copy()
+    rig.animation_data.action = upright
+    rig.animation_data.action_slot = upright.slots[0]
+    scene.frame_set(frame)
+    upright_spine = rig.pose.bones["spine_02"].rotation_quaternion.copy()
+    assert abs(original_spine.rotation_difference(upright_spine).angle - 0.087266) < 0.001
 print("PLAIN BODY VALID", len(rig.data.bones), "bones", len(bpy.data.actions), "actions")

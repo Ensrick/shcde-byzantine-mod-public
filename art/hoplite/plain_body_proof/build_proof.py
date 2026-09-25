@@ -4,10 +4,11 @@ Run with Blender in background mode. This isolated proof never writes game data.
 """
 
 from pathlib import Path
+from math import radians
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 
 
 HERE = Path(__file__).resolve().parent
@@ -82,19 +83,25 @@ def set_action(rig, name):
     return action
 
 
-def bake_rotations(target_rig, source_rig, source_name, target_name):
+def bake_rotations(target_rig, source_rig, source_name, target_name, posture_corrections=None):
     """Preserve target rest positions; raw UAL actions distort outfit shoulders."""
     source_action = set_action(source_rig, source_name)
     target_action = bpy.data.actions.new(target_name)
     target_action.use_fake_user = True
     target_rig.animation_data_create().action = target_action
     scene = bpy.context.scene
+    posture_corrections = posture_corrections or {}
     for frame in range(round(source_action.frame_range[1]) + 1):
         scene.frame_set(frame)
         for name, source in source_rig.pose.bones.items():
             target = target_rig.pose.bones[name]
             target.rotation_mode = "QUATERNION"
-            target.rotation_quaternion = source.rotation_quaternion.copy()
+            rotation = source.rotation_quaternion.copy()
+            if name in posture_corrections:
+                # Small constant offsets in each bone's local X axis keep the
+                # source timing and articulation while reducing its forward lean.
+                rotation = Quaternion((1, 0, 0), radians(posture_corrections[name])) @ rotation
+            target.rotation_quaternion = rotation
             target.location = source.location.copy() if name == "pelvis" else (0, 0, 0)
             target.scale = (1, 1, 1)
             target.keyframe_insert(data_path="rotation_quaternion", frame=frame)
@@ -204,11 +211,22 @@ def main():
 
     idle = bake_rotations(rig, source_rig, "Idle_Loop", "Idle_Loop_Plain_Body_Retargeted")
     walk = bake_rotations(rig, source_rig, "Walk_Loop", "Walk_Loop_Plain_Body_Retargeted")
+    upright_offsets = {"spine_02": -5.0, "spine_03": -5.0, "neck_01": 5.0, "Head": -2.0}
+    upright_idle = bake_rotations(
+        rig, source_rig, "Idle_Loop", "Idle_Loop_Plain_Body_Upright", upright_offsets
+    )
+    upright_walk = bake_rotations(
+        rig, source_rig, "Walk_Loop", "Walk_Loop_Plain_Body_Upright", upright_offsets
+    )
     scene = studio()
     activate(rig, idle, 16)
     render_view("idle_front.png", (0, -5.0, 1.9))
     render_view("idle_three_quarter.png", (2.4, -4.8, 2.0))
     render_view("idle_back.png", (0, 5.0, 1.9))
+    activate(rig, upright_idle, 16)
+    render_view("idle_upright_front.png", (0, -5.0, 1.9))
+    render_view("idle_upright_three_quarter.png", (2.4, -4.8, 2.0))
+    render_view("idle_upright_back.png", (0, 5.0, 1.9))
     scene.camera.data.ortho_scale = 0.9
     render_view("head_closeup.png", (0.9, -2.1, 1.85), (0, 0, 1.65))
     scene.camera.data.ortho_scale = 2.5
@@ -216,17 +234,21 @@ def main():
     render_view("walk_frame8.png", (2.4, -4.8, 2.0))
     activate(rig, walk, 20)
     render_view("walk_frame20.png", (2.4, -4.8, 2.0))
+    activate(rig, upright_walk, 8)
+    render_view("walk_upright_frame8.png", (2.4, -4.8, 2.0))
+    activate(rig, upright_walk, 20)
+    render_view("walk_upright_frame20.png", (2.4, -4.8, 2.0))
 
     for obj in actions:
         bpy.data.objects.remove(obj, do_unlink=True)
     for action in list(bpy.data.actions):
-        if action not in (idle, walk):
+        if action not in (idle, walk, upright_idle, upright_walk):
             bpy.data.actions.remove(action)
     bpy.ops.outliner.orphans_purge(do_recursive=True)
     for image in bpy.data.images:
         if image.source == "FILE" and image.users:
             image.pack()
-    activate(rig, idle, 16)
+    activate(rig, upright_idle, 16)
     render_view("saved_pose_preview.png", (2.4, -4.8, 2.0))
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "plain_body_proof.blend"))
     print("SAVED", HERE / "plain_body_proof.blend")
