@@ -441,9 +441,12 @@ the change in `changes.md`.
    on its strap, the helmet's mail skirt, the icon's banner, a horse's tail. Add a damped-spring lag
    to their bones and bake it. The head holds its gaze on the target, so it moves less than the
    chest.
-7. **Close the loop.** For walks and idles, the last frame must equal the first frame and the speed
-   must match across the seam. Blend the last 3-6 frames toward a time-shifted copy of the start,
-   then compare pose and speed at the seam.
+7. **Close the loop.** For walks and idles, the last frame must equal the first frame. Match
+   pelvis and upper-body speed across the seam. Check each foot's *contact phase* before smoothing
+   its velocity: heel strike and toe-off legitimately change foot speed. Label heel and ball/toe
+   plants, preserve planted-marker positions in world space, and ease IK corrections into and out
+   of contact. Never blend a planted foot merely to make its bone velocity numerically continuous;
+   compare pose, phase, ground clearance and foot sliding at the seam.
 8. **Check the in-betweens.** Between two extremes, frames should ease in and out. The strike itself
    can be near linear and fast; everything else should not be.
 
@@ -513,7 +516,7 @@ prints a number, not only pass or fail, so `changes.md` can report it.
 | Wrist/forearm exclusion and true grasp | shaft outside the forbidden wrist volume; thumb and finger contact on opposing sides at static pose, all keyed frames and half-frames; confirm both true side views |
 | Joint limits | knee 0-140°, elbow 0-145°, wrist within ±70°, neck turn within ±70°; no knee or elbow bent backward past 5° |
 | Rotation spikes | no bone turns more than 45° in one frame outside the strike; no quaternion sign flips |
-| Loop seam | first and last pose within 0.5°; speed across the seam within 20% |
+| Loop seam | first and last pose within 0.5°; pelvis/head speed within 20% where motion is smooth; heel and ball contacts keep their phase and planted markers drift under 1 cm. Do not apply the speed threshold to a foot at touchdown/toe-off. |
 | Balance on still frames | centre of mass inside the area under the feet |
 | Readable at sprite size | the weapon tip moves at least 6 px between ready and hit at native sprite size; the weapon is visible in at least 6 of 8 facings at the hit frame |
 | Frame budget | frame count and hit frame match the game slot ([section 6](#6-unit-by-unit-plan)) |
