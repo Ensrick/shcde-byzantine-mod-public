@@ -1,0 +1,77 @@
+"""Validate the reopened derived spearman scene. Run with the .blend as input."""
+
+import json
+from pathlib import Path
+import sys
+
+import bpy
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from build_shared_spearman import lower_body_fingerprint, mesh_digest, tunic_skirt_and_buckle_fingerprint
+from shield_attachment import collision_count
+
+
+assert Path(bpy.data.filepath).resolve() == (HERE / "shared_spearman.blend").resolve()
+scene = bpy.context.scene
+rig = bpy.data.objects["Shared_Humanoid_CC0_Rig"]
+assert len(rig.data.bones) == 65
+assert not rig.animation_data or not rig.animation_data.action
+assert json.loads(scene["source_lower_body_fingerprint"]) == lower_body_fingerprint(rig)
+assert scene["source_arms_geometry_sha256"] == mesh_digest(bpy.data.objects["Male_Peasant_Arms"])
+assert json.loads(scene["source_skirt_and_buckle_fingerprint"]) == tunic_skirt_and_buckle_fingerprint()
+
+body = bpy.data.objects["Male_Peasant_Body"]
+assert any(material.name == "Byzantine_Brown_Padded_Linen" for material in body.data.materials)
+for name in ("Byzantine_Quilted_Cuirass", "Byzantine_Mail_Gorget"):
+    armor = bpy.data.objects[name]
+    assert armor.type == "MESH" and armor.parent == rig
+    assert any(mod.type == "ARMATURE" and mod.object == rig for mod in armor.modifiers)
+    print("VALID_ARMOR", name)
+gorget = bpy.data.objects["Byzantine_Mail_Gorget"]
+assert gorget["front_half_angle_degrees"] == 48
+assert max(vertex.co.y for vertex in gorget.data.vertices) < 0.0
+print("VALID_GORGET_CLEAR_OF_SIDE_AND_REAR_AVENTAIL")
+
+for side in ("L", "R"):
+    sleeve = bpy.data.objects[f"Byzantine_Padded_Sleeve_{side}"]
+    assert sleeve.type == "MESH" and sleeve.parent == rig
+    assert all(sleeve.vertex_groups.get(f"{bone}_{side.lower()}") for bone in ("upperarm", "lowerarm", "hand"))
+    assert any(mod.type == "ARMATURE" and mod.object == rig for mod in sleeve.modifiers)
+    print("VALID_SLEEVE", sleeve.name)
+
+for name, bone, source in (
+    ("Byzantine_Right_Hand_Spear", "hand_r", "Spear"),
+    ("Byzantine_Left_Forearm_Shield", "lowerarm_l", "Shield"),
+    ("Byzantine_Fitted_Helmet", "Head", "Helmet"),
+):
+    obj = bpy.data.objects[name]
+    assert obj.type == "MESH"
+    assert obj.parent == rig and obj.parent_type == "BONE" and obj.parent_bone == bone
+    assert obj["source_object"] == source
+    print("VALID_PROP", name, bone)
+
+shield = bpy.data.objects["Byzantine_Left_Forearm_Shield"]
+band = bpy.data.objects["Shield_Leather_Forearm_Band"]
+assert band.type == "MESH" and band.parent == shield
+assert abs(band["width_m"] - 0.030) < 1e-6
+assert abs(band["surface_clearance_m"] - 0.007) < 1e-6
+for label in ("lower", "upper"):
+    rivet = bpy.data.objects[f"Shield_Band_{label}_Rivet"]
+    assert rivet.type == "MESH" and rivet.parent == shield
+assert collision_count(band, bpy.data.objects["Byzantine_Padded_Sleeve_L"]) == 0
+assert collision_count(band, bpy.data.objects["Male_Peasant_Arms"]) == 0
+print("VALID_SHIELD_BAND_AND_RIVETS")
+
+for image in bpy.data.images:
+    if image.source == "FILE" and image.users:
+        assert image.packed_file, image.name
+print("VALID_PACKED_IMAGES")
+
+for name in ("front.png", "three_quarter.png", "side.png", "armor_detail.png",
+             "shield_strap_rear.png", "sleeve_bend.png"):
+    assert (HERE / "review" / name).is_file(), name
+print("VALID_REVIEW_IMAGES")
+print("VALID_LOWER_BODY_UNCHANGED")
+print("VALID_SOURCE_HAND_MESH_UNCHANGED")
+print("VALID_WHITE_SKIRT_AND_BUCKLE_UNCHANGED")

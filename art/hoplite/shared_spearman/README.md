@@ -1,0 +1,61 @@
+# Shared-body standing spearman preview
+
+`shared_spearman.blend` is a **derived, static art preview**. Its 65-bone body,
+tunic, trousers, boots and soldier stance come from
+[`../../shared_humanoid/shared_humanoid.blend`](../../shared_humanoid/shared_humanoid.blend).
+The spear, shield and helmet are the project-authored meshes from
+[`../hoplite.blend`](../hoplite.blend). The builder changes the arms into a
+standing carry pose and bone-parents the spear to `hand_r`, shield to
+`lowerarm_l`, and helmet to `Head`. It leaves the trousers, boots and leg pose
+as saved in the shared source.
+
+The right hand holds the 2.86 m spear upright, with its butt just above the
+ground. The helmet brow sits close to the existing head and leaves the eyes
+visible. The left forearm is turned behind the tall red shield; its forward
+placement keeps the hand and sleeve from breaking through the painted face.
+The shield follows the forearm bone. A fitted 30 mm leather band and two iron
+rivets connect its back to the padded sleeve, with about 7 mm of clearance and
+no mesh intersections in this saved stance. The original open hand is kept.
+This scene has no walk, attack or game sprite export; the band needs another
+contact check when animation poses are added.
+
+Both arms now have dark quilted padded sleeves from beneath the white shoulder
+caps to the wrists. They use the Hoplite's original quilt texture with a dark
+tint, are weighted to the shared rig's upper arm, forearm and hand bones, and
+leave the existing hands and lower body meshes unchanged. The sleeve meshes
+are built in `add_clothing_layers`. The local [`armor_module.py`](armor_module.py)
+fits the Hoplite's quilted cuirass to the shared torso and applies its brown
+padded-linen texture to the upper tunic. The original white tunic skirt, its
+second visible hem layer, belt and rectangular buckle remain visible. A small
+mail throat bib covers the helmet aventail's open face area. It spans only the
+front 96 degrees, leaving a four-degree clearance at either side before the
+helmet's side and rear mail begins.
+
+## Rebuild and inspect
+
+Run from the repository root with Blender 4.4:
+
+```powershell
+& 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup --python art/hoplite/shared_spearman/build_shared_spearman.py
+& 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup art/hoplite/shared_spearman/shared_spearman.blend --python art/hoplite/shared_spearman/validate_saved.py
+```
+
+The first command writes this directory's `.blend` and `review/front.png`,
+`review/three_quarter.png`, `review/side.png`, a shield-and-spear-hidden
+`review/armor_detail.png`, a rear close-up `review/shield_strap_rear.png`, and
+a gear-hidden `review/sleeve_bend.png` check. The second reopens the saved
+file and checks the equipment bone parents, packed image textures, preview
+files, fitted nonintersecting shield band, skinned sleeves and torso armor,
+unchanged source hand geometry, white skirt and buckle, and lower-body mesh
+geometry and leg pose. The
+build script opens the two parent scenes as inputs and saves only here.
+
+## Asset provenance
+
+The base body, outfit and source idle come from Quaternius free Standard assets
+whose embedded license files in `../../shared_humanoid/assets/` identify them
+as **CC0 1.0 Universal**. The spear, shield, helmet and their textures come
+from the project-authored Hoplite scripts; the fitted band is generated here.
+They are not parts of the game
+Man-at-Arms mesh or texture. See the [shared body](../../shared_humanoid/README.md)
+and [Hoplite](../README.md) source notes for details.
