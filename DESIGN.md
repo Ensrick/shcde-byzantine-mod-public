@@ -17,7 +17,8 @@ author picks them.
   Nothing from Firefly's files (art, sound or UI graphics, modified or not) is shipped.
   Firefly's assets **may be used as reference** (scale, style, frame counts, layout), but everything
   shipped is our own work.
-- Voice acting: ElevenLabs. Textures: the author (image generation + Photoshop).
+- Voice acting: ElevenLabs. Textures: the author (ChatGPT, other image tools, Photoshop).
+- **Units must look and feel historically accurate** (author, 2026-09-24).
 
 ## Costs (current version)
 
