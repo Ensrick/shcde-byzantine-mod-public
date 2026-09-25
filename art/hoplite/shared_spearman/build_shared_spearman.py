@@ -18,6 +18,7 @@ from mathutils import Matrix, Vector
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from armor_module import apply_torso_armor
+from guard_idle import bake_guard_idle, validate_guard_idle
 from mail_slit_liner import add_mail_slit_liner, validate_mail_slit_liner
 from shield_attachment import add_shield_forearm_band, prepare_shield_forearm_mount
 from walk_carry import bake_walk_carry, validate_walk_carry
@@ -282,8 +283,8 @@ def render_views(scene):
     camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
 
 
-def render_walk_views(scene, rig, action):
-    """Render two walk frames, then restore the saved standing carry pose."""
+def render_action_views(scene, rig, action, frames, prefix):
+    """Render review frames, then restore the saved standing carry pose."""
     camera = scene.camera
     original_frame = scene.frame_current
     standing = {bone.name: bone.matrix_basis.copy() for bone in rig.pose.bones}
@@ -293,9 +294,9 @@ def render_walk_views(scene, rig, action):
         camera.data.ortho_scale = 3.30
         camera.location = Vector((-2.7, -5.0, 2.2))
         camera.rotation_euler = (Vector((0, 0, 1.35)) - camera.location).to_track_quat("-Z", "Y").to_euler()
-        for frame in (8, 20):
+        for frame in frames:
             scene.frame_set(frame)
-            scene.render.filepath = str(REVIEW / f"walk_f{frame:02d}_three_quarter.png")
+            scene.render.filepath = str(REVIEW / f"{prefix}_f{frame:02d}_three_quarter.png")
             bpy.ops.render.render(write_still=True)
             print("RENDER", scene.render.filepath)
     finally:
@@ -420,6 +421,13 @@ def main():
         bpy.data.objects["Ground"],
     )
     mail_stats = validate_mail_slit_liner(rig, mail_liner, walk)
+    idle = bake_guard_idle(rig)
+    idle_stats = validate_guard_idle(
+        rig, idle, equipment["Spear"], equipment["Shield"], band,
+        bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"],
+        bpy.data.objects["Ground"],
+    )
+    idle_mail_stats = validate_mail_slit_liner(rig, mail_liner, idle, range(61))
     attachments = (band, *rivets)
     assert before == lower_body_fingerprint(rig), "The source trousers, boots or leg pose changed"
     assert source_arms_digest == mesh_digest(bpy.data.objects["Male_Peasant_Arms"]), "The source hands changed"
@@ -429,9 +437,11 @@ def main():
     scene["source_skirt_and_buckle_fingerprint"] = json.dumps(skirt_and_buckle_before, sort_keys=True)
     scene["source_shared_blend"] = "../../shared_humanoid/shared_humanoid.blend"
     scene["source_hoplite_blend"] = "../hoplite.blend"
-    scene["proof_kind"] = "Standing equipment and walk-carry art preview"
+    scene["proof_kind"] = "Standing equipment, guard idle, and walk-carry art preview"
     scene["walk_carry_metrics"] = json.dumps(walk_stats, sort_keys=True)
     scene["mail_liner_metrics"] = json.dumps(mail_stats, sort_keys=True)
+    scene["guard_idle_metrics"] = json.dumps(idle_stats, sort_keys=True)
+    scene["idle_mail_liner_metrics"] = json.dumps(idle_mail_stats, sort_keys=True)
 
     render_views(scene)
     render_armor_detail(scene, equipment, attachments)
@@ -439,7 +449,8 @@ def main():
         scene, equipment["Shield"], bpy.data.objects["Byzantine_Padded_Sleeve_L"], band, rivets
     )
     render_bent_sleeve(scene, rig, equipment, attachments)
-    render_walk_views(scene, rig, walk)
+    render_action_views(scene, rig, walk, (8, 20), "walk")
+    render_action_views(scene, rig, idle, (0, 16, 45), "idle")
     for image in bpy.data.images:
         if image.source == "FILE" and image.users and image.packed_file is None:
             image.pack()

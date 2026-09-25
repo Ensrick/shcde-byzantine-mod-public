@@ -9,6 +9,7 @@ import bpy
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from build_shared_spearman import lower_body_fingerprint, mesh_digest, tunic_skirt_and_buckle_fingerprint
+from guard_idle import ACTION_NAME as IDLE_ACTION_NAME, validate_guard_idle
 from mail_slit_liner import LINER_NAME, validate_mail_slit_liner
 from shield_attachment import collision_count
 from walk_carry import ACTION_NAME as WALK_ACTION_NAME, validate_walk_carry
@@ -89,6 +90,28 @@ mail_stats = validate_mail_slit_liner(rig, liner, walk)
 assert json.loads(scene["mail_liner_metrics"]) == mail_stats
 print("VALID_MAIL_UNDERLAYER", mail_stats)
 
+idle = bpy.data.actions[IDLE_ACTION_NAME]
+assert idle.use_fake_user and len(idle.slots) == 1
+idle_stats = validate_guard_idle(
+    rig, idle, bpy.data.objects["Byzantine_Right_Hand_Spear"], shield, band,
+    bpy.data.objects["Byzantine_Padded_Sleeve_L"], bpy.data.objects["Male_Peasant_Arms"],
+    bpy.data.objects["Ground"],
+)
+recorded_idle_stats = json.loads(scene["guard_idle_metrics"])
+assert recorded_idle_stats.keys() == idle_stats.keys()
+for key, expected in recorded_idle_stats.items():
+    actual = idle_stats[key]
+    if isinstance(expected, float):
+        # Reopening a Blender file can move a measured vertex by about 1 µm.
+        assert abs(expected - actual) <= 2e-6, (key, expected, actual)
+    else:
+        assert expected == actual, (key, expected, actual)
+idle_mail_stats = validate_mail_slit_liner(rig, liner, idle, range(61))
+assert json.loads(scene["idle_mail_liner_metrics"]) == idle_mail_stats
+assert not rig.animation_data or rig.animation_data.action is None
+print("VALID_GUARD_IDLE", idle_stats)
+print("VALID_IDLE_MAIL_UNDERLAYER", idle_mail_stats)
+
 for image in bpy.data.images:
     if image.source == "FILE" and image.users:
         assert image.packed_file, image.name
@@ -96,7 +119,8 @@ print("VALID_PACKED_IMAGES")
 
 for name in ("front.png", "three_quarter.png", "side.png", "back.png", "armor_detail.png",
              "shield_strap_rear.png", "sleeve_bend.png", "walk_f08_three_quarter.png",
-             "walk_f20_three_quarter.png"):
+             "walk_f20_three_quarter.png", "idle_f00_three_quarter.png",
+             "idle_f16_three_quarter.png", "idle_f45_three_quarter.png"):
     assert (HERE / "review" / name).is_file(), name
 print("VALID_REVIEW_IMAGES")
 print("VALID_LOWER_BODY_UNCHANGED")

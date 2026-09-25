@@ -18,20 +18,26 @@ this derived copy because it cut through the padded sleeve; the narrow hand
 grip remains. A fitted 30 mm leather band and two iron rivets connect its back
 to the padded sleeve, with about 7 mm of clearance. The board and band have no
 mesh intersections with the left sleeve or arm in this saved stance. The
-original open hand is kept. The fist does not yet close around the surviving narrow grip; the forearm band
-is the secure visual attachment in this preview. A final grip pose needs a
-joint hand-and-handle adjustment during animation work.
-The `Byzantine_Walk_Carry` action moves the legs while holding the upper body
+original open hand is kept. The fist does not yet close around the surviving
+narrow grip; the forearm band is the secure visual attachment in this preview.
+A final grip pose needs a joint hand-and-handle adjustment during animation
+work.
+
+The `Byzantine_Spear_Guard_Idle` action adds a restrained breathing and guard
+sway. Its frame 16 matches the saved standing pose, frames 0 and 60 close the
+loop, and all 61 frames keep the shield and spear clear. The
+`Byzantine_Walk_Carry` action moves the legs while holding the upper body
 in this carry pose. A small lift at the right elbow raises both hand and spear
 so the butt clears the ground throughout its 33 frames. Every frame is checked
 for shield board/band clearance from the sleeve and arm. There is still no
 attack, death, or game sprite export.
+
 The [animation handoff](ANIMATION_NOTES.md) records the tested donor actions
 and the remaining grip, thrust, and death work.
 
-The saved file opens on the standing pose. To play the walk in Blender, select
-`Shared_Humanoid_CC0_Rig`, choose `Byzantine_Walk_Carry` in the Action Editor,
-and set the timeline to frames 0–32. The builder creates the action from the
+The saved file opens on the standing pose. To play an action in Blender, select
+`Shared_Humanoid_CC0_Rig` and choose it in the Action Editor. The guard idle
+uses frames 0–60; the walk uses 0–32. The builder creates the walk from the
 shared upright walk while holding the spine and shield arm in the carry pose;
 the right forearm lift is keyed with the hand and spear, so the shaft does not
 slide through the grip.
@@ -47,11 +53,13 @@ second visible hem layer, belt and rectangular buckle remain visible. A small
 mail throat bib covers the helmet aventail's open face area. It spans only the
 front 96 degrees, leaving a four-degree clearance at either side before the
 helmet's side and rear mail begins.
+
 The [mail slit liner](mail_slit_liner.py) reuses the Hoplite's chainmail
 material on a small skinned panel visible between the cream front skirt edges.
 The source Hoplite mail skirt and mail sleeves were not fitted because they
 would cover the approved two-layer tunic and wrist-length padded sleeves. The
-liner clears the body, cuirass, and legs in standing and every carry-walk frame.
+liner clears the body, cuirass, and legs in standing and every carry-walk and
+guard-idle frame.
 
 ## Rebuild and inspect
 
@@ -65,12 +73,13 @@ Run from the repository root with Blender 4.4:
 The first command writes this directory's `.blend` and `review/front.png`,
 `review/three_quarter.png`, `review/side.png`, `review/back.png`, a shield-and-spear-hidden
 `review/armor_detail.png`, a rear close-up `review/shield_strap_rear.png`, and
-a gear-hidden `review/sleeve_bend.png` check, and walk frames 8 and 20. The second reopens the saved
+a gear-hidden `review/sleeve_bend.png` check, walk frames 8 and 20, and guard
+idle frames 0, 16, and 45. The second reopens the saved
 file and checks the equipment bone parents, packed image textures, preview
 files, fitted nonintersecting shield board and band, skinned sleeves and torso armor,
 unchanged source hand geometry, white skirt and buckle, lower-body mesh
 geometry and standing leg pose, all 33 frames of the carry walk, and the
-front mail panel in standing and walking poses. The
+front mail panel in standing, walking, and all 61 guard-idle frames. The
 build script opens the two parent scenes as inputs and saves only here.
 
 ## Asset provenance

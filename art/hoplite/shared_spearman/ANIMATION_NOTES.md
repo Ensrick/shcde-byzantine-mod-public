@@ -1,12 +1,16 @@
 # Byzantine spearman animation handoff
 
 The shared spearman is an art assembly, not yet a game unit. Its saved `.blend`
-contains one unit-specific action, `Byzantine_Walk_Carry` (frames 0–32). The
-builder derives this from `Walk_Loop_Shared_Upright`: pelvis and legs follow the
+contains two unit-specific actions: `Byzantine_Spear_Guard_Idle` (frames 0–60)
+and `Byzantine_Walk_Carry` (frames 0–32). The guard idle takes restrained
+relative motion from `Idle_Loop_Shared_Soldier`; frame 16 is the saved standing
+pose and frames 0 and 60 close the loop. The builder derives the carry walk
+from `Walk_Loop_Shared_Upright`: pelvis and legs follow the
 shared walk, the full `spine_01` subtree holds the spear-and-shield carry pose,
 and the right forearm raises its hand and spear together by about 5 cm. The
 standing pose remains the saved default. Run `validate_saved.py` after edits;
-it checks all 33 frames for spear-ground clearance and shield/arm separation.
+it checks all 61 idle and 33 walk frames for spear-ground clearance and
+shield/arm separation.
 
 Frames 0 and 32 have identical bone poses and deformed equipment/garment
 positions. The inherited shared walk changes leg speed rather sharply at the

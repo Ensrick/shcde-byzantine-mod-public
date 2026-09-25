@@ -95,14 +95,15 @@ def _evaluated_bvh(obj):
         evaluated.to_mesh_clear()
 
 
-def validate_mail_slit_liner(rig, liner, walk_action=WALK_ACTION_NAME):
-    """Require zero intersections in the standing pose and 33 carry-walk frames.
+def validate_mail_slit_liner(rig, liner, walk_action=WALK_ACTION_NAME, frames=None):
+    """Require zero intersections in the standing pose and selected action frames.
 
     Checks the liner against the original body, cuirass and legs. It restores
     the prior frame, pose and action so the saved scene keeps its standing pose.
     """
     if isinstance(walk_action, str):
         walk_action = bpy.data.actions[walk_action]
+    frames = tuple(WALK_FRAMES if frames is None else frames)
     scene = bpy.context.scene
     targets = (
         bpy.data.objects["Male_Peasant_Body"],
@@ -129,7 +130,7 @@ def validate_mail_slit_liner(rig, liner, walk_action=WALK_ACTION_NAME):
         animation = rig.animation_data_create()
         animation.action = walk_action
         animation.action_slot = walk_action.slots[0]
-        for frame in WALK_FRAMES:
+        for frame in frames:
             scene.frame_set(frame)
             assert_clear(f"{walk_action.name} frame {frame}")
     finally:
@@ -142,4 +143,4 @@ def validate_mail_slit_liner(rig, liner, walk_action=WALK_ACTION_NAME):
             for bone in rig.pose.bones:
                 bone.matrix_basis = original_basis[bone.name]
         bpy.context.view_layer.update()
-    return {"poses": 1 + len(WALK_FRAMES), "targets": len(targets), "collision_checks": checks}
+    return {"poses": 1 + len(frames), "targets": len(targets), "collision_checks": checks}
