@@ -12,15 +12,17 @@ author picks them.
 - A custom Lord model.
 - **4 Byzantine-themed AI lords**, loosely based on history, **ranging from easy to difficult**
   (author, 2026-09-24).
-- **Everything made from scratch; no Firefly assets, no copyright risk** (author, 2026-09-24):
-  models, textures, animations, sprites, icons, portraits, UI images and audio are all original.
-  Nothing from Firefly's files (art, sound or UI graphics, modified or not) is shipped.
-  Firefly's assets **may be used as reference** (scale, style, frame counts, layout), but everything
-  shipped is our own work.
+- **No Firefly assets** (author, 2026-09-24): nothing from Firefly's files (art, sound or UI
+  graphics, modified or not) is shipped. Firefly's assets may be used as reference for scale,
+  style, frame counts and layout. The author approved a **CC0 shared body, outfit and animation
+  starter** (2026-09-25); its Quaternius sources and licenses are documented with the files.
+  Byzantine unit-specific equipment, sprites, icons, portraits, UI images and audio are developed
+  separately for this mod.
 - Voice acting: ElevenLabs. Textures: the author (ChatGPT, other image tools, Photoshop).
 - **Units must look and feel historically accurate** (author, 2026-09-24).
-- **One shared base "man" model** (author, 2026-09-24): the body built for the Hoplite is the basis
-  for every unit; gear is modular on top of it.
+- **One shared base "man" model** (author, 2026-09-24 and clarified 2026-09-25): complete the
+  neutral tunic body, rig and common actions first; every Byzantine unit derives from it with
+  modular gear and unit-specific actions. This base is **not yet a Hoplite model**.
 
 ## Costs (current version)
 
