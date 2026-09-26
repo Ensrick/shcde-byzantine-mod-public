@@ -32,3 +32,14 @@ two-hand axe grip. Technical measures are in `varangian_report.json`.
 
 These are action placeholders for review. No sprites, team colour, or game
 launch are part of this item.
+
+## Swordsman core states
+
+`Varangian_Core.blend` and `data/walk.json` add the Swordsman walk for each
+permanent loadout. The new gear meshes and phase-1 guard frames come from the
+committed B3 attack data in `b3/data/`; in particular, the Danish axe is 1.38 m
+long with the fists 0.23 m apart, and its 0.86 m shield rides on the back.
+The sword and one-handed axe use their B3 forms with a 0.80 m held shield.
+Walk actions have 16 phases, 16 halfway poses, eight facings and locked feet.
+Each loadout has one `review/walk_<loadout>_sheet.png` and one
+`review/walk_<loadout>_game_timing_40fps.mp4` at the carrier's inferred pace.

@@ -147,3 +147,10 @@
 - Review: `art/sentinel/review/walk_sheet.png`, `walk_game_timing_40fps.mp4`, `run_sheet.png`, `run_game_timing_40fps.mp4`. The sheets show game facings 1 and 3 plus a three-quarter view; the movies run two carrier-timed cycles at 40 fps (64 walk frames, 96 run frames).
 - Validation: bow centre stays 0.945–1.031 m high in the walk and 0.918–1.190 m in the run; its long axis stays within 14.93° and 13.71° of vertical. The lower tip clears the floor by at least 0.476 m and 0.446 m. Grip miss and planted-foot drift are 0 mm; the left elbow moves at most 3.5 mm and 5.9 mm per sample, with 0.7 mm and 1.2 mm maximum kinks.
 - Choice: the bow's low carry is action-specific; the standing idle and deaths retain their earlier carry. The Archer cadence is inferred from the offline carrier table; no game was launched or sprites made.
+
+## Fifth list, 2a. Varangian walk — complete
+
+- Added three Swordsman walk actions in `art/varangian/Varangian_Core.blend` and `data/walk.json`: Danish axe with back shield, sword with held shield, and one-handed axe with held shield. Each has 16 phases, 16 halfway `x` poses, eight facings, and the B3 attack's exact prop meshes and guard attachments. The Danish haft is 1.38 m, with its fists 0.23 m apart; shields are 0.86 m across on the back and 0.80 m held.
+- Review: `art/varangian/review/walk_danish_axe_sheet.png` and `walk_danish_axe_game_timing_40fps.mp4`; likewise `walk_sword_shield_*` and `walk_one_hand_axe_*`. Each sheet has game-camera facings 1 and 3 plus a three-quarter view. Each movie plays two 80-update cycles at 40 fps.
+- Validation: all three use 32 gait samples with 0 mm planted drift. Danish right/left grip miss is 0 mm and wrist bend 5.7°/0.46°; the other two right grips miss by 0 mm with wrist bend below 1°. The one-handed axe elbow moves at most 6.4 mm per sample with a 2.3 mm kink.
+- Choice: the Swordsman's roughly two-second walk cadence is inferred from its speed table without a live trace. Each loadout needs its own preview atlas or selection; no game was launched, and no sprites or team colour were made.
