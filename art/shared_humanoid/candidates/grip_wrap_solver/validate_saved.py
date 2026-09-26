@@ -14,17 +14,24 @@ named socket against the prop and both scene markers; that only the hand bone
 and the digit bones differ from the base, in rotation channels only, and no
 mesh or skin weight changed (against solve_report.json); skin strain against
 the rest mesh; the spear's evaluated length; and which scene meshes the spear
-intersects. Writes validation.json beside the blend and exits non-zero on any
-failure.
+intersects. For a neutral-arm solve, upperarm and lowerarm rotations may change
+too, and the arm bones' location/scale channels must read exactly 0 and 1 where
+the solve reset them; the wrist must be within 8 degrees of neutral in flexion
+and deviation, the spear within 3 degrees of vertical, the butt 5-30 mm above
+the ground, and nothing but the hand may touch the spear. For cupped fingers,
+no hand skin may sit deeper in the shaft's real faces than the solve's limit.
+Writes validation.json beside the blend and exits non-zero on any failure.
 """
 
 import hashlib
 import json
 import sys
+from math import atan2, degrees
 from pathlib import Path
 
 import bpy
 import numpy as np
+from mathutils import Quaternion, Vector
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parents[2]
@@ -47,6 +54,12 @@ BODY_SOCKET, PROP_SOCKET = base["body_socket"], base["prop_socket"]
 BODY_MARKER = solve_report["attachment"]["body_marker"]
 PROP_MARKER = solve_report["attachment"]["prop_marker"]
 DIGIT_BONES = {f"{d}_{s:02d}_{SIDE}" for d in ge.DIGITS for s in (1, 2, 3)}
+NEUTRAL_ARM = base.get("arm_mode") == "neutral"
+ARM_BONES = set(base.get("arm_bones", [HAND])) if NEUTRAL_ARM else {HAND}
+RESET_CHANNELS = ARM_BONES if base.get("arm_channels_reset") else set()
+MAX_WRIST_DEG = 8.0
+MAX_SPEAR_TILT_DEG = 3.0
+BUTT_RANGE_MM = (5.0, 30.0)
 
 scene = bpy.context.scene
 scene.frame_set(base["frame"])
@@ -110,7 +123,9 @@ check(not stale, f"stale grip markers remain: {stale}")
 markers = [o for o in bpy.data.objects if o.get("attachment_kind") in ("body_socket", "prop_socket")]
 check(all(o.hide_render for o in markers), "a socket or landmark marker renders")
 
-# 3. Only the hand bone and the digits moved, in rotation channels only; no mesh or weight edit.
+# 3. Only the hand bone and the digits moved (plus upperarm/lowerarm for a neutral-arm solve), in
+#    rotation channels only, except arm location/scale channels the solve reset to exactly 0 and 1;
+#    no mesh or weight edit.
 changed, moved_or_scaled = [], {}
 for pb in rig.pose.bones:  # double precision: mathutils' float32 acos hides turns under ~0.05 deg
     source = solve_report["source_pose"][pb.name]
@@ -123,8 +138,13 @@ for pb in rig.pose.bones:  # double precision: mathutils' float32 acos hides tur
         moved_or_scaled[pb.name] = float(other)
 report["changed_pose_bones"] = sorted(changed)
 report["bones_with_changed_location_or_scale"] = moved_or_scaled
-check(set(changed) <= DIGIT_BONES | {HAND}, f"unexpected pose changes: {set(changed) - DIGIT_BONES - {HAND}}")
-check(not moved_or_scaled, f"location/scale channels changed: {moved_or_scaled}")
+allowed = DIGIT_BONES | ARM_BONES
+check(set(changed) <= allowed, f"unexpected pose changes: {set(changed) - allowed}")
+check(set(moved_or_scaled) <= RESET_CHANNELS, f"location/scale channels changed: {moved_or_scaled}")
+for name in RESET_CHANNELS:
+    pb = rig.pose.bones[name]
+    check(tuple(pb.location) == (0.0, 0.0, 0.0) and tuple(pb.scale) == (1.0, 1.0, 1.0),
+          f"{name} location/scale not reset to exactly 0 and 1")
 hand_q = np.array(rig.pose.bones[HAND].rotation_quaternion, dtype=np.float64)
 report["hand_turn_deg"] = float(np.degrees(2 * np.arccos(min(1.0, abs(hand_q @ np.array(
     solve_report["source_pose"][HAND]["q"]))))))
@@ -173,6 +193,56 @@ report["spear_triangle_intersections"] = {
     obj.name: ac.overlap_pairs(spear, obj) for obj in scene.objects
     if obj.type == "MESH" and obj is not spear and not obj.hide_render}
 
+
+# 6. Neutral-arm checks: wrist angles from hand_r's rotation channel (its rest pose is a straight
+#    wrist), elbow, spear tilt, butt height and what else the spear touches.
+def wrist_angles():
+    frame = ge.hand_rest_frame(rig, SIDE)
+    inverse = rig.data.bones[HAND].matrix_local.to_3x3().inverted()
+    y = Vector((0.0, 1.0, 0.0))
+    palm = inverse @ frame["palm"]
+    palm = (palm - y * palm.dot(y)).normalized()
+    ulnar = inverse @ frame["row"]
+    ulnar = (ulnar - y * ulnar.dot(y) - palm * ulnar.dot(palm)).normalized()
+    q = Quaternion(np.array(rig.pose.bones[HAND].rotation_quaternion, dtype=np.float64))
+    turned = q @ y
+    twist = 2.0 * atan2(Vector((q.x, q.y, q.z)).dot(y), q.w)
+    return {"flexion_deg": degrees(atan2(turned.dot(palm), turned.dot(y))),
+            "radial_deviation_deg": -degrees(atan2(turned.dot(ulnar), turned.dot(y))),
+            "twist_about_forearm_deg": degrees(twist)}
+
+
+world = rig.matrix_world
+bones = rig.pose.bones
+upper = (world @ bones[f"lowerarm_{SIDE}"].head - world @ bones[f"upperarm_{SIDE}"].head).normalized()
+fore = (world @ bones[f"lowerarm_{SIDE}"].tail - world @ bones[f"lowerarm_{SIDE}"].head).normalized()
+report["wrist"] = wrist_angles()
+report["elbow_flexion_world_deg"] = degrees(upper.angle(fore))
+report["forearm_elevation_world_deg"] = degrees(atan2(fore.z, fore.xy.length))
+ground = bpy.data.objects.get("Ground")
+evaluated = spear.evaluated_get(bpy.context.evaluated_depsgraph_get())
+mesh = evaluated.to_mesh()
+lowest = min((evaluated.matrix_world @ v.co).z for v in mesh.vertices)
+evaluated.to_mesh_clear()
+report["spear_butt_above_ground_mm"] = ((lowest - max((ground.matrix_world @ v.co).z for v in ground.data.vertices))
+                                        * 1000.0 if ground else None)
+if NEUTRAL_ARM:
+    check(abs(report["wrist"]["flexion_deg"]) <= MAX_WRIST_DEG + 0.05, f"wrist flexion {report['wrist']}")
+    check(abs(report["wrist"]["radial_deviation_deg"]) <= MAX_WRIST_DEG + 0.05, f"wrist deviation {report['wrist']}")
+    check(report["spear_axis_from_vertical_deg"] <= MAX_SPEAR_TILT_DEG, "spear leans more than 3 degrees")
+    if report["spear_butt_above_ground_mm"] is not None:
+        check(BUTT_RANGE_MM[0] <= report["spear_butt_above_ground_mm"] <= BUTT_RANGE_MM[1],
+              f"spear butt {report['spear_butt_above_ground_mm']:.1f} mm above the ground")
+    touching = {k: v for k, v in report["spear_triangle_intersections"].items() if v and k != arms.name}
+    check(not touching, f"the spear touches {touching}")
+
+# 7. Cupped fingers: the deepest hand skin in the shaft's real faces, against the solve's limit.
+if base.get("cup_overlap_mm") is not None:
+    deepest = max([entry["overlap_m"] for entry in enclosure["digits"].values()] + [enclosure["palm"]["overlap_m"]])
+    report["deepest_hand_overlap_real_faces_mm"] = deepest * 1000.0
+    check(deepest * 1000.0 <= base["cup_overlap_mm"] + 0.01,
+          f"hand skin {deepest * 1000:.2f} mm inside the shaft (limit {base['cup_overlap_mm']} mm)")
+
 report["failures"] = failures
 report["passes"] = not failures
 (FOLDER / "validation.json").write_text(json.dumps(report, indent=2, default=float) + "\n", encoding="utf8")
@@ -187,6 +257,11 @@ for label, stats in report["strain_vs_rest"].items():
 print("SPEAR_LENGTH", round(report["spear_evaluated_length_m"], 4), "of", round(report["spear_local_length_m"], 4),
       "tilt", round(report["spear_axis_from_vertical_deg"], 3))
 print("SPEAR_INTERSECTIONS", {k: v for k, v in report["spear_triangle_intersections"].items() if v})
+print("WRIST", {k: round(v, 2) for k, v in report["wrist"].items()}, "elbow", round(report["elbow_flexion_world_deg"], 1),
+      "forearm elevation", round(report["forearm_elevation_world_deg"], 1),
+      "butt above ground mm", report["spear_butt_above_ground_mm"] and round(report["spear_butt_above_ground_mm"], 2))
+if "deepest_hand_overlap_real_faces_mm" in report:
+    print("DEEPEST_HAND_OVERLAP_MM", round(report["deepest_hand_overlap_real_faces_mm"], 3))
 print("FAILURES", failures)
 if failures:
     raise SystemExit(1)

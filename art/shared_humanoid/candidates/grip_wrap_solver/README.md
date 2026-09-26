@@ -1,24 +1,192 @@
-# Power grip on the upright spear: isolated static candidate
+# Power grip on the upright spear: isolated static candidates
 
-[`Byzantine_Spear_PowerGrip_CANDIDATE.blend`](Byzantine_Spear_PowerGrip_CANDIDATE.blend)
-is a **single-frame pose candidate** built from a copy of Sol's
-[aligned-knuckle candidate](../grip_pose_search/README.md). The right hand now
-closes around the 33 mm shaft: palm against the shaft, all four fingers
-wrapped, and the thumb closed over the index finger. It is not approved. The
-guard idle, carry walk and thrust have not been transferred or retested, and
+Two **single-frame pose candidates** for the Byzantine spearman's right hand,
+both built from a copy of Sol's
+[aligned-knuckle candidate](../grip_pose_search/README.md). Neither is approved.
+The guard idle, carry walk and thrust have not been transferred or retested, and
 the approved `shared_spearman.blend` is untouched.
 
-Sol's candidate aligned the knuckle row (2.80°) but left the shaft in front of
-the fingertips. The author's review: "the spear is no longer against the palm,
-it's outside the hand". Sol's overlap gate passed it, because it penalises only
-penetration. [Before/after close-ups](review/compare_closeups_sol_left_power_grip_right.png):
-Sol's candidate on the left, this one on the right.
+| Candidate | Blend | Wrist | Fingers |
+|---|---|---|---|
+| **A. Neutral wrist, cupped fingers** (second review) | [`neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend`](neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend) | straight: 0° flexion, 8° radial deviation; shoulder and elbow re-solved | the approved fist's curl, scaled down until the skin is within 1 mm of the shaft |
+| B. First power grip (first review) | [`Byzantine_Spear_PowerGrip_CANDIDATE.blend`](Byzantine_Spear_PowerGrip_CANDIDATE.blend) | Sol's bent wrist (25° flexion, 66° radial) plus a 3.89° turn | each joint closed until it touches |
 
 The solver takes its base, object names and output folder as arguments, so it
-can re-solve on another base (section 5). It has been tested on a base whose
-rest pose is the curled standing pose.
+can re-solve on another base (section B.5 and A.7).
 
-## 1. The enclosure gate
+## A. Neutral wrist, cupped fingers (`neutral_cup/`)
+
+The author's review of candidate B:
+- **Wrist:** "the wrist is at an odd angle". The hand should sit straight on the forearm, and the shoulder and elbow should carry the pose.
+- **Fingers:** they prefer the source fist's cupped finger shape to closing each joint separately until contact.
+
+[Close-up collage](neutral_cup/review/compare_closeups_sol_current_neutral_cup.png):
+columns Sol's candidate / candidate B / candidate A; rows front, finger side,
+wrist side, all in Sol's framing. At the new fist height, the left forearm hides
+the fist from Sol's finger-side camera. That one tile is therefore rendered with
+the camera clipped 5 mm in front of the hand, and is labelled "left arm clipped".
+
+### A.1 Wrist and arm
+
+All four columns were measured by one script from hand_r's rotation channel.
+The rig's rest pose is a straight wrist.
+
+| | approved | Sol's candidate | candidate B | **candidate A** |
+|---|---|---|---|---|
+| wrist flexion | 5.4° | 25.9° | 25.1° | **0.0°** |
+| wrist radial deviation | 14.4° | 70.1° | 66.4° | **8.0°** |
+| hand twist about the forearm | 0.3° | 13.8° | 12.5° | **0.0°** |
+| elbow flexion (world) | 58.1° | 20.9° | 20.9° | 92.2° |
+| forearm | 20.6° below level | 42.2° below | 42.2° below | 7.8° above |
+| fist height (knuckle centre) | 0.968 m | 0.961 m | 0.954 m | 1.133 m |
+| spear butt above the ground | 14.4 mm | 106.8 mm | 80.0 mm | 14.4 mm |
+
+How the arm is solved (`solve_grip.py --arm neutral`, method steps 7-8):
+- **Wrist:** hand_r carries only 8° of radial deviation; flexion and twist are 0. The 3.89° wrist turn of candidate B is gone.
+- **Why the forearm is level:** with a straight wrist the knuckle row sits 14.9° off square to the forearm. A vertical spear, parallel to the knuckle row, therefore needs the forearm within a few degrees of level. The 8° of radial deviation brings it to 7.8° above level. The approved hanging forearm (20.6° down) would need about 35° of radial deviation.
+- **Elbow and forearm:** the elbow is a 90° hinge about lowerarm_r's flexion axis; it measures 92.2° in the world because of the rig's 0.9 Z scale. The forearm heads 15° outward from straight ahead. Its own twist (pronation, 11.9°) is chosen so the upper arm hangs 13.9° out and 2.0° forward (target 12° out). The clavicle is unchanged.
+- **Channels:** Sol's arm IK left 0.95-1.05 scales and sub-millimetre offsets on upperarm_r, lowerarm_r and hand_r. They are reset to exactly 1 and 0, as in the approved blend.
+- **Spear:** the spear slides through the fist, so the grip moves from 0.985 m to 1.247 m above the butt, and the butt sits 14.4 mm above the ground, as in the approved blend. The spear stands 0.00° from vertical.
+- **Silhouette:** the fist is 16.5 cm higher than in the approved pose and 2.8 cm further out, and the elbow bends 92° instead of 58°. See the [sprite comparison](neutral_cup/review/compare_sprites_approved_current_neutral_cup.png) (approved / candidate B / candidate A). This is the price of a straight wrist on a vertical spear.
+- **Heading:** the 15° outward heading gives fewer arm-body triangle intersections than straight ahead: 312/337/124 against 325/368/255 (arm-body, arm-cuirass and right sleeve-cuirass). Sol's candidate has 337/336/162; the base meshes already interpenetrate there. At 30° outward the fist moves 10.7 cm out from the approved position.
+- **Clearance:** the spear intersects no mesh except the hand: no body, cuirass, sleeve, shield or helmet contact.
+
+### A.2 Fingers
+
+Each finger blends from straight toward a fist, with all three joints driven by one
+blend parameter, so their ratio stays the fist's. The blend stops at the largest
+value that keeps every skin vertex within **1 mm of the shaft's real faces**. It
+must also stay within 2 mm of Sol's 16.5 mm cylinder, so that Sol's gate passes;
+that cylinder stands up to 1.3 mm proud of the octagon's flats (`cup_depth`). The
+thumb blends the same way, against the shaft and the index/middle skin.
+
+**Target fist: the approved model's fist.** Sol's candidate is the approved fist
+with its four knuckles opened 30° (`build_aligned_candidate.py`, lines 26-29).
+Undoing that reproduces the approved blend's knuckle quaternions exactly; the
+middle and end joints and the thumb are identical in both. I chose the approved
+fist, not Sol's opened one, because no blend toward Sol's fist passes the gate
+(`trials/*cup_base*`). Its knuckles (43-48°) curl much less than its middle and
+end joints (77°), so the fingertips reach the shaft first. The middle pads then
+stay 3.3-4.4 mm off (finger-wrap limit 3 mm), and a plain blend covers only
+170-182° of the shaft (limit 200°).
+
+**One departure from pure proportions: the knuckle stops where the proximal
+phalanx lands.** Even toward the approved fist, a plain blend fails coverage
+(180-192°) and leaves the pinky nearly straight, at 7-31° per joint
+(`trials/*cup_source_stop*`). The rig has no metacarpal bones, so the palm
+cannot cup. The index and pinky knuckles therefore sit on the line of a
+straight shaft laid along the knuckle row, and their proximal phalanges land on
+it first. Such a finger now keeps its knuckle where it landed, and its middle
+and end joints blend on, in the fist's ratio, to the same 1 mm limit
+(`--cup-base-contact curl_on`). This applies to the index and pinky; the middle
+and ring are pure blends.
+
+| Digit | knuckle | middle | end | blend (knuckle / middle and end) |
+|---|---|---|---|---|
+| index | 45.4 | 66.6 | 66.6 | 0.62 / 0.86 |
+| middle | 65.4 | 67.6 | 67.7 | 0.88 |
+| ring | 64.7 | 67.4 | 67.4 | 0.87 |
+| pinky | 26.9 | 76.2 | 76.2 | 0.34 / 0.99 |
+| thumb (01/02/03) | 6.9 | 14.6 | 50.5 | 0.59 |
+| approved fist (blend 1) | 73.4-78.1 | 77.1 | 77.1 | thumb 11.7 / 24.7 / 85.4 |
+
+Flexion in degrees from straight; thumb_01 from its rest flexion.
+
+### A.3 Shaft position, palm contact and overlap
+
+- **Position:** the shaft lies parallel to the knuckle row, 14 mm toward the wrist.
+- **Depth:** starting at the open hand's palm contact (32.0 mm from the knuckle centre), the shaft moves into the cupped hand until some skin can no longer stay within 1 mm. That happens at 25.0 mm, on the pinky's base (`--depth-rule overlap_limit`).
+- **Palm:** this leaves the palm **2.10 mm off the shaft**. The gate's palm-contact limit is 3 mm, so it passes, but the palm does not touch.
+- **Why the palm cannot touch:** at 0.35 mm and 0.76 mm palm gaps the pinky's base sits 2.44 and 2.22 mm inside the shaft, which fails both gates (`trials/*back14_depth23.*`).
+- **Deepest overlap:** 0.996 mm into the real faces; Sol's cylinder reads 1.98 mm against his 2.00 mm limit.
+- **What the top view shows:** the index's middle phalanx stands 7.9 mm off the shaft. That is the cupped fist's shape: the fingertips reach the shaft before the middle phalanges do.
+
+### A.4 Fresh-process validation
+
+[`validate_saved.py`](validate_saved.py) wrote [`neutral_cup/validation.json`](neutral_cup/validation.json): **PASS**.
+
+| Check | Result |
+|---|---|
+| Sol's gate | pass; knuckle row 0.00°; sampled finger overlap 1.98 mm each, thumb 0; palm clear; forearm 62.4 mm clear |
+| enclosure gate | pass |
+| palm gap | 2.10 mm |
+| pad gaps (proximal / middle / distal) | index −0.39 / 7.93 / −0.34, middle 0.25 / 7.03 / −0.79, ring 2.71 / 7.88 / −0.68, pinky −0.96 / 9.15 / −1.00 mm |
+| coverage | 240° palm + fingers (largest open window 90°) |
+| thumb | rests 1.0 mm into the index/middle skin, counter-sweep 90.3°, 12.0 mm from the shaft |
+| crossing | wrist region 50.9 mm clear; 0 crossing edges; 0 digit triangles through the palm |
+| wrist | flexion 0.0°, radial deviation 8.0°, twist 0.0° (limits ±8°) |
+| spear | 0.00° from vertical; butt 14.4 mm above the ground; intersects only the hand (81 triangle pairs) |
+| socket | `right_palm_power_grip` at (−0.032042, 0.091853, −0.001899) m in hand_r; body/prop frames agree within 0.07 µm |
+| changed bones | upperarm_r, lowerarm_r, hand_r and 15 digit bones; arm location/scale channels exactly 0/1; mesh and weights byte-identical |
+| strain vs rest mesh | fingers max 115.7%, p99 73.2%, median 2.8%; palm max 40.9%, p99 33.3%, median 2.1%. That is below Sol's fist (126.5/74.3/3.5% and 46.3/42.8/4.8%) on every statistic. |
+
+### A.5 Trials (`neutral_cup/trials/`, all with the final solver)
+
+Heading 15° out, radial 8°, depth by the overlap-limit rule, unless noted.
+
+| Trial file | Result |
+|---|---|
+| `*cup_base_stop` (Sol's fist, plain blend), 10-18 mm | fails finger wrap and coverage (170-182°) at every position |
+| `*cup_base_curl_on` (Sol's fist, knuckle stop) | fails finger wrap (middle 3.3-4.4 mm) at every position |
+| `*cup_source_stop` (approved fist, plain blend) | fails coverage (180-192°), and the pinky stays at 7-31°; at 18 mm it fails finger wrap and Sol's gate |
+| `*cup_source_curl_on_back11-13`, `_back14-16` | 11-12 mm: palm 3.4-4.0 mm (fails). **13 mm: pass, palm 2.75 mm. 14 mm: pass, palm 2.10 mm (chosen).** 15-16 mm: ring pad 3.6-3.9 mm (fails). |
+| headings 30°, 22.5° and 7.5° out, and straight ahead, at 13 and 14 mm | pass at 13 mm for 30°/22.5°/7.5° (palm 2.01/2.39/2.74 mm); straight ahead fails finger wrap at both |
+| `*back14_depth23.2`, `*depth23.6` (fixed depth) | the palm at 0.35/0.76 mm puts the pinky's base 2.44/2.22 mm into the shaft; fails both gates |
+
+Rejected on the way (earlier scans, not kept):
+- **Closing onto the closed hand's palm (candidate B's depth rule).** With cupped fingers it put the pinky's base 3.2-4.3 mm into the shaft at 8-12 mm, and failed finger wrap further back.
+- **Allowing the finger-base crease to stay as deep as when the finger is straight.** It let the index and pinky creases press 3.2-4.2 mm in, which breaks the 1 mm limit.
+
+`cup_grid` and `cup_probe` are the diagnostics that found why. The open hand
+touches the shaft at the pinky's base, on a palm vertex weighted 0.47 to hand_r,
+0.41 to pinky_01 and 0.12 to ring_01. Curling the ring and pinky moves the
+palm's closest skin 4-7 mm away from the shaft, and the shaft can only follow it
+by running into the pinky's base.
+
+### A.6 Open points
+
+- **Palm gap: 2.1 mm.** The only way to close it is to let the pinky's base press about 2.4 mm into the shaft. That breaks the 1 mm rule and both gates' 2 mm limits.
+- **Index and pinky knuckles:** they are held where their proximal phalanx landed (45° and 27°), below the fist's ratio.
+- **Silhouette:** elbow bent 92°, fist 16.5 cm higher than approved.
+- **Finger-to-finger intersections (information only):** ring-pinky 75, thumb-index 13, thumb-middle 26 triangle pairs. The thumb rests up to 1 mm into the index and middle. Candidate B had 77/11/0; the approved fist has 4 ring-pinky.
+- **Static pose only:** no action transfer or motion review.
+
+### A.7 Re-running on the uniform-scale base
+
+The finger and arm rotations are re-solved, not copied, so the same command runs
+on another base (names as in section B.5). Its rest pose must reproduce the bind
+mesh. Scan the shaft position first, because 14 mm is specific to this mesh:
+
+```powershell
+$cup = '--arm', 'neutral', '--forearm-azimuth-deg', '-15', '--wrist-radial-deg', '8', '--abduction-deg', '12',
+       '--fingers', 'cup', '--cup-target', 'source', '--cup-base-contact', 'curl_on', '--butt-above-ground-mm', '14.4'
+& $b @f <base.blend> --python "$d/solve_grip.py" -- scan @cup --scan-back-mm 11 12 13 14 15 16 --out-dir <folder>/trials
+& $b @f <base.blend> --python "$d/solve_grip.py" -- build @cup --back-mm <chosen> --out-dir <folder>
+```
+
+`--cup-target source` undoes Sol's 30° knuckle opening on the base's pose, so on a
+base without that opening use `--cup-target base`.
+
+### A.8 Review images (`neutral_cup/review/`)
+
+- **[Collage](neutral_cup/review/compare_closeups_sol_current_neutral_cup.png):** Sol / candidate B / candidate A × front, finger side, wrist side.
+- **Top view:** [0.38 m](neutral_cup/review/neutral_cup_top.png) and [tight](neutral_cup/review/closeups_tight/neutral_cup_top_tight.png). It leans 12° and is clipped just above the fist.
+- **Game size:** [8 facings, 3× nearest-neighbour](neutral_cup/review/neutral_cup_sprites_8_facings_3x.png). Every 3×3 block is one native pixel (checked: zero spread within blocks). The native frames are rendered with a 0.35 px pixel filter instead of Blender's 1.5 px default, which blurred candidate B's sheet. See also the [approved / B / A comparison](neutral_cup/review/compare_sprites_approved_current_neutral_cup.png) and the [native sheet](neutral_cup/review/sprites/neutral_cup_sprites_8_facings_native.png).
+- **Tight close-ups (0.24 m):** [front](neutral_cup/review/closeups_tight/neutral_cup_front_tight.png), [wrist side](neutral_cup/review/closeups_tight/neutral_cup_wrist_side_tight.png), [finger side, clipped](neutral_cup/review/closeups_tight/neutral_cup_finger_side_clipped_tight.png), [palm side](neutral_cup/review/closeups_tight/neutral_cup_palm_side_tight.png) and [palm side, spear hidden](neutral_cup/review/closeups_tight/neutral_cup_palm_side_spear_hidden_tight.png).
+- **Occlusion:** in the unclipped finger-side and palm-side views, the left forearm or the right sleeve hides most of the fist. That is not a render fault.
+
+## B. First power grip (`Byzantine_Spear_PowerGrip_CANDIDATE.blend`)
+
+The right hand closes around the 33 mm shaft: palm against the shaft, all four
+fingers wrapped, and the thumb closed over the index finger. Sol's candidate had
+aligned the knuckle row (2.80°) but left the shaft in front of the fingertips.
+The author's review of it: "the spear is no longer against the palm, it's
+outside the hand". Sol's overlap gate passed it, because it penalises only
+penetration. [Before/after close-ups](review/compare_closeups_sol_left_power_grip_right.png):
+Sol's candidate on the left, this one on the right. The author's second review
+of this candidate led to candidate A.
+
+### B.1 The enclosure gate
 
 [`art/tools/grip_enclosure.py`](../../../tools/grip_enclosure.py) `check_enclosure()`
 adds the positive conditions of a power grip. A grip must pass it **and**
@@ -45,7 +213,7 @@ Three changes to the brief's starting limits:
 
 The report also lists triangle intersections between neighbouring digits. This is information only, not a gate criterion.
 
-### Proof it rejects the old placements
+#### Proof it rejects the old placements
 
 From [`gate_controls.py`](gate_controls.py), reopened read-only at frame 16. See [`controls/`](controls/).
 
@@ -55,30 +223,31 @@ From [`gate_controls.py`](gate_controls.py), reopened read-only at frame 16. See
 | Original wrist placement (`shared_spearman.blend`) | fail | **fail** | palm 10.6 mm inside the shaft; pads 12-56 mm; thumb 11° and 6.5 mm inside the middle finger; knuckle row 33.56°; thumb 14.4 mm and pinky 5.9 mm inside the shaft; 25 palm/forearm edges cross it |
 | Palm-socket pilot | fail | **fail** | palm gap 5.85 mm; pinky pads 10.0/8.7 mm; thumb 28°; knuckle row 33.56°; middle 13.3 mm inside the shaft |
 
-## 2. Close-until-contact solver
+### B.2 Close-until-contact solver
 
 [`solve_grip.py`](solve_grip.py) `build` opens a base and saves a new candidate;
-it never overwrites the base. It changes **only pose-bone rotation channels**;
-no mesh, skin weight, location or scale is edited. `validate_saved.py` proves
-this against a SHA-256 of the mesh and weights and a full 65-bone pose snapshot.
+it never overwrites the base. For candidate B it changes **only pose-bone
+rotation channels** of hand_r and the digits; no mesh, skin weight, location or
+scale is edited. `validate_saved.py` proves this against a SHA-256 of the mesh
+and weights and a full 65-bone pose snapshot.
 
 1. **Flexion axes from rest geometry** (`grip_enclosure.flexion_axes`), valid for a straight T-pose rest and for a curled standing rest.
    - **Fingers:** the index-to-pinky knuckle row made perpendicular to each bone. On this base they land 0.30° from the rig's local X.
    - **Thumb:** its axis is the distal phalanx's width across the nail (the largest principal axis of its rest vertices). It lands 12.7° from local X; my first heuristic was 28° off. The sign comes from the rest curl when the rest thumb is visibly bent, otherwise from the direction toward the palm.
    - **Sign check on index_01:** +20° moves the tip 28.8 mm and the skin centroid 23.1 mm toward the palm.
 2. **Upright wrist.** Sol's knuckle row was 3.9° from vertical, so a shaft laid parallel to it leaned 4.3° in the world and showed in the side sprites. hand_r turns 3.89° about the wrist joint (rotation channel only; the joint moves 0.0 mm), so the knuckle row, and with it the shaft, is vertical. The shoulder and elbow are Sol's.
-3. **Open pose.** Each finger joint and thumb_02/03 is straightened in line with its parent (`rest_curl_deg`); the finger knuckles here rest 3.5-5.4° back of straight. thumb_01 starts from the base pose. Any non-flexion part of the base pose is kept.
+3. **Open pose.** Each finger joint and thumb_02/03 is straightened in line with its parent (`rest_curl_deg`); the finger knuckles here rest 3.5-5.4° back of straight. thumb_01, which has no straight reference, starts at its rest-pose flexion. Any non-flexion part of the base pose is kept.
 4. **Shaft placement.** The shaft axis is laid parallel to the knuckle row, 20 mm toward the wrist from the knuckle line, and its palmar depth is bisected until the palm skin is 0.25 mm away.
 5. **Closure.**
    - Each joint walks its closing path in 5° steps to the first step that touches (skin within 0.25 mm), then bisects inside that step. Fingers go proximal, middle, then distal.
    - The flexing phalanx's own joint-crease skin (its first 35%) is not a contact surface, but it may press at most 0.5 mm into the shaft.
    - The thumb closes the same way on the shaft, on the index/middle middle and distal phalanges, or (for 02/03) on the palm.
-   - thumb_01 may first open up to 40° if the base pose already touches. A thumb joint that meets nothing settles at its closest approach.
+   - thumb_01 may first open up to 40° if its open pose already touches. A thumb joint that meets nothing settles at its closest approach.
 6. **Depth iteration.** Closing the fingers pulls the palm-crease skin away, so the depth is re-bisected on the closed hand and steps 3-5 repeat. Round 1 ran at a depth of 34.0 mm and left an 8.8 mm palm gap. Round 2 converged at a depth of 24.2 mm with a 0.28 mm gap.
 
-### Solved joint angles
+#### Solved joint angles
 
-Flexion in degrees from straight; thumb_01 is measured from the base pose.
+Flexion in degrees from straight; thumb_01 from its rest flexion.
 
 | Digit | proximal | middle | distal | Sol's candidate |
 |---|---|---|---|---|
@@ -92,7 +261,7 @@ Every joint stopped on a skin contact; none hit its limit and none was held by
 the crease cap. thumb_02 met contact at 0.0°, because closing thumb_01 had
 already laid the thumb on the index finger.
 
-## 3. Named socket
+### B.3 Named socket
 
 Manifest: [`attachment_frames_power_grip.json`](attachment_frames_power_grip.json).
 - **Body socket:** `right_palm_power_grip` (role `right_hand`, bone hand_r) is the shaft axis inside the wrapped fist, at translation (−0.030967, 0.086926, −0.002171) m in the bone frame.
@@ -101,7 +270,9 @@ Manifest: [`attachment_frames_power_grip.json`](attachment_frames_power_grip.jso
 - **Validity:** the manifest also records the solved hand_r and digit quaternions and the flexion axes. The socket is valid only with that finger pose.
 - **Scene marker:** `SOCKET.RightPalm.PowerGrip` replaces Sol's `SOCKET.RightPalm.ShaftGrip`; the wrist landmark stays.
 
-## 4. Fresh-process validation
+Candidate A has its own manifest in `neutral_cup/`, with the same socket names.
+
+### B.4 Fresh-process validation
 
 [`validate_saved.py`](validate_saved.py) writes [`validation.json`](validation.json): **PASS**.
 
@@ -120,7 +291,7 @@ Manifest: [`attachment_frames_power_grip.json`](attachment_frames_power_grip.jso
 | changed bones | hand_r + 15 digit bones, rotation channels only; mesh and weights byte-identical |
 | spear | intersects only the arm mesh (70 contact triangle pairs); no body, tunic, shield or helmet contact |
 
-### Hand mesh strain
+#### Hand mesh strain
 
 The table uses mesh-space edge-length change and the same edge selection as Sol's `hand_grip.py`.
 
@@ -147,7 +318,7 @@ the author does see knuckle or palm warping, the fallback is a purpose-built
 grip-fist mesh with a 33 mm channel, weighted to hand_r. It would be swapped in
 only for spear actions. It is not built.
 
-## 5. Re-running on another base
+### B.5 Re-running on another base
 
 On another base, give the solver the objects' names and an output folder. It
 writes the blend, manifest and reports there. Then run the validator and the
@@ -174,7 +345,7 @@ The solver handles the following on another base:
 
 I tried holding the closed hand's knuckle creases to 0.5 mm as well. That fixed the Sol's-gate miss, but it had two costs. On Sol's base it backed the shaft off to a 1.5 mm palm gap and cut coverage from 300° to 262°. On the test base it left the middle and ring end joints fully bent with no contact. I rejected it. The real base should be re-solved and judged on its own numbers.
 
-## 6. Spear length and rig scale (flag, not fixed)
+### B.6 Spear length and rig scale (flag, not fixed)
 
 The prop inherits two non-uniform scales through its socket:
 - the `Shared_Humanoid_Height` Z scale of 0.9;
@@ -188,9 +359,10 @@ variant here. In the world, the spear's own X, Y and Z axes are scaled 0.992,
 14.96-16.85 mm from the axis, against 15.10-16.34 mm in the mesh. Any prop
 attached through `attachment_sockets` has this. It is a rig-architecture
 decision and is left as is. On the curled-rest test base, where the pose scales
-became part of the rest, the spear came out at 2.574 m.
+became part of the rest, the spear came out at 2.574 m. Candidate A resets the
+arm pose scales to 1, so only the 0.9 Z scale remains: its spear is 2.574 m.
 
-## 7. Trials and what failed
+### B.7 Trials and what failed
 
 Scans ran at 12-28 mm toward the wrist; the full trial data is in the `scan_report*.json` files.
 
@@ -201,7 +373,7 @@ Scans ran at 12-28 mm toward the wrist; the full trial data is in the `scan_repo
 - **Leaning variant (`scan --leaning`):** same result at 20 mm, but the spear tilts 4.33°. This was the first build.
 - **Neighbour obstacles (`--neighbours`):** each finger also stops on the finger closed before it. The pinky then touches the ring while still open, so its knuckle cannot flex and its wrap collapses to a sweep of 72-92°. Rejected.
 - **Pinky spread 4/8/12° (`spread_scan`):** ring-pinky triangle intersections go 77 → 91 → 92 → 64 and pinky overlap grows to 1.3 mm. Rejected.
-- **Closed-hand crease hold:** the rule tried in section 5. Rejected.
+- **Closed-hand crease hold:** the rule tried in section B.5. Rejected.
 - **Solver bugs found on the way:**
   - A rigid armature-space spear placement cannot be represented under the hand bone's pose scale; the spear is now placed in the hand frame, as the socket API does.
   - Writing hand_r through its pose matrix changed its location and scale channels; the turn is now rotation-only.
@@ -209,7 +381,7 @@ Scans ran at 12-28 mm toward the wrist; the full trial data is in the `scan_repo
   - A thumb that met nothing curled through the palm (39-52 triangles); the palm is now an obstacle.
   - A plain bisection over the whole range could land past a first touch; closure now walks to the first touch.
 
-## 8. Open problems
+### B.8 Open problems
 
 - **Ring-pinky interpenetration.** 77 intersecting triangle pairs on facing finger sides, where the ring knuckle flexes 92° and the pinky's 48°. 18 pinky vertices lie up to 3.1 mm inside the ring, and 18 ring vertices up to 1.5 mm inside the pinky. It is hidden in every close-up. Sol's fist has 32 pairs and the approved fist 4.
 - **Thumb-index contact.** 11 intersecting triangle pairs. One index vertex lies 0.55 mm inside the thumb; the thumb does not enter the index finger.
@@ -217,7 +389,7 @@ Scans ran at 12-28 mm toward the wrist; the full trial data is in the `scan_repo
 - **Thumb position.** The thumb rests on the index finger 11 mm off the shaft, which the brief allows. thumb_02 stays at 0°.
 - **Static pose only.** No action transfer, keyed or half-frame checks, or motion review has been done. The author must approve this static grip first.
 
-## Review images (all in `review/`)
+### B.9 Review images (all in `review/`)
 
 - **Best close-ups** (640 px, orthographic 0.24 m), in `closeups_tight/`:
   - [front](review/closeups_tight/power_grip_front_tight.png)
@@ -234,7 +406,7 @@ Scans ran at 12-28 mm toward the wrist; the full trial data is in the `scan_repo
   - [palm side](review/power_grip_palm_side.png)
   - [before/after, Sol's candidate left](review/compare_closeups_sol_left_power_grip_right.png)
 - **Game size** (0.01775 m/px, figure 87 px tall, 30° orthographic from −Y in 45° steps):
-  - [8 facings enlarged 3× nearest-neighbour](review/power_grip_sprites_8_facings_3x.png)
+  - [8 facings enlarged 3× nearest-neighbour](review/power_grip_sprites_8_facings_3x.png), rendered with Blender's default 1.5 px pixel filter, hence soft; [candidate A's folder](neutral_cup/review/current_power_grip_sprites_8_facings_3x.png) has it re-rendered at 0.35 px
   - [native](review/sprites/power_grip_sprites_8_facings_native.png)
   - [Sol's candidate above, this one below](review/compare_sprites_sol_top_power_grip_bottom.png)
 - **Not artefacts:**
@@ -249,14 +421,29 @@ $b = 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe'
 $f = '--background', '-t', '2', '--factory-startup', '--python-exit-code', '1'
 $d = 'art/shared_humanoid/candidates/grip_wrap_solver'
 $sol = 'art/shared_humanoid/candidates/grip_pose_search/Byzantine_Spear_AlignedKnuckles_CANDIDATE.blend'
+$approved = 'art/hoplite/shared_spearman/shared_spearman.blend'
+# Candidate A
+$a = "$d/neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend"
+$cup = '--arm', 'neutral', '--forearm-azimuth-deg', '-15', '--wrist-radial-deg', '8', '--abduction-deg', '12',
+       '--fingers', 'cup', '--cup-target', 'source', '--cup-base-contact', 'curl_on', '--butt-above-ground-mm', '14.4'
+& $b @f $sol --python "$d/solve_grip.py" -- build @cup --back-mm 14 --out-dir "$d/neutral_cup" `
+    --out-name Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend
+& $b @f $a --python "$d/validate_saved.py"
+& $b @f $a --python "$d/render_review.py" -- neutral_cup --review-dir "$d/neutral_cup/review"
+& $b @f "$d/Byzantine_Spear_PowerGrip_CANDIDATE.blend" --python "$d/render_review.py" -- current_power_grip --sprites-only --review-dir "$d/neutral_cup/review"
+& $b @f $approved --python "$d/render_review.py" -- approved --sprites-only --review-dir "$d/neutral_cup/review"
+& $b @f $a --python "$d/render_review.py" -- neutral_cup --compare --review-dir "$d/neutral_cup/review"
+# Candidate B and the gate controls
 & $b @f $sol --python "$d/solve_grip.py" -- build          # also: scan [--leaning|--neighbours], spread_scan
 & $b @f "$d/Byzantine_Spear_PowerGrip_CANDIDATE.blend" --python "$d/validate_saved.py"
-& $b @f art/hoplite/shared_spearman/shared_spearman.blend --python "$d/gate_controls.py" -- approved_wrist_placement
+& $b @f $approved --python "$d/gate_controls.py" -- approved_wrist_placement
 & $b @f art/shared_humanoid/candidates/attachment_socket_pilot/Byzantine_Spear_PalmSocket_CANDIDATE.blend --python "$d/gate_controls.py" -- palm_socket_pilot
 & $b @f $sol --python "$d/gate_controls.py" -- sol_aligned_knuckles
 & $b @f "$d/Byzantine_Spear_PowerGrip_CANDIDATE.blend" --python "$d/render_review.py" -- power_grip
 & $b @f $sol --python "$d/render_review.py" -- sol_aligned_knuckles --sprites-only
-& $b @f "$d/Byzantine_Spear_PowerGrip_CANDIDATE.blend" --python "$d/render_review.py" -- power_grip --compare
 ```
 
-The whole sequence takes about 2.5 minutes. No Blender window or game is opened.
+Candidate A's build, validation and renders take about a minute; the trial scans
+in A.5 take about four. No Blender window or game is opened. The candidate-B
+sheets `compare_*_sol_*_power_grip_*.png` in `review/` came from an earlier
+`--compare`, which now builds candidate A's three-column sheets instead.

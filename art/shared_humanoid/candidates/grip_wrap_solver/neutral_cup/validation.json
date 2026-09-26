@@ -1,0 +1,637 @@
+{
+  "blend": "art/shared_humanoid/candidates/grip_wrap_solver/neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend",
+  "frame": 16,
+  "base": {
+    "source_blend": "art/shared_humanoid/candidates/grip_pose_search/Byzantine_Spear_AlignedKnuckles_CANDIDATE.blend",
+    "frame": 16,
+    "objects": {
+      "rig": "Shared_Humanoid_CC0_Rig",
+      "arms": "Male_Peasant_Arms",
+      "spear": "Byzantine_Right_Hand_Spear",
+      "side": "r"
+    },
+    "body_socket": "right_palm_power_grip",
+    "prop_socket": "spear_main_grip",
+    "detached_action": null,
+    "reparented_spear": false,
+    "reset_spear_parent_inverse": false,
+    "rig_object_scale": [
+      1.0,
+      1.0,
+      0.8999999761581421
+    ],
+    "arm_mode": "neutral",
+    "finger_mode": "cup",
+    "cup_overlap_mm": 1.0,
+    "butt_above_ground_mm": 14.4,
+    "arm_bones": [
+      "upperarm_r",
+      "lowerarm_r",
+      "hand_r"
+    ],
+    "arm_channels_reset": true,
+    "command_line": [
+      "build",
+      "--arm",
+      "neutral",
+      "--forearm-azimuth-deg",
+      "-15",
+      "--wrist-radial-deg",
+      "8",
+      "--abduction-deg",
+      "12",
+      "--fingers",
+      "cup",
+      "--cup-target",
+      "source",
+      "--cup-base-contact",
+      "curl_on",
+      "--butt-above-ground-mm",
+      "14.4",
+      "--back-mm",
+      "14",
+      "--out-dir",
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\grip_wrap_solver\\neutral_cup",
+      "--out-name",
+      "Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend"
+    ]
+  },
+  "sol_overlap_gate": {
+    "knuckle_axis_error_deg": 0.0,
+    "max_knuckle_error_deg": 10.0,
+    "grip_half_span_m": 0.07,
+    "finger_intrusion": {
+      "index": {
+        "sampled_vertices": 176,
+        "sampled_vertices_in_grip_span": 176,
+        "inside_shaft_vertices": 4,
+        "surface_contact_vertices": 11,
+        "deep_penetration_vertices": 0,
+        "deepest_sampled_overlap_m": 0.001979966936541738
+      },
+      "middle": {
+        "sampled_vertices": 175,
+        "sampled_vertices_in_grip_span": 175,
+        "inside_shaft_vertices": 4,
+        "surface_contact_vertices": 8,
+        "deep_penetration_vertices": 0,
+        "deepest_sampled_overlap_m": 0.001979955865415382
+      },
+      "ring": {
+        "sampled_vertices": 187,
+        "sampled_vertices_in_grip_span": 187,
+        "inside_shaft_vertices": 3,
+        "surface_contact_vertices": 7,
+        "deep_penetration_vertices": 0,
+        "deepest_sampled_overlap_m": 0.0019798716186459186
+      },
+      "pinky": {
+        "sampled_vertices": 200,
+        "sampled_vertices_in_grip_span": 200,
+        "inside_shaft_vertices": 13,
+        "surface_contact_vertices": 20,
+        "deep_penetration_vertices": 0,
+        "deepest_sampled_overlap_m": 0.001979968565110738
+      },
+      "thumb": {
+        "sampled_vertices": 220,
+        "sampled_vertices_in_grip_span": 220,
+        "inside_shaft_vertices": 0,
+        "surface_contact_vertices": 0,
+        "deep_penetration_vertices": 0,
+        "deepest_sampled_overlap_m": 0.0
+      }
+    },
+    "palm_forearm_intrusion": {
+      "palm": {
+        "sampled_vertices": 194,
+        "sampled_vertices_in_grip_span": 194,
+        "inside_shaft_vertices": 0,
+        "surface_contact_vertices": 5,
+        "deep_penetration_vertices": 0,
+        "deepest_sampled_overlap_m": 0.0,
+        "min_sampled_surface_clearance_m": 0.0004744864106178276
+      },
+      "forearm": {
+        "sampled_vertices": 341,
+        "sampled_vertices_in_grip_span": 243,
+        "inside_shaft_vertices": 0,
+        "surface_contact_vertices": 0,
+        "deep_penetration_vertices": 0,
+        "deepest_sampled_overlap_m": 0.0,
+        "min_sampled_surface_clearance_m": 0.06239958471059799
+      }
+    },
+    "max_allowed_sampled_finger_overlap_m": 0.002,
+    "max_allowed_sampled_palm_overlap_m": 0.002,
+    "min_required_forearm_clearance_m": 0.0,
+    "passes_numeric_grip_gate": true,
+    "numeric_limitations": "Vertex and finite centerline samples are not continuous collision proof; surface contact is not proof of a secure wrap; skin weights and face selection only approximate anatomy. Review close-ups."
+  },
+  "enclosure_gate": {
+    "shaft": {
+      "grip_center_world": [
+        -0.28668299317359924,
+        -0.27397671341896057,
+        1.132688283920288
+      ],
+      "axis_world": [
+        -4.30478507951193e-07,
+        4.967059794580564e-07,
+        1.0
+      ],
+      "flat_radius_m": 0.014882644638419151,
+      "vertex_radius_m": 0.016100844368338585,
+      "evaluated_prop_length_m": 2.5739969403582617,
+      "axis_from_world_vertical_deg": 0.0,
+      "grip_half_span_m": 0.07
+    },
+    "palm": {
+      "palmar_gap_m": 0.0020978807006031275,
+      "overlap_m": 0.0,
+      "contact_vertex": 3311,
+      "palmar_vertices_in_span": 96
+    },
+    "digits": {
+      "index": {
+        "proximal_gap_m": -0.00039348038262687624,
+        "proximal_pad_gap_m": -0.00039348038262687624,
+        "middle_gap_m": 0.007932749576866627,
+        "middle_pad_gap_m": 0.007932749576866627,
+        "distal_gap_m": -0.0003408186021260917,
+        "distal_pad_gap_m": -0.0003408186021260917,
+        "overlap_m": 0.00039348038262687624,
+        "sweep_deg": 152.97070418801803,
+        "joint_angles_around_shaft_deg": [
+          36.73112826138838,
+          99.62452960584098,
+          147.24074918343416,
+          -170.2981675505936
+        ]
+      },
+      "middle": {
+        "proximal_gap_m": 0.00024647460668347776,
+        "proximal_pad_gap_m": 0.00024647460668347776,
+        "middle_gap_m": 0.0070317876525223255,
+        "middle_pad_gap_m": 0.0070317876525223255,
+        "distal_gap_m": -0.0007865533116273582,
+        "distal_pad_gap_m": -0.0007865533116273582,
+        "overlap_m": 0.0007865533116273582,
+        "sweep_deg": 188.7083588317985,
+        "joint_angles_around_shaft_deg": [
+          41.338604556720824,
+          113.74666759379129,
+          168.59205346803515,
+          -129.95303661148066
+        ]
+      },
+      "ring": {
+        "proximal_gap_m": 0.0027103619650006294,
+        "proximal_pad_gap_m": 0.0027103619650006294,
+        "middle_gap_m": 0.0078756557777524,
+        "middle_pad_gap_m": 0.0078756557777524,
+        "distal_gap_m": -0.0006757830851711333,
+        "distal_pad_gap_m": -0.0006757830851711333,
+        "overlap_m": 0.0006757830851711333,
+        "sweep_deg": 183.17438041220876,
+        "joint_angles_around_shaft_deg": [
+          43.088758999924956,
+          111.86191753433208,
+          164.05122992704696,
+          -133.7368605878663
+        ]
+      },
+      "pinky": {
+        "proximal_gap_m": -0.000962315418291837,
+        "proximal_pad_gap_m": -0.000962315418291837,
+        "middle_gap_m": 0.009145190939307213,
+        "middle_pad_gap_m": 0.009145190939307213,
+        "distal_gap_m": -0.0009961319155991077,
+        "distal_pad_gap_m": -0.0009961319155991077,
+        "overlap_m": 0.0009961319155991077,
+        "sweep_deg": 123.57099661971871,
+        "joint_angles_around_shaft_deg": [
+          36.7311178076714,
+          86.8720663286548,
+          129.9862029643957,
+          160.30211442739014
+        ]
+      },
+      "thumb": {
+        "proximal_gap_m": 0.017294911667704582,
+        "proximal_pad_gap_m": 0.017294911667704582,
+        "middle_gap_m": 0.013777242042124271,
+        "middle_pad_gap_m": 0.013777242042124271,
+        "distal_gap_m": 0.012020686641335487,
+        "distal_pad_gap_m": 0.012020686641335487,
+        "overlap_m": 0.0,
+        "sweep_deg": -90.32817910194231,
+        "joint_angles_around_shaft_deg": [
+          -75.19355505500606,
+          -100.59831523089306,
+          -151.8348665666208,
+          169.0735056671646
+        ]
+      }
+    },
+    "coverage": {
+      "palm_and_fingers_deg": 240.0,
+      "largest_open_window_deg": 90.0,
+      "with_thumb_deg": 240.0,
+      "with_thumb_largest_open_window_deg": 90.0,
+      "per_finger_deg": {
+        "index": 126.0,
+        "middle": 106.0,
+        "ring": 78.0,
+        "pinky": 148.0
+      },
+      "angle_zero": "direction from the shaft axis to the palm contact vertex"
+    },
+    "thumb": {
+      "shaft_gap_m": 0.012020686641335487,
+      "index_middle_gap_m": -0.0009998989989981055,
+      "counter_sweep_deg": 90.32817910194231,
+      "finger_sweep_sum_deg": 648.424440051744
+    },
+    "knuckle_axis_error_deg": 0.0,
+    "crossing": {
+      "wrist_region_min_gap_m": 0.05091012641787529,
+      "palm_forearm_edges_deeper_than_overlap_limit": 0,
+      "wrist_region_edges_inside_shaft": 0,
+      "outer_phalanx_triangles_through_palm": 0,
+      "digit_digit_triangle_intersections_info": {
+        "index-middle": 0,
+        "middle-ring": 0,
+        "ring-pinky": 75,
+        "thumb-index": 13,
+        "thumb-middle": 26
+      }
+    },
+    "limits": {
+      "palm_contact_max_gap_m": 0.003,
+      "finger_contact_max_gap_m": 0.003,
+      "min_wrap_coverage_deg": 200.0,
+      "thumb_contact_max_gap_m": 0.003,
+      "min_thumb_counter_sweep_deg": 45.0,
+      "max_knuckle_error_deg": 10.0,
+      "max_digit_overlap_m": 0.002,
+      "max_palm_overlap_m": 0.002,
+      "min_wrist_clearance_m": 0.0,
+      "wrist_region_radius_m": 0.035
+    },
+    "criteria": {
+      "palm_contact": true,
+      "finger_wrap": true,
+      "wrap_coverage": true,
+      "thumb": true,
+      "knuckle_row": true,
+      "overlap": true,
+      "no_crossing": true
+    },
+    "passes_enclosure_gate": true,
+    "numeric_limitations": "Vertex, edge and surface-sample measurements on the evaluated mesh; the skin classification uses dominant skin weights. A pass does not prove a natural grasp."
+  },
+  "socket": {
+    "body_to_prop_error_m": 6.664001874625056e-08,
+    "body_to_prop_error_deg": 0.0,
+    "body_marker_error_m": 1.228781230931777e-07,
+    "prop_marker_error_m": 0.0,
+    "stale_grip_markers": [],
+    "socket_in_hand_local_m": [
+      -0.032041825,
+      0.091853142,
+      -0.001898624
+    ]
+  },
+  "changed_pose_bones": [
+    "hand_r",
+    "index_01_r",
+    "index_02_r",
+    "index_03_r",
+    "lowerarm_r",
+    "middle_01_r",
+    "middle_02_r",
+    "middle_03_r",
+    "pinky_01_r",
+    "pinky_02_r",
+    "pinky_03_r",
+    "ring_01_r",
+    "ring_02_r",
+    "ring_03_r",
+    "thumb_01_r",
+    "thumb_02_r",
+    "thumb_03_r",
+    "upperarm_r"
+  ],
+  "bones_with_changed_location_or_scale": {
+    "upperarm_r": 0.014357030391693115,
+    "lowerarm_r": 0.05134451389312744,
+    "hand_r": 0.031455159187316895
+  },
+  "hand_turn_deg": 64.0822428578305,
+  "mesh_sha256_matches_source": true,
+  "rest_matches_bind_mesh_max_m": 2.384185791015625e-07,
+  "strain_vs_rest": {
+    "fingers_and_thumb": {
+      "edges": 2259,
+      "max": 1.157449165970172,
+      "p99": 0.7321751259624832,
+      "p95": 0.3439974541543708,
+      "median": 0.027774912122045747,
+      "fraction_over_2pct": 0.5449313855688358,
+      "worst_edges": [
+        {
+          "vertices": [
+            2995,
+            2997
+          ],
+          "strain": 1.157449165970172,
+          "groups": [
+            "index_01_r",
+            "index_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3062,
+            3063
+          ],
+          "strain": 1.0700426935573284,
+          "groups": [
+            "middle_01_r",
+            "middle_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3153,
+            3154
+          ],
+          "strain": 1.04085791705484,
+          "groups": [
+            "ring_01_r",
+            "ring_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3020,
+            3021
+          ],
+          "strain": 1.0398691757723744,
+          "groups": [
+            "index_03_r",
+            "index_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3049,
+            3051
+          ],
+          "strain": 1.0030149111619062,
+          "groups": [
+            "middle_01_r",
+            "middle_02_r"
+          ]
+        }
+      ]
+    },
+    "palm": {
+      "edges": 245,
+      "max": 0.4091459838885898,
+      "p99": 0.3333471349533178,
+      "p95": 0.14535090867042352,
+      "median": 0.02107363880075741,
+      "fraction_over_2pct": 0.5061224489795918,
+      "worst_edges": [
+        {
+          "vertices": [
+            2674,
+            3303
+          ],
+          "strain": 0.4091459838885898,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2649,
+            3298
+          ],
+          "strain": 0.3970051753502599,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2214,
+            3301
+          ],
+          "strain": 0.34096057605241104,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2671,
+            3301
+          ],
+          "strain": 0.323657300827199,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2670,
+            3300
+          ],
+          "strain": 0.3221418210374929,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        }
+      ]
+    }
+  },
+  "strain_base_pose_vs_rest_from_solve": {
+    "fingers_and_thumb": {
+      "edges": 2259,
+      "max": 1.2646997576677421,
+      "p99": 0.742532460190597,
+      "p95": 0.38947704813795575,
+      "median": 0.034744901280014284,
+      "fraction_over_2pct": 0.6303674192120408,
+      "worst_edges": [
+        {
+          "vertices": [
+            2995,
+            2997
+          ],
+          "strain": 1.2646997576677421,
+          "groups": [
+            "index_01_r",
+            "index_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3020,
+            3021
+          ],
+          "strain": 1.1709039550566334,
+          "groups": [
+            "index_03_r",
+            "index_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3062,
+            3063
+          ],
+          "strain": 1.1523630130557927,
+          "groups": [
+            "middle_01_r",
+            "middle_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3153,
+            3154
+          ],
+          "strain": 1.1210409194850914,
+          "groups": [
+            "ring_01_r",
+            "ring_02_r"
+          ]
+        },
+        {
+          "vertices": [
+            3049,
+            3051
+          ],
+          "strain": 1.076671102216503,
+          "groups": [
+            "middle_01_r",
+            "middle_02_r"
+          ]
+        }
+      ]
+    },
+    "palm": {
+      "edges": 245,
+      "max": 0.462830939071297,
+      "p99": 0.4277232422323949,
+      "p95": 0.26314225666708024,
+      "median": 0.047860816050704136,
+      "fraction_over_2pct": 0.7346938775510204,
+      "worst_edges": [
+        {
+          "vertices": [
+            2722,
+            2723
+          ],
+          "strain": 0.462830939071297,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2347,
+            2348
+          ],
+          "strain": 0.4582954749377308,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2498,
+            2502
+          ],
+          "strain": 0.44688463132316025,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2674,
+            3303
+          ],
+          "strain": 0.40333601975323874,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        },
+        {
+          "vertices": [
+            2501,
+            2505
+          ],
+          "strain": 0.3245947190857321,
+          "groups": [
+            "hand_r",
+            "hand_r"
+          ]
+        }
+      ]
+    }
+  },
+  "strain_sol_metric_vs_base_pose_from_solve": {
+    "fingers_and_thumb": 0.5119217141069777,
+    "palm": 0.2941830779170518
+  },
+  "spear_evaluated_length_m": 2.5739969403582617,
+  "spear_axis_from_vertical_deg": 0.0,
+  "spear_local_length_m": 2.859999895095825,
+  "spear_triangle_intersections": {
+    "Male_Peasant_Arms": 81,
+    "Male_Peasant_Body": 0,
+    "Male_Peasant_Feet": 0,
+    "Male_Peasant_Legs": 0,
+    "Shared_Humanoid_Rectangular_Buckle": 0,
+    "CC0_Eyebrows": 0,
+    "CC0_Eyes": 0,
+    "CC0_Head_Only": 0,
+    "Ground": 0,
+    "Byzantine_Padded_Sleeve_L": 0,
+    "Byzantine_Padded_Sleeve_R": 0,
+    "Byzantine_Quilted_Cuirass": 0,
+    "Byzantine_Mail_Gorget": 0,
+    "Byzantine_Mail_Front_Slit_Liner": 0,
+    "Byzantine_Left_Forearm_Shield": 0,
+    "Byzantine_Fitted_Helmet": 0,
+    "Shield_Leather_Forearm_Band": 0,
+    "Shield_Band_lower_Rivet": 0,
+    "Shield_Band_upper_Rivet": 0
+  },
+  "wrist": {
+    "flexion_deg": -1.3471314557555204e-08,
+    "radial_deviation_deg": 7.999996485797132,
+    "twist_about_forearm_deg": 0.0
+  },
+  "elbow_flexion_world_deg": 92.15075394203431,
+  "forearm_elevation_world_deg": 7.816986668829705,
+  "spear_butt_above_ground_mm": 14.40011477097869,
+  "deepest_hand_overlap_real_faces_mm": 0.9961319155991077,
+  "failures": [],
+  "passes": true
+}
