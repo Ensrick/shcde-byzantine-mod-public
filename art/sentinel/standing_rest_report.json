@@ -1,0 +1,30 @@
+{
+  "carrier": "Archer sit/rest slots 704-718, one front-facing block",
+  "ranges": {
+    "settle": "1-11",
+    "rest": "12-15",
+    "stand_up": "11-1 reversed"
+  },
+  "source": "art/hoplite/actions/b3/rest.json",
+  "active_body_bones": 16,
+  "max_phase_step_deg": 26.62,
+  "max_step_after_phase": 5,
+  "guard_join_deg": 0.0,
+  "settle_to_rest_deg": 0.0,
+  "rest_loop_seam_deg": 0.0,
+  "ankle_drift_mm": {
+    "l": 0.0,
+    "r": 0.0
+  },
+  "low_bow_grip": {
+    "roll_deg": 2.5,
+    "swivel_deg": 164.0,
+    "wrist_bend_deg": 2.1,
+    "forearm_twist_deg": 69.8,
+    "elbow_bend_deg": 60.1,
+    "body_pen": 0.0,
+    "grip_miss_mm": 0.0
+  },
+  "bow_centre_rest_m": 1.024,
+  "bow_axis_off_vertical_rest_deg": 6.65
+}
