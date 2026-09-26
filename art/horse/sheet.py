@@ -104,7 +104,7 @@ def main():
             parts.append(block_image(block, start, stop, f"{name}{suffix}"))
     notes = spec.get("notes", [])
     if spec.get("movie"):
-        notes = notes + [f"Movie: art/{root.name}/review/{Path(spec['movie']).name}"]
+        notes = notes + [f"Movie: {root.relative_to(HERE.parent.parent).as_posix()}/review/{Path(spec['movie']).name}"]
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     head_h = 46 + 20 * len(notes) + 10
     width = max([p.width for p in parts] + [PAD * 2 + int(probe.textlength(n, font=F_BODY)) for n in notes]
