@@ -23,8 +23,9 @@ is for animation QA, not a gameplay command.
   (192-221) and advances them at one update per pose. B4's 30-pose/eight-camera candidate cannot
   be installed by replacing that stock range: it needs a private 240-frame atlas and a tagged-only
   renderer selection using `r_Direction`, plus a clock independent of the Pikeman idle table. First
-  review the B4 motion itself: its current action turns the head/neck while the body stays still,
-  whereas the author requested a slower whole-body look left and right. Do not integrate it yet.
+  review the B4 motion itself: its head/neck turn while the body stays steady addresses the
+  author's complaint that the earlier idle swung the whole body. Its slower right-pause-left
+  timing and all eight facings still need in-game QA. Do not integrate it yet.
 - **Jog.** The Pikeman has one 16-phase walking gait and no run slots; changing its sprite file
   alone cannot add a second gait. B3 has an isolated 16+16-frame jog candidate. A private atlas can
   index it by the existing walk phase/facing, but a tagged-only switch needs a defined movement
