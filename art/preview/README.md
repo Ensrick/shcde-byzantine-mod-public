@@ -1,17 +1,34 @@
 # In-game animation preview
 
 A throwaway preview for judging our animations in the game before proper armour exists. Our rough
-frames are drawn over a stock unit: every Pikeman shows as the Hoplite. Only the pictures change. Stats,
-behaviour, sounds, the recruit button, portraits and saves all stay stock. It is local only and is
-not part of the mod.
+frames are drawn over the stock unit each of ours runs on: every Pikeman shows as the Hoplite, every
+Bedouin Skirmisher as the Vanguard. Only the pictures change. Stats, behaviour, sounds, the recruit
+button, portraits and saves all stay stock. It is local only and is not part of the mod.
 
 **Not yet seen in the game.** The build passes every check that can run without starting the game.
-If your Pikemen still look stock, see "If something is wrong" below.
+If a unit still looks stock, see "If something is wrong" below.
 
-## What is installed (2026-09-26)
+## Which stock unit carries each of our units
 
-**Hoplite over the Pikeman**, every Pikeman state: 1,142 frames plus the walk's 128 in-between
-frames, so no stock Pikeman frame is left.
+| Our unit | Recruit or place this stock unit | In the preview |
+|---|---|---|
+| Hoplite | Pikeman (Barracks) | Installed: every state |
+| Vanguard | Bedouin Skirmisher | Installed: every state except dig and fill, the ladder climb and the fall from a ladder |
+| Fire Siphoner | Fire Thrower (Mercenary Post) | Next |
+| Sentinel | Archer (Barracks) | Coming |
+| Varangian | Swordsman (Barracks) | Coming, Danish axe loadout first |
+| Border Rider | Horse Archer (Mercenary Post); horse and rider are separate layers | Coming, last |
+| Cataphract | Knight (Barracks) | Not on tonight's list |
+| Icon Bearer | Bedouin healer | Not on tonight's list |
+| Lord | Your lord, in the default appearance | Not on tonight's list |
+
+Every copy of the stock unit on the map shows as ours, yours and the AI's alike, and so does the map
+editor's placement cursor. A state we have no frames for shows the stock unit.
+`runtime/preview/installed.json` records exactly what is installed.
+
+## Hoplite, over the Pikeman
+
+All 1,142 Pikeman frames plus the walk's 128 in-betweens, every one from hoplite-actions' B3 set:
 
 | State | Version shown |
 |---|---|
@@ -22,15 +39,6 @@ frames, so no stock Pikeman frame is left.
 | Rest | B3: standing at ease, spear butt planted by his right foot, shield set down on its edge with his hand on the rim (d19b0e2) |
 | Celebrate | B3: spear and shield raised together, the spear arm wider (dd74eec) |
 | Deaths, all three | B3: a natural forward collapse with the arms in; the arrow 44 mm thick and 1 m long (6882cd1) |
-
-Every Pikeman state is B3 now; nothing from v1 is left. The preview is refreshed as hoplite-actions
-commits each revised state. `runtime/preview/installed.json` records exactly what is installed.
-
-## Seeing it in the game
-
-Start the game as usual; the preview loads with the other mods. Recruit Pikemen at the Barracks in
-any mode, or place them in the map editor. Every Pikeman on the map shows as the Hoplite, yours and
-the AI's alike, and so does the map editor's placement cursor.
 
 How to make each state play (from `art/hoplite/CARRIER_PIKEMAN.md`):
 
@@ -47,22 +55,33 @@ How to make each state play (from `art/hoplite/CARRIER_PIKEMAN.md`):
 
 Pikemen cannot climb ladders, so there is no climb to see.
 
-## Which stock unit carries each of our units
+## Vanguard, over the Bedouin Skirmisher
 
-| Our unit | Recruit or place this stock unit | In the preview |
-|---|---|---|
-| Hoplite | Pikeman (Barracks) | Installed |
-| Vanguard | Bedouin Skirmisher (its javelin too) | Not yet (Sol) |
-| Sentinel | Archer (Barracks) | Not yet (Sol) |
-| Varangian | Swordsman (Barracks) | Not yet (Sol) |
-| Fire Siphoner | Fire Thrower (Mercenary Post) | Not yet (Sol) |
-| Border Rider | Horse Archer (Mercenary Post); horse and rider are separate layers | Not yet (cavalry) |
-| Cataphract | Knight (Barracks) | Not yet (cavalry) |
-| Icon Bearer | Bedouin healer | Not on tonight's list |
-| Lord | Your lord, in the default appearance | Not on tonight's list |
+Sol's actions (`art/vanguard/Vanguard_Actions.blend`, commit e4f62b8): 2,112 frames plus 512
+in-betweens.
 
-A unit's row switches on by itself once its frames are installed; this table is updated when that
-happens.
+| State | What is shown |
+|---|---|
+| Run and walk, javelin kit | Javelin in the right hand, two spares in the shield hand (40f48b3, 2bb3433) |
+| Run and walk, sword kit | Sword drawn, no javelins (the same commits) |
+| Idle, both kits | Loop A on guard, loop B relaxed (673d2b1) |
+| Throw | The javelin leaves the hand at phase 20; from there the game draws its own javelin in flight |
+| Sword attacks | A thrust, then two swings, rebuilt with whole-body motion (e4f62b8); attack a building uses the thrust |
+| Deaths, all three | Backward with the arrow (javelin kit), backward and forward (sword kit), the gear falling free (9f69b48) |
+| Dig and fill, ladder climb, fall from a ladder | Still the stock Skirmisher: coming next from `art/shared_motions/` |
+
+How to make each state play (from `art/hoplite/CARRIER_SKIRMISHER.md`):
+
+| State | How to see it |
+|---|---|
+| Kits | A Skirmisher holds a javelin until he throws it. For the next 10 seconds (counted only outside melee) he shows the sword kit, then the javelin kit again. |
+| Run | Any ordinary move order: the Skirmisher runs. |
+| Walk | Patrol orders; the walk is not used for ordinary moves. |
+| Idle | Stop them. With enemies near and no throw possible, some play loop A and some loop B; with none near, loop B. |
+| Throw | Order an attack on an enemy in range while they hold a javelin; moving Skirmishers also stop to throw at enemies close by. |
+| Sword attacks | Enemies in contact. |
+| Celebrate | Win a fight: it plays the idle's loop A. |
+| Deaths | As for the Hoplite: the arrow death for arrows and bolts, the others for melee kills. |
 
 ## Switching it off
 
@@ -70,7 +89,7 @@ Edit `BepInEx\config\ByzantinePreview.cfg` in the game folder
 (`C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition`):
 
 - `Enabled = false` under `[General]` turns the whole preview off.
-- `Hoplite = false` under `[Units]` turns off one unit (each unit has its own line).
+- `Hoplite = false` (or `Vanguard = false`, and so on) under `[Units]` turns off one unit.
 
 Changes take effect the next time the game starts. The file is there from the install onwards.
 
@@ -87,22 +106,25 @@ nothing. It then checks that no other plugin or config changed. To put the previ
 
 ## What to expect
 
-- **No team colour.** Every Hoplite looks the same whoever owns it. The shield face, where team
-  colour will go, is drawn in the plain light grey the renders use for it.
-- **Everything but the picture stays the Pikeman's:** speed, stats, sounds, the recruit button and
-  portrait. The unit is still named Pikeman.
-- **Other mods come first.** If another mod has already changed a Pikeman sprite, the preview leaves
-  it alone. If we have no frame for a slot, the stock frame shows.
+- **No team colour.** Our units look the same whoever owns them. The Hoplite's shield face, where
+  team colour will go, is drawn in the plain light grey the renders use for it; the Vanguard's shows
+  Sol's placeholder colours.
+- **Everything but the picture stays the stock unit's:** speed, stats, sounds, the recruit button,
+  portrait and name.
+- **Other mods come first.** If another mod has already changed one of these sprites, the preview
+  leaves it alone. If we have no frame for a slot, the stock frame shows.
 
 ## If something is wrong
 
 `BepInEx\LogOutput.log` in the game folder has the preview's lines, tagged
 `Byzantine animation preview`. A working start shows, in this order:
 
-1. `... waiting for the Script Extender; units switched on: Hoplite, ...`
-2. `Hoplite: 1142 frames and 128 in-between frames loaded for body_pikeman.`
+1. `... waiting for the Script Extender; units switched on: Hoplite, Vanguard, ...`
+2. `Hoplite: 1142 frames and 128 in-between frames loaded for body_pikeman.` and
+   `Vanguard: 2112 frames and 512 in-between frames loaded for body_skirmisher.`
 3. `Preview ready: SetBodySprite hook installed after the stock drawing code.`
-4. When the first Hoplite is drawn: `Hoplite: first preview frame drawn over the Pikeman (...)`.
+4. When the first one is drawn: `Hoplite: first preview frame drawn over the Pikeman (...)`, and the
+   same for the Vanguard over the Bedouin Skirmisher.
 
 An error line says what failed, and the stock sprites stay. Roll back if in doubt; nothing else
 depends on the preview.
@@ -115,4 +137,7 @@ depends on the preview.
   and never starts the game.
 - Refresh the Hoplite from hoplite-actions' committed B3 files with
   `runtime/preview/tools/refresh_hoplite.ps1 -BlenderUser <scratch folder>`, then install again.
+- Render another unit's committed actions with
+  `runtime/preview/tools/refresh_unit.ps1 -Unit vanguard -BlenderUser <scratch folder>` (its blocks,
+  slots and props are in `runtime/preview/tools/unit_<unit>.py`), then install again.
 - Sprite images stay local in `runtime/preview/out/` (git-ignored).

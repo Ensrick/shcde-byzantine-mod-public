@@ -3,18 +3,13 @@
   "installed": true,
   "name": "Byzantine animation preview",
   "version": "0.1.0",
-  "installedAt": "2026-09-26T07:02:08-05:00",
+  "installedAt": "2026-09-26T08:44:47-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.1",
-  "sourceCommit": "414794676b45def75e51d5be0be4b578adf35424",
+  "sourceCommit": "67e1bb7a8dbdb479aabbe04365a54e36c5a039c2",
   "uncommittedSourceChanges": [
-    " M runtime/preview/install.ps1",
-    " M runtime/preview/tools/build_preview_assets.py",
     "?? runtime/preview/tools/alpha_masks.py",
-    "?? runtime/preview/tools/hoplite_b3_sources.json",
-    "?? runtime/preview/tools/refresh_hoplite.ps1",
     "?? runtime/preview/tools/refresh_unit.ps1",
-    "?? runtime/preview/tools/render_hoplite_b3.py",
     "?? runtime/preview/tools/render_unit_sprites.py",
     "?? runtime/preview/tools/unit_info.py",
     "?? runtime/preview/tools/unit_vanguard.py"
@@ -23,7 +18,7 @@
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "08638F854391A56BA8BE76FCAFD11A62734BFDCF7CADE74202C58A36B4A9D59E",
+      "sha256": "AAA6D80B367E33B2B075C900E7268A7F4B37E6E95D41752859613A3845376045",
       "bytes": 24576
     },
     {
@@ -33,33 +28,63 @@
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
-      "sha256": "606FB4463CC049706B4C8861FF3AABA19C032D27F6B806283AB01B812AE2DCD4",
-      "bytes": 63593
+      "sha256": "775914FCFC9DE4AA5F376CFC75B20397E8F30292A523C95DF8EA352A92742672",
+      "bytes": 63598
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\manifest.json",
-      "sha256": "EE99B8FB7D682CD84C02C8C39FFE50CACFEABA42CB5C7E1B7015A5F4650E1060",
+      "sha256": "D45FFC58076AFBF74CA22439ACB4B82025B0AA72AEC023027C0982A3D4658E71",
       "bytes": 7836
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
-      "sha256": "990512EE7618C0C82066D36CC5A58A46585F25DAD613E7DE1275A8857531B8D3",
-      "bytes": 3194608
+      "sha256": "E040ADB7CC8A95EBD15F931E5360DA0B2C4CAA04A1D21011083DA9C346714D64",
+      "bytes": 3189731
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page0.png",
-      "sha256": "C295705B637357BB97602808445127DF5B5E809342B43E0965F6D4F6E0B2E82D",
-      "bytes": 9528717
+      "sha256": "80635C2A6CE9BAD5DF058C38C11EC9A025CA45B80F6DE0E6FDD2807DD0E65AB2",
+      "bytes": 9508997
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
-      "sha256": "1A4D255EA4E5C54D6BCE4D5134C5DC15994A02762E789E434AE78009F3B7A7DA",
-      "bytes": 179475
+      "sha256": "1C49B0BDB4E15C809581034C9ED9D34E3810AD36A7EBD4B12C9EB0DFAB6449F6",
+      "bytes": 179124
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page1.png",
-      "sha256": "BA027551428178ADBD8B0533732FA9125B89B0AAE6224B302DAB613256198B9E",
-      "bytes": 501881
+      "sha256": "166223CAA2B50BAD89AE4C2BEFA7DD4A85CCF92D5C1D2EB5765AD02EC29FDEDB",
+      "bytes": 501273
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
+      "sha256": "4EBAFEB3C0102D6ACE1DD931C39D8A36011BD5F05CD5BE46C1E7A566B9858EDF",
+      "bytes": 132263
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\manifest.json",
+      "sha256": "9BD1721B086F55C343A623BDB3C0A9F80D23A496FFC8A5C39AFA4B95E73A1E88",
+      "bytes": 6788
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page0_m.png",
+      "sha256": "8CBF139406B39151BCCB1CFD5C96A561DC079E2D4B0BF18BA8F8DBE6C7F5E60F",
+      "bytes": 4955120
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page0.png",
+      "sha256": "B2847443F4F148092721F0E84629DE1F068725823ABD785908832CE0ED9DBAAD",
+      "bytes": 16118698
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page1_m.png",
+      "sha256": "2568A9A803DE576F82706DCA3F039E685D05331185FD449D535128D97E3B3313",
+      "bytes": 1703865
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page1.png",
+      "sha256": "57FC79427882A83D7365856928D42B785CEF49581A7DBF826E6F66941E3B3218",
+      "bytes": 5154798
     }
   ],
   "units": [
@@ -104,7 +129,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "263E05C5607BABD13150D43521C84D3B25E5A095E6849CA8853FF8E65AC67D97",
+          "framesJsonSha256": "08301D6141EFCCA09C4C34E2BAD30B959A78669F4476331E5B78D1B41F48D6D1",
           "framesHere": 64
         },
         {
@@ -121,7 +146,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "2E234F559C207E0AF0862BB4CA76ADD6F91DF5D94BE7E45D42F12FE7DF25F1F1",
+          "framesJsonSha256": "E311C38E9B5A410DA547AFA718880E57CC36B650CA61266EE306C5CFACC66C27",
           "framesHere": 192
         },
         {
@@ -138,7 +163,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "733FDCE4E5C04229AEF686C0AC85A3D25D3F40FBFFA0C6BEAA461976D9EA2484",
+          "framesJsonSha256": "845F17235CA3E1F057123044E83BEF1832185CA29CEB02D3FC593B23B9599676",
           "framesHere": 192
         },
         {
@@ -155,7 +180,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "0408279A34A264AA2889FDB5E96582B6B25791906AED4A55618AC7674973D422",
+          "framesJsonSha256": "E92661952ECB6592EC8169B574E85F4580A374BC93ECA0C63F9D2E4858EFAD32",
           "framesHere": 192
         },
         {
@@ -172,7 +197,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "626CDD239F85740958EB5E466C9A285BE4356FB3C92DD06865EB59E66F113E85",
+          "framesJsonSha256": "6F054C12926B306DBE9259711CEBD56573E0032583BBA7514B1EEB668916D34F",
           "framesHere": 120
         },
         {
@@ -189,7 +214,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "0B64FB076A3E2575A2E48E704C09C1F123AC1CFE7517EE953E4B6C7A5E0071E6",
+          "framesJsonSha256": "BA0AF76A7324BE694B602E697BE5803696720249FDC67EF44D855A0BB159C989",
           "framesHere": 30
         },
         {
@@ -206,7 +231,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "5DA5F63A3F10FCAEB86926574E4FC61FBA4CDE1C4DD4D621E91DDEFCD0668674",
+          "framesJsonSha256": "BF8E321B98DBD1C00992092B9B9307999989A2C8130E15710D0F92E4D9319180",
           "framesHere": 64
         },
         {
@@ -223,7 +248,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "3BB10D30A54E8948E6F5C576CF2D7280F5281C33A06EC86683BF8D345C500976",
+          "framesJsonSha256": "B0A3B9B6B2456060437958D5523F478DADD54690E21F17D96C3938930E41C0A1",
           "framesHere": 64
         },
         {
@@ -240,7 +265,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "E68A1DDA5D09B47B6A6A7C439753B68478EF38D510DF5C6375A785C830BDE650",
+          "framesJsonSha256": "4591AD9527D710C1CD95A6757F59C83EBACA7E3615755BF639DB74FC20FCEDB5",
           "framesHere": 64
         },
         {
@@ -257,7 +282,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "9CE367B2A7BCCAEDF1E6064B8F0F620E859BE92742238BE27B39954A46681C25",
+          "framesJsonSha256": "DDE3E2B2BDB0CE553B64C2CE37B16FD7F330799FCDD409EFD66D3A2E38EE5442",
           "framesHere": 32
         },
         {
@@ -274,7 +299,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "3B942DAF79A6C8859FE67BC9CD863890B734222CA22B9707B9AC841CA6FF3F76",
+          "framesJsonSha256": "9684CC41588780FBCCF073FCEA270B2E4EBE1DE2B8733B11FAF66D59F8EC68E9",
           "framesHere": 128
         },
         {
@@ -291,8 +316,224 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "BB09AE4CD8629D7181EDC100004F1F6BE8EF0E2A4D0C0716DF2707689F58B694",
+          "framesJsonSha256": "82FABDF8DF5340E7FF759AA945A0DE56B1E8A76DABDF8A5C2EA276DB7995DC9B",
           "framesHere": 128
+        }
+      ]
+    },
+    {
+      "unit": "Vanguard",
+      "file": "body_skirmisher",
+      "frames": 2112,
+      "inBetweens": 512,
+      "pages": 2,
+      "source": null,
+      "framesFrom": {
+        "death_arrow": 192,
+        "death_back": 192,
+        "death_forward": 192,
+        "idle_javelin": 256,
+        "idle_sword": 256,
+        "melee": 256,
+        "run_javelin": 256,
+        "run_sword": 256,
+        "throw": 256,
+        "walk_javelin": 256,
+        "walk_sword": 256
+      },
+      "replacements": [
+        {
+          "group": "death_arrow",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Death_Arrow",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "CBD53F7FE3222C534CEF9978ECC0DBD56F323028900A4773D425A96EF7365583",
+          "framesHere": 192
+        },
+        {
+          "group": "death_back",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Death_Back",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "FB2A1EAE0AAE383291D1D73C6CF308A76D495ECB778C2CB539FF6557E6DB977A",
+          "framesHere": 192
+        },
+        {
+          "group": "death_forward",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Death_Forward",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "FFD1C4C6CBCFF6D989716ED4D8CD7C3CA7D4CD4D433F219DD85E59DD95BB2203",
+          "framesHere": 192
+        },
+        {
+          "group": "idle_javelin",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Idle_Javelin",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "053A3C442AF4D02F5C260D569856BC2197CA1B7DDD72E3DAF3CB5266ED5D6EE4",
+          "framesHere": 256
+        },
+        {
+          "group": "idle_sword",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Idle_Sword",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "93B5455C4226E09637D895F09E63467AEC65E8AC2F94E1A139920217D71869BD",
+          "framesHere": 256
+        },
+        {
+          "group": "melee",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Sword_Thrust",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            },
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Sword_Swing",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "E53A5D51823B843A0F73A3448C096D6C94DC9916424F104EA56B626BD059A104",
+          "framesHere": 256
+        },
+        {
+          "group": "run_javelin",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Run_Javelin",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "2E1E11F2F9CAF96F5CA3B9176BDF676D8B87236AEBE3E0EAEABF6AD60FB46A28",
+          "framesHere": 256
+        },
+        {
+          "group": "run_sword",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Run_Sword",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "F62D43EFAF028E5411919863E30AA7D87379B174183161EE5FE7A73F9E906791",
+          "framesHere": 256
+        },
+        {
+          "group": "throw",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Throw",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "128EF660F18A6C8C28BDF1A344B6292641D661A0F575D3FA4C0E36142487EB30",
+          "framesHere": 256
+        },
+        {
+          "group": "walk_javelin",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Walk_Javelin",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "826812429C5C091BFF3A29FB6CE61EF476FCCD8BBA2BEA5982BBAB55385AB96B",
+          "framesHere": 256
+        },
+        {
+          "group": "walk_sword",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/vanguard/Vanguard_Actions.blend",
+              "action": "Vanguard_Walk_Sword",
+              "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "2F31B8676CF61E5E0E58DCA94B02FCAE8A2CA3339729B6DE55A4A61B0A93C249",
+          "framesHere": 256
         }
       ]
     }
@@ -303,11 +544,11 @@
     "existedBeforePreview": false,
     "sha256": "CDA155F5198E53F42975C427322C1FEC2E7CCAA5F855799EED8A46C1C4EE0282"
   },
-  "backup": "runtime\\preview\\backups\\20260926-070208-install",
+  "backup": "runtime\\preview\\backups\\20260926-084447-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "32 passed, 0 failed",
+    "offlineChecks": "34 passed, 0 failed",
     "otherFilesCompared": 476,
     "otherFilesChanged": []
   },
