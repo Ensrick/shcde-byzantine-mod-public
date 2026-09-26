@@ -110,6 +110,31 @@ def make_kit(ctx, state, default_fingers):
             "attack_data": str(HERE / "b3" / "data" / f"{state}.json")}
 
 
+def existing_kit(ctx, state):
+    """Reuse the committed core blend's B3 meshes and its keyed walk fingers.
+
+    Later core builders call this instead of make_kit, so no duplicate meshes
+    or .001 object names appear in Varangian_Core.blend.
+    """
+    cfg = LOADOUTS[state]
+    _payload, guard, prop_matrices = load_guard(state)
+    walk = json.loads((DATA / "walk.json").read_text(encoding="utf-8"))
+    action_name = f"Varangian_Core_Walk_{''.join(p.title() for p in state.split('_'))}"
+    digits = walk["actions"][action_name]["digit_pose_wxyz"]
+    ctx.finger_pose = {n: Quaternion(q) for n, q in digits.items()}
+    b1.apply_pose(ctx, guard)
+    pb = ctx.rig.pose.bones
+    weapon = cfg["weapon"]
+    anchors = {weapon: pb["hand_r"].matrix.inverted() @ prop_matrices[weapon],
+               "shield": pb[cfg["shield_bone"]].matrix.inverted() @ prop_matrices["shield"]}
+    objects = {weapon: bpy.data.objects[f"Varangian_Core_{state}_Weapon"],
+               "shield": bpy.data.objects[f"Varangian_Core_{state}_Shield"]}
+    return {"state": state, "cfg": cfg, "guard": guard, "digits": digits,
+            "objects": objects, "anchors": anchors,
+            "bones": {weapon: "hand_r", "shield": cfg["shield_bone"]},
+            "attack_data": str(HERE / "b3" / "data" / f"{state}.json")}
+
+
 def activate(ctx, kit, all_kits):
     """Equip a loadout for review rendering or editing in the core blend."""
     for k in all_kits.values():

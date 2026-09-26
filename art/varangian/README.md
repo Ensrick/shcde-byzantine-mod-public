@@ -43,3 +43,9 @@ The sword and one-handed axe use their B3 forms with a 0.80 m held shield.
 Walk actions have 16 phases, 16 halfway poses, eight facings and locked feet.
 Each loadout has one `review/walk_<loadout>_sheet.png` and one
 `review/walk_<loadout>_game_timing_40fps.mp4` at the carrier's inferred pace.
+
+`data/idle.json` and the three `Varangian_Core_Idle_*` actions fill the
+Swordsman's 24-phase, four-facing-pair idle block (slots 128-223). Each begins
+and ends in its B3 attack guard, with a 3 mm body lift, less than a degree of
+thorax breath and planted feet. The `review/idle_<loadout>_*` movies follow the
+carrier's full table-0 sequence at 40 Hz, including its long holds.

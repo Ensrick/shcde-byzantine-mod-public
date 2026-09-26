@@ -154,3 +154,10 @@
 - Review: `art/varangian/review/walk_danish_axe_sheet.png` and `walk_danish_axe_game_timing_40fps.mp4`; likewise `walk_sword_shield_*` and `walk_one_hand_axe_*`. Each sheet has game-camera facings 1 and 3 plus a three-quarter view. Each movie plays two 80-update cycles at 40 fps.
 - Validation: all three use 32 gait samples with 0 mm planted drift. Danish right/left grip miss is 0 mm and wrist bend 5.7°/0.46°; the other two right grips miss by 0 mm with wrist bend below 1°. The one-handed axe elbow moves at most 6.4 mm per sample with a 2.3 mm kink.
 - Choice: the Swordsman's roughly two-second walk cadence is inferred from its speed table without a live trace. Each loadout needs its own preview atlas or selection; no game was launched, and no sprites or team colour were made.
+
+## Fifth list, 2b. Varangian idle — complete
+
+- Added three 24-phase Swordsman idle actions to `art/varangian/Varangian_Core.blend` and `data/idle.json`, one per B3 loadout. Each begins and ends at its attack guard, retains the same weapon and shield props, and adds a 3 mm pelvis lift with less than 1° of thorax breathing.
+- Review: `art/varangian/review/idle_danish_axe_sheet.png` and `idle_danish_axe_game_timing_40fps.mp4`; likewise `idle_sword_shield_*` and `idle_one_hand_axe_*`. The sheets show game facings 1 and 3 plus a three-quarter view. Each movie plays the full native table-0 idle at 40 fps: 192 entries × 3 updates = 576 frames (14.4 s).
+- Validation: planted ankle drift is at most 0.002 mm, both Danish grip misses and the other two right-hand grip misses are 0 mm; maximum right wrist bends are 5.7°, 0.86°, and 0.4°.
+- Choice: the near-still motion follows the author's subtle-breathing note. Table 0 is one of four carrier idle schedules, chosen by unit index; the pose set covers all 24 phases and four facing pairs. No game was launched or sprites made.
