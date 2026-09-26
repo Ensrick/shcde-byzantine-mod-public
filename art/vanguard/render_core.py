@@ -117,7 +117,52 @@ if state in ('walk','run','idle'):
         manifest['kits'][kit] = {'keys':keys,'views':views,'updates_primary_x':list(duration),
                                  'movie_frames':sum(duration)*32//len(duration)*repeats}
 else:
-    raise RuntimeError('Death renderer will be added for its item.')
+    report = json.loads((c.HERE/'deaths_report.json').read_text('utf8'))
+    keys = [1,4,7,10,14,18,22,24]
+    manifest['kinds'] = {}
+    copies={key:c.bpy.data.objects['Vanguard_Death_'+key.capitalize()]
+            for key in ('shield','sword','javelin','spare_b','spare_c')}
+    arrow=c.bpy.data.objects['Vanguard_Death_Arrow']
+    blood=c.bpy.data.objects['Vanguard_Death_Blood']
+    for obj in (c.SHIELD,c.SWORD,c.JAVELIN,*c.SPARES):obj.hide_render=True
+    for kind in ('arrow','back','forward'):
+        spec=report['kinds'][kind]
+        c.ac.play(c.RIG,c.bpy.data.actions[spec['action']])
+        for obj in copies.values():obj.hide_render=True
+        for key,action_name in spec['prop_actions'].items():
+            c.ac.play(copies[key],c.bpy.data.actions[action_name])
+            copies[key].hide_render=False
+        arrow.hide_render=kind!='arrow'
+        blood.location=spec['blood_at']
+        outdir=work/kind
+        outdir.mkdir(exist_ok=True)
+        views={'3q':{},'g1':{},'g3':{}}
+        cam,size=camera('3q',4.4,130.0)
+        allpaths=[]
+        for frame in range(1,25):
+            scene.frame_set(frame)
+            blood.hide_render=frame<22
+            blood.scale=(0.55+0.225*max(0,frame-22),)*3
+            path=outdir/f'3q_{frame:02d}.png'
+            c.backup(path)
+            gk.render_png(cam,path,size)
+            allpaths.append(str(path))
+            if frame in keys:views['3q'][str(frame)]=str(path)
+        for view in ('g1','g3'):
+            cam,game_size=camera(view,4.4,57.37)
+            for frame in keys:
+                scene.frame_set(frame)
+                blood.hide_render=frame<22
+                blood.scale=(0.55+0.225*max(0,frame-22),)*3
+                path=outdir/f'{view}_{frame:02d}.png'
+                c.backup(path)
+                gk.render_png(cam,path,game_size)
+                views[view][str(frame)]=str(path)
+        for frame,path in enumerate(allpaths,1):
+            movie_paths.append(path)
+            movie_counts.append(12 if frame==24 else 3)
+        manifest['kinds'][kind]={'keys':keys,'views':views,'movie_frames':81,
+                                 'slots':spec['slots'],'kit':spec['kit']}
 path,frames = movie(movie_paths,size,movie_counts)
 manifest['movie'] = path
 manifest['movie_frames'] = frames

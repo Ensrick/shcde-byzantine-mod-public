@@ -1,4 +1,4 @@
-"""One labelled contact sheet for a two-kit Vanguard movement item."""
+"""One labelled contact sheet for a Vanguard core item."""
 import json
 import sys
 from pathlib import Path
@@ -10,8 +10,8 @@ m = json.loads((HERE/'_work'/state/'review_manifest.json').read_text('utf8'))
 font = ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18)
 small = ImageFont.truetype('C:/Windows/Fonts/arial.ttf',15)
 rows = []
-for kit in ('javelin','sword'):
-    spec = m['kits'][kit]
+groups = m['kinds'] if state=='deaths' else m['kits']
+for kit,spec in groups.items():
     for view,caption,scale in (('g1','GAME CAMERA FACING 1 · 57.37 PX/M · 3×',3),
                                ('g3','GAME CAMERA FACING 3 · 57.37 PX/M · 3×',3),
                                ('3q','THREE-QUARTER',1)):
@@ -36,9 +36,10 @@ for label,keys,imgs in rows:
     for i,(frame,im) in enumerate(zip(keys,imgs)):
         x = 20+i*(cell_w+10)+(cell_w-im.width)//2
         sheet.paste(im,(x,y))
-        caption = (('A' if frame<=16 else 'B')+f'{(frame-1)%16+1:02d}'
-                   if state=='idle' else
-                   f'{(frame-1)//2:02d}' + ('x' if frame%2==0 else ''))
+        caption = (f'{frame:02d}' if state=='deaths' else
+                   (('A' if frame<=16 else 'B')+f'{(frame-1)%16+1:02d}'
+                    if state=='idle' else
+                    f'{(frame-1)//2:02d}' + ('x' if frame%2==0 else '')))
         d.text((x,y+row_h+2),caption,font=small,fill=(221,214,201))
     y += row_h+27
 out = HERE/'review'/f'{state}_sheet.png'

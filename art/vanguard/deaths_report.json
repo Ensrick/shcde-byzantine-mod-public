@@ -1,0 +1,128 @@
+{
+  "carrier": {
+    "facings": 8,
+    "phases": 24,
+    "updates_per_phase": 3,
+    "last_phase_extra_entries": 3,
+    "total_updates": 81
+  },
+  "arrow": {
+    "length_m": 1.0,
+    "diameter_m": 0.044
+  },
+  "kinds": {
+    "arrow": {
+      "action": "Vanguard_Death_Arrow",
+      "source": "art/hoplite/actions/b3/death_back_arrow.json",
+      "kit": "javelin",
+      "slots": "1752-1943",
+      "prop_actions": {
+        "shield": "Vanguard_Death_Arrow_Shield_Fall",
+        "javelin": "Vanguard_Death_Arrow_Javelin_Fall",
+        "spare_b": "Vanguard_Death_Arrow_Spare_b_Fall",
+        "spare_c": "Vanguard_Death_Arrow_Spare_c_Fall"
+      },
+      "release_phases": {
+        "shield": 2,
+        "javelin": 6,
+        "spare_b": 3,
+        "spare_c": 3
+      },
+      "blood_at": [
+        0.0083,
+        0.52035,
+        0.008
+      ],
+      "source_body_max_step_deg": 48.85,
+      "body_max_step_deg": 39.64,
+      "active_body_bones": 21,
+      "body_floor": {
+        "body_lift_max_mm": 62.5,
+        "lowest_before_mm": -61.5,
+        "lifted_for": [
+          "Byzantine_Padded_Sleeve_R",
+          "Male_Peasant_Feet",
+          "Sol_Lamellar_Plates"
+        ],
+        "skirt_lowest_mm": -160.4
+      },
+      "gear_lowest_settled_mm": {
+        "shield": 6.0,
+        "javelin": 6.0,
+        "spare_b": 6.0,
+        "spare_c": 6.0
+      }
+    },
+    "back": {
+      "action": "Vanguard_Death_Back",
+      "source": "art/hoplite/actions/b3/death_back.json",
+      "kit": "sword",
+      "slots": "1944-2135",
+      "prop_actions": {
+        "shield": "Vanguard_Death_Back_Shield_Fall",
+        "sword": "Vanguard_Death_Back_Sword_Fall"
+      },
+      "release_phases": {
+        "shield": 2,
+        "sword": 6
+      },
+      "blood_at": [
+        0.0083,
+        0.52035,
+        0.008
+      ],
+      "source_body_max_step_deg": 48.85,
+      "body_max_step_deg": 39.64,
+      "active_body_bones": 21,
+      "body_floor": {
+        "body_lift_max_mm": 62.5,
+        "lowest_before_mm": -61.5,
+        "lifted_for": [
+          "Byzantine_Padded_Sleeve_R",
+          "Male_Peasant_Feet",
+          "Sol_Lamellar_Plates"
+        ],
+        "skirt_lowest_mm": -160.4
+      },
+      "gear_lowest_settled_mm": {
+        "shield": 6.0,
+        "sword": 6.0
+      }
+    },
+    "forward": {
+      "action": "Vanguard_Death_Forward",
+      "source": "art/hoplite/actions/b3/death_forward.json",
+      "kit": "sword",
+      "slots": "2172-2363",
+      "prop_actions": {
+        "shield": "Vanguard_Death_Forward_Shield_Fall",
+        "sword": "Vanguard_Death_Forward_Sword_Fall"
+      },
+      "release_phases": {
+        "shield": 2,
+        "sword": 6
+      },
+      "blood_at": [
+        0.09066,
+        -0.52442,
+        0.008
+      ],
+      "source_body_max_step_deg": 32.39,
+      "body_max_step_deg": 33.97,
+      "active_body_bones": 21,
+      "body_floor": {
+        "body_lift_max_mm": 4.5,
+        "lowest_before_mm": -3.5,
+        "lifted_for": [
+          "Male_Peasant_Feet",
+          "Male_Peasant_Legs"
+        ],
+        "skirt_lowest_mm": -9.9
+      },
+      "gear_lowest_settled_mm": {
+        "shield": 6.0,
+        "sword": 6.0
+      }
+    }
+  }
+}
