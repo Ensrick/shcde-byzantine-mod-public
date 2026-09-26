@@ -9,14 +9,14 @@ The Hoplite uses the Pikeman carrier. The installed game's `Stronghold Crusader 
 | Carrier family | Count | Intended event | Confidence / open detail |
 | --- | ---: | --- | --- |
 | `Pike_S` | 6 | Unit selected / awaiting orders | Strong inference from family name and existing native Archer selection audit; Pikeman-specific queue not yet traced. |
-| `Pike_M` | 5 | Movement order acknowledgement | Strong inference; the local silent native Archer audit proves speech category 6 is move, but not this carrier's exact category. |
+| `Pike_M` | 5 | Movement order acknowledgement; `M5` is the long-distance response | Native Pikeman table and move caller audited; `M4` has a separate fallback branch whose exact meaning is still provisional. |
 | `Pike_ATKS` | 4 | Attack response, probably when ordered against a stronger target | **Provisional** interpretation of `S`; verify native category and target-strength rule. Lines are safe as general defensive attack responses. |
 | `Pike_ATKW` | 4 | Attack response, probably when ordered against a weaker target | **Provisional** interpretation of `W`; verify native category and target-strength rule. Lines are safe as general assertive attack responses. |
 | `Pike_Disband` | 1 | Dismiss/disband | Strong inference from filename; exact in-game trigger not audited. |
 | `Pike_Ladder` | 3 | Ladder order | Filename confirms a speech family, but current Pikeman carrier research says it has **no ladder-climb animation state**. The author's requested ladder feature may need a new trigger as well as art. |
 | `Pike_Moat` | 3 | Moat-work order | Strong inference; use neutral wording because the same animation block plays forward for digging and backward for filling. Exact speech trigger not audited. |
 
-The numbers within a family are **alternate takes**, not distinct, known commands. The script therefore varies the acknowledgement without pretending that `S1` means a different button from `S2`. The actor should leave roughly 100–200 ms of clean lead and tail, keep each line short enough for a game bark, and pronounce **Πόλη** as a proper name for Constantinople.
+Selection lines and most attack lines within a family are **alternate takes**, not distinct, known commands. Movement is an exception: `M5` is chosen for long-distance orders. The actor should leave roughly 100–200 ms of clean lead and tail, keep each line short enough for a game bark, and pronounce **Πόλη** as a proper name for Constantinople.
 
 ## Required carrier slots — 26 WAVs
 
@@ -32,7 +32,7 @@ The numbers within a family are **alternate takes**, not distinct, known command
 | `Pike_M2.wav` | `Hoplite_M2.wav` | [Short and brisk.] Στη θέση μας. | To our position. |
 | `Pike_M3.wav` | `Hoplite_M3.wav` | [Even pace.] Με σταθερό βήμα. | At a steady pace. |
 | `Pike_M4.wav` | `Hoplite_M4.wav` | [Resolute.] Κρατούμε τη γραμμή. | We hold the line. |
-| `Pike_M5.wav` | `Hoplite_M5.wav` | [Respectful, immediate.] Όπως διατάξατε. | As ordered. |
+| `Pike_M5.wav` | `Hoplite_M5.wav` | [Noting the distance, unshaken; brisk marching order.] Μακρύς ο δρόμος, μα προχωρούμε! | The road is long, but we advance! |
 | `Pike_ATKS1.wav` | `Hoplite_ATKS1.wav` | [Urgent but controlled command to comrades.] Κλείστε τις τάξεις! | Close ranks! |
 | `Pike_ATKS2.wav` | `Hoplite_ATKS2.wav` | [Firm, protective.] Ασπίδες μπροστά! | Shields forward! |
 | `Pike_ATKS3.wav` | `Hoplite_ATKS3.wav` | [Determined; stress the last word.] Κρατήστε τη γραμμή! | Hold the line! |
