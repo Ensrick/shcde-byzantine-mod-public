@@ -1,0 +1,137 @@
+{
+ "blender": "4.4.0",
+ "base": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+ "base_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+ "install": {
+  "bones": {
+   "skirt_front_l_1": {
+    "length_m": 0.1708,
+    "thigh": "thigh_l"
+   },
+   "skirt_front_l_2": {
+    "length_m": 0.1681,
+    "thigh": "thigh_l"
+   },
+   "skirt_fside_l_1": {
+    "length_m": 0.1701,
+    "thigh": "thigh_l"
+   },
+   "skirt_fside_l_2": {
+    "length_m": 0.1682,
+    "thigh": "thigh_l"
+   },
+   "skirt_sidef_l_1": {
+    "length_m": 0.1655,
+    "thigh": "thigh_l"
+   },
+   "skirt_sidef_l_2": {
+    "length_m": 0.1679,
+    "thigh": "thigh_l"
+   },
+   "skirt_sideb_l_1": {
+    "length_m": 0.1671,
+    "thigh": "thigh_l"
+   },
+   "skirt_sideb_l_2": {
+    "length_m": 0.1678,
+    "thigh": "thigh_l"
+   },
+   "skirt_back_l_1": {
+    "length_m": 0.1663,
+    "thigh": "thigh_l"
+   },
+   "skirt_back_l_2": {
+    "length_m": 0.1674,
+    "thigh": "thigh_l"
+   },
+   "skirt_front_r_1": {
+    "length_m": 0.1708,
+    "thigh": "thigh_r"
+   },
+   "skirt_front_r_2": {
+    "length_m": 0.1681,
+    "thigh": "thigh_r"
+   },
+   "skirt_fside_r_1": {
+    "length_m": 0.1709,
+    "thigh": "thigh_r"
+   },
+   "skirt_fside_r_2": {
+    "length_m": 0.1682,
+    "thigh": "thigh_r"
+   },
+   "skirt_sidef_r_1": {
+    "length_m": 0.1657,
+    "thigh": "thigh_r"
+   },
+   "skirt_sidef_r_2": {
+    "length_m": 0.1679,
+    "thigh": "thigh_r"
+   },
+   "skirt_sideb_r_1": {
+    "length_m": 0.1671,
+    "thigh": "thigh_r"
+   },
+   "skirt_sideb_r_2": {
+    "length_m": 0.1678,
+    "thigh": "thigh_r"
+   },
+   "skirt_back_r_1": {
+    "length_m": 0.1663,
+    "thigh": "thigh_r"
+   },
+   "skirt_back_r_2": {
+    "length_m": 0.1674,
+    "thigh": "thigh_r"
+   }
+  },
+  "skirt_vertices": 194,
+  "liner_vertices": 24
+ },
+ "baked": {
+  "Byzantine_Spear_Guard_Idle": 61,
+  "Byzantine_Spear_Underarm_Thrust": 37,
+  "Byzantine_Walk_Carry": 33,
+  "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": 33,
+  "Idle_Loop_Shared_Retargeted": 61,
+  "Idle_Loop_Shared_Soldier": 61,
+  "Idle_Loop_Shared_Upright": 61,
+  "Walk_Loop_Shared_Retargeted": 33,
+  "Walk_Loop_Shared_Upright": 33
+ },
+ "checks": {
+  "source_bones_unchanged": true,
+  "bones_added": [
+   "skirt_back_l_1",
+   "skirt_back_l_2",
+   "skirt_back_r_1",
+   "skirt_back_r_2",
+   "skirt_front_l_1",
+   "skirt_front_l_2",
+   "skirt_front_r_1",
+   "skirt_front_r_2",
+   "skirt_fside_l_1",
+   "skirt_fside_l_2",
+   "skirt_fside_r_1",
+   "skirt_fside_r_2",
+   "skirt_sideb_l_1",
+   "skirt_sideb_l_2",
+   "skirt_sideb_r_1",
+   "skirt_sideb_r_2",
+   "skirt_sidef_l_1",
+   "skirt_sidef_l_2",
+   "skirt_sidef_r_1",
+   "skirt_sidef_r_2"
+  ],
+  "weights_changed": {
+   "Byzantine_Mail_Front_Slit_Liner": 24,
+   "Male_Peasant_Body": 194
+  },
+  "standing_mesh_max_change_m": 1.1920928955078125e-07,
+  "body_keys_unchanged": true,
+  "bake_replay_max_error": 5.960464477539063e-08,
+  "temporal_filter_max_tip_shift_m": 0.03317242014183868
+ },
+ "saved": "art/shared_humanoid/candidates/skirt_fix/Byzantine_Spearman_SkirtFix_CANDIDATE.blend",
+ "seconds": 60.8
+}

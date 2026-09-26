@@ -1,0 +1,6 @@
+# Re-run outputs: cached poses and per-frame arrays, cloth bakes, logs and the individual review
+# panels (the composed sheets in review/ are the reviewed copies).
+out/
+review/_panels/
+*.blend1
+__pycache__/
