@@ -48,6 +48,7 @@ DROP = {"vanguard": ("javelin_0", "javelin_1", "javelin_2", "sword", "scabbard")
 # the kite 0.30 m lower (at the ladder's height its top stood out past his head as he bent over); the dig
 # moves the gear further out until it clears him in every phase
 STOW = {"vanguard": (0.062, 2.0, (-0.30, 0.76), -0.30, 0.0), "sentinel": (-0.05, -6.0, (-0.25, 0.80), 0.0, -0.10)}
+HIP = (0.0, 0.0)            # the Sentinel's quiver starts at Sol's place (his thigh does not rise as on the ladder)
 STAND_OFF = {"step": 0.005, "max": 0.15}
 # B3 key phase -> Archer phase: dig 2-10 (B3 lever 7-8 and break out 9 at 8-10), lift 11-13 (B3 lift 10 and
 # swing 11), throw 14 and the clods in 15 (B3 throw 12, follow 13), back at 16 (B3 15; B3 14 dropped)
@@ -142,25 +143,40 @@ def soil(ctx, shovel_mats):
     return shovel, b2.PhaseObjects(ctx, mats, visible)
 
 
-def back_hits(ctx, kit, phases):
-    """Triangle pairs between the gear on his back and his body, summed over the phases."""
-    back = [kit[k] for k in sm.BACK_GEAR[UNIT] if k in kit]
+def hits(ctx, objs, phases):
+    """Triangle pairs between the objects and his body, summed over the phases."""
     total = 0
     for p in phases:
         b1.apply_pose(ctx, p)
-        total += sum(sum(vc.overlaps(ctx, o).values()) for o in back)
+        total += sum(sum(vc.overlaps(ctx, o).values()) for o in objs)
     return total
 
 
-def fit_back(ctx, base, kit, phases):
-    """Move the gear on his back out (along his standing back's normal) until it clears him in every phase.
-    Returns the distance moved (m)."""
-    back = [kit[k] for k in sm.BACK_GEAR[UNIT] if k in kit]
-    moved = 0.0
-    while back_hits(ctx, kit, phases) and moved < STAND_OFF["max"]:
+def fit_swing(ctx, base, obj, phases, away, top=0.23, step=2.0, limit=30.0):
+    """Swing a hanging piece (the quiver) about its top (local z `top`, at the belt) so its lower end goes
+    toward the standing direction `away`, until it clears him in every phase. Returns the angle (deg)."""
+    angle = 0.0
+    while hits(ctx, [obj], phases) and angle < limit:
         b1.apply_pose(ctx, base)
-        for o in back:
-            o.matrix_world = Matrix.Translation(uvec(fwd=-STAND_OFF["step"])) @ o.matrix_world
+        m = obj.matrix_world
+        z = m.to_3x3().col[2].normalized()
+        pivot = m @ Vector((0.0, 0.0, top))
+        axis = away.normalized().cross(z).normalized()
+        obj.matrix_world = (Matrix.Translation(pivot) @ Matrix.Rotation(math.radians(step), 4, axis)
+                            @ Matrix.Translation(-pivot) @ m)
+        bpy.context.view_layer.update()
+        angle += step
+    return angle
+
+
+def fit_out(ctx, base, objs, phases, away):
+    """Move the objects out (the standing direction `away`) until they clear him in every phase. Returns the
+    distance moved (m)."""
+    moved = 0.0
+    while hits(ctx, objs, phases) and moved < STAND_OFF["max"]:
+        b1.apply_pose(ctx, base)
+        for o in objs:
+            o.matrix_world = Matrix.Translation(away.normalized() * STAND_OFF["step"]) @ o.matrix_world
         bpy.context.view_layer.update()
         moved += STAND_OFF["step"]
     return round(moved, 3)
@@ -181,9 +197,12 @@ def checks(ctx, kit, shovel, extras, phases):
         touch = {o.name: n for o in body if (n := b2.overlap_count(shovel, o))}
         if n := b2.overlap_count(shovel, arms, ~hands):
             touch["arms without the hands"] = n
+        names = list(kit)
         out.append({"shovel_body": touch,
                     "kit_body": sm.kit_overlaps(ctx, kit),
                     "shovel_kit": {k: n for k, o in kit.items() if (n := b2.overlap_count(shovel, o))},
+                    "kit_kit": {f"{a}|{b}": n for m, a in enumerate(names) for b in names[m + 1:]
+                                if {a, b} != {"bow", "bowstring"} and (n := b2.overlap_count(kit[a], kit[b]))},
                     "lowest_mm": b1.lowest_mm(ctx, p)})
     extras.restore()
     j = [b1.joints(ctx, p) for p in phases]
@@ -221,9 +240,11 @@ def main():
                  "soil_on": list(SOIL_ON[UNIT]), "clods_on": list(CLODS_ON[UNIT]), "carrier": CARRIER[UNIT]})
     print("## grip", grip)
     b1.apply_pose(ctx, body.base)
-    kit = sm.drop(ctx, sm.stow_kit(ctx, UNIT, *STOW[UNIT]), DROP[UNIT])
-    moved = fit_back(ctx, body.base, kit, phases)
-    print("## back gear moved out", moved, "m; hits left", back_hits(ctx, kit, phases))
+    kit = sm.drop(ctx, sm.stow_kit(ctx, UNIT, *STOW[UNIT], hip=HIP), DROP[UNIT])
+    back = [kit[k] for k in sm.BACK_GEAR[UNIT] if k in kit]
+    moved = fit_out(ctx, body.base, back, phases, uvec(fwd=-1.0))
+    hip = fit_swing(ctx, body.base, kit["quiver"], phases, uvec(fwd=-0.5, right=1.0)) if "quiver" in kit else 0.0
+    print("## back gear moved out", moved, "m; quiver swung", hip, "deg; hits left", hits(ctx, list(kit.values()), phases))
     shovel, extras = soil(ctx, shovel_mats)
     ck, steps = checks(ctx, kit, shovel, extras, phases)
     print("## checks", ck)
@@ -248,8 +269,9 @@ def main():
                            f"0.30 m lower than for the ladder (there its top stood out past his head as he bent over) "
                            f"and {moved * 1000:.0f} mm further out, clear of his bent back.",
                 "sentinel": f"Kit: the shovel in place of his bow in hand; the bow stays slung across the shield on his "
-                            f"back (as the native Archer frames show), the quiver at his right hip, as for the ladder; "
-                            f"the back gear moved out {moved * 1000:.0f} mm more to clear his bent back."}[UNIT]
+                            f"back (as the native Archer frames show) and the quiver at his right hip, as for the ladder; "
+                            f"the back gear {moved * 1000:.0f} mm further out and the quiver's foot swung {hip:.0f} deg "
+                            f"out about its mouth, clear of him bent over."}[UNIT]
     notes = [f"{kit_note} Motion: {source}.",
              f"Grip as the Hoplite B3 dig: left hand over the shaft at its top, right hand under it lower down; wrists "
              f"at most right {grip['right_wrist_deg_max']:.0f} deg, left {grip['left_wrist_deg_max']:.0f} deg; grips within "

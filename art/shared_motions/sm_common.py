@@ -106,13 +106,14 @@ def build_scabbard(ctx, name="SM_Sword_Scabbard"):
     return obj
 
 
-def stow_kit(ctx, unit, toward=0.0, tilt=0.0, pivot=(-0.30, 0.76), lift=0.0, side=0.0):
+def stow_kit(ctx, unit, toward=0.0, tilt=0.0, pivot=(-0.30, 0.76), lift=0.0, side=0.0, hip=(-0.05, 0.06)):
     """Sol's props for `unit`, stowed for climbing and digging, bone-parented on the current (standing)
     pose. A motion that leans the chest in or lifts the arms changes the gap behind the gear on his back
     from the one it has standing: `toward` (m) moves that gear closer (- away), `lift` (m) up, `side` (m)
     to his right, `tilt` (deg) turns its top in (- out) about a cross axis through `pivot` (fwd, up m,
-    standing). Returns {name: object}."""
-    out = _stow(ctx, unit)
+    standing). `hip` (fwd, right m) moves the Sentinel's quiver from Sol's place (the ladder's default: at
+    Sol's place the lifted thigh and the shield's rim met it). Returns {name: object}."""
+    out = _stow(ctx, unit, hip)
     if toward or tilt or lift or side:
         p = uvec(fwd=pivot[0], up=pivot[1])
         move = (Matrix.Translation(uvec(fwd=toward, right=side, up=lift) + p)
@@ -123,7 +124,7 @@ def stow_kit(ctx, unit, toward=0.0, tilt=0.0, pivot=(-0.30, 0.76), lift=0.0, sid
     return out
 
 
-def _stow(ctx, unit):
+def _stow(ctx, unit, hip):
     src = load_objects(UNITS[unit]["kit"], UNITS[unit]["props"])
     out = {}
     if unit == "vanguard":
@@ -151,8 +152,7 @@ def _stow(ctx, unit):
     else:
         out["shield"] = attach(ctx, src["Sentinel_Shield_Back"], "spine_03", None, "SM_Sentinel_Shield_Back")
         out["quiver"] = attach(ctx, src["Sentinel_Hip_Quiver"], "pelvis", None, "SM_Sentinel_Quiver")
-        # a little back and out: at Sol's place the lifted thigh and the shield's rim met it
-        out["quiver"].matrix_world = Matrix.Translation(uvec(fwd=-0.05, right=0.06)) @ out["quiver"].matrix_world
+        out["quiver"].matrix_world = Matrix.Translation(uvec(fwd=hip[0], right=hip[1])) @ out["quiver"].matrix_world
         # the bow flat across the shield's face (its board 0.035-0.04 m out from the centre, the bow 0.026 m
         # thick), upper tip over his right shoulder, lower at his left hip, the string above and to his left
         # (below, its upper tip met the quiver's arrows)

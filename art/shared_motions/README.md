@@ -12,6 +12,7 @@ and copies the props from `art/vanguard/Vanguard_Actions.blend` or `art/sentinel
 | `sm_dig.py` | Dig and fill moat, recycled from the Hoplite B3 dig |
 | `sm_sheet.py` | Review sheet composer (system Python with Pillow) |
 | `data/ladder.json` | The climb (12 phases) and the fall (8 phases), shared by both units |
+| `data/dig_sentinel.json` | The Sentinel's 16-phase dig (the Vanguard's is the Hoplite B3 dig as saved) |
 | `review/<motion>_<unit>_sheet.png`, `review/<motion>_<unit>_game_timing_40fps.mp4` | Review output per motion and unit |
 
 Run from the repository root (Blender 4.4, headless):
@@ -63,5 +64,14 @@ The same with `sentinel`, and with `sm_dig.py` / `dig_<unit>`. Add `build` to re
   appear to have a shovel instead of a weapon"). His kite shield is on his back 0.30 m lower than for
   the ladder (there its top stood out past his head as he bent over) and 30 mm further out than the
   ladder's place, clear of his bent back in every phase.
+- **Sentinel:** the Archer's dig (slots 1048-1175, 16 phases, delay 3, dig 1-16, fill 16-1, the sound at
+  phase 6 digging and 11 filling; the native frames show 1 stand, 2-10 dig, 11-13 lift, 14-15 throw
+  with the clods in 15, 16 back to standing, the bow slung on the back) has one phase more and its own
+  timing, so the B3 keys are moved to those phases (`KEY_MAP` in `sm_dig.py`) and the loop is solved
+  again with the B3 tools at 16 phases (`data/dig_sentinel.json`). The shovel is in his hands; the bow
+  stays slung across the shield on his back as the native frames show; the back gear sits 10 mm
+  further out than for the ladder and the quiver at Sol's place with its foot swung 14 deg out about
+  its mouth, clear of him bent over. The return from the throw to standing is one phase (15 to 16), the
+  largest move of the loop (19.4 game px).
 - As in the Hoplite B3 dig, the shaft presses into his left sleeve by the wrist in most phases, and the
-  wrists bend up to 43 deg (right, under the shaft) and 24 deg (left); both are inherited.
+  wrists bend up to 43 deg (right, under the shaft) and 24-26 deg (left); both are inherited.
