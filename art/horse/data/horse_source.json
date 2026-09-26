@@ -1,0 +1,419 @@
+{
+ "source": {
+  "file": "art/horse/assets/Horse.blend",
+  "sha256": "56cb97026a6f4dbd9024e94cc58784e94e635042e4686b4c2344bf1eba715e01",
+  "blender_version_saved": "2.79"
+ },
+ "scale_from_source": 0.408201,
+ "withers_source_units": 3.6634,
+ "matrix": [
+  [
+   0.408201,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.408201,
+   0.0,
+   -0.043672
+  ],
+  [
+   0.0,
+   0.0,
+   0.408201,
+   0.00158
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "size": {
+  "withers_m": 1.5,
+  "withers_point_m": [
+   -0.0,
+   -0.5247,
+   1.497
+  ],
+  "head_top_m": 1.966,
+  "length_nose_to_tail_m": 2.317,
+  "width_m": 0.576,
+  "lowest_mm": 1.0,
+  "hoof_columns_m": {
+   "FL": [
+    0.171,
+    -0.64
+   ],
+   "FR": [
+    -0.171,
+    -0.64
+   ],
+   "HL": [
+    0.171,
+    0.64
+   ],
+   "HR": [
+    -0.171,
+    0.64
+   ]
+  },
+  "front_to_hind_hooves_m": 1.28
+ },
+ "mesh": {
+  "vertices": 1093,
+  "triangles": 2182,
+  "materials": [
+   "Main",
+   "Main_Dark",
+   "Main_Light",
+   "Hooves",
+   "Hair",
+   "Muzzle",
+   "Eye_White",
+   "Eye_Black"
+  ]
+ },
+ "bones": 50,
+ "location_keys_scaled": 6072,
+ "actions": {
+  "Attack_Headbutt": [
+   0.0,
+   31.0
+  ],
+  "Attack_Kick": [
+   0.0,
+   30.0
+  ],
+  "Death": [
+   0.0,
+   30.0
+  ],
+  "Eating": [
+   0.0,
+   180.0
+  ],
+  "Gallop": [
+   0.0,
+   18.0
+  ],
+  "Gallop_Jump": [
+   0.0,
+   44.0
+  ],
+  "Idle": [
+   0.0,
+   100.0
+  ],
+  "Idle_2": [
+   0.0,
+   100.0
+  ],
+  "Idle_Headlow": [
+   0.0,
+   100.0
+  ],
+  "Idle_HitReact_Left": [
+   0.0,
+   20.0
+  ],
+  "Idle_HitReact_Right": [
+   0.0,
+   20.0
+  ],
+  "Jump_toIdle": [
+   0.0,
+   52.0
+  ],
+  "Walk": [
+   0.0,
+   35.0
+  ]
+ },
+ "replay_vs_source": {
+  "per_action_mesh_bones_mm": {
+   "Attack_Headbutt": [
+    0.006,
+    0.006
+   ],
+   "Attack_Kick": [
+    0.007,
+    0.006
+   ],
+   "Death": [
+    0.009,
+    0.009
+   ],
+   "Eating": [
+    0.007,
+    0.007
+   ],
+   "Gallop": [
+    0.013,
+    0.012
+   ],
+   "Gallop_Jump": [
+    30.372,
+    34.842
+   ],
+   "Idle": [
+    0.008,
+    0.008
+   ],
+   "Idle_2": [
+    0.006,
+    0.006
+   ],
+   "Idle_Headlow": [
+    0.006,
+    0.006
+   ],
+   "Idle_HitReact_Left": [
+    0.007,
+    0.006
+   ],
+   "Idle_HitReact_Right": [
+    0.006,
+    0.006
+   ],
+   "Jump_toIdle": [
+    0.013,
+    0.012
+   ],
+   "Walk": [
+    0.006,
+    0.006
+   ]
+  },
+  "mesh_mm_max_used": 0.013,
+  "note": "first, middle and last frame of every action against M x the source",
+  "samples": 39
+ },
+ "gaits": {
+  "Walk": {
+   "action": "Walk",
+   "first": 0,
+   "cycle_frames": 35,
+   "cycle_s": 1.167,
+   "footfall_order": [
+    "left hind @ 6.50",
+    "left fore @ 14.00",
+    "right hind @ 24.50",
+    "right fore @ 33.25"
+   ],
+   "hooves": {
+    "FL": {
+     "stance": [
+      {
+       "touchdown_frame": 14.0,
+       "frames": 19.75,
+       "speed_m_s": 0.917,
+       "slip_mm": 77.7,
+       "inst_speed_m_s": [
+        -1.057,
+        2.566
+       ],
+       "lowest_mm": -1.0
+      }
+     ],
+     "duty": 0.564,
+     "lift_mm_max": 230.3
+    },
+    "FR": {
+     "stance": [
+      {
+       "touchdown_frame": 33.25,
+       "frames": 20.0,
+       "speed_m_s": 0.872,
+       "slip_mm": 75.2,
+       "inst_speed_m_s": [
+        -0.764,
+        3.562
+       ],
+       "lowest_mm": -2.7
+      }
+     ],
+     "duty": 0.571,
+     "lift_mm_max": 230.3
+    },
+    "HL": {
+     "stance": [
+      {
+       "touchdown_frame": 6.5,
+       "frames": 21.5,
+       "speed_m_s": 1.447,
+       "slip_mm": 162.0,
+       "inst_speed_m_s": [
+        -0.608,
+        3.02
+       ],
+       "lowest_mm": -5.1
+      }
+     ],
+     "duty": 0.614,
+     "lift_mm_max": 143.0
+    },
+    "HR": {
+     "stance": [
+      {
+       "touchdown_frame": 24.5,
+       "frames": 21.5,
+       "speed_m_s": 1.442,
+       "slip_mm": 160.2,
+       "inst_speed_m_s": [
+        -0.608,
+        3.794
+       ],
+       "lowest_mm": -5.1
+      }
+     ],
+     "duty": 0.614,
+     "lift_mm_max": 144.1
+    }
+   },
+   "ground_speed_m_s": 1.179,
+   "stride_m": 1.376,
+   "stride_speed_at_0p8s_m_s": 1.72,
+   "loop": {
+    "end_vs_start_bones_mm": 0.0,
+    "end_vs_start_mesh_mm": 0.0,
+    "seam_step_mm": 53.2,
+    "inner_step_mm": [
+     47.3,
+     73.1,
+     150.0
+    ]
+   }
+  },
+  "Gallop": {
+   "action": "Gallop",
+   "first": 0,
+   "cycle_frames": 18,
+   "cycle_s": 0.6,
+   "footfall_order": [
+    "right hind @ 6.50",
+    "left hind @ 9.50",
+    "right fore @ 13.75",
+    "left fore @ 17.00"
+   ],
+   "hooves": {
+    "FL": {
+     "stance": [
+      {
+       "touchdown_frame": 17.0,
+       "frames": 4.25,
+       "speed_m_s": 3.332,
+       "slip_mm": 44.3,
+       "inst_speed_m_s": [
+        0.387,
+        5.894
+       ],
+       "lowest_mm": -13.3
+      }
+     ],
+     "duty": 0.236,
+     "lift_mm_max": 431.7
+    },
+    "FR": {
+     "stance": [
+      {
+       "touchdown_frame": 13.75,
+       "frames": 4.5,
+       "speed_m_s": 3.744,
+       "slip_mm": 15.7,
+       "inst_speed_m_s": [
+        3.254,
+        4.582
+       ],
+       "lowest_mm": -15.4
+      }
+     ],
+     "duty": 0.25,
+     "lift_mm_max": 431.7
+    },
+    "HL": {
+     "stance": [
+      {
+       "touchdown_frame": 9.5,
+       "frames": 5.75,
+       "speed_m_s": 4.443,
+       "slip_mm": 79.8,
+       "inst_speed_m_s": [
+        0.551,
+        5.612
+       ],
+       "lowest_mm": -5.0
+      }
+     ],
+     "duty": 0.319,
+     "lift_mm_max": 470.5
+    },
+    "HR": {
+     "stance": [
+      {
+       "touchdown_frame": 6.5,
+       "frames": 5.5,
+       "speed_m_s": 4.463,
+       "slip_mm": 105.8,
+       "inst_speed_m_s": [
+        1.15,
+        6.397
+       ],
+       "lowest_mm": -5.6
+      }
+     ],
+     "duty": 0.306,
+     "lift_mm_max": 549.7
+    }
+   },
+   "ground_speed_m_s": 4.093,
+   "stride_m": 2.456,
+   "stride_speed_at_0p8s_m_s": 3.07,
+   "loop": {
+    "end_vs_start_bones_mm": 112.7,
+    "end_vs_start_mesh_mm": 114.6,
+    "seam_step_mm": 258.1,
+    "inner_step_mm": [
+     158.7,
+     238.9,
+     361.3
+    ]
+   }
+  }
+ },
+ "idles": {
+  "Idle": {
+   "end_vs_start_bones_mm": 0.0,
+   "end_vs_start_mesh_mm": 0.0,
+   "seam_step_mm": 0.7,
+   "inner_step_mm": [
+    0.9,
+    20.7,
+    67.6
+   ]
+  },
+  "Idle_2": {
+   "end_vs_start_bones_mm": 0.0,
+   "end_vs_start_mesh_mm": 0.0,
+   "seam_step_mm": 0.6,
+   "inner_step_mm": [
+    0.9,
+    19.2,
+    94.7
+   ]
+  },
+  "Idle_Headlow": {
+   "end_vs_start_bones_mm": 0.0,
+   "end_vs_start_mesh_mm": 0.0,
+   "seam_step_mm": 2.2,
+   "inner_step_mm": [
+    2.6,
+    23.1,
+    133.4
+   ]
+  }
+ }
+}
