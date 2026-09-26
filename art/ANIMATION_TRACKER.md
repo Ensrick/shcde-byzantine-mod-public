@@ -56,7 +56,7 @@ Hoplite details: `hoplite/actions/README.md`; all states in `hoplite/actions/Hop
 | Unit | Holds (DESIGN.md) | Carry and grip classes to author |
 |---|---|---|
 | Hoplite | Spear + large shield | `shaft_1h` spear, shield strap (done) |
-| Vanguard | Menavlion + light shield + 4 javelins (design under review) | `shaft_2h` braced spear, javelin throw, small shield |
+| Vanguard | 3 javelins + sword + shield (kite or round, open), lamellar (2026-09-26) | javelin throw, sword `shaft_1h`, shield strap; javelins held in the shield hand if chosen (visible count = extra sprite sets or an overlay) |
 | Sentinel | Bow + hand axe (small shield undecided) | `bow` draw and carry, `shaft_1h` axe |
 | Cataphract | Bow + mace (lance variant open) | rider: `bow`, mace, lance |
 | Border Rider | Bow + lance + small shield | rider: `bow`, lance, small shield |
