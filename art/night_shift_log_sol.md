@@ -51,3 +51,11 @@
 - Review: `art/fire_siphoner/review/aim_sheet.png` and `art/fire_siphoner/review/aim_game_timing_40fps.mp4`, with the updated `hand_grip_sheet.png`. The sheet shows game facings 1 and 3 plus a three-quarter view; the MP4 plays two carrier-timed cycles at 40 fps, 286 frames.
 - Validation: release nozzle elevation +4.48 degrees, nozzle tip height 1.125 m, foot spread 0.212 m to 0.397 m. The aim action moves 16 body bones, with a maximum phase step of 14.45 degrees and a 1.91-degree loop seam. Phases 17–21 hold the nozzle near level; right wrist and knuckle-to-shaft angle stay at 0 degrees, left wrist bend peaks at 7.98 degrees, and left support grip miss is 0 mm.
 - Choice to review: the nozzle remains a few degrees above horizontal at release. The hand siphon is schematic and the game timing has only been checked in an offline render; no game was launched. No team colour or sprites were made.
+
+## Second list, 1. Vanguard walk — complete
+
+- Asset commit: `40f48b304ee02e0ad7166af23c3155c8bbbd01d4`.
+- Added Skirmisher walk actions for the right-hand javelin with two shield-hand spares and for the drawn sword without javelins. Each has 16 primary phases, 16 halfway `x` poses and eight facing mappings; the older throw, thrust and swing remain intact in `art/vanguard/Vanguard_Actions.blend`.
+- Review: `art/vanguard/review/walk_sheet.png` and `art/vanguard/review/walk_game_timing_40fps.mp4` (192 frames at 40 fps, two cycles of each kit). The sheet shows game camera facings 1 and 3 plus three-quarter keys.
+- Validation: 15 active body bones per kit; both soles at least 1 mm above ground, planted foot drift 0 mm, right elbow step at most 1.1 mm with a 0.2 mm kink, wrist bend 0°, knuckle-to-shaft angle effectively 0°. Carrier speed uses the measured walk cadence of 2 updates per phase, with an extra review update for each `x` in-between.
+- Unsure: the carrier's actual on-screen duration of `x` alternates still needs a live trace. The existing throw begins with the javelin in the shield-hand bundle, so switching from the new right-hand ready walk into its first throw phase changes the weapon position; the user asked to keep that earlier throw as it is. No game was launched.
