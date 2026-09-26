@@ -36,10 +36,10 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Walk | REVIEW (92d25a8) | REVIEW, 2 kits (40f48b3) | REVIEW (59bd678, bow low 153a561) | TODO (horse walk ready) | REVIEW (df7b382, 3b9ed54) | TODO | REVIEW, 3 loadouts (e7e2dc0) | REVIEW (e3b3254) | TODO |
 | Run | jog REVIEW (67e3eef), needs our code | REVIEW, 2 kits (2bb3433) | REVIEW (d6f8afe, 153a561) | TODO (horse canter/gallop ready) | N/A (the ride moves at run speed) | TODO | N/A | N/A | N/A |
 | Idle | REVIEW, alert glance (e82b8b7) | REVIEW, 2 kits (673d2b1) | REVIEW, alert + rest (023fcea) | TODO | REVIEW (40f6de1) | TODO | REVIEW, 3 loadouts (6d32283) | REVIEW, alert (d66d2ba) + rest (0487a3a) | N/A |
-| Sit / rest | REVIEW, standing rest (d19b0e2) | N/A | TODO, standing rest (Sol, in progress) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Celebrate | REVIEW (dd74eec) | N/A (replays idle) | TODO (Sol, in progress) | TODO | N/A | N/A | REVIEW, 3 loadouts (d31b680) | N/A | N/A |
+| Sit / rest | REVIEW, standing rest (d19b0e2) | N/A | REVIEW, standing rest (18cc8da) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Celebrate | REVIEW (dd74eec) | N/A (replays idle) | REVIEW (d0d004b; the carrier's cheer reads 3 idle slots, needs a runtime mapping) | TODO | N/A | N/A | REVIEW, 3 loadouts (d31b680) | N/A | N/A |
 | Main attack | REVIEW, 3 heights (8c8ef8e) | REVIEW, javelin throw (8b35de5) | REVIEW, shot level/up/down (369ca61) | TODO | REVIEW, shot (2c2eb5d, b727858) | N/A | REVIEW, 3 loadouts (9ad1050, e36c8cd, 14a0e7b) | REVIEW, aim (0487a3a, levelled 17e1342) | TODO |
-| Second attack / melee | (in main) | PART, sword thrust + swing (8b35de5; Sol rebuilding) | PART, axe stab + swing (d031905; Sol rebuilding) | TODO | REVIEW, spear (2c2eb5d, b18963a) | N/A | (in main: second block) | REVIEW, siphon club (bcd47b6) | (in main) |
+| Second attack / melee | (in main) | REVIEW, sword thrust + swing, whole-body rebuild (e4f62b8) | REVIEW, axe stab + swing, whole-body rebuild (67e997b) | TODO | REVIEW, spear (2c2eb5d, b18963a) | N/A | (in main: second block) | REVIEW, siphon club (bcd47b6) | (in main) |
 | Special | (building attack uses melee) | N/A | | TODO | REVIEW, shot while riding (2c2eb5d) | TODO (blessing / buff) | | N/A (spray is our code) | TODO (greet, inspect) |
 | Dig / fill moat | REVIEW (e135024) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
 | Climb ladder | N/A | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
