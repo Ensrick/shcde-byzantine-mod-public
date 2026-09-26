@@ -34,6 +34,8 @@ internal static class Program
         string built = Path.Combine(preview, "bin", "Release", "net481", "ByzantinePreview.dll");
         Console.WriteLine($"game: {game}\npreview: {preview}");
 
+        CheckHopliteIdentities();
+
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
         {
@@ -57,11 +59,47 @@ internal static class Program
 
     // 1. Game members -------------------------------------------------------------------------------
 
+    private static void CheckHopliteIdentities()
+    {
+        var placed = new HopliteIdentities();
+        placed.Add(111);
+        placed.Add(333);
+        placed.Add(111);
+        Report(placed.Count == 2 && placed.Contains(111) && !placed.Contains(222),
+            "Hoplite identity marks exact global IDs, not neighboring native slots");
+
+        var loaded = new HopliteIdentities();
+        loaded.Add(999);
+        loaded.Load(placed.Save());
+        Report(loaded.Count == 2 && loaded.Contains(111) && loaded.Contains(333) && !loaded.Contains(999),
+            "Hoplite identities replace stale map tags on load");
+
+        byte[] truncated = placed.Save().Take(15).ToArray();
+        bool rejected = false;
+        try { loaded.Load(truncated); }
+        catch (InvalidDataException) { rejected = true; }
+        Report(rejected && loaded.Contains(111) && loaded.Contains(333),
+            "Truncated identity data is rejected without changing live tags");
+
+        loaded.Remove(111);
+        loaded.Clear();
+        Report(loaded.Count == 0 && !loaded.Contains(333), "Deleted and reset Hoplite tags are removed");
+    }
+
     private static void CheckGameMembers(Md csharp)
     {
         ExpectMethod(csharp, "", "SpriteMapping", "SetBodySprite", true,
             "void(UnityEngine.SpriteRenderer,int,int,int,bool,int,int)");
         ExpectMethod(csharp, "", "spriteLoader", "GetGMSprite", false, "UnityEngine.Sprite(Enums/GM,int,bool)");
+        ExpectMethod(csharp, "", "EngineInterface", "StartMapperItem", true, "int(int)");
+        ExpectMethod(csharp, "", "EngineInterface", "PlaceMapperItem", true,
+            "void(int,int,int,int,int,bool,bool,int)");
+        TypeDefinition engine = csharp.FindType("", "EngineInterface");
+        bool engineLock = engine.GetFields().Select(h => csharp.Reader.GetFieldDefinition(h))
+            .Any(f => csharp.Reader.GetString(f.Name) == "threadLock" &&
+                      (f.Attributes & System.Reflection.FieldAttributes.Static) != 0 &&
+                      (f.Attributes & System.Reflection.FieldAttributes.FieldAccessMask) == System.Reflection.FieldAttributes.Private);
+        Report(engineLock, "Assembly-CSharp: private static EngineInterface.threadLock for coherent unit identity reads");
         TypeDefinition loader = csharp.FindType("", "spriteLoader");
         bool instance = loader.GetFields().Select(h => csharp.Reader.GetFieldDefinition(h))
             .Any(f => csharp.Reader.GetString(f.Name) == "instance" &&
@@ -75,6 +113,11 @@ internal static class Program
             .Any(f => csharp.Reader.GetString(f.Name) == "instance" &&
                       (f.Attributes & System.Reflection.FieldAttributes.Static) != 0);
         Report(backing, "Assembly-CSharp: static field CrusaderDE.MainViewModel.instance (read by reflection)");
+
+        TypeDefinition map = csharp.FindType("", "GameMap");
+        var mapFields = map.GetFields().Select(h => csharp.Reader.GetString(csharp.Reader.GetFieldDefinition(h).Name)).ToHashSet();
+        Report(mapFields.Contains("mouseCursorGO") && mapFields.Contains("mouseCursorGO2"),
+            "Assembly-CSharp: editor cursor renderer fields for exact Hoplite ghost binding");
 
         // The Map Editor buttons parse each unit's editor tool by name and compare its number.
         TypeDefinition enums = csharp.FindType("", "Enums");

@@ -12,9 +12,9 @@ namespace ByzantinePreview
     /// Map Editor buttons that place our preview units. A button arms the editor's own unit tool for the
     /// stock unit that carries ours, exactly as that unit's tile on the Units tab does
     /// (EditorDirector.placeBuildingInteraction with its MAPPER_PEOPLE_* mapper, which placeEditorTroop
-    /// turns into MainControls action 7). A click on the map then places the stock unit, which the preview
-    /// draws as ours; the placement ghost is drawn through SetBodySprite as well (GameMap draw case 5), so
-    /// it shows our unit too. The panel sits where the Expansion mod's "+ Custom" editor panel was: a
+    /// turns into MainControls action 7). The Hoplite button additionally arms an exact editor
+    /// placement scope; ordinary Pikemen keep their own sprites. The panel sits where the Expansion
+    /// mod's "+ Custom" editor panel was: a
     /// "Preview" toggle with the unit buttons above it, on the editor's European, Arabian and Bedouin troop
     /// tabs. Technique from ranger-sprite-prototype/ui-research/RangerHudAdapter.cs. Unity thread only; a
     /// failure logs once and removes the panel, never the sprite preview.
@@ -43,16 +43,18 @@ namespace ByzantinePreview
             typeof(MainViewModel).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic);
         private readonly ManualLogSource log;
         private readonly List<Entry> entries;
+        private readonly HoplitePlacement hoplites;
         private readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
         private HUD_Main attached;
         private Grid root, panel;
         private Button toggle;
         private bool expanded = true, failed;
 
-        internal EditorButtons(ManualLogSource log, List<Entry> entries)
+        internal EditorButtons(ManualLogSource log, List<Entry> entries, HoplitePlacement hoplites)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
             this.entries = entries ?? throw new ArgumentNullException(nameof(entries));
+            this.hoplites = hoplites;
         }
 
         /// <summary>Each frame: attach to the current editor HUD, show the panel on the troop tabs.</summary>
@@ -63,10 +65,11 @@ namespace ByzantinePreview
             {
                 if (viewModelField == null) throw new MissingFieldException(nameof(MainViewModel), "instance");
                 MainViewModel vm = ViewModel();
-                if (vm == null) return;
+                if (vm == null) { hoplites?.Sync(false); return; }
                 if (vm.HUDmain != null && !ReferenceEquals(vm.HUDmain, attached)) Attach(vm.HUDmain);
-                if (toggle == null) return;
+                if (toggle == null) { hoplites?.Sync(false); return; }
                 bool show = vm.IsMapEditorMode && vm.Show_HUD_Main && vm.MEMode == 1 && IsTroopTab(vm.SubMode, vm.buildScreenID);
+                hoplites?.Sync(show);
                 toggle.Visibility = show ? Visibility.Visible : Visibility.Hidden;
                 toggle.Content = (expanded ? "- " : "+ ") + "Preview";
                 panel.Visibility = show && expanded ? Visibility.Visible : Visibility.Hidden;
@@ -122,6 +125,7 @@ namespace ByzantinePreview
 
         private void Detach()
         {
+            hoplites?.Sync(false);
             if (root != null)
             {
                 if (toggle != null) root.Children.Remove(toggle);
@@ -139,8 +143,14 @@ namespace ByzantinePreview
             {
                 MainViewModel vm = ViewModel();
                 if (vm == null || !vm.IsMapEditorMode || EditorDirector.instance == null) return;
-                EditorDirector.instance.placeBuildingInteraction(entry.Mapper);
-                bool armed = MainControls.instance != null && MainControls.instance.CurrentAction == 7 &&
+                if (entry.Label == "Hoplite")
+                {
+                    if (hoplites == null) return;
+                    hoplites.Arm(() => EditorDirector.instance.placeBuildingInteraction(entry.Mapper));
+                }
+                else EditorDirector.instance.placeBuildingInteraction(entry.Mapper);
+                bool armed = entry.Label == "Hoplite" ? hoplites.IsArmed :
+                    MainControls.instance != null && MainControls.instance.CurrentAction == 7 &&
                     MainControls.instance.CurrentSubAction == (int)entry.Mapper;
                 if (loggedOnce.Add("place:" + entry.Label))
                     log.LogInfo($"{entry.Label} button: the editor's {entry.Carrier} tool ({entry.Mapper}) " +

@@ -1,0 +1,217 @@
+using BepInEx.Logging;
+using MonoMod.RuntimeDetour;
+using R3;
+using SHCDESE.API;
+using SHCDESE.EventAPI;
+using SHCDESE.EventAPI.Units;
+using SHCDESE.Interop;
+using SHCDESE.Interop.Enums;
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+using System.Threading;
+
+namespace ByzantinePreview
+{
+    /// <summary>
+    /// Gives only units placed through our editor button a persistent Hoplite identity. The
+    /// native Pikeman tool and its gameplay behaviour are unchanged. This follows the sibling
+    /// Ranger mod's keyed StartMapperItem/PlaceMapperItem and OnUnitCreate(Post) route.
+    /// </summary>
+    internal sealed class HoplitePlacement : IDisposable
+    {
+        private const int Mapper = (int)global::Enums.eMappers.MAPPER_PEOPLE_PIKEMEN;
+        private const string SaveKey = "ByzantinePreview.Hoplite";
+        private delegate int StartMapper(int item);
+        private delegate void PlaceMapper(int item, int x, int y, int size, int player,
+            bool inGameNotEditor, bool constructingOnly, int mouseState);
+
+        private readonly ManualLogSource log;
+        private readonly HopliteIdentities identities = new HopliteIdentities();
+        private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
+        private readonly List<IDisposable> subscriptions = new List<IDisposable>();
+        private readonly object engineLock;
+        private Hook startHook, placeHook;
+        private StartMapper startOriginal;
+        private PlaceMapper placeOriginal;
+        private bool arming, armed, saveRegistered;
+        private int placementDepth, revision;
+
+        internal HoplitePlacement(ManualLogSource log)
+        {
+            this.log = log ?? throw new ArgumentNullException(nameof(log));
+            engineLock = typeof(global::EngineInterface).GetField("threadLock", BindingFlags.Static | BindingFlags.NonPublic)
+                ?.GetValue(null) ?? throw new MissingFieldException("EngineInterface.threadLock");
+        }
+
+        internal int Revision => Volatile.Read(ref revision);
+
+        internal bool IsArmed => armed && MainControls.instance != null &&
+            MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == Mapper;
+
+        /// <summary>Read the live slot, native type and global ID as one engine-locked snapshot.</summary>
+        internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
+        {
+            global = 0;
+            tagged = false;
+            if (unitId <= 0) return;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
+                    unit == null || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
+                global = (int)unit->r_GlobalId;
+                tagged = unit->r_UnitChimp == eChimps.CHIMP_TYPE_PIKEMAN && identities.Contains(global);
+            }
+        }
+
+        internal unsafe void Install()
+        {
+            if (saveRegistered) throw new InvalidOperationException("Hoplite placement is already installed.");
+            // Keep the exact global IDs in the map save. A save with no Hoplite data clears the
+            // registry, so stale tags cannot leak into a newly opened map.
+            // The API returns false for a duplicate identifier; continuing without persistence
+            // would make tagged Pikemen silently turn stock after a reload.
+            if (!ModSaveDataAPI.Instance.RegisterModDataHandler(SaveKey,
+                context => identities.Save(),
+                (bytes, context) =>
+                {
+                    identities.Load(bytes);
+                    Interlocked.Increment(ref revision);
+                    log.LogInfo($"Loaded {identities.Count} Hoplite identities.");
+                },
+                () =>
+                {
+                    lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    Interlocked.Increment(ref revision);
+                    Disarm();
+                })) throw new InvalidOperationException("Hoplite save handler identifier is already registered.");
+            saveRegistered = true;
+            try { InstallHooks(); }
+            catch { Dispose(); throw; }
+        }
+
+        private unsafe void InstallHooks()
+        {
+            subscriptions.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(args =>
+            {
+                if (args.Phase != EventHookPhase.Post ||
+                    args.UnitType != eChimps.CHIMP_TYPE_PIKEMAN || args.ReturnValue <= 0 ||
+                    args.ReturnValue > int.MaxValue) return;
+                int id = (int)args.ReturnValue;
+                int global;
+                lock (engineLock)
+                {
+                    if (placementDepth <= 0 ||
+                        !GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* unit) || unit == null ||
+                        unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                        unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
+                    global = (int)unit->r_GlobalId;
+                    if (identities.Add(global)) Interlocked.Increment(ref revision);
+                }
+                log.LogInfo($"Hoplite editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
+            }));
+            subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
+            {
+                int id = (int)args.UnitId;
+                lock (engineLock)
+                {
+                    if (args.Phase == EventHookPhase.Pre)
+                    {
+                        deleting[id] = GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* before) && before != null &&
+                            before->r_GlobalId > 0 && before->r_GlobalId <= int.MaxValue ? (int)before->r_GlobalId : 0;
+                        return;
+                    }
+                    if (!deleting.TryGetValue(id, out int global)) return;
+                    deleting.Remove(id);
+                    // Mirror the sibling Ranger predicate: a completed delete can leave a live
+                    // slot briefly present; do not strip that exact unit's tag in that case.
+                    if (global > 0 &&
+                        (!GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* after) || after == null ||
+                         after->r_GlobalId != (uint)global || after->r_AliveState == 0) &&
+                        identities.Remove(global)) Interlocked.Increment(ref revision);
+                }
+            }));
+
+            const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
+            MethodInfo start = typeof(global::EngineInterface).GetMethod("StartMapperItem", flags)
+                ?? throw new MissingMethodException("EngineInterface.StartMapperItem");
+            MethodInfo place = typeof(global::EngineInterface).GetMethod("PlaceMapperItem", flags)
+                ?? throw new MissingMethodException("EngineInterface.PlaceMapperItem");
+            startHook = new Hook(start, (StartMapper)StartMapperDetour);
+            startOriginal = startHook.GenerateTrampoline<StartMapper>();
+            placeHook = new Hook(place, (PlaceMapper)PlaceMapperDetour);
+            placeOriginal = placeHook.GenerateTrampoline<PlaceMapper>();
+            log.LogInfo("Hoplite editor identity route ready; ordinary Pikemen retain stock art.");
+        }
+
+        public void Dispose()
+        {
+            Disarm();
+            try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }
+            catch (Exception ex) { log.LogWarning("Hoplite place hook could not unwind: " + ex.Message); }
+            try { startHook?.Dispose(); startHook = null; startOriginal = null; }
+            catch (Exception ex) { log.LogWarning("Hoplite arm hook could not unwind: " + ex.Message); }
+            for (int i = subscriptions.Count - 1; i >= 0; i--)
+            {
+                try { subscriptions[i].Dispose(); }
+                catch (Exception ex) { log.LogWarning("Hoplite event subscription could not unwind: " + ex.Message); }
+            }
+            subscriptions.Clear();
+            if (saveRegistered)
+            {
+                saveRegistered = false;
+                try
+                {
+                    if (!ModSaveDataAPI.Instance.UnregisterModDataHandler(SaveKey))
+                        log.LogWarning("Hoplite save handler was no longer registered during unwind.");
+                }
+                catch (Exception ex) { log.LogWarning("Hoplite save handler could not unwind: " + ex.Message); }
+            }
+        }
+
+        /// <summary>Called only by this preview's Hoplite button around the native arming action.</summary>
+        internal void Arm(Action nativeArm)
+        {
+            Disarm();
+            arming = true;
+            try { nativeArm(); }
+            finally { arming = false; }
+        }
+
+        /// <summary>Cancel the typed session when the editor leaves its troop tab.</summary>
+        internal void Sync(bool troopTabVisible)
+        {
+            if (armed && (!troopTabVisible || !IsArmed)) Disarm();
+        }
+
+        private void Disarm()
+        {
+            armed = false;
+            SpriteSwap.ReleaseHopliteGhost();
+        }
+
+        private int StartMapperDetour(int item)
+        {
+            // A stock Pikeman tile also uses mapper 272. Only our button sets arming=true.
+            Disarm();
+            int result = startOriginal(item);
+            if (arming && item == Mapper && result >= 0) armed = true;
+            return result;
+        }
+
+        private void PlaceMapperDetour(int item, int x, int y, int size, int player,
+            bool inGameNotEditor, bool constructingOnly, int mouseState)
+        {
+            if (!IsArmed || item != Mapper || inGameNotEditor || constructingOnly || mouseState != 3)
+            {
+                placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState);
+                return;
+            }
+            // EditorDirector invokes PlaceMapperItem once per unit, including modifier-key loops.
+            // The native spawn is synchronous; OnUnitCreate(Post) can tag only this invocation.
+            lock (engineLock) placementDepth++;
+            try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
+            finally { lock (engineLock) placementDepth--; }
+        }
+    }
+}

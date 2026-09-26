@@ -11,9 +11,9 @@ using ExtenderGM = SHCDESE.Interop.GM;
 namespace ByzantinePreview
 {
     /// <summary>
-    /// Throwaway in-game preview of the Byzantine mod's animations: rough frames drawn over the stock
-    /// carrier units' sprites (every Pikeman appears as the Hoplite, and so on). No game data, saves or
-    /// unit behaviour change; only the pictures do. Local builds only.
+    /// In-game preview of Byzantine animations. Editor-placed Hoplites have a saved, exact unit
+    /// identity so ordinary Pikemen keep stock art. Other preview carriers still use the original
+    /// file-wide temporary swap. Local builds only.
     /// </summary>
     [BepInPlugin(Guid, Name, Version)]
     [BepInDependency(ScriptExtenderGuid)]
@@ -21,7 +21,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.3";
+        public const string Version = "0.1.4";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -29,6 +29,7 @@ namespace ByzantinePreview
         private static ManualLogSource log;
         private static string unitsDirectory;
         private static readonly List<PreviewUnit> enabledUnits = new List<PreviewUnit>();
+        private static HoplitePlacement hoplites;
         private static bool subscribed;
 
         private void Awake()
@@ -40,7 +41,8 @@ namespace ByzantinePreview
             foreach (PreviewUnit unit in PreviewCatalog.Units)
             {
                 ConfigEntry<bool> entry = Config.Bind("Units", unit.Name, true,
-                    $"Draw the {unit.Name} over every {unit.Carrier}. Needs that unit's preview sprites installed; " +
+                    $"Draw the {unit.Name} preview art. Hoplites require the Hoplite Map Editor button; " +
+                    $"other units currently draw over every {unit.Carrier}. Needs that unit's preview sprites installed; " +
                     "without them the stock sprites stay. Takes effect at the next game start.");
                 if (entry.Value) enabledUnits.Add(unit);
             }
@@ -97,11 +99,24 @@ namespace ByzantinePreview
                     logSource.LogInfo("No preview sprites are installed for the units switched on; nothing to draw.");
                     return;
                 }
-                SpriteSwap.Install(logSource, loaded);
+                if (loaded.Exists(art => art.Unit.Name == "Hoplite"))
+                {
+                    try { hoplites = new HoplitePlacement(logSource); hoplites.Install(); }
+                    catch (Exception ex)
+                    {
+                        hoplites = null; // Fail closed: no Hoplite art can apply without exact IDs.
+                        logSource.LogError("Hoplite editor identity route unavailable; Pikemen keep stock art. " + ex);
+                    }
+                }
+                SpriteSwap.Install(logSource, loaded, hoplites);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
             }
             catch (Exception ex)
             {
+                // If the sprite hook failed after the identity route started, remove its save
+                // handler and editor detours too. A failed startup must not leave partial hooks.
+                hoplites?.Dispose();
+                hoplites = null;
                 logSource.LogError("Preview start-up failed; every unit keeps its stock sprites. " + ex);
                 return;
             }
@@ -119,7 +134,8 @@ namespace ByzantinePreview
                 var entries = new List<EditorButtons.Entry>();
                 foreach (PreviewUnit unit in enabledUnits)
                 {
-                    if (unit.EditorMapper == null || !SpriteSwap.Covers(unit)) continue;
+                    if (unit.EditorMapper == null || !SpriteSwap.Covers(unit) ||
+                        (unit.Name == "Hoplite" && hoplites == null)) continue;
                     global::Enums.eMappers mapper;
                     try { mapper = (global::Enums.eMappers)Enum.Parse(typeof(global::Enums.eMappers), unit.EditorMapper); }
                     catch (ArgumentException)
@@ -135,9 +151,9 @@ namespace ByzantinePreview
                     entries.Add(new EditorButtons.Entry(unit.Name, unit.Carrier, mapper,
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
+                EditorButtons buttons = entries.Count > 0 ? new EditorButtons(logSource, entries, hoplites) : null;
+                PreviewDriver.Run(() => { buttons?.Update(); SpriteSwap.Refresh(); });
                 if (entries.Count == 0) return;
-                var buttons = new EditorButtons(logSource, entries);
-                PreviewDriver.Run(buttons.Update);
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +
                     "they show on the editor's troop tabs.");
             }
