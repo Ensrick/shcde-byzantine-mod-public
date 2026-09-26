@@ -121,6 +121,14 @@ def render_review(ctx, kit, kits, poses, mats, checks):
     state = f"idle_{kit['state']}"
     prepare_review(state)
     core.activate(ctx, kit, kits)
+    # Saved prop actions otherwise override the manually placed B3 equipment
+    # during each render update.  They remain datablocks (with fake users) in
+    # the core blend; this only detaches evaluation for the review pass.
+    for obj in kit["objects"].values():
+        if obj.animation_data:
+            obj.animation_data.action = None
+            for track in obj.animation_data.nla_tracks:
+                track.mute = True
     picked = [poses[i] for i in KEYS]
     chosen_mats = [mats[i] for i in KEYS]
     block = b1.render_views(ctx, state, picked, [f"{i + 1:02d}" for i in KEYS], tag="phase",
@@ -141,6 +149,7 @@ def render_review(ctx, kit, kits, poses, mats, checks):
 
 
 def main():
+    review_only = "review_only" in sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else False
     ctx = b1.Ctx()
     assert ctx.uniform, "open art/varangian/Varangian_Core.blend"
     kits = {state: core.existing_kit(ctx, state) for state in core.LOADOUTS}
@@ -152,6 +161,12 @@ def main():
         checks = validate(ctx, kit, poses, mats, motion)
         results[state] = {"kit": kit, "poses": poses, "mats": mats, "checks": checks}
         print("## idle", state, {k: v for k, v in checks.items() if k not in ("review_table_0_one_half",)})
+
+    if review_only:
+        for result in results.values():
+            render_review(ctx, result["kit"], kits, result["poses"], result["mats"], result["checks"])
+        print("## review-only: idle JSON, actions and blend left unchanged")
+        return
 
     actions = {}
     frames = list(range(1, PHASES + 1))

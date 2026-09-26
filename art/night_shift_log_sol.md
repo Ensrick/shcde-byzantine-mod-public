@@ -161,3 +161,10 @@
 - Review: `art/varangian/review/idle_danish_axe_sheet.png` and `idle_danish_axe_game_timing_40fps.mp4`; likewise `idle_sword_shield_*` and `idle_one_hand_axe_*`. The sheets show game facings 1 and 3 plus a three-quarter view. Each movie plays the full native table-0 idle at 40 fps: 192 entries × 3 updates = 576 frames (14.4 s).
 - Validation: planted ankle drift is at most 0.002 mm, both Danish grip misses and the other two right-hand grip misses are 0 mm; maximum right wrist bends are 5.7°, 0.86°, and 0.4°.
 - Choice: the near-still motion follows the author's subtle-breathing note. Table 0 is one of four carrier idle schedules, chosen by unit index; the pose set covers all 24 phases and four facing pairs. No game was launched or sprites made.
+
+## Fifth list, 2c. Varangian celebrate — complete
+
+- Added a 16-phase whole-body cheer for each B3 loadout to `Varangian_Core.blend` and `data/celebrate.json`. The Danish axe rises in two hands from its B3 guard; the sword and one-handed axe rise with the shield forward. The poses hold briefly overhead, then return to guard. Slots 448–511 use four facing pairs in phase-major order.
+- Review: `art/varangian/review/celebrate_danish_axe_sheet.png` and `celebrate_danish_axe_game_timing_40fps.mp4`; likewise `celebrate_sword_shield_*` and `celebrate_one_hand_axe_*`. Each sheet shows game facings 1 and 3 plus a three-quarter view. Each movie plays two 80-update native cycles at 40 fps. The three earlier idle review pairs were rerendered after detaching active prop actions so the visible gear follows their stored guard poses.
+- Validation: right-hand grip miss is 0 mm in all three; both Danish hand grips miss by 0 mm. Danish planted ankle drift peaks at 1.89 mm and the other two remain fixed. Held shields clear face and helmet by at least 141.3 and 138.9 mm. The Danish right/left wrist bends peak at 5.7°/8.28°; the two one-hand loadouts peak at 6.3° on the right.
+- Choice: the stock cheer slot formula is used as `448 + 4 * (phase - 1) + facing_pair`; the 5-update cadence is from static carrier analysis. No game was launched, and no sprites or team colour were made.

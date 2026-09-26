@@ -49,3 +49,13 @@ Swordsman's 24-phase, four-facing-pair idle block (slots 128-223). Each begins
 and ends in its B3 attack guard, with a 3 mm body lift, less than a degree of
 thorax breath and planted feet. The `review/idle_<loadout>_*` movies follow the
 carrier's full table-0 sequence at 40 Hz, including its long holds.
+
+`data/celebrate.json` and the three `Varangian_Core_Celebrate_*` actions fill
+slots 448-511 with 16 phases in four facing pairs. The two-handed Danish axe,
+sword, or one-handed axe rises from its B3 guard for a whole-body cheer, holds
+briefly overhead, and returns to guard. The held shields stay forward, and the
+Danish shield stays on the back. The phase-major slot mapping is
+`448 + 4 * (phase - 1) + facing_pair`. Each
+`review/celebrate_<loadout>_sheet.png` shows game facings 1 and 3 and a
+three-quarter view; the matching `*_game_timing_40fps.mp4` plays two native
+80-update cycles at 40 Hz. The carrier mapping and timing are inferred offline.
