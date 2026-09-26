@@ -35,12 +35,13 @@ Rules (author, 2026-09-24):
 - **No metal (heavy) armour requirement for any unit in the Imperial Garrison** (the Byzantine barracks). The armoury's
   metal armour item looks like a Crusader item (a shield with a cross).
 - **No crossbows or swords** for Byzantine units: as drawn in this game they look too Western.
-  **Exception:** the Icon Bearer costs a sword (author, 2026-09-24).
+  **Exceptions:** the Icon Bearer costs a sword (author, 2026-09-24); the Vanguard requires a sword
+  (author, 2026-09-26).
 
 | Unit | Cost |
 |---|---|
 | Hoplite | Spear + leather armour |
-| Vanguard | **No weapon requirements**, gold (author, 2026-09-24: of the two infantry units, only the Hoplite needs weapons). |
+| Vanguard | **Sword** from the armoury (author, 2026-09-26; replaces the earlier "no weapon requirements, gold"). Whether gold is also charged is open. |
 | Cataphract | **Mace + horse**. The horse comes from the stables, like Knights. No bow or armour (bow removed by author, 2026-09-25). |
 | Sentinel | **Bow + gold** (author, 2026-09-24) |
 | Border Rider | **Gold only** (author, 2026-09-24) |
