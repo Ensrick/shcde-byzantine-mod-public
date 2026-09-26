@@ -111,3 +111,10 @@
 - Review: `art/fire_siphoner/review/deaths_sheet.png` and `deaths_game_timing_40fps.mp4` (747 frames at 40 fps). The sheet shows game facings 1 and 3 plus three-quarter keys for all three blocks. The MP4 follows the carrier's 249-update sequence for each: phases 1–23 at three updates and phase 24 held for 180 updates.
 - Validation: 22 moving body bones per fall; maximum phase rotation 40.78° for arrow/back and 39.10° forward after easing the released support arm. The solid body finishes at least 1 mm above ground, and the siphon settles at least 6 mm above it. Through held phases, right wrist and knuckle error are 0°, left wrist at most 7.95°, and support-grip miss 0 mm.
 - Choice: the approved B3 falls supply the basic gravity motion; the backward tunic skirt remains nonrigid and can clip below the ground in the diagnostic, as in the earlier placeholder bodies. Cause mapping is based on the static carrier table, not a live game trace. No game was launched; no sprites or team colour were made.
+
+## Fourth list, 1. Sentinel walk — complete
+
+- Added `Sentinel_Walk` beside the preserved Sentinel melee actions: 16 Archer walk phases, 16 halfway `x` poses and eight facings. The whole body uses the uniform rig's world-space-retargeted walk; the bow rides in the left B3-wrapped grip, quiver at the right hip, and small shield on the back. A separate carry bow keeps the earlier shot prop intact.
+- Review: `art/sentinel/review/walk_sheet.png` and `walk_game_timing_40fps.mp4` (64 frames at 40 fps, two cycles). The sheet shows game facings 1 and 3 plus three-quarter keys.
+- Validation: 13 moving body bones, 0 mm planted drift, 1 mm sole clearance, 0 mm elbow step relative to the chest, 24.87° maximum 32-sample joint step, 1.296 m stride. The B3 draw-1 pose was sampled from the cavalry agent's read-only builder for the core bow attachment.
+- Choice: the two updates per Archer walk phase and use of each `x` as its halfway update are inferred from offline carrier analysis. No game was launched; no sprites or team colour were made.
