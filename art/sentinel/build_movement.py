@@ -13,6 +13,8 @@ kind=sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else 'walk'
 assert kind in ('walk','run')
 ctx=c.b1.Ctx(); assert ctx.uniform
 c.attach_carry_bow(ctx)
+low_arm,low_arm_report=c.low_bow_arm(ctx)
+c.attach_low_carry_bow(ctx,low_arm)
 source=c.bpy.data.actions['Byzantine_Walk_Carry']
 times=[i for i in range(32)]
 donor=c.b1.sample(ctx,source,times)
@@ -41,6 +43,7 @@ if kind=='run': step*=1.18
 poses,feet=c.b1.lock_feet(ctx,poses,step_world=(0,step,0),cyclic=True,
                           plant_height=plant_height,plant_speed=.033 if kind=='run' else .018,
                           ease=2 if kind=='run' else 3)
+poses=c.swing_low_arm(poses,low_arm,7.0 if kind=='run' else 4.5)
 poses=c.smooth_arms(poses)
 name='Sentinel_'+kind.capitalize()
 c.write_body(ctx,name,poses)
@@ -49,8 +52,9 @@ report={'state':kind,'action':name,'source':'Byzantine_Walk_Carry (world-space r
                    'primary_phases':16,'inbetweens':16,'facings':8,
                    'updates_per_phase_inferred':2 if kind=='walk' else 3},
         'primary_frames':list(range(1,32,2)),'inbetween_frames':list(range(2,33,2)),
-        'stride_m':round(step*32,3),'metrics':c.body_report(ctx,poses,feet)}
+        'stride_m':round(step*32,3),'low_carry_arm':low_arm_report,
+        'bow':c.bow_report(ctx,poses),'metrics':c.body_report(ctx,poses,feet)}
 out=c.HERE/f'{kind}_report.json';c.backup(out);out.write_text(json.dumps(report,indent=2),encoding='utf8')
-c.ac.play(c.RIG,c.bpy.data.actions[name]);c.bpy.context.scene.frame_set(1);c.gear_core()
+c.ac.play(c.RIG,c.bpy.data.actions[name]);c.bpy.context.scene.frame_set(1);c.gear_core(low=True)
 c.save()
 print('MOVEMENT',json.dumps(report))

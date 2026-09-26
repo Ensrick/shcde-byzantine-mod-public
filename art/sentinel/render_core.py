@@ -22,7 +22,7 @@ scene.view_settings.view_transform='Standard';scene.view_settings.look='None'
 scene.world.color=(.25,.26,.28)
 ground=c.bpy.data.objects.get('Ground')
 if ground:ground.hide_render=True
-c.gear_core()
+c.gear_core(low=True)
 c.ac.play(c.RIG,c.bpy.data.actions['Sentinel_'+state.capitalize()])
 
 
@@ -30,7 +30,7 @@ def camera(view,ortho,ppm):
     c.ROOT.rotation_euler.z=math.radians(90 if view=='g1' else 0)
     if view=='3q':
         cam=gk.three_quarter_camera(name='Sentinel_Core_3Q')
-        gk.aim_camera(cam,(0,-.20,1.10),(2.7,5,-.85),ortho)
+        gk.aim_camera(cam,(0,-.20,1.10),(-2.7,5,-.85),ortho)
     else:
         cam=gk.game_camera(name='Sentinel_Core_Game')
         e=math.radians(30)

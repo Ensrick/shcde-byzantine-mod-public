@@ -46,15 +46,37 @@
     32
   ],
   "stride_m": 1.296,
+  "low_carry_arm": {
+    "roll_deg": 2.5,
+    "swivel_deg": 164.0,
+    "wrist_bend_deg": 2.1,
+    "forearm_twist_deg": 69.8,
+    "elbow_bend_deg": 60.1,
+    "body_pen": 0.0,
+    "grip_miss_mm": 0.0
+  },
+  "bow": {
+    "grip_height_m": [
+      0.945,
+      1.031
+    ],
+    "side_offset_m": [
+      0.177,
+      0.254
+    ],
+    "vertical_axis_deg_max": 14.93,
+    "bottom_height_m_min": 0.476,
+    "grip_miss_mm_max": 0.0
+  },
   "metrics": {
     "samples": 32,
-    "active_body_bones": 13,
+    "active_body_bones": 15,
     "max_step_deg": 24.87,
     "loop_seam_deg": 9.94,
     "left_elbow": {
-      "step_mm_max": 0.0,
-      "kink_mm_max": 0.0,
-      "seam_step_mm": 0.0
+      "step_mm_max": 3.5,
+      "kink_mm_max": 0.7,
+      "seam_step_mm": 3.5
     },
     "right_elbow": {
       "step_mm_max": 0.0,

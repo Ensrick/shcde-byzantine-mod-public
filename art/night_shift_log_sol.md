@@ -140,3 +140,10 @@
 - Review: `art/sentinel/review/deaths_sheet.png` and `deaths_game_timing_40fps.mp4` (499 frames at 40 fps). The sheet shows key phases at game facings 1 and 3 and three-quarter views for all four blocks. The movie plays each 24-phase death at three updates per entry, then the ladder fall at two updates per entry with its six-second final hold.
 - Validation: 22 moving body bones per ordinary death, 20 in the ladder fall; maximum joint steps 37.39° arrow, 38.04° forward, 36.86° back, 48.16° ladder. Every dropped bow settles at least 6 mm above ground. Body floor correction peaks at 73.2 mm for the compressed ladder fall. The tunic skirt can still dip below ground in the backward placeholders, as with the B3 source.
 - Choice: death cause mapping and ladder-height playback are based on the static carrier table, not a live game trace. No game was launched; no sprites or team colour were made.
+
+## Fifth list, 1. Sentinel low bow carry — complete
+
+- Rebuilt the Archer walk and run with a straight-wrist left grip at hip height. A separate bow and string pair hangs upright beside the leg and swings lightly with the arm, leaving the shooting and other core-state props intact. Both actions keep 16 primary phases, 16 halfway poses, eight facings and the earlier locked feet.
+- Review: `art/sentinel/review/walk_sheet.png`, `walk_game_timing_40fps.mp4`, `run_sheet.png`, `run_game_timing_40fps.mp4`. The sheets show game facings 1 and 3 plus a three-quarter view; the movies run two carrier-timed cycles at 40 fps (64 walk frames, 96 run frames).
+- Validation: bow centre stays 0.945–1.031 m high in the walk and 0.918–1.190 m in the run; its long axis stays within 14.93° and 13.71° of vertical. The lower tip clears the floor by at least 0.476 m and 0.446 m. Grip miss and planted-foot drift are 0 mm; the left elbow moves at most 3.5 mm and 5.9 mm per sample, with 0.7 mm and 1.2 mm maximum kinks.
+- Choice: the bow's low carry is action-specific; the standing idle and deaths retain their earlier carry. The Archer cadence is inferred from the offline carrier table; no game was launched or sprites made.

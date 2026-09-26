@@ -23,6 +23,8 @@ BOW_ORIGINAL = bpy.data.objects['Sentinel_Bow']
 STRING_ORIGINAL = bpy.data.objects['Sentinel_Bowstring']
 BOW = bpy.data.objects.get('Sentinel_Bow_Carry')
 STRING = bpy.data.objects.get('Sentinel_Bowstring_Carry')
+LOW_BOW = bpy.data.objects.get('Sentinel_Bow_Low_Carry')
+LOW_STRING = bpy.data.objects.get('Sentinel_Bowstring_Low_Carry')
 BACK = bpy.data.objects['Sentinel_Shield_Back']
 HELD = bpy.data.objects['Sentinel_Shield_Held']
 AXE = bpy.data.objects['Sentinel_Hand_Axe']
@@ -61,9 +63,75 @@ def attach_carry_bow(ctx):
     bpy.context.view_layer.update()
 
 
-def gear_core():
-    for o in (BOW_ORIGINAL, STRING_ORIGINAL, HELD, AXE, ARROW): o.hide_render = True
-    for o in (BOW, STRING, BACK, QUIVER): o.hide_render = False
+def low_bow_arm(ctx):
+    """Straight-wrist left grip at the hip, with the bow upright by the leg."""
+    pose, report = b2.place_hand_on_shaft(
+        ctx, guard_pose(), 'l', Matrix.Translation(Vector((.32, -.09, 1.03))),
+        Vector((.5, .15, 1.04)), rolls=np.arange(-180, 180, 30),
+        swivels=np.arange(-180, 180, 20), limit=12)
+    assert report['grip_miss_mm'] < .1 and report['wrist_bend_deg'] < 8, report
+    return pose, report
+
+
+def attach_low_carry_bow(ctx, arm_pose):
+    """Own bow pair for walking and running; other Sentinel states keep their gear."""
+    global LOW_BOW, LOW_STRING
+    attach_carry_bow(ctx)
+    b1.apply_pose(ctx, guard_pose())
+    relative = BOW.matrix_world.inverted() @ STRING.matrix_world
+    if not LOW_BOW:
+        LOW_BOW = BOW.copy(); LOW_BOW.data = BOW.data.copy()
+        LOW_BOW.name = 'Sentinel_Bow_Low_Carry'
+        bpy.context.scene.collection.objects.link(LOW_BOW)
+    if not LOW_STRING:
+        LOW_STRING = STRING.copy(); LOW_STRING.data = STRING.data.copy()
+        LOW_STRING.name = 'Sentinel_Bowstring_Low_Carry'
+        bpy.context.scene.collection.objects.link(LOW_STRING)
+    b1.apply_pose(ctx, arm_pose)
+    palm = RIG.matrix_world @ RIG.pose.bones['hand_l'].matrix @ b2.palm_socket('l')
+    LOW_BOW.matrix_world = palm
+    LOW_STRING.matrix_world = palm @ relative
+    bpy.context.view_layer.update()
+
+
+def swing_low_arm(poses, arm_pose, degrees):
+    """A continuous small fore-aft arm swing around the solved relaxed carry."""
+    out = []
+    for i, pose in enumerate(poses):
+        row = dict(pose)
+        turn = math.radians(degrees) * math.sin(2 * math.pi * i / len(poses))
+        for n in ('upperarm_l', 'lowerarm_l', 'hand_l'):
+            q, loc = arm_pose[n]
+            if n == 'upperarm_l': q = Quaternion((1, 0, 0), turn) @ q
+            elif n == 'lowerarm_l': q = Quaternion((1, 0, 0), -.24 * turn) @ q
+            row[n] = (q, loc.copy())
+        out.append(row)
+    return out
+
+
+def bow_report(ctx, poses):
+    rows = []
+    for pose in poses:
+        b1.apply_pose(ctx, pose)
+        world = LOW_BOW.matrix_world.copy()
+        palm = RIG.matrix_world @ RIG.pose.bones['hand_l'].matrix @ b2.palm_socket('l')
+        bottom = world @ Vector((0, 0, -.48))
+        rows.append((world.translation.copy(), world.to_3x3().col[2].normalized(),
+                     bottom.z, (palm.translation - world.translation).length))
+    return {'grip_height_m': [round(min(r[0].z for r in rows), 3),
+                               round(max(r[0].z for r in rows), 3)],
+            'side_offset_m': [round(min(r[0].x for r in rows), 3),
+                              round(max(r[0].x for r in rows), 3)],
+            'vertical_axis_deg_max': round(max(math.degrees(r[1].angle(Vector((0,0,1)))) for r in rows), 2),
+            'bottom_height_m_min': round(min(r[2] for r in rows), 3),
+            'grip_miss_mm_max': round(max(r[3] for r in rows) * 1000, 2)}
+
+
+def gear_core(low=False):
+    for o in (BOW_ORIGINAL, STRING_ORIGINAL, HELD, AXE, ARROW, BOW, STRING, LOW_BOW, LOW_STRING):
+        if o: o.hide_render = True
+    for o in ((LOW_BOW, LOW_STRING) if low else (BOW, STRING)) + (BACK, QUIVER):
+        if o: o.hide_render = False
     bpy.context.view_layer.update()
 
 

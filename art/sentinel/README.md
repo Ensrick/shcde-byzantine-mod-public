@@ -35,3 +35,10 @@ release slots need pitched variants in a later pass. The carrier has no gear
 change transition between ranged and melee states, so the bow/shield loadout
 change will be abrupt unless runtime blending is added. This is action art,
 not sprite output; the game was not launched.
+
+Fifth-list carry correction: `Sentinel_Walk` and `Sentinel_Run` use the separate
+`Sentinel_Bow_Low_Carry` and `Sentinel_Bowstring_Low_Carry` objects. The left
+hand holds their centre at hip height, with the bow upright beside the leg and
+a small cyclic arm swing. The older carry pair remains for the idle and death
+states. `render_core.py` selects the low pair for walk and run; its sheets and
+movies in `review/` replace the fourth-list walk and run reviews.
