@@ -1,0 +1,37 @@
+# Sentinel action placeholder
+
+`Sentinel_Actions.blend` starts from `art/outfits/outfit_sentinel.blend`, retaining
+the Hoplite appearance. The new editable props are a bow and string, a thick
+review arrow, a right-hip quiver, a small round shield in back and forearm
+placements, and a beaked hand axe. `attachment_frames_sentinel.json` names the
+new local sockets. The B3 finger grip is copied into `grip/`; shared sources
+remain untouched.
+
+The body motion comes from CC0 Quaternius UAL1/UAL2 actions, retargeted with
+`anim_cookbook.retarget_action` and layered onto the uniform-scale rig. The bow
+draw adds authored arm targets and a string shape key. The Archer carrier
+requests a draw of eight phases (slots 256–319), one level aim phase
+(320–327), and eight release phases (384–447). The review plays its exact
+table entries at three 40 Hz updates each. The game arrow leaves on release
+phase 6 (action phase 15); the held arrow disappears then. The source game
+projectile supplies the arrow in flight.
+
+The melee action fills phases 1–12 (slots 792–887). The carrier uses phases
+1–6 for the point-first axe stab and phases 1, 10–12 for the alternate swing,
+with sounds at phases 5 and 11. Both reviews repeat their carrier tables at
+four updates per entry. The shield is on the back for shooting and in the left
+forearm for melee. Bow and axe visibility follows the action loadout in
+`render_sentinel.py`.
+
+Review files: `review/shoot_sheet.png` and `shoot_game_timing_40fps.mp4`,
+`melee_stab_sheet.png` and `melee_stab_game_timing_40fps.mp4`, and
+`melee_swing_sheet.png` and `melee_swing_game_timing_40fps.mp4`. Each sheet
+has game facings 1 and 3 at 57.37 px/m and a three-quarter view.
+`hand_grip_sheet.png` checks the new bow and arrow grips. Technical measures
+and carrier mapping are in `sentinel_report.json`.
+
+Scope choice: only the level shot is authored tonight. Archer up/down aim and
+release slots need pitched variants in a later pass. The carrier has no gear
+change transition between ranged and melee states, so the bow/shield loadout
+change will be abrupt unless runtime blending is added. This is action art,
+not sprite output; the game was not launched.

@@ -1,0 +1,167 @@
+{
+  "source_blend": "art/outfits/outfit_sentinel.blend",
+  "motion_sources": {
+    "shoot": "UAL2 Idle_Shield_Loop",
+    "melee_stab": "UAL1 Punch_Cross",
+    "melee_swing": "UAL2 Melee_Hook"
+  },
+  "carrier": {
+    "draw_slots": "256-319",
+    "aim_level_slots": "320-327",
+    "release_level_slots": "384-447",
+    "arrow_leaves": "release phase 6",
+    "melee_slots": "792-887",
+    "primary_contact_phase": 5,
+    "alternate_contact_phase": 11
+  },
+  "metrics": {
+    "shoot": {
+      "action": "Sentinel_Shoot_Level",
+      "phases": 17,
+      "active_body_bones": 17,
+      "max_phase_step_deg": 34.03,
+      "max_step_after_phase": 6,
+      "max_requested_step_deg": 34.03,
+      "max_right_wrist_deg": 0.0,
+      "max_left_wrist_deg": 0.67,
+      "max_knuckle_axis_deg": 0.0
+    },
+    "melee": {
+      "action": "Sentinel_Melee",
+      "phases": 12,
+      "active_body_bones": 18,
+      "max_phase_step_deg": 40.89,
+      "max_step_after_phase": 3,
+      "max_requested_step_deg": 40.89,
+      "max_right_wrist_deg": 0.0,
+      "max_left_wrist_deg": 3.43,
+      "max_knuckle_axis_deg": 0.0
+    }
+  },
+  "shoot_arm_key_reports": {
+    "1": {
+      "left": {
+        "roll_deg": -112.5,
+        "swivel_deg": -43.0,
+        "wrist_bend_deg": 0.7,
+        "forearm_twist_deg": -52.3,
+        "elbow_bend_deg": 36.6,
+        "body_pen": 0.0,
+        "grip_miss_mm": 0.0
+      },
+      "right": {
+        "roll_deg": 100.0,
+        "swivel_deg": 17.0,
+        "wrist_bend_deg": 16.3,
+        "forearm_twist_deg": -100.0,
+        "elbow_bend_deg": 9.1,
+        "body_pen": 0.789,
+        "grip_miss_mm": 0.0
+      }
+    },
+    "3": {
+      "left": {
+        "roll_deg": -115.0,
+        "swivel_deg": -45.0,
+        "wrist_bend_deg": 0.4,
+        "forearm_twist_deg": -50.4,
+        "elbow_bend_deg": 40.3,
+        "body_pen": 0.0,
+        "grip_miss_mm": 0.0
+      },
+      "right": {
+        "roll_deg": 107.5,
+        "swivel_deg": 19.0,
+        "wrist_bend_deg": 23.0,
+        "forearm_twist_deg": -100.0,
+        "elbow_bend_deg": 2.4,
+        "body_pen": 0.735,
+        "grip_miss_mm": 40.6
+      }
+    },
+    "6": {
+      "left": {
+        "roll_deg": -120.0,
+        "swivel_deg": -49.0,
+        "wrist_bend_deg": 0.3,
+        "forearm_twist_deg": -46.6,
+        "elbow_bend_deg": 48.8,
+        "body_pen": 0.0,
+        "grip_miss_mm": 0.0
+      },
+      "right": {
+        "roll_deg": 87.5,
+        "swivel_deg": 19.0,
+        "wrist_bend_deg": 7.1,
+        "forearm_twist_deg": -100.0,
+        "elbow_bend_deg": 62.8,
+        "body_pen": 0.646,
+        "grip_miss_mm": 0.0
+      }
+    },
+    "8": {
+      "left": {
+        "roll_deg": -122.5,
+        "swivel_deg": -51.0,
+        "wrist_bend_deg": 0.1,
+        "forearm_twist_deg": -44.8,
+        "elbow_bend_deg": 55.6,
+        "body_pen": 0.0,
+        "grip_miss_mm": 0.0
+      },
+      "right": {
+        "roll_deg": 82.5,
+        "swivel_deg": -36.0,
+        "wrist_bend_deg": 7.0,
+        "forearm_twist_deg": -41.7,
+        "elbow_bend_deg": 82.4,
+        "body_pen": 0.096,
+        "grip_miss_mm": 0.0
+      }
+    }
+  },
+  "melee_hit_reports": {
+    "stab": {
+      "wrist_bend_deg": 2.39,
+      "knuckle_deg": 0.0,
+      "axis_off_deg": 0.0,
+      "shaft_elevation_deg": 23.0,
+      "pitch_off_deg": 0.0,
+      "roll_deg": -140.0,
+      "swivel_deg": -137.0,
+      "forearm_twist_deg": -90.0,
+      "elbow_bend_deg": 95.0,
+      "body_pen": 0.0,
+      "grip_miss_mm": 0.0,
+      "arm_short_mm": 0.0
+    },
+    "swing": {
+      "wrist_bend_deg": 6.53,
+      "knuckle_deg": 0.0,
+      "axis_off_deg": 9.0,
+      "shaft_elevation_deg": 14.3,
+      "pitch_off_deg": -0.2,
+      "roll_deg": -184.0,
+      "swivel_deg": 151.0,
+      "forearm_twist_deg": -69.4,
+      "elbow_bend_deg": 122.8,
+      "body_pen": 0.044,
+      "grip_miss_mm": 0.0,
+      "arm_short_mm": 0.0
+    },
+    "follow": {
+      "wrist_bend_deg": 9.55,
+      "knuckle_deg": 0.0,
+      "axis_off_deg": 10.2,
+      "shaft_elevation_deg": -19.4,
+      "pitch_off_deg": 2.3,
+      "roll_deg": -180.0,
+      "swivel_deg": 151.0,
+      "forearm_twist_deg": -90.0,
+      "elbow_bend_deg": 103.0,
+      "body_pen": 0.157,
+      "grip_miss_mm": 0.0,
+      "arm_short_mm": 0.0
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "left_palm_bow_grip": {
+      "bone_role": "left_hand",
+      "description": "Mirrored shaft grip on bow handle.",
+      "translation_m": [
+        0.043138597160577774,
+        0.09393621981143951,
+        0.022649336606264114
+      ],
+      "rotation_wxyz": [
+        0.07073083519935608,
+        -0.10920039564371109,
+        -0.10339178144931793,
+        0.98609459400177
+      ]
+    },
+    "left_forearm_round_strap": {
+      "bone_role": "left_forearm",
+      "description": "Shield clear of face.",
+      "translation_m": [
+        -0.09700478613376617,
+        0.019338175654411316,
+        -0.05148473009467125
+      ],
+      "rotation_wxyz": [
+        0.696803867816925,
+        0.013888385146856308,
+        -0.031024526804685593,
+        0.71645587682724
+      ]
+    },
+    "right_hip_quiver": {
+      "bone_role": "pelvis",
+      "description": "Quiver at right hip.",
+      "translation_m": [
+        -0.2499999850988388,
+        0.061092909425497055,
+        -0.05885976925492287
+      ],
+      "rotation_wxyz": [
+        0.5808035731315613,
+        -0.8005120754241943,
+        -0.08680172264575958,
+        0.11963724344968796
+      ]
+    }
+  },
+  "prop_sockets": {
+    "bow_handle": {
+      "object": "Sentinel_Bow",
+      "description": "Local item attachment frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "bowstring_handle": {
+      "object": "Sentinel_Bowstring",
+      "description": "Local item attachment frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "back_shield_center": {
+      "object": "Sentinel_Shield_Back",
+      "description": "Local item attachment frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "held_shield_center": {
+      "object": "Sentinel_Shield_Held",
+      "description": "Local item attachment frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "axe_haft": {
+      "object": "Sentinel_Hand_Axe",
+      "description": "Local item attachment frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "quiver_center": {
+      "object": "Sentinel_Hip_Quiver",
+      "description": "Local item attachment frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "arrow_nock": {
+      "object": "Sentinel_Arrow",
+      "description": "Local item attachment frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
