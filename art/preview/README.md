@@ -2,7 +2,8 @@
 
 A throwaway preview for judging our animations in the game before proper armour exists. Our rough
 frames are drawn over the stock unit each of ours runs on: every Pikeman shows as the Hoplite, every
-Bedouin Skirmisher as the Vanguard, every Fire Thrower as the Fire Siphoner. Only the pictures change. Stats, behaviour, sounds, the recruit
+Bedouin Skirmisher as the Vanguard, every Fire Thrower as the Fire Siphoner, every Archer as the
+Sentinel. Only the pictures change. Stats, behaviour, sounds, the recruit
 button, portraits and saves all stay stock. It is local only and is not part of the mod.
 
 **Not yet seen in the game.** The build passes every check that can run without starting the game.
@@ -15,7 +16,7 @@ If a unit still looks stock, see "If something is wrong" below.
 | Hoplite | Pikeman (Barracks) | Installed: every state |
 | Vanguard | Bedouin Skirmisher | Installed: every state except dig and fill, the ladder climb and the fall from a ladder |
 | Fire Siphoner | Fire Thrower (Mercenary Post) | Installed: every state |
-| Sentinel | Archer (Barracks) | Coming |
+| Sentinel | Archer (Barracks) | Installed: every state except the shot, the ladder climb and dig and fill (coming) |
 | Varangian | Swordsman (Barracks) | Coming, Danish axe loadout first |
 | Border Rider | Horse Archer (Mercenary Post); horse and rider are separate layers | Coming, last |
 | Cataphract | Knight (Barracks) | Not on tonight's list |
@@ -30,8 +31,8 @@ editor's placement cursor. A state we have no frames for shows the stock unit.
 
 Open the Map Editor and pick one of the troop tabs: European, Arabian or Bedouin units. A **Preview**
 toggle appears above the construction strip, where the Expansion mod's "+ Custom" button was, with a
-small panel above it holding one button per installed unit: **Hoplite**, **Vanguard** and **Fire
-Siphoner** so far, each with a picture from our own frames. Click a button, then click the map to place the unit; the ghost
+small panel above it holding one button per installed unit: **Hoplite**, **Vanguard**, **Fire
+Siphoner** and **Sentinel** so far, each with a picture from our own frames. Click a button, then click the map to place the unit; the ghost
 under the cursor shows our unit too. The button arms the editor's own tool for the stock unit (the
 Pikeman, the Bedouin Skirmisher), exactly as that unit's tile does, so Shift and the other placement
 keys work as usual. The toggle folds the panel away.
@@ -117,6 +118,32 @@ How to make each state play (from `art/hoplite/CARRIER_FIRE_THROWER.md`):
 | Idle | Stop them. With enemies near they play the alert; with none near, the rest. |
 | Aim | Attack an enemy in range: the aim plays and the fire pot flies at phase 19. |
 | Melee | Enemies in contact, or order an attack on a building. |
+| Deaths | As for the Hoplite: the arrow death for arrows and bolts, the others for melee kills. |
+
+## Sentinel, over the Archer
+
+Sol's actions (`art/sentinel/Sentinel_Actions.blend`, commit 18cc8da): 1,068 frames plus 256
+in-betweens.
+
+| State | What is shown |
+|---|---|
+| Walk and run (with their in-betweens) | The bow carried low at his side, shield on his back (59bd678, d6f8afe, 153a561) |
+| Idle | One facing, front, as the stock unit (023fcea) |
+| Standing rest (the stock sit, rest and stand block) | Standing at ease with the bow (18cc8da) |
+| Celebrate | Bow raised (d0d004b). The game asks for these frames three slots past where the stock art sits; ours are placed where it asks, one frame per quarter turn (right, front, left, back). Its last three cells are idle slots the game also shows, so they stay the idle |
+| Melee, and attack a building (the same frames) | Axe stab and swing with the shield on his arm, rebuilt with whole-body motion (67e997b) |
+| Deaths, all three, and the fall from a ladder | The bow falls free, blood, the arrow in the arrow death (1f416f0) |
+| Shot (draw, aim, release), ladder climb, dig and fill | Still the stock Archer: the shot comes from cavalry's B3 redo, the climb and dig from `art/shared_motions/` |
+
+How to make each state play (from `art/hoplite/CARRIER_ARCHER.md`):
+
+| State | How to see it |
+|---|---|
+| Walk and run | Move them: the run is the usual move. The walk shows on the way to dig or fill a moat, and in some moves whose trigger is not identified yet. |
+| Idle and rest | Stop them. Left unselected with no enemies near, they settle into the rest. |
+| Celebrate | Win a fight. |
+| Melee | Enemies in contact, or order an attack on a building. |
+| Fall | Remove a ladder while an Archer is on it. |
 | Deaths | As for the Hoplite: the arrow death for arrows and bolts, the others for melee kills. |
 
 ## Switching it off

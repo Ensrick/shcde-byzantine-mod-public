@@ -19,6 +19,7 @@ PORTRAITS = {
     "Hoplite": ("body_pikeman", 192),          # alert idle phase 1 (one facing, front)
     "Vanguard": ("body_skirmisher", 987),      # javelin-kit idle phase 1, facing 3
     "FireSiphoner": ("body_arab_grenadier", 640),   # alert idle phase 1 (one facing, front)
+    "Sentinel": ("body_archer", 688),          # idle phase 1 (one facing, front)
 }
 SIZE = (96, 76)
 WINDOW = (96, 76)        # frame pixels round the pivot: width, height (1:1, so the pixels stay crisp)

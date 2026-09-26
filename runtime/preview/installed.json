@@ -3,18 +3,19 @@
   "installed": true,
   "name": "Byzantine animation preview",
   "version": "0.1.3",
-  "installedAt": "2026-09-26T13:34:29-05:00",
+  "installedAt": "2026-09-26T14:10:54-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "2e616b30f53d0cc70b569adc99b8115faf0bb2f2",
+  "sourceCommit": "b1b8216b434e0e3dd6ad6ed2f4bc23ceb0499de9",
   "uncommittedSourceChanges": [
-    "?? runtime/preview/tools/unit_fire_siphoner.py"
+    " M runtime/preview/tools/make_button_icons.py",
+    "?? runtime/preview/tools/unit_sentinel.py"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "BAFE4706B6D094234F20070E40CFF6033FF9B556286A53CE5AB722DF23478247",
+      "sha256": "4E5577A8FD900E5EBE461976CD0BE87B89D5772BE6C3D9CF1E7D9A63EBC7E980",
       "bytes": 33792
     },
     {
@@ -86,6 +87,31 @@
       "path": "units\\Hoplite\\button.png",
       "sha256": "B478ED71D2549073AB9DCB614FDF38C3B459055C1845FE6B23EFCCFAE16775A8",
       "bytes": 4559
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\frames.tsv",
+      "sha256": "419FEACA0E638FB0F038B0C1721FEC6696A6F2A9826C2735D427CBF1BCCDD07D",
+      "bytes": 65616
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\manifest.json",
+      "sha256": "3668DEB1D1EA94E1755A28C3BAC0AB7FDDA3993140926F5B158BCAF4109130D1",
+      "bytes": 5695
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\page0_m.png",
+      "sha256": "E8690D3A69F9E174DC84429ACAA5D062DF8B3DE624FDD05DF2D952EECCF8F09D",
+      "bytes": 3144167
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\page0.png",
+      "sha256": "49F9D8D1911125E6603C2A4419868CD72E213840A07BDF0400A10BF7F1715535",
+      "bytes": 9576201
+    },
+    {
+      "path": "units\\Sentinel\\button.png",
+      "sha256": "8E675B44A18E839C5962C12BEE5915BD05364C1EDD003C6215215331CC86C208",
+      "bytes": 4299
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
@@ -502,6 +528,198 @@
       ]
     },
     {
+      "unit": "Sentinel",
+      "file": "body_archer",
+      "frames": 1068,
+      "inBetweens": 256,
+      "pages": 1,
+      "source": null,
+      "framesFrom": {
+        "celebrate": 45,
+        "death_arrow": 192,
+        "death_back": 192,
+        "death_forward": 192,
+        "fall": 64,
+        "idle": 16,
+        "melee": 96,
+        "rest": 15,
+        "run": 256,
+        "walk": 256
+      },
+      "replacements": [
+        {
+          "group": "celebrate",
+          "frames": 45,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Celebrate",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "B235898096F6CE7B49D355ECD6E1F852EA5778A83485D6B21820D69B87CEEC63",
+          "framesHere": 45
+        },
+        {
+          "group": "death_arrow",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Death_Arrow",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "6C5F46F746B245FFCB5DE569F137AF07EC38ED1E8B204D237F1CC52FA347B5E1",
+          "framesHere": 192
+        },
+        {
+          "group": "death_back",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Death_Back",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "AF9E9C0AA62D4B6F21C7301D26930CED86E41C551D7AEC74613C86AB3DA02707",
+          "framesHere": 192
+        },
+        {
+          "group": "death_forward",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Death_Forward",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "D4CE26E6F0F2D16DF80A68D4EDCB4CB4542A6C93DDF51E584A1EED22B860BD18",
+          "framesHere": 192
+        },
+        {
+          "group": "fall",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Death_Ladder",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "EF2BA7A7538FB1EF83A17DB80F74D70C166063DF2B752E73BE6067C18409390E",
+          "framesHere": 64
+        },
+        {
+          "group": "idle",
+          "frames": 16,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Idle_Shared",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "2B6DCD0F03D4D07751050B832C01E69DEB5A3E237217A058B1F30CE4AEEF318A",
+          "framesHere": 16
+        },
+        {
+          "group": "melee",
+          "frames": 96,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Melee",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "01013CC4EEB7F43C047EF413DEDB958709680301D564EEC4B467DD2D907E56C6",
+          "framesHere": 96
+        },
+        {
+          "group": "rest",
+          "frames": 15,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Standing_Rest",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "6E98C78442D8EF7C23959D0CED26E0375BB687D054DFFF0C26D28309CED5DC8C",
+          "framesHere": 15
+        },
+        {
+          "group": "run",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Run",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "781AC0A23CB51CDCE7F53933280DBCAAE221EACFC52F32BC6E1780DB6EAD1661",
+          "framesHere": 256
+        },
+        {
+          "group": "walk",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/sentinel/Sentinel_Actions.blend",
+              "action": "Sentinel_Walk",
+              "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "CF0563D38AFD4ED46F8D05489A4A25AC70A8B1B0F766577924C6693ABE82A78B",
+          "framesHere": 256
+        }
+      ]
+    },
+    {
       "unit": "Vanguard",
       "file": "body_skirmisher",
       "frames": 2112,
@@ -724,12 +942,12 @@
     "existedBeforePreview": false,
     "sha256": "5899B801568D9246E1E36696CC621BCB53635D2F0D4CDAAB9BD4B83938230D20"
   },
-  "backup": "runtime\\preview\\backups\\20260926-133429-install",
+  "backup": "runtime\\preview\\backups\\20260926-141053-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "46 passed, 0 failed",
-    "otherFilesCompared": 471,
+    "offlineChecks": "48 passed, 0 failed",
+    "otherFilesCompared": 477,
     "otherFilesChanged": []
   },
   "gameStarted": false
