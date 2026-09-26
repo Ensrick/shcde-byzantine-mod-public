@@ -1,0 +1,23 @@
+# Byzantine voice review sheets
+
+These are **English-first drafts** for the author's line edits. Change the English wording in each unit sheet first; the Greek column is deliberately marked **pending** until the English is approved. A later translation pass should produce Modern Standard Greek with restrained medieval Byzantine vocabulary and preserve each approved meaning. Direction notes are for the actor or ElevenLabs, never spoken.
+
+This is a writing inventory, **not a runtime voice feature**. The game must route each future recording by an exact custom-unit identity. Replacing a native carrier's files would also change ordinary stock troops and is not acceptable. Filename families below are present in the installed English troop-audio folder; their association with a Byzantine unit follows the current PreviewCatalog carrier mapping. Individual native event semantics are often only inferred from names. The Hoplite's M5 long-move and ladder caveats have a separate native audit.
+
+| Unit | Carrier | Installed troop WAVs | Review sheet |
+| --- | --- | ---: | --- |
+| Hoplite | Pikeman / Pike | 26 | [Existing recorded script](../hoplite/audio/VOICE_SCRIPT_DRAFT.md) — preserve its Greek and 27 recorded clips |
+| Vanguard | Bedouin Skirmisher / Bedouin | 23 | [Vanguard](VANGUARD.md) |
+| Sentinel | Archer / Arch | 24 | [Sentinel](SENTINEL.md) |
+| Varangian | Swordsman / Sword | 19 | [Varangian](VARANGIAN.md) |
+| Fire Siphoner | Fire Thrower / Agrenadier | 18 | [Fire Siphoner](FIRE_SIPHONER.md) |
+| Icon Bearer (the author's "Standard Bearer") | Bedouin healer / Healer | 23 | [Icon Bearer](ICON_BEARER.md) |
+| Border Rider | Horse Archer / Ahorse | 19 | [Border Rider](BORDER_RIDER.md) |
+| Cataphract | Knight / Knight | 19 | [Cataphract](CATAPHRACT.md) |
+| Lord model | Lord | Not a Troops WAV family | [Lord dialogue scope](LORD.md) |
+
+Each troop sheet includes **every installed filename in that carrier family** and one proposed recruitment line outside the native inventory. The proposed new filename replaces the carrier prefix with the Byzantine unit's name and retains the carrier suffix, including its capitalization. The native counts exclude recruitment. There are **no victory lines** in these drafts; the author explicitly removed the Hoplite victory bark and no troop carrier here provides an evident victory WAV.
+
+Common event notation: S = selection response; M = movement response; ATK = attack response; Disband = dismissal; Moat = moat work. These are working labels, not a complete native routing proof. In particular, ATKS/ATKW and ATKA/ATKH/ATKM/ATKNT/ATK_EQP meanings must be checked against the game before designing specialized lines. All attack lines below deliberately work as general combat acknowledgements. M5 is proven to be the Hoplite's long-distance move slot; that pattern for other carriers remains to be verified. A wall order has no separately named voice family in these inventories. For the Hoplite's exact findings, see [voice trigger audit](../hoplite/audio/VOICE_TRIGGER_AUDIT.md).
+
+Source inventory: the installed Stronghold Crusader Definitive Edition EnglishSpeech/Troops directory, cross-checked against the local managed SFXManager audio catalog. The actual speech table should be audited per carrier before recording or wiring, especially unusual Archer, Fire Thrower, Horse Archer and healer attack variants.
