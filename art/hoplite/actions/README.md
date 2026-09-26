@@ -10,8 +10,8 @@ The Hoplite's animations, built in stages with the method in
   fitted to its exact phase budget. Arms and props are placeholders.
 - **Stage B2, equipped (in progress):** the uniform-scale base with helmet, cuirass, shield and spear;
   weapon-led spear lines and the shield layer. Done: idle, walk, melee (all three pitch blocks), the
-  three deaths with prop release (and the arrow variant). Still to come: the shovel dig, celebrate and
-  sit.
+  three deaths with prop release (and the arrow variant), the shovel dig. Still to come: celebrate
+  and sit.
 
 ## B2 states
 
@@ -31,6 +31,7 @@ Each sheet ends with an approved-vs-new strip at the game camera (facings 1 and 
 | Death, backward (602-793) | `b2_death.py -- back` | Death01 as in B1; shield let go at phase 2 (lands face up at the left by 7), spear at 6 (flat at the right by 11) | `review/b2_death_back_sheet.png`, `review/b2_death_back_game_timing_40fps.mp4` |
 | Death, backward with arrow (794-985) | `b2_death.py -- back_arrow` | the same, with an arrow in the right breast from phase 1 and a blood pool in phase 24 | `review/b2_death_back_arrow_sheet.png`, `review/b2_death_back_arrow_game_timing_40fps.mp4` |
 | Death, forward (986-1177) | `b2_death.py -- forward` | kneel and fall face down as in B1; shield let go at 2, spear at 5; blood pool in 24 | `review/b2_death_forward_sheet.png`, `review/b2_death_forward_game_timing_40fps.mp4` |
+| Dig moat (482-601) | `b2_dig.py` | shovel in both hands (right hand at the top, left lower); shield on the back sling, spear strapped across it; soil on the blade 10-14, flung in 15 | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
 
 B2 method (`b2_common.py`, on top of `b1_common.py`):
 
@@ -56,6 +57,12 @@ B2 method (`b2_common.py`, on top of `b1_common.py`):
   of the body. The per-phase prop transforms (armature space) are saved in `b2/death_*.json` for the
   assembly; `render_views(hook=...)` applies them in the renders. The arrow and the blood pool are
   built by the script.
+- **Tools (dig):** the shovel (built by the script) is tool-led: each phase states an intent (blade
+  tip, shaft elevation) and `shaft_line` searches around it for a line both hands reach with the
+  shaft clear of the body, re-scoring the best lines with both arms solved. The left hand uses the
+  right palm socket mirrored across the hand's local YZ plane (`palm_socket("l")`; the base's finger
+  poses are exact mirror images in that convention). The shield rides the gear manifest's
+  `upper_back_shield_sling`, moved 75 mm further off the back so it clears the deepest bend and twist.
 
 ## B1 states
 
@@ -123,3 +130,6 @@ because it redoes the ground calibration and the foot locks for the new proporti
   unchanged.
 - **B2 melee regrip:** phase 8 (overhand) leads straight into phase 3 (underarm) in the carrier's
   fourth variant, so the grip change happens between two frames.
+- **B2 dig, spear on the back:** the 2.86 m spear strapped along the back stands about 1.8 m above the
+  shoulder and swings forward over the head as he bends, so it dominates the digging silhouette. The
+  alternative is to plant it in the ground beside him; the author's call.

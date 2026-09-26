@@ -193,14 +193,16 @@ def body_clearance(torso, points, half=(0.18, 0.16), head_r=0.15):
     return pen
 
 
-def solve_arm(rest, shoulder, wrist, hand_rot, pole, torso, swivels, twist_max=100.0):
+def solve_arm(rest, shoulder, wrist, hand_rot, pole, torso, swivels, twist_max=100.0, pole_weight=0.15):
     """Analytic two-bone arm in armature space: the upper arm and forearm meet at a hinge elbow (the rest
     bend plane's normal), the forearm may twist about its own axis (pronation, up to twist_max), the wrist
     takes what is left. The elbow swivels about the shoulder-wrist line; swivel 0 points it toward `pole`.
     For each swivel the forearm twist that leaves the least wrist rotation is exact. Returns the best
-    candidate: cost = wrist deg + 0.15 per deg of swivel + twist over 70 deg + 300 x body penetration."""
+    candidate: cost = wrist deg + 0.15 per deg of swivel + twist over 70 deg + 300 x body penetration
+    + 1000 per metre the wrist target is out of reach."""
     a, b = rest["a"], rest["b"]
     d_vec = wrist - shoulder
+    short = max(0.0, d_vec.length - (a + b - 1e-4))
     d = min(max(d_vec.length, abs(a - b) + 1e-4), a + b - 1e-4)
     u = d_vec.normalized()
     along = (a * a - b * b + d * d) / (2.0 * d)
@@ -228,11 +230,10 @@ def solve_arm(rest, shoulder, wrist, hand_rot, pole, torso, swivels, twist_max=1
         w = abs(math.cos(t2) * qn.w + math.sin(t2) * qn.y)
         wrist_deg = math.degrees(2.0 * math.acos(min(1.0, w)))
         pen = body_clearance(torso, [elbow, (shoulder + elbow) / 2, (elbow + reach) / 2, reach])
-        cost = wrist_deg + 0.15 * abs(sw) + max(0.0, abs(twist) - 70.0) + 300.0 * pen
+        cost = wrist_deg + pole_weight * abs(sw) + max(0.0, abs(twist) - 70.0) + 300.0 * pen + 1000.0 * short
         if best is None or cost < best["cost"]:
             best = {"cost": cost, "swivel": sw, "twist": twist, "wrist_deg": wrist_deg, "pen": pen,
-                    "r_up": r_up, "r_lo": r_lo0 @ Matrix.Rotation(math.radians(twist), 3, "Y"),
-                    "short": max(0.0, d_vec.length - (a + b - 1e-4))}
+                    "r_up": r_up, "r_lo": r_lo0 @ Matrix.Rotation(math.radians(twist), 3, "Y"), "short": short}
     return best
 
 
@@ -279,6 +280,99 @@ def place_spear_ik(ctx, pose, grip_world, axis, roll_ref, pole, rolls=range(-180
                              "forearm_twist_deg": round(best["twist"], 1), "elbow_bend_deg": round(elbow, 1),
                              "body_pen": round(best["pen"], 3), "spear_miss_mm": round(miss * 1000, 1),
                              "arm_short_mm": round(best["short"] * 1000, 1)}
+
+
+MIRROR_X = Matrix.Diagonal((-1.0, 1.0, 1.0, 1.0))
+
+
+def palm_socket(side):
+    """Hand-local shaft socket. The left one mirrors the right across the hand's local YZ plane: the base's
+    finger poses are exact mirror images in that convention (left vs mirrored right: 0.0 deg)."""
+    return L(PALM) if side == "r" else MIRROR_X @ L(PALM) @ MIRROR_X
+
+
+def shaft_hand(ctx, side, grip_world, pole, rolls=range(-180, 180, 15), swivels=range(-180, 180, 10), refine=True,
+               pole_weight=0.15):
+    """Best arm solve for holding a shaft at the world frame `grip_world` (+Z along the shaft) with the
+    palm socket of `side`, in the rig's current pose (only the shoulder position is used). The hand may
+    turn around the shaft (rolls, deg); the elbow swivel is searched (solve_arm). Nothing is applied."""
+    rig = ctx.rig
+    rest = arm_rest(rig, side)
+    inv = rig.matrix_world.inverted()
+    shoulder = rig.pose.bones[f"upperarm_{side}"].head.copy()
+    torso = torso_frame(ctx)
+    pole_a = (inv.to_3x3() @ Vector(pole)).normalized()
+    palm_inv = palm_socket(side).inverted()
+
+    def search(roll_list, swivel_list):
+        found = None
+        for roll in roll_list:
+            hand = inv @ grip_world @ Matrix.Rotation(math.radians(roll), 4, "Z") @ palm_inv
+            c = solve_arm(rest, shoulder, hand.translation, hand.to_quaternion(), pole_a, torso, swivel_list,
+                          pole_weight=pole_weight)
+            if found is None or c["cost"] < found["cost"]:
+                found = dict(c, roll=float(roll), hand=hand)
+        return found
+
+    best = search(rolls, swivels)
+    if refine:
+        best = search(np.arange(best["roll"] - 10.0, best["roll"] + 10.1, 2.5),
+                      np.arange(best["swivel"] - 8.0, best["swivel"] + 8.1, 2.0))
+    return best
+
+
+def place_hand_on_shaft(ctx, pose, side, grip_world, pole, rolls=range(-180, 180, 15), swivels=range(-180, 180, 10),
+                        pole_weight=0.15):
+    """Solve arm `side` so its palm socket holds a shaft at the world frame `grip_world` (+Z along the
+    shaft), the hand free to turn around it, the elbow swivel searched for the least wrist bend
+    (shaft_hand). Returns (pose, report)."""
+    rig = ctx.rig
+    b1.apply_pose(ctx, pose)
+    shoulder = rig.pose.bones[f"upperarm_{side}"].head.copy()
+    best = shaft_hand(ctx, side, grip_world, pole, rolls, swivels, pole_weight=pole_weight)
+    bones = rig.pose.bones
+    bones[f"upperarm_{side}"].matrix = Matrix.Translation(shoulder) @ best["r_up"].to_4x4()
+    bpy.context.view_layer.update()
+    lo = bones[f"lowerarm_{side}"]
+    lo.matrix = Matrix.Translation(lo.head.copy()) @ best["r_lo"].to_4x4()
+    bpy.context.view_layer.update()
+    ha = bones[f"hand_{side}"]
+    ha.matrix = Matrix.Translation(ha.head.copy()) @ best["hand"].to_quaternion().to_matrix().to_4x4()
+    bpy.context.view_layer.update()
+    got = rig.matrix_world @ ha.matrix @ palm_socket(side)
+    miss = (got.translation - grip_world.translation).length
+    elbow = math.degrees((lo.head - bones[f"upperarm_{side}"].head).angle(ha.head - lo.head))
+    return b1.capture(rig), {"roll_deg": round(best["roll"], 1), "swivel_deg": round(float(best["swivel"]), 1),
+                             "wrist_bend_deg": round(wrist_bend(ctx, side), 1),
+                             "forearm_twist_deg": round(best["twist"], 1), "elbow_bend_deg": round(elbow, 1),
+                             "body_pen": round(best["pen"], 3), "grip_miss_mm": round(miss * 1000, 1)}
+
+
+class PhaseObjects:
+    """Render hook: per-phase world matrices (given in armature space) and visibility for objects that
+    leave their bones (dropped or slung props, tools, soil). restore() puts bone-parented props back
+    in the hands and hides the per-phase extras."""
+
+    def __init__(self, ctx, mats, visible=None):
+        self.ctx, self.mats, self.visible = ctx, mats, visible or {}
+        self.basis = {o: o.matrix_basis.copy() for o in mats}
+
+    def __call__(self, i):
+        mw = self.ctx.rig.matrix_world
+        for obj, seq in self.mats.items():
+            obj.matrix_world = mw @ seq[i]
+        for obj, flags in self.visible.items():
+            obj.hide_render = not flags[i]
+        bpy.context.view_layer.update()
+
+    def restore(self, hide=()):
+        for obj, basis in self.basis.items():
+            obj.matrix_basis = basis
+        for obj in self.visible:
+            obj.hide_render = True
+        for obj in hide:
+            obj.hide_render = True
+        bpy.context.view_layer.update()
 
 
 # --------------------------------------------------------------------------- shield
