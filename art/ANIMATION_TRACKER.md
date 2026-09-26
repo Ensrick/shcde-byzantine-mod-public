@@ -46,7 +46,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Deaths | REVIEW, 3 (6882cd1) | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | TODO | REVIEW, 2 (40f6de1) | TODO | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
 | Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
-| In-game preview | installed, all B3 (d2fbf7a) | rendering | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
+| In-game preview | installed, all B3 (d2fbf7a) | installed (a088391; dig, ladder and fall still stock) | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
 
 Open for the author: the Vanguard's javelin count sprites (3 / 2 / 1 / 0) are a render-time
 variant and need our code (the Skirmisher only has "javelin ready" and "reloading"); the Hoplite's
