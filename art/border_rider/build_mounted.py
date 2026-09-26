@@ -103,18 +103,30 @@ class Rider:
         return sock @ Matrix.Rotation(base + math.radians(roll), 4, "Z")
 
     def solve(self, S, hp, absorb=0.0):
-        """The rider's pose for saddle frame S (horse pose hp), the chest pitched forward `absorb` rad
-        more (the bounce): Pose, report and the bow's matrix."""
-        pose = br.Pose(self.sc.rig).fk(self.digits)
+        """The riding pose for saddle frame S (horse pose hp), the chest pitched forward `absorb` rad more
+        (the bounce): Pose, report and the bow's matrix."""
+        pose, rep = self.body(S, absorb=absorb)
+        bow = self.riding_bow(S, absorb)
+        rep["arm_l"] = self._arm(pose, "l", bow @ self.bow_in_hand(self.roll).inverted(), S.to_3x3(), self.swivel_l)
+        rep["arm_r"] = self._arm(pose, "r", self.thigh_hand(pose), S.to_3x3(), self.swivel_r)
+        return pose, rep, bow
+
+    def body(self, S, lean=None, twist=0.0, look=(0.0, None), absorb=0.0, digits=None):
+        """Seat, legs, chest and head for saddle frame S (arms still on the rest pose). `lean` and `twist`
+        in deg (twist + turns the chest left), `look` = the head's yaw and pitch (deg) in the horse's frame.
+        Returns (Pose, report)."""
+        pose = br.Pose(self.sc.rig).fk(self.digits if digits is None else digits)
         rs = S.to_3x3()
         pose.set("pelvis", Matrix.Translation(S @ self.pelvis) @ (rs @ self.rest_rot["pelvis"]).to_4x4())
         q_s = rs.to_quaternion()
-        lean = math.radians(br.LEAN) + absorb
-        want = (Quaternion().slerp(q_s, 1.0 - br.STEADY) @ Quaternion(Vector((1, 0, 0)), lean)).to_matrix() @ self.rest_rot["spine_03"]
+        lean = math.radians(br.LEAN if lean is None else lean) + absorb
+        turn = Quaternion(Vector((0, 0, 1)), math.radians(twist)) @ Quaternion(Vector((1, 0, 0)), lean)
+        want = (Quaternion().slerp(q_s, 1.0 - br.STEADY) @ turn).to_matrix() @ self.rest_rot["spine_03"]
         delta = (want @ pose.m["spine_03"].to_3x3().inverted()).to_quaternion()
         for b, w in (("spine_01", 0.30), ("spine_02", 0.35), ("spine_03", 0.35)):
             pose.rotate(b, Quaternion().slerp(delta, w))
-        want = Quaternion(Vector((1, 0, 0)), math.radians(br.HEAD_DOWN)).to_matrix() @ self.rest_rot["Head"]
+        yaw, pitch = look[0], br.HEAD_DOWN if look[1] is None else look[1]
+        want = (Quaternion(Vector((0, 0, 1)), math.radians(yaw)) @ Quaternion(Vector((1, 0, 0)), math.radians(pitch))).to_matrix() @ self.rest_rot["Head"]
         delta = (want @ pose.m["Head"].to_3x3().inverted()).to_quaternion()
         for b in ("neck_01", "Head"):
             pose.rotate(b, Quaternion().slerp(delta, 0.5))
@@ -131,6 +143,11 @@ class Rider:
             pose.set(f"foot_{side}", Matrix.Translation(pose.head(f"foot_{side}")) @ r_foot.to_4x4())
             rep[f"leg_{side}"] = {"short_mm": short * 1000, "knee_deg": knee,
                                   "ball_off_mm": (pose.head(f"ball_{side}") - ball).length * 1000}
+        return pose, rep
+
+    def riding_bow(self, S, absorb=0.0):
+        """The bow's frame in the riding hold: low beside the horse's left shoulder."""
+        rs = S.to_3x3()
         grip = S @ br.LEFT_HAND
         tilt = math.radians(self.tilt)
         z_b = rs @ Vector((-math.sin(tilt), 0.0, math.cos(tilt)))
@@ -141,8 +158,10 @@ class Rider:
             pivot = S @ self.pelvis
             turn = Quaternion(rs.col[0].normalized(), 0.8 * absorb).to_matrix().to_4x4()
             bow = Matrix.Translation(pivot) @ turn @ Matrix.Translation(-pivot) @ bow
-        hand = bow @ self.bow_in_hand(self.roll).inverted()
-        rep["arm_l"] = self._arm(pose, "l", hand, rs, self.swivel_l)
+        return bow
+
+    def thigh_hand(self, pose):
+        """The right fist resting on the right thigh (hand_r's frame)."""
         th0, th1 = pose.head("thigh_r"), pose.tail("thigh_r")
         along = (th1 - th0).normalized()
         up = (Vector((0, 0, 1)) - along * along.z).normalized()
@@ -152,9 +171,7 @@ class Rider:
         down = Quaternion(fwd, math.radians(self.roll_r)) @ -up          # the fist may rest partly on its side
         m_w = Matrix((fwd, down, fwd.cross(down))).transposed()
         r_hand = m_w @ m_loc.inverted()
-        hand_r = Matrix.Translation(contact - r_hand @ self.contact_r) @ r_hand.to_4x4()
-        rep["arm_r"] = self._arm(pose, "r", hand_r, rs, self.swivel_r)
-        return pose, rep, bow
+        return Matrix.Translation(contact - r_hand @ self.contact_r) @ r_hand.to_4x4()
 
     def _arm(self, pose, side, hand, rs, swivel):
         s = 1.0 if side == "l" else -1.0
@@ -240,16 +257,21 @@ def render_closeups(sc, state, show, grips, labels):
             "labels": [labels[k] for k in CLOSEUPS]}
 
 
-def main():
+def setup():
+    """The scene, the rider and the saddle socket at the horse's rest (shared with build_actions.py)."""
     sc = br.Scene()
     rider = Rider(sc)
     hr = sc.horse_rest()
-    torso_rest = hr["Torso2"]
     back_z = sc.back_height(br.SADDLE_Y)
     s0 = Matrix.Translation((0.0, br.SADDLE_Y, back_z + br.CLOTH + br.SEAT))
-    horse_tree = tree_of([sc.horse_mesh])
     calib = {"back_height_m": round(back_z, 4), "grip_mirror_check_mm": sc.mirror_mm,
              "grip_file": sc.grip["file"], "stirrup_m": list(rider.stirrup)}
+    return sc, rider, hr, hr["Torso2"], back_z, s0, calib
+
+
+def calibrate(sc, rider, hr, torso_rest, s0, calib):
+    """Seat height, bow hold and right fist (see the module notes); returns the bow object."""
+    horse_tree = tree_of([sc.horse_mesh])
     # 1. seat height: the crotch just above the seat
     for _ in range(3):
         pose, _rep, _bow = rider.solve(s0, hr)
@@ -306,8 +328,24 @@ def main():
     calib["right_fist"] = {"along_thigh": rider.along_r, "fingers_turned_deg": rider.yaw_r, "on_its_side_deg": rider.roll_r,
                            "elbow_swivel_deg": rider.swivel_r, "wrist_deg": round(wrist_r, 2), "out_of_reach": far}
     print("## calibration", calib)
+    return bow
 
-    # props, placed on the rider's rest pose and the horse's rest pose, then bone-parented
+
+def load_calibration(rider, calib):
+    """Set the rider from a saved calibration (data/mounted.json)."""
+    rider.pelvis.z = calib["pelvis_above_seat_m"]
+    b, r = calib["bow_hold"], calib["right_fist"]
+    rider.tilt, rider.roll, rider.swivel_l = b["tilt_deg"], b["roll_deg"], b["elbow_swivel_deg"]
+    rider.along_r, rider.yaw_r, rider.roll_r, rider.swivel_r = (r["along_thigh"], r["fingers_turned_deg"],
+                                                                r["on_its_side_deg"], r["elbow_swivel_deg"])
+
+
+def build_kit(sc, rider, hr, back_z, bow=None, string=True):
+    """The props, placed on the rider's and the horse's rest poses and bone-parented, plus the slung
+    spear's anchors and the bit's rings (in the horse's Head bone frame)."""
+    if bow is None:
+        bow = br.build_bow(string=string)
+        bow.parent = sc.tt
     rest = br.Pose(sc.rig).fk({})
     apply_rider(sc, rest)
     anchors = br.spear_anchors(tree_of([bpy.data.objects["Male_Peasant_Body"]]), rest)
@@ -333,8 +371,19 @@ def main():
     head_rest = hr["Head"]
     bit = {s: head_rest.inverted() @ (head_rest @ Vector((0.0, 0.85 * sc.horse.data.bones["Head"].length, 0.0))
                                       + Vector((s * 0.05, 0.0, -0.04))) for s in (1, -1)}
-    rider_props = [cap, quiver, case, bow]
-    everything = lambda: [sc.horse_mesh, tack, spear, strap, reins] + rider_props + sc.body  # noqa: E731
+    kit = {"cap": cap, "quiver": quiver, "case": case, "bow": bow, "tack": tack, "spear": spear, "strap": strap,
+           "reins": reins, "anchors": anchors, "bit": bit}
+    kit["objects"] = [sc.horse_mesh, tack, spear, strap, reins, cap, quiver, case, bow]
+    return kit
+
+
+def main():
+    sc, rider, hr, torso_rest, back_z, s0, calib = setup()
+    bow = calibrate(sc, rider, hr, torso_rest, s0, calib)
+    kit = build_kit(sc, rider, hr, back_z, bow)
+    spear, strap, reins, quiver, case = kit["spear"], kit["strap"], kit["reins"], kit["quiver"], kit["case"]
+    anchors, bit = kit["anchors"], kit["bit"]
+    everything = lambda: kit["objects"] + sc.body  # noqa: E731
 
     report = {"calibration": calib, "gaits": {}}
     for gait, action in GAITS:

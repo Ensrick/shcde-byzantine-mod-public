@@ -19,4 +19,7 @@ function Sheet([string]$state) {
 # item 3: mounted walk and gallop
 Invoke-Blender $base "$here/build_mounted.py" "br_mounted"
 foreach ($state in "mounted_walk", "mounted_gallop") { Sheet $state }
+# item 4: the shot, the shot while riding, the spear melee (reads item 3's calibration)
+Invoke-Blender $base "$here/build_actions.py" "br_actions"
+foreach ($state in "shot", "shot_riding", "melee") { Sheet $state }
 "border rider rebuilt"

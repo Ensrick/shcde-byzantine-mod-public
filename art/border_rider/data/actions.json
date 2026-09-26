@@ -1,0 +1,1380 @@
+{
+ "calibration_from": "data/mounted.json",
+ "states": {
+  "shot": {
+   "checks": {
+    "arms_short_mm_max": {
+     "l": 0.0,
+     "r": 0.0
+    },
+    "wrist_deg_max": {
+     "l": 67.6,
+     "r": 67.8
+    },
+    "wrist_deg_per_phase": {
+     "l": [
+      7.0,
+      7.9,
+      9.4,
+      9.8,
+      9.7,
+      9.4,
+      67.6,
+      46.3,
+      9.6,
+      7.2,
+      3.9,
+      3.4,
+      3.5,
+      3.9,
+      3.4,
+      3.1,
+      2.8,
+      2.1,
+      1.4,
+      1.5,
+      1.5,
+      1.5,
+      0.7,
+      2.5,
+      1.7,
+      3.8,
+      6.6,
+      9.6,
+      39.4,
+      59.4,
+      23.0,
+      7.0
+     ],
+     "r": [
+      11.0,
+      1.3,
+      9.9,
+      10.0,
+      33.3,
+      13.3,
+      49.7,
+      10.6,
+      12.8,
+      7.1,
+      3.3,
+      7.5,
+      9.0,
+      11.1,
+      7.6,
+      4.3,
+      6.6,
+      10.5,
+      12.3,
+      12.2,
+      12.2,
+      3.2,
+      32.0,
+      1.5,
+      16.8,
+      67.8,
+      15.1,
+      8.0,
+      7.9,
+      8.6,
+      9.9,
+      11.0
+     ]
+    },
+    "elbow_bend_deg": {
+     "l": [
+      30.6,
+      107.8
+     ],
+     "r": [
+      56.1,
+      170.3
+     ]
+    },
+    "feet_off_treads_mm_max": 0.0,
+    "crossings_max": {
+     "bow_in_horse": 6,
+     "arrow_horse": 0,
+     "spear_horse": 0,
+     "spear_rider": 0
+    },
+    "spear_sway_deg": [
+     0.95,
+     4.72
+    ],
+    "spear_pushed_off_back_m_max": 0.09,
+    "per_phase": {
+     "arms_short_mm": {
+      "l": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "r": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "crossings": {
+      "bow_in_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       3,
+       5,
+       6,
+       6,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "arrow_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "spear_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "spear_rider": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "draw_length_m": 0.459
+   },
+   "keys": {
+    "1": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 0.0,
+     "swivel_r": 60,
+     "flip": 0.0,
+     "roll_b": 120.0
+    },
+    "4": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 210,
+     "swivel_r": 60,
+     "flip": 1.0,
+     "roll_b": 120.0,
+     "_right": {
+      "wrist_deg": 10.18,
+      "out_of_reach": false
+     }
+    },
+    "6": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 60,
+     "swivel_r": -30,
+     "flip": 0.0,
+     "roll_b": 120.0,
+     "_right": {
+      "wrist_deg": 13.31,
+      "out_of_reach": false
+     }
+    },
+    "9": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 90,
+     "swivel_r": 105,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 9.58,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 12.81,
+      "out_of_reach": false
+     }
+    },
+    "12": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 120,
+     "swivel_r": 90,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 3.44,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 7.51,
+      "out_of_reach": false
+     }
+    },
+    "16": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 45,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 3.06,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 4.26,
+      "out_of_reach": false
+     }
+    },
+    "20": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 30,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 1.53,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 12.21,
+      "out_of_reach": false
+     }
+    },
+    "21": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 30,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 1.53,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 12.21,
+      "out_of_reach": false
+     }
+    },
+    "22": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 15,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 1.53,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 3.24,
+      "out_of_reach": false
+     }
+    },
+    "24": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 10.0,
+     "swivel_l": -90,
+     "roll_r": 90,
+     "swivel_r": -75,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 2.54,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 1.49,
+      "out_of_reach": false
+     }
+    },
+    "28": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": -45,
+     "flip": 1.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 9.6,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 8.0,
+      "out_of_reach": false
+     }
+    },
+    "32": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 0.0,
+     "swivel_r": 60,
+     "flip": 0.0,
+     "roll_b": 120.0
+    }
+   }
+  },
+  "shot_riding": {
+   "checks": {
+    "arms_short_mm_max": {
+     "l": 0.0,
+     "r": 0.0
+    },
+    "wrist_deg_max": {
+     "l": 68.3,
+     "r": 67.0
+    },
+    "wrist_deg_per_phase": {
+     "l": [
+      7.4,
+      8.9,
+      10.7,
+      10.5,
+      9.3,
+      8.9,
+      68.3,
+      46.6,
+      9.3,
+      7.3,
+      6.0,
+      5.6,
+      4.5,
+      3.7,
+      3.4,
+      5.3,
+      7.5,
+      11.3,
+      15.0,
+      11.8,
+      3.4,
+      34.8,
+      35.5,
+      15.7,
+      5.3,
+      3.5,
+      6.8,
+      10.0,
+      40.0,
+      60.7,
+      25.1,
+      7.3
+     ],
+     "r": [
+      11.8,
+      2.0,
+      5.0,
+      5.8,
+      32.3,
+      13.6,
+      46.7,
+      12.0,
+      12.9,
+      7.8,
+      2.5,
+      6.2,
+      8.3,
+      11.2,
+      8.5,
+      5.0,
+      7.4,
+      11.5,
+      13.5,
+      12.8,
+      12.6,
+      6.7,
+      35.7,
+      1.1,
+      11.1,
+      67.0,
+      14.8,
+      8.2,
+      8.6,
+      9.8,
+      11.0,
+      12.1
+     ]
+    },
+    "elbow_bend_deg": {
+     "l": [
+      29.6,
+      106.6
+     ],
+     "r": [
+      56.4,
+      169.7
+     ]
+    },
+    "feet_off_treads_mm_max": 0.0,
+    "crossings_max": {
+     "bow_in_horse": 16,
+     "arrow_horse": 0,
+     "spear_horse": 0,
+     "spear_rider": 0
+    },
+    "spear_sway_deg": [
+     1.27,
+     6.39
+    ],
+    "spear_pushed_off_back_m_max": 0.15,
+    "per_phase": {
+     "arms_short_mm": {
+      "l": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "r": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "crossings": {
+      "bow_in_horse": [
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       2,
+       0,
+       6,
+       0,
+       4,
+       16,
+       11,
+       7,
+       0,
+       6,
+       1,
+       0,
+       8,
+       5,
+       12,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "arrow_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "spear_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "spear_rider": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "draw_length_m": 0.456
+   },
+   "keys": {
+    "1": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 0.0,
+     "swivel_r": 60,
+     "flip": 0.0,
+     "roll_b": 120.0
+    },
+    "4": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 210,
+     "swivel_r": 60,
+     "flip": 1.0,
+     "roll_b": 120.0,
+     "_right": {
+      "wrist_deg": 10.18,
+      "out_of_reach": false
+     }
+    },
+    "6": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 60,
+     "swivel_r": -30,
+     "flip": 0.0,
+     "roll_b": 120.0,
+     "_right": {
+      "wrist_deg": 13.31,
+      "out_of_reach": false
+     }
+    },
+    "9": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 90,
+     "swivel_r": 105,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 9.58,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 12.81,
+      "out_of_reach": false
+     }
+    },
+    "12": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 120,
+     "swivel_r": 90,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 3.44,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 7.51,
+      "out_of_reach": false
+     }
+    },
+    "16": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 45,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 3.06,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 4.26,
+      "out_of_reach": false
+     }
+    },
+    "20": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 30,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 1.53,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 12.21,
+      "out_of_reach": false
+     }
+    },
+    "21": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 30,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 1.53,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 12.21,
+      "out_of_reach": false
+     }
+    },
+    "22": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": 15,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 1.53,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 3.24,
+      "out_of_reach": false
+     }
+    },
+    "24": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 10.0,
+     "swivel_l": -90,
+     "roll_r": 90,
+     "swivel_r": -75,
+     "flip": 0.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 2.54,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 1.49,
+      "out_of_reach": false
+     }
+    },
+    "28": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -90,
+     "roll_r": 150,
+     "swivel_r": -45,
+     "flip": 1.0,
+     "roll_b": 300.0,
+     "_left": {
+      "wrist_deg": 9.6,
+      "bow_points_in_horse": 0,
+      "out_of_reach": false
+     },
+     "_right": {
+      "wrist_deg": 8.0,
+      "out_of_reach": false
+     }
+    },
+    "32": {
+     "cant": 45.0,
+     "nock_cant": 75.0,
+     "lean": 0.0,
+     "swivel_l": -45,
+     "roll_r": 0.0,
+     "swivel_r": 60,
+     "flip": 0.0,
+     "roll_b": 120.0
+    }
+   }
+  },
+  "melee": {
+   "checks": {
+    "arms_short_mm_max": {
+     "l": 22.1,
+     "r": 0.0
+    },
+    "wrist_deg_max": {
+     "l": 7.5,
+     "r": 25.2
+    },
+    "wrist_deg_per_phase": {
+     "l": [
+      4.6,
+      3.6,
+      5.3,
+      7.5,
+      3.5,
+      3.6,
+      5.6,
+      6.4,
+      7.0,
+      6.4,
+      4.7,
+      5.3,
+      7.3,
+      3.2,
+      3.5,
+      6.2,
+      6.7,
+      6.5
+     ],
+     "r": [
+      7.7,
+      2.8,
+      14.8,
+      25.2,
+      5.8,
+      19.2,
+      22.0,
+      6.1,
+      14.6,
+      7.5,
+      8.5,
+      11.7,
+      21.6,
+      11.6,
+      22.9,
+      17.2,
+      11.2,
+      17.1
+     ]
+    },
+    "elbow_bend_deg": {
+     "l": [
+      10.4,
+      65.5
+     ],
+     "r": [
+      96.8,
+      156.1
+     ]
+    },
+    "feet_off_treads_mm_max": 0.0,
+    "crossings_max": {
+     "bow_in_horse": 0,
+     "arrow_horse": 0,
+     "spear_horse": 0,
+     "spear_rider": 0
+    },
+    "spear_sway_deg": [
+     0.0,
+     0.0
+    ],
+    "spear_pushed_off_back_m_max": null,
+    "per_phase": {
+     "arms_short_mm": {
+      "l": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       17,
+       2,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       22,
+       0
+      ],
+      "r": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     },
+     "crossings": {
+      "bow_in_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "arrow_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "spear_horse": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "spear_rider": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "tip_forward_m_per_phase": [
+     1.649,
+     1.576,
+     1.442,
+     1.371,
+     1.501,
+     1.624,
+     1.747,
+     1.863,
+     1.773,
+     1.667,
+     1.598,
+     1.47,
+     1.401,
+     1.522,
+     1.629,
+     1.734,
+     1.825,
+     1.723
+    ],
+    "strike_phases": [
+     8,
+     17
+    ],
+    "rein_fist": {
+     "yaw_deg": -40,
+     "pitch_deg": 0,
+     "worst_wrist_deg": 13.64
+    }
+   },
+   "keys": {
+    "1": {
+     "roll_r": 90,
+     "swivel_r": 0,
+     "swivel_l": -15,
+     "_right": {
+      "wrist_deg": 7.7,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 4.55
+     }
+    },
+    "4": {
+     "roll_r": 120,
+     "swivel_r": -45,
+     "swivel_l": 0,
+     "_right": {
+      "wrist_deg": 25.24,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 7.49
+     }
+    },
+    "6": {
+     "roll_r": 90,
+     "swivel_r": 0,
+     "swivel_l": -15,
+     "_right": {
+      "wrist_deg": 19.2,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 3.6
+     }
+    },
+    "8": {
+     "roll_r": 90,
+     "swivel_r": 30,
+     "swivel_l": -30,
+     "_right": {
+      "wrist_deg": 6.07,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 6.43
+     }
+    },
+    "10": {
+     "roll_r": 90,
+     "swivel_r": 15,
+     "swivel_l": -15,
+     "_right": {
+      "wrist_deg": 7.49,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 6.44
+     }
+    },
+    "13": {
+     "roll_r": 120,
+     "swivel_r": -45,
+     "swivel_l": 0,
+     "_right": {
+      "wrist_deg": 21.61,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 7.26
+     }
+    },
+    "15": {
+     "roll_r": 90,
+     "swivel_r": 15,
+     "swivel_l": -15,
+     "_right": {
+      "wrist_deg": 22.87,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 3.48
+     }
+    },
+    "17": {
+     "roll_r": 90,
+     "swivel_r": 30,
+     "swivel_l": -30,
+     "_right": {
+      "wrist_deg": 11.24,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 6.71
+     }
+    },
+    "18": {
+     "roll_r": 90,
+     "swivel_r": 30,
+     "swivel_l": -30,
+     "_right": {
+      "wrist_deg": 17.06,
+      "out_of_reach": false
+     },
+     "_left": {
+      "wrist_deg": 6.5
+     }
+    }
+   }
+  }
+ }
+}

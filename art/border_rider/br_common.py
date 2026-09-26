@@ -101,6 +101,13 @@ class Pose:
             self.m[n] = (self.m[p] @ self.rel[n] if p else self.rel[n]) @ b
         return self
 
+    def clone(self):
+        c = Pose.__new__(Pose)
+        c.rig, c.length, c.parent, c.rest = self.rig, self.length, self.parent, self.rest
+        c.rel, c.children, c.order = self.rel, self.children, self.order
+        c.m = {n: m.copy() for n, m in self.m.items()}
+        return c
+
     def subtree(self, n):
         out, todo = [], [n]
         while todo:
@@ -306,10 +313,11 @@ def add_band(bm, points, normals, width, thick, mat_index=0):
     return rings
 
 
-def build_bow():
+def build_bow(string=True):
     """Composite recurve bow, 1.15 m tip to tip (GEAR_AND_OUTFITS: 1.17-1.25 m for foot bows). Bow space:
     the grip at the origin, +Z to the upper limb, the back towards +Y, the string on -Y (the archer's
-    side) at a brace height of 0.13 m. Limbs 34 x 22 mm and the string 9 mm: slightly oversized."""
+    side) at a brace height of 0.13 m. Limbs 34 x 22 mm and the string 9 mm: slightly oversized. Without
+    `string` the string is left to a separate mesh drawn per frame; its ends are stored on the object."""
     bm = bmesh.new()
     half, brace = 0.575, 0.13
     pts = []
@@ -321,8 +329,33 @@ def build_bow():
             y += 0.09 * ((abs(s) - 0.78) / 0.22) ** 1.3                 # the stiff ear (siyah) turns forward
         pts.append(Vector((0.0, y, z)))
     add_tube(bm, pts, 0.017, segments=6, mat_index=0, ups=[(0.0, 1.0, 0.0)] * len(pts))
-    add_tube(bm, [pts[1], pts[-2]], 0.0045, segments=4, mat_index=1)
-    return mesh_object("BR_Bow", bm, [material("br_bow", "bow"), material("br_string", "string")])
+    if string:
+        add_tube(bm, [pts[1], pts[-2]], 0.0045, segments=4, mat_index=1)
+    obj = mesh_object("BR_Bow", bm, [material("br_bow", "bow"), material("br_string", "string")])
+    obj["string_ends"] = [list(pts[1]), list(pts[-2])]
+    return obj
+
+
+def build_arrow():
+    """Arrow, 0.80 m, oversized for the sprite (the author: the arrow "will have to be fairly thick and large
+    to be seen in-game"): shaft radius 7 mm, a 70 mm iron head, three pale fletchings. Arrow space: the
+    nock at the origin, +Z to the head."""
+    bm = bmesh.new()
+    add_tube(bm, [(0, 0, 0.005), (0, 0, 0.73)], 0.007, segments=5, mat_index=0)
+    add_tube(bm, [(0, 0, 0.73), (0, 0, 0.77), (0, 0, 0.80)], 0.016, segments=4, mat_index=1)
+    for k in range(3):
+        rot = Matrix.Rotation(2 * math.pi * k / 3, 3, "Z")
+        add_box(bm, rot @ Vector((0.014, 0.0, 0.09)), (0.020, 0.003, 0.12), rot=rot, mat_index=2)
+    return mesh_object("BR_Arrow", bm, [material("br_wood", "wood"), material("br_iron", "iron"),
+                                        material("br_feather", "feather")])
+
+
+def string_mesh(top, nock, bottom):
+    """The bowstring from the upper nock through the nocking point to the lower nock (9 mm, oversized)."""
+    bm = bmesh.new()
+    add_tube(bm, [top, nock], 0.0045, segments=4)
+    add_tube(bm, [nock, bottom], 0.0045, segments=4)
+    return bm
 
 
 def build_spear():
@@ -535,7 +568,8 @@ def spear_anchors(tree, pose):
     tie_up = centre + u * (SPEAR_TIES[1] - SPEAR_CENTRE)
     tie_lo = centre + u * (SPEAR_TIES[0] - SPEAR_CENTRE)
     return {"centre": c3.inverted() @ centre, "dir": (c3.to_3x3().inverted() @ u).normalized(),
-            "tie_up": c3.inverted() @ tie_up, "tie_lo": c1.inverted() @ tie_lo,
+            "tie_up": c3.inverted() @ tie_up, "tie_lo": pose.m["pelvis"].inverted() @ tie_lo,
+            "tie_lo_chest": c3.inverted() @ tie_lo,
             "body": {k: (b, frames[b].inverted() @ p) for k, (b, p) in body.items()},
             "rest_world": {"centre": centre, **{k: p for k, (b, p) in body.items()}}}
 
@@ -565,12 +599,69 @@ def absorb_pitch(saddles, cycles=6, steps=384):
     return out
 
 
-def spear_rest_line(pose, anchors):
+def spear_rest_line(pose, anchors, chest_only=False):
     """The pivot (the upper tie, carried by the chest) and the rest direction: through the lower tie
-    (carried by the lower back) and the upper tie, so the line follows the spine as it flexes."""
+    (carried by the pelvis, which never twists) and the upper tie, so the line follows the torso as it
+    flexes while the lower end stays by the hip. With `chest_only` both ties ride the chest: the spear
+    stays on the back when the chest turns (the shot), and slide_clear() keeps its butt out of the horse."""
     up = pose.m["spine_03"] @ anchors["tie_up"]
-    lo = pose.m["spine_01"] @ anchors["tie_lo"]
+    lo = pose.m["spine_03"] @ anchors["tie_lo_chest"] if chest_only else pose.m["pelvis"] @ anchors["tie_lo"]
     return up, (up - lo).normalized()
+
+
+def push_clear(spears, rider_trees, centres, step=0.01, most=0.25):
+    """Push each slung spear straight out from the body (away from the torso's axis, square to the shaft)
+    until the shaft clears the rider by 5 mm; the pushes are smoothed over time like slide_clear's.
+    `centres` are points on the torso's axis per frame. Returns the new matrices and the pushes (m)."""
+    need, dirs = [], []
+    for m, tree, c in zip(spears, rider_trees, centres):
+        u = m.to_3x3().col[2].normalized()
+        piv = m @ Vector((0.0, 0.0, SPEAR_TIES[1]))
+        out = (piv - Vector(c))
+        out = (out - u * out.dot(u)).normalized()
+        s = 0.0
+        while s < most:
+            pts = [m @ Vector((0.0, 0.0, z)) + out * s for z in np.linspace(0.1, SPEAR_LEN - 0.1, 24)]
+            if all((hit := tree.find_nearest(p))[0] is None or (p - hit[0]).dot(hit[1]) > 0.0 and (p - hit[0]).length > 0.023
+                   for p in pts):
+                break
+            s += step
+        need.append(s)
+        dirs.append(out)
+    n = len(need)
+    peak = [max(need[max(0, i - 3):i + 4]) for i in range(n)]
+    w = np.exp(-0.5 * (np.arange(-6, 7) / 2.0) ** 2)
+    w /= w.sum()
+    smooth = [max(float(sum(w[j] * peak[min(max(i + j - 6, 0), n - 1)] for j in range(13))), a) for i, a in enumerate(need)]
+    return [Matrix.Translation(d * s) @ m for m, d, s in zip(spears, dirs, smooth)], smooth
+
+
+def slide_clear(spears, horse_trees, reach=0.9, step=0.02, most=0.6):
+    """Slide each slung spear up its sling (along its shaft) until its lower `reach` m is out of the
+    horse; the slides are smoothed over time (a running maximum, then a Gaussian) so it moves gently.
+    Returns the new matrices and the slides (m)."""
+    need = []
+    for m, tree in zip(spears, horse_trees):
+        u = m.to_3x3().col[2].normalized()
+        s = 0.0
+        while s < most:
+            pts = [m @ Vector((0.0, 0.0, z)) + u * s for z in np.linspace(0.0, reach, 10)]
+            hits = 0
+            for p in pts:
+                hit = tree.find_nearest(p)
+                if hit[0] is not None and (p - hit[0]).dot(hit[1]) < 0.0:
+                    hits += 1
+            if hits == 0:
+                break
+            s += step
+        need.append(s)
+    n = len(need)
+    peak = [max(need[max(0, i - 3):i + 4]) for i in range(n)]
+    w = np.exp(-0.5 * (np.arange(-6, 7) / 2.0) ** 2)
+    w /= w.sum()
+    smooth = [float(sum(w[j] * peak[min(max(i + j - 6, 0), n - 1)] for j in range(13))) for i in range(n)]
+    smooth = [max(a, b) for a, b in zip(smooth, need)]
+    return [Matrix.Translation(m.to_3x3().col[2].normalized() * s) @ m for m, s in zip(spears, smooth)], smooth
 
 
 def simulate_spear(pivots, targets, rolls, cycles=8, steps=384):
@@ -615,6 +706,73 @@ def simulate_spear(pivots, targets, rolls, cycles=8, steps=384):
         mats.append(Matrix.Translation(p - u * SPEAR_TIES[1]) @ frame)
         sway.append(math.degrees(u.angle(target(t))))
     return mats, sway
+
+
+def simulate_spear_seq(pivots, targets, rolls, substeps=8):
+    """The slung spear's pendulum over a sequence of samples one game update apart (1/40 s), for actions
+    that are not gait loops. The caller passes the sequence twice over and keeps the second pass, so the
+    spear starts each pass as it ended the last. Returns the spear matrices and the sway (deg)."""
+    n = len(pivots)
+    dt = 1.0 / hc.UPDATES_PER_S
+    h = dt / substeps
+    piv = [Vector(p) for p in pivots]
+    tgt = [Vector(t).normalized() for t in targets]
+    acc = [(piv[min(i + 1, n - 1)] - 2 * piv[i] + piv[max(i - 1, 0)]) / dt ** 2 for i in range(n)]
+    t_cm = SPEAR_CM - SPEAR_TIES[1]
+    inertia = SPEAR_LEN ** 2 / 12.0 + t_cm ** 2
+    k = inertia * (2 * math.pi * SPRING_HZ) ** 2
+    c = 2 * DAMPING * math.sqrt(k * inertia)
+    g = Vector((0.0, 0.0, -9.81))
+    u, w = tgt[0].copy(), Vector((0.0, 0.0, 0.0))
+    mats, sway = [], []
+    for i in range(n):
+        j = min(i + 1, n - 1)
+        x = (rolls[i] - u * rolls[i].dot(u)).normalized()
+        mats.append(Matrix.Translation(piv[i] - u * SPEAR_TIES[1]) @ Matrix((x, u.cross(x), u)).transposed().to_4x4())
+        sway.append(math.degrees(u.angle(tgt[i])))
+        w_ref = tgt[i].cross((tgt[j] - tgt[i]) / dt)
+        for s in range(substeps):
+            f = s / substeps
+            ut = tgt[i].lerp(tgt[j], f).normalized()
+            a_p = acc[i].lerp(acc[j], f)
+            tau = (u * t_cm).cross(g - a_p) + k * u.cross(ut) - c * (w - w_ref)
+            w += tau / inertia * h
+            w -= u * w.dot(u)
+            ang = w.length * h
+            if ang > 1e-12:
+                u = Quaternion(w.normalized(), ang) @ u
+                u.normalize()
+    return mats, sway
+
+
+STRAP_HANG, STRAP_HZ, STRAP_DAMPING = 0.16, 2.5, 0.2      # the sling's loop hanging from the spear in hand
+
+
+def hanging_strap(spears, substeps=8):
+    """The sling hanging in a loop under the spear held in the hand: its lowest point is a damped spring
+    below the middle of the two ties, driven by their motion (samples one game update apart; pass the
+    sequence twice over and keep the second pass). Returns the loop's points per sample."""
+    n = len(spears)
+    dt = 1.0 / hc.UPDATES_PER_S
+    h = dt / substeps
+    ties = [(m @ Vector((0.0, 0.0, SPEAR_TIES[1])), m @ Vector((0.0, 0.0, SPEAR_TIES[0]))) for m in spears]
+    rest = [(a + b) / 2 + Vector((0.0, 0.0, -STRAP_HANG)) for a, b in ties]
+    acc = [(rest[min(i + 1, n - 1)] - 2 * rest[i] + rest[max(i - 1, 0)]) / dt ** 2 for i in range(n)]
+    w0 = 2 * math.pi * STRAP_HZ
+    x, v = Vector((0.0, 0.0, 0.0)), Vector((0.0, 0.0, 0.0))
+    out = []
+    for i in range(n):
+        low = rest[i] + x
+        a, b = ties[i]
+        pts = [a]
+        for f in (0.25, 0.5, 0.75):
+            pts.append((1 - f) ** 2 * a + 2 * f * (1 - f) * (2 * low - (a + b) / 2) + f * f * b)
+        pts.append(b)
+        out.append(pts)
+        for _ in range(substeps):
+            v += (-w0 * w0 * x - 2 * STRAP_DAMPING * w0 * v - acc[i]) * h
+            x += v * h
+    return out
 
 
 def strap_path(pose, anchors, spear):
