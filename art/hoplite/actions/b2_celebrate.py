@@ -9,9 +9,10 @@ the left arm raises the SHIELD high and pumps it on a high / middle / low / midd
 other hand keeps its item in a relaxed carry (the B2 idle's carry).
 Pose targets on the B2 idle phase 1 (b2/idle.json; run b2_idle.py first). Right hand: grip-wrap's
 power grip (wrist within 8 deg of straight, knuckle row along the shaft):
-  1-4  the spear stands point up in the right hand, the idle's carry lifted from chest to shoulder height
-       (b2_common.place_spear_line; the shaft leans back up to CONE deg where an upright one needs a
-       bent wrist), the gaze lifting with it; played 1-4-1;
+  1-4  the spear point up in the right hand, pumped from shoulder height to overhead, the fist above the
+       helmet at the top; the shaft leans back as the forearm tips up, 25 deg at the top
+       (b2_common.place_spear_line), and the right shoulder rises with the arm; the gaze lifts with it;
+       played 1-4-1;
   5-8  the shield rides the left forearm high above the left shoulder, facing forward and a little up,
        its strap centre pumping high, middle, low, middle (b2_common.place_shield), the knees giving on
        the low beat; loops 8 to 5. The spear stays in the idle's carry, re-solved as the chest moves.
@@ -37,13 +38,15 @@ import b2_common as b2  # noqa: E402
 
 STATE = "celebrate"
 # spear pump: grip from the right shoulder joint (fwd, right, up) m; shaft tilt from vertical (forward,
-# out to the right) in degrees, point up. The power grip holds an upright shaft only over a forearm near
-# level (thumb up), so the pump is the idle's carry lifted: the fist rises from the carry (about 0.15 m
-# below the shoulder, 0.33 m in front) to just above the shoulder, and the shaft leans back as the
-# forearm tips up (up to CONE)
-SPEAR = {1: ((0.33, 0.14, -0.10), (0.0, 0.0)), 2: ((0.32, 0.14, -0.04), (0.0, 0.0)),
-         3: ((0.30, 0.14, 0.02), (0.0, 0.0)), 4: ((0.28, 0.14, 0.07), (0.0, 0.0))}
-TWIST = (-20.0, 75.0)              # forearm twist kept on the carry's thumb-up side through the pump (deg)
+# out to the right) in degrees, point up (negative forward = the tip leans back). The power grip holds a
+# shaft about 69 deg off the forearm, so as the fist rises from shoulder height to overhead the forearm
+# tips up and the shaft leans back with it, 25 deg at the top (the author's call, 2026-09-25). The
+# shoulder rises with the arm (SHRUG, deg of clavicle lift), which puts the fist above the helmet at
+# the top without the raised arm touching it
+SPEAR = {1: ((0.30, 0.14, 0.02), (-5.0, 0.0)), 2: ((0.33, 0.12, 0.16), (-12.0, 0.0)),
+         3: ((0.36, 0.11, 0.30), (-19.0, 0.0)), 4: ((0.37, 0.11, 0.41), (-25.0, 0.0))}
+SHRUG = {1: 0.0, 2: 6.0, 3: 14.0, 4: 22.0}
+TWIST = (-20.0, 85.0)              # forearm twist kept on the thumb-up side through the pump (deg)
 # shield raise: strap centre from the left shoulder joint (fwd, right, up) m and face tilt up (deg). The
 # forearm runs out to the left across the board's back, so the board stands above it, beside the head
 # rather than over the face; the strap rides near the elbow, so the pump is the upper arm lifting
@@ -54,8 +57,8 @@ FACE_LEFT = 20.0                   # deg the raised board's face turns out to th
 LOOK = {1: 4.0, 2: 6.0, 3: 8.0, 4: 10.0, 5: 10.0, 6: 9.0, 7: 8.0, 8: 9.0}     # gaze lift (deg)
 LEAN = {1: 0.0, 2: -1.0, 3: -2.0, 4: -3.0, 5: -2.0, 6: -1.0, 7: 0.0, 8: -1.0}  # chest pitch from the idle (deg)
 BOB = {7: -0.015, 6: -0.005, 8: -0.005}                                         # pelvis, m (knees give)
-POLE = (-0.8, 0.3, -0.6)          # spear elbow back, out and down, as in the carry
-CONE = 15.0                        # deg the pumped spear may lean for a straight wrist
+POLE = (0.0, 1.0, -0.6)           # spear elbow out to the right and down
+CONE = 10.0                        # deg the pumped spear may turn off its line for a straight wrist
 BUTT_CLEAR = 0.005
 TABLES = [[1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2], [5, 5, 6, 6, 7, 7, 8, 8, 5, 5, 6, 6, 7, 7, 8, 8]]
 
@@ -89,11 +92,20 @@ def main():
         pose = b1.place_feet(ctx, pose, {"l": canon["l"], "r": canon["r"]})
         if k in SPEAR:
             offset, (tilt_fwd, tilt_out) = SPEAR[k]
+            b1.apply_pose(ctx, pose)
+            b1.rotate_local(ctx.rig, "clavicle_r", Vector((0.0, 1.0, 0.0)), math.radians(SHRUG[k]))
+            pose = b1.capture(ctx.rig)
             grip = b1.unit_point(ctx, pose, *offset, origin="upperarm_r")
             axis = unit(math.tan(math.radians(tilt_fwd)), math.tan(math.radians(tilt_out)), 1.0).normalized()
             pose, rep = b2.place_spear_line(ctx, pose, grip, axis, unit(*POLE).normalized(), cone_deg=CONE,
-                                            axis_weight=1.0, twist_range=TWIST)
+                                            axis_weight=3.0, twist_range=TWIST, twist_max=95.0)
             spear_rep[k] = {n: v for n, v in rep.items() if n != "spear"}
+            butt, tip = b2.spear_points(ctx, rep["spear"])
+            lean = (tip - butt).normalized()
+            socket = ctx.rig.matrix_world @ ctx.rig.pose.bones["hand_r"].matrix @ b2.L(b2.PALM)
+            co, _ = b1.ac.world_mesh(ctx.props[b1.HELMET])
+            spear_rep[k].update(lean_back_deg=round(math.degrees(math.atan2(lean.y, lean.z)), 1),
+                                fist_above_helmet_m=round(socket.translation.z - float(co[:, 2].max()), 3))
         else:
             # the spear stays in the idle's carry: re-solved on the moved chest, the butt kept off the ground
             grip, pole = b2.carry_target(ctx, pose, ref_carry)
@@ -150,11 +162,12 @@ def main():
         "title": "Hoplite B2 celebrate, equipped, power grip: spear pumped 1-4, shield raised and pumped 5-8 "
                  "(carrier 128-191)",
         "notes": [f"Power grip: wrist {min(grip['wrist_bend_deg']):.1f}-{grip['wrist_bend_deg_max']:.1f} deg from "
-                  f"straight (limit 8), knuckle row {grip['knuckle_deg_max']:.1f} deg off the shaft at most (limit 5); the "
-                  f"pumped spear leans {max(spear_rep[k]['axis_off_deg'] for k in SPEAR):.0f} deg at most.",
-                  "Pose targets on the B2 idle phase 1. 1-4: the spear point up in the right hand, the idle's carry "
-                  f"lifted from chest to shoulder height (tip {tips[1]}-{tips[4]} m), played 1-4-1; the shield stays in "
-                  "the idle's carry.",
+                  f"straight (limit 8), knuckle row {grip['knuckle_deg_max']:.1f} deg off the shaft at most (limit 5).",
+                  "Pose targets on the B2 idle phase 1. 1-4: the spear point up in the right hand, pumped from shoulder "
+                  f"height to overhead (tip {tips[1]}-{tips[4]} m; the fist {spear_rep[4]['fist_above_helmet_m'] * 100:.0f} "
+                  f"cm above the helmet at the top), the shaft leaning back "
+                  + " / ".join(f"{spear_rep[k]['lean_back_deg']:.0f}" for k in SPEAR)
+                  + " deg, played 1-4-1; the shield stays in the idle's carry.",
                   "5-8: the shield raised on the left forearm above the left shoulder, facing forward and a little up, "
                   f"pumping high, middle, low, middle (top of the board {rims[5]} / {rims[6]} / {rims[7]} m), looping 8 "
                   f"to 5; the spear stays in the idle's carry (butt {min(butts[k] for k in range(5, 9))}-"

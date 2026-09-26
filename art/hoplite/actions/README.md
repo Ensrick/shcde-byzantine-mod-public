@@ -41,7 +41,7 @@ grip-wrap's straight wrist in flexion and deviation (limit 8 deg) and the knuckl
 | Death, backward with arrow (794-985) | `b2_death.py -- back_arrow` | the same, with an arrow in the right breast from phase 1 and a blood pool in phase 24 | 6.8 / 0.0 (phases 1-6) | `review/b2_death_back_arrow_sheet.png`, `review/b2_death_back_arrow_game_timing_40fps.mp4` |
 | Death, forward (986-1177) | `b2_death.py -- forward` | kneel and fall face down as in B1; shield let go at 2, spear at 5; blood pool in 24 | 6.8 / 0.0 (phases 1-5) | `review/b2_death_forward_sheet.png`, `review/b2_death_forward_game_timing_40fps.mp4` |
 | Sit and rest (222-253) | `b2_sit.py` | the fist keeps the idle's carry offset from the right shoulder as he lowers himself, eased 5 cm forward and 10 cm out by the seated loop (clear of the legs); the shaft leans up to 7 deg and slides through the fist so the butt rests on the ground; shield set down face up at his left from phase 2 (the left hand goes to the ground) | 3.8 / 0.0 | `review/b2_sit_sheet.png`, `review/b2_sit_game_timing_40fps.mp4` |
-| Celebrate (128-191) | `b2_celebrate.py` | 1-4 the spear held point up, the idle's carry lifted from chest to shoulder height (the fist tops out 7 cm above the shoulder; an upright shaft needs a near-level forearm, so the shaft leans back up to 12 deg at the top); 5-8 the shield raised on the left beside the head, pumped high, middle, low, middle; the other hand keeps the idle's carry | 2.3 / 0.0 | `review/b2_celebrate_sheet.png`, `review/b2_celebrate_game_timing_40fps.mp4` |
+| Celebrate (128-191) | `b2_celebrate.py` | 1-4 the spear held point up, pumped from shoulder height to overhead (the fist 5 cm above the helmet at the top, the right shoulder rising with the arm); the shaft leans back as the forearm tips up, 5 / 12 / 19 / 25 deg; 5-8 the shield raised on the left beside the head, pumped high, middle, low, middle; the other hand keeps the idle's carry | 7.5 / 0.0 | `review/b2_celebrate_sheet.png`, `review/b2_celebrate_game_timing_40fps.mp4` |
 | Dig moat (482-601) | `b2_dig.py` | shovel in both hands, the right hand at the top in the power grip, the left lower in the base's fist; shield on the back sling; spear planted 0.5 m to his right, 60 mm in the ground, leaning 6 deg, point up; soil on the blade 10-14, flung in 15 | 7.1 / 0.0 (on the shovel) | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
 
 Rebuild all of B2, its sheets, the assembled file and its check with
@@ -165,6 +165,6 @@ because it redoes the ground calibration and the foot locks for the new proporti
 - **B2 shield contact in the standing carry:** the approved carry's shield touches the tunic body (13
   triangle pairs) wherever the shield arm keeps that carry (every idle phase, celebrate 1-4, death and
   sit phase 1); it is the base's own standing pose.
-- **B2 celebrate pump:** with the power grip an upright spear needs a near-level forearm, so the pump
-  tops out with the fist at shoulder height and the shaft leaning back 12 deg. A higher pump would lean
-  it further back, or hold it level overhead; the author's call.
+- **B2 forearm twist:** the power grip's straight wrist puts the turn of the fist in the forearm. The
+  celebrate pump needs 90-93 deg of it at phases 2-3 (78-80 elsewhere), near the end of the range; the
+  close-ups show no visible twisting of the sleeve, but the author should look at it.
