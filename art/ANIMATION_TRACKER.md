@@ -46,7 +46,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Deaths | REVIEW, 3 (6882cd1) | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | TODO | REVIEW, 2 (40f6de1) | TODO | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
 | Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
-| In-game preview | installed, all B3 (d2fbf7a) | installed (a088391; dig, ladder and fall still stock) | TODO | TODO | TODO | TODO | TODO | installed (99457fc) | TODO |
+| In-game preview | installed, all B3 (d2fbf7a) | installed (a088391; dig, ladder and fall still stock) | installed (0a947a1, B3 shot c9af584; ladder and dig still stock) | TODO | TODO | TODO | TODO | installed (99457fc) | TODO |
 
 In-game preview: Map Editor buttons (preview 0.1.3, 2e616b3) under any troop tab, "- Preview" toggle
 above the construction strip; see `preview/README.md`.
