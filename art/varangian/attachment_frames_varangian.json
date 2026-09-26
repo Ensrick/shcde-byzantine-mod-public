@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "left_forearm_round_strap": {
+      "bone_role": "left_forearm",
+      "description": "Large round shield clear of face.",
+      "translation_m": [
+        -0.1051228940486908,
+        0.0030125603079795837,
+        -0.03366418927907944
+      ],
+      "rotation_wxyz": [
+        0.696803867816925,
+        0.013888385146856308,
+        -0.031024526804685593,
+        0.71645587682724
+      ]
+    }
+  },
+  "prop_sockets": {
+    "danish_axe_main": {
+      "object": "Varangian_Danish_Axe",
+      "description": "Local held or sling frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "sword_main": {
+      "object": "Varangian_Sword",
+      "description": "Local held or sling frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "hand_axe_main": {
+      "object": "Varangian_One_Hand_Axe",
+      "description": "Local held or sling frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "shield_back_center": {
+      "object": "Varangian_Shield_Back",
+      "description": "Local held or sling frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "shield_held_center": {
+      "object": "Varangian_Shield_Held",
+      "description": "Local held or sling frame.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "danish_axe_off_grip": {
+      "object": "Varangian_Danish_Axe",
+      "description": "Left hand 12 cm up the Danish axe haft.",
+      "translation_m": [
+        0,
+        0,
+        0.12
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

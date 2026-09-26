@@ -1,0 +1,34 @@
+# Varangian loadout attacks
+
+`Varangian_Actions.blend` starts from `art/outfits/outfit_varangian.blend`:
+fitted placeholder lamellar, helmet, and mail skirt remain. It adds a long
+Danish axe and large round shield on the back, a sword with the shield held,
+and a one-handed axe with the shield held. Named local frames are in
+`attachment_frames_varangian.json`; the corrected B3 finger grip is copied in
+`grip/`.
+
+The three editable 12-phase actions are `Varangian_Danish_Axe_Chop`,
+`Varangian_Sword_Shield_Thrust`, and `Varangian_One_Hand_Axe_Swing`. CC0
+Quaternius `TreeChopping_Loop`, `OverhandThrow`, `Punch_Cross`, and `Melee_Hook`
+were retargeted in world space with `anim_cookbook.retarget_action` and layered
+onto the uniform-scale body. Each action has a phase-7 contact and a phase-12
+return to guard. The Danish axe has a named second-hand grip 12 cm above the
+right hand; this short spacing keeps both gloves on the haft through the chop.
+
+The stock Swordsman carrier alternates only two melee blocks: slots 224–319
+(15 table entries) and 320–415 (14 entries), each with 12 phases and three
+40 Hz updates per entry. Its hit sound reaches phase 7 in both blocks. Each
+Varangian loadout action can fill **both** carrier blocks for that permanent
+loadout. The carrier cannot select among three equipment sets on its own;
+per-unit loadout choice needs separate atlas or runtime selection. The review
+videos show both native attack tables in sequence, twice, with stable gear.
+
+Review files: `review/danish_axe_sheet.png` and
+`danish_axe_game_timing_40fps.mp4`, `sword_shield_sheet.png` and
+`sword_shield_game_timing_40fps.mp4`, and `one_hand_axe_sheet.png` and
+`one_hand_axe_game_timing_40fps.mp4`. Each sheet shows game facings 1 and 3
+at 57.37 px/m and a three-quarter view. `hand_grip_sheet.png` checks the new
+two-hand axe grip. Technical measures are in `varangian_report.json`.
+
+These are action placeholders for review. No sprites, team colour, or game
+launch are part of this item.
