@@ -172,14 +172,7 @@ def make_blob(ctx, name, size, seed):
     return obj
 
 
-def local_verts(obj):
-    co = np.empty(len(obj.data.vertices) * 3)
-    obj.data.vertices.foreach_get("co", co)
-    return co.reshape(-1, 3)
-
-
-def lowest(verts, m):
-    return float((verts @ np.array(m.to_3x3()).T)[:, 2].min() + m.translation.z)
+local_verts, lowest = b2.local_verts, b2.lowest
 
 
 def body_tree(ctx):

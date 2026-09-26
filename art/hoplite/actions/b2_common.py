@@ -464,6 +464,66 @@ def shield_pose_frame(ctx):
     return frame.translation.copy(), rot.col[1].normalized(), rot.col[2].normalized()
 
 
+# --------------------------------------------------------------------------- props on the ground
+
+def local_verts(obj):
+    co = np.empty(len(obj.data.vertices) * 3)
+    obj.data.vertices.foreach_get("co", co)
+    return co.reshape(-1, 3)
+
+
+def lowest(verts, m):
+    """Lowest z of an object's local vertices under the (armature-space) matrix m."""
+    return float((verts @ np.array(m.to_3x3()).T)[:, 2].min() + m.translation.z)
+
+
+def settle(verts, m, exact=False):
+    """Lift `m` (armature space) so the mesh stays on or above the ground; `exact` also lowers it onto it."""
+    gap = b1.CONTACT_Z - lowest(verts, m)
+    if gap > 0.0 or exact:
+        m = Matrix.Translation((0.0, 0.0, gap)) @ m
+    return m
+
+
+def spear_drop(m_release, direction, n, ease, verts):
+    """The spear tips over its butt from m_release until it lies along `direction`, over n phases (ease-in)."""
+    rot_r = m_release.to_quaternion()
+    axis = rot_r @ Vector((0.0, 0.0, 1.0))
+    rot_l = axis.rotation_difference(direction) @ rot_r
+    butt_r = m_release.translation.copy()
+    butt_l = Vector((butt_r.x, butt_r.y, b1.GROUND_Z))
+    frames = []
+    for k in range(1, n + 1):
+        s = (k / n) ** ease
+        m = Matrix.Translation(butt_r.lerp(butt_l, s)) @ rot_r.slerp(rot_l, s).to_matrix().to_4x4()
+        frames.append(settle(verts, m, exact=(k == n)))
+    return frames
+
+
+def shield_drop(m_release, top_dir, move, n, ease, verts, slide_off=0.45):
+    """The shield leaves the arm and lands flat, face up, its top toward top_dir, its centre moved by `move`
+    on the ground, over n phases. It first moves away from the body (out along its face by slide_off, the
+    way it slides off the forearm), falls with gravity (height eases in) and turns over late."""
+    strap_r = m_release @ L(STRAP_PROP)
+    centre = strap_r.translation + move
+    landing_strap = strap_frame(centre, Vector((0.0, 0.0, 1.0)), top_dir)
+    m_land = settle(verts, landing_strap @ L(STRAP_PROP).inverted(), exact=True)
+    rot_r, rot_l = m_release.to_quaternion(), m_land.to_quaternion()
+    face = strap_r.to_3x3().col[1]
+    away = Vector((face.x, face.y, 0.0)).normalized()
+    p0, p2 = m_release.translation, m_land.translation
+    p1 = p0 + away * slide_off
+    frames = []
+    for k in range(1, n + 1):
+        u = k / n
+        s_xy = 1.0 - (1.0 - u) ** 2                       # moving away from the body at once
+        xy = p0 * (1 - s_xy) ** 2 + p1 * (2 * (1 - s_xy) * s_xy) + p2 * s_xy * s_xy
+        z = p0.z + (p2.z - p0.z) * u ** ease               # falling
+        m = Matrix.Translation((xy.x, xy.y, z)) @ rot_r.slerp(rot_l, u ** 2.5).to_matrix().to_4x4()
+        frames.append(settle(verts, m, exact=(k == n)))
+    return frames
+
+
 # --------------------------------------------------------------------------- checks and scale
 
 ARMS_MESH = "Male_Peasant_Arms"
