@@ -23,7 +23,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Celebrate / cheer | Hand-keyed | REVIEW | Weapon and shield raised together |
 | Dig and fill moat | Hoplite B3 dig | REVIEW | `shared_motions/`: reused for the Vanguard (same timing), retimed for the Sentinel (16 phases) |
 | Climb ladder up / down + fall off | Hand-keyed | REVIEW | `shared_motions/data/ladder.json`, rendered for the Vanguard and the Sentinel |
-| Deaths (backward, arrow, forward) | UAL1 `Death01` + gravity topple | REVIEW | Hoplite B3 is the reference; thick 1 m arrow so it reads at sprite size |
+| Deaths (backward, arrow, forward) | UAL1 `Death01` + gravity topple | PART | Hoplite B3 arrow is too large (author, 2026-09-26); compare B2's smaller arrow and keep the rest of the fall |
 | Horse gaits (walk, canter, gallop, idle) | Quaternius CC0 horse | REVIEW | `horse/`; the canter is derived from the gallop (no free source had one) |
 
 ## 2. Per unit
@@ -43,7 +43,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Special | (building attack uses melee) | N/A | | TODO | REVIEW, shot while riding (2c2eb5d) | TODO (blessing / buff) | | N/A (spray is our code) | TODO (greet, inspect) |
 | Dig / fill moat | REVIEW (e135024) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
 | Climb ladder | N/A | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Deaths | REVIEW, 3 (6882cd1) | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | TODO | REVIEW, 2 (40f6de1) | TODO | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
+| Deaths | PART, 3 (6882cd1); chest arrow too large | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | TODO | REVIEW, 2 (40f6de1) | TODO | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
 | Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
 | In-game preview | installed, all B3 (d2fbf7a) | installed (a088391; dig, ladder and fall still stock) | installed (0a947a1, B3 shot c9af584; ladder and dig still stock) | TODO | TODO | TODO | TODO | installed (99457fc) | TODO |
@@ -53,8 +53,8 @@ above the construction strip; see `preview/README.md`.
 
 Open for the author: the Vanguard's javelin count sprites (3 / 2 / 1 / 0) are a render-time
 variant and need our code (the Skirmisher only has "javelin ready" and "reloading"); the Hoplite's
-run gait needs our code; the alert glance's speed; the jog's heel kick; the Knight carrier doc's
-arrow-death error.
+run gait needs our code; the alert glance's speed; the jog's heel kick; the Hoplite chest arrow's
+size (B3 enlarged it; author preferred the earlier arrow); the Knight carrier doc's arrow-death error.
 
 ## 3. Upper-body variants (what changes per unit on the shared motions)
 
