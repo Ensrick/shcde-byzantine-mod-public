@@ -118,3 +118,10 @@
 - Review: `art/sentinel/review/walk_sheet.png` and `walk_game_timing_40fps.mp4` (64 frames at 40 fps, two cycles). The sheet shows game facings 1 and 3 plus three-quarter keys.
 - Validation: 13 moving body bones, 0 mm planted drift, 1 mm sole clearance, 0 mm elbow step relative to the chest, 24.87° maximum 32-sample joint step, 1.296 m stride. The B3 draw-1 pose was sampled from the cavalry agent's read-only builder for the core bow attachment.
 - Choice: the two updates per Archer walk phase and use of each `x` as its halfway update are inferred from offline carrier analysis. No game was launched; no sprites or team colour were made.
+
+## Fourth list, 2. Sentinel run — complete
+
+- Added `Sentinel_Run` for Archer slots 128–255 plus their 128 halfway `x` slots, with 16 phases, 16 in-betweens and eight facings. It adapts the approved Hoplite B3 jog's world-space-retargeted body motion on the identical uniform rig, retaining its locked feet while carrying the bow low in the left hand. The earlier Sentinel melee actions remain in the blend.
+- Review: `art/sentinel/review/run_sheet.png` and `run_game_timing_40fps.mp4` (96 frames at 40 fps, two cycles). The sheet shows game facings 1 and 3 and three-quarter keys.
+- Validation: 16 moving body bones, 0 mm drift in both source planted intervals, 1 mm minimum sole clearance, 0.3/1.0 mm maximum left/right elbow step relative to the chest, and 32.37° maximum 32-sample joint step.
+- Choice: a trial at the carrier's inferred two-substep travel produced an overextended airborne split; the final B3 jog body keeps its grounded 1.704 m source stride. Game run movement may be faster, so foot matching needs live preview. The offline review holds primary phases for two updates and `x` poses for one. No game was launched; no sprites or team colour were made.

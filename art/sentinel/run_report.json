@@ -1,0 +1,86 @@
+{
+  "state": "run",
+  "action": "Sentinel_Run",
+  "source": "Hoplite B3 Jog, world-space-retargeted UAL1 Jog_Fwd_Loop on the identical uniform rig",
+  "carrier": {
+    "slots": "128-255 + 128x-255x",
+    "primary_phases": 16,
+    "inbetweens": 16,
+    "facings": 8,
+    "updates_per_phase_inferred": 3,
+    "movement_substeps_per_phase": 2
+  },
+  "primary_frames": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31
+  ],
+  "inbetween_frames": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32
+  ],
+  "source_stride_m": 1.704,
+  "metrics": {
+    "samples": 32,
+    "active_body_bones": 16,
+    "max_step_deg": 32.37,
+    "loop_seam_deg": 5.39,
+    "left_elbow": {
+      "step_mm_max": 0.3,
+      "kink_mm_max": 0.1,
+      "seam_step_mm": 0.0
+    },
+    "right_elbow": {
+      "step_mm_max": 1.0,
+      "kink_mm_max": 0.4,
+      "seam_step_mm": 0.1
+    },
+    "feet": {
+      "plants": {
+        "l": [
+          [
+            1,
+            3
+          ]
+        ],
+        "r": [
+          [
+            18,
+            21
+          ]
+        ]
+      },
+      "pelvis_drop_max_mm": 0.0,
+      "planted_drift_before_mm": 7.3,
+      "sole_min_mm": 1.0,
+      "planted_drift_mm": 0.0
+    }
+  }
+}
