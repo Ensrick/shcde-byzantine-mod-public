@@ -33,16 +33,20 @@ cost armoury items. Kept simple: no new production chains in this mod.
 
 Rules (author, 2026-09-24):
 - **No metal (heavy) armour requirement for any unit in the Imperial Garrison** (the Byzantine barracks). The armoury's
-  metal armour item looks like a Crusader item (a shield with a cross).
+  metal armour item looks like a Crusader item (a shield with a cross). **Exception:** the Cataphract
+  costs heavy armour (author, 2026-09-26).
 - **No crossbows or swords** for Byzantine units: as drawn in this game they look too Western.
   **Exceptions:** the Icon Bearer costs a sword (author, 2026-09-24); the Vanguard requires a sword
   (author, 2026-09-26).
 
+**Firm so far (author, 2026-09-26):** only the Hoplite's and the Cataphract's weapon and armour
+costs. The other units' costs below are provisional until the author decides them.
+
 | Unit | Cost |
 |---|---|
-| Hoplite | Spear + leather armour |
+| Hoplite | **Spear + leather armour** (confirmed firm by author, 2026-09-26) |
 | Vanguard | **Gold + sword** from the armoury (author, 2026-09-26; replaces the earlier "no weapon requirements, gold"). |
-| Cataphract | **Mace + horse**. The horse comes from the stables, like Knights. No bow or armour (bow removed by author, 2026-09-25). |
+| Cataphract | **Mace + heavy armour** (author, 2026-09-26; replaces "no armour") **+ horse**. The horse comes from the stables, like Knights. No bow (removed by author, 2026-09-25). |
 | Sentinel | **Bow + gold** (author, 2026-09-24) |
 | Border Rider | **Gold only** (author, 2026-09-24) |
 | Icon Bearer | **Sword** from the armoury (author, 2026-09-24; replaces the tentative gold-only cost) |
@@ -149,6 +153,7 @@ weapon-based cost decisions made for this mod are parked here until then:
 ## Open
 
 - Gold prices and exact stats for every unit.
+- Armoury costs for every unit except the Hoplite and the Cataphract (see Costs).
 - The Lord model.
 - Cataphract: keep the lance variant? (The Border Rider now also carries a lance.)
 - Sentinel: small round shield, yes or no.
