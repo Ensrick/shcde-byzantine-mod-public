@@ -33,20 +33,20 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Animation | Hoplite | Vanguard | Sentinel | Cataphract | Border Rider | Icon Bearer | Varangian | Fire Siphoner | Lord |
 |---|---|---|---|---|---|---|---|---|---|
 | Carrier | Pikeman | Skirmisher | Archer | Knight | Horse Archer | Bedouin healer | Swordsman | Fire Thrower | Lord |
-| Carrier measured | yes | ? | mostly | ? | ? | ? | melee only | ? | ? |
-| Walk | DONE | ? | TODO | ? | ? | ? | ? | ? | ? |
-| Run | N/A | ? | TODO | ? | ? | ? | ? | ? | ? |
-| Idle | DONE | ? | TODO (2 idles) | ? | ? | ? | ? | ? | ? |
-| Sit / rest | DONE | ? | TODO | ? | ? | ? | ? | ? | ? |
-| Celebrate | DONE | ? | ? | ? | ? | ? | ? | ? | ? |
-| Main attack | DONE (thrust + overhead, 3 heights) | ? (javelin throw) | TODO (draw, aim, release, up/down shots) | ? | ? | ? | TODO (12-pose melee) | ? | ? |
-| Second attack / melee | (in main) | ? (spear melee) | TODO (axe, 2 variants) | ? | ? | ? | ? | ? | ? |
-| Special | (building attack uses melee) | ? | | ? | ? | ? (blessing / buff) | | ? (siphon spray) | ? |
-| Dig / fill moat | DONE | ? | ? (untraced block) | N/A | N/A | ? | ? | ? | ? |
-| Climb ladder | N/A | ? | ? (untraced block) | N/A | N/A | ? | ? | ? | ? |
-| Deaths | DONE (3) | ? | TODO (3 + fall) | ? | ? | ? | ? | ? | ? |
-| Horse layer | | | | ? | ? | | | | |
-| Projectile art | | TODO (javelin) | TODO (arrow) | ? | ? | | | ? (fire) | |
+| Carrier measured | yes | yes | yes | ? | yes | yes | yes | yes | yes |
+| Walk | DONE | TODO (2 kits x 16 + 16 x) | TODO (16 + 16 x) | ? | TODO (16 + 16 x, 2 layers) | TODO (16 + 16 x) | TODO (16 + 16 x) | TODO (16 + 16 x) | TODO (calm + armed, 16 + 16 x each) |
+| Run | N/A | TODO (2 kits x 16 + 16 x, default gait) | TODO (16 + 16 x) | ? | N/A (the ride moves at run speed) | TODO (16 + 16 x, default gait) | N/A | N/A | N/A |
+| Idle | DONE | TODO (2 kits x 2 loops x 16, 8 facings) | TODO (2 idles) | ? | TODO (32 phases, 24 used, 8 facings) | TODO (32 phases, 8 facings) | TODO (24 phases, 4 facing pairs) | TODO (40 front frames, 2 idles) | N/A (stands on armed-walk phase 5) |
+| Sit / rest | DONE | N/A | TODO | ? | N/A | N/A | N/A | N/A | N/A (goes inside the keep) |
+| Celebrate | DONE | N/A (replays idle loop A) | TODO (12 phases, 4 facings) | ? | N/A | N/A | TODO (16 phases, 4 facing pairs) | N/A | N/A |
+| Main attack | DONE (thrust + overhead, 3 heights) | TODO (javelin throw, 32 phases, release at 20) | TODO (draw, aim, release, up/down shots) | ? | TODO (shot: rider 32 phases over the standing horse) | N/A | TODO (12-pose melee) | TODO (pot throw, 32 phases, release at 19) | TODO (3 chained swings, 70 phases) |
+| Second attack / melee | (in main) | TODO (2 x 16-phase attacks) | TODO (axe, 2 variants) | ? | TODO (18-phase melee) | N/A | TODO (lunge, 12 phases) | TODO (32-phase melee) | (in main) |
+| Special | (building attack uses melee) | N/A (building attack uses melee) | | ? | TODO (shoot while riding: horse gait 16 + 16 x) | TODO (heal / blessing, 32 phases, 8 facings) | | N/A (spray is our code on the throw) | TODO (greet 48 phases, inspect 30 phases) |
+| Dig / fill moat | DONE | TODO (15 phases) | TODO (16 phases) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Climb ladder | N/A | TODO (12 phases, up and down) | TODO (12 phases, up and down) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Deaths | DONE (3) | TODO (3 x 24 + ladder fall 8) | TODO (3 + fall) | ? | TODO (2 x 24, one with arrow) | TODO (3 x 24, one with arrow) | TODO (3 x 24, one with arrow) | TODO (3 x 24, one with arrow) | TODO (1 defeat death, 28 phases) |
+| Horse layer | | | | ? | TODO (horse file, rider on a second layer) | | | | |
+| Projectile art | | TODO (javelin, 16 directions x 9 pitches) | TODO (arrow) | ? | TODO (arrow, as the Sentinel's) | | | TODO (fire pot, needs a projectile remap) | |
 
 Hoplite details: `hoplite/actions/README.md`; all states in `hoplite/actions/Hoplite_B2_Actions.blend`
 (skirt fix not yet baked in). Sprites are on hold by the author's decision (2026-09-26).
