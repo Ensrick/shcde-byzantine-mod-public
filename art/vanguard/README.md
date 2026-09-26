@@ -46,3 +46,11 @@ pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/build_mo
 pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/render_core.py -Tag run_render -ScriptArgs run
 py -3 art/vanguard/compose_core.py run
 ```
+
+The carrier has two independent 16-phase standing loops in each kit. `Vanguard_Idle_Javelin` fills slots 984–1239 and `Vanguard_Idle_Sword` fills 1240–1495, with phases 1–16 as loop A (alert and celebration) and 17–32 as loop B (relaxed). Both remain on guard with very subtle whole-body breathing and fixed planted feet. The javelin path stays socketed to the right palm. Each phase lasts five game updates; each loop lasts two seconds at 40 fps. `idle_report.json` records the separate loop seams and foot checks. One review movie plays A and B once for each kit at carrier timing.
+
+```powershell
+pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/build_idle.py -Tag idle_build
+pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/render_core.py -Tag idle_render -ScriptArgs idle
+py -3 art/vanguard/compose_core.py idle
+```

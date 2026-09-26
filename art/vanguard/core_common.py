@@ -108,11 +108,11 @@ def write_body(ctx, name, poses):
     return action
 
 
-def socket_path(ctx, poses, name):
+def socket_path(ctx, poses, name, closure=0):
     """New local object action follows the right palm, keeping its shaft in the fist."""
     keys = {}
     prev_q = None
-    for frame, pose in enumerate(poses + [poses[0]], 1):
+    for frame, pose in enumerate(poses + [poses[closure]], 1):
         b1.apply_pose(ctx, pose)
         world = sockets.body_socket_world(ctx.rig, 'hand_r', PALM)
         local = ROOT.matrix_world.inverted() @ world

@@ -36,7 +36,9 @@ for label,keys,imgs in rows:
     for i,(frame,im) in enumerate(zip(keys,imgs)):
         x = 20+i*(cell_w+10)+(cell_w-im.width)//2
         sheet.paste(im,(x,y))
-        caption = f'{(frame-1)//2:02d}' + ('x' if frame%2==0 else '')
+        caption = (('A' if frame<=16 else 'B')+f'{(frame-1)%16+1:02d}'
+                   if state=='idle' else
+                   f'{(frame-1)//2:02d}' + ('x' if frame%2==0 else ''))
         d.text((x,y+row_h+2),caption,font=small,fill=(221,214,201))
     y += row_h+27
 out = HERE/'review'/f'{state}_sheet.png'

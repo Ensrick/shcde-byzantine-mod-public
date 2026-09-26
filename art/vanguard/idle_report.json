@@ -1,0 +1,175 @@
+{
+  "state": "idle",
+  "carrier": {
+    "javelin_slots": "984-1239",
+    "sword_slots": "1240-1495",
+    "loops": 2,
+    "phases_per_loop": 16,
+    "facings": 8,
+    "updates_per_phase": 5
+  },
+  "kits": {
+    "javelin": {
+      "action": "Vanguard_Idle_Javelin",
+      "loops": {
+        "A": "1-16",
+        "B": "17-32"
+      },
+      "checks": {
+        "A": {
+          "samples": 16,
+          "active_body_bones": 6,
+          "max_step_deg": 0.3,
+          "right_elbow": {
+            "step_mm_max": 0.7,
+            "kink_mm_max": 0.4,
+            "seam_step_mm": 0.5
+          },
+          "left_elbow": {
+            "step_mm_max": 0.5,
+            "kink_mm_max": 0.2,
+            "seam_step_mm": 0.4
+          },
+          "feet": {
+            "plants": {
+              "l": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "r": [
+                [
+                  0,
+                  15
+                ]
+              ]
+            },
+            "pelvis_drop_max_mm": 1.9,
+            "planted_drift_before_mm": 5.6,
+            "sole_min_mm": 1.0,
+            "planted_drift_mm": 0.0
+          },
+          "loop_seam_deg": 0.25
+        },
+        "B": {
+          "samples": 16,
+          "active_body_bones": 9,
+          "max_step_deg": 0.35,
+          "right_elbow": {
+            "step_mm_max": 0.8,
+            "kink_mm_max": 0.3,
+            "seam_step_mm": 0.4
+          },
+          "left_elbow": {
+            "step_mm_max": 0.5,
+            "kink_mm_max": 0.2,
+            "seam_step_mm": 0.4
+          },
+          "feet": {
+            "plants": {
+              "l": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "r": [
+                [
+                  0,
+                  15
+                ]
+              ]
+            },
+            "pelvis_drop_max_mm": 2.1,
+            "planted_drift_before_mm": 5.7,
+            "sole_min_mm": 1.0,
+            "planted_drift_mm": 0.0
+          },
+          "loop_seam_deg": 0.2
+        }
+      }
+    },
+    "sword": {
+      "action": "Vanguard_Idle_Sword",
+      "loops": {
+        "A": "1-16",
+        "B": "17-32"
+      },
+      "checks": {
+        "A": {
+          "samples": 16,
+          "active_body_bones": 6,
+          "max_step_deg": 0.3,
+          "right_elbow": {
+            "step_mm_max": 0.7,
+            "kink_mm_max": 0.4,
+            "seam_step_mm": 0.5
+          },
+          "left_elbow": {
+            "step_mm_max": 0.5,
+            "kink_mm_max": 0.2,
+            "seam_step_mm": 0.4
+          },
+          "feet": {
+            "plants": {
+              "l": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "r": [
+                [
+                  0,
+                  15
+                ]
+              ]
+            },
+            "pelvis_drop_max_mm": 1.9,
+            "planted_drift_before_mm": 5.6,
+            "sole_min_mm": 1.0,
+            "planted_drift_mm": 0.0
+          },
+          "loop_seam_deg": 0.25
+        },
+        "B": {
+          "samples": 16,
+          "active_body_bones": 9,
+          "max_step_deg": 0.35,
+          "right_elbow": {
+            "step_mm_max": 0.8,
+            "kink_mm_max": 0.3,
+            "seam_step_mm": 0.5
+          },
+          "left_elbow": {
+            "step_mm_max": 0.5,
+            "kink_mm_max": 0.2,
+            "seam_step_mm": 0.4
+          },
+          "feet": {
+            "plants": {
+              "l": [
+                [
+                  0,
+                  15
+                ]
+              ],
+              "r": [
+                [
+                  0,
+                  15
+                ]
+              ]
+            },
+            "pelvis_drop_max_mm": 2.1,
+            "planted_drift_before_mm": 5.7,
+            "sole_min_mm": 1.0,
+            "planted_drift_mm": 0.0
+          },
+          "loop_seam_deg": 0.2
+        }
+      }
+    }
+  }
+}

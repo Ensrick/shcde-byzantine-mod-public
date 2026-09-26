@@ -84,9 +84,10 @@ def movie(paths, sizes, counts):
 
 manifest = {'state':state,'fps':40,'kits':{}}
 movie_paths,movie_counts = [],[]
-if state in ('walk','run'):
-    keys = [1,7,13,19,25,31]
-    duration = (2,1) if state == 'walk' else (1,1)
+if state in ('walk','run','idle'):
+    keys = [1,5,9,13,17,21,25,29] if state=='idle' else [1,7,13,19,25,31]
+    duration = (5,) if state=='idle' else ((2,1) if state == 'walk' else (1,1))
+    repeats = 1 if state=='idle' else 2
     for kit in ('javelin','sword'):
         select_action(state,kit)
         views = {'3q':{},'g1':{},'g3':{}}
@@ -109,14 +110,12 @@ if state in ('walk','run'):
                 c.backup(path)
                 gk.render_png(cam,path,game_size)
                 views[view][str(frame)] = str(path)
-        for repeat in range(2):
+        for repeat in range(repeats):
             for frame,path in enumerate(allpaths,1):
                 movie_paths.append(path)
-                movie_counts.append(duration[(frame-1)%2])
+                movie_counts.append(duration[(frame-1)%len(duration)])
         manifest['kits'][kit] = {'keys':keys,'views':views,'updates_primary_x':list(duration),
-                                 'movie_frames':sum(duration)*16*2}
-elif state == 'idle':
-    raise RuntimeError('Idle renderer will be added for its item.')
+                                 'movie_frames':sum(duration)*32//len(duration)*repeats}
 else:
     raise RuntimeError('Death renderer will be added for its item.')
 path,frames = movie(movie_paths,size,movie_counts)
