@@ -1,0 +1,20 @@
+# Fire Siphoner placeholder
+
+`Fire_Siphoner_Actions.blend` starts from the fitted brass-lamellar outfit on the uniform-scale body. The hand siphon is an editable low-poly brass chamber, long tube, flared nozzle, pump crossbar, and offset support rail. It is a schematic prop rather than a reconstruction of a historical mechanism. The right glove uses the corrected B3 power grip; the left glove wraps the side rail. Both hands stay seated on named sockets in `attachment_frames_fire_siphoner.json`, copied into this folder rather than altering the shared gear manifests.
+
+| Action | CC0 body motion | Fire Thrower carrier | Review |
+|---|---|---|---|
+| `Fire_Siphoner_Rest` | UAL2 `Idle_Lantern_Loop` | Standing rest phases 16–40, slots 655–679, 4 updates per entry | `review/rest_sheet.png`, `review/rest_game_timing_40fps.mp4` |
+| `Fire_Siphoner_Aim` | UAL1 `Idle_Loop` with a braced two-hand lift | Ranged phases 1–32, slots 384–639; phase 19 is the stock projectile release beat | `review/aim_sheet.png`, `review/aim_game_timing_40fps.mp4` |
+
+The clips were retargeted in world space through `anim_cookbook.retarget_action`, then layered over the upright outfit stance. Both action loops move the body and keep the feet planted. The aim review MP4 uses the carrier's 7-update prepare, 2-update aiming, and 3-update recovery holds, including the long phase-32 hold. `review/hand_grip_sheet.png` checks the new two-hand grip. `fire_siphoner_report.json` records per-phase body, wrist, knuckle, and socket measurements.
+
+Stock Fire Thrower logic launches one projectile at phase 19; the requested visual pose does not add a flame spray or change that logic. No team colours or sprites are authored here.
+
+Build and review from the repository root, with one Blender process at a time:
+
+```powershell
+pwsh -File art/outfits/run_blender.ps1 -Blend art/outfits/outfit_fire_siphoner.blend -Script art/fire_siphoner/build_fire_siphoner.py -Tag fire_build
+pwsh -File art/outfits/run_blender.ps1 -Blend art/fire_siphoner/Fire_Siphoner_Actions.blend -Script art/fire_siphoner/render_fire_siphoner.py -Tag fire_render
+py -3 art/fire_siphoner/compose_fire_siphoner.py
+```

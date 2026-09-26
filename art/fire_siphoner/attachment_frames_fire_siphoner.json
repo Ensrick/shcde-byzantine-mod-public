@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "right_palm_siphon_grip": {
+      "bone_role": "right_hand",
+      "description": "Local copy of the corrected shaft power grip.",
+      "translation_m": [
+        -0.031454436,
+        0.091388814,
+        -0.001639205
+      ],
+      "rotation_wxyz": [
+        0.119293556,
+        0.007567276,
+        -0.161466718,
+        -0.979612291
+      ]
+    }
+  },
+  "prop_sockets": {
+    "siphon_rear_grip": {
+      "object": "Sol_Hand_Siphon",
+      "description": "Right power grip on the wrapped rear tube.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "siphon_foregrip": {
+      "object": "Sol_Hand_Siphon",
+      "description": "Left support grip on the forward wrap.",
+      "translation_m": [
+        0.18,
+        0.12,
+        0.06
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
