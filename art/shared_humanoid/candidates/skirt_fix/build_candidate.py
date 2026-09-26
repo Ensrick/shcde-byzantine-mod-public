@@ -5,11 +5,12 @@
 
 1. Record the base: every vertex weight of every mesh, the standing (rest) world mesh, and every
    action's body keys.
-2. skirt_rig.install(): 20 skirt bones, skirt and liner weights below the belt, Shrinkwrap safety nets.
+2. skirt_rig.install(): the centre-back cut, 28 skirt bones, skirt and liner weights below the belt,
+   Shrinkwrap safety nets.
 3. Bake the skirt into every action in the file (skirt_rig.bake), frame by frame.
 4. Check: the 65 source bones, their rest matrices and every weight outside the skirt and liner are
-   unchanged; the standing mesh is unchanged; each action's body keys are unchanged; the baked skirt
-   keys replay the solver exactly.
+   unchanged; the standing mesh is unchanged (the cut's new vertices sit exactly on the ones they were
+   split from); each action's body keys are unchanged; the baked skirt keys replay the solver exactly.
 5. Save Byzantine_Spearman_SkirtFix_CANDIDATE.blend and build_report.json. The base is never saved.
 """
 
@@ -103,7 +104,17 @@ def main():
             else:
                 assert o.name == sf.LINER, f"weights changed on {o.name}"
     checks["weights_changed"] = changed
-    rest_err = {o.name: float(np.abs(sf.world_co(o) - standing[o.name]).max()) for o in meshes}
+    rest_err, added = {}, {}
+    for o in meshes:
+        co, n0 = sf.world_co(o), len(standing[o.name])
+        rest_err[o.name] = float(np.abs(co[:n0] - standing[o.name]).max())
+        if len(co) > n0:                           # the cut's copies: each on an original vertex
+            new = co[n0:]
+            gap = max(float(np.linalg.norm(standing[o.name] - p, axis=1).min()) for p in new)
+            added[o.name] = {"vertices": int(len(new)), "max_distance_to_an_original_m": gap}
+            rest_err[o.name] = max(rest_err[o.name], gap)
+            assert o.name == sf.BODY, f"vertices added to {o.name}"
+    checks["vertices_added"] = added
     checks["standing_mesh_max_change_m"] = max(rest_err.values())
     assert checks["standing_mesh_max_change_m"] < 1e-6, rest_err
     for a in actions:
@@ -131,7 +142,7 @@ def main():
             scene.frame_set(f)
             ends.append(np.array([list(rig.pose.bones[b.name].matrix) for b in rig.data.bones
                                   if not b.name.startswith(sr.PREFIX)]))
-        cyclic = float(np.abs(ends[0] - ends[1]).max()) < 1e-5     # the same test as skirt_rig.bake
+        cyclic = sr.is_loop(ends[0], ends[1])                        # the same test as skirt_rig.bake
         want = sr.smooth(raw, cyclic)
         for b, w in zip(baked, want):
             q = np.abs(np.sum(b[:, 3:7] * w[:, 3:7], axis=1))            # q and -q are the same rotation

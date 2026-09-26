@@ -19,8 +19,8 @@ PAD, GUTTER = 8, 150
 BG, BG_3Q, BG_GAME, PIVOT = (18, 18, 20), (62, 64, 69), (128, 112, 80), (60, 50, 34)
 TEXT, MUTED, ACCENT, BEFORE, AFTER = (236, 236, 236), (170, 172, 178), (242, 196, 92), (226, 120, 104), (120, 206, 140)
 VIEW_NAMES = {"3q": ["three-quarter", "180 px/m"], "3qc": ["three-quarter", "hips close-up", "300 px/m"],
-              "g1": ["game camera", "facing 1 (right)", "60 px/m, 3x"], "g3": ["game camera", "facing 3 (front)",
-                                                                              "60 px/m, 3x"]}
+              "g1": ["game camera", "facing 1 (right)", "57.4 px/m, 3x"], "g3": ["game camera", "facing 3 (front)",
+                                                                                "57.4 px/m, 3x"]}
 
 
 def font(size, bold=False):
@@ -105,32 +105,32 @@ def frames_of(state):
 
 
 def main():
-    common = ["Left label: before = the uniform-scale base (skirt skinned to pelvis and thighs); after = the skirt "
-              "bones solved for each pose (skirt_rig.solve). Same poses, cameras and lights; spear and shield hidden.",
-              "Poses: hoplite-actions' B1 frames (art/hoplite/actions/b1/*.json) world-matched onto the base."]
+    common = ["Left label: before = the uniform-scale base (skirt skinned to pelvis, spine and thighs); after = the "
+              "skirt cut into four panels and its bones solved for each pose (skirt_rig.solve). Same poses, cameras and "
+              "lights; spear, shield and tools hidden.",
+              "Poses: hoplite-actions' B2 builds (art/hoplite/actions/b2/*.json), keyed on the uniform-scale base."]
     views = ("3q", "3qc", "g1", "g3")
-    n = len(frames_of("death_back_phases"))
+    n = len(frames_of("death_back"))
     lab = [f"phase {i + 1}" for i in range(n)]
-    stack("Backward death (UAL1 Death01, B1 24 phases): before / after",
+    stack("Backward death (B2, 24 phases): before / after",
           common + ["Phases 1-12: knees buckle and crouch (the sheet between the knees); 13-24: landing and lying "
                     "(the skirt under the ground and the flap)."],
-          [block("death_back_phases", list(range(0, 12)), views, lab[:12], "phases 1-12: buckle, crouch, topple"),
-           block("death_back_phases", list(range(12, 24)), views, lab[12:], "phases 13-24: landing, lying")],
+          [block("death_back", list(range(0, 12)), views, lab[:12], "phases 1-12: buckle, crouch, topple"),
+           block("death_back", list(range(12, 24)), views, lab[12:], "phases 13-24: landing, lying")],
           OUT / "death_back_before_after.png")
-    fr = frames_of("sit_loop")
-    stack("Sit down and rest (UAL2 LayToIdle, B1 sit phases): before / after", common,
-          [block("sit_loop", list(range(len(fr))), views, [f"phase {i + 1}" for i in fr],
+    fr = frames_of("sit")
+    stack("Sit down and rest (B2 sit, 32 phases): before / after", common,
+          [block("sit", list(range(len(fr))), views, [f"phase {i + 1}" for i in fr],
                  "phases 1-12 sit down, then the seated loop")], OUT / "sit_before_after.png")
     fr = frames_of("walk_phases")
-    stack("Walk (UAL1 Walk_Loop, B1 16 phases): before / after", common,
+    stack("Walk (B2, 16 phases): before / after", common,
           [block("walk_phases", list(range(len(fr))), views, [f"phase {i + 1}" for i in fr], "one stride")],
           OUT / "walk_before_after.png")
     gv = ("3q", "g1", "g3")
     blocks = []
-    for state, title, step in (("death_forward_phases", "forward death (B1): every other phase of 24", 2),
-                               ("idle_phases", "idle (B1): phases", 1), ("melee", "melee (B1): 8 phases", 1),
-                               ("dig_phases", "dig (B1): 15 phases", 1),
-                               ("celebrate_phases", "celebrate (B1): 8 phases", 1)):
+    for state, title, step in (("death_forward", "forward death (B2): every other phase of 24", 2),
+                               ("idle_phases", "idle (B2): phases", 1), ("melee", "melee, level (B2): 8 phases", 1),
+                               ("dig", "dig (B2): 15 phases", 1), ("celebrate", "celebrate (B2): 8 phases", 1)):
         fr = frames_of(state)
         sel = list(range(0, len(fr), step))
         blocks.append(block(state, sel, gv, [f"phase {fr[i] + 1}" for i in sel], title))

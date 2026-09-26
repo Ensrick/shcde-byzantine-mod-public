@@ -138,6 +138,34 @@ class SkirtMetrics:
         return out
 
 
+def jumps(skirt, legs, pairs, gain=1.5):
+    """Pose-to-pose motion of every skirt vertex against the motion of the nearest trousers vertex (at
+    the first pose of the pair). skirt (F, n, 3) and legs (F, m, 3) are world positions; pairs are
+    (a, b) frame indices. Per pair: the largest excess |d skirt| - gain * |d trousers| (mm), and over
+    all pairs the number of vertex moves with an excess above 10 mm."""
+    out, over = [], 0
+    for a, b in pairs:
+        s0, s1, l0, l1 = skirt[a], skirt[b], legs[a], legs[b]
+        near = np.empty(len(s0), dtype=np.int64)
+        for k in range(0, len(s0), 64):                   # nearest trousers vertex, in blocks
+            d2 = ((s0[k:k + 64, None, :] - l0[None, :, :]) ** 2).sum(axis=2)
+            near[k:k + 64] = d2.argmin(axis=1)
+        ds = np.linalg.norm(s1 - s0, axis=1)
+        dt = np.linalg.norm(l1[near] - l0[near], axis=1)
+        ex = (ds - gain * dt) * 1000
+        i = int(ex.argmax())
+        over += int((ex > 10.0).sum())
+        out.append({"pair": [int(a), int(b)], "excess_mm": float(ex[i]), "skirt_mm": float(ds[i] * 1000),
+                    "trousers_mm": float(dt[i] * 1000), "vertex": i})
+    worst = max(out, key=lambda r: r["excess_mm"]) if out else None
+    return {"worst": worst, "moves_over_10mm": over, "pairs": out}
+
+
+def widths(skirt_co, ppm):
+    """Skirt extent in px at the game camera: facing 3 (front) sees world x, facing 1 (side) world y."""
+    return {"g3_px": float(np.ptp(skirt_co[:, 0]) * ppm), "g1_px": float(np.ptp(skirt_co[:, 1]) * ppm)}
+
+
 def summarize(rows, loop_seam=None):
     """Per-state summary of per-frame measure() rows."""
     keys = rows[0].keys()

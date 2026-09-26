@@ -1,6 +1,6 @@
 # Rebuild and re-validate the skirt-fix candidate headless (Blender 4.4, below-normal priority).
-# Run from anywhere; about 8 minutes. Inputs are only read: the uniform-scale base, shared_humanoid.blend
-# (for the B1 poses) and art/hoplite/actions/b1/*.json.
+# Run from anywhere; about 12 minutes. Inputs are only read: the uniform-scale base and hoplite-actions'
+# B2 builds (art/hoplite/actions/b2/*.json).
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 $art = (Resolve-Path "$here\..\..\..").Path
@@ -22,15 +22,10 @@ function Invoke-Blender([string]$blend, [string]$script, [string]$log, [string[]
     Write-Output "ok  $log"
 }
 
-Invoke-Blender "$art\shared_humanoid\shared_humanoid.blend" 'record_b1_world.py' 'record_b1_world'
 Invoke-Blender $base 'build_poses.py' 'build_poses'
 Invoke-Blender $base 'build_candidate.py' 'build_candidate'
 Invoke-Blender $base 'evaluate.py' 'eval_before' @('--tag', 'before')
 Invoke-Blender $candidate 'evaluate.py' 'eval_after' @('--tag', 'after')
-Invoke-Blender $base 'evaluate.py' 'eval_thigh_follow' @('--tag', 'thigh_follow', '--install', '--variant', 'thigh_follow')
-Invoke-Blender $base 'cloth_trial.py' 'cloth_a' @('--config', 'a')
-Invoke-Blender $base 'cloth_trial.py' 'cloth_b' @('--config', 'b')
-Invoke-Blender $candidate 'shapekey_evidence.py' 'shapekey_evidence'
 Invoke-Blender $base 'render_review.py' 'render_before' @('--tag', 'before')
 Invoke-Blender $candidate 'render_review.py' 'render_after' @('--tag', 'after')
 py -3 "$here\compose_review.py"

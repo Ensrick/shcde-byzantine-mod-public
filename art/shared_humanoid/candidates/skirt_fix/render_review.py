@@ -8,7 +8,7 @@ each pose is solved with skirt_rig.solve (the same as its baked keys). Spear and
 both. Views, as in art/hoplite/actions/b1_common.py:
   3q  three-quarter, 180 px/m, whole body, ground shown;
   3qc three-quarter close-up of the hips, 300 px/m;
-  g1, g3 game camera (orthographic, 30 deg down), 60 px/m at true size, native facings 1 and 3.
+  g1, g3 game camera (orthographic, 30 deg down), B2's 57.37 px/m at true size, native facings 1 and 3.
 Framing comes from the body without the skirt, so both tags get identical cameras. Writes
 review/_panels/<tag>/<state>_<view>_<i>.png and review/_panels/<tag>/panels.json.
 """
@@ -30,19 +30,19 @@ import skirt_rig as sr  # noqa: E402
 
 ARGS = sf.script_args()
 TAG = ARGS[ARGS.index("--tag") + 1]
-PPM = {"3q": 180.0, "3qc": 300.0, "g1": 60.0, "g3": 60.0}
+PPM = {"3q": 180.0, "3qc": 300.0, "g1": sf.GAME_PPM, "g3": sf.GAME_PPM}
 GAME_DIR = (0.0, math.cos(math.radians(30)), -math.sin(math.radians(30)))
 THREE_Q_DIR = (2.7, 5.0, -0.85)
 # state -> (frame indices, views)
 PLAN = {
-    "death_back_phases": (list(range(24)), ("3q", "3qc", "g1", "g3")),
-    "sit_loop": (list(range(12)) + [15, 19, 23, 27, 31], ("3q", "3qc", "g1", "g3")),
+    "death_back": (list(range(24)), ("3q", "3qc", "g1", "g3")),
+    "sit": (list(range(12)) + [15, 19, 23, 27, 31], ("3q", "3qc", "g1", "g3")),
     "walk_phases": (list(range(16)), ("3q", "3qc", "g1", "g3")),
-    "death_forward_phases": (list(range(24)), ("3q", "g1", "g3")),
+    "death_forward": (list(range(24)), ("3q", "g1", "g3")),
     "idle_phases": ([0, 7, 14, 21, 29], ("3q", "g1", "g3")),
     "melee": (list(range(8)), ("3q", "g1", "g3")),
-    "dig_phases": (list(range(15)), ("3q", "g1", "g3")),
-    "celebrate_phases": (list(range(8)), ("3q", "g1", "g3")),
+    "dig": (list(range(15)), ("3q", "g1", "g3")),
+    "celebrate": (list(range(8)), ("3q", "g1", "g3")),
 }
 
 
