@@ -1,0 +1,99 @@
+{
+  "carrier": {
+    "facings": 8,
+    "phases": 24,
+    "updates_per_entry": 3,
+    "phase_24_extra_entries": 59,
+    "updates_per_block": 249
+  },
+  "arrow": {
+    "length_m": 1.0,
+    "diameter_m": 0.044
+  },
+  "kinds": {
+    "arrow": {
+      "action": "Fire_Siphoner_Death_Arrow",
+      "source": "hoplite\\actions\\b3\\death_back_arrow.json",
+      "slots": "680-871",
+      "prop_action": "Fire_Siphoner_Death_Arrow_Siphon_Fall",
+      "release_phase": 4,
+      "land_phase": 12,
+      "blood_at": [
+        0.0083,
+        0.52035,
+        0.008
+      ],
+      "active_body_bones": 22,
+      "body_max_step_deg": 40.78,
+      "body_floor": {
+        "body_lift_max_mm": 0.0,
+        "lowest_before_mm": 1.0,
+        "lifted_for": [],
+        "skirt_lowest_mm": -115.7
+      },
+      "held_grip": {
+        "right_wrist_deg_max": 0.0,
+        "left_wrist_deg_max": 7.95,
+        "knuckle_deg_max": 0.0,
+        "left_support_miss_mm_max": 0.0
+      },
+      "prop_lowest_settled_mm": 6.0
+    },
+    "back": {
+      "action": "Fire_Siphoner_Death_Back",
+      "source": "hoplite\\actions\\b3\\death_back.json",
+      "slots": "872-1063",
+      "prop_action": "Fire_Siphoner_Death_Back_Siphon_Fall",
+      "release_phase": 4,
+      "land_phase": 12,
+      "blood_at": [
+        0.0083,
+        0.52035,
+        0.008
+      ],
+      "active_body_bones": 22,
+      "body_max_step_deg": 40.78,
+      "body_floor": {
+        "body_lift_max_mm": 0.0,
+        "lowest_before_mm": 1.0,
+        "lifted_for": [],
+        "skirt_lowest_mm": -115.7
+      },
+      "held_grip": {
+        "right_wrist_deg_max": 0.0,
+        "left_wrist_deg_max": 7.95,
+        "knuckle_deg_max": 0.0,
+        "left_support_miss_mm_max": 0.0
+      },
+      "prop_lowest_settled_mm": 6.0
+    },
+    "forward": {
+      "action": "Fire_Siphoner_Death_Forward",
+      "source": "hoplite\\actions\\b3\\death_forward.json",
+      "slots": "1064-1255",
+      "prop_action": "Fire_Siphoner_Death_Forward_Siphon_Fall",
+      "release_phase": 4,
+      "land_phase": 12,
+      "blood_at": [
+        0.09066,
+        -0.52442,
+        0.008
+      ],
+      "active_body_bones": 22,
+      "body_max_step_deg": 39.1,
+      "body_floor": {
+        "body_lift_max_mm": 0.0,
+        "lowest_before_mm": 1.0,
+        "lifted_for": [],
+        "skirt_lowest_mm": 0.0
+      },
+      "held_grip": {
+        "right_wrist_deg_max": 0.0,
+        "left_wrist_deg_max": 7.88,
+        "knuckle_deg_max": 0.0,
+        "left_support_miss_mm_max": 0.0
+      },
+      "prop_lowest_settled_mm": 6.0
+    }
+  }
+}

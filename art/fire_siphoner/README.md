@@ -9,6 +9,7 @@
 | `Fire_Siphoner_Walk` | The base rig's upright, world-space retargeted walk, with planted feet and a steady two-hand carry | Walk phases 0–15 plus 16 halfway `x` poses, eight facings, slots 0–127 plus `x` | `review/walk_sheet.png`, `review/walk_game_timing_40fps.mp4` |
 | `Fire_Siphoner_Alert` | A near-still ready stance with subtle breathing and left/right glances | Alert phases 1–16, slots 640–655, one front-facing block; phase 16 joins rest phase 16 exactly | `review/alert_sheet.png`, `review/alert_game_timing_40fps.mp4` |
 | `Fire_Siphoner_Melee` | A two-handed sideways club with the siphon tube, torso windup, body drive, and planted recovery | Melee phases 1–32, slots 128–383 in eight facings; the hit sound is at phase 5, 3 updates per phase (4 when the same block attacks a building) | `review/melee_sheet.png`, `review/melee_game_timing_40fps.mp4` |
+| `Fire_Siphoner_Death_Arrow`, `Fire_Siphoner_Death_Back`, `Fire_Siphoner_Death_Forward` | B3-based collapses with close-set arms, a separately falling siphon, blood, and a thick chest arrow in the first block | Three 24-phase, eight-facing blocks at slots 680–871, 872–1063, and 1064–1255; phases 1–23 advance at 3 updates each, phase 24 holds 180 updates | `review/deaths_sheet.png`, `review/deaths_game_timing_40fps.mp4` |
 
 The clips were retargeted in world space through `anim_cookbook.retarget_action`, then layered over the upright outfit stance. Both action loops move the body and keep the feet planted. The aim review MP4 uses the carrier's 7-update prepare, 2-update aiming, and 3-update recovery holds, including the long phase-32 hold. `review/hand_grip_sheet.png` checks the new two-hand grip. `fire_siphoner_report.json` records per-phase body, wrist, knuckle, and socket measurements.
 
@@ -37,3 +38,5 @@ py -3 art/fire_siphoner/compose_core.py walk
 The alert action is appended by `build_alert.py`; render and compose it with `-ScriptArgs alert` and `compose_core.py alert`. Its movie follows both parity-specific Fire Thrower alert tables, 288 and 124 updates at 40 fps.
 
 The melee action is appended by `build_melee.py`; render and compose it with `-ScriptArgs melee` and `compose_core.py melee`. The two-pass movie follows the melee table at 3 updates per phase. The carrier also uses this action to strike buildings at 4 updates per phase.
+
+The three deaths are appended by `build_deaths.py`, then reviewed with `render_deaths.py` and `compose_deaths.py`. The copied siphon follows the held grip through phase 4, falls to the ground by phase 12, and replaces the held prop for these review renders. The arrow is 1 m long and 44 mm thick. The one death MP4 plays all three exact 249-update carrier blocks at 40 fps.
