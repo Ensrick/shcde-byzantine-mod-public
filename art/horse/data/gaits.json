@@ -1,0 +1,440 @@
+{
+ "samples_per_cycle": 32,
+ "fine_samples": 128,
+ "hoof_vertices": {
+  "FL": 13,
+  "FR": 13,
+  "HL": 14,
+  "HR": 14
+ },
+ "gallop_frame18_fix_max_channel_change": 0.1021,
+ "gaits": {
+  "walk": {
+   "source": {
+    "action": "Walk",
+    "frames": [
+     0,
+     35
+    ]
+   },
+   "timing": {
+    "FL": [
+     0.3906,
+     0.5781
+    ],
+    "FR": [
+     0.9453,
+     0.5781
+    ],
+    "HL": [
+     0.1797,
+     0.625
+    ],
+    "HR": [
+     0.6953,
+     0.625
+    ]
+   },
+   "stride_m": 1.033,
+   "source_ground_speed_per_hoof_m_per_cycle": {
+    "FL": 1.055,
+    "FR": 1.01,
+    "HL": 1.67,
+    "HR": 1.662
+   },
+   "checks": {
+    "planted_toe_slip_mm_max": 0.0,
+    "planted_hoof_off_ground_mm_max": 0.0,
+    "ik_miss_mm_max": {
+     "FL": 0.04,
+     "FR": 0.04,
+     "HL": 0.0,
+     "HR": 0.0
+    },
+    "reach_share": {
+     "FL": [
+      0.856,
+      0.998
+     ],
+     "FR": [
+      0.848,
+      0.998
+     ],
+     "HL": [
+      0.707,
+      0.887
+     ],
+     "HR": [
+      0.73,
+      0.877
+     ]
+    },
+    "body_dip_mm": {
+     "max": 34.6,
+     "mean": 7.5
+    },
+    "lowest_point_mm": 1.0,
+    "step_mm": {
+     "min": 41.9,
+     "median": 64.7,
+     "max": 146.0,
+     "seam": 62.3
+    }
+   },
+   "footfalls_in_phases": {
+    "FL": {
+     "touchdown_phase": 6.25,
+     "on_ground_phases": 9.25
+    },
+    "FR": {
+     "touchdown_phase": 15.12,
+     "on_ground_phases": 9.25
+    },
+    "HL": {
+     "touchdown_phase": 2.88,
+     "on_ground_phases": 10.0
+    },
+    "HR": {
+     "touchdown_phase": 11.12,
+     "on_ground_phases": 10.0
+    }
+   },
+   "speed_at_0p8s_cycle_m_s": 1.291,
+   "replay_mm": {
+    "cycle": 0.0,
+    "phases": 0.0,
+    "x": 0.0
+   }
+  },
+  "gallop": {
+   "source": {
+    "action": "Gallop",
+    "frames": [
+     0,
+     18
+    ]
+   },
+   "timing": {
+    "FL": [
+     0.9453,
+     0.2344
+    ],
+    "FR": [
+     0.7578,
+     0.25
+    ],
+    "HL": [
+     0.5234,
+     0.3359
+    ],
+    "HR": [
+     0.3594,
+     0.3125
+    ]
+   },
+   "stride_m": 2.133,
+   "source_ground_speed_per_hoof_m_per_cycle": {
+    "FL": 2.011,
+    "FR": 2.256,
+    "HL": 2.7,
+    "HR": 2.728
+   },
+   "checks": {
+    "planted_toe_slip_mm_max": 0.0,
+    "planted_hoof_off_ground_mm_max": 0.0,
+    "ik_miss_mm_max": {
+     "FL": 0.05,
+     "FR": 0.06,
+     "HL": 0.12,
+     "HR": 0.02
+    },
+    "reach_share": {
+     "FL": [
+      0.781,
+      0.998
+     ],
+     "FR": [
+      0.775,
+      0.998
+     ],
+     "HL": [
+      0.599,
+      0.877
+     ],
+     "HR": [
+      0.674,
+      0.931
+     ]
+    },
+    "body_dip_mm": {
+     "max": 60.0,
+     "mean": 13.8
+    },
+    "lowest_point_mm": 1.0,
+    "step_mm": {
+     "min": 71.7,
+     "median": 132.1,
+     "max": 232.3,
+     "seam": 107.0
+    }
+   },
+   "footfalls_in_phases": {
+    "FL": {
+     "touchdown_phase": 15.12,
+     "on_ground_phases": 3.75
+    },
+    "FR": {
+     "touchdown_phase": 12.12,
+     "on_ground_phases": 4.0
+    },
+    "HL": {
+     "touchdown_phase": 8.38,
+     "on_ground_phases": 5.38
+    },
+    "HR": {
+     "touchdown_phase": 5.75,
+     "on_ground_phases": 5.0
+    }
+   },
+   "speed_at_0p8s_cycle_m_s": 2.667,
+   "replay_mm": {
+    "cycle": 0.0,
+    "phases": 0.0,
+    "x": 0.0
+   }
+  },
+  "canter": {
+   "source": {
+    "action": "Gallop",
+    "frames": [
+     0,
+     18
+    ],
+    "derived": true
+   },
+   "timing": {
+    "FL": [
+     0.8594,
+     0.3
+    ],
+    "FR": [
+     0.6094,
+     0.3
+    ],
+    "HL": [
+     0.6094,
+     0.36
+    ],
+    "HR": [
+     0.3594,
+     0.36
+    ]
+   },
+   "stride_m": 1.726,
+   "gallop_fore_stance_m": 0.518,
+   "body_offset": 0.05,
+   "offset_search": [
+    {
+     "offset": -0.25,
+     "drop_mm_max": 148.8,
+     "drop_mm_mean": 28.3
+    },
+    {
+     "offset": -0.225,
+     "drop_mm_max": 156.9,
+     "drop_mm_mean": 29.4
+    },
+    {
+     "offset": -0.2,
+     "drop_mm_max": 157.3,
+     "drop_mm_mean": 29.3
+    },
+    {
+     "offset": -0.175,
+     "drop_mm_max": 146.4,
+     "drop_mm_mean": 27.5
+    },
+    {
+     "offset": -0.15,
+     "drop_mm_max": 121.1,
+     "drop_mm_mean": 24.0
+    },
+    {
+     "offset": -0.125,
+     "drop_mm_max": 89.9,
+     "drop_mm_mean": 19.3
+    },
+    {
+     "offset": -0.1,
+     "drop_mm_max": 63.2,
+     "drop_mm_mean": 15.3
+    },
+    {
+     "offset": -0.075,
+     "drop_mm_max": 63.3,
+     "drop_mm_mean": 12.2
+    },
+    {
+     "offset": -0.05,
+     "drop_mm_max": 65.2,
+     "drop_mm_mean": 11.2
+    },
+    {
+     "offset": -0.025,
+     "drop_mm_max": 65.0,
+     "drop_mm_mean": 11.8
+    },
+    {
+     "offset": 0.0,
+     "drop_mm_max": 61.1,
+     "drop_mm_mean": 13.1
+    },
+    {
+     "offset": 0.025,
+     "drop_mm_max": 56.7,
+     "drop_mm_mean": 14.4
+    },
+    {
+     "offset": 0.05,
+     "drop_mm_max": 50.6,
+     "drop_mm_mean": 15.1
+    },
+    {
+     "offset": 0.075,
+     "drop_mm_max": 62.4,
+     "drop_mm_mean": 14.8
+    },
+    {
+     "offset": 0.1,
+     "drop_mm_max": 73.3,
+     "drop_mm_mean": 13.5
+    },
+    {
+     "offset": 0.125,
+     "drop_mm_max": 82.1,
+     "drop_mm_mean": 13.5
+    },
+    {
+     "offset": 0.15,
+     "drop_mm_max": 87.9,
+     "drop_mm_mean": 13.8
+    },
+    {
+     "offset": 0.175,
+     "drop_mm_max": 91.0,
+     "drop_mm_mean": 13.9
+    },
+    {
+     "offset": 0.2,
+     "drop_mm_max": 91.3,
+     "drop_mm_mean": 13.7
+    },
+    {
+     "offset": 0.225,
+     "drop_mm_max": 88.5,
+     "drop_mm_mean": 13.4
+    },
+    {
+     "offset": 0.25,
+     "drop_mm_max": 84.6,
+     "drop_mm_mean": 13.1
+    }
+   ],
+   "checks": {
+    "planted_toe_slip_mm_max": 0.0,
+    "planted_hoof_off_ground_mm_max": 0.0,
+    "ik_miss_mm_max": {
+     "FL": 0.06,
+     "FR": 0.06,
+     "HL": 0.12,
+     "HR": 0.02
+    },
+    "reach_share": {
+     "FL": [
+      0.773,
+      0.998
+     ],
+     "FR": [
+      0.763,
+      0.998
+     ],
+     "HL": [
+      0.58,
+      0.895
+     ],
+     "HR": [
+      0.667,
+      0.916
+     ]
+    },
+    "body_dip_mm": {
+     "max": 50.9,
+     "mean": 20.0
+    },
+    "lowest_point_mm": 1.0,
+    "step_mm": {
+     "min": 54.7,
+     "median": 140.6,
+     "max": 249.0,
+     "seam": 151.9
+    }
+   },
+   "footfalls_in_phases": {
+    "FL": {
+     "touchdown_phase": 13.75,
+     "on_ground_phases": 4.75
+    },
+    "FR": {
+     "touchdown_phase": 9.75,
+     "on_ground_phases": 4.75
+    },
+    "HL": {
+     "touchdown_phase": 9.75,
+     "on_ground_phases": 5.75
+    },
+    "HR": {
+     "touchdown_phase": 5.75,
+     "on_ground_phases": 5.75
+    }
+   },
+   "speed_at_0p8s_cycle_m_s": 2.157,
+   "replay_mm": {
+    "cycle": 0.0,
+    "phases": 0.0,
+    "x": 0.0
+   }
+  }
+ },
+ "idle": {
+  "source": {
+   "action": "Idle",
+   "frames": [
+    0,
+    100
+   ]
+  },
+  "hoof_lift_mm_max": {
+   "FL": 85.7,
+   "FR": 0.0,
+   "HL": 0.0,
+   "HR": 0.0
+  },
+  "hoof_drift_mm_max": {
+   "FL": 0.0,
+   "FR": 0.0,
+   "HL": 0.0,
+   "HR": 0.0
+  },
+  "lowest_hoof_mm": 1.0,
+  "step_mm": {
+   "min": 7.0,
+   "median": 64.9,
+   "max": 202.1,
+   "seam": 7.0
+  },
+  "replay_mm": {
+   "phases": 0.0,
+   "cycle": 0.0
+  }
+ }
+}

@@ -20,4 +20,8 @@ function Sheet([string]$state) {
 Invoke-Blender "$here/assets/Horse.blend" "$here/build_horse.py" "build_horse"
 Invoke-Blender $base "$here/review_source.py" "review_source"
 Sheet "source"
+# item 2: walk, canter (derived), gallop and idle
+Invoke-Blender "$here/Horse_RealSize.blend" "$here/horse_gaits.py" "horse_gaits"
+Invoke-Blender "$here/Horse_Gaits.blend" "$here/review_gaits.py" "review_gaits"
+foreach ($gait in "walk", "canter", "gallop", "idle") { Sheet $gait }
 "horse rebuilt"
