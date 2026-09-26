@@ -104,11 +104,11 @@ author's delegation (2026-09-24: "just pick the closest relative"). Stats and ex
 The Byzantine barracks, where Byzantine units are recruited (author, 2026-09-24). Joins the game's
 Arabian Camp and Bedouin Outpost as a faction recruitment building.
 
-Recruitment GUI (author, 2026-09-26): change only the troop recruitment strip; leave all other GUI
-elements exactly as the game draws them. The new art must not include the AIV/player render window. The strip has
-**eight slots at the Bedouin panel's dimensions and spacing**, with aligned weapon/equipment slots.
-Use restrained Byzantine details and tones close to the Crusader Barracks, without extra banners or
-strong colour.
+Recruitment GUI (author, 2026-09-26): use the game's **native Bedouin recruitment panel unchanged**
+as the placeholder. The custom Imperial Garrison strip and runtime overlay were discarded. The
+building/recruitment implementation must show the Bedouin panel only for an exact Imperial Garrison
+identity and route its eight commands to Byzantine units; native Bedouin commands by themselves do
+not recruit the new units. Bespoke GUI art is deferred.
 
 ### Caltrops
 
