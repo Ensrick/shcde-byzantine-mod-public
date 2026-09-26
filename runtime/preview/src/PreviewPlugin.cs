@@ -12,16 +12,19 @@ namespace ByzantinePreview
 {
     /// <summary>
     /// In-game preview of Byzantine animations. Editor-placed Hoplites have a saved, exact unit
-    /// identity so ordinary Pikemen keep stock art. Other preview carriers still use the original
-    /// file-wide temporary swap. Local builds only.
+    /// identity so ordinary Pikemen keep stock art and speech. Other preview carriers are held
+    /// back until they have their own exact identities. Local builds only.
     /// </summary>
     [BepInPlugin(Guid, Name, Version)]
     [BepInDependency(ScriptExtenderGuid)]
+    // RangerPrototype owns the same three native speech entry points when present. Let it
+    // initialize first; the Hoplite guard then leaves its voice hooks untouched.
+    [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class PreviewPlugin : BaseUnityPlugin
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.4";
+        public const string Version = "0.1.5";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -30,6 +33,7 @@ namespace ByzantinePreview
         private static string unitsDirectory;
         private static readonly List<PreviewUnit> enabledUnits = new List<PreviewUnit>();
         private static HoplitePlacement hoplites;
+        private static HopliteAudioRuntime voices;
         private static bool subscribed;
 
         private void Awake()
@@ -40,11 +44,14 @@ namespace ByzantinePreview
                 "Master switch. false = every unit keeps its stock sprites. Takes effect at the next game start.");
             foreach (PreviewUnit unit in PreviewCatalog.Units)
             {
-                ConfigEntry<bool> entry = Config.Bind("Units", unit.Name, true,
-                    $"Draw the {unit.Name} preview art. Hoplites require the Hoplite Map Editor button; " +
-                    $"other units currently draw over every {unit.Carrier}. Needs that unit's preview sprites installed; " +
-                    "without them the stock sprites stay. Takes effect at the next game start.");
-                if (entry.Value) enabledUnits.Add(unit);
+                bool exactHoplite = unit.Name == "Hoplite";
+                ConfigEntry<bool> entry = Config.Bind("Units", unit.Name, exactHoplite,
+                    exactHoplite
+                        ? "Draw only editor-tagged Hoplites; ordinary Pikemen keep their original sprites."
+                        : "Withheld until a separate exact-unit identity route exists; this setting cannot enable a carrier-wide swap.");
+                if (entry.Value && exactHoplite) enabledUnits.Add(unit);
+                else if (entry.Value) log.LogWarning(unit.Name +
+                    " preview withheld: its carrier-wide art route would overwrite existing units.");
             }
             if (!master.Value)
             {
@@ -53,11 +60,11 @@ namespace ByzantinePreview
             }
             if (subscribed) return;
             subscribed = true;
-            CrusaderLibrary.Instance.LibraryLoaded += _ => Start(log);
+            CrusaderLibrary.Instance.LibraryLoaded += context => Start(log, context.ModuleHandle, context.Memory);
             log.LogInfo($"{Name} {Version} waiting for the Script Extender; units switched on: {string.Join(", ", enabledUnits.ConvertAll(u => u.Name))}.");
         }
 
-        private static void Start(ManualLogSource logSource)
+        private static void Start(ManualLogSource logSource, IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
         {
             try
             {
@@ -156,6 +163,22 @@ namespace ByzantinePreview
                 }
                 SpriteSwap.Install(logSource, loaded, hoplites, alert, rest);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
+                if (hoplites != null)
+                {
+                    try
+                    {
+                        string datPath = Path.Combine(Path.Combine(Path.GetDirectoryName(unitsDirectory),
+                            "HopliteAudio"), "HopliteVoices.dat");
+                        voices = new HopliteAudioRuntime(logSource, hoplites, datPath);
+                        voices.Install(libraryHandle, originalImage);
+                    }
+                    catch (Exception ex)
+                    {
+                        voices?.Dispose();
+                        voices = null;
+                        logSource.LogError("Hoplite voice unavailable; Pikeman speech stays native. " + ex);
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -198,7 +221,7 @@ namespace ByzantinePreview
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
                 EditorButtons buttons = entries.Count > 0 ? new EditorButtons(logSource, entries, hoplites) : null;
-                PreviewDriver.Run(() => { buttons?.Update(); SpriteSwap.Refresh(); });
+                PreviewDriver.Run(() => { buttons?.Update(); SpriteSwap.Refresh(); voices?.Tick(); });
                 if (entries.Count == 0) return;
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +
                     "they show on the editor's troop tabs.");

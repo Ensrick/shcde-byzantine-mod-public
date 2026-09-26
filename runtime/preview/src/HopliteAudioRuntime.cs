@@ -1,0 +1,270 @@
+using BepInEx.Logging;
+using MonoMod.RuntimeDetour;
+using PolyHook2.Managed;
+using SHCDESE.API;
+using SHCDESE.Interop;
+using SHCDESE.Interop.Enums;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Security.Cryptography;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
+
+namespace ByzantinePreview
+{
+    /// <summary>
+    /// Exact-tagged Hoplite speech. The native selection/generation/queue chain fixes the speaker
+    /// *before* DE's async speech playback; a later selection change cannot give an ordinary
+    /// Pikeman the Hoplite voice. Native hooks fail closed if another mod owns an entry point.
+    /// </summary>
+    internal sealed unsafe class HopliteAudioRuntime : IDisposable
+    {
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate void SelectUnitDelegate(IntPtr manager, int player, int unit, int group);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate void SpeechDelegate(IntPtr manager, int chimpType, int category, int target);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate void QueueSpeechDelegate(IntPtr manager, IntPtr filename);
+        private delegate void PlaySpeechDelegate(SFXManager manager, int channel, string path,
+            float volume, bool ignoreSpeechMuting, bool ignorePauseState);
+        private delegate Task<AudioClip> LoadClipDelegate(MyAudioManager manager, string path);
+
+        private const string SpeechMarker = "hoplite:";
+        private const int RecruitChannel = 2;
+        private readonly ManualLogSource log;
+        private readonly HoplitePlacement placement;
+        private readonly HopliteVoicePack pack;
+        private readonly bool silent;
+        private readonly object pendingGate = new object();
+        private readonly Queue<(int Unit, int Global)> pendingRecruit = new Queue<(int, int)>();
+        private readonly ThreadLocal<int> selectedUnit = new ThreadLocal<int>(() => 0);
+        private readonly ThreadLocal<bool> exactSpeech = new ThreadLocal<bool>(() => false);
+        private X64ManagedFunctionDetour<SelectUnitDelegate> selectHook;
+        private X64ManagedFunctionDetour<SpeechDelegate> speechHook;
+        private X64ManagedFunctionDetour<QueueSpeechDelegate> queueHook;
+        private SelectUnitDelegate selectCallback;
+        private SpeechDelegate speechCallback;
+        private QueueSpeechDelegate queueCallback;
+        private Hook managedSpeechHook, loadClipHook;
+        private PlaySpeechDelegate managedSpeechCallback, originalPlaySpeech;
+        private LoadClipDelegate loadClipCallback, originalLoadClip;
+        private DateTime lastRecruit = DateTime.MinValue;
+        private bool disposed;
+
+        internal HopliteAudioRuntime(ManualLogSource log, HoplitePlacement placement, string datPath)
+        {
+            this.log = log ?? throw new ArgumentNullException(nameof(log));
+            this.placement = placement ?? throw new ArgumentNullException(nameof(placement));
+            pack = HopliteVoicePack.Load(datPath);
+            silent = Application.isBatchMode;
+        }
+
+        internal void Install(IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(HopliteAudioRuntime));
+            // Same game build audited for Ranger's native voice route. The mapped-image hashes
+            // identify the implementation; live prologues detect conflicting native detours.
+            Guard(libraryHandle, originalImage, 0x3BC0,
+                "6d8dcc0feeea4620711bfa47ac689ff4fb45e5d1e215212e51f36ec43482c372",
+                "40535556574883ec78488b05d8473300");
+            Guard(libraryHandle, originalImage, 0xEDF0,
+                "4803d4192539ad72de6d1a35bd0a93b36bacbe51788c4da213c0cd6d2e808fbd",
+                "48895c2408574883ec2083792800488b");
+            Guard(libraryHandle, originalImage, 0x1918A0,
+                "6ec891ad1af9a3c223782e12db0e7108821028b004511d542fba0c03c96527ab",
+                "48895c240848896c2410488974241848");
+            try
+            {
+                MethodInfo play = typeof(SFXManager).GetMethod("playSpeech", BindingFlags.Public | BindingFlags.Instance,
+                    null, new[] { typeof(int), typeof(string), typeof(float), typeof(bool), typeof(bool) }, null)
+                    ?? throw new MissingMethodException("SFXManager.playSpeech");
+                managedSpeechCallback = PlaySpeech;
+                managedSpeechHook = new Hook(play, managedSpeechCallback);
+                originalPlaySpeech = managedSpeechHook.GenerateTrampoline<PlaySpeechDelegate>();
+                MethodInfo load = typeof(MyAudioManager).GetMethod("LoadClip", BindingFlags.NonPublic | BindingFlags.Instance,
+                    null, new[] { typeof(string) }, null) ?? throw new MissingMethodException("MyAudioManager.LoadClip");
+                loadClipCallback = LoadClip;
+                loadClipHook = new Hook(load, loadClipCallback);
+                originalLoadClip = loadClipHook.GenerateTrampoline<LoadClipDelegate>();
+
+                ulong imageBase = unchecked((ulong)libraryHandle.ToInt64());
+                queueCallback = QueueSpeech;
+                speechCallback = GenerateSpeech;
+                selectCallback = SelectUnit;
+                queueHook = new X64ManagedFunctionDetour<QueueSpeechDelegate>(imageBase + 0xEDF0, queueCallback, true);
+                speechHook = new X64ManagedFunctionDetour<SpeechDelegate>(imageBase + 0x3BC0, speechCallback, true);
+                selectHook = new X64ManagedFunctionDetour<SelectUnitDelegate>(imageBase + 0x1918A0, selectCallback, true);
+                if (queueHook.Trampoline == null || speechHook.Trampoline == null || selectHook.Trampoline == null ||
+                    !queueHook.IsHooked() || !speechHook.IsHooked() || !selectHook.IsHooked())
+                    throw new InvalidOperationException("Hoplite native voice trampoline unavailable.");
+                placement.HoplitePlaced += QueueEditorPlacementBark;
+                log.LogInfo("Hoplite voice ready: 26 one-to-one speech clips plus recruitment, exact tags only; " +
+                    "Pikemen keep native voice. Ladder speech depends on the game's order path.");
+            }
+            catch { Dispose(); throw; }
+        }
+
+        private void SelectUnit(IntPtr manager, int player, int unit, int group)
+        {
+            int previous = selectedUnit.Value;
+            selectedUnit.Value = unit;
+            try { selectHook.Trampoline(manager, player, unit, group); }
+            finally { selectedUnit.Value = previous; }
+        }
+
+        private bool IsExactLocal(int unitId)
+        {
+            if (unitId <= 0) return false;
+            placement.ReadIdentity(unitId, out int global, out bool tagged);
+            if (!tagged) return false;
+            Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
+            if (unitId > units.Length) return false;
+            ref GameUnit unit = ref units[unitId - 1];
+            int owner = unit.r_ControllableForPlayerId | (unit.N00000569 << 8);
+            return unit.r_GlobalId == (uint)global && (int)unit.r_AliveState == 2 &&
+                owner == GamePlayerManagerAPI.Instance.GetLocalPlayerId();
+        }
+
+        private int ResolveSpeaker()
+        {
+            if (selectedUnit.Value > 0) return IsExactLocal(selectedUnit.Value) ? selectedUnit.Value : 0;
+            Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
+            int owner = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
+            for (int index = 0; index < units.Length; index++)
+            {
+                ref GameUnit unit = ref units[index];
+                if ((int)unit.r_AliveState != 2 || unit.r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                    (ushort)unit.r_UnitSelected == 0 || (ushort)unit.N0000019A != 0 ||
+                    (unit.r_ControllableForPlayerId | (unit.N00000569 << 8)) != owner) continue;
+                // Same first-selected local carrier that the native speech caller chooses.
+                return IsExactLocal(index + 1) ? index + 1 : 0;
+            }
+            return 0;
+        }
+
+        private void GenerateSpeech(IntPtr manager, int chimpType, int category, int target)
+        {
+            bool previous = exactSpeech.Value;
+            exactSpeech.Value = false;
+            try
+            {
+                if (!disposed && chimpType == (int)eChimps.CHIMP_TYPE_PIKEMAN &&
+                    !GameNetworkAPI.IsMultiplayerGame() && ResolveSpeaker() > 0)
+                    exactSpeech.Value = true;
+            }
+            catch (Exception ex) { log.LogWarning("Hoplite speaker identity unavailable: " + ex.Message); }
+            try { speechHook.Trampoline(manager, chimpType, category, target); }
+            finally { exactSpeech.Value = previous; }
+        }
+
+        private void QueueSpeech(IntPtr manager, IntPtr filename)
+        {
+            IntPtr replacement = IntPtr.Zero;
+            try
+            {
+                if (!disposed && exactSpeech.Value && filename != IntPtr.Zero &&
+                    HopliteVoiceNames.TryMapNative(Marshal.PtrToStringAnsi(filename), out string name) && pack.Contains(name))
+                {
+                    replacement = Marshal.StringToHGlobalAnsi(SpeechMarker + name);
+                    log.LogDebug("Hoplite voice queued: " + name);
+                }
+            }
+            catch (Exception ex) { log.LogWarning("Hoplite speech capture unavailable: " + ex.Message); }
+            try { queueHook.Trampoline(manager, replacement == IntPtr.Zero ? filename : replacement); }
+            finally { if (replacement != IntPtr.Zero) Marshal.FreeHGlobal(replacement); }
+        }
+
+        private void PlaySpeech(SFXManager manager, int channel, string path, float volume,
+            bool ignoreSpeechMuting, bool ignorePauseState)
+        {
+            if (path != null && path.StartsWith(SpeechMarker, StringComparison.Ordinal))
+            {
+                string name = path.Substring(SpeechMarker.Length);
+                if (!disposed && pack.Contains(name) && !silent)
+                    MyAudioManager.Instance.PlaySpeech(channel, "*", pack.MarkerFor(name), true, true,
+                        ignoreSpeechMuting, ignorePauseState);
+                return;
+            }
+            originalPlaySpeech(manager, channel, path, volume, ignoreSpeechMuting, ignorePauseState);
+        }
+
+        private Task<AudioClip> LoadClip(MyAudioManager manager, string path)
+        {
+            string name = pack.NameFromMarker(path);
+            if (name == null) return originalLoadClip(manager, path);
+            try { return Task.FromResult(!disposed ? pack.GetClip(name) : null); }
+            catch (Exception ex)
+            {
+                log.LogError("Hoplite voice decode failed: " + ex);
+                return Task.FromResult<AudioClip>(null);
+            }
+        }
+
+        private void QueueEditorPlacementBark(int unitId)
+        {
+            placement.ReadIdentity(unitId, out int global, out bool tagged);
+            if (!tagged) return;
+            lock (pendingGate) pendingRecruit.Enqueue((unitId, global));
+        }
+
+        /// <summary>Called on the Unity main thread. The present creation route is editor placement.</summary>
+        internal void Tick()
+        {
+            (int Unit, int Global) pending;
+            lock (pendingGate)
+            {
+                if (pendingRecruit.Count == 0) return;
+                pending = pendingRecruit.Dequeue();
+                pendingRecruit.Clear(); // burst placement gets one bark, never overlapping clips
+            }
+            if (disposed || silent || (DateTime.UtcNow - lastRecruit).TotalSeconds < 1.25) return;
+            try
+            {
+                placement.ReadIdentity(pending.Unit, out int global, out bool tagged);
+                if (!tagged || global != pending.Global || !IsExactLocal(pending.Unit) ||
+                    GameNetworkAPI.IsMultiplayerGame()) return;
+                lastRecruit = DateTime.UtcNow;
+                MyAudioManager.Instance.PlaySpeech(RecruitChannel, "*",
+                    pack.MarkerFor("Hoplite_Recruit1.wav"), false, true, false, false);
+                log.LogInfo("Hoplite recruitment bark previewed on exact editor placement. " +
+                    "Barracks recruitment must call the same route when implemented.");
+            }
+            catch (Exception ex) { log.LogWarning("Hoplite placement voice failed: " + ex.Message); }
+        }
+
+        private static void Guard(IntPtr handle, ReadOnlySpan<byte> image, int rva, string hash, string prologueHex)
+        {
+            if (handle == IntPtr.Zero || image.Length < rva + 256)
+                throw new InvalidOperationException("Missing CrusaderDE.dll mapped image for Hoplite voice.");
+            string actual;
+            using (var sha = SHA256.Create())
+                actual = BitConverter.ToString(sha.ComputeHash(image.Slice(rva, 256).ToArray())).Replace("-", "").ToLowerInvariant();
+            if (actual != hash) throw new InvalidOperationException("Unknown native speech version at " + rva.ToString("X"));
+            byte[] expected = Enumerable.Range(0, prologueHex.Length / 2)
+                .Select(i => Convert.ToByte(prologueHex.Substring(i * 2, 2), 16)).ToArray();
+            byte[] live = new byte[expected.Length];
+            Marshal.Copy(IntPtr.Add(handle, rva), live, 0, live.Length);
+            if (!live.SequenceEqual(expected))
+                throw new InvalidOperationException("Another mod already detoured speech entry " + rva.ToString("X") +
+                    "; Hoplite voice disabled to avoid a hook collision.");
+        }
+
+        public void Dispose()
+        {
+            if (disposed) return;
+            disposed = true;
+            placement.HoplitePlaced -= QueueEditorPlacementBark;
+            selectHook?.Dispose();
+            speechHook?.Dispose();
+            queueHook?.Dispose();
+            managedSpeechHook?.Dispose();
+            loadClipHook?.Dispose();
+            pack.Dispose();
+        }
+    }
+}

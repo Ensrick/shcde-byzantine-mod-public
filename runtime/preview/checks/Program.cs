@@ -40,6 +40,7 @@ internal static class Program
         CheckHopliteCelebrateSequence();
         CheckHopliteAlertSequence(preview);
         CheckHopliteRestSequence(preview);
+        CheckHopliteVoiceNames(preview);
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
@@ -63,6 +64,59 @@ internal static class Program
     }
 
     // 1. Game members -------------------------------------------------------------------------------
+
+    private static void CheckHopliteVoiceNames(string preview)
+    {
+        bool mapped = HopliteVoiceNames.Required.Length == 27 &&
+            HopliteVoiceNames.TryMapNative(@"EnglishSpeech\Troops\Pike_M5.wav", out string longMove) &&
+            longMove == "Hoplite_M5.wav" &&
+            HopliteVoiceNames.TryMapNative(@"EnglishSpeech\Troops\Spear_Ladder2.wav", out string ladder) &&
+            ladder == "Hoplite_Ladder2.wav" &&
+            !HopliteVoiceNames.TryMapNative("Pike_Victory1.wav", out _) &&
+            !HopliteVoiceNames.TryMapNative("Arch_M5.wav", out _);
+        Report(mapped, "Exact Hoplite speech maps native events one-to-one, with no victory slot");
+
+        string dat = Path.Combine(preview, "out", "audio", "HopliteVoices.dat");
+        bool pack = false;
+        if (File.Exists(dat))
+        {
+            try
+            {
+                using var input = new BinaryReader(File.OpenRead(dat));
+                var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                pack = System.Text.Encoding.ASCII.GetString(input.ReadBytes(8)) == "HPLTVOX1" &&
+                    input.ReadInt32() == 27;
+                if (pack)
+                    for (int i = 0; i < 27; i++)
+                    {
+                        int length = input.ReadUInt16();
+                        string name = System.Text.Encoding.UTF8.GetString(input.ReadBytes(length));
+                        int rate = input.ReadInt32(), channels = input.ReadUInt16(), samples = input.ReadInt32();
+                        byte[] nonce = input.ReadBytes(16);
+                        int payload = input.ReadInt32();
+                        pack &= names.Add(name) && HopliteVoiceNames.IsExpected(name) &&
+                            rate == 44100 && channels == 1 && samples > 0 &&
+                            payload == samples * 2 && nonce.Length == 16;
+                        input.BaseStream.Seek(payload, SeekOrigin.Current);
+                    }
+                pack &= names.Count == 27 && HopliteVoiceNames.AllPresent(names.Contains) &&
+                    input.BaseStream.Position == input.BaseStream.Length;
+            }
+            catch { pack = false; }
+        }
+        Report(pack, "Hoplite voice DAT has 27 entries and no victory recording");
+
+        string plugin = File.ReadAllText(Path.Combine(preview, "src", "PreviewPlugin.cs"));
+        string runtime = File.ReadAllText(Path.Combine(preview, "src", "HopliteAudioRuntime.cs"));
+        Report(plugin.Contains("if (entry.Value && exactHoplite)") &&
+            plugin.Contains("bool exactHoplite = unit.Name == \"Hoplite\""),
+            "Carrier-wide preview art is withheld even if an old config enables it");
+        Report(runtime.Contains("placement.ReadIdentity(unitId, out int global, out bool tagged)") &&
+            runtime.Contains("if (!tagged) return false;") &&
+            runtime.Contains("ResolveSpeaker() > 0") &&
+            runtime.Contains("queueHook.Trampoline(manager, replacement == IntPtr.Zero ? filename : replacement)"),
+            "Voice redirect is exact-Hoplite gated and ordinary Pike queues retain native filenames");
+    }
 
     private static void CheckHopliteIdentities()
     {

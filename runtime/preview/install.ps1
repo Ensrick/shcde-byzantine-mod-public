@@ -106,6 +106,27 @@ Add-ToPlan (Join-Path $preview 'bin\Release\net481\ByzantinePreview.dll') 'Byzan
 Add-ToPlan (Join-Path $preview 'info.json') 'info.json'
 # The old F9/F10/F11 Lua preview hotkeys created ordinary carrier units without
 # Byzantine identities. Do not ship them in a separate-unit build.
+$voicePack = Join-Path $preview 'out\audio\HopliteVoices.dat'
+if (-not (Test-Path -LiteralPath $voicePack)) { throw "Hoplite voice pack is missing: $voicePack" }
+$voiceManifestPath = Join-Path $preview 'out\audio\HopliteVoices.json'
+if (-not (Test-Path -LiteralPath $voiceManifestPath)) { throw "Hoplite voice manifest is missing: $voiceManifestPath" }
+$voiceManifest = Get-Content -LiteralPath $voiceManifestPath -Raw | ConvertFrom-Json
+if ($voiceManifest.containerSHA256 -ne (Get-Sha $voicePack)) {
+    throw 'Hoplite voice pack does not match its manifest; rebuild it from the current WAV files.'
+}
+if ([int]$voiceManifest.clips -ne 27 -or @($voiceManifest.entries).Count -ne 27) {
+    throw 'Hoplite voice pack must contain the 27 approved clips, without a victory line.'
+}
+foreach ($entry in $voiceManifest.entries) {
+    if ($entry.name -notmatch '^Hoplite_[A-Za-z0-9]+\.wav$' -or $entry.name -match 'Victory') {
+        throw "Unexpected Hoplite voice entry '$($entry.name)'."
+    }
+    $wavPath = Join-Path $repo (Join-Path 'art\hoplite\audio' $entry.name)
+    if (-not (Test-Path -LiteralPath $wavPath) -or $entry.sha256 -ne (Get-Sha $wavPath)) {
+        throw "Hoplite voice pack is stale for '$($entry.name)'; rebuild it from the current WAV files."
+    }
+}
+Add-ToPlan $voicePack 'HopliteAudio\HopliteVoices.dat'
 $unitSummaries = @()
 $hasTeamBase = $false
 foreach ($unit in $Units) {

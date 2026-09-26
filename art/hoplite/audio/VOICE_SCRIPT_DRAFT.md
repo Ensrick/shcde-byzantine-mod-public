@@ -1,8 +1,8 @@
 # Hoplite voice script — recording draft
 
-**Status:** 2026-09-26 draft for the author's review. No audio has been generated or installed. These are original lines in **Modern Standard Greek** with restrained Byzantine flavour, not an attempted reconstruction of tenth-century spoken Greek. Read as one practical infantryman: grounded, disciplined, alert; a little breath and effort on work and attack orders, no theatrical growling. Record **only the Greek text**. The square-bracketed notes are ElevenLabs direction cues and must not be spoken.
+**Status:** The author's 27 MP3 recordings have been converted to WAV and staged in a local DAT; the new exact-Hoplite voice route is built but has not been installed or tested in-game. See [the audio implementation notes](../../../runtime/preview/HOPLITE_AUDIO.md). These are original lines in **Modern Standard Greek** with restrained Byzantine flavour, not an attempted reconstruction of tenth-century spoken Greek. Read as one practical infantryman: grounded, disciplined, alert; a little breath and effort on work and attack orders, no theatrical growling. Record **only the Greek text**. The square-bracketed notes are ElevenLabs direction cues and must not be spoken.
 
-The Hoplite uses the Pikeman carrier. The installed game's `Stronghold Crusader Definitive Edition_Data/StreamingAssets/EnglishSpeech/Troops/` contains **exactly 26 `Pike_*.wav` files** in seven families. Record the 26 corresponding `Hoplite_*.wav` files below; bind each only to the Hoplite's own unit identity, never by replacing the shared `Pike_*.wav` files. The installed file list is corroborated by the local managed catalog in `../../../../ranger-sprite-prototype/output/SFXManager-audio.cs:745-748`. The existing variant voice framework in `../../../../ranger-sprite-prototype/runtime/VariantVoiceTable.cs` shows how unit-specific speech can be routed by carrier prefix and variant key. This is an inventory and script, **not** a claim that a Hoplite-specific runtime hook exists yet.
+The Hoplite uses the Pikeman carrier. The installed game's `Stronghold Crusader Definitive Edition_Data/StreamingAssets/EnglishSpeech/Troops/` contains **exactly 26 `Pike_*.wav` files** in seven families. The 26 corresponding `Hoplite_*.wav` recordings below are routed only to the Hoplite's own unit identity in the staged preview; the shared `Pike_*.wav` files are untouched. The installed file list is corroborated by the local managed catalog in `../../../../ranger-sprite-prototype/output/SFXManager-audio.cs:745-748`. This remains a script and inventory; actual game playback awaits QA.
 
 ## Event meanings and confidence
 
@@ -20,7 +20,7 @@ Selection lines and most attack lines within a family are **alternate takes**, n
 
 ## Installed carrier filenames — 26 WAVs
 
-The three `Pike_Ladder` filenames below are useful recordings for a future Hoplite ladder feature, but the native Pikeman speech table does **not** route to them. The other 23 names appear in native speech categories, although their individual order paths are not all audited. Hoplite-only playback still needs an exact-identity audio hook.
+The three `Pike_Ladder` filenames below are useful recordings for a future Hoplite ladder feature, but the native Pikeman speech table does **not** route to them. The other 23 names appear in native speech categories, although their individual order paths are not all audited. The exact-identity audio hook is staged; playback still needs in-game QA.
 
 | Existing carrier slot | New recording | Greek line with direction | English meaning |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ The three `Pike_Ladder` filenames below are useful recordings for a future Hopli
 
 ## Additional recruitment line
 
-This is a **proposed addition**, not a replacement for an installed `Pike_*.wav` slot. The base inventory has no recruit, victory, pain, death, or ordinary attack grunt WAV under `Pike_`. Those events should not be invented as native slot mappings. The sibling prototype has an example of a custom recruitment bark for another unit in `../../../../ranger-sprite-prototype/runtime/RangerAudioRuntime.cs`, but the Hoplite has no such binding yet.
+This is a **custom addition**, not a replacement for an installed `Pike_*.wav` slot. The base inventory has no recruit, victory, pain, death, or ordinary attack grunt WAV under `Pike_`. Those events should not be invented as native slot mappings. The staged preview queues this line after exact Hoplite Map Editor placement; paid Garrison recruitment still needs its own completion callback.
 
 | Proposed file | Trigger to implement and verify | Greek line with direction | English meaning |
 | --- | --- | --- | --- |
@@ -66,8 +66,8 @@ The recruitment line should use the game's speech channel and respect mute, paus
 1. Do `ATKS` and `ATKW` actually distinguish a stronger and weaker target for the Pikeman, and what is the exact comparison? The spelling alone does not prove the condition. The script works as two general attack groups if the distinction differs.
 2. The native Pikeman table references `Spear_Ladder1–3.wav`, not `Pike_Ladder1–3.wav`; whether any ladder speech event is queued for this carrier needs a silent native order audit. A Hoplite ladder behavior will need its own animation and exact-identity speech trigger.
 3. Are `Pike_Moat1–3.wav` used for both dig and fill orders? The wording above deliberately fits either.
-4. Recruitment is a custom bark outside the native Pikeman speech table; implement and verify its exact Hoplite-only trigger before expecting it in-game. Victory has no Hoplite voice line by the author's direction.
-5. A native Pike-specific selection/order audit should log the queued filenames and speech categories for an exact Hoplite and ordinary Pikeman in a mixed selection before implementation, so ordinary Pikemen retain their original voices.
+4. Recruitment is a custom bark outside the native Pikeman speech table; verify the staged exact-Hoplite placement trigger in-game and add the paid Garrison completion callback later. Victory has no Hoplite voice line by the author's direction.
+5. A native Pike-specific selection/order audit should log the queued filenames and speech categories for an exact Hoplite and ordinary Pikeman in a mixed selection before considering playback verified.
 
 ## Research notes
 

@@ -46,6 +46,9 @@ namespace ByzantinePreview
 
         internal int Revision => Volatile.Read(ref revision);
 
+        /// <summary>Only fires after this editor route tags a newly placed Pikeman.</summary>
+        internal event Action<int> HoplitePlaced;
+
         internal bool IsArmed => armed && MainControls.instance != null &&
             MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == Mapper;
 
@@ -152,6 +155,8 @@ namespace ByzantinePreview
                     if (identities.Add(global)) Interlocked.Increment(ref revision);
                 }
                 log.LogInfo($"Hoplite editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
+                try { HoplitePlaced?.Invoke(id); }
+                catch (Exception ex) { log.LogWarning("Hoplite placement notification failed: " + ex.Message); }
             }));
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
