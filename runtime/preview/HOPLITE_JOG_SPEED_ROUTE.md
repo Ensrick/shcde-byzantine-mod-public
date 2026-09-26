@@ -36,7 +36,12 @@ locking in game.
 1. Render the approved `actions/b3/jog.json` into a **private** Hoplite atlas at the same camera,
    PPU, pivot, light, team mask, and frame convention as the B3 walk. It is currently authored in
    Blender but is **not** listed in `art/hoplite/sprites/sprite_config.json` and has no game-ready
-   private atlas. Validate all 16 × 8 primary and 16 × 8 `x` frames, then inspect at native size.
+   private atlas. `tools/render_hoplite_jog.py` supplies isolated primary and `x` blocks without
+   changing the carrier config. Its headless `--geometry-only` pass covered all **256 frames**:
+   no frame reached the 384×384 canvas border (minimum margin 65.22 px). Full beauty/mask render,
+   pack, and native-size visual review remain. The current generic
+   `tools/build_preview_assets.py` deliberately zeros the packed mask's red team-colour channel;
+   a game-ready jog must retain the mask red channel before team colour can be approved.
 2. Load that atlas as an optional file beside `body_pikeman`, never as a normal GM/carrier file.
    Fail closed if any of the 256 images or their pivots/masks are missing. Keep the existing B3
    walk as the default. The exact saved Hoplite global ID must gate every private frame; an
