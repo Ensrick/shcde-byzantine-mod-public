@@ -15,9 +15,10 @@ Output, per sprite file (for example body_pikeman), in <out>/<Unit>/<file>/:
   manifest.json            source hashes, counts, replacements and settings
 An earlier output folder is first moved to <out>/../old/<Unit>/<file>.bak.v<n>.
 
-The mask's red channel (team colour) is zeroed: the preview shows no team colour. Green (the native
-wall and feet cutaway ramp), blue and alpha are copied unchanged. Every crop is checked after packing
-by reading it back from its page.
+By default the mask's red channel (team colour) is zeroed for the existing preview.
+Pass --preserve-team-colour for private tracks that need the source mask's red channel.
+Green (the native wall and feet cutaway ramp), blue and alpha are copied unchanged.
+Every crop is checked after packing by reading it back from its page.
 
   py -3.13 runtime/preview/tools/build_preview_assets.py --unit Hoplite \
       --index art/hoplite/sprites/index/atlas.json \
@@ -162,6 +163,8 @@ def main():
     ap.add_argument("--max-slot", type=int, help="without a base atlas: the carrier file's highest slot")
     ap.add_argument("--out", default=str(HERE.parent / "out" / "units"))
     ap.add_argument("--page-size", type=int, default=4096)
+    ap.add_argument("--preserve-team-colour", action="store_true",
+                    help="retain the source mask's red team-colour channel (default: clear it)")
     args = ap.parse_args()
 
     base = [args.index, args.atlas, args.mask]
@@ -197,9 +200,12 @@ def main():
         page_colour = [np.zeros((h, args.page_size, 4), np.uint8) for h in page_h]
         page_mask = [np.zeros((h, args.page_size, 4), np.uint8) for h in page_h]
         rows = []
+        team_pixels = 0
         for i, f in enumerate(group):
             m = f["mask"].copy()
-            m[:, :, 0] = 0                                # no team colour in the preview
+            if not args.preserve_team_colour:
+                m[:, :, 0] = 0
+            team_pixels += int(np.count_nonzero(m[:, :, 0]))
             f["mask_out"] = m
             p, x, y = placed[i]
             page_colour[p][y:y + f["h"], x:x + f["w"]] = f["colour"]
@@ -236,7 +242,9 @@ def main():
                        "sha256": sha256(out / f"page{p}.png"),
                        "maskSha256": sha256(out / f"page{p}_m.png")} for p in range(pages)],
             "framesSha256": sha256(out / "frames.tsv"),
-            "teamColour": "none (mask red zeroed)",
+            "teamColour": ("source mask red preserved" if args.preserve_team_colour
+                           else "none (mask red zeroed)"),
+            "teamMaskRedPixels": team_pixels,
             "source": ({"index": str(Path(args.index).resolve()), "indexSha256": sha256(args.index),
                         "atlasSha256": sha256(args.atlas), "maskSha256": sha256(args.mask)} if all(base) else None),
             "framesFrom": dict(sorted(origin.items())),

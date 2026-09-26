@@ -59,14 +59,16 @@ if ($p.ExitCode -ne 0) { throw "Headless Blender failed: $($p.ExitCode)" }
 py -3.13 -B art\hoplite\sprites\finish_sprites.py `
   --raw "$outRoot\raw" --out "$outRoot\frames" --groups alert_private
 py -3.13 -B runtime\preview\tools\build_preview_assets.py `
-  --unit Hoplite --replace "$outRoot\frames" --max-slot 239
+  --unit Hoplite --replace "$outRoot\frames" --max-slot 239 `
+  --preserve-team-colour --out "$outRoot\units"
 ```
 
-The last command writes `runtime/preview/out/units/Hoplite/body_pikeman_alert/`.
+The last command writes the isolated candidate at
+`runtime/preview/out/hoplite_alert/units/Hoplite/body_pikeman_alert/`.
 Do not install it until the 240-frame atlas has been checked at native size in
 all eight facings. `dotnet build runtime/preview/ByzantinePreview.csproj -c Release`
 and `dotnet run --project runtime/preview/checks/PreviewChecks.csproj -c Release`
 must pass after the atlas is added. The offline checks validate slot coverage
 and package hashes; only the author's in-game QA can confirm playback, facing,
-timing, lighting, and team-colour behaviour. The current preview packer clears
-the red team-colour mask, so team-colour integration remains separate.
+timing, lighting, and team-colour behaviour. The opt-in packer flag preserves
+the red team-colour mask; shader behaviour still requires in-game review.
