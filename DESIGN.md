@@ -105,7 +105,8 @@ slows them.
 ### Munitions Depot
 
 Where Vanguards get their javelins; they start without any and have no other way to reload
-(author, 2026-09-26). Inspired by the boiling oil pot. **Can only be built inside the area where
+(author, 2026-09-26). Inspired by the boiling oil pot. **Hands out javelins without limit** (no stock to keep up; author,
+2026-09-26). **Can only be built inside the area where
 castle walls and other castle buildings can be built** (author, 2026-09-26).
 
 ## Naval ideas (kept by the author for later)
