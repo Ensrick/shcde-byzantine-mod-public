@@ -20,6 +20,7 @@ Run from the repository root:
 then:  py -3 art/hoplite/actions/b1_sheet.py walk b3
 """
 
+import statistics
 import sys
 from pathlib import Path
 
@@ -36,6 +37,20 @@ WALK = {"state": "walk", "donor": ("UAL1", "Walk_Loop"), "keep": b2_walk.KEEP, "
         "butt_clear": b2_walk.BUTT_CLEAR, "harmonics": 2, "name": "Walk", "mp4_ppm": 200.0,
         "carrier": "slots 0-127 (+x), 16 phases x 8 facings, one phase per movement step"}
 PHASES, SAMPLES, EASE = 16, 32, 3
+
+
+def ground_speed(ctx, poses, plant_height=0.02):
+    """b2_walk.ground_speed with the plant height given: the median forward speed of the soles near the
+    ground (m per sample)."""
+    mw = ctx.rig.matrix_world
+    rows = []
+    for pose in poses:
+        b1.apply_pose(ctx, pose)
+        rows.append({s: (mw @ ctx.rig.pose.bones[f"foot_{s}"].head, b1.sole_min(ctx, s)) for s in "lr"})
+    n = len(rows)
+    speeds = [rows[(i + 1) % n][s][0].y - rows[i][s][0].y for i in range(n) for s in "lr"
+              if rows[i][s][1] - b1.GROUND_Z < plant_height and rows[(i + 1) % n][s][1] - b1.GROUND_Z < plant_height]
+    return statistics.median(speeds)
 
 
 def build(spec, grip_offset=None, axis_of=None, adjust=None):
@@ -56,8 +71,12 @@ def build(spec, grip_offset=None, axis_of=None, adjust=None):
     posture = b1.posture_from(ref, pres, refs["arms"])
     keep = spec["keep"]
     layered = b1.calibrate(ctx, [b1.layer(p, ref, posture, keep) for p in donor], refs["calibration_dz"])
-    speed = b2_walk.ground_speed(ctx, layered)
-    locked, lock = b1.lock_feet(ctx, layered, step_world=(0.0, speed, 0.0), cyclic=True, ease=EASE)
+    if spec.get("pelvis_up"):              # hips raised in the world: lock_feet then straightens the knees
+        layered = [dict(p, pelvis=(p["pelvis"][0], p["pelvis"][1] + b1.pelvis_shift(ctx, p, spec["pelvis_up"])))
+                   for p in layered]
+    speed = ground_speed(ctx, layered, 0.02 + spec.get("pelvis_up", 0.0))
+    locked, lock = b1.lock_feet(ctx, layered, step_world=(0.0, speed, 0.0), cyclic=True, ease=EASE,
+                                plant_height=0.02 + spec.get("pelvis_up", 0.0))
     if adjust:
         locked = [adjust(ctx, p) for p in locked]
 
