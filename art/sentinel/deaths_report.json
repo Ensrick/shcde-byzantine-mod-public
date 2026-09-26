@@ -1,0 +1,183 @@
+{
+  "carrier": {
+    "death_facings": 8,
+    "death_phases": 24,
+    "death_updates_per_entry": 3,
+    "death_updates_per_block": 81,
+    "ladder_facings": 8,
+    "ladder_phases": 8,
+    "ladder_updates_per_entry": 2,
+    "ladder_final_hold_entries": 120,
+    "ladder_display_facing_offset": 4
+  },
+  "arrow": {
+    "length_m": 1.0,
+    "diameter_m": 0.044
+  },
+  "kinds": {
+    "arrow": {
+      "action": "Sentinel_Death_Arrow",
+      "source": "death_back_arrow",
+      "slots": "1176-1367",
+      "phases": 24,
+      "bow_action": "Sentinel_Death_Arrow_Bow_Fall",
+      "release_phase": 3,
+      "land_phase": 10,
+      "blood_at": [
+        0.0083,
+        0.52035,
+        0.008
+      ],
+      "body_floor": {
+        "body_lift_max_mm": 29.9,
+        "lowest_before_mm": -28.9,
+        "lifted_for": [
+          "Byzantine_Padded_Sleeve_R",
+          "Male_Peasant_Feet"
+        ],
+        "skirt_lowest_mm": -160.4
+      },
+      "metrics": {
+        "samples": 24,
+        "active_body_bones": 22,
+        "max_step_deg": 37.39,
+        "loop_seam_deg": null,
+        "left_elbow": {
+          "step_mm_max": 84.2,
+          "kink_mm_max": 48.1,
+          "seam_step_mm": null
+        },
+        "right_elbow": {
+          "step_mm_max": 153.0,
+          "kink_mm_max": 81.2,
+          "seam_step_mm": null
+        },
+        "feet": {}
+      },
+      "bow_lowest_settled_mm": 6.0
+    },
+    "forward": {
+      "action": "Sentinel_Death_Forward",
+      "source": "death_forward",
+      "slots": "1368-1559",
+      "phases": 24,
+      "bow_action": "Sentinel_Death_Forward_Bow_Fall",
+      "release_phase": 3,
+      "land_phase": 10,
+      "blood_at": [
+        0.09066,
+        -0.52442,
+        0.008
+      ],
+      "body_floor": {
+        "body_lift_max_mm": 67.4,
+        "lowest_before_mm": -66.4,
+        "lifted_for": [
+          "Male_Peasant_Feet",
+          "Male_Peasant_Legs"
+        ],
+        "skirt_lowest_mm": -9.9
+      },
+      "metrics": {
+        "samples": 24,
+        "active_body_bones": 22,
+        "max_step_deg": 38.04,
+        "loop_seam_deg": null,
+        "left_elbow": {
+          "step_mm_max": 66.8,
+          "kink_mm_max": 31.5,
+          "seam_step_mm": null
+        },
+        "right_elbow": {
+          "step_mm_max": 111.7,
+          "kink_mm_max": 56.8,
+          "seam_step_mm": null
+        },
+        "feet": {}
+      },
+      "bow_lowest_settled_mm": 6.0
+    },
+    "back": {
+      "action": "Sentinel_Death_Back",
+      "source": "death_back",
+      "slots": "1560-1751",
+      "phases": 24,
+      "bow_action": "Sentinel_Death_Back_Bow_Fall",
+      "release_phase": 4,
+      "land_phase": 11,
+      "blood_at": [
+        0.0083,
+        0.52035,
+        0.008
+      ],
+      "body_floor": {
+        "body_lift_max_mm": 29.9,
+        "lowest_before_mm": -28.9,
+        "lifted_for": [
+          "Byzantine_Padded_Sleeve_R",
+          "Male_Peasant_Feet"
+        ],
+        "skirt_lowest_mm": -160.4
+      },
+      "metrics": {
+        "samples": 24,
+        "active_body_bones": 22,
+        "max_step_deg": 36.86,
+        "loop_seam_deg": null,
+        "left_elbow": {
+          "step_mm_max": 77.1,
+          "kink_mm_max": 44.9,
+          "seam_step_mm": null
+        },
+        "right_elbow": {
+          "step_mm_max": 163.5,
+          "kink_mm_max": 90.0,
+          "seam_step_mm": null
+        },
+        "feet": {}
+      },
+      "bow_lowest_settled_mm": 6.0
+    },
+    "ladder": {
+      "action": "Sentinel_Death_Ladder",
+      "source": "death_back",
+      "slots": "984-1047",
+      "phases": 8,
+      "bow_action": "Sentinel_Death_Ladder_Bow_Fall",
+      "release_phase": 2,
+      "land_phase": 6,
+      "blood_at": [
+        0.0083,
+        0.52035,
+        0.008
+      ],
+      "body_floor": {
+        "body_lift_max_mm": 73.2,
+        "lowest_before_mm": -72.2,
+        "lifted_for": [
+          "Byzantine_Padded_Sleeve_R",
+          "Male_Peasant_Feet"
+        ],
+        "skirt_lowest_mm": -79.3
+      },
+      "metrics": {
+        "samples": 8,
+        "active_body_bones": 20,
+        "max_step_deg": 48.16,
+        "loop_seam_deg": null,
+        "left_elbow": {
+          "step_mm_max": 53.1,
+          "kink_mm_max": 25.4,
+          "seam_step_mm": null
+        },
+        "right_elbow": {
+          "step_mm_max": 77.5,
+          "kink_mm_max": 36.9,
+          "seam_step_mm": null
+        },
+        "feet": {}
+      },
+      "bow_lowest_settled_mm": 6.0
+    }
+  }
+}
