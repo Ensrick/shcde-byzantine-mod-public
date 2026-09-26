@@ -23,9 +23,11 @@ What changes from b2_melee (whose donors, spear solve and shield solve this reus
     largest body-joint move and the spear-tip move, in game pixels.
   - Heights. The spear lines, chest and gaze turn 14, 10 and 8-10 deg for up and down (B2: 20, 15,
     12-15).
-  - Shield. The strap sits 5 cm further forward and, through the thrust, advances with the pelvis
-    instead of riding the left shoulder back as the chest turns. The checks give the face's and the
-    helmet's clearance from the shield per phase.
+  - Shield. B2's guard already holds it as far forward as the upper arm reaches, so it comes forward
+    in the attacks instead: less chest and hip turn keeps the left shoulder forward, and the board
+    holds its guard place plus the head's forward travel (never backing off) rather than riding the
+    left shoulder back as the chest turns; it moves out to his left in the drive and the strike. The
+    checks give the face's and the helmet's clearance from the shield per phase (and B2's).
 
 Run from the repository root (one Blender process builds all three heights; add "quick" for the
 checks only):
