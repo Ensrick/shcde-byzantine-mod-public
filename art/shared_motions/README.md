@@ -1,0 +1,49 @@
+# Shared motions (hoplite-actions)
+
+Motions built once on the shared body and rendered for each unit in its own kit: the Vanguard on the
+Skirmisher carrier and the Sentinel on the Archer carrier (art/NIGHT_SHIFT.md, third task). Sol's
+outfits and props are only read: a render opens `art/outfits/outfit_<unit>.blend` without saving it
+and copies the props from `art/vanguard/Vanguard_Actions.blend` or `art/sentinel/Sentinel_Actions.blend`.
+
+| File | What |
+|---|---|
+| `sm_common.py` | Output paths, the units, the kit stowed for climbing and digging, the gear that comes off in a fall, the guide ladder |
+| `sm_ladder.py` | Ladder climb (up and down) and the fall off a ladder |
+| `sm_sheet.py` | Review sheet composer (system Python with Pillow) |
+| `data/ladder.json` | The climb (12 phases) and the fall (8 phases), shared by both units |
+| `review/ladder_<unit>_sheet.png`, `review/ladder_<unit>_game_timing_40fps.mp4` | Review output per unit |
+
+Run from the repository root (Blender 4.4, headless):
+
+```
+blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_vanguard.blend --python art/shared_motions/sm_ladder.py -- vanguard
+py -3 art/shared_motions/sm_sheet.py ladder_vanguard
+```
+
+The same with `sentinel`. Add `build` to rebuild `data/ladder.json`, `quick` for the checks only.
+
+## Ladder climb and fall
+
+- **Carrier:** climbing (state 104) uses slots 888-983 in both carriers, 12 phases x 8 facings, 8 updates a
+  phase, one cycle per rung; up plays 1-12, down 12-1. The game draws the ladder and raises the figure
+  15 height units a rung, so one cycle climbs one rung (0.30 m here) and phase 12 leads into phase 1 a
+  rung higher. The unit faces the ladder, which stands against a wall (CARRIER_ARCHER.md: "a unit that
+  climbed facing the wall falls towards the viewer").
+- **Fall export:** the fall (state 112) is shown turned by 4 facings. Frames rendered for a climber
+  facing f go in facing (f + 4) mod 8's slots: Skirmisher 2364-2427 (each 8-slot group in facing order
+  4,5,6,7,0,1,2,3), Archer 984 + 8 x (phase - 1) + (facing + 4) mod 8.
+- **Climb:** each limb moves one rung per cycle, the diagonal pairs together (right hand and left foot
+  in 2-4, left hand and right foot in 7-9, pushes in 5-6 and 10-12). The balls of the feet stand on the
+  rungs and the heel lifts before a foot leaves its rung; the knees bend toward the ladder, a little
+  turned out, and the hips stay in close, pulling back only as a knee passes a rung. Hands in the Hoplite
+  B3 power grip; each hand's turn on its rung is smoothed round the loop so the elbows do not swing.
+- **Fall:** 1-3 off the ladder backwards, blended from climb phase 1 into the Hoplite B3 backward death's
+  landing, then that death's settling. The gear on his back comes off in one piece (the shield with what
+  is strapped over it) and lands face up beside him. Each unit's render rests phases 4-8 on the ground
+  for its own outfit.
+- **Kit:** the Vanguard's kite shield on his back with the three javelins strapped over it and the
+  sheathed sword over them, hilt at his left shoulder; for the climb the gear sits 62 mm closer to his
+  back than standing, its top turned 2 deg in, since the climb leans his chest in and lifts his arms. The Sentinel's shield and quiver at
+  Sol's own places, the bow slung across the shield and the hand axe under it. At the hip the sword and
+  the axe caught the rising thigh.
+- The guide ladder in the renders is for review only.
