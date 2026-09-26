@@ -75,3 +75,11 @@
 - Review: `art/vanguard/review/idle_sheet.png` and `art/vanguard/review/idle_game_timing_40fps.mp4` (320 frames at 40 fps, A and B once per kit). Game camera facings 1 and 3 plus three-quarter keys are on the sheet.
 - Validation: both feet planted throughout with 0 mm drift and 1 mm minimum sole height; A and B loop seams at most 0.25°; maximum per-phase turn 0.35°; arm elbow step at most 0.8 mm; wrist bend 0° and knuckle-to-shaft angle effectively 0°. The carrier holds each phase five updates, two seconds per loop.
 - Unsure: the two loops intentionally look nearly identical at sprite size because the author asked for only very subtle breathing. No game was launched.
+
+## Second list, 4. Vanguard deaths — complete
+
+- Asset commit: `9f69b48ef783f6f9db1d21c2319542acb6f2ae78`.
+- Added all three Skirmisher death blocks: arrow backward collapse in slots 1752–1943 with the javelin kit; backward collapse without arrow in 1944–2135 with the sword; forward collapse in 2172–2363 with the sword. Each has 24 phases in eight facings. The body adapts the approved Hoplite B3 falls; the released arms settle closer to the body. The kite shield, right-hand weapon and shield-hand spares where present leave the hands and land as separate props. A 1 m, 44 mm thick chest arrow stays with the body in the arrow block, and blood appears late.
+- Review: `art/vanguard/review/deaths_sheet.png` and `art/vanguard/review/deaths_game_timing_40fps.mp4` (243 frames at 40 fps, one pass of all three 81-update blocks). The sheet shows key phases from game camera facings 1 and 3 plus three-quarter views.
+- Validation: 21 active body bones in each fall; maximum phase turn 39.64° for the backward falls and 33.97° forward. The lowest solid body point is 1 mm above ground after fitting the Vanguard lamellar; all dropped props settle at least 6 mm above ground. Right wrist bend and knuckle-to-weapon angle are 0° through the held phases checked. Shield releases at phase 2, spares at 3 and right-hand weapon at 6, with five-phase landings.
+- Unsure: the carrier has one death block per cause rather than a block for each kit, so a kill in a mismatched kit can change visible equipment at the state boundary. The cause mapping is inferred from the static carrier analysis, not a live trace. No game was launched; no team colour or sprites were made.
