@@ -42,8 +42,11 @@ strung bow and take the lance from their back".
   - the left fist holds the bow's grip with grip-wrap's power grip mirrored (hoplite-actions' B3 file
     `power_grip_hand_local_b3.json`, pinky curled; the two hands mirror within 2.3 mm);
   - the reins run into the same fist;
-  - the bow's tilt, its roll in the fist and the elbow swivel were searched for the straightest wrist
-    over the rest pose and 8 gait samples;
+  - the bow is held as in the shot, with the shot's grip and low hold (`br_common.BOW_GRIP`): turned
+    300 deg in the fist, across the front, tilted 75 deg, 16 cm above the old riding hold. Riding to
+    shooting does not jump, because the shot's first and last phases are the ride's hold, elbow
+    (swivel -120 deg) and right fist on the thigh;
+  - the elbow swivel was searched for the straightest wrist over the rest pose and 8 gait samples;
   - the right fist rests on the right thigh.
 - **Slung spear (the physics):**
   - a damped pendulum (1.5 Hz, damping ratio 0.15) hanging from the sling's upper tie behind the left
@@ -59,13 +62,13 @@ strung bow and take the lance from their back".
 | Check | Walk | Gallop |
 |---|---|---|
 | Ball of the foot off the stirrup tread | 0.0 mm | 0.0 mm |
-| Left wrist from straight (limit 8 deg) | 8.3 deg | 7.7 deg |
+| Left wrist from straight (limit 8 deg) | 2.8 deg | 3.8 deg |
 | Right fist on the thigh, wrist | 12.9 deg | 13.2 deg |
 | Spear sway from its rest line | 1.1-4.4 deg | 1.6-5.8 deg |
 | Spear, quiver, bow case crossing horse or rider | 0 | 0 |
-| Bow points inside horse or rider | 1 | 2 |
+| Bow crossing horse or rider (the fist on its grip left out) | 0 | 0 |
 | Leg-to-horse triangle crossings | 318 | 323 |
-| Rein length | 0.89-1.01 m | 0.98-1.16 m |
+| Rein length | 1.02-1.15 m | 1.10-1.30 m |
 
 ## The actions (item 4)
 
@@ -131,16 +134,12 @@ above the neck's crest: those points crossed no surface and were outside by ray 
 - **Left wrist:** 0.3 deg over the limit at the walk's worst frame.
 - **Right wrist:** the right fist is a resting hand, not a shaft grip; its wrist is 13 deg off grip-wrap's
   straight line.
-- **Reins:** they are rebuilt every frame between the bit and the fist. They lengthen by up to 18 cm
+- **Reins:** they are rebuilt every frame between the bit and the fist. They lengthen by up to 20 cm
   in the gallop, where the horse's head swings; the rein hand does not follow the head.
 - **Layers:** the Horse Archer's two layers (the horse with the rider's legs, and the rider's upper
   body) are split at sprite time, not here. The rider layer must fit any horse phase, but these reviews
   seat the whole rider on the moving horse. The shot while riding will need the upper body rendered at
   the gait's mean saddle height, or a steadier ride gait.
-- **Ride to shot:** the shot's grip (the bow turned 300 deg in the fist, held across the front) is
-  180 deg from the ride's (120 deg, upright by the horse's left shoulder), so the change from the ride
-  (item 3) to the shot jumps. The ride could take the shot's grip and hold; its review would then need
-  re-rendering.
 - **Draw arm:** where the hand pulls the arrow up out of the quiver (phase 6) and heads back to it (27),
   the elbow moves up to 16 cm further than the wrist in one update: the fastest moves of the timing.
 - **Melee sheet, facing 1:** the review placed the bow as if the turntable were unturned, so in facing 1

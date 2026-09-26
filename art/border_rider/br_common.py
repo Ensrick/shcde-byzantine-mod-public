@@ -59,6 +59,10 @@ LEAN, STEADY = 6.0, 0.70                     # chest forward lean; share of the 
 HEAD_DOWN = 4.0
 LEFT_HAND = Vector((0.24, -0.34, 0.34))      # bow grip in the saddle frame: beside the horse's left shoulder,
 BOW_TILT = 24.0                              # above the knee; deg: the lower limb leaning out, clear of the knee
+# the bow's one grip and low hold, as the shot's search found them (build_actions.py: turned 300 deg in the
+# fist; the hold tilted 75 deg, turned 30 deg about the saddle's up, 16 cm up and 6 cm back from LEFT_HAND).
+# The ride holds the bow the same way, so switching from riding to shooting does not jump.
+BOW_GRIP = {"roll": 300.0, "tilt": 75.0, "yaw": 30.0, "up": 0.16, "fwd": 0.06}
 SPEAR_LEN, SPEAR_TIES = 2.40, (0.95, 1.55)   # m from the butt: the sling's lower and upper ties
 SPEAR_CENTRE, SPEAR_CM = 1.20, 1.10          # the shaft point resting on the middle of the back; centre of mass
 SPEAR_DIR = Vector((0.55, -0.15, 0.83))      # rest direction (standing rest pose): up to the left; the lower end

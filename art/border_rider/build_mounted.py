@@ -9,9 +9,9 @@ then:  py -3 art/horse/sheet.py mounted_walk art/border_rider  (and mounted_gall
 
 Calibrated once (data/mounted.json keeps the numbers):
 - the seat height, on the horse's rest pose: the rider's crotch 4 mm above the saddle's seat;
-- the bow hold: the bow's tilt, its roll in the fist and the elbow swivel with the straightest left
-  wrist over the rest pose and 8 gait samples, the grip within reach, and at most 2 bow vertices inside
-  the horse or the rider at rest;
+- the bow hold: the shot's one grip and low hold (br_common.BOW_GRIP, found by build_actions.py's
+  search), so riding to shooting does not jump; the elbow swivel with the straightest left wrist over
+  the rest pose and 8 gait samples;
 - the right fist on the thigh: where along the thigh, its turn, how far on its side and the elbow
   swivel, for the straightest wrist over the same samples.
 Then per gait, 32 samples (the carriers' 16 phases + 16 x): the horse's gait action, the rider posed on
@@ -39,9 +39,7 @@ sys.path.insert(0, str(br.ART / "horse"))
 import horse_gaits as hg  # noqa: E402
 
 GAITS = (("walk", "Horse_Walk"), ("gallop", "Horse_Gallop"))
-ROLLS = list(range(0, 360, 30))
 SWIVELS = list(range(-120, 121, 15))
-TILTS = (16.0, 24.0, 32.0)
 CLOSEUPS = (0, 8, 16, 24)
 CLOSE_VIEWS = {"outside": (Vector((-1.0, 0.1, -0.25)), "from the outside"),
                "front": (Vector((-0.2, 1.0, -0.3)), "from the front")}
@@ -59,14 +57,25 @@ def tree_of(objs):
     return BVHTree.FromPolygons(co.tolist(), tr.tolist(), all_triangles=True)
 
 
-def inside_count(tree, points):
-    """Points on the inside of a closed surface (nearest-face normal test)."""
-    n = 0
-    for p in points:
-        hit = tree.find_nearest(Vector(p))
-        if hit[0] is not None and (Vector(p) - hit[0]).dot(hit[1]) < -0.002:
-            n += 1
-    return n
+def tree_away(objs, point, radius):
+    """The surface of `objs` without its triangles within `radius` of `point` (a fist on what it holds)."""
+    cos, tris, off = [], [], 0
+    for o in objs:
+        co, tr = hc.ac.world_mesh(o)
+        far = np.linalg.norm(co[tr].mean(axis=1) - np.array(point), axis=1) > radius
+        cos.append(co)
+        tris.append(tr[far] + off)
+        off += len(co)
+    return BVHTree.FromPolygons(np.vstack(cos).tolist(), np.vstack(tris).tolist(), all_triangles=True)
+
+
+def bow_crossings(bow, matrix, trees):
+    """Triangle pairs where the bow placed at `matrix` crosses the surfaces in `trees`."""
+    pts = [matrix @ v.co for v in bow.data.vertices]
+    tris = [(p.vertices[0], p.vertices[i], p.vertices[i + 1]) for p in bow.data.polygons
+            for i in range(1, len(p.vertices) - 1)]
+    mesh = BVHTree.FromPolygons(pts, tris, all_triangles=True)
+    return sum(len(mesh.overlap(t)) for t in trees)
 
 
 class Rider:
@@ -80,6 +89,7 @@ class Rider:
         self.roll, self.swivel_l, self.swivel_r = 0.0, 0.0, 0.0
         self.along_r, self.yaw_r, self.roll_r = 0.35, 0.0, 0.0
         self.tilt = br.BOW_TILT
+        self.hold = (br.BOW_TILT, 0.0, 0.0, 0.0)     # the riding hold: tilt, turn (deg), up and back (m)
         hl = self.pose0.m["hand_l"]
         # the fist's palm side, in the left hand's frame: from the grip axis toward the metacarpals
         sock = sc.grip["l"]["socket"]
@@ -146,12 +156,16 @@ class Rider:
         return pose, rep
 
     def riding_bow(self, S, absorb=0.0):
-        """The bow's frame in the riding hold: low beside the horse's left shoulder."""
+        """The bow's frame in the riding hold, the shot's low hold (build_actions.hold_bow): near LEFT_HAND
+        beside the horse's left shoulder, moved up and back, tilted (upper limb in toward the rider) and
+        turned about the saddle's up axis."""
         rs = S.to_3x3()
-        grip = S @ br.LEFT_HAND
-        tilt = math.radians(self.tilt)
-        z_b = rs @ Vector((-math.sin(tilt), 0.0, math.cos(tilt)))
-        y_b = rs @ Vector((0.0, -1.0, 0.0))
+        tilt, yaw, up, fwd = self.hold
+        grip = S @ (br.LEFT_HAND + Vector((0.0, fwd, up)))
+        tilt = math.radians(tilt)
+        turn = Quaternion(rs.col[2].normalized(), math.radians(yaw))
+        z_b = turn @ (rs @ Vector((-math.sin(tilt), 0.0, math.cos(tilt))))
+        y_b = turn @ (rs @ Vector((0.0, -1.0, 0.0)))
         y_b = (y_b - z_b * y_b.dot(z_b)).normalized()
         bow = Matrix.Translation(grip) @ Matrix((y_b.cross(z_b), y_b, z_b)).transposed().to_4x4()
         if absorb:                                   # the bow hand rides the chest's bounce (80 %)
@@ -292,27 +306,25 @@ def calibrate(sc, rider, hr, torso_rest, s0, calib):
         reps = [rider.solve(S, hp)[1][key] for S, hp in probe]
         return max(r["short_mm"] for r in reps) > 1.0, max(r["wrist_deg"] for r in reps)
 
-    body_tree = None
+    # the bow is held as in the shot (its one grip and low hold), so riding to shooting does not jump; only
+    # the elbow swivel is searched here
+    g = br.BOW_GRIP
+    rider.tilt, rider.roll = g["tilt"], g["roll"]
+    rider.hold = (g["tilt"], g["yaw"], g["up"], g["fwd"])
     search = []
-    for tilt in TILTS:
-        rider.tilt = tilt
-        for roll in ROLLS:
-            rider.roll = roll
-            for sw in SWIVELS:
-                rider.swivel_l = sw
-                pose, rep, bow_m = rider.solve(s0, hr)
-                if body_tree is None:
-                    apply_rider(sc, pose)
-                    body_tree = tree_of(sc.body)
-                pts = [bow_m @ v.co for v in bow.data.vertices]
-                hits = inside_count(horse_tree, pts) + inside_count(body_tree, pts)
-                if hits > 2:
-                    continue
-                search.append((hits, *worst("arm_l"), tilt, roll, sw))
+    for sw in SWIVELS:
+        rider.swivel_l = sw
+        search.append((*worst("arm_l"), sw))
     search.sort()
-    hits, far, wrist, rider.tilt, rider.roll, rider.swivel_l = search[0]
-    calib["bow_hold"] = {"tilt_deg": rider.tilt, "roll_deg": rider.roll, "elbow_swivel_deg": rider.swivel_l,
-                         "wrist_deg": round(wrist, 2), "bow_points_inside": hits, "out_of_reach": far}
+    far, wrist, rider.swivel_l = search[0]
+    pose, _rep, bow_m = rider.solve(s0, hr)
+    apply_rider(sc, pose)
+    grip = (pose.m["hand_l"] @ sc.grip["l"]["socket"]).translation
+    hits = bow_crossings(bow, bow_m, [horse_tree, tree_away(sc.body, grip, 0.12)])
+    calib["bow_hold"] = {"from": "the shot's grip and low hold (br_common.BOW_GRIP)", "tilt_deg": rider.tilt,
+                         "turn_deg": g["yaw"], "up_m": g["up"], "back_m": g["fwd"], "roll_deg": rider.roll,
+                         "elbow_swivel_deg": rider.swivel_l, "wrist_deg": round(wrist, 2),
+                         "bow_crossings_at_rest": hits, "out_of_reach": far}
     rs_search = []
     for along in ALONG:
         rider.along_r = along
@@ -336,6 +348,7 @@ def load_calibration(rider, calib):
     rider.pelvis.z = calib["pelvis_above_seat_m"]
     b, r = calib["bow_hold"], calib["right_fist"]
     rider.tilt, rider.roll, rider.swivel_l = b["tilt_deg"], b["roll_deg"], b["elbow_swivel_deg"]
+    rider.hold = (b["tilt_deg"], b.get("turn_deg", 0.0), b.get("up_m", 0.0), b.get("back_m", 0.0))
     rider.along_r, rider.yaw_r, rider.roll_r, rider.swivel_r = (r["along_thigh"], r["fingers_turned_deg"],
                                                                 r["on_its_side_deg"], r["elbow_swivel_deg"])
 
@@ -415,7 +428,7 @@ def main():
         # checks
         legs = [o for o in sc.body if o.name in ("Male_Peasant_Legs", "Male_Peasant_Feet")]
         cross = {"legs_horse": [], "spear_horse": [], "spear_rider": [], "quiver_horse": [], "case_horse": [],
-                 "bow_inside": []}
+                 "bow_horse": [], "bow_rider": []}
         for i in range(br.N):
             show(i)
             ht = tree_of([sc.horse_mesh])
@@ -425,8 +438,9 @@ def main():
             cross["spear_rider"].append(crossings([spear], rt))
             cross["quiver_horse"].append(crossings([quiver], ht))
             cross["case_horse"].append(crossings([case], ht))
-            pts = [samples[i]["bow"] @ v.co for v in bow.data.vertices]
-            cross["bow_inside"].append(inside_count(ht, pts) + inside_count(rt, pts))
+            grip = (samples[i]["pose"].m["hand_l"] @ sc.grip["l"]["socket"]).translation
+            cross["bow_horse"].append(bow_crossings(bow, samples[i]["bow"], [ht]))
+            cross["bow_rider"].append(bow_crossings(bow, samples[i]["bow"], [tree_away(sc.body, grip, 0.12)]))
         reps = [s["rep"] for s in samples]
         lengths = [sum((Vector(b) - Vector(a)).length for a, b in zip(r, r[1:])) for s in samples for r in s["reins"]]
         checks = {"seat": "the pelvis rides the saddle socket exactly (by construction)",
@@ -467,13 +481,15 @@ def main():
             f"{c['knee_bend_deg'][0]}-{c['knee_bend_deg'][1]} deg; legs cross the horse's surface in up to "
             f"{c['crossings_max']['legs_horse']} triangle pairs (inner thighs on the barrel, under the saddle flaps).",
             f"Left fist: grip-wrap's B3 power grip mirrored (hands mirror within {calib['grip_mirror_check_mm']} mm) on the "
-            f"bow's grip, reins in the same fist; wrist within {c['wrist_deg_max']['l']} deg of straight. Right fist on the "
-            f"thigh, wrist {c['wrist_deg_max']['r']} deg.",
+            f"bow's grip, reins in the same fist; the bow held as in the shot (the same turn in the fist, across the front, "
+            f"tilted {calib['bow_hold']['tilt_deg']:.0f} deg), so riding to shooting does not jump; wrist within "
+            f"{c['wrist_deg_max']['l']} deg of straight. Right fist on the thigh, wrist {c['wrist_deg_max']['r']} deg.",
             f"Slung spear (2.40 m) on a strap across the chest: damped pendulum ({br.SPRING_HZ} Hz, damping {br.DAMPING}) "
             f"from its upper tie, driven by the chest; sway {c['spear_sway_deg'][0]}-{c['spear_sway_deg'][2]} deg from its "
             f"rest line. Crossings: spear/horse {c['crossings_max']['spear_horse']}, spear/rider "
             f"{c['crossings_max']['spear_rider']}, quiver/horse {c['crossings_max']['quiver_horse']}, bow case/horse "
-            f"{c['crossings_max']['case_horse']}; bow points inside horse or rider {c['crossings_max']['bow_inside']}.",
+            f"{c['crossings_max']['case_horse']}; bow/horse {c['crossings_max']['bow_horse']}, bow/rider "
+            f"{c['crossings_max']['bow_rider']} (the fist on its grip left out).",
             "Kit: composite bow in the left hand, quiver at the right hip, empty bow case at the left hip, saddle with "
             "cloth and flaps, stirrups, reins. Carrier: Horse Archer, horse and rider on one layer each in the ride "
             "block (0-127 + x); split into the two layers at sprite time.",

@@ -10,11 +10,15 @@
   ],
   "pelvis_above_seat_m": 0.0923,
   "bow_hold": {
-   "tilt_deg": 24.0,
-   "roll_deg": 120,
-   "elbow_swivel_deg": -45,
-   "wrist_deg": 8.07,
-   "bow_points_inside": 0,
+   "from": "the shot's grip and low hold (br_common.BOW_GRIP)",
+   "tilt_deg": 75.0,
+   "turn_deg": 30.0,
+   "up_m": 0.16,
+   "back_m": 0.06,
+   "roll_deg": 300.0,
+   "elbow_swivel_deg": -120,
+   "wrist_deg": 3.5,
+   "bow_crossings_at_rest": 0,
    "out_of_reach": false
   },
   "right_fist": {
@@ -42,13 +46,13 @@
      "r": 0.0
     },
     "wrist_deg_max": {
-     "l": 8.34,
+     "l": 2.79,
      "r": 12.92
     },
     "elbow_bend_deg": {
      "l": [
-      62.1,
-      69.7
+      108.0,
+      113.3
      ],
      "r": [
       55.9,
@@ -61,7 +65,8 @@
      "spear_rider": 0,
      "quiver_horse": 0,
      "case_horse": 0,
-     "bow_inside": 1
+     "bow_horse": 0,
+     "bow_rider": 0
     },
     "spear_sway_deg": [
      1.05,
@@ -73,8 +78,8 @@
      2.97
     ],
     "rein_length_m": [
-     0.893,
-     1.009
+     1.022,
+     1.154
     ]
    }
   },
@@ -93,13 +98,13 @@
      "r": 0.0
     },
     "wrist_deg_max": {
-     "l": 7.73,
+     "l": 3.76,
      "r": 13.23
     },
     "elbow_bend_deg": {
      "l": [
-      49.4,
-      65.0
+      100.1,
+      110.0
      ],
      "r": [
       55.8,
@@ -112,7 +117,8 @@
      "spear_rider": 0,
      "quiver_horse": 0,
      "case_horse": 0,
-     "bow_inside": 2
+     "bow_horse": 0,
+     "bow_rider": 0
     },
     "spear_sway_deg": [
      1.56,
@@ -124,8 +130,8 @@
      2.61
     ],
     "rein_length_m": [
-     0.979,
-     1.158
+     1.099,
+     1.298
     ]
    }
   }
