@@ -271,14 +271,14 @@ def build_danish_axe(ctx, name="Varangian_B3_Danish_Axe"):
 SHIELD_BACK = {"radius": 0.43, "thick": 0.022, "boss": 0.075}
 
 
-def build_round_shield(ctx, name="Varangian_B3_Round_Shield"):
-    """Large round shield (0.86 m across): planked board, iron rim and boss. Object space: origin at the
-    board's centre, +Y out of the face (the boss side), +Z the board's up."""
+def build_round_shield(ctx, name="Varangian_B3_Round_Shield", radius=None):
+    """Large round shield (0.86 m across unless `radius` is given): board, iron rim and boss. Object
+    space: origin at the board's centre, +Y out of the face (the boss side), +Z the board's up."""
     wood = material("shield_back_wood", (0.40, 0.26, 0.14, 1.0))
     rim = material("shield_rim", (0.45, 0.45, 0.46, 1.0), metallic=0.7)
     boss = material("shield_boss_iron", (0.55, 0.56, 0.58, 1.0), metallic=0.8)
     mb = MeshBuilder()
-    r, t, n = SHIELD_BACK["radius"], SHIELD_BACK["thick"], 40
+    r, t, n = radius or SHIELD_BACK["radius"], SHIELD_BACK["thick"], 40
     ax, az = Vector((1.0, 0.0, 0.0)), Vector((0.0, 0.0, 1.0))
     a = len(mb.v)
     mb.v += ring_points(Vector((0.0, t / 2, 0.0)), r, n, ax, az) + ring_points(Vector((0.0, -t / 2, 0.0)), r, n, ax, az)
@@ -321,6 +321,39 @@ def build_round_shield(ctx, name="Varangian_B3_Round_Shield"):
         mb.f.append((a + 32 + i, a + 32 + j, top))
         mb.m.append(2)
     return mesh_object(ctx, name, mb.v, mb.f, [wood, rim, boss], mb.m)
+
+
+SWORD = {"blade": 0.84, "base": 0.056, "tip_w": 0.034, "grip": (-0.055, 0.045), "guard_z": 0.045}
+
+
+def build_sword(ctx, name="Varangian_B3_Sword"):
+    """Broad double-edged sword of the period (blade 0.84 m, 5.6 cm at the guard), a straight crossguard
+    and a lobed pommel, the blade a little thick so it reads at sprite scale. Object space: origin at the
+    fist's grip socket (mid-grip), +Z to the tip, +Y across the blade (an edge's direction)."""
+    steel = material("spear_iron", (0.62, 0.64, 0.66, 1.0), metallic=0.8, roughness=0.35)
+    leather = material("belt_leather", (0.24, 0.15, 0.08, 1.0))
+    iron = material("shield_boss_iron", (0.55, 0.56, 0.58, 1.0), metallic=0.8)
+    mb = MeshBuilder()
+    g0, g1 = SWORD["grip"]
+    mb.tube(g0, g1, 0.0165, 0.0155, 1, n=10)
+    gz = SWORD["guard_z"]
+    mb.box(-0.013, 0.013, -0.095, 0.095, gz, gz + 0.022, 2)
+    mb.box(-0.017, 0.017, -0.032, 0.032, g0 - 0.042, g0, 2)
+    z0, L, w0, w1 = gz + 0.022, SWORD["blade"], SWORD["base"] / 2, SWORD["tip_w"] / 2
+    outline = [(-w0, z0), (w0, z0), (w1, z0 + L - 0.09), (0.0, z0 + L), (-w1, z0 + L - 0.09)]
+    mb.slab([(y, z) for y, z in outline], 0.0045, 0)
+    return mesh_object(ctx, name, mb.v, mb.f, [steel, leather, iron], mb.m)
+
+
+SHIELD_ON_ARM = 0.055    # m from the forearm strap's centre to the board's centre, along the board's face
+
+
+def shield_on_arm(ctx, pose, center, front, up):
+    """The left forearm strapped behind a round shield (b2.place_shield: the strap's centre at `center`,
+    the board facing `front`, its top toward `up`). Returns (pose, report, the board's world frame)."""
+    pose, rep = b2.place_shield(ctx, pose, center, front, up)
+    board = b2.strap_world(ctx) @ Matrix.Translation((0.0, SHIELD_ON_ARM, 0.0))
+    return pose, rep, board
 
 
 # --------------------------------------------------------------------------- the body
@@ -439,8 +472,8 @@ def two_hand_cost(ctx, pose, grip, axis0, edge0, pole_r, pole_l, gap, reach=(0.0
     pts = g[None, None, :] + ts[None, :, None] * axes[:, None, :]
     clear = body_clearance(ctx, pts @ np.array(inv.to_3x3()).T + np.array(inv.translation))
     rolls_l = np.arange(-180.0, 180.0, 15.0)
-    left_cost = np.empty(len(axes))
-    for k, a in enumerate(axes):
+    left_cost = np.zeros(len(axes))
+    for k, a in enumerate(axes if gap is not None else []):
         rots = b2.shaft_frames(a[None, :], rolls_l).reshape(-1, 3, 3)
         _n, val = b2.shaft_search(ctx, "l", g - gap * a, rots, pole_l, np.arange(-180.0, 180.0, 10.0),
                                   pole_weight=pole_weight, limit=b2.WRIST_LIMIT - 0.5)
@@ -489,7 +522,8 @@ def hold_two_hand(ctx, pose, grip, axis0, edge0, pole_r, pole_l, gap, reach=(0.0
     wrist, elbow pole, twist, body), axis_weight per deg off axis0, edge_weight per deg of the right fist's
     front (where the blade's edge points) off edge0, the best left arm's cost there, and clear_weight x
     how deep the haft (from reach[0] to reach[1] m along it, from the right grip) sits in the torso or
-    head. Applies the right arm, then the left. Returns (pose, report, axis)."""
+    head. With gap None it is the right fist alone (a one-handed weapon). Applies the right arm only (the
+    caller then places the left). Returns (pose, report, axis)."""
     rig = ctx.rig
     b1.apply_pose(ctx, pose)
     a0 = Vector(axis0).normalized()
@@ -501,8 +535,8 @@ def hold_two_hand(ctx, pose, grip, axis0, edge0, pole_r, pole_l, gap, reach=(0.0
     pts_arm = pts @ np.array(inv.to_3x3()).T + np.array(inv.translation)
     clear = body_clearance(ctx, pts_arm)                                               # (K,)
     rolls_l = np.arange(-180.0, 180.0, 10.0)
-    left_cost = np.empty(len(axes))
-    for k, a in enumerate(axes):
+    left_cost = np.zeros(len(axes))
+    for k, a in enumerate(axes if gap is not None else []):
         rots = b2.shaft_frames(a[None, :], rolls_l).reshape(-1, 3, 3)
         _n, val = b2.shaft_search(ctx, "l", g - gap * a, rots, pole_l, np.arange(-180.0, 180.0, 6.0),
                                   pole_weight=pole_weight, limit=b2.WRIST_LIMIT - 0.5)
@@ -583,7 +617,93 @@ def right_edge(ctx, axis):
     return (f - a * f.dot(a)).normalized()
 
 
+# --------------------------------------------------------------------------- key poses and in-betweens
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+def mix_body(pa, pb, t, step_lift=0.06):
+    """Body.pose parameters mixed at share t; a foot that travels more than 5 cm rises step_lift on the way."""
+    out = {}
+    for k in set(pa) | set(pb):
+        if k in ("feet", "shrug"):
+            continue
+        va, vb = pa.get(k, 0.0 if k != "pelvis" else (0.0, 0.0, 0.0)), pb.get(k, 0.0 if k != "pelvis" else (0.0, 0.0, 0.0))
+        out[k] = tuple(lerp(x, y, t) for x, y in zip(va, vb)) if isinstance(va, tuple) else lerp(va, vb, t)
+    feet = {}
+    for s in "lr":
+        fa, fb = Vector(pa.get("feet", {}).get(s, (0.0, 0.0, 0.0))), Vector(pb.get("feet", {}).get(s, (0.0, 0.0, 0.0)))
+        f = fa.lerp(fb, t)
+        if (fb - fa).xy.length > 0.05:                  # a step: the foot rises and falls on the way
+            f.z += step_lift * math.sin(math.pi * t)
+        if f.length > 1e-6:
+            feet[s] = tuple(f)
+    if feet:
+        out["feet"] = feet
+    shrug = {s: lerp(pa.get("shrug", {}).get(s, 0.0), pb.get("shrug", {}).get(s, 0.0), t) for s in "lr"}
+    if any(abs(v) > 1e-6 for v in shrug.values()):
+        out["shrug"] = shrug
+    return out
+
+
+def frame_q(axis, edge):
+    """Rotation of a weapon frame with +Z along `axis` and +Y the `edge` (unit axes: fwd, right, up)."""
+    return haft_frame(Vector(), uvec(*axis), uvec(*edge)).to_quaternion()
+
+
+def arc(a, b, t):
+    """Slerp of the directions, lerp of the lengths: a grip travels on an arc round the shoulder."""
+    a, b = Vector(a), Vector(b)
+    d = a.normalized().slerp(b.normalized(), t) if a.normalized().dot(b.normalized()) > -0.99 else a.lerp(b, t).normalized()
+    return d * lerp(a.length, b.length, t)
+
+
 # --------------------------------------------------------------------------- checks
+
+def planted_drift(ctx, poses, side, phases):
+    """Largest spread (mm) of side's ankle on the ground over the given phases (1-based)."""
+    mw = ctx.rig.matrix_world
+    pts = []
+    for k in phases:
+        b1.apply_pose(ctx, poses[k - 1])
+        pts.append((mw @ ctx.rig.pose.bones[f"foot_{side}"].head).xy)
+    return round(max((p - q).length for p in pts for q in pts) * 1000, 1)
+
+
+def table_steps(ctx, poses, points, table):
+    """Each table step (and the wrap to phase 1): the largest body-joint move and the move of a weapon
+    point (`points`, world, one per phase), in game px."""
+    j = {k: b1.joints(ctx, poses[k - 1]) for k in range(1, len(poses) + 1)}
+    out = {}
+    seq = table + [1]
+    for a, b in zip(seq, seq[1:]):
+        if a != b:
+            out[f"{a}-{b}"] = (round(float(np.linalg.norm(j[a] - j[b], axis=1).max()) * PPM_GAME, 1),
+                               round((points[a - 1] - points[b - 1]).length * PPM_GAME, 1))
+    return out
+
+
+# --------------------------------------------------------------------------- output
+
+def render_block(ctx, state, poses, labels, tag, heading, hook, views=("3q", "g1", "g3")):
+    """b1.render_views at the game scale, `hook(i)` placing the props of pose i."""
+    block = b1.render_views(ctx, state, poses, labels, views=views, tag=tag, ppm={"g1": PPM_GAME, "g3": PPM_GAME},
+                            hook=hook)
+    block["heading"] = heading
+    return block
+
+
+def write_manifest(state, part, blocks, title, notes, per_row=12):
+    """_work/<state>/<part>.json for var_sheet.py."""
+    path = WORK / state / f"{part}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"state": state, "blocks": blocks, "title": title, "notes": notes,
+                                "per_row": per_row}, indent=1), encoding="utf-8")
+    return path
+
+
+# --------------------------------------------------------------------------- body contact checks
 
 def visible_body(ctx):
     return [o for o in ctx.skinned if not o.hide_render] + [ctx.props[b1.HELMET]]

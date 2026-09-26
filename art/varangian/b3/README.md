@@ -11,6 +11,7 @@ the same guard in both, and 12 leads back into it.
 | Loadout | Builder | Variant 0 | Variant 1 | Review |
 |---|---|---|---|---|
 | 1. Danish axe two-handed, round shield on the back | `var_danish_axe.py` | overhead chop, contact at head height, blow's end low in front | diagonal cut from over the right shoulder with a lunging step, contact front-left | `review/danish_axe_sheet.png`, `review/danish_axe_game_timing_40fps.mp4`, `review/danish_axe_hands.png` |
+| 2. Sword and round shield | `var_sword_shield.py` | overhead cut from over the right shoulder, contact at head height, blow's end low in front | the stock lunge: drawn back to the right hip, a thrust with a lunging step, full extension held | `review/sword_shield_sheet.png`, `review/sword_shield_game_timing_40fps.mp4` |
 
 The body is Sol's placeholder outfit, `art/outfits/outfit_varangian.blend` (steel lamellar, helmet with
 the mail skirt), opened read only and never saved; the props are built by the scripts. Each builder
@@ -32,7 +33,8 @@ also locations), both hands' power-grip digits and every prop's matrix in armatu
     both arms' wrists (limit 8 deg), the blade's edge against the authored direction, the haft's
     clearance of the torso, thighs and hips, and the right forearm's roll range. The left fist then
     holds the haft 0.23 m nearer the butt;
-  - the props: the Danish axe and the large round shield.
+  - the props: the Danish axe, the sword and the round shield (0.86 m on the back, 0.80 m on the arm),
+    and the shield on the left forearm (the Hoplite's strap socket, `b2.place_shield`).
 - The builders author key poses and mix in-betweens from them with eased shares. Each in-between is
   solved along the mixed haft line with both elbows held near where the two keys' arms, slerped, put
   them, so no arm flips between neighbours.
@@ -45,6 +47,8 @@ Run from the repository root, one Blender process at a time (headless, below-nor
 blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_varangian.blend --python art/varangian/b3/var_danish_axe.py
 py -3 art/varangian/b3/var_sheet.py danish_axe
 py -3 art/varangian/b3/var_sheet.py danish_axe hands
+blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_varangian.blend --python art/varangian/b3/var_sword_shield.py
+py -3 art/varangian/b3/var_sheet.py sword_shield
 ```
 
 ## Loadout 1: Danish axe
@@ -68,3 +72,24 @@ py -3 art/varangian/b3/var_sheet.py danish_axe hands
   - in the fastest step of each blow (5 to 6) the left elbow moves up to 0.28 m (variant 0) and 0.43 m
     (variant 1);
   - the blade's edge sits up to 40 deg off the authored swing direction at the blows' ends.
+
+## Loadout 2: sword and round shield
+
+- **Sword:** a broad double-edged blade, 0.84 m long and 5.6 cm wide at the guard, with a straight
+  crossguard and a lobed pommel. The blade is a little thick so it reads at sprite scale. The right
+  fist holds it in the B3 power grip, the edge along the fist's front. No new grip, so no hand
+  close-up.
+- **Shield:** a 0.80 m round shield on the left forearm. It stays forward and opens to his left as the
+  sword arm drives through.
+- **Measured (final build):**
+  - the right wrist within 7.2 deg of straight in every phase; knuckle row 0.0 deg off the grip;
+  - feet planted without drift;
+  - no contact between the sword and the body, the arms or the shield, or between the shield and
+    the body or the sword arm;
+  - the face stays at least 113 mm behind the board;
+  - largest move in any table step: 24 px of body joint and 59 px of sword tip (variant 0), 30 and
+    33 px (variant 1).
+- **Known:**
+  - the fastest steps move the right elbow up to 0.28 m (the raise) and 0.30 m (the thrust);
+  - in the lunge the blade's edges are left to whatever the straight wrist gives (the point leads).
+

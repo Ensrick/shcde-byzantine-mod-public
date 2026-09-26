@@ -119,55 +119,17 @@ vc.TWIST["weight"] = float(next((a.split("=")[1] for a in ARGS if a.startswith("
 
 # --------------------------------------------------------------------------- phase specs
 
-def lerp(a, b, t):
-    return a + (b - a) * t
-
-
-def mix_body(pa, pb, t):
-    out = {}
-    for k in set(pa) | set(pb):
-        if k in ("feet", "shrug"):
-            continue
-        va, vb = pa.get(k, 0.0 if k != "pelvis" else (0.0, 0.0, 0.0)), pb.get(k, 0.0 if k != "pelvis" else (0.0, 0.0, 0.0))
-        out[k] = tuple(lerp(x, y, t) for x, y in zip(va, vb)) if isinstance(va, tuple) else lerp(va, vb, t)
-    feet = {}
-    for s in "lr":
-        fa, fb = Vector(pa.get("feet", {}).get(s, (0.0, 0.0, 0.0))), Vector(pb.get("feet", {}).get(s, (0.0, 0.0, 0.0)))
-        f = fa.lerp(fb, t)
-        if (fb - fa).xy.length > 0.05:                  # a step: the foot rises and falls on the way
-            f.z += STEP_LIFT * math.sin(math.pi * t)
-        if f.length > 1e-6:
-            feet[s] = tuple(f)
-    if feet:
-        out["feet"] = feet
-    shrug = {s: lerp(pa.get("shrug", {}).get(s, 0.0), pb.get("shrug", {}).get(s, 0.0), t) for s in "lr"}
-    if any(abs(v) > 1e-6 for v in shrug.values()):
-        out["shrug"] = shrug
-    return out
-
-
-def frame_q(axis, edge):
-    return vc.haft_frame(Vector(), uvec(*axis), uvec(*edge)).to_quaternion()
-
-
-def arc(a, b, t):
-    """Slerp of the directions, lerp of the lengths: the grip travels on an arc round the shoulder."""
-    a, b = Vector(a), Vector(b)
-    d = a.normalized().slerp(b.normalized(), t) if a.normalized().dot(b.normalized()) > -0.99 else a.lerp(b, t).normalized()
-    return d * lerp(a.length, b.length, t)
-
-
 def spec(entry):
     if len(entry) == 1:
         k = KEYS[entry[0]]
-        return {"body": k["body"], "grip": uvec(*k["grip"]), "rot": frame_q(k["axis"], k["edge"]),
+        return {"body": k["body"], "grip": uvec(*k["grip"]), "rot": vc.frame_q(k["axis"], k["edge"]),
                 "pole_r": uvec(*k["pole_r"]).normalized(), "pole_l": uvec(*k["pole_l"]).normalized()}
     a, b, ta, tb = entry
     ka, kb = KEYS[a], KEYS[b]
-    qa, qb = frame_q(ka["axis"], ka["edge"]), frame_q(kb["axis"], kb["edge"])
+    qa, qb = vc.frame_q(ka["axis"], ka["edge"]), vc.frame_q(kb["axis"], kb["edge"])
     if qa.dot(qb) < 0:
         qb = -qb
-    return {"body": mix_body(ka["body"], kb["body"], tb), "grip": arc(uvec(*ka["grip"]), uvec(*kb["grip"]), ta),
+    return {"body": vc.mix_body(ka["body"], kb["body"], tb, STEP_LIFT), "grip": vc.arc(uvec(*ka["grip"]), uvec(*kb["grip"]), ta),
             "rot": qa.slerp(qb, ta),
             "pole_r": uvec(*ka["pole_r"]).normalized().lerp(uvec(*kb["pole_r"]).normalized(), ta).normalized(),
             "pole_l": uvec(*ka["pole_l"]).normalized().lerp(uvec(*kb["pole_l"]).normalized(), ta).normalized(),
@@ -240,7 +202,7 @@ class Kit:
         """An in-between: solved like a key along the mixed haft line, but each elbow held hard near where
         the two keys' arms, slerped at the axe share, put it (so no arm can flip between neighbours)."""
         a, b, ta, tb = entry
-        body, _short = self.body.pose(mix_body(KEYS[a]["body"], KEYS[b]["body"], tb))
+        body, _short = self.body.pose(vc.mix_body(KEYS[a]["body"], KEYS[b]["body"], tb, STEP_LIFT))
         poles = vc.elbow_poles(self.ctx, vc.arms_between(body, keys[a][0], keys[b][0], ta))
         s = dict(spec(entry), pole_r=poles["r"], pole_l=poles["l"], pole_weight=POLE_HOLD)
         return self.build(s)
@@ -282,36 +244,11 @@ def head_point(kit, pr):
     return kit.ctx.rig.matrix_world @ pr["axe"] @ Vector((0.0, 0.2, vc.AXE["head_z"]))
 
 
-def table_steps(kit, poses, props, table):
-    """Each table step (and the wrap to phase 1): largest body-joint move and axe-head move, game px."""
-    j = {k: b1.joints(kit.ctx, poses[k - 1]) for k in range(1, 13)}
-    h = {k: head_point(kit, props[k - 1]) for k in range(1, 13)}
-    out = {}
-    seq = table + [1]
-    for a, b in zip(seq, seq[1:]):
-        if a != b:
-            out[f"{a}-{b}"] = (round(float(np.linalg.norm(j[a] - j[b], axis=1).max()) * vc.PPM_GAME, 1),
-                               round((h[a] - h[b]).length * vc.PPM_GAME, 1))
-    return out
+def head_point(kit, pr):
+    return kit.ctx.rig.matrix_world @ pr["axe"] @ Vector((0.0, 0.2, vc.AXE["head_z"]))
 
 
 # --------------------------------------------------------------------------- output
-
-def render_block(kit, state, poses, props, labels, views, tag, heading):
-    hook = (lambda i: kit.place_props(props[i]))
-    block = b1.render_views(kit.ctx, state, poses, labels, views=views, tag=tag,
-                            ppm={"g1": vc.PPM_GAME, "g3": vc.PPM_GAME}, hook=hook)
-    block["heading"] = heading
-    return block
-
-
-def write_manifest(state, part, blocks, title, notes, per_row=12):
-    path = vc.WORK / state / f"{part}.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"state": state, "blocks": blocks, "title": title, "notes": notes,
-                                "per_row": per_row}, indent=1), encoding="utf-8")
-    return path
-
 
 def search_keys(kit, names):
     """Lab aid: a feasible right grip near each named key's (var_common.best_grip); prints it as a KEYS
@@ -344,8 +281,8 @@ def lab(kit):
     ck = checks(kit, poses, props)
     for k, v in ck.items():
         print(f"## {k}", dict(zip(LAB_KEYS, v)))
-    block = render_block(kit, STATE, poses, props, LAB_KEYS, ("3q", "g1", "g3"), "lab", "key poses")
-    write_manifest(STATE, "lab", [block], "Danish axe: key poses (lab)", [], per_row=len(LAB_KEYS))
+    block = vc.render_block(kit.ctx, STATE, poses, LAB_KEYS, "lab", "key poses", lambda i: kit.place_props(props[i]))
+    vc.write_manifest(STATE, "lab", [block], "Danish axe: key poses (lab)", [], per_row=len(LAB_KEYS))
 
 
 def build_all(kit):
@@ -363,15 +300,6 @@ def build_all(kit):
     return out
 
 
-def planted_drift(kit, poses, side, phases):
-    mw = kit.ctx.rig.matrix_world
-    pts = []
-    for k in phases:
-        b1.apply_pose(kit.ctx, poses[k - 1])
-        pts.append((mw @ kit.ctx.rig.pose.bones[f"foot_{side}"].head).xy)
-    return round(max((p - q).length for p in pts for q in pts) * 1000, 1)
-
-
 def variant_checks(kit, v, poses, props, reps):
     ctx = kit.ctx
     ck = checks(kit, poses, props)
@@ -383,14 +311,15 @@ def variant_checks(kit, v, poses, props, reps):
            "grip_miss_mm_max": max(max(r["grip_miss_r_mm"], r["grip_miss_l_mm"]) for r in reps),
            "edge_off_deg": [r["edge_off_deg"] for r in reps],
            "leg_short_mm_max": max(r["leg_short_mm"] for r in reps),
-           "table_steps_px": table_steps(kit, poses, props, TABLES[v]),
+           "table_steps_px": vc.table_steps(ctx, poses, [head_point(kit, p) for p in props], TABLES[v]),
            "max_bone_step_deg": b1.max_step_deg(poses, cyclic=True),
            "elbow_r": {k: v2 for k, v2 in b3.elbow_path(ctx, poses, "r").items() if k != "step_mm"},
            "elbow_l": {k: v2 for k, v2 in b3.elbow_path(ctx, poses, "l").items() if k != "step_mm"},
            "feet": b1.check_feet(ctx, poses),
-           "planted_drift_mm": ({"l": planted_drift(kit, poses, "l", range(1, 13)), "r": planted_drift(kit, poses, "r", range(1, 13))}
-                                if v == 0 else {"l (lead foot, phases 7-9)": planted_drift(kit, poses, "l", (7, 8, 9)),
-                                                "r": planted_drift(kit, poses, "r", range(1, 13))}),
+           "planted_drift_mm": ({"l": vc.planted_drift(ctx, poses, "l", range(1, 13)),
+                                 "r": vc.planted_drift(ctx, poses, "r", range(1, 13))}
+                                if v == 0 else {"l (lead foot, phases 7-9)": vc.planted_drift(ctx, poses, "l", (7, 8, 9)),
+                                                "r": vc.planted_drift(ctx, poses, "r", range(1, 13))}),
            **ck}
     return out
 
@@ -464,7 +393,8 @@ def full(kit):
                      (1, f"variant 1: diagonal cut with a lunging step (slots {SLOTS[1]})")):
         poses, props, _reps = built[v]
         labels = [f"{k + 1} {NAMES[v][k]}" for k in range(12)]
-        blocks.append(render_block(kit, STATE, poses, props, labels, ("3q", "g1", "g3"), f"v{v}", title))
+        blocks.append(vc.render_block(kit.ctx, STATE, poses, labels, f"v{v}", title,
+                                      lambda i, props=props: kit.place_props(props[i])))
     b1.PPM["mp4"] = 200.0
     poses = built[0][0] + built[1][0]
     props = built[0][1] + built[1][1]
@@ -486,9 +416,9 @@ def full(kit):
              f"right fist's front, so it leads both blows.",
              f"Largest move in any table step (joints / axe head, game px): variant 0 {worst[0]}, variant 1 {worst[1]}. "
              f"Round shield 0.86 m on the back, riding the chest. Game views at {vc.PPM_GAME} px/m."]
-    write_manifest(STATE, "sheet", blocks, "Varangian B3, loadout 1: Danish axe two-handed, round shield on the back",
+    vc.write_manifest(STATE, "sheet", blocks, "Varangian B3, loadout 1: Danish axe two-handed, round shield on the back",
                    notes)
-    write_manifest(STATE, "hands", [hands], "Varangian B3, loadout 1: both fists on the Danish axe's haft",
+    vc.write_manifest(STATE, "hands", [hands], "Varangian B3, loadout 1: both fists on the Danish axe's haft",
                    [f"Right fist {vc.AXE['grip_r']:.2f} m and left fist {vc.AXE['grip_l']:.2f} m above the butt "
                     f"({GRIP_GAP:.2f} m apart), both the B3 power grip: pinky curled, knuckle row along the haft, "
                     f"wrist straight."], per_row=5)
