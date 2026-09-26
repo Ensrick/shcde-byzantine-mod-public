@@ -22,4 +22,7 @@ foreach ($state in "mounted_walk", "mounted_gallop") { Sheet $state }
 # item 4: the shot, the shot while riding, the spear melee (reads item 3's calibration)
 Invoke-Blender $base "$here/build_actions.py" "br_actions"
 foreach ($state in "shot", "shot_riding", "melee") { Sheet $state }
+# item 5: the mounted idle and the two deaths (reads item 3's calibration)
+Invoke-Blender $base "$here/build_idle_death.py" "br_idle_death"
+foreach ($state in "idle", "death", "death_arrow") { Sheet $state }
 "border rider rebuilt"

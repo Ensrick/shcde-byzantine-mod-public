@@ -668,11 +668,13 @@ def slide_clear(spears, horse_trees, reach=0.9, step=0.02, most=0.6):
     return [Matrix.Translation(m.to_3x3().col[2].normalized() * s) @ m for m, s in zip(spears, smooth)], smooth
 
 
-def simulate_spear(pivots, targets, rolls, cycles=8, steps=384):
+def simulate_spear(pivots, targets, rolls, cycles=8, steps=384, cycle_s=None):
     """The slung spear as a damped pendulum hanging from its upper tie (the sling across the chest holds
-    it near its rest line), driven by the rider's motion over one cycle shown in CYCLE_S. Per sample:
-    the pivot, the rest direction and a roll reference axis. Returns the spear matrices (butt at the
-    origin, +Z to the tip) at the samples and the sway from the rest line (deg)."""
+    it near its rest line), driven by the rider's motion over one cycle shown in `cycle_s` seconds (a gait
+    cycle, CYCLE_S, by default). Per sample: the pivot, the rest direction and a roll reference axis.
+    Returns the spear matrices (butt at the origin, +Z to the tip) at the samples and the sway from the
+    rest line (deg)."""
+    period = cycle_s or CYCLE_S
     n = len(pivots)
     piv = smooth_cycle([list(p) for p in pivots])
     tgt = smooth_cycle([list(d) for d in targets])
@@ -693,13 +695,13 @@ def simulate_spear(pivots, targets, rolls, cycles=8, steps=384):
             t = s / steps
             if cyc == cycles - 1 and s % (steps // n) == 0:
                 out.append((u.copy(), t))
-            a_p = Vector(piv(t, 2)) / (CYCLE_S ** 2)
+            a_p = Vector(piv(t, 2)) / (period ** 2)
             ut = target(t)
-            w_ref = ut.cross(Vector(tgt(t, 1)) / CYCLE_S)
+            w_ref = ut.cross(Vector(tgt(t, 1)) / period)
             tau = (u * t_cm).cross(g - a_p) + k * u.cross(ut) - c * (w - w_ref)
-            w += tau / inertia * dt * CYCLE_S
+            w += tau / inertia * dt * period
             w -= u * w.dot(u)
-            ang = w.length * dt * CYCLE_S
+            ang = w.length * dt * period
             if ang > 1e-12:
                 u = Quaternion(w.normalized(), ang) @ u
                 u.normalize()

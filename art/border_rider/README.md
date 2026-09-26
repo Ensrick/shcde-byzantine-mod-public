@@ -16,6 +16,7 @@ strung bow and take the lance from their back".
 |---|---|---|---|
 | 3. Mounted walk and gallop | `build_mounted.py` (on the uniform-scale base) | `Border_Rider_Mounted.blend`, `data/mounted.json` | `review/mounted_walk_sheet.png` (with the bow-hand close-ups), `review/mounted_gallop_sheet.png`, `review/mounted_<gait>_game_timing_40fps.mp4` |
 | 4. The shot, the shot while riding, the spear melee | `build_actions.py` (on the uniform-scale base; reads `data/mounted.json`) | `data/actions.json` | `review/shot_sheet.png` (with the draw-hand close-ups), `review/shot_riding_sheet.png`, `review/melee_sheet.png`, `review/<state>_game_timing_40fps.mp4` |
+| 5. The mounted idle and the two deaths | `build_idle_death.py` (on the uniform-scale base; reads `data/mounted.json`) | `data/idle_death.json` | `review/idle_sheet.png`, `review/death_sheet.png`, `review/death_arrow_sheet.png`, `review/<state>_game_timing_40fps.mp4` |
 
 ## The rider (item 3)
 
@@ -129,7 +130,57 @@ The bow is tested by triangle crossings and its nearest distance to the horse. T
 points inside the horse (6 standing, 16 riding) came from a nearest-face test that also flags points
 above the neck's crest: those points crossed no surface and were outside by ray parity.
 
+## The idle and the deaths (item 5)
+
+Carrier tables are from CARRIER_HORSE_ARCHER.md; both layers use the same slots in these states.
+
+| State | Slots | Phases | Timing |
+|---|---|---|---|
+| Idle (state 1) | 1200-1455 | 32 (1-24 used) | delay 5 (6 updates); 1 x29, 2-21, 20, 19, 19, 20-24, 24, 24, 23-12, then 1 (10.65 s) |
+| Death, the fall (112-116) | 560-751 | 24 | delay 2 (3 updates); 1-23, then 24 held 60 entries (1.7 s of fall, 4.5 s of corpse) |
+| Death with an arrow (111) | 752-943 | 24 | the same |
+
+**The idle:** the native art is a 32-phase loop whose phase 12 is almost phase 1, played as above.
+- 1-12: the horse's own idle there and back (a small sway of the head), the rider breathing; 12 is 1.
+- 12-24: a gesture the table plays forward and back: the horse lowers its head (the source's
+  `Idle_Headlow`), the rider looks to his left and lets his shoulders drop.
+- 25-32: the gesture's return, so 32 flows into 1 (never requested).
+- The rider sits as in the ride: bow with the shot's grip (BOW_GRIP) and the reins in the left fist,
+  right fist on the thigh. The slung spear swings on its pendulum over the 4.8 s loop (2.2-2.5 deg).
+
+**The deaths:** the carrier's art shows the horse rearing and falling onto its side with the rider,
+the weapons dropping.
+- The horse rears up to 22 deg about its hind hooves (phases 1-8), comes down into the source's
+  `Death` (Quaternius, CC0) and falls onto its left side (7-19), then settles. It is lifted wherever the
+  source dips below the ground.
+- The rider rides the rear. He lets go of the bow at phase 8 and leaves the saddle at 8. He is pushed
+  off sideways, rises a little, then falls, and is down on his back at 15 beyond the horse's back, arms
+  at his sides, knees soft, head turned. His pose is eased from the seat to a lying pose (not
+  simulated).
+- The bow and the slung spear drop free under gravity and turn to lie flat. The spear slips off at 9
+  and is thrown on with him. The reins fall slack from the bit.
+- The arrow death has a thick review arrow (0.90 m, 34 mm shaft) in the rider's chest from phase 1.
+  He recoils from the hit, then slumps forward.
+
+**Checks (`data/idle_death.json`):**
+
+| Check | Idle | Death | Death with arrow |
+|---|---|---|---|
+| Wrists from straight (bow / right fist) | 2.9 / 13.8 deg | 8.5 / 12.9 deg while seated | 7.2 / 17.6 deg while seated |
+| Rider's body (not legs) crossing the horse | 20 (in the saddle, as the ride) | 20 while seated, 0 after | the same |
+| Legs crossing the horse | 314-326 (inner thighs, as the ride) | the same while seated, 95 at 9, 0 after | the same |
+| Spear or bow crossing the horse | 0 | spear 14-32 at 9-11 (dropping past it), 0 after; bow 0 | spear 8-34 at 9-11, 0 after; bow 0 |
+| Lowest point below the ground | none | none (rider, horse, bow and spear rest on it) | none |
+| Largest bone turn between phases; 12 to 1; 32 to 1 | 5.2 deg; 0; 0 | - | - |
+
 ## Open issues
+
+- **Deaths:**
+  - There is no blood pool (the native art has one at phase 24); it can be added at sprite time.
+  - The rider's fall is eased from the seat to a lying pose, not simulated.
+  - In facings where the fallen horse is between him and the camera, he lies behind it and shows
+    above it.
+  - The dropped spear passes through the falling horse for three phases (9-11).
 
 - **Inner thighs:** they cross the horse's low-poly barrel under the saddle flaps.
 - **Left wrist:** 0.3 deg over the limit at the walk's worst frame.
