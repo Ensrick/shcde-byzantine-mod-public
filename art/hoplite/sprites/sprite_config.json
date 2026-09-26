@@ -16,7 +16,8 @@
   "threads": 2, "seed": 0, "persistent_data": true
  },
  "lighting": {
-  "preset": "native-v7",
+  "preset": "hoplite-b",
+  "preset_decision": "2026-09-25, team lead: hoplite-b for all renders (body-only rim-shading estimate 135.4 deg = the native mean; native-v7 read 118.9 deg on this model)",
   "target_m": [0.0, 0.0, 1.0],
   "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
   "presets": {
@@ -65,6 +66,13 @@
    }
   }
  },
+ "readability": {
+  "source": "ANIMATION_PLAYBOOK.md 5.9 'Props at sprite size'; team lead 2026-09-25: 1.4x shaft diameter on the render copy, heads and blades unchanged (the Expansion's sword fix used 1.45x on its blade)",
+  "shaft_scale": 1.4,
+  "shafts": [{"object": "Byzantine_Right_Hand_Spear", "material": "spear_wood"},
+             {"object": "B2_Shovel", "material": "B2_Shovel_Wood"}],
+  "note": "only the wooden shaft faces scale, radially about the prop's own axis; the spearhead with its socket, the butt ferrule, the shovel's collar and blade keep their size; the approved model file is never saved"
+ },
  "shadow": {
   "source": "WGP:106, VSF:15-24: posed-mesh silhouette projected to (x + 0.035 z, y - 0.09 z), union rasterised at 3x, Lanczos down, black at alpha 149/255.",
   "shear": [0.035, -0.09], "alpha": 149, "supersample": 3,
@@ -101,6 +109,13 @@
  "lighting_test": {
   "frames": [["idle", 1, [0, 1, 2, 3, 4, 5, 6, 7]], ["walk", 0, [0, 1, 2, 3, 4, 5, 6, 7]],
              ["melee_level", 4, [0, 1, 2, 3, 4, 5, 6, 7]]],
-  "presets": ["native-v7", "hoplite-b"]
+  "presets": ["hoplite-b"]
+ },
+ "shaft_test": {
+  "scales": [1.0, 1.4],
+  "frames": [["idle", 1, [1, 5]], ["walk", 0, [1, 5]], ["walk", 8, [1, 5]], ["melee_level", 1, [1, 5]],
+             ["melee_level", 4, [1, 5]], ["melee_level", 7, [1, 5]], ["melee_up", 4, [1, 5]], ["melee_down", 4, [1, 5]],
+             ["celebrate", 2, [1, 5]], ["sit", 20, [1, 5]], ["dig", 5, [1, 5]], ["dig", 13, [1, 5]],
+             ["death_back", 8, [1, 5]]]
  }
 }

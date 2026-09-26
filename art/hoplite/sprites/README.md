@@ -8,8 +8,9 @@ paused Expansion mod's render, finish and pack scripts (the author's own project
 none of its donor models, textures or extracted game sprites are used, and no game file is read.
 
 **Status (2026-09-25):** the pipeline is built and tested on idle, walk (+ `x`) and the three melee
-pitch blocks (478 of 1,270 slots). Three things are still open: the lighting, the team-colour region and
-the unit's final actions (see [Open](#open)).
+pitch blocks (478 of 1,270 slots), and it supports every state. Since then, the team lead has chosen the
+`hoplite-b` lighting and 1.4x shafts; those committed block renders predate both. The full run waits for
+the final action set; the team-colour region is still open (see [Open](#open)).
 
 ## Run
 
@@ -17,6 +18,7 @@ Headless Blender 4.4 only, through the runner (hidden, `-t 2`, `--factory-startu
 
 ```powershell
 pwsh -File art\hoplite\sprites\run_sprites.ps1 -LightingTest            # lighting test sheet
+pwsh -File art\hoplite\sprites\run_sprites.ps1 -ShaftTest               # shaft before/after, facings 1 and 5
 pwsh -File art\hoplite\sprites\run_sprites.ps1 -Blocks idle,walk,walk_x,melee_up,melee_level,melee_down
 pwsh -File art\hoplite\sprites\run_sprites.ps1 -SkipRender              # re-finish, re-pack, re-review
 ```
@@ -56,12 +58,35 @@ and lights never move.
 **Render.** Cycles CPU, 64 samples (adaptive sampling off), no denoising, 0.75 px filter, Standard,
 Look None, transparent film, fixed seed. The mask pass uses one emission override material in Raw.
 
-**Lighting (provisional, the author decides).** `native-v7` from `LIGHTING.md` is the default: the
-Expansion rig scaled from donor units (x 0.01 m, energies x 1e-4). Its key projects to 131.6 degrees on
-screen. On this model the rim-shading estimate reads 118.9 degrees. `hoplite-b` (key further left and
-lower, stronger front fill and ambient) reads 135.4 degrees, the native mean, with softer rim contrast.
-Both are in `review/lighting_test.png`, with the calibration table in `review/lighting_measure.json`.
-The estimate leaves out the shield and spear, which native units don't have.
+**Lighting: `hoplite-b`** (the team lead's pick, 2026-09-25; provisional until the author sees it in game).
+- Starting point: `native-v7` from `LIGHTING.md`, the Expansion rig scaled from donor units (x 0.01 m,
+  energies x 1e-4). Its key projects to 131.6 degrees on screen.
+- `hoplite-b` moves the key further left and lower and strengthens the front fill and the ambient.
+- Measured with the `LIGHTING.md` rim-shading estimate on walk phase 0:
+  - `hoplite-b`: 138.6 degrees (R 0.96), rim/interior 0.263; 139.1 degrees with unthickened shafts.
+  - `native-v7`: 123.1 degrees, rim/interior 0.481.
+  - Native units: mean 135.4 degrees, Pikeman 137.6, rim/interior 0.138.
+- The estimate takes its outline normals from the whole silhouette and fits only pixels at least 2 px
+  from the shield and spear, which natives don't have. Cutting them out of the silhouette instead
+  invented edges and made the result move with the shaft width.
+- Sheet: `review/lighting_test.png`; calibration table: `review/lighting_measure.json`.
+
+**Shaft readability (render copy).** Following the playbook's "Props at sprite size" and the team lead
+(2026-09-25), the wooden shafts of the spear and the shovel are 1.4x their diameter in the render. Only
+the shaft faces scale, radially about the prop's own axis; the spearhead with its socket, the butt ferrule
+and the shovel's collar and blade keep their size. The model file is never saved.
+
+| | Before | After (1.4x) |
+|---|---|---|
+| Spear shaft, geometry (diameter x 57.37 px/m) | 1.72-1.89 px | 2.41-2.65 px |
+| Spear shaft as rendered, facing 1 (median of 4 frames) | 1.73 px | 2.38 px |
+| Spear shaft as rendered, facing 5 (median of 10 frames) | 1.75 px | 2.47 px |
+| Shovel shaft, geometry | 1.95 px | 2.73 px |
+
+"As rendered" integrates the spear's coverage across the shaft wherever it stands clear of the body.
+The full list is in `review/shaft_measure.json`. Even the thin shaft already had fully opaque pixels
+(peak alpha 1.0). The unchanged fittings are now at or below the shaft's width: socket 1.95-2.07 px,
+ferrule up to 2.18 px, shovel collar 2.63 px.
 
 **Finish.** Ground shadow = the posed mesh without the spear, sheared to (x + 0.035 z, y - 0.09 z),
 rasterised as one union at 3x, Lanczos down, black at alpha 149/255, under the body. No outline. The
@@ -86,7 +111,9 @@ and saved parameters; the blood pool casts no shadow. The dig (`"extras": "dig"`
 object's saved per-phase frame and visibility through `b2_common.PhaseObjects`, as the builder renders
 them. Smoke tests: 6 death frames, 2 sit, 2 celebrate (nothing extra needed), 4 dig. The manifests
 record the SHA-256 of `b2_death.py` and `b2_dig.py`, since their module constants (the soil sizes) are
-used as they stand.
+used as they stand. A render group may mix blocks, as the tests do. Each block's extras start hidden,
+apply only to that block's frames, and are reset when the block changes. A validator check confirms
+that plain blocks render only the base mesh set.
 
 ## Checks (`index/validation.json`)
 
@@ -100,6 +127,7 @@ used as they stand.
 | Helmet at native height | PASS: idle 84.8-86.2 px, walk 82.1-87.6 px |
 | Mask: A = colour A, B = 0, no team colour on shadow-only pixels, mask pass aligned with the beauty | PASS |
 | Shadow: spear excluded, alpha 149 | PASS |
+| No stray objects (plain blocks render only the base mesh set) | PASS, but it counted nothing: the 478 committed frames predate the count. Active from the next run |
 | Walk `x` frames halfway (pixel change p to x over p to p + 1) | PASS: 10th percentile / median / 90th percentile 0.448 / 0.494 / 0.551 (native 0.43 / 0.50 / 0.57) |
 | Atlas: whole-pixel pivot in every rect, exact pixel round trip | PASS; 2048 x 4096, 478 unique images |
 
@@ -113,13 +141,13 @@ The Hoplite matches the Pikeman's body height; only the upright spear makes his 
 
 ## Open
 
-- **Lighting verdict** (native-v7 or hoplite-b, or a retune): `review/lighting_test.png`.
 - **Team-colour region** (provisional: the shield face).
-- **The final action set:** celebrate, sit and dig are now in `../actions/b2/`. The final grip and the
-  skirt fix are still to come, and they change every pose. Then rerun the whole unit (about 2.4 s per
-  frame, about 50 min for 1,270). Every state is supported now.
-- **Spear readability:** the shaft is about 1 px wide at native size. It reads, but is faint at facings
-  1 and 5. The playbook's render-copy shaft thickening is available but not applied.
+- **The final action set:** hoplite-actions is rebuilding every state with the final grip, and
+  garment-fix is reworking the skirt. When the team lead says it is ready, rerun the whole unit with
+  `hoplite-b` and 1.4x shafts (about 2.4 s per frame, about 50 min for 1,270). The committed block
+  renders and sheets predate both decisions.
+- **Spear height:** the upright spear makes the Hoplite taller than the Pikeman (see above). This is a
+  design point for the author; the carry stays as it is.
 - **Canvas for deaths:** in the smoke test, corpse frames came within 21 px of the 384 px canvas edge.
   The pre-pass will ask for a larger canvas if any death frame needs one.
 
@@ -127,6 +155,8 @@ The Hoplite matches the Pikeman's body height; only the upright spear makes his 
 
 Committed in `review/`:
 - `lighting_test.png` and `lighting_measure.json`;
+- `shaft_test.png` and `shaft_measure.json` (facings 1 and 5, 13 poses, 1.0x above 1.4x, native size and
+  3x);
 - `<block>_sheet_1x.png` (8 facings x phases, native size, red player colour, rows registered on the
   pivot);
 - `formation_native.png` and `formation_3x.png` (10 Hoplites, two teams, plain earth).

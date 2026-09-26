@@ -57,6 +57,8 @@ def parse():
     p.add_argument("--out", type=Path, default=HERE / "out" / "raw")
     p.add_argument("--blocks", nargs="*", default=[])
     p.add_argument("--lighting-test", action="store_true")
+    p.add_argument("--shaft-test", action="store_true", help="the config's shaft_test frames at each of its shaft scales")
+    p.add_argument("--shaft-scale", type=float, help="override the config's readability.shaft_scale")
     p.add_argument("--test-presets", nargs="*", help="lighting-test presets (default: the config's list)")
     p.add_argument("--preset", help="lighting preset (default: the config's)")
     p.add_argument("--keys", nargs="*", help="render only these frame keys")
@@ -315,6 +317,57 @@ def mask_material():
     return mat
 
 
+# --------------------------------------------------------------------------- shaft readability (render copy)
+
+class Shafts:
+    """Render-copy thickening of wooden shafts (playbook 5.9 "Props at sprite size"): the faces of one
+    material are scaled about the object's local Z axis (the shaft axis), by `factor` from the ORIGINAL
+    coordinates, so it can be re-applied at another factor. Other materials (spearhead, butt ferrule,
+    shovel collar and blade) are untouched and must not share vertices with the shaft. The approved model
+    is never saved."""
+
+    def __init__(self, ppm):
+        self.ppm, self.orig, self.report = ppm, {}, {}
+
+    def apply(self, obj, material, factor):
+        me = obj.data
+        mi = me.materials.find(material)
+        assert mi >= 0, f"{obj.name} has no material {material}"
+        mats = np.zeros(len(me.polygons), dtype=np.int32)
+        me.polygons.foreach_get("material_index", mats)
+        shaft = {v for p in me.polygons if p.material_index == mi for v in p.vertices}
+        other = {v for p in me.polygons if p.material_index != mi for v in p.vertices}
+        assert shaft and not shaft & other, f"{obj.name}: shaft vertices shared with other materials"
+        if obj.name not in self.orig:
+            co = np.empty(len(me.vertices) * 3)
+            me.vertices.foreach_get("co", co)
+            self.orig[obj.name] = co.reshape(-1, 3)
+        co = self.orig[obj.name].copy()
+        idx = np.array(sorted(shaft))
+        r0 = np.hypot(co[idx, 0], co[idx, 1])
+        co[idx, :2] *= factor
+        me.vertices.foreach_set("co", co.ravel())
+        me.update()
+        z0, z1 = co[idx, 2].min(), co[idx, 2].max()        # the fittings at the shaft's ends (socket, ferrule, collar)
+        fittings = sorted({round(float(np.hypot(co[v, 0], co[v, 1])), 4) for v in other
+                           if (z0 - 0.10 <= co[v, 2] <= z0 + 0.01 or z1 - 0.01 <= co[v, 2] <= z1 + 0.10)
+                           and 0.5 * r0.min() < np.hypot(co[v, 0], co[v, 1]) < 0.03})
+        self.report[obj.name] = {
+            "unchanged_fittings_radius_m": fittings,
+            "material": material, "factor": factor,
+            "radius_m_before": [round(float(r0.min()), 4), round(float(r0.max()), 4)],
+            "radius_m_after": [round(float(r0.min() * factor), 4), round(float(r0.max() * factor), 4)],
+            "width_px_before": [round(float(2 * r0.min() * self.ppm), 2), round(float(2 * r0.max() * self.ppm), 2)],
+            "width_px_after": [round(float(2 * r0.min() * factor * self.ppm), 2),
+                               round(float(2 * r0.max() * factor * self.ppm), 2)],
+            "shaft_z_m": [round(float(co[idx, 2].min()), 4), round(float(co[idx, 2].max()), 4)]}
+        return self.report[obj.name]
+
+
+SHAFTS = None          # set in main(); DigExtras thickens the shovel it builds at the current factor
+SHAFT_SCALE = 1.0
+
+
 # --------------------------------------------------------------------------- poses
 
 def load_block(cfg, block):
@@ -349,6 +402,14 @@ class Geometry:
         self.shear = cfg["shadow"]["shear"]
         self.ground_z = cfg["ground_z"]
         self.topology = None
+        # the spear's bare shaft in its own frame: from the wood's lowest ring to the head socket's start
+        spear = ctx.props[b2.SPEAR]
+        me = spear.data
+        wood, iron = me.materials.find("spear_wood"), me.materials.find("spear_iron")
+        zs = {i: [me.vertices[v].co.z for p in me.polygons if p.material_index == i for v in p.vertices]
+              for i in (wood, iron)}
+        half = max(zs[wood]) / 2
+        self.spear_axis_z = (min(zs[wood]), min(z for z in zs[iron] if z > half))
 
     def visible(self):
         """Meshes rendered in the current frame, and those that cast the ground shadow (exclusions by name,
@@ -409,7 +470,10 @@ class Geometry:
         pel = np.array(self.ctx.rig.matrix_world @ self.ctx.rig.pose.bones["pelvis"].head)
         shield = ev[SHIELD_PARTS[0]][0].mean(axis=0)
         spear = ev[b2.SPEAR][0].mean(axis=0)
-        return {"bounds_px": [round(float(both[:, 0].min()), 2), round(float(both[:, 1].min()), 2),
+        sm = self.ctx.props[b2.SPEAR].matrix_world
+        axis = np.array([list(sm @ Vector((0.0, 0.0, z))) for z in self.spear_axis_z])
+        return {
+                "spear_shaft_axis_px": [[round(float(v), 2) for v in p] for p in cam.to_px(axis)],"bounds_px": [round(float(both[:, 0].min()), 2), round(float(both[:, 1].min()), 2),
                               round(float(both[:, 0].max()), 2), round(float(both[:, 1].max()), 2)],
                 "body_bounds_px": [round(float(body_px[:, 0].min()), 2), round(float(body_px[:, 1].min()), 2),
                                    round(float(body_px[:, 0].max()), 2), round(float(body_px[:, 1].max()), 2)],
@@ -462,15 +526,15 @@ class PropExtras:
             self.blood, _info = d.make_blood(ctx, poses[self.phases[-1]], "spine_02")
             self.made.append(self.blood)
         ctx.turntable.rotation_euler.z = turn
-        bpy.context.view_layer.update()
+        self.restore()                      # inactive until a frame of this block is posed
 
     def __call__(self, phase):
         i = self.phases.index(phase)
         mw = self.ctx.rig.matrix_world
         for n, obj in self.objs.items():
             obj.matrix_world = mw @ self.schedule[n][i]
-        if self.blood is not None:
-            self.blood.hide_render = phase != self.phases[-1]
+        for obj in self.made:
+            obj.hide_render = obj is self.blood and phase != self.phases[-1]
         bpy.context.view_layer.update()
 
     def restore(self):
@@ -491,6 +555,8 @@ class DigExtras:
         d.SHOVEL = meta["shovel"]
         self.phases = sorted(poses)
         shovel = d.make_shovel(ctx)
+        if SHAFTS is not None:
+            SHAFTS.apply(shovel, "B2_Shovel_Wood", SHAFT_SCALE)
         lump = d.make_blob(ctx, "B2_Soil_Lump", d.SOIL["lump"], 3)
         clods = [d.make_blob(ctx, f"B2_Soil_Clod_{j}", (0.035 + 0.01 * (j % 3),) * 3, 10 + j)
                  for j in range(d.SOIL["clods"])]
@@ -502,9 +568,12 @@ class DigExtras:
         assert all(len(seq) == len(self.phases) for seq in mats.values())
         visible = {by_name[n]: flags for n, flags in meta["visible"].items()}
         self.hook = b2.PhaseObjects(ctx, mats, visible)
+        self.shovel = shovel
         self.made = [shovel, lump] + clods
+        self.restore()                      # inactive until a frame of this block is posed
 
     def __call__(self, phase):
+        self.shovel.hide_render = False     # the soil's visibility is per phase (the hook)
         self.hook(self.phases.index(phase))
 
     def restore(self):
@@ -550,16 +619,25 @@ def main():
             o["sprite_spear"] = 1.0
     mask_mat = mask_material()
     geo = Geometry(ctx, cfg, cam)
+    global SHAFTS, SHAFT_SCALE
+    SHAFTS = Shafts(cfg["px_per_m"])
+    read = cfg.get("readability", {})
+    scale = args.shaft_scale if args.shaft_scale is not None else read.get("shaft_scale", 1.0)
+    preset0 = args.preset or cfg["lighting"]["preset"]
 
-    # jobs: (group, preset, block, [(phase, facing, slot_name or None)])
+    # jobs: (group, preset, shaft scale, block, [(phase, facing, slot_name or None)])
     jobs = []
     if args.lighting_test:
         for preset in args.test_presets or cfg["lighting_test"]["presets"]:
             for block, phase, facings in cfg["lighting_test"]["frames"]:
-                jobs.append((f"lighting/{preset}", preset, block, [(phase, f, None) for f in facings]))
+                jobs.append((f"lighting/{preset}", preset, scale, block, [(phase, f, None) for f in facings]))
+    if args.shaft_test:
+        for s in cfg["shaft_test"]["scales"]:
+            for block, phase, facings in cfg["shaft_test"]["frames"]:
+                jobs.append((f"shaft/x{s:.2f}", preset0, s, block, [(phase, f, None) for f in facings]))
     for block in args.blocks:
-        jobs.append((block, args.preset or cfg["lighting"]["preset"], block, carrier.block_frames(block)))
-    assert jobs, "nothing to render: pass --blocks or --lighting-test"
+        jobs.append((block, preset0, scale, block, carrier.block_frames(block)))
+    assert jobs, "nothing to render: pass --blocks, --lighting-test or --shaft-test"
 
     common = {"schema": "hoplite_sprites_raw/1", "base": str(b2.BASE), "base_sha256": sha256(b2.BASE),
               "b1_common_sha256": sha256(ACTIONS / "b1_common.py"), "b2_common_sha256": sha256(ACTIONS / "b2_common.py"),
@@ -572,10 +650,14 @@ def main():
     print("## setup", json.dumps({k: common[k] for k in ("camera", "team_colour", "spear_moved_to_palm_mm")}))
 
     groups = {}
-    for group, preset, block, frames in jobs:
-        groups.setdefault((group, preset), []).append((block, frames))
-    for (group, preset), items in groups.items():
+    for group, preset, s, block, frames in jobs:
+        groups.setdefault((group, preset, s), []).append((block, frames))
+    for (group, preset, s), items in groups.items():
         light_info = setup_lights(cfg, preset)
+        SHAFT_SCALE = s
+        for spec in read.get("shafts", []):
+            if spec["object"] in bpy.data.objects:          # the shovel is thickened when the dig builds it
+                SHAFTS.apply(bpy.data.objects[spec["object"]], spec["material"], s)
         out_dir = args.out / group
         out_dir.mkdir(parents=True, exist_ok=True)
         geo.topology = None               # each group folder carries its own topology files
@@ -600,7 +682,8 @@ def main():
                 records.append({"key": key, "block": block, "phase": phase, "facing": facing, "slot": slot,
                                 "turntable_deg": round(math.degrees(b1.facing_turn(facing)), 3), "source": bmeta})
         fp = fingerprint(cfg, preset, samples, sorted({json.dumps(r["source"], sort_keys=True) for r in records}),
-                         {"moved": moved, "b2": common["b2_common_sha256"], "b1": common["b1_common_sha256"]})
+                         {"moved": moved, "b2": common["b2_common_sha256"], "b1": common["b1_common_sha256"],
+                          "shaft_scale": s})
         man_path = out_dir / "frames.json"
         old = {}
         if args.resume and man_path.exists():
@@ -608,7 +691,13 @@ def main():
             if prev.get("fingerprint") == fp:
                 old = {f["key"]: f for f in prev["frames"]}
 
+        active = [None]                    # the block whose extras are applied (a group may mix blocks)
+
         def pose(rec):
+            if active[0] != rec["block"]:
+                if active[0] in extras:
+                    extras[active[0]].restore()     # props back on their bones, its objects hidden
+                active[0] = rec["block"]
             ctx.turntable.rotation_euler.z = b1.facing_turn(rec["facing"])
             b1.apply_pose(ctx, cache[rec["block"]][0][rec["phase"]])
             if rec["block"] in extras:
@@ -662,6 +751,7 @@ def main():
             rec["image"], rec["raw_mask"], rec["shadow"] = (f"{rec['key']}.png", f"{rec['key']}_raw_m.png",
                                                             f"{rec['key']}.shadow.npz")
         man = dict(common, group=group, lighting=light_info, fingerprint=fp, frames=records,
+                   readability={"shaft_scale": s, "shafts": json.loads(json.dumps(SHAFTS.report))},
                    written=time.strftime("%Y-%m-%d %H:%M:%S"))
         man_path.write_text(json.dumps(man, indent=1), encoding="utf-8")
         print("## manifest", man_path, len(records))

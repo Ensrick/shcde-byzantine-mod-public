@@ -14,6 +14,7 @@
 param(
     [string[]]$Blocks = @(),
     [switch]$LightingTest,
+    [switch]$ShaftTest,
     [switch]$SkipRender,
     [switch]$RenderOnly,
     [switch]$Resume,
@@ -74,13 +75,22 @@ if ($LightingTest) {
         Invoke-Py @((Join-Path $Here 'review_sprites.py'), 'lighting')
     }
 }
+if ($ShaftTest) {
+    $cfg = Get-Content (Join-Path $Here 'sprite_config.json') -Raw | ConvertFrom-Json
+    $shaftGroups = @($cfg.shaft_test.scales | ForEach-Object { 'shaft/x{0:F2}' -f [double]$_ })
+    if (-not $SkipRender) { Invoke-Blender $render (@('--shaft-test') + $extra) 'shaft' }
+    if (-not $RenderOnly) {
+        Invoke-Py (@((Join-Path $Here 'finish_sprites.py'), '--groups') + $shaftGroups)
+        Invoke-Py @((Join-Path $Here 'review_sprites.py'), 'shaft')
+    }
+}
 if ($Blocks.Count) {
     if (-not $SkipRender) { Invoke-Blender $render (@('--blocks') + $Blocks + $extra) ('render-' + ($Blocks -join '-')) }
     if (-not $RenderOnly) {
         Invoke-Py (@((Join-Path $Here 'finish_sprites.py'), '--groups') + $Blocks)
     }
 }
-if (-not $LightingTest -and -not $RenderOnly) {
+if (-not $LightingTest -and -not $ShaftTest -and -not $RenderOnly) {
     Invoke-Py @((Join-Path $Here 'pack_sprites.py'))
     Invoke-Py @((Join-Path $Here 'review_sprites.py'), 'blocks')
 }

@@ -121,13 +121,17 @@ class Sheet:
 # measure-native-light.py estimate() (Expansion, ART-15), unchanged, applied to OUR frames only.
 
 def estimate_light(path, exclude=None):
-    """exclude: boolean image of pixels left out of the fit (ours: the shield and spear, which natives lack)."""
+    """exclude: boolean image of pixels kept out of the FIT (ours: the shield and spear, which natives lack),
+    dilated by 2 px. The outline normals still come from the whole silhouette, as in the original: cutting
+    the props out of the silhouette would invent edges wherever they cross the body."""
     im = np.asarray(Image.open(path).convert("RGBA")).astype(float)
     a = im[..., 3]
     rgb = im[..., :3]
     body = (a >= 250) & (rgb.max(2) > 8)
+    keep_out = None
     if exclude is not None:
-        body &= ~exclude
+        grown = Image.fromarray((exclude * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+        keep_out = np.asarray(grown) > 0
     alpha_img = Image.fromarray((body * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.5))
     s = np.asarray(alpha_img).astype(float) / 255
     gy, gx = np.gradient(s)
@@ -137,6 +141,8 @@ def estimate_light(path, exclude=None):
     mx, mn = rgb.max(2), rgb.min(2)
     sat = (mx - mn) / np.maximum(mx, 1)
     grey = body & (sat < 0.22) & (lum >= 35)
+    if keep_out is not None:
+        grey &= ~keep_out
     rim = grey & (s > 0.25) & (s < 0.9) & (mag > 0.05)
     interior = grey & (s >= 0.999)
     if rim.sum() < 40:
@@ -172,7 +178,10 @@ def lighting():
     cfg = json.loads((HERE / "sprite_config.json").read_text(encoding="utf-8"))
     presets = cfg["lighting_test"]["presets"]
     sheet = Sheet(1200)
-    sheet.text("Hoplite sprites: lighting test (provisional, for the author's verdict)", F_TITLE, gap=8)
+    shaft_scale = json.loads((FRAMES / f"lighting/{presets[0]}" / "frames.json").read_text(encoding="utf-8")) \
+        .get("readability", {}).get("shaft_scale", 1.0)
+    sheet.text(f"Hoplite sprites: lighting test, {', '.join(presets)} (the team lead's pick, 2026-09-25), shafts "
+               f"x{shaft_scale:.1f}; still provisional until the author sees it in game", F_TITLE, gap=8)
     measures = {}
     for preset in presets:
         man, recs = load_group(f"lighting/{preset}")
@@ -410,6 +419,120 @@ def blocks():
     formation()
 
 
+# --------------------------------------------------------------------------- shaft readability
+
+def _bilinear(img, x, y):
+    """img sampled at pixel-edge coordinates (x, y) (pixel i spans [i, i+1]); 0 outside."""
+    h, w = img.shape
+    x, y = np.asarray(x) - 0.5, np.asarray(y) - 0.5
+    x0, y0 = np.floor(x).astype(int), np.floor(y).astype(int)
+    fx, fy = x - x0, y - y0
+    out = np.zeros(np.shape(x))
+    for dx, dy, wgt in ((0, 0, (1 - fx) * (1 - fy)), (1, 0, fx * (1 - fy)), (0, 1, (1 - fx) * fy), (1, 1, fx * fy)):
+        xi, yi = x0 + dx, y0 + dy
+        ok = (xi >= 0) & (xi < w) & (yi >= 0) & (yi < h)
+        out += np.where(ok, img[np.clip(yi, 0, h - 1), np.clip(xi, 0, w - 1)], 0.0) * wgt
+    return out
+
+
+def shaft_width(group, rec):
+    """Rendered width of the bare spear shaft, at any angle: along the middle 80 % of the projected shaft
+    axis (from the pose geometry), the spear's coverage (alpha x the raw mask's spear fraction) is
+    integrated across the shaft, perpendicular to it, in 0.25 px steps. Only stations where the shaft stands
+    clear against empty canvas count (no other geometry on the profile, closed at both ends). Returns
+    {median width px, median profile peak alpha, stations} or None."""
+    raw = HERE / "out" / "raw" / group
+    a = np.asarray(Image.open(raw / rec["image"]).convert("RGBA"))[:, :, 3].astype(np.float64) / 255.0
+    b = np.asarray(Image.open(raw / rec["raw_mask"]).convert("RGBA"))[:, :, 2].astype(np.float64) / 255.0
+    cov, other = a * b, a * (1.0 - b)
+    (xb, yb), (xt, yt) = rec["spear_shaft_axis_px"]
+    d = np.array([xt - xb, yt - yb])
+    length = float(np.hypot(*d))
+    if length < 10:
+        return None
+    u = d / length
+    n = np.array([-u[1], u[0]])
+    ts = np.arange(-6.0, 6.0001, 0.25)
+    widths, peaks = [], []
+    for s in np.linspace(0.1, 0.9, 80):
+        p = np.array([xb, yb]) + d * s
+        qx, qy = p[0] + ts * n[0], p[1] + ts * n[1]
+        c, o = _bilinear(cov, qx, qy), _bilinear(other, qx, qy)
+        if o.max() > 0.02 or c[0] > 0.02 or c[-1] > 0.02 or c.max() < 0.2:
+            continue
+        widths.append(float(c.sum() * 0.25))
+        nx, ny = np.clip(qx.astype(int), 0, a.shape[1] - 1), np.clip(qy.astype(int), 0, a.shape[0] - 1)
+        peaks.append(float(cov[ny, nx].max()))
+    if len(widths) < 5:
+        return None
+    return {"width_px": round(float(np.median(widths)), 2), "peak_alpha": round(float(np.median(peaks)), 2),
+            "stations": len(widths)}
+
+
+def shaft():
+    cfg = json.loads((HERE / "sprite_config.json").read_text(encoding="utf-8"))
+    scales = cfg["shaft_test"]["scales"]
+    groups = [f"shaft/x{s:.2f}" for s in scales]
+    loaded = {g: load_group(g) for g in groups}
+    sheet = Sheet(1400)
+    sheet.text("Hoplite sprites: shaft readability on the render copy, facings 1 and 5 "
+               f"(x{scales[0]:.1f} before, x{scales[-1]:.1f} after), {loaded[groups[0]][0]['lighting']['preset']} lighting",
+               F_TITLE, gap=6)
+    geo = {}
+    for g in groups:
+        for name, rep in loaded[g][0]["readability"]["shafts"].items():
+            if abs(rep["factor"] - loaded[g][0]["readability"]["shaft_scale"]) < 1e-9:
+                geo.setdefault(name.split(".")[0], {})[g] = rep
+    ppm = cfg["px_per_m"]
+    for name, per in geo.items():
+        b, a = per.get(groups[0]), per.get(groups[-1])
+        if b and a:
+            fit = ", ".join(f"{2 * r * ppm:.2f}" for r in a["unchanged_fittings_radius_m"])
+            sheet.text(f"{name}: shaft width {b['width_px_before'][0]}-{b['width_px_before'][1]} px -> "
+                       f"{a['width_px_after'][0]}-{a['width_px_after'][1]} px (diameter x ppm; radius "
+                       f"{a['radius_m_before'][0] * 1000:.1f}-{a['radius_m_before'][1] * 1000:.1f} mm -> "
+                       f"{a['radius_m_after'][0] * 1000:.1f}-{a['radius_m_after'][1] * 1000:.1f} mm). "
+                       f"Unchanged fittings: {fit} px wide.", F_SMALL, fill=INK, gap=2)
+    measured = {}
+    for g in groups:
+        man, recs = loaded[g]
+        for k, r in recs.items():
+            m = shaft_width(g, r)
+            if m:
+                measured.setdefault(k, {})[g] = m
+    both = {k: per for k, per in measured.items() if len(per) == len(groups)}
+    if both:
+        med = {g: round(float(np.median([per[g]["width_px"] for per in both.values()])), 2) for g in groups}
+        pk = {g: round(float(np.median([per[g]["peak_alpha"] for per in both.values()])), 2) for g in groups}
+        sheet.text("Spear shaft as rendered (coverage integrated across the shaft where it stands clear), median over "
+                   f"{len(both)} frames: " + ";  ".join(f"x{s:.1f} {med[g]:.2f} px wide, peak alpha {pk[g]:.2f}"
+                                                      for s, g in zip(scales, groups)), F_SMALL, fill=INK, gap=2)
+    for k, per in sorted(both.items()):
+        sheet.text(f"    {k}: " + ";  ".join(
+            f"x{s:.1f} {per[g]['width_px']:.2f} px (peak {per[g]['peak_alpha']:.2f}, {per[g]['stations']} stations)"
+            for s, g in zip(scales, groups)), F_SMALL, fill=DIM, gap=1)
+    sheet.text("", F_SMALL, gap=4)
+    poses = []
+    for block, phase, facings in cfg["shaft_test"]["frames"]:
+        poses.append((block, phase))
+    for scale in (1, 3):
+        for f in (1, 5):
+            boxes = {}
+            for block, phase in poses:
+                key = f"{block}_p{phase:02d}_f{f}"
+                boxes[key] = union_box([loaded[g][1][key] for g in groups])
+            for s, g in zip(scales, groups):
+                recs = loaded[g][1]
+                keys = [f"{block}_p{phase:02d}_f{f}" for block, phase in poses]
+                cells = [cell(g, recs[k], boxes[k], PLAYER["red"], scale) for k in keys]
+                sheet.row(f"facing {f} {carrier.FACING_NAMES[f]}\nshaft x{s:.1f}\n{scale}x", cells,
+                          [f"{b} {p}" for b, p in poses] if s == scales[0] else None, gap=6, label_w=120)
+    out = sheet.save(REVIEW / "shaft_test.png")
+    (REVIEW / "shaft_measure.json").write_text(json.dumps({"geometric": geo, "measured": measured}, indent=1),
+                                               encoding="utf-8")
+    return out
+
+
 def measure_groups(groups):
     """Body-only rim-shading light estimate of walk phase 0 in each group (lighting calibration)."""
     out = {}
@@ -438,4 +561,4 @@ if __name__ == "__main__":
     if mode == "measure":
         measure_groups(sys.argv[2:])
     else:
-        {"lighting": lighting, "blocks": blocks, "formation": formation}[mode]()
+        {"lighting": lighting, "blocks": blocks, "formation": formation, "shaft": shaft}[mode]()

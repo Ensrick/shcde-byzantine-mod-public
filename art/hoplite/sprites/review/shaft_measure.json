@@ -1,0 +1,438 @@
+{
+ "geometric": {
+  "Byzantine_Right_Hand_Spear": {
+   "shaft/x1.00": {
+    "unchanged_fittings_radius_m": [
+     0.012,
+     0.0145,
+     0.017,
+     0.018,
+     0.019
+    ],
+    "material": "spear_wood",
+    "factor": 1.0,
+    "radius_m_before": [
+     0.015,
+     0.0165
+    ],
+    "radius_m_after": [
+     0.015,
+     0.0165
+    ],
+    "width_px_before": [
+     1.72,
+     1.89
+    ],
+    "width_px_after": [
+     1.72,
+     1.89
+    ],
+    "shaft_z_m": [
+     0.08,
+     2.44
+    ]
+   },
+   "shaft/x1.40": {
+    "unchanged_fittings_radius_m": [
+     0.012,
+     0.0145,
+     0.017,
+     0.018,
+     0.019
+    ],
+    "material": "spear_wood",
+    "factor": 1.4,
+    "radius_m_before": [
+     0.015,
+     0.0165
+    ],
+    "radius_m_after": [
+     0.021,
+     0.0231
+    ],
+    "width_px_before": [
+     1.72,
+     1.89
+    ],
+    "width_px_after": [
+     2.41,
+     2.65
+    ],
+    "shaft_z_m": [
+     0.08,
+     2.44
+    ]
+   }
+  },
+  "B2_Shovel": {
+   "shaft/x1.00": {
+    "unchanged_fittings_radius_m": [
+     0.0229
+    ],
+    "material": "B2_Shovel_Wood",
+    "factor": 1.0,
+    "radius_m_before": [
+     0.017,
+     0.017
+    ],
+    "radius_m_after": [
+     0.017,
+     0.017
+    ],
+    "width_px_before": [
+     1.95,
+     1.95
+    ],
+    "width_px_after": [
+     1.95,
+     1.95
+    ],
+    "shaft_z_m": [
+     0.0,
+     0.95
+    ]
+   },
+   "shaft/x1.40": {
+    "unchanged_fittings_radius_m": [
+     0.0229
+    ],
+    "material": "B2_Shovel_Wood",
+    "factor": 1.4,
+    "radius_m_before": [
+     0.017,
+     0.017
+    ],
+    "radius_m_after": [
+     0.0238,
+     0.0238
+    ],
+    "width_px_before": [
+     1.95,
+     1.95
+    ],
+    "width_px_after": [
+     2.73,
+     2.73
+    ],
+    "shaft_z_m": [
+     0.0,
+     0.95
+    ]
+   }
+  }
+ },
+ "measured": {
+  "idle_p01_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.72,
+    "peak_alpha": 1.0,
+    "stations": 26
+   },
+   "shaft/x1.40": {
+    "width_px": 2.41,
+    "peak_alpha": 1.0,
+    "stations": 26
+   }
+  },
+  "idle_p01_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.71,
+    "peak_alpha": 1.0,
+    "stations": 29
+   },
+   "shaft/x1.40": {
+    "width_px": 2.4,
+    "peak_alpha": 1.0,
+    "stations": 29
+   }
+  },
+  "walk_p00_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.75,
+    "peak_alpha": 1.0,
+    "stations": 30
+   },
+   "shaft/x1.40": {
+    "width_px": 2.4,
+    "peak_alpha": 1.0,
+    "stations": 30
+   }
+  },
+  "walk_p00_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.68,
+    "peak_alpha": 1.0,
+    "stations": 32
+   },
+   "shaft/x1.40": {
+    "width_px": 2.38,
+    "peak_alpha": 1.0,
+    "stations": 32
+   }
+  },
+  "walk_p08_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.73,
+    "peak_alpha": 1.0,
+    "stations": 32
+   },
+   "shaft/x1.40": {
+    "width_px": 2.41,
+    "peak_alpha": 1.0,
+    "stations": 32
+   }
+  },
+  "walk_p08_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.71,
+    "peak_alpha": 1.0,
+    "stations": 29
+   },
+   "shaft/x1.40": {
+    "width_px": 2.42,
+    "peak_alpha": 1.0,
+    "stations": 29
+   }
+  },
+  "melee_level_p01_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.69,
+    "peak_alpha": 1.0,
+    "stations": 49
+   },
+   "shaft/x1.40": {
+    "width_px": 2.37,
+    "peak_alpha": 1.0,
+    "stations": 49
+   }
+  },
+  "melee_level_p01_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.83,
+    "peak_alpha": 1.0,
+    "stations": 47
+   },
+   "shaft/x1.40": {
+    "width_px": 2.55,
+    "peak_alpha": 1.0,
+    "stations": 47
+   }
+  },
+  "melee_level_p04_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.78,
+    "peak_alpha": 1.0,
+    "stations": 52
+   },
+   "shaft/x1.40": {
+    "width_px": 2.53,
+    "peak_alpha": 1.0,
+    "stations": 52
+   }
+  },
+  "melee_level_p04_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.81,
+    "peak_alpha": 1.0,
+    "stations": 53
+   },
+   "shaft/x1.40": {
+    "width_px": 2.52,
+    "peak_alpha": 1.0,
+    "stations": 53
+   }
+  },
+  "melee_level_p07_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.77,
+    "peak_alpha": 1.0,
+    "stations": 45
+   },
+   "shaft/x1.40": {
+    "width_px": 2.46,
+    "peak_alpha": 1.0,
+    "stations": 45
+   }
+  },
+  "melee_level_p07_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.84,
+    "peak_alpha": 1.0,
+    "stations": 63
+   },
+   "shaft/x1.40": {
+    "width_px": 2.55,
+    "peak_alpha": 1.0,
+    "stations": 63
+   }
+  },
+  "melee_up_p04_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.75,
+    "peak_alpha": 1.0,
+    "stations": 49
+   },
+   "shaft/x1.40": {
+    "width_px": 2.41,
+    "peak_alpha": 1.0,
+    "stations": 49
+   }
+  },
+  "melee_up_p04_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.85,
+    "peak_alpha": 1.0,
+    "stations": 51
+   },
+   "shaft/x1.40": {
+    "width_px": 2.52,
+    "peak_alpha": 1.0,
+    "stations": 51
+   }
+  },
+  "melee_down_p04_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.82,
+    "peak_alpha": 1.0,
+    "stations": 42
+   },
+   "shaft/x1.40": {
+    "width_px": 2.52,
+    "peak_alpha": 1.0,
+    "stations": 42
+   }
+  },
+  "melee_down_p04_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.77,
+    "peak_alpha": 1.0,
+    "stations": 49
+   },
+   "shaft/x1.40": {
+    "width_px": 2.52,
+    "peak_alpha": 1.0,
+    "stations": 49
+   }
+  },
+  "celebrate_p02_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.74,
+    "peak_alpha": 1.0,
+    "stations": 25
+   },
+   "shaft/x1.40": {
+    "width_px": 2.41,
+    "peak_alpha": 1.0,
+    "stations": 25
+   }
+  },
+  "celebrate_p02_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.68,
+    "peak_alpha": 1.0,
+    "stations": 47
+   },
+   "shaft/x1.40": {
+    "width_px": 2.38,
+    "peak_alpha": 1.0,
+    "stations": 47
+   }
+  },
+  "sit_p20_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.86,
+    "peak_alpha": 1.0,
+    "stations": 35
+   },
+   "shaft/x1.40": {
+    "width_px": 2.34,
+    "peak_alpha": 1.0,
+    "stations": 35
+   }
+  },
+  "sit_p20_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.88,
+    "peak_alpha": 1.0,
+    "stations": 63
+   },
+   "shaft/x1.40": {
+    "width_px": 2.38,
+    "peak_alpha": 1.0,
+    "stations": 63
+   }
+  },
+  "dig_p05_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.67,
+    "peak_alpha": 1.0,
+    "stations": 35
+   },
+   "shaft/x1.40": {
+    "width_px": 2.33,
+    "peak_alpha": 1.0,
+    "stations": 35
+   }
+  },
+  "dig_p05_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.76,
+    "peak_alpha": 1.0,
+    "stations": 66
+   },
+   "shaft/x1.40": {
+    "width_px": 2.48,
+    "peak_alpha": 1.0,
+    "stations": 66
+   }
+  },
+  "dig_p13_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.71,
+    "peak_alpha": 1.0,
+    "stations": 34
+   },
+   "shaft/x1.40": {
+    "width_px": 2.41,
+    "peak_alpha": 1.0,
+    "stations": 34
+   }
+  },
+  "dig_p13_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.75,
+    "peak_alpha": 1.0,
+    "stations": 67
+   },
+   "shaft/x1.40": {
+    "width_px": 2.43,
+    "peak_alpha": 1.0,
+    "stations": 67
+   }
+  },
+  "death_back_p08_f1": {
+   "shaft/x1.00": {
+    "width_px": 1.82,
+    "peak_alpha": 1.0,
+    "stations": 42
+   },
+   "shaft/x1.40": {
+    "width_px": 2.52,
+    "peak_alpha": 1.0,
+    "stations": 42
+   }
+  },
+  "death_back_p08_f5": {
+   "shaft/x1.00": {
+    "width_px": 1.84,
+    "peak_alpha": 1.0,
+    "stations": 69
+   },
+   "shaft/x1.40": {
+    "width_px": 2.54,
+    "peak_alpha": 1.0,
+    "stations": 69
+   }
+  }
+ }
+}

@@ -170,6 +170,18 @@ def main():
                         and all("Byzantine_Right_Hand_Spear" in g[1]["shadow"]["exclude_objects"] for g in groups),
                         shadow_alpha_max=max(r["shadow_alpha_max"] for r in records)))
 
+    # ---- no stray objects: blocks without per-phase extras render exactly the base set of meshes; an
+    # extras block (deaths, sit, dig) only adds its own (arrow, blood, shovel, soil)
+    counted = [r for r in records if r.get("rendered_objects") is not None]
+    plain = [r["rendered_objects"] for r in counted if not cfg["blocks"][r["block"]].get("extras")]
+    base = min(plain) if plain else None
+    stray = [r["key"] for r in counted if base is not None and (
+        (not cfg["blocks"][r["block"]].get("extras") and r["rendered_objects"] != base)
+        or r["rendered_objects"] < base)]
+    checks.append(check("no stray objects (plain blocks render the base mesh set; extras blocks only add theirs)",
+                        not stray, base_objects=base, frames_counted=len(counted),
+                        frames_without_count=len(records) - len(counted), stray=stray[:50]))
+
     # ---- walk x alternates sit halfway between phase p and p + 1 (native: median 0.50, 10-90 % 0.43-0.57)
     keyed = {r["key"]: r for r in records}
     fracs = []

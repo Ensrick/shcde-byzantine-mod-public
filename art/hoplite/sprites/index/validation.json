@@ -189,6 +189,14 @@
    "shadow_alpha_max": 149
   },
   {
+   "check": "no stray objects (plain blocks render the base mesh set; extras blocks only add theirs)",
+   "pass": true,
+   "base_objects": null,
+   "frames_counted": 0,
+   "frames_without_count": 478,
+   "stray": []
+  },
+  {
    "check": "walk x frames halfway between phases (pixel change p->x over p->p+1; native median 0.50, 10-90 % 0.43-0.57)",
    "pass": true,
    "pairs": 128,
