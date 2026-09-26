@@ -31,16 +31,19 @@ solve() poses the skirt bones for the rig's current body pose, upper bones then 
      piles up where it touches the ground.
 Every step is a continuous function of the pose (no history, no search that can jump), so loops close
 and repeated runs give identical results. bake() solves every frame of an action, filters the result
-over time with a short binomial filter and keys the skirt bones.
+over time with a short binomial filter (not for phase lists: filtered=False) and keys the skirt bones.
+verify() checks an integration: solves of the reference poses (reference_solves.json, made on this
+folder's candidate) and, given an action, its skirt keys against fresh solves.
 """
 
 import json
 import math
+from pathlib import Path
 
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Quaternion, Vector
 from mathutils.bvhtree import BVHTree
 
 BODY = "Male_Peasant_Body"
@@ -102,6 +105,9 @@ COLLIDE_GROUP, GROUND_GROUP = "skirt_collide", "skirt_ground"
 COLLIDE_TOP, COLLIDE_FULL = 0.945, 0.925  # the trousers safety net is at full strength below the belt
 CREASE_GROUP, CREASE_LOW, CREASE_FULL = "skirt_crease", 0.72, 0.80   # the hip-crease net: upper skirt
 BASE_WEIGHTS = "skirt_base_weights"    # rig property: the base's weights of the skirt and liner (JSON)
+BAKE_RECORD = "skirt_bake"             # action property: how bake() keyed it (frames, filter)
+TOLERANCE = 1e-4                       # verify(): skirt bone location (m), quaternion component, scale
+REFERENCE = Path(__file__).resolve().parent / "reference_solves.json"
 
 
 def seg_name(section, k):
@@ -301,19 +307,16 @@ def split_back(body, top=SPLIT_TOP):
 
 
 def install(rig, body=None, liner=None, legs=None, split=True):
-    """Cut the centre-back slit (unless split=False), then add the skirt bones and weights to `rig` in its
-    rest pose. Returns a report dict."""
+    """Cut the centre-back slit (unless split=False), then add the skirt bones and weights to `rig`.
+    Everything is built from rest data (mesh coordinates, bone rest matrices), so the rig's pose and
+    action are left as they are. Returns a report dict."""
     O = bpy.data.objects
     body = body or O[BODY]
     liner = liner if liner is not None else O.get(LINER)
     legs = legs or O[LEGS]
     if any(b.name.startswith(PREFIX) for b in rig.data.bones):
         raise ValueError("skirt bones are already installed")
-    if rig.animation_data and rig.animation_data.action:
-        rig.animation_data.action = None
-    for pb in rig.pose.bones:                # the rest pose is the approved standing pose
-        pb.location, pb.rotation_quaternion, pb.scale = (0, 0, 0), (1, 0, 0, 0), (1, 1, 1)
-    bpy.context.view_layer.update()
+    _CACHE.clear()                           # the solver's rest data is read again after an install
     report = {"split": split_back(body) if split else None}
     co = np.array([v.co[:] for v in body.data.vertices])
     front, _back = cloth_islands(body)
@@ -636,7 +639,7 @@ _CACHE = {}
 
 
 def _setup(rig):
-    key = (rig.name, rig.data.name, len(rig.data.bones))
+    key = (bpy.data.filepath, rig.name, rig.data.name, len(rig.data.bones))
     if key not in _CACHE:
         _CACHE[key] = _Setup(rig)
     return _CACHE[key]
@@ -880,6 +883,7 @@ def _relax(state, level, su, fit=0.0):
 
 def solve(rig, ground_z=GROUND_Z):
     """Pose the skirt bones for the rig's current body pose. Returns per-segment diagnostics."""
+    bpy.context.view_layer.update()          # pose matrices of the pose as last set
     su = _setup(rig)
     P = _Pose(rig, su, ground_z)
     diag = {"pelvis_tilt_deg": P.tilt, "pelvis_drop_m": P.drop, "fit_weight": P.fit}
@@ -1004,16 +1008,18 @@ def is_loop(first, last):
     return float(np.abs(np.asarray(first) - np.asarray(last)).max()) < 1e-2
 
 
-def bake(rig, action, frames=None, cyclic=None):
+def bake(rig, action, frames=None, cyclic=None, filtered=True):
     """Key the solved skirt bones (location, rotation, scale) into `action` at every integer frame of
-    its range, or at `frames`, filtered over time with smooth(). A loop (see is_loop) is filtered with
-    wrap-round unless `cyclic` says otherwise. The body keys are left alone; re-running replaces the
-    skirt keys."""
+    its range, or at `frames`. A full-frame run is filtered over time with smooth(), a loop (see
+    is_loop) with wrap-round unless `cyclic` says otherwise; filtered=False keys each frame's own solve
+    (phase lists, whose frames are separate poses). The body keys are left alone; re-running replaces
+    the skirt keys. The settings are stored on the action (BAKE_RECORD) for verify(). The action is
+    left assigned to the rig."""
     import anim_cookbook as ac  # art/tools must be on sys.path
     scene = bpy.context.scene
     ac.play(rig, action)
     first, last = (int(round(v)) for v in action.frame_range)
-    frames = list(frames if frames is not None else range(first, last + 1))
+    frames = [int(f) for f in (frames if frames is not None else range(first, last + 1))]
     body = [b.name for b in rig.data.bones if not b.name.startswith(PREFIX)]
     solved, bodies = [], []
     for f in frames:
@@ -1022,7 +1028,12 @@ def bake(rig, action, frames=None, cyclic=None):
         solved.append((solve(rig), capture(rig))[1])
     if cyclic is None:
         cyclic = len(frames) > 2 and is_loop(bodies[0], bodies[-1])
-    solved = smooth(solved, cyclic)
+    if filtered:
+        solved = smooth(solved, cyclic)
+    else:
+        for f in range(1, len(solved)):          # keys interpolate the short way between frames
+            flip = np.sum(solved[f][:, 3:7] * solved[f - 1][:, 3:7], axis=1) < 0.0
+            solved[f][flip, 3:7] *= -1.0
     keys = {}
     for f, arr in zip(frames, solved):
         for i, n in enumerate(all_seg_names()):
@@ -1033,4 +1044,111 @@ def bake(rig, action, frames=None, cyclic=None):
             for k in range(4):
                 keys.setdefault((base + ".rotation_quaternion", k), []).extend((f, arr[i, 3 + k]))
     ac.replace_keys(action, keys, rig.animation_data.action_slot)
+    action[BAKE_RECORD] = {"version": VERSION, "frames": frames, "filtered": int(filtered), "cyclic": int(cyclic)}
     return len(frames)
+
+
+# --------------------------------------------------------------------------- verify
+
+
+def pose_error(a, b):
+    """Largest difference between two capture() arrays: location (m), quaternion component, scale; a
+    quaternion and its negative are the same rotation."""
+    a, b = np.asarray(a, dtype=np.float64), np.asarray(b, dtype=np.float64)
+    dq = np.minimum(np.abs(a[:, 3:7] - b[:, 3:7]).max(axis=1), np.abs(a[:, 3:7] + b[:, 3:7]).max(axis=1))
+    return float(max(np.abs(a[:, :3] - b[:, :3]).max(), dq.max(), np.abs(a[:, 7:] - b[:, 7:]).max()))
+
+
+def _hold(rig):
+    """The rig's action, the frame and every pose channel, for verify() to put back."""
+    ad = rig.animation_data
+    pose = {pb.name: (pb.location.copy(), pb.rotation_quaternion.copy(), pb.rotation_euler.copy(),
+                      tuple(pb.rotation_axis_angle), pb.scale.copy()) for pb in rig.pose.bones}
+    return (ad.action if ad else None, ad.action_slot if ad else None, bpy.context.scene.frame_current, pose)
+
+
+def _put_back(rig, held):
+    action, slot, frame, pose = held
+    ad = rig.animation_data
+    if ad is not None:
+        ad.action = action
+        if action is not None and slot is not None:
+            ad.action_slot = slot
+    bpy.context.scene.frame_set(frame)
+    for name, (loc, quat, euler, axis_angle, scale) in pose.items():
+        pb = rig.pose.bones[name]
+        pb.location, pb.rotation_quaternion, pb.rotation_euler = loc, quat, euler
+        pb.rotation_axis_angle, pb.scale = axis_angle, scale
+    bpy.context.view_layer.update()
+
+
+def _set_rotation(pb, q):
+    if pb.rotation_mode == "QUATERNION":
+        pb.rotation_quaternion = q
+    elif pb.rotation_mode == "AXIS_ANGLE":
+        axis, angle = q.to_axis_angle()
+        pb.rotation_axis_angle = (angle, *axis)
+    else:
+        pb.rotation_euler = q.to_euler(pb.rotation_mode)
+
+
+def verify(rig, action=None, tol=TOLERANCE):
+    """Check an integration against this module's solve in one call. Returns a report dict; "ok" is
+    True when every error is within `tol`.
+
+    Always: each reference pose (REFERENCE: B2 body poses with the skirt as solved on this folder's
+    candidate) is put on `rig` and solved, and the skirt bones must come out the same. That covers the
+    install (base, cut, bones, weights), this module's version and the rig's height above the ground.
+    With `action`: at every frame bake() keyed, the keys must hold a fresh solve of that frame's body
+    pose, filtered as the bake recorded (an action without a record is checked as bake's defaults).
+    Errors are pose_error()s. The rig's action, the frame and the pose are put back afterwards."""
+    held = _hold(rig)
+    out = {"tolerance": tol, "version": VERSION}
+    try:
+        ref = json.loads(REFERENCE.read_text(encoding="utf-8"))
+        if rig.animation_data is not None:
+            rig.animation_data.action = None
+        worst, where = -1.0, None
+        for pose in ref["poses"]:
+            for n, row in zip(ref["bones"], pose["body"]):
+                pb = rig.pose.bones[n]
+                _set_rotation(pb, Quaternion(row[:4]))
+                pb.location, pb.scale = row[4:7], (1.0, 1.0, 1.0)
+            solve(rig)
+            e = pose_error(capture(rig), pose["skirt"])
+            if e > worst:
+                worst, where = e, pose["name"]
+        out.update({"reference_poses": len(ref["poses"]), "reference_max_error": worst, "reference_worst": where})
+        ok = worst <= tol
+        if action is not None:
+            import anim_cookbook as ac  # art/tools must be on sys.path
+            scene = bpy.context.scene
+            rec = action.get(BAKE_RECORD)
+            first, last = (int(round(v)) for v in action.frame_range)
+            frames = [int(f) for f in rec["frames"]] if rec is not None else list(range(first, last + 1))
+            ac.play(rig, action)
+            curves = sum(1 for fc in ac.channelbag(action, rig.animation_data.action_slot).fcurves
+                         if fc.data_path.startswith(f'pose.bones["{PREFIX}'))
+            body = [b.name for b in rig.data.bones if not b.name.startswith(PREFIX)]
+            keyed, fresh, bodies = [], [], []
+            for f in frames:
+                scene.frame_set(f)
+                keyed.append(capture(rig))
+                bodies.append(np.array([list(rig.pose.bones[n].matrix) for n in body]))
+                solve(rig)
+                fresh.append(capture(rig))
+            filtered = bool(rec["filtered"]) if rec is not None else True
+            cyclic = (bool(rec["cyclic"]) if rec is not None
+                      else len(frames) > 2 and is_loop(bodies[0], bodies[-1]))
+            if filtered:
+                fresh = smooth(fresh, cyclic)
+            errors = [pose_error(k, w) for k, w in zip(keyed, fresh)]
+            i = int(np.argmax(errors))
+            out.update({"action": action.name, "frames": len(frames), "recorded": rec is not None,
+                        "filtered": filtered, "cyclic": cyclic, "skirt_curves": curves,
+                        "action_max_error": errors[i], "action_worst_frame": frames[i]})
+            ok = ok and curves == 10 * len(all_seg_names()) and errors[i] <= tol
+        out["ok"] = bool(ok)
+    finally:
+        _put_back(rig, held)
+    return out

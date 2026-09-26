@@ -1,0 +1,387 @@
+{
+ "candidate": {
+  "file": "art/shared_humanoid/candidates/skirt_fix/Byzantine_Spearman_SkirtFix_CANDIDATE.blend",
+  "blender": "4.4.0",
+  "verify": {
+   "tolerance": 0.0001,
+   "version": 2,
+   "reference_poses": 10,
+   "reference_max_error": 0.0,
+   "reference_worst": "idle_phases frame 1",
+   "ok": true,
+   "seconds": 2.1
+  },
+  "verify_left_pose_max_diff": 0.0,
+  "facings": {
+   "pose": "death_back frame 20",
+   "turned": "Shared_Humanoid_Height",
+   "max_error_vs_facing_0": 0.0,
+   "max_error_vs_reference": 0.0
+  },
+  "actions": {
+   "Byzantine_Spear_Guard_Idle": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Byzantine_Spear_Guard_Idle",
+    "frames": 61,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "Byzantine_Spear_Underarm_Thrust": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Byzantine_Spear_Underarm_Thrust",
+    "frames": 37,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 1.021405182655144e-14,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "Byzantine_Walk_Carry": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Byzantine_Walk_Carry",
+    "frames": 33,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2",
+    "frames": 33,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "Idle_Loop_Shared_Retargeted": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Idle_Loop_Shared_Retargeted",
+    "frames": 61,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "Idle_Loop_Shared_Soldier": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Idle_Loop_Shared_Soldier",
+    "frames": 61,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "Idle_Loop_Shared_Upright": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Idle_Loop_Shared_Upright",
+    "frames": 61,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "Walk_Loop_Shared_Retargeted": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Walk_Loop_Shared_Retargeted",
+    "frames": 33,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   },
+   "Walk_Loop_Shared_Upright": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Walk_Loop_Shared_Upright",
+    "frames": 33,
+    "recorded": false,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true
+   }
+  },
+  "ok": true,
+  "seconds": 127.5
+ },
+ "base_fresh_install": {
+  "file": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+  "blender": "4.4.0",
+  "install": {
+   "seconds": 0.1,
+   "pose_kept_max_diff": 0.0,
+   "action_kept": true,
+   "body_vertices": 2938
+  },
+  "verify": {
+   "tolerance": 0.0001,
+   "version": 2,
+   "reference_poses": 10,
+   "reference_max_error": 0.0,
+   "reference_worst": "idle_phases frame 1",
+   "ok": true,
+   "seconds": 2.1
+  },
+  "verify_left_pose_max_diff": 0.0,
+  "sprite_steps": {
+   "ctx_skirt_mask_matches_body": true,
+   "idle_phases frame 1": {
+    "json_sha256": "06257c80d11f",
+    "facing_0": 0.0,
+    "facing_3": 0.0,
+    "facing_6": 0.0
+   },
+   "walk_phases frame 4": {
+    "json_sha256": "bf899b0ddab0",
+    "facing_0": 0.0,
+    "facing_3": 0.0,
+    "facing_6": 0.0
+   },
+   "melee frame 5": {
+    "json_sha256": "5a621f67163d",
+    "facing_0": 0.0,
+    "facing_3": 0.0,
+    "facing_6": 0.0
+   },
+   "melee_up frame 8": {
+    "json_sha256": "33fbaa5c9f3f",
+    "facing_0": 2.980232238769531e-07,
+    "facing_3": 2.980232238769531e-07,
+    "facing_6": 2.980232238769531e-07
+   },
+   "dig frame 8": {
+    "json_sha256": "45160ebc3f89",
+    "facing_0": 0.0,
+    "facing_3": 0.0,
+    "facing_6": 0.0
+   },
+   "sit frame 7": {
+    "json_sha256": "10f198dc98eb",
+    "facing_0": 0.0,
+    "facing_3": 0.0,
+    "facing_6": 0.0
+   },
+   "sit frame 20": {
+    "json_sha256": "10f198dc98eb",
+    "facing_0": 0.0,
+    "facing_3": 0.0,
+    "facing_6": 0.0
+   },
+   "death_back frame 7": {
+    "json_sha256": "1f083608d3d3",
+    "facing_0": 1.0058283805847168e-06,
+    "facing_3": 1.0058283805847168e-06,
+    "facing_6": 1.0058283805847168e-06
+   },
+   "death_back frame 20": {
+    "json_sha256": "1f083608d3d3",
+    "facing_0": 1.1175870895385742e-06,
+    "facing_3": 1.1175870895385742e-06,
+    "facing_6": 1.1175870895385742e-06
+   },
+   "death_forward frame 20": {
+    "json_sha256": "db4fd9bab879",
+    "facing_0": 2.086162567138672e-06,
+    "facing_3": 2.086162567138672e-06,
+    "facing_6": 2.086162567138672e-06
+   }
+  },
+  "facings": {
+   "pose": "death_back frame 20",
+   "turned": "Shared_Humanoid_Height",
+   "max_error_vs_facing_0": 0.0,
+   "max_error_vs_reference": 0.0
+  },
+  "actions": {},
+  "ok": true,
+  "seconds": 12.0
+ },
+ "hoplite_b2_actions": {
+  "file": "art/hoplite/actions/Hoplite_B2_Actions.blend",
+  "blender": "4.4.0",
+  "install": {
+   "seconds": 0.1,
+   "pose_kept_max_diff": 0.0,
+   "action_kept": true,
+   "body_vertices": 2938
+  },
+  "verify": {
+   "tolerance": 0.0001,
+   "version": 2,
+   "reference_poses": 10,
+   "reference_max_error": 0.0,
+   "reference_worst": "idle_phases frame 1",
+   "ok": true,
+   "seconds": 2.0
+  },
+  "verify_left_pose_max_diff": 0.0,
+  "facings": {
+   "pose": "death_back frame 20",
+   "turned": "Shared_Humanoid_Height",
+   "max_error_vs_facing_0": 0.0,
+   "max_error_vs_reference": 0.0
+  },
+  "actions": {
+   "Hoplite_B2_Idle": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Hoplite_B2_Idle",
+    "frames": 76,
+    "recorded": true,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true,
+    "bake_frames": 76,
+    "bake_seconds": 16.9,
+    "verify_seconds": 19.5
+   },
+   "Hoplite_B2_Walk": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Hoplite_B2_Walk",
+    "frames": 41,
+    "recorded": true,
+    "filtered": true,
+    "cyclic": true,
+    "skirt_curves": 280,
+    "action_max_error": 5.960464477539063e-08,
+    "action_worst_frame": 0,
+    "ok": true,
+    "bake_frames": 41,
+    "bake_seconds": 8.9,
+    "verify_seconds": 11.3
+   },
+   "Hoplite_B2_Sit_Phases": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Hoplite_B2_Sit_Phases",
+    "frames": 32,
+    "recorded": true,
+    "filtered": false,
+    "cyclic": false,
+    "skirt_curves": 280,
+    "action_max_error": 0.0,
+    "action_worst_frame": 1,
+    "ok": true,
+    "bake_frames": 32,
+    "bake_seconds": 7.1,
+    "verify_seconds": 9.1
+   },
+   "Hoplite_B2_Death_Back_Phases": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Hoplite_B2_Death_Back_Phases",
+    "frames": 24,
+    "recorded": true,
+    "filtered": false,
+    "cyclic": false,
+    "skirt_curves": 280,
+    "action_max_error": 0.0,
+    "action_worst_frame": 1,
+    "ok": true,
+    "bake_frames": 24,
+    "bake_seconds": 5.5,
+    "verify_seconds": 7.7
+   },
+   "Hoplite_B2_Dig_Phases": {
+    "tolerance": 0.0001,
+    "version": 2,
+    "reference_poses": 10,
+    "reference_max_error": 0.0,
+    "reference_worst": "idle_phases frame 1",
+    "action": "Hoplite_B2_Dig_Phases",
+    "frames": 15,
+    "recorded": true,
+    "filtered": false,
+    "cyclic": false,
+    "skirt_curves": 280,
+    "action_max_error": 0.0,
+    "action_worst_frame": 1,
+    "ok": true,
+    "bake_frames": 15,
+    "bake_seconds": 3.4,
+    "verify_seconds": 5.6
+   }
+  },
+  "ok": true,
+  "seconds": 98.7
+ }
+}

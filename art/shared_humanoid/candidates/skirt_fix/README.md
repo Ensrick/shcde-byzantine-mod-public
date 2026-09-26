@@ -63,7 +63,8 @@ the move of the trousers vertex nearest to it; the worst over all vertices and p
 
 Every step is a continuous function of the pose with no history, so a pose solves the same every time
 (repeat solve 0.0 in every state) and the idle and walk loops close (seams 0.6 mm and 0.0 mm).
-`skirt_rig.bake(rig, action)` solves every frame, filters over time (1-2-1) and keys the bones.
+`skirt_rig.bake(rig, action)` solves every frame, filters over time (1-2-1) and keys the bones; phase
+lists are baked unfiltered (see Integration).
 
 Tried in round 2 and not kept (numbers on the B2 poses, measured before the centre-back cut reached the
 hem; the kept version was re-measured after):
@@ -141,26 +142,97 @@ Spear, shield and tools are hidden in every image and measurement.
 records the base, runs `skirt_rig.install(rig)` (the cut, bones, weights, nets), bakes every action of
 the rig with `skirt_rig.bake`, checks that nothing else changed and saves this folder's candidate (the
 base is never saved; about 220 s). To promote it, adopt the candidate as the new base, or call `install`
-and `bake` from the base's own build script (`install` refuses to run twice).
+and `bake` from the base's own build script (`install` refuses to run twice). Pipelines that pose the
+base themselves: see Integration.
 
-For the action builders (B2, sprite renders):
+Limits: the constants in `skirt_rig.py` are calibrated to the uniform-scale base (rest = standing). If
+the tunic changes, install again on the new base. Props do not collide with the skirt.
 
-- after posing a phase, call `skirt_rig.solve(rig)` (poses only the 28 skirt bones; no history, so any
-  phase can be solved alone);
-- for a full-frame action, `skirt_rig.bake(rig, action)`; re-running replaces only the skirt keys;
-- the ground is `Skirt_Ground_Collider` at z -0.004 and `solve(rig, ground_z=...)`; move both if the
-  ground differs; props do not collide with the skirt.
+## Integration
 
-Limits: the constants in `skirt_rig.py` are calibrated to the uniform-scale base (rest = standing). The
-body mesh gains 6 vertices at the end (existing indices unchanged): anything that stores vertex counts
-of `Male_Peasant_Body` must be refreshed. If the tunic changes, install again on the new base.
+Two consumers, both on the uniform-scale base. Every number below was measured with
+`check_integration.py` (results in `integration_check.json`; no file was saved).
+
+**Install.** Put this folder and `art/tools` on `sys.path` (`bake` and `verify(rig, action)` import
+`anim_cookbook`) and `import skirt_rig as sr`. Open the uniform-scale base
+(`art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend`, what
+`b2_common.BASE` opens) or a file saved from it such as `Hoplite_B2_Actions.blend`, and call
+`sr.install(bpy.data.objects["Shared_Humanoid_CC0_Rig"])` once, in memory:
+
+- first, before `b1.Ctx()` or anything else that reads the body mesh: the centre-back cut adds 6
+  vertices at the end of `Male_Peasant_Body` (existing indices unchanged), and `Ctx` sizes its
+  per-vertex masks when it is created;
+- it reads only rest data and leaves the rig's pose and action as they are (0.1 s); it raises
+  `ValueError` if the skirt bones are there already, as in this folder's candidate;
+- it adds 28 bones `skirt_<section>_<l|r>_<1|2>` (sections `slit`, `front`, `fside`, `sidef`, `sideb`,
+  `back`, `bslit`; children of `pelvis`) and their weights on `Male_Peasant_Body` and
+  `Byzantine_Mail_Front_Slit_Liner`; on both meshes, vertex groups `skirt_collide`, `skirt_crease`,
+  `skirt_ground` and three Shrinkwrap modifiers after the Armature modifier ("Skirt keeps off the legs"
+  and "Skirt clears the hip crease", target `Male_Peasant_Legs`; "Skirt rests on the ground", target
+  `Skirt_Ground_Collider`); the plane `Skirt_Ground_Collider` (z -0.004, hidden from renders); the rig
+  properties `skirt_base_weights` and `skirt_fix_version` (2).
+
+**sprite-export: one pose at a time.** Once a frame's pose is complete (in `render_sprites.py`, at the
+end of `pose(rec)`, after `b1.apply_pose` and the state's extras), call `sr.solve(rig)`, then render.
+It updates the view layer, reads only body bones and poses only the 28 skirt bones (0.2 s). Keep no
+action on the rig while rendering (`b1.apply_pose` removes it): the keys of an assigned action replace
+pose values whenever the animation is evaluated. The skirt does not depend on the facing (identical at
+all 8 turntable facings in the check), so solving once per phase and reusing `arr = sr.capture(rig)`
+with `sr.apply(rig, arr)` for the other facings and passes gives the same frames. The default
+`ground_z` (-0.004) is the B2 and sprite ground; if the ground moves, pass `sr.solve(rig, ground_z=...)`
+and move `Skirt_Ground_Collider` with it.
+
+**hoplite-actions: whole actions.** After `install`, bake each body action of the rig (not the
+`<action>__<object>` prop actions):
+
+- full-frame runs (`Hoplite_B2_Idle`, `Hoplite_B2_Walk`): `sr.bake(rig, action)`, solved at every integer
+  frame of the action's range and filtered 1-2-1 over time (wrapping round when the run loops);
+- phase lists (every `*_Phases` action and `Hoplite_B2_Walk_X`): `sr.bake(rig, action, filtered=False)`,
+  each phase solved alone, the same skirt sprite-export renders for it.
+
+`bake` keys location, rotation and scale of the 28 skirt bones, leaves the body keys alone, replaces its
+own keys when run again (re-bake after any change to the body keys), records its frames and filter on
+the action (property `skirt_bake`) and leaves the action assigned, so assign the file's opening action
+afterwards. In `assemble_b2.py`: `install` as the first line of `main()`, one bake per entry of `bodies`
+after the state loop, before the idle is played for the save. About 0.22 s per frame (the 76-frame idle:
+17 s).
+
+**Determinism.** `solve` is a pure function of the body pose (the pose matrices of the pelvis, spine,
+thighs and calves), the rig's height above the ground, `ground_z` and the install. It never reads the
+skirt bones or another frame, uses no random numbers and runs a fixed number of iterations, so the same
+pose gives bit-identical skirt bones in any order, at any facing and in any session (Blender 4.4.0).
+Repeat solves differ by 0.0 in every B2 state, and the candidate, a fresh install on the base and a fresh
+install in `Hoplite_B2_Actions.blend` all reproduce the reference solves exactly. `bake` adds only a
+fixed filter over the action's own frames: the same action always gets the same keys.
+
+**Verify.** Tolerance `sr.TOLERANCE` = 1e-4 (location in m, quaternion component, scale; q and -q count
+as equal). One call, after `install`, in the integration's own file:
+
+    r = sr.verify(rig)            # sprite-export
+    r = sr.verify(rig, action)    # hoplite-actions, once per baked action
+    assert r["ok"], r
+
+`verify(rig)` puts the 10 poses of `reference_solves.json` (B2 idle, walk, melee, melee up, dig, sit x2,
+backward death x2, forward death, as solved on this folder's candidate) on the rig, solves them and
+compares the skirt bones. With an action it also re-solves every baked frame (filtered as recorded) and
+checks that all 280 skirt curves are keyed. It puts the rig's action, frame and pose back; about 2 s,
+plus 0.23 s per action frame. Measured: reference 0.0 on the candidate, on the base and in
+`Hoplite_B2_Actions.blend`; baked full-frame runs 6e-8 (keys are 32-bit floats), phase lists 0.0; the
+10 reference phases posed by the sprite steps (install, `b1.Ctx`, `attach_spear_to_palm`, `b1.apply_pose`
+from the B2 JSONs, `solve`; `--sprite-steps`) 0 to 2.1e-6 at facings 0, 3 and 6. An error over 1e-4
+means a different base, install or `skirt_rig.py`, a rig moved up or down, or a solve that ran before
+the pose was complete.
 
 ## Reproduce
 
-`run_all.ps1` rebuilds and re-validates everything headless at below-normal priority (about 12
+`run_all.ps1` rebuilds and re-validates everything headless at below-normal priority (about 15
 minutes): the B2 poses on the base (`build_poses.py`), the candidate (`build_candidate.py`), before and
-after (`evaluate.py`), the review panels (`render_review.py`) and sheets (`compose_review.py`), and
-`validation.json` (`summarize.py`).
+after (`evaluate.py`), the review panels (`render_review.py`) and sheets (`compose_review.py`),
+`validation.json` (`summarize.py`), `reference_solves.json` (`make_reference.py`) and the integration
+checks on the base and the candidate (`check_integration.py`). The `Hoplite_B2_Actions.blend` entry of
+`integration_check.json` came from `check_integration.py -- --tag hoplite_b2_actions --full
+Hoplite_B2_Idle Hoplite_B2_Walk --phases Hoplite_B2_Sit_Phases Hoplite_B2_Death_Back_Phases
+Hoplite_B2_Dig_Phases` on that file (never saved).
 
 Validated against: base sha256 `7da826f551e5...`; B2 json sha256 prefixes celebrate `b7853f2f068a`,
 death_back `1f083608d3d3`, death_forward `db4fd9bab879`, dig `22121a2a5a80`, idle `06257c80d11f`, melee
@@ -172,7 +244,9 @@ death_back `1f083608d3d3`, death_forward `db4fd9bab879`, dig `22121a2a5a80`, idl
 | File | What |
 |---|---|
 | `Byzantine_Spearman_SkirtFix_CANDIDATE.blend` | the candidate |
-| `skirt_rig.py` | install (cut, bones, weights, nets), solve, bake |
+| `skirt_rig.py` | install (cut, bones, weights, nets), solve, bake, verify |
+| `reference_solves.json`, `make_reference.py` | the reference poses and solves `verify` checks against |
+| `check_integration.py`, `integration_check.json` | the integration checks and their results |
 | `build_candidate.py`, `build_report.json` | builds and checks the candidate |
 | `sf_lib.py` | paths, the B2 states, pose helpers |
 | `build_poses.py` | the B2 poses on the base (`out/poses.npz`) |

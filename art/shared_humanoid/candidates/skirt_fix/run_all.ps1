@@ -1,5 +1,5 @@
 # Rebuild and re-validate the skirt-fix candidate headless (Blender 4.4, below-normal priority).
-# Run from anywhere; about 12 minutes. Inputs are only read: the uniform-scale base and hoplite-actions'
+# Run from anywhere; about 15 minutes. Inputs are only read: the uniform-scale base and hoplite-actions'
 # B2 builds (art/hoplite/actions/b2/*.json).
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
@@ -24,6 +24,9 @@ function Invoke-Blender([string]$blend, [string]$script, [string]$log, [string[]
 
 Invoke-Blender $base 'build_poses.py' 'build_poses'
 Invoke-Blender $base 'build_candidate.py' 'build_candidate'
+Invoke-Blender $candidate 'make_reference.py' 'make_reference'
+Invoke-Blender $base 'check_integration.py' 'check_base' @('--tag', 'base_fresh_install', '--sprite-steps')
+Invoke-Blender $candidate 'check_integration.py' 'check_candidate' @('--tag', 'candidate', '--all-actions')
 Invoke-Blender $base 'evaluate.py' 'eval_before' @('--tag', 'before')
 Invoke-Blender $candidate 'evaluate.py' 'eval_after' @('--tag', 'after')
 Invoke-Blender $base 'render_review.py' 'render_before' @('--tag', 'before')
