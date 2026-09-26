@@ -173,6 +173,16 @@ BACK_GEAR = {"vanguard": ("shield", "javelin_0", "javelin_1", "javelin_2", "swor
              "sentinel": ("shield", "bow", "bowstring")}
 
 
+def drop(ctx, kit, names):
+    """The kit without `names`, taken out of the scene (a unit shows a tool in their place)."""
+    for k in names:
+        o = kit.pop(k, None)
+        if o is not None:
+            ctx.meshes.remove(o)
+            bpy.data.objects.remove(o)
+    return kit
+
+
 FALL_GROUP = {"vanguard": BACK_GEAR["vanguard"],               # what comes off in a fall: lying on his back he
               "sentinel": ("shield", "bow", "bowstring", "quiver")}   # would be on it (the quiver sits behind his hip)
 

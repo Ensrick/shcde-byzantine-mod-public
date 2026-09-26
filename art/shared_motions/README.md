@@ -9,9 +9,10 @@ and copies the props from `art/vanguard/Vanguard_Actions.blend` or `art/sentinel
 |---|---|
 | `sm_common.py` | Output paths, the units, the kit stowed for climbing and digging, the gear that comes off in a fall, the guide ladder |
 | `sm_ladder.py` | Ladder climb (up and down) and the fall off a ladder |
+| `sm_dig.py` | Dig and fill moat, recycled from the Hoplite B3 dig |
 | `sm_sheet.py` | Review sheet composer (system Python with Pillow) |
 | `data/ladder.json` | The climb (12 phases) and the fall (8 phases), shared by both units |
-| `review/ladder_<unit>_sheet.png`, `review/ladder_<unit>_game_timing_40fps.mp4` | Review output per unit |
+| `review/<motion>_<unit>_sheet.png`, `review/<motion>_<unit>_game_timing_40fps.mp4` | Review output per motion and unit |
 
 Run from the repository root (Blender 4.4, headless):
 
@@ -20,7 +21,8 @@ blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/out
 py -3 art/shared_motions/sm_sheet.py ladder_vanguard
 ```
 
-The same with `sentinel`. Add `build` to rebuild `data/ladder.json`, `quick` for the checks only.
+The same with `sentinel`, and with `sm_dig.py` / `dig_<unit>`. Add `build` to rebuild the motion's data,
+`quick` for the checks only.
 
 ## Ladder climb and fall
 
@@ -51,3 +53,15 @@ The same with `sentinel`. Add `build` to rebuild `data/ladder.json`, `quick` for
 - The guide ladder in the renders is for review only.
 - Sol's `art/sentinel/` already has a Sentinel ladder fall (1f416f0, released bow); the one here is the
   shared fall rendered in the Sentinel's kit.
+
+## Dig and fill moat
+
+- **Vanguard:** the Skirmisher's dig and fill (slots 768-887, 15 phases, delay 3, dig 1-15, fill 15-1,
+  the sound at phase 6) use the Pikeman's tables, the ones the Hoplite B3 dig was made for, so its 15
+  phases (`art/hoplite/actions/b3/dig.json`) are used as saved, with its shovel and soil. The shovel is
+  in place of his javelins and sword, which are not shown (the author on the Hoplite dig: "they just
+  appear to have a shovel instead of a weapon"). His kite shield is on his back 0.30 m lower than for
+  the ladder (there its top stood out past his head as he bent over) and 30 mm further out than the
+  ladder's place, clear of his bent back in every phase.
+- As in the Hoplite B3 dig, the shaft presses into his left sleeve by the wrist in most phases, and the
+  wrists bend up to 43 deg (right, under the shaft) and 24 deg (left); both are inherited.
