@@ -38,10 +38,12 @@ states={
          'durations':[4]*25,'ortho':3.7},
  'aim':{'action':'Fire_Siphoner_Aim','phases':list(range(1,33)),
         'keys':[1,2,8,17,19,25,32],
-        'labels':['carry','prepare','raise','sight','release beat','hold','recover'],
+        'labels':['carry','prepare','raise','sight','release beat','recover','carry'],
         'durations':[7]*2+[2]*15+[3]*14+[57],
         'ortho':4.2},
 }
+if '--aim-only' in sys.argv:
+    states={'aim':states['aim']}
 
 
 def camera(view,ortho,ppm):
@@ -123,7 +125,8 @@ hand_work=WORK/'hands';hand_work.mkdir(exist_ok=True)
 root.rotation_euler.z=0
 hand_views={}
 for name,phase in (('rest',16),('aim',19)):
-    ac.play(rig,bpy.data.actions[states[name]['action']])
+    action='Fire_Siphoner_Rest' if name=='rest' else 'Fire_Siphoner_Aim'
+    ac.play(rig,bpy.data.actions[action])
     scene.frame_set(phase)
     hand_views[name]={}
     for side,direction in (('r',(2.5,3.0,-0.4)),('l',(2.5,-3.0,-0.4))):

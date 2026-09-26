@@ -9,6 +9,8 @@
 
 The clips were retargeted in world space through `anim_cookbook.retarget_action`, then layered over the upright outfit stance. Both action loops move the body and keep the feet planted. The aim review MP4 uses the carrier's 7-update prepare, 2-update aiming, and 3-update recovery holds, including the long phase-32 hold. `review/hand_grip_sheet.png` checks the new two-hand grip. `fire_siphoner_report.json` records per-phase body, wrist, knuckle, and socket measurements.
 
+The aim revision levels the nozzle at the phase-19 release beat: its measured elevation is +4.48 degrees, the tip is 1.125 m above the ground, and the foot spread opens from 0.212 m to 0.397 m. The pelvis moves slightly forward and down as the feet brace apart. The grip remains planted on both sockets; the aim loop moves 16 body bones and has a 1.91-degree closing seam.
+
 Stock Fire Thrower logic launches one projectile at phase 19; the requested visual pose does not add a flame spray or change that logic. No team colours or sprites are authored here.
 
 Build and review from the repository root, with one Blender process at a time:
@@ -18,3 +20,5 @@ pwsh -File art/outfits/run_blender.ps1 -Blend art/outfits/outfit_fire_siphoner.b
 pwsh -File art/outfits/run_blender.ps1 -Blend art/fire_siphoner/Fire_Siphoner_Actions.blend -Script art/fire_siphoner/render_fire_siphoner.py -Tag fire_render
 py -3 art/fire_siphoner/compose_fire_siphoner.py
 ```
+
+To render only the corrected aim review, pass `-ScriptArgs '--aim-only'` to the render command before running the composer.

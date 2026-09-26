@@ -140,7 +140,11 @@ def endpoint(direction,offset):
 
 
 rest_arm,rest_right,rest_left=endpoint((0,-0.72,0.69),(0.02,-0.08,-0.30))
-aim_arm,aim_right,aim_left=endpoint((0,-0.98,0.18),(0.02,-0.24,-0.23))
+# The calibrated world target holds the long tube nearly level once the
+# standing-body layer and the braced stance have been applied.
+angle=math.radians(-10)
+aim_arm,aim_right,aim_left=endpoint((0,-math.cos(angle),math.sin(angle)),
+                                    (0.02,-0.08,-0.22))
 
 
 def donor(lib,clip,count,keep):
@@ -165,6 +169,23 @@ def weight(phase):
             t=(phase-a[0])/(b[0]-a[0]);t=t*t*(3-2*t)
             return a[1]+(b[1]-a[1])*t
     return 0.0
+
+
+def brace(body,w):
+    """Open a planted stance and carry the weight forward as the nozzle levels."""
+    b1.apply_pose(ctx,body)
+    ankles={s:RIG.matrix_world @ RIG.pose.bones[f'foot_{s}'].head
+            for s in 'lr'}
+    feet={s:RIG.pose.bones[f'foot_{s}'].matrix.to_quaternion()
+          for s in 'lr'}
+    RIG.pose.bones['pelvis'].location+=Vector((0,-0.045*w,-0.020*w))
+    bpy.context.view_layer.update()
+    b1.solve_leg(ctx,'l',ankles['l']+Vector((0.090*w,-0.090*w,0)),feet['l'])
+    b1.solve_leg(ctx,'r',ankles['r']+Vector((-0.090*w,0.050*w,0)),feet['r'])
+    return b1.capture(RIG)
+
+
+aim=[brace(p,weight(i)) for i,p in enumerate(aim,1)]
 
 
 ARM_BONES=('upperarm_r','lowerarm_r','hand_r','upperarm_l','lowerarm_l','hand_l')
@@ -244,6 +265,20 @@ report={'source_blend':'art/outfits/outfit_fire_siphoner.blend',
         'endpoint_solves':{'rest_right':rest_right,'rest_left':rest_left,
                            'aim_right':aim_right,'aim_left':aim_left},
         'metrics':reports}
+b1.apply_pose(ctx,aim[18])
+axis=arm.spear_world(ctx).to_3x3().col[2].normalized()
+tip=siphon.matrix_world @ Vector((0,0,1.005))
+width_release=abs((RIG.matrix_world @ RIG.pose.bones['foot_l'].head).x-
+                  (RIG.matrix_world @ RIG.pose.bones['foot_r'].head).x)
+b1.apply_pose(ctx,aim[0])
+width_start=abs((RIG.matrix_world @ RIG.pose.bones['foot_l'].head).x-
+                (RIG.matrix_world @ RIG.pose.bones['foot_r'].head).x)
+report['aim_release_geometry']={
+    'phase':19,'nozzle_elevation_deg':round(math.degrees(math.asin(axis.z)),2),
+    'nozzle_yaw_deg':round(math.degrees(math.atan2(axis.x,-axis.y)),2),
+    'nozzle_tip_height_m':round(tip.z,3),
+    'foot_spread_start_m':round(width_start,3),
+    'foot_spread_release_m':round(width_release,3)}
 report_file=HERE/'fire_siphoner_report.json'
 backup(report_file);report_file.write_text(json.dumps(report,indent=2),encoding='utf8')
 print('FIRE_SIPHONER',json.dumps({k:{a:v for a,v in value.items() if a!='grip_checks'}
