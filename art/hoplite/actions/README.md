@@ -14,6 +14,20 @@ The Hoplite's animations, built in stages with the method in
   right hand holds the spear in grip-wrap's power grip
   (`../../shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json`)
   in every state.
+- **Stage B3, the author's review of B2 (2026-09-26, night shift):** the nine revisions in
+  `../../NIGHT_SHIFT.md` ("Hoplite"), one at a time, next to B2 (B2's files are kept).
+
+## B3 states
+
+Every B3 builder imports `b3_common.py` after `b2_common.py`: it writes `b3/<state>.json` and renders
+into `_work/b3/`; `py -3 art/hoplite/actions/b1_sheet.py <state> b3` composes
+`review/b3_<state>_sheet.png`. The right hand takes its digits from
+`grip/power_grip_hand_local_b3.json` (below); the palm socket, knuckle row and straight-wrist channel
+are grip-wrap's, so B2's grip checks apply unchanged.
+
+| Item | Builder | What changed | Checks | Review |
+|---|---|---|---|---|
+| 1. Pinky | `b3_grip_pinky.py`, `b3_idle.py` | The pinky was nearly straight (knuckle 9.7 deg from straight, middle phalanx 21.5 mm off the shaft). Now curled 32 / 80 / 60 deg from straight (knuckle, middle, end), the knuckle turned 15 deg so it wraps round the shaft's side; every other digit unchanged. `grip/power_grip_hand_local_b3.json` is grip-wrap's file with the pinky replaced; the idle is B2's motion with it (body keys identical) | enclosure gate PASS: pinky overlap 1.84 mm (limit 2), middle pad 7.4 mm (ring 8.2), sweep 94 -> 135 deg; idle wrist 4.5, knuckle row 0.0 | `review/b3_pinky_hands.png`, `review/b3_idle_sheet.png`, `review/b3_idle_game_timing_40fps.mp4` |
 
 ## B2 states
 
