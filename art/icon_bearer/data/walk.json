@@ -269,6 +269,9 @@
    1.1799999475479126
   ],
   "swing_share": 0.12,
+  "pole_tilt_deg": 0.0,
+  "lean_deg": null,
+  "pelvis_up_m": 0.0,
   "icon": {
    "grip_z": 0.3,
    "pole_r": 0.021,
@@ -290,9 +293,9 @@
     0.8799999952316284
    ],
    "blade": [
-    0.07000000029802322,
+    0.12999999523162842,
     0.41999998688697815,
-    -0.9049999713897705
+    -0.8999999761581421
    ]
   },
   "checks": {
@@ -728,6 +731,7 @@
      "lowest_mm": 1.0
     }
    ],
+   "ankle_height_max_m": 0.331,
    "upright": {
     "turn_deg": {
      "spine_01": 1.71,
@@ -746,7 +750,7 @@
     "finger_heads_mirror_mm": 2.13
    }
   },
-  "carrier": "slots 0-127 (+x), 16 phases x 8 facings; x frames halfway between phases"
+  "carrier": "slots 0-127 (+x), 16 phases x 8 facings, x frames halfway between phases; about 2 updates a phase (32 a cycle)"
  },
  "actions": {
   "Icon_Bearer_Walk": {

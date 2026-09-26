@@ -18,6 +18,7 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
 | State | Carrier slots | Builder | Data | Review |
 |---|---|---|---|---|
 | Walk | 0-127 + x (16 phases + 16 x) | `ib_walk.py` | `data/walk.json` | `review/walk_sheet.png`, `review/ib_walk_game_timing_40fps.mp4` |
+| Run | 1472-1599 + x (16 phases + 16 x) | `ib_run.py` | `data/run.json` | `review/run_sheet.png`, `review/ib_run_game_timing_40fps.mp4` |
 
 Run from the repository root (Blender 4.4, headless), then compose the sheet:
 
@@ -33,4 +34,12 @@ Hoplite B3 walk's method). The right arm keeps 70 % of the donor's swing. The le
 at his left side, forward of the hip, with 12 % of the donor's hand swing; the pole stays vertical. The
 fist's turn on the pole and the elbow swivel are fitted by a smooth loop, and every sample is solved
 again at them. The fist sits where the upper arm hangs and the forearm is level, so the wrist stays
-straight.
+straight. The movie shows each phase and each x frame for 1 update (32 a cycle, the carrier's walk).
+
+## Run
+
+The same build (`ib_walk.build`) on UAL1 Jog_Fwd_Loop as a steady run: 55 % of the clip's leg motion,
+the hips 6 cm higher than its crouch, the torso leaning 8 deg, the pole tipped 8 deg forward and the fist
+3 cm higher. The stride is 2.2 m a cycle, about twice the walk's, as the carrier moves him four tiles a
+run cycle against two a walk cycle. The movie shows each phase for 2 updates and each x frame for 1
+(48 a cycle).

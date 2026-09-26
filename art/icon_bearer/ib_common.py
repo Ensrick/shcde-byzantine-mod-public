@@ -121,8 +121,9 @@ def build_scabbard(ctx, name="IB_Scabbard"):
 
 
 # the sword's grip and blade direction standing: the hilt low and forward at the left hip, below and in front
-# of the left elbow (which hangs at the side while the fist holds the icon), the blade 25 deg back
-SWORD_AT = {"grip": uvec(fwd=0.08, right=-0.22, up=0.88), "blade": uvec(fwd=-0.42, right=-0.07, up=-0.905)}
+# of the left elbow (which hangs at the side while the fist holds the icon), the blade 25 deg back and a
+# little out, clear of the calf as the leg swings back in the run
+SWORD_AT = {"grip": uvec(fwd=0.08, right=-0.22, up=0.88), "blade": uvec(fwd=-0.42, right=-0.13, up=-0.90)}
 
 
 def attach_sword(ctx):
