@@ -1,0 +1,84 @@
+{
+  "schema": "byzantine_preview_installed/1",
+  "installed": true,
+  "name": "Byzantine animation preview",
+  "version": "0.1.0",
+  "installedAt": "2026-09-26T02:57:42-05:00",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "scriptExtender": "2.10.1",
+  "sourceCommit": "3f10a220ff3a1acab8dccf9ede0f31afa00e3258",
+  "uncommittedSourceChanges": [],
+  "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
+  "files": [
+    {
+      "path": "ByzantinePreview.dll",
+      "sha256": "E0596AAD8B4F98A8D15DA52F9032247C482108208B5F52F5576649294F7DF778",
+      "bytes": 24576
+    },
+    {
+      "path": "info.json",
+      "sha256": "992FB01D600DD36E2644A25A8726B0DD158D4D2B11491568C9B7959440F1FB45",
+      "bytes": 344
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
+      "sha256": "31AA3B0B0F7953CDBC594E03D582B70E54EC507069AB11CCF11200269D339885",
+      "bytes": 64003
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\manifest.json",
+      "sha256": "85234AC7CC811BC1D8AA324B69F47D17F295A027F710FA71056A3B3B431F351E",
+      "bytes": 1264
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
+      "sha256": "60E8E09A046C903EFE11F4227585E44D90ED7EACFA926BA0F4D4EA7A973E5CCB",
+      "bytes": 3093792
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page0.png",
+      "sha256": "F1293E9A01F154FA5844D5C3029A06B15F81F89E04840795FF54704277830B3C",
+      "bytes": 9253790
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
+      "sha256": "7BBFB101008B7AD383197FC9C89EC7970F07FD21FC33BAFFC9F21140E9C33C77",
+      "bytes": 221498
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page1.png",
+      "sha256": "00A0BD6352DFD8CE1ADF781125A15CC4E21CB73BBABD1FD5C1428A8D1ACE27ED",
+      "bytes": 609127
+    }
+  ],
+  "units": [
+    {
+      "unit": "Hoplite",
+      "file": "body_pikeman",
+      "frames": 1142,
+      "inBetweens": 128,
+      "pages": 2,
+      "source": {
+        "index": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\index\\atlas.json",
+        "indexSha256": "98F71384E5A28205C62BDA235CA67A6FC1A4A6F423D785D12B785E785EEC97B2",
+        "atlasSha256": "ED3AADD173ADEFD4B8F31055DB64BCD3C60716DFF5C4D7CDA8FF2A3A3E16DC4F",
+        "maskSha256": "3DCA3D1593264D8E86BD4CA73A3A40D63D61F1B913B9A6AA767BFAF6AABE4C57"
+      }
+    }
+  ],
+  "config": {
+    "path": "BepInEx\\config\\ByzantinePreview.cfg",
+    "createdByThisInstall": false,
+    "existedBeforePreview": false,
+    "sha256": "CDA155F5198E53F42975C427322C1FEC2E7CCAA5F855799EED8A46C1C4EE0282"
+  },
+  "backup": "runtime\\preview\\backups\\20260926-025742-install",
+  "replacedEarlierInstall": true,
+  "validation": {
+    "build": "0 warnings, 0 errors (--no-incremental)",
+    "offlineChecks": "32 passed, 0 failed",
+    "otherFilesCompared": 476,
+    "otherFilesChanged": []
+  },
+  "gameStarted": false
+}
