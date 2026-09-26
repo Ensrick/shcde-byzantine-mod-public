@@ -32,7 +32,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 
 | Animation | Hoplite | Vanguard | Sentinel | Cataphract | Border Rider | Icon Bearer | Varangian | Fire Siphoner | Lord |
 |---|---|---|---|---|---|---|---|---|---|
-| Carrier | Pikeman | Skirmisher | Archer | Horse Archer | Horse Archer | Bedouin healer | Swordsman | Fire Thrower | Lord |
+| Carrier | Pikeman | Skirmisher | Archer | Knight | Horse Archer | Bedouin healer | Swordsman | Fire Thrower | Lord |
 | Carrier measured | yes | ? | mostly | ? | ? | ? | melee only | ? | ? |
 | Walk | DONE | ? | TODO | ? | ? | ? | ? | ? | ? |
 | Run | N/A | ? | TODO | ? | ? | ? | ? | ? | ? |
@@ -58,7 +58,7 @@ Hoplite details: `hoplite/actions/README.md`; all states in `hoplite/actions/Hop
 | Hoplite | Spear + large shield | `shaft_1h` spear, shield strap (done) |
 | Vanguard | 3 javelins + sword + teardrop kite shield, lamellar (2026-09-26) | javelin in the throwing hand while any are ready, spares in the shield hand; sword in hand at 0. Every javelin-holding state is rendered **4 times (3 / 2 / 1 / 0 javelins)**; javelin throw; melee always with the sword (author). Working assumption: in melee the remaining javelins sit in the shield hand, so melee also needs the 4 count variants |
 | Sentinel | Bow + hand axe (small shield undecided) | `bow` draw and carry, `shaft_1h` axe |
-| Cataphract | Bow + mace (lance variant open) | rider: `bow`, mace, lance |
+| Cataphract | Mace + heavy armour, no bow (lance variant open) | rider: mace, lance |
 | Border Rider | Bow + lance + small shield | rider: `bow`, lance, small shield |
 | Icon Bearer | Sword + icon | icon held (left), sword (right) |
 | Varangian | Two-handed axe (+ shield) | `shaft_2h` axe, shield slung when fighting |
