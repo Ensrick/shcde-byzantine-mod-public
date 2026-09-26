@@ -1,0 +1,25 @@
+{
+  "checks": "8 facings: unchanged silhouette, mask alpha, no tint on shadow, mask B=0, team coverage",
+  "sample_pixels": [
+    {
+      "facing": 1,
+      "existing_team_pixels": 38,
+      "candidate_team_pixels": 677
+    },
+    {
+      "facing": 3,
+      "existing_team_pixels": 1090,
+      "candidate_team_pixels": 1347
+    },
+    {
+      "facing": 5,
+      "existing_team_pixels": 949,
+      "candidate_team_pixels": 1284
+    },
+    {
+      "facing": 7,
+      "existing_team_pixels": 0,
+      "candidate_team_pixels": 584
+    }
+  ]
+}

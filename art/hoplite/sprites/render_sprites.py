@@ -223,6 +223,30 @@ def image_mean_luminance(img):
     return float((rgb @ np.array([0.2126, 0.7152, 0.0722])).mean())
 
 
+def select_region_faces(obj, reg):
+    """Intersect optional material, skin-group and polygon-size selectors on a render-copy mesh."""
+    mesh = obj.data
+    sel = np.ones(len(mesh.polygons), dtype=bool)
+    assert any(k in reg for k in ("material", "vertex_group", "polygon_vertex_count")), reg
+    if "material" in reg:
+        idx = [i for i, m in enumerate(mesh.materials) if m and m.name == reg["material"]]
+        assert idx, f"{obj.name} has no material {reg['material']}"
+        mats = np.zeros(len(mesh.polygons), dtype=np.int32)
+        mesh.polygons.foreach_get("material_index", mats)
+        sel &= np.isin(mats, idx)
+    if "vertex_group" in reg:
+        g = obj.vertex_groups[reg["vertex_group"]].index
+        w = np.zeros(len(mesh.vertices))
+        for v in mesh.vertices:
+            for e in v.groups:
+                if e.group == g:
+                    w[v.index] = e.weight
+        sel &= np.array([all(w[i] >= reg.get("min_weight", 0.5) for i in p.vertices) for p in mesh.polygons])
+    if "polygon_vertex_count" in reg:
+        sel &= np.array([len(p.vertices) == reg["polygon_vertex_count"] for p in mesh.polygons])
+    return sel
+
+
 def mark_team_region(ctx, tcfg):
     """Face attribute sprite_team = 1 on the configured team faces; returns {material: faces} touched."""
     touched, report = {}, []
@@ -232,20 +256,10 @@ def mark_team_region(ctx, tcfg):
         attr = mesh.attributes.get("sprite_team") or mesh.attributes.new("sprite_team", "FLOAT", "FACE")
         vals = np.zeros(len(mesh.polygons), dtype=np.float32)
         attr.data.foreach_get("value", vals)
-        if "material" in reg:
-            idx = [i for i, m in enumerate(mesh.materials) if m and m.name == reg["material"]]
-            assert idx, f"{reg['object']} has no material {reg['material']}"
-            mats = np.zeros(len(mesh.polygons), dtype=np.int32)
-            mesh.polygons.foreach_get("material_index", mats)
-            sel = np.isin(mats, idx)
-        else:
-            g = obj.vertex_groups[reg["vertex_group"]].index
-            w = np.zeros(len(mesh.vertices))
-            for v in mesh.vertices:
-                for e in v.groups:
-                    if e.group == g:
-                        w[v.index] = e.weight
-            sel = np.array([all(w[i] >= reg.get("min_weight", 0.5) for i in p.vertices) for p in mesh.polygons])
+        sel = select_region_faces(obj, reg)
+        assert sel.any(), f"empty team-colour region: {reg}"
+        if "expected_faces" in reg:
+            assert int(sel.sum()) == reg["expected_faces"], f"team-colour topology changed: {reg}"
         vals[sel] = 1.0
         attr.data.foreach_set("value", vals)
         mesh.update()
@@ -255,6 +269,25 @@ def mark_team_region(ctx, tcfg):
             touched[mat.name] += 1
         report.append({**reg, "faces": int(sel.sum()), "of": len(mesh.polygons)})
     return touched, report
+
+
+def remap_render_materials(specs):
+    """Reassign selected faces only in Blender's unsaved render copy, after team faces are marked."""
+    report = []
+    for reg in specs:
+        obj = bpy.data.objects[reg["object"]]
+        mesh = obj.data
+        target = mesh.materials.find(reg["to_material"])
+        assert target >= 0, f"{obj.name} has no target material {reg['to_material']}"
+        selected = select_region_faces(obj, reg)
+        assert selected.any(), f"empty render material override: {reg}"
+        if "expected_faces" in reg:
+            assert int(selected.sum()) == reg["expected_faces"], f"material-override topology changed: {reg}"
+        for index in np.nonzero(selected)[0]:
+            mesh.polygons[int(index)].material_index = target
+        mesh.update()
+        report.append({**reg, "faces": int(selected.sum()), "of": len(mesh.polygons)})
+    return report
 
 
 def neutralize_team(material, albedo):
@@ -598,7 +631,8 @@ class DigExtras:
 def fingerprint(cfg, preset, samples, block_meta, extra):
     body = json.dumps({"render": cfg["render"], "camera": cfg["camera"], "canvas": cfg["canvas"],
                        "px_per_m": cfg["px_per_m"], "ground_z": cfg["ground_z"], "shadow": cfg["shadow"],
-                       "team": cfg["team_colour"], "lighting": cfg["lighting"]["presets"][preset], "preset": preset,
+                       "team": cfg["team_colour"], "render_material_overrides": cfg.get("render_material_overrides", []),
+                       "lighting": cfg["lighting"]["presets"][preset], "preset": preset,
                        "samples": samples, "block": block_meta, "extra": extra}, sort_keys=True)
     return hashlib.sha256(body.encode()).hexdigest()
 
@@ -624,7 +658,10 @@ def main():
     setup_render(cfg, samples)
     cam = Camera(cfg)
     touched, regions = mark_team_region(ctx, cfg["team_colour"])
-    neutral = [neutralize_team(bpy.data.materials[m], cfg["team_colour"]["neutral_albedo"]) for m in touched]
+    material_overrides = remap_render_materials(cfg.get("render_material_overrides", []))
+    albedo_by_material = cfg["team_colour"].get("neutral_albedo_by_material", {})
+    neutral = [neutralize_team(bpy.data.materials[m], albedo_by_material.get(m, cfg["team_colour"]["neutral_albedo"]))
+               for m in touched]
     for o in bpy.data.objects:
         if o.name in SHIELD_PARTS:
             o["sprite_shield"] = 1.0
@@ -657,6 +694,7 @@ def main():
               "palm_socket": b2.PALM, "spear_moved_to_palm_mm": moved, "camera": cam.info(),
               "render": dict(cfg["render"], samples=samples), "shadow": cfg["shadow"], "mask": cfg["mask"],
               "team_colour": {"status": cfg["team_colour"]["status"], "regions": regions, "neutral": neutral},
+              "render_material_overrides": material_overrides,
               "atlas_pixels_per_unit": cfg["atlas"]["pixels_per_unit"], "blender": bpy.app.version_string,
               # the builders whose constructors rebuild per-state objects (arrow, blood, shovel, soil)
               "b2_death_sha256": sha256(ACTIONS / "b2_death.py"), "b2_dig_sha256": sha256(ACTIONS / "b2_dig.py")}
