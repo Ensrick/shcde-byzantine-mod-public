@@ -1,0 +1,202 @@
+{
+  "action": "Fire_Siphoner_Walk",
+  "source": "Byzantine_Walk_Carry (base rig, world-space retargeted)",
+  "carrier": {
+    "slots": "0-127 + 0x-127x",
+    "primary_phases": 16,
+    "inbetweens": 16,
+    "facings": 8,
+    "updates_per_phase_about": 3
+  },
+  "primary_frames": [
+    1,
+    3,
+    5,
+    7,
+    9,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    23,
+    25,
+    27,
+    29,
+    31
+  ],
+  "inbetween_frames": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32
+  ],
+  "sample_times": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0,
+    21.0,
+    22.0,
+    23.0,
+    24.0,
+    25.0,
+    26.0,
+    27.0,
+    28.0,
+    29.0,
+    30.0,
+    31.0
+  ],
+  "stride_m": 1.284,
+  "metrics": {
+    "samples": 32,
+    "active_body_bones": 16,
+    "max_step_deg": 24.82,
+    "loop_seam_deg": 11.35,
+    "right_elbow": {
+      "step_mm_max": 0.0,
+      "step_at": [
+        8,
+        9
+      ],
+      "step_mm_median": 0.0,
+      "kink_mm_max": 0.0,
+      "forearm_turn_step_deg_max": 0.0
+    },
+    "left_elbow": {
+      "step_mm_max": 0.4,
+      "step_at": [
+        19,
+        20
+      ],
+      "step_mm_median": 0.2,
+      "kink_mm_max": 0.1,
+      "forearm_turn_step_deg_max": 0.08
+    },
+    "grip": {
+      "right_wrist_deg_max": 0.0,
+      "left_wrist_deg_max": 7.88,
+      "knuckle_deg_max": 0.0,
+      "left_support_miss_mm_max": 0.0
+    },
+    "feet": {
+      "plants": {
+        "l": [
+          [
+            1,
+            15
+          ]
+        ],
+        "r": [
+          [
+            17,
+            31
+          ]
+        ]
+      },
+      "pelvis_drop_max_mm": 3.9,
+      "planted_drift_before_mm": 20.9,
+      "sole_min_mm": 1.0,
+      "planted_drift_mm": 0.0
+    }
+  },
+  "first_pass_left_roll_deg": [
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    112.5,
+    112.5,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    112.5,
+    112.5,
+    117.5,
+    117.5,
+    117.5,
+    115.0,
+    115.0,
+    115.0,
+    115.0,
+    115.0
+  ],
+  "first_pass_left_swivel_deg": [
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -148.0,
+    -148.0,
+    -148.0,
+    -148.0,
+    -148.0,
+    -148.0,
+    -148.0,
+    -148.0,
+    -146.0,
+    -146.0,
+    -148.0,
+    -148.0,
+    -148.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0,
+    -146.0
+  ]
+}

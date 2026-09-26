@@ -83,3 +83,10 @@
 - Review: `art/vanguard/review/deaths_sheet.png` and `art/vanguard/review/deaths_game_timing_40fps.mp4` (243 frames at 40 fps, one pass of all three 81-update blocks). The sheet shows key phases from game camera facings 1 and 3 plus three-quarter views.
 - Validation: 21 active body bones in each fall; maximum phase turn 39.64° for the backward falls and 33.97° forward. The lowest solid body point is 1 mm above ground after fitting the Vanguard lamellar; all dropped props settle at least 6 mm above ground. Right wrist bend and knuckle-to-weapon angle are 0° through the held phases checked. Shield releases at phase 2, spares at 3 and right-hand weapon at 6, with five-phase landings.
 - Unsure: the carrier has one death block per cause rather than a block for each kit, so a kill in a mismatched kit can change visible equipment at the state boundary. The cause mapping is inferred from the static carrier analysis, not a live trace. No game was launched; no team colour or sprites were made.
+
+## Third list, 1. Fire Siphoner walk — complete
+
+- Added `Fire_Siphoner_Walk` to the existing actions blend: a heavy, steady two-hand carry with 16 primary phases, 16 halfway `x` poses, and eight Fire Thrower facings. The already retargeted upright walk drives the whole body; both soles lock through planted intervals and the support glove follows the side rail without elbow jitter. Rest and corrected aim remain as authored.
+- Review: `art/fire_siphoner/review/walk_sheet.png` and `walk_game_timing_40fps.mp4` (96 frames at 40 fps, two cycles). The sheet shows game facings 1 and 3 at 57.37 px/m plus three-quarter keys.
+- Validation: 16 moving body bones, 0 mm planted drift, 1.0 mm minimum sole clearance, 24.82° largest 32-sample joint step, right/left elbow steps 0.0/0.4 mm, right wrist and knuckle error 0°, left wrist 7.88°, support-grip miss 0 mm. The stride is 1.284 m per 1.2-second native cycle.
+- Choice: the stock walk and `x` display cadence has only been inferred offline. The review holds each primary pose for two updates and each `x` for one to approximate three updates per phase. No game was launched; no team colour or sprites were made.

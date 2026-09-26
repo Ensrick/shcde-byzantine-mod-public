@@ -6,6 +6,7 @@
 |---|---|---|---|
 | `Fire_Siphoner_Rest` | UAL2 `Idle_Lantern_Loop` | Standing rest phases 16–40, slots 655–679, 4 updates per entry | `review/rest_sheet.png`, `review/rest_game_timing_40fps.mp4` |
 | `Fire_Siphoner_Aim` | UAL1 `Idle_Loop` with a braced two-hand lift | Ranged phases 1–32, slots 384–639; phase 19 is the stock projectile release beat | `review/aim_sheet.png`, `review/aim_game_timing_40fps.mp4` |
+| `Fire_Siphoner_Walk` | The base rig's upright, world-space retargeted walk, with planted feet and a steady two-hand carry | Walk phases 0–15 plus 16 halfway `x` poses, eight facings, slots 0–127 plus `x` | `review/walk_sheet.png`, `review/walk_game_timing_40fps.mp4` |
 
 The clips were retargeted in world space through `anim_cookbook.retarget_action`, then layered over the upright outfit stance. Both action loops move the body and keep the feet planted. The aim review MP4 uses the carrier's 7-update prepare, 2-update aiming, and 3-update recovery holds, including the long phase-32 hold. `review/hand_grip_sheet.png` checks the new two-hand grip. `fire_siphoner_report.json` records per-phase body, wrist, knuckle, and socket measurements.
 
@@ -22,3 +23,11 @@ py -3 art/fire_siphoner/compose_fire_siphoner.py
 ```
 
 To render only the corrected aim review, pass `-ScriptArgs '--aim-only'` to the render command before running the composer.
+
+The core states append to this blend rather than rebuilding the approved rest and aim. From the repository root:
+
+```powershell
+pwsh -NoProfile -File art/fire_siphoner/run_blender.ps1 -Script art/fire_siphoner/build_walk.py -Tag fire_walk_build
+pwsh -NoProfile -File art/fire_siphoner/run_blender.ps1 -Script art/fire_siphoner/render_core.py -Tag fire_walk_render -ScriptArgs walk
+py -3 art/fire_siphoner/compose_core.py walk
+```
