@@ -21,8 +21,10 @@ portable offsets.
 | Ladder start `0x1988F0` | Entry uses `RCX` for the manager and `EDX` for the index. Its class-1 path saves the previous state and writes 104. | Observe the transition; do not synthesize state 104 from managed code. |
 | Shared ladder update `0x19AB10` | Entry reads both `RCX` (manager) and `EDX` (index). The common-loop call at `0x1841D6` receives `EDX` from the current-unit index loaded at `0x1841B9`. | The decompiler's one-argument call is incomplete; a one-argument detour would corrupt the call. |
 
-The class-1 lookup is also called from `0x182750`, outside the connection
-selector. Its purpose and effect on a tagged Pikeman have not been proven.
+The connection selector calls the permission lookup at `0xDF7BE` and
+`0xDF915`. A separate caller at `0x182750` uses class 1 while checking a set
+of selected units before a command. Its exact user-visible effect on a tagged
+Pikeman has not been proven.
 Returning permission for every class-1 query on a tagged unit may affect more
 than route selection. Inspect and trace this caller before any permission
 detour. All hook entry bytes, targets, calling conventions, and field offsets
