@@ -48,7 +48,7 @@ namespace ByzantinePreview
         private HUD_Main attached;
         private Grid root, panel;
         private Button toggle;
-        private bool expanded = true, failed;
+        private bool expanded = true, failed, previewPanelWasVisible;
 
         internal EditorButtons(ManualLogSource log, List<Entry> entries, HoplitePlacement hoplites)
         {
@@ -65,14 +65,29 @@ namespace ByzantinePreview
             {
                 if (viewModelField == null) throw new MissingFieldException(nameof(MainViewModel), "instance");
                 MainViewModel vm = ViewModel();
-                if (vm == null) { hoplites?.Sync(false); return; }
+                if (vm == null)
+                {
+                    hoplites?.Sync(false);
+                    SpriteSwap.CancelHopliteCelebratePreview();
+                    previewPanelWasVisible = false;
+                    return;
+                }
                 if (vm.HUDmain != null && !ReferenceEquals(vm.HUDmain, attached)) Attach(vm.HUDmain);
-                if (toggle == null) { hoplites?.Sync(false); return; }
+                if (toggle == null)
+                {
+                    hoplites?.Sync(false);
+                    SpriteSwap.CancelHopliteCelebratePreview();
+                    previewPanelWasVisible = false;
+                    return;
+                }
                 bool show = vm.IsMapEditorMode && vm.Show_HUD_Main && vm.MEMode == 1 && IsTroopTab(vm.SubMode, vm.buildScreenID);
                 hoplites?.Sync(show);
+                bool panelVisible = show && expanded;
+                if (previewPanelWasVisible && !panelVisible) SpriteSwap.CancelHopliteCelebratePreview();
+                previewPanelWasVisible = panelVisible;
                 toggle.Visibility = show ? Visibility.Visible : Visibility.Hidden;
                 toggle.Content = (expanded ? "- " : "+ ") + "Preview";
-                panel.Visibility = show && expanded ? Visibility.Visible : Visibility.Hidden;
+                panel.Visibility = panelVisible ? Visibility.Visible : Visibility.Hidden;
             }
             catch (Exception ex)
             {
@@ -98,9 +113,10 @@ namespace ByzantinePreview
             toggle.FontSize = 11;
             toggle.Margin = new Thickness(ToggleLeft, ToggleTop, 0, 0);
             toggle.Click += delegate { expanded = !expanded; };
+            bool hasHoplite = hoplites != null && entries.Exists(e => e.Label == "Hoplite");
             panel = new Grid
             {
-                Width = 4 + ButtonStep * entries.Count, Height = PanelHeight,
+                Width = 4 + ButtonStep * (entries.Count + (hasHoplite ? 1 : 0)), Height = PanelHeight,
                 Margin = new Thickness(PanelLeft, PanelTop, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
                 Background = new SolidColorBrush(Color.FromArgb(248, 35, 42, 30)),
@@ -114,6 +130,14 @@ namespace ByzantinePreview
                 button.Click += delegate { Place(placed); };
                 row.Children.Add(button);
             }
+            if (hasHoplite)
+            {
+                Button victory = MakeButton("Cheer", ButtonWidth, ButtonHeight);
+                victory.Visibility = Visibility.Visible;
+                victory.Margin = new Thickness(0, 0, ButtonStep - ButtonWidth, 0);
+                victory.Click += delegate { PreviewVictory(); };
+                row.Children.Add(victory);
+            }
             panel.Children.Add(row);
             Panel.SetZIndex(toggle, 100);
             Panel.SetZIndex(panel, 100);
@@ -125,6 +149,8 @@ namespace ByzantinePreview
 
         private void Detach()
         {
+            SpriteSwap.CancelHopliteCelebratePreview();
+            previewPanelWasVisible = false;
             hoplites?.Sync(false);
             if (root != null)
             {
@@ -141,6 +167,7 @@ namespace ByzantinePreview
         {
             try
             {
+                SpriteSwap.CancelHopliteCelebratePreview();
                 MainViewModel vm = ViewModel();
                 if (vm == null || !vm.IsMapEditorMode || EditorDirector.instance == null) return;
                 if (entry.Label == "Hoplite")
@@ -160,6 +187,23 @@ namespace ByzantinePreview
             {
                 if (loggedOnce.Add("error:" + entry.Label))
                     log.LogWarning($"{entry.Label} button could not arm the editor's {entry.Carrier} tool: {ex.Message}");
+            }
+        }
+
+        private void PreviewVictory()
+        {
+            try
+            {
+                MainViewModel vm = ViewModel();
+                if (vm == null || !vm.IsMapEditorMode || !vm.Show_HUD_Main || vm.MEMode != 1 ||
+                    !IsTroopTab(vm.SubMode, vm.buildScreenID) || !expanded || hoplites == null) return;
+                SpriteSwap.PreviewHopliteCelebrate();
+            }
+            catch (Exception ex)
+            {
+                SpriteSwap.CancelHopliteCelebratePreview();
+                if (loggedOnce.Add("victory-preview-error"))
+                    log.LogWarning("Hoplite victory preview could not start: " + ex.Message);
             }
         }
 

@@ -64,6 +64,31 @@ namespace ByzantinePreview
             }
         }
 
+        /// <summary>
+        /// Read a live, exact-tagged Hoplite's direction for a visual-only action. A recycled unit
+        /// slot or a dead Pikeman cannot inherit the temporary preview. Selection is returned so
+        /// the renderer can stop if it changes after the preview begins; starting selected is fine.
+        /// </summary>
+        internal unsafe bool TryReadIdlePreviewFacing(int unitId, int expectedGlobal, out int facing,
+            out bool selected)
+        {
+            facing = 0;
+            selected = false;
+            if (unitId <= 0 || expectedGlobal <= 0) return false;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)expectedGlobal ||
+                    unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                    unit->r_AliveState != AliveState.IsAlive ||
+                    (unit->r_AIState != 0 && unit->r_AIState != 1 && unit->r_AIState != 2) ||
+                    !identities.Contains(expectedGlobal)) return false;
+                facing = (int)unit->r_Direction & 7;
+                selected = unit->r_UnitSelected != 0;
+                return true;
+            }
+        }
+
         internal unsafe void Install()
         {
             if (saveRegistered) throw new InvalidOperationException("Hoplite placement is already installed.");

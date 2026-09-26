@@ -35,6 +35,7 @@ internal static class Program
         Console.WriteLine($"game: {game}\npreview: {preview}");
 
         CheckHopliteIdentities();
+        CheckHopliteCelebrateSequence();
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
@@ -84,6 +85,22 @@ internal static class Program
         loaded.Remove(111);
         loaded.Clear();
         Report(loaded.Count == 0 && !loaded.Contains(333), "Deleted and reset Hoplite tags are removed");
+    }
+
+    private static void CheckHopliteCelebrateSequence()
+    {
+        var expected = new[] { 1, 2, 3, 4, 3, 2, 1, 2, 3, 4, 3, 2,
+                               5, 5, 6, 6, 7, 7, 8, 8, 5, 5, 6, 6, 7, 7, 8, 8 };
+        bool exact = HopliteCelebrateSequence.TotalUpdates == expected.Length * 5;
+        for (int update = 0; update < HopliteCelebrateSequence.TotalUpdates; update++)
+            for (int facing = 0; facing < 8; facing++)
+                exact &= HopliteCelebrateSequence.TrySlot(update, facing, out int slot) &&
+                         slot == 120 + 8 * expected[update / 5] + facing;
+        exact &= !HopliteCelebrateSequence.TrySlot(-1, 0, out _) &&
+                 !HopliteCelebrateSequence.TrySlot(HopliteCelebrateSequence.TotalUpdates, 0, out _) &&
+                 !HopliteCelebrateSequence.TrySlot(0, -1, out _) &&
+                 !HopliteCelebrateSequence.TrySlot(0, 8, out _);
+        Report(exact, "Hoplite visual victory preview follows the exact carrier tables and eight facings");
     }
 
     private static void CheckGameMembers(Md csharp)
