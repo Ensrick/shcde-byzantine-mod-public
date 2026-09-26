@@ -9,8 +9,9 @@ The Hoplite's animations, built in stages with the method in
 - **Stage B1, body motion (this folder, 2026-09-25):** every Pikeman state on the plain shared body,
   fitted to its exact phase budget. Arms and props are placeholders.
 - **Stage B2, equipped (in progress):** the uniform-scale base with helmet, cuirass, shield and spear;
-  weapon-led spear lines and the shield layer. Done: idle, walk, melee (all three pitch blocks). Still
-  to come: prop release in the deaths, the shovel, the arrow variant, celebrate and sit.
+  weapon-led spear lines and the shield layer. Done: idle, walk, melee (all three pitch blocks), the
+  three deaths with prop release (and the arrow variant). Still to come: the shovel dig, celebrate and
+  sit.
 
 ## B2 states
 
@@ -27,6 +28,9 @@ Each sheet ends with an approved-vs-new strip at the game camera (facings 1 and 
 | Melee, level (354-417) | `b2_melee.py` | underarm thrust 1-4 and overhead stab 5-8 on authored spear lines; shield guard | `review/b2_melee_sheet.png`, `review/b2_melee_game_timing_40fps.mp4` |
 | Melee, up (290-353) | `b2_melee.py -- up` | the same lines turned 20 deg up, chest 4 deg back, gaze 12 deg up, shield face 10 deg up | `review/b2_melee_up_sheet.png`, `review/b2_melee_up_game_timing_40fps.mp4` |
 | Melee, down (418-481) | `b2_melee.py -- down` | the same lines turned 20 deg down, chest 6 deg forward, gaze 15 deg down, grip 6 cm higher | `review/b2_melee_down_sheet.png`, `review/b2_melee_down_game_timing_40fps.mp4` |
+| Death, backward (602-793) | `b2_death.py -- back` | Death01 as in B1; shield let go at phase 2 (lands face up at the left by 7), spear at 6 (flat at the right by 11) | `review/b2_death_back_sheet.png`, `review/b2_death_back_game_timing_40fps.mp4` |
+| Death, backward with arrow (794-985) | `b2_death.py -- back_arrow` | the same, with an arrow in the right breast from phase 1 and a blood pool in phase 24 | `review/b2_death_back_arrow_sheet.png`, `review/b2_death_back_arrow_game_timing_40fps.mp4` |
+| Death, forward (986-1177) | `b2_death.py -- forward` | kneel and fall face down as in B1; shield let go at 2, spear at 5; blood pool in 24 | `review/b2_death_forward_sheet.png`, `review/b2_death_forward_game_timing_40fps.mp4` |
 
 B2 method (`b2_common.py`, on top of `b1_common.py`):
 
@@ -46,6 +50,12 @@ B2 method (`b2_common.py`, on top of `b1_common.py`):
   rolled so the elbow bends as a hinge.
 - **Checks:** `prop_overlaps` counts triangle intersections of the spear and shield with the body, the
   other arm and each other (the spear's own grip hand is reported apart).
+- **Dropped props (deaths):** held until their release phase, the spear sliding through the fist so
+  its butt stays off the ground as the body sinks; then the spear tips over its butt and the shield
+  moves off along its face and turns over, both accelerating, until they lie flat on the ground clear
+  of the body. The per-phase prop transforms (armature space) are saved in `b2/death_*.json` for the
+  assembly; `render_views(hook=...)` applies them in the renders. The arrow and the blood pool are
+  built by the script.
 
 ## B1 states
 

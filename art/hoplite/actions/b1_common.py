@@ -885,11 +885,13 @@ def _axes(cam):
 
 
 def _body_points(ctx):
-    return np.vstack([ac.world_mesh(o)[0] for o in ctx.meshes])
+    return np.vstack([ac.world_mesh(o)[0] for o in ctx.meshes if not o.hide_render])
 
 
-def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase", ppm=None, transparent=True):
-    """Render every pose from each view on one fitted canvas per view. Returns the render manifest."""
+def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase", ppm=None, transparent=True,
+                 hook=None):
+    """Render every pose from each view on one fitted canvas per view. Returns the render manifest.
+    `hook(i)`, when given, runs after pose i is applied (B2: released props, per-phase extras)."""
     ppm = dict(PPM, **(ppm or {}))
     setup_render(ctx, transparent)
     cams = {"3q": gk.three_quarter_camera(), "g1": gk.game_camera(name="B1_Game_1"),
@@ -907,8 +909,10 @@ def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase
         bpy.context.view_layer.update()
         right, up = _axes(cam)
         b = [math.inf, -math.inf, math.inf, -math.inf]
-        for pose in poses:
+        for i, pose in enumerate(poses):
             apply_pose(ctx, pose)
+            if hook:
+                hook(i)
             pts = _body_points(ctx)
             u, v = pts @ right, pts @ up
             b = [min(b[0], u.min()), max(b[1], u.max()), min(b[2], v.min()), max(b[3], v.max())]
@@ -923,6 +927,8 @@ def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase
         paths = []
         for i, pose in enumerate(poses):
             apply_pose(ctx, pose)
+            if hook:
+                hook(i)
             path = out_dir / f"{tag}_{view}_{i:02d}.png"
             gk.render_png(cam, path, (w, h))
             paths.append(str(path))
@@ -947,7 +953,7 @@ def head_top_px(ctx, pose, facing=3):
     return round((top - pivot) * PPM["g3"], 1)
 
 
-def render_mp4(ctx, state, poses, sequence, fps=40, loops=3, name=None):
+def render_mp4(ctx, state, poses, sequence, fps=40, loops=3, name=None, hook=None):
     """A three-quarter movie at game timing: `sequence` is [(pose index, updates), ...]; 40 updates
     per second (CARRIER_PIKEMAN.md). Frames are rendered once per pose and repeated by the sequencer."""
     setup_render(ctx, transparent=False)
@@ -955,7 +961,7 @@ def render_mp4(ctx, state, poses, sequence, fps=40, loops=3, name=None):
     ctx.scene.world = world
     world.color = (0.30, 0.31, 0.33)
     manifest = render_views(ctx, state, poses, [str(i) for i in range(len(poses))], views=("mp4",),
-                            tag=f"mp4_{name or state}", transparent=False)
+                            tag=f"mp4_{name or state}", transparent=False, hook=hook)
     frames = manifest["views"]["mp4"]["paths"]
     w, h = manifest["views"]["mp4"]["size"]
     movie = REVIEW / f"{name or state}_game_timing_{fps}fps.mp4"

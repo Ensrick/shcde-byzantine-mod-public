@@ -471,12 +471,14 @@ def approved_poses(ctx, action_name, frames):
     return b1.sample(ctx, bpy.data.actions[action_name], frames)
 
 
-def render_compare(ctx, state, approved, approved_labels, new, new_labels, ppm, title):
+def render_compare(ctx, state, approved, approved_labels, new, new_labels, ppm, title, hook=None):
     """Approved-vs-new strip: both sets rendered on one shared canvas per game facing (1 and 3), so
-    they compare pixel for pixel. Returns a custom sheet block."""
+    they compare pixel for pixel. `hook(i)` runs after pose i (approved first, then new). Returns a
+    custom sheet block."""
     poses = list(approved) + list(new)
     labels = list(approved_labels) + list(new_labels)
-    m = b1.render_views(ctx, state, poses, labels, views=("g1", "g3"), tag="compare", ppm={"g1": ppm, "g3": ppm})
+    m = b1.render_views(ctx, state, poses, labels, views=("g1", "g3"), tag="compare", ppm={"g1": ppm, "g3": ppm},
+                        hook=hook)
     k = len(approved)
     rows = []
     for view, facing in (("g1", "facing 1 (right)"), ("g3", "facing 3 (front)")):
