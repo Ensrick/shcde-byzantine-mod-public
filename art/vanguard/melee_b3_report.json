@@ -1,0 +1,60 @@
+{
+  "source": "art/varangian/b3/data/sword_shield.json",
+  "carrier": "Skirmisher",
+  "contacts": {
+    "sword_thrust": 12,
+    "sword_swing": 28
+  },
+  "actions": {
+    "sword_thrust": {
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "active_body_bones": 17,
+      "max_step_deg": 66.46,
+      "max_step_after_phase": 9,
+      "lead_foot_travel_m": 0.262,
+      "loop_seam_deg": 0.0
+    },
+    "sword_swing": {
+      "frames": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ],
+      "active_body_bones": 18,
+      "max_step_deg": 65.28,
+      "max_step_after_phase": 30,
+      "lead_foot_travel_m": 0.262,
+      "loop_seam_deg": 0.0
+    }
+  }
+}
