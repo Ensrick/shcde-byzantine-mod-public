@@ -7,6 +7,7 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Xml.Linq;
 using ByzantinePreview;
 
 /// <summary>
@@ -35,6 +36,8 @@ internal static class Program
         Console.WriteLine($"game: {game}\npreview: {preview}");
 
         CheckHopliteIdentities();
+        CheckImperialGarrisonHoverLifecycle();
+        CheckImperialGarrisonStrip(game, preview);
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
@@ -85,6 +88,127 @@ internal static class Program
         loaded.Clear();
         Report(loaded.Count == 0 && !loaded.Contains(333), "Deleted and reset Hoplite tags are removed");
     }
+
+    private static void CheckImperialGarrisonStrip(string game, string preview)
+    {
+        string art = Path.GetFullPath(Path.Combine(preview, "..", "..", "art", "ui",
+            "imperial_garrison", ImperialGarrisonLayout.ArtFileName));
+        try
+        {
+            Report(PngSize(art) == (ImperialGarrisonLayout.SourceWidth, ImperialGarrisonLayout.SourceHeight),
+                "Imperial Garrison strip PNG fits the 562x195 Barracks overlay at 2x art scale");
+        }
+        catch (Exception ex) { Fail("Imperial Garrison strip PNG: " + ex.Message); }
+
+        var slots = ImperialGarrisonLayout.Slots;
+        Report(slots.Count == 8 && slots.Select(s => s.Key).Distinct().Count() == 8 &&
+            slots[0].Key == "hoplite" && slots[7].Key == "border_rider" &&
+            ImperialGarrisonLayout.EquipmentResource("gold") == null,
+            "Imperial Garrison catalog has eight distinct bays and omits gold from equipment pockets");
+        Report(Enumerable.Range(0, 8).All(i =>
+            ImperialGarrisonLayout.HitboxX(i) >= 0 &&
+            ImperialGarrisonLayout.HitboxX(i) + ImperialGarrisonLayout.HitboxWidth <= ImperialGarrisonLayout.StripWidth &&
+            ImperialGarrisonLayout.HitboxTop + ImperialGarrisonLayout.HitboxHeight <= ImperialGarrisonLayout.PanelHeight),
+            "All eight recruit hitboxes fit within the left 562x195 strip");
+        Report(!ImperialGarrisonLayout.ShouldDisplay(false, false, true, 1, 123, true) &&
+            !ImperialGarrisonLayout.ShouldDisplay(true, false, true, 1, 123, false) &&
+            !ImperialGarrisonLayout.ShouldDisplay(true, false, false, 1, 123, true) &&
+            !ImperialGarrisonLayout.ShouldDisplay(true, false, true, 1, 0, true) &&
+            ImperialGarrisonLayout.ShouldDisplay(true, false, true, 1, 123, true),
+            "Strip remains dormant without exact-building selection and normal HUD state");
+
+        string xaml = Path.Combine(game, "BepInEx", "plugins", "000shcdese", "Override", "Assets",
+            "GUI", "XAMLResources", "HUD_Buildings.xaml");
+        try
+        {
+            XElement panel = XDocument.Load(xaml).Descendants().FirstOrDefault(e =>
+                e.Name.LocalName == "Grid" && Attr(e, "Name") == "BarracksPanel")
+                ?? throw new InvalidDataException("BarracksPanel not found");
+            XElement[] children = panel.Elements().ToArray();
+            Report(Attr(panel, "Width") == "800" && Attr(panel, "Height") == "195" &&
+                children[0].Name.LocalName == "Image" && Attr(children[0], "Source") == "{StaticResource UI-HUD 005}",
+                "Native Crusader Barracks frame is UI-HUD 005 at 800x195");
+
+            var recruit = children.Where(e => e.Name.LocalName == "Button" &&
+                ImperialGarrisonLayout.NativeRecruitCommands.Contains(Attr(e, "CommandParameter"))).ToArray();
+            var portrait = children.Where(e => e.Name.LocalName == "ToggleButton" &&
+                ImperialGarrisonLayout.NativePortraitNames.Contains(Attr(e, "Name"))).ToArray();
+            var rally = children.Where(e => e.Name.LocalName == "Button" &&
+                ImperialGarrisonLayout.NativeRallyCommands.Contains(Attr(e, "CommandParameter"))).ToArray();
+            Report(recruit.Length == 7 && portrait.Length == 7 && rally.Length == 7 &&
+                recruit.All(e => Attr(e, "Opacity") == null) && portrait.All(e => Attr(e, "Opacity") == null) &&
+                rally.All(e => Attr(e, "Opacity") == null),
+                "Native Barracks has seven recruit, portrait and rally controls without opacity bindings");
+
+            XElement help = children.Single(e => Attr(e, "Name") == "BuildingBarracksHelpButton");
+            Report(Attr(help, "Width") == "19" && Attr(help, "Height") == "19" &&
+                Attr(help, "Margin")?.Replace(" ", "") == "546,0,0,4",
+                "Native help button keeps its position and can be raised above the strip");
+
+            var goods = children.Where(e => e.Name.LocalName == "Image" &&
+                Attr(e, "Width") == "50" && Attr(e, "Height") == "52").ToArray();
+            var counts = children.Where(e => e.Name.LocalName == "TextBlock" &&
+                Attr(e, "Width") == "50" && Attr(e, "Margin")?.Replace(" ", "").EndsWith(",-5") == true).ToArray();
+            Report(Enumerable.Range(0, ImperialGarrisonLayout.NativeEquipmentCount).All(i =>
+                goods.Count(e => Attr(e, "Margin")?.Split(',')[0] == ImperialGarrisonLayout.NativeEquipmentX(i).ToString()) == 2 &&
+                counts.Count(e => Attr(e, "Margin")?.Split(',')[0] == ImperialGarrisonLayout.NativeEquipmentX(i).ToString()) == 1) &&
+                goods.Any(e => Attr(e, "Opacity")?.StartsWith("{Binding ") == true),
+                "Nine native goods pockets have two bound images and one count; bound opacity is left untouched");
+            Report(new[] { "TroopCostsText", "TroopHelpText", "TroopNameText", "FreePeasantText" }.All(name =>
+                children.Any(e => Attr(e, "Name") == name && Attr(e, "Panel.ZIndex") == "1")),
+                "Native top cost/name/help text has ZIndex 1 above the appended strip");
+        }
+        catch (Exception ex) { Fail("Barracks XAML layout check: " + ex.Message); }
+
+        string atlas = Path.Combine(game, "BepInEx", "plugins", "000shcdese", "Override", "Assets",
+            "GUI", "Sprites", "UI-MasterAtlas.xaml");
+        try
+        {
+            var resourceKeys = XDocument.Load(atlas).Descendants()
+                .Where(e => e.Name.LocalName == "CroppedBitmap")
+                .Select(e => Attr(e, "Key")).ToHashSet();
+            Report(slots.SelectMany(s => s.Requirements).Select(ImperialGarrisonLayout.EquipmentResource)
+                    .Where(key => key != null).Distinct().All(resourceKeys.Contains),
+                "Every physical-goods slot icon has a native CroppedBitmap resource key");
+        }
+        catch (Exception ex) { Fail("Imperial Garrison atlas resource check: " + ex.Message); }
+    }
+
+    private static void CheckImperialGarrisonHoverLifecycle()
+    {
+        var lease = new ImperialGarrisonHoverLease();
+        var calls = new List<string>();
+        var original = new object();
+        var replacement = new object();
+        Action<int, string, bool> callback = (id, key, enter) =>
+            calls.Add(id + ":" + key + ":" + (enter ? "enter" : "leave"));
+        lease.Enter(original, 71, "hoplite", callback);
+        lease.Enter(original, 71, "hoplite", callback);
+        lease.ReleaseIfOwnerChanged(original);
+        lease.ReleaseIfOwnerChanged(replacement);
+        lease.Release();
+        lease.Enter(replacement, 72, "sentinel", callback);
+        lease.Exit("hoplite");
+        lease.Exit("sentinel");
+        lease.Release();
+        Report(calls.SequenceEqual(new[]
+        {
+            "71:hoplite:enter", "71:hoplite:leave", "72:sentinel:enter", "72:sentinel:leave"
+        }), "Imperial Garrison hover leaves once on bridge replacement, deselection and exit");
+
+        var selectedLease = new ImperialGarrisonHoverLease();
+        var selectionCalls = new List<string>();
+        selectedLease.Enter(original, 71, "hoplite", (id, key, enter) =>
+            selectionCalls.Add(id + ":" + key + ":" + (enter ? "enter" : "leave")));
+        selectedLease.ReleaseIfSelectionChanged(71);
+        selectedLease.ReleaseIfSelectionChanged(72);
+        selectedLease.ReleaseIfSelectionChanged(72);
+        Report(selectionCalls.SequenceEqual(new[] { "71:hoplite:enter", "71:hoplite:leave" }),
+            "Imperial Garrison hover leaves once when the selected exact building ID changes");
+    }
+
+    private static string Attr(XElement element, string name) =>
+        element.Attributes().FirstOrDefault(a => a.Name.LocalName == name)?.Value;
 
     private static void CheckGameMembers(Md csharp)
     {

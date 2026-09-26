@@ -7,9 +7,9 @@
     2. Builds the plugin in Release from scratch (a warning fails the install) and runs the offline
        checks in checks\ (game members, Script Extender, references, unit pages).
     3. Moves an earlier preview install (BepInEx\plugins\ByzantinePreview) into
-       backups\<stamp>-install\ (nothing is deleted), then copies in the DLL, info.json and each
-       unit's pages from out\units\, checking every file's SHA-256. If a copy fails, the new folder
-       is moved aside and the earlier install is moved back.
+       backups\<stamp>-install\ (nothing is deleted), then copies in the DLL, info.json,
+       Imperial Garrison strip and each unit's pages from out\units\, checking every file's
+       SHA-256. If a copy fails, the new folder is moved aside and the earlier install is moved back.
     4. Creates BepInEx\config\ByzantinePreview.cfg with every switch on, only when it is missing.
        An existing config (the author's settings) is left as it is.
     5. Checks that no other file under BepInEx\plugins or BepInEx\config changed, and records the
@@ -96,6 +96,7 @@ function Add-ToPlan([string]$source, [string]$relative) {
 }
 Add-ToPlan (Join-Path $preview 'bin\Release\net481\ByzantinePreview.dll') 'ByzantinePreview.dll'
 Add-ToPlan (Join-Path $preview 'info.json') 'info.json'
+Add-ToPlan (Join-Path $repo 'art\ui\imperial_garrison\imperial_garrison_recruitment_strip.png') 'ui\imperial_garrison_recruitment_strip.png'
 # Hotkeys that place preview units at the mouse cursor (F9 / F10 / F11); the Script Extender runs an
 # asset mod's Scripts\init.lua on every map session, in games and in the Map Editor.
 Add-ToPlan (Join-Path $preview 'Scripts\init.lua') 'Scripts\init.lua'

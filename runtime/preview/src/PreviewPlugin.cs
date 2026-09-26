@@ -21,7 +21,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.4";
+        public const string Version = "0.1.5";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -30,6 +30,7 @@ namespace ByzantinePreview
         private static string unitsDirectory;
         private static readonly List<PreviewUnit> enabledUnits = new List<PreviewUnit>();
         private static HoplitePlacement hoplites;
+        private static ImperialGarrisonStrip imperialGarrisonStrip;
         private static bool subscribed;
 
         private void Awake()
@@ -59,6 +60,7 @@ namespace ByzantinePreview
 
         private static void Start(ManualLogSource logSource)
         {
+            StartImperialGarrisonStrip(logSource);
             try
             {
                 Shader shader = Shader.Find("Unlit/TeamColour");
@@ -123,6 +125,26 @@ namespace ByzantinePreview
             StartEditorButtons(logSource);
         }
 
+        /// <summary>The optional strip has its own exact-building bridge and stays inert until wired.</summary>
+        private static void StartImperialGarrisonStrip(ManualLogSource logSource)
+        {
+            if (imperialGarrisonStrip != null) return;
+            try
+            {
+                string art = Path.Combine(Path.Combine(Path.GetDirectoryName(typeof(PreviewPlugin).Assembly.Location),
+                    "ui"), ImperialGarrisonLayout.ArtFileName);
+                imperialGarrisonStrip = new ImperialGarrisonStrip(logSource, art);
+                // PreviewDriver has one static delegate. The editor/sprite path replaces this
+                // with a combined delegate when it starts successfully.
+                PreviewDriver.Run(() => imperialGarrisonStrip?.Update());
+            }
+            catch (Exception error)
+            {
+                imperialGarrisonStrip = null;
+                logSource.LogError("Imperial Garrison strip could not start; the native GUI stays. " + error);
+            }
+        }
+
         /// <summary>
         /// Map Editor buttons for every unit whose preview art loaded. Separate from the sprite preview:
         /// a failure here only logs, and the preview keeps drawing.
@@ -152,7 +174,7 @@ namespace ByzantinePreview
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
                 EditorButtons buttons = entries.Count > 0 ? new EditorButtons(logSource, entries, hoplites) : null;
-                PreviewDriver.Run(() => { buttons?.Update(); SpriteSwap.Refresh(); });
+                PreviewDriver.Run(() => { buttons?.Update(); SpriteSwap.Refresh(); imperialGarrisonStrip?.Update(); });
                 if (entries.Count == 0) return;
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +
                     "they show on the editor's troop tabs.");
