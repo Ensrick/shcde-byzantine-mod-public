@@ -51,23 +51,22 @@ The three `Pike_Ladder` filenames below are useful recordings for a future Hopli
 | `Pike_Moat2.wav` | `Hoplite_Moat2.wav` | [To the work party; energetic.] Πιάνουμε δουλειά! | Let's get to work! |
 | `Pike_Moat3.wav` | `Hoplite_Moat3.wav` | [Respectful, with slight effort.] Στην τάφρο, όπως διατάξατε. | To the moat, as ordered. |
 
-## Additional lines if the Hoplite gets dedicated triggers
+## Additional recruitment line
 
-These are **proposed additions**, not replacements for an installed `Pike_*.wav` slot. The base inventory has no recruit, victory, pain, death, or ordinary attack grunt WAV under `Pike_`. Those events should not be invented as native slot mappings. The sibling prototype has an example of a custom recruitment bark for another unit in `../../../../ranger-sprite-prototype/runtime/RangerAudioRuntime.cs`, but the Hoplite has no such binding yet.
+This is a **proposed addition**, not a replacement for an installed `Pike_*.wav` slot. The base inventory has no recruit, victory, pain, death, or ordinary attack grunt WAV under `Pike_`. Those events should not be invented as native slot mappings. The sibling prototype has an example of a custom recruitment bark for another unit in `../../../../ranger-sprite-prototype/runtime/RangerAudioRuntime.cs`, but the Hoplite has no such binding yet.
 
 | Proposed file | Trigger to implement and verify | Greek line with direction | English meaning |
 | --- | --- | --- | --- |
 | `Hoplite_Recruit1.wav` | Only when this exact Hoplite is recruited, once; optional. | [Confident, crisp; just recruited.] Έτοιμος για μάχη! | Ready for battle! |
-| `Hoplite_Victory1.wav` | Only when the new Hoplite victory button actually starts his cheer, once; optional. | [Release of tension into a brief cheer.] Η γραμμή άντεξε! Νικήσαμε! | The line held! We won! |
 
-These should use the game's speech channel and respect mute, pause, and existing acknowledgements. A repeated animation preview click should not stack voices. If victory is only an animation preview, it may be better to omit the bark entirely until the author hears it in context.
+The recruitment line should use the game's speech channel and respect mute, pause, and existing acknowledgements. The victory animation remains visual only; do not add a Hoplite victory voice line.
 
 ## Items to verify with the author or a silent native queue audit
 
 1. Do `ATKS` and `ATKW` actually distinguish a stronger and weaker target for the Pikeman, and what is the exact comparison? The spelling alone does not prove the condition. The script works as two general attack groups if the distinction differs.
 2. The native Pikeman table references `Spear_Ladder1–3.wav`, not `Pike_Ladder1–3.wav`; whether any ladder speech event is queued for this carrier needs a silent native order audit. A Hoplite ladder behavior will need its own animation and exact-identity speech trigger.
 3. Are `Pike_Moat1–3.wav` used for both dig and fill orders? The wording above deliberately fits either.
-4. Recruitment and victory are proposed custom barks, outside the native Pikeman speech table; implement and verify their exact Hoplite-only triggers before expecting them in-game.
+4. Recruitment is a custom bark outside the native Pikeman speech table; implement and verify its exact Hoplite-only trigger before expecting it in-game. Victory has no Hoplite voice line by the author's direction.
 5. A native Pike-specific selection/order audit should log the queued filenames and speech categories for an exact Hoplite and ordinary Pikeman in a mixed selection before implementation, so ordinary Pikemen retain their original voices.
 
 ## Research notes
