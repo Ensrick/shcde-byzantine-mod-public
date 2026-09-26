@@ -1,0 +1,472 @@
+{
+ "presets": {
+  "native-v7": {
+   "estimate_all_pixels": {
+    "per_facing": {
+     "0": {
+      "rimPixels": 52,
+      "azimuthDeg": 315.5,
+      "rimModulation": 8.81,
+      "interiorMean": 58.79
+     },
+     "1": {
+      "rimPixels": 56,
+      "azimuthDeg": 121.4,
+      "rimModulation": 59.5,
+      "interiorMean": 60.64
+     },
+     "2": {
+      "rimPixels": 165,
+      "azimuthDeg": 23.1,
+      "rimModulation": 5.15,
+      "interiorMean": 81.85
+     },
+     "3": {
+      "rimPixels": 205,
+      "azimuthDeg": 304.3,
+      "rimModulation": 3.62,
+      "interiorMean": 140.32
+     },
+     "4": {
+      "rimPixels": 153,
+      "azimuthDeg": 233.7,
+      "rimModulation": 32.29,
+      "interiorMean": 170.99
+     },
+     "5": {
+      "rimPixels": 151,
+      "azimuthDeg": 178.8,
+      "rimModulation": 55.27,
+      "interiorMean": 185.66
+     },
+     "6": {
+      "rimPixels": 203,
+      "azimuthDeg": 173.2,
+      "rimModulation": 35.32,
+      "interiorMean": 148.32
+     },
+     "7": {
+      "rimPixels": 80,
+      "azimuthDeg": 186.2,
+      "rimModulation": 13.99,
+      "interiorMean": 64.34
+     }
+    },
+    "mean_azimuth_deg": 171.4,
+    "resultant": 0.668,
+    "rim_over_interior": 0.27
+   },
+   "estimate_body_only": {
+    "per_facing": {
+     "0": {
+      "rimPixels": 60,
+      "azimuthDeg": 133.2,
+      "rimModulation": 15.04,
+      "interiorMean": 62.2
+     },
+     "1": {
+      "rimPixels": 70,
+      "azimuthDeg": 112.6,
+      "rimModulation": 23.36,
+      "interiorMean": 68.2
+     },
+     "2": {
+      "rimPixels": 99,
+      "azimuthDeg": 93.8,
+      "rimModulation": 9.54,
+      "interiorMean": 73.75
+     },
+     "3": {
+      "rimPixels": 62,
+      "azimuthDeg": 171.3,
+      "rimModulation": 9.47,
+      "interiorMean": 76.84
+     },
+     "4": null,
+     "5": {
+      "rimPixels": 47,
+      "azimuthDeg": 124.9,
+      "rimModulation": 37.13,
+      "interiorMean": 62.26
+     },
+     "6": {
+      "rimPixels": 57,
+      "azimuthDeg": 107.5,
+      "rimModulation": 35.36,
+      "interiorMean": 61.87
+     },
+     "7": {
+      "rimPixels": 56,
+      "azimuthDeg": 115.4,
+      "rimModulation": 23.77,
+      "interiorMean": 64.08
+     }
+    },
+    "mean_azimuth_deg": 118.9,
+    "resultant": 0.96,
+    "rim_over_interior": 0.339
+   },
+   "walk_body_luminance_mean": 80.9,
+   "key_screen_azimuth_deg": 131.6,
+   "lights": {
+    "key": {
+     "location_m": [
+      -3.3,
+      -2.6,
+      6.8
+     ],
+     "energy_w": 460.0,
+     "size_m": 1.600000023841858,
+     "aimed_at_target": true,
+     "rotation_euler": [
+      0.626878,
+      0.0,
+      -0.90349
+     ]
+    },
+    "fill": {
+     "location_m": [
+      -0.4,
+      -5.0,
+      2.4
+     ],
+     "energy_w": 80.0,
+     "size_m": 4.0,
+     "aimed_at_target": true,
+     "rotation_euler": [
+      1.298615,
+      -0.0,
+      -0.07983
+     ]
+    },
+    "world": {
+     "color": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "strength": 0.22
+    },
+    "preset": "native-v7"
+   }
+  },
+  "hoplite-b": {
+   "estimate_all_pixels": {
+    "per_facing": {
+     "0": {
+      "rimPixels": 57,
+      "azimuthDeg": 269.3,
+      "rimModulation": 15.64,
+      "interiorMean": 70.09
+     },
+     "1": {
+      "rimPixels": 63,
+      "azimuthDeg": 137.1,
+      "rimModulation": 29.2,
+      "interiorMean": 75.5
+     },
+     "2": {
+      "rimPixels": 198,
+      "azimuthDeg": 17.8,
+      "rimModulation": 8.24,
+      "interiorMean": 90.76
+     },
+     "3": {
+      "rimPixels": 216,
+      "azimuthDeg": 316.6,
+      "rimModulation": 15.98,
+      "interiorMean": 184.5
+     },
+     "4": {
+      "rimPixels": 170,
+      "azimuthDeg": 248.6,
+      "rimModulation": 55.18,
+      "interiorMean": 218.04
+     },
+     "5": {
+      "rimPixels": 173,
+      "azimuthDeg": 195.3,
+      "rimModulation": 68.15,
+      "interiorMean": 225.46
+     },
+     "6": {
+      "rimPixels": 217,
+      "azimuthDeg": 176.2,
+      "rimModulation": 50.88,
+      "interiorMean": 169.5
+     },
+     "7": {
+      "rimPixels": 100,
+      "azimuthDeg": 199.3,
+      "rimModulation": 21.95,
+      "interiorMean": 77.49
+     }
+    },
+    "mean_azimuth_deg": 205.9,
+    "resultant": 0.668,
+    "rim_over_interior": 0.241
+   },
+   "estimate_body_only": {
+    "per_facing": {
+     "0": {
+      "rimPixels": 86,
+      "azimuthDeg": 161.8,
+      "rimModulation": 15.06,
+      "interiorMean": 82.01
+     },
+     "1": {
+      "rimPixels": 82,
+      "azimuthDeg": 126.5,
+      "rimModulation": 16.33,
+      "interiorMean": 83.52
+     },
+     "2": {
+      "rimPixels": 126,
+      "azimuthDeg": 84.4,
+      "rimModulation": 13.96,
+      "interiorMean": 51.12
+     },
+     "3": {
+      "rimPixels": 76,
+      "azimuthDeg": 157.0,
+      "rimModulation": 7.96,
+      "interiorMean": 87.03
+     },
+     "4": {
+      "rimPixels": 50,
+      "azimuthDeg": 171.3,
+      "rimModulation": 19.34,
+      "interiorMean": 79.78
+     },
+     "5": {
+      "rimPixels": 73,
+      "azimuthDeg": 129.8,
+      "rimModulation": 25.88,
+      "interiorMean": 80.79
+     },
+     "6": {
+      "rimPixels": 74,
+      "azimuthDeg": 130.7,
+      "rimModulation": 20.56,
+      "interiorMean": 75.31
+     },
+     "7": {
+      "rimPixels": 77,
+      "azimuthDeg": 123.9,
+      "rimModulation": 17.13,
+      "interiorMean": 78.77
+     }
+    },
+    "mean_azimuth_deg": 135.4,
+    "resultant": 0.914,
+    "rim_over_interior": 0.225
+   },
+   "walk_body_luminance_mean": 104.4,
+   "key_screen_azimuth_deg": 148.2,
+   "lights": {
+    "key": {
+     "location_m": [
+      -4.6,
+      -2.6,
+      5.8
+     ],
+     "energy_w": 380.0,
+     "size_m": 1.600000023841858,
+     "aimed_at_target": true,
+     "rotation_euler": [
+      0.833352,
+      0.0,
+      -1.056345
+     ]
+    },
+    "fill": {
+     "location_m": [
+      -0.4,
+      -5.0,
+      2.4
+     ],
+     "energy_w": 220.0,
+     "size_m": 4.0,
+     "aimed_at_target": true,
+     "rotation_euler": [
+      1.298615,
+      -0.0,
+      -0.07983
+     ]
+    },
+    "world": {
+     "color": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "strength": 0.4
+    },
+    "preset": "hoplite-b"
+   }
+  }
+ },
+ "calibration": {
+  "lighting/balanced-v6": {
+   "azimuth_deg": 77.6,
+   "resultant": 0.97,
+   "rim_over_interior": 0.315,
+   "body_luminance": 82.1,
+   "key": {
+    "location_m": [
+     -1.95,
+     -2.8,
+     5.95
+    ],
+    "energy_w": 325.0
+   },
+   "fill": {
+    "location_m": [
+     2.6,
+     -0.8,
+     2.8
+    ],
+    "energy_w": 70.0
+   },
+   "world": 0.18
+  },
+  "lighting/hoplite-a": {
+   "azimuth_deg": 143.4,
+   "resultant": 0.843,
+   "rim_over_interior": 0.3,
+   "body_luminance": 95.8,
+   "key": {
+    "location_m": [
+     -4.6,
+     -2.6,
+     5.8
+    ],
+    "energy_w": 460.0
+   },
+   "fill": {
+    "location_m": [
+     -0.4,
+     -5.0,
+     2.4
+    ],
+    "energy_w": 150.0
+   },
+   "world": 0.32
+  },
+  "lighting/hoplite-b": {
+   "azimuth_deg": 135.4,
+   "resultant": 0.914,
+   "rim_over_interior": 0.225,
+   "body_luminance": 104.4,
+   "key": {
+    "location_m": [
+     -4.6,
+     -2.6,
+     5.8
+    ],
+    "energy_w": 380.0
+   },
+   "fill": {
+    "location_m": [
+     -0.4,
+     -5.0,
+     2.4
+    ],
+    "energy_w": 220.0
+   },
+   "world": 0.4
+  },
+  "lighting/hoplite-c": {
+   "azimuth_deg": 167.8,
+   "resultant": 0.86,
+   "rim_over_interior": 0.29,
+   "body_luminance": 95.8,
+   "key": {
+    "location_m": [
+     -5.4,
+     -2.2,
+     4.8
+    ],
+    "energy_w": 460.0
+   },
+   "fill": {
+    "location_m": [
+     -0.4,
+     -5.0,
+     2.4
+    ],
+    "energy_w": 150.0
+   },
+   "world": 0.32
+  },
+  "lighting/hoplite-d": {
+   "azimuth_deg": 128.8,
+   "resultant": 0.87,
+   "rim_over_interior": 0.204,
+   "body_luminance": 113.4,
+   "key": {
+    "location_m": [
+     -4.6,
+     -2.6,
+     5.8
+    ],
+    "energy_w": 320.0
+   },
+   "fill": {
+    "location_m": [
+     -0.4,
+     -5.0,
+     2.4
+    ],
+    "energy_w": 300.0
+   },
+   "world": 0.5
+  },
+  "lighting/hoplite-e": {
+   "azimuth_deg": 123.3,
+   "resultant": 0.893,
+   "rim_over_interior": 0.218,
+   "body_luminance": 114.4,
+   "key": {
+    "location_m": [
+     -4.2,
+     -2.6,
+     6.0
+    ],
+    "energy_w": 320.0
+   },
+   "fill": {
+    "location_m": [
+     -0.4,
+     -5.0,
+     2.4
+    ],
+    "energy_w": 300.0
+   },
+   "world": 0.55
+  },
+  "lighting/native-v7": {
+   "azimuth_deg": 118.9,
+   "resultant": 0.96,
+   "rim_over_interior": 0.339,
+   "body_luminance": 80.9,
+   "key": {
+    "location_m": [
+     -3.3,
+     -2.6,
+     6.8
+    ],
+    "energy_w": 460.0
+   },
+   "fill": {
+    "location_m": [
+     -0.4,
+     -5.0,
+     2.4
+    ],
+    "energy_w": 80.0
+   },
+   "world": 0.22
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "schema": "hoplite_sprites_config/1",
+ "notes": [
+  "One fixed scale, camera, canvas and pivot for every frame of the unit. Sources: art/ANIMATION_PLAYBOOK.md 5.9, ../CARRIER_PIKEMAN.md, ranger-sprite-prototype WORLD_GRAPHICS_PIPELINE.md (WGP), LIGHTING.md, VANILLA_STYLE_FINDINGS.md (VSF).",
+  "Scale: 57.37 render px per metre, the B2 game scale (actions/README.md): the approved guard idle's helmet top sits 84.5 px above the pivot, like the native Pikeman's (CARRIER_PIKEMAN.md: 84-85 px). The atlas imports at 64 px per unit like every native sprite, so one sprite pixel is one native pixel on screen.",
+  "Pivot: the projected ground origin (0, 0, ground_z); every frame is rendered on the same canvas with the pivot on the same whole pixel, never recentred per pose."
+ ],
+ "px_per_m": 57.37,
+ "atlas": {"pixels_per_unit": 64, "width": 2048, "padding": 2},
+ "ground_z": -0.004,
+ "camera": {"elevation_deg": 30.0, "looks_from": "-Y", "distance_m": 30.0},
+ "canvas": {"width": 384, "height": 384, "pivot_px": [192, 144], "pivot_from": "bottom-left", "margin_px": 2},
+ "render": {
+  "engine": "CYCLES", "device": "CPU", "samples": 64, "adaptive_sampling": false, "denoise": false,
+  "filter_width": 0.75, "view_transform": "Standard", "look": "None", "mask_view_transform": "Raw",
+  "threads": 2, "seed": 0, "persistent_data": true
+ },
+ "lighting": {
+  "preset": "native-v7",
+  "target_m": [0.0, 0.0, 1.0],
+  "scale_note": "Expansion rigs are in donor units (about 1 cm); positions and sizes x 0.01 m, energies x 1e-4, relative to the target (their target z = 120 for a figure about 210 units tall, ours 1.0 m for about 1.75 m).",
+  "presets": {
+   "native-v7": {
+    "source": "LIGHTING.md:79 native-v7 (ART-15 candidate): key (-330,-260,700) 4.6 MW, fill (-40,-500,260) 0.8 MW, ambient 0.22, both aimed at the target (0,0,120).",
+    "key": {"offset_m": [-3.30, -2.60, 5.80], "energy_w": 460.0, "size_m": 1.60, "aim": true},
+    "fill": {"offset_m": [-0.40, -5.00, 1.40], "energy_w": 80.0, "size_m": 4.00, "aim": true},
+    "world": {"color": [0.3, 0.3, 0.3], "strength": 0.22}
+   },
+   "hoplite-a": {
+    "source": "calibration candidate: native-v7 with the key further left and lower, stronger front fill and ambient",
+    "key": {"offset_m": [-4.60, -2.60, 4.80], "energy_w": 460.0, "size_m": 1.60, "aim": true},
+    "fill": {"offset_m": [-0.40, -5.00, 1.40], "energy_w": 150.0, "size_m": 4.00, "aim": true},
+    "world": {"color": [0.3, 0.3, 0.3], "strength": 0.32}
+   },
+   "hoplite-b": {
+    "source": "calibration candidate: as hoplite-a, flatter (less key, more front fill and ambient)",
+    "key": {"offset_m": [-4.60, -2.60, 4.80], "energy_w": 380.0, "size_m": 1.60, "aim": true},
+    "fill": {"offset_m": [-0.40, -5.00, 1.40], "energy_w": 220.0, "size_m": 4.00, "aim": true},
+    "world": {"color": [0.3, 0.3, 0.3], "strength": 0.40}
+   },
+   "hoplite-c": {
+    "source": "calibration candidate: key lower and further left than hoplite-a",
+    "key": {"offset_m": [-5.40, -2.20, 3.80], "energy_w": 460.0, "size_m": 1.60, "aim": true},
+    "fill": {"offset_m": [-0.40, -5.00, 1.40], "energy_w": 150.0, "size_m": 4.00, "aim": true},
+    "world": {"color": [0.3, 0.3, 0.3], "strength": 0.32}
+   },
+   "hoplite-d": {
+    "source": "calibration candidate: as hoplite-b, flatter still",
+    "key": {"offset_m": [-4.60, -2.60, 4.80], "energy_w": 320.0, "size_m": 1.60, "aim": true},
+    "fill": {"offset_m": [-0.40, -5.00, 1.40], "energy_w": 300.0, "size_m": 4.00, "aim": true},
+    "world": {"color": [0.3, 0.3, 0.3], "strength": 0.50}
+   },
+   "hoplite-e": {
+    "source": "calibration candidate: as hoplite-d with the key a little higher and less far left",
+    "key": {"offset_m": [-4.20, -2.60, 5.00], "energy_w": 320.0, "size_m": 1.60, "aim": true},
+    "fill": {"offset_m": [-0.40, -5.00, 1.40], "energy_w": 300.0, "size_m": 4.00, "aim": true},
+    "world": {"color": [0.3, 0.3, 0.3], "strength": 0.55}
+   },
+   "balanced-v6": {
+    "source": "WGP:99-101 balanced-v6 (the approved Ranger rig): key (-195,-280,615) 3.25 MW aimed at (0,0,120); fill (260,-80,300) 0.7 MW keeping its inherited rotation; ambient 0.18.",
+    "key": {"offset_m": [-1.95, -2.80, 4.95], "energy_w": 325.0, "size_m": 1.60, "aim": true},
+    "fill": {"offset_m": [2.60, -0.80, 1.80], "energy_w": 70.0, "size_m": 4.00, "aim": false,
+             "rotation_euler": [1.18084574, 0.0, 1.40564800]},
+    "world": {"color": [0.3, 0.3, 0.3], "strength": 0.18}
+   }
+  }
+ },
+ "shadow": {
+  "source": "WGP:106, VSF:15-24: posed-mesh silhouette projected to (x + 0.035 z, y - 0.09 z), union rasterised at 3x, Lanczos down, black at alpha 149/255.",
+  "shear": [0.035, -0.09], "alpha": 149, "supersample": 3,
+  "exclude_objects": ["Byzantine_Right_Hand_Spear", "B2_Blood"],
+  "exclude_note": "the spear per the brief; the deaths' blood pool lies flat on the ground and casts nothing"
+ },
+ "mask": {
+  "source": "VSF:28-51: the Unlit/TeamColour shader reads R (team tint) and G (lower-sprite cutaway); B and A unused. G = clamp(round(189.84 + 2.23457 x (imageY - groundPivotY)), 0, 255), top-origin rows, native px (our px are native px at PPU 64).",
+  "green_intercept": 189.84, "green_slope_per_px": 2.23457
+ },
+ "team_colour": {
+  "status": "PROVISIONAL: which region carries team colour is the author's open decision (DESIGN.md, ANIMATION_PLAYBOOK.md 5.9). Default: the shield's painted face.",
+  "regions": [
+   {"object": "Byzantine_Left_Forearm_Shield", "material": "team_colour"}
+  ],
+  "region_forms": "each region is {object, material} (faces using that material slot) or {object, vertex_group, min_weight} (faces whose vertices all carry at least min_weight)",
+  "neutral_albedo": 0.70,
+  "neutral_note": "The shader multiplies (VSF:33), so team faces render bright and neutral: grey = neutral_albedo x the face's own luminance / its texture's mean luminance."
+ },
+ "blocks": {
+  "walk":        {"source": "b2/walk.json",       "action": "Hoplite_B2_Walk_Phases"},
+  "walk_x":      {"source": "b2/walk.json",       "action": "Hoplite_B2_Walk_X"},
+  "idle":        {"source": "b2/idle.json",       "action": "Hoplite_B2_Idle_Phases"},
+  "melee_up":    {"source": "b2/melee_up.json",   "action": "Hoplite_B2_Melee_Up_Phases"},
+  "melee_level": {"source": "b2/melee.json",      "action": "Hoplite_B2_Melee_Level_Phases"},
+  "melee_down":  {"source": "b2/melee_down.json", "action": "Hoplite_B2_Melee_Down_Phases"},
+  "celebrate":   {"source": "b2/celebrate.json",  "action": "Hoplite_B2_Celebrate_Phases"},
+  "sit":         {"source": "b2/sit.json",        "action": "Hoplite_B2_Sit_Phases", "extras": "props"},
+  "dig":         {"source": "b2/dig.json",        "action": "Hoplite_B2_Dig_Phases", "extras": "dig"},
+  "death_back":       {"source": "b2/death_back.json",       "action": "Hoplite_B2_Death_Back_Phases",      "extras": "props"},
+  "death_back_arrow": {"source": "b2/death_back_arrow.json", "action": "Hoplite_B2_Death_BackArrow_Phases", "extras": "props"},
+  "death_forward":    {"source": "b2/death_forward.json",    "action": "Hoplite_B2_Death_Forward_Phases",   "extras": "props"}
+ },
+ "lighting_test": {
+  "frames": [["idle", 1, [0, 1, 2, 3, 4, 5, 6, 7]], ["walk", 0, [0, 1, 2, 3, 4, 5, 6, 7]],
+             ["melee_level", 4, [0, 1, 2, 3, 4, 5, 6, 7]]],
+  "presets": ["native-v7", "hoplite-b"]
+ }
+}
