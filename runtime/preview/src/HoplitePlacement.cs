@@ -89,6 +89,24 @@ namespace ByzantinePreview
             }
         }
 
+        /// <summary>
+        /// The native sit block can begin while AI state is still 0, then runs in state 1.
+        /// Read its live identity and state together before using any private rest frame.
+        /// </summary>
+        internal unsafe bool TryReadRestPreview(int unitId, int expectedGlobal)
+        {
+            if (unitId <= 0 || expectedGlobal <= 0) return false;
+            lock (engineLock)
+            {
+                return GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) &&
+                    unit != null && unit->r_GlobalId == (uint)expectedGlobal &&
+                    unit->r_UnitChimp == eChimps.CHIMP_TYPE_PIKEMAN &&
+                    unit->r_AliveState == AliveState.IsAlive &&
+                    (unit->r_AIState == 0 || unit->r_AIState == 1) &&
+                    identities.Contains(expectedGlobal);
+            }
+        }
+
         internal unsafe void Install()
         {
             if (saveRegistered) throw new InvalidOperationException("Hoplite placement is already installed.");

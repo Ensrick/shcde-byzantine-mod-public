@@ -49,11 +49,24 @@ namespace ByzantinePreview
     internal static class PreviewArtLoader
     {
         /// <summary>
-        /// Validate the entire private alert table before any Unity textures/materials/sprites
+        /// Validate an entire private table before any Unity textures/materials/sprites
         /// are allocated. Load repeats the check after reading the assets, so a changed table
         /// cannot turn a partial atlas into a live visual track.
         /// </summary>
         internal static void PreflightCompleteAlert(string directory, int maxSlot)
+        {
+            PreflightCompletePrivateAtlas(directory, maxSlot, HopliteAlertSequence.IsCompleteAtlas,
+                "Private alert atlas requires slots 0–239, each once, normal only.");
+        }
+
+        internal static void PreflightCompleteRest(string directory, int maxSlot)
+        {
+            PreflightCompletePrivateAtlas(directory, maxSlot, HopliteRestSequence.IsCompleteAtlas,
+                "Private rest atlas requires slots 0–31, each once, normal only.");
+        }
+
+        private static void PreflightCompletePrivateAtlas(string directory, int maxSlot,
+            Func<IReadOnlyList<FrameEntry>, bool> isComplete, string incompleteMessage)
         {
             var sizes = new List<(int Width, int Height)>();
             for (int page = 0; File.Exists(Path.Combine(directory, $"page{page}.png")); page++)
@@ -69,12 +82,11 @@ namespace ByzantinePreview
             if (sizes.Count == 0) throw new FileNotFoundException("No page0.png.", Path.Combine(directory, "page0.png"));
             List<FrameEntry> entries = FrameTable.Parse(
                 File.ReadAllText(Path.Combine(directory, "frames.tsv")), sizes, maxSlot);
-            if (!HopliteAlertSequence.IsCompleteAtlas(entries))
-                throw new InvalidDataException("Private alert atlas requires slots 0–239, each once, normal only.");
+            if (!isComplete(entries)) throw new InvalidDataException(incompleteMessage);
         }
 
         internal static FileArt Load(string directory, PreviewUnit unit, CarrierFile file, Shader shader,
-            bool requireCompleteAlert = false)
+            bool requireCompleteAlert = false, bool requireCompleteRest = false)
         {
             var pages = new List<(Texture2D Colour, Material[] Chop)>();
             var sizes = new List<(int Width, int Height)>();
@@ -104,6 +116,8 @@ namespace ByzantinePreview
                 List<FrameEntry> entries = FrameTable.Parse(table, sizes, file.MaxSlot);
                 if (requireCompleteAlert && !HopliteAlertSequence.IsCompleteAtlas(entries))
                     throw new InvalidDataException("Private alert atlas changed after preflight and is incomplete.");
+                if (requireCompleteRest && !HopliteRestSequence.IsCompleteAtlas(entries))
+                    throw new InvalidDataException("Private rest atlas changed after preflight and is incomplete.");
                 foreach (FrameEntry entry in entries)
                 {
                     (Texture2D colour, Material[] chop) = pages[entry.Page];

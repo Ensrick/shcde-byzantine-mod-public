@@ -109,8 +109,10 @@ namespace ByzantinePreview
                     }
                 }
                 FileArt alert = null;
+                FileArt rest = null;
                 if (hoplites != null)
                 {
+                    PreviewUnit hoplite = loaded.Find(art => art.Unit.Name == "Hoplite").Unit;
                     // The B4 glance is optional and lives outside the Pikeman's stock GM slots.
                     // An incomplete or unreadable private atlas leaves the B3 idle in place.
                     string directory = Path.Combine(Path.Combine(unitsDirectory, "Hoplite"),
@@ -121,7 +123,6 @@ namespace ByzantinePreview
                         {
                             PreviewArtLoader.PreflightCompleteAlert(directory,
                                 PreviewCatalog.HopliteAlertFile.MaxSlot);
-                            PreviewUnit hoplite = loaded.Find(art => art.Unit.Name == "Hoplite").Unit;
                             alert = PreviewArtLoader.Load(directory, hoplite, PreviewCatalog.HopliteAlertFile,
                                 shader, requireCompleteAlert: true);
                             logSource.LogInfo("Hoplite: complete 240-frame private alert atlas loaded; exact tags only.");
@@ -132,8 +133,28 @@ namespace ByzantinePreview
                             logSource.LogError("Hoplite B4 alert atlas unavailable; the existing B3 idle stays: " + ex.Message);
                         }
                     }
+                    // The B4 shield-clearance rest uses the native sit phases, but its atlas is
+                    // private so an incomplete export cannot replace the installed B3 rest.
+                    directory = Path.Combine(Path.Combine(unitsDirectory, "Hoplite"),
+                        PreviewCatalog.HopliteRestFile.Name);
+                    if (Directory.Exists(directory))
+                    {
+                        try
+                        {
+                            PreviewArtLoader.PreflightCompleteRest(directory,
+                                PreviewCatalog.HopliteRestFile.MaxSlot);
+                            rest = PreviewArtLoader.Load(directory, hoplite, PreviewCatalog.HopliteRestFile,
+                                shader, requireCompleteRest: true);
+                            logSource.LogInfo("Hoplite: complete 32-frame private rest atlas loaded; exact tags only.");
+                        }
+                        catch (Exception ex)
+                        {
+                            rest = null;
+                            logSource.LogError("Hoplite B4 rest atlas unavailable; the existing B3 rest stays: " + ex.Message);
+                        }
+                    }
                 }
-                SpriteSwap.Install(logSource, loaded, hoplites, alert);
+                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
             }
             catch (Exception ex)

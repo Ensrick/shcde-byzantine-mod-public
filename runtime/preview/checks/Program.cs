@@ -39,6 +39,7 @@ internal static class Program
         CheckSpriteSlotSelection(preview);
         CheckHopliteCelebrateSequence();
         CheckHopliteAlertSequence(preview);
+        CheckHopliteRestSequence(preview);
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
@@ -168,6 +169,43 @@ internal static class Program
                       glance.GetProperty("23").GetDouble() == glance.GetProperty("26").GetDouble() &&
                       glance.GetProperty("8").GetDouble() < 0 && glance.GetProperty("23").GetDouble() > 0;
         Report(pauses, "B4 authored alert retains right and left pauses in the 89-update track");
+    }
+
+    private static void CheckHopliteRestSequence(string preview)
+    {
+        bool mapping = HopliteRestSequence.TotalSlots == 32 &&
+                       HopliteRestSequence.LastNativeSlot == 253;
+        for (int nativeSlot = 0; nativeSlot <= 300; nativeSlot++)
+        {
+            bool selected = HopliteRestSequence.TrySlot(nativeSlot, true, false, out int privateSlot);
+            mapping &= selected == (nativeSlot >= 222 && nativeSlot <= 253);
+            if (selected) mapping &= privateSlot == nativeSlot - 222;
+            mapping &= !HopliteRestSequence.TrySlot(nativeSlot, false, false, out _) &&
+                       !HopliteRestSequence.TrySlot(nativeSlot, true, true, out _);
+        }
+        Report(mapping,
+            "Hoplite private rest maps only native sit slots 222–253 and yields to Cheer or failed eligibility");
+
+        var complete = Enumerable.Range(0, HopliteRestSequence.TotalSlots)
+            .Select(slot => new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64)).ToArray();
+        var duplicate = complete.ToArray();
+        duplicate[31] = new FrameEntry(30, false, 0, 0, 0, 1, 1, 0, 0, 64);
+        var alternate = complete.ToArray();
+        alternate[17] = new FrameEntry(17, true, 0, 0, 0, 1, 1, 0, 0, 64);
+        Report(HopliteRestSequence.IsCompleteAtlas(complete) &&
+               !HopliteRestSequence.IsCompleteAtlas(complete.Take(31).ToArray()) &&
+               !HopliteRestSequence.IsCompleteAtlas(duplicate) &&
+               !HopliteRestSequence.IsCompleteAtlas(alternate),
+            "Hoplite private rest atlas rejects missing, duplicate and alternate slots before loading");
+
+        string artPath = Path.GetFullPath(Path.Combine(preview, "..", "..", "art", "hoplite",
+            "actions", "b4_rest_shield", "rest.json"));
+        using JsonDocument art = JsonDocument.Parse(File.ReadAllText(artPath));
+        JsonElement phases = art.RootElement.GetProperty("actions")
+            .GetProperty("Hoplite_B4_Rest_Shield_Phases").GetProperty("frames");
+        bool authored = phases.GetArrayLength() == HopliteRestSequence.TotalSlots &&
+                        phases[0].GetInt32() == 1 && phases[31].GetInt32() == 32;
+        Report(authored, "B4 shield-clearance rest has one authored phase for every native sit slot");
     }
 
     private static void CheckGameMembers(Md csharp)
@@ -387,6 +425,9 @@ internal static class Program
                 bool privateAlert = unit.Name == "Hoplite" &&
                     Path.GetFileName(fileDir) == PreviewCatalog.HopliteAlertFile.Name;
                 if (privateAlert) file = PreviewCatalog.HopliteAlertFile;
+                bool privateRest = unit.Name == "Hoplite" &&
+                    Path.GetFileName(fileDir) == PreviewCatalog.HopliteRestFile.Name;
+                if (privateRest) file = PreviewCatalog.HopliteRestFile;
                 if (file == null) { Fail($"{unit.Name}: asset folder for a file the unit does not use: {fileDir}"); continue; }
                 folders++;
                 try
@@ -405,6 +446,9 @@ internal static class Program
                     if (privateAlert)
                         Report(HopliteAlertSequence.IsCompleteAtlas(frames),
                             "Hoplite private alert atlas has exactly 240 normal frames and no alternates");
+                    if (privateRest)
+                        Report(HopliteRestSequence.IsCompleteAtlas(frames),
+                            "Hoplite private rest atlas has exactly 32 normal frames and no alternates");
                     Report(true, $"{unit.Name}/{file.Name}: {normal} frames + {alternate} in-betweens on {sizes.Count} page(s) " +
                         string.Join(", ", sizes.Select(s => $"{s.Width}x{s.Height}")) + $", slots 0-{frames.Max(f => f.Slot)} of 0-{file.MaxSlot}");
                     using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(fileDir, "manifest.json")));

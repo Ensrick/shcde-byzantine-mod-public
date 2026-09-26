@@ -38,6 +38,7 @@ namespace ByzantinePreview
         private static ManualLogSource log;
         private static HoplitePlacement hoplites;
         private static FileArt hopliteAlertArt;
+        private static FileArt hopliteRestArt;
         private static Hook hook;
         private static SetBodySpriteDelegate original;
         private static int missingSlotLogs, lastRefreshRevision = -1;
@@ -56,7 +57,7 @@ namespace ByzantinePreview
         }
 
         internal static void Install(ManualLogSource logSource, IEnumerable<FileArt> files, HoplitePlacement placement,
-            FileArt alertArt)
+            FileArt alertArt, FileArt restArt)
         {
             if (hook != null) throw new InvalidOperationException("The preview hook is already installed.");
             try
@@ -64,6 +65,7 @@ namespace ByzantinePreview
             log = logSource;
             hoplites = placement;
             hopliteAlertArt = placement == null ? null : alertArt;
+            hopliteRestArt = placement == null ? null : restArt;
             foreach (FileArt art in files)
             {
                 if (art.File.Gm < 0 || art.File.Gm >= artByFile.Length)
@@ -104,7 +106,7 @@ namespace ByzantinePreview
                     SpriteRenderer renderer = args?.Chimp?.sprRenderer;
                     if (ReferenceEquals(renderer, null)) return;
                     if (bindings.TryGetValue(renderer, out Binding binding) &&
-                        (binding.PreviewingCelebrate || binding.PreviewingAlert))
+                        (binding.PreviewingCelebrate || binding.PreviewingAlert || binding.PreviewingRest))
                     {
                         if (binding.PreviewingCelebrate) celebratePreviewActive = false;
                         // The renderer may be pooled for an ordinary Pikeman. Restore its native
@@ -113,7 +115,7 @@ namespace ByzantinePreview
                         {
                             try { original(renderer, binding.File, binding.Image, binding.Colour,
                                 binding.Alternate, binding.ChopFeet, binding.Transparency); }
-                            catch (Exception ex) { LogFailure("victory preview visual removal", ex); }
+                            catch (Exception ex) { LogFailure("Hoplite preview visual removal", ex); }
                         }
                     }
                     bindings.Remove(renderer);
@@ -136,6 +138,7 @@ namespace ByzantinePreview
                 if (hookDisposed) { hook = null; original = null; }
                 hoplites = null;
                 hopliteAlertArt = null;
+                hopliteRestArt = null;
                 celebratePreviewActive = false;
                 Array.Clear(artByFile, 0, artByFile.Length);
                 bindings.Clear();
@@ -380,6 +383,7 @@ namespace ByzantinePreview
                 previous.Alternate = alternateFrame; previous.ChopFeet = chopFeet;
                 previous.Transparency = transparency; previous.HasFrame = true;
                 previous.PreviewingCelebrate = false;
+                previous.PreviewingRest = false;
                 if (file != 40 || art?.Unit.Name != "Hoplite")
                 { previous.PreviewingAlert = false; previous.AlertStarted = false; }
             }
@@ -418,6 +422,7 @@ namespace ByzantinePreview
                 SpriteSlotSelection slots = new SpriteSlotSelection(image);
                 bool previewCelebrate = false;
                 bool previewAlert = false;
+                bool previewRest = false;
                 bool selected = false;
                 if (!ghost && art.Unit.Name == "Hoplite" && celebratePreviewActive &&
                     slots.ArtSlot >= 192 && slots.ArtSlot <= 253 &&
@@ -459,6 +464,16 @@ namespace ByzantinePreview
                     }
                     else { alertBinding.PreviewingAlert = false; alertBinding.AlertStarted = false; }
                 }
+                if (!ghost && art.Unit.Name == "Hoplite" && hopliteRestArt != null &&
+                    bindings.TryGetValue(renderer, out Binding restBinding) &&
+                    HopliteRestSequence.TrySlot(slots.NativeSlot,
+                        restBinding.WasHoplite &&
+                        hoplites.TryReadRestPreview(restBinding.UnitId, restBinding.Global),
+                        previewCelebrate, out int restSlot))
+                {
+                    FrameArt restFrame = hopliteRestArt.Normal[restSlot];
+                    if (restFrame != null) { frame = restFrame; previewRest = true; }
+                }
                 if (frame == null)
                 {
                     if (missingSlotLogs < MissingSlotLogLimit &&
@@ -499,6 +514,8 @@ namespace ByzantinePreview
                 }
                 if (previewAlert && bindings.TryGetValue(renderer, out Binding alertPreviewBinding))
                     alertPreviewBinding.PreviewingAlert = true;
+                if (previewRest && bindings.TryGetValue(renderer, out Binding restPreviewBinding))
+                    restPreviewBinding.PreviewingRest = true;
                 if (loggedOnce.Add($"applied:{file}"))
                     log.LogInfo($"{art.Unit.Name}: first preview frame drawn over the {art.Unit.Carrier} ({art.File.Name} slot {slots.ArtSlot}).");
             }
@@ -514,7 +531,7 @@ namespace ByzantinePreview
             internal int UnitId, Global, File, Image, Colour, ChopFeet, Transparency;
             internal bool Alternate, WasHoplite, HasFrame, PreviewingCelebrate;
             internal bool HasPreviewSelection, PreviewSelection;
-            internal bool PreviewingAlert, AlertStarted;
+            internal bool PreviewingAlert, AlertStarted, PreviewingRest;
             internal int AlertSlot;
             internal float AlertStartedAt;
         }

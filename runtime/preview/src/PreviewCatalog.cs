@@ -47,6 +47,8 @@ namespace ByzantinePreview
         // in Units[*].Files (that table is indexed by GM number 40 at the sprite hook).
         internal static readonly CarrierFile HopliteAlertFile =
             new CarrierFile("body_pikeman_alert", "GM_BODY_PIKEMAN", 40, HopliteAlertSequence.TotalSlots - 1);
+        internal static readonly CarrierFile HopliteRestFile =
+            new CarrierFile("body_pikeman_rest", "GM_BODY_PIKEMAN", 40, HopliteRestSequence.TotalSlots - 1);
 
         // Editor mappers from Assembly-CSharp Enums.eMappers (EditorDirector.placeBuildingInteraction
         // sends every MAPPER_PEOPLE_* troop to placeEditorTroop, as the stock Units tab tiles do).
