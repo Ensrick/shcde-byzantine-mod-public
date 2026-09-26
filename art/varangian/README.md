@@ -59,3 +59,14 @@ Danish shield stays on the back. The phase-major slot mapping is
 `review/celebrate_<loadout>_sheet.png` shows game facings 1 and 3 and a
 three-quarter view; the matching `*_game_timing_40fps.mp4` plays two native
 80-update cycles at 40 Hz. The carrier mapping and timing are inferred offline.
+
+`data/deaths.json` adds all three Swordsman death blocks for each loadout:
+A (slots 512-703), C (704-895), and arrow B (896-1087), each with 24 phases
+and eight facings. A and B fall backward; C topples forward with the arms
+kept close. The B3 weapon and shield meshes release and settle separately;
+the Danish shield falls from the back. Arrow B has a 1 m shaft with a 44 mm
+diameter. `review/deaths_<loadout>_sheet.png` combines key phases for all
+three blocks at game facings 1 and 3 plus a three-quarter view. Its matching
+`*_game_timing_40fps.mp4` runs all three carrier death sequences at 40 Hz,
+including the long corpse holds. The cause mapping and timing were inferred
+from static carrier analysis, without a game launch.
