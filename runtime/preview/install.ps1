@@ -10,7 +10,8 @@
        backups\<stamp>-install\ (nothing is deleted), then copies in the DLL, info.json and each
        unit's pages from out\units\, checking every file's SHA-256. If a copy fails, the new folder
        is moved aside and the earlier install is moved back.
-    4. Creates BepInEx\config\ByzantinePreview.cfg with every switch on, only when it is missing.
+    4. Creates BepInEx\config\ByzantinePreview.cfg with only the exact-tagged Hoplite on,
+       only when it is missing.
        An existing config (the author's settings) is left as it is.
     5. Checks that no other file under BepInEx\plugins or BepInEx\config changed, and records the
        install in installed.json.
@@ -20,7 +21,8 @@
     The game folder. Default: the Steam install on C:.
 
 .PARAMETER Units
-    Units to install (folder names under out\units). Default: every unit with built pages.
+    Units to install (folder names under out\units). Currently only Hoplite has an
+    exact identity route, so installs are limited to Hoplite.
 
 .EXAMPLE
     pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\install.ps1
@@ -43,9 +45,14 @@ function New-DefaultConfig([string]$version, $catalog) {
     $text += "[General]$nl$nl## Master switch. false = every unit keeps its stock sprites. Takes effect at the next game start.$nl"
     $text += "# Setting type: Boolean$nl# Default value: true${nl}Enabled = true$nl$nl[Units]$nl"
     foreach ($unit in $catalog) {
-        $text += "$nl## Draw the $($unit.Name) over every $($unit.Carrier). Needs that unit's preview sprites installed; "
-        $text += "without them the stock sprites stay. Takes effect at the next game start.$nl"
-        $text += "# Setting type: Boolean$nl# Default value: true$nl$($unit.Name) = true$nl"
+        $isHoplite = $unit.Name -ceq 'Hoplite'
+        if ($isHoplite) {
+            $text += "$nl## Draw the Hoplite only on exact-tagged Hoplite units. Takes effect at the next game start.$nl"
+        } else {
+            $text += "$nl## $($unit.Name) is withheld until it has an exact unit identity route; ordinary $($unit.Carrier) keep stock art.$nl"
+        }
+        $value = if ($isHoplite) { 'true' } else { 'false' }
+        $text += "# Setting type: Boolean$nl# Default value: $value$nl$($unit.Name) = $value$nl"
     }
     $text + $nl
 }
@@ -83,9 +90,10 @@ if ($catalog.Count -eq 0) { throw 'Could not read the unit list from src\Preview
 $unitsRoot = Join-Path $preview 'out\units'
 $available = @()
 if (Test-Path -LiteralPath $unitsRoot) { $available = @(Get-ChildItem -LiteralPath $unitsRoot -Directory | ForEach-Object { $_.Name }) }
-if (-not $Units) { $Units = $available }
+if (-not $Units) { $Units = @('Hoplite') }
 if (@($Units).Count -eq 0) { throw "No unit pages in $unitsRoot. Build them first with tools\build_preview_assets.py." }
 foreach ($unit in $Units) {
+    if ($unit -cne 'Hoplite') { throw "'$unit' cannot be installed until it has an exact identity route. Install Hoplite only." }
     if ($available -notcontains $unit) { throw "No built pages for '$unit' in $unitsRoot." }
     if (-not ($catalog | Where-Object { $_.Name -ceq $unit })) { throw "'$unit' is not a unit in src\PreviewCatalog.cs." }
 }
@@ -96,13 +104,21 @@ function Add-ToPlan([string]$source, [string]$relative) {
 }
 Add-ToPlan (Join-Path $preview 'bin\Release\net481\ByzantinePreview.dll') 'ByzantinePreview.dll'
 Add-ToPlan (Join-Path $preview 'info.json') 'info.json'
-# Hotkeys that place preview units at the mouse cursor (F9 / F10 / F11); the Script Extender runs an
-# asset mod's Scripts\init.lua on every map session, in games and in the Map Editor.
-Add-ToPlan (Join-Path $preview 'Scripts\init.lua') 'Scripts\init.lua'
+# The old F9/F10/F11 Lua preview hotkeys created ordinary carrier units without
+# Byzantine identities. Do not ship them in a separate-unit build.
 $unitSummaries = @()
+$hasTeamBase = $false
 foreach ($unit in $Units) {
     foreach ($fileDir in (Get-ChildItem -LiteralPath (Join-Path $unitsRoot $unit) -Directory)) {
+        # Private B4 tracks remain source-only until separately approved for in-game QA.
+        if ($fileDir.Name -cne 'body_pikeman') { continue }
         $manifest = Get-Content -LiteralPath (Join-Path $fileDir.FullName 'manifest.json') -Raw | ConvertFrom-Json
+        if ($unit -ceq 'Hoplite' -and $fileDir.Name -ceq 'body_pikeman') {
+            if (-not $manifest.teamMaskRedPixels -or [long]$manifest.teamMaskRedPixels -le 0) {
+                throw 'Hoplite body atlas has no preserved team-colour mask; refusing an uncoloured install.'
+            }
+            $hasTeamBase = $true
+        }
         $unitSummaries += [pscustomobject][ordered]@{
             unit = $unit; file = $fileDir.Name; frames = $manifest.normal; inBetweens = $manifest.alternate
             pages = @($manifest.pages).Count; source = $manifest.source
@@ -117,6 +133,7 @@ foreach ($unit in $Units) {
     $button = Join-Path (Join-Path $unitsRoot $unit) 'button.png'
     if (Test-Path -LiteralPath $button) { Add-ToPlan $button ('units\{0}\button.png' -f $unit) }
 }
+if (-not $hasTeamBase) { throw 'Hoplite body_pikeman atlas is missing.' }
 
 # 3. Swap the plugin folder -----------------------------------------------------------------------
 $previous = Read-Record
@@ -203,7 +220,7 @@ foreach ($u in $unitSummaries) {
     if ($u.framesFrom) { $from = ' (' + (($u.framesFrom.PSObject.Properties | ForEach-Object { "$($_.Name) $($_.Value)" }) -join ', ') + ')' }
     Write-Host ("  {0}: {1} frames + {2} in-betweens over the stock {3}{4}" -f $u.unit, $u.frames, $u.inBetweens, $u.file, $from)
 }
-if ($configCreated) { Write-Host 'Config: created BepInEx\config\ByzantinePreview.cfg with every switch on.' }
+if ($configCreated) { Write-Host 'Config: created BepInEx\config\ByzantinePreview.cfg with only Hoplite enabled.' }
 else { Write-Host 'Config: BepInEx\config\ByzantinePreview.cfg already existed and was left as it is.' }
 if ($hadInstall) { Write-Host "The earlier preview install was moved to $moved." }
 Write-Host "Build: 0 warnings. Offline checks: $passed passed."
