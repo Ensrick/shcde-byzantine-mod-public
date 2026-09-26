@@ -33,11 +33,12 @@ Visual removal restores the renderer's last native request before pooling.
 The visual track never edits orders, native animation counters, or save data.
 
 This is **not installed and not in-game tested**. Version 0.1.4 is unchanged.
-The headless render wrapper and packer have passed a one-frame smoke test,
-producing private slot `body_pikeman_alert-3` for phase 1/facing 3. A
-geometry-only run covered all 240 phase/facing combinations: none touched the
-canvas edge (bounds x 167.3–218.27, y 86.2–254.95 on the 384-pixel canvas).
-The full beauty/mask atlas remains to render and visually review before install.
+The full 240-frame beauty/mask atlas has been rendered, finished and packed in
+the isolated output folder below. The checker passes: 240 unique normal slots,
+no clipped frames (minimum 86-pixel canvas margin), exact source-to-page crops,
+matching pivots and hashes, and 337,526 preserved red team-mask pixels. The
+native-size eight-facing contact sheet has been inspected. The art still needs
+the author's motion review and an in-game test before promotion.
 
 To render the full track, from the repository root, use one hidden, low-priority
 Blender process. The wrapper opens the approved base in the normal sprite pipeline,
@@ -61,10 +62,17 @@ py -3.13 -B art\hoplite\sprites\finish_sprites.py `
 py -3.13 -B runtime\preview\tools\build_preview_assets.py `
   --unit Hoplite --replace "$outRoot\frames" --max-slot 239 `
   --preserve-team-colour --out "$outRoot\units"
+py -3.13 -B runtime\preview\tools\check_hoplite_alert_atlas.py `
+  --root $outRoot --contact-sheet
 ```
 
-The last command writes the isolated candidate at
+The packer writes the isolated candidate at
 `runtime/preview/out/hoplite_alert/units/Hoplite/body_pikeman_alert/`.
+The checker verifies all 240 source and packed slots, alpha, mask channels,
+pixel pivots, input and output hashes, and exact source-to-page crop matches. It
+also writes `runtime/preview/out/hoplite_alert/alert_8_facing_native_size.png`
+with seven representative poses at one image pixel per sprite pixel. Its raw
+white shield has not received the game's team-colour shader.
 Do not install it until the 240-frame atlas has been checked at native size in
 all eight facings. `dotnet build runtime/preview/ByzantinePreview.csproj -c Release`
 and `dotnet run --project runtime/preview/checks/PreviewChecks.csproj -c Release`
