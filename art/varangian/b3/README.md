@@ -12,6 +12,7 @@ the same guard in both, and 12 leads back into it.
 |---|---|---|---|---|
 | 1. Danish axe two-handed, round shield on the back | `var_danish_axe.py` | overhead chop, contact at head height, blow's end low in front | diagonal cut from over the right shoulder with a lunging step, contact front-left | `review/danish_axe_sheet.png`, `review/danish_axe_game_timing_40fps.mp4`, `review/danish_axe_hands.png` |
 | 2. Sword and round shield | `var_sword_shield.py` | overhead cut from over the right shoulder, contact at head height, blow's end low in front | the stock lunge: drawn back to the right hip, a thrust with a lunging step, full extension held | `review/sword_shield_sheet.png`, `review/sword_shield_game_timing_40fps.mp4` |
+| 3. One-handed axe and round shield | `var_one_hand_axe.py` | overhead chop, contact at head height, blow's end low in front | diagonal cut from over the right shoulder with a lunging step, contact front-left | `review/one_hand_axe_sheet.png`, `review/one_hand_axe_game_timing_40fps.mp4` |
 
 The body is Sol's placeholder outfit, `art/outfits/outfit_varangian.blend` (steel lamellar, helmet with
 the mail skirt), opened read only and never saved; the props are built by the scripts. Each builder
@@ -33,8 +34,11 @@ also locations), both hands' power-grip digits and every prop's matrix in armatu
     both arms' wrists (limit 8 deg), the blade's edge against the authored direction, the haft's
     clearance of the torso, thighs and hips, and the right forearm's roll range. The left fist then
     holds the haft 0.23 m nearer the butt;
-  - the props: the Danish axe, the sword and the round shield (0.86 m on the back, 0.80 m on the arm),
-    and the shield on the left forearm (the Hoplite's strap socket, `b2.place_shield`).
+  - the props: the Danish axe, the sword, the one-handed bearded axe and the round shield (0.86 m on
+    the back, 0.80 m on the arm), and the shield on the left forearm (the Hoplite's strap socket,
+    `b2.place_shield`).
+- `var_one_hand.py` is the builder for a one-handed weapon with the round shield on the left forearm;
+  loadouts 2 and 3 are its configurations (`Loadout`: keys, phases, weapon, shield size, roll range).
 - The builders author key poses and mix in-betweens from them with eased shares. Each in-between is
   solved along the mixed haft line with both elbows held near where the two keys' arms, slerped, put
   them, so no arm flips between neighbours.
@@ -49,6 +53,8 @@ py -3 art/varangian/b3/var_sheet.py danish_axe
 py -3 art/varangian/b3/var_sheet.py danish_axe hands
 blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_varangian.blend --python art/varangian/b3/var_sword_shield.py
 py -3 art/varangian/b3/var_sheet.py sword_shield
+blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_varangian.blend --python art/varangian/b3/var_one_hand_axe.py
+py -3 art/varangian/b3/var_sheet.py one_hand_axe
 ```
 
 ## Loadout 1: Danish axe
@@ -92,4 +98,26 @@ py -3 art/varangian/b3/var_sheet.py sword_shield
 - **Known:**
   - the fastest steps move the right elbow up to 0.28 m (the raise) and 0.30 m (the thrust);
   - in the lunge the blade's edges are left to whatever the straight wrist gives (the point leads).
+
+## Loadout 3: one-handed axe and round shield
+
+- **Axe:** a 0.78 m haft with a butt knob and a bearded head (a 0.19 m edge from the horn to the
+  beard), slightly oversized for the sprite scale. The right fist holds it 0.11 m above the butt in
+  the B3 power grip, the edge along the fist's front.
+- **Shield:** the 0.80 m round shield on the left forearm, as loadout 2.
+- **Variant 1:** the doc's first axe option for the lunge block, a forehand sweep, was tried. With a
+  straight wrist the axe could not lie level (it rose 30-45 deg), and the arm crossed through the
+  shield at the sweep's end. So the block is a diagonal cut with a lunging step, as loadout 1.
+- **Measured (final build):**
+  - the right wrist within 7.0 deg of straight in every phase; knuckle row 0.0 deg off the haft;
+  - feet planted without drift;
+  - no contact between the axe and the body, the arms or the shield, or between the shield and the
+    body or the axe arm;
+  - the face stays at least 113 mm behind the board;
+  - largest move in any table step: 26 px of body joint and 53 px of axe head (variant 0), 37 and
+    73 px (variant 1).
+- **Known:**
+  - the fastest steps (5 to 6) move the right elbow up to 0.20 m (variant 0) and 0.18 m (variant 1);
+  - variant 1's cut comes over the top like the chop; it differs from variant 0 by the wind-up to his
+    right, the lunging step and the path across to the left.
 

@@ -345,6 +345,28 @@ def build_sword(ctx, name="Varangian_B3_Sword"):
     return mesh_object(ctx, name, mb.v, mb.f, [steel, leather, iron], mb.m)
 
 
+HAND_AXE = {"haft": 0.78, "radius": 0.016, "grip": 0.11, "head_z": 0.70}
+
+
+def build_hand_axe(ctx, name="Varangian_B3_Hand_Axe"):
+    """One-handed bearded axe: a 0.78 m haft and a bearded head (edge 0.19 m, horn to beard), slightly
+    oversized for the sprite scale. Object space: origin at the fist's grip socket, 0.11 m above the butt,
+    +Z up the haft, +Y the edge's direction."""
+    wood = material("spear_wood", (0.36, 0.22, 0.11, 1.0))
+    iron = material("spear_iron", (0.62, 0.64, 0.66, 1.0), metallic=0.8, roughness=0.35)
+    mb = MeshBuilder()
+    g = HAND_AXE["grip"]
+    mb.tube(-g, HAND_AXE["haft"] - g, HAND_AXE["radius"] * 1.05, HAND_AXE["radius"] * 0.95, 0, n=10)
+    mb.tube(-g - 0.012, -g + 0.008, HAND_AXE["radius"] * 1.35, HAND_AXE["radius"] * 1.35, 0, n=10)   # butt knob
+    zh = HAND_AXE["head_z"] - g
+    mb.box(-0.021, 0.021, -0.026, 0.024, zh - 0.045, zh + 0.035, 1)
+    outline = [(0.018, zh + 0.030), (0.06, zh + 0.028), (0.105, zh + 0.045), (0.148, zh + 0.070),
+               (0.162, zh + 0.030), (0.166, zh - 0.030), (0.155, zh - 0.085), (0.130, zh - 0.125),
+               (0.098, zh - 0.098), (0.062, zh - 0.062), (0.035, zh - 0.042), (0.018, zh - 0.040)]
+    mb.slab(outline, 0.006, 1)
+    return mesh_object(ctx, name, mb.v, mb.f, [wood, iron], mb.m)
+
+
 SHIELD_ON_ARM = 0.055    # m from the forearm strap's centre to the board's centre, along the board's face
 
 
