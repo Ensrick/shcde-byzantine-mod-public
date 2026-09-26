@@ -68,7 +68,7 @@ def smooth_arms(poses, amount=0.3, passes=2):
     return out
 
 
-def solve_left(ctx, poses, cyclic=True):
+def solve_left(ctx, poses, cyclic=True, harmonics=2):
     """Keep the support glove on the rail with a smooth roll/swivel branch."""
     first = []
     reports = []
@@ -89,8 +89,8 @@ def solve_left(ctx, poses, cyclic=True):
         first.append(out); reports.append(rep)
         prev_roll, prev_swivel = rep['roll_deg'], rep['swivel_deg']
     if cyclic:
-        rolls = b3.cyclic_smooth([r['roll_deg'] for r in reports], 2)
-        swivels = b3.cyclic_smooth([r['swivel_deg'] for r in reports], 2)
+        rolls = b3.cyclic_smooth([r['roll_deg'] for r in reports], harmonics)
+        swivels = b3.cyclic_smooth([r['swivel_deg'] for r in reports], harmonics)
     else:
         rolls = [r['roll_deg'] for r in reports]
         swivels = [r['swivel_deg'] for r in reports]

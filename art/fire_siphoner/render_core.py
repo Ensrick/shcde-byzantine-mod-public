@@ -9,7 +9,7 @@ import core_common as c
 import gear_kit as gk
 
 state = sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else 'walk'
-assert state in ('walk','alert')
+assert state in ('walk','alert','melee')
 scene = c.bpy.context.scene
 review = c.HERE/'review'
 work = c.HERE/'_work'/state
@@ -67,9 +67,11 @@ def movie(paths,counts,size):
     return str(out),t-1
 
 
-name={'walk':'Fire_Siphoner_Walk','alert':'Fire_Siphoner_Alert'}[state]
-keys=[1,7,13,19,25,31] if state=='walk' else [1,4,7,10,13,16]
-last_frame=32 if state=='walk' else 16
+name={'walk':'Fire_Siphoner_Walk','alert':'Fire_Siphoner_Alert',
+      'melee':'Fire_Siphoner_Melee'}[state]
+keys=([1,7,13,19,25,31] if state=='walk' else
+      [1,4,7,10,13,16] if state=='alert' else [1,3,5,7,12,20,32])
+last_frame=16 if state=='alert' else 32
 c.ac.play(c.RIG,c.bpy.data.actions[name])
 views={'3q':{},'g1':{},'g3':{}}
 cam,size=camera('3q',4.1,130.0)
@@ -90,6 +92,12 @@ if state=='walk':
     movie_paths,movie_counts=paths*2,counts*2
     carrier={'updates_primary':2,'updates_x':1,'fps':40,
              'cadence_note':'3 updates per native walk phase inferred offline'}
+elif state=='melee':
+    movie_paths=paths*2
+    movie_counts=[3]*64
+    carrier={'melee_updates_per_phase':3,'building_updates_per_phase':4,
+             'first_hit_sound_phase':5,'fps':40,
+             'note':'Two melee passes; building state uses these same poses at four updates each'}
 else:
     # Signed-byte tables at RVA 0x330780 and 0x330698, including their holds
     # and backward steps. Every entry lasts four native updates.

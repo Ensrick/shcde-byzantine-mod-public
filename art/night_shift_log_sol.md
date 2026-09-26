@@ -97,3 +97,10 @@
 - Review: `art/fire_siphoner/review/alert_sheet.png` and `alert_game_timing_40fps.mp4` (412 frames at 40 fps). The sheet has game facings 1 and 3 and three-quarter keys. The movie follows the carrier's even and odd parity tables, 288 and 124 updates respectively, including their holds and backward steps.
 - Validation: 14 moving body bones, 0 mm planted foot drift and support-grip miss, 1.1 mm minimum sole clearance, 4.52° maximum phase step, 0° alert loop seam and rest join, 0° right wrist/knuckle error, 7.79° maximum left wrist bend.
 - Choice: the glances are 6° left and 7° right, intentionally small at sprite size to follow the author's subtle-idle direction. Native table timing comes from offline analysis; no game was launched or sprites made.
+
+## Third list, 3. Fire Siphoner melee — complete
+
+- Added `Fire_Siphoner_Melee`, a 32-phase, eight-facing two-handed clubbing sweep with the long siphon tube. A torso windup turns into a braced side blow at the carrier's phase-5 hit sound, then the body and weapon recover to the phase-1 guard. The UAL2 `Melee_Hook` body source was world-space retargeted under keyed weight transfer; both gloves stay on the siphon.
+- Review: `art/fire_siphoner/review/melee_sheet.png` and `melee_game_timing_40fps.mp4` (192 frames at 40 fps, two 96-update melee passes). The sheet shows game facings 1 and 3 and a three-quarter view.
+- Validation: 19 moving body bones, 14.97° maximum phase step, 0° loop seam, 0 mm foot drift and support-grip miss, 1.0 mm minimum sole clearance, 0° right wrist/knuckle error, 8.01° maximum left wrist bend. The tip is 27.47° above level at the sideways contact; the striking part is the tube body.
+- Choice: the building-attack state reuses this same block at four updates per phase; the MP4 shows the melee state's three-update timing. No game was launched; no sprites or team colour were made.
