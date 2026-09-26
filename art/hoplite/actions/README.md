@@ -10,8 +10,8 @@ The Hoplite's animations, built in stages with the method in
   fitted to its exact phase budget. Arms and props are placeholders.
 - **Stage B2, equipped (in progress):** the uniform-scale base with helmet, cuirass, shield and spear;
   weapon-led spear lines and the shield layer. Done: idle, walk, melee (all three pitch blocks), the
-  three deaths with prop release (and the arrow variant), the shovel dig. Still to come: celebrate
-  and sit.
+  three deaths with prop release (and the arrow variant), the shovel dig, celebrate. Still to come:
+  sit.
 
 ## B2 states
 
@@ -31,6 +31,7 @@ Each sheet ends with an approved-vs-new strip at the game camera (facings 1 and 
 | Death, backward (602-793) | `b2_death.py -- back` | Death01 as in B1; shield let go at phase 2 (lands face up at the left by 7), spear at 6 (flat at the right by 11) | `review/b2_death_back_sheet.png`, `review/b2_death_back_game_timing_40fps.mp4` |
 | Death, backward with arrow (794-985) | `b2_death.py -- back_arrow` | the same, with an arrow in the right breast from phase 1 and a blood pool in phase 24 | `review/b2_death_back_arrow_sheet.png`, `review/b2_death_back_arrow_game_timing_40fps.mp4` |
 | Death, forward (986-1177) | `b2_death.py -- forward` | kneel and fall face down as in B1; shield let go at 2, spear at 5; blood pool in 24 | `review/b2_death_forward_sheet.png`, `review/b2_death_forward_game_timing_40fps.mp4` |
+| Celebrate (128-191) | `b2_celebrate.py` | 1-4 the spear held point up in the right fist, pumped from beside the helmet to overhead; 5-8 the shield raised on the left beside the head, pumped high, middle, low, middle; the other hand keeps the idle's carry | `review/b2_celebrate_sheet.png`, `review/b2_celebrate_game_timing_40fps.mp4` |
 | Dig moat (482-601) | `b2_dig.py` | shovel in both hands (right hand at the top, left lower); shield on the back sling, spear strapped across it; soil on the blade 10-14, flung in 15 | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
 
 B2 method (`b2_common.py`, on top of `b1_common.py`):
