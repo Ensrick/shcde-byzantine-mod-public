@@ -415,12 +415,12 @@ namespace ByzantinePreview
                 }
                 // Every carrier file the preview covers maps image to slot image - 1
                 // (SpriteMapping.getBodyImage, the image - 1 branch).
-                int slot = image - 1;
+                SpriteSlotSelection slots = new SpriteSlotSelection(image);
                 bool previewCelebrate = false;
                 bool previewAlert = false;
                 bool selected = false;
                 if (!ghost && art.Unit.Name == "Hoplite" && celebratePreviewActive &&
-                    slot >= 192 && slot <= 253 &&
+                    slots.ArtSlot >= 192 && slots.ArtSlot <= 253 &&
                     bindings.TryGetValue(renderer, out Binding candidate) && candidate.WasHoplite &&
                     hoplites.TryReadIdlePreviewFacing(candidate.UnitId, candidate.Global, out int facing,
                         out selected) &&
@@ -430,15 +430,16 @@ namespace ByzantinePreview
                                                  HopliteCelebrateSequence.UpdatesPerSecond);
                     if (HopliteCelebrateSequence.TrySlot(update, facing, out int celebrateSlot))
                     {
-                        slot = celebrateSlot;
+                        slots = slots.WithArtSlot(celebrateSlot);
                         previewCelebrate = true;
                     }
                 }
-                if (slot < 0 || slot >= art.Normal.Length) return;
-                FrameArt frame = (alternateFrame ? art.Alternate[slot] : null) ?? art.Normal[slot];
+                if (slots.ArtSlot < 0 || slots.ArtSlot >= art.Normal.Length) return;
+                FrameArt frame = (alternateFrame ? art.Alternate[slots.ArtSlot] : null) ??
+                                 art.Normal[slots.ArtSlot];
                 if (!ghost && art.Unit.Name == "Hoplite" && bindings.TryGetValue(renderer, out Binding alertBinding))
                 {
-                    if (previewCelebrate || !HopliteAlertSequence.IsNativeIdleSlot(slot))
+                    if (previewCelebrate || !HopliteAlertSequence.IsNativeIdleSlot(slots.ArtSlot))
                     { alertBinding.PreviewingAlert = false; alertBinding.AlertStarted = false; }
                     else if (hopliteAlertArt != null && alertBinding.WasHoplite &&
                              hoplites.TryReadIdlePreviewFacing(alertBinding.UnitId, alertBinding.Global,
@@ -460,16 +461,18 @@ namespace ByzantinePreview
                 }
                 if (frame == null)
                 {
-                    if (missingSlotLogs < MissingSlotLogLimit && loggedOnce.Add($"missing:{file}:{slot}"))
+                    if (missingSlotLogs < MissingSlotLogLimit &&
+                        loggedOnce.Add($"missing:{file}:{slots.ArtSlot}"))
                     {
                         missingSlotLogs++;
-                        log.LogInfo($"{art.Unit.Name}: no preview frame for {art.File.Name} slot {slot}; the stock frame is shown.");
+                        log.LogInfo($"{art.Unit.Name}: no preview frame for {art.File.Name} slot {slots.ArtSlot}; the stock frame is shown.");
                     }
                     return;
                 }
                 if (spriteLoader.instance != null)
                 {
-                    Sprite stock = spriteLoader.instance.GetGMSprite((GameGM)file, slot, alternateFrame);
+                    Sprite stock = spriteLoader.instance.GetGMSprite((GameGM)file,
+                        slots.NativeSlot, alternateFrame);
                     if (!ReferenceEquals(renderer.sprite, stock))
                     {
                         if (loggedOnce.Add($"conflict:{file}"))
@@ -497,7 +500,7 @@ namespace ByzantinePreview
                 if (previewAlert && bindings.TryGetValue(renderer, out Binding alertPreviewBinding))
                     alertPreviewBinding.PreviewingAlert = true;
                 if (loggedOnce.Add($"applied:{file}"))
-                    log.LogInfo($"{art.Unit.Name}: first preview frame drawn over the {art.Unit.Carrier} ({art.File.Name} slot {slot}).");
+                    log.LogInfo($"{art.Unit.Name}: first preview frame drawn over the {art.Unit.Carrier} ({art.File.Name} slot {slots.ArtSlot}).");
             }
             catch (Exception ex)
             {

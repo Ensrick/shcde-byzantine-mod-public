@@ -7,6 +7,7 @@ using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using ByzantinePreview;
 
 /// <summary>
@@ -35,6 +36,7 @@ internal static class Program
         Console.WriteLine($"game: {game}\npreview: {preview}");
 
         CheckHopliteIdentities();
+        CheckSpriteSlotSelection(preview);
         CheckHopliteCelebrateSequence();
         CheckHopliteAlertSequence(preview);
 
@@ -86,6 +88,31 @@ internal static class Program
         loaded.Remove(111);
         loaded.Clear();
         Report(loaded.Count == 0 && !loaded.Contains(333), "Deleted and reset Hoplite tags are removed");
+    }
+
+    private static void CheckSpriteSlotSelection(string preview)
+    {
+        bool distinct = true;
+        for (int image = 193; image <= 254; image++)
+            for (int facing = 0; facing < 8; facing++)
+            {
+                var native = new SpriteSlotSelection(image);
+                if (!HopliteCelebrateSequence.TrySlot(0, facing, out int celebration))
+                { distinct = false; continue; }
+                var overridden = native.WithArtSlot(celebration);
+                distinct &= native.NativeSlot == image - 1 && native.ArtSlot == image - 1 &&
+                            overridden.NativeSlot == image - 1 && overridden.ArtSlot == celebration &&
+                            overridden.NativeSlot != overridden.ArtSlot;
+            }
+        Report(distinct,
+            "Victory art substitution preserves the idle native slot for the stock-sprite conflict guard");
+
+        // This hook is Unity-bound and cannot run in the offline checks. Assert that its actual
+        // conflict call consumes the stock half of the selection, not the preview art half.
+        string source = File.ReadAllText(Path.Combine(preview, "src", "SpriteSwap.cs"));
+        Report(Regex.IsMatch(source,
+                @"GetGMSprite\s*\(\s*\(GameGM\)file\s*,\s*slots\.NativeSlot\s*,\s*alternateFrame\s*\)"),
+            "Sprite hook compares the game-rendered native sprite before applying preview art");
     }
 
     private static void CheckHopliteCelebrateSequence()
