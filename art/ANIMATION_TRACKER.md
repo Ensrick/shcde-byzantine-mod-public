@@ -2,12 +2,12 @@
 
 One place to see which animations every Byzantine unit needs, which exist, and which are missing.
 Each unit must fill the animation slots of the stock unit it runs on (its "carrier", DESIGN.md
-"Behaviour bases"). Measured carrier tables live next to this file (`hoplite/CARRIER_PIKEMAN.md`
-and siblings); a carrier that is not measured yet is marked `?`.
+"Behaviour bases"). Measured carrier tables live next to the Hoplite's (`hoplite/CARRIER_*.md`).
 
-**Status:** `DONE` built and in an assembled actions file · `PART` started or needs rework ·
-`TODO` needed, not built · `N/A` the carrier has no such state · `?` carrier not measured yet.
-Update this file in the same commit as the animation work.
+**Status:** `REVIEW` built, waiting for the author's review · `DONE` approved by the author ·
+`PART` started or needs rework · `TODO` needed, not built · `N/A` the carrier has no such state.
+Update this file in the same commit as the animation work. The commit after each entry is where
+the review sheet and MP4 were made; tonight's list and notes are in `NIGHT_SHIFT.md`.
 
 ## 1. Shared motions (build once, recycle for every unit)
 
@@ -16,51 +16,53 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 
 | Shared motion | Source | Status | Notes |
 |---|---|---|---|
-| Walk (16 phases + 16 in-betweens) | UAL1 `Walk_Loop` | DONE (Hoplite) | Feet locked; reuse with a new carry pose per weapon |
-| Run | UAL1 `Jog_Fwd_Loop` / `Sprint_Loop` | TODO | Pikeman has none; the Archer carrier has run (16 phases) |
-| Idle (breathing) | UAL2 `Idle_Shield_Loop` | DONE (Hoplite) | Front facing only on the measured carriers |
-| Sit, rest, stand up | UAL2 `LayToIdle` + breathing | DONE (Hoplite) | Props set down / held per unit |
-| Celebrate / cheer | Posed by hand | DONE (Hoplite) | Weapon raise + second variant per unit |
-| Dig and fill moat | UAL2 `Farm_Harvest` + authored throw | DONE (Hoplite) | Shovel; unit's own weapon grounded beside him |
-| Climb ladder up / down | No free clip yet (UAL2 `ClimbUp_1m` is a ledge climb; UAL1 Pro has a Climb set [unverified]) | TODO | Only for carriers that climb; Pikeman does not |
-| Death, backward fall | UAL1 `Death01` | DONE (Hoplite) | Prop release per unit |
-| Death, backward + arrow + blood | Same + arrow, blood pool | DONE (Hoplite) | |
-| Death, forward fall + blood | Kneel + authored topple | DONE (Hoplite) | |
-| Fall from height | None | TODO | Archer carrier state 112 |
+| Walk (16 phases + 16 in-betweens) | UAL1 `Walk_Loop` | REVIEW | Hoplite B3 (smooth elbow loop) is the reference; every foot unit has one |
+| Run / jog | UAL1 `Jog_Fwd_Loop` | REVIEW | Hoplite jog (the Pikeman has no run slots, so our code must add a run gait); Vanguard and Sentinel runs |
+| Idle (alert, subtle breathing) | UAL2 `Idle_Shield_Loop` | REVIEW | Hoplite alert glance; Pikeman plays its idle at full speed, so the glance is fast (author's call) |
+| Standing rest (no sitting) | Hand-keyed | REVIEW | Hoplite rest in the old sit slots; the old sit is kept as `b3/sit_spare.json` |
+| Celebrate / cheer | Hand-keyed | REVIEW | Weapon and shield raised together |
+| Dig and fill moat | Hoplite B3 dig | REVIEW | `shared_motions/`: reused for the Vanguard (same timing), retimed for the Sentinel (16 phases) |
+| Climb ladder up / down + fall off | Hand-keyed | REVIEW | `shared_motions/data/ladder.json`, rendered for the Vanguard and the Sentinel |
+| Deaths (backward, arrow, forward) | UAL1 `Death01` + gravity topple | REVIEW | Hoplite B3 is the reference; thick 1 m arrow so it reads at sprite size |
+| Horse gaits (walk, canter, gallop, idle) | Quaternius CC0 horse | REVIEW | `horse/`; the canter is derived from the gallop (no free source had one) |
 
 ## 2. Per unit
 
 | Animation | Hoplite | Vanguard | Sentinel | Cataphract | Border Rider | Icon Bearer | Varangian | Fire Siphoner | Lord |
 |---|---|---|---|---|---|---|---|---|---|
 | Carrier | Pikeman | Skirmisher | Archer | Knight | Horse Archer | Bedouin healer | Swordsman | Fire Thrower | Lord |
-| Carrier measured | yes | yes | yes | ? | yes | yes | yes | yes | yes |
-| Walk | DONE | TODO (2 kits x 16 + 16 x) | TODO (16 + 16 x) | ? | TODO (16 + 16 x, 2 layers) | TODO (16 + 16 x) | TODO (16 + 16 x) | TODO (16 + 16 x) | TODO (calm + armed, 16 + 16 x each) |
-| Run | N/A | TODO (2 kits x 16 + 16 x, default gait) | TODO (16 + 16 x) | ? | N/A (the ride moves at run speed) | TODO (16 + 16 x, default gait) | N/A | N/A | N/A |
-| Idle | DONE | TODO (2 kits x 2 loops x 16, 8 facings) | TODO (2 idles) | ? | TODO (32 phases, 24 used, 8 facings) | TODO (32 phases, 8 facings) | TODO (24 phases, 4 facing pairs) | TODO (40 front frames, 2 idles) | N/A (stands on armed-walk phase 5) |
-| Sit / rest | DONE | N/A | TODO | ? | N/A | N/A | N/A | N/A | N/A (goes inside the keep) |
-| Celebrate | DONE | N/A (replays idle loop A) | TODO (12 phases, 4 facings) | ? | N/A | N/A | TODO (16 phases, 4 facing pairs) | N/A | N/A |
-| Main attack | DONE (thrust + overhead, 3 heights) | TODO (javelin throw, 32 phases, release at 20) | TODO (draw, aim, release, up/down shots) | ? | TODO (shot: rider 32 phases over the standing horse) | N/A | TODO (12-pose melee) | TODO (pot throw, 32 phases, release at 19) | TODO (3 chained swings, 70 phases) |
-| Second attack / melee | (in main) | TODO (2 x 16-phase attacks) | TODO (axe, 2 variants) | ? | TODO (18-phase melee) | N/A | TODO (lunge, 12 phases) | TODO (32-phase melee) | (in main) |
-| Special | (building attack uses melee) | N/A (building attack uses melee) | | ? | TODO (shoot while riding: horse gait 16 + 16 x) | TODO (heal / blessing, 32 phases, 8 facings) | | N/A (spray is our code on the throw) | TODO (greet 48 phases, inspect 30 phases) |
-| Dig / fill moat | DONE | TODO (15 phases) | TODO (16 phases) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Climb ladder | N/A | TODO (12 phases, up and down) | TODO (12 phases, up and down) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Deaths | DONE (3) | TODO (3 x 24 + ladder fall 8) | TODO (3 + fall) | ? | TODO (2 x 24, one with arrow) | TODO (3 x 24, one with arrow) | TODO (3 x 24, one with arrow) | TODO (3 x 24, one with arrow) | TODO (1 defeat death, 28 phases) |
-| Horse layer | | | | ? | TODO (horse file, rider on a second layer) | | | | |
-| Projectile art | | TODO (javelin, 16 directions x 9 pitches) | TODO (arrow) | ? | TODO (arrow, as the Sentinel's) | | | TODO (fire pot, needs a projectile remap) | |
+| Carrier measured | yes | yes | yes | yes (doc untracked) | yes | yes | yes | yes | yes |
+| Placeholder outfit | current look | REVIEW (steel lamellar) | REVIEW (Hoplite look) | REVIEW (dark steel lamellar) | REVIEW (light cloth, no shield) | REVIEW (cloth, cap) | REVIEW (steel lamellar, mail-skirt helmet) | REVIEW (brass lamellar, big brown gloves) | TODO |
+| Walk | REVIEW (92d25a8) | REVIEW, 2 kits (40f48b3) | REVIEW (59bd678, bow low 153a561) | TODO (horse walk ready) | REVIEW (df7b382, 3b9ed54) | TODO | REVIEW, 3 loadouts (e7e2dc0) | REVIEW (e3b3254) | TODO |
+| Run | jog REVIEW (67e3eef), needs our code | REVIEW, 2 kits (2bb3433) | REVIEW (d6f8afe, 153a561) | TODO (horse canter/gallop ready) | N/A (the ride moves at run speed) | TODO | N/A | N/A | N/A |
+| Idle | REVIEW, alert glance (e82b8b7) | REVIEW, 2 kits (673d2b1) | REVIEW, alert + rest (023fcea) | TODO | REVIEW (40f6de1) | TODO | REVIEW, 3 loadouts (6d32283) | REVIEW, alert (d66d2ba) + rest (0487a3a) | N/A |
+| Sit / rest | REVIEW, standing rest (d19b0e2) | N/A | TODO, standing rest (Sol, in progress) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Celebrate | REVIEW (dd74eec) | N/A (replays idle) | TODO (Sol, in progress) | TODO | N/A | N/A | REVIEW, 3 loadouts (d31b680) | N/A | N/A |
+| Main attack | REVIEW, 3 heights (8c8ef8e) | REVIEW, javelin throw (8b35de5) | REVIEW, shot level/up/down (369ca61) | TODO | REVIEW, shot (2c2eb5d, b727858) | N/A | REVIEW, 3 loadouts (9ad1050, e36c8cd, 14a0e7b) | REVIEW, aim (0487a3a, levelled 17e1342) | TODO |
+| Second attack / melee | (in main) | PART, sword thrust + swing (8b35de5; Sol rebuilding) | PART, axe stab + swing (d031905; Sol rebuilding) | TODO | REVIEW, spear (2c2eb5d, b18963a) | N/A | (in main: second block) | REVIEW, siphon club (bcd47b6) | (in main) |
+| Special | (building attack uses melee) | N/A | | TODO | REVIEW, shot while riding (2c2eb5d) | TODO (blessing / buff) | | N/A (spray is our code) | TODO (greet, inspect) |
+| Dig / fill moat | REVIEW (e135024) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Climb ladder | N/A | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Deaths | REVIEW, 3 (6882cd1) | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | TODO | REVIEW, 2 (40f6de1) | TODO | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
+| Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
+| Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
+| In-game preview | installed, all B3 (d2fbf7a) | rendering | TODO | TODO | TODO | TODO | TODO | TODO | TODO |
 
-Hoplite details: `hoplite/actions/README.md`; all states in `hoplite/actions/Hoplite_B2_Actions.blend`
-(skirt fix not yet baked in). Sprites are on hold by the author's decision (2026-09-26).
+Open for the author: the Vanguard's javelin count sprites (3 / 2 / 1 / 0) are a render-time
+variant and need our code (the Skirmisher only has "javelin ready" and "reloading"); the Hoplite's
+run gait needs our code; the alert glance's speed; the jog's heel kick; the Knight carrier doc's
+arrow-death error.
 
 ## 3. Upper-body variants (what changes per unit on the shared motions)
 
-| Unit | Holds (DESIGN.md) | Carry and grip classes to author |
+| Unit | Holds (DESIGN.md) | Carry and grip classes |
 |---|---|---|
-| Hoplite | Spear + large shield | `shaft_1h` spear, shield strap (done) |
-| Vanguard | 3 javelins + sword + teardrop kite shield, lamellar (2026-09-26) | javelin in the throwing hand while any are ready, spares in the shield hand; sword in hand at 0. Every javelin-holding state is rendered **4 times (3 / 2 / 1 / 0 javelins)**; javelin throw; melee always with the sword (author). Working assumption: in melee the remaining javelins sit in the shield hand, so melee also needs the 4 count variants |
-| Sentinel | Bow + hand axe (small shield undecided) | `bow` draw and carry, `shaft_1h` axe |
+| Hoplite | Spear + large shield | `shaft_1h` spear in the B3 power grip (pinky curled), shield strap |
+| Vanguard | 3 javelins in the shield hand + sword + teardrop kite shield, steel lamellar (2026-09-26) | javelin ready in the throwing hand, spares in the shield hand; sword in hand at 0. Every javelin-holding state is rendered **4 times (3 / 2 / 1 / 0 javelins)**; melee always with the sword (author) |
+| Sentinel | Bow + hand axe + small round shield (on his back in ranged combat), quiver at the hip | `bow` draw to the jaw (side-on stance), `shaft_1h` axe |
 | Cataphract | Mace + heavy armour, no bow (lance variant open) | rider: mace, lance |
-| Border Rider | Bow + lance + small shield | rider: `bow`, lance, small shield |
+| Border Rider | Bow + spear (lance) with a strap, no shield, no armour | bow and reins in the left fist (one grip riding and shooting), spear slung over the shoulder with pendulum physics |
 | Icon Bearer | Sword + icon | icon held (left), sword (right) |
-| Varangian | Two-handed axe (+ shield) | `shaft_2h` axe, shield slung when fighting |
-| Fire Siphoner | Hand siphon | `siphon` two-handed aim |
+| Varangian | Three loadouts: Danish axe (two hands) + round shield on the back; sword + round shield; one-handed axe + round shield | two-hand haft grip 0.23 m apart; `shaft_1h` sword and axe |
+| Fire Siphoner | Brass hand siphon, big gloves | right hand on the shaft, left on the side rail |
 | Lord | Custom Lord model (open) | ? |

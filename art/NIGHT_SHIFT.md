@@ -17,9 +17,16 @@ me for review."
 | Agent | Writes only in | Work |
 |---|---|---|
 | hoplite-actions (Claude) | `art/hoplite/actions/` | Hoplite revisions |
-| cavalry (Claude) | `art/horse/`, `art/border_rider/` | Horse for the Cataphract and Border Rider, then the Border Rider |
+| cavalry (Claude) | `art/horse/`, `art/border_rider/`, `art/sentinel/b3/` | Horse for the Cataphract and Border Rider, then the Border Rider; then the Border Rider bow fixes; then the Sentinel's shot redone in `art/sentinel/b3/` (Sol's first pass stays) |
 | carrier-measure (Claude) | `art/preview/`, `runtime/preview/` | In-game preview of the animations |
-| Sol (Codex) | `art/outfits/`, `art/vanguard/`, `art/sentinel/`, `art/fire_siphoner/`, `art/varangian/` | 1. Placeholder wearables (armour, helmets, gloves, clothes) for every unit and one lineup render. 2. Vanguard, 3. Fire Siphoner, 4. Sentinel, 5. Varangian: props and the animations listed below, one at a time |
+| Sol (Codex) | `art/outfits/`, `art/vanguard/`, `art/sentinel/`, `art/fire_siphoner/` | 1. Placeholder wearables (armour, helmets, gloves, clothes) for every unit and one lineup render. 2. Vanguard, 3. Fire Siphoner, 4. Sentinel: props and the animations listed below, one at a time. Then the Fire Siphoner aim fix (Lead's review notes) and stop |
+| Sol, sixth list (from 07:05) | `art/vanguard/`, `art/sentinel/` (not `b3/`) | Rebuild the Vanguard's sword thrust + swing and the Sentinel's axe stab + swing to the whole-body standard of art/varangian/b3/; Sentinel celebrate; Sentinel standing rest |
+| Sol, fifth list (from 06:05, done 06:58: Sentinel bow carry 153a561; Varangian walk e7e2dc0, idle 6d32283, celebrate d31b680, deaths 4147946) | `art/sentinel/` (not `b3/`), `art/varangian/` (not `b3/`) | 1. Sentinel walk and run with the bow carried low at the side; 2. Varangian walk, idle, celebrate and deaths for all three loadouts, using the b3 props |
+| Sol, fourth list (from 05:40, done 05:58: walk 59bd678, run d6f8afe, idles 023fcea, deaths + fall 1f416f0) | `art/sentinel/` (not `art/sentinel/b3/`) | The Sentinel's core states on the Archer carrier, one at a time: 1. walk, 2. run, 3. the two idles (ending side-on for the b3 shot), 4. deaths and the fall |
+| Sol, third list (from 05:10, done 05:33: walk e3b3254, alert idle d66d2ba, melee bcd47b6, deaths b99b3ee) | `art/fire_siphoner/` | The Fire Siphoner's remaining core states on the Fire Thrower carrier, one at a time: 1. walk, 2. alert idle (phases 1-16), 3. melee, 4. deaths |
+| Sol, second list (from 04:40, done 05:02) | `art/vanguard/` | The Vanguard's remaining core states on the Skirmisher carrier, one at a time: 1. walk (both kits), 2. run (both kits), 3. idle (both kits), 4. the three deaths |
+| hoplite-actions (Claude), third task from 06:12 | `art/shared_motions/` | Ladder climb (up, down, fall) built once and rendered for the Vanguard and the Sentinel in their kits; dig and fill recycled from the Hoplite B3 dig for both |
+| hoplite-actions (Claude), second task from 04:15 | `art/varangian/b3/` | 5. Varangian: Sol finished a first pass (8fe3ed9) before the move; hoplite-actions redoes the Danish axe loadout properly in `art/varangian/b3/` and checks Sol's other two |
 
 Only the lead (Claude) edits `DESIGN.md`, `art/ANIMATION_TRACKER.md` and this file. Sol logs its
 progress in `art/night_shift_log_sol.md`. If Claude's usage runs low, the lead hands the Claude rows
@@ -92,6 +99,23 @@ After each finished item, send the lead a message with:
 
 Then carry on with your next item unless the lead replies with a correction. When your list is done,
 report and stop.
+
+## Lead's review notes (read these before your next item)
+
+- **Sol, outfits (3881262), 03:10:** the lamellar coats (Vanguard, Cataphract, Varangian, Fire
+  Siphoner) read as puffed-up balloons round the chest at sprite size, ending at the ribs. Rebuild
+  them as fitted coats that follow the torso closely (no more than a few centimetres off the tunic),
+  covering the chest and belly down to the hips or upper thighs, with shoulder guards and clearly
+  visible horizontal rows of plates that still read at 57.37 px/m. Do this as part of your next item
+  (the Vanguard wears the steel lamellar), then re-render the lineup once. Everything else in the
+  lineup is fine for placeholders. Also check the Fire Siphoner's big gloves read as deep brown and
+  slightly oversized. (Done in 8b35de5.)
+- **Sol, 04:15: the Varangian has moved to hoplite-actions.** Don't start it and don't write in
+  `art/varangian/`. After the Sentinel, do the Fire Siphoner aim fix below, then stop.
+- **Sol, Fire Siphoner aim (0487a3a), 04:05:** the nozzle points 20-35 degrees up through the whole
+  aim, as if firing at the sky. Aiming should bring the nozzle level toward the target at about
+  chest height (a little downward is fine), with a braced stance: feet apart, weight forward, both
+  hands firm. Do this after the Varangian (your last item), then re-render the aim once.
 
 ## The author's directions, quoted (2026-09-26)
 
@@ -187,7 +211,7 @@ report and stop.
 
 | Row | Done so far | Next |
 |---|---|---|
-| hoplite-actions | Nothing yet tonight (B2 states from 2026-09-25 are the starting point) | 1. pinky + walk elbow |
-| cavalry | Nothing yet | 1. find the horse |
-| carrier-measure | Nothing yet | 1. find the route for preview sprites |
-| Sol | Started 2026-09-26 about 02:45 | 1. outfits |
+| hoplite-actions | B3 set in `art/hoplite/actions/`. 1. Pinky curled (84d9d8c; grip file `art/hoplite/actions/grip/power_grip_hand_local_b3.json`, used by every B3 state). 2. Walk elbow smoothed (92d25a8; smooth-loop arm solve in `b3_common.py`, reusable for jog and melee). 3. Melee reworked, 3 heights (8c8ef8e, 799aab3). 4. Dig and fill: shovel only, shield across the back, natural grip (e135024). 5. Alert idle glance (e82b8b7; b3/alert.json replaces b3/idle.json for slots 192-221). 6. Standing rest in slots 222-253 (d19b0e2; b3/rest.json; old sit kept as b3/sit_spare.json). 7. Cheer: spear and shield together (dd74eec). 8. Deaths: gravity topple forward fall, thick 1 m arrow (6882cd1). 9. Jog (5d42711). All nine Hoplite items done at 04:10. A. Jog lighter and more upright (67e3eef; swing-leg heel kick remains, needs a slower donor or hand-keyed legs if the author wants). B1. Varangian Danish axe redone in art/varangian/b3/ (9ad1050): overhead chop + lunging diagonal cut. B2. Sword and shield redone (e36c8cd): overhead cut + lunging thrust. B3. One-handed axe redone (14a0e7b): overhead chop + lunging diagonal cut. C1. Shared ladder climb + fall, Vanguard render (0ef8c4a, art/shared_motions/). C2. Sentinel ladder render (566754d). C3a. Vanguard dig (3880c73). C3b. Sentinel dig (16c6a8f). Done 07:40 | Stopped |
+| cavalry | 1. Horse: Quaternius Ultimate Animated Animal Pack (CC0), withers 1.5 m, in art/horse/ (c03a9a6; SOURCES.md). 2. Gaits walk, derived canter, gallop, idle with hooves locked (7d59b2d; Horse_Gaits.blend, horse_gaits.py, carrier mapping in art/horse/README.md). 3. Border Rider mounted walk + gallop, slung spear pendulum physics (df7b382; Border_Rider_Mounted.blend). 4. Standing shot, riding shot, spear melee (2c2eb5d). Bow flip and neck clearance fixed (b727858). Sentinel shot redone level/up/down in art/sentinel/b3/ (369ca61). Ride now uses the shot's bow grip (3b9ed54). Melee re-rendered with the new rein hold (b18963a). Mounted idle + both deaths (40f6de1). Done 06:00 | Stopped |
+| carrier-measure | 1. Route found (~02:45): BepInEx 5 plugin hooking the managed `SpriteMapping.SetBodySprite` after the stock code, swapping our sprite per carrier sprite file (Pikeman = file 40, slot = image - 1, in-between frame if present) with our own `Unlit/TeamColour` materials; stock result kept for missing slots; SE 2.10.1; config `BepInEx/config/ByzantinePreview.cfg`; pages at most 4096 px; team colour zeroed. 2. Plugin built (1ea8141, runtime/preview/, 0 warnings, offline checks pass); Hoplite v1 art repacked into 2 pages of 4096 px, all 1,142 Pikeman frames + 128 in-betweens 4. Installed in the game (3f10a22 scripts, fe1836f installed.json): BepInEx\plugins\ByzantinePreview\ + BepInEx\config\ByzantinePreview.cfg; rollback = `pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\rollback.ps1`; game not started. 5. README (c05fa02). 6. B3 Hoplite installed in the game, every Pikeman frame now B3 (d2fbf7a) | Vanguard over the Skirmisher (~2,600 frames, ~50 min), arrow-death colour re-render, then the ladder |
+| Sol | Started 2026-09-26 about 02:31. 1. Outfits for all units + lineup (3881262, log 0f74597); lamellar shape fixed. 2. Vanguard: kite shield, 3 javelins, sword, throw + sword thrust + swing (8b35de5). 3. Fire Siphoner: brass siphon, rest + aim (0487a3a; aim to be levelled, see notes). 4. Sentinel (see log, 385b620). 5. Varangian first pass, 3 loadouts (8fe3ed9). Fire Siphoner aim levelled and braced (17e1342). First list done 04:30. Second list done 05:02: Vanguard walk (40f48b3), run (2bb3433), idle (673d2b1), deaths (9f69b48), both kits | Stopped |
