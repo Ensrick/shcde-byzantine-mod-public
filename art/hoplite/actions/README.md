@@ -44,6 +44,19 @@ grip-wrap's straight wrist in flexion and deviation (limit 8 deg) and the knuckl
 | Celebrate (128-191) | `b2_celebrate.py` | 1-4 the spear held point up, the idle's carry lifted from chest to shoulder height (the fist tops out 7 cm above the shoulder; an upright shaft needs a near-level forearm, so the shaft leans back up to 12 deg at the top); 5-8 the shield raised on the left beside the head, pumped high, middle, low, middle; the other hand keeps the idle's carry | 2.3 / 0.0 | `review/b2_celebrate_sheet.png`, `review/b2_celebrate_game_timing_40fps.mp4` |
 | Dig moat (482-601) | `b2_dig.py` | shovel in both hands, the right hand at the top in the power grip, the left lower in the base's fist; shield on the back sling; spear planted 0.5 m to his right, 60 mm in the ground, leaning 6 deg, point up; soil on the blade 10-14, flung in 15 | 7.1 / 0.0 (on the shovel) | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
 
+Rebuild all of B2, its sheets, the assembled file and its check with
+`pwsh -File art/hoplite/actions/run_b2.ps1`. `assemble_b2.py` writes `Hoplite_B2_Actions.blend`: the
+uniform base with every B2 body action (`Hoplite_B2_<State>_Phases`, frame n = carrier phase n, plus
+the full idle and walk and the walk's x frames). Each body action keys the right hand's 15 finger and
+thumb rotations unchanged on every frame (the grip file's `digit_pose`). Each body action also has an
+object action per prop and per state-only object (`<body action>__<object>`; exact names in each
+action's `hoplite_b2_body_action` and `hoplite_b2_object` properties): the spear in the fist at the
+state's grip height or where the builder saved it, the shield on the forearm or where the builder saved
+it, and the arrow, blood pools, shovel and soil keyed visible in their own state and hidden everywhere
+else, so switching actions never leaves a prop behind. `validate_b2_assembly.py` plays every action
+back against `b2/*.json` (bones and digits within 0.05 deg, props within 0.5 mm, visibility exact, every
+object keyed in every action) and repeats the grip checks on the assembled poses.
+
 B2 method (`b2_common.py`, on top of `b1_common.py`):
 
 - **Scale:** one game scale for every state, 57.37 px/m: the approved guard idle's helmet top sits
