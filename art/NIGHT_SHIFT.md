@@ -1,7 +1,10 @@
 # Night shift, 2026-09-26
 
-**Status: HOLD** (2026-09-26 afternoon: the author handed the project back to Sol; see `HANDOFF.md`
-at the repo root). If this line ever says **HOLD**, finish only the file write you are in the middle
+**Status: ACTIVE for Claude's evening agents** (2026-09-26, from 18:40): cavalry builds the
+Cataphract in `art/cataphract/`, hoplite-actions the Icon Bearer in `art/icon_bearer/`, and
+carrier-measure renders their preview atlases (new files only; Sol owns the existing
+`runtime/preview/` files). Sol works in parallel on the Hoplite separation route, the Barracks
+structure and the Border Rider (see `HANDOFF.md`). If this line ever says **HOLD**, finish only the file write you are in the middle
 of, commit nothing more, report to the lead and stop. **Claude agents:** the file
 `art/HANDOFF_TO_SOL.flag` means the same as HOLD (Claude's usage is nearly used up and Sol takes
 over your row); check for it before every new item.
