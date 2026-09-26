@@ -109,17 +109,18 @@ Carrier tables are from CARRIER_HORSE_ARCHER.md. The movies play them at 40 upda
 - The tip reaches furthest forward at phases 8 and 17, the carrier's hit sounds.
 - The chest turns from -22 deg (wind-up) to +24/+27 deg (strike).
 - The bow is in its case at the left hip.
-- The reins are in the left fist over the pommel. That fist's turn was searched once for all keys.
+- The reins are in the left fist over the pommel: the riding hold's fist (the shot's grip) moved there
+  and turned 60 deg about the vertical and 40 deg about the saddle's side, searched once for all keys.
 - The sling hangs in a loop under the shaft, its lowest point a damped spring (2.5 Hz).
 
 **Checks (`data/actions.json`; the shots over every game update, the melee at its worst phase):**
 
 | Check | Shot | Shot riding | Melee |
 |---|---|---|---|
-| Wrists from straight, bow (or spear) hand / draw (or rein) hand | 9.6 / 12.8 deg at worst | 10.1 / 13.1 deg at worst | spear 6-11 deg at 8 and 17, 25 deg at the wind-ups (4, 13); reins 7.5 deg |
+| Wrists from straight, bow (or spear) hand / draw (or rein) hand | 9.6 / 12.8 deg at worst | 10.1 / 13.1 deg at worst | spear 6-11 deg at 8 and 17, 25 deg at the wind-ups (4, 13); reins 7.2 deg |
 | The same at the loose (22-24) | 1.5-2.9 / 3.2-5.5 deg | 2.3-2.8 / 4.5-7.2 deg | - |
 | Elbow moving further than the wrist in one update | bow arm 0.4 cm; draw arm 16 cm (6: the arrow pulled up out of the quiver) | 1.1 cm; 15 cm (the same) | - |
-| Arms short of their targets | 0 | 0 | rein hand 22 mm at one phase |
+| Arms short of their targets | 0 | 0 | 0 |
 | Arrow into the horse | 0 | 0 | - |
 | Bow crossing the horse; its nearest approach | 0; 23 cm | 0; 25 cm | 0 (cased) |
 | Slung or held spear into horse or rider | 0 | 0 | 0 (the shaft inside its own fist left out) |
@@ -142,10 +143,6 @@ above the neck's crest: those points crossed no surface and were outside by ray 
   the gait's mean saddle height, or a steadier ride gait.
 - **Draw arm:** where the hand pulls the arrow up out of the quiver (phase 6) and heads back to it (27),
   the elbow moves up to 16 cm further than the wrist in one update: the fastest moves of the timing.
-- **Melee sheet, facing 1:** the review placed the bow as if the turntable were unturned, so in facing 1
-  (the only turned view) it stood away from the hand. Fixed in build_actions.py and the shots re-rendered;
-  the melee is not re-rendered yet, so its facing-1 row still places the cased bow that way (hidden
-  behind horse and rider in the frames checked). Its movie and other rows are right.
 - **Shot direction:** shots go along the horse's forward line (the rider layer's facing). Real horse
   archers favour the left front and the rear (playbook 6.4, the "rear shot twisted in the saddle"),
   which the carrier covers by turning the rider layer.
