@@ -67,3 +67,11 @@
 - Review: `art/vanguard/review/run_sheet.png` and `art/vanguard/review/run_game_timing_40fps.mp4` (128 frames at 40 fps, two cycles of each kit). The sheet shows game camera facings 1 and 3 plus three-quarter keys.
 - Validation: 15 active body bones; left and right planted intervals each 13 samples, 0 mm planted drift, minimum sole height 0.7 mm, maximum arm elbow step 1.1 mm, wrist bend 0° and knuckle-to-shaft angle effectively 0° in both kits.
 - Unsure: the native run cadence and `x` frame duration cannot be settled from the offline carrier analysis; the review uses one update per primary and per halfway pose. No game was launched.
+
+## Second list, 3. Vanguard idle — complete
+
+- Asset commit: `673d2b1597d895c3b3a959333e70286e10c1b069`.
+- Added two independent 16-phase Skirmisher idle loops in each kit: A alert/on guard (also reused for celebration) and B a subtly shifted relaxed guard. The javelin remains in the right hand with two spares at the shield, or the sword stays drawn without javelins. All four loops have slight whole-body breathing without a large fidget.
+- Review: `art/vanguard/review/idle_sheet.png` and `art/vanguard/review/idle_game_timing_40fps.mp4` (320 frames at 40 fps, A and B once per kit). Game camera facings 1 and 3 plus three-quarter keys are on the sheet.
+- Validation: both feet planted throughout with 0 mm drift and 1 mm minimum sole height; A and B loop seams at most 0.25°; maximum per-phase turn 0.35°; arm elbow step at most 0.8 mm; wrist bend 0° and knuckle-to-shaft angle effectively 0°. The carrier holds each phase five updates, two seconds per loop.
+- Unsure: the two loops intentionally look nearly identical at sprite size because the author asked for only very subtle breathing. No game was launched.
