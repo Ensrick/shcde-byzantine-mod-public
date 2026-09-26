@@ -1,0 +1,251 @@
+"""Icon Bearer (hoplite-actions, art/NIGHT_SHIFT.md evening task): shared setup, props and the left arm.
+
+The unit (DESIGN.md): a support unit carrying a holy icon into battle; equipment a Byzantine-style sword
+(spathion) and the icon carried as a standard. It runs on the Bedouin healer carrier
+(art/hoplite/CARRIER_BEDOUIN_HEALER.md), which has no melee, so the sword stays sheathed at his left hip in
+every state. The icon standard is our own placeholder: a painted panel on a pole with a crossbar and a
+cross finial, held upright in the left hand in the B3 power grip (mirrored).
+
+Every builder opens Sol's outfit (art/outfits/outfit_icon_bearer.blend: cloth and cap), read only and never
+saved. The pose tools are the Hoplite B3 and Varangian B3 kits (art/hoplite/actions/, art/varangian/b3/),
+used read only: no bytecode is written beside them and their outputs point here.
+"""
+
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True                 # read-only use of the shared tools: write nothing beside them
+
+import bpy  # noqa: E402
+import numpy as np  # noqa: E402
+from mathutils import Matrix, Quaternion, Vector  # noqa: E402
+
+HERE = Path(__file__).resolve().parent         # art/icon_bearer
+ART = HERE.parent
+sys.path.insert(0, str(ART / "varangian" / "b3"))
+import var_common as vc  # noqa: E402
+from var_common import b1, b2, b3, uvec  # noqa: E402,F401
+
+DATA, WORK, REVIEW = HERE / "data", HERE / "_work", HERE / "review"
+b1.DATA, b1.WORK, b1.REVIEW = DATA, WORK, REVIEW
+b2.DATA, b2.WORK = DATA, WORK
+vc.DATA, vc.WORK, vc.REVIEW = DATA, WORK, REVIEW
+OUTFIT = ART / "outfits" / "outfit_icon_bearer.blend"
+PPM_GAME = vc.PPM_GAME
+
+# the icon standard, object space: origin at the left fist's grip, +Z up the pole, the painted faces toward
+# -Y (his forward when unturned) and +Y; 1.62 m from butt to finial, gripped 0.30 m above the butt
+ICON = {"grip_z": 0.30, "pole_r": 0.021, "panel": (0.34, 0.44, 0.05), "panel_z": (0.74, 1.18), "finial": 0.14}
+POLE_L = uvec(fwd=-0.3, right=-0.7, up=-1.0).normalized()      # the left elbow: down, out and back
+
+
+# --------------------------------------------------------------------------- props
+
+def disc(mb, cx, cz, y, radius, mat, n=16, thick=0.004):
+    """A flat disc facing along Y (a thin tube along Y) centred at (cx, y, cz)."""
+    a = len(mb.v)
+    for yy in (y - thick / 2, y + thick / 2):
+        mb.v += [Vector((cx + radius * math.cos(2 * math.pi * i / n), yy, cz + radius * math.sin(2 * math.pi * i / n)))
+                 for i in range(n)]
+    mb.f.append(tuple(a + i for i in range(n)))
+    mb.m.append(mat)
+    mb.f.append(tuple(a + n + i for i in reversed(range(n))))
+    mb.m.append(mat)
+    for i in range(n):
+        j = (i + 1) % n
+        mb.f.append((a + i, a + n + i, a + n + j, a + j))
+        mb.m.append(mat)
+
+
+def plate(mb, pts, y, mat, thick=0.004):
+    """A flat plate facing along Y: outline [(x, z), ...] at depth y."""
+    a, n = len(mb.v), len(pts)
+    mb.v += [Vector((x, y - thick / 2, z)) for x, z in pts] + [Vector((x, y + thick / 2, z)) for x, z in pts]
+    mb.f.append(tuple(a + i for i in range(n)))
+    mb.m.append(mat)
+    mb.f.append(tuple(a + n + i for i in reversed(range(n))))
+    mb.m.append(mat)
+    for i in range(n):
+        j = (i + 1) % n
+        mb.f.append((a + i, a + n + i, a + n + j, a + j))
+        mb.m.append(mat)
+
+
+def build_icon(ctx, name="IB_Icon_Standard"):
+    """The icon standard: a wooden pole with an iron ferrule, a gold crossbar under a gold-framed panel
+    painted on both faces (deep blue field, a gold halo round a face over a red robe) and a gold cross
+    finial on the frame; readable at 57.37 px/m (the panel 0.34 x 0.44 m, about 20 x 25 px)."""
+    wood = vc.material("IB_Pole_Wood", (0.36, 0.22, 0.11, 1.0))
+    gold = vc.material("IB_Gold", (0.86, 0.64, 0.20, 1.0), metallic=0.8, roughness=0.35)
+    iron = vc.material("IB_Iron", (0.45, 0.45, 0.47, 1.0), metallic=0.7)
+    field = vc.material("IB_Icon_Field", (0.07, 0.13, 0.42, 1.0))
+    skin = vc.material("IB_Icon_Face", (0.80, 0.60, 0.45, 1.0))
+    robe = vc.material("IB_Icon_Robe", (0.52, 0.08, 0.08, 1.0))
+    mb = vc.MeshBuilder()
+    g, r = ICON["grip_z"], ICON["pole_r"]
+    w, _h, t = ICON["panel"]
+    z0, z1 = ICON["panel_z"]
+    mb.tube(-g, z0 - 0.03, r * 1.05, r * 0.95, 0, n=10)                         # the pole up to the crossbar
+    mb.tube(-g - 0.005, -g + 0.04, r * 1.25, r * 1.2, 2, n=10)                   # ferrule
+    mb.box(-0.21, 0.21, -0.018, 0.018, z0 - 0.035, z0, 1)                        # crossbar under the panel
+    b = 0.03                                                                    # the frame's border
+    mb.box(-w / 2, w / 2, -t / 2, t / 2, z0, z0 + b, 1)
+    mb.box(-w / 2, w / 2, -t / 2, t / 2, z1 - b, z1, 1)
+    mb.box(-w / 2, -w / 2 + b, -t / 2, t / 2, z0 + b, z1 - b, 1)
+    mb.box(w / 2 - b, w / 2, -t / 2, t / 2, z0 + b, z1 - b, 1)
+    mb.box(-w / 2 + b, w / 2 - b, -t / 2 + 0.004, t / 2 - 0.004, z0 + b, z1 - b, 3)
+    ft = z1 + ICON["finial"]                                                    # cross finial on the frame
+    mb.box(-0.013, 0.013, -0.013, 0.013, z1, ft, 1)
+    mb.box(-0.06, 0.06, -0.013, 0.013, ft - 0.055, ft - 0.03, 1)
+    zc = (z0 + z1) / 2
+    for side in (-1.0, 1.0):                                                    # both faces painted
+        y = side * t / 2
+        plate(mb, [(-0.10, z0 + b + 0.01), (0.10, z0 + b + 0.01), (0.065, zc + 0.02), (-0.065, zc + 0.02)],
+              y, 5)
+        disc(mb, 0.0, zc + 0.075, y + side * 0.004, 0.085, 1)
+        disc(mb, 0.0, zc + 0.07, y + side * 0.008, 0.05, 4)
+    return vc.mesh_object(ctx, name, mb.v, mb.f, [wood, gold, iron, field, skin, robe], mb.m)
+
+
+def build_scabbard(ctx, name="IB_Scabbard"):
+    """A plain leather scabbard for the spathion (its blade 0.07-0.91 m down the sword's +Z), iron chape."""
+    leather = vc.material("IB_Scabbard_Leather", (0.20, 0.12, 0.07, 1.0))
+    iron = vc.material("IB_Iron", (0.45, 0.45, 0.47, 1.0), metallic=0.7)
+    mb = vc.MeshBuilder()
+    L = vc.SWORD["blade"] + vc.SWORD["guard_z"] + 0.022
+    mb.slab([(-0.038, 0.067), (0.038, 0.067), (0.029, L - 0.03), (0.0, L + 0.02), (-0.029, L - 0.03)], 0.012, 0)
+    mb.box(-0.014, 0.014, -0.032, 0.032, L - 0.05, L + 0.025, 1)
+    return vc.mesh_object(ctx, name, mb.v, mb.f, [leather, iron], mb.m)
+
+
+# the sword's grip and blade direction standing: the hilt low and forward at the left hip, below and in front
+# of the left elbow (which hangs at the side while the fist holds the icon), the blade 25 deg back
+SWORD_AT = {"grip": uvec(fwd=0.08, right=-0.22, up=0.88), "blade": uvec(fwd=-0.42, right=-0.07, up=-0.905)}
+
+
+def attach_sword(ctx):
+    """The spathion sheathed at his left hip, hilt forward of the hip, blade down and back; bone-parented to
+    the pelvis on the current (standing) pose. Returns (sword, scabbard)."""
+    frame = Matrix.Translation(SWORD_AT["grip"]) @ _frame_rot(SWORD_AT["blade"], uvec(fwd=1.0))
+    out = []
+    for obj in (vc.build_sword(ctx, "IB_Spathion"), build_scabbard(ctx)):
+        obj.parent, obj.parent_type, obj.parent_bone = ctx.rig, "BONE", "pelvis"
+        obj.matrix_parent_inverse = Matrix()
+        pb = ctx.rig.pose.bones["pelvis"]
+        tail = ctx.rig.matrix_world @ pb.matrix @ Matrix.Translation((0.0, pb.bone.length, 0.0))
+        obj.matrix_basis = tail.inverted() @ frame
+        out.append(obj)
+    bpy.context.view_layer.update()
+    return out
+
+
+def _frame_rot(z, y_hint):
+    z = Vector(z).normalized()
+    y = (Vector(y_hint) - z * Vector(y_hint).dot(z)).normalized()
+    return Matrix((y.cross(z), y, z)).transposed().to_4x4()
+
+
+# --------------------------------------------------------------------------- hands
+
+def relaxed_right(ctx, share=0.3):
+    """The empty right hand loosely curled: each digit `share` of the way from rest to the power grip."""
+    for n, q in b2.DIGITS.items():
+        ctx.finger_pose[n] = Quaternion().slerp(q, share)
+
+
+def hand_rots(frame, rolls):
+    base = np.array(b2._np(frame.to_3x3()))
+    r = np.radians(np.asarray(rolls, dtype=float))
+    rz = np.zeros((len(r), 3, 3))
+    rz[:, 0, 0], rz[:, 0, 1], rz[:, 1, 0], rz[:, 1, 1], rz[:, 2, 2] = np.cos(r), -np.sin(r), np.sin(r), np.cos(r), 1.0
+    return base @ rz
+
+
+def left_fixed(ctx, pose, frame, roll, swivel, pole=POLE_L):
+    """The left fist on the pole at `frame` (+Z up the pole, origin the grip) at a given turn about the pole
+    and elbow swivel; applies the arm. Returns (pose, report)."""
+    b1.apply_pose(ctx, pose)
+    grip = frame.translation
+    _n, val = b2.shaft_search(ctx, "l", grip, hand_rots(frame, [roll]), pole, [swivel])
+    b2.apply_arm(ctx, "l", val)
+    sock = vc.socket_world(ctx, "l")
+    return b1.capture(ctx.rig), {"roll_deg": round(float(roll), 1), "swivel_deg": round(float(swivel), 1),
+                                 "wrist_deg": round(b2.wrist_bend(ctx, "l"), 2),
+                                 "knuckle_deg": round(vc.knuckle_deg(ctx, "l", frame.to_3x3().col[2]), 2),
+                                 "miss_mm": round((sock.translation - grip).length * 1000, 1),
+                                 "twist_deg": round(float(val["twist"]), 1), "bend_deg": round(float(val["bend"]), 1)}
+
+
+def smooth_left(ctx, poses, frames, harmonics=2, pole=POLE_L, pole_weight=0.3):
+    """The left arm over a loop without hopping between equally good arms (as b3_common.smooth_spear_arm
+    for the spear hand): each sample's best turn on the pole and elbow swivel, fitted by a smooth loop,
+    then every sample solved again at exactly those. Returns (poses, reports, first-pass reports)."""
+    first = []
+    for pose, frame in zip(poses, frames):
+        b1.apply_pose(ctx, pose)
+        best = b2.shaft_hand(ctx, "l", frame, pole, rolls=range(-180, 180, 10), swivels=range(-180, 180, 6),
+                             pole_weight=pole_weight, limit=b2.WRIST_LIMIT - 0.5)
+        first.append({"roll_deg": float(best["roll"]), "swivel_deg": float(best["swivel"])})
+    rolls = b3.cyclic_smooth([f["roll_deg"] for f in first], harmonics)
+    swivels = b3.cyclic_smooth([f["swivel_deg"] for f in first], harmonics)
+    out, reps = [], []
+    for pose, frame, r, s in zip(poses, frames, rolls, swivels):
+        p, rep = left_fixed(ctx, pose, frame, r, s, pole)
+        out.append(p)
+        reps.append(rep)
+    return out, reps, first
+
+
+# --------------------------------------------------------------------------- checks
+
+def visible_body(ctx):
+    """The rendered body: skinned meshes and bone props not hidden (the outfit hides the Hoplite's helmet)."""
+    return [o for o in ctx.skinned if not o.hide_render] + [o for o in ctx.props.values() if not o.hide_render]
+
+
+def overlaps(ctx, prop, skip=()):
+    return {o.name: n for o in visible_body(ctx) if o.name not in skip and o is not prop
+            and (n := b2.overlap_count(prop, o))}
+
+
+def joint_steps(ctx, poses, cyclic=True):
+    """The largest key-joint move between neighbouring poses, game px."""
+    j = [b1.joints(ctx, p) for p in poses]
+    n = len(j) if cyclic else len(j) - 1
+    return [round(float(np.linalg.norm(j[(i + 1) % len(j)] - j[i], axis=1).max()) * PPM_GAME, 1) for i in range(n)]
+
+
+# --------------------------------------------------------------------------- output
+
+def save_state(state, actions, meta):
+    """data/<state>.json: per action the frames, the body bones' local rotations (root and pelvis also
+    locations) and the props' armature-space matrices per frame; the digits of both hands."""
+    DATA.mkdir(parents=True, exist_ok=True)
+    body = {"schema": "icon_bearer_state/1", "state": state, "rig": b1.RIG, "base": OUTFIT.name,
+            "finger_policy": "left hand: the B3 power grip mirrored; right hand: 30 % of the way to it (relaxed)",
+            "digit_pose_wxyz": {n: [round(v, 9) for v in q] for n, q in sorted(DIGITS_NOW.items())},
+            "meta": meta, "actions": {}}
+    for name, (frames, poses, props) in actions.items():
+        body["actions"][name] = {"frames": list(frames), **b1.pose_rows(poses),
+                                 "props_armature_space": {k: [[[round(v, 6) for v in row] for row in m] for m in seq]
+                                                          for k, seq in props.items()}}
+    path = DATA / f"{state}.json"
+    path.write_text(json.dumps(body, indent=1), encoding="utf-8")
+    print("## saved", path)
+    return path
+
+
+DIGITS_NOW = {}
+
+
+def setup(ctx):
+    """The hands for every state: the left in the mirrored power grip, the right relaxed. Returns checks."""
+    grip = vc.left_power_grip(ctx)
+    relaxed_right(ctx)
+    DIGITS_NOW.clear()
+    DIGITS_NOW.update({n: q.copy() for n, q in ctx.finger_pose.items()
+                       if n.rsplit("_", 1)[-1] in ("l", "r") and n.split("_")[0] in
+                       ("index", "middle", "ring", "pinky", "thumb")})
+    return grip

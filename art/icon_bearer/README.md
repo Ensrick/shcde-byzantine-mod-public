@@ -1,0 +1,36 @@
+# Icon Bearer (hoplite-actions)
+
+A quality placeholder for the Icon Bearer on the Bedouin healer carrier
+(`art/hoplite/CARRIER_BEDOUIN_HEALER.md`), built one state at a time (art/NIGHT_SHIFT.md, evening task).
+
+- **Outfit:** Sol's `art/outfits/outfit_icon_bearer.blend` (cloth and cap), opened read only and never
+  saved.
+- **Icon standard** (our own art, `ib_common.build_icon`): a 1.62 m wooden pole with an iron ferrule, a
+  gold crossbar, a gold-framed panel 0.34 x 0.44 m painted on both faces (deep blue field, a gold halo
+  round a face, a red robe) and a gold cross finial. It is held upright in the left hand, 0.30 m above
+  the butt, in the Hoplite B3 power grip mirrored.
+- **Spathion** (`var_common.build_sword`, from `art/varangian/b3/`) sheathed in a leather scabbard at his
+  left hip, hilt low and forward, clear of the left elbow. The carrier has no melee, so it stays sheathed.
+- **Hands:** left in the power grip; right relaxed (each digit 30 % of the way from rest to the grip).
+- **Tools:** the Hoplite B3 and Varangian B3 kits, imported read only (no bytecode written beside them,
+  outputs pointed here).
+
+| State | Carrier slots | Builder | Data | Review |
+|---|---|---|---|---|
+| Walk | 0-127 + x (16 phases + 16 x) | `ib_walk.py` | `data/walk.json` | `review/walk_sheet.png`, `review/ib_walk_game_timing_40fps.mp4` |
+
+Run from the repository root (Blender 4.4, headless), then compose the sheet:
+
+```
+blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_icon_bearer.blend --python art/icon_bearer/ib_walk.py
+py -3 art/icon_bearer/ib_sheet.py walk
+```
+
+## Walk
+
+UAL1 Walk_Loop sampled 32 times on the approved upright posture, feet locked to a moving ground (the
+Hoplite B3 walk's method). The right arm keeps 70 % of the donor's swing. The left fist rides the chest
+at his left side, forward of the hip, with 12 % of the donor's hand swing; the pole stays vertical. The
+fist's turn on the pole and the elbow swivel are fitted by a smooth loop, and every sample is solved
+again at them. The fist sits where the upper arm hangs and the forearm is level, so the wrist stays
+straight.
