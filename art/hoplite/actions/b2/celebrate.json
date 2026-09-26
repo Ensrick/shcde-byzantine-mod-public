@@ -4,16 +4,16 @@
  "rig": "Shared_Humanoid_CC0_Rig",
  "fps": 30,
  "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
- "finger_policy": "not keyed (anatomy_map protection)",
+ "finger_policy": "right hand: grip-wrap's power grip, digit_pose_wxyz keyed unchanged in every frame; left hand: not keyed (anatomy_map protection)",
  "meta": {
   "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
   "method": "pose targets on the B2 idle phase 1",
   "spear": {
    "1": [
     [
-     0.22,
-     0.24,
-     0.05
+     0.33,
+     0.14,
+     -0.1
     ],
     [
      0.0,
@@ -22,9 +22,9 @@
    ],
    "2": [
     [
-     0.21,
-     0.24,
-     0.13
+     0.32,
+     0.14,
+     -0.04
     ],
     [
      0.0,
@@ -33,9 +33,9 @@
    ],
    "3": [
     [
-     0.19,
-     0.23,
-     0.21
+     0.3,
+     0.14,
+     0.02
     ],
     [
      0.0,
@@ -44,9 +44,9 @@
    ],
    "4": [
     [
-     0.16,
-     0.22,
-     0.3
+     0.28,
+     0.14,
+     0.07
     ],
     [
      0.0,
@@ -119,46 +119,148 @@
    "8": -0.005
   },
   "checks": {
+   "grip": {
+    "wrist_bend_deg_max": 2.31,
+    "knuckle_deg_max": 0.0,
+    "wrist_bend_deg": [
+     0.17,
+     0.36,
+     1.08,
+     1.19,
+     0.08,
+     0.96,
+     2.31,
+     0.96
+    ],
+    "knuckle_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "frames_checked": 8,
+    "limits_deg": [
+     8.0,
+     5.0
+    ],
+    "pass": true
+   },
    "stance_match_mm": 0.0,
    "spear_arm": {
     "1": {
-     "roll_deg": -2.5,
-     "swivel_deg": -70.0,
-     "wrist_bend_deg": 14.7,
-     "forearm_twist_deg": 100.0,
-     "elbow_bend_deg": 100.6,
+     "wrist_bend_deg": 0.17,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.5,
+     "shaft_elevation_deg": 89.5,
+     "pitch_off_deg": -0.5,
+     "roll_deg": 88.0,
+     "swivel_deg": 23.0,
+     "forearm_twist_deg": 33.5,
+     "elbow_bend_deg": 97.2,
      "body_pen": 0.0,
-     "spear_miss_mm": 0.0,
+     "grip_miss_mm": 0.0,
      "arm_short_mm": 0.0
     },
     "2": {
-     "roll_deg": -2.5,
-     "swivel_deg": -74.0,
-     "wrist_bend_deg": 30.7,
-     "forearm_twist_deg": 100.0,
-     "elbow_bend_deg": 93.6,
+     "wrist_bend_deg": 0.36,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.0,
+     "shaft_elevation_deg": 90.0,
+     "pitch_off_deg": 0.0,
+     "roll_deg": 104.0,
+     "swivel_deg": 0.0,
+     "forearm_twist_deg": 64.1,
+     "elbow_bend_deg": 100.4,
      "body_pen": 0.0,
-     "spear_miss_mm": 0.0,
+     "grip_miss_mm": 0.0,
      "arm_short_mm": 0.0
     },
     "3": {
-     "roll_deg": 5.0,
-     "swivel_deg": -2.0,
-     "wrist_bend_deg": 85.1,
-     "forearm_twist_deg": 70.1,
-     "elbow_bend_deg": 79.3,
+     "wrist_bend_deg": 1.08,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 5.1,
+     "shaft_elevation_deg": 84.9,
+     "pitch_off_deg": -5.1,
+     "roll_deg": 108.0,
+     "swivel_deg": -1.0,
+     "forearm_twist_deg": 74.8,
+     "elbow_bend_deg": 105.2,
      "body_pen": 0.0,
-     "spear_miss_mm": 0.0,
+     "grip_miss_mm": 0.0,
      "arm_short_mm": 0.0
     },
     "4": {
-     "roll_deg": 7.5,
-     "swivel_deg": -2.0,
-     "wrist_bend_deg": 93.4,
-     "forearm_twist_deg": 70.1,
-     "elbow_bend_deg": 56.4,
+     "wrist_bend_deg": 1.19,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 12.07,
+     "shaft_elevation_deg": 77.9,
+     "pitch_off_deg": -12.1,
+     "roll_deg": 108.0,
+     "swivel_deg": 1.0,
+     "forearm_twist_deg": 79.2,
+     "elbow_bend_deg": 108.0,
      "body_pen": 0.0,
-     "spear_miss_mm": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "5": {
+     "wrist_bend_deg": 0.08,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.0,
+     "shaft_elevation_deg": 90.0,
+     "pitch_off_deg": 0.0,
+     "roll_deg": 90.0,
+     "swivel_deg": 0.0,
+     "forearm_twist_deg": 27.0,
+     "elbow_bend_deg": 94.2,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "6": {
+     "wrist_bend_deg": 0.96,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.0,
+     "shaft_elevation_deg": 90.0,
+     "pitch_off_deg": 0.0,
+     "roll_deg": 88.0,
+     "swivel_deg": 3.0,
+     "forearm_twist_deg": 24.0,
+     "elbow_bend_deg": 94.3,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "7": {
+     "wrist_bend_deg": 2.31,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.0,
+     "shaft_elevation_deg": 90.0,
+     "pitch_off_deg": 0.0,
+     "roll_deg": 88.0,
+     "swivel_deg": 3.0,
+     "forearm_twist_deg": 24.2,
+     "elbow_bend_deg": 93.9,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "8": {
+     "wrist_bend_deg": 0.96,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.0,
+     "shaft_elevation_deg": 90.0,
+     "pitch_off_deg": 0.0,
+     "roll_deg": 88.0,
+     "swivel_deg": 3.0,
+     "forearm_twist_deg": 24.0,
+     "elbow_bend_deg": 94.3,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
      "arm_short_mm": 0.0
     }
    },
@@ -197,24 +299,24 @@
     }
    },
    "spear_tip_m": {
-    "1": 3.21,
-    "2": 3.29,
-    "3": 3.37,
-    "4": 3.46,
-    "5": 2.87,
-    "6": 2.86,
-    "7": 2.85,
-    "8": 2.86
+    "1": 2.89,
+    "2": 2.95,
+    "3": 3.0,
+    "4": 3.02,
+    "5": 2.89,
+    "6": 2.88,
+    "7": 2.86,
+    "8": 2.88
    },
    "spear_butt_mm": {
-    "1": 353.2,
-    "2": 431.9,
-    "3": 510.5,
-    "4": 599.1,
-    "5": 26.3,
-    "6": 14.8,
-    "7": -1.4,
-    "8": 14.8
+    "1": 33.3,
+    "2": 91.9,
+    "3": 155.1,
+    "4": 224.7,
+    "5": 31.2,
+    "6": 21.4,
+    "7": 6.5,
+    "8": 21.4
    },
    "shield_top_m": {
     "1": 1.59,
@@ -231,7 +333,7 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 13,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {
       "Shield|Male_Peasant_Body": 13
@@ -241,7 +343,7 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 13,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {
       "Shield|Male_Peasant_Body": 13
@@ -251,7 +353,7 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 13,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {
       "Shield|Male_Peasant_Body": 13
@@ -261,7 +363,7 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 13,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {
       "Shield|Male_Peasant_Body": 13
@@ -271,7 +373,7 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 0,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {}
     },
@@ -279,7 +381,7 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 0,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {}
     },
@@ -287,7 +389,7 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 0,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {}
     },
@@ -295,15 +397,15 @@
      "spear_body": 0,
      "spear_shield": 0,
      "shield_body": 0,
-     "spear_own_arm": 230,
+     "spear_own_arm": 78,
      "shield_own_arm": 0,
      "parts": {}
     }
    },
    "largest_joint_move_px": {
-    "1-2": 4.6,
-    "2-3": 9.3,
-    "3-4": 5.4,
+    "1-2": 6.0,
+    "2-3": 3.2,
+    "3-4": 2.7,
     "5-6": 4.3,
     "6-7": 3.8,
     "7-8": 3.8,
@@ -938,52 +1040,52 @@
     ],
     "hand_r": [
      [
-      0.9918197,
-      -0.0868215,
-      0.0914884,
-      0.0196389
+      0.9913067,
+      -0.1237804,
+      -0.0025922,
+      -0.0445278
      ],
      [
-      0.9642178,
-      -0.1760904,
-      0.1750436,
-      0.0929306
+      0.9913247,
+      -0.1227934,
+      -0.0028221,
+      -0.0467919
      ],
      [
-      0.736803,
-      -0.6274275,
-      0.1111649,
-      0.2260494
+      0.9898342,
+      -0.1345607,
+      -0.0020983,
+      -0.0460149
      ],
      [
-      0.6856287,
-      -0.6498245,
-      0.1290241,
-      0.3016519
+      0.989678,
+      -0.1347559,
+      -0.0022951,
+      -0.0487166
      ],
      [
-      0.9999999,
-      -1e-07,
-      0.0,
-      1e-07
+      0.9911856,
+      -0.1245959,
+      -0.0025785,
+      -0.0449477
      ],
      [
-      1.0,
-      -1e-07,
-      0.0,
-      1e-07
+      0.99204,
+      -0.1170769,
+      -0.0031031,
+      -0.0462571
      ],
      [
-      1.0000001,
-      -1e-07,
-      -0.0,
-      1e-07
+      0.9933562,
+      -0.1053117,
+      -0.0037646,
+      -0.046242
      ],
      [
-      1.0000002,
-      -1e-07,
-      -0.0,
-      1e-07
+      0.99204,
+      -0.1170768,
+      -0.0031031,
+      -0.0462571
      ]
     ],
     "lowerarm_l": [
@@ -1038,52 +1140,52 @@
     ],
     "lowerarm_r": [
      [
-      0.5990396,
-      0.2870788,
-      0.7139075,
-      0.2215251
+      0.9023873,
+      0.3336523,
+      0.2715032,
+      0.0256776
      ],
      [
-      0.6122218,
-      0.2412308,
-      0.7296175,
-      0.1861466
+      0.7905183,
+      0.3393646,
+      0.4951002,
+      0.1216072
      ],
      [
-      0.8047636,
-      0.1696328,
-      0.5643988,
-      0.0709538
+      0.7282764,
+      0.3620588,
+      0.5566818,
+      0.1692105
      ],
      [
-      0.8187149,
-      -0.0135889,
-      0.5740114,
-      -0.0056816
+      0.6985198,
+      0.3745807,
+      0.5783181,
+      0.1931508
      ],
      [
-      0.999995,
-      -0.0019739,
-      -0.0024114,
-      0.0011939
+      0.9246805,
+      0.3093811,
+      0.2218347,
+      0.0061901
      ],
      [
-      0.9999956,
-      -0.0019739,
-      -0.0024114,
-      0.0011939
+      0.9298913,
+      0.3102805,
+      0.1975464,
+      -0.0018992
      ],
      [
-      0.9999962,
-      -0.0019739,
-      -0.0024114,
-      0.0011939
+      0.9304968,
+      0.3071586,
+      0.1995689,
+      -0.0012821
      ],
      [
-      0.9999968,
-      -0.0019739,
-      -0.0024114,
-      0.0011939
+      0.9298913,
+      0.3102805,
+      0.1975464,
+      -0.0018992
      ]
     ],
     "neck_01": [
@@ -1538,52 +1640,52 @@
     ],
     "upperarm_r": [
      [
-      0.5469165,
-      -0.3161175,
-      -0.0777251,
-      -0.7713047
+      0.9917191,
+      -0.0354895,
+      0.0243456,
+      -0.121
      ],
      [
-      0.5010312,
-      -0.2517803,
-      -0.0170917,
-      -0.8278179
+      0.9351993,
+      -0.0433232,
+      -0.064608,
+      -0.3454727
      ],
      [
-      0.712651,
-      0.2736595,
-      0.2251148,
-      -0.605444
+      0.9047765,
+      -0.0244033,
+      -0.0344636,
+      -0.4237887
      ],
      [
-      0.5988205,
-      0.4008441,
-      0.1789075,
-      -0.6698732
+      0.8776062,
+      0.002647,
+      0.0029456,
+      -0.4793669
      ],
      [
-      0.9999901,
-      -0.0030827,
-      0.0025755,
-      -0.0018556
+      0.9976857,
+      -0.0094598,
+      -0.0031244,
+      -0.067269
      ],
      [
-      0.99999,
-      -0.0030827,
-      0.0025755,
-      -0.0018556
+      0.9989468,
+      -0.0076868,
+      0.0106441,
+      -0.0439752
      ],
      [
-      0.9999899,
-      -0.0030827,
-      0.0025755,
-      -0.0018556
+      0.9989707,
+      -0.0078125,
+      0.0102198,
+      -0.0435094
      ],
      [
-      0.9999897,
-      -0.0030827,
-      0.0025755,
-      -0.0018556
+      0.9989469,
+      -0.0076868,
+      0.0106441,
+      -0.0439752
      ]
     ]
    },
@@ -1674,5 +1776,98 @@
     ]
    }
   }
+ },
+ "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+ "digit_pose_wxyz": {
+  "index_01_r": [
+   0.963713646,
+   -0.259021759,
+   3e-08,
+   0.064527117
+  ],
+  "index_02_r": [
+   0.996576011,
+   -0.082180262,
+   5e-09,
+   0.009088906
+  ],
+  "index_03_r": [
+   0.996515691,
+   -0.081752166,
+   -5e-09,
+   -0.016525283
+  ],
+  "middle_01_r": [
+   0.996916771,
+   -0.076333217,
+   3e-09,
+   0.018171778
+  ],
+  "middle_02_r": [
+   0.996706188,
+   -0.080598779,
+   5e-09,
+   0.008978982
+  ],
+  "middle_03_r": [
+   0.996640623,
+   -0.080407627,
+   -7e-09,
+   -0.015560162
+  ],
+  "ring_01_r": [
+   0.996474922,
+   -0.080965422,
+   1.4e-08,
+   0.021962807
+  ],
+  "ring_02_r": [
+   0.996356964,
+   -0.084609129,
+   6e-09,
+   0.010679227
+  ],
+  "ring_03_r": [
+   0.996305883,
+   -0.083784923,
+   -1e-08,
+   -0.018831391
+  ],
+  "pinky_01_r": [
+   0.804223597,
+   -0.560064852,
+   1.3e-08,
+   0.19887653
+  ],
+  "pinky_02_r": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "pinky_03_r": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "thumb_01_r": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "thumb_02_r": [
+   0.995385885,
+   -0.09588699,
+   7e-09,
+   -0.003550923
+  ],
+  "thumb_03_r": [
+   0.930354178,
+   -0.36108014,
+   -2.2e-08,
+   0.063736118
+  ]
  }
 }

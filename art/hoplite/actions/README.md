@@ -10,8 +10,10 @@ The Hoplite's animations, built in stages with the method in
   fitted to its exact phase budget. Arms and props are placeholders.
 - **Stage B2, equipped:** the uniform-scale base with helmet, cuirass, shield and spear; weapon-led
   spear lines and the shield layer, in every Pikeman state: idle, walk, melee (all three pitch
-  blocks), the three deaths with prop release (and the arrow variant), dig, celebrate and sit. Still
-  open: grip-wrap's final grip (a palm-socket swap and a rerun of the B2 builders).
+  blocks), the three deaths with prop release (and the arrow variant), dig, celebrate and sit. The
+  right hand holds the spear in grip-wrap's power grip
+  (`../../shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json`)
+  in every state.
 
 ## B2 states
 
@@ -19,21 +21,28 @@ Every B2 builder opens
 `art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend`,
 writes `b2/<state>.json` (sources, keeps, spear and shield targets, checks) and renders into
 `_work/b2/`; `py -3 art/hoplite/actions/b1_sheet.py <state> b2` composes `review/b2_<state>_sheet.png`.
-Each sheet ends with an approved-vs-new strip at the game camera (facings 1 and 3, same scale).
+Each sheet ends with an approved-vs-new strip at the game camera (facings 1 and 3, same scale; the
+approved poses keep the approved placeholder fist and spear placement). Idle, walk and the three melee
+blocks also write close-ups of the right fist on the shaft: `py -3 art/hoplite/actions/b1_sheet.py
+<state> b2 hands` composes `review/b2_<state>_hands.png`.
 
-| State | Builder | Arms | Review |
-|---|---|---|---|
-| Idle | `b2_idle.py` | approved carry pose plus a little breathing; spear butt kept 5 mm off the ground | `review/b2_idle_sheet.png`, `review/b2_idle_game_timing_40fps.mp4` |
-| Walk | `b2_walk.py` | spear vertical at the carry grip, riding the chest plus 15 % of the donor's hand swing | `review/b2_walk_sheet.png`, `review/b2_walk_game_timing_40fps.mp4` |
-| Melee, level (354-417) | `b2_melee.py` | underarm thrust 1-4 and overhead stab 5-8 on authored spear lines; shield guard | `review/b2_melee_sheet.png`, `review/b2_melee_game_timing_40fps.mp4` |
-| Melee, up (290-353) | `b2_melee.py -- up` | the same lines turned 20 deg up, chest 4 deg back, gaze 12 deg up, shield face 10 deg up | `review/b2_melee_up_sheet.png`, `review/b2_melee_up_game_timing_40fps.mp4` |
-| Melee, down (418-481) | `b2_melee.py -- down` | the same lines turned 20 deg down, chest 6 deg forward, gaze 15 deg down, grip 6 cm higher | `review/b2_melee_down_sheet.png`, `review/b2_melee_down_game_timing_40fps.mp4` |
-| Death, backward (602-793) | `b2_death.py -- back` | Death01 as in B1; shield let go at phase 2 (lands face up at the left by 7), spear at 6 (flat at the right by 11) | `review/b2_death_back_sheet.png`, `review/b2_death_back_game_timing_40fps.mp4` |
-| Death, backward with arrow (794-985) | `b2_death.py -- back_arrow` | the same, with an arrow in the right breast from phase 1 and a blood pool in phase 24 | `review/b2_death_back_arrow_sheet.png`, `review/b2_death_back_arrow_game_timing_40fps.mp4` |
-| Death, forward (986-1177) | `b2_death.py -- forward` | kneel and fall face down as in B1; shield let go at 2, spear at 5; blood pool in 24 | `review/b2_death_forward_sheet.png`, `review/b2_death_forward_game_timing_40fps.mp4` |
-| Sit and rest (222-253) | `b2_sit.py` | spear held upright in the right fist, sliding through it so the butt rests on the ground; shield set down face up at his left from phase 2 (the left hand goes to the ground) | `review/b2_sit_sheet.png`, `review/b2_sit_game_timing_40fps.mp4` |
-| Celebrate (128-191) | `b2_celebrate.py` | 1-4 the spear held point up in the right fist, pumped from beside the helmet to overhead; 5-8 the shield raised on the left beside the head, pumped high, middle, low, middle; the other hand keeps the idle's carry | `review/b2_celebrate_sheet.png`, `review/b2_celebrate_game_timing_40fps.mp4` |
-| Dig moat (482-601) | `b2_dig.py` | shovel in both hands (right hand at the top, left lower); shield on the back sling, spear strapped across it; soil on the blade 10-14, flung in 15 | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
+The author's grip checks, worst frame per state (`checks.grip` in each `b2/<state>.json`): wrist bend from
+grip-wrap's straight wrist in flexion and deviation (limit 8 deg) and the knuckle row's angle to the shaft
+(limit 5 deg).
+
+| State | Builder | Arms | Worst wrist / knuckle row (deg) | Review |
+|---|---|---|---|---|
+| Idle | `b2_idle.py` | grip-wrap's neutral carry (`CARRY`: elbow 92 deg, forearm 13 deg above level, fist 20.7 cm above the placeholder carry) riding the chest through the breath; spear vertical, butt kept 5 mm off the ground | 4.5 / 0.0 | `review/b2_idle_sheet.png`, `review/b2_idle_hands.png`, `review/b2_idle_game_timing_40fps.mp4` |
+| Walk | `b2_walk.py` | the same carry riding the chest plus 15 % of the donor's hand swing; spear vertical, gripped 1.125 m above the butt so it clears the ground by 10 mm | 7.0 / 0.0 | `review/b2_walk_sheet.png`, `review/b2_walk_hands.png`, `review/b2_walk_game_timing_40fps.mp4` |
+| Melee, level (354-417) | `b2_melee.py` | underarm thrust 1-4 (fist hanging at the hip, driven to the arm's reach; the tip travels 0.54 m from the guard) and overhead stab 5-8 (fist over the shoulder; the strike's tip 1.32 m high); shield guard | 7.2 / 0.0 | `review/b2_melee_sheet.png`, `review/b2_melee_hands.png`, `review/b2_melee_game_timing_40fps.mp4` |
+| Melee, up (290-353) | `b2_melee.py -- up` | the level lines turned 20 deg up about the shoulder, chest 15 deg back, gaze 12 deg up, shield face 10 deg up | 6.7 / 0.0 | `review/b2_melee_up_sheet.png`, `review/b2_melee_up_hands.png`, `review/b2_melee_up_game_timing_40fps.mp4` |
+| Melee, down (418-481) | `b2_melee.py -- down` | the level lines turned 20 deg down about the shoulder, chest 15 deg forward, gaze 15 deg down | 7.2 / 0.0 | `review/b2_melee_down_sheet.png`, `review/b2_melee_down_hands.png`, `review/b2_melee_down_game_timing_40fps.mp4` |
+| Death, backward (602-793) | `b2_death.py -- back` | Death01 as in B1, the right arm on the idle's carry posture; shield let go at phase 2 (lands face up at the left by 7), spear at 6 (flat at the right by 11) | 6.8 / 0.0 (phases 1-6) | `review/b2_death_back_sheet.png`, `review/b2_death_back_game_timing_40fps.mp4` |
+| Death, backward with arrow (794-985) | `b2_death.py -- back_arrow` | the same, with an arrow in the right breast from phase 1 and a blood pool in phase 24 | 6.8 / 0.0 (phases 1-6) | `review/b2_death_back_arrow_sheet.png`, `review/b2_death_back_arrow_game_timing_40fps.mp4` |
+| Death, forward (986-1177) | `b2_death.py -- forward` | kneel and fall face down as in B1; shield let go at 2, spear at 5; blood pool in 24 | 6.8 / 0.0 (phases 1-5) | `review/b2_death_forward_sheet.png`, `review/b2_death_forward_game_timing_40fps.mp4` |
+| Sit and rest (222-253) | `b2_sit.py` | the fist keeps the idle's carry offset from the right shoulder as he lowers himself, eased 5 cm forward and 10 cm out by the seated loop (clear of the legs); the shaft leans up to 7 deg and slides through the fist so the butt rests on the ground; shield set down face up at his left from phase 2 (the left hand goes to the ground) | 3.8 / 0.0 | `review/b2_sit_sheet.png`, `review/b2_sit_game_timing_40fps.mp4` |
+| Celebrate (128-191) | `b2_celebrate.py` | 1-4 the spear held point up, the idle's carry lifted from chest to shoulder height (the fist tops out 7 cm above the shoulder; an upright shaft needs a near-level forearm, so the shaft leans back up to 12 deg at the top); 5-8 the shield raised on the left beside the head, pumped high, middle, low, middle; the other hand keeps the idle's carry | 2.3 / 0.0 | `review/b2_celebrate_sheet.png`, `review/b2_celebrate_game_timing_40fps.mp4` |
+| Dig moat (482-601) | `b2_dig.py` | shovel in both hands, the right hand at the top in the power grip, the left lower in the base's fist; shield on the back sling; spear planted 0.5 m to his right, 60 mm in the ground, leaning 6 deg, point up; soil on the blade 10-14, flung in 15 | 7.1 / 0.0 (on the shovel) | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
 
 B2 method (`b2_common.py`, on top of `b1_common.py`):
 
@@ -43,16 +52,27 @@ B2 method (`b2_common.py`, on top of `b1_common.py`):
   orientation (tilt, side tilt and turn). The melee sets its chest pitch against the approved chest
   (`set_chest_pitch`), so the fighting crouch does not tip the chest forward; phase 1 matches the
   approved chest, neck, head and right clavicle to 0.0 deg.
-- **Spear:** moved onto the manifests' palm socket (`attach_spear_to_palm`). A state authors the
-  spear's grip point and shaft direction; the right arm is solved to it. Near the rest pose
-  (idle, walk) `place_spear` re-aims the donor arm; far from it (melee) `place_spear_ik` solves the arm
-  analytically: hinge elbow, forearm twist up to 100 deg, the shaft roll and elbow swivel searched for
-  the least wrist bend, with a torso and head clearance cost. Swapping in grip-wrap's grip changes only
-  the palm socket; the spear lines stay.
+- **Right hand, power grip:** `attach_spear_to_palm` loads grip-wrap's `power_grip_hand_local.json`
+  (`attachment_sockets.load_manifest`): the 15 right finger and thumb rotations are held static in every
+  frame (`DIGITS`), the spear sits in the hand-local socket `right_palm_power_grip` (+Z along the shaft,
+  parallel to the knuckle row), and the grip may slide along the shaft (one grip height per state; the
+  deaths and the sit slide it per phase). The knuckle row is therefore parallel to the shaft by
+  construction (`knuckle_angle` measures it: 0.0 deg). The wrist is measured from grip-wrap's straight
+  channel (`wrist_bend`, swing about the hand's own axis). With a straight wrist the shaft sits 69 deg
+  off the forearm, so an upright spear needs the forearm 13-29 deg above level and a level one a
+  forearm hanging nearly straight down or standing nearly straight up.
+- **Spear arm:** a state authors the shaft line (grip point and direction);
+  `place_spear_line` searches the fist's turn around the shaft, the elbow swivel and the forearm
+  twist (`arm_candidates`: analytic hinge elbow, vectorised over every candidate) for the straightest
+  wrist, penalising more than 7.5 deg steeply. Where the authored line needs a bent wrist it may tip the
+  shaft within a cone or a pitch and yaw window (per state). `arm_led` sets the arm by its segment
+  directions instead; the standing carry (`CARRY`, grip-wrap's neutral arm) is built that way on the
+  approved guard idle and carried by the chest (`carry_reference`, `carry_target`).
 - **Shield:** `place_shield` puts the strap socket at an authored centre and facing, with the upper arm
   rolled so the elbow bends as a hinge.
 - **Checks:** `prop_overlaps` counts triangle intersections of the spear and shield with the body, the
-  other arm and each other (the spear's own grip hand is reported apart).
+  other arm and each other (the spear's own grip hand is reported apart). `grip_checks` reports the
+  wrist and knuckle checks per pose.
 - **Dropped props (deaths):** held until their release phase, the spear sliding through the fist so
   its butt stays off the ground as the body sinks; then the spear tips over its butt and the shield
   moves off along its face and turns over, both accelerating, until they lie flat on the ground clear
@@ -61,10 +81,12 @@ B2 method (`b2_common.py`, on top of `b1_common.py`):
   built by the script.
 - **Tools (dig):** the shovel (built by the script) is tool-led: each phase states an intent (blade
   tip, shaft elevation) and `shaft_line` searches around it for a line both hands reach with the
-  shaft clear of the body, re-scoring the best lines with both arms solved. The left hand uses the
-  right palm socket mirrored across the hand's local YZ plane (`palm_socket("l")`; the base's finger
-  poses are exact mirror images in that convention). The shield rides the gear manifest's
-  `upper_back_shield_sling`, moved 75 mm further off the back so it clears the deepest bend and twist.
+  shaft clear of the body and of the planted spear, re-scoring the best lines with both arms solved.
+  The right hand holds the top grip in the power grip; the left hand keeps the base's fist and uses the
+  manifest's placeholder palm socket mirrored across the hand's local YZ plane (`palm_socket("l")`; the
+  base's finger poses are exact mirror images in that convention). The shield rides the gear
+  manifest's `upper_back_shield_sling`, moved 75 mm further off the back so it clears the deepest bend
+  and twist.
 
 ## B1 states
 
@@ -125,13 +147,11 @@ because it redoes the ground calibration and the foot locks for the new proporti
   cycle, and the tile size at our render scale is not measured yet.
 - **References on a new base:** resolved for B2. `references()` reads the guard idle migrated into the
   open base, and the skirt split uses the base's belt buckle height.
-- **B2 spear wrist (placeholder grip):** with the manifests' palm socket the shaft crosses the fist at
-  a hammer-grip angle, so the level block's underarm guard and thrust need 37-72 deg of wrist bend and
-  its overhead 45-60 deg (the cocked pose 1 deg); the thrust frame reaches 68 deg (up) and 86 deg
-  (down). Grip-wrap's solved grip should lower this; the arm solve reruns
-  unchanged.
 - **B2 melee regrip:** phase 8 (overhand) leads straight into phase 3 (underarm) in the carrier's
   fourth variant, so the grip change happens between two frames.
-- **B2 dig, spear on the back:** the 2.86 m spear strapped along the back stands about 1.8 m above the
-  shoulder and swings forward over the head as he bends, so it dominates the digging silhouette. The
-  alternative is to plant it in the ground beside him; the author's call.
+- **B2 shield contact in the standing carry:** the approved carry's shield touches the tunic body (13
+  triangle pairs) wherever the shield arm keeps that carry (every idle phase, celebrate 1-4, death and
+  sit phase 1); it is the base's own standing pose.
+- **B2 celebrate pump:** with the power grip an upright spear needs a near-level forearm, so the pump
+  tops out with the fist at shoulder height and the shaft leaning back 12 deg. A higher pump would lean
+  it further back, or hold it level overhead; the author's call.

@@ -8,6 +8,10 @@ phase 24 (the corpse) held for 60 entries.
 
 Body motion: the B1 builders' method (build_death_back.py, build_death_forward.py) on the uniform base,
 with the full upright layer (b1.upright_full) fading out as the body folds.
+Right hand: grip-wrap's power grip. The right arm's carry posture is the B2 idle's (b2_common.CARRY,
+solved on the approved guard idle, spear vertical), under 30 % of the donor's arm motion; while the
+spear is held, the hand keeps the carry's rotation on the forearm, so the wrist stays as straight as in
+the carry and the spear turns with the forearm.
 Props: held until their release phase (the native Pikeman drops its pike around phases 6-10). While
 held, the spear slides through the fist so its butt stays off the ground as the body sinks. After the
 release each prop falls to the ground over a few phases, accelerating (ease-in): the spear tips over
@@ -326,14 +330,30 @@ def make_blood(ctx, pose, centre_bone):
 
 # --------------------------------------------------------------------------- main
 
+def carry_arm(ctx, refs):
+    """The power-grip carry of the right arm on the approved guard idle: the B2 idle's carry (spear vertical,
+    grip riding the chest), as local rotations of the right arm's bones."""
+    guard = refs["guard_pose"]
+    ref = b2.carry_reference(ctx, guard)
+    grip, pole = b2.carry_target(ctx, guard, ref)
+    pose, rep = b2.place_spear_line(ctx, guard, grip, b2.UP, pole)
+    arm = {n: pose[n][0].copy() for n in b1.BODY if b1.REGION[n] == "arm_r"}
+    return arm, {k: v for k, v in rep.items() if k != "spear"}
+
+
 def main():
     ctx = b1.Ctx()
     assert ctx.uniform, "open the uniform-scale base"
     moved = b2.attach_spear_to_palm(ctx)
     refs = b1.references(ctx)
+    carry, carry_rep = carry_arm(ctx, refs)
+    refs = dict(refs, arms={**refs["arms"], **carry})       # the right arm's posture: the power-grip carry
     grounded, last, body = (body_back if KIND["motion"] == "back" else body_forward)(ctx, refs)
     picks, travel = b1.pick_by_motion(ctx, grounded, PHASES, start=0, end=last, time_weight=TIME_WEIGHT)
     phases = [b1.interp(grounded, t) for t in picks]
+    # while the spear is held the hand keeps the carry's rotation on the forearm (straight wrist)
+    for i in range(RELEASE[KIND["motion"]]["spear"][0]):
+        phases[i] = dict(phases[i], hand_r=(carry["hand_r"].copy(), phases[i]["hand_r"][1].copy()))
 
     verts = {"spear": local_verts(ctx.props[b2.SPEAR]), "shield": local_verts(ctx.props[b2.SHIELD])}
     held = held_frames(ctx, phases, verts)
@@ -345,6 +365,7 @@ def main():
         if touch is not None and touch <= at:
             rel[name] = (max(2, touch - 1), n, ease)
     schedule = prop_schedule(ctx, phases, held, rel, verts)
+    grip = b2.grip_checks(ctx, phases, holding=set(range(rel["spear"][0])))
 
     visible, extras_info = {}, {}
     if KIND["arrow"]:
@@ -363,7 +384,8 @@ def main():
         overlaps[i + 1] = prop_overlaps_now(ctx, masks)
         lows[i + 1] = {n: round((lowest(verts[n], schedule[i][n]) - b1.GROUND_Z) * 1000, 1) for n in ("spear", "shield")}
     extras.restore()
-    checks = {"spear_moved_to_palm_mm": moved, **{k: v for k, v in body.items() if k != "source"},
+    checks = {"spear_moved_to_palm_mm": moved, "grip": grip, "carry": carry_rep,
+              **{k: v for k, v in body.items() if k != "source"},
               "stance_match_mm_phase1": b1.stance_match(ctx, phases[0], refs["canonical_ankles"]),
               "release_phase": {"spear": rel["spear"][0], "shield": rel["shield"][0]},
               "land_phase": {"spear": rel["spear"][0] + rel["spear"][1], "shield": rel["shield"][0] + rel["shield"][1]},
@@ -405,7 +427,11 @@ def main():
              "forward": "forward fall, blood pool in 24"}[KIND_NAME]
     b1.write_render_manifest(STATE, [block, compare], {
         "title": f"Hoplite B2 death, {title}: 24 phases (carrier {KIND['slots']})",
-        "notes": [f"Body: {body['source']}; phases by motion with {TIME_WEIGHT:.0%} time; phase 24 is the corpse, held "
+        "notes": [f"Power grip while the spear is held (phases 1-{rel['spear'][0]}): wrist "
+                  f"{min(grip['wrist_bend_deg']):.1f}-{grip['wrist_bend_deg_max']:.1f} deg from straight (limit 8), knuckle "
+                  f"row {grip['knuckle_deg_max']:.1f} deg off the shaft at most (limit 5); the right arm carries the B2 "
+                  f"idle's carry posture.",
+                  f"Body: {body['source']}; phases by motion with {TIME_WEIGHT:.0%} time; phase 24 is the corpse, held "
                   f"60 entries.",
                   f"Spear let go at phase {rel['spear'][0]}, tips over its butt and lies flat by phase "
                   f"{rel['spear'][0] + rel['spear'][1]}; shield let go at phase {rel['shield'][0]}, lands flat face up by "
@@ -416,7 +442,9 @@ def main():
                   + f"Game views at {ppm:.1f} px/m. Movie: phases 1-23 at 3 updates each, the corpse for 180 updates, "
                     f"twice, 40 fps."],
         "movie": movie, "per_row": 12})
-    print("## checks", {k: v for k, v in checks.items() if k not in ("overlap_pairs", "prop_lowest_mm", "feet", "floor")})
+    print("## checks", {k: v for k, v in checks.items() if k not in ("overlap_pairs", "prop_lowest_mm", "feet", "floor",
+                                                                      "grip")})
+    print("## grip", grip)
     print("## floor", body["floor"])
     for i in range(1, PHASES + 1):
         print(f"## phase {i}: lowest {lows[i]}; overlaps {overlaps[i]}")

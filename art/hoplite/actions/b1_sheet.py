@@ -1,8 +1,9 @@
 """Review sheet for one Stage B1 state (system Python 3 with Pillow, which Blender does not bundle).
 
-  py -3 art/hoplite/actions/b1_sheet.py <state>
+  py -3 art/hoplite/actions/b1_sheet.py <state> [b1|b2] [sheet|hands]
 
-Reads _work/b1/<state>/sheet.json from build_<state>.py and writes review/<state>_sheet.png:
+Reads _work/b1/<state>/sheet.json from build_<state>.py and writes review/<state>_sheet.png
+(B2: _work/b2/<state>/<part>.json to review/b2_<state>_<part>.png; "hands" holds the fist close-ups):
 the three-quarter view, then the game camera at native size for facings 1 (right) and 3 (front),
 enlarged 3x nearest-neighbour; a dark cross behind each frame marks the unit's pivot.
 """
@@ -90,7 +91,8 @@ def _compose(rows, heading):
 def main():
     state = sys.argv[1]
     stage = sys.argv[2] if len(sys.argv) > 2 else "b1"
-    spec = json.loads((HERE / "_work" / stage / state / "sheet.json").read_text(encoding="utf-8"))
+    part = sys.argv[3] if len(sys.argv) > 3 else "sheet"      # "hands": the B2 fist close-ups
+    spec = json.loads((HERE / "_work" / stage / state / f"{part}.json").read_text(encoding="utf-8"))
     per_row = spec.get("per_row", 16)
     parts = []
     for block in spec["blocks"]:
@@ -111,7 +113,7 @@ def main():
     for p in parts:
         sheet.alpha_composite(p, (0, y))
         y += p.height + 4
-    out = HERE / "review" / (f"{state}_sheet.png" if stage == "b1" else f"{stage}_{state}_sheet.png")
+    out = HERE / "review" / (f"{state}_{part}.png" if stage == "b1" else f"{stage}_{state}_{part}.png")
     out.parent.mkdir(exist_ok=True)
     sheet.convert("RGB").save(out, optimize=True)
     print("wrote", out, sheet.size)
