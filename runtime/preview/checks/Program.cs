@@ -36,6 +36,7 @@ internal static class Program
 
         CheckHopliteIdentities();
         CheckHopliteCelebrateSequence();
+        CheckHopliteAlertSequence(preview);
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
@@ -101,6 +102,45 @@ internal static class Program
                  !HopliteCelebrateSequence.TrySlot(0, -1, out _) &&
                  !HopliteCelebrateSequence.TrySlot(0, 8, out _);
         Report(exact, "Hoplite visual victory preview follows the exact carrier tables and eight facings");
+    }
+
+    private static void CheckHopliteAlertSequence(string preview)
+    {
+        bool exact = HopliteAlertSequence.TotalSlots == 240 && HopliteAlertSequence.CycleUpdates == 89;
+        for (int update = 0; update < HopliteAlertSequence.CycleUpdates; update++)
+            for (int facing = 0; facing < 8; facing++)
+                exact &= HopliteAlertSequence.TrySlot(update, facing, out int slot) &&
+                         slot == (update / HopliteAlertSequence.UpdatesPerPhase) * 8 + facing;
+        exact &= HopliteAlertSequence.TrySlot(88, 7, out int last) && last == 239 &&
+                 HopliteAlertSequence.TrySlot(89, 7, out int wrapped) && wrapped == 7 &&
+                 !HopliteAlertSequence.TrySlot(-1, 0, out _) &&
+                 !HopliteAlertSequence.TrySlot(0, -1, out _) &&
+                 !HopliteAlertSequence.TrySlot(0, 8, out _);
+        for (int slot = 0; slot <= 253; slot++)
+            exact &= HopliteAlertSequence.IsNativeIdleSlot(slot) == (slot >= 192 && slot <= 221);
+        Report(exact, "Hoplite private alert clock covers all eight facings and 30 poses within 89 updates");
+
+        var complete = Enumerable.Range(0, HopliteAlertSequence.TotalSlots)
+            .Select(slot => new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64)).ToArray();
+        var duplicate = complete.ToArray();
+        duplicate[239] = new FrameEntry(238, false, 0, 0, 0, 1, 1, 0, 0, 64);
+        var alternate = complete.ToArray();
+        alternate[17] = new FrameEntry(17, true, 0, 0, 0, 1, 1, 0, 0, 64);
+        Report(HopliteAlertSequence.IsCompleteAtlas(complete) &&
+               !HopliteAlertSequence.IsCompleteAtlas(complete.Take(239).ToArray()) &&
+               !HopliteAlertSequence.IsCompleteAtlas(duplicate) &&
+               !HopliteAlertSequence.IsCompleteAtlas(alternate),
+            "Hoplite private alert atlas rejects missing, duplicate and alternate slots before loading");
+
+        string artPath = Path.GetFullPath(Path.Combine(preview, "..", "..", "art", "hoplite", "actions", "b4", "alert.json"));
+        using JsonDocument art = JsonDocument.Parse(File.ReadAllText(artPath));
+        JsonElement glance = art.RootElement.GetProperty("meta").GetProperty("glance_deg");
+        bool pauses = art.RootElement.GetProperty("actions").GetProperty("Hoplite_B4_Alert_Phases")
+                          .GetProperty("frames").GetArrayLength() == HopliteAlertSequence.Phases &&
+                      glance.GetProperty("8").GetDouble() == glance.GetProperty("11").GetDouble() &&
+                      glance.GetProperty("23").GetDouble() == glance.GetProperty("26").GetDouble() &&
+                      glance.GetProperty("8").GetDouble() < 0 && glance.GetProperty("23").GetDouble() > 0;
+        Report(pauses, "B4 authored alert retains right and left pauses in the 89-update track");
     }
 
     private static void CheckGameMembers(Md csharp)
@@ -317,6 +357,9 @@ internal static class Program
             foreach (string fileDir in Directory.GetDirectories(unitDir))
             {
                 CarrierFile file = unit.Files.FirstOrDefault(f => f.Name == Path.GetFileName(fileDir));
+                bool privateAlert = unit.Name == "Hoplite" &&
+                    Path.GetFileName(fileDir) == PreviewCatalog.HopliteAlertFile.Name;
+                if (privateAlert) file = PreviewCatalog.HopliteAlertFile;
                 if (file == null) { Fail($"{unit.Name}: asset folder for a file the unit does not use: {fileDir}"); continue; }
                 folders++;
                 try
@@ -332,6 +375,9 @@ internal static class Program
                     }
                     List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(fileDir, "frames.tsv")), sizes, file.MaxSlot);
                     int normal = frames.Count(f => !f.Alternate), alternate = frames.Count - normal;
+                    if (privateAlert)
+                        Report(HopliteAlertSequence.IsCompleteAtlas(frames),
+                            "Hoplite private alert atlas has exactly 240 normal frames and no alternates");
                     Report(true, $"{unit.Name}/{file.Name}: {normal} frames + {alternate} in-betweens on {sizes.Count} page(s) " +
                         string.Join(", ", sizes.Select(s => $"{s.Width}x{s.Height}")) + $", slots 0-{frames.Max(f => f.Slot)} of 0-{file.MaxSlot}");
                     using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(fileDir, "manifest.json")));

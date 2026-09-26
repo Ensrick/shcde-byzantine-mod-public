@@ -108,7 +108,32 @@ namespace ByzantinePreview
                         logSource.LogError("Hoplite editor identity route unavailable; Pikemen keep stock art. " + ex);
                     }
                 }
-                SpriteSwap.Install(logSource, loaded, hoplites);
+                FileArt alert = null;
+                if (hoplites != null)
+                {
+                    // The B4 glance is optional and lives outside the Pikeman's stock GM slots.
+                    // An incomplete or unreadable private atlas leaves the B3 idle in place.
+                    string directory = Path.Combine(Path.Combine(unitsDirectory, "Hoplite"),
+                        PreviewCatalog.HopliteAlertFile.Name);
+                    if (Directory.Exists(directory))
+                    {
+                        try
+                        {
+                            PreviewArtLoader.PreflightCompleteAlert(directory,
+                                PreviewCatalog.HopliteAlertFile.MaxSlot);
+                            PreviewUnit hoplite = loaded.Find(art => art.Unit.Name == "Hoplite").Unit;
+                            alert = PreviewArtLoader.Load(directory, hoplite, PreviewCatalog.HopliteAlertFile,
+                                shader, requireCompleteAlert: true);
+                            logSource.LogInfo("Hoplite: complete 240-frame private alert atlas loaded; exact tags only.");
+                        }
+                        catch (Exception ex)
+                        {
+                            alert = null;
+                            logSource.LogError("Hoplite B4 alert atlas unavailable; the existing B3 idle stays: " + ex.Message);
+                        }
+                    }
+                }
+                SpriteSwap.Install(logSource, loaded, hoplites, alert);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
             }
             catch (Exception ex)

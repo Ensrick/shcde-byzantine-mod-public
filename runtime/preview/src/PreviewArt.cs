@@ -48,7 +48,33 @@ namespace ByzantinePreview
     /// </summary>
     internal static class PreviewArtLoader
     {
-        internal static FileArt Load(string directory, PreviewUnit unit, CarrierFile file, Shader shader)
+        /// <summary>
+        /// Validate the entire private alert table before any Unity textures/materials/sprites
+        /// are allocated. Load repeats the check after reading the assets, so a changed table
+        /// cannot turn a partial atlas into a live visual track.
+        /// </summary>
+        internal static void PreflightCompleteAlert(string directory, int maxSlot)
+        {
+            var sizes = new List<(int Width, int Height)>();
+            for (int page = 0; File.Exists(Path.Combine(directory, $"page{page}.png")); page++)
+            {
+                string colourPath = Path.Combine(directory, $"page{page}.png");
+                string maskPath = Path.Combine(directory, $"page{page}_m.png");
+                if (!File.Exists(maskPath)) throw new FileNotFoundException("Missing mask page.", maskPath);
+                (int width, int height) = PngSize(colourPath);
+                if (PngSize(maskPath) != (width, height))
+                    throw new InvalidDataException($"page{page} and its mask differ in size.");
+                sizes.Add((width, height));
+            }
+            if (sizes.Count == 0) throw new FileNotFoundException("No page0.png.", Path.Combine(directory, "page0.png"));
+            List<FrameEntry> entries = FrameTable.Parse(
+                File.ReadAllText(Path.Combine(directory, "frames.tsv")), sizes, maxSlot);
+            if (!HopliteAlertSequence.IsCompleteAtlas(entries))
+                throw new InvalidDataException("Private alert atlas requires slots 0–239, each once, normal only.");
+        }
+
+        internal static FileArt Load(string directory, PreviewUnit unit, CarrierFile file, Shader shader,
+            bool requireCompleteAlert = false)
         {
             var pages = new List<(Texture2D Colour, Material[] Chop)>();
             var sizes = new List<(int Width, int Height)>();
@@ -75,7 +101,10 @@ namespace ByzantinePreview
                 string table = File.ReadAllText(Path.Combine(directory, "frames.tsv"));
                 var normal = new FrameArt[file.MaxSlot + 1];
                 var alternate = new FrameArt[file.MaxSlot + 1];
-                foreach (FrameEntry entry in FrameTable.Parse(table, sizes, file.MaxSlot))
+                List<FrameEntry> entries = FrameTable.Parse(table, sizes, file.MaxSlot);
+                if (requireCompleteAlert && !HopliteAlertSequence.IsCompleteAtlas(entries))
+                    throw new InvalidDataException("Private alert atlas changed after preflight and is incomplete.");
+                foreach (FrameEntry entry in entries)
                 {
                     (Texture2D colour, Material[] chop) = pages[entry.Page];
                     Sprite sprite = Sprite.Create(colour, new Rect(entry.X, entry.Y, entry.Width, entry.Height),

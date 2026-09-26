@@ -43,6 +43,11 @@ namespace ByzantinePreview
     /// </summary>
     public static class PreviewCatalog
     {
+        // Optional private B4 visual track. It is not a native GM file and must never be put
+        // in Units[*].Files (that table is indexed by GM number 40 at the sprite hook).
+        internal static readonly CarrierFile HopliteAlertFile =
+            new CarrierFile("body_pikeman_alert", "GM_BODY_PIKEMAN", 40, HopliteAlertSequence.TotalSlots - 1);
+
         // Editor mappers from Assembly-CSharp Enums.eMappers (EditorDirector.placeBuildingInteraction
         // sends every MAPPER_PEOPLE_* troop to placeEditorTroop, as the stock Units tab tiles do).
         public static readonly PreviewUnit[] Units =
