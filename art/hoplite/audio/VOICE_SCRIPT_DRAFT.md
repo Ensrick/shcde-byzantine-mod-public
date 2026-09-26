@@ -55,7 +55,7 @@ These are **proposed additions**, not replacements for an installed `Pike_*.wav`
 
 | Proposed file | Trigger to implement and verify | Greek line with direction | English meaning |
 | --- | --- | --- | --- |
-| `Hoplite_Recruit1.wav` | Only when this exact Hoplite is recruited, once; optional. | [Newly arrived, solemn and ready.] Παίρνω θέση στη γραμμή. | I take my place in the line. |
+| `Hoplite_Recruit1.wav` | Only when this exact Hoplite is recruited, once; optional. | [Confident, crisp; just recruited.] Έτοιμος για μάχη! | Ready for battle! |
 | `Hoplite_Victory1.wav` | Only when the new Hoplite victory button actually starts his cheer, once; optional. | [Release of tension into a brief cheer.] Η γραμμή άντεξε! Νικήσαμε! | The line held! We won! |
 
 These should use the game's speech channel and respect mute, pause, and existing acknowledgements. A repeated animation preview click should not stack voices. If victory is only an animation preview, it may be better to omit the bark entirely until the author hears it in context.
