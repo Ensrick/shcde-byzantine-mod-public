@@ -20,13 +20,11 @@ frames, so no stock Pikeman frame is left.
 | Melee at all three heights, and attack a building (the same frames) | B3: in-betweens in the thrust, weight behind it, up and down closer to level, the shield forward (8c8ef8e) |
 | Dig and fill moat | B3: shovel instead of the spear, shield on his back, two-handed dig (e135024) |
 | Rest | B3: standing at ease, spear butt planted by his right foot, shield set down on its edge with his hand on the rim (d19b0e2) |
-| Celebrate, three deaths | v1, which is the B2 set |
+| Celebrate | B3: spear and shield raised together, the spear arm wider (dd74eec) |
+| Deaths, all three | B3: a natural forward collapse with the arms in; the arrow 44 mm thick and 1 m long (6882cd1) |
 
-**At 05:05 this B3 refresh was rendered and being installed; until it lands, every state shows v1.**
-`runtime/preview/installed.json` records exactly what is installed.
-
-The preview is refreshed as hoplite-actions commits each revised state. No other unit is in the
-preview yet.
+Every Pikeman state is B3 now; nothing from v1 is left. The preview is refreshed as hoplite-actions
+commits each revised state. `runtime/preview/installed.json` records exactly what is installed.
 
 ## Seeing it in the game
 

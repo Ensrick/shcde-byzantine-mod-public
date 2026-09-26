@@ -1,0 +1,18 @@
+{
+ "notes": [
+  "Blocks whose B3 revision is not art/hoplite/actions/b3/<the B2 file's name> with the B2 action renamed Hoplite_B3_* (the default).",
+  "Read by render_hoplite_b3.py and refresh_hoplite.ps1."
+ ],
+ "blocks": {
+  "idle": {
+   "source": "b3/alert.json",
+   "action": "Hoplite_B3_Alert_Phases",
+   "why": "team lead 2026-09-26: the alert idle (commit e82b8b7) replaces b3/idle.json in the idle slots 192-221"
+  },
+  "sit": {
+   "source": "b3/rest.json",
+   "action": "Hoplite_B3_Rest_Phases",
+   "why": "hoplite-actions item 6 (commit d19b0e2): the standing rest takes the old sit slots 222-253"
+  }
+ }
+}

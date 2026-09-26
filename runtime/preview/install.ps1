@@ -103,6 +103,8 @@ foreach ($unit in $Units) {
         $unitSummaries += [pscustomobject][ordered]@{
             unit = $unit; file = $fileDir.Name; frames = $manifest.normal; inBetweens = $manifest.alternate
             pages = @($manifest.pages).Count; source = $manifest.source
+            framesFrom = $manifest.framesFrom
+            replacements = $(if ($manifest.replacements) { @($manifest.replacements) } else { @() })
         }
         $files = Get-ChildItem -LiteralPath $fileDir.FullName -File |
             Where-Object { $_.Name -match '^(page\d+(_m)?\.png|frames\.tsv|manifest\.json)$' } | Sort-Object Name
@@ -190,7 +192,11 @@ Write-Json $RecordPath $record
 
 $megabytes = [math]::Round((($plan | Measure-Object -Property bytes -Sum).Sum) / 1MB, 1)
 Write-Host ("Installed {0} {1}: {2} files ({3} MB) in BepInEx\plugins\ByzantinePreview." -f $info.Name, $info.Version, $plan.Count, $megabytes)
-foreach ($u in $unitSummaries) { Write-Host ("  {0}: {1} frames + {2} in-betweens over the stock {3}" -f $u.unit, $u.frames, $u.inBetweens, $u.file) }
+foreach ($u in $unitSummaries) {
+    $from = ''
+    if ($u.framesFrom) { $from = ' (' + (($u.framesFrom.PSObject.Properties | ForEach-Object { "$($_.Name) $($_.Value)" }) -join ', ') + ')' }
+    Write-Host ("  {0}: {1} frames + {2} in-betweens over the stock {3}{4}" -f $u.unit, $u.frames, $u.inBetweens, $u.file, $from)
+}
 if ($configCreated) { Write-Host 'Config: created BepInEx\config\ByzantinePreview.cfg with every switch on.' }
 else { Write-Host 'Config: BepInEx\config\ByzantinePreview.cfg already existed and was left as it is.' }
 if ($hadInstall) { Write-Host "The earlier preview install was moved to $moved." }

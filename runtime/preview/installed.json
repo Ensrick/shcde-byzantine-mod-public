@@ -3,16 +3,27 @@
   "installed": true,
   "name": "Byzantine animation preview",
   "version": "0.1.0",
-  "installedAt": "2026-09-26T02:57:42-05:00",
+  "installedAt": "2026-09-26T07:02:08-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.1",
-  "sourceCommit": "3f10a220ff3a1acab8dccf9ede0f31afa00e3258",
-  "uncommittedSourceChanges": [],
+  "sourceCommit": "414794676b45def75e51d5be0be4b578adf35424",
+  "uncommittedSourceChanges": [
+    " M runtime/preview/install.ps1",
+    " M runtime/preview/tools/build_preview_assets.py",
+    "?? runtime/preview/tools/alpha_masks.py",
+    "?? runtime/preview/tools/hoplite_b3_sources.json",
+    "?? runtime/preview/tools/refresh_hoplite.ps1",
+    "?? runtime/preview/tools/refresh_unit.ps1",
+    "?? runtime/preview/tools/render_hoplite_b3.py",
+    "?? runtime/preview/tools/render_unit_sprites.py",
+    "?? runtime/preview/tools/unit_info.py",
+    "?? runtime/preview/tools/unit_vanguard.py"
+  ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "E0596AAD8B4F98A8D15DA52F9032247C482108208B5F52F5576649294F7DF778",
+      "sha256": "08638F854391A56BA8BE76FCAFD11A62734BFDCF7CADE74202C58A36B4A9D59E",
       "bytes": 24576
     },
     {
@@ -22,33 +33,33 @@
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
-      "sha256": "31AA3B0B0F7953CDBC594E03D582B70E54EC507069AB11CCF11200269D339885",
-      "bytes": 64003
+      "sha256": "606FB4463CC049706B4C8861FF3AABA19C032D27F6B806283AB01B812AE2DCD4",
+      "bytes": 63593
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\manifest.json",
-      "sha256": "85234AC7CC811BC1D8AA324B69F47D17F295A027F710FA71056A3B3B431F351E",
-      "bytes": 1264
+      "sha256": "EE99B8FB7D682CD84C02C8C39FFE50CACFEABA42CB5C7E1B7015A5F4650E1060",
+      "bytes": 7836
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
-      "sha256": "60E8E09A046C903EFE11F4227585E44D90ED7EACFA926BA0F4D4EA7A973E5CCB",
-      "bytes": 3093792
+      "sha256": "990512EE7618C0C82066D36CC5A58A46585F25DAD613E7DE1275A8857531B8D3",
+      "bytes": 3194608
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page0.png",
-      "sha256": "F1293E9A01F154FA5844D5C3029A06B15F81F89E04840795FF54704277830B3C",
-      "bytes": 9253790
+      "sha256": "C295705B637357BB97602808445127DF5B5E809342B43E0965F6D4F6E0B2E82D",
+      "bytes": 9528717
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
-      "sha256": "7BBFB101008B7AD383197FC9C89EC7970F07FD21FC33BAFFC9F21140E9C33C77",
-      "bytes": 221498
+      "sha256": "1A4D255EA4E5C54D6BCE4D5134C5DC15994A02762E789E434AE78009F3B7A7DA",
+      "bytes": 179475
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page1.png",
-      "sha256": "00A0BD6352DFD8CE1ADF781125A15CC4E21CB73BBABD1FD5C1428A8D1ACE27ED",
-      "bytes": 609127
+      "sha256": "BA027551428178ADBD8B0533732FA9125B89B0AAE6224B302DAB613256198B9E",
+      "bytes": 501881
     }
   ],
   "units": [
@@ -63,7 +74,227 @@
         "indexSha256": "98F71384E5A28205C62BDA235CA67A6FC1A4A6F423D785D12B785E785EEC97B2",
         "atlasSha256": "ED3AADD173ADEFD4B8F31055DB64BCD3C60716DFF5C4D7CDA8FF2A3A3E16DC4F",
         "maskSha256": "3DCA3D1593264D8E86BD4CA73A3A40D63D61F1B913B9A6AA767BFAF6AABE4C57"
-      }
+      },
+      "framesFrom": {
+        "celebrate": 64,
+        "death_back": 192,
+        "death_back_arrow": 192,
+        "death_forward": 192,
+        "dig": 120,
+        "idle": 30,
+        "melee_down": 64,
+        "melee_level": 64,
+        "melee_up": 64,
+        "sit": 32,
+        "walk": 128,
+        "walk_x": 128
+      },
+      "replacements": [
+        {
+          "group": "celebrate",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/celebrate.json",
+              "action": "Hoplite_B3_Celebrate_Phases",
+              "sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "263E05C5607BABD13150D43521C84D3B25E5A095E6849CA8853FF8E65AC67D97",
+          "framesHere": 64
+        },
+        {
+          "group": "death_back",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "b3/death_back.json",
+              "action": "Hoplite_B3_Death_Back_Phases",
+              "sha256": "ece5ed288585db0270857ae8e1ea43bbfccb2d6408301fbef1bd3f948221c54d",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "2E234F559C207E0AF0862BB4CA76ADD6F91DF5D94BE7E45D42F12FE7DF25F1F1",
+          "framesHere": 192
+        },
+        {
+          "group": "death_back_arrow",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "b3/death_back_arrow.json",
+              "action": "Hoplite_B3_Death_BackArrow_Phases",
+              "sha256": "43d377d9c62073c7a2f5fb1b85591b92235709bdd022c7fe5c12ad84f27324d5",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "733FDCE4E5C04229AEF686C0AC85A3D25D3F40FBFFA0C6BEAA461976D9EA2484",
+          "framesHere": 192
+        },
+        {
+          "group": "death_forward",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "b3/death_forward.json",
+              "action": "Hoplite_B3_Death_Forward_Phases",
+              "sha256": "1a0042616e8325a920a0ae3c0ec02576451443bdfb345cec3c05fdf4b1331be1",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "0408279A34A264AA2889FDB5E96582B6B25791906AED4A55618AC7674973D422",
+          "framesHere": 192
+        },
+        {
+          "group": "dig",
+          "frames": 120,
+          "sources": [
+            {
+              "source": "b3/dig.json",
+              "action": "Hoplite_B3_Dig_Phases",
+              "sha256": "6d1d7e158f4086a357f08f95c1a6961aa2092f2d02f2a1f4c98209b68d78f556",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "626CDD239F85740958EB5E466C9A285BE4356FB3C92DD06865EB59E66F113E85",
+          "framesHere": 120
+        },
+        {
+          "group": "idle",
+          "frames": 30,
+          "sources": [
+            {
+              "source": "b3/alert.json",
+              "action": "Hoplite_B3_Alert_Phases",
+              "sha256": "0178bf04605f1a447660639742fe14b8c87ebedbb65ede50c3294c427237c722",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "0B64FB076A3E2575A2E48E704C09C1F123AC1CFE7517EE953E4B6C7A5E0071E6",
+          "framesHere": 30
+        },
+        {
+          "group": "melee_down",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/melee_down.json",
+              "action": "Hoplite_B3_Melee_Down_Phases",
+              "sha256": "878a682b9895211e84d095bbfb0458e0aa9d05cdbf3c9753dc6126ae19fbe6c1",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "5DA5F63A3F10FCAEB86926574E4FC61FBA4CDE1C4DD4D621E91DDEFCD0668674",
+          "framesHere": 64
+        },
+        {
+          "group": "melee_level",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/melee.json",
+              "action": "Hoplite_B3_Melee_Level_Phases",
+              "sha256": "85e35cdd7c4512739d13c7a7b695bebd4d80968f397bc7252a5fb3549be95ab9",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "3BB10D30A54E8948E6F5C576CF2D7280F5281C33A06EC86683BF8D345C500976",
+          "framesHere": 64
+        },
+        {
+          "group": "melee_up",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/melee_up.json",
+              "action": "Hoplite_B3_Melee_Up_Phases",
+              "sha256": "af0d0b8d6d855aad17b86d9785e754a2ba0caa1f334dd11908a9b6bc7cf60f4f",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "E68A1DDA5D09B47B6A6A7C439753B68478EF38D510DF5C6375A785C830BDE650",
+          "framesHere": 64
+        },
+        {
+          "group": "sit",
+          "frames": 32,
+          "sources": [
+            {
+              "source": "b3/rest.json",
+              "action": "Hoplite_B3_Rest_Phases",
+              "sha256": "93dea5bdbc4fa76dc3b9605fe22d338377f05bed486a22bf988bc452f42e7652",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "9CE367B2A7BCCAEDF1E6064B8F0F620E859BE92742238BE27B39954A46681C25",
+          "framesHere": 32
+        },
+        {
+          "group": "walk",
+          "frames": 128,
+          "sources": [
+            {
+              "source": "b3/walk.json",
+              "action": "Hoplite_B3_Walk_Phases",
+              "sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "3B942DAF79A6C8859FE67BC9CD863890B734222CA22B9707B9AC841CA6FF3F76",
+          "framesHere": 128
+        },
+        {
+          "group": "walk_x",
+          "frames": 128,
+          "sources": [
+            {
+              "source": "b3/walk.json",
+              "action": "Hoplite_B3_Walk_X",
+              "sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "BB09AE4CD8629D7181EDC100004F1F6BE8EF0E2A4D0C0716DF2707689F58B694",
+          "framesHere": 128
+        }
+      ]
     }
   ],
   "config": {
@@ -72,7 +303,7 @@
     "existedBeforePreview": false,
     "sha256": "CDA155F5198E53F42975C427322C1FEC2E7CCAA5F855799EED8A46C1C4EE0282"
   },
-  "backup": "runtime\\preview\\backups\\20260926-025742-install",
+  "backup": "runtime\\preview\\backups\\20260926-070208-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
