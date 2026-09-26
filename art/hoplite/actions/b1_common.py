@@ -330,6 +330,25 @@ def set_lean(ctx, pose, target, gaze_target=None, split=(0.30, 0.35, 0.35)):
     return capture(rig)
 
 
+def set_gaze(ctx, pose, gaze_target):
+    """Tip the head (Head bone only) until the gaze pitch is `gaze_target` degrees (+ looks up)."""
+    rig = ctx.rig
+    apply_pose(ctx, pose)
+    head = rig.pose.bones["Head"].rotation_quaternion.copy()
+    g = gaze(rig)
+    axis = Vector((g.x, g.y, 0.0)).normalized().cross(UP).normalized()
+
+    def nod(phi):
+        rig.pose.bones["Head"].rotation_quaternion = head
+        bpy.context.view_layer.update()
+        rotate_local(rig, "Head", axis, phi)
+        return gaze_pitch_deg(rig) - gaze_target
+
+    phi, _err = secant(nod, 0.0, math.radians(3.0))
+    nod(phi)
+    return capture(rig)
+
+
 def posture_from(ref, pres, arms=None):
     """q_posture per bone: the upright pre-rotations on the reference pose, plus fixed arm poses."""
     posture = {n: pres[n] @ ref[n][0] for n in pres}
@@ -407,31 +426,55 @@ def aim(rig, name, old_point, new_point):
     bpy.context.view_layer.update()
 
 
-def solve_leg(ctx, side, target_world, foot_rot, bend_hint=None):
-    """Two-bone solve: ankle (foot head) to `target_world`, knee kept in its bend plane, foot keeps
-    its armature-space rotation `foot_rot`. Returns how far the target was out of reach (m)."""
+def solve_limb(ctx, bones, target_world, end_rot=None, bend_hint=None):
+    """Two-bone solve for (upper, lower, end): the end bone's head goes to `target_world`, the middle
+    joint stays in its current bend plane, and the end bone keeps the armature rotation `end_rot` when
+    given (else it follows the lower bone). Returns how far the target was out of reach (m)."""
     rig = ctx.rig
-    th, ca, fo = (rig.pose.bones[n] for n in LEGS[side])
-    target = rig.matrix_world.inverted() @ target_world
-    hip, knee, ankle = th.head.copy(), ca.head.copy(), fo.head.copy()
-    upper, lower = (knee - hip).length, (ankle - knee).length
-    reach = target - hip
+    up_b, lo_b, end_b = (rig.pose.bones[n] for n in bones)
+    target = rig.matrix_world.inverted() @ Vector(target_world)
+    root, mid, end = up_b.head.copy(), lo_b.head.copy(), end_b.head.copy()
+    upper, lower = (mid - root).length, (end - mid).length
+    reach = target - root
     dist = reach.length
     short = max(0.0, dist - (upper + lower - 0.002))
     dist = min(max(dist, abs(upper - lower) + 1e-4), upper + lower - 0.002)
     u = reach.normalized()
-    bend = (knee - hip) - u * (knee - hip).dot(u)
+    bend = (mid - root) - u * (mid - root).dot(u)
     if bend.length < 1e-5:
-        bend = bend_hint or Vector((0.0, -1.0, 0.0))
+        bend = Vector(bend_hint or (0.0, -1.0, 0.0))
     bend.normalize()
     along = (upper * upper + dist * dist - lower * lower) / (2.0 * dist)
     out = math.sqrt(max(0.0, upper * upper - along * along))
-    knee_new = hip + u * along + bend * out
-    aim(rig, th.name, knee, knee_new)
-    aim(rig, ca.name, fo.head.copy(), hip + u * dist)
-    fo.matrix = Matrix.Translation(fo.head.copy()) @ foot_rot.to_matrix().to_4x4()
-    bpy.context.view_layer.update()
+    aim(rig, up_b.name, mid, root + u * along + bend * out)
+    aim(rig, lo_b.name, end_b.head.copy(), root + u * dist)
+    if end_rot is not None:
+        end_b.matrix = Matrix.Translation(end_b.head.copy()) @ end_rot.to_matrix().to_4x4()
+        bpy.context.view_layer.update()
     return short
+
+
+def solve_leg(ctx, side, target_world, foot_rot, bend_hint=None):
+    """Two-bone leg solve: the ankle (foot head) to `target_world`, the foot keeping `foot_rot`."""
+    return solve_limb(ctx, LEGS[side], target_world, foot_rot, bend_hint)
+
+
+ARMS = {"l": ("upperarm_l", "lowerarm_l", "hand_l"), "r": ("upperarm_r", "lowerarm_r", "hand_r")}
+
+
+def set_twist(ctx, pose, degrees, split=(0.30, 0.35, 0.35)):
+    """Turn the chest about the vertical, spread over spine_01-03; + brings the right shoulder forward."""
+    apply_pose(ctx, pose)
+    for b, w in zip(("spine_01", "spine_02", "spine_03"), split):
+        rotate_local(ctx.rig, b, UP, math.radians(degrees) * w)
+    return capture(ctx.rig)
+
+
+def unit_point(ctx, pose, fwd=0.0, right=0.0, up=0.0, origin="pelvis"):
+    """World point offset from a bone head along the unit's forward (-Y), right (-X) and up axes."""
+    apply_pose(ctx, pose)
+    base = ctx.rig.matrix_world @ ctx.rig.pose.bones[origin].head
+    return base + Vector((-right, -fwd, up))
 
 
 def _runs(labels, cyclic):

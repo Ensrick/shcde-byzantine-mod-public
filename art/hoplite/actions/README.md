@@ -1,0 +1,75 @@
+# Hoplite actions
+
+The Hoplite's animations, built in stages with the method in
+[`ANIMATION_PLAYBOOK.md`](../../ANIMATION_PLAYBOOK.md), for the Pikeman carrier's slots in
+[`../CARRIER_PIKEMAN.md`](../CARRIER_PIKEMAN.md).
+
+- **Stage A, donors:** [`DONORS.md`](DONORS.md) chose a donor clip per action from the auditions in
+  `audition/`.
+- **Stage B1, body motion (this folder, 2026-09-25):** every Pikeman state on the plain shared body,
+  fitted to its exact phase budget. Arms and props are placeholders.
+- **Stage B2, still to come:** the uniform-scale base and the solved grip, the weapon-led spear
+  lines, the shield layer, prop release in the deaths, the shovel, the arrow variant, and the three
+  melee pitch blocks.
+
+## B1 states
+
+| State | Carrier slots and phases | Builder | Sources | Review |
+|---|---|---|---|---|
+| Idle | 192-221; 30, front only, played back and forth | `build_idle.py` | UAL2 `Idle_Shield_Loop`, one half-breath (f44-f62) | `review/idle_sheet.png`, `review/idle_game_timing_40fps.mp4` |
+| Walk | 0-127 + `x`; 16 per stride + 16 midpoints | `build_walk.py` | UAL1 `Walk_Loop`, 32 samples evenly in time | `review/walk_sheet.png`, `review/walk_game_timing_40fps.mp4` |
+| Melee | 290-481; 8 (thrust 1-4, overhead 5-8) | `build_melee.py` | UAL1 `Punch_Cross` f0/f8; UAL2 `OverhandThrow` f0-f10 | `review/melee_sheet.png`, `review/melee_game_timing_40fps.mp4` |
+| Death, backward (A and B) | 602-985; 24 | `build_death_back.py` | UAL1 `Death01` f0-f45 | `review/death_back_sheet.png` |
+| Death, forward (C) | 986-1177; 24 | `build_death_forward.py` | UAL1 `Fixing_Kneeling` f0-f21, topple to UAL1 `Swim_Fwd_Loop` f16 | `review/death_forward_sheet.png` |
+| Sit and rest | 222-253; 32, front only | `build_sit.py` | UAL2 `LayToIdle` f46-f20 backwards; `Idle_Shield_Loop` breath | `review/sit_sheet.png` |
+| Dig moat | 482-601; 15, loop (fill plays it backwards) | `build_dig.py` | UAL2 `Farm_Harvest` f6-f48; authored load, fling and recover | `review/dig_sheet.png` |
+| Celebrate | 128-191; 8 (pump 1-4, cheer 5-8) | `build_celebrate.py` | Pose targets on the idle | `review/celebrate_sheet.png` |
+
+All donor clips are from the free Quaternius Universal Animation Library 1 and 2 Standard files,
+which are CC0 (`../../shared_humanoid/assets/`). Each builder's `b1/<state>.json` records the exact
+source frames, keep values, edits and check results. The game-timed movies play the carrier's own
+tables at 40 updates per second.
+
+## Method, shared by every builder (`b1_common.py`)
+
+- **Retarget:** donors go through `anim_cookbook.retarget_action`.
+- **Upright layer:** `layered_rotation` with per-region keep values (playbook 5.3). The posture gives
+  each spine, neck and head bone the approved guard idle's forward tilt, which removes the UAL
+  forward lean and bowed head.
+- **Arms:** the approved carry pose where the arms hold gear still (idle, walk, sit).
+- **Ground calibration:** one pelvis-height shift (+15.4 mm on this base) puts the canonical
+  staggered stance's soles on the ground in every state.
+- **Feet:** locked per playbook 5.5 step 4. The canonical stance is pinned at the start of idle,
+  melee, deaths, sit and dig, and the walk's feet are locked to a moving ground.
+- **Ground clearance:** the whole body is lifted only where a solid part would go below the ground.
+  The tunic skirt is checked separately.
+- **Phases:** spaced by motion (playbook 5.9), with some time mixed in for the falls. The walk is
+  spaced evenly in time, because the carrier advances one phase per movement step.
+- **Fingers:** never keyed (`anatomy_map.json` protection policy).
+
+## Rebuild
+
+```powershell
+pwsh -File art/hoplite/actions/run_b1.ps1
+```
+
+This runs every builder in order (the idle first: sit and celebrate read `b1/idle.json`), writes the
+sheets, and assembles `Hoplite_B1_Actions.blend`: the plain body with 14 named actions
+(`Hoplite_B1_<State>` and `Hoplite_B1_<State>_Phases`, where frame n is carrier phase n).
+
+To move the actions onto another base, open that base and run `retarget_b1.py` with an output path.
+On the uniform-scale candidate every body joint retargets exactly: single-child joints 0.0°, worst
+multi-child joint 1.48°. Rerunning the builders on the new base is still the better path for B2,
+because it redoes the ground calibration and the foot locks for the new proportions.
+
+## Open issues
+
+- **Tunic skirt:** it is cloth skinned to the pelvis and thighs. It sinks up to 153 mm into the
+  ground in the backward death, 81 mm in the forward death, and stretches into a disc between the
+  knees when sitting. This needs a garment fix; animation can't solve it.
+- **Walk stride:** the ground moves 1.31 m per 16-phase cycle. The carrier covers two tiles per
+  cycle, and the tile size at our render scale is not measured yet.
+- **References on a new base:** the upright targets come from the approved guard idle in
+  `shared_spearman.blend`, measured in the old rig's armature space. On the uniform-scale base,
+  measure them from its migrated guard idle, and move `BELT_Z` (the skirt split, 1.0 m at rest) to
+  the new rest heights.
