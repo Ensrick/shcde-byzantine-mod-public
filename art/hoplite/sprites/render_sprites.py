@@ -64,6 +64,8 @@ def parse():
     p.add_argument("--keys", nargs="*", help="render only these frame keys")
     p.add_argument("--samples", type=int, help="override for smoke tests; recorded in the manifest")
     p.add_argument("--resume", action="store_true", help="skip frames already rendered with the same fingerprint")
+    p.add_argument("--geometry-only", action="store_true",
+                   help="pass A only (bounds, shadow, checks) for every requested frame; no rendering")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     args = p.parse_args(argv)
     for k, v in vars(args).items():
@@ -386,8 +388,17 @@ def load_block(cfg, block):
             q.normalize()
             pose[n] = (q, Vector(loc[n][i]) if n in loc else Vector((0.0, 0.0, 0.0)))
         poses[f] = pose
+    # the right hand's power grip: the state file carries the digit pose it was built with, and the height
+    # on the shaft where the fist holds the spear (checks.grip_height_m; else the grip file's default)
+    for n, q in (data.get("digit_pose_wxyz") or {}).items():
+        assert n in b2.DIGITS, f"{path.name}: digit {n} is not in the grip file"
+        q = Quaternion(q)
+        assert min((q - b2.DIGITS[n]).magnitude, (q + b2.DIGITS[n]).magnitude) < 1e-6, \
+            f"{path.name}: digit pose {n} differs from the grip file"
+    grip_height = data["meta"].get("checks", {}).get("grip_height_m", b2.GRIP_HEIGHT)
     meta = {"source": spec["source"], "action": spec["action"], "sha256": sha256(path),
-            "base": data["base"], "px_per_m_builder": data["meta"]["checks"].get("game_px_per_m")}
+            "base": data["base"], "px_per_m_builder": data["meta"]["checks"].get("game_px_per_m"),
+            "grip_height_m": grip_height, "grip_file": data.get("grip_file")}
     return poses, meta, data["meta"]
 
 
@@ -473,7 +484,9 @@ class Geometry:
         sm = self.ctx.props[b2.SPEAR].matrix_world
         axis = np.array([list(sm @ Vector((0.0, 0.0, z))) for z in self.spear_axis_z])
         return {
-                "spear_shaft_axis_px": [[round(float(v), 2) for v in p] for p in cam.to_px(axis)],"bounds_px": [round(float(both[:, 0].min()), 2), round(float(both[:, 1].min()), 2),
+                "spear_shaft_axis_px": [[round(float(v), 2) for v in p] for p in cam.to_px(axis)],
+                "spear_butt_mm": round((sm.translation.z - self.ground_z) * 1000.0, 1),
+                "grip_height_m": round(getattr(self.ctx, "grip_height", float("nan")), 4),"bounds_px": [round(float(both[:, 0].min()), 2), round(float(both[:, 1].min()), 2),
                               round(float(both[:, 0].max()), 2), round(float(both[:, 1].max()), 2)],
                 "body_bounds_px": [round(float(body_px[:, 0].min()), 2), round(float(body_px[:, 1].min()), 2),
                                    round(float(body_px[:, 0].max()), 2), round(float(body_px[:, 1].max()), 2)],
@@ -698,6 +711,8 @@ def main():
                 if active[0] in extras:
                     extras[active[0]].restore()     # props back on their bones, its objects hidden
                 active[0] = rec["block"]
+                # the state's own grip: power-grip digits and the height on the shaft its builder used
+                b2.attach_spear_to_palm(ctx, cache[rec["block"]][1]["grip_height_m"])
             ctx.turntable.rotation_euler.z = b1.facing_turn(rec["facing"])
             b1.apply_pose(ctx, cache[rec["block"]][0][rec["phase"]])
             if rec["block"] in extras:
@@ -714,9 +729,21 @@ def main():
             if x0 < margin or y0 < margin or x1 > cam.W - margin or y1 > cam.H - margin:
                 clipped.append((rec["key"], rec["bounds_px"]))
         print(f"## geometry {len(records)} frames {time.time() - t0:.1f}s")
+        for k, b in clipped:
+            print("## CLIPS", k, b)
+        if args.geometry_only:
+            b = np.array([r["bounds_px"] for r in records])
+            summary = {"group": group, "frames": len(records), "clipped": [k for k, _b in clipped],
+                       "bounds_min_max_px": [float(b[:, 0].min()), float(b[:, 1].min()), float(b[:, 2].max()),
+                                             float(b[:, 3].max())],
+                       "margins_px": [float(b[:, 0].min()), float(b[:, 1].min()), float(cam.W - b[:, 2].max()),
+                                      float(cam.H - b[:, 3].max())]}
+            (out_dir / "geometry.json").write_text(json.dumps(dict(summary, records=records), indent=1), encoding="utf-8")
+            print("## GEOMETRY", json.dumps(summary))
+            for ex in extras.values():
+                ex.restore()
+            continue
         if clipped:
-            for k, b in clipped:
-                print("## CLIPS", k, b)
             raise SystemExit(f"{len(clipped)} frames reach the {cam.W}x{cam.H} canvas edge: enlarge the canvas "
                              "in sprite_config.json (never shrink the model)")
 

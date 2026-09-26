@@ -98,6 +98,10 @@ def main():
                         all(g[1]["render"]["samples"] == 64 and not g[1]["render"]["denoise"]
                             and g[1]["render"]["filter_width"] == 0.75 and g[1]["render"]["view_transform"] == "Standard"
                             for g in groups), samples=samples))
+    decided = {g: (m["lighting"]["preset"], (m.get("readability") or {}).get("shaft_scale")) for g, m in groups}
+    checks.append(check("decided look on every block (lighting preset and shaft scale as in the config)",
+                        all(v == (cfg["lighting"]["preset"], cfg["readability"]["shaft_scale"]) for v in decided.values()),
+                        per_block=decided))
     sources = sorted({json.dumps(r["source"], sort_keys=True) for r in records})
     checks.append(check("one builder scale for every source", len({json.loads(s)["px_per_m_builder"] for s in sources}) == 1
                         and all(json.loads(s)["px_per_m_builder"] == cfg["px_per_m"] for s in sources),
@@ -181,6 +185,28 @@ def main():
     checks.append(check("no stray objects (plain blocks render the base mesh set; extras blocks only add theirs)",
                         not stray, base_objects=base, frames_counted=len(counted),
                         frames_without_count=len(records) - len(counted), stray=stray[:50]))
+
+    # ---- the sprites reproduce the builders' spear placement: the butt's height above the ground, per state,
+    # against the range each builder reported (idle, walk, melee: checks.props; celebrate: per phase)
+    actions = HERE.parent / "actions"
+    by_src, butt_rows, butt_bad = {}, {}, []
+    for r in records:
+        if r.get("spear_butt_mm") is not None:
+            by_src.setdefault(r["source"]["source"], []).append(r["spear_butt_mm"])
+    for src, vals in sorted(by_src.items()):
+        c = json.loads((actions / src).read_text(encoding="utf-8"))["meta"]["checks"]
+        ref = (c.get("props") or {}).get("spear_butt_mm") or c.get("spear_butt_mm")
+        if isinstance(ref, dict):
+            ref = [min(ref.values()), max(ref.values())]
+        if not ref:
+            continue
+        ours = [min(vals), max(vals)]
+        butt_rows[src] = {"ours_mm": ours, "builder_mm": ref}
+        if abs(ours[0] - ref[0]) > 1.0 or abs(ours[1] - ref[1]) > 1.0:
+            butt_bad.append(src)
+    if butt_rows:
+        checks.append(check("spear placement matches the builders (butt height range within 1 mm)", not butt_bad,
+                            per_source=butt_rows, mismatched=butt_bad))
 
     # ---- walk x alternates sit halfway between phase p and p + 1 (native: median 0.50, 10-90 % 0.43-0.57)
     keyed = {r["key"]: r for r in records}

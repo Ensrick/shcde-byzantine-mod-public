@@ -1,24 +1,17 @@
 {
  "schema": "hoplite_sprite_validation/1",
- "complete": false,
- "all_checks_pass": false,
+ "complete": true,
+ "all_checks_pass": true,
  "checks": [
   {
    "check": "slots filled exactly once",
-   "pass": false,
-   "filled": 478,
+   "pass": true,
+   "filled": 1270,
    "expected": 1270,
    "duplicates": {},
    "unknown": [],
-   "missing": 792,
-   "missing_by_block": {
-    "celebrate": "64/64 missing",
-    "sit": "32/32 missing",
-    "dig": "120/120 missing",
-    "death_back": "192/192 missing",
-    "death_back_arrow": "192/192 missing",
-    "death_forward": "192/192 missing"
-   }
+   "missing": 0,
+   "missing_by_block": {}
   },
   {
    "check": "one camera, scale and pivot for every frame",
@@ -71,6 +64,30 @@
     [
      192.0,
      144.000172
+    ],
+    [
+     192.0,
+     144.000172
+    ],
+    [
+     192.0,
+     144.000172
+    ],
+    [
+     192.0,
+     144.000172
+    ],
+    [
+     192.0,
+     144.000172
+    ],
+    [
+     192.0,
+     144.000172
+    ],
+    [
+     192.0,
+     144.000172
     ]
    ]
   },
@@ -82,49 +99,169 @@
    ]
   },
   {
+   "check": "decided look on every block (lighting preset and shaft scale as in the config)",
+   "pass": true,
+   "per_block": {
+    "celebrate": [
+     "hoplite-b",
+     1.4
+    ],
+    "death_back": [
+     "hoplite-b",
+     1.4
+    ],
+    "death_back_arrow": [
+     "hoplite-b",
+     1.4
+    ],
+    "death_forward": [
+     "hoplite-b",
+     1.4
+    ],
+    "dig": [
+     "hoplite-b",
+     1.4
+    ],
+    "idle": [
+     "hoplite-b",
+     1.4
+    ],
+    "melee_down": [
+     "hoplite-b",
+     1.4
+    ],
+    "melee_level": [
+     "hoplite-b",
+     1.4
+    ],
+    "melee_up": [
+     "hoplite-b",
+     1.4
+    ],
+    "sit": [
+     "hoplite-b",
+     1.4
+    ],
+    "walk": [
+     "hoplite-b",
+     1.4
+    ],
+    "walk_x": [
+     "hoplite-b",
+     1.4
+    ]
+   }
+  },
+  {
    "check": "one builder scale for every source",
    "pass": true,
    "sources": [
     {
+     "action": "Hoplite_B2_Celebrate_Phases",
+     "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.15494585,
+     "px_per_m_builder": 57.37,
+     "sha256": "b7853f2f068a617f016b18076289bad997328ccb5788f843bc31a0a6b8cb9c79",
+     "source": "b2/celebrate.json"
+    },
+    {
+     "action": "Hoplite_B2_Death_BackArrow_Phases",
+     "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.15494585,
+     "px_per_m_builder": 57.37,
+     "sha256": "d9e0db5a25bafb31467837b2daa59e2b4fa7271dea9e4b76337405dc8aaadda7",
+     "source": "b2/death_back_arrow.json"
+    },
+    {
+     "action": "Hoplite_B2_Death_Back_Phases",
+     "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.15494585,
+     "px_per_m_builder": 57.37,
+     "sha256": "1f083608d3d3a37d8e7fa5e9fe96161daf6206b3748fe3d16e1f70d16a592bbe",
+     "source": "b2/death_back.json"
+    },
+    {
+     "action": "Hoplite_B2_Death_Forward_Phases",
+     "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.15494585,
+     "px_per_m_builder": 57.37,
+     "sha256": "db4fd9bab879d6f0b54b4b91fa1c9b7f869fa3f97d8b5dd3fda21f7190d9a5ca",
+     "source": "b2/death_forward.json"
+    },
+    {
+     "action": "Hoplite_B2_Dig_Phases",
+     "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.15494585,
+     "px_per_m_builder": 57.37,
+     "sha256": "22121a2a5a805132fe59bc8f311413f05cde7be33ecd41ddc13944424202fd74",
+     "source": "b2/dig.json"
+    },
+    {
      "action": "Hoplite_B2_Idle_Phases",
      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.1549,
      "px_per_m_builder": 57.37,
-     "sha256": "2062f4eeb2316b2c7eeb5884a925e98a7402e5aea809579cf6aad6d5707e2238",
+     "sha256": "06257c80d11f16b49394636a3e4fd0bd0ac8b48fe64f5c369ff904020c85c1d8",
      "source": "b2/idle.json"
     },
     {
      "action": "Hoplite_B2_Melee_Down_Phases",
      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.1549,
      "px_per_m_builder": 57.37,
-     "sha256": "1d2c052ba05b90bb2ed495b5f953883419db88a67dbdd8f2a074873f558e6cd2",
+     "sha256": "293fea124cb633c3c93fd0e42f5815adc80a253ccd0ebb4e683db9fe3c31de22",
      "source": "b2/melee_down.json"
     },
     {
      "action": "Hoplite_B2_Melee_Level_Phases",
      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.1549,
      "px_per_m_builder": 57.37,
-     "sha256": "23988c314a0cc1909d293fc52be866523d3d4732f79a72f4068f7fc1d978e935",
+     "sha256": "5a621f67163d47cea2f36205df211133a3351fa5cfeeb49b68e91a4f2ff0c037",
      "source": "b2/melee.json"
     },
     {
      "action": "Hoplite_B2_Melee_Up_Phases",
      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.1549,
      "px_per_m_builder": 57.37,
-     "sha256": "6fef05744e6ff056a57cd79d3e0b12c5b28c00544a3dfaacfa9098d9319f1ad5",
+     "sha256": "33fbaa5c9f3f74ca5e0d7e3293967412d13e31e1029ff4ccc01d2d1fb4f729a6",
      "source": "b2/melee_up.json"
+    },
+    {
+     "action": "Hoplite_B2_Sit_Phases",
+     "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.15494585,
+     "px_per_m_builder": 57.37,
+     "sha256": "10f198dc98ebe346f0ea4521d47109ce031cbf4cab42b2bfa4376b4f3f01f545",
+     "source": "b2/sit.json"
     },
     {
      "action": "Hoplite_B2_Walk_Phases",
      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.1246,
      "px_per_m_builder": 57.37,
-     "sha256": "b5a7da90b21be09ee9238d403ca61d725208e6c34160193663a729d54092f75e",
+     "sha256": "bf899b0ddab09d85231e59c8fc3dc59651a364520b4599f3218427f26c8fea71",
      "source": "b2/walk.json"
     },
     {
      "action": "Hoplite_B2_Walk_X",
      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+     "grip_file": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json",
+     "grip_height_m": 1.1246,
      "px_per_m_builder": 57.37,
-     "sha256": "b5a7da90b21be09ee9238d403ca61d725208e6c34160193663a729d54092f75e",
+     "sha256": "bf899b0ddab09d85231e59c8fc3dc59651a364520b4599f3218427f26c8fea71",
      "source": "b2/walk.json"
     }
    ]
@@ -133,38 +270,68 @@
    "check": "no frame touches the canvas edge",
    "pass": true,
    "touching": [],
-   "smallest_margin_px": 61
+   "smallest_margin_px": 20
   },
   {
    "check": "facing order: shield on his left (f3 screen right, f7 screen left, nearer at f5 than f1, image agrees with geometry)",
    "pass": true,
    "failures": [],
    "notes": [],
-   "poses_checked": 86
+   "poses_checked": 213
   },
   {
    "check": "scale: standing helmet top 84-85 px above the pivot like the native Pikeman (idle within 82-88)",
    "pass": true,
    "helmet_top_px_by_block": {
+    "celebrate": [
+     81.9,
+     84.3,
+     87.5
+    ],
+    "death_back": [
+     -12.1,
+     56.7,
+     85.6
+    ],
+    "death_back_arrow": [
+     -12.1,
+     56.7,
+     85.6
+    ],
+    "death_forward": [
+     -7.5,
+     58.8,
+     85.2
+    ],
+    "dig": [
+     53.0,
+     72.9,
+     84.3
+    ],
     "idle": [
      84.8,
      85.6,
      86.2
     ],
     "melee_down": [
-     67.3,
-     80.2,
-     86.6
+     65.4,
+     79.9,
+     87.3
     ],
     "melee_level": [
      69.3,
      81.2,
-     84.8
+     84.9
     ],
     "melee_up": [
-     71.2,
-     81.0,
-     84.4
+     71.9,
+     80.2,
+     85.9
+    ],
+    "sit": [
+     51.1,
+     53.6,
+     86.2
     ],
     "walk": [
      82.1,
@@ -191,19 +358,86 @@
   {
    "check": "no stray objects (plain blocks render the base mesh set; extras blocks only add theirs)",
    "pass": true,
-   "base_objects": null,
-   "frames_counted": 0,
-   "frames_without_count": 478,
+   "base_objects": 19,
+   "frames_counted": 1270,
+   "frames_without_count": 0,
    "stray": []
+  },
+  {
+   "check": "spear placement matches the builders (butt height range within 1 mm)",
+   "pass": true,
+   "per_source": {
+    "b2/celebrate.json": {
+     "ours_mm": [
+      6.5,
+      700.5
+     ],
+     "builder_mm": [
+      6.5,
+      700.5
+     ]
+    },
+    "b2/idle.json": {
+     "ours_mm": [
+      6.0,
+      21.6
+     ],
+     "builder_mm": [
+      6.0,
+      21.5
+     ]
+    },
+    "b2/melee.json": {
+     "ours_mm": [
+      581.9,
+      1920.3
+     ],
+     "builder_mm": [
+      581.8,
+      1920.3
+     ]
+    },
+    "b2/melee_down.json": {
+     "ours_mm": [
+      866.8,
+      2194.8
+     ],
+     "builder_mm": [
+      866.8,
+      2194.9
+     ]
+    },
+    "b2/melee_up.json": {
+     "ours_mm": [
+      179.4,
+      1542.4
+     ],
+     "builder_mm": [
+      179.4,
+      1542.4
+     ]
+    },
+    "b2/walk.json": {
+     "ours_mm": [
+      11.0,
+      88.0
+     ],
+     "builder_mm": [
+      11.0,
+      88.0
+     ]
+    }
+   },
+   "mismatched": []
   },
   {
    "check": "walk x frames halfway between phases (pixel change p->x over p->p+1; native median 0.50, 10-90 % 0.43-0.57)",
    "pass": true,
    "pairs": 128,
    "p10_median_p90": [
-    0.448,
-    0.494,
-    0.551
+    0.457,
+    0.497,
+    0.544
    ]
   },
   {
@@ -217,8 +451,8 @@
   "walk": {
    "ours_rect_h_min_med_max": [
     150,
-    161.0,
-    170
+    162.0,
+    172
    ],
    "native_rect_h_min_med_max": [
     88,
@@ -226,7 +460,7 @@
     171
    ],
    "ours_rect_w_med_max": [
-    46.0,
+    47.0,
     62
    ],
    "native_rect_w_med_max": [
@@ -234,8 +468,8 @@
     160
    ],
    "ours_top_med_max": [
-    140.5,
-    155
+    141.0,
+    157
    ],
    "native_top_med_max": [
     89.5,
@@ -247,8 +481,8 @@
   "walk_x": {
    "ours_rect_h_min_med_max": [
     150,
-    161.0,
-    171
+    162.0,
+    172
    ],
    "native_rect_h_min_med_max": [
     88,
@@ -256,7 +490,7 @@
     168
    ],
    "ours_rect_w_med_max": [
-    46.0,
+    47.0,
     62
    ],
    "native_rect_w_med_max": [
@@ -265,7 +499,7 @@
    ],
    "ours_top_med_max": [
     140.0,
-    155
+    156
    ],
    "native_top_med_max": [
     89.5,
@@ -274,11 +508,41 @@
    "ours_below_max": 19,
    "native_below_max": 54
   },
+  "celebrate": {
+   "ours_rect_h_min_med_max": [
+    149,
+    165.5,
+    197
+   ],
+   "native_rect_h_min_med_max": [
+    111,
+    138,
+    169
+   ],
+   "ours_rect_w_med_max": [
+    56.0,
+    73
+   ],
+   "native_rect_w_med_max": [
+    55,
+    112
+   ],
+   "ours_top_med_max": [
+    147.0,
+    177
+   ],
+   "native_top_med_max": [
+    111,
+    135
+   ],
+   "ours_below_max": 29,
+   "native_below_max": 32
+  },
   "idle": {
    "ours_rect_h_min_med_max": [
     153,
-    154.0,
-    156
+    153.0,
+    154
    ],
    "native_rect_h_min_med_max": [
     123,
@@ -294,8 +558,8 @@
     116
    ],
    "ours_top_med_max": [
-    136.0,
-    137
+    134.5,
+    135
    ],
    "native_top_med_max": [
     108,
@@ -304,11 +568,41 @@
    "ours_below_max": 17,
    "native_below_max": 13
   },
+  "sit": {
+   "ours_rect_h_min_med_max": [
+    146,
+    153.0,
+    153
+   ],
+   "native_rect_h_min_med_max": [
+    114,
+    132.5,
+    164
+   ],
+   "ours_rect_w_med_max": [
+    99.0,
+    99
+   ],
+   "native_rect_w_med_max": [
+    63,
+    72
+   ],
+   "ours_top_med_max": [
+    131.0,
+    134
+   ],
+   "native_top_med_max": [
+    98,
+    102
+   ],
+   "ours_below_max": 21,
+   "native_below_max": 30
+  },
   "melee_up": {
    "ours_rect_h_min_med_max": [
     96,
-    111.5,
-    168
+    115.5,
+    165
    ],
    "native_rect_h_min_med_max": [
     87,
@@ -316,29 +610,29 @@
     167
    ],
    "ours_rect_w_med_max": [
-    104.0,
-    165
+    102.0,
+    163
    ],
    "native_rect_w_med_max": [
     96,
     138
    ],
    "ours_top_med_max": [
-    88.5,
-    153
+    96.0,
+    150
    ],
    "native_top_med_max": [
     91.5,
     130
    ],
-   "ours_below_max": 24,
+   "ours_below_max": 23,
    "native_below_max": 42
   },
   "melee_level": {
    "ours_rect_h_min_med_max": [
     96,
-    103.0,
-    139
+    105.0,
+    144
    ],
    "native_rect_h_min_med_max": [
     83,
@@ -346,16 +640,16 @@
     166
    ],
    "ours_rect_w_med_max": [
-    115.5,
-    164
+    115.0,
+    163
    ],
    "native_rect_w_med_max": [
     84,
     160
    ],
    "ours_top_med_max": [
-    85.5,
-    125
+    89.0,
+    123
    ],
    "native_top_med_max": [
     80.5,
@@ -367,8 +661,8 @@
   "melee_down": {
    "ours_rect_h_min_med_max": [
     93,
-    103.0,
-    153
+    106.0,
+    158
    ],
    "native_rect_h_min_med_max": [
     86,
@@ -376,29 +670,149 @@
     177
    ],
    "ours_rect_w_med_max": [
-    114.0,
-    161
+    115.0,
+    164
    ],
    "native_rect_w_med_max": [
     94.5,
     182
    ],
    "ours_top_med_max": [
-    85.5,
-    126
+    87.5,
+    133
    ],
    "native_top_med_max": [
     79,
     128
    ],
-   "ours_below_max": 43,
+   "ours_below_max": 33,
    "native_below_max": 37
+  },
+  "dig": {
+   "ours_rect_h_min_med_max": [
+    135,
+    164.0,
+    214
+   ],
+   "native_rect_h_min_med_max": [
+    63,
+    91.5,
+    137
+   ],
+   "ours_rect_w_med_max": [
+    76.5,
+    152
+   ],
+   "native_rect_w_med_max": [
+    63.5,
+    139
+   ],
+   "ours_top_med_max": [
+    137.0,
+    156
+   ],
+   "native_top_med_max": [
+    72,
+    95
+   ],
+   "ours_below_max": 55,
+   "native_below_max": 26
+  },
+  "death_back": {
+   "ours_rect_h_min_med_max": [
+    66,
+    130.0,
+    211
+   ],
+   "native_rect_h_min_med_max": [
+    39,
+    93.5,
+    162
+   ],
+   "ours_rect_w_med_max": [
+    147.0,
+    253
+   ],
+   "native_rect_w_med_max": [
+    104,
+    175
+   ],
+   "ours_top_med_max": [
+    80.0,
+    170
+   ],
+   "native_top_med_max": [
+    50.5,
+    118
+   ],
+   "ours_below_max": 85,
+   "native_below_max": 58
+  },
+  "death_back_arrow": {
+   "ours_rect_h_min_med_max": [
+    66,
+    130.0,
+    211
+   ],
+   "native_rect_h_min_med_max": [
+    39,
+    93.5,
+    167
+   ],
+   "ours_rect_w_med_max": [
+    147.0,
+    253
+   ],
+   "native_rect_w_med_max": [
+    105.5,
+    175
+   ],
+   "ours_top_med_max": [
+    80.0,
+    170
+   ],
+   "native_top_med_max": [
+    50.5,
+    118
+   ],
+   "ours_below_max": 85,
+   "native_below_max": 55
+  },
+  "death_forward": {
+   "ours_rect_h_min_med_max": [
+    61,
+    119.0,
+    203
+   ],
+   "native_rect_h_min_med_max": [
+    44,
+    90,
+    158
+   ],
+   "ours_rect_w_med_max": [
+    157.0,
+    249
+   ],
+   "native_rect_w_med_max": [
+    97.5,
+    192
+   ],
+   "ours_top_med_max": [
+    73.0,
+    168
+   ],
+   "native_top_med_max": [
+    50,
+    120
+   ],
+   "ours_below_max": 82,
+   "native_below_max": 54
   }
  },
  "atlas_size": [
   2048,
-  4096
+  16384
  ],
- "unique_images": 478,
- "frames": 478
+ "unique_images": 1270,
+ "frames": 1270
 }

@@ -7,10 +7,12 @@ Crusader: Definitive Edition, filling the Pikeman carrier's 1,270 slots
 paused Expansion mod's render, finish and pack scripts (the author's own project, `..\..\..\..\ranger-sprite-prototype\`);
 none of its donor models, textures or extracted game sprites are used, and no game file is read.
 
-**Status (2026-09-25):** the pipeline is built and tested on idle, walk (+ `x`) and the three melee
-pitch blocks (478 of 1,270 slots), and it supports every state. Since then, the team lead has chosen the
-`hoplite-b` lighting and 1.4x shafts; those committed block renders predate both. The full run waits for
-the final action set; the team-colour region is still open (see [Open](#open)).
+**Status (2026-09-25): preview v1. All 1,270 slots are rendered and every validation check passes.**
+- Inputs: hoplite-actions' power-grip states (945ad5f, c73ca9e) and the revised celebrate (4785437),
+  with `hoplite-b` lighting and 1.4x shafts.
+- Still to come: the skirt fix (mostly deaths, sit and dig); celebrate may be revised again. Only those
+  states will be re-rendered.
+- The team-colour region is still open (see [Open](#open)).
 
 ## Run
 
@@ -19,9 +21,14 @@ Headless Blender 4.4 only, through the runner (hidden, `-t 2`, `--factory-startu
 ```powershell
 pwsh -File art\hoplite\sprites\run_sprites.ps1 -LightingTest            # lighting test sheet
 pwsh -File art\hoplite\sprites\run_sprites.ps1 -ShaftTest               # shaft before/after, facings 1 and 5
-pwsh -File art\hoplite\sprites\run_sprites.ps1 -Blocks idle,walk,walk_x,melee_up,melee_level,melee_down
+pwsh -File art\hoplite\sprites\run_sprites.ps1 -Blocks walk,walk_x,idle,melee_up,melee_level,melee_down,dig,sit,death_back,death_back_arrow,death_forward,celebrate
+pwsh -File art\hoplite\sprites\run_sprites.ps1 -Blocks sit,dig          # re-render some states; pack and review all
 pwsh -File art\hoplite\sprites\run_sprites.ps1 -SkipRender              # re-finish, re-pack, re-review
 ```
+
+The whole unit takes about 55 minutes (about 2.6 s per frame for both passes). Before a long run,
+`render_sprites.py -- --geometry-only --blocks ...` checks every pose against the canvas in about a
+minute without rendering.
 
 | Step | Script | Writes |
 |---|---|---|
@@ -36,8 +43,13 @@ state = one line under `blocks` in the config, pointing at its `b2/<state>.json`
 
 The renderer opens the base the action builders use (`b2_common.BASE`) and poses it with their own
 code (`b1_common.apply_pose`, `b2_common.attach_spear_to_palm`), so each sprite shows exactly the saved
-pose. It refuses a state JSON built on another base. Each raw manifest records the SHA-256 of the
-base, both helper modules and every state JSON it read.
+pose.
+- **Grip:** each state is re-seated in the power grip at the height on the shaft its builder used
+  (`checks.grip_height_m`: walk 1.1246 m, the others the grip file's 1.1549 m). The renderer checks
+  that the state's digit pose is the grip file's.
+- **Refusals:** a state JSON built on another base.
+- **Provenance:** each raw manifest records the SHA-256 of the base, both helper modules and every state
+  JSON it read.
 
 ## Decisions
 
@@ -117,50 +129,58 @@ that plain blocks render only the base mesh set.
 
 ## Checks (`index/validation.json`)
 
-| Check | Result (2026-09-25, 478 frames) |
+| Check | Result (preview v1, 2026-09-25, 1,270 frames) |
 |---|---|
-| Every carrier slot filled exactly once | **FAIL, as expected:** 478 / 1,270 filled, no duplicates. Missing: celebrate 64, sit 32, dig 120, deaths 576 (all built in `../actions/b2/` now; not rendered in this round) |
+| Every carrier slot filled exactly once | PASS: 1,270 / 1,270, no duplicates, no unknown names |
 | One camera, scale and pivot for every frame | PASS |
-| Render settings as briefed | PASS (64 samples throughout) |
-| No frame touches the canvas edge | PASS, smallest margin 61 px |
-| Facing order: the shield on his left (facing 3 screen right, 7 screen left, nearer the camera at 5 than at 1, and the image agreeing with the geometry) | PASS, 86 poses |
-| Helmet at native height | PASS: idle 84.8-86.2 px, walk 82.1-87.6 px |
+| Render settings as briefed; the decided look (`hoplite-b`, 1.4x shafts) on every block | PASS |
+| No frame touches the canvas edge | PASS, smallest margin 20 px (the corpses' spears) |
+| Facing order: the shield on his left (facing 3 screen right, 7 screen left, nearer the camera at 5 than at 1, and the image agreeing with the geometry) | PASS, 213 poses (poses whose shield is off the arm are left out) |
+| Helmet at native height | PASS: idle 84.8-86.2 px |
 | Mask: A = colour A, B = 0, no team colour on shadow-only pixels, mask pass aligned with the beauty | PASS |
 | Shadow: spear excluded, alpha 149 | PASS |
-| No stray objects (plain blocks render only the base mesh set) | PASS, but it counted nothing: the 478 committed frames predate the count. Active from the next run |
-| Walk `x` frames halfway (pixel change p to x over p to p + 1) | PASS: 10th percentile / median / 90th percentile 0.448 / 0.494 / 0.551 (native 0.43 / 0.50 / 0.57) |
-| Atlas: whole-pixel pivot in every rect, exact pixel round trip | PASS; 2048 x 4096, 478 unique images |
+| No stray objects: plain blocks render the base 19 meshes; extras blocks only add their own | PASS, all 1,270 counted |
+| The sprites reproduce the builders' spear placement (butt height range) | PASS within 0.1 mm: idle, walk (+ `x`), melee x3, celebrate |
+| Walk `x` frames halfway (pixel change p to x over p to p + 1) | PASS: 10th percentile / median / 90th percentile 0.457 / 0.497 / 0.544 (native 0.43 / 0.50 / 0.57) |
+| Atlas: whole-pixel pivot in every rect, exact pixel round trip | PASS; 2048 x 16384, 1,270 unique images |
 
 **Against the native Pikeman** (numbers only, carrier doc). Native rects carry a 0-52 px margin; ours
-are tight, so compare the tops.
-- Idle: the spear tip reaches 136-137 px above the pivot (native pike 108-110).
-- Walk: our spear is carried upright, top median 140.5 px (native 89.5, the pike carried low).
-- Melee: tops median 85.5-88.5 px (native 79-91.5).
+are tight, so compare the tops (median / max px above the pivot).
 
-The Hoplite matches the Pikeman's body height; only the upright spear makes his sprites taller.
+| State | Ours | Native Pikeman | Why ours differ |
+|---|---|---|---|
+| Idle | 134.5 / 135 | 108 / 110 | the spear stands upright |
+| Walk | 141 / 157 | 89.5 / 120 | the pike is carried low |
+| Celebrate | 147 / 177 | 111 / 135 | the spear is pumped overhead |
+| Sit | 131 / 134 | 98 / 102 | the spear is planted upright |
+| Dig | 137 / 156 | 72 / 95 | the spear is planted beside him |
+| Melee (up, level, down) | 87.5-96 / 123-150 | 79-91.5 / 128-130 | melee matches |
+
+The Hoplite matches the Pikeman's body height; the upright spear makes most of his sprites taller.
 
 ## Open
 
 - **Team-colour region** (provisional: the shield face).
-- **The final action set:** hoplite-actions is rebuilding every state with the final grip, and
-  garment-fix is reworking the skirt. When the team lead says it is ready, rerun the whole unit with
-  `hoplite-b` and 1.4x shafts (about 2.4 s per frame, about 50 min for 1,270). The committed block
-  renders and sheets predate both decisions.
+- **Skirt fix and celebrate:** garment-fix's skirt rework affects mostly the deaths, sit and dig;
+  celebrate may be revised again. Re-render only those states: `run_sprites.ps1 -Blocks ...` renders
+  them, then re-packs and re-reviews everything.
 - **Spear height:** the upright spear makes the Hoplite taller than the Pikeman (see above). This is a
   design point for the author; the carry stays as it is.
-- **Canvas for deaths:** in the smoke test, corpse frames came within 21 px of the 384 px canvas edge.
-  The pre-pass will ask for a larger canvas if any death frame needs one.
+- **Atlas size:** 1,270 crops need 17.1 Mpx, so the smallest power-of-two atlas is 2048 x 16384 or
+  4096 x 8192, about 51 % full. Other options are a non-power-of-two 2048 x 9024 (92 % full) or two
+  2048 x 8192 pages. Which the runtime prefers is for the loader side to decide.
 
 ## Review images
 
 Committed in `review/`:
+- `formation_native.png` and `formation_3x.png`: 19 Hoplites in every state, two teams, plain earth;
+- `all_states_overview.png`: every state's full sequence in one facing, native size;
+- `<block>_sheet_1x.png` for all 12 blocks: 8 facings x phases, native size, red player colour, rows
+  registered on the pivot, long rows wrapped;
 - `lighting_test.png` and `lighting_measure.json`;
-- `shaft_test.png` and `shaft_measure.json` (facings 1 and 5, 13 poses, 1.0x above 1.4x, native size and
-  3x);
-- `<block>_sheet_1x.png` (8 facings x phases, native size, red player colour, rows registered on the
-  pivot);
-- `formation_native.png` and `formation_3x.png` (10 Hoplites, two teams, plain earth).
+- `shaft_test.png` and `shaft_measure.json`.
 
-Local only (`out/review/`, ignored): `<block>_sheet_3x.png` (nearest neighbour), and
-`<block>_carrier_timing.gif` (all facings at the carrier's tables, 40 updates per second, walk = 2
-updates on the primary + 1 on the `x`).
+Local only (`out/review/`, ignored, about 33 MB):
+- `<block>_sheet_3x*.png` (nearest neighbour; split into facings 0-3 and 4-7 where the rows are wide);
+- `<block>_carrier_timing.gif`: all facings at the carrier's tables, 40 updates per second. The walk
+  shows 2 updates on the primary and 1 on the `x`; the deaths use a 4 x 2 grid.

@@ -91,17 +91,23 @@ class Sheet:
         self.items.append(("text", (16, self.y), s, f, fill))
         self.y += f.size + gap
 
-    def row(self, label, cells, labels=None, gap=8, label_w=150):
-        h = max(c.height for c in cells) + (18 if labels else 0)
+    def row(self, label, cells, labels=None, gap=8, label_w=150, max_width=None):
+        """Cells left to right after the label; with max_width the row wraps onto further lines."""
         self.items.append(("text", (16, self.y + 2), label, F_SMALL, DIM))
-        x = 16 + label_w
+        lab_h = 18 if labels else 0
+        x0 = 16 + label_w
+        x, line_h = x0, (label.count("\n") + 1) * 14
         for i, c in enumerate(cells):
+            if max_width and x > x0 and x + c.width > max_width:
+                self.y += line_h + lab_h + 6
+                x, line_h = x0, 0
             self.items.append(("img", (x, self.y), c))
             if labels:
                 self.items.append(("text", (x, self.y + c.height + 2), labels[i], F_SMALL, DIM))
             x += c.width + gap
-        self.width = max(self.width, x + 16)
-        self.y += h + 10
+            line_h = max(line_h, c.height)
+            self.width = max(self.width, x + 16)
+        self.y += line_h + lab_h + 10
 
     def save(self, path):
         img = Image.new("RGB", (self.width, self.y + 16), SHEET_BG)
@@ -325,8 +331,17 @@ def block_sheet(block, scale, facings=None, suffix=""):
         row = [recs[f"{block}_p{p:02d}_f{f}"] for p in phases if f"{block}_p{p:02d}_f{f}" in recs]
         cells = [cell(block, r, boxes[f], PLAYER["red"], scale) for r in row]
         sheet.row(f"facing {f}\n{carrier.FACING_NAMES[f]}", cells, [f"{'x' if block == 'walk_x' else ''}{r['phase']}"
-                                                                    for r in row], gap=4 * scale, label_w=110)
+                                                                    for r in row], gap=4 * scale, label_w=110,
+                  max_width=3200 if scale == 1 else 6400)
     return save_limited((REVIEW if scale == 1 else OUT_REVIEW) / f"{block}_sheet_{scale}x{suffix}.png", sheet)
+
+
+def sheet_needs_split(block, scale, limit=6400):
+    """True when a scale-x sheet of all 8 facings would wrap its rows (wide poses: melee, dig, deaths)."""
+    _man, recs = load_group(block)
+    boxes = facing_boxes(list(recs.values()))
+    phases = len({r["phase"] for r in recs.values()})
+    return max((b[2] - b[0]) * scale + 4 * scale for b in boxes.values()) * phases + 150 > limit
 
 
 def gif_durations(updates):
@@ -341,7 +356,25 @@ def gif_durations(updates):
     return out
 
 
-def block_gif(block, scale=2):
+def gif_layout(cells, cols):
+    """Facing cells in a grid of `cols` columns on the sheet background."""
+    rows = [cells[i:i + cols] for i in range(0, len(cells), cols)]
+    w = max(sum(c.width for c in r) + 6 * (len(r) + 1) for r in rows)
+    hs = [max(c.height for c in r) for r in rows]
+    img = Image.new("RGB", (w, sum(hs) + 6 * (len(rows) + 1)), SHEET_BG)
+    y = 6
+    for r, h in zip(rows, hs):
+        x = 6
+        for c in r:
+            img.paste(c.convert("RGB"), (x, y))
+            x += c.width + 6
+        y += h + 6
+    return img
+
+
+def block_gif(block, scale=2, max_width=2600):
+    """All facings at the carrier's timing (40 updates/s): one row of 8, or a 4 x 2 grid for wide poses,
+    at `scale` (2), or native size when even the grid would be wider than max_width."""
     if block == "walk":
         steps = carrier.timeline_walk_with_x()
         mans = {b: load_group(b)[1] for b in ("walk", "walk_x") if (FRAMES / b / "frames.json").exists()}
@@ -353,19 +386,18 @@ def block_gif(block, scale=2):
     allrecs = [r for recs in mans.values() for r in recs.values()]
     boxes = facing_boxes(allrecs)
     facings = sorted(boxes)
+    widths = [boxes[f][2] - boxes[f][0] for f in facings]
+    cols = len(facings)
+    if cols == 8 and sum(widths) * scale + 6 * (cols + 1) > max_width:
+        cols = 4
+        if max(sum(widths[:4]), sum(widths[4:])) * scale + 30 > max_width:
+            scale = 1
     cache, frames = {}, []
     for b, p, _u in steps:
         k = (b, p)
         if k not in cache:
             cells = [cell(b, mans[b][f"{b}_p{p:02d}_f{f}"], boxes[f], PLAYER["red"], scale) for f in facings]
-            w = sum(c.width for c in cells) + 6 * (len(cells) + 1)
-            h = max(c.height for c in cells) + 12
-            img = Image.new("RGB", (w, h), SHEET_BG)
-            x = 6
-            for c in cells:
-                img.paste(c.convert("RGB"), (x, 6))
-                x += c.width + 6
-            cache[k] = img
+            cache[k] = gif_layout(cells, cols)
         frames.append(cache[k])
     durations = gif_durations([u for _b, _p, u in steps])
     OUT_REVIEW.mkdir(parents=True, exist_ok=True)
@@ -374,49 +406,96 @@ def block_gif(block, scale=2):
     pal[0].save(path, save_all=True, append_images=pal[1:], duration=durations, loop=0, disposal=1, optimize=False)
     total = sum(u for _b, _p, u in steps)
     print("wrote", path, f"{len(frames)} frames, {total} updates = {total / 40:.2f} s at 40 updates/s, "
-          f"{path.stat().st_size / 1e6:.2f} MB")
+          f"{scale}x, {cols} per row, {path.stat().st_size / 1e6:.2f} MB")
+
+
+def ground_image(W, H, seed=3):
+    ground = Image.new("RGBA", (W, H), EARTH + (255,))
+    g = np.asarray(ground).astype(np.float64)
+    g[:, :, :3] = np.clip(g[:, :, :3] + np.random.default_rng(seed).normal(0, 3.0, (H, W, 1)), 0, 255)
+    return Image.fromarray(g.astype(np.uint8))
+
+
+def place(ground, block, phase, facing, player, x, y):
+    """Composite one frame so its pivot (the ground point) lands on (x, y)."""
+    man, recs = load_group(block)
+    r = recs[f"{block}_p{phase:02d}_f{facing}"]
+    im = tinted(FRAMES / block / r["image"], FRAMES / block / r["mask"], PLAYER[player])
+    px, py_top = man["camera"]["pivot_px_top_left"]
+    W, H = ground.size
+    dx, dy = x - px, y - py_top
+    sx, sy = max(0, -dx), max(0, -dy)
+    src = im.crop((sx, sy, min(im.width, W - dx), min(im.height, H - dy)))
+    ground.alpha_composite(src, (dx + sx, dy + sy))
+
+
+# (block, phase, facing, player, pivot x, pivot y) on an 840 x 560 ground; drawn far (higher) to near
+FORMATION = [
+    ("idle", 1, 3, "red", 80, 196), ("idle", 11, 3, "red", 118, 204), ("idle", 22, 3, "red", 156, 212),
+    ("celebrate", 7, 3, "red", 250, 184), ("celebrate", 3, 2, "red", 316, 200),
+    ("sit", 20, 3, "red", 404, 182), ("sit", 26, 3, "red", 480, 196),
+    ("dig", 9, 2, "red", 600, 172), ("dig", 14, 4, "red", 690, 190),
+    ("walk", 3, 2, "red", 80, 330), ("walk", 11, 1, "red", 160, 354),
+    ("melee_up", 4, 1, "red", 280, 330), ("melee_level", 4, 1, "red", 380, 350), ("melee_level", 7, 5, "blue", 470, 350),
+    ("melee_down", 4, 5, "blue", 575, 330), ("walk", 6, 6, "blue", 780, 318),
+    ("death_back_arrow", 24, 5, "red", 230, 470), ("death_back", 24, 1, "blue", 480, 462),
+    ("death_forward", 24, 3, "blue", 720, 492),
+]
 
 
 def formation():
-    """6-8 Hoplites at native size on plain earth, in different states and facings, like a game view."""
+    """Hoplites in every state at native size on plain earth, two teams, like a game view."""
     have = {b for b in carrier.BLOCKS if (FRAMES / b / "frames.json").exists()}
-    plan = [  # (block, phase, facing, player, pivot x, pivot y) on a 560 x 300 ground
-        ("idle", 1, 3, "red", 120, 150), ("idle", 9, 3, "red", 160, 162), ("idle", 20, 3, "red", 200, 174),
-        ("walk", 3, 2, "red", 90, 230), ("walk", 11, 1, "red", 190, 246),
-        ("melee_level", 4, 1, "red", 330, 190), ("melee_level", 7, 5, "blue", 410, 190),
-        ("melee_up", 2, 4, "blue", 470, 120), ("walk", 6, 6, "blue", 480, 262), ("melee_down", 8, 0, "red", 300, 110),
-    ]
-    plan = [p for p in plan if p[0] in have]
-    W, H = 560, 300
-    ground = Image.new("RGBA", (W, H), EARTH + (255,))
-    rng = np.random.default_rng(3)
-    noise = rng.normal(0, 3.0, (H, W, 1))
-    g = np.asarray(ground).astype(np.float64)
-    g[:, :, :3] = np.clip(g[:, :, :3] + noise, 0, 255)
-    ground = Image.fromarray(g.astype(np.uint8))
-    for block, phase, facing, player, x, y in sorted(plan, key=lambda t: t[5]):   # far (higher) units first
-        man, recs = load_group(block)
-        r = recs[f"{block}_p{phase:02d}_f{facing}"]
-        im = tinted(FRAMES / block / r["image"], FRAMES / block / r["mask"], PLAYER[player])
-        px, py_top = man["camera"]["pivot_px_top_left"]
-        dx, dy = x - px, y - py_top                       # the sprite's pivot lands on (x, y)
-        sx, sy = max(0, -dx), max(0, -dy)
-        src = im.crop((sx, sy, min(im.width, W - dx), min(im.height, H - dy)))
-        ground.alpha_composite(src, (dx + sx, dy + sy))
+    plan = [p for p in FORMATION if p[0] in have]
+    W, H = 840, 560
+    ground = ground_image(W, H)
+    for spec in sorted(plan, key=lambda t: t[5]):
+        place(ground, *spec)
     REVIEW.mkdir(parents=True, exist_ok=True)
     ground.convert("RGB").save(REVIEW / "formation_native.png", optimize=True)
     ground.convert("RGB").resize((W * 3, H * 3), Image.Resampling.NEAREST).save(REVIEW / "formation_3x.png", optimize=True)
-    print("wrote formation", [p[:4] for p in plan])
+    missing = sorted({p[0] for p in FORMATION} - have)
+    print("wrote formation", len(plan), "units;", ("missing states: " + ", ".join(missing)) if missing else "all states")
+
+
+OVERVIEW_FACING = 2           # a three-quarter view for the 8-facing states; idle and sit exist only at 3
+
+
+def overview():
+    """Every state's full phase sequence in one facing, native size, each row registered on the pivot."""
+    sheet = Sheet(1200)
+    sheet.text("Hoplite sprites: all states at native size (red player colour, plain earth)", F_TITLE, gap=4)
+    sheet.text(f"One row per carrier block, every phase in order; 8-facing states at facing {OVERVIEW_FACING} "
+               f"({carrier.FACING_NAMES[OVERVIEW_FACING]}), idle and sit at their only facing, 3 (front). Each row "
+               "shares one box, so the pivot stays put.", F_SMALL, fill=DIM, gap=8)
+    for block in carrier.BLOCKS:
+        if not (FRAMES / block / "frames.json").exists():
+            sheet.text(f"{block}: not rendered", F_SMALL, fill=(230, 120, 90), gap=6)
+            continue
+        man, recs = load_group(block)
+        f = OVERVIEW_FACING if OVERVIEW_FACING in carrier.BLOCKS[block]["facings"] else carrier.FRONT
+        row = sorted((r for r in recs.values() if r["facing"] == f), key=lambda r: r["phase"])
+        box = union_box(row)
+        b = carrier.BLOCKS[block]
+        sheet.row(f"{block}\nslots {b['first']}-{b['last']}{'x' if b['alt'] else ''}\nfacing {f}",
+                  [cell(block, r, box, PLAYER["red"], 1) for r in row],
+                  [f"{'x' if b['alt'] else ''}{r['phase']}" for r in row], gap=3, label_w=130, max_width=2600)
+    return save_limited(REVIEW / "all_states_overview.png", sheet)
 
 
 def blocks():
     have = [b for b in carrier.BLOCKS if (FRAMES / b / "frames.json").exists()]
     for b in have:
         block_sheet(b, 1)
-        block_sheet(b, 3)
+        if len(carrier.BLOCKS[b]["facings"]) == 8 and sheet_needs_split(b, 3):
+            block_sheet(b, 3, facings=[0, 1, 2, 3], suffix="_f0-3")
+            block_sheet(b, 3, facings=[4, 5, 6, 7], suffix="_f4-7")
+        else:
+            block_sheet(b, 3)
         if b != "walk_x":
             block_gif(b)
     formation()
+    overview()
 
 
 # --------------------------------------------------------------------------- shaft readability
@@ -561,4 +640,5 @@ if __name__ == "__main__":
     if mode == "measure":
         measure_groups(sys.argv[2:])
     else:
-        {"lighting": lighting, "blocks": blocks, "formation": formation, "shaft": shaft}[mode]()
+        {"lighting": lighting, "blocks": blocks, "formation": formation, "shaft": shaft,
+         "overview": overview}[mode]()
