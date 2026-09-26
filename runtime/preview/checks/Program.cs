@@ -177,8 +177,8 @@ internal static class Program
             foreach (TypeDefinitionHandle th in r.TypeDefinitions)
                 foreach (CustomAttributeHandle ch in r.GetTypeDefinition(th).GetCustomAttributes())
                     attributes.Add(md.DescribeAttribute(r.GetCustomAttribute(ch)));
-            Report(attributes.Contains("BepInEx.BepInPlugin(ByzantinePreview|Byzantine animation preview|0.1.1)"),
-                "BepInPlugin(ByzantinePreview, 0.1.1)");
+            Report(attributes.Contains("BepInEx.BepInPlugin(ByzantinePreview|Byzantine animation preview|0.1.2)"),
+                "BepInPlugin(ByzantinePreview, 0.1.2)");
             Report(attributes.Any(a => a.StartsWith("BepInEx.BepInDependency(000shcdese", StringComparison.Ordinal)),
                 "BepInDependency(000shcdese)");
         }

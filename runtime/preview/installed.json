@@ -2,29 +2,36 @@
   "schema": "byzantine_preview_installed/1",
   "installed": true,
   "name": "Byzantine animation preview",
-  "version": "0.1.1",
-  "installedAt": "2026-09-26T12:44:40-05:00",
+  "version": "0.1.2",
+  "installedAt": "2026-09-26T13:01:17-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
-  "scriptExtender": "2.10.1",
-  "sourceCommit": "5e503b586708aee455e23f2f29c76f1565fb6e5f",
+  "scriptExtender": "2.10.4",
+  "sourceCommit": "d41a637ecddaaedd98e7618d773c932ebf275aa0",
   "uncommittedSourceChanges": [
     " M runtime/preview/ByzantinePreview.csproj",
     " M runtime/preview/checks/Program.cs",
     " M runtime/preview/info.json",
+    " M runtime/preview/install.ps1",
     " M runtime/preview/src/PreviewPlugin.cs",
+    "?? runtime/preview/Scripts/",
     "?? runtime/preview/tools/unit_fire_siphoner.py"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "237606A1F4699535522C171519EB3BC6F1EFCE68E6B970F4B01E4D92347B4CF5",
+      "sha256": "E37389C328C78CB7019A8B6ADC15DE0260DBA74725A864B8DB1501A0C23F6F73",
       "bytes": 24576
     },
     {
       "path": "info.json",
-      "sha256": "8BCD60A9906640DBF86858D9668067B81C1D40AC6339C123624EA1BA5633C91D",
+      "sha256": "8AF31B8FFDB2F97F80189A540DB20AAB2367171226D510644BCDC5F3A94090A2",
       "bytes": 344
+    },
+    {
+      "path": "Scripts\\init.lua",
+      "sha256": "4880483798B4C16F012D05D5926FEDB5C6F0D3C1854D3A455FB1F8F6B6C8FE82",
+      "bytes": 2231
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
@@ -542,9 +549,9 @@
     "path": "BepInEx\\config\\ByzantinePreview.cfg",
     "createdByThisInstall": false,
     "existedBeforePreview": false,
-    "sha256": "CDA155F5198E53F42975C427322C1FEC2E7CCAA5F855799EED8A46C1C4EE0282"
+    "sha256": "934666D6CBE2257455A3B5670FC8ECC423C9699273E98EAE038791677E080735"
   },
-  "backup": "runtime\\preview\\backups\\20260926-124440-install",
+  "backup": "runtime\\preview\\backups\\20260926-130117-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",

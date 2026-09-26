@@ -96,6 +96,9 @@ function Add-ToPlan([string]$source, [string]$relative) {
 }
 Add-ToPlan (Join-Path $preview 'bin\Release\net481\ByzantinePreview.dll') 'ByzantinePreview.dll'
 Add-ToPlan (Join-Path $preview 'info.json') 'info.json'
+# Hotkeys that place preview units at the mouse cursor (F9 / F10 / F11); the Script Extender runs an
+# asset mod's Scripts\init.lua on every map session, in games and in the Map Editor.
+Add-ToPlan (Join-Path $preview 'Scripts\init.lua') 'Scripts\init.lua'
 $unitSummaries = @()
 foreach ($unit in $Units) {
     foreach ($fileDir in (Get-ChildItem -LiteralPath (Join-Path $unitsRoot $unit) -Directory)) {
