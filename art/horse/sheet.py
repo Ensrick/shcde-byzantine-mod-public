@@ -1,10 +1,12 @@
 """Review sheet for one horse or Border Rider state (system Python 3 with Pillow, which Blender lacks).
 
-  py -3 art/horse/sheet.py <state>
+  py -3 art/horse/sheet.py <state> [folder]
 
-Reads _work/<state>/sheet.json and writes review/<state>_sheet.png, in the Hoplite's layout
-(art/hoplite/actions/b1_sheet.py): the three-quarter view, then the game camera at native size for
-facings 1 (right) and 3 (front), enlarged 3x nearest-neighbour; a dark cross marks the unit's pivot.
+Reads <folder>/_work/<state>/sheet.json and writes <folder>/review/<state>_sheet.png (folder: art/horse
+by default; art/border_rider for the rider), in the Hoplite's layout (art/hoplite/actions/b1_sheet.py):
+the three-quarter view, then the game camera at native size for facings 1 (right) and 3 (front),
+enlarged 3x nearest-neighbour; a dark cross marks the unit's pivot. A block with "custom_rows" (hand
+close-ups) is laid out row by row with its own labels.
 """
 
 import json
@@ -49,6 +51,11 @@ def cell(path, scale, background, pivot):
 
 def block_image(block, start, stop, heading):
     rows = []
+    if "custom_rows" in block:
+        for row in block["custom_rows"]:
+            cells = [cell(p, 1, BG_3Q, None) for p in row["paths"][start:stop]]
+            rows.append((row["label"], cells, row["labels"][start:stop]))
+        return _compose(rows, heading)
     for view, scale, background, names in ROWS:
         if view not in block["views"]:
             continue
@@ -84,7 +91,8 @@ def _compose(rows, heading):
 
 def main():
     state = sys.argv[1]
-    spec = json.loads((HERE / "_work" / state / "sheet.json").read_text(encoding="utf-8"))
+    root = Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else HERE
+    spec = json.loads((root / "_work" / state / "sheet.json").read_text(encoding="utf-8"))
     per_row = spec.get("per_row", 12)
     parts = []
     for block in spec["blocks"]:
@@ -96,7 +104,7 @@ def main():
             parts.append(block_image(block, start, stop, f"{name}{suffix}"))
     notes = spec.get("notes", [])
     if spec.get("movie"):
-        notes = notes + [f"Movie: art/horse/review/{Path(spec['movie']).name}"]
+        notes = notes + [f"Movie: art/{root.name}/review/{Path(spec['movie']).name}"]
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     head_h = 46 + 20 * len(notes) + 10
     width = max([p.width for p in parts] + [PAD * 2 + int(probe.textlength(n, font=F_BODY)) for n in notes]
@@ -110,7 +118,7 @@ def main():
     for p in parts:
         sheet.alpha_composite(p, (0, y))
         y += p.height + 4
-    out = HERE / "review" / f"{state}_sheet.png"
+    out = root / "review" / f"{state}_sheet.png"
     out.parent.mkdir(exist_ok=True)
     sheet.convert("RGB").save(out, optimize=True)
     print("wrote", out, sheet.size)

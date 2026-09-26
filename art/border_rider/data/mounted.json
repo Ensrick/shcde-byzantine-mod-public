@@ -1,0 +1,133 @@
+{
+ "calibration": {
+  "back_height_m": 1.4196,
+  "grip_mirror_check_mm": 2.34,
+  "grip_file": "power_grip_hand_local_b3.json",
+  "stirrup_m": [
+   0.30000001192092896,
+   -0.10000000149011612,
+   -0.5600000023841858
+  ],
+  "pelvis_above_seat_m": 0.0923,
+  "bow_hold": {
+   "tilt_deg": 24.0,
+   "roll_deg": 120,
+   "elbow_swivel_deg": -45,
+   "wrist_deg": 8.07,
+   "bow_points_inside": 0,
+   "out_of_reach": false
+  },
+  "right_fist": {
+   "along_thigh": 0.25,
+   "fingers_turned_deg": 20,
+   "on_its_side_deg": 20,
+   "elbow_swivel_deg": 60,
+   "wrist_deg": 11.63,
+   "out_of_reach": false
+  }
+ },
+ "gaits": {
+  "walk": {
+   "horse_action": "Horse_Walk",
+   "checks": {
+    "seat": "the pelvis rides the saddle socket exactly (by construction)",
+    "ball_off_stirrup_mm_max": 0.0,
+    "legs_short_mm_max": 0.0,
+    "knee_bend_deg": [
+     64.9,
+     64.9
+    ],
+    "arms_short_mm_max": {
+     "l": 0.0,
+     "r": 0.0
+    },
+    "wrist_deg_max": {
+     "l": 8.34,
+     "r": 12.92
+    },
+    "elbow_bend_deg": {
+     "l": [
+      62.1,
+      69.7
+     ],
+     "r": [
+      55.9,
+      56.6
+     ]
+    },
+    "crossings_max": {
+     "legs_horse": 318,
+     "spear_horse": 0,
+     "spear_rider": 0,
+     "quiver_horse": 0,
+     "case_horse": 0,
+     "bow_inside": 1
+    },
+    "spear_sway_deg": [
+     1.05,
+     2.56,
+     4.53
+    ],
+    "chest_absorb_deg": [
+     -2.68,
+     2.97
+    ],
+    "rein_length_m": [
+     0.893,
+     1.009
+    ]
+   }
+  },
+  "gallop": {
+   "horse_action": "Horse_Gallop",
+   "checks": {
+    "seat": "the pelvis rides the saddle socket exactly (by construction)",
+    "ball_off_stirrup_mm_max": 0.0,
+    "legs_short_mm_max": 0.0,
+    "knee_bend_deg": [
+     64.9,
+     64.9
+    ],
+    "arms_short_mm_max": {
+     "l": 0.0,
+     "r": 0.0
+    },
+    "wrist_deg_max": {
+     "l": 7.73,
+     "r": 13.23
+    },
+    "elbow_bend_deg": {
+     "l": [
+      49.4,
+      65.0
+     ],
+     "r": [
+      55.8,
+      56.6
+     ]
+    },
+    "crossings_max": {
+     "legs_horse": 323,
+     "spear_horse": 0,
+     "spear_rider": 0,
+     "quiver_horse": 0,
+     "case_horse": 0,
+     "bow_inside": 2
+    },
+    "spear_sway_deg": [
+     1.93,
+     3.54,
+     6.1
+    ],
+    "chest_absorb_deg": [
+     -2.69,
+     2.61
+    ],
+    "rein_length_m": [
+     0.979,
+     1.158
+    ]
+   }
+  }
+ }
+}
