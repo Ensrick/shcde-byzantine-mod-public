@@ -21,7 +21,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.0";
+        public const string Version = "0.1.1";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -72,7 +72,10 @@ namespace ByzantinePreview
                     {
                         string directory = Path.Combine(Path.Combine(unitsDirectory, unit.Name), file.Name);
                         if (!Directory.Exists(directory)) continue;
-                        if (!Enum.IsDefined(typeof(ExtenderGM), file.Gm) || ((ExtenderGM)file.Gm).ToString() != file.GmName)
+                        // Enum.IsDefined needs the enum's own underlying type (GM is a ushort enum);
+                        // passing the catalogue's int threw and switched the whole preview off.
+                        object gmValue = Convert.ChangeType(file.Gm, Enum.GetUnderlyingType(typeof(ExtenderGM)));
+                        if (!Enum.IsDefined(typeof(ExtenderGM), gmValue) || ((ExtenderGM)file.Gm).ToString() != file.GmName)
                         {
                             logSource.LogError($"{unit.Name}: GM {file.Gm} is not {file.GmName} in this Script Extender; skipped.");
                             continue;

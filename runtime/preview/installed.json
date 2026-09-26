@@ -2,28 +2,28 @@
   "schema": "byzantine_preview_installed/1",
   "installed": true,
   "name": "Byzantine animation preview",
-  "version": "0.1.0",
-  "installedAt": "2026-09-26T08:44:47-05:00",
+  "version": "0.1.1",
+  "installedAt": "2026-09-26T12:44:40-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.1",
-  "sourceCommit": "67e1bb7a8dbdb479aabbe04365a54e36c5a039c2",
+  "sourceCommit": "5e503b586708aee455e23f2f29c76f1565fb6e5f",
   "uncommittedSourceChanges": [
-    "?? runtime/preview/tools/alpha_masks.py",
-    "?? runtime/preview/tools/refresh_unit.ps1",
-    "?? runtime/preview/tools/render_unit_sprites.py",
-    "?? runtime/preview/tools/unit_info.py",
-    "?? runtime/preview/tools/unit_vanguard.py"
+    " M runtime/preview/ByzantinePreview.csproj",
+    " M runtime/preview/checks/Program.cs",
+    " M runtime/preview/info.json",
+    " M runtime/preview/src/PreviewPlugin.cs",
+    "?? runtime/preview/tools/unit_fire_siphoner.py"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "AAA6D80B367E33B2B075C900E7268A7F4B37E6E95D41752859613A3845376045",
+      "sha256": "237606A1F4699535522C171519EB3BC6F1EFCE68E6B970F4B01E4D92347B4CF5",
       "bytes": 24576
     },
     {
       "path": "info.json",
-      "sha256": "992FB01D600DD36E2644A25A8726B0DD158D4D2B11491568C9B7959440F1FB45",
+      "sha256": "8BCD60A9906640DBF86858D9668067B81C1D40AC6339C123624EA1BA5633C91D",
       "bytes": 344
     },
     {
@@ -544,7 +544,7 @@
     "existedBeforePreview": false,
     "sha256": "CDA155F5198E53F42975C427322C1FEC2E7CCAA5F855799EED8A46C1C4EE0282"
   },
-  "backup": "runtime\\preview\\backups\\20260926-084447-install",
+  "backup": "runtime\\preview\\backups\\20260926-124440-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
