@@ -77,7 +77,8 @@ HEEL = {"foot_l": {11: 6.0, 12: 14.0, 1: 22.0}, "foot_r": {5: 6.0, 6: 14.0}}   #
 ROLL_KEEP = 40.0                            # deg a hand may turn on its rung from phase 1's (first pass)
 ROLL_FINE = 6.0                             # deg either side of the smoothed turn (second pass)
 FALL = {"rot": [0.08, 0.35, 0.75], "pelvis": [(-0.27, 1.04), (-0.37, 0.86), (-0.47, 0.50)]}   # share; (fwd, up)
-STOW = {"vanguard": (0.062, 2.0), "sentinel": (0.0, 0.0)}   # back gear moved in (m) and its top turned in (deg)
+STOW = {"vanguard": (0.062, 2.0, (-0.30, 0.76), 0.0, 0.0),   # back gear: moved in (m), top turned in (deg) about
+        "sentinel": (-0.05, -6.0, (-0.25, 0.80), 0.0, -0.10)}      # (fwd, up m), raised, to his right (m)
 NAMES = ["set", "reach", "reach", "grip", "push", "push", "reach", "reach", "grip", "push", "push", "push"]
 FALL_NAMES = ["off", "falling", "falling", "landing", "lying", "lying", "lying", "lying"]
 RELEASE = [0.0, 0.25, 0.65, 1.0, 1.0, 1.0, 1.0, 1.0]   # the back gear's way to the ground in the fall
@@ -287,6 +288,26 @@ def build_fall(ctx, climb1):
                  "landing_pelvis_fwd_right_up_m": [round(c, 3) for c in land_at]}
 
 
+def land_gear(ctx, kit, fall):
+    """The fall's gear hook (sm.FallGear), landing at the nearest spot where its path stays clear of him in
+    every phase."""
+    gear = sm.FallGear(ctx, kit, UNIT, fall[-1], fall[0], RELEASE)
+    for spot, shift in [(s, t) for s in np.arange(0.5, 1.31, 0.1) for t in (0.0, -0.3, 0.3)]:
+        gear.place(spot, shift)
+        hits = []
+        for i, p in enumerate(fall):
+            b1.apply_pose(ctx, p)
+            gear(i)
+            hits.append(sum(sum(vc.overlaps(ctx, o).values()) for o in gear.objs))
+        if not sum(hits):
+            break
+        if "why" in ARGS:
+            print("##   tried", gear.spot, hits)
+    print(f"## fall, the gear lands at (out, along) m {gear.spot}, hits per phase {hits}")
+    gear.restore()
+    return gear
+
+
 def lift(ctx, pose, dz):
     """`pose` with the pelvis raised dz m (world)."""
     b1.apply_pose(ctx, pose)
@@ -371,8 +392,9 @@ def main():
     b1.apply_pose(ctx, body.base)
     kit = sm.stow_kit(ctx, UNIT, *STOW[UNIT])
     names = list(kit)
+    paired = ({"sword", "scabbard"}, {"bow", "bowstring"})             # by design: sheathed, strung
     kit_self = {f"{a}|{b}": n for i, a in enumerate(names) for b in names[i + 1:]
-                if (n := b2.overlap_count(kit[a], kit[b])) and {a, b} != {"sword", "scabbard"}}
+                if {a, b} not in paired and (n := b2.overlap_count(kit[a], kit[b]))}
     print("## kit pieces through each other", kit_self)
     ladder = sm.build_ladder(ctx)
     ck = checks(ctx, kit, ladder, climb, reps)
@@ -380,18 +402,7 @@ def main():
               "ladder_body", "ladder_arms", "kit_body", "kit_ladder"):
         print(f"## {k}", ck[k])
     ladder.hide_render = True
-    gear = sm.FallGear(ctx, kit, UNIT, fall[-1], RELEASE)
-    for spot, shift in [(s, t) for s in np.arange(0.5, 1.31, 0.1) for t in (0.0, -0.3, 0.3)]:
-        gear.place(spot, shift)                     # the nearest landing clear of him in every phase
-        hits = 0
-        for i, p in enumerate(fall):
-            b1.apply_pose(ctx, p)
-            gear(i)
-            hits += sum(sum(v.values()) for v in sm.kit_overlaps(ctx, kit).values())
-        if not hits:
-            break
-    gear.restore()
-    print("## fall, gear lands at (out, along) m", gear.spot, "hits", hits)
+    gear = land_gear(ctx, kit, fall)
     fall_ck = []
     for i, p in enumerate(fall):
         b1.apply_pose(ctx, p)
@@ -400,7 +411,7 @@ def main():
         if i == len(fall) - 1:
             print("## fall, gear pieces through each other on the ground",
                   {f"{a}|{b}": n for j, a in enumerate(names) for b in names[j + 1:]
-                   if (n := b2.overlap_count(kit[a], kit[b])) and {a, b} != {"sword", "scabbard"}})
+                   if {a, b} not in paired and (n := b2.overlap_count(kit[a], kit[b]))})
     gear.restore()
     print("## fall", fall_info, fall_ck)
     ladder.hide_render = False
@@ -442,8 +453,9 @@ def main():
              f"{ck['knuckle_deg_max']:.1f} deg off the rung, grips within {ck['grip_miss_mm_max_on_rungs']:.0f} mm.",
              f"Largest joint move per phase {max(ck['joint_step_px'])} game px (the seam 12 to 1: {ck['seam_step_px']}). "
              f"Fall: 1-3 off backwards, 4 landing, 5-8 lying (the Hoplite B3 backward death's landing); the gear on his "
-             f"back comes off in one piece and lands face up {gear.spot[0]:.1f} m out from his right hip; 4-8 rest on "
-             f"the ground for this outfit ({min(ground_mm):+.0f} to {max(ground_mm):+.0f} mm).",
+             f"back{' and the quiver' if 'quiver' in kit else ''} come{'' if 'quiver' in kit else 's'} off in one piece "
+             f"and land{'' if 'quiver' in kit else 's'} face up {gear.spot[0]:.1f} m out from his right hip; 4-8 rest "
+             f"on the ground for this outfit ({min(ground_mm):+.0f} to {max(ground_mm):+.0f} mm).",
              "Three-quarter views from behind him. Movie: up three rungs, down three, then the fall (2 updates a "
              "phase, 8 held)."]
     vc.write_manifest(NAME, "sheet", blocks, f"{UNITS_TITLE[UNIT]}: ladder climb and fall (shared motion)", notes)
@@ -452,9 +464,10 @@ def main():
 
 UNITS_TITLE = {"vanguard": "Vanguard (Skirmisher carrier)", "sentinel": "Sentinel (Archer carrier)"}
 UNITS_NOTE = {"vanguard": "Kit: kite shield on his back with the three javelins strapped across it and the sheathed "
-                          "sword slung over it (at the hip it caught the rising thigh).",
-              "sentinel": "Kit: round shield on his back with the bow slung across it and the hand axe over it, "
-                          "quiver at his right hip."}
+                          "sword over them; for the climb it sits 62 mm closer to his back than standing, top 2 deg in.",
+              "sentinel": "Kit: round shield on his back resting on its grip boss (50 mm further out and 0.10 m to his "
+                          "left of Sol's place, top 6 deg out), the bow flat across it, the quiver at his right hip; no "
+                          "hand axe (Sol's Sentinel shows it only in melee)."}
 
 if __name__ == "__main__":
     main()

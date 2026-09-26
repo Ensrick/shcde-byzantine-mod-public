@@ -39,11 +39,15 @@ The same with `sentinel`. Add `build` to rebuild `data/ladder.json`, `quick` for
   B3 power grip; each hand's turn on its rung is smoothed round the loop so the elbows do not swing.
 - **Fall:** 1-3 off the ladder backwards, blended from climb phase 1 into the Hoplite B3 backward death's
   landing, then that death's settling. The gear on his back comes off in one piece (the shield with what
-  is strapped over it) and lands face up beside him. Each unit's render rests phases 4-8 on the ground
-  for its own outfit.
+  is strapped over it; for the Sentinel the quiver too, which would be under him) and lands face up
+  beside him. Each unit's render rests phases 4-8 on the ground for its own outfit.
 - **Kit:** the Vanguard's kite shield on his back with the three javelins strapped over it and the
   sheathed sword over them, hilt at his left shoulder; for the climb the gear sits 62 mm closer to his
-  back than standing, its top turned 2 deg in, since the climb leans his chest in and lifts his arms. The Sentinel's shield and quiver at
-  Sol's own places, the bow slung across the shield and the hand axe under it. At the hip the sword and
-  the axe caught the rising thigh.
+  back than standing, its top turned 2 deg in, since the climb leans his chest in and lifts his arms.
+  The Sentinel's round shield rests on its grip boss (the steel cylinder on its back): 50 mm further out
+  and 0.10 m to his left of Sol's place, top turned 6 deg out, with the bow flat across it; the quiver
+  at his right hip, 50 mm back and 60 mm out from Sol's place, clear of the lifted thigh and the
+  shield's rim. No hand axe: Sol's Sentinel shows it only in melee.
 - The guide ladder in the renders is for review only.
+- Sol's `art/sentinel/` already has a Sentinel ladder fall (1f416f0, released bow); the one here is the
+  shared fall rendered in the Sentinel's kit.

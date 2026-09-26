@@ -7,10 +7,11 @@ art/sentinel/Sentinel_Actions.blend, read only) onto the same rig, stowed for cl
   - Vanguard: the kite shield on his back (point down, face out), the three javelins strapped across
     its face with their heads over his right shoulder, the sword sheathed and strapped over them the
     other way, hilt over his left shoulder;
-  - Sentinel: Sol's round shield on his back and quiver at his right hip (their own places), the bow
-    slung across his back over the shield, the hand axe tucked under the bow, head over his left
-    shoulder.
-(At the hip the sword and the axe caught the thigh as he stepped up the rungs.)
+  - Sentinel: Sol's round shield on his back and quiver at his right hip (the quiver a little back and
+    out from its own place), the bow flat across the shield; no hand axe (Sol's Sentinel shows it only
+    in melee).
+A motion may move the gear on the back (stow_kit's toward, lift, side and tilt) where its poses open a
+gap or press the gear into him.
 The pose tools are the Varangian B3 kit's (art/varangian/b3/var_common.py, on the Hoplite B3 helpers);
 this module points their outputs here.
 """
@@ -41,8 +42,7 @@ UNITS = {
                  "props": ("Vanguard_Kite_Shield", "Vanguard_Javelin_Left_A", "Vanguard_Sword"),
                  "title": "Vanguard", "carrier": "Skirmisher"},
     "sentinel": {"outfit": ART / "outfits" / "outfit_sentinel.blend", "kit": ART / "sentinel" / "Sentinel_Actions.blend",
-                 "props": ("Sentinel_Shield_Back", "Sentinel_Hip_Quiver", "Sentinel_Bow", "Sentinel_Bowstring",
-                           "Sentinel_Hand_Axe"),
+                 "props": ("Sentinel_Shield_Back", "Sentinel_Hip_Quiver", "Sentinel_Bow", "Sentinel_Bowstring"),
                  "title": "Sentinel", "carrier": "Archer"},
 }
 
@@ -106,16 +106,17 @@ def build_scabbard(ctx, name="SM_Sword_Scabbard"):
     return obj
 
 
-def stow_kit(ctx, unit, toward=0.0, tilt=0.0, pivot=(-0.30, 0.76)):
+def stow_kit(ctx, unit, toward=0.0, tilt=0.0, pivot=(-0.30, 0.76), lift=0.0, side=0.0):
     """Sol's props for `unit`, stowed for climbing and digging, bone-parented on the current (standing)
-    pose. A motion that leans the chest in or lifts the arms opens a gap behind the gear on his back that
-    it does not have standing: `toward` (m) moves that gear closer, `tilt` (deg) turns its top in about a
-    cross axis through `pivot` (fwd, up m, standing). Returns {name: object}."""
+    pose. A motion that leans the chest in or lifts the arms changes the gap behind the gear on his back
+    from the one it has standing: `toward` (m) moves that gear closer (- away), `lift` (m) up, `side` (m)
+    to his right, `tilt` (deg) turns its top in (- out) about a cross axis through `pivot` (fwd, up m,
+    standing). Returns {name: object}."""
     out = _stow(ctx, unit)
-    if toward or tilt:
+    if toward or tilt or lift or side:
         p = uvec(fwd=pivot[0], up=pivot[1])
-        move = (Matrix.Translation(uvec(fwd=toward) + p) @ Matrix.Rotation(math.radians(tilt), 4, uvec(right=-1.0))
-                @ Matrix.Translation(-p))
+        move = (Matrix.Translation(uvec(fwd=toward, right=side, up=lift) + p)
+                @ Matrix.Rotation(math.radians(tilt), 4, uvec(right=-1.0)) @ Matrix.Translation(-p))
         for k in BACK_GEAR[unit]:
             out[k].matrix_world = move @ out[k].matrix_world
         bpy.context.view_layer.update()
@@ -138,8 +139,7 @@ def _stow(ctx, unit):
             at = uvec(fwd=-0.325 - 0.135, right=0.0, up=1.12) + across * off + d * (lift - 0.10)
             out[f"javelin_{j}"] = attach(ctx, src["Vanguard_Javelin_Left_A"], "spine_03", frame(at, d, uvec(fwd=-1.0)),
                                          f"SM_Vanguard_Javelin_{j}")
-        # the sword sheathed and strapped across the shield the other way, hilt over his left shoulder (at his
-        # side it caught the thigh as he stepped up the rungs)
+        # the sword sheathed and strapped across the shield the other way, hilt over his left shoulder
         blade = uvec(right=0.40, up=-0.92).normalized()
         grip = uvec(fwd=-0.325 - 0.18, right=-0.20, up=1.46)
         hilt = frame(grip, blade, uvec(fwd=-1.0))
@@ -151,39 +151,45 @@ def _stow(ctx, unit):
     else:
         out["shield"] = attach(ctx, src["Sentinel_Shield_Back"], "spine_03", None, "SM_Sentinel_Shield_Back")
         out["quiver"] = attach(ctx, src["Sentinel_Hip_Quiver"], "pelvis", None, "SM_Sentinel_Quiver")
-        # the bow across his back over the shield: upper tip over his right shoulder, lower at his left hip
+        # a little back and out: at Sol's place the lifted thigh and the shield's rim met it
+        out["quiver"].matrix_world = Matrix.Translation(uvec(fwd=-0.05, right=0.06)) @ out["quiver"].matrix_world
+        # the bow flat across the shield's face (its board 0.035-0.04 m out from the centre, the bow 0.026 m
+        # thick), upper tip over his right shoulder, lower at his left hip, the string above and to his left
+        # (below, its upper tip met the quiver's arrows)
         sh = out["shield"].matrix_world
         face = sh.to_3x3().col[1].normalized()
         if face.dot(uvec(fwd=-1.0)) < 0:
             face = -face
-        centre = sh.translation + face * 0.13 + uvec(up=-0.02)
-        axis = uvec(right=0.52, up=0.85).normalized()
-        bow = frame(centre, axis, face)
+        axis = uvec(right=0.52, up=0.85)
+        axis = (axis - face * axis.dot(face)).normalized()
+        bow = frame(sh.translation + face * 0.07, axis, face.cross(axis))
         out["bow"] = attach(ctx, src["Sentinel_Bow"], "spine_03", bow, "SM_Sentinel_Bow_Slung")
         out["bowstring"] = attach(ctx, src["Sentinel_Bowstring"], "spine_03", bow, "SM_Sentinel_Bowstring_Slung")
-        # the hand axe tucked under the bow across his back, head over his left shoulder (at his hip it caught
-        # the thigh as he stepped up the rungs)
-        haft = uvec(right=-0.45, up=0.89).normalized()
-        at = centre + face * 0.04 + uvec(right=0.10, up=-0.12)
-        out["axe"] = attach(ctx, src["Sentinel_Hand_Axe"], "spine_03", frame(at, haft, face), "SM_Sentinel_Axe_Back")
+        # no hand axe: Sol's Sentinel shows it only in melee (art/sentinel/README.md, the action loadouts)
     return out
 
 
 BACK_GEAR = {"vanguard": ("shield", "javelin_0", "javelin_1", "javelin_2", "sword", "scabbard"),
-             "sentinel": ("shield", "bow", "bowstring", "axe")}
+             "sentinel": ("shield", "bow", "bowstring")}
+
+
+FALL_GROUP = {"vanguard": BACK_GEAR["vanguard"],               # what comes off in a fall: lying on his back he
+              "sentinel": ("shield", "bow", "bowstring", "quiver")}   # would be on it (the quiver sits behind his hip)
 
 
 class FallGear:
-    """Render hook for a fall: the gear on his back comes off in one piece, the shield with what is strapped
-    over it (a lying man would be on it), and lands on the ground by his right side, face up; everything
-    else stays on him. `release` is the share of the way to the ground per phase (0 on him, 1 landed);
-    `spot` the landing's distance out from his right hip (m)."""
+    """Render hook for a fall: the gear on his back comes off in one piece (FALL_GROUP: the shield with what
+    is strapped over it, and the Sentinel's quiver) and lands on the ground by his right side, face up;
+    everything else stays on him. `release` is the share of the way to the ground per phase (0 on him, 1
+    landed); `spot` the landing's distance out from his right hip (m). A piece on another bone than the
+    shield's settles into its place against the shield in `start_pose` as it goes."""
 
-    def __init__(self, ctx, kit, unit, lying_pose, release, spot=0.50):
-        self.ctx, self.release = ctx, release
-        self.objs = [kit[k] for k in BACK_GEAR[unit] if k in kit]
+    def __init__(self, ctx, kit, unit, lying_pose, start_pose, release, spot=0.50, arc=0.45):
+        self.ctx, self.release, self.arc = ctx, release, arc
+        self.objs = [kit[k] for k in FALL_GROUP[unit] if k in kit]
         self.anchor = kit["shield"]
         self.basis = {o: o.matrix_basis.copy() for o in self.objs}
+        b1.apply_pose(ctx, start_pose)
         on = self.anchor.matrix_world.copy()
         spine = ctx.rig.matrix_world @ ctx.rig.pose.bones["spine_03"].head
         self.face = 1.0 if on.to_3x3().col[1].dot(on.translation - spine) > 0.0 else -1.0   # local Y away from him
@@ -216,10 +222,16 @@ class FallGear:
             a, b = on.to_quaternion(), self.land.to_quaternion()
             if a.dot(b) < 0.0:
                 b = -b
-            bow = self.out * 0.45 * math.sin(math.pi * t) + vc.UP * 0.15 * math.sin(math.pi * t)   # clear of him
+            bow = (self.out * self.arc + vc.UP * self.arc / 3.0) * math.sin(math.pi * t)          # clear of him
             now = (Matrix.Translation(on.translation.lerp(self.land.translation, t) + bow)
                    @ a.slerp(b, t).to_matrix().to_4x4())
-            rel = {o: on.inverted() @ o.matrix_world for o in self.objs}
+            rel = {}
+            for o in self.objs:                         # from its place on him now to its place in the group
+                r0, r1 = on.inverted() @ o.matrix_world, self.rel[o]
+                q0, q1 = r0.to_quaternion(), r1.to_quaternion()
+                if q0.dot(q1) < 0.0:
+                    q1 = -q1
+                rel[o] = Matrix.Translation(r0.translation.lerp(r1.translation, t)) @ q0.slerp(q1, t).to_matrix().to_4x4()
             for o in self.objs:
                 o.matrix_world = now @ rel[o]
             bpy.context.view_layer.update()
