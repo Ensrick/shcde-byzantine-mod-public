@@ -183,7 +183,12 @@ def main():
 
         def pose(rec):
             posing.pose(rec["block"], rec["phase"], rec["alt"])
-            turntable.rotation_euler.z = math.radians((3 - rec["facing"]) * 45)
+            # a unit whose builder turns its own turntable (props parented beside the body) says so
+            face = getattr(posing, "face", None)
+            if face is not None:
+                face(rec["block"], rec["facing"])
+            else:
+                turntable.rotation_euler.z = math.radians((3 - rec["facing"]) * 45)
             bpy.context.view_layer.update()
 
         t0 = time.time()

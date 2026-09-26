@@ -16,7 +16,7 @@ If a unit still looks stock, see "If something is wrong" below.
 | Hoplite | Pikeman (Barracks) | Installed: every state |
 | Vanguard | Bedouin Skirmisher | Installed: every state except dig and fill, the ladder climb and the fall from a ladder |
 | Fire Siphoner | Fire Thrower (Mercenary Post) | Installed: every state |
-| Sentinel | Archer (Barracks) | Installed: every state except the shot, the ladder climb and dig and fill (coming) |
+| Sentinel | Archer (Barracks) | Installed: every state except the ladder climb and dig and fill (coming) |
 | Varangian | Swordsman (Barracks) | Coming, Danish axe loadout first |
 | Border Rider | Horse Archer (Mercenary Post); horse and rider are separate layers | Coming, last |
 | Cataphract | Knight (Barracks) | Not on tonight's list |
@@ -122,8 +122,8 @@ How to make each state play (from `art/hoplite/CARRIER_FIRE_THROWER.md`):
 
 ## Sentinel, over the Archer
 
-Sol's actions (`art/sentinel/Sentinel_Actions.blend`, commit 18cc8da): 1,068 frames plus 256
-in-betweens.
+Sol's actions (`art/sentinel/Sentinel_Actions.blend`, commit 18cc8da) and cavalry's B3 shot: 1,396
+frames plus 256 in-betweens.
 
 | State | What is shown |
 |---|---|
@@ -133,7 +133,8 @@ in-betweens.
 | Celebrate | Bow raised (d0d004b). The game asks for these frames three slots past where the stock art sits; ours are placed where it asks, one frame per quarter turn (right, front, left, back). Its last three cells are idle slots the game also shows, so they stay the idle |
 | Melee, and attack a building (the same frames) | Axe stab and swing with the shield on his arm, rebuilt with whole-body motion (67e997b) |
 | Deaths, all three, and the fall from a ladder | The bow falls free, blood, the arrow in the arrow death (1f416f0) |
-| Shot (draw, aim, release), ladder climb, dig and fill | Still the stock Archer: the shot comes from cavalry's B3 redo, the climb and dig from `art/shared_motions/` |
+| Shot: draw, then aim and release level, up or down | Cavalry's B3 redo (369ca61): side-on stance, whole-body draw to the jaw. The arrow leaves at release phase 6 and the game flies its own |
+| Ladder climb, dig and fill | Still the stock Archer: coming from `art/shared_motions/` |
 
 How to make each state play (from `art/hoplite/CARRIER_ARCHER.md`):
 
@@ -142,6 +143,7 @@ How to make each state play (from `art/hoplite/CARRIER_ARCHER.md`):
 | Walk and run | Move them: the run is the usual move. The walk shows on the way to dig or fill a moat, and in some moves whose trigger is not identified yet. |
 | Idle and rest | Stop them. Left unselected with no enemies near, they settle into the rest. |
 | Celebrate | Win a fight. |
+| Shot | Attack an enemy in range. The up and down shots play when a close target stands much higher or much lower than the archer. |
 | Melee | Enemies in contact, or order an attack on a building. |
 | Fall | Remove a ladder while an Archer is on it. |
 | Deaths | As for the Hoplite: the arrow death for arrows and bolts, the others for melee kills. |
