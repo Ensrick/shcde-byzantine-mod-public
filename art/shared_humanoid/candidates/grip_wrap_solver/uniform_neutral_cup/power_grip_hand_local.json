@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "status": "isolated STATIC power-grip candidate; not approved for production",
+  "body_sockets": {
+    "right_palm_power_grip": {
+      "bone_role": "right_hand",
+      "description": "Axis of the 33 mm spear shaft inside the wrapped right fist of the grip_wrap_solver pose, parallel to the index-to-pinky knuckle row; +Z runs toward the index side. Valid only with that finger pose. The wrist joint remains a landmark, never the grip socket.",
+      "translation_m": [
+        -0.031454436,
+        0.091388814,
+        -0.001639205
+      ],
+      "rotation_wxyz": [
+        0.119293556,
+        0.007567276,
+        -0.161466718,
+        -0.979612291
+      ]
+    }
+  },
+  "prop_sockets": {
+    "spear_main_grip": {
+      "object": "Byzantine_Right_Hand_Spear",
+      "description": "Spear shaft centerline 1.155 m above butt; +Z runs toward the tip. Shaft radius at hand is 0.0165 m. Moved along the shaft from the base's 0.985 m so the butt sits 14.4 mm above the ground.",
+      "translation_m": [
+        0.0,
+        0.0,
+        1.15494585
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "digit_pose": {
+    "description": "Pose-bone rotation_quaternion (w, x, y, z) of the 15 finger and thumb bones, relative to this rig's rest pose. Key them unchanged in every frame of an equipped action: the right_palm_power_grip socket is valid only with exactly this finger pose.",
+    "rotation_wxyz": {
+      "index_01_r": [
+        0.963713646,
+        -0.259021759,
+        3e-08,
+        0.064527117
+      ],
+      "index_02_r": [
+        0.996576011,
+        -0.082180262,
+        5e-09,
+        0.009088906
+      ],
+      "index_03_r": [
+        0.996515691,
+        -0.081752166,
+        -5e-09,
+        -0.016525283
+      ],
+      "middle_01_r": [
+        0.996916771,
+        -0.076333217,
+        3e-09,
+        0.018171778
+      ],
+      "middle_02_r": [
+        0.996706188,
+        -0.080598779,
+        5e-09,
+        0.008978982
+      ],
+      "middle_03_r": [
+        0.996640623,
+        -0.080407627,
+        -7e-09,
+        -0.015560162
+      ],
+      "ring_01_r": [
+        0.996474922,
+        -0.080965422,
+        1.4e-08,
+        0.021962807
+      ],
+      "ring_02_r": [
+        0.996356964,
+        -0.084609129,
+        6e-09,
+        0.010679227
+      ],
+      "ring_03_r": [
+        0.996305883,
+        -0.083784923,
+        -1e-08,
+        -0.018831391
+      ],
+      "pinky_01_r": [
+        0.804223597,
+        -0.560064852,
+        1.3e-08,
+        0.19887653
+      ],
+      "pinky_02_r": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pinky_03_r": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thumb_01_r": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thumb_02_r": [
+        0.995385885,
+        -0.09588699,
+        7e-09,
+        -0.003550923
+      ],
+      "thumb_03_r": [
+        0.930354178,
+        -0.36108014,
+        -2.2e-08,
+        0.063736118
+      ]
+    },
+    "flexion_from_straight_deg": {
+      "index_01_r": 40.098,
+      "index_02_r": 66.954,
+      "index_03_r": 67.542,
+      "middle_01_r": 64.926,
+      "middle_02_r": 67.108,
+      "middle_03_r": 67.773,
+      "ring_01_r": 65.61,
+      "ring_02_r": 66.699,
+      "ring_03_r": 67.165,
+      "pinky_01_r": 9.66,
+      "pinky_02_r": 76.38,
+      "pinky_03_r": 77.087,
+      "thumb_01_r": 0.0,
+      "thumb_02_r": 12.48,
+      "thumb_03_r": 48.753
+    },
+    "angle_note": "thumb_01 is measured from the rest pose, every other joint from straight"
+  },
+  "wrist": {
+    "description": "hand_r rotation channels on this rig. The author's rule: hand_r within 8 deg of a straight wrist in flexion/extension and radial/ulnar deviation, with the arm carrying the pose; twist about the forearm and the fist's turn about the shaft are free.",
+    "straight_wrist_channel_wxyz": [
+      0.991109014,
+      -0.125256896,
+      -0.002530016,
+      -0.044802174
+    ],
+    "rest_wrist_vs_straight_wxyz": [
+      0.991109014,
+      0.125256896,
+      0.002530016,
+      0.044802174
+    ],
+    "solved_channel_wxyz": [
+      0.997525692,
+      -0.055854876,
+      -0.005374352,
+      -0.042354804
+    ],
+    "solved_wrist_deg": {
+      "flexion_deg": 0.0,
+      "radial_deviation_deg": 8.0,
+      "twist_deg": -0.0,
+      "total_swing_deg": 8.0
+    }
+  },
+  "grip_height_note": "The prop socket holds the shaft 1.1549 m above the butt, chosen for the standing solve. Sliding it along the shaft (for example back to 0.985 m) does not change the hand-local socket, since its +Z is the shaft axis.",
+  "calibration": {
+    "source_blend": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+    "candidate_blend": "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/Byzantine_Spear_PowerGrip_UniformScale_NeutralCup_CANDIDATE.blend",
+    "solver_arguments": [
+      "build",
+      "--arm",
+      "neutral",
+      "--forearm-azimuth-deg",
+      "-15",
+      "--wrist-radial-deg",
+      "8",
+      "--abduction-deg",
+      "12",
+      "--elbow-total-deg",
+      "92",
+      "--wrist-rest-q",
+      "0.9911090135574341",
+      "0.12525689601898193",
+      "0.0025300164707005024",
+      "0.04480217397212982",
+      "--fingers",
+      "cup",
+      "--cup-target",
+      "base",
+      "--cup-base-contact",
+      "curl_on",
+      "--butt-above-ground-mm",
+      "14.4",
+      "--back-mm",
+      "14",
+      "--out-dir",
+      "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup",
+      "--out-name",
+      "Byzantine_Spear_PowerGrip_UniformScale_NeutralCup_CANDIDATE.blend"
+    ],
+    "objects": {
+      "rig": "Shared_Humanoid_CC0_Rig",
+      "arms": "Male_Peasant_Arms",
+      "spear": "Byzantine_Right_Hand_Spear",
+      "side": "r"
+    },
+    "shaft_back_from_knuckle_line_m": 0.014,
+    "palm_gap_m": 0.000713604677002877,
+    "enclosure_gate_pass": true,
+    "sol_overlap_gate_pass": true
+  }
+}

@@ -55,8 +55,26 @@ Trials (`uniform_neutral_cup/trials/`):
 | heading 15° out, 11-16 mm | 11-14 mm pass (palm 2.55 / 1.81 / 1.19 / **0.71** mm); 15-16 mm fail finger wrap (ring pad 3.4-3.6 mm) |
 | headings 30°, 22.5° and 7.5° out, and straight ahead, at 13 and 14 mm | all pass at 13 mm (palm 1.84 / 1.58 / 1.00 / 1.32 mm); at 14 mm, 30° and 22.5° pass (0.98 / 1.04 mm), 7.5° and straight ahead fail finger wrap. 15° out has the closest palm and fewer arm contacts than 7.5° or straight ahead; 22.5° and 30° move the fist 4-8 cm further out. |
 
+**Hand-local grip data for equipped actions:**
+[`uniform_neutral_cup/power_grip_hand_local.json`](uniform_neutral_cup/power_grip_hand_local.json).
+It loads with `attachment_sockets.load_manifest` and holds only hand-local data, no arm or standing pose:
+- `digit_pose`: the 15 finger and thumb quaternions, relative to this rig's rest. Key them unchanged in every frame; the socket is valid only with exactly this finger pose.
+- `body_sockets.right_palm_power_grip`: the shaft axis in hand_r's frame.
+- `prop_sockets.spear_main_grip`: 1.155 m above the butt. Sliding it along the shaft (for example back to 0.985 m) leaves the hand-local socket valid.
+- `wrist`: hand_r's channel for a straight wrist on this rig, and the solved one. The author's rule for actions is 8° at most in flexion and deviation; twist and the fist's turn about the shaft are free.
+
+**Variant switch for a lower, hanging arm** (if the author asks for it):
+`--forearm-elevation-deg` solves the radial deviation that puts the forearm at a given elevation, replacing `--wrist-radial-deg`. The approved hanging arm is:
+
+```powershell
+--forearm-elevation-deg -20.6 --elbow-total-deg 58.1 --abduction-deg 7
+```
+
+Tried once, not kept. It needs **41.7° of radial deviation** on this base. The estimate for the old rig was about 35°, because there the knuckle row sits 6° closer to square. The fist sits at 1.025 m. Both gates pass, the palm is 0.71 mm off, the spear is 2.860 m, and the validation passes; its wrist check is waived because the wrist is solved, not limited. The grip itself is identical, because it is hand-local.
+
 Images (`uniform_neutral_cup/review/`):
-- [collage](uniform_neutral_cup/review/compare_closeups_sol_current_uniform_neutral_cup.png): Sol / first grip / U × front, finger side (clipped in front of the fist, as in A), wrist side;
+- [collage, approved / neutral cup on Sol's base / neutral cup on the uniform base](uniform_neutral_cup/review/compare_closeups_approved_solbase_uniformbase.png), × front, finger side (clipped 5 mm in front of the fist in every column), wrist side;
+- [collage, Sol / first grip / U](uniform_neutral_cup/review/compare_closeups_sol_current_uniform_neutral_cup.png);
 - top view: [tight](uniform_neutral_cup/review/closeups_tight/uniform_neutral_cup_top_tight.png) and [0.38 m](uniform_neutral_cup/review/uniform_neutral_cup_top.png);
 - [8 facings, 3× nearest-neighbour](uniform_neutral_cup/review/uniform_neutral_cup_sprites_8_facings_3x.png), 0.35 px pixel filter, zero spread within each 3×3 block;
 - [sprite comparison](uniform_neutral_cup/review/compare_sprites_approved_current_uniform_neutral_cup.png): this base's standing pose (labelled approved; the uniform build keeps the approved look) / first grip / U;
@@ -78,7 +96,17 @@ $ucup = '--arm', 'neutral', '--forearm-azimuth-deg', '-15', '--wrist-radial-deg'
 & $b @f $us --python "$d/render_review.py" -- approved --sprites-only --review-dir "$d/uniform_neutral_cup/review"
 & $b @f "$d/Byzantine_Spear_PowerGrip_CANDIDATE.blend" --python "$d/render_review.py" -- current_power_grip --sprites-only --review-dir "$d/uniform_neutral_cup/review"
 & $b @f $u --python "$d/render_review.py" -- uniform_neutral_cup --compare --review-dir "$d/uniform_neutral_cup/review"
+& $b @f $approved --python "$d/render_review.py" -- approved --closeups-only --review-dir "$d/uniform_neutral_cup/review"
+& $b @f $u --python "$d/render_review.py" -- uniform_neutral_cup --compare --review-dir "$d/uniform_neutral_cup/review" `
+    --compare-name compare_closeups_approved_solbase_uniformbase.png --columns "APPROVED=$d/uniform_neutral_cup/review/approved" `
+    "NEUTRAL CUP  SOL'S BASE=$d/neutral_cup/review/neutral_cup" "NEUTRAL CUP  UNIFORM BASE=$d/uniform_neutral_cup/review/uniform_neutral_cup"
+# the hanging-arm variant, into a folder of its own
+& $b @f $us --python "$d/solve_grip.py" -- build @ucup --forearm-elevation-deg -20.6 --elbow-total-deg 58.1 --abduction-deg 7 `
+    --back-mm 14 --out-dir <folder>
 ```
+
+In the variant, `--forearm-elevation-deg` overrides `@ucup`'s `--wrist-radial-deg 8`, and the later `--elbow-total-deg` and
+`--abduction-deg` override the earlier ones.
 
 ## A. Neutral wrist, cupped fingers (`neutral_cup/`)
 

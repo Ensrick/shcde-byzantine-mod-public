@@ -152,6 +152,10 @@ def parse_args():
                         help="neutral arm: radial (+) / ulnar (-) deviation of the hand, within 8")
     parser.add_argument("--wrist-flex-deg", type=float, default=0.0,
                         help="neutral arm: palmar flexion (+) / extension (-) of the hand, within 8")
+    parser.add_argument("--forearm-elevation-deg", type=float, default=None,
+                        help="neutral arm: solve the radial deviation that puts the forearm this far above level "
+                             "(negative: below), instead of --wrist-radial-deg. The variant switch for a lower, "
+                             "hanging forearm, e.g. the approved -20.6 deg, at the cost of a deviated wrist")
     parser.add_argument("--elbow-deg", type=float, default=90.0,
                         help="neutral arm: elbow hinge rotation from the rest pose (the elbow flexion on a "
                              "straight-armed rest)")
@@ -210,6 +214,13 @@ def repo_path(path):
         return Path(path).resolve().relative_to(REPO).as_posix()
     except ValueError:
         return str(path)
+
+
+def solver_arguments():
+    """This run's arguments, with paths inside the repo made repo-relative."""
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    return [repo_path(arg) if (":" in arg or "\\" in arg or "/" in arg) and Path(arg).is_absolute() else arg
+            for arg in argv]
 
 
 scene = bpy.context.scene
@@ -499,38 +510,59 @@ def elbow_hinge_for(total_deg, upper_to_lower):
     return 0.5 * (low + high), rest_bend
 
 
-def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abduction_deg, elbow_total_deg=None):
+def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abduction_deg, elbow_total_deg=None,
+                          forearm_elevation_deg=None):
     """Rotation channels for upperarm, lowerarm and hand, built back from the hand.
 
     The hand is placed with its knuckle row vertical (index up) and turned about
     the shaft so the forearm heads `azimuth_deg` from straight ahead. The wrist
     carries only the given swing (no twist) from a straight wrist; WRIST_REST_Q
-    converts it to the hand's channel on a base whose rest wrist is bent. The
-    elbow is a pure hinge about the forearm's local X, the rig's flexion axis
-    (armature Z at rest), turned `elbow_deg` from the rest pose or to
-    `elbow_total_deg` in all; forearm roll (pronation) is chosen so the upper arm
-    hangs as close as possible to `abduction_deg` out from vertical. The clavicle
-    keeps its pose.
+    converts it to the hand's channel on a base whose rest wrist is bent. With
+    `forearm_elevation_deg` the radial deviation is instead solved to put the
+    forearm that far above level. The elbow is a pure hinge about the forearm's
+    local X, the rig's flexion axis (armature Z at rest), turned `elbow_deg` from
+    the rest pose or to `elbow_total_deg` in all; forearm roll (pronation) is
+    chosen so the upper arm hangs as close as possible to `abduction_deg` out
+    from vertical. The clavicle keeps its pose.
     """
     rest = ge.hand_rest_frame(rig, SIDE)
     hand_rest = rest_rotation(HAND)
-    q_wrist = (Quaternion(Y_AXIS.cross(HAND_ULNAR_LOCAL), radians(-radial_deg))
-               @ Quaternion(Y_AXIS.cross(HAND_PALM_LOCAL), radians(flex_deg)))
-    q_hand = (WRIST_REST_Q.inverted() @ q_wrist).normalized()
     rest_frame_inverse = frame_columns(rest["row"], rest["palm"]).inverted()
-    hand_to_forearm = q_hand.to_matrix().inverted() @ hand_rest.inverted() @ rest_rotation(LOWER)
-
-    def forearm(palm_azimuth):
-        palm_target = Vector((cos(palm_azimuth), sin(palm_azimuth), 0.0))
-        hand = frame_columns(WORLD_DOWN_ARMATURE, palm_target) @ rest_frame_inverse @ hand_rest
-        return hand @ hand_to_forearm
+    world3 = rig.matrix_world.to_3x3()
 
     def heading(rotation):
         a = rotation @ Y_AXIS
         return atan2(MEDIAL_SIGN * a.x, -a.y)
 
-    palm_azimuth = MEDIAL_SIGN * (radians(azimuth_deg) - heading(forearm(0.0)))
-    lower = forearm(palm_azimuth)
+    def hand_and_forearm(radial):
+        q_wrist = (Quaternion(Y_AXIS.cross(HAND_ULNAR_LOCAL), radians(-radial))
+                   @ Quaternion(Y_AXIS.cross(HAND_PALM_LOCAL), radians(flex_deg)))
+        q_hand = (WRIST_REST_Q.inverted() @ q_wrist).normalized()
+        hand_to_forearm = q_hand.to_matrix().inverted() @ hand_rest.inverted() @ rest_rotation(LOWER)
+
+        def forearm(palm_azimuth):
+            palm_target = Vector((cos(palm_azimuth), sin(palm_azimuth), 0.0))
+            hand = frame_columns(WORLD_DOWN_ARMATURE, palm_target) @ rest_frame_inverse @ hand_rest
+            return hand @ hand_to_forearm
+
+        palm_azimuth = MEDIAL_SIGN * (radians(azimuth_deg) - heading(forearm(0.0)))
+        return q_hand, forearm(palm_azimuth), palm_azimuth
+
+    def elevation(radial):
+        direction = (world3 @ (hand_and_forearm(radial)[1] @ Y_AXIS)).normalized()
+        return degrees(atan2(direction.z, direction.xy.length))
+
+    if forearm_elevation_deg is not None:  # more radial deviation lowers the forearm
+        low, high = -60.0, 80.0
+        assert elevation(low) > forearm_elevation_deg > elevation(high), "forearm elevation out of reach"
+        for _ in range(50):
+            middle = 0.5 * (low + high)
+            if elevation(middle) > forearm_elevation_deg:
+                low = middle
+            else:
+                high = middle
+        radial_deg = 0.5 * (low + high)
+    q_hand, lower, palm_azimuth = hand_and_forearm(radial_deg)
     upper_to_lower = rest_rotation(UPPER).inverted() @ rest_rotation(LOWER)
     target = (WORLD_DOWN_ARMATURE + LATERAL * tan(radians(abduction_deg))).normalized()
     if elbow_total_deg is None:
@@ -558,6 +590,7 @@ def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abductio
     clavicle_to_upper = rest_rotation(CLAVICLE).inverted() @ rest_rotation(UPPER)
     q_upper = ((pose_rotation(CLAVICLE) @ clavicle_to_upper).inverted() @ upper_rotation).to_quaternion().normalized()
     info = {"forearm_heading_deg": azimuth_deg, "wrist_radial_deg": radial_deg, "wrist_flex_deg": flex_deg,
+            "forearm_elevation_target_deg": forearm_elevation_deg,
             "elbow_hinge_from_rest_deg": degrees(hinge), "elbow_total_target_deg": elbow_total_deg,
             "elbow_rest_bend_deg": rest_bend, "abduction_target_deg": abduction_deg,
             "wrist_rest_q": list(WRIST_REST_Q),
@@ -570,7 +603,7 @@ def apply_neutral_arm():
     """Pose the arm for a near-neutral wrist; returns what was set and what it measures."""
     q_upper, q_lower, q_hand, info = neutral_arm_rotations(
         ARGS.forearm_azimuth_deg, ARGS.wrist_radial_deg, ARGS.wrist_flex_deg, ARGS.elbow_deg, ARGS.abduction_deg,
-        ARGS.elbow_total_deg)
+        ARGS.elbow_total_deg, ARGS.forearm_elevation_deg)
     for name, q in ((UPPER, q_upper), (LOWER, q_lower), (HAND, q_hand)):
         pb = rig.pose.bones[name]
         if not ARGS.keep_arm_channels:
@@ -1307,6 +1340,58 @@ SOURCE_SNAPSHOT = pose_snapshot()
 SOURCE_FINGERPRINTS = {obj.name: mesh_fingerprint(obj) for obj in (arms, spear)}
 
 
+HAND_LOCAL_GRIP = OUT_DIR / "power_grip_hand_local.json"
+
+
+def write_hand_local_grip(manifest, result):
+    """Everything an equipped action needs from this grip, all hand-local: the finger and thumb
+    rotations, the shaft socket in hand_r, the spear's grip socket, and the wrist references.
+    Loadable with attachment_sockets.load_manifest; no arm or standing-pose data."""
+    grip = {
+        "schema_version": 1,
+        "units": "meters",
+        "quaternion_order": "wxyz",
+        "status": "isolated STATIC power-grip candidate; not approved for production",
+        "body_sockets": manifest["body_sockets"],
+        "prop_sockets": manifest["prop_sockets"],
+        "digit_pose": {
+            "description": (f"Pose-bone rotation_quaternion (w, x, y, z) of the {len(DIGIT_BONES)} finger and thumb "
+                            "bones, relative to this rig's rest pose. Key them unchanged in every frame of an "
+                            f"equipped action: the {BODY_SOCKET} socket is valid only with exactly this finger pose."),
+            "rotation_wxyz": {name: [round(float(v), 9) for v in rig.pose.bones[name].rotation_quaternion]
+                              for name in DIGIT_BONES},
+            "flexion_from_straight_deg": {name: round(result["flexion_from_straight_deg"][name], 3)
+                                          for name in DIGIT_BONES},
+            "angle_note": result["angle_note"],
+        },
+        "wrist": {
+            "description": ("hand_r rotation channels on this rig. The author's rule: hand_r within 8 deg of a "
+                            "straight wrist in flexion/extension and radial/ulnar deviation, with the arm carrying "
+                            "the pose; twist about the forearm and the fist's turn about the shaft are free."),
+            "straight_wrist_channel_wxyz": [round(float(v), 9) for v in WRIST_REST_Q.inverted()],
+            "rest_wrist_vs_straight_wxyz": [round(float(v), 9) for v in WRIST_REST_Q],
+            "solved_channel_wxyz": [round(float(v), 9) for v in _hand.rotation_quaternion],
+            "solved_wrist_deg": {k: round(v, 3) for k, v in result["final_arm"]["wrist"].items()},
+        },
+        "grip_height_note": (f"The prop socket holds the shaft {float(GRIP_LOCAL.z):.4f} m above the butt, chosen for "
+                             "the standing solve. Sliding it along the shaft (for example back to "
+                             f"{SOURCE_GRIP_HEIGHT:.3f} m) does not change the hand-local socket, since its +Z is the "
+                             "shaft axis."),
+        "calibration": {
+            "source_blend": repo_path(SOURCE),
+            "candidate_blend": repo_path(OUTPUT),
+            "solver_arguments": solver_arguments(),
+            "objects": {"rig": rig.name, "arms": arms.name, "spear": spear.name, "side": SIDE},
+            "shaft_back_from_knuckle_line_m": result["back_from_knuckles_m"],
+            "palm_gap_m": result["enclosure"]["palm"]["palmar_gap_m"],
+            "enclosure_gate_pass": result["enclosure"]["passes_enclosure_gate"],
+            "sol_overlap_gate_pass": result["sol_overlap_gate_pass"],
+        },
+    }
+    HAND_LOCAL_GRIP.write_text(json.dumps(grip, indent=2) + "\n", encoding="utf8")
+    sockets.load_manifest(HAND_LOCAL_GRIP)
+
+
 def build(result):
     anatomy = semantic_rig.load_anatomy_map()
     hand_name = anatomy["roles"][HAND_ROLE]["bone"]
@@ -1368,6 +1453,7 @@ def build(result):
     }
     MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf8")
     frames = sockets.load_manifest(MANIFEST)
+    write_hand_local_grip(manifest, result)
 
     before = spear.matrix_world.copy()
     target = sockets.align_by_names(rig, spear, frames, anatomy, BODY_SOCKET, PROP_SOCKET)
@@ -1431,7 +1517,8 @@ def base_record():
             "butt_above_ground_mm": ARGS.butt_above_ground_mm,
             "arm_bones": ARM_POSE_BONES,
             "arm_channels_reset": ARGS.arm == "neutral" and not ARGS.keep_arm_channels,
-            "command_line": sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []}
+            "wrist_limit_deg": 8.0 if ARGS.forearm_elevation_deg is None else None,
+            "command_line": solver_arguments()}
 
 
 if ARGS.mode == "cup_grid":

@@ -47,7 +47,12 @@ import grip_enclosure as ge  # noqa: E402
 parser = argparse.ArgumentParser(prog="render_review.py")
 parser.add_argument("label")
 parser.add_argument("--sprites-only", action="store_true")
+parser.add_argument("--closeups-only", action="store_true")
 parser.add_argument("--compare", action="store_true")
+parser.add_argument("--columns", nargs="+", default=None, metavar="TITLE=PREFIX",
+                    help="compare: close-up columns instead of Sol / current / this label; PREFIX is a rendered "
+                         "label's path without _<view>.png (a _clipped finger side is used when it exists)")
+parser.add_argument("--compare-name", default=None, help="compare: file name of the --columns sheet")
 parser.add_argument("--review-dir", default=str(HERE / "review"))
 parser.add_argument("--rig", default="Shared_Humanoid_CC0_Rig")
 parser.add_argument("--arms", default="Male_Peasant_Arms")
@@ -171,6 +176,19 @@ GLYPHS = {  # 5 x 7 capitals for sheet labels, rows top to bottom
     "A": "01110 10001 10001 11111 10001 10001 10001", "L": "10000 10000 10000 10000 10000 10000 11111",
     "H": "10001 10001 10001 11111 10001 10001 10001", "I": "01110 00100 00100 00100 00100 00100 01110",
     "F": "11111 10000 10000 11110 10000 10000 10000", "M": "10001 11011 10101 10101 10001 10001 10001",
+    "B": "11110 10001 10001 11110 10001 10001 11110", "G": "01110 10001 10000 10111 10001 10001 01111",
+    "J": "00111 00010 00010 00010 00010 10010 01100", "K": "10001 10010 10100 11000 10100 10010 10001",
+    "Q": "01110 10001 10001 10001 10101 10010 01101", "X": "10001 10001 01010 00100 01010 10001 10001",
+    "Y": "10001 10001 01010 00100 00100 00100 00100", "Z": "11111 00001 00010 00100 01000 10000 11111",
+    "0": "01110 10001 10011 10101 11001 10001 01110", "1": "00100 01100 00100 00100 00100 00100 01110",
+    "2": "01110 10001 00001 00010 00100 01000 11111", "3": "11111 00010 00100 00010 00001 10001 01110",
+    "4": "00010 00110 01010 10010 11111 00010 00010", "5": "11111 10000 11110 00001 00001 10001 01110",
+    "6": "00110 01000 10000 11110 10001 10001 01110", "7": "11111 00001 00010 00100 01000 01000 01000",
+    "8": "01110 10001 10001 01110 10001 10001 01110", "9": "01110 10001 10001 01111 00001 00010 01100",
+    "-": "00000 00000 00000 11111 00000 00000 00000", ".": "00000 00000 00000 00000 00000 01100 01100",
+    "/": "00001 00010 00010 00100 01000 01000 10000", ":": "00000 01100 01100 00000 01100 01100 00000",
+    "'": "00100 00100 01000 00000 00000 00000 00000", "(": "00010 00100 01000 01000 01000 00100 00010",
+    ")": "01000 00100 00010 00010 00010 00100 01000",
     " ": "00000 00000 00000 00000 00000 00000 00000",
 }
 
@@ -271,13 +289,18 @@ def compare():
     current = HERE / "review"
     views = ("front", "finger_side", "wrist_side")
 
-    def own(view):  # where the left forearm hides a raised fist, the view clipped in front of the fist
-        clipped = REVIEW / f"{label}_{view}_clipped.png"
-        return (clipped, "left arm clipped") if clipped.is_file() else (REVIEW / f"{label}_{view}.png", None)
+    def own(prefix, view):  # where the left forearm hides a raised fist, the view clipped in front of the fist
+        clipped = Path(f"{prefix}_{view}_clipped.png")
+        return (clipped, "left arm clipped") if clipped.is_file() else (Path(f"{prefix}_{view}.png"), None)
 
+    if args.columns:
+        columns = [(title, [own(prefix, view) for view in views])
+                   for title, prefix in (entry.split("=", 1) for entry in args.columns)]
+        labelled_columns(columns, len(views), REVIEW / (args.compare_name or f"compare_closeups_{label}_columns.png"))
+        return
     labelled_columns([("Sol", [(sol / f"grip_{view}.png", None) for view in views]),
                       ("current", [(current / f"power_grip_{view}.png", None) for view in views]),
-                      ("new", [own(view) for view in views])],
+                      ("new", [own(REVIEW / label, view) for view in views])],
                      len(views), REVIEW / f"compare_closeups_sol_current_{label}.png")
     sheets = [("approved", REVIEW / "approved_sprites_8_facings_3x.png"),
               ("current", REVIEW / "current_power_grip_sprites_8_facings_3x.png"),
@@ -292,4 +315,5 @@ else:
     if not args.sprites_only:
         close_ups(REVIEW, "", 0.38)
         close_ups(REVIEW / "closeups_tight", "_tight", 0.24)
-    sprites()
+    if not args.closeups_only:
+        sprites()

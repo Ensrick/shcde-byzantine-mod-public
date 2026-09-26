@@ -36,6 +36,7 @@
       "hand_r"
     ],
     "arm_channels_reset": true,
+    "wrist_limit_deg": 8.0,
     "command_line": [
       "build",
       "--arm",
@@ -64,7 +65,7 @@
       "--back-mm",
       "14",
       "--out-dir",
-      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\grip_wrap_solver\\uniform_neutral_cup",
+      "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup",
       "--out-name",
       "Byzantine_Spear_PowerGrip_UniformScale_NeutralCup_CANDIDATE.blend"
     ]

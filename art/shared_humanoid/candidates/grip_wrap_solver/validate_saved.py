@@ -229,8 +229,10 @@ evaluated.to_mesh_clear()
 report["spear_butt_above_ground_mm"] = ((lowest - max((ground.matrix_world @ v.co).z for v in ground.data.vertices))
                                         * 1000.0 if ground else None)
 if NEUTRAL_ARM:
-    check(abs(report["wrist"]["flexion_deg"]) <= MAX_WRIST_DEG + 0.05, f"wrist flexion {report['wrist']}")
-    check(abs(report["wrist"]["radial_deviation_deg"]) <= MAX_WRIST_DEG + 0.05, f"wrist deviation {report['wrist']}")
+    if base.get("wrist_limit_deg", MAX_WRIST_DEG) is not None:  # None: a forearm-elevation variant solved the wrist
+        check(abs(report["wrist"]["flexion_deg"]) <= MAX_WRIST_DEG + 0.05, f"wrist flexion {report['wrist']}")
+        check(abs(report["wrist"]["radial_deviation_deg"]) <= MAX_WRIST_DEG + 0.05,
+              f"wrist deviation {report['wrist']}")
     check(report["spear_axis_from_vertical_deg"] <= MAX_SPEAR_TILT_DEG, "spear leans more than 3 degrees")
     if report["spear_butt_above_ground_mm"] is not None:
         check(BUTT_RANGE_MM[0] <= report["spear_butt_above_ground_mm"] <= BUTT_RANGE_MM[1],
