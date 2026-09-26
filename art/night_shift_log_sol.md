@@ -59,3 +59,11 @@
 - Review: `art/vanguard/review/walk_sheet.png` and `art/vanguard/review/walk_game_timing_40fps.mp4` (192 frames at 40 fps, two cycles of each kit). The sheet shows game camera facings 1 and 3 plus three-quarter keys.
 - Validation: 15 active body bones per kit; both soles at least 1 mm above ground, planted foot drift 0 mm, right elbow step at most 1.1 mm with a 0.2 mm kink, wrist bend 0°, knuckle-to-shaft angle effectively 0°. Carrier speed uses the measured walk cadence of 2 updates per phase, with an extra review update for each `x` in-between.
 - Unsure: the carrier's actual on-screen duration of `x` alternates still needs a live trace. The existing throw begins with the javelin in the shield-hand bundle, so switching from the new right-hand ready walk into its first throw phase changes the weapon position; the user asked to keep that earlier throw as it is. No game was launched.
+
+## Second list, 2. Vanguard run — complete
+
+- Asset commit: `2bb343374f78ce4babb5dbd15cac75b3b6e3959a`.
+- Added the Skirmisher's ordinary-move run in both kits: javelin ready at the shoulder with two shield-hand spares, and sword drawn after the javelins are gone. Each action has 16 primary phases and 16 `x` poses for eight facings. The grounded walk motion was lengthened, leaned forward and timed faster to keep the large kite shield close; the unmodified UAL1 jog donor had rolled the shield and crouched the body too far.
+- Review: `art/vanguard/review/run_sheet.png` and `art/vanguard/review/run_game_timing_40fps.mp4` (128 frames at 40 fps, two cycles of each kit). The sheet shows game camera facings 1 and 3 plus three-quarter keys.
+- Validation: 15 active body bones; left and right planted intervals each 13 samples, 0 mm planted drift, minimum sole height 0.7 mm, maximum arm elbow step 1.1 mm, wrist bend 0° and knuckle-to-shaft angle effectively 0° in both kits.
+- Unsure: the native run cadence and `x` frame duration cannot be settled from the offline carrier analysis; the review uses one update per primary and per halfway pose. No game was launched.
