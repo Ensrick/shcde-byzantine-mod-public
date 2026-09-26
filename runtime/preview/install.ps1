@@ -113,6 +113,9 @@ foreach ($unit in $Units) {
             Where-Object { $_.Name -match '^(page\d+(_m)?\.png|frames\.tsv|manifest\.json)$' } | Sort-Object Name
         foreach ($file in $files) { Add-ToPlan $file.FullName ('units\{0}\{1}\{2}' -f $unit, $fileDir.Name, $file.Name) }
     }
+    # the Map Editor button's picture (tools\make_button_icons.py), made from the unit's own frames
+    $button = Join-Path (Join-Path $unitsRoot $unit) 'button.png'
+    if (Test-Path -LiteralPath $button) { Add-ToPlan $button ('units\{0}\button.png' -f $unit) }
 }
 
 # 3. Swap the plugin folder -----------------------------------------------------------------------

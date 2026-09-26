@@ -21,7 +21,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.2";
+        public const string Version = "0.1.3";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -103,6 +103,47 @@ namespace ByzantinePreview
             catch (Exception ex)
             {
                 logSource.LogError("Preview start-up failed; every unit keeps its stock sprites. " + ex);
+                return;
+            }
+            StartEditorButtons(logSource);
+        }
+
+        /// <summary>
+        /// Map Editor buttons for every unit whose preview art loaded. Separate from the sprite preview:
+        /// a failure here only logs, and the preview keeps drawing.
+        /// </summary>
+        private static void StartEditorButtons(ManualLogSource logSource)
+        {
+            try
+            {
+                var entries = new List<EditorButtons.Entry>();
+                foreach (PreviewUnit unit in enabledUnits)
+                {
+                    if (unit.EditorMapper == null || !SpriteSwap.Covers(unit)) continue;
+                    global::Enums.eMappers mapper;
+                    try { mapper = (global::Enums.eMappers)Enum.Parse(typeof(global::Enums.eMappers), unit.EditorMapper); }
+                    catch (ArgumentException)
+                    {
+                        logSource.LogError($"{unit.Name}: the game has no editor tool {unit.EditorMapper}; no button.");
+                        continue;
+                    }
+                    if ((int)mapper != unit.EditorMapperValue)
+                    {
+                        logSource.LogError($"{unit.Name}: {unit.EditorMapper} is {(int)mapper} in this game, not {unit.EditorMapperValue}; no button.");
+                        continue;
+                    }
+                    entries.Add(new EditorButtons.Entry(unit.Name, unit.Carrier, mapper,
+                        Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
+                }
+                if (entries.Count == 0) return;
+                var buttons = new EditorButtons(logSource, entries);
+                PreviewDriver.Run(buttons.Update);
+                logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +
+                    "they show on the editor's troop tabs.");
+            }
+            catch (Exception ex)
+            {
+                logSource.LogError("Map Editor buttons could not start; the sprite preview keeps working. " + ex);
             }
         }
     }

@@ -2,30 +2,34 @@
   "schema": "byzantine_preview_installed/1",
   "installed": true,
   "name": "Byzantine animation preview",
-  "version": "0.1.2",
-  "installedAt": "2026-09-26T13:01:17-05:00",
+  "version": "0.1.3",
+  "installedAt": "2026-09-26T13:16:13-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "d41a637ecddaaedd98e7618d773c932ebf275aa0",
+  "sourceCommit": "2d84aee15431d1a9e91475fe0dadb686f4be6ad8",
   "uncommittedSourceChanges": [
     " M runtime/preview/ByzantinePreview.csproj",
     " M runtime/preview/checks/Program.cs",
     " M runtime/preview/info.json",
     " M runtime/preview/install.ps1",
+    " M runtime/preview/src/PreviewCatalog.cs",
     " M runtime/preview/src/PreviewPlugin.cs",
-    "?? runtime/preview/Scripts/",
+    " M runtime/preview/src/SpriteSwap.cs",
+    "?? runtime/preview/src/EditorButtons.cs",
+    "?? runtime/preview/src/PreviewDriver.cs",
+    "?? runtime/preview/tools/make_button_icons.py",
     "?? runtime/preview/tools/unit_fire_siphoner.py"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "E37389C328C78CB7019A8B6ADC15DE0260DBA74725A864B8DB1501A0C23F6F73",
-      "bytes": 24576
+      "sha256": "DBE81CA2EE217ACD9CBFB2DFB44FF5F5CDE5AA67DDE3C6DEC8A51881CB65D4AD",
+      "bytes": 33792
     },
     {
       "path": "info.json",
-      "sha256": "8AF31B8FFDB2F97F80189A540DB20AAB2367171226D510644BCDC5F3A94090A2",
+      "sha256": "68443A9A5126E64438D8E36905B5466D5DC963478C8752E15178BBB132CA23E3",
       "bytes": 344
     },
     {
@@ -64,6 +68,11 @@
       "bytes": 501273
     },
     {
+      "path": "units\\Hoplite\\button.png",
+      "sha256": "B478ED71D2549073AB9DCB614FDF38C3B459055C1845FE6B23EFCCFAE16775A8",
+      "bytes": 4559
+    },
+    {
       "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
       "sha256": "4EBAFEB3C0102D6ACE1DD931C39D8A36011BD5F05CD5BE46C1E7A566B9858EDF",
       "bytes": 132263
@@ -92,6 +101,11 @@
       "path": "units\\Vanguard\\body_skirmisher\\page1.png",
       "sha256": "57FC79427882A83D7365856928D42B785CEF49581A7DBF826E6F66941E3B3218",
       "bytes": 5154798
+    },
+    {
+      "path": "units\\Vanguard\\button.png",
+      "sha256": "DF3FF49318500A680C84955F3E654DE9DE300CAD0047BE28317AF420BB8C8077",
+      "bytes": 5773
     }
   ],
   "units": [
@@ -549,14 +563,14 @@
     "path": "BepInEx\\config\\ByzantinePreview.cfg",
     "createdByThisInstall": false,
     "existedBeforePreview": false,
-    "sha256": "934666D6CBE2257455A3B5670FC8ECC423C9699273E98EAE038791677E080735"
+    "sha256": "5899B801568D9246E1E36696CC621BCB53635D2F0D4CDAAB9BD4B83938230D20"
   },
-  "backup": "runtime\\preview\\backups\\20260926-130117-install",
+  "backup": "runtime\\preview\\backups\\20260926-131612-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "34 passed, 0 failed",
-    "otherFilesCompared": 476,
+    "offlineChecks": "44 passed, 0 failed",
+    "otherFilesCompared": 477,
     "otherFilesChanged": []
   },
   "gameStarted": false

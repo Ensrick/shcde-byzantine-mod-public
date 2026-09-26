@@ -40,7 +40,14 @@ internal static class Program
             CheckGameMembers(csharp);
             CheckExtender(se, extender);
         }
-        if (File.Exists(built)) CheckBuiltAssembly(built, new[] { managed, extender, core });
+        string version = "?";
+        try
+        {
+            using JsonDocument info = JsonDocument.Parse(File.ReadAllText(Path.Combine(preview, "info.json")));
+            version = info.RootElement.GetProperty("Version").GetString();
+        }
+        catch (Exception ex) { Fail("preview info.json unreadable: " + ex.Message); }
+        if (File.Exists(built)) CheckBuiltAssembly(built, new[] { managed, extender, core }, version);
         else Fail("built plugin not found: " + built);
         CheckAssets(Path.Combine(preview, "out", "units"));
 
@@ -60,6 +67,33 @@ internal static class Program
             .Any(f => csharp.Reader.GetString(f.Name) == "instance" &&
                       (f.Attributes & System.Reflection.FieldAttributes.Static) != 0);
         Report(instance, "Assembly-CSharp: static field spriteLoader.instance");
+
+        // The Map Editor buttons read the game's view model through its backing field (by reflection,
+        // so no member reference covers it): a static field named "instance" in CrusaderDE.MainViewModel.
+        TypeDefinition viewModel = csharp.FindType("CrusaderDE", "MainViewModel");
+        bool backing = viewModel.GetFields().Select(h => csharp.Reader.GetFieldDefinition(h))
+            .Any(f => csharp.Reader.GetString(f.Name) == "instance" &&
+                      (f.Attributes & System.Reflection.FieldAttributes.Static) != 0);
+        Report(backing, "Assembly-CSharp: static field CrusaderDE.MainViewModel.instance (read by reflection)");
+
+        // The Map Editor buttons parse each unit's editor tool by name and compare its number.
+        TypeDefinition enums = csharp.FindType("", "Enums");
+        var mappers = new Dictionary<string, long>();
+        foreach (TypeDefinitionHandle nested in enums.GetNestedTypes())
+        {
+            TypeDefinition type = csharp.Reader.GetTypeDefinition(nested);
+            if (csharp.Reader.GetString(type.Name) != "eMappers") continue;
+            foreach (FieldDefinitionHandle h in type.GetFields())
+            {
+                FieldDefinition field = csharp.Reader.GetFieldDefinition(h);
+                ConstantHandle constant = field.GetDefaultValue();
+                if (!constant.IsNil) mappers[csharp.Reader.GetString(field.Name)] = csharp.ConstantValue(constant);
+            }
+        }
+        foreach (PreviewUnit unit in PreviewCatalog.Units)
+            if (unit.EditorMapper != null)
+                Report(mappers.TryGetValue(unit.EditorMapper, out long value) && value == unit.EditorMapperValue,
+                    $"Assembly-CSharp: Enums.eMappers.{unit.EditorMapper} = {unit.EditorMapperValue} ({unit.Name} editor button)");
     }
 
     private static void ExpectMethod(Md md, string ns, string type, string name, bool isStatic, string signature)
@@ -121,7 +155,7 @@ internal static class Program
 
     // 3. Built assembly -----------------------------------------------------------------------------
 
-    private static void CheckBuiltAssembly(string path, string[] searchDirs)
+    private static void CheckBuiltAssembly(string path, string[] searchDirs, string expectedVersion)
     {
         using var md = new Md(path);
         MetadataReader r = md.Reader;
@@ -177,8 +211,8 @@ internal static class Program
             foreach (TypeDefinitionHandle th in r.TypeDefinitions)
                 foreach (CustomAttributeHandle ch in r.GetTypeDefinition(th).GetCustomAttributes())
                     attributes.Add(md.DescribeAttribute(r.GetCustomAttribute(ch)));
-            Report(attributes.Contains("BepInEx.BepInPlugin(ByzantinePreview|Byzantine animation preview|0.1.2)"),
-                "BepInPlugin(ByzantinePreview, 0.1.2)");
+            Report(attributes.Contains($"BepInEx.BepInPlugin(ByzantinePreview|Byzantine animation preview|{expectedVersion})"),
+                $"BepInPlugin(ByzantinePreview, {expectedVersion}), the version in info.json");
             Report(attributes.Any(a => a.StartsWith("BepInEx.BepInDependency(000shcdese", StringComparison.Ordinal)),
                 "BepInDependency(000shcdese)");
         }

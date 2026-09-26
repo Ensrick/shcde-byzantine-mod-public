@@ -29,6 +29,14 @@ namespace ByzantinePreview
         private static SetBodySpriteDelegate original;
         private static int missingSlotLogs;
 
+        /// <summary>True when preview art for one of the unit's files is installed in the hook.</summary>
+        internal static bool Covers(PreviewUnit unit)
+        {
+            foreach (CarrierFile file in unit.Files)
+                if (file.Gm >= 0 && file.Gm < artByFile.Length && artByFile[file.Gm]?.Unit == unit) return true;
+            return false;
+        }
+
         internal static void Install(ManualLogSource logSource, IEnumerable<FileArt> files)
         {
             if (hook != null) throw new InvalidOperationException("The preview hook is already installed.");

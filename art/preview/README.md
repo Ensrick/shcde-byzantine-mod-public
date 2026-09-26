@@ -26,6 +26,19 @@ Every copy of the stock unit on the map shows as ours, yours and the AI's alike,
 editor's placement cursor. A state we have no frames for shows the stock unit.
 `runtime/preview/installed.json` records exactly what is installed.
 
+## Placing our units in the Map Editor (0.1.3)
+
+Open the Map Editor and pick one of the troop tabs: European, Arabian or Bedouin units. A **Preview**
+toggle appears above the construction strip, where the Expansion mod's "+ Custom" button was, with a
+small panel above it holding one button per installed unit: **Hoplite** and **Vanguard** so far, each
+with a picture from our own frames. Click a button, then click the map to place the unit; the ghost
+under the cursor shows our unit too. The button arms the editor's own tool for the stock unit (the
+Pikeman, the Bedouin Skirmisher), exactly as that unit's tile does, so Shift and the other placement
+keys work as usual. The toggle folds the panel away.
+
+As a fallback, F9 places 5 Hoplites, F10 5 Vanguards and F11 5 enemy Hoplites at the mouse cursor, in
+games and in the editor.
+
 ## Hoplite, over the Pikeman
 
 All 1,142 Pikeman frames plus the walk's 128 in-betweens, every one from hoplite-actions' B3 set:
@@ -123,8 +136,14 @@ nothing. It then checks that no other plugin or config changed. To put the previ
 2. `Hoplite: 1142 frames and 128 in-between frames loaded for body_pikeman.` and
    `Vanguard: 2112 frames and 512 in-between frames loaded for body_skirmisher.`
 3. `Preview ready: SetBodySprite hook installed after the stock drawing code.`
-4. When the first one is drawn: `Hoplite: first preview frame drawn over the Pikeman (...)`, and the
+4. `Map Editor buttons prepared for Hoplite, Vanguard; they show on the editor's troop tabs.`
+5. When the first one is drawn: `Hoplite: first preview frame drawn over the Pikeman (...)`, and the
    same for the Vanguard over the Bedouin Skirmisher.
+6. In the Map Editor: `Map Editor preview buttons ready on the troop tabs: Hoplite, Vanguard.`, and
+   after the first click on a button: `Hoplite button: the editor's Pikeman tool (MAPPER_PEOPLE_PIKEMEN)
+   is armed; click the map to place.`
+
+If the buttons fail, a line says so and the preview itself keeps drawing.
 
 An error line says what failed, and the stock sprites stay. Roll back if in doubt; nothing else
 depends on the preview.

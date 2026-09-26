@@ -21,13 +21,17 @@ namespace ByzantinePreview
     /// <summary>One Byzantine unit and the stock unit whose sprites it replaces in the preview.</summary>
     public sealed class PreviewUnit
     {
-        public PreviewUnit(string name, string carrier, params CarrierFile[] files)
+        public PreviewUnit(string name, string carrier, string editorMapper, int editorMapperValue, params CarrierFile[] files)
         {
-            Name = name; Carrier = carrier; Files = files;
+            Name = name; Carrier = carrier; EditorMapper = editorMapper; EditorMapperValue = editorMapperValue; Files = files;
         }
 
         public string Name { get; }
         public string Carrier { get; }
+        /// <summary>The Map Editor's placement tool for the carrier (Enums.eMappers name), or null for none.</summary>
+        public string EditorMapper { get; }
+        /// <summary>That mapper's number, re-checked against the game at startup and by the offline checks.</summary>
+        public int EditorMapperValue { get; }
         public CarrierFile[] Files { get; }
     }
 
@@ -39,27 +43,29 @@ namespace ByzantinePreview
     /// </summary>
     public static class PreviewCatalog
     {
+        // Editor mappers from Assembly-CSharp Enums.eMappers (EditorDirector.placeBuildingInteraction
+        // sends every MAPPER_PEOPLE_* troop to placeEditorTroop, as the stock Units tab tiles do).
         public static readonly PreviewUnit[] Units =
         {
-            new PreviewUnit("Hoplite", "Pikeman",
+            new PreviewUnit("Hoplite", "Pikeman", "MAPPER_PEOPLE_PIKEMEN", 272,
                 new CarrierFile("body_pikeman", "GM_BODY_PIKEMAN", 40, 1177)),
-            new PreviewUnit("Vanguard", "Bedouin Skirmisher",
+            new PreviewUnit("Vanguard", "Bedouin Skirmisher", "MAPPER_PEOPLE_BEDOUIN_SKIRMISHER", 404,
                 new CarrierFile("body_skirmisher", "GM_BODY_BEDOUIN_SKIRMISHER", 212, 2427),
                 new CarrierFile("body_javelin", "GM_BODY_JAVELIN", 220, 143)),
-            new PreviewUnit("Sentinel", "Archer",
+            new PreviewUnit("Sentinel", "Archer", "MAPPER_PEOPLE_ARCHERS", 270,
                 new CarrierFile("body_archer", "GM_BODY_ARCHER", 18, 1751)),
-            new PreviewUnit("Varangian", "Swordsman",
+            new PreviewUnit("Varangian", "Swordsman", "MAPPER_PEOPLE_SWORDSMEN", 275,
                 new CarrierFile("body_swordsman", "GM_BODY_SWORDSMAN", 42, 1087)),
-            new PreviewUnit("FireSiphoner", "Fire Thrower (Arabian grenadier)",
+            new PreviewUnit("FireSiphoner", "Fire Thrower (Arabian grenadier)", "MAPPER_PEOPLE_ARAB_GRENADIER", 356,
                 new CarrierFile("body_arab_grenadier", "GM_BODY_ARAB_GRENADIER", 196, 1255)),
-            new PreviewUnit("IconBearer", "Bedouin healer",
+            new PreviewUnit("IconBearer", "Bedouin healer", "MAPPER_PEOPLE_BEDOUIN_HEALER", 401,
                 new CarrierFile("body_bedouin_healer", "GM_BODY_BEDOUIN_HEALER", 209, 1599)),
-            new PreviewUnit("BorderRider", "Horse Archer",
+            new PreviewUnit("BorderRider", "Horse Archer", "MAPPER_PEOPLE_ARAB_HORSEMAN", 354,
                 new CarrierFile("body_horse_archer", "GM_BODY_ARAB_HORSE", 199, 1455),
                 new CarrierFile("body_horse_archer_top", "GM_BODY_ARAB_HORSEMAN", 194, 1455)),
-            new PreviewUnit("Cataphract", "Knight",
+            new PreviewUnit("Cataphract", "Knight", "MAPPER_PEOPLE_KNIGHTS", 276,
                 new CarrierFile("body_knight", "GM_BODY_KNIGHT", 44, 1823)),
-            new PreviewUnit("Lord", "Lord (the default body_lord appearance)",
+            new PreviewUnit("Lord", "Lord (the default body_lord appearance)", null, 0,
                 new CarrierFile("body_lord", "GM_BODY_LORD", 100, 1679)),
         };
     }
