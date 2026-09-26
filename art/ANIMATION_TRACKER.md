@@ -56,7 +56,7 @@ Hoplite details: `hoplite/actions/README.md`; all states in `hoplite/actions/Hop
 | Unit | Holds (DESIGN.md) | Carry and grip classes to author |
 |---|---|---|
 | Hoplite | Spear + large shield | `shaft_1h` spear, shield strap (done) |
-| Vanguard | 3 javelins + sword + shield (kite or round, open), lamellar (2026-09-26) | javelin in the throwing hand while any are ready, spares in the shield hand; sword in hand at 0. Every javelin-holding state is rendered **4 times (3 / 2 / 1 / 0 javelins)**; javelin throw; sword melee |
+| Vanguard | 3 javelins + sword + shield (kite or round, open), lamellar (2026-09-26) | javelin in the throwing hand while any are ready, spares in the shield hand; sword in hand at 0. Every javelin-holding state is rendered **4 times (3 / 2 / 1 / 0 javelins)**; javelin throw; melee always with the sword (author). Working assumption: in melee the remaining javelins sit in the shield hand, so melee also needs the 4 count variants |
 | Sentinel | Bow + hand axe (small shield undecided) | `bow` draw and carry, `shaft_1h` axe |
 | Cataphract | Bow + mace (lance variant open) | rider: `bow`, mace, lance |
 | Border Rider | Bow + lance + small shield | rider: `bow`, lance, small shield |
