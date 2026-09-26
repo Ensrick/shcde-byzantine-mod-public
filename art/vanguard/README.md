@@ -19,3 +19,22 @@ py -3 art/vanguard/compose_vanguard.py
 ```
 
 These are editable action and prop placeholders. No sprites or team colours are authored here.
+
+## Second-list core states
+
+`Vanguard_Actions.blend` also holds the Skirmisher carrier's two walk kits:
+
+| Kit | Action | Skirmisher slots | Samples |
+|---|---|---|---|
+| Javelin in right hand, two spares in shield hand | `Vanguard_Walk_Javelin` plus `Vanguard_Walk_Javelin_Javelin_Path` | 0–127 and 0x–127x | 16 primary + 16 halfway poses |
+| Sword in right hand, no javelins | `Vanguard_Walk_Sword` | 128–255 and 128x–255x | 16 primary + 16 halfway poses |
+
+The walk uses the existing grounded `Byzantine_Walk_Carry` as a whole-body source. Both feet are locked to the moving ground, and the arms use a smooth closed loop with slight counter-sway. The javelin is held at the right shoulder with the B3 grip and a straight wrist; the shield stays on the forearm. For every block, the eight carrier facings are 0 right-back, 1 right, 2 right-front, 3 front, 4 left-front, 5 left, 6 left-back and 7 back. `walk_report.json` maps odd action frames to primary phases 0–15 and even frames to their `x` in-betweens. The review MP4 holds each primary for two updates and each `x` for one at 40 fps; actual display cadence of `x` frames still needs the carrier's live trace.
+
+Build and review this item from the repository root, one Blender process at a time:
+
+```powershell
+pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/build_movement.py -Tag walk_build -ScriptArgs walk
+pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/render_core.py -Tag walk_render -ScriptArgs walk
+py -3 art/vanguard/compose_core.py walk
+```
