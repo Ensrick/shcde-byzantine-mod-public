@@ -79,44 +79,55 @@ def mesh_box(verts, faces, mats, x0, x1, y0, y1, z0, z1, mid=0):
 
 
 def lamellar(rig, color):
-    """A cloth-following coat shell, covered by broad rectangular metal plates."""
-    sources = [bpy.data.objects[n] for n in
-               ('Male_Peasant_Body', 'Byzantine_Quilted_Cuirass')]
+    """Fitted torso-to-hip coat with nine rows of raised metal plates."""
+    sources = [bpy.data.objects['Male_Peasant_Body']]
+    z0, z1, step = 0.84, 1.38, 0.02
     coat = gk.shell_garment('Sol_Lamellar_Coat', sources, rig,
-                            (0.995, 1.355), offset=0.026, ring_step=0.02)
+                            (z0, z1), offset=0.018, ring_step=step,
+                            radii=(0.235, 0.210), center=(0.0, 0.010),
+                            slit_below=None, smooth_iterations=2)
     coat.data.materials.append(material('Sol_Lamellar_Undercoat',
-                                        tuple(c * 0.48 for c in color[:3]) + (1,),
+                                        tuple(c * 0.42 for c in color[:3]) + (1,),
                                         0.28, 0.72))
     gk.ensure_skinned(coat, rig)
     coat_inf, coat_err = gk.transfer_weights(coat, sources)
-    # Ten vertical columns, six staggered rows. The small plate seams survive
-    # reduction to a 1-2 px sprite highlight better than fine engraved lines.
-    rings = int(round((1.355 - 0.995) / 0.02)) + 1
+    # Dark gaps around broad plates survive at native game resolution.
+    rings = int(round((z1 - z0) / step)) + 1
     sectors = 40
     assert len(coat.data.vertices) == rings * sectors
     verts, faces, mats = [], [], []
-    for row in range(6):
+    def surface(r, j):
+        ri = min(rings-2, int(math.floor(r)))
+        rt = r-ri
+        ji = int(math.floor(j)) % sectors
+        jt = j-math.floor(j)
+        a = coat.data.vertices[ri*sectors+ji].co.lerp(
+            coat.data.vertices[ri*sectors+(ji+1)%sectors].co, jt)
+        b = coat.data.vertices[(ri+1)*sectors+ji].co.lerp(
+            coat.data.vertices[(ri+1)*sectors+(ji+1)%sectors].co, jt)
+        return a.lerp(b, rt)
+    for row in range(9):
         r0 = row * 3
-        r1 = min(r0 + 3, rings - 1)
+        r1 = r0 + 3
         for col in range(10):
             j0 = col * 4 + (2 if row % 2 else 0)
             idx = len(verts)
-            for ring in (r0, r1):
-                for step in (0, 2, 4):
-                    p = coat.data.vertices[ring * sectors + ((j0 + step) % sectors)].co.copy()
-                    radial = Vector((p.x, p.y - 0.02, 0)).normalized()
-                    p += radial * (0.010 + 0.001 * row)
+            for ring in (r0+0.35, r1-0.35):
+                for j, lift in ((j0+0.35,0.010),(j0+2,0.016),(j0+3.65,0.010)):
+                    p = surface(ring, j)
+                    radial = Vector((p.x, p.y - 0.010, 0)).normalized()
+                    p += radial * lift
                     verts.append(tuple(p))
             faces.extend(((idx+0, idx+1, idx+4, idx+3),
                           (idx+1, idx+2, idx+5, idx+4)))
-            mats.extend(((row + col) % 2,) * 2)
+            mats.extend((row % 2,) * 2)
     me = bpy.data.meshes.new('Sol_Lamellar_Plates_Mesh')
     me.from_pydata(verts, [], faces)
     me.update()
     obj = bpy.data.objects.new('Sol_Lamellar_Plates', me)
     bpy.context.collection.objects.link(obj)
-    light = tuple(min(1, c * 1.08) for c in color[:3]) + (1,)
-    dark = tuple(c * 0.88 for c in color[:3]) + (1,)
+    light = tuple(min(1, c * 1.18) for c in color[:3]) + (1,)
+    dark = tuple(c * 0.91 for c in color[:3]) + (1,)
     obj.data.materials.append(material('Sol_Lamellar_Light', light, 0.83, 0.3))
     obj.data.materials.append(material('Sol_Lamellar_Dark', dark, 0.80, 0.36))
     for p, mi in zip(me.polygons, mats):
@@ -214,9 +225,17 @@ def apply_outfit(unit):
     if unit in ARMOR:
         color = COLORS[unit]
         cuirass = bpy.data.objects['Byzantine_Quilted_Cuirass']
-        recolor(cuirass, 0, material('Sol_' + unit + '_Armor', color, 0.8, 0.3))
-        recolor(cuirass, 1, material('Sol_' + unit + '_Armor_Edge',
-                                   tuple(c * 0.57 for c in color[:3]) + (1,), 0.65, 0.4))
+        hide(cuirass)
+        for side in ('L', 'R'):
+            sleeve = bpy.data.objects['Byzantine_Padded_Sleeve_' + side]
+            sleeve.data = sleeve.data.copy()
+            guard = material('Sol_' + unit + '_Shoulder_' + side,
+                             tuple(c * 0.86 for c in color[:3]) + (1,), 0.74, 0.34)
+            sleeve.data.materials.append(guard)
+            guard_slot = len(sleeve.data.materials) - 1
+            for face in sleeve.data.polygons:
+                if sum(sleeve.data.vertices[i].co.z for i in face.vertices) / len(face.vertices) > 1.32:
+                    face.material_index = guard_slot
         helmet = bpy.data.objects['Byzantine_Fitted_Helmet']
         recolor(helmet, 0, material('Sol_' + unit + '_Helmet', color, 0.88, 0.26))
         lam, influences, error = lamellar(rig, color)
@@ -307,7 +326,7 @@ def build(unit):
     action, first, last = retarget_idle()
     path = HERE / f'outfit_{unit.lower()}.blend'
     backup(path)
-    bpy.ops.wm.save_as_mainfile(filepath=str(path), compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(path))
     print('OUTFIT', unit, 'SAVED', str(path), 'MOTION', action.name, first, last,
           'METRICS', json.dumps(note, sort_keys=True))
     return path

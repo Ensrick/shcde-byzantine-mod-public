@@ -13,7 +13,7 @@ Each `outfit_<unit>.blend` is an editable uniform-scale shared body with that un
 | Icon Bearer | Simple blue-gray cloth and a cloth cap |
 | Border Rider | Unarmoured tunic and felt cap, no shield |
 
-The new lamellar coats use 60 broad plates on a skinned shell, with at most four bone influences per vertex. Gear and attack props belong to the later unit items. The lineup intentionally hides the source spear and shield so wardrobe differences can be compared.
+The fitted lamellar coats run from the chest to the upper hips, with 90 broad plates in nine readable rows and small metal shoulder guards. The coat shells follow the torso and have at most four bone influences per vertex. Gear and attack props belong to the later unit items. The lineup intentionally hides the source spear and shield so wardrobe differences can be compared.
 
 Build from the repository root, one Blender process at a time:
 

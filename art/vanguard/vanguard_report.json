@@ -1,0 +1,370 @@
+{
+  "source_blend": "art/outfits/outfit_vanguard.blend",
+  "motion_sources": {
+    "throw": "UAL2 OverhandThrow",
+    "sword_thrust": "UAL1 Punch_Cross",
+    "sword_swing": "UAL2 Melee_Hook"
+  },
+  "carrier": {
+    "throw_slots": "1496-1751",
+    "throw_release_phase": 20,
+    "throw_updates_per_phase": 3,
+    "melee_slots": "512-767",
+    "thrust_phases": "1-16",
+    "swing_phases": "17-32",
+    "melee_updates_per_phase": 4
+  },
+  "metrics": {
+    "throw": {
+      "phase_count": 32,
+      "active_body_bones": 20,
+      "max_step_deg": 25.03,
+      "max_step_after_phase": 25,
+      "loop_seam_deg": 0.0,
+      "action": "Vanguard_Throw"
+    },
+    "sword_thrust": {
+      "phase_count": 16,
+      "active_body_bones": 17,
+      "max_step_deg": 35.98,
+      "max_step_after_phase": 12,
+      "loop_seam_deg": 0.0,
+      "action": "Vanguard_Sword_Thrust"
+    },
+    "sword_swing": {
+      "phase_count": 16,
+      "active_body_bones": 15,
+      "max_step_deg": 27.73,
+      "max_step_after_phase": 11,
+      "loop_seam_deg": 0.0,
+      "action": "Vanguard_Sword_Swing"
+    }
+  },
+  "grip_source": "art/hoplite/actions/grip/power_grip_hand_local_b3.json",
+  "sword_grip_checks": {
+    "thrust": [
+      {
+        "phase": 1,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.099,
+          -0.713,
+          0.694
+        ]
+      },
+      {
+        "phase": 2,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.102,
+          -0.711,
+          0.696
+        ]
+      },
+      {
+        "phase": 3,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.107,
+          -0.707,
+          0.699
+        ]
+      },
+      {
+        "phase": 4,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.117,
+          -0.699,
+          0.706
+        ]
+      },
+      {
+        "phase": 5,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.126,
+          -0.691,
+          0.711
+        ]
+      },
+      {
+        "phase": 6,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.098,
+          -0.664,
+          0.741
+        ]
+      },
+      {
+        "phase": 7,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.021,
+          -0.649,
+          0.761
+        ]
+      },
+      {
+        "phase": 8,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.048,
+          -0.692,
+          0.721
+        ]
+      },
+      {
+        "phase": 9,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.024,
+          -0.755,
+          0.655
+        ]
+      },
+      {
+        "phase": 10,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.046,
+          -0.82,
+          0.57
+        ]
+      },
+      {
+        "phase": 11,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.075,
+          -0.844,
+          0.531
+        ]
+      },
+      {
+        "phase": 12,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.071,
+          -0.832,
+          0.551
+        ]
+      },
+      {
+        "phase": 13,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.065,
+          -0.851,
+          0.521
+        ]
+      },
+      {
+        "phase": 14,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.079,
+          -0.807,
+          0.586
+        ]
+      },
+      {
+        "phase": 15,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.104,
+          -0.747,
+          0.657
+        ]
+      },
+      {
+        "phase": 16,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.099,
+          -0.713,
+          0.694
+        ]
+      }
+    ],
+    "swing": [
+      {
+        "phase": 17,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.099,
+          -0.713,
+          0.694
+        ]
+      },
+      {
+        "phase": 18,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.047,
+          -0.74,
+          0.671
+        ]
+      },
+      {
+        "phase": 19,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.262,
+          -0.766,
+          0.587
+        ]
+      },
+      {
+        "phase": 20,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.519,
+          -0.757,
+          0.397
+        ]
+      },
+      {
+        "phase": 21,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.714,
+          -0.685,
+          0.148
+        ]
+      },
+      {
+        "phase": 22,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.79,
+          -0.61,
+          0.064
+        ]
+      },
+      {
+        "phase": 23,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.737,
+          -0.636,
+          0.228
+        ]
+      },
+      {
+        "phase": 24,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.518,
+          -0.727,
+          0.452
+        ]
+      },
+      {
+        "phase": 25,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.29,
+          -0.795,
+          0.533
+        ]
+      },
+      {
+        "phase": 26,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.184,
+          -0.825,
+          0.535
+        ]
+      },
+      {
+        "phase": 27,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          -0.04,
+          -0.854,
+          0.519
+        ]
+      },
+      {
+        "phase": 28,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.21,
+          -0.852,
+          0.48
+        ]
+      },
+      {
+        "phase": 29,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.249,
+          -0.867,
+          0.431
+        ]
+      },
+      {
+        "phase": 30,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.219,
+          -0.875,
+          0.432
+        ]
+      },
+      {
+        "phase": 31,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.176,
+          -0.811,
+          0.558
+        ]
+      },
+      {
+        "phase": 32,
+        "wrist_bend_deg": 0.0,
+        "knuckle_deg": 0.0,
+        "axis_world": [
+          0.099,
+          -0.713,
+          0.694
+        ]
+      }
+    ]
+  }
+}

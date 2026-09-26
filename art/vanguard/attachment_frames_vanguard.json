@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "left_forearm_kite_strap": {
+      "bone_role": "left_forearm",
+      "description": "Kite shield shifted outward and forward to clear the face.",
+      "translation_m": [
+        -0.06096787750720978,
+        0.028053894639015198,
+        -0.010249083861708641
+      ],
+      "rotation_wxyz": [
+        0.696803867816925,
+        0.013888385146856308,
+        -0.031024526804685593,
+        0.71645587682724
+      ]
+    },
+    "left_palm_javelin_bundle": {
+      "bone_role": "left_hand",
+      "description": "Three vertical javelins grouped in the shield hand.",
+      "translation_m": [
+        0.0031599439680576324,
+        -0.020084643736481667,
+        0.021716799587011337
+      ],
+      "rotation_wxyz": [
+        0.9814707636833191,
+        0.018506376072764397,
+        -0.1381925493478775,
+        -0.13143612444400787
+      ]
+    }
+  },
+  "prop_sockets": {
+    "kite_shield_strap": {
+      "object": "Vanguard_Kite_Shield",
+      "description": "Item grip or strap centre.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "sword_main_grip": {
+      "object": "Vanguard_Sword",
+      "description": "Item grip or strap centre.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "throw_javelin_grip": {
+      "object": "Vanguard_Javelin_Throw",
+      "description": "Item grip or strap centre.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "left_a_grip": {
+      "object": "Vanguard_Javelin_Left_A",
+      "description": "Item grip or strap centre.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "left_b_grip": {
+      "object": "Vanguard_Javelin_Left_B",
+      "description": "Item grip or strap centre.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "left_c_grip": {
+      "object": "Vanguard_Javelin_Left_C",
+      "description": "Item grip or strap centre.",
+      "translation_m": [
+        0,
+        0,
+        0
+      ],
+      "rotation_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
