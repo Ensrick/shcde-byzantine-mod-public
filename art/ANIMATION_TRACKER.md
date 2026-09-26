@@ -4,6 +4,12 @@ One place to see which animations every Byzantine unit needs, which exist, and w
 Each unit must fill the animation slots of the stock unit it runs on (its "carrier", DESIGN.md
 "Behaviour bases"). Measured carrier tables live next to the Hoplite's (`hoplite/CARRIER_*.md`).
 
+**Current work split (author, 2026-09-26):** this Codex chat owns completion of the
+Hoplite, Border Rider, and custom Lord drafts only. Claude is taking the
+Vanguard, Sentinel, Cataphract, Icon Bearer/Standard Bearer, Varangian, and Fire
+Siphoner. The full roster remains in this tracker for handoff and coverage;
+status entries do not mean one chat should edit another's unit assets.
+
 **Status:** `REVIEW` built, waiting for the author's review · `DONE` approved by the author ·
 `PART` started or needs rework · `TODO` needed, not built · `N/A` the carrier has no such state.
 Update this file in the same commit as the animation work. The commit after each entry is where
