@@ -1,4 +1,4 @@
-"""Stage B2 dig moat, equipped: a shovel in both hands, the shield slung on the back, the spear planted beside him.
+"""Stage B2 dig moat, equipped: a shovel in both hands, the spear planted beside him, the shield set down against it.
 
 Carrier (../CARRIER_PIKEMAN.md, "Dig moat"): slots 482-601, 15 phases x 8 facings, delay 3, 1 to 15 in
 a loop (fill plays 15 to 1); 1 recover from the throw, 2-10 dig in, 11-13 lift, 14-15 throw with the soil
@@ -14,9 +14,12 @@ arm is then solved to its grip on the shaft (b2_common.place_hand_on_shaft): the
 one, in grip-wrap's power grip (wrist within 8 deg of straight, knuckle row along the shaft), the left
 one lower down in the base's fist (the placeholder socket mirrored), each hand free to turn around the
 shaft.
-Shield: rides gear_frames_uniform's upper_back_shield_sling (spine_03), held off the back (sling_clearance).
 Spear: planted in the ground beside him on his right, about 0.5 m out, leaning slightly, point up
 (SPEAR_PLANTED); it stands still through the loop.
+Shield: set down the way a soldier grounds his arms, leaning against the planted spear's lower shaft,
+face out (to his right and back, so it shows beside him from either side), rim on the ground
+(SHIELD_GROUNDED); it stands still through the loop, clear of the shovel and the flung soil. (Slung on
+his back, it read as a flat disc over his shoulders at the game camera while he bent.)
 Soil: a lump on the blade from the dig (10) to the load (14), flung as clods in 15.
 
 Run from the repository root:
@@ -61,16 +64,18 @@ REACH = {"r": 0.47, "l": 0.47}                                # shoulder to grip
 SEARCH = {"tip_m": (-0.24, -0.16, -0.08, 0.0, 0.08, 0.16, 0.24), "elev_deg": (-20, -10, 0, 10, 20),
           "azim_deg": (-30, -15, 0, 15, 30),
           "arm_checks": 12, "arm_weight": 0.1}     # best lines re-scored with both arms solved (wrist deg etc.)
-POLE_WEIGHT = 0.4         # cost per degree the elbow swivels off its pole: keeps it off the slung shield
+POLE_WEIGHT = 0.4         # cost per degree the elbow swivels off its pole: keeps the elbows by his sides
 SHOVEL = {"length": 1.20, "shaft_r": 0.017, "blade": (0.22, 0.28, 0.008), "grip_r": 0.05, "grip_l": 0.33,
           "wood": (0.45, 0.32, 0.18, 1.0), "iron": (0.42, 0.42, 0.45, 1.0)}
 POLE = {"r": (-0.3, 1.0, -0.6), "l": (0.2, -1.0, -0.8)}      # preferred elbow directions (fwd, right, up)
 # the spear planted beside him: butt `right_m` to his right of the stance centre (and `back_m` behind it),
 # pushed `buried_m` into the ground, the shaft leaning out and back a little, point up
-SPEAR_PLANTED = {"right_m": 0.50, "back_m": 0.05, "buried_m": 0.06, "lean_out_deg": 5.0, "lean_back_deg": 3.0}
+SPEAR_PLANTED = {"right_m": 0.50, "back_m": 0.20, "buried_m": 0.06, "lean_out_deg": 5.0, "lean_back_deg": 3.0}
 SPEAR_CLEAR = 0.06        # m the shovel's shaft keeps from the planted spear's
-SLING_OUT = 0.045         # m: the slung shield sits this much further off the back than the manifest socket,
-                          # clear of the back as it bends and twists in the dig
+# the shield grounded against the spear: face out, turned `face_back_deg` from his right toward his back (so it
+# shows beside him, not behind or in front of him, from either side), tipped back `lean_deg` so its upper
+# part rests against the shaft `gap_m` off it, centred on the shaft, lower rim on the ground
+SHIELD_GROUNDED = {"face_back_deg": 45.0, "lean_deg": 18.0, "gap_m": 0.008}
 SOIL = {"colour": (0.33, 0.24, 0.15, 1.0), "lump": (0.09, 0.05, 0.11), "clods": 6}   # lump radii: across, off, along the blade
 PHASES = 15
 TIME_WEIGHT = 0.3
@@ -284,31 +289,57 @@ def frame_from(tip, back, verts, height):
     return m, gap
 
 
-def sling_clearance(ctx, phases, shield_obj, body_objs):
-    """The one sling offset (m, from SLING_OUT up in 1 cm steps) that keeps the slung shield off the body and
-    arms in every phase; one value for the whole loop so the shield does not shift between phases."""
-    need = SLING_OUT
-    for pose in phases:
-        out = need
-        while out < SLING_OUT + 0.10:
-            shield_obj.matrix_world = ctx.rig.matrix_world @ back_shield(ctx, pose, out)
-            bpy.context.view_layer.update()
-            if not any(b2.overlap_count(shield_obj, x) for x in body_objs):
-                break
-            out += 0.01
-        need = max(need, out)
-    return round(need, 3)
+def shield_gap(m_tool, m_shield, tool_verts, shield_verts):
+    """Smallest vertex-to-vertex distance between the shovel and the grounded shield (m, armature space)."""
+    from mathutils.kdtree import KDTree
+    pts = np.array(shield_verts) @ np.array(m_shield.to_3x3()).T + np.array(m_shield.translation)
+    tree = KDTree(len(pts))
+    for i, v in enumerate(pts):
+        tree.insert(v, i)
+    tree.balance()
+    tool = np.array(tool_verts) @ np.array(m_tool.to_3x3()).T + np.array(m_tool.translation)
+    return min(tree.find(v)[2] for v in tool)
 
 
-def back_shield(ctx, pose, sling_out):
-    """Armature-space frame of the shield on the back sling, moved sling_out further off the back."""
-    b1.apply_pose(ctx, pose)
-    inv = ctx.rig.matrix_world.inverted()
-    spine = ctx.rig.matrix_world @ ctx.rig.pose.bones["spine_03"].matrix
-    sling = spine @ b2.L(b2.GEAR["body_sockets"]["upper_back_shield_sling"])
-    out = sling.to_3x3().col[1].normalized()               # shield front, facing backwards
-    sling = Matrix.Translation(out * sling_out) @ sling
-    return inv @ sling @ b2.L(b2.STRAP_PROP).inverted()
+def grounded_shield(ctx, spear_seg, verts, shaft_r):
+    """Armature-space frame of the shield set down against the planted spear (SHIELD_GROUNDED): face out to
+    his right, tipped back so its upper part leans on the shaft `gap_m` off it, centred on the shaft, lower
+    rim on the ground. Returns (frame, report)."""
+    s = SHIELD_GROUNDED
+    lam, turn = math.radians(s["lean_deg"]), math.radians(s["face_back_deg"])
+    out = (b2.RIGHT * math.cos(turn) - b2.FRONT * math.sin(turn)).normalized()
+    side = b2.UP.cross(out).normalized()
+    front = (out * math.cos(lam) + b2.UP * math.sin(lam)).normalized()
+    up = (b2.UP * math.cos(lam) - out * math.sin(lam)).normalized()
+    butt, tip = spear_seg
+    axis = (tip - butt).normalized()
+    mw = ctx.rig.matrix_world
+    inv = mw.inverted()
+    strap_inv = b2.L(b2.STRAP_PROP).inverted()
+
+    def shaft_at(z):
+        return butt + axis * ((z - butt.z) / axis.z)
+
+    def place(centre):
+        m = inv @ b2.strap_frame(centre, front, up) @ strap_inv
+        centre = centre + b2.UP * (b1.CONTACT_Z - lowest(verts, m))          # lower rim on the ground
+        m = inv @ b2.strap_frame(centre, front, up) @ strap_inv
+        world = np.array(verts) @ np.array((mw @ m).to_3x3()).T + np.array((mw @ m).translation)
+        rel = np.array([list(Vector(v) - shaft_at(v[2])) for v in world])
+        lateral, outward = rel @ np.array(side), rel @ np.array(out)
+        k = int(np.argmin(np.where(np.abs(lateral) < 0.03, outward, np.inf)))   # the back, on the shaft's line
+        return centre, m, world, lateral, outward, k
+
+    centre = shaft_at(0.5) + out * 0.3
+    for _ in range(4):                          # onto the shaft `gap_m` off it, centred on it
+        centre, m, world, lateral, outward, k = place(centre)
+        centre = centre + out * (shaft_r + s["gap_m"] - float(outward[k])) - side * float(np.median(lateral))
+    centre, m, world, lateral, outward, k = place(centre)
+    report = {"lean_deg": s["lean_deg"], "rim_low_mm": round((lowest(verts, m) - b1.GROUND_Z) * 1000, 1),
+              "gap_to_shaft_mm": round((float(outward[k]) - shaft_r) * 1000, 1),
+              "rests_on_shaft_at_m": round(float(world[k][2]) - b1.GROUND_Z, 3),
+              "lower_rim_out_from_shaft_m": round(float(outward.max()), 3)}
+    return m, report
 
 
 def planted_spear(ctx, refs, length):
@@ -356,11 +387,8 @@ def main():
         p[k], tools[k], arms[k] = pose, inv @ m, {"r": rep_r, "l": rep_l}
     phases = [p[k] for k in range(1, PHASES + 1)]
 
-    # per-phase object frames: shovel, slung shield, planted spear, soil
-    shield_basis = shield_obj.matrix_basis.copy()
-    body_objs = [o for o in ctx.skinned if o.name not in (b2.SLEEVE["l"], b2.SLEEVE["r"]) + b2.INSIDE_HEAD]
-    sling_out = sling_clearance(ctx, phases, shield_obj, body_objs)
-    shield_obj.matrix_basis = shield_basis
+    # per-phase object frames: shovel, planted spear, grounded shield, soil
+    m_shield, grounded = grounded_shield(ctx, spear_seg, local_verts(shield_obj), 0.0165)
     mats = {shovel: [], spear_obj: [], shield_obj: [], lump: []}
     for c in clods:
         mats[c] = []
@@ -368,7 +396,7 @@ def main():
     for i, pose in enumerate(phases):
         k = i + 1
         mats[shovel].append(tools[k])
-        mats[shield_obj].append(back_shield(ctx, pose, sling_out))
+        mats[shield_obj].append(m_shield)
         mats[spear_obj].append(m_spear)
         blade = tools[k] @ Matrix.Translation((0.0, SOIL["lump"][1] + 0.01, SHOVEL["length"] - SHOVEL["blade"][1] * 0.45))
         mats[lump].append(blade)
@@ -396,11 +424,17 @@ def main():
                              for x in body_objs + [arms_obj, ctx.props[b1.HELMET]]
                              if (n := b2.overlap_count(prop, x))},
              "props_shovel": b2.overlap_count(spear_obj, shovel) + b2.overlap_count(shield_obj, shovel),
-             "spear_shield": b2.overlap_count(spear_obj, shield_obj)}
+             "spear_shield": b2.overlap_count(spear_obj, shield_obj),
+             "soil_shield": sum(b2.overlap_count(x, shield_obj) for x in [lump] + clods if not x.hide_render)}
         overlaps[i + 1] = o
         lows[i + 1] = {"shovel": round((lowest(verts, tools[i + 1]) - b1.GROUND_Z) * 1000, 1)}
     extras.restore()
     spear_low = round((lowest(local_verts(spear_obj), m_spear) - b1.GROUND_Z) * 1000, 1)
+    grounded["overlap_pairs_max"] = max(sum(n for key, n in o["props_parts"].items() if key.startswith(shield_obj.name[-6:]))
+                                        + o["props_shovel"] + o["spear_shield"] + o["soil_shield"]
+                                        for o in overlaps.values())
+    grounded["shovel_gap_m_min"] = round(min(shield_gap(tools[k], m_shield, verts, local_verts(shield_obj))
+                                             for k in tools), 3)
 
     moves = {}
     for a, b in TRANSITIONS:
@@ -416,7 +450,7 @@ def main():
     spear_axis = m_spear.to_3x3().col[2].normalized()
     checks = {**body_info, "grip": grip, "stance_match_mm_phase1": b1.stance_match(ctx, phases[0], refs["canonical_ankles"]),
               "shovel_line": lifts, "arms": arms, "lowest_mm": lows, "overlap_pairs": overlaps,
-              "shield_sling_out_m": sling_out,
+              "shield_grounded": grounded,
               "spear_planted": {"butt_below_ground_mm": -spear_low,
                                 "lean_from_vertical_deg": round(math.degrees(spear_axis.angle(b2.UP)), 1),
                                 "butt_m": [round(v, 3) for v in spear_seg[0]], "tip_m": [round(v, 3) for v in spear_seg[1]],
@@ -426,7 +460,8 @@ def main():
     meta = {"base": b2.BASE.name, "donor": {"library": DONOR[0], "clip": DONOR[1]}, "keep": KEEP,
             "authored": AUTHORED, "shovel_intent": {str(k): v for k, v in INTENT.items()}, "reach_m": REACH,
             "shovel": SHOVEL,
-            "spear_planted": SPEAR_PLANTED, "phase_sources": sources, "checks": checks,
+            "spear_planted": SPEAR_PLANTED, "shield_grounded": SHIELD_GROUNDED, "phase_sources": sources,
+            "checks": checks,
             "objects_armature_space_4x4_row_major": {o.name: [[round(v, 6) for row in m for v in row] for m in seq]
                                                      for o, seq in mats.items()},
             "visible": {o.name: flags for o, flags in visible.items()},
@@ -434,7 +469,8 @@ def main():
     b2.save_state(STATE, {"Hoplite_B2_Dig_Phases": (list(range(1, PHASES + 1)), phases)}, meta)
     names = {1: "recover", 11: "lift", 12: "lift", 13: "lift", 14: "load", 15: "fling"}
     labels = [f"{k}  {names.get(k, 'dig in')}" for k in range(1, PHASES + 1)]
-    block = b1.render_views(ctx, STATE, phases, labels, ppm={"g1": ppm, "g3": ppm}, hook=extras)
+    block = b1.render_views(ctx, STATE, phases, labels, views=("3q", "g1", "g3", "g5"),
+                            ppm={"g1": ppm, "g3": ppm, "g5": ppm}, hook=extras)
     approved = b2.approved_poses(ctx, b1.GUARD_IDLE, [16])
 
     def compare_hook(i):                       # the approved pose holds spear and shield, no shovel
@@ -464,8 +500,11 @@ def main():
                   "planted spear. Blade in the soil at phases 8-10, clear of the ground elsewhere.",
                   f"Spear planted {SPEAR_PLANTED['right_m']:.2f} m to his right, butt {planted['butt_below_ground_mm']:.0f} "
                   f"mm in the ground, leaning {planted['lean_from_vertical_deg']:.0f} deg, point up; the shovel keeps "
-                  f"{planted['shovel_gap_m_min'] * 100:.0f} cm off it. Shield on the back sling (gear_frames_uniform "
-                  f"upper_back_shield_sling, {sling_out * 1000:.0f} mm off the back). Soil on the blade 10-14, flung in 15.",
+                  f"{planted['shovel_gap_m_min'] * 100:.0f} cm off it. Shield set down against it, face out, tipped back "
+                  f"{grounded['lean_deg']:.0f} deg, lower rim on the ground, resting on the shaft "
+                  f"{grounded['rests_on_shaft_at_m']:.2f} m up ({grounded['gap_to_shaft_mm']:.0f} mm off); the shovel "
+                  f"keeps {grounded['shovel_gap_m_min'] * 100:.0f} cm off it; {grounded['overlap_pairs_max']} overlaps. "
+                  f"Soil on the blade 10-14, flung in 15.",
                   f"Game views at {ppm:.1f} px/m. Movie: 1-15 at 4 updates each (delay 3), three loops, 40 fps."],
         "movie": movie, "per_row": 15})
     print("## checks", {k: v for k, v in checks.items() if k not in ("arms", "overlap_pairs", "lowest_mm", "feet",

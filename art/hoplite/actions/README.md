@@ -42,7 +42,7 @@ grip-wrap's straight wrist in flexion and deviation (limit 8 deg) and the knuckl
 | Death, forward (986-1177) | `b2_death.py -- forward` | kneel and fall face down as in B1; shield let go at 2, spear at 5; blood pool in 24 | 6.8 / 0.0 (phases 1-5) | `review/b2_death_forward_sheet.png`, `review/b2_death_forward_game_timing_40fps.mp4` |
 | Sit and rest (222-253) | `b2_sit.py` | the fist keeps the idle's carry offset from the right shoulder as he lowers himself, eased 5 cm forward and 10 cm out by the seated loop (clear of the legs); the shaft leans up to 7 deg and slides through the fist so the butt rests on the ground; shield set down face up at his left from phase 2 (the left hand goes to the ground) | 3.8 / 0.0 | `review/b2_sit_sheet.png`, `review/b2_sit_game_timing_40fps.mp4` |
 | Celebrate (128-191) | `b2_celebrate.py` | 1-4 the spear held point up, pumped from shoulder height to overhead (the fist 5 cm above the helmet at the top, the right shoulder rising with the arm); the shaft leans back as the forearm tips up, 5 / 12 / 19 / 25 deg; 5-8 the shield raised on the left beside the head, pumped high, middle, low, middle; the other hand keeps the idle's carry | 7.5 / 0.0 | `review/b2_celebrate_sheet.png`, `review/b2_celebrate_game_timing_40fps.mp4` |
-| Dig moat (482-601) | `b2_dig.py` | shovel in both hands, the right hand at the top in the power grip, the left lower in the base's fist; shield on the back sling; spear planted 0.5 m to his right, 60 mm in the ground, leaning 6 deg, point up; soil on the blade 10-14, flung in 15 | 7.1 / 0.0 (on the shovel) | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
+| Dig moat (482-601) | `b2_dig.py` | shovel in both hands, the right hand at the top in the power grip, the left lower in the base's fist; spear planted 0.5 m to his right and 0.2 m behind, 60 mm in the ground, leaning 6 deg, point up; shield set down against its lower shaft, face out (turned 45 deg from his right toward his back), rim on the ground, static through the loop; soil on the blade 10-14, flung in 15. The sheet adds facing 5 | 7.1 / 0.0 (on the shovel) | `review/b2_dig_sheet.png`, `review/b2_dig_game_timing_40fps.mp4` |
 
 Rebuild all of B2, its sheets, the assembled file and its check with
 `pwsh -File art/hoplite/actions/run_b2.ps1`. `assemble_b2.py` writes `Hoplite_B2_Actions.blend`: the
@@ -97,9 +97,10 @@ B2 method (`b2_common.py`, on top of `b1_common.py`):
   shaft clear of the body and of the planted spear, re-scoring the best lines with both arms solved.
   The right hand holds the top grip in the power grip; the left hand keeps the base's fist and uses the
   manifest's placeholder palm socket mirrored across the hand's local YZ plane (`palm_socket("l")`; the
-  base's finger poses are exact mirror images in that convention). The shield rides the gear
-  manifest's `upper_back_shield_sling`, moved 75 mm further off the back so it clears the deepest bend
-  and twist.
+  base's finger poses are exact mirror images in that convention). The shield is set down against the
+  planted spear (`grounded_shield`): tipped back 18 deg, its back 8 mm off the shaft about 1 m up, its
+  lower rim on the ground. (On the back sling it read as a flat disc over his shoulders at the game
+  camera while he bent.)
 
 ## B1 states
 

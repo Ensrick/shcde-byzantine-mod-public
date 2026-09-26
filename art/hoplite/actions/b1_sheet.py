@@ -20,7 +20,8 @@ BG, BG_3Q, BG_GAME, PIVOT = (18, 18, 20), (62, 64, 69), (128, 112, 80), (60, 50,
 TEXT, MUTED, ACCENT = (236, 236, 236), (170, 172, 178), (242, 196, 92)
 ROWS = [("3q", 1, BG_3Q, ["three-quarter", "180 px/m"]),
         ("g1", SCALE, BG_GAME, ["game camera", "facing 1 (right)", "60 px/m, 3x"]),
-        ("g3", SCALE, BG_GAME, ["game camera", "facing 3 (front)", "60 px/m, 3x"])]
+        ("g3", SCALE, BG_GAME, ["game camera", "facing 3 (front)", "60 px/m, 3x"]),
+        ("g5", SCALE, BG_GAME, ["game camera", "facing 5 (left)", "60 px/m, 3x"])]
 
 
 def font(size, bold=False):

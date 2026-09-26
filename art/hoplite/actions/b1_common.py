@@ -51,7 +51,7 @@ LAT = Vector((1.0, 0.0, 0.0))     # the unit's side-to-side axis in armature spa
 UP = Vector((0.0, 0.0, 1.0))
 MOVE = ("root", "pelvis")
 LEGS = {"l": ("thigh_l", "calf_l", "foot_l"), "r": ("thigh_r", "calf_r", "foot_r")}
-PPM = {"3q": 180.0, "g1": 60.0, "g3": 60.0, "mp4": 300.0}
+PPM = {"3q": 180.0, "mp4": 300.0, **{f"g{n}": 60.0 for n in range(8)}}   # g<n>: game camera, native facing n
 GAME_DIR = (0.0, math.cos(math.radians(30)), -math.sin(math.radians(30)))
 THREE_Q_DIR = (2.7, 5.0, -0.85)
 
@@ -894,10 +894,13 @@ def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase
     `hook(i)`, when given, runs after pose i is applied (B2: released props, per-phase extras)."""
     ppm = dict(PPM, **(ppm or {}))
     setup_render(ctx, transparent)
-    cams = {"3q": gk.three_quarter_camera(), "g1": gk.game_camera(name="B1_Game_1"),
-            "g3": gk.game_camera(name="B1_Game_3"), "mp4": gk.three_quarter_camera(name="B1_MP4_Camera")}
-    dirs = {"3q": THREE_Q_DIR, "mp4": THREE_Q_DIR, "g1": GAME_DIR, "g3": GAME_DIR}
-    turn = {"3q": 0.0, "mp4": 0.0, "g1": facing_turn(1), "g3": facing_turn(3)}
+    cams = {"3q": gk.three_quarter_camera(), "mp4": gk.three_quarter_camera(name="B1_MP4_Camera")}
+    dirs = {"3q": THREE_Q_DIR, "mp4": THREE_Q_DIR}
+    turn = {"3q": 0.0, "mp4": 0.0}
+    for view in views:                          # "g<n>": the game camera at native facing n
+        if view.startswith("g"):
+            cams[view] = gk.game_camera(name=f"B1_Game_{view[1:]}")
+            dirs[view], turn[view] = GAME_DIR, facing_turn(int(view[1:]))
     out_dir = WORK / state
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {"state": state, "tag": tag, "labels": labels, "views": {}}
@@ -905,7 +908,7 @@ def render_views(ctx, state, poses, labels, views=("3q", "g1", "g3"), tag="phase
         cam = cams[view]
         ctx.turntable.rotation_euler.z = turn[view]
         if ctx.ground:
-            ctx.ground.hide_render = view in ("g1", "g3")
+            ctx.ground.hide_render = view.startswith("g")
         bpy.context.view_layer.update()
         right, up = _axes(cam)
         b = [math.inf, -math.inf, math.inf, -math.inf]
