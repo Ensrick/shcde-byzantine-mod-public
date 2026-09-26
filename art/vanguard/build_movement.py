@@ -12,7 +12,7 @@ import b2_common as b2
 
 kind = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else 'walk'
 assert kind in ('walk', 'run')
-source = ('local', 'Byzantine_Walk_Carry') if kind == 'walk' else ('UAL1', 'Run_Loop')
+source = ('local', 'Byzantine_Walk_Carry')
 ctx = c.b1.Ctx()
 assert ctx.uniform
 action, first, last = ((c.bpy.data.actions[source[1]],0.0,32.0) if source[0]=='local'
@@ -20,9 +20,11 @@ action, first, last = ((c.bpy.data.actions[source[1]],0.0,32.0) if source[0]=='l
 times = [first + (last-first)*i/32 for i in range(32)]
 donor = c.b1.sample(ctx, action, times)
 ref = donor[c.b1.closest_to_mean(donor)]
-keep = {'core':1.0, 'legs':1.0, 'spine':1.0, 'neck':1.0,
-        'arm_r':0.13 if kind == 'walk' else 0.17,
-        'arm_l':0.13 if kind == 'walk' else 0.12}
+keep = ({'core':1.0, 'legs':1.0, 'spine':1.0, 'neck':1.0,
+         'arm_r':0.13, 'arm_l':0.13} if kind == 'walk' else
+        {'core':1.0, 'legs':1.0, 'spine':1.0, 'neck':1.0,
+         'arm_r':0.15, 'arm_l':0.10})
+upright = ref
 result = {'state':kind, 'source':list(source),
           'carrier':{'facings':8,'primary_phases':16,'inbetweens':16,
                      'primary_updates':2 if kind=='walk' else 1,
@@ -31,14 +33,26 @@ result = {'state':kind, 'source':list(source),
           'kits':{}}
 for kit in ('javelin', 'sword'):
     guard = c.guard_pose(ctx, kit)
-    posture = {n: (guard[n][0] if c.b1.REGION[n].startswith('arm_') else ref[n][0]).copy()
+    posture = {n: (guard[n][0] if c.b1.REGION[n].startswith('arm_') else upright[n][0]).copy()
                for n in c.b1.BODY}
-    loc = {n: ref[n][1].copy() for n in c.b1.MOVE}
+    loc = {n: upright[n][1].copy() for n in c.b1.MOVE}
     layered = [c.b1.layer(p, ref, posture, keep, loc) for p in donor]
+    if kind == 'run':
+        for i, pose in enumerate(layered):
+            for side in 'lr':
+                for bone in c.b1.LEGS[side]:
+                    delta = ref[bone][0].inverted() @ donor[i][bone][0]
+                    axis, angle = delta.to_axis_angle()
+                    pose[bone] = (ref[bone][0] @ Quaternion(axis,angle*1.23), pose[bone][1])
+            q, xyz = pose['spine_01']
+            pose['spine_01'] = (Quaternion((1,0,0),math.radians(7)) @ q, xyz)
+            q, xyz = pose['pelvis']
+            bob = 0.018 * (1-math.cos(4*math.pi*i/32)) / 2
+            pose['pelvis'] = (q, xyz + c.Vector((0,0,bob)))
     step = c.speed(ctx, layered, 0.03 if kind == 'run' else 0.025)
     locked, foot = c.b1.lock_feet(ctx, layered, step_world=(0.0,step,0.0), cyclic=True,
                                  plant_height=0.03 if kind == 'run' else 0.025,
-                                 plant_speed=0.035 if kind == 'run' else 0.018, ease=3)
+                                 plant_speed=0.035 if kind == 'run' else 0.018, ease=2 if kind=='run' else 3)
     smoothed = c.smooth_arm_loop(locked)
     for i, pose in enumerate(smoothed):
         wave = math.sin(2*math.pi*i/32)

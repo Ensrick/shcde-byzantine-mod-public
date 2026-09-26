@@ -1,0 +1,237 @@
+{
+  "state": "run",
+  "source": [
+    "local",
+    "Byzantine_Walk_Carry"
+  ],
+  "carrier": {
+    "facings": 8,
+    "primary_phases": 16,
+    "inbetweens": 16,
+    "primary_updates": 1,
+    "inbetween_review_updates": 1,
+    "run_cadence_note": "run cadence unresolved offline"
+  },
+  "kits": {
+    "javelin": {
+      "action": "Vanguard_Run_Javelin",
+      "slots": "256-383 + x",
+      "primary_phase_frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "inbetween_frames": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ],
+      "source_frames": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        27.0,
+        28.0,
+        29.0,
+        30.0,
+        31.0
+      ],
+      "metrics": {
+        "samples": 32,
+        "active_body_bones": 15,
+        "max_step_deg": 27.36,
+        "right_elbow": {
+          "step_mm_max": 1.0,
+          "kink_mm_max": 0.2,
+          "seam_step_mm": 1.0
+        },
+        "left_elbow": {
+          "step_mm_max": 0.9,
+          "kink_mm_max": 0.2,
+          "seam_step_mm": 0.9
+        },
+        "feet": {
+          "plants": {
+            "l": [
+              [
+                3,
+                15
+              ]
+            ],
+            "r": [
+              [
+                17,
+                29
+              ]
+            ]
+          },
+          "pelvis_drop_max_mm": 14.4,
+          "planted_drift_before_mm": 22.9,
+          "sole_min_mm": 0.7,
+          "planted_drift_mm": 0.0
+        }
+      },
+      "stride_m": 1.566
+    },
+    "sword": {
+      "action": "Vanguard_Run_Sword",
+      "slots": "384-511 + x",
+      "primary_phase_frames": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "inbetween_frames": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        32
+      ],
+      "source_frames": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0,
+        8.0,
+        9.0,
+        10.0,
+        11.0,
+        12.0,
+        13.0,
+        14.0,
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0,
+        20.0,
+        21.0,
+        22.0,
+        23.0,
+        24.0,
+        25.0,
+        26.0,
+        27.0,
+        28.0,
+        29.0,
+        30.0,
+        31.0
+      ],
+      "metrics": {
+        "samples": 32,
+        "active_body_bones": 15,
+        "max_step_deg": 27.36,
+        "right_elbow": {
+          "step_mm_max": 1.1,
+          "kink_mm_max": 0.2,
+          "seam_step_mm": 1.1
+        },
+        "left_elbow": {
+          "step_mm_max": 0.9,
+          "kink_mm_max": 0.2,
+          "seam_step_mm": 0.9
+        },
+        "feet": {
+          "plants": {
+            "l": [
+              [
+                3,
+                15
+              ]
+            ],
+            "r": [
+              [
+                17,
+                29
+              ]
+            ]
+          },
+          "pelvis_drop_max_mm": 14.4,
+          "planted_drift_before_mm": 22.9,
+          "sole_min_mm": 0.7,
+          "planted_drift_mm": 0.0
+        }
+      },
+      "stride_m": 1.566
+    }
+  }
+}

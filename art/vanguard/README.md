@@ -38,3 +38,11 @@ pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/build_mo
 pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/render_core.py -Tag walk_render -ScriptArgs walk
 py -3 art/vanguard/compose_core.py walk
 ```
+
+The ordinary move order uses the run blocks. `Vanguard_Run_Javelin` and its javelin path fill slots 256–383 plus 256x–383x; `Vanguard_Run_Sword` fills 384–511 plus 384x–511x. Each has 16 primary and 16 halfway poses in all eight facings. The default gait keeps the approved walk's grounded stride but lengthens the leg motion, leans the chest forward seven degrees, adds a restrained pelvis rise, and plays faster. This kept the kite shield carried close and both feet planted in turn. `run_report.json` has the phase map and measurements. The review MP4 uses one update for each primary and one for each `x` pose at 40 fps; the game run cadence needs a live trace.
+
+```powershell
+pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/build_movement.py -Tag run_build -ScriptArgs run
+pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/render_core.py -Tag run_render -ScriptArgs run
+py -3 art/vanguard/compose_core.py run
+```
