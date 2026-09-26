@@ -8,11 +8,77 @@ the approved `shared_spearman.blend` is untouched.
 
 | Candidate | Blend | Wrist | Fingers |
 |---|---|---|---|
-| **A. Neutral wrist, cupped fingers** (second review) | [`neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend`](neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend) | straight: 0° flexion, 8° radial deviation; shoulder and elbow re-solved | the approved fist's curl, scaled down until the skin is within 1 mm of the shaft |
+| **U. Neutral wrist, cupped fingers, on the uniform-scale base** (second review) | [`uniform_neutral_cup/Byzantine_Spear_PowerGrip_UniformScale_NeutralCup_CANDIDATE.blend`](uniform_neutral_cup/Byzantine_Spear_PowerGrip_UniformScale_NeutralCup_CANDIDATE.blend) | straight: 0° flexion, 8° radial deviation; shoulder and elbow re-solved | the approved fist's curl, scaled down until the skin is within 1 mm of the shaft |
+| A. The same on Sol's base, for comparison | [`neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend`](neutral_cup/Byzantine_Spear_PowerGrip_NeutralWrist_Cup_CANDIDATE.blend) | as U | as U |
 | B. First power grip (first review) | [`Byzantine_Spear_PowerGrip_CANDIDATE.blend`](Byzantine_Spear_PowerGrip_CANDIDATE.blend) | Sol's bent wrist (25° flexion, 66° radial) plus a 3.89° turn | each joint closed until it touches |
 
-The solver takes its base, object names and output folder as arguments, so it
-can re-solve on another base (section B.5 and A.7).
+U is built on the [uniform-scale spearman](../uniform_scale/README.md) and A on
+Sol's candidate, with the same method (section A). The solver takes its base,
+object names and output folder as arguments (sections B.5 and U).
+
+## U. On the uniform-scale base (`uniform_neutral_cup/`)
+
+The [uniform-scale candidate](../uniform_scale/README.md) (commit 609159a) is the
+approved spearman with the 0.9 height scale baked in: every object has scale 1,
+the spear is 2.860 m, and **its rest pose is the approved standing pose**. The
+solve is the one in section A, with three adjustments for that rest:
+- **Wrist reference.** The rest wrist is the approved standing wrist, not a straight one. `--wrist-rest-q` gives it: the approved blend's frame-16 hand_r quaternion (0.99111, 0.12526, 0.00253, 0.04480), which the uniform build made the rest. Wrist angles are the rest offset composed with hand_r's channel, so they mean the same as in A. On this base the approved standing wrist reads 4.8° flexion and 14.6° radial deviation; on the old rig, 5.4° and 14.4°.
+- **Elbow.** The rest elbow is already bent 58.1°. `--elbow-total-deg 92` sets the total flexion (A's world elbow was 92.2°): a 34.5° hinge from the rest.
+- **Fingers.** The rest is the approved fist, so `--cup-target base` blends toward it. `source` would add another 30° at the knuckles.
+
+The shaft position (14 mm) and forearm heading (15° out) were re-scanned on this base and came out the same as in A (`uniform_neutral_cup/trials/`).
+
+| | Sol's candidate | first grip (B) | **U** |
+|---|---|---|---|
+| wrist flexion | 25.9° | 25.1° | **0.0°** |
+| wrist radial deviation | 70.1° | 66.4° | **8.0°** |
+| hand twist about the forearm | 13.8° | 12.5° | **0.0°** |
+| geometric check: forearm axis vs wrist-to-knuckle axis, less the T-pose rest's 3.9° / −5.0° | 37.3° / 63.8° | 34.5° / 60.2° | **1.1° / 7.5°** |
+| Sol's gate | pass | pass | **pass** (finger overlap 1.98 mm each, limit 2.00) |
+| enclosure gate | **fail** (palm 47.4 mm off) | pass | **pass** |
+| spear length | 2.578 m | 2.5495 m | **2.860 m** |
+
+Candidate U in detail (`uniform_neutral_cup/validation.json`, fresh process: PASS):
+- **Arm:** elbow 92.0°; forearm 15° outward and 13.1° above level (7.8° in A: the baked arm is shaped differently); upper arm 14.3° out and 7.6° forward; clavicle unchanged. The fist is 19.7 cm higher than the standing pose.
+- **Spear:** 2.860 m, 0.00° from vertical, butt 14.4 mm above the ground, grip 1.155 m above the butt. It touches nothing but the hand.
+- **Arm clearance:** arm-body 327, arm-cuirass 330 and right sleeve-cuirass 178 triangle pairs. The base standing pose has 357, 401 and 209, plus 80 sleeve-body pairs.
+- **Fingers** (knuckle / middle / end, degrees from straight): index 40.1 / 67.0 / 67.5, middle 64.9 / 67.1 / 67.8, ring 65.6 / 66.7 / 67.2, pinky 9.7 / 76.4 / 77.1. The thumb_01 stays at the approved pose; 02/03 are 12.5 / 48.8. The index and pinky knuckles stop where their proximal phalanges land (A.2); the pinky's lands sooner here than on Sol's base.
+- **Palm:** 0.71 mm off the shaft (2.10 mm in A). Deepest overlap 0.999 mm, on the pinky's base, which also sets the depth.
+- **Enclosure detail:** coverage 238°; pad gaps (proximal / middle) index −0.61 / 9.14, middle −0.43 / 7.03, ring 2.50 / 8.20, pinky −1.00 / 21.53 mm; the thumb rests 1.0 mm into the index/middle skin with an 84.1° counter-sweep.
+- **Finger-to-finger intersections (information only):** index-middle 16, thumb-middle 20; no ring-pinky pairs.
+- **Strain against this base's rest (the approved fist):** fingers max 118% on one edge of the pinky's proximal phalanx (the next worst are 47-52%), p99 28%; palm max 29%. No warping shows in the close-ups.
+
+Trials (`uniform_neutral_cup/trials/`):
+
+| Scan | Result |
+|---|---|
+| heading 15° out, 11-16 mm | 11-14 mm pass (palm 2.55 / 1.81 / 1.19 / **0.71** mm); 15-16 mm fail finger wrap (ring pad 3.4-3.6 mm) |
+| headings 30°, 22.5° and 7.5° out, and straight ahead, at 13 and 14 mm | all pass at 13 mm (palm 1.84 / 1.58 / 1.00 / 1.32 mm); at 14 mm, 30° and 22.5° pass (0.98 / 1.04 mm), 7.5° and straight ahead fail finger wrap. 15° out has the closest palm and fewer arm contacts than 7.5° or straight ahead; 22.5° and 30° move the fist 4-8 cm further out. |
+
+Images (`uniform_neutral_cup/review/`):
+- [collage](uniform_neutral_cup/review/compare_closeups_sol_current_uniform_neutral_cup.png): Sol / first grip / U × front, finger side (clipped in front of the fist, as in A), wrist side;
+- top view: [tight](uniform_neutral_cup/review/closeups_tight/uniform_neutral_cup_top_tight.png) and [0.38 m](uniform_neutral_cup/review/uniform_neutral_cup_top.png);
+- [8 facings, 3× nearest-neighbour](uniform_neutral_cup/review/uniform_neutral_cup_sprites_8_facings_3x.png), 0.35 px pixel filter, zero spread within each 3×3 block;
+- [sprite comparison](uniform_neutral_cup/review/compare_sprites_approved_current_uniform_neutral_cup.png): this base's standing pose (labelled approved; the uniform build keeps the approved look) / first grip / U;
+- tight close-ups in `closeups_tight/`.
+
+Reproduce (variables as in the Reproduce section):
+
+```powershell
+$us = 'art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend'
+$u = "$d/uniform_neutral_cup/Byzantine_Spear_PowerGrip_UniformScale_NeutralCup_CANDIDATE.blend"
+$ucup = '--arm', 'neutral', '--forearm-azimuth-deg', '-15', '--wrist-radial-deg', '8', '--abduction-deg', '12',
+        '--elbow-total-deg', '92', '--wrist-rest-q', '0.9911090135574341', '0.12525689601898193', '0.0025300164707005024',
+        '0.04480217397212982', '--fingers', 'cup', '--cup-target', 'base', '--cup-base-contact', 'curl_on',
+        '--butt-above-ground-mm', '14.4'
+& $b @f $us --python "$d/solve_grip.py" -- build @ucup --back-mm 14 --out-dir "$d/uniform_neutral_cup" `
+    --out-name Byzantine_Spear_PowerGrip_UniformScale_NeutralCup_CANDIDATE.blend
+& $b @f $u --python "$d/validate_saved.py"
+& $b @f $u --python "$d/render_review.py" -- uniform_neutral_cup --review-dir "$d/uniform_neutral_cup/review"
+& $b @f $us --python "$d/render_review.py" -- approved --sprites-only --review-dir "$d/uniform_neutral_cup/review"
+& $b @f "$d/Byzantine_Spear_PowerGrip_CANDIDATE.blend" --python "$d/render_review.py" -- current_power_grip --sprites-only --review-dir "$d/uniform_neutral_cup/review"
+& $b @f $u --python "$d/render_review.py" -- uniform_neutral_cup --compare --review-dir "$d/uniform_neutral_cup/review"
+```
 
 ## A. Neutral wrist, cupped fingers (`neutral_cup/`)
 
@@ -151,11 +217,12 @@ by running into the pinky's base.
 - **Finger-to-finger intersections (information only):** ring-pinky 75, thumb-index 13, thumb-middle 26 triangle pairs. The thumb rests up to 1 mm into the index and middle. Candidate B had 77/11/0; the approved fist has 4 ring-pinky.
 - **Static pose only:** no action transfer or motion review.
 
-### A.7 Re-running on the uniform-scale base
+### A.7 Re-running on another base
 
 The finger and arm rotations are re-solved, not copied, so the same command runs
 on another base (names as in section B.5). Its rest pose must reproduce the bind
-mesh. Scan the shaft position first, because 14 mm is specific to this mesh:
+mesh; section U shows the three options a posed rest needs. Scan the shaft
+position first:
 
 ```powershell
 $cup = '--arm', 'neutral', '--forearm-azimuth-deg', '-15', '--wrist-radial-deg', '8', '--abduction-deg', '12',

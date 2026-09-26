@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "status": "isolated STATIC power-grip candidate; not approved for animation or production",
+  "units": "meters",
+  "quaternion_order": "wxyz",
+  "body_sockets": {
+    "right_palm_power_grip": {
+      "bone_role": "right_hand",
+      "description": "Axis of the 33 mm spear shaft inside the wrapped right fist of the grip_wrap_solver pose, parallel to the index-to-pinky knuckle row; +Z runs toward the index side. Valid only with that finger pose. The wrist joint remains a landmark, never the grip socket.",
+      "translation_m": [
+        -0.031454436,
+        0.091388814,
+        -0.001639205
+      ],
+      "rotation_wxyz": [
+        0.119293556,
+        0.007567276,
+        -0.161466718,
+        -0.979612291
+      ]
+    }
+  },
+  "body_landmarks": {
+    "right_wrist_joint": {
+      "bone_role": "right_hand",
+      "point_bone_local_m": [
+        0,
+        0,
+        0
+      ],
+      "description": "The hand_r bone head is the wrist. This is an anatomical marker, not an attachment socket."
+    }
+  },
+  "prop_sockets": {
+    "spear_main_grip": {
+      "object": "Byzantine_Right_Hand_Spear",
+      "description": "Spear shaft centerline 1.155 m above butt; +Z runs toward the tip. Shaft radius at hand is 0.0165 m. Moved along the shaft from the base's 0.985 m so the butt sits 14.4 mm above the ground.",
+      "translation_m": [
+        0.0,
+        0.0,
+        1.15494585
+      ],
+      "rotation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "hand_pose": {
+    "description": "Pose-bone quaternions (w, x, y, z) of the arm bones and the solved digits. The socket above assumes exactly this pose.",
+    "rotation_wxyz": {
+      "upperarm_r": [
+        0.996341348,
+        -0.005607294,
+        0.054236237,
+        -0.065809876
+      ],
+      "lowerarm_r": [
+        0.931385815,
+        0.289294958,
+        0.211027533,
+        0.065546639
+      ],
+      "hand_r": [
+        0.997525692,
+        -0.055854876,
+        -0.005374352,
+        -0.042354804
+      ],
+      "index_01_r": [
+        0.963713646,
+        -0.259021759,
+        3e-08,
+        0.064527117
+      ],
+      "index_02_r": [
+        0.996576011,
+        -0.082180262,
+        5e-09,
+        0.009088906
+      ],
+      "index_03_r": [
+        0.996515691,
+        -0.081752166,
+        -5e-09,
+        -0.016525283
+      ],
+      "middle_01_r": [
+        0.996916771,
+        -0.076333217,
+        3e-09,
+        0.018171778
+      ],
+      "middle_02_r": [
+        0.996706188,
+        -0.080598779,
+        5e-09,
+        0.008978982
+      ],
+      "middle_03_r": [
+        0.996640623,
+        -0.080407627,
+        -7e-09,
+        -0.015560162
+      ],
+      "ring_01_r": [
+        0.996474922,
+        -0.080965422,
+        1.4e-08,
+        0.021962807
+      ],
+      "ring_02_r": [
+        0.996356964,
+        -0.084609129,
+        6e-09,
+        0.010679227
+      ],
+      "ring_03_r": [
+        0.996305883,
+        -0.083784923,
+        -1e-08,
+        -0.018831391
+      ],
+      "pinky_01_r": [
+        0.804223597,
+        -0.560064852,
+        1.3e-08,
+        0.19887653
+      ],
+      "pinky_02_r": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pinky_03_r": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thumb_01_r": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "thumb_02_r": [
+        0.995385885,
+        -0.09588699,
+        7e-09,
+        -0.003550923
+      ],
+      "thumb_03_r": [
+        0.930354178,
+        -0.36108014,
+        -2.2e-08,
+        0.063736118
+      ]
+    },
+    "arm_channels": {
+      "upperarm_r": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "lowerarm_r": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hand_r": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "neutral_arm": {
+      "forearm_heading_deg": -15.0,
+      "wrist_radial_deg": 8.0,
+      "wrist_flex_deg": 0.0,
+      "elbow_hinge_from_rest_deg": 34.510328204480146,
+      "elbow_total_target_deg": 92.0,
+      "elbow_rest_bend_deg": 58.127532629449796,
+      "abduction_target_deg": 12.0,
+      "wrist_rest_q": [
+        0.9911090135574341,
+        0.12525689601898193,
+        0.0025300164707005024,
+        0.04480217397212982
+      ],
+      "forearm_pronation_deg": 25.53236128959365,
+      "palm_azimuth_deg": -9.86855051400711,
+      "upperarm_miss_from_target_deg": 7.731266998908561,
+      "measured": {
+        "wrist": {
+          "flexion_deg": 5.388525498684516e-07,
+          "radial_deviation_deg": 7.999995257722484,
+          "twist_deg": -5.349115320092002e-08,
+          "total_swing_deg": 8.000006768218237
+        },
+        "elbow_flexion_deg": 92.00000483686296,
+        "elbow_flexion_world_deg": 92.00000483686296,
+        "forearm_elevation_world_deg": 13.08456356382691,
+        "upperarm_from_vertical_world_deg": 16.073088022819146,
+        "upperarm_outward_world_deg": 14.32004309645068,
+        "upperarm_forward_world_deg": 7.610798301720596,
+        "knuckle_row_from_vertical_deg": 0.0,
+        "shoulder_world": [
+          -0.1783,
+          0.0579,
+          1.3009
+        ],
+        "elbow_world": [
+          -0.234,
+          0.0288,
+          1.0828
+        ],
+        "wrist_world": [
+          -0.2937,
+          -0.1942,
+          1.1365
+        ],
+        "knuckle_centre_world": [
+          -0.3113,
+          -0.2956,
+          1.1653
+        ]
+      }
+    },
+    "upright_wrist": null,
+    "flexion_from_straight_deg": {
+      "index_01_r": 40.098,
+      "index_02_r": 66.954,
+      "index_03_r": 67.542,
+      "middle_01_r": 64.926,
+      "middle_02_r": 67.108,
+      "middle_03_r": 67.773,
+      "ring_01_r": 65.61,
+      "ring_02_r": 66.699,
+      "ring_03_r": 67.165,
+      "pinky_01_r": 9.66,
+      "pinky_02_r": 76.38,
+      "pinky_03_r": 77.087,
+      "thumb_01_r": 0.0,
+      "thumb_02_r": 12.48,
+      "thumb_03_r": 48.753
+    },
+    "angle_note": "thumb_01 is measured from the rest pose, every other joint from straight",
+    "flexion_axes_bone_local": {
+      "index_01_r": [
+        0.970343,
+        -0.0,
+        -0.241731
+      ],
+      "index_02_r": [
+        0.99394,
+        -0.0,
+        -0.109927
+      ],
+      "index_03_r": [
+        0.980175,
+        0.0,
+        0.198131
+      ],
+      "middle_01_r": [
+        0.972814,
+        -0.0,
+        -0.231587
+      ],
+      "middle_02_r": [
+        0.993852,
+        -0.0,
+        -0.110719
+      ],
+      "middle_03_r": [
+        0.981786,
+        0.0,
+        0.189991
+      ],
+      "ring_01_r": [
+        0.965122,
+        -0.0,
+        -0.261801
+      ],
+      "ring_02_r": [
+        0.992128,
+        -0.0,
+        -0.125225
+      ],
+      "ring_03_r": [
+        0.97566,
+        0.0,
+        0.219288
+      ],
+      "pinky_01_r": [
+        0.942351,
+        -0.0,
+        -0.334625
+      ],
+      "pinky_02_r": [
+        0.978336,
+        -0.0,
+        -0.207022
+      ],
+      "pinky_03_r": [
+        0.980446,
+        -0.0,
+        0.19679
+      ],
+      "thumb_01_r": [
+        0.989093,
+        -0.0,
+        0.147289
+      ],
+      "thumb_02_r": [
+        0.999315,
+        -0.0,
+        0.037007
+      ],
+      "thumb_03_r": [
+        0.984776,
+        0.0,
+        -0.173828
+      ]
+    }
+  },
+  "calibration": {
+    "source_blend": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+    "standing_frame": 16,
+    "objects": {
+      "rig": "Shared_Humanoid_CC0_Rig",
+      "arms": "Male_Peasant_Arms",
+      "spear": "Byzantine_Right_Hand_Spear",
+      "side": "r"
+    },
+    "arm_solution": "shoulder and elbow re-solved for a near-neutral wrist (upperarm_r, lowerarm_r, hand_r rotations; clavicle unchanged)",
+    "finger_mode": "cup",
+    "shaft_back_from_knuckle_line_m": 0.014,
+    "shaft_palmar_depth_from_knuckle_centre_m": 0.024538,
+    "contact_gap_m": 0.00025,
+    "palm_gap_m": 0.00025,
+    "crease_fraction": 0.35,
+    "source_shaft_radius_m": 0.0165,
+    "static_only": true
+  }
+}

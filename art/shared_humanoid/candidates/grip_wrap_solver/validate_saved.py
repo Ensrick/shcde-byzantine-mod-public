@@ -17,7 +17,8 @@ the rest mesh; the spear's evaluated length; and which scene meshes the spear
 intersects. For a neutral-arm solve, upperarm and lowerarm rotations may change
 too, and the arm bones' location/scale channels must read exactly 0 and 1 where
 the solve reset them; the wrist must be within 8 degrees of neutral in flexion
-and deviation, the spear within 3 degrees of vertical, the butt 5-30 mm above
+and deviation (against a straight wrist: on a base whose rest is a posed stance,
+the solve's wrist_rest_q is composed in), the spear within 3 degrees of vertical, the butt 5-30 mm above
 the ground, and nothing but the hand may touch the spear. For cupped fingers,
 no hand skin may sit deeper in the shaft's real faces than the solve's limit.
 Writes validation.json beside the blend and exits non-zero on any failure.
@@ -204,7 +205,8 @@ def wrist_angles():
     palm = (palm - y * palm.dot(y)).normalized()
     ulnar = inverse @ frame["row"]
     ulnar = (ulnar - y * ulnar.dot(y) - palm * ulnar.dot(palm)).normalized()
-    q = Quaternion(np.array(rig.pose.bones[HAND].rotation_quaternion, dtype=np.float64))
+    # base["wrist_rest_q"]: the rest wrist relative to a straight one (absent or identity on the T-pose rig)
+    q = Quaternion(base.get("wrist_rest_q") or (1.0, 0.0, 0.0, 0.0)) @ rig.pose.bones[HAND].rotation_quaternion
     turned = q @ y
     twist = 2.0 * atan2(Vector((q.x, q.y, q.z)).dot(y), q.w)
     return {"flexion_deg": degrees(atan2(turned.dot(palm), turned.dot(y))),

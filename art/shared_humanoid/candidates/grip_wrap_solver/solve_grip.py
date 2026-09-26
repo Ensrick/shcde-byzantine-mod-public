@@ -50,12 +50,14 @@ Method, per the grip brief (--arm base --fingers contact, the defaults):
 Neutral wrist and cupped fingers (--arm neutral --fingers cup, the author's
 second review):
 7. Arm. hand_r carries only the requested wrist swing relative to lowerarm_r
-   (--wrist-radial-deg, --wrist-flex-deg; no twist). The hand is placed with its
-   knuckle row vertical and turned about the shaft so the forearm heads
-   --forearm-azimuth-deg; the elbow is a hinge (--elbow-deg) about lowerarm_r's
-   local X; the forearm's own twist is chosen so the upper arm hangs nearest
-   --abduction-deg out from vertical. The clavicle keeps its pose. The arm
-   bones' location/scale channels are reset to 0/1 (--keep-arm-channels keeps).
+   (--wrist-radial-deg, --wrist-flex-deg; no twist), measured from a straight
+   wrist (--wrist-rest-q when the base's rest wrist is not straight). The hand
+   is placed with its knuckle row vertical and turned about the shaft so the
+   forearm heads --forearm-azimuth-deg; the elbow is a hinge about lowerarm_r's
+   local X (--elbow-deg from the rest, or --elbow-total-deg in all); the
+   forearm's own twist is chosen so the upper arm hangs nearest --abduction-deg
+   out from vertical. The clavicle keeps its pose. The arm bones'
+   location/scale channels are reset to 0/1 (--keep-arm-channels keeps them).
 8. --butt-above-ground-mm slides the spear through the fist (its grip height)
    so its lowest point sits that far above the Ground object.
 9. Cup. Each finger blends from straight toward the --cup-target fist, all its
@@ -150,7 +152,16 @@ def parse_args():
                         help="neutral arm: radial (+) / ulnar (-) deviation of the hand, within 8")
     parser.add_argument("--wrist-flex-deg", type=float, default=0.0,
                         help="neutral arm: palmar flexion (+) / extension (-) of the hand, within 8")
-    parser.add_argument("--elbow-deg", type=float, default=90.0, help="neutral arm: elbow flexion")
+    parser.add_argument("--elbow-deg", type=float, default=90.0,
+                        help="neutral arm: elbow hinge rotation from the rest pose (the elbow flexion on a "
+                             "straight-armed rest)")
+    parser.add_argument("--elbow-total-deg", type=float, default=None,
+                        help="neutral arm: total elbow flexion (upper arm to forearm), overriding --elbow-deg; "
+                             "use it on a base whose rest elbow is bent")
+    parser.add_argument("--wrist-rest-q", type=float, nargs=4, default=None, metavar=("W", "X", "Y", "Z"),
+                        help="hand_r's rest orientation relative to a straight wrist, in its bone frame "
+                             "(default identity: the T-pose rig's rest wrist is straight). On a base whose rest is "
+                             "the approved standing pose, pass the approved blend's frame-16 hand_r quaternion")
     parser.add_argument("--abduction-deg", type=float, default=10.0,
                         help="neutral arm: upper arm tilted this far out from vertical")
     parser.add_argument("--keep-arm-channels", action="store_true",
@@ -417,11 +428,14 @@ def _hand_local_axes():
 
 
 HAND_PALM_LOCAL, HAND_ULNAR_LOCAL = _hand_local_axes()
+# The rest wrist relative to a straight one (identity on the T-pose rig). On a base whose rest is a
+# posed stance, the wrist a channel rotation q produces is WRIST_REST_Q @ q.
+WRIST_REST_Q = Quaternion(ARGS.wrist_rest_q).normalized() if ARGS.wrist_rest_q else Quaternion()
 
 
 def wrist_angles():
-    """The hand relative to the forearm from its rotation channel; the rest pose is a neutral wrist."""
-    q = _hand.rotation_quaternion
+    """The hand relative to the forearm from its rotation channel, against a straight wrist."""
+    q = WRIST_REST_Q @ _hand.rotation_quaternion
     turned = q @ Y_AXIS
     return {"flexion_deg": degrees(atan2(turned.dot(HAND_PALM_LOCAL), turned.dot(Y_AXIS))),
             "radial_deviation_deg": -degrees(atan2(turned.dot(HAND_ULNAR_LOCAL), turned.dot(Y_AXIS))),
@@ -463,20 +477,46 @@ def frame_columns(first, second):
     return Matrix((a, b, a.cross(b))).transposed()
 
 
-def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abduction_deg):
+def elbow_hinge_for(total_deg, upper_to_lower):
+    """Hinge rotation about lowerarm's local X giving `total_deg` between upper arm and forearm.
+
+    The forearm's direction in the upper arm's frame is upper_to_lower @ Rx(hinge) @ Y; its own
+    twist does not move it. Searched near total - rest bend, the flexing branch.
+    """
+    def total(hinge):
+        return degrees(Y_AXIS.angle(upper_to_lower @ (Quaternion((1.0, 0.0, 0.0), hinge).to_matrix() @ Y_AXIS)))
+
+    rest_bend = total(0.0)
+    guess = radians(total_deg - rest_bend)
+    best = min((guess + radians(k * 0.5) for k in range(-60, 61)), key=lambda h: abs(total(h) - total_deg))
+    low, high = best - radians(0.5), best + radians(0.5)
+    for _ in range(40):
+        a, b = low + (high - low) * 0.382, low + (high - low) * 0.618
+        if abs(total(a) - total_deg) < abs(total(b) - total_deg):
+            high = b
+        else:
+            low = a
+    return 0.5 * (low + high), rest_bend
+
+
+def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abduction_deg, elbow_total_deg=None):
     """Rotation channels for upperarm, lowerarm and hand, built back from the hand.
 
     The hand is placed with its knuckle row vertical (index up) and turned about
     the shaft so the forearm heads `azimuth_deg` from straight ahead. The wrist
-    carries only the given swing (no twist). The elbow is a pure hinge about the
-    forearm's local X, the rig's flexion axis (armature Z at rest); forearm roll
-    (pronation) is chosen so the upper arm hangs as close as possible to
-    `abduction_deg` out from vertical. The clavicle keeps its pose.
+    carries only the given swing (no twist) from a straight wrist; WRIST_REST_Q
+    converts it to the hand's channel on a base whose rest wrist is bent. The
+    elbow is a pure hinge about the forearm's local X, the rig's flexion axis
+    (armature Z at rest), turned `elbow_deg` from the rest pose or to
+    `elbow_total_deg` in all; forearm roll (pronation) is chosen so the upper arm
+    hangs as close as possible to `abduction_deg` out from vertical. The clavicle
+    keeps its pose.
     """
     rest = ge.hand_rest_frame(rig, SIDE)
     hand_rest = rest_rotation(HAND)
-    q_hand = (Quaternion(Y_AXIS.cross(HAND_ULNAR_LOCAL), radians(-radial_deg))
-              @ Quaternion(Y_AXIS.cross(HAND_PALM_LOCAL), radians(flex_deg)))
+    q_wrist = (Quaternion(Y_AXIS.cross(HAND_ULNAR_LOCAL), radians(-radial_deg))
+               @ Quaternion(Y_AXIS.cross(HAND_PALM_LOCAL), radians(flex_deg)))
+    q_hand = (WRIST_REST_Q.inverted() @ q_wrist).normalized()
     rest_frame_inverse = frame_columns(rest["row"], rest["palm"]).inverted()
     hand_to_forearm = q_hand.to_matrix().inverted() @ hand_rest.inverted() @ rest_rotation(LOWER)
 
@@ -493,9 +533,13 @@ def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abductio
     lower = forearm(palm_azimuth)
     upper_to_lower = rest_rotation(UPPER).inverted() @ rest_rotation(LOWER)
     target = (WORLD_DOWN_ARMATURE + LATERAL * tan(radians(abduction_deg))).normalized()
+    if elbow_total_deg is None:
+        hinge, rest_bend = radians(elbow_deg), None
+    else:
+        hinge, rest_bend = elbow_hinge_for(elbow_total_deg, upper_to_lower)
 
     def upper(pronation):
-        q_lower = Quaternion((1.0, 0.0, 0.0), radians(elbow_deg)) @ Quaternion((0.0, 1.0, 0.0), pronation)
+        q_lower = Quaternion((1.0, 0.0, 0.0), hinge) @ Quaternion((0.0, 1.0, 0.0), pronation)
         return lower @ (upper_to_lower @ q_lower.to_matrix()).inverted(), q_lower
 
     def miss(pronation):
@@ -514,7 +558,9 @@ def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abductio
     clavicle_to_upper = rest_rotation(CLAVICLE).inverted() @ rest_rotation(UPPER)
     q_upper = ((pose_rotation(CLAVICLE) @ clavicle_to_upper).inverted() @ upper_rotation).to_quaternion().normalized()
     info = {"forearm_heading_deg": azimuth_deg, "wrist_radial_deg": radial_deg, "wrist_flex_deg": flex_deg,
-            "elbow_deg": elbow_deg, "abduction_target_deg": abduction_deg,
+            "elbow_hinge_from_rest_deg": degrees(hinge), "elbow_total_target_deg": elbow_total_deg,
+            "elbow_rest_bend_deg": rest_bend, "abduction_target_deg": abduction_deg,
+            "wrist_rest_q": list(WRIST_REST_Q),
             "forearm_pronation_deg": degrees(pronation), "palm_azimuth_deg": degrees(palm_azimuth),
             "upperarm_miss_from_target_deg": degrees(miss(pronation))}
     return q_upper, q_lower, q_hand, info
@@ -523,7 +569,8 @@ def neutral_arm_rotations(azimuth_deg, radial_deg, flex_deg, elbow_deg, abductio
 def apply_neutral_arm():
     """Pose the arm for a near-neutral wrist; returns what was set and what it measures."""
     q_upper, q_lower, q_hand, info = neutral_arm_rotations(
-        ARGS.forearm_azimuth_deg, ARGS.wrist_radial_deg, ARGS.wrist_flex_deg, ARGS.elbow_deg, ARGS.abduction_deg)
+        ARGS.forearm_azimuth_deg, ARGS.wrist_radial_deg, ARGS.wrist_flex_deg, ARGS.elbow_deg, ARGS.abduction_deg,
+        ARGS.elbow_total_deg)
     for name, q in ((UPPER, q_upper), (LOWER, q_lower), (HAND, q_hand)):
         pb = rig.pose.bones[name]
         if not ARGS.keep_arm_channels:
@@ -1379,6 +1426,7 @@ def base_record():
             "reset_spear_parent_inverse": RESET_PARENT_INVERSE,
             "rig_object_scale": list(rig.matrix_world.to_scale()),
             "arm_mode": ARGS.arm, "finger_mode": ARGS.fingers,
+            "wrist_rest_q": list(WRIST_REST_Q),
             "cup_overlap_mm": ARGS.cup_overlap_mm if ARGS.fingers == "cup" else None,
             "butt_above_ground_mm": ARGS.butt_above_ground_mm,
             "arm_bones": ARM_POSE_BONES,
