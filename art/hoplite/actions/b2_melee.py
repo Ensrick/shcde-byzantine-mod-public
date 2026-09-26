@@ -1,8 +1,10 @@
-"""Stage B2 melee, level pitch: weapon-led spear thrust (1-4) and overhead stab (5-8) behind a shield guard.
+"""Stage B2 melee, one pitch block: weapon-led spear thrust (1-4) and overhead stab (5-8) behind a shield guard.
 
 Carrier (../CARRIER_PIKEMAN.md, "Melee"): 8 phases x 8 facings per pitch block, delay 2, variants
 2,3,4,4,3,2,1 / 1,2,3,4,4,4,4,3,3,2,2,1,1,1,1 / 2,3,4,4,3,2,1 / 5,6,6,7,7,8,8,8,8,8,8,3,2,1,1.
-Hit beats: phase 4, and phase 7 in variant 3. Phase 5 is phase 1.
+Hit beats: phase 4, and phase 7 in variant 3. Phase 5 is phase 1. The blocks are up (290-353, the
+target stands higher), level (354-417, also the attack on buildings) and down (418-481); PITCHES turns
+the spear lines, chest and gaze for each.
 
 Author direction (2026-09-25): spear and shield only; no fist or punch may read in any frame. The
 donors (UAL1 Punch_Cross, UAL2 OverhandThrow) give only the legs, pelvis and torso drive, as in
@@ -17,11 +19,11 @@ build_melee.py, now with the full upright layer. The arms are weapon-led (playbo
     turns with the chest (SHIELD_TURN share).
 Swapping in grip-wrap's palm socket changes only the hand-local grip; these spear lines stay.
 
-Run from the repository root:
+Run from the repository root, once per pitch (up, level or down; level when omitted):
   blender --background -t 2 --factory-startup --python-exit-code 1 \
       art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend \
-      --python art/hoplite/actions/b2_melee.py
-then:  py -3 art/hoplite/actions/b1_sheet.py melee b2
+      --python art/hoplite/actions/b2_melee.py -- up
+then:  py -3 art/hoplite/actions/b1_sheet.py melee_up b2      (melee for level, melee_down for down)
 """
 
 import math
@@ -35,7 +37,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import b1_common as b1  # noqa: E402
 import b2_common as b2  # noqa: E402
 
-STATE = "melee"
+# Pitch blocks: each turns both spear lines and the gaze by the given degrees (+ up) and bends the chest
+# (+ forward). Up also tilts the shield face up by half the spear turn (tilting it down swings its lower
+# edge into the legs). Optional overrides: grip_up_m raises the underarm grip, thrust_m replaces the
+# phase-4 drive, overhand_8 replaces the strike grip (each kept within the arm's reach).
+PITCHES = {"up": {"slots": "290-353", "spear_deg": 20.0, "chest_deg": -4.0, "gaze_deg": 12.0,
+                  "overhand_8": (0.24, 0.05, 0.28)},
+           "level": {"slots": "354-417", "spear_deg": 0.0, "chest_deg": 0.0, "gaze_deg": 0.0},
+           "down": {"slots": "418-481", "spear_deg": -20.0, "chest_deg": 6.0, "gaze_deg": -15.0,
+                    "grip_up_m": 0.06, "thrust_m": 0.26}}
+PITCH_NAME = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else "level"
+PITCH = PITCHES[PITCH_NAME]
+STATE = "melee" if PITCH_NAME == "level" else f"melee_{PITCH_NAME}"
 # arm_r and arm_l are re-solved to the spear and shield; only the right clavicle keeps some donor motion,
 # on top of the approved guard's clavicle (the boxing guard's raised shoulder read as a hunched back).
 KEEP = {"core": 1.0, "legs": 1.0, "spine": 0.65, "neck": 0.5, "arm_r": 1.0, "arm_l": 0.0, "clavicle_r": 0.3}
@@ -152,7 +165,8 @@ def body_poses(ctx, refs):
     }
     for k in p:
         p[k] = b1.calibrate(ctx, [p[k]], refs["calibration_dz"])[0]
-        p[k] = b2.set_chest_pitch(ctx, p[k], refs["tilt_targets"]["spine_03"] + CHEST_PITCH[k], refs["gaze_target"])
+        p[k] = b2.set_chest_pitch(ctx, p[k], refs["tilt_targets"]["spine_03"] + CHEST_PITCH[k] + PITCH["chest_deg"],
+                                  refs["gaze_target"] + PITCH["gaze_deg"])
 
     canon = {s: Vector(v) for s, v in refs["canonical_ankles"].items()}
     raw = {k: b1.calibrate(ctx, [v], refs["calibration_dz"])[0] for k, v in
@@ -183,24 +197,27 @@ def arm_poses(ctx, refs, body):
     b1.apply_pose(ctx, refs["guard_pose"])
     roll_ref = b2.spear_world(ctx)                   # the approved carry's spear rotation seeds the roll
     turn = math.radians(SHIELD["turn_left_deg"])
-    tilt = math.radians(SHIELD["face_up_deg"])
+    tilt = math.radians(SHIELD["face_up_deg"] + 0.5 * max(PITCH["spear_deg"], 0.0))
     front1 = unit_vec(fwd=math.cos(turn) * math.cos(tilt), right=-math.sin(turn) * math.cos(tilt), up=math.sin(tilt))
     up1 = (b2.UP - front1 * b2.UP.dot(front1)).normalized()
     offset1 = unit_vec(*SHIELD["strap_from_shoulder"])
     chest1 = chest_rot(ctx, body[1])
-    under_axis = shaft_axis(UNDERARM["pitch_up_deg"], UNDERARM["yaw_in_deg"])
+    under_axis = shaft_axis(UNDERARM["pitch_up_deg"] + PITCH["spear_deg"], UNDERARM["yaw_in_deg"])
+    along = {**UNDERARM["along_shaft_m"], **({4: PITCH["thrust_m"]} if "thrust_m" in PITCH else {})}
+    grip_from_pelvis = unit_vec(*UNDERARM["grip_from_pelvis"]) + b2.UP * PITCH.get("grip_up_m", 0.0)
     out, spear_rep, shield_rep, targets = {}, {}, {}, {}
     for k in (1, 2, 3, 4, 6, 7, 8):
         pose = body[k]
         if k <= 4:
-            grip = (world_head(ctx, pose, "pelvis") + unit_vec(*UNDERARM["grip_from_pelvis"])
-                    + under_axis * UNDERARM["along_shaft_m"][k])
+            grip = world_head(ctx, pose, "pelvis") + grip_from_pelvis + under_axis * along[k]
             axis, pole = under_axis, unit_vec(*POLE["underarm"])
             q = Quaternion()                           # shield keeps its world facing through the thrust
         else:
             offset, pitch = OVERHAND[k]
+            if k == 8 and "overhand_8" in PITCH:
+                offset = PITCH["overhand_8"]
             grip = world_head(ctx, pose, "upperarm_r") + unit_vec(*offset)
-            axis, pole = shaft_axis(pitch), unit_vec(*POLE["overhand"])
+            axis, pole = shaft_axis(pitch + PITCH["spear_deg"]), unit_vec(*POLE["overhand"])
             delta = chest_rot(ctx, pose) @ chest1.inverted()
             turn_z = Quaternion((delta.w, 0.0, 0.0, delta.z)).normalized()   # the chest's turn about the vertical
             q = Quaternion().slerp(turn_z, SHIELD_TURN[k])
@@ -266,26 +283,33 @@ def main():
             "overhand": {str(k): v for k, v in OVERHAND.items()}, "shield": SHIELD,
             "shield_turn_overhead": {str(k): v for k, v in SHIELD_TURN.items()},
             "shield_lift_m": {str(k): v for k, v in SHIELD_LIFT.items()},
-            "targets": targets, "checks": checks, "hit_beats": "phase 4 (variants 0-2), phase 7 (variant 3)",
-            "carrier": "level pitch block, 8 phases x 8 facings, delay 2 (pitch blocks follow in B2)"}
-    b2.save_state(STATE, {"Hoplite_B2_Melee_Level_Phases": (list(range(1, 9)), phases)}, meta)
+            "pitch": dict(PITCH, name=PITCH_NAME), "targets": targets, "checks": checks,
+            "hit_beats": "phase 4 (variants 0-2), phase 7 (variant 3)",
+            "carrier": f"{PITCH_NAME} pitch block, slots {PITCH['slots']}, 8 phases x 8 facings, delay 2"}
+    b2.save_state(STATE, {f"Hoplite_B2_Melee_{PITCH_NAME.capitalize()}_Phases": (list(range(1, 9)), phases)}, meta)
     labels = [f"{k}  {NAMES[k]}" for k in range(1, 9)]
     block = b1.render_views(ctx, STATE, phases, labels, ppm={"g1": ppm, "g3": ppm})
     approved = b2.approved_poses(ctx, *APPROVED)
     compare = b2.render_compare(ctx, STATE, approved, [f"approved f{f}" for f in APPROVED[1]],
                                 [p[1], p[3], p[4], p[8]], ["B2 1 guard", "B2 3 draw", "B2 4 thrust", "B2 8 strike"],
-                                ppm, "approved underarm thrust (arm only) vs B2 melee")
+                                ppm, f"approved underarm thrust (arm only) vs B2 melee, {PITCH_NAME} pitch")
     b1.PPM["mp4"] = 200.0
-    movie = b1.render_mp4(ctx, STATE, phases, [(k - 1, 3) for v in VARIANTS for k in v], loops=3, name="b2_melee")
+    movie = b1.render_mp4(ctx, STATE, phases, [(k - 1, 3) for v in VARIANTS for k in v], loops=3, name=f"b2_{STATE}")
     b1.write_render_manifest(STATE, [block, compare], {
-        "title": "Hoplite B2 melee, equipped, level pitch: underarm thrust 1-4, overhead stab 5-8",
+        "title": f"Hoplite B2 melee, equipped, {PITCH_NAME} pitch (carrier {PITCH['slots']}): underarm thrust 1-4, "
+                 f"overhead stab 5-8",
         "notes": ["Body: UAL1 Punch_Cross and UAL2 OverhandThrow for legs, pelvis and torso only, upright layer from "
-                  "the approved guard idle. Arms weapon-led: the right arm follows the spear, the left arm the shield.",
-                  f"Thrust: underarm grip at hip-to-waist height, shaft {UNDERARM['pitch_up_deg']:.0f} deg up, drawn back "
+                  "the approved guard idle. Arms weapon-led: the right arm follows the spear, the left arm the shield. "
+                  f"Pitch block: spear lines and gaze turned {PITCH['spear_deg']:+.0f} deg, chest {PITCH['chest_deg']:+.0f} "
+                  "deg from the level block.",
+                  f"Thrust: underarm grip at hip-to-waist height, shaft {UNDERARM['pitch_up_deg'] + PITCH['spear_deg']:.0f} "
+                  f"deg up, drawn back "
                   f"{-UNDERARM['along_shaft_m'][2]:.2f} / {-UNDERARM['along_shaft_m'][3]:.2f} m and driven "
-                  f"{UNDERARM['along_shaft_m'][4]:.2f} m past the guard along the shaft; the tip travels "
-                  f"{checks['tip_travel_px']['thrust_1_4']} px. Overhead: grip over the right shoulder, point down and "
-                  f"forward; the tip travels {checks['tip_travel_px']['overhead_7_8']} px.",
+                  f"{PITCH.get('thrust_m', UNDERARM['along_shaft_m'][4]):.2f} m past the guard along the shaft; the tip "
+                  f"travels "
+                  f"{checks['tip_travel_px']['thrust_1_4']} px. Overhead: grip over the right shoulder, shaft "
+                  f"{OVERHAND[7][1] + PITCH['spear_deg']:+.0f} / {OVERHAND[8][1] + PITCH['spear_deg']:+.0f} deg "
+                  f"(cocked / strike, + up); the tip travels {checks['tip_travel_px']['overhead_7_8']} px.",
                   f"Shield: rim {min(rims.values()):.2f}-{max(rims.values()):.2f} m high, facing forward turned "
                   f"{SHIELD['turn_left_deg']:.0f} deg left; held in the world through the thrust; in the overhead it "
                   f"turns with the chest ({', '.join(f'{k}: {v:.0%}' for k, v in SHIELD_TURN.items())}). "

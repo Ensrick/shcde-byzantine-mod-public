@@ -9,9 +9,8 @@ The Hoplite's animations, built in stages with the method in
 - **Stage B1, body motion (this folder, 2026-09-25):** every Pikeman state on the plain shared body,
   fitted to its exact phase budget. Arms and props are placeholders.
 - **Stage B2, equipped (in progress):** the uniform-scale base with helmet, cuirass, shield and spear;
-  weapon-led spear lines and the shield layer. Done: idle, walk, melee (level pitch). Still to come:
-  prop release in the deaths, the shovel, the arrow variant, celebrate, sit and the other two melee
-  pitch blocks.
+  weapon-led spear lines and the shield layer. Done: idle, walk, melee (all three pitch blocks). Still
+  to come: prop release in the deaths, the shovel, the arrow variant, celebrate and sit.
 
 ## B2 states
 
@@ -25,7 +24,9 @@ Each sheet ends with an approved-vs-new strip at the game camera (facings 1 and 
 |---|---|---|---|
 | Idle | `b2_idle.py` | approved carry pose plus a little breathing; spear butt kept 5 mm off the ground | `review/b2_idle_sheet.png`, `review/b2_idle_game_timing_40fps.mp4` |
 | Walk | `b2_walk.py` | spear vertical at the carry grip, riding the chest plus 15 % of the donor's hand swing | `review/b2_walk_sheet.png`, `review/b2_walk_game_timing_40fps.mp4` |
-| Melee, level pitch | `b2_melee.py` | underarm thrust 1-4 and overhead stab 5-8 on authored spear lines; shield guard | `review/b2_melee_sheet.png`, `review/b2_melee_game_timing_40fps.mp4` |
+| Melee, level (354-417) | `b2_melee.py` | underarm thrust 1-4 and overhead stab 5-8 on authored spear lines; shield guard | `review/b2_melee_sheet.png`, `review/b2_melee_game_timing_40fps.mp4` |
+| Melee, up (290-353) | `b2_melee.py -- up` | the same lines turned 20 deg up, chest 4 deg back, gaze 12 deg up, shield face 10 deg up | `review/b2_melee_up_sheet.png`, `review/b2_melee_up_game_timing_40fps.mp4` |
+| Melee, down (418-481) | `b2_melee.py -- down` | the same lines turned 20 deg down, chest 6 deg forward, gaze 15 deg down, grip 6 cm higher | `review/b2_melee_down_sheet.png`, `review/b2_melee_down_game_timing_40fps.mp4` |
 
 B2 method (`b2_common.py`, on top of `b1_common.py`):
 
@@ -106,8 +107,9 @@ because it redoes the ground calibration and the foot locks for the new proporti
 - **References on a new base:** resolved for B2. `references()` reads the guard idle migrated into the
   open base, and the skirt split uses the base's belt buckle height.
 - **B2 spear wrist (placeholder grip):** with the manifests' palm socket the shaft crosses the fist at
-  a hammer-grip angle, so the underarm guard and thrust need 37-72 deg of wrist bend and the overhead
-  45-60 deg (the cocked pose 1 deg). Grip-wrap's solved grip should lower this; the arm solve reruns
+  a hammer-grip angle, so the level block's underarm guard and thrust need 37-72 deg of wrist bend and
+  its overhead 45-60 deg (the cocked pose 1 deg); the thrust frame reaches 68 deg (up) and 86 deg
+  (down). Grip-wrap's solved grip should lower this; the arm solve reruns
   unchanged.
 - **B2 melee regrip:** phase 8 (overhand) leads straight into phase 3 (underarm) in the carrier's
   fourth variant, so the grip change happens between two frames.

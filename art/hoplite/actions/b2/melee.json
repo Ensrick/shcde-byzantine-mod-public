@@ -129,6 +129,13 @@
    "7": 0.09,
    "8": 0.0
   },
+  "pitch": {
+   "slots": "354-417",
+   "spear_deg": 0.0,
+   "chest_deg": 0.0,
+   "gaze_deg": 0.0,
+   "name": "level"
+  },
   "targets": {
    "1": {
     "grip": [
@@ -551,7 +558,7 @@
    "game_px_per_m": 57.37
   },
   "hit_beats": "phase 4 (variants 0-2), phase 7 (variant 3)",
-  "carrier": "level pitch block, 8 phases x 8 facings, delay 2 (pitch blocks follow in B2)"
+  "carrier": "level pitch block, slots 354-417, 8 phases x 8 facings, delay 2"
  },
  "actions": {
   "Hoplite_B2_Melee_Level_Phases": {
