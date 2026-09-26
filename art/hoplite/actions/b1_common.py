@@ -39,8 +39,11 @@ WORK = ACTIONS / "_work" / "b1"
 RIG = "Shared_Humanoid_CC0_Rig"
 TURNTABLE = "Shared_Humanoid_Height"
 FEET = "Male_Peasant_Feet"
-SKIRT_MESH = "Male_Peasant_Body"   # torso and tunic; its vertices below BELT_Z (rest, armature m) are the skirt
-BELT_Z = 1.0
+SKIRT_MESH = "Male_Peasant_Body"   # torso and tunic; its vertices below the belt (rest, armature m) are the skirt
+BELT_Z = 1.0                       # plain base; the uniform base uses its buckle's rest height
+BUCKLE_MESH = "Shared_Humanoid_Rectangular_Buckle"
+HELMET = "Byzantine_Fitted_Helmet"
+GUARD_IDLE = "Byzantine_Spear_Guard_Idle"
 FPS = 30
 GROUND_Z = -0.004
 CONTACT_Z = GROUND_Z + 0.001      # a planted sole rests 1 mm above the review ground
@@ -87,6 +90,14 @@ BODY = sorted(b for b, r in REGION.items() if r != "fingers")
 
 # --------------------------------------------------------------------------- scene and donors
 
+def _under(obj, root):
+    while obj.parent is not None:
+        if obj.parent == root:
+            return True
+        obj = obj.parent
+    return False
+
+
 class Ctx:
     """Everything a builder needs from the open base file."""
 
@@ -95,10 +106,16 @@ class Ctx:
         scene.render.fps, scene.render.fps_base = FPS, 1.0
         self.scene = scene
         self.base_path = bpy.data.filepath
+        height = bpy.data.objects.get(TURNTABLE)
+        self.uniform = bool(height and "baked_height_scale" in height)   # the uniform-scale base
         self.rig = bpy.data.objects[RIG]
         self.turntable = bpy.data.objects[TURNTABLE]
         self.feet = bpy.data.objects[FEET]
-        self.meshes = [o for o in bpy.data.objects if o.type == "MESH" and o.parent == self.rig]
+        # everything under the rig renders and frames the camera: skinned body and garments, plus rigid
+        # props bone-parented to it (spear, shield and its band, helmet) on the equipped base
+        self.meshes = [o for o in bpy.data.objects if o.type == "MESH" and _under(o, self.rig)]
+        self.skinned = [o for o in self.meshes if any(m.type == "ARMATURE" for m in o.modifiers)]
+        self.props = {o.name: o for o in self.meshes if o.parent == self.rig and o.parent_type == "BONE"}
         self.ground = bpy.data.objects.get("Ground")
         # The base opens on its saved source pose; its finger rotations are the protected hand pose.
         scene.frame_set(scene.frame_current)
@@ -110,12 +127,17 @@ class Ctx:
                 pb.rotation_quaternion = q
         rest = [v.co.copy() for v in self.feet.data.vertices]
         self.sole_side = {"l": np.array([c.x > 0.015 for c in rest]), "r": np.array([c.x < -0.015 for c in rest])}
-        # Solid body for ground checks: the tunic skirt (body-mesh vertices below the belt) is cloth
-        # skinned to the pelvis and thighs; it cannot fold on the ground, so it is checked separately.
+        # Solid body for ground checks: skinned meshes and the helmet. The tunic skirt (body-mesh vertices
+        # below the belt) is cloth skinned to the pelvis and thighs; it cannot fold on the ground, so it
+        # is checked separately. The belt height is the buckle's rest height where the base has one.
+        buckle = bpy.data.objects.get(BUCKLE_MESH)
+        self.belt_z = (sum(v.co.z for v in buckle.data.vertices) / len(buckle.data.vertices)
+                       if buckle and self.uniform else BELT_Z)
+        self.solid_objects = self.skinned + [o for n, o in self.props.items() if n == HELMET]
         self.solid = {}
-        for obj in self.meshes:
+        for obj in self.skinned:
             if obj.name == SKIRT_MESH:
-                self.solid[obj.name] = np.array([v.co.z > BELT_Z for v in obj.data.vertices])
+                self.solid[obj.name] = np.array([v.co.z > self.belt_z for v in obj.data.vertices])
         self.donors = {}
 
     def donor(self, lib):
@@ -300,6 +322,30 @@ def upright(ctx, ref, targets):
     return pres, report
 
 
+def upright_full(ctx, ref, chain_rot):
+    """Pre-rotations that give each spine, neck and head bone of `ref` the approved guard idle's full
+    armature-space orientation (forward tilt, side tilt and turn), from the pelvis up. The donor then
+    adds only its motion around `ref` on top (playbook 5.3). B2 uses this: matching the forward tilt
+    alone left Idle_Shield_Loop's shield-guard chest turn (29 deg) and side tilt (11 deg), which read as
+    a bowed back from the side and tilted the spear. Returns ({bone: pre}, report)."""
+    rig = ctx.rig
+    apply_pose(ctx, ref)
+    before = {"lean": round(lean_deg(rig), 2), "gaze": round(gaze_pitch_deg(rig), 2)}
+    pres, turns = {}, {}
+    for b in UPRIGHT_CHAIN:
+        pb = rig.pose.bones[b]
+        turn = chain_rot[b] @ pb.matrix.to_quaternion().inverted()
+        frame = parent_frame(rig, b).to_quaternion()
+        pre = frame.inverted() @ turn @ frame
+        pb.rotation_quaternion = pre @ pb.rotation_quaternion
+        bpy.context.view_layer.update()
+        pres[b] = pre
+        turns[b] = round(math.degrees(turn.angle), 2)
+    report = {"turn_deg": turns, "lean_before": before["lean"], "gaze_before": before["gaze"],
+              "lean_after": round(lean_deg(rig), 2), "gaze_after": round(gaze_pitch_deg(rig), 2)}
+    return pres, report
+
+
 def set_lean(ctx, pose, target, gaze_target=None, split=(0.30, 0.35, 0.35)):
     """The playbook's "lean forward / back" edit: bend spine_01-03 (30/35/35 %) about the side-to-side
     axis until the lean is `target` degrees, then turn the head back to `gaze_target` pitch."""
@@ -381,14 +427,17 @@ def references(ctx):
     - calibration: the world Z shift that puts the canonical staggered stance's soles on the ground.
     The canonical stance is UAL2 Idle_Shield_Loop's reference frame; UAL1 Punch_Cross, Hit_Chest and
     Death01 stand on the same feet (Stage A: within 7 mm)."""
-    with bpy.data.libraries.load(str(SPEARMAN), link=False) as (_src, dst):
-        dst.actions = ["Byzantine_Spear_Guard_Idle"]
-    guard = dst.actions[0]
-    guard.name = "B1_REF_Guard_Idle"
+    guard = bpy.data.actions.get(GUARD_IDLE)       # the equipped base carries its own migrated copy
+    if guard is None:
+        with bpy.data.libraries.load(str(SPEARMAN), link=False) as (_src, dst):
+            dst.actions = [GUARD_IDLE]
+        guard = dst.actions[0]
+        guard.name = "B1_REF_Guard_Idle"
     pose = sample(ctx, guard, [16])[0]
     apply_pose(ctx, pose)
     lean_target, gaze_target = lean_deg(ctx.rig), gaze_pitch_deg(ctx.rig)
     tilt = {b: sagittal_deg(ctx.rig, b) for b in UPRIGHT_CHAIN}
+    chain_rot = {b: ctx.rig.pose.bones[b].matrix.to_quaternion() for b in UPRIGHT_CHAIN}
     arms = {n: pose[n][0].copy() for n in BODY if REGION[n] in ("arm_r", "arm_l")}
     action, first, last = ctx.retarget("UAL2", "Idle_Shield_Loop")
     poses = sample(ctx, action, range(first, last + 1))
@@ -401,8 +450,9 @@ def references(ctx):
     apply_pose(ctx, stance)
     mw = ctx.rig.matrix_world
     ankles = {s: list(mw @ ctx.rig.pose.bones[f"foot_{s}"].head) for s in "lr"}
-    return {"lean_target": lean_target, "gaze_target": gaze_target, "tilt_targets": tilt, "arms": arms,
-            "calibration_dz": dz, "canonical_ref_frame": ref_i, "canonical_ankles": ankles, "stance_pose": stance}
+    return {"lean_target": lean_target, "gaze_target": gaze_target, "tilt_targets": tilt, "chain_rot": chain_rot,
+            "arms": arms, "guard_pose": pose, "calibration_dz": dz, "canonical_ref_frame": ref_i,
+            "canonical_ankles": ankles, "stance_pose": stance}
 
 
 def calibrate(ctx, poses, dz):
@@ -682,7 +732,7 @@ def body_floor(ctx, poses):
     for pose in poses:
         apply_pose(ctx, pose)
         per = {}
-        for obj in ctx.meshes:
+        for obj in ctx.solid_objects:
             co = ac.world_mesh(obj)[0]
             mask = ctx.solid.get(obj.name)
             per[obj.name] = float((co[mask] if mask is not None else co)[:, 2].min())
@@ -709,7 +759,7 @@ def body_floor(ctx, poses):
 
 def _solid_points(ctx):
     parts = []
-    for obj in ctx.meshes:
+    for obj in ctx.solid_objects:
         co = ac.world_mesh(obj)[0]
         mask = ctx.solid.get(obj.name)
         parts.append(co[mask] if mask is not None else co)
@@ -717,7 +767,7 @@ def _solid_points(ctx):
 
 
 def skirt_low(ctx):
-    obj = next(o for o in ctx.meshes if o.name == SKIRT_MESH)
+    obj = next(o for o in ctx.skinned if o.name == SKIRT_MESH)
     return float(ac.world_mesh(obj)[0][~ctx.solid[SKIRT_MESH]][:, 2].min())
 
 

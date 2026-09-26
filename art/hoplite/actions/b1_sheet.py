@@ -49,19 +49,31 @@ def cell(path, scale, background, pivot):
 
 def block_image(block, start, stop, heading):
     rows = []
+    if "custom_rows" in block:                       # e.g. approved-vs-new strips: own labels per row
+        for row in block["custom_rows"]:
+            background = BG_GAME if row.get("bg") == "game" else BG_3Q
+            cells = [cell(p, row.get("scale", 1), background, row.get("pivot")) for p in row["paths"][start:stop]]
+            rows.append((row["label"], cells, row["labels"][start:stop]))
+        return _compose(rows, heading)
     for view, scale, background, names in ROWS:
         if view not in block["views"]:
             continue
         v = block["views"][view]
-        rows.append((names, [cell(p, scale, background, v["pivot_px"]) for p in v["paths"][start:stop]]))
-    labels = block["labels"][start:stop]
-    width = GUTTER + max(sum(c.width for c in cells) + PAD * (len(cells) - 1) for _n, cells in rows) + PAD
-    height = 34 + sum(max(c.height for c in cells) + 22 + PAD for _n, cells in rows)
+        names = [n if "px/m" not in n else (f"{v['px_per_m']:.0f} px/m" if scale == 1 else f"{v['px_per_m']:.1f} px/m, 3x")
+                 for n in names]
+        cells = [cell(p, scale, background, v["pivot_px"]) for p in v["paths"][start:stop]]
+        rows.append((names, cells, block["labels"][start:stop]))
+    return _compose(rows, heading)
+
+
+def _compose(rows, heading):
+    width = GUTTER + max(sum(c.width for c in cells) + PAD * (len(cells) - 1) for _n, cells, _l in rows) + PAD
+    height = 34 + sum(max(c.height for c in cells) + 22 + PAD for _n, cells, _l in rows)
     img = Image.new("RGBA", (width, height), BG + (255,))
     d = ImageDraw.Draw(img)
     d.text((PAD, 6), heading, font=F_HEAD, fill=ACCENT)
     y = 34
-    for names, cells in rows:
+    for names, cells, labels in rows:
         row_h = max(c.height for c in cells)
         for i, line in enumerate(names):
             d.text((PAD, y + 4 + 17 * i), line, font=F_SMALL, fill=MUTED)
@@ -77,14 +89,15 @@ def block_image(block, start, stop, heading):
 
 def main():
     state = sys.argv[1]
-    spec = json.loads((HERE / "_work" / "b1" / state / "sheet.json").read_text(encoding="utf-8"))
+    stage = sys.argv[2] if len(sys.argv) > 2 else "b1"
+    spec = json.loads((HERE / "_work" / stage / state / "sheet.json").read_text(encoding="utf-8"))
     per_row = spec.get("per_row", 16)
     parts = []
     for block in spec["blocks"]:
-        count = len(block["labels"])
+        count = len(block["custom_rows"][0]["paths"]) if "custom_rows" in block else len(block["labels"])
         for start in range(0, count, per_row):
             stop = min(count, start + per_row)
-            name = block.get("heading", block["tag"])
+            name = block.get("heading", block.get("tag", ""))
             parts.append(block_image(block, start, stop, f"{name}: {start + 1}-{stop} of {count}"))
     notes = spec.get("notes", [])
     head_h = 46 + 20 * len(notes) + 10
@@ -98,7 +111,7 @@ def main():
     for p in parts:
         sheet.alpha_composite(p, (0, y))
         y += p.height + 4
-    out = HERE / "review" / f"{state}_sheet.png"
+    out = HERE / "review" / (f"{state}_sheet.png" if stage == "b1" else f"{stage}_{state}_sheet.png")
     out.parent.mkdir(exist_ok=True)
     sheet.convert("RGB").save(out, optimize=True)
     print("wrote", out, sheet.size)

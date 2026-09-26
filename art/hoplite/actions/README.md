@@ -8,9 +8,43 @@ The Hoplite's animations, built in stages with the method in
   `audition/`.
 - **Stage B1, body motion (this folder, 2026-09-25):** every Pikeman state on the plain shared body,
   fitted to its exact phase budget. Arms and props are placeholders.
-- **Stage B2, still to come:** the uniform-scale base and the solved grip, the weapon-led spear
-  lines, the shield layer, prop release in the deaths, the shovel, the arrow variant, and the three
-  melee pitch blocks.
+- **Stage B2, equipped (in progress):** the uniform-scale base with helmet, cuirass, shield and spear;
+  weapon-led spear lines and the shield layer. Done: idle, walk, melee (level pitch). Still to come:
+  prop release in the deaths, the shovel, the arrow variant, celebrate, sit and the other two melee
+  pitch blocks.
+
+## B2 states
+
+Every B2 builder opens
+`art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend`,
+writes `b2/<state>.json` (sources, keeps, spear and shield targets, checks) and renders into
+`_work/b2/`; `py -3 art/hoplite/actions/b1_sheet.py <state> b2` composes `review/b2_<state>_sheet.png`.
+Each sheet ends with an approved-vs-new strip at the game camera (facings 1 and 3, same scale).
+
+| State | Builder | Arms | Review |
+|---|---|---|---|
+| Idle | `b2_idle.py` | approved carry pose plus a little breathing; spear butt kept 5 mm off the ground | `review/b2_idle_sheet.png`, `review/b2_idle_game_timing_40fps.mp4` |
+| Walk | `b2_walk.py` | spear vertical at the carry grip, riding the chest plus 15 % of the donor's hand swing | `review/b2_walk_sheet.png`, `review/b2_walk_game_timing_40fps.mp4` |
+| Melee, level pitch | `b2_melee.py` | underarm thrust 1-4 and overhead stab 5-8 on authored spear lines; shield guard | `review/b2_melee_sheet.png`, `review/b2_melee_game_timing_40fps.mp4` |
+
+B2 method (`b2_common.py`, on top of `b1_common.py`):
+
+- **Scale:** one game scale for every state, 57.37 px/m: the approved guard idle's helmet top sits
+  84.5 px above the pivot, like the native Pikeman's.
+- **Upright layer:** `upright_full` gives spine, neck and head the approved guard idle's full
+  orientation (tilt, side tilt and turn). The melee sets its chest pitch against the approved chest
+  (`set_chest_pitch`), so the fighting crouch does not tip the chest forward; phase 1 matches the
+  approved chest, neck, head and right clavicle to 0.0 deg.
+- **Spear:** moved onto the manifests' palm socket (`attach_spear_to_palm`). A state authors the
+  spear's grip point and shaft direction; the right arm is solved to it. Near the rest pose
+  (idle, walk) `place_spear` re-aims the donor arm; far from it (melee) `place_spear_ik` solves the arm
+  analytically: hinge elbow, forearm twist up to 100 deg, the shaft roll and elbow swivel searched for
+  the least wrist bend, with a torso and head clearance cost. Swapping in grip-wrap's grip changes only
+  the palm socket; the spear lines stay.
+- **Shield:** `place_shield` puts the strap socket at an authored centre and facing, with the upper arm
+  rolled so the elbow bends as a hinge.
+- **Checks:** `prop_overlaps` counts triangle intersections of the spear and shield with the body, the
+  other arm and each other (the spear's own grip hand is reported apart).
 
 ## B1 states
 
@@ -69,7 +103,11 @@ because it redoes the ground calibration and the foot locks for the new proporti
   knees when sitting. This needs a garment fix; animation can't solve it.
 - **Walk stride:** the ground moves 1.31 m per 16-phase cycle. The carrier covers two tiles per
   cycle, and the tile size at our render scale is not measured yet.
-- **References on a new base:** the upright targets come from the approved guard idle in
-  `shared_spearman.blend`, measured in the old rig's armature space. On the uniform-scale base,
-  measure them from its migrated guard idle, and move `BELT_Z` (the skirt split, 1.0 m at rest) to
-  the new rest heights.
+- **References on a new base:** resolved for B2. `references()` reads the guard idle migrated into the
+  open base, and the skirt split uses the base's belt buckle height.
+- **B2 spear wrist (placeholder grip):** with the manifests' palm socket the shaft crosses the fist at
+  a hammer-grip angle, so the underarm guard and thrust need 37-72 deg of wrist bend and the overhead
+  45-60 deg (the cocked pose 1 deg). Grip-wrap's solved grip should lower this; the arm solve reruns
+  unchanged.
+- **B2 melee regrip:** phase 8 (overhand) leads straight into phase 3 (underarm) in the carrier's
+  fourth variant, so the grip change happens between two frames.
