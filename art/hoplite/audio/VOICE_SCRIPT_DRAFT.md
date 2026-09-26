@@ -13,12 +13,14 @@ The Hoplite uses the Pikeman carrier. The installed game's `Stronghold Crusader 
 | `Pike_ATKS` | 4 | Attack response, probably when ordered against a stronger target | **Provisional** interpretation of `S`; verify native category and target-strength rule. Lines are safe as general defensive attack responses. |
 | `Pike_ATKW` | 4 | Attack response, probably when ordered against a weaker target | **Provisional** interpretation of `W`; verify native category and target-strength rule. Lines are safe as general assertive attack responses. |
 | `Pike_Disband` | 1 | Dismiss/disband | Strong inference from filename; exact in-game trigger not audited. |
-| `Pike_Ladder` | 3 | Ladder order | Filename confirms a speech family, but current Pikeman carrier research says it has **no ladder-climb animation state**. The author's requested ladder feature may need a new trigger as well as art. |
+| `Pike_Ladder` | 3 | Future Hoplite ladder order | Files exist, but the native Pikeman speech table points its ladder rows to `Spear_Ladder`, and the Pikeman has no ladder-climb animation state. Keep these as proposed custom Hoplite lines. |
 | `Pike_Moat` | 3 | Moat-work order | Strong inference; use neutral wording because the same animation block plays forward for digging and backward for filling. Exact speech trigger not audited. |
 
 Selection lines and most attack lines within a family are **alternate takes**, not distinct, known commands. Movement is an exception: `M5` is chosen for long-distance orders. The actor should leave roughly 100–200 ms of clean lead and tail, keep each line short enough for a game bark, and pronounce **Πόλη** as a proper name for Constantinople.
 
-## Required carrier slots — 26 WAVs
+## Installed carrier filenames — 26 WAVs
+
+The three `Pike_Ladder` filenames below are useful recordings for a future Hoplite ladder feature, but the native Pikeman speech table does **not** route to them. The other 23 names appear in native speech categories, although their individual order paths are not all audited. Hoplite-only playback still needs an exact-identity audio hook.
 
 | Existing carrier slot | New recording | Greek line with direction | English meaning |
 | --- | --- | --- | --- |
@@ -63,9 +65,9 @@ These should use the game's speech channel and respect mute, pause, and existing
 ## Items to verify with the author or a silent native queue audit
 
 1. Do `ATKS` and `ATKW` actually distinguish a stronger and weaker target for the Pikeman, and what is the exact comparison? The spelling alone does not prove the condition. The script works as two general attack groups if the distinction differs.
-2. Do `Pike_Ladder1–3.wav` ever queue in the current game, or does the requested Hoplite ladder behavior need a new speech trigger along with its new animation? The Pikeman animation audit says no climb state.
+2. The native Pikeman table references `Spear_Ladder1–3.wav`, not `Pike_Ladder1–3.wav`; whether any ladder speech event is queued for this carrier needs a silent native order audit. A Hoplite ladder behavior will need its own animation and exact-identity speech trigger.
 3. Are `Pike_Moat1–3.wav` used for both dig and fill orders? The wording above deliberately fits either.
-4. Does the author want the two extra hire/victory barks? They are written but are not part of the confirmed 26-file replacement inventory.
+4. Recruitment and victory are proposed custom barks, outside the native Pikeman speech table; implement and verify their exact Hoplite-only triggers before expecting them in-game.
 5. A native Pike-specific selection/order audit should log the queued filenames and speech categories for an exact Hoplite and ordinary Pikeman in a mixed selection before implementation, so ordinary Pikemen retain their original voices.
 
 ## Research notes
