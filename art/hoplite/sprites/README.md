@@ -81,9 +81,12 @@ slot: `body_pikeman-N`, and `body_pikeman-Nx` for the walk alternates.
 **Props placed per phase (deaths, sit).** Where a state saves its spear and shield transforms
 (`props_armature_space_4x4_row_major`), the renderer applies them (`"extras": "props"` in the config).
 For the deaths it also rebuilds the arrow and the phase-24 blood pool with `b2_death.py`'s own functions
-and saved parameters; the blood pool casts no shadow. Smoke-tested on 6 death frames and 2 sit frames
-(celebrate needs nothing extra, 2 frames). The dig's shovel and soil (`objects_armature_space_4x4_row_major`,
-built by `b2_dig.py`) are not supported yet: the renderer refuses the block with a message.
+and saved parameters; the blood pool casts no shadow. The dig (`"extras": "dig"`) rebuilds the shovel
+(from the saved `shovel` parameters) and the soil with `b2_dig.py`'s constructors and applies every
+object's saved per-phase frame and visibility through `b2_common.PhaseObjects`, as the builder renders
+them. Smoke tests: 6 death frames, 2 sit, 2 celebrate (nothing extra needed), 4 dig. The manifests
+record the SHA-256 of `b2_death.py` and `b2_dig.py`, since their module constants (the soil sizes) are
+used as they stand.
 
 ## Checks (`index/validation.json`)
 
@@ -114,7 +117,7 @@ The Hoplite matches the Pikeman's body height; only the upright spear makes his 
 - **Team-colour region** (provisional: the shield face).
 - **The final action set:** celebrate, sit and dig are now in `../actions/b2/`. The final grip and the
   skirt fix are still to come, and they change every pose. Then rerun the whole unit (about 2.4 s per
-  frame, about 50 min for 1,270). Dig support (shovel and soil) is to be added before that run.
+  frame, about 50 min for 1,270). Every state is supported now.
 - **Spear readability:** the shaft is about 1 px wide at native size. It reads, but is faint at facings
   1 and 5. The playbook's render-copy shaft thickening is available but not applied.
 - **Canvas for deaths:** in the smoke test, corpse frames came within 21 px of the 384 px canvas edge.

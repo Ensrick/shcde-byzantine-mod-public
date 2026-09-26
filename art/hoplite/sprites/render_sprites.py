@@ -481,6 +481,36 @@ class PropExtras:
         bpy.context.view_layer.update()
 
 
+class DigExtras:
+    """The dig's shovel and soil, rebuilt with b2_dig's own constructors (the shovel from the SHOVEL
+    parameters saved in the state JSON), and the per-phase frames of the shovel, the slung shield and
+    spear and the soil, applied through b2_common.PhaseObjects exactly as the builder renders them."""
+
+    def __init__(self, ctx, meta, poses):
+        import b2_dig as d
+        d.SHOVEL = meta["shovel"]
+        self.phases = sorted(poses)
+        shovel = d.make_shovel(ctx)
+        lump = d.make_blob(ctx, "B2_Soil_Lump", d.SOIL["lump"], 3)
+        clods = [d.make_blob(ctx, f"B2_Soil_Clod_{j}", (0.035 + 0.01 * (j % 3),) * 3, 10 + j)
+                 for j in range(d.SOIL["clods"])]
+        by_name = {"B2_Shovel": shovel, "B2_Soil_Lump": lump, b2.SPEAR: ctx.props[b2.SPEAR],
+                   b2.SHIELD: ctx.props[b2.SHIELD], **{f"B2_Soil_Clod_{j}": c for j, c in enumerate(clods)}}
+        rows = meta["objects_armature_space_4x4_row_major"]
+        assert set(rows) == set(by_name), (sorted(rows), sorted(by_name))
+        mats = {by_name[n]: [Matrix([v[0:4], v[4:8], v[8:12], v[12:16]]) for v in seq] for n, seq in rows.items()}
+        assert all(len(seq) == len(self.phases) for seq in mats.values())
+        visible = {by_name[n]: flags for n, flags in meta["visible"].items()}
+        self.hook = b2.PhaseObjects(ctx, mats, visible)
+        self.made = [shovel, lump] + clods
+
+    def __call__(self, phase):
+        self.hook(self.phases.index(phase))
+
+    def restore(self):
+        self.hook.restore(hide=self.made)
+
+
 # --------------------------------------------------------------------------- main
 
 def fingerprint(cfg, preset, samples, block_meta, extra):
@@ -536,7 +566,9 @@ def main():
               "palm_socket": b2.PALM, "spear_moved_to_palm_mm": moved, "camera": cam.info(),
               "render": dict(cfg["render"], samples=samples), "shadow": cfg["shadow"], "mask": cfg["mask"],
               "team_colour": {"status": cfg["team_colour"]["status"], "regions": regions, "neutral": neutral},
-              "atlas_pixels_per_unit": cfg["atlas"]["pixels_per_unit"], "blender": bpy.app.version_string}
+              "atlas_pixels_per_unit": cfg["atlas"]["pixels_per_unit"], "blender": bpy.app.version_string,
+              # the builders whose constructors rebuild per-state objects (arrow, blood, shovel, soil)
+              "b2_death_sha256": sha256(ACTIONS / "b2_death.py"), "b2_dig_sha256": sha256(ACTIONS / "b2_dig.py")}
     print("## setup", json.dumps({k: common[k] for k in ("camera", "team_colour", "spear_moved_to_palm_mm")}))
 
     groups = {}
@@ -555,8 +587,10 @@ def main():
                 kind = cfg["blocks"][block].get("extras")
                 if kind == "props":
                     extras[block] = PropExtras(ctx, cache[block][2], cache[block][0])
+                elif kind == "dig":
+                    extras[block] = DigExtras(ctx, cache[block][2], cache[block][0])
                 elif kind is not None:
-                    raise SystemExit(f"{block}: extras '{kind}' not supported yet (dig needs b2_dig's shovel and soil)")
+                    raise SystemExit(f"{block}: unknown extras '{kind}'")
             poses, bmeta, _meta = cache[block]
             for phase, facing, slot in frames:
                 assert phase in poses, f"{block}: no phase {phase} in {bmeta['action']} ({sorted(poses)})"
