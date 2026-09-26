@@ -125,3 +125,10 @@
 - Review: `art/sentinel/review/run_sheet.png` and `run_game_timing_40fps.mp4` (96 frames at 40 fps, two cycles). The sheet shows game facings 1 and 3 and three-quarter keys.
 - Validation: 16 moving body bones, 0 mm drift in both source planted intervals, 1 mm minimum sole clearance, 0.3/1.0 mm maximum left/right elbow step relative to the chest, and 32.37° maximum 32-sample joint step.
 - Choice: a trial at the carrier's inferred two-substep travel produced an overextended airborne split; the final B3 jog body keeps its grounded 1.704 m source stride. Game run movement may be faster, so foot matching needs live preview. The offline review holds primary phases for two updates and `x` poses for one. No game was launched; no sprites or team colour were made.
+
+## Fourth list, 3. Sentinel alert and rest idles — complete
+
+- Added `Sentinel_Idle_Shared` for the Archer's alert and rest states. Both states address the same front-facing slots 688–703, so one 16-phase side-on guard pose sequence serves their different timing tables. The bow remains low in the left hand, the right hand rests at the hip quiver, and the back shield stays strapped on. Breath and a small head glance involve the torso, neck, head and arms.
+- Review: `art/sentinel/review/idle_sheet.png` and `idle_game_timing_40fps.mp4` (754 frames at 40 fps): a 34-entry even alert table at six updates per entry, then a representative 110-entry rest table at five updates per entry including its long phase-1 hold. The sheet shows game facings 1 and 3 and three-quarter keys; the carrier itself requests only the front-facing art.
+- Validation: planted feet drift 0 mm, 1 mm sole clearance, 0° loop seam, 0.99° maximum phase step, and 0.8/1.0 mm maximum left/right elbow step. Both endpoint body poses match the B3 shot's draw phase 1 exactly; the carried bow's handoff is within 0.0002 mm and 0°.
+- Choice: the exact one-of-eight rest playback variant is not settled offline, so the MP4 uses its measured 110-entry length, phase-1 hold and 1–16–1 gesture. No game was launched; no sprites or team colour were made.

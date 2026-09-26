@@ -1,0 +1,39 @@
+{
+  "state": "idle",
+  "action": "Sentinel_Idle_Shared",
+  "carrier": {
+    "slots": "688-703",
+    "phases": 16,
+    "facings": 1,
+    "alert_updates_per_entry": 6,
+    "rest_updates_per_entry": 5,
+    "alert_even_entries": 34,
+    "rest_table_entries": 110
+  },
+  "B3_draw_1_handoff": {
+    "max_body_local_rotation_deg": 0.0,
+    "bow_position_error_mm": 0.0002,
+    "bow_orientation_error_deg": 0.0
+  },
+  "metrics": {
+    "samples": 16,
+    "active_body_bones": 4,
+    "max_step_deg": 0.99,
+    "loop_seam_deg": 0.0,
+    "left_elbow": {
+      "step_mm_max": 0.8,
+      "kink_mm_max": 0.4,
+      "seam_step_mm": 0.0
+    },
+    "right_elbow": {
+      "step_mm_max": 1.0,
+      "kink_mm_max": 0.5,
+      "seam_step_mm": 0.0
+    },
+    "feet": {
+      "planted_drift_mm": 0.0,
+      "sole_min_mm": 1.0,
+      "note": "pelvis and all leg/foot bones exactly fixed at the B3 draw-1 stance"
+    }
+  }
+}
