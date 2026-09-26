@@ -90,3 +90,10 @@
 - Review: `art/fire_siphoner/review/walk_sheet.png` and `walk_game_timing_40fps.mp4` (96 frames at 40 fps, two cycles). The sheet shows game facings 1 and 3 at 57.37 px/m plus three-quarter keys.
 - Validation: 16 moving body bones, 0 mm planted drift, 1.0 mm minimum sole clearance, 24.82° largest 32-sample joint step, right/left elbow steps 0.0/0.4 mm, right wrist and knuckle error 0°, left wrist 7.88°, support-grip miss 0 mm. The stride is 1.284 m per 1.2-second native cycle.
 - Choice: the stock walk and `x` display cadence has only been inferred offline. The review holds each primary pose for two updates and each `x` for one to approximate three updates per phase. No game was launched; no team colour or sprites were made.
+
+## Third list, 2. Fire Siphoner alert idle — complete
+
+- Added `Fire_Siphoner_Alert` for Fire Thrower idle phases 1–16: a guarded two-hand siphon hold, tiny breath, and eased left/right head glances. Both phase 1 and phase 16 are exactly the existing relaxed rest's phase 16, so either carrier loop can join it.
+- Review: `art/fire_siphoner/review/alert_sheet.png` and `alert_game_timing_40fps.mp4` (412 frames at 40 fps). The sheet has game facings 1 and 3 and three-quarter keys. The movie follows the carrier's even and odd parity tables, 288 and 124 updates respectively, including their holds and backward steps.
+- Validation: 14 moving body bones, 0 mm planted foot drift and support-grip miss, 1.1 mm minimum sole clearance, 4.52° maximum phase step, 0° alert loop seam and rest join, 0° right wrist/knuckle error, 7.79° maximum left wrist bend.
+- Choice: the glances are 6° left and 7° right, intentionally small at sprite size to follow the author's subtle-idle direction. Native table timing comes from offline analysis; no game was launched or sprites made.

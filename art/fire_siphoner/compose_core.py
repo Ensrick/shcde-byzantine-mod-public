@@ -32,7 +32,7 @@ for label,imgs in rows:
     for i,(frame,im) in enumerate(zip(m['keys'],imgs)):
         x=20+i*(cell_w+10)+(cell_w-im.width)//2
         sheet.paste(im,(x,y))
-        caption=f'{(frame-1)//2:02d}' + ('x' if frame%2==0 else '')
+        caption=(f'{(frame-1)//2:02d}' + ('x' if frame%2==0 else '')) if state=='walk' else f'{frame:02d}'
         draw.text((x,y+row_h+2),caption,font=small,fill=(221,214,201))
     y+=row_h+27
 out=HERE/'review'/f'{state}_sheet.png'

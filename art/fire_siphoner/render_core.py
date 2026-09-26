@@ -9,7 +9,7 @@ import core_common as c
 import gear_kit as gk
 
 state = sys.argv[sys.argv.index('--')+1] if '--' in sys.argv else 'walk'
-assert state == 'walk'
+assert state in ('walk','alert')
 scene = c.bpy.context.scene
 review = c.HERE/'review'
 work = c.HERE/'_work'/state
@@ -67,12 +67,14 @@ def movie(paths,counts,size):
     return str(out),t-1
 
 
-name='Fire_Siphoner_Walk';keys=[1,7,13,19,25,31]
+name={'walk':'Fire_Siphoner_Walk','alert':'Fire_Siphoner_Alert'}[state]
+keys=[1,7,13,19,25,31] if state=='walk' else [1,4,7,10,13,16]
+last_frame=32 if state=='walk' else 16
 c.ac.play(c.RIG,c.bpy.data.actions[name])
 views={'3q':{},'g1':{},'g3':{}}
 cam,size=camera('3q',4.1,130.0)
 paths=[]
-for frame in range(1,33):
+for frame in range(1,last_frame+1):
     scene.frame_set(frame)
     path=work/f'3q_{frame:02d}.png';c.backup(path)
     gk.render_png(cam,path,size);paths.append(str(path))
@@ -83,11 +85,27 @@ for view in ('g1','g3'):
         scene.frame_set(frame)
         path=work/f'{view}_{frame:02d}.png';c.backup(path)
         gk.render_png(cam,path,game_size);views[view][str(frame)]=str(path)
-counts=[2 if i%2==1 else 1 for i in range(1,33)]
-mp4,frames=movie(paths*2,counts*2,size)
+if state=='walk':
+    counts=[2 if i%2==1 else 1 for i in range(1,33)]
+    movie_paths,movie_counts=paths*2,counts*2
+    carrier={'updates_primary':2,'updates_x':1,'fps':40,
+             'cadence_note':'3 updates per native walk phase inferred offline'}
+else:
+    # Signed-byte tables at RVA 0x330780 and 0x330698, including their holds
+    # and backward steps. Every entry lasts four native updates.
+    even=[1,1,1,1,2,3,4,5,6,7,8,9,9,8,8,9,9,8,8,9,9,10,10,10,
+          9,9,8,8,9,9,10,10,11,12,13,14,15,16,15,14,13,12,11,10,
+          10,9,9,9,8,8,9,9,10,10,9,9,8,8,7,6,5,4,3,2,1,1,1,1,1,1,1,1]
+    odd=[1,1,1,1,1,1,1,2,3,4,5,6,7,8,9,9,9,9,9,9,9,9,9,9,
+         10,11,12,13,14,15,16]
+    assert len(even)==72 and len(odd)==31
+    movie_paths=[paths[p-1] for p in even+odd]
+    movie_counts=[4]*len(movie_paths)
+    carrier={'even_table':even,'odd_table':odd,'updates_per_entry':4,
+             'even_updates':288,'odd_updates':124,'fps':40}
+mp4,frames=movie(movie_paths,movie_counts,size)
 manifest={'state':state,'action':name,'keys':keys,'views':views,
-          'carrier':{'updates_primary':2,'updates_x':1,'fps':40,
-                     'cadence_note':'3 updates per native walk phase inferred offline'},
+          'carrier':carrier,
           'movie':mp4,'movie_frames':frames}
 out=work/'review_manifest.json';c.backup(out)
 out.write_text(json.dumps(manifest,indent=2),encoding='utf8')

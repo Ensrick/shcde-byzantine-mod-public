@@ -1,0 +1,102 @@
+{
+  "action": "Fire_Siphoner_Alert",
+  "carrier": {
+    "slots": "640-655",
+    "phases": "1-16",
+    "facings": 1,
+    "updates_per_table_entry": 4,
+    "even_table_entries": 72,
+    "odd_table_entries": 31
+  },
+  "source": "rest phase 16, subtle keyed breathing and two glances",
+  "glance_deg": [
+    0.0,
+    0.0,
+    3.0,
+    6.0,
+    6.0,
+    6.0,
+    3.0,
+    0.0,
+    -3.5,
+    -7.0,
+    -7.0,
+    -7.0,
+    -3.5,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "metrics": {
+    "samples": 16,
+    "active_body_bones": 14,
+    "max_step_deg": 4.52,
+    "loop_seam_deg": 0.0,
+    "right_elbow": {
+      "step_mm_max": 4.8,
+      "step_at": [
+        3,
+        4
+      ],
+      "step_mm_median": 3.2,
+      "kink_mm_max": 1.9,
+      "forearm_turn_step_deg_max": 0.91
+    },
+    "left_elbow": {
+      "step_mm_max": 3.6,
+      "step_at": [
+        3,
+        4
+      ],
+      "step_mm_median": 2.6,
+      "kink_mm_max": 2.1,
+      "forearm_turn_step_deg_max": 0.37
+    },
+    "grip": {
+      "right_wrist_deg_max": 0.0,
+      "left_wrist_deg_max": 7.79,
+      "knuckle_deg_max": 0.0,
+      "left_support_miss_mm_max": 0.0
+    },
+    "feet": {
+      "plants": {
+        "l": [
+          [
+            0,
+            15
+          ]
+        ],
+        "r": [
+          [
+            0,
+            15
+          ]
+        ]
+      },
+      "pelvis_drop_max_mm": 1.5,
+      "planted_drift_before_mm": 1.9,
+      "sole_min_mm": 1.1,
+      "planted_drift_mm": 0.0
+    },
+    "rest_join_rotation_deg": 0.0,
+    "rest_join_location_mm": 0.0
+  },
+  "first_pass_left_roll_deg": [
+    115.0,
+    115.0,
+    115.0,
+    117.5,
+    117.5,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    120.0,
+    117.5,
+    117.5,
+    115.0,
+    115.0,
+    115.0
+  ]
+}
