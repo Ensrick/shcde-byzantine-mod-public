@@ -1,0 +1,461 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using System.IO;
+using System.Linq;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
+using System.Security.Cryptography;
+using System.Text.Json;
+using ByzantinePreview;
+
+/// <summary>
+/// Offline checks for the preview plugin, read from assembly metadata and the asset files. It never
+/// starts the game and never writes to the game folder.
+///  1. The game members the plugin calls exist with the signatures it expects.
+///  2. The Script Extender provides the load event and the GM numbers the catalog uses.
+///  3. Every assembly and member the built DLL references resolves in the installed game.
+///  4. Every unit asset folder parses, fits its carrier's slots and matches its manifest hashes.
+/// Usage: PreviewChecks [gameDir] [previewDir]
+/// </summary>
+internal static class Program
+{
+    private static int failures;
+
+    private static int Main(string[] args)
+    {
+        string game = args.Length > 0 ? args[0]
+            : @"C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition";
+        string preview = args.Length > 1 ? args[1]
+            : Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", ".."));
+        string managed = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Managed");
+        string extender = Path.Combine(game, "BepInEx", "plugins", "000shcdese");
+        string core = Path.Combine(game, "BepInEx", "core");
+        string built = Path.Combine(preview, "bin", "Release", "net481", "ByzantinePreview.dll");
+        Console.WriteLine($"game: {game}\npreview: {preview}");
+
+        using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
+        using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
+        {
+            CheckGameMembers(csharp);
+            CheckExtender(se, extender);
+        }
+        if (File.Exists(built)) CheckBuiltAssembly(built, new[] { managed, extender, core });
+        else Fail("built plugin not found: " + built);
+        CheckAssets(Path.Combine(preview, "out", "units"));
+
+        Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+        return failures == 0 ? 0 : 1;
+    }
+
+    // 1. Game members -------------------------------------------------------------------------------
+
+    private static void CheckGameMembers(Md csharp)
+    {
+        ExpectMethod(csharp, "", "SpriteMapping", "SetBodySprite", true,
+            "void(UnityEngine.SpriteRenderer,int,int,int,bool,int,int)");
+        ExpectMethod(csharp, "", "spriteLoader", "GetGMSprite", false, "UnityEngine.Sprite(Enums/GM,int,bool)");
+        TypeDefinition loader = csharp.FindType("", "spriteLoader");
+        bool instance = loader.GetFields().Select(h => csharp.Reader.GetFieldDefinition(h))
+            .Any(f => csharp.Reader.GetString(f.Name) == "instance" &&
+                      (f.Attributes & System.Reflection.FieldAttributes.Static) != 0);
+        Report(instance, "Assembly-CSharp: static field spriteLoader.instance");
+    }
+
+    private static void ExpectMethod(Md md, string ns, string type, string name, bool isStatic, string signature)
+    {
+        TypeDefinition definition = md.FindType(ns, type);
+        var matches = definition.GetMethods().Select(h => md.Reader.GetMethodDefinition(h))
+            .Where(m => md.Reader.GetString(m.Name) == name).ToList();
+        bool found = matches.Any(m => md.Signature(m) == signature &&
+            ((m.Attributes & System.Reflection.MethodAttributes.Static) != 0) == isStatic &&
+            (m.Attributes & System.Reflection.MethodAttributes.MemberAccessMask) == System.Reflection.MethodAttributes.Public);
+        Report(found, $"{Path.GetFileName(md.Path)}: public {(isStatic ? "static " : "")}{type}.{name} {signature}" +
+            (found ? "" : " (found: " + string.Join("; ", matches.Select(md.Signature)) + ")"));
+    }
+
+    // 2. Script Extender ----------------------------------------------------------------------------
+
+    private static void CheckExtender(Md se, string extenderDir)
+    {
+        string version = "?";
+        try
+        {
+            using JsonDocument info = JsonDocument.Parse(File.ReadAllText(Path.Combine(extenderDir, "info.json")));
+            version = info.RootElement.GetProperty("Version").GetString();
+        }
+        catch (Exception ex) { Fail("Script Extender info.json unreadable: " + ex.Message); }
+        Console.WriteLine($"INFO Script Extender version {version}");
+
+        // The plugin's hard dependency must name the Script Extender's actual BepInPlugin GUID.
+        var guids = new List<string>();
+        foreach (TypeDefinitionHandle th in se.Reader.TypeDefinitions)
+            foreach (CustomAttributeHandle ch in se.Reader.GetTypeDefinition(th).GetCustomAttributes())
+            {
+                string attribute = se.DescribeAttribute(se.Reader.GetCustomAttribute(ch));
+                if (attribute.StartsWith("BepInEx.BepInPlugin(", StringComparison.Ordinal)) guids.Add(attribute);
+            }
+        Report(guids.Any(g => g.StartsWith("BepInEx.BepInPlugin(000shcdese|", StringComparison.Ordinal)),
+            "SHCDESE: BepInPlugin GUID is 000shcdese (" + string.Join("; ", guids) + ")");
+
+        TypeDefinition library = se.FindType("SHCDESE.API.LowLevel", "CrusaderLibrary");
+        Report(library.GetEvents().Any(h => se.Reader.GetString(se.Reader.GetEventDefinition(h).Name) == "LibraryLoaded"),
+            "SHCDESE: CrusaderLibrary.LibraryLoaded event");
+        Report(library.GetProperties().Any(h => se.Reader.GetString(se.Reader.GetPropertyDefinition(h).Name) == "Instance"),
+            "SHCDESE: CrusaderLibrary.Instance property");
+
+        TypeDefinition gm = se.FindType("SHCDESE.Interop", "GM");
+        var values = new Dictionary<string, long>();
+        foreach (FieldDefinitionHandle h in gm.GetFields())
+        {
+            FieldDefinition field = se.Reader.GetFieldDefinition(h);
+            ConstantHandle constant = field.GetDefaultValue();
+            if (constant.IsNil) continue;
+            values[se.Reader.GetString(field.Name)] = se.ConstantValue(constant);
+        }
+        foreach (PreviewUnit unit in PreviewCatalog.Units)
+            foreach (CarrierFile file in unit.Files)
+                Report(values.TryGetValue(file.GmName, out long value) && value == file.Gm,
+                    $"SHCDESE: GM.{file.GmName} = {file.Gm} ({unit.Name})");
+    }
+
+    // 3. Built assembly -----------------------------------------------------------------------------
+
+    private static void CheckBuiltAssembly(string path, string[] searchDirs)
+    {
+        using var md = new Md(path);
+        MetadataReader r = md.Reader;
+        var resolved = new Dictionary<string, Md>(StringComparer.OrdinalIgnoreCase);
+        try
+        {
+            foreach (AssemblyReferenceHandle h in r.AssemblyReferences)
+            {
+                AssemblyReference reference = r.GetAssemblyReference(h);
+                string name = r.GetString(reference.Name);
+                string file = searchDirs.Select(d => Path.Combine(d, name + ".dll")).FirstOrDefault(File.Exists);
+                if (file == null) { Fail($"reference {name} {reference.Version}: not found in the game install"); continue; }
+                var target = new Md(file);
+                resolved[name] = target;
+                Version actual = target.Reader.GetAssemblyDefinition().Version;
+                Report(actual >= reference.Version,
+                    $"reference {name} {reference.Version} -> {Path.GetRelativePath(Path.GetDirectoryName(searchDirs[0])!, file)} {actual}");
+            }
+
+            // Every member reference whose type lives in a game or loader assembly must exist there.
+            int members = 0, missing = 0;
+            foreach (MemberReferenceHandle h in r.MemberReferences)
+            {
+                MemberReference member = r.GetMemberReference(h);
+                if (member.Parent.Kind != HandleKind.TypeReference) continue;
+                string memberName = r.GetString(member.Name);
+                if (!TryTypeScope(r, (TypeReferenceHandle)member.Parent, out string asm, out string ns, out string type))
+                    continue;
+                if (!resolved.TryGetValue(asm, out Md target) || IsFramework(asm)) continue;
+                members++;
+                if (!target.TryFindTypeFollowingForwards(ns, type, resolved, out Md owner, out TypeDefinition definition))
+                {
+                    missing++;
+                    Fail($"member {asm}:{ns}.{type}::{memberName}: type not found");
+                    continue;
+                }
+                bool isMethod = member.GetKind() == MemberReferenceKind.Method;
+                string signature = isMethod ? md.ReferenceSignature(member) : "(field)";
+                bool exists = isMethod
+                    ? definition.GetMethods().Any(m => owner.Reader.GetString(owner.Reader.GetMethodDefinition(m).Name) == memberName
+                        && owner.Signature(owner.Reader.GetMethodDefinition(m)) == signature)
+                    : definition.GetFields().Any(f => owner.Reader.GetString(owner.Reader.GetFieldDefinition(f).Name) == memberName);
+                if (!exists)
+                {
+                    missing++;
+                    Fail($"member {asm}:{ns}.{type}::{memberName} {signature}: not found");
+                }
+            }
+            Report(missing == 0, $"{members} game/loader member references resolve by name and signature");
+
+            // The plugin attribute and its Script Extender dependency.
+            var attributes = new List<string>();
+            foreach (TypeDefinitionHandle th in r.TypeDefinitions)
+                foreach (CustomAttributeHandle ch in r.GetTypeDefinition(th).GetCustomAttributes())
+                    attributes.Add(md.DescribeAttribute(r.GetCustomAttribute(ch)));
+            Report(attributes.Contains("BepInEx.BepInPlugin(ByzantinePreview|Byzantine animation preview|0.1.0)"),
+                "BepInPlugin(ByzantinePreview, 0.1.0)");
+            Report(attributes.Any(a => a.StartsWith("BepInEx.BepInDependency(000shcdese", StringComparison.Ordinal)),
+                "BepInDependency(000shcdese)");
+        }
+        finally
+        {
+            foreach (Md target in resolved.Values) target.Dispose();
+        }
+    }
+
+    private static bool IsFramework(string assembly) =>
+        assembly is "mscorlib" or "System" or "System.Core" or "netstandard";
+
+    private static bool TryTypeScope(MetadataReader r, TypeReferenceHandle handle, out string assembly, out string ns, out string type)
+    {
+        TypeReference reference = r.GetTypeReference(handle);
+        type = r.GetString(reference.Name);
+        ns = r.GetString(reference.Namespace);
+        assembly = null;
+        if (reference.ResolutionScope.Kind == HandleKind.TypeReference)
+        {
+            if (!TryTypeScope(r, (TypeReferenceHandle)reference.ResolutionScope, out assembly, out string outerNs, out string outer))
+                return false;
+            ns = outerNs;
+            type = outer + "/" + type;
+            return true;
+        }
+        if (reference.ResolutionScope.Kind != HandleKind.AssemblyReference) return false;
+        assembly = r.GetString(r.GetAssemblyReference((AssemblyReferenceHandle)reference.ResolutionScope).Name);
+        return true;
+    }
+
+    // 4. Assets -------------------------------------------------------------------------------------
+
+    private static void CheckAssets(string unitsDir)
+    {
+        if (!Directory.Exists(unitsDir)) { Fail("no preview assets at " + unitsDir); return; }
+        int folders = 0;
+        foreach (string unitDir in Directory.GetDirectories(unitsDir))
+        {
+            PreviewUnit unit = PreviewCatalog.Units.FirstOrDefault(u => u.Name == Path.GetFileName(unitDir));
+            if (unit == null) { Fail("asset folder for an unknown unit: " + unitDir); continue; }
+            foreach (string fileDir in Directory.GetDirectories(unitDir))
+            {
+                CarrierFile file = unit.Files.FirstOrDefault(f => f.Name == Path.GetFileName(fileDir));
+                if (file == null) { Fail($"{unit.Name}: asset folder for a file the unit does not use: {fileDir}"); continue; }
+                folders++;
+                try
+                {
+                    var sizes = new List<(int Width, int Height)>();
+                    for (int page = 0; File.Exists(Path.Combine(fileDir, $"page{page}.png")); page++)
+                    {
+                        (int w, int h) = PngSize(Path.Combine(fileDir, $"page{page}.png"));
+                        if (PngSize(Path.Combine(fileDir, $"page{page}_m.png")) != (w, h))
+                            throw new InvalidDataException($"page{page} and its mask differ in size");
+                        if (w > 4096 || h > 4096) throw new InvalidDataException($"page{page} is {w}x{h}, over 4096");
+                        sizes.Add((w, h));
+                    }
+                    List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(fileDir, "frames.tsv")), sizes, file.MaxSlot);
+                    int normal = frames.Count(f => !f.Alternate), alternate = frames.Count - normal;
+                    Report(true, $"{unit.Name}/{file.Name}: {normal} frames + {alternate} in-betweens on {sizes.Count} page(s) " +
+                        string.Join(", ", sizes.Select(s => $"{s.Width}x{s.Height}")) + $", slots 0-{frames.Max(f => f.Slot)} of 0-{file.MaxSlot}");
+                    using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(fileDir, "manifest.json")));
+                    bool hashes = Sha(Path.Combine(fileDir, "frames.tsv")) == manifest.RootElement.GetProperty("framesSha256").GetString();
+                    foreach (JsonElement page in manifest.RootElement.GetProperty("pages").EnumerateArray())
+                        hashes &= Sha(Path.Combine(fileDir, page.GetProperty("name").GetString())) == page.GetProperty("sha256").GetString()
+                            && Sha(Path.Combine(fileDir, page.GetProperty("mask").GetString())) == page.GetProperty("maskSha256").GetString();
+                    Report(hashes, $"{unit.Name}/{file.Name}: page and table hashes match manifest.json");
+                }
+                catch (Exception ex) { Fail($"{unit.Name}/{file.Name}: {ex.Message}"); }
+            }
+        }
+        Report(folders > 0, $"{folders} unit asset folder(s) found");
+    }
+
+    private static (int, int) PngSize(string path)
+    {
+        byte[] b = new byte[24];
+        using (FileStream s = File.OpenRead(path))
+            if (s.Read(b, 0, 24) != 24 || b[1] != (byte)'P' || b[12] != (byte)'I') throw new InvalidDataException("not a PNG: " + path);
+        return (b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19], b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23]);
+    }
+
+    private static string Sha(string path) => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(path)));
+
+    private static void Report(bool ok, string message)
+    {
+        if (ok) Console.WriteLine("PASS " + message);
+        else Fail(message);
+    }
+
+    private static void Fail(string message)
+    {
+        failures++;
+        Console.WriteLine("FAIL " + message);
+    }
+}
+
+/// <summary>A metadata reader over one assembly file, with type lookup and readable signatures.</summary>
+internal sealed class Md : IDisposable
+{
+    private readonly FileStream stream;
+    private readonly PEReader pe;
+
+    public Md(string path)
+    {
+        Path = path;
+        stream = File.OpenRead(path);
+        pe = new PEReader(stream);
+        Reader = pe.GetMetadataReader();
+    }
+
+    public string Path { get; }
+    public MetadataReader Reader { get; }
+
+    public TypeDefinition FindType(string ns, string name)
+    {
+        if (TryFindType(ns, name, out TypeDefinition type)) return type;
+        throw new InvalidOperationException($"{System.IO.Path.GetFileName(Path)}: type {ns}.{name} not found");
+    }
+
+    /// <summary>Finds ns.Name, or a nested "Outer/Inner" name.</summary>
+    public bool TryFindType(string ns, string name, out TypeDefinition type)
+    {
+        foreach (TypeDefinitionHandle h in Reader.TypeDefinitions)
+        {
+            TypeDefinition candidate = Reader.GetTypeDefinition(h);
+            if (FullName(candidate) == (ns.Length == 0 ? name : ns + "." + name))
+            {
+                type = candidate;
+                return true;
+            }
+        }
+        type = default;
+        return false;
+    }
+
+    /// <summary>Follows [TypeForwardedTo] entries (UnityEngine.dll forwards to its modules).</summary>
+    public bool TryFindTypeFollowingForwards(string ns, string name, Dictionary<string, Md> loaded,
+        out Md owner, out TypeDefinition type)
+    {
+        owner = this;
+        if (TryFindType(ns, name, out type)) return true;
+        foreach (ExportedTypeHandle h in Reader.ExportedTypes)
+        {
+            ExportedType exported = Reader.GetExportedType(h);
+            if (Reader.GetString(exported.Name) != name || Reader.GetString(exported.Namespace) != ns) continue;
+            if (exported.Implementation.Kind != HandleKind.AssemblyReference) continue;
+            string target = Reader.GetString(Reader.GetAssemblyReference((AssemblyReferenceHandle)exported.Implementation).Name);
+            string file = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(Path)!, target + ".dll");
+            if (!loaded.TryGetValue(target, out Md next))
+            {
+                if (!File.Exists(file)) return false;
+                next = new Md(file);
+                loaded[target] = next;
+            }
+            return next.TryFindTypeFollowingForwards(ns, name, loaded, out owner, out type);
+        }
+        return false;
+    }
+
+    public string FullName(TypeDefinition type)
+    {
+        string name = Reader.GetString(type.Name);
+        if (!type.GetDeclaringType().IsNil) return FullName(Reader.GetTypeDefinition(type.GetDeclaringType())) + "/" + name;
+        string ns = Reader.GetString(type.Namespace);
+        return ns.Length == 0 ? name : ns + "." + name;
+    }
+
+    public string Signature(MethodDefinition method)
+    {
+        MethodSignature<string> s = method.DecodeSignature(new Names(this), null);
+        return $"{s.ReturnType}({string.Join(",", s.ParameterTypes)})";
+    }
+
+    public string ReferenceSignature(MemberReference member)
+    {
+        MethodSignature<string> s = member.DecodeMethodSignature(new Names(this), null);
+        return $"{s.ReturnType}({string.Join(",", s.ParameterTypes)})";
+    }
+
+    public long ConstantValue(ConstantHandle handle)
+    {
+        Constant constant = Reader.GetConstant(handle);
+        BlobReader blob = Reader.GetBlobReader(constant.Value);
+        return constant.TypeCode switch
+        {
+            ConstantTypeCode.Byte => blob.ReadByte(),
+            ConstantTypeCode.SByte => blob.ReadSByte(),
+            ConstantTypeCode.Int16 => blob.ReadInt16(),
+            ConstantTypeCode.UInt16 => blob.ReadUInt16(),
+            ConstantTypeCode.Int32 => blob.ReadInt32(),
+            ConstantTypeCode.UInt32 => blob.ReadUInt32(),
+            ConstantTypeCode.Int64 => blob.ReadInt64(),
+            _ => long.MinValue,
+        };
+    }
+
+    public string DescribeAttribute(CustomAttribute attribute)
+    {
+        string type = attribute.Constructor.Kind switch
+        {
+            HandleKind.MemberReference => TypeName(Reader.GetMemberReference((MemberReferenceHandle)attribute.Constructor).Parent),
+            HandleKind.MethodDefinition => FullName(Reader.GetTypeDefinition(Reader.GetMethodDefinition((MethodDefinitionHandle)attribute.Constructor).GetDeclaringType())),
+            _ => "?",
+        };
+        try
+        {
+            CustomAttributeValue<string> value = attribute.DecodeValue(new Names(this));
+            return $"{(type.EndsWith("Attribute", StringComparison.Ordinal) ? type[..^9] : type)}({string.Join("|", value.FixedArguments.Select(a => a.Value?.ToString()))})";
+        }
+        catch (Exception)
+        {
+            return type;
+        }
+    }
+
+    private string TypeName(EntityHandle handle) => handle.Kind switch
+    {
+        HandleKind.TypeReference => TypeReferenceName((TypeReferenceHandle)handle),
+        HandleKind.TypeDefinition => FullName(Reader.GetTypeDefinition((TypeDefinitionHandle)handle)),
+        _ => "?",
+    };
+
+    internal string TypeReferenceName(TypeReferenceHandle handle)
+    {
+        TypeReference reference = Reader.GetTypeReference(handle);
+        string name = Reader.GetString(reference.Name);
+        if (reference.ResolutionScope.Kind == HandleKind.TypeReference)
+            return TypeReferenceName((TypeReferenceHandle)reference.ResolutionScope) + "/" + name;
+        string ns = Reader.GetString(reference.Namespace);
+        return ns.Length == 0 ? name : ns + "." + name;
+    }
+
+    public void Dispose()
+    {
+        pe.Dispose();
+        stream.Dispose();
+    }
+
+    /// <summary>Readable type names for signature and attribute decoding.</summary>
+    private sealed class Names : ISignatureTypeProvider<string, object>, ICustomAttributeTypeProvider<string>
+    {
+        private readonly Md md;
+        public Names(Md md) => this.md = md;
+
+        public string GetPrimitiveType(PrimitiveTypeCode code) => code switch
+        {
+            PrimitiveTypeCode.Void => "void",
+            PrimitiveTypeCode.Boolean => "bool",
+            PrimitiveTypeCode.Int32 => "int",
+            PrimitiveTypeCode.Int64 => "long",
+            PrimitiveTypeCode.Single => "float",
+            PrimitiveTypeCode.Double => "double",
+            PrimitiveTypeCode.String => "string",
+            PrimitiveTypeCode.Object => "object",
+            _ => code.ToString(),
+        };
+        public string GetTypeFromDefinition(MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind) =>
+            md.FullName(reader.GetTypeDefinition(handle));
+        public string GetTypeFromReference(MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) =>
+            md.TypeReferenceName(handle);
+        public string GetTypeFromSpecification(MetadataReader reader, object context, TypeSpecificationHandle handle, byte rawTypeKind) =>
+            reader.GetTypeSpecification(handle).DecodeSignature(this, context);
+        public string GetSZArrayType(string element) => element + "[]";
+        public string GetArrayType(string element, ArrayShape shape) => element + "[" + new string(',', shape.Rank - 1) + "]";
+        public string GetByReferenceType(string element) => element + "&";
+        public string GetPointerType(string element) => element + "*";
+        public string GetPinnedType(string element) => element;
+        public string GetModifiedType(string modifier, string unmodified, bool isRequired) => unmodified;
+        public string GetGenericInstantiation(string generic, ImmutableArray<string> arguments) =>
+            generic + "<" + string.Join(",", arguments) + ">";
+        public string GetGenericTypeParameter(object context, int index) => "!" + index;
+        public string GetGenericMethodParameter(object context, int index) => "!!" + index;
+        public string GetFunctionPointerType(MethodSignature<string> signature) => "fnptr";
+        public string GetSystemType() => "System.Type";
+        public bool IsSystemType(string type) => type == "System.Type";
+        public string GetTypeFromSerializedName(string name) => name;
+        public PrimitiveTypeCode GetUnderlyingEnumType(string type) => PrimitiveTypeCode.Int32;
+    }
+}
