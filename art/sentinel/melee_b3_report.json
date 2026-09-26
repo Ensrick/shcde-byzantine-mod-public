@@ -1,0 +1,19 @@
+{
+  "sources": [
+    "art/varangian/b3/data/sword_shield.json",
+    "art/varangian/b3/data/one_hand_axe.json"
+  ],
+  "carrier": "Archer melee 792-887, four updates per table entry",
+  "contacts": {
+    "stab": 5,
+    "swing": 11
+  },
+  "active_body_bones": 17,
+  "max_phase_step_deg": 75.26,
+  "max_step_after_phase": 3,
+  "lead_foot_travel_m": 0.262,
+  "max_playback_step_deg": {
+    "stab": 75.26,
+    "swing": 74.17
+  }
+}
