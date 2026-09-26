@@ -38,10 +38,11 @@ WALK = {"state": "walk", "donor": ("UAL1", "Walk_Loop"), "keep": b2_walk.KEEP, "
 PHASES, SAMPLES, EASE = 16, 32, 3
 
 
-def build(spec, grip_offset=None, axis_of=None):
-    """A walk-like loop: the donor on the upright layer with feet locked, the spear arm on the chest's carry
-    (plus `grip_offset(ctx, pose)`, a world vector, when given) along `axis_of(ctx, pose)` (default
-    vertical), solved smoothly. Returns (ctx, times, poses, reports, checks, ppm)."""
+def build(spec, grip_offset=None, axis_of=None, adjust=None):
+    """A walk-like loop: the donor on the upright layer with feet locked (each pose then passed through
+    `adjust(ctx, pose)` when given), the spear arm on the chest's carry (plus `grip_offset(ctx, pose)`, a
+    world vector, when given) along `axis_of(ctx, pose)` (default vertical), solved smoothly. Returns
+    (ctx, times, poses, reports, checks, ppm)."""
     ctx = b1.Ctx()
     assert ctx.uniform, "open the uniform-scale base"
     moved = b2.attach_spear_to_palm(ctx)
@@ -57,6 +58,8 @@ def build(spec, grip_offset=None, axis_of=None):
     layered = b1.calibrate(ctx, [b1.layer(p, ref, posture, keep) for p in donor], refs["calibration_dz"])
     speed = b2_walk.ground_speed(ctx, layered)
     locked, lock = b1.lock_feet(ctx, layered, step_world=(0.0, speed, 0.0), cyclic=True, ease=EASE)
+    if adjust:
+        locked = [adjust(ctx, p) for p in locked]
 
     # the carry grip riding the chest, plus a little of the donor's hand swing
     swing_src = [b1.layer(p, ref, posture, dict(keep, arm_r=1.0)) for p in donor]
