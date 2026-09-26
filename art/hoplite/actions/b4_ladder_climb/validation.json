@@ -1,0 +1,141 @@
+{
+  "schema": "hoplite_b4_ladder_art_candidate/1",
+  "status": "offline review only; no gameplay ladder route or runtime atlas",
+  "base_blend": "art\\outfits\\outfit_hoplite.blend",
+  "base_blend_sha256": "e93afeb25417e962f8d04b3dec1733fe9bc0507c8b48911090240cafc3e92b15",
+  "body_motion": "art\\shared_motions\\data\\ladder.json",
+  "body_motion_sha256": "87cb2d218f985c9e9903a469b110a5fe0f3e9fd5fae7daab56cb3ee7b223a8f1",
+  "action": "Shared_Ladder_Climb",
+  "phases": 12,
+  "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "shield": {
+    "name": "Byzantine_Left_Forearm_Shield",
+    "parent_bone": "spine_03",
+    "back_fwd_m": -0.33,
+    "centre_z_m": 1.52,
+    "upright_limit_deg": 18.0
+  },
+  "spear": {
+    "name": "Byzantine_Right_Hand_Spear",
+    "hidden_in_all_phases": true
+  },
+  "validation": [
+    {
+      "phase": 1,
+      "long_axis_from_vertical_deg": 0.0,
+      "painted_face_outward_dot": 1.0,
+      "shield_bottom_world_z_m": 0.854,
+      "shield_top_world_z_m": 1.946,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 2,
+      "long_axis_from_vertical_deg": 0.0,
+      "painted_face_outward_dot": 1.0,
+      "shield_bottom_world_z_m": 0.859,
+      "shield_top_world_z_m": 1.951,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 3,
+      "long_axis_from_vertical_deg": 1.0,
+      "painted_face_outward_dot": 1.0,
+      "shield_bottom_world_z_m": 0.878,
+      "shield_top_world_z_m": 1.97,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 4,
+      "long_axis_from_vertical_deg": 2.0,
+      "painted_face_outward_dot": 0.999,
+      "shield_bottom_world_z_m": 0.908,
+      "shield_top_world_z_m": 1.999,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 5,
+      "long_axis_from_vertical_deg": 3.0,
+      "painted_face_outward_dot": 0.999,
+      "shield_bottom_world_z_m": 0.962,
+      "shield_top_world_z_m": 2.053,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 6,
+      "long_axis_from_vertical_deg": 2.0,
+      "painted_face_outward_dot": 0.999,
+      "shield_bottom_world_z_m": 1.003,
+      "shield_top_world_z_m": 2.094,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 7,
+      "long_axis_from_vertical_deg": 1.0,
+      "painted_face_outward_dot": 1.0,
+      "shield_bottom_world_z_m": 1.008,
+      "shield_top_world_z_m": 2.1,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 8,
+      "long_axis_from_vertical_deg": 2.0,
+      "painted_face_outward_dot": 0.999,
+      "shield_bottom_world_z_m": 1.018,
+      "shield_top_world_z_m": 2.109,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 9,
+      "long_axis_from_vertical_deg": 3.0,
+      "painted_face_outward_dot": 0.999,
+      "shield_bottom_world_z_m": 1.037,
+      "shield_top_world_z_m": 2.128,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 10,
+      "long_axis_from_vertical_deg": 4.0,
+      "painted_face_outward_dot": 0.998,
+      "shield_bottom_world_z_m": 1.087,
+      "shield_top_world_z_m": 2.176,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 11,
+      "long_axis_from_vertical_deg": 3.0,
+      "painted_face_outward_dot": 0.999,
+      "shield_bottom_world_z_m": 1.132,
+      "shield_top_world_z_m": 2.223,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    },
+    {
+      "phase": 12,
+      "long_axis_from_vertical_deg": 1.0,
+      "painted_face_outward_dot": 1.0,
+      "shield_bottom_world_z_m": 1.153,
+      "shield_top_world_z_m": 2.245,
+      "shield_body_intersection_triangles": {},
+      "shield_ladder_intersection_triangles": 0
+    }
+  ]
+}
