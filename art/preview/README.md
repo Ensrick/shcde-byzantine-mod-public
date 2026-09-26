@@ -2,7 +2,7 @@
 
 A throwaway preview for judging our animations in the game before proper armour exists. Our rough
 frames are drawn over the stock unit each of ours runs on: every Pikeman shows as the Hoplite, every
-Bedouin Skirmisher as the Vanguard. Only the pictures change. Stats, behaviour, sounds, the recruit
+Bedouin Skirmisher as the Vanguard, every Fire Thrower as the Fire Siphoner. Only the pictures change. Stats, behaviour, sounds, the recruit
 button, portraits and saves all stay stock. It is local only and is not part of the mod.
 
 **Not yet seen in the game.** The build passes every check that can run without starting the game.
@@ -14,7 +14,7 @@ If a unit still looks stock, see "If something is wrong" below.
 |---|---|---|
 | Hoplite | Pikeman (Barracks) | Installed: every state |
 | Vanguard | Bedouin Skirmisher | Installed: every state except dig and fill, the ladder climb and the fall from a ladder |
-| Fire Siphoner | Fire Thrower (Mercenary Post) | Next |
+| Fire Siphoner | Fire Thrower (Mercenary Post) | Installed: every state |
 | Sentinel | Archer (Barracks) | Coming |
 | Varangian | Swordsman (Barracks) | Coming, Danish axe loadout first |
 | Border Rider | Horse Archer (Mercenary Post); horse and rider are separate layers | Coming, last |
@@ -30,8 +30,8 @@ editor's placement cursor. A state we have no frames for shows the stock unit.
 
 Open the Map Editor and pick one of the troop tabs: European, Arabian or Bedouin units. A **Preview**
 toggle appears above the construction strip, where the Expansion mod's "+ Custom" button was, with a
-small panel above it holding one button per installed unit: **Hoplite** and **Vanguard** so far, each
-with a picture from our own frames. Click a button, then click the map to place the unit; the ghost
+small panel above it holding one button per installed unit: **Hoplite**, **Vanguard** and **Fire
+Siphoner** so far, each with a picture from our own frames. Click a button, then click the map to place the unit; the ghost
 under the cursor shows our unit too. The button arms the editor's own tool for the stock unit (the
 Pikeman, the Bedouin Skirmisher), exactly as that unit's tile does, so Shift and the other placement
 keys work as usual. The toggle folds the panel away.
@@ -94,6 +94,29 @@ How to make each state play (from `art/hoplite/CARRIER_SKIRMISHER.md`):
 | Throw | Order an attack on an enemy in range while they hold a javelin; moving Skirmishers also stop to throw at enemies close by. |
 | Sword attacks | Enemies in contact. |
 | Celebrate | Win a fight: it plays the idle's loop A. |
+| Deaths | As for the Hoplite: the arrow death for arrows and bolts, the others for melee kills. |
+
+## Fire Siphoner, over the Fire Thrower
+
+Sol's actions (`art/fire_siphoner/Fire_Siphoner_Actions.blend`, commit b99b3ee): every Fire Thrower
+frame, 1,256 plus 128 in-betweens.
+
+| State | What is shown |
+|---|---|
+| Walk (with its in-betweens) | Heavy two-hand carry of the siphon (e3b3254) |
+| Idle | One facing, front, as the stock unit: the alert with glances (d66d2ba), joining the standing rest (0487a3a) |
+| Aim (the carrier's throw) | Braced two-hand aim, the nozzle level at phase 19, where the stock unit releases its pot (17e1342). The game still throws its own fire pot; the spray is future code |
+| Melee, and attack a building (the same frames) | Two-hand club with the siphon (bcd47b6) |
+| Deaths, all three | The siphon falls free, a blood pool, the arrow in the arrow death (b99b3ee) |
+
+How to make each state play (from `art/hoplite/CARRIER_FIRE_THROWER.md`):
+
+| State | How to see it |
+|---|---|
+| Walk | Move them. |
+| Idle | Stop them. With enemies near they play the alert; with none near, the rest. |
+| Aim | Attack an enemy in range: the aim plays and the fire pot flies at phase 19. |
+| Melee | Enemies in contact, or order an attack on a building. |
 | Deaths | As for the Hoplite: the arrow death for arrows and bolts, the others for melee kills. |
 
 ## Switching it off

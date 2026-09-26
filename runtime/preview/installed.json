@@ -3,28 +3,18 @@
   "installed": true,
   "name": "Byzantine animation preview",
   "version": "0.1.3",
-  "installedAt": "2026-09-26T13:16:13-05:00",
+  "installedAt": "2026-09-26T13:34:29-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "2d84aee15431d1a9e91475fe0dadb686f4be6ad8",
+  "sourceCommit": "2e616b30f53d0cc70b569adc99b8115faf0bb2f2",
   "uncommittedSourceChanges": [
-    " M runtime/preview/ByzantinePreview.csproj",
-    " M runtime/preview/checks/Program.cs",
-    " M runtime/preview/info.json",
-    " M runtime/preview/install.ps1",
-    " M runtime/preview/src/PreviewCatalog.cs",
-    " M runtime/preview/src/PreviewPlugin.cs",
-    " M runtime/preview/src/SpriteSwap.cs",
-    "?? runtime/preview/src/EditorButtons.cs",
-    "?? runtime/preview/src/PreviewDriver.cs",
-    "?? runtime/preview/tools/make_button_icons.py",
     "?? runtime/preview/tools/unit_fire_siphoner.py"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "DBE81CA2EE217ACD9CBFB2DFB44FF5F5CDE5AA67DDE3C6DEC8A51881CB65D4AD",
+      "sha256": "BAFE4706B6D094234F20070E40CFF6033FF9B556286A53CE5AB722DF23478247",
       "bytes": 33792
     },
     {
@@ -36,6 +26,31 @@
       "path": "Scripts\\init.lua",
       "sha256": "4880483798B4C16F012D05D5926FEDB5C6F0D3C1854D3A455FB1F8F6B6C8FE82",
       "bytes": 2231
+    },
+    {
+      "path": "units\\FireSiphoner\\body_arab_grenadier\\frames.tsv",
+      "sha256": "0C72DDC9AF28291D83A1AECBA3D519024C51522010716B41462D8BC3E2CDF5BF",
+      "bytes": 68820
+    },
+    {
+      "path": "units\\FireSiphoner\\body_arab_grenadier\\manifest.json",
+      "sha256": "A2585BE5A087B514197AE3C61BFE82A42F48004E5FE12C9B582D008588F0528F",
+      "bytes": 4533
+    },
+    {
+      "path": "units\\FireSiphoner\\body_arab_grenadier\\page0_m.png",
+      "sha256": "630B98DA0D3691E58093D2D1DBBBF0D4F91506DC41439E3C20B7F99033EF2F55",
+      "bytes": 3127827
+    },
+    {
+      "path": "units\\FireSiphoner\\body_arab_grenadier\\page0.png",
+      "sha256": "A71A5BBAF5804FD8DF1EF496D7F192A7CBC4F2B0E97419133782A901F3F56C5B",
+      "bytes": 10088954
+    },
+    {
+      "path": "units\\FireSiphoner\\button.png",
+      "sha256": "CF5B0FEEA451ED053E88437A1FA7FADCBE47D640D969E2ADE031093CBA507D06",
+      "bytes": 4201
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
@@ -109,6 +124,150 @@
     }
   ],
   "units": [
+    {
+      "unit": "FireSiphoner",
+      "file": "body_arab_grenadier",
+      "frames": 1256,
+      "inBetweens": 128,
+      "pages": 1,
+      "source": null,
+      "framesFrom": {
+        "aim": 256,
+        "death_arrow": 192,
+        "death_back": 192,
+        "death_forward": 192,
+        "idle": 40,
+        "melee": 256,
+        "walk": 256
+      },
+      "replacements": [
+        {
+          "group": "aim",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Aim",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "0EF647702B048C1FE1122DB897082FCF0BE6E5C0D6F2C599CEBA23DA9BBF0D8D",
+          "framesHere": 256
+        },
+        {
+          "group": "death_arrow",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Death_Arrow",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "71A2681089813D8DBD02BE56F44CE0C066ADFDADB90F915B079D3321FD5256DE",
+          "framesHere": 192
+        },
+        {
+          "group": "death_back",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Death_Back",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "9EA178C12091A0C60CFFEB17B43CD6F950073CB7B4E39B97904C02CEEFF70DE3",
+          "framesHere": 192
+        },
+        {
+          "group": "death_forward",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Death_Forward",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "B41E826C11950397A3B2929E0DE59CD30CEC702D5B1B83531EBE111D6DEAC5B4",
+          "framesHere": 192
+        },
+        {
+          "group": "idle",
+          "frames": 40,
+          "sources": [
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Alert",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            },
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Rest",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "3D5C026817AADD8353EE95C2BB75AE5D914B86270C6E04EF995E1FE8A5B14BD7",
+          "framesHere": 40
+        },
+        {
+          "group": "melee",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Melee",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "A63165E8BDEF00BF98C6F6703E31F78015C74AE4BC23A5683034BFB3D075DCA6",
+          "framesHere": 256
+        },
+        {
+          "group": "walk",
+          "frames": 256,
+          "sources": [
+            {
+              "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
+              "action": "Fire_Siphoner_Walk",
+              "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
+              "grip_file": null
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": null,
+          "framesJsonSha256": "780A894B6856C9C3144E5E0BA738054C8C69898846A2572795CF909CDBCCA092",
+          "framesHere": 256
+        }
+      ]
+    },
     {
       "unit": "Hoplite",
       "file": "body_pikeman",
@@ -565,12 +724,12 @@
     "existedBeforePreview": false,
     "sha256": "5899B801568D9246E1E36696CC621BCB53635D2F0D4CDAAB9BD4B83938230D20"
   },
-  "backup": "runtime\\preview\\backups\\20260926-131612-install",
+  "backup": "runtime\\preview\\backups\\20260926-133429-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "44 passed, 0 failed",
-    "otherFilesCompared": 477,
+    "offlineChecks": "46 passed, 0 failed",
+    "otherFilesCompared": 471,
     "otherFilesChanged": []
   },
   "gameStarted": false
