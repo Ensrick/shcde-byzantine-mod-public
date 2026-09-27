@@ -35,9 +35,11 @@ Run once after a fresh download; it writes `gear/_source/prepared/helmet.blend` 
   own team-colour plume hangs from the finial in its place, with physics (`cat_common.Plume`).
 - Frame: the model's, in metres, Z up, the mask toward -Y. The plume's socket is the finial's top,
   (-0.0053, -0.0119, 0.3855) m.
-- Material: the steel of Sol's helmet (`Sol_Cataphract_Helmet`: base (0.35, 0.40, 0.45), metallic 0.88, roughness
-  0.26) times the occlusion map, baked into a colour texture, with the normal map. Workbench shows the colour
-  texture (the active image).
+- Material: the steel of Sol's helmet (`Sol_Cataphract_Helmet`: base (0.35, 0.40, 0.45)) times the occlusion
+  map, baked into a colour texture, with the normal map. Polished steel (the author: "All the troops helmets
+  should look metallic"): metallic 0.9, roughness 0.3, on the node and in the viewport values. Cycles takes
+  the texture times 0.5 (`STEEL_TONE`), so the key light's reflection stays a glint at 57.37 px/m; Workbench
+  shows the colour texture itself (the active image).
 
 ## Fitting it: `cat_common.HELMET` and `build_helmet`
 

@@ -15,8 +15,10 @@ The outfit is only read (the steel of Sol's helmet); nothing saves it.
 - Frame: the model's, in metres, Z up, the mask toward -Y (the FBX's centimetres and Y-up turned by the import).
   cat_common.HELMET fits it to the rider's head.
 - Material: the model has no colour map. Its base colour is the steel of Sol's helmet (Sol_Cataphract_Helmet)
-  times its ambient-occlusion map, baked into a colour texture, with its normal map, metallic and roughness as
-  Sol's helmet. Workbench shows the colour texture (the active image).
+  times its ambient-occlusion map, baked into a colour texture, with its normal map; polished steel, metallic
+  0.9 and roughness 0.3 (SHINE), on the node and in the viewport values. Cycles takes the texture times
+  STEEL_TONE, so the highlights do not blow out at the game's scale; Workbench shows the colour texture itself
+  (the active image).
 """
 
 import json
@@ -38,6 +40,13 @@ SOURCE = {"title": "Medieval mace, shield and helmet.", "author": "sheffrator", 
 PIECES = ("MainCone_Low", "Mask_Low", "Aventail_Low", "Details_Low", "Rivets_Low", "Axis_Low")
 TAIL = ("Mask_Low", 0.34)          # the island of this piece reaching above this height (m) is the horse-tail
 STEEL = {"base": (0.35, 0.40, 0.45), "metallic": 0.88, "roughness": 0.26}    # Sol_Cataphract_Helmet's, if absent
+# polished steel (the author, 2026-09-27: "All the troops helmets should look metallic, I see we haven't got them all
+# with that steel shien"): on the node (Cycles, the atlas) and in the viewport values (Workbench, the reviews)
+SHINE = {"metallic": 0.9, "roughness": 0.3}
+# Cycles' base colour is the baked steel times this tone, so the key light's reflection does not blow out at the
+# game's 57.37 px/m (the helmet's pixels at 250 or more over facings 1, 3, 5 and 7 of the walk: 119 of 1187 at
+# tone 1.0, 23 at 0.5, under the sprite rig's light); Workbench shows the baked texture itself
+STEEL_TONE = 0.5
 TEXTURE_PX = 1024
 
 
@@ -130,15 +139,20 @@ def steel_material(steel):
     n_norm.image = t_norm
     n_map = nodes.new("ShaderNodeNormalMap")
     n_map.uv_map = "UVMap"
-    links.new(n_base.outputs["Color"], bsdf.inputs["Base Color"])
+    tone = nodes.new("ShaderNodeMix")
+    tone.data_type, tone.blend_type = "RGBA", "MULTIPLY"
+    tone.inputs["Factor"].default_value = 1.0
+    tone.inputs[7].default_value = (STEEL_TONE, STEEL_TONE, STEEL_TONE, 1.0)
+    links.new(n_base.outputs["Color"], tone.inputs[6])
+    links.new(tone.outputs[2], bsdf.inputs["Base Color"])
     links.new(n_norm.outputs["Color"], n_map.inputs["Color"])
     links.new(n_map.outputs["Normal"], bsdf.inputs["Normal"])
-    bsdf.inputs["Metallic"].default_value = steel["metallic"]
-    bsdf.inputs["Roughness"].default_value = steel["roughness"]
+    bsdf.inputs["Metallic"].default_value = SHINE["metallic"]
+    bsdf.inputs["Roughness"].default_value = SHINE["roughness"]
     nodes.active = n_base                               # Workbench's texture colour shows the active image
     mean = [float(v) for v in (np.array(steel["base"]) * float(occ.mean()))]
     mat.diffuse_color = (*mean, 1.0)
-    mat.metallic, mat.roughness = steel["metallic"], steel["roughness"]
+    mat.metallic, mat.roughness = SHINE["metallic"], SHINE["roughness"]
     mat["gear_model"] = KEY
     return mat, {"ao_px": list(ao_size), "normal_px": list(nrm_size), "ao_mean": round(float(occ.mean()), 4)}
 
@@ -150,7 +164,7 @@ def main():
     bpy.ops.import_scene.fbx(filepath=str(FBX))
     new = {o.name: o for o in bpy.data.objects if o not in before}
     bpy.context.view_layer.update()
-    report = {"key": KEY, "source": SOURCE, "steel": steel, "pieces": {}}
+    report = {"key": KEY, "source": SOURCE, "steel": steel, "shine": SHINE, "cycles_tone": STEEL_TONE, "pieces": {}}
     parts = []
     for name in PIECES:
         o = new[name]

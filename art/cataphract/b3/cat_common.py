@@ -44,6 +44,17 @@ import cat_helmet  # noqa: E402
 
 hc = br.hc
 hc.WORK, hc.REVIEW = HERE / "_work", HERE / "review"      # this process renders into art/cataphract/b3/
+_setup_render = hc.setup_render
+
+
+def _review_render(transparent=True):
+    """horse_common's review set-up with Workbench's specular highlights on, so the metal shines in the sheets and
+    movies as it does in the atlas (Cycles; the author: "All the troops helmets should look metallic")."""
+    _setup_render(transparent)
+    bpy.context.scene.display.shading.show_specular_highlight = True
+
+
+hc.setup_render = _review_render
 DATA = HERE / "data"
 UP = Vector((0.0, 0.0, 1.0))
 NORENDER = os.environ.get("CAT_NORENDER") == "1"      # the builders' checks only: no renders, no data written
@@ -136,6 +147,15 @@ TORSO_PARTS = ("Sol_Lamellar_Coat", "Sol_Lamellar_Plates", "Male_Peasant_Body", 
 # (1 - m) + m x team, m = the mask's red x 0.76; the plume renders neutral for the atlas and in a sample colour
 # for the reviews
 TEAM_BASE, TEAM_MASK_STRENGTH = 0.67, 0.76  # the Hoplite's cloth albedo; the mask's red factor
+# the metal's sheen (the author, 2026-09-27: "All the troops helmets should look metallic, I see we haven't got them
+# all with that steel shien"). Cycles (the atlas) reads a material's Principled node, Workbench (the reviews) its
+# viewport values, which default to 0 and 0.4: both are set, (metallic, roughness); a material without a node tree
+# gets a Principled one (Cycles renders a node-less material as plain diffuse). Sol's metal keeps its node values,
+# copied to its viewport values in our scene only (his file is never saved). The barding's flat plates mirror the
+# key light: at 0.8 / 0.35 they blow out (752 of 10,828 barding pixels at 250 or more, game scale, four facings),
+# at 0.6 / 0.45 they shine without it (44).
+SHEEN = {"Cataphract_Helmet_Steel": (0.9, 0.3), "br_iron": (0.9, 0.3), "cat_barding_1": (0.6, 0.45)}
+SHEEN_FROM_NODES = ("Sol_Lamellar_Light", "Sol_Lamellar_Dark", "mail", "mail.001")
 TEAM_SAMPLE = (0.800, 0.109, 0.219)         # the game's palette 1 (preview_hoplite_team_colour.PALETTE)
 
 
@@ -143,6 +163,31 @@ def material(name, rgb):
     mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     mat.diffuse_color = tuple(rgb) + (1.0,)
     return mat
+
+
+def metal_sheen():
+    """SHEEN on the node (where the material has one) and in the viewport values; SHEEN_FROM_NODES' node values
+    copied to their viewport values. Returns what each material now has."""
+    out = {}
+    for name in list(SHEEN) + list(SHEEN_FROM_NODES):
+        mat = bpy.data.materials.get(name)
+        if mat is None:
+            continue
+        if name in SHEEN and not mat.use_nodes:
+            mat.use_nodes = True
+            mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = tuple(mat.diffuse_color)
+        bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.use_nodes and mat.node_tree else None
+        if name in SHEEN:
+            metallic, rough = SHEEN[name]
+            if bsdf is not None:
+                bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value = metallic, rough
+        elif bsdf is not None:
+            metallic, rough = bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value
+        else:
+            continue
+        mat.metallic, mat.roughness = metallic, rough
+        out[name] = (round(metallic, 3), round(rough, 3))
+    return out
 
 
 def frame_z(point, z, roll_deg, ref):
@@ -887,6 +932,7 @@ class Stage:
         self.plume = Plume(sc, rider_head, socket, self.helmet, upright)
         self.team_colour(TEAM_SAMPLE)                       # the reviews show the team cloth in the sample colour
         self.body = list(sc.body) + [self.helmet]
+        print("## metal sheen (metallic, roughness)", metal_sheen())
         self._phys = {}
 
     # the targets, in the saddle frame S

@@ -72,6 +72,15 @@ the rider's Head bone; Sol's outfit is only read:
   collar, the nape covered) and flared toward its hem. The mask is 9 mm clear of the face at its closest,
   the head 3 mm or more inside everywhere. The head under the helmet wears a dark padded coif (an
   object-level material), so the mask's eye slits read dark.
+- **The steel's sheen** (author, 2026-09-27: "All the troops helmets should look metallic, I see we haven't
+  got them all with that steel shien"): the helmet is polished steel, metallic 0.9 and roughness 0.3, on its
+  material's node (Cycles, the atlas) and in its viewport values (Workbench, the reviews). Cycles takes the
+  baked steel at half brightness (`STEEL_TONE`), so the key light's reflection stays a glint: at 57.37 px/m,
+  23 of the helmet's 1,187 pixels reach 250 over facings 1, 3, 5 and 7 (119 at full brightness). `SHEEN` and
+  `metal_sheen()` set the other metal: the lance's blade and the tack's irons 0.9 / 0.3, the barding's plates
+  0.6 / 0.45 (at 0.8 / 0.35 their flat plates blow out), Sol's lamellar and mail their own node values in the
+  viewport too. The reviews render with Workbench's specular on (`hc.setup_render` wrapped). Workbench draws
+  metal darker than Cycles does: `review/cat_helmet_sheen.png` shows both.
 - **The plume** (`Plume`): one tuft of horse-hair from the finial, spreading toward its end, in two lengths
   (15 + 17 cm). Each length is the same pendulum (a ball joint, not hinged) hanging from the end of the one
   above. The upper length is sprung from the socket (2.2 Hz), the lower is loose (1.0 Hz), both damped at
@@ -145,9 +154,12 @@ its tip leans 9 deg forward (was 3 deg), and the lance hand's wrist is straighte
 - `review/cat_barding_compare.png`: the walk's phase 0 before (the short caparison) and after, side by side,
   including the game camera from behind (facing 7). It predates sheffrator's helmet.
 - `review/cat_helmet_compare.png`: the earlier helmet (Sol's, the point, the plume and the mail veil) against
-  sheffrator's face-mask helmet, family A, walk samples 0 and 16, close up and at game scale.
+  sheffrator's face-mask helmet, family A, walk samples 0 and 16, close up and at game scale (before the
+  steel's sheen).
 - `review/cat_helmet_look.png`: sheffrator's helmet with the plume (family A) and the lance's pennon (family
-  B), close up and at game scale.
+  B), close up and at game scale (before the steel's sheen).
+- `review/cat_helmet_sheen.png`: the helmet's polished steel in Cycles under the sprite rig's light (as the
+  atlas renders it) and in Workbench with specular (as the reviews show it), close up and at game scale.
 
 All four states (walk, gallop, idle, celebrate) are rendered with the barding's panels and their physics,
 sheffrator's helmet with the team plume on its finial, the triangular team pennon, the ornate mace and the
