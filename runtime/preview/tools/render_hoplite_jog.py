@@ -32,11 +32,19 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--base-config", type=Path,
+                        help="base sprite config; defaults to the approved sprite_config.json")
+    parser.add_argument("--render-threads", type=int,
+                        help="override scene render threads in the derived config")
     args, passthrough = parser.parse_known_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
 
-    config = json.loads((SPRITES / "sprite_config.json").read_text(encoding="utf-8"))
+    config = json.loads((args.base_config or SPRITES / "sprite_config.json").read_text(encoding="utf-8"))
+    if args.render_threads is not None:
+        if not 1 <= args.render_threads <= 2:
+            raise SystemExit("--render-threads must be 1 or 2")
+        config["render"]["threads"] = args.render_threads
     config["blocks"] = {
         PRIMARY: {"source": "b3/jog.json", "action": "Hoplite_B3_Jog_Phases"},
         ALTERNATE: {"source": "b3/jog.json", "action": "Hoplite_B3_Jog_X"},

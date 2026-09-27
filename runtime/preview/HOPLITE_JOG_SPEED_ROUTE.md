@@ -34,15 +34,15 @@ locking in game.
 ## Isolated implementation route
 
 1. Render the approved `actions/b3/jog.json` into a **private** Hoplite atlas at the same camera,
-   PPU, pivot, light, team mask, and frame convention as the B3 walk. It is currently authored in
-   Blender but is **not** listed in `art/hoplite/sprites/sprite_config.json` and has no game-ready
-   private atlas. `tools/render_hoplite_jog.py` supplies isolated primary and `x` blocks without
-   changing the carrier config. Its headless `--geometry-only` pass covered all **256 frames**:
-   no frame reached the 384×384 canvas border (minimum margin 65.22 px). Full beauty/mask render,
-   pack, and native-size visual review remain. The current generic
-   `tools/build_preview_assets.py` normally zeros the packed mask's red team-colour channel;
-   a game-ready jog should use its `--preserve-team-colour` option and verify the result before
-   team colour can be approved in-game.
+   pivot, light, team mask, and frame convention as the B3 walk. It is not listed in
+   `art/hoplite/sprites/sprite_config.json`. The art candidate is now staged at
+   `runtime/preview/out/hoplite_team_colour_jog/units/Hoplite/body_pikeman_jog/`,
+   separate from the native Pikeman carrier. `tools/render_hoplite_jog.py` supplied
+   isolated primary and `x` blocks; all **256 frames** rendered, finished, and packed
+   without clipping (minimum finished-canvas margin 65 px). The strict checker verified
+   the 0.76 team mask, 0.90 world scale, approved model and materials, pivots, and all
+   packed crop/page hashes. The native-size all-facing and palette sheets are listed in
+   `HOPLITE_JOG_ART.md`. This is an uninstalled art candidate, not in-game approval.
 2. Load that atlas as an optional file beside `body_pikeman`, never as a normal GM/carrier file.
    Fail closed if any of the 256 images or their pivots/masks are missing. Keep the existing B3
    walk as the default. The exact saved Hoplite global ID must gate every private frame; an
