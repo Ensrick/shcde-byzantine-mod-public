@@ -1,5 +1,6 @@
 """Review private Border Rider atlas source frames at 1:1 carrier pixel scale."""
 
+import argparse
 import csv
 import json
 from hashlib import sha256
@@ -100,7 +101,9 @@ def strict_roundtrip(atlas):
 def sequence_pair(block, update, facing):
     if block == "ride":
         p, alt = divmod(update, 2)
-        return frame("horse", "ride", p, facing, bool(alt)), frame("rider", "ride", p, facing, bool(alt))
+        # GameMap only requests the x alternate for GM 199 (horse). GM 194
+        # always receives the primary rider slot for this movement step.
+        return frame("horse", "ride", p, facing, bool(alt)), frame("rider", "ride", p, facing)
     if block == "moving_shot":
         p, alt = divmod(update, 2)
         return frame("horse", "moving_shot", p, facing, bool(alt)), frame("rider", "shot", update, facing)
@@ -165,6 +168,16 @@ def cross_facing_sheets(font, pivot):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sequence", choices=SEQUENCES,
+                        help="Render only one native-cadence sequence without atlas round-trip checks")
+    args = parser.parse_args()
+    if args.sequence:
+        font = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 14)
+        atlas = json.loads(ATLAS.read_text(encoding="utf-8"))
+        for destination in sequence_sheets(font, atlas["render_modes"], {args.sequence}):
+            print(destination)
+        return
     atlas = json.loads(ATLAS.read_text(encoding="utf-8"))
     assert atlas["slot_count"] == {"horse": 1552, "rider": 1296}
     for page in atlas["pages"]:
