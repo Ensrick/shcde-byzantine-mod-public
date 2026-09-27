@@ -2,10 +2,10 @@
 materials: procedural wood, rope, feather and metal, and leather whose texture files are not in the download),
 then take the median sRGB colour of each material's pixels (found by a flat Workbench render in which every
 material has its own colour). Read only; the source .blend is never saved. prepare_bow.py's COLOURS come
-from this script's output. Renders go to art/sentinel/_scratch/gear_preview/.
+from this script's output. Renders go to art/shared_gear/_scratch/gear_preview/.
 
-  pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/gear/_source/Bow.blend \
-       -Script art/sentinel/gear/sample_colours.py -Tag sample_colours
+  pwsh -File art/shared_gear/run_blender.ps1 -Blend art/shared_gear/recurve_bow/_source/Bow.blend \
+       -Script art/shared_gear/recurve_bow/sample_colours.py -Tag sample_colours
 """
 
 from pathlib import Path

@@ -89,6 +89,6 @@ pwsh -File art/horse/blender.ps1 art/sentinel/Sentinel_Actions.blend art/sentine
 py -3 art/horse/sheet.py shot_level art/sentinel/b3    # and shot_up, shot_down
 ```
 
-The recurve bow needs `art/sentinel/gear/_source/prepared/` (`gear/NOTES.md`). Add `still` for full draw into
+The recurve bow needs `art/shared_gear/recurve_bow/_source/prepared/` (its README.md). Add `still` for full draw into
 `_work/still_<gear>/`; run it once more with `SENTINEL_GEAR=procedural` and `norender`, then
 `py -3 art/sentinel/b3/compare_bow.py` for the old/new sheet.

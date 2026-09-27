@@ -236,12 +236,11 @@ class Sentinel:
         self.bow.hide_render = self.bow.hide_viewport = False
         self.ends, self.brace, self.arrow_pass = STRING_ENDS, BRACE, Vector((0.0, 0.0, ARROW_PASS))
         if MODEL:                                          # the author's recurve bow (never saved: this file is read only)
-            sg.use_model(self.bow, "bow")
-            sg.use_model(self.arrow, "arrow")
+            sg.use_bow(self.bow)
+            sg.use_arrow(self.arrow)
             if sg.GEAR["quiver"] == "model":
                 sg.use_quiver(self.quiver)
-            self.ends = tuple(SOL_BOW @ v for v in sg.string_nocks())
-            self.brace = -(SOL_BOW @ Vector((0.0, sg.rest_y(), 0.0))).y
+            self.ends, self.brace = sg.string_nocks(), sg.brace()      # (bow space is this script's bow frame)
         self.quiver_rest = self.H.inverted() @ self.quiver.matrix_world
         self.pelvis_rest = self.pose0.m["pelvis"].copy()
         self.bow_pts = [SOL_BOW @ v.co for v in self.bow.data.vertices]
@@ -555,8 +554,7 @@ class Sentinel:
     def string_points(self, nock):
         """The model's string (bow frame) from the upper string nock over the recurve to the nocking point `nock`
         and on to the lower one; and the nocking point's index."""
-        pts, k = sg.string_path(SOL_BOW.inverted() @ nock)
-        return [SOL_BOW @ p for p in pts], k
+        return sg.string_path(nock)
 
     def arrow_rest(self, pose, bow):
         """Where the model's arrow crosses the bow (bow frame): beside the riser on the archer's left, its shaft
@@ -567,7 +565,7 @@ class Sentinel:
         local = co @ inv[:3, :3].T + inv[:3, 3]
         g = sg.model_data()
         r = g["arrow"]["shaft_diameter_m"] / 2.0
-        x = ARROW_SIDE * (g["bow"]["at_arrow_pass"]["half_width_x"] + r + 0.0005)
+        x = ARROW_SIDE * (g["variants"][sg.VARIANT]["at_arrow_pass"]["half_width_x"] + r + 0.0005)
         under = local[(np.abs(local[:, 0] - x) < r + 0.003) & (np.abs(local[:, 1]) < 0.03)
                       & (local[:, 2] > 0.0) & (local[:, 2] < 0.15)]
         if not len(under):
@@ -606,7 +604,7 @@ def grip_shell(bow):
     """The model's grip for the enclosure gate: the leather's outer face alone (the gate casts from the grip's
     axis, and the leather is a 3 mm shell over the wooden riser), as a temporary object on the bow's matrix."""
     me = bow.data
-    leather = {i for i, m in enumerate(me.materials) if m.name.startswith("sentinel_gear_grip_leather")}
+    leather = {i for i, m in enumerate(me.materials) if m.name.startswith("recurve_bow_grip_leather")}
     bm = bmesh.new()
     bm.from_mesh(me)
     inner = [f for f in bm.faces if f.material_index not in leather
@@ -615,7 +613,7 @@ def grip_shell(bow):
     shell = bpy.data.meshes.new("Sentinel_Gate_Grip_Shell")
     bm.to_mesh(shell)
     bm.free()
-    shell["gear_model"] = sg.KEY
+    shell["gear_model"] = sg.rb.KEY
     obj = bpy.data.objects.new("Sentinel_Gate_Grip_Shell", shell)
     bpy.context.scene.collection.objects.link(obj)
     obj.hide_render = True
@@ -854,8 +852,9 @@ def bow_record(sen):
         return {"gear": "procedural", "bow": "Sol's procedural bow, 0.96 m", "brace_m": BRACE,
                 "arrow": "Sol's review arrow, 0.87 m, 34 mm thick", "quiver": "Sol's, three wooden stubs"}
     g = sg.model_data()
-    return {"gear": "model", "source": g["source"], "scale": g["bow"]["scale"],
-            "bow_tip_to_tip_m": g["bow"]["tip_to_tip_m"], "grip_leather_m": g["bow"]["grip_leather_m"],
+    v = g["variants"][sg.VARIANT]
+    return {"gear": "model", "source": g["source"], "bow_variant": sg.VARIANT, "scale": v["scale"],
+            "bow_tip_to_tip_m": v["tip_to_tip_m"], "grip_leather_m": v["grip_leather_m"],
             "brace_m": round(sen.brace, 4),
             "string": "ours (9 mm, br_common), from the model's string nocks over the recurves to the nocking point",
             "arrow_length_m": g["arrow"]["length_m"], "arrow_shaft_m": g["arrow"]["shaft_diameter_m"],
