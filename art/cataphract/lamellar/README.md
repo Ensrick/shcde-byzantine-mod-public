@@ -7,8 +7,9 @@ plume, shadow, and any future shield remain untouched. The finish is independent
 of the four horse coats and the mace/lance families. It is art only; the unit
 selector decides which Cataphract receives gold.
 
-The [native-scale review](review/steel_gold_native_families.png) shows two
-facings of each weapon family. Each sprite pixel is one game pixel. The gold is
+The [Kenchoo native-scale review](review/kenchoo_steel_gold_native_families.png)
+shows two facings of each weapon family from the finalized 2,080-frame source.
+Each sprite pixel is one game pixel. The gold is
 a warm, muted hue near the existing plate brightness, with the original plate
 shading retained. A 1:1 image makes the heavier barding read gold without
 turning the rider's helmet or mail gold.
