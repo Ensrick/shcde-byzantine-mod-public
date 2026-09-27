@@ -2,13 +2,13 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.15",
-  "installedAt": "2026-09-27T06:14:56-05:00",
+  "version": "0.1.16",
+  "installedAt": "2026-09-27T06:44:44-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "b24b82320a4404d2fbf2112e5c7d350bd2488602",
-  "builtFrom": "git archive b24b82320a4404d2fbf2112e5c7d350bd2488602 -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\b24b82320a-20260927-061446",
+  "sourceCommit": "1d12b515c67134529a1187813e0c1cdcc21686a2",
+  "builtFrom": "git archive 1d12b515c67134529a1187813e0c1cdcc21686a2 -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\1d12b515c6-20260927-064433",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/shared/checks/bin/",
@@ -22,12 +22,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "2AF2B1E7354DBE5F935E51E4F9E744738B41CEBE1645B3DD3F79D6DD4BEAB375",
+      "sha256": "8B0C8697EF73D517A7B4D71AA6A16D32F6434129C110B3001D53D9626F057180",
       "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "A1760959BA30D142FA2F7157507C7EE8AABF6037E48E5EB31932AE4A3CAC4CC7",
+      "sha256": "5E765010FA6E9029680EC835B5F89A0213BAF09AED5B72B7B7404E17321E4D01",
       "bytes": 360
     },
     {
@@ -102,38 +102,38 @@
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\page0.png",
-      "sha256": "E9BBA7271C881F32177C79A4C0713652AE8817604646D3EFA9BF2E5B09DCF73C",
-      "bytes": 16116181
+      "sha256": "D6FDF5621379F5D3B5CE9CDCD4772AD3F1FF985C2C7785F2ED1564C97CCCE1E1",
+      "bytes": 15802612
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\page0_m.png",
-      "sha256": "8E48BD513A390F84A1FB285B538C9FF5C530E02CFE672852E3E2BACAB1AEAE69",
-      "bytes": 4977669
+      "sha256": "E14221A2CB932B38E5C287FCBACC0DE8AFD271DC3E2ACA891BEEE05C85635C7D",
+      "bytes": 5915141
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\page1.png",
-      "sha256": "6430ECB8698CF9203F0DE23383AFD37631D0E2D71589F8C08B225381A771309A",
-      "bytes": 7775732
+      "sha256": "8968C2A4DF98BBCFDEA0FFB3CA98326D73AD320985308B55E60197E8129EE7D2",
+      "bytes": 7102252
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\page1_m.png",
-      "sha256": "8B3C6F310B7E0D71F1391B4C582D1962F8333D380C50021328EE7427764E2A7C",
-      "bytes": 2560344
+      "sha256": "C00CEF76513C8F3D784A77712F17D1F6461336A9CA7C0D983DE84B23FBEAEC9D",
+      "bytes": 2683833
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
-      "sha256": "4C381A86FED69329F3DA5184D38525C1BAD59F3A2DF308C101D98102A907A01A",
-      "bytes": 146444
+      "sha256": "42E8D932D3549864B11F7AE272B4872F95181A017E9C53D6F551353F5D4DB926",
+      "bytes": 144883
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\manifest.json",
-      "sha256": "A2CE2DC88D4AFB16D0C25B00115F2D8F4BCF8ADCDB6F8B7D57488D9A3DE4485E",
-      "bytes": 15567
+      "sha256": "C367F59C9B1D3BCCDAF181CD2598ABABC76C30374BEDD29F52B745B636904C72",
+      "bytes": 15578
     },
     {
       "path": "units\\Vanguard\\button.png",
-      "sha256": "DF3FF49318500A680C84955F3E654DE9DE300CAD0047BE28317AF420BB8C8077",
-      "bytes": 5773
+      "sha256": "754143AD82E216A4857BE3E8DB59336F69EF3CA633151C7BA406F0EB17319D74",
+      "bytes": 5493
     },
     {
       "path": "units\\Sentinel\\body_archer\\page0.png",
@@ -504,8 +504,8 @@
       "frames": 2392,
       "inBetweens": 512,
       "slots": "0-2135, 2172-2427",
-      "blocks": "walk, javelin full; walk, no javelin full; run, javelin full; run, no javelin full; melee full; dig/fill moat full; climb full; idle, javelin full; idle, no javelin full; throw full; death 111 full; death 114-116 full; death 113 full; fall from ladder full; team colour in 0 pixels",
-      "teamColour": "none (mask red zeroed)",
+      "blocks": "walk, javelin full; walk, no javelin full; run, javelin full; run, no javelin full; melee full; dig/fill moat full; climb full; idle, javelin full; idle, no javelin full; throw full; death 111 full; death 114-116 full; death 113 full; fall from ladder full; team colour in 1722883 pixels",
+      "teamColour": "source mask red attenuated",
       "from": "runtime\\preview\\out\\identity_units\\Vanguard\\body_skirmisher",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Vanguard\\body_skirmisher",
       "button": "runtime\\preview\\out\\identity_units\\Vanguard\\button.png",
@@ -513,7 +513,7 @@
         "runtime\\preview\\out\\units\\Vanguard\\body_skirmisher"
       ],
       "files": 7,
-      "megabytes": 30.1
+      "megabytes": 30.2
     },
     {
       "unit": "Sentinel",
@@ -635,7 +635,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-061452-install",
+  "backup": "runtime\\units\\backups\\20260927-064440-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
