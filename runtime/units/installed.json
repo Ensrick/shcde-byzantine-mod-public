@@ -2,13 +2,13 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.19",
-  "installedAt": "2026-09-27T07:24:19-05:00",
+  "version": "0.1.20",
+  "installedAt": "2026-09-27T07:34:35-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "8575c3d4cb252a4cc3cd531e0f32513551686334",
-  "builtFrom": "git archive 8575c3d4cb252a4cc3cd531e0f32513551686334 -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\8575c3d4cb-20260927-072409",
+  "sourceCommit": "01ccfd3e88995b860d8ee36232f99d213f5af27c",
+  "builtFrom": "git archive 01ccfd3e88995b860d8ee36232f99d213f5af27c -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\01ccfd3e88-20260927-073426",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/shared/checks/bin/",
@@ -22,12 +22,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "A99479D94A543D7E6B48A70B987C376328EA176858F0B22A674C794D8BC474B0",
+      "sha256": "69B4B358A78D5C566D5673FF07B90231D9EB969C7C8074BF0448BEE707B7276B",
       "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "E70171944F49DE038FF38F1ACE375F927E75AB7732640FBC86841DEF4E8D0175",
+      "sha256": "96B31462C0B5B7D08390D0547D0B37657D43E63F47F87D77233A73984D674DAA",
       "bytes": 360
     },
     {
@@ -37,13 +37,13 @@
     },
     {
       "path": "assets\\menu_cataphract.png",
-      "sha256": "A45B5E0EB8544BB772921E7344E678F86AC8C277B3A69719CACA29C9D67AF4CD",
-      "bytes": 4003
+      "sha256": "A7E7BD74C2DC26DC86F94865B7836D506F9E21C5E00EA6A130D4B3118338A789",
+      "bytes": 4210
     },
     {
       "path": "assets\\menu_fire_siphoner.png",
-      "sha256": "2B72690850587D0AFCC8C857800EFFCE16681E721A41B186A3DF074BA202D53D",
-      "bytes": 2191
+      "sha256": "1DD235031689FB7C3A0F8C91075DDE61B6BE587C3E0CD62FF7668764FC6D57B8",
+      "bytes": 2215
     },
     {
       "path": "assets\\menu_hoplite.png",
@@ -52,33 +52,33 @@
     },
     {
       "path": "assets\\menu_icon_bearer.png",
-      "sha256": "C48D159237AA419A6C657E8671889B096673057E4A4E4D80E9FB8B7A7095C2FA",
-      "bytes": 2672
+      "sha256": "77E1128291CDC435FD76D0EB4597982C1091C1591074683D0FFA64DE9747CC0E",
+      "bytes": 2691
     },
     {
       "path": "assets\\menu_sentinel.png",
-      "sha256": "05BB2CED551FACC047159A7B7D524986D818B4CC6F00684F03B71B2D0CE1E3AD",
-      "bytes": 2641
+      "sha256": "B8880A50BE92ADAD8559E968D480E94BFD5B49D942FBB2F89BE14576FA0DEF96",
+      "bytes": 2610
     },
     {
       "path": "assets\\menu_vanguard.png",
-      "sha256": "6B96CB4255E575CE2361C45BC096F3A3E243DB22982A964DBDE7E189EF20CC47",
-      "bytes": 3290
+      "sha256": "04F63479BE0F9D70B6AEF5C7FB22446327A6FD1D99C47A1FDB1503CE753DF1F3",
+      "bytes": 3365
     },
     {
       "path": "assets\\menu_varangian_danish_axe.png",
-      "sha256": "57EAA017A49C8D8091FD588719EA9CFA6418B9849D71673397AEB103485DDA51",
-      "bytes": 2732
+      "sha256": "6B0F9755282BC68408806C192BB04DFBC97D757ED635FD0729D71584CC15A991",
+      "bytes": 2811
     },
     {
       "path": "assets\\menu_varangian_one_hand_axe.png",
-      "sha256": "72D7C64BAE2395B659C0727FCA7DCE3CB47F4B78F7C8B49E58709EF12DF1EDF5",
-      "bytes": 3758
+      "sha256": "470E4B02A8CB567D128CFC33778B2341109013066880E92453D7D00EFC5680FF",
+      "bytes": 3860
     },
     {
       "path": "assets\\menu_varangian_sword_shield.png",
-      "sha256": "4AC55168613160CEAE35076BE794F36AD758E5E3EE370ACDBE5B20BFDC80A20C",
-      "bytes": 3780
+      "sha256": "5FEA18ADC8871923C2AB12E17F3684F45E8E09B9F567903E568F8CD9E43DFCB4",
+      "bytes": 3943
     },
     {
       "path": "assets\\tab_active.png",
@@ -637,7 +637,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-072415-install",
+  "backup": "runtime\\units\\backups\\20260927-073432-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
