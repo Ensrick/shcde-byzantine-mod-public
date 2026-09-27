@@ -1,0 +1,88 @@
+"""Varangian armour review: measure armour_review.py's renders and lay out their sheet (system Python).
+
+Per game-scale render, on each armour part's own pixels (the mask: helmet red, torso green, boots, splints and
+vambraces blue): visible pixels, blown ones (a channel at 250 or more) and the largest patch of them. Writes
+art/varangian/gear/armour_review.json and the sheet spec art/varangian/_work/core/armour_review/sheet.json;
+varangian_core_sheet.py armour_review then writes review/armour_review_sheet.png.
+"""
+
+import json
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+from helmet_steel_sheet import BLOWN, patches
+
+HERE = Path(__file__).resolve().parent
+WORK = HERE.parent / "_work" / "core" / "armour_review"
+PARTS = {"helmet": 0, "torso": 1, "boots_splints_vambraces": 2}
+
+
+def measure(r):
+    a = np.asarray(Image.open(r["path"]).convert("RGBA")).astype(int)
+    m = np.asarray(Image.open(r["mask"]).convert("RGB")).astype(int)
+    top = a[..., :3].max(axis=2)
+    out = {}
+    for part, on in PARTS.items():
+        seen = (m[..., on] > 128) & (np.delete(m, on, axis=2) < 128).all(axis=2) & (a[..., 3] >= 128)
+        blown = seen & (top >= BLOWN)
+        out[part] = {"visible_px": int(seen.sum()), "blown_px": int(blown.sum()),
+                     "largest_patch_px": max(patches(blown), default=0)}
+    return out
+
+
+def crop(r, margin=4):
+    img = Image.open(r["path"]).convert("RGBA")
+    box = img.getbbox()
+    path = WORK / f"{Path(r['path']).stem}_crop.png"
+    img.crop((box[0] - margin, box[1] - margin, box[2] + margin, box[3] + margin)).save(path)
+    return str(path)
+
+
+def main():
+    rec = json.loads((WORK / "armour_review.json").read_text(encoding="utf-8"))
+    renders = rec["renders"]
+    measured = [dict({k: r[k] for k in ("row", "label", "block", "phase", "facing")}, **measure(r))
+                for r in renders if r["mask"]]
+    total = {part: {"visible_px": sum(m[part]["visible_px"] for m in measured),
+                    "blown_px": sum(m[part]["blown_px"] for m in measured),
+                    "largest_patch_px": max(m[part]["largest_patch_px"] for m in measured)} for part in PARTS}
+    rows = []
+    for loadout in ("danish_axe", "sword_shield", "one_hand_axe"):
+        rs = [r for r in renders if r["row"] == loadout]
+        rows.append({"label": [loadout.replace("_", " "), "idle guard", "57.37 px/m, 3x"],
+                     "paths": [crop(r) for r in rs], "labels": [r["label"] for r in rs], "scale": 3, "bg": "game"})
+    motion = [r for r in renders if r["row"] == "motion"]
+    rows.append({"label": ["in motion", "57.37 px/m, 3x"], "paths": [crop(r) for r in motion],
+                 "labels": [r["label"] for r in motion], "scale": 3, "bg": "game"})
+    close = [r for r in renders if r["row"] == "close"]
+    rows.append({"label": ["close-up", "sword and shield", f"{close[0]['px_per_m']:.0f} px/m"],
+                 "paths": [crop(r, 8) for r in close], "labels": [r["label"] for r in close], "scale": 1, "bg": "3q"})
+    src = rec["armour"]["source"]
+    gloves = rec["armour"]["pieces"]["BG"]["gloves_left_out"]
+    notes = [f"nordwar's \"{src['title']}\" ({src['licence']}, {src['url']}), fitted to the Varangian's rig on all "
+             f"three loadouts, rendered as the in-game atlas renders (Cycles, the sprite rig's lights and camera).",
+             "Each armour piece follows his bones: its joints were matched to his, then it was skinned from his body. "
+             "His body is hidden under it; his own hands stay, in the gloves' leather, so the grip on every haft is "
+             f"unchanged (the armour's {gloves['pieces']} glove pieces are left out).",
+             "Metal from the armour's own metallic maps: helmet metallic 0.9, roughness 0.3; lamellar, splints and "
+             "boots' fittings metallic 0.6, roughness 0.45.",
+             "Blown pixels (a channel at 250 or more) at 57.37 px/m, all game-scale frames here: " + "; ".join(
+                 f"{p.replace('_', ' ')} {v['blown_px']} of {v['visible_px']} px (patches up to "
+                 f"{v['largest_patch_px']} px)" for p, v in total.items()) + ".",
+             "The 'now' pictures show him as he looks in the current atlas, for comparison."]
+    sheet = {"title": "Varangian: nordwar's Viking lamellar armour, head to toe (review before any re-render)",
+             "notes": notes,
+             "blocks": [{"heading": "the armour on all three loadouts", "custom_rows": rows,
+                         "labels": max((r["labels"] for r in rows), key=len)}]}
+    (WORK / "sheet.json").write_text(json.dumps(sheet, indent=1), encoding="utf-8")
+    out = {"blown_threshold": BLOWN, "total": total, "measured": measured}
+    (HERE / "armour_review.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    for n in notes:
+        print(n)
+    print("wrote", WORK / "sheet.json", "and", HERE / "armour_review.json")
+
+
+if __name__ == "__main__":
+    main()

@@ -55,6 +55,9 @@ and strip them before any save.
 - The Danish loadout's back shield and axe fall along new paths in the deaths, and in the celebrate the shield
   swings out a degree over the arch, so they cross neither the body nor the arms
   (`varangian_deaths.DANISH_DROP`, `varangian_celebrate.clear_back_shield`, gear/NOTES.md).
+- The armour (author, 2026-09-27): nordwar's "Viking lamellar armor" (Sketchfab, CC BY 4.0) is fitted to him
+  head to toe on all three loadouts (`gear/prepare_armour.py`, `gear/armour.py`). It is shown in
+  `review/armour_review_sheet.png`, which awaits the author's OK before any re-render wears it.
 - The in-game atlas renderer (`runtime/preview/tools/unit_varangian.py`, `Posing`) puts them on with
   `gear/gear_models.py`'s `wear_core_kit()`, and each rendered block's `frames.json` lists the prepared files it shows.
 

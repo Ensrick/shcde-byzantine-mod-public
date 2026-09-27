@@ -1,4 +1,4 @@
-# Varangian gear: the downloaded axes, sword and shield
+# Varangian gear: the downloaded axes, sword, shield and armour
 
 The author (2026-09-27): "Let's try to shape up the Varangian Axe, I downloaded a one-handed axe model
 (check latest one), and a viking shield, they each may come with some kind of free license, so we'll need
@@ -354,6 +354,67 @@ The author: "All the troops helmets should look metallic, I see we haven't got t
   scale in Cycles they clip far more than the helmet: 121 of 1,740 pixels over eight facings; roughness 0.7 would
   bring that to 4.
 
+## The armour: nordwar's "Viking lamellar armor", 2026-09-27 (review, not yet in any re-render)
+
+The author: "Well, I just downloaded something else actually that might work for the full body" / "I have a
+Viking lamellar armor" / "If we could use that, none if it's animated but it has all the equipment we'd need from
+head to tow" (DESIGN.md).
+- **Source:** `viking-lamellar-armor.zip` (Downloads, 100.8 MB, SHA-256 `bed787be...4149`), unzipped to the
+  git-ignored `_source/nordwar_armour/`.
+  - Its `source/model.zip` holds `model/model.dae` (Collada) and the maps; `import_dae.py` saves it as a .blend.
+  - Page https://sketchfab.com/3d-models/viking-lamellar-armor-297c2536534c4045aa0be028d10d39d4 by nordwar
+    (https://sketchfab.com/nordwar), 16,973 faces.
+  - Licence CC BY 4.0: the lead checked it through the Sketchfab API ("CC Attribution", slug "by"), and the zip's
+    Zone.Identifier points to Sketchfab's archive for the same model. Registered as `varangian_armour`, verified,
+    in `tools/release/third_party_models.json`; credited in `CREDITS.md`.
+- **The model:** three meshes in a static A-pose at 1/90 scale, facing +Y: `Helmet` (1,898 faces), `Torso` (6,897)
+  and `Gauntlets_Boots` (8,178), with albedo, metallic, roughness and normal maps each.
+  - The helmet: spiked, a spectacle guard and a mail veil. The torso: lamellar over a quilted gambeson,
+    pauldrons, baldric, belt and trousers. The rest: gloves, vambraces with splints, boots with greaves.
+- **Fitting (`prepare_armour.py`, to `_source/prepared/varangian_armour.blend` and its `.json`):**
+  - x90, turned to face -Y and set on his ground. At that size its arms and legs match his bones. Its torso and
+    head are about 10 cm taller than his body's.
+  - Its joints (`JOINTS_L`, from its pieces' axes; the spine, neck and head by height) give each of his bones a
+    target. Each bone turns onto the armour's limb and stretches along its own length only: the spine
+    1.11-1.22, the arms 0.96-1.02, the legs 0.98-1.03, and the head evenly 1.11, so the helmet keeps its shape.
+  - His body, skinned to those targets, takes the armour's A-pose. Each armour vertex takes the weights of the
+    nearest point of that posed body within its own limb, his hands left out, so a vambrace hanging by the hip
+    takes no hip weight.
+  - The weights are smoothed along the armour. Pieces under 15 cm across take their mean and move rigidly. The
+    torso's own pieces near the middle (cuirass, belt, collar, baldric) take no arm weight, so they stay on
+    the body when he raises an arm.
+  - Every vertex then goes back to his rest pose through the inverse of its blended bone matrix. The round
+    trip is exact (0.0 mm).
+  - The gloves (37 pieces, 1,291 vertices, every piece centred past a wrist) are left out: their fingers are
+    rigid and open and could not take the B3 power grip. His own hands stay, in the gloves' leather
+    (`GLOVE` in `armour.py`: the BG map's mean colour).
+  - Maps at 1,024 px. The metal follows its own metallic maps: the helmet 0.9/0.3, the lamellar, splints
+    and fittings 0.6/0.45; elsewhere its own roughness.
+- **Wearing it (`armour.py`, render time only):** `wear_armour()` links the prepared pieces to his rig
+  (Armature modifiers).
+  - It hides the outfit's coat, plates, helmet, mail, sleeves and buckle, and his body and head.
+  - It keeps only his hands (a Mask modifier on `Male_Peasant_Arms`), in the glove leather.
+  - `strip_armour()` undoes all of it before any save. None of the render inputs (`gear_models.py`,
+    `unit_varangian.py`, the data) wear it yet.
+- **Checks (`armour_check.py`, `armour_crossings.json`, every state posed as the atlas poses it):**
+  - Nothing comes through a shield's front: 0 armour vertices in front of the board's face or the boss's
+    dome, in every state. The strapped left vambrace reaches into the boss's hollow, under its dome.
+  - The sword's grip end below the fist touches the right sleeve's cuff at the wrist: 4-26 triangle pairs.
+    The one-handed axe's butt brushes the forearm in death C phase 6 (12 pairs, just after the release).
+  - The Danish back shield clears the armour in every state except death C phase 11: 172 pairs as it falls.
+    The drop was searched against the body, and the armour is bulkier. This is to redo with the armour in
+    the full re-render.
+- **Metal at game scale (`armour_review.json`):** in all game-scale frames of the review, the helmet has 2
+  blown pixels of 2,306, both single pixels. The lamellar and gambeson (18,947 px) and the boots, splints and
+  vambraces (8,657 px) have none.
+- **Review (`review/armour_review_sheet.png`, `armour_review.py`, `armour_review_sheet.py`):** in Cycles with the
+  sprite rig, as the atlas renders it:
+  - each loadout's idle guard from the front, his right side and the back at 57.37 px/m, beside the front as he
+    looks now;
+  - a melee contact, a celebrate peak and a death's end per loadout;
+  - a close-up at 400 px/m.
+  - The full re-render waits for the author's OK on this sheet.
+
 ## Commands
 
 From the repository root, one Blender process at a time
@@ -397,6 +458,17 @@ The steel look check (`-ScriptArgs sweep` first for the roughness sweep):
 ```powershell
 pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/helmet_steel_look.py -Tag helmet_steel
 py -3 art/varangian/gear/helmet_steel_sheet.py; py -3 art/varangian/varangian_core_sheet.py helmet_steel
+```
+
+The armour (`viking-lamellar-armor.zip` unzipped to `_source/nordwar_armour/`, then its `source/model.zip` into
+`_source/nordwar_armour/source/`):
+
+```powershell
+pwsh -File art/varangian/gear/run_blender.ps1 -Script art/varangian/gear/import_dae.py -Tag import_armour -ScriptArgs art/varangian/gear/_source/nordwar_armour/source/model/model.dae
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/prepare_armour.py -Tag prepare_armour
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/armour_check.py -Tag armour_check
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/armour_review.py -Tag armour_review
+py -3 art/varangian/gear/armour_review_sheet.py; py -3 art/varangian/varangian_core_sheet.py armour_review
 ```
 
 - `axe(1).zip` is unzipped to `gear/_source/cyril43_axe/`.

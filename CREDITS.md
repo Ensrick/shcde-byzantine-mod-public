@@ -19,6 +19,7 @@ Each applies once renders of it ship with the mod.
 | "Kite Shield / Каплевидный Щит" | mypPi (https://sketchfab.com/mypPi) | https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Vanguard's kite shield, rendered into the unit's sprites |
 | "Medieval mace, shield and helmet." | sheffrator (https://sketchfab.com/sheffrator) | https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Cataphract's helmet with its face mask and scale aventail, rendered into the unit's sprites |
 | "Basic Medieval Axe" | iedalton (https://sketchfab.com/iedalton) | https://sketchfab.com/3d-models/basic-medieval-axe-70cb38e6c10d492896218f0886dcd263 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Sentinel's hand axe, rendered into the unit's sprites |
+| "Viking lamellar armor" | nordwar (https://sketchfab.com/nordwar) | https://sketchfab.com/3d-models/viking-lamellar-armor-297c2536534c4045aa0be028d10d39d4 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's armour from head to toe on all three of his loadouts: helmet, lamellar coat, gambeson, trousers and boots, rendered into the unit's sprites |
 
 Our changes to Cyril43's axe:
 - rescaled to 0.78 m;
@@ -79,6 +80,13 @@ Our changes to iedalton's axe:
 - rescaled to 0.80 m;
 - its leather grip made round, 31 mm across, where the hand holds it;
 - its textures replaced by flat colours taken from them, with a steel sheen on the head.
+
+Our changes to nordwar's armour:
+- fitted to the Varangian limb by limb, each piece stretched or shortened along his bones to his proportions,
+  and made to move with his skeleton in every animation;
+- its gloves left out: his own hands, in the gloves' leather colour, hold his weapons;
+- its metal given our steel look: the helmet polished, the lamellar and the fittings softer;
+- only its colour, metal, roughness and surface-detail textures kept, at a lower resolution.
 
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only

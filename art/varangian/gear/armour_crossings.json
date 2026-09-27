@@ -1,0 +1,1606 @@
+{
+ "worn": {
+  "Varangian_Core_danish_axe_Weapon": "Varangian_Gear_Danish_Axe_Mesh",
+  "Varangian_Core_danish_axe_Shield": "Varangian_Gear_Round_Shield_Mesh.001",
+  "Varangian_Core_sword_shield_Weapon": "Varangian_Gear_Sword_Mesh",
+  "Varangian_Core_sword_shield_Shield": "Varangian_Gear_Round_Shield_Mesh",
+  "Varangian_Core_one_hand_axe_Weapon": "Varangian_Gear_Hand_Axe_Mesh",
+  "Varangian_Core_one_hand_axe_Shield": "Varangian_Gear_Round_Shield_Mesh"
+ },
+ "armour": [
+  "Varangian_Armour_Torso",
+  "Varangian_Armour_Helmet",
+  "Varangian_Armour_BG"
+ ],
+ "blocks": {
+  "danish_axe_walk": {
+   "frames": 32,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 0,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {},
+   "poke_by": {}
+  },
+  "danish_axe_melee0": {
+   "frames": 12,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 0,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {},
+   "poke_by": {}
+  },
+  "danish_axe_melee1": {
+   "frames": 12,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 0,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {},
+   "poke_by": {}
+  },
+  "danish_axe_idle": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 0,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {},
+   "poke_by": {}
+  },
+  "danish_axe_celebrate": {
+   "frames": 16,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 0,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {},
+   "poke_by": {}
+  },
+  "danish_axe_deathA": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 0,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {},
+   "poke_by": {}
+  },
+  "danish_axe_deathC": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 172,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      11,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "danish_axe_deathB": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 0,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {},
+   "poke_by": {}
+  },
+  "sword_shield_walk": {
+   "frames": 32,
+   "max": {
+    "weapon_armour": 4,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      0,
+      false
+     ],
+     [
+      0,
+      true
+     ],
+     [
+      1,
+      false
+     ],
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      4,
+      true
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      5,
+      true
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      6,
+      true
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      7,
+      true
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      8,
+      true
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      9,
+      true
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      10,
+      true
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      11,
+      true
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      12,
+      true
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      13,
+      true
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      14,
+      true
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      15,
+      true
+     ]
+    ],
+    "shield_armour": [
+     [
+      0,
+      false
+     ],
+     [
+      0,
+      true
+     ],
+     [
+      1,
+      false
+     ],
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      4,
+      true
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      5,
+      true
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      6,
+      true
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      7,
+      true
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      8,
+      true
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      9,
+      true
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      10,
+      true
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      11,
+      true
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      12,
+      true
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      13,
+      true
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      14,
+      true
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      15,
+      true
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "sword_shield_melee0": {
+   "frames": 12,
+   "max": {
+    "weapon_armour": 22,
+    "shield_armour": 531,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "sword_shield_melee1": {
+   "frames": 12,
+   "max": {
+    "weapon_armour": 26,
+    "shield_armour": 528,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "sword_shield_idle": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 4,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      16,
+      false
+     ],
+     [
+      17,
+      false
+     ],
+     [
+      18,
+      false
+     ],
+     [
+      19,
+      false
+     ],
+     [
+      20,
+      false
+     ],
+     [
+      21,
+      false
+     ],
+     [
+      22,
+      false
+     ],
+     [
+      23,
+      false
+     ],
+     [
+      24,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      16,
+      false
+     ],
+     [
+      17,
+      false
+     ],
+     [
+      18,
+      false
+     ],
+     [
+      19,
+      false
+     ],
+     [
+      20,
+      false
+     ],
+     [
+      21,
+      false
+     ],
+     [
+      22,
+      false
+     ],
+     [
+      23,
+      false
+     ],
+     [
+      24,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "sword_shield_celebrate": {
+   "frames": 16,
+   "max": {
+    "weapon_armour": 20,
+    "shield_armour": 527,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      16,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      16,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "sword_shield_deathA": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 4,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "sword_shield_deathC": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 9,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "sword_shield_deathB": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 4,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_walk": {
+   "frames": 32,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      0,
+      false
+     ],
+     [
+      0,
+      true
+     ],
+     [
+      1,
+      false
+     ],
+     [
+      1,
+      true
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      2,
+      true
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      3,
+      true
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      4,
+      true
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      5,
+      true
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      6,
+      true
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      7,
+      true
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      8,
+      true
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      9,
+      true
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      10,
+      true
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      11,
+      true
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      12,
+      true
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      13,
+      true
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      14,
+      true
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      15,
+      true
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_melee0": {
+   "frames": 12,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 531,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_melee1": {
+   "frames": 12,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 529,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_idle": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      16,
+      false
+     ],
+     [
+      17,
+      false
+     ],
+     [
+      18,
+      false
+     ],
+     [
+      19,
+      false
+     ],
+     [
+      20,
+      false
+     ],
+     [
+      21,
+      false
+     ],
+     [
+      22,
+      false
+     ],
+     [
+      23,
+      false
+     ],
+     [
+      24,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_celebrate": {
+   "frames": 16,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 527,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ],
+     [
+      5,
+      false
+     ],
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ],
+     [
+      13,
+      false
+     ],
+     [
+      14,
+      false
+     ],
+     [
+      15,
+      false
+     ],
+     [
+      16,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_deathA": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_deathC": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 12,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "weapon_armour": [
+     [
+      6,
+      false
+     ]
+    ],
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ],
+     [
+      4,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  },
+  "one_hand_axe_deathB": {
+   "frames": 24,
+   "max": {
+    "weapon_armour": 0,
+    "shield_armour": 526,
+    "shield_poke": 0,
+    "shield_poke_mm": 0.0
+   },
+   "where": {
+    "shield_armour": [
+     [
+      1,
+      false
+     ],
+     [
+      2,
+      false
+     ],
+     [
+      3,
+      false
+     ]
+    ]
+   },
+   "poke_by": {}
+  }
+ }
+}
