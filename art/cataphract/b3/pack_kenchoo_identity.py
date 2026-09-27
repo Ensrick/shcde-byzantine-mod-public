@@ -164,9 +164,21 @@ def preflight():
             require(path.is_file() and digest(path) == gear["sha256"],
                     f"{block}: prepared gear changed since render: {path}")
     require(len(all_slots) == 2080, "candidate carrier slots are incomplete")
-    require(proof.stat().st_mtime_ns <= first_frame_time
-            and horse_loader.stat().st_mtime_ns <= first_frame_time,
-            "Kenchoo proof or loader was modified after rendering began; rerender all blocks")
+    # The raw schema records the blend and unit-module hashes, but not every
+    # imported art file. Their timestamps must predate the first beauty frame;
+    # the candidate renderer also freezes their hashes while it renders.
+    live_sources = set(unit.INPUTS) | {
+        "runtime/preview/tools/unit_cataphract.py",
+        "runtime/preview/tools/unit_cataphract_kenchoo.py",
+        "art/cataphract/b3/cat_horse.py",
+    }
+    live_sources.discard("art/cataphract/b3/cat_common.py")  # loaded from the pinned git blob
+    for relative in sorted(live_sources):
+        path = REPO / relative
+        require(path.is_file() and path.stat().st_mtime_ns <= first_frame_time,
+                f"candidate source changed after rendering began: {relative}")
+    require(calibration.stat().st_mtime_ns <= first_frame_time,
+            "Kenchoo calibration changed after rendering began")
     print(f"Preflight: all 12 blocks and 2,080 source-matched 64-sample frames complete; "
           f"alpha-only groups: {alpha_only or 'none'}", flush=True)
     return alpha_only
