@@ -129,9 +129,15 @@ def build(args):
     assert output_root not in source_root.parents
     for coat in COATS:
         assert (source_root / coat / "body_knight" / "manifest.json").is_file(), coat
+    base = source_root.parent / "body_knight"
+    base_manifest_path = base / "manifest.json"
+    base_manifest = json.loads(base_manifest_path.read_text(encoding="utf-8"))
+    base_hash = sha(base_manifest_path)
+    assert base_manifest["file"] == "body_knight" and base_manifest["frames"] == 2080
     first = source_root / COATS[0] / "body_knight"
     unit = json.loads((first / "manifest.json").read_text(encoding="utf-8"))["unit"]
     assert unit in ("Cataphract", "CataphractKenchoo"), unit
+    assert base_manifest["unit"] == unit
     keys = raw_keys(args.raw.resolve(), args.mask_root.resolve(), unit)
     print(f"validated {len(keys)} exact material IDs from {unit}", flush=True)
     results = {}
@@ -142,6 +148,8 @@ def build(args):
         assert manifest["unit"] == unit and manifest["file"] == "body_knight"
         assert manifest["frames"] == len(rows) == 2080
         assert manifest["horseCoat"]["name"] == coat
+        assert manifest["horseCoat"]["sourceAtlasSha256"] == base_hash, f"stale steel coat: {coat}"
+        assert manifest["framesSha256"] == base_manifest["framesSha256"]
         assert set((int(r["slot"]), int(r["alt"])) for r in rows) == set(keys)
         destination = output_root / coat / "body_knight"
         destination.mkdir(parents=True, exist_ok=True)

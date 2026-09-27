@@ -12,6 +12,10 @@ from recolor_lamellar import (COATS, COMPOSITOR, MASK_RENDERER, MATERIAL_ID_PASS
 
 
 def check(source_root, gold_root):
+    base = source_root.parent / "body_knight"
+    base_manifest_path = base / "manifest.json"
+    base_manifest = json.loads(base_manifest_path.read_text(encoding="utf-8"))
+    base_hash = sha(base_manifest_path)
     all_hashes = []
     reports = {}
     for coat in COATS:
@@ -20,8 +24,11 @@ def check(source_root, gold_root):
         old = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
         new = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
         assert old["unit"] == new["unit"] and old["file"] == new["file"] == "body_knight"
+        assert old["unit"] == base_manifest["unit"]
         assert old["frames"] == new["frames"] == 2080
         assert old["horseCoat"] == new["horseCoat"]
+        assert old["horseCoat"]["sourceAtlasSha256"] == base_hash
+        assert old["framesSha256"] == base_manifest["framesSha256"]
         assert new["lamellar"]["finish"] == "gold"
         assert new["lamellar"]["sourceAtlasSha256"] == sha(source / "manifest.json")
         for name, path in (("materialIdPass", MATERIAL_ID_PASS), ("maskRenderer", MASK_RENDERER),
