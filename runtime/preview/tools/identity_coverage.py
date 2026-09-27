@@ -2,7 +2,7 @@
 
 The ByzantineUnits plugin (runtime/units/) keeps the native frame for any slot missing from frames.tsv, so an
 atlas may be partial; this records how far each one is. Block tables are the carrier docs' render plans
-(art/hoplite/CARRIER_SWORDSMAN.md, CARRIER_KNIGHT.md, CARRIER_BEDOUIN_HEALER.md).
+(art/hoplite/CARRIER_SWORDSMAN.md, CARRIER_KNIGHT.md, CARRIER_BEDOUIN_HEALER.md, CARRIER_ARCHER.md).
 
   py -3.13 runtime/preview/tools/identity_coverage.py runtime/preview/out/identity_units/Cataphract/body_knight
 """
@@ -29,6 +29,15 @@ CARRIERS = {
         ("walk", 0, 127, True), ("heal (the blessing)", 384, 639, False), ("idle", 640, 895, False),
         ("death with arrow (111)", 896, 1087, False), ("death (114-116)", 1088, 1279, False),
         ("death, doubled over (113)", 1280, 1471, False), ("run", 1472, 1599, True)]),
+    "body_archer": (1751, [
+        ("walk", 0, 127, True), ("run", 128, 255, True), ("draw", 256, 319, False), ("aim, level", 320, 327, False),
+        ("release, level", 384, 447, False), ("aim, up", 448, 479, False), ("release, up", 480, 543, False),
+        ("aim, down", 544, 575, False), ("release, down", 576, 639, False),
+        ("celebrate (a pass ends on 640-643)", 640, 687, False), ("idle, alert and rest (front)", 688, 703, False),
+        ("sit, rest, stand (front)", 704, 718, False), ("melee (phases 7-9 never requested)", 792, 887, False),
+        ("climb a ladder", 888, 983, False), ("fall from a ladder", 984, 1047, False),
+        ("dig and fill a moat", 1048, 1175, False), ("death, arrow (111)", 1176, 1367, False),
+        ("death, forward fall (113)", 1368, 1559, False), ("death, backward fall (114-116)", 1560, 1751, False)]),
 }
 
 

@@ -5,8 +5,9 @@ Slots from art/hoplite/CARRIER_ARCHER.md:
   run       8 x phase + 128 + facing, the same way: 128-255
   celebrate the game asks for 639 + 4 x phase + facing / 2 (643-690, three slots past the stock art at
             640-687). Our frames go where it asks, phase p and facing pair h = facing / 2 at
-            643 + 4 (p - 1) + h, rendered at facing 2h + 1 (right, front, left, back); 688-690 stay the
-            idle's, which the game shows there too
+            643 + 4 (p - 1) + h, rendered at facing 2h + 1 (right, front, left, back); phase 12 of pairs 1-3
+            would land on 688-690, the idle's, so those three go 48 lower, at 640-642, where the
+            ByzantineUnits plugin draws them in state 7
   idle      phase + 687, phases 1-16, front facing only (facing 3): 688-703 (alert and rest idles alike)
   rest      phase + 703, phases 1-15, front only: 704-718 (the old sit, stand and rest block)
   melee     8 x phase + 784 + facing, phases 1-12: 792-887
@@ -95,8 +96,9 @@ def frames(block):
         for p in range(1, 13):
             for h in range(4):
                 slot = 643 + 4 * (p - 1) + h
-                if slot not in IDLE_SLOTS:
-                    out.append((p, 2 * h + 1, False, slot))
+                if slot in IDLE_SLOTS:       # phase 12, pairs 1-3: 688-690 are the idle's; packed at 640-642
+                    slot -= 48
+                out.append((p, 2 * h + 1, False, slot))
         return out
     if block == "idle":
         return [(p, FRONT, False, p + 687) for p in range(1, 17)]

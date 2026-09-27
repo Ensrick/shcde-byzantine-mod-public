@@ -145,7 +145,8 @@ without drawing (selector `0x141CF4`). M.
 - **Formula:** image = `facing / 2 + 0x280 + 4 x phase`, so **slot = 639 + 4 x phase + facing / 2**
   (RVA `0x14113D`-`0x14118C`: the phase is multiplied by 4, the facing is halved). Table `0x32DF00`,
   155 entries, delay 2: `1,1,2,2,3,3`, then 4-12 and back in runs of three, three sweeps, ending
-  `...,3,3,2,2,1,1`. The end of a pass shows slot `640 + facing / 2`. M.
+  `...,3,3,2,2,1,1`. The end of a pass shows slot `640 + facing / 2`, 640-643 (DEC:183871-183873:
+  image `facing / 2 + 0x281` when the table entry is 0). M.
 - **The art and the request are three slots apart.** The art is 12 phases x 4 facings at
   **640-687**, laid out as 640 + 4 x (phase - 1) + f, with f = 0 side, 1 front, 2 other side, 3 back
   (checked by eye). The code requests 643-690. Only f = 3 then lands on its own phase; the other three
@@ -295,14 +296,15 @@ State 0 decides (DEC:183387-183510). States 105 and 122 walk (above). State 108 
 | Slots | Status | What it is |
 |---|---|---|
 | 328-383 | present, never requested | aim phases 2-8 (the table only uses phase 1) |
-| 640-642 | present, never requested | celebrate phase 1, facings 0-2 (the +3 offset) |
 | 719-720 | present, never requested | a 16th seated frame and a stray figure |
 | **721-768** | **absent** | nothing requests them |
 | 769-791 | present, never requested | a different figure's shoot-and-fall sequence, one facing |
 | 840-863 | present, never requested | melee phases 7-9 |
 
 The file holds **1,704 primary sprites (0-720, 769-1751) and 256 `x` (0x-255x), 1,960 in all**;
-**1,596** primaries are requested by the code above. M.
+**1,599** primaries are requested by the code above. M. (Slots 640-642, celebrate phase 1 at facings 0-2
+in the stock layout, are requested: the end of each celebrate pass shows `640 + facing / 2`,
+DEC:183873. An earlier version of this table listed them as never requested.)
 
 ## Native frame sizes and pivot
 
