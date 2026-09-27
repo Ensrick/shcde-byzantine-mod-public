@@ -25,7 +25,10 @@ follows its path (an exit from the seat, a sideways tip, the fall); the arms sta
 out. Off the horse the body may not pass through it: each phase takes the least push out to his right that
 clears the horse, smoothed over time (the first phase off keeps the seat's leg contact); once down he stays
 where he lands. The mace and the arrow are rigid props: the mace in the fist until let go, then under
-gravity, turning to lie flat on the ground.
+gravity, turning to lie flat on the ground (on its own lowest point). The caparison's skirt hangs still from the
+horse in each phase, clear of its skin and above the ground (cat_common.Skirt.show; a panel the skin would push out
+past SKIRT_NEED_MAX just hangs), and the helmet's plume hangs from the finial as the head carries it
+(cat_common.Plume.show).
 
 Run on Sol's Cataphract outfit from the repository root (one headless Blender at below-normal priority):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_cataphract.blend \\
@@ -107,6 +110,11 @@ PUSH_STEP, PUSH_MAX = 0.02, 0.8             # off the horse the body is pushed o
 ARROW = {"length": 0.70, "embed": 0.12, "radius": 0.009, "vane": (0.13, 0.03), "entry": (-0.085, 0.07),
          "out": (-0.65, -0.75, 0.55)}
 BLOOD = {"horse": (0.42, 0.62), "rider": (0.26, 0.38), "colour": (0.30, 0.015, 0.015)}
+# the caparison's skirt hangs still (cat_common.Skirt.hang: half carried, half plumb, out past the skin), but in a
+# death a panel the skin would push out further than this (a leg raised in the rear, the neck laid over the chest
+# when the horse is down) just hangs, half carried, half plumb: pushed clear it would flip up into the air
+SKIRT_NEED_MAX = math.radians(60.0)
+FAR = np.array([[1.0e6, 1.0e6, 1.0e6]])     # a skin nowhere near the panels: Skirt.hang without the push
 
 
 def smooth(t):
@@ -236,7 +244,9 @@ class Deaths:
         self.pose0 = br.Pose(sc.rig).fk({})
         self.rest_rot = {n: self.pose0.m[n].to_3x3() for n in self.pose0.order}
         self.open_hands = {n: Matrix.Identity(4) for n in self.st.digits}
-        self.mace_pts = [v.co.copy() for v in self.st.mace.data.vertices][::3]      # (enough to find its lowest point)
+        co = np.empty(len(self.st.mace.data.vertices) * 3)
+        self.st.mace.data.vertices.foreach_get("co", co)
+        self.mace_pts = co.reshape(-1, 3)                  # every vertex of the mace, to find its lowest point
 
     # ------------------------------------------------------------------------------------------ horse
     def set_horse(self, hp):
@@ -278,8 +288,18 @@ class Deaths:
         return hp, r
 
     def show_horse(self, f):
+        """The horse at frame f, its caparison's skirt hanging still from it: out of its skin (up to SKIRT_NEED_MAX)
+        and above the ground."""
         self.set_horse(f["hp"])
         self.sc.horse_tt.matrix_basis = f["rear"] @ self.tt_rest
+        bpy.context.view_layer.update()
+        sk = self.st.skirt
+        hp = {pb.name: pb.matrix.copy() for pb in self.sc.horse.pose.bones}
+        down = (self.sc.horse.matrix_world.to_3x3().inverted() @ Vector((0.0, 0.0, -1.0))).normalized()
+        fr = sk.pose(hp, tuple(down))
+        skin = sk.skin()
+        need = sk.need(fr, skin)
+        sk.show(hp, np.where(need > SKIRT_NEED_MAX, sk.hang(fr, FAR), sk.hang(fr, skin)), hc.GROUND_Z)
         bpy.context.view_layer.update()
 
     # ------------------------------------------------------------------------------------------ rider poses
@@ -492,16 +512,16 @@ class Deaths:
 
     def push_clear(self, blk, frames):
         """Off the horse the body may not pass through it: per phase the smallest push out to his right (-x; up too
-        while in the air) that clears the horse and its caparison; the pushes smoothed over time (the largest
-        within two phases, then a Gaussian) so the body drifts out rather than jumps; down, he rests on the ground,
-        and in the air he never dips below it."""
+        while in the air) that clears the horse and its caparison (the shell and the skirt as it hangs there); the
+        pushes smoothed over time (the largest within two phases, then a Gaussian) so the body drifts out rather
+        than jumps; down, he rests on the ground, and in the air he never dips below it."""
         sc, st, fall = self.sc, self.st, FALL[blk]
         free = [f for f in frames if not f.get("seated")]
         trunk = [o for o in st.body if o.name not in ("Male_Peasant_Legs", "Male_Peasant_Feet")]
         need = []
         for f in free:
             self.show_horse(f)
-            ht = cc.tree_of([sc.horse_mesh, st.barding])
+            ht = cc.tree_of([sc.horse_mesh] + st.barding_objects())
             up = fall["up"] if f["p"] < fall["land"] else 0.0
             parts = trunk if f["p"] == fall["leave"] + 1 else st.body
             s = 0.0
@@ -597,14 +617,15 @@ class Deaths:
 
     def mace_floor(self, m):
         """How far the mace at matrix m would have to rise for its lowest point to rest on the ground."""
-        pts = [m @ v for v in self.mace_pts]
-        return max(0.0, hc.GROUND_Z - min(p.z for p in pts))
+        row = np.array(m)[2]
+        return max(0.0, hc.GROUND_Z - float((self.mace_pts @ row[:3] + row[3]).min()))
 
     # ------------------------------------------------------------------------------------------ show
     def show(self, f):
         sc, st = self.sc, self.st
         self.show_horse(f)
         bm.apply_rider(sc, f["pose"])
+        st.plume.show(f["pose"].m["Head"])
         st.mace.hide_render = False
         st.lance.hide_render = st.pennant.hide_render = True
         st.mace.matrix_basis = f["mace"]
@@ -620,8 +641,8 @@ class Deaths:
         bpy.context.view_layer.update()
 
     def objects(self):
-        return [self.sc.horse_mesh, self.st.barding, self.st.tack, self.st.mace, self.st.reins, self.arrow] + \
-            list(self.pools.values()) + self.st.body
+        return [self.sc.horse_mesh, self.st.barding, self.st.skirt.obj, self.st.tack, self.st.mace, self.st.reins,
+                self.st.plume.obj, self.arrow] + list(self.pools.values()) + self.st.body
 
 
 def shifted(pose, d):
@@ -690,12 +711,15 @@ def checks_for(dt, frames):
     legs = [o for o in st.body if o.name in ("Male_Peasant_Legs", "Male_Peasant_Feet")]
     rest = [o for o in st.body if o not in legs]
     cross = {"rider_body_horse": [], "rider_legs_horse": [], "mace_horse": [], "mace_rider": [], "arrow_horse": [],
-             "arrow_rider_arms": []}
-    lows = {"rider": [], "horse": [], "mace": []}
+             "arrow_rider_arms": [], "skirt_horse": []}
+    lows = {"rider": [], "horse": [], "mace": [], "skirt": [], "plume": []}
     reach = []
     for f in frames:
         dt.show(f)
-        ht = cc.tree_of([sc.horse_mesh, st.barding])
+        ht = cc.tree_of([sc.horse_mesh] + st.barding_objects())          # the horse and its caparison: shell and skirt
+        cross["skirt_horse"].append(cc.crossings([st.skirt.obj], cc.tree_of([sc.horse_mesh])))
+        for key, n in st.helmet_crossings(st.mace).items():
+            cross.setdefault(key, []).append(n)
         cross["rider_body_horse"].append(cc.crossings(rest, ht))
         cross["rider_legs_horse"].append(cc.crossings(legs, ht))
         cross["mace_horse"].append(cc.crossings([st.mace], ht))
@@ -712,6 +736,8 @@ def checks_for(dt, frames):
         lows["rider"].append(round(dt.lowest(st.body) - hc.GROUND_Z, 3))
         lows["horse"].append(round(dt.lowest([sc.horse_mesh, st.barding]) - hc.GROUND_Z, 3))
         lows["mace"].append(round(dt.lowest([st.mace]) - hc.GROUND_Z, 3))
+        lows["skirt"].append(round(dt.lowest([st.skirt.obj]) - hc.GROUND_Z, 3))
+        lows["plume"].append(round(dt.lowest([st.plume.obj]) - hc.GROUND_Z, 3))
         # the arms kept in: each hand's distance from the trunk's axis (pelvis to neck)
         a, b = f["pose"].head("pelvis"), f["pose"].head("neck_01")
         reach.append(max(dist_to_segment(f["pose"].head(f"hand_{x}"), a, b) for x in "lr"))
@@ -785,6 +811,20 @@ def notes(c):
         f"{a['wrist_deg_max_seated']['r']} (mace) / {a['wrist_deg_max_seated']['l']} (reins) deg, B {b['wrist_deg_max_seated']['r']} / "
         f"{b['wrist_deg_max_seated']['l']} deg. Largest move per phase at 57.37 px/m: body joint {a['largest_step_px']['body_joint']} / "
         f"{b['largest_step_px']['body_joint']} px.",
+        f"Helmet and plume (triangle pairs, worst phase, A / B): mace/helmet {max(a['crossings_per_phase']['weapon_helmet'])} / "
+        f"{max(b['crossings_per_phase']['weapon_helmet'])}, hands/helmet {max(a['crossings_per_phase']['hands_helmet'])} / "
+        f"{max(b['crossings_per_phase']['hands_helmet'])}, head through the helmet {max(a['crossings_per_phase']['head_helmet'])} / "
+        f"{max(b['crossings_per_phase']['head_helmet'])}, plume/rider, helmet and mace "
+        f"{max(a['crossings_per_phase']['plume_rider_weapon'])} / {max(b['crossings_per_phase']['plume_rider_weapon'])}; the "
+        f"aventail presses the coat and the shoulders ({max(a['crossings_per_phase']['helmet_torso'])} / "
+        f"{max(b['crossings_per_phase']['helmet_torso'])}). The plume hangs from the finial as the head carries it (lowest "
+        f"{a['lowest_above_ground_m_min']['plume']} / {b['lowest_above_ground_m_min']['plume']} m above the ground).",
+        f"The caparison's skirt hangs still from the horse in each phase, out of its skin and above the ground (lowest "
+        f"{a['lowest_above_ground_m_min']['skirt']} / {b['lowest_above_ground_m_min']['skirt']} m); a panel the skin would push out "
+        f"past {round(math.degrees(SKIRT_NEED_MAX))} deg (a foreleg raised in the rear, the neck over the chest once the horse is "
+        f"down) just hangs, into the horse where it lies on it: skirt/horse up to {max(a['crossings_per_phase']['skirt_horse'])} / "
+        f"{max(b['crossings_per_phase']['skirt_horse'])} pairs, hidden in the body. Kit: sheffrator's face-mask helmet with its "
+        "plume (here in the team colour of the game's palette 1), the author's ornate mace.",
         "Movie timing: death A's table once, then death B's; one frame per update at 40 per second."]
 
 

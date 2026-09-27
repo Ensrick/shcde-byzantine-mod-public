@@ -19,12 +19,15 @@ and reach, the gaze, the weapon's grip point and line) eased between keys; per p
 ride's (art/border_rider/build_mounted.py Rider.body, copied here with the rise and bend added: feet on the
 stirrup treads by two-bone IK). Both arms are then solved over the whole cycle at once (dynamic programming,
 closed 18 into 1): per phase the fist's turn on what it holds and the elbow's swivel, for the straightest
-wrists with the least change between phases, no elbow moving further than its wrist, and (the lance's butt,
-the mace) no weapon through the rider. The rein fist stays over the pommel, riding half the chest's motion.
+wrists with the least change between phases, no elbow moving further than its wrist, (the lance's butt, the
+mace) no weapon through the rider, and the weapon arm off the helmet (its flared aventail and face mask). The rein
+fist stays over the pommel, riding half the chest's motion.
 
-Scene and kit: art/cataphract/b3/cat_common.py (cavalry's), imported read only: Sol's Cataphract outfit, the
-horse and its caparison, the flanged mace, the 3.3 m lance with its pennant, the reins; the stored calibration
-(data/ride.json) gives the rein fist's hold. Outputs stay in this folder.
+Scene and kit: art/cataphract/b3/cat_common.py (cavalry's), imported read only: Sol's Cataphract outfit under
+sheffrator's face-mask helmet with its team plume, the horse in its caparison (the shell and the hinged skirt), the
+author's ornate mace (art/cataphract/gear), the 3.3 m lance with its pennon, the reins; the stored calibration
+(data/ride.json) gives the rein fist's hold. The skirt and the plume hang still in each phase (Stage.show).
+Outputs stay in this folder.
 
 Run on Sol's Cataphract outfit from the repository root (one headless Blender at below-normal priority):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_cataphract.blend \\
@@ -43,6 +46,7 @@ from pathlib import Path
 import bpy
 import numpy as np
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.kdtree import KDTree
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -71,7 +75,8 @@ HIP_SHARE, TILT_PER_M = 0.25, 60.0          # the pelvis turns with a quarter of
 #   rise, fwd: the seat lifted off the saddle (standing in the stirrups) and moved forward;
 #   lean (+ forward), twist (+ the chest turns left), side (+ bends to his right);
 #   look: the head's yaw (+ left) and pitch (+ down) in the horse's frame;
-#   sh: the right shoulder's lift and reach (deg, the clavicle);
+#   sh: the right shoulder's lift and reach (deg, the clavicle; the cock-back's lift halved for sheffrator's helmet,
+#       whose flared aventail the raised shoulder would press into);
 #   arm: the right fist's grip point from the right shoulder (saddle axes), so the fist rides the body;
 #   A, swing: the mace's line in its swing plane: angle from forward-level (+ up, 90 up, 180 back), the plane's
 #      lean out to his right and its turn to the right;
@@ -80,11 +85,11 @@ KEYS = {
     "A": {
         1: dict(rise=0.00, fwd=0.00, lean=8, twist=0, side=0, look=(-8, 10), sh=(0, 0),
                 arm=(-0.19, -0.22, -0.13), swing=(96, 6, 8)),
-        3: dict(rise=0.03, fwd=0.00, lean=4, twist=-18, side=-3, look=(-10, 9), sh=(12, -4),
+        3: dict(rise=0.03, fwd=0.00, lean=4, twist=-18, side=-3, look=(-10, 9), sh=(6, -4),
                 arm=(-0.20, -0.02, 0.22), swing=(150, 5, 14)),
-        4: dict(rise=0.05, fwd=0.01, lean=1, twist=-28, side=-4, look=(-10, 9), sh=(18, -6),
+        4: dict(rise=0.05, fwd=0.01, lean=1, twist=-28, side=-4, look=(-10, 9), sh=(9, -6),
                 arm=(-0.27, 0.00, 0.21), swing=(185, 0, 18)),
-        5: dict(rise=0.09, fwd=0.02, lean=6, twist=-16, side=-1, look=(-10, 11), sh=(20, 0),
+        5: dict(rise=0.09, fwd=0.02, lean=6, twist=-16, side=-1, look=(-10, 11), sh=(10, 0),
                 arm=(-0.24, -0.10, 0.33), swing=(165, 0, 18)),
         6: dict(rise=0.10, fwd=0.04, lean=13, twist=4, side=3, look=(-12, 14), sh=(14, 6),
                 arm=(-0.19, -0.20, 0.30), swing=(110, 0, 18)),
@@ -96,11 +101,11 @@ KEYS = {
                 arm=(-0.28, -0.27, -0.03), swing=(-42, -5, 18)),
         11: dict(rise=0.02, fwd=0.01, lean=12, twist=8, side=2, look=(-10, 13), sh=(2, 3),
                  arm=(-0.14, -0.26, -0.10), swing=(62, 8, 12)),
-        13: dict(rise=0.05, fwd=0.01, lean=1, twist=-30, side=-5, look=(-14, 9), sh=(16, -6),
+        13: dict(rise=0.05, fwd=0.01, lean=1, twist=-30, side=-5, look=(-14, 9), sh=(8, -6),
                  arm=(-0.30, 0.04, 0.20), swing=(195, 0, 26)),
-        14: dict(rise=0.09, fwd=0.02, lean=6, twist=-16, side=-1, look=(-14, 11), sh=(18, 0),
+        14: dict(rise=0.09, fwd=0.02, lean=6, twist=-16, side=-1, look=(-14, 11), sh=(9, 0),
                  arm=(-0.28, -0.08, 0.32), swing=(168, -4, 28)),
-        15: dict(rise=0.10, fwd=0.04, lean=13, twist=4, side=4, look=(-16, 14), sh=(12, 6),
+        15: dict(rise=0.10, fwd=0.04, lean=13, twist=4, side=4, look=(-16, 14), sh=(6, 6),
                  arm=(-0.24, -0.20, 0.28), swing=(108, -6, 30)),
         16: dict(rise=0.10, fwd=0.05, lean=20, twist=19, side=8, look=(-18, 18), sh=(4, 10),
                  arm=(-0.29, -0.12, -0.06), swing=(15, -8, 30)),
@@ -157,6 +162,11 @@ WRIST_SOFT = 8.0                           # wrists past this cost 6x
 KEEP_ROLL, KEEP_SWIVEL = 0.12, 0.04       # per deg of change between phases
 ELBOW_KEEP, ELBOW_QUAD = 5.0, 0.5          # per cm, and per cm squared, that the elbow outruns the wrist between phases
 CLEAR, CLEAR_COST = 0.025, 400.0           # the weapon keeps this far from the rider's arm, body, head and thigh (m)
+# the weapon arm keeps off sheffrator's helmet (its flared aventail and face mask): points along the arm (0 the
+# shoulder, 1 the elbow, 2 the wrist) with the coat sleeve's radius there (m) at least HELMET_CLEAR from its vertices
+HELMET_ARM = ((0.25, 0.075), (0.5, 0.07), (0.75, 0.065), (1.0, 0.06), (1.25, 0.055), (1.5, 0.05), (1.75, 0.047),
+              (2.0, 0.045))
+HELMET_CLEAR, HELMET_COST = 0.01, 1500.0
 START_CANDIDATES = 10
 REIN_FOLLOW = 0.5                          # the rein fist rides this share of the chest's motion from the plain seat
 PLAIN = dict(rise=0.0, fwd=0.0, lean=br.LEAN, twist=0.0, side=0.0, look=(0.0, br.HEAD_DOWN), sh=(0.0, 0.0))
@@ -332,6 +342,38 @@ class Melee:
                     cost += CLEAR_COST * (CLEAR - gap)
         return cost
 
+    def helmet_local(self):
+        """The helmet's vertices (every third) in the Head bone's frame, once: pose.m["Head"] @ them is armature space."""
+        if getattr(self, "_helmet", None) is None:
+            rig, helmet = self.sc.rig, self.st.helmet
+            bpy.context.view_layer.update()
+            m = np.array((rig.matrix_world @ rig.pose.bones["Head"].matrix).inverted() @ helmet.matrix_world)
+            co = np.empty(len(helmet.data.vertices) * 3)
+            helmet.data.vertices.foreach_get("co", co)
+            co = co.reshape(-1, 3)[::3]
+            self._helmet = co @ m[:3, :3].T + m[:3, 3]
+        return self._helmet
+
+    def helmet_tree(self, pose):
+        """A KD tree of the helmet's vertices as `pose` carries the head (armature space)."""
+        m = np.array(pose.m["Head"])
+        pts = self.helmet_local() @ m[:3, :3].T + m[:3, 3]
+        kd = KDTree(len(pts))
+        for i, p in enumerate(pts):
+            kd.insert(p, i)
+        kd.balance()
+        return kd
+
+    def helmet_cost(self, pc, kd):
+        """Cost where the weapon arm (pose pc) comes nearer the helmet than HELMET_CLEAR, its sleeve allowed for."""
+        s, e, w = pc.head("upperarm_r"), pc.head("lowerarm_r"), pc.head("hand_r")
+        cost = 0.0
+        for t, r in HELMET_ARM:
+            gap = kd.find(s.lerp(e, t) if t <= 1.0 else e.lerp(w, t - 1.0))[2] - r
+            if gap < HELMET_CLEAR:
+                cost += HELMET_COST * (HELMET_CLEAR - gap)
+        return cost
+
     # ------------------------------------------------------------------------------------------ the cycle
     def frames(self, fam):
         keys = KEYS[fam]
@@ -353,6 +395,7 @@ class Melee:
         def right_states(f):
             out = []
             rs = f["S"].to_3x3()
+            kd = self.helmet_tree(f["pose"])
             for off in LINE_OFFSETS[fam]:
                 line_cost = LINE_COST * (abs(off[0]) + abs(off[1]))
                 for roll in ROLLS:
@@ -362,7 +405,7 @@ class Melee:
                         pc = f["pose"].clone()
                         r = rider._arm(pc, "r", hand, rs, sw)
                         cost = (r["wrist_deg"] + 5.0 * max(r["wrist_deg"] - WRIST_SOFT, 0.0) + 60.0 * (r["short_mm"] > 1.0)
-                                + line_cost + self.clearance_cost(pc, w, fam))
+                                + line_cost + self.clearance_cost(pc, w, fam) + self.helmet_cost(pc, kd))
                         sh = pc.head("upperarm_r")
                         out.append((roll, sw, hand, cost, pc.head("lowerarm_r") - sh, pc.head("hand_r") - sh, off))
             return sorted(out, key=lambda s: s[3])[:PRUNE]
@@ -486,15 +529,17 @@ def checks_for(me, frames):
              "legs_barding": []}
     for f in frames:
         st.show("Idle", f["frame"], f["pose"], f["props"])
-        ht, btr = cc.tree_of([sc.horse_mesh]), cc.tree_of([st.barding])
+        ht, btr = cc.tree_of([sc.horse_mesh]), cc.tree_of(st.barding_objects())       # the shell and the skirt
         grip = (f["pose"].m["hand_r"] @ st.sock_r).translation
         cross["weapon_horse"].append(cc.crossings([weapon], ht) + cc.crossings([weapon], btr))
         cross["weapon_rider"].append(cc.crossings([weapon], bm.tree_away(st.body, grip, 0.12)))
-        cross["pennant_horse_rider"].append(cc.crossings([st.pennant], cc.tree_of([sc.horse_mesh, st.barding] + st.body))
-                                            if fam == "B" else 0)
+        cross["pennant_horse_rider"].append(cc.crossings([st.pennant], cc.tree_of([sc.horse_mesh] + st.barding_objects()
+                                                                                   + st.body)) if fam == "B" else 0)
         cross["body_horse"].append(cc.crossings(rest, ht))
         cross["legs_horse"].append(cc.crossings(legs, ht))
         cross["legs_barding"].append(cc.crossings(legs, btr))
+        for key, n in st.helmet_crossings(weapon).items():
+            cross.setdefault(key, []).append(n)
     reps = [f["rep"] for f in frames]
     table = TABLES[fam]
     seq = [frames[p - 1] for p in table]
@@ -554,14 +599,22 @@ def notes(c):
         "B: the lance couched under the right arm, the point right of the horse's head; drawn back (1-4), driven forward by the whole "
         "body as he rises (5-8, held), withdrawn (9-12), drawn back (13), thrust lower (14-17: the point arrives at 16, full out "
         "at 17, held). The horse stands, swaying its head (source Idle out and back over the cycle).",
+        "Kit: sheffrator's face-mask helmet with its plume (here in the team colour of the game's palette 1); family A the author's "
+        "ornate mace, family B the lance and its pennon. The caparison's skirt and the plume hang still in each phase.",
         f"Wrists from straight (B3 power grip), worst phase: A mace hand {a['wrist_deg_max']['r']} / rein hand "
         f"{a['wrist_deg_max']['l']} deg; B lance hand {b['wrist_deg_max']['r']} / rein hand {b['wrist_deg_max']['l']} deg. Arms short "
         f"{max(a['arms_short_mm_max'].values())} / {max(b['arms_short_mm_max'].values())} mm; feet on the treads within "
         f"{max(a['feet_off_treads_mm_max'], b['feet_off_treads_mm_max'])} mm; knees {min(a['knee_bend_deg'][0], b['knee_bend_deg'][0])}-"
         f"{max(a['knee_bend_deg'][1], b['knee_bend_deg'][1])} deg (the rise).",
-        f"Crossings (triangle pairs, worst phase): weapon/horse and caparison {a['crossings_max']['weapon_horse']} / "
-        f"{b['crossings_max']['weapon_horse']}; weapon/rider (the fist left out) {a['crossings_max']['weapon_rider']} / "
-        f"{b['crossings_max']['weapon_rider']}; pennant {b['crossings_max']['pennant_horse_rider']}. The blows land (A: the mace head "
+        f"Crossings (triangle pairs, worst phase, A / B): weapon/horse and caparison (shell and skirt) "
+        f"{a['crossings_max']['weapon_horse']} / {b['crossings_max']['weapon_horse']}; weapon/rider (the fist left out) "
+        f"{a['crossings_max']['weapon_rider']} / {b['crossings_max']['weapon_rider']}; pennant "
+        f"{b['crossings_max']['pennant_horse_rider']}; weapon/helmet {a['crossings_max']['weapon_helmet']} / "
+        f"{b['crossings_max']['weapon_helmet']}, hands/helmet {a['crossings_max']['hands_helmet']} / "
+        f"{b['crossings_max']['hands_helmet']}, head through the helmet {a['crossings_max']['head_helmet']} / "
+        f"{b['crossings_max']['head_helmet']}, plume/rider, helmet and weapon {a['crossings_max']['plume_rider_weapon']} / "
+        f"{b['crossings_max']['plume_rider_weapon']}; the aventail presses the coat and the shoulders "
+        f"({a['crossings_max']['helmet_torso']} / {b['crossings_max']['helmet_torso']}). The blows land (A: the mace head "
         f"lowest; B: the point furthest out) at phases {a['strike_phases']} / {b['strike_phases']}.",
         f"Largest move per table step at 57.37 px/m: body joint {a['largest_step_px']['body_joint']} / {b['largest_step_px']['body_joint']} "
         f"px, weapon head {a['largest_step_px']['weapon_head']} / {b['largest_step_px']['weapon_head']} px; elbows never outrun "
