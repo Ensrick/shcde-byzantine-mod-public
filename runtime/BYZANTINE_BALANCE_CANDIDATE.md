@@ -1,9 +1,11 @@
 # Byzantine unit balance candidate (not active)
 
-**Status, 2026-09-26:** an offline, first-playtest proposal. None of these values is
-installed or applied by the current unit/editor plugins. `DESIGN.md` records the
-author's equipment decisions; the gold prices and combat numbers here are
-provisional. The proposed display order is the editor order.
+**Status, 2026-09-26:** a first-playtest proposal. The separate Imperial Garrison
+now has the eight proposed gold prices (16/24/35/32/55/95/65/120) in the author's
+requested editor/Barracks order. Its existing goods rules remain as documented in
+`DESIGN.md`. The HP, movement, projectile and melee targets below are **not active**
+in the current unit plugins; they still need exact-ID runtime integration and live
+QA. The prices remain provisional until recruitment is tested in Skirmish.
 
 The comparison data came from the installed game's generated
 `BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml` and the two
