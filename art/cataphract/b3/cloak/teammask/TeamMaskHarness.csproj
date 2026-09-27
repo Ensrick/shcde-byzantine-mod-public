@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- runtime/units/checks/TeamMaskChecks.cs, compiled here unchanged (read only), run on test atlas folders: the red
+       pixels of every mask page and the manifest's claim. Offline; it never touches the game. From the repository
+       root: dotnet run with project art/cataphract/b3/cloak/teammask, then the atlas folders as its arguments
+       (see ../README.md). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\..\..\..\runtime\units\checks\TeamMaskChecks.cs" Link="TeamMaskChecks.cs" />
+  </ItemGroup>
+</Project>
