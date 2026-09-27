@@ -13,7 +13,9 @@ has team-colour parts, a second pass per frame for the team mask:
 Without team-colour parts no mask pass is rendered, and alpha_masks.py writes the alpha-only masks as before. The
 atlas is then packed with build_preview_assets.py --preserve-team-colour --team-mask-strength 0.76.
 
-Per block, under --out/raw/<block>/: <key>.png, <key>_raw_m.png (team units), <key>.shadow.npz, frames.json.
+Per block, under --out/raw/<block>/: <key>.png, <key>_raw_m.png (team units), <key>.shadow.npz, frames.json. The
+frames.json also lists the prepared third-party gear files the frames show ("gear": each file under
+art/*/gear/_source/prepared/ with its SHA-256 and its sidecar's key and source), for the release gate.
 
   blender --background -t 2 --factory-startup --python-exit-code 1 \
       --python runtime/preview/tools/render_identity_sprites.py -- --unit cataphract \
@@ -139,6 +141,60 @@ def team_materials(objs):
     return sorted({m.name for o in objs for m in o.data.materials if m is not None and m.get("team_colour")})
 
 
+def base_name(name):
+    """A datablock's name without Blender's .001-style suffix."""
+    head, _, tail = name.rpartition(".")
+    return head if head and tail.isdigit() else name
+
+
+class Gear:
+    """The prepared third-party gear files (art/*/gear/_source/prepared/, the gear agents' output) the rendered frames
+    show: a prepared .blend whose meshes a rendered object uses, an image file under a prepared folder that a rendered
+    material reads. Each with its path, SHA-256 and its sidecar .json's key and source, for the release gate."""
+
+    def __init__(self):
+        self.meshes = {}                          # mesh name -> prepared .blend
+        for blend in sorted((REPO / "art").glob("*/gear/_source/prepared/*.blend")):
+            with bpy.data.libraries.load(str(blend), link=False) as (src, _dst):
+                for name in src.meshes:           # only the names are read; nothing is appended
+                    self.meshes.setdefault(name, blend)
+        self.used = {}
+
+    def note(self, objs):
+        for o in objs:
+            blend = self.meshes.get(base_name(o.data.name))
+            if blend is not None:
+                self.used.setdefault(blend, set()).add(base_name(o.data.name))
+            for m in o.data.materials:
+                if m is None or not m.use_nodes:
+                    continue
+                for n in m.node_tree.nodes:
+                    img = getattr(n, "image", None)
+                    if img is not None and img.filepath:
+                        path = Path(bpy.path.abspath(img.filepath)).resolve()
+                        if path.is_file() and path.parent.name == "prepared" and "gear" in path.parts:
+                            self.used.setdefault(path, set()).add(img.name)
+
+    @staticmethod
+    def sidecar(path):
+        """The prepared file's sidecar .json: a .blend's own; an image's, the sidecar in its folder that names it."""
+        if path.suffix == ".blend":
+            side = path.with_suffix(".json")
+            return json.loads(side.read_text(encoding="utf-8")) if side.is_file() else {}
+        for side in sorted(path.parent.glob("*.json")):
+            if path.stem in side.read_text(encoding="utf-8"):
+                return json.loads(side.read_text(encoding="utf-8"))
+        return {}
+
+    def report(self):
+        out = []
+        for path, names in sorted(self.used.items()):
+            meta = self.sidecar(path)
+            out.append({"path": str(path.relative_to(REPO)).replace("\\", "/"), "sha256": sha256(path),
+                        "key": meta.get("key", path.stem), "source": meta.get("source"), "uses": sorted(names)})
+        return out
+
+
 def emission(name, rgba):
     mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     mat.use_nodes = True
@@ -215,6 +271,7 @@ def main():
     posing = unit.Posing()
     geo = Geometry(cfg, cam, unit.SHADOW_EXCLUDE)
     mask = TeamMask()
+    gear_index = Gear()
     blend_sha = sha256(unit.BLEND)
     source = {"source": str(unit.BLEND.relative_to(REPO)).replace("\\", "/"), "sha256": blend_sha,
               "unit_module": Path(unit.__file__).name, "unit_module_sha256": sha256(unit.__file__)}
@@ -238,6 +295,8 @@ def main():
                             "slot": f"{unit.FILE}-{slot}{'x' if alt else ''}",
                             "source": dict(source, action=posing.describe(block, phase, alt))})
         man_path = out_dir / "frames.json"
+        gear = gear_index
+        gear.used = {}                                # this block's prepared gear files
         done, done_mask = set(), set()
         if args.resume and man_path.exists():
             prev = json.loads(man_path.read_text(encoding="utf-8"))
@@ -262,6 +321,7 @@ def main():
             pose(rec)
             rec.update(geo.frame(rec["key"], out_dir))
             team.update(team_materials(geo.meshes()[0]))
+            gear.note(geo.meshes()[0])
             x0, y0, x1, y1 = rec["bounds_px"]
             if x0 < margin or y0 < margin or x1 > cam.W - margin or y1 > cam.H - margin:
                 clipped.append((rec["key"], rec["bounds_px"]))
@@ -319,6 +379,7 @@ def main():
                                 "pass": "Raw view, no dither, flat emission: team_colour materials (1, 0, 0), all else "
                                         "black", "samples": samples} if team else
                                {"mask": "none", "note": "no team-colour material rendered: alpha_masks.py writes the mask"}),
+               "gear": gear.report(),
                "fingerprint": fingerprint, "blender": bpy.app.version_string, "frames": records,
                "written": time.strftime("%Y-%m-%d %H:%M:%S")}
         man_path.write_text(json.dumps(man, indent=1), encoding="utf-8")
