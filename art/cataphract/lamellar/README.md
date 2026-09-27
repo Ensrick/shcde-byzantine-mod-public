@@ -1,0 +1,65 @@
+# Cataphract gold lamellar
+
+The rare gold finish changes the rider's light and dark Sol lamellar plates and
+the plates in the horse's barding and skirt. The plate-row lines and leather
+hem stay dark. Mail, helmet, horse coat, weapon, lance pennant, team-colour
+plume, shadow, and any future shield remain untouched. The finish is independent
+of the four horse coats and the mace/lance families. It is art only; the unit
+selector decides which Cataphract receives gold.
+
+The [native-scale review](review/steel_gold_native_families.png) shows two
+facings of each weapon family. Each sprite pixel is one game pixel. The gold is
+a warm, muted hue at the existing plate brightness, with the original plate
+shading retained. A 1:1 image makes the heavier barding read gold without
+turning the rider's helmet or mail gold.
+
+## Why a material-ID pass
+
+Both weapon families and all four horse coats share the same meshes, poses,
+camera, and sprite slot table. Rerendering 8 full Cycles atlases would repeat
+2,080 expensive frames per finish/coat combination. Instead,
+`material_mask.py` renders three flat Workbench IDs at the exact sprite camera:
+red = `Sol_Lamellar_Light`, green = `Sol_Lamellar_Dark`, blue =
+`cat_barding_1`. Every other visible surface is black and still occludes the
+plates. The in-memory ID materials never change the source `.blend`.
+`recolor_lamellar.py` then uses those IDs on each finished horse-coat atlas,
+preserves each pixel's brightness, and copies sprite alpha and team masks byte
+for byte. Its output lives beside the steel coats at
+`<selected Cataphract source>/gold/coats/{Bay,Black,IronGrey,Chestnut}/body_knight`.
+The base atlas and its four steel coats are read only.
+
+## Build after the chosen horse is final
+
+Use Blender 4.4, Python 3.13 with NumPy and Pillow, and PowerShell 7. From the
+repository root, with the selected candidate's **full** 2,080 raw frames,
+base atlas and four horse-coat atlases already built:
+
+```powershell
+# For the current Quaternius production source:
+pwsh -NoProfile -File art/cataphract/lamellar/run_lamellar_masks.ps1
+py -3.13 art/cataphract/lamellar/recolor_lamellar.py build `
+  --coats runtime/preview/out/identity_units/Cataphract/coats `
+  --raw runtime/preview/out/cataphract/raw `
+  --mask-root runtime/preview/out/cataphract/lamellar_masks `
+  --out runtime/preview/out/identity_units/Cataphract/gold/coats
+py -3.13 art/cataphract/lamellar/check_gold_atlases.py `
+  --coats runtime/preview/out/identity_units/Cataphract/coats `
+  --gold runtime/preview/out/identity_units/Cataphract/gold/coats
+```
+
+For the Kenchoo mount candidate, pass `-UnitModule unit_cataphract_kenchoo`
+to the PowerShell mask command, and use `cataphract_kenchoo` for the raw and
+mask roots and `CataphractKenchoo` for the identity-unit source and output
+roots. The composer verifies the exact `frames.json` SHA of every mask block,
+checks all 2,080 material-mask files before writing, and works with either
+candidate. Re-run the mask pass whenever the selected model, poses, source
+frame records, or camera changes; an old pass is rejected by the compositor.
+Both family A mace and family B lance slots are inside each gold atlas, with
+their existing shared death slots.
+
+The checker verifies all four atlas manifests and page hashes, 2,080 unchanged
+slot rows, both weapon families, byte-identical team masks, identical alpha,
+visible gold RGB changes, and four distinct horse coats. The generated atlases
+and the in-between material IDs are ignored by Git. The current source has
+shared mace death animations, including for the lance family; separate lance
+death art is a separate animation task.
