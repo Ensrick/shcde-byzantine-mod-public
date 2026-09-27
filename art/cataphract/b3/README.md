@@ -9,8 +9,11 @@ candidate) belong to another agent; nothing here reads or writes them.
 
 **Look:** Sol's Cataphract outfit (`art/outfits/outfit_cataphract.blend`, only read): dark steel lamellar,
 the fitted helmet with its mail aventail, a mail gorget. The horse is the Quaternius horse of `art/horse/`
-under the Border Rider's saddle and tack. Family A's mace is the gear kit's flanged mace, 20 % larger;
-family B's lance is the Border Rider's spear stretched to 3.3 m.
+under the Border Rider's saddle and tack. Family A's mace is the author's ornate mace (neofigurelab's,
+`CREDITS.md`), 0.792 m and a little shiny, prepared by cataphract-helper in `art/cataphract/gear/` and
+loaded by `build_mace` through `cat_gear.ornate_mace` (`CATAPHRACT_MACE=procedural` builds the old flanged
+mace). Its licence keeps the model out of the repository: `cat_gear.strip_models()` before any `.blend`
+save (these builders save none). Family B's lance is the Border Rider's spear stretched to 3.3 m.
 
 **Pennant** (author, 2026-09-27: "make the pennant on the cataphract's lance triangular and make it 100% team
 colored"; "A little smaller too"): `build_pennant`.

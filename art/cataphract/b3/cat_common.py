@@ -14,7 +14,8 @@ and the horse folder's (art/horse/), imported read only. Added here:
 - the helmet's point, its team-coloured horse-hair plume (two damped pendulums; Plume) and a mail veil over
   the face with two eye slits;
 - the two families' weapons (the Knight draws even unit indices from family A, odd ones from family B):
-  family A a flanged mace, family B a 3.3 m lance with a triangular pennon in the team colour;
+  family A the author's ornate mace (art/cataphract/gear), family B a 3.3 m lance with a triangular pennon in
+  the team colour;
 - the reins in the left fist over the pommel.
 """
 
@@ -36,6 +37,8 @@ ART = HERE.parent.parent
 sys.path.insert(0, str(ART / "border_rider"))
 import br_common as br  # noqa: E402
 import build_mounted as bm  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "gear"))
+import cat_gear  # noqa: E402
 
 hc = br.hc
 hc.WORK, hc.REVIEW = HERE / "_work", HERE / "review"      # this process renders into art/cataphract/b3/
@@ -46,7 +49,7 @@ NORENDER = os.environ.get("CAT_NORENDER") == "1"      # the builders' checks onl
 br.HIDE = ("Byzantine_Left_Forearm_Shield", "Shield_Band_lower_Rivet", "Shield_Band_upper_Rivet",
            "Shield_Leather_Forearm_Band", "Byzantine_Right_Hand_Spear", "Ground")
 
-MACE_SCALE, MACE_GRIP = 1.2, 0.12           # the gear kit's mace, 20 % larger for the sprite; grip from its butt
+MACE_GRIP = 0.12                            # the mace's grip, from its butt (the ornate mace, cat_gear)
 LANCE_LEN, LANCE_GRIP = 3.30, 1.05          # the lance: the Border Rider's spear stretched; the fist near its balance
 # the pennon, triangular and all team colour, 22 % smaller than the swallow-tailed one it replaces (hoist 0.26 m,
 # fly 0.48 m); lashed to the shaft just under the blade (the stretched spear's blade is the top 0.385 m; the old
@@ -224,9 +227,10 @@ def build_barding(sc, back_z, row=None, line=None, name="Cataphract_Barding"):
 
 
 def build_mace():
-    mace = hc.gk.build_mace("Cataphract_Mace")
-    mace.data.transform(Matrix.Scale(MACE_SCALE, 4))
-    return mace
+    """Family A's mace: the author's ornate mace (art/cataphract/gear/cat_gear.py, NOTES.md), 0.792 m, butt at the
+    origin, +Z up the haft; CATAPHRACT_MACE=procedural builds the old flanged mace. The model must never reach a
+    saved .blend: cat_gear.strip_models() before any save."""
+    return cat_gear.ornate_mace("Cataphract_Mace")
 
 
 def build_lance():
