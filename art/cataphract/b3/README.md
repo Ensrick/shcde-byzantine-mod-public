@@ -47,12 +47,34 @@ The legs press the barrel as in the Border Rider's ride; the caparison lies 12 m
 x frames, three-quarter view and the game camera at facings 1 and 3), each with a movie at game timing
 (`review/cat_<gait>_game_timing_40fps.mp4`: family A's cycle three times, then family B's).
 
-**Tools:** the pose tools in `art/border_rider/br_common.py` and `build_mounted.py` and the review tools in
-`art/horse/` (`horse_common.py`, `sheet.py`, `blender.ps1`), all imported read only.
+## 2. Idle
 
-**Rebuild** from the repository root:
+| Family | Knight slots | Phases | Table (delay 5, 6 updates per entry) |
+|---|---|---|---|
+| A | 384-479 | 1-12 | 1, 1-12, 12-1, 1, 1-12, 1, 1-12, 1, 1-12, 12-1, 1, 1-12, 1-12 (15.2 s) |
+| B | 1104-1207 | 1-12, and 13 = the celebrate's first frame (item 3) | 1-13 and 1-12 runs, forward only |
+
+One 12-phase cycle; every motion is a smooth wave over it, so 12 to 1 is an ordinary step and the loop
+reads the same played backwards. The horse stands and sways its head, with a swish of the tail (the
+source `Idle`, frames 0-30 and back). The rider keeps the walk's hold, breathes (the chest 1.2 deg either
+way), looks up to 10 deg to either side; the pennant stirs 12 deg about the lance.
+
+**Checks (`data/idle.json`):** wrists rein / mace 1.5 / 1.6 deg (A), rein / lance 1.5 / 7.5 deg (B); arms
+short and feet off the treads 0 mm; weapon crossings 0. Largest bone turn between phases: rider 5.0 deg
+(12 to 1: 5.0), horse 36.6 deg at the tail's tip (12 to 1: 0.4).
+
+**Review:** `review/cat_idle_sheet.png`; `review/cat_idle_game_timing_40fps.mp4` plays family A's table once,
+then family B's loop four times (its own table, with phase 13, comes with the celebrate).
+
+**Tools:** the pose tools in `art/border_rider/br_common.py` and `build_mounted.py` and the review tools in
+`art/horse/` (`horse_common.py`, `sheet.py`, `blender.ps1`), all imported read only. `CAT_NORENDER=1` runs a
+builder's checks alone.
+
+**Rebuild** from the repository root (the ride first: it stores the calibration the other states use):
 
 ```powershell
 pwsh -File art/horse/blender.ps1 art/outfits/outfit_cataphract.blend art/cataphract/b3/cat_ride.py cat_ride
 py -3 art/horse/sheet.py cat_walk art/cataphract/b3      # and cat_gallop
+pwsh -File art/horse/blender.ps1 art/outfits/outfit_cataphract.blend art/cataphract/b3/cat_idle.py cat_idle
+py -3 art/horse/sheet.py cat_idle art/cataphract/b3
 ```

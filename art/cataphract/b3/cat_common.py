@@ -16,6 +16,7 @@ and the horse folder's (art/horse/), imported read only. Added here:
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -34,6 +35,7 @@ hc = br.hc
 hc.WORK, hc.REVIEW = HERE / "_work", HERE / "review"      # this process renders into art/cataphract/b3/
 DATA = HERE / "data"
 UP = Vector((0.0, 0.0, 1.0))
+NORENDER = os.environ.get("CAT_NORENDER") == "1"      # the builders' checks only: no renders, no data written
 # the outfit keeps its lamellar, helmet and mail; the Hoplite's shield and spear and the ground are hidden
 br.HIDE = ("Byzantine_Left_Forearm_Shield", "Shield_Band_lower_Rivet", "Shield_Band_upper_Rivet",
            "Shield_Leather_Forearm_Band", "Byzantine_Right_Hand_Spear", "Ground")
@@ -252,13 +254,19 @@ class Stage:
         turn = Quaternion(S.to_3x3().col[0].normalized(), HANDS_FOLLOW * absorb).to_matrix().to_4x4()
         return Matrix.Translation(pivot) @ turn @ Matrix.Translation(-pivot)
 
-    def pennant_frame(self, lance_m, S):
-        """The pennant at the lance's head, flying back (the saddle frame's +Y) square to the shaft."""
+    def pennant_frame(self, lance_m, S, swing=0.0):
+        """The pennant at the lance's head, flying back (the saddle frame's +Y) square to the shaft, swung
+        `swing` deg about the shaft."""
         a = lance_m.to_3x3().col[2].normalized()
         p = lance_m @ Vector((0.0, 0.0, LANCE_LEN - PENNANT_AT))
         out = S.to_3x3() @ Vector((0.0, 1.0, 0.0))
-        out = (out - a * out.dot(a)).normalized()
+        out = Quaternion(a, math.radians(swing)) @ (out - a * out.dot(a)).normalized()
         return Matrix.Translation(p) @ Matrix((out, a.cross(out), a)).transposed().to_4x4()
+
+    def load_calibration(self):
+        """The calibration item 1 stored (data/ride.json): every state carries the same way."""
+        self.calib = json.loads((DATA / "ride.json").read_text(encoding="utf-8"))["calibration"]
+        return self.calib
 
     def calibrate(self, probes):
         """Once for every state that carries: the rein fist's turn and the weapon fist's turn about the
@@ -325,14 +333,15 @@ class Stage:
         rep["arm_r"] = rider._arm(pose, "r", self.weapon_hand(w, fam), rs, c[fam]["swivel"])
         return pose, rep, w
 
-    def props(self, pose, hp, S, fam, weapon_m, rear=None):
+    def props(self, pose, hp, S, fam, weapon_m, rear=None, swing=0.0):
         """The weapon where the fist holds it, the pennant, and the reins from the bit to the left fist."""
         rear = Matrix.Identity(4) if rear is None else rear
         grip = MACE_GRIP if fam == "A" else LANCE_GRIP
         w = pose.m["hand_r"] @ self.sock_r @ Matrix.Translation((0.0, 0.0, -grip)) if weapon_m is None else weapon_m
         fist = pose.m["hand_l"] @ self.sock_l
         reins = br.rein_path(rear @ hp["Head"] @ self.bit[1], rear @ hp["Head"] @ self.bit[-1], fist.translation, fist)
-        return {"weapon": w, "pennant": self.pennant_frame(w, S) if fam == "B" else None, "reins": reins, "fam": fam}
+        return {"weapon": w, "pennant": self.pennant_frame(w, S, swing) if fam == "B" else None, "reins": reins,
+                "fam": fam}
 
     def show(self, action, frame, pose, props, rear=None):
         sc = self.sc
@@ -367,6 +376,12 @@ class Stage:
 
 def crossings(objs, tree):
     return bm.crossings(objs, tree)
+
+
+def pose_gap(a, b):
+    """The largest angle (deg) between the same bone's armature-space rotation in two poses (fingers left out)."""
+    return round(max(math.degrees(a.m[n].to_quaternion().rotation_difference(b.m[n].to_quaternion()).angle)
+                     for n in a.order if not n.startswith(("index", "middle", "ring", "pinky", "thumb"))), 1)
 
 
 def tree_of(objs):
