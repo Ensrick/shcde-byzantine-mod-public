@@ -1,12 +1,12 @@
 # Vanguard — English line review
 
-Carrier: Bedouin Skirmisher. The 23 Bedouin troop WAV names below exist in the installed game; they are **not** proof of a custom Vanguard voice route. A future Vanguard-only hook must leave all ordinary Bedouin Skirmishers unchanged. The Greek is a first draft (Claude, 2026-09-26), to be adapted to the author's English edits. Record only the Greek text; the [bracketed] cue before each line is an ElevenLabs direction and is never spoken. The voice is an elite soldier of the vanguard, proud of his steel and of the City (author, 2026-09-27); no line assumes he has javelins, and shield talk is left to the Hoplite. ATKS/ATKW distinctions remain provisional. Vanguards cannot dig or fill moats (author, 2026-09-27), so the moat lines are refusals.
+Carrier: Bedouin Skirmisher. The 23 Bedouin troop WAV names below exist in the installed game; they are **not** proof of a custom Vanguard voice route. A future Vanguard-only hook must leave all ordinary Bedouin Skirmishers unchanged. The Greek is a first draft (Claude, 2026-09-26), to be adapted to the author's English edits. Record only the Greek text; the [bracketed] cue before each line is an ElevenLabs direction and is never spoken. The voice is an elite soldier of the vanguard, proud of his steel and of the City (author, 2026-09-27); no line assumes he has javelins, and apart from the recorded S3, shield talk is left to the Hoplite. ATKS/ATKW distinctions remain provisional. Vanguards cannot dig or fill moats (author, 2026-09-27), so the moat lines are refusals.
 
 | Proposed WAV | Carrier WAV | Event / confidence | English draft — edit this column | Greek line with direction |
 | --- | --- | --- | --- | --- |
-| Vanguard_S1.wav | Bedouin_S1.wav | Selection; inferred | Ready for your command. | [Calm, crisp.] Έτοιμος για τη διαταγή σας. |
-| Vanguard_S2.wav | Bedouin_S2.wav | Selection; inferred | The line is prepared. | [Alert, measured.] Η παράταξη είναι έτοιμη. |
-| Vanguard_S3.wav | Bedouin_S3.wav | Selection; inferred; changed 2026-09-27 (pass 2) | The best of the City. | [Quiet pride.] Οι καλύτεροι της Πόλης. |
+| Vanguard_S1.wav | Bedouin_S1.wav | Selection; inferred; recorded 2026-09-27 | Ready for your command. | [Calm, crisp.] Έτοιμος για τη διαταγή σας. |
+| Vanguard_S2.wav | Bedouin_S2.wav | Selection; inferred; recorded 2026-09-27 | The line is prepared. | [Alert, measured.] Η παράταξη είναι έτοιμη. |
+| Vanguard_S3.wav | Bedouin_S3.wav | Selection; inferred; recorded 2026-09-27 | My shield is raised. | [Steady assurance.] Η ασπίδα μου, υψωμένη. |
 | Vanguard_S4.wav | Bedouin_S4.wav | Selection; inferred; changed 2026-09-27 (pass 2) | Always first, for the Emperor. | [Proud, matter of fact.] Πρώτοι πάντα, για τον βασιλέα. |
 | Vanguard_S5.wav | Bedouin_S5.wav | Selection; inferred; changed 2026-09-27 | Command, and we advance. | [Quiet resolve.] Διατάξτε, και προελαύνουμε. |
 | Vanguard_S6.wav | Bedouin_S6.wav | Selection; inferred | At your service, commander. | [Respectful, concise.] Στις διαταγές σας, στρατηγέ. |
