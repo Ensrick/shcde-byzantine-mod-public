@@ -65,9 +65,9 @@ renderer can call `apply_coat(body, 'Bay')` after appending the proof horse.
 camera and 384×384 output. In a flat material-ID render, visible body is red,
 lower legs green, and rider/gear occluders black. Transparent pixels have a
 white RGB background, so always require **alpha > 0** when reading IDs. The
-mask is an independent registration check; the UV pass/compositor can retain
-finer UV-specific markings in the atlases. Render the first walk phase in all
-eight facings and compare it to the candidate beauty frames:
+mask is an independent registration check; the native direct-16 coat delta
+path retains UV texture markings in the atlases. Render the first walk phase
+in all eight facings and compare it to the candidate beauty frames:
 
 ```powershell
 & $blender --background -t 1 --factory-startup --python-exit-code 1 --python art/horse/kenchoo_coats/render_frame_masks.py -- --blocks walk_A --keys walk_A_p00_f0 walk_A_p00_f1 walk_A_p00_f2 walk_A_p00_f3 walk_A_p00_f4 walk_A_p00_f5 walk_A_p00_f6 walk_A_p00_f7 --out art/horse/kenchoo_coats/_work/facing_masks
@@ -82,8 +82,9 @@ body/leg IDs disappear. It depends on candidate beauty frames at
 passed via `--blocks`; as in the base Cataphract renderer, death blocks use a
 separate Blender process.
 
-The four generated coat textures are inputs to the candidate atlas work. The
-final candidate atlas must still be rendered/composed, verified across its
-frames and installed separately. The per-spawn saved four-card selection bag
-is implemented by the existing shared coat runtime; this path supplies its
-Kenchoo art, with identical coat names and atlas slot structure.
+The four generated coat textures feed the private render and composition
+workflow in [DIRECT_DELTA_ATLAS.md](DIRECT_DELTA_ATLAS.md). Its four atlases
+must pass the full slot, source, alpha and team-mask checks before any separate
+game promotion. The per-spawn saved four-card selection bag is implemented by
+the existing shared coat runtime; this path supplies its Kenchoo art, with
+identical coat names and atlas slot structure.

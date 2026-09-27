@@ -75,11 +75,13 @@ atlas pixel.
 ## Gates and current limits
 
 The installed Cataphract supports Bay, Black, IronGrey and Chestnut coats.
-`art/horse/kenchoo_coats/` has private UV-albedo previews for those four
-colours, but the candidate renderer does not yet render four complete atlas
-variants. Before replacing an installed Cataphract, all four Kenchoo coat
-atlases need the same slot table, geometry and team masks, with the installer
-coat checks passing. A single candidate atlas is only an art review.
+`art/horse/kenchoo_coats/` supplies private UV albedos for those four colours.
+Its [direct-delta atlas recipe](../../horse/kenchoo_coats/DIRECT_DELTA_ATLAS.md)
+renders each coat in the candidate poses and composes the complete atlases
+from the approved 64-sample base. Before replacing an installed Cataphract,
+all four Kenchoo coat atlases need the same slot table, geometry and team
+masks, with the installer coat checks passing. A single candidate atlas is
+only an art review.
 
 The Kenchoo body proof has a rigid tail and concentrated foreleg/fetlock
 stretch during the faster gaits. Its registered contact corrections cover
