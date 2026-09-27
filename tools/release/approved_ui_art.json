@@ -1,0 +1,20 @@
+{
+  "note": "The only editor tab and menu pictures a release may ship (BepInEx/plugins/ByzantineUnits/assets). Taken at commit 425c860 and verified byte for byte on 2026-09-27: the four tab states are build_editor_menu_art.py's spear_shield() polygon drawing (no image input) and the ten menu icons are its crops of our own atlas idle frames. build_release.ps1 fails if a packaged tab or menu PNG is missing from this list or differs. Before adding a new picture, record where it came from; no stock game art, even as an image-to-image input.",
+  "commit": "425c860166397e8d94c873ca31862d4219d7b718",
+  "files": {
+    "menu_border_rider.png": "A6060AC2ECE078DCCC6BB745B7408776087B63842B6F319FC0777F4116C2E3D3",
+    "menu_cataphract.png": "A45B5E0EB8544BB772921E7344E678F86AC8C277B3A69719CACA29C9D67AF4CD",
+    "menu_fire_siphoner.png": "2B72690850587D0AFCC8C857800EFFCE16681E721A41B186A3DF074BA202D53D",
+    "menu_hoplite.png": "82F545E4FEA18CAB998A2C89786B03EDB2BE94FF3BE0BB79935995D40BDCBDEF",
+    "menu_icon_bearer.png": "C48D159237AA419A6C657E8671889B096673057E4A4E4D80E9FB8B7A7095C2FA",
+    "menu_sentinel.png": "05BB2CED551FACC047159A7B7D524986D818B4CC6F00684F03B71B2D0CE1E3AD",
+    "menu_vanguard.png": "6B96CB4255E575CE2361C45BC096F3A3E243DB22982A964DBDE7E189EF20CC47",
+    "menu_varangian_danish_axe.png": "57EAA017A49C8D8091FD588719EA9CFA6418B9849D71673397AEB103485DDA51",
+    "menu_varangian_one_hand_axe.png": "72D7C64BAE2395B659C0727FCA7DCE3CB47F4B78F7C8B49E58709EF12DF1EDF5",
+    "menu_varangian_sword_shield.png": "4AC55168613160CEAE35076BE794F36AD758E5E3EE370ACDBE5B20BFDC80A20C",
+    "tab_active.png": "220AC2B4D4DAA274896464E62587A1731A23C7C146C63D290C95512F7B985107",
+    "tab_disabled.png": "8A7AEA03E813A1B7EE1900A03CF21FB55F0BCB88D7876E68943FC71FA9523310",
+    "tab_hover.png": "F97D62E3DF393330403B4F76A710185285B1A591D830356D173A7341AB4DF19B",
+    "tab_normal.png": "F671E492BB25B2F54EC0376E96EEE381EC5407B92976D847F2704EEE8BD70FE7"
+  }
+}

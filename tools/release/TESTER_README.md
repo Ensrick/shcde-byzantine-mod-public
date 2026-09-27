@@ -58,7 +58,7 @@ If you already play other Script Extender mods, you probably have both.
    `Byzantine units {{UNITS_VERSION}} waiting for the Script Extender` and
    `Byzantine animation preview {{PREVIEW_VERSION}} waiting for the Script Extender`.
 
-The zip also places this file, `{{README_NAME}}`, in the game folder.
+The zip also places this file, `{{README_NAME}}`, and `{{CREDITS_NAME}}` in the game folder.
 
 ## How to test
 
@@ -113,8 +113,8 @@ their victory animation, so that art can be checked.
    - `BepInEx\plugins\ByzantineUnits`
    - `BepInEx\plugins\ByzantinePreview`
 3. Optionally, also delete `BepInEx\config\ByzantineUnits.cfg`,
-   `BepInEx\config\ByzantinePreview.cfg` (BepInEx writes them at the first start) and
-   `{{README_NAME}}`.
+   `BepInEx\config\ByzantinePreview.cfg` (BepInEx writes them at the first start),
+   `{{README_NAME}}` and `{{CREDITS_NAME}}`.
 
 ## Report a bug
 
@@ -129,8 +129,9 @@ Open an issue at {{ISSUES_URL}}. Please include:
 ## Credits
 
 - Mod by Ensrick.
-- The base characters, animations and horse come from Quaternius's free 3D packs
-  (quaternius.com).
+- The base characters, animations and horse come from free CC0 packs by Quaternius
+  (quaternius.com). The full list is in `{{CREDITS_NAME}}` in the download, and in `CREDITS.md`
+  in this repository.
 - The Hoplite voice lines were made with ElevenLabs.
 
 This is an unofficial fan mod. It contains no game files, and it is not made or endorsed by

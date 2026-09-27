@@ -21,13 +21,19 @@ It builds from a commit, not the working tree, and changes nothing in the repo o
 - Each plugin's own `install.ps1` runs against a staging game root that holds copies of the game's
   managed assemblies, BepInEx core and the Script Extender's top-level files. That is the normal
   build (warnings fail), the offline checks, and the exact `BepInEx\plugins\<Plugin>\` layout.
-- The package is audited (file types, local paths, user name, e-mail, tokens, debug data, PNG text
-  chunks, no config files) and zipped with fixed timestamps.
+- The editor tab and menu pictures must match `approved_ui_art.json` byte for byte: the reviewed
+  from-scratch set (the drawn spear shield and crops of our own idle frames). A new or changed
+  picture fails the build until its provenance is recorded there. Never approve stock game art,
+  not even as an image-to-image input.
+- The package is audited (file types, so no model files; local paths, user name, e-mail, tokens,
+  debug data, PNG text chunks, no config files) and zipped with fixed timestamps.
 
 Everything goes to a new run folder under `%TEMP%\shcde-byzantine-release` (or `-WorkRoot`);
-nothing is deleted. `out\` holds the zip, `README.md` (the public repo's README, also inside the
-zip as `Byzantine-mod-README.md`), `RELEASE_NOTES.md`, `FILES.txt` and `build-info.json`.
-The tester README's source is `TESTER_README.md`.
+nothing is deleted. `out\` holds the zip, `README.md` and `CREDITS.md` (the public repo's files,
+also inside the zip as `Byzantine-mod-README.md` and `Byzantine-mod-CREDITS.md`),
+`RELEASE_NOTES.md`, `FILES.txt` and `build-info.json`. Their sources are `TESTER_README.md` and
+`CREDITS.md` here. CREDITS lists only what the build contains; add a third-party model there when
+its renders first ship.
 
 ## Left out of the package
 
@@ -42,11 +48,12 @@ The tester README's source is `TESTER_README.md`.
 
 ## Publishing (only after the author's go)
 
-The builds repo's README commit uses the GitHub no-reply address, never a personal e-mail:
+The builds repo's commits use the GitHub no-reply address, never a personal e-mail:
 
 ```
 gh repo create Ensrick/shcde-byzantine-mod-builds --public --description "..."
 gh api -X PUT repos/Ensrick/shcde-byzantine-mod-builds/contents/README.md -f message=... -f content=<base64> -f committer[name]=Ensrick -f committer[email]=<id>+Ensrick@users.noreply.github.com
+(the same for CREDITS.md)
 gh release create v<Version> <run>\out\<zip> --repo Ensrick/shcde-byzantine-mod-builds --prerelease --title "..." --notes-file <run>\out\RELEASE_NOTES.md
 curl -sIL https://github.com/Ensrick/shcde-byzantine-mod-builds/releases/download/v<Version>/<zip>
 ```

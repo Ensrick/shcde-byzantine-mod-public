@@ -19,10 +19,12 @@
        shipped), then runs each plugin's own install.ps1 against it. That builds the plugin
        (a warning fails), runs its offline checks and lays out BepInEx\plugins\<Plugin>\ exactly
        as it would in the game.
-    4. Copies the two plugin folders (no config files) and the tester README into package\,
-       audits every file (file types, local paths, personal data, debug data, PNG text chunks),
-       and zips it with fixed timestamps into out\, next to README.md (the public repo's
-       README), RELEASE_NOTES.md, FILES.txt and build-info.json.
+    4. Copies the two plugin folders (no config files) into package\ and checks that the editor
+       tab and menu pictures are exactly the reviewed set in approved_ui_art.json. Adds the
+       tester README and CREDITS, audits every file (file types, so no model files; local paths,
+       personal data, debug data, PNG text chunks), and zips it with fixed timestamps into out\,
+       next to README.md and CREDITS.md (the public repo's files), RELEASE_NOTES.md, FILES.txt
+       and build-info.json.
 
     StrongholdStaticPreview (the Imperial Garrison add-on) is not packaged: it is not in git,
     its arch sprites come from an image-to-3D model of an unrecorded third-party image, and the
@@ -47,6 +49,9 @@
 .PARAMETER ReadmeName
     File name of the tester README inside the zip (it lands in the game folder).
 
+.PARAMETER CreditsName
+    File name of the credits inside the zip (it lands in the game folder).
+
 .EXAMPLE
     pwsh -NoProfile -ExecutionPolicy Bypass -File tools\release\build_release.ps1
 #>
@@ -57,7 +62,8 @@ param(
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$WorkRoot = (Join-Path ([IO.Path]::GetTempPath()) 'shcde-byzantine-release'),
     [ValidateSet('Alert', 'Rest', 'Dig')][string[]]$HopliteTracks = @('Alert'),
-    [string]$ReadmeName = 'Byzantine-mod-README.md'
+    [string]$ReadmeName = 'Byzantine-mod-README.md',
+    [string]$CreditsName = 'Byzantine-mod-CREDITS.md'
 )
 $ErrorActionPreference = 'Stop'
 $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
@@ -196,28 +202,53 @@ $previewPlugin = $plugins[1]
 $catCoats = Test-Path -LiteralPath (Join-Path $package 'BepInEx\plugins\ByzantineUnits\units\Cataphract\coats')
 $alertTrack = Test-Path -LiteralPath (Join-Path $package 'BepInEx\plugins\ByzantinePreview\units\Hoplite\body_pikeman_alert')
 
-# 4. README, audit, zip ---------------------------------------------------------------------------
+# 4. Approved editor art, README and credits, audit, zip -----------------------------------------
+# Only reviewed tab and menu pictures may ship; a new or changed one needs its provenance recorded
+# in approved_ui_art.json first.
+$approved = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'approved_ui_art.json') -Raw | ConvertFrom-Json).files
+$uiArt = Join-Path $package 'BepInEx\plugins\ByzantineUnits\assets'
+$uiProblems = @()
+foreach ($png in (Get-ChildItem -LiteralPath $uiArt -File)) {
+    $expected = $approved.PSObject.Properties[$png.Name]
+    $actual = Get-Sha $png.FullName
+    if (-not $expected) { $uiProblems += "$($png.Name) is not in the approved set (SHA-256 $actual)" }
+    elseif ($actual -ne $expected.Value) { $uiProblems += "$($png.Name) differs from the approved picture (SHA-256 now $actual)" }
+}
+foreach ($name in $approved.PSObject.Properties.Name) {
+    if (-not (Test-Path -LiteralPath (Join-Path $uiArt $name))) { $uiProblems += "$name is missing" }
+}
+if ($uiProblems) { throw "The editor tab and menu art is not the approved set (tools\release\approved_ui_art.json):`n  " + ($uiProblems -join "`n  ") }
+Write-Host "Editor tab and menu art: all $(@($approved.PSObject.Properties).Count) pictures match the approved set."
+
 $extraSteps = @()
 if ($catCoats) {
     $extraSteps += "9. Cataphracts come in four horse colours (bay, black, iron grey and chestnut). Every four`n" +
         '   Cataphracts a player gets use each colour once, in a shuffled order.'
 }
 if ($alertTrack) { $extraSteps += "$(9 + $extraSteps.Count). Idle Hoplites should look to the right and then to the left (their alert idle)." }
-$readme = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'TESTER_README.md') -Raw) -replace "`r`n", "`n"
 $values = [ordered]@{
-    RELEASE = $tag; ZIP = $zipName; README_NAME = $ReadmeName
+    RELEASE = $tag; ZIP = $zipName; README_NAME = $ReadmeName; CREDITS_NAME = $CreditsName
     UNITS_VERSION = $unitsPlugin.Version; PREVIEW_VERSION = $previewPlugin.Version
     SE_VERSION = $seVersion; BEPINEX_VERSION = $bepInExVersion
     SE_RELEASE_URL = "https://gitlab.com/rawra-stronghold-crusader/shcde-script-extender/-/releases/v$seVersion"
     ISSUES_URL = "https://github.com/$buildsRepo/issues"
     EXTRA_TEST_STEPS = $(if ($extraSteps) { ($extraSteps -join "`n") + "`n" } else { '' })
 }
-foreach ($key in $values.Keys) { $readme = $readme.Replace('{{' + $key + '}}', [string]$values[$key]) }
-if ($readme -match '\{\{[A-Z_]+\}\}') { throw "Unfilled README placeholder: $($Matches[0])" }
-if ($readme -match "[\u2013\u2014]") { throw 'The README contains an en or em dash.' }
-Write-Text (Join-Path $package $ReadmeName) $readme
-Write-Text (Join-Path $out 'README.md') $readme
+# The same text goes into the zip (under the names above) and to the public repo.
+$docs = @(
+    [pscustomobject]@{ Source = 'TESTER_README.md'; InZip = $ReadmeName; InRepo = 'README.md' },
+    [pscustomobject]@{ Source = 'CREDITS.md'; InZip = $CreditsName; InRepo = 'CREDITS.md' }
+)
+foreach ($doc in $docs) {
+    $text = (Get-Content -LiteralPath (Join-Path $PSScriptRoot $doc.Source) -Raw) -replace "`r`n", "`n"
+    foreach ($key in $values.Keys) { $text = $text.Replace('{{' + $key + '}}', [string]$values[$key]) }
+    if ($text -match '\{\{[A-Z_]+\}\}') { throw "Unfilled placeholder in $($doc.Source): $($Matches[0])" }
+    if ($text -match "[\u2013\u2014]") { throw "$($doc.Source) contains an en or em dash." }
+    Write-Text (Join-Path $package $doc.InZip) $text
+    Write-Text (Join-Path $out $doc.InRepo) $text
+}
 
+# Anything else fails, including every model format (.blend, .fbx, .glb, .gltf, .obj, .bin).
 $allowed = @('.dll', '.json', '.png', '.tsv', '.dat', '.md')
 $strict = [ordered]@{
     'author user name' = 'danjo'
@@ -272,9 +303,10 @@ foreach ($file in $packaged) {
     }
     if ($rel -match '(?i)\.(cfg|pdb)$|\\config\\') { $findings.Add("$rel`: config or debug file") }
 }
-$top = @(Get-ChildItem -LiteralPath $package | ForEach-Object { $_.Name }) -join ','
+$top = @(Get-ChildItem -LiteralPath $package | ForEach-Object { $_.Name } | Sort-Object) -join ','
 $pluginDirs = @(Get-ChildItem -LiteralPath (Join-Path $package 'BepInEx\plugins') -Directory | ForEach-Object { $_.Name }) -join ','
-if ($top -ne "BepInEx,$ReadmeName" -and $top -ne "$ReadmeName,BepInEx") { $findings.Add("package root holds $top") }
+$expectedTop = (@('BepInEx', $ReadmeName, $CreditsName) | Sort-Object) -join ','
+if ($top -ne $expectedTop) { $findings.Add("package root holds $top") }
 if ($pluginDirs -ne 'ByzantinePreview,ByzantineUnits') { $findings.Add("package plugins are $pluginDirs") }
 if ($findings.Count -gt 0) { throw "Audit failed:`n  " + ($findings -join "`n  ") }
 Write-Host "Audit passed: $($packaged.Count) files; no local paths, personal data, debug data, config files or PNG text chunks."
@@ -328,7 +360,8 @@ $info = [ordered]@{
     release = $tag; zip = $zipName; zipBytes = $zipBytes; zipSha256 = $zipSha; files = $packaged.Count; unpackedBytes = $unpackedBytes
     commit = $commitHash; commitDate = $commitDate.ToString('o'); scriptExtender = $seVersion; bepInEx = $bepInExVersion
     plugins = @($plugins | ForEach-Object { [ordered]@{ name = $_.Name; version = $_.Version; files = $_.Files; lastChange = $_.LastChange; offlineChecks = $_.Checks } })
-    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; readmeInZip = $ReadmeName
+    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; readmeInZip = $ReadmeName; creditsInZip = $CreditsName
+    approvedUiArt = @($approved.PSObject.Properties).Count
     liveArtCopied = @($snapshot); atlasesVerified = $atlasCount
     leftOut = @('SpearAudio\SpearImpacts.dat', 'units\BorderRider\coats', 'StrongholdStaticPreview')
 }
