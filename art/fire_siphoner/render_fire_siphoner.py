@@ -19,15 +19,10 @@ REVIEW.mkdir(exist_ok=True);WORK.mkdir(exist_ok=True)
 scene=bpy.context.scene
 root=bpy.data.objects['Shared_Humanoid_Height']
 rig=bpy.data.objects['Shared_Humanoid_CC0_Rig']
-scene.render.engine='BLENDER_WORKBENCH'
-scene.render.film_transparent=False
-scene.display.render_aa='8'
-sh=scene.display.shading
-sh.light='STUDIO';sh.color_type='TEXTURE'
-sh.show_shadows=True;sh.show_cavity=False
-sh.show_object_outline=False;sh.show_specular_highlight=True
-scene.view_settings.view_transform='Standard';scene.view_settings.look='None'
-scene.world.color=(0.25,0.26,0.28)
+sys.path.insert(0,str(HERE))
+import fs_look
+fs_look.metal_look()                 # polished brass helmet and coat (DESIGN.md)
+fs_look.review_render(scene)         # rendered as the in-game sprites are (Cycles, the sprite rig)
 ground=bpy.data.objects.get('Ground')
 if ground:ground.hide_render=True
 
