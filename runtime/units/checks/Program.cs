@@ -853,13 +853,20 @@ internal static class Program
                armor.Contains("targetHook?.Dispose();") && armor.Contains("moveHook?.Dispose();"),
             "Armor order native detours require both installed hooks and trampolines; partial install disposes both");
         Report(Regex.IsMatch(armor,
-                @"private void Prepare\([^)]*\)\s*\{.*?if \(disposed \|\| silent \|\| !ready \|\| !playbackAvailable\) return;\s*try\s*\{\s*if \(GameNetworkAPI\.IsMultiplayerGame\(\)\) return;",
+                @"private void Prepare\([^)]*\)\s*\{.*?if \(disposed \|\| silent\) return;\s*try\s*\{.*?if \(GameNetworkAPI\.IsMultiplayerGame\(\)\)",
                 RegexOptions.Singleline) &&
-               armor.Contains("if (!context.Active || disposed || !playbackAvailable) return;") &&
+               armor.Contains("if (!ready || !playbackAvailable)") &&
+               armor.Contains("if (!context.Active || disposed) return;") &&
+               armor.Contains("if (!playbackAvailable)") &&
                armor.Contains("playbackAvailable = camera != null && GameMap.instance != null && audio != null;") &&
-               armor.Contains("if (!playbackAvailable) return;") &&
                armor.Contains("audio.playSFX(clips[order.Clip], ArmorOrderRecord.Volume(order.Count), pan);"),
             "Armor order detours catch multiplayer errors and silence native cues only after playback preflight");
+        Report(armor.Contains("Guard(imageBase, image, RepresentativeRva,") &&
+               armor.Contains("representative(unitManager, 1)") &&
+               armor.Contains("TryArmorOrderGroup(tribeId, unitId,") &&
+               placement.Contains("selectedTribeId != local || anchorId > units.Length") &&
+               placement.Contains("anchor->r_UnitHover") && placement.Contains("unit.r_UnitHover"),
+            "Armor orders resolve the native selected representative, then require local hover selection and a valid unit ID");
         Report(Regex.IsMatch(sprites, @"SetBodySpriteHook\([^)]*\)\s*\{\s*original\(renderer, file, image, colour, alternateFrame, chopFeet, transparency\);"),
             "Sprite hook calls the chained original first");
         Report(sprites.Contains("GetGMSprite((GameGM)file, slot, alternateFrame)") && sprites.Contains("if (!ReferenceEquals(renderer.sprite, stock))"),

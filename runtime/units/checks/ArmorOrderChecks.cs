@@ -32,7 +32,7 @@ internal static class ArmorOrderChecks
             ArmorOrderRecord.Volume(2) < ArmorOrderRecord.Volume(3);
         report(groups, "Armor order: native one/two/many cues preserve group intensity and select five clips");
 
-        byte[] valid = Record(16, 173, 10, 20, -1, -1, 0);
+        byte[] valid = Record(16, 173, 10, 20, -1, -1, 1);
         byte[] original = (byte[])valid.Clone();
         int cue = ArmorOrderRecord.TrySilence(valid, 10, 20);
         original[6] = original[7] = 0;
@@ -41,13 +41,13 @@ internal static class ArmorOrderChecks
 
         bool exclusions = true;
         foreach (byte[] different in new[] {
-            Record(15, 173, 10, 20, -1, -1, 0), // speech/another command
-            Record(16, 175, 11, 20, -1, -1, 0), // different tile
-            Record(16, 174, 10, 21, -1, -1, 0),
-            Record(16, 65, 10, 20, -1, -1, 0),  // combat SFX
-            Record(16, 173, 10, 20, 0, -1, 0), // different volume/pan/mode
-            Record(16, 173, 10, 20, -1, 0, 0),
-            Record(16, 173, 10, 20, -1, -1, 1),
+            Record(15, 173, 10, 20, -1, -1, 1), // speech/another command
+            Record(16, 175, 11, 20, -1, -1, 1), // different tile
+            Record(16, 174, 10, 21, -1, -1, 1),
+            Record(16, 65, 10, 20, -1, -1, 1),  // combat SFX
+            Record(16, 173, 10, 20, 0, -1, 1), // different volume/pan/mode
+            Record(16, 173, 10, 20, -1, 0, 1),
+            Record(16, 173, 10, 20, -1, -1, 0), // flag-0 wrapper is a different sound route
         })
         {
             byte[] before = (byte[])different.Clone();
@@ -55,19 +55,25 @@ internal static class ArmorOrderChecks
         }
         report(exclusions, "Armor order: speech, combat, other tiles and non-positional records remain byte-for-byte native");
 
-        byte[] speech = Record(15, 173, 10, 20, -1, -1, 0);
-        byte[] one = Record(16, 173, 10, 20, -1, -1, 0);
-        byte[] two = Record(16, 174, 10, 20, -1, -1, 0);
-        byte[] many = Record(16, 175, 10, 20, -1, -1, 0);
-        byte[] other = Record(16, 65, 10, 20, -1, -1, 0);
+        byte[] speech = Record(15, 173, 10, 20, -1, -1, 1);
+        byte[] one = Record(16, 173, 10, 20, -1, -1, 1);
+        byte[] two = Record(16, 174, 10, 20, -1, -1, 1);
+        byte[] many = Record(16, 175, 10, 20, -1, -1, 1);
+        byte[] other = Record(16, 65, 10, 20, -1, -1, 1);
         byte[] appended = speech.Concat(other).Concat(two).ToArray();
-        bool route = ArmorOrderRecord.TryFindSingle(appended, 10, 20, 2, out int index, out int found) &&
+        bool route = ArmorOrderRecord.FindSingle(appended, 10, 20, 2, out int index, out int found) ==
+                ArmorOrderRecord.CueSearchResult.Match &&
             index == 2 && found == 174 &&
-            ArmorOrderRecord.TryFindSingle(one, 10, 20, 1, out index, out found) && index == 0 && found == 173 &&
-            ArmorOrderRecord.TryFindSingle(many, 10, 20, 8, out index, out found) && index == 0 && found == 175 &&
-            !ArmorOrderRecord.TryFindSingle(two, 10, 20, 1, out _, out _) &&
-            !ArmorOrderRecord.TryFindSingle(one.Concat(one).ToArray(), 10, 20, 1, out _, out _) &&
-            !ArmorOrderRecord.TryFindSingle(speech.Concat(other).ToArray(), 10, 20, 1, out _, out _) &&
+            ArmorOrderRecord.FindSingle(one, 10, 20, 1, out index, out found) ==
+                ArmorOrderRecord.CueSearchResult.Match && index == 0 && found == 173 &&
+            ArmorOrderRecord.FindSingle(many, 10, 20, 8, out index, out found) ==
+                ArmorOrderRecord.CueSearchResult.Match && index == 0 && found == 175 &&
+            ArmorOrderRecord.FindSingle(two, 10, 20, 1, out _, out _) ==
+                ArmorOrderRecord.CueSearchResult.WrongCount &&
+            ArmorOrderRecord.FindSingle(one.Concat(one).ToArray(), 10, 20, 1, out _, out _) ==
+                ArmorOrderRecord.CueSearchResult.Ambiguous &&
+            ArmorOrderRecord.FindSingle(speech.Concat(other).ToArray(), 10, 20, 1, out _, out _) ==
+                ArmorOrderRecord.CueSearchResult.NoCue &&
             appended.SequenceEqual(speech.Concat(other).Concat(two));
         report(route, "Armor order: appended queue selects exactly one count-matched cue without changing speech or other SFX");
     }
@@ -75,6 +81,8 @@ internal static class ArmorOrderChecks
     private static byte[] Record(int command, int cue, int x, int y, int volume, int pan, int mode)
     {
         var record = new byte[ArmorOrderRecord.Size];
+        // Populate the whole native 42-byte shape: matching must preserve unknown payload too.
+        for (int i = 0; i < record.Length; i++) record[i] = (byte)(i * 37 + 11);
         Word(record, 0, command); Word(record, 2, x); Word(record, 4, y); Word(record, 6, cue);
         Word(record, 0x16, volume); Word(record, 0x18, pan); Word(record, 0x1A, mode);
         return record;
@@ -119,13 +127,22 @@ internal static class ArmorOrderChecks
     {
         // This installed PE maps .text RVA 0x1000 to raw offset 0x400. The guards at runtime
         // hash the same bytes in the mapped image before installing either detour.
+        report(raw.AsSpan(0x2997 - 0xC00, 8).SequenceEqual(new byte[]
+            { 0xC7, 0x44, 0x24, 0x20, 0x01, 0x00, 0x00, 0x00 }),
+            "Native Swordsman cue wrapper passes mode 1 into the 42-byte sound record");
         bool match = Sha(raw.AsSpan(0x195E30 - 0xC00, 256).ToArray()) ==
                 "293da8c67ba16182fdbd41a25f5ca0aea396aa7824b63924baa95f2905297fb9" &&
             Sha(raw.AsSpan(0x11CC30 - 0xC00, 256).ToArray()) ==
                 "f47fafc7a78f8eb887a90d6302bbfe2fa34d95c91afccc2c503c50da42b47fc7" &&
+            Sha(raw.AsSpan(0x11C650 - 0xC00, 256).ToArray()) ==
+                "7b84f3f84e6cb88d7134e3d329bfc1cf6595c7c3f5536c6e64887dcfc8b70a12" &&
+            Sha(raw.AsSpan(0x2990 - 0xC00, 64).ToArray()) ==
+                "544fcfab86603d445910e1157b266188081945294e2f1631308654268c227c14" &&
+            Sha(raw.AsSpan(0x18D460 - 0xC00, 256).ToArray()) ==
+                "f587b4cd734d322a05198da91ac5d6eec405b816d6609fafe291187d73aa1083" &&
             Sha(raw.AsSpan(0x1A41E0 - 0xC00, 128).ToArray()) ==
                 "2df29c3f7f7c0a197b22757f3c2619db6efeb68e90b2060e65dc6d22bbcc2a82";
-        report(match, "Native order callers and positional queue append match the strictly guarded installed build");
+        report(match, "Native order callers, representative selector, mode-1 wrapper and sound queue match the guarded build");
     }
 
     private static string Sha(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
