@@ -118,6 +118,7 @@ namespace ByzantinePreview
                     }
                 }
                 PreviewUnit borderUnit = enabledUnits.Find(unit => unit.Name == "BorderRider");
+                FileArt[] borderHorseCoats = null;
                 if (borderUnit != null)
                 {
                     CarrierFile horseFile = borderUnit.Files[0], riderFile = borderUnit.Files[1];
@@ -146,6 +147,35 @@ namespace ByzantinePreview
                             loaded.Add(horse);
                             loaded.Add(rider);
                             logSource.LogInfo("Border Rider: both complete sparse private layers loaded for exact paid identities only.");
+                            string coatRoot = Path.Combine(unitsDirectory, borderUnit.Name, "coats");
+                            string[] coatNames = { "Bay", "Black", "IronGrey", "Chestnut" };
+                            bool allCoatsPresent = true;
+                            foreach (string name in coatNames)
+                                if (!Directory.Exists(Path.Combine(coatRoot, name, horseFile.Name))) allCoatsPresent = false;
+                            if (allCoatsPresent)
+                            {
+                                try
+                                {
+                                    var candidate = new FileArt[coatNames.Length];
+                                    for (int i = 0; i < coatNames.Length; i++)
+                                    {
+                                        string path = Path.Combine(coatRoot, coatNames[i], horseFile.Name);
+                                        PreviewArtLoader.PreflightCompleteBorderRider(path, horseFile.MaxSlot, horse: true);
+                                        candidate[i] = PreviewArtLoader.Load(path, borderUnit, horseFile, shader,
+                                            requireCompleteBorderHorse: true);
+                                        if (candidate[i].NormalCount != horse.NormalCount ||
+                                            candidate[i].AlternateCount != horse.AlternateCount)
+                                            throw new InvalidDataException("Border Rider " + coatNames[i] + " horse atlas is incomplete.");
+                                    }
+                                    borderHorseCoats = candidate;
+                                    logSource.LogInfo("Border Rider: four exact-ID horse coats loaded; saved four-card bags choose each once before reshuffling.");
+                                }
+                                catch (Exception ex)
+                                {
+                                    logSource.LogError("Border Rider coat atlases rejected; original coat retained. " + ex.Message);
+                                }
+                            }
+                            else logSource.LogInfo("Border Rider: four-coat art set is incomplete; original coat retained.");
                         }
                         catch (Exception ex)
                         {
@@ -286,7 +316,8 @@ namespace ByzantinePreview
                         }
                     }
                 }
-                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, lordRoute, lordArt, borderRiders);
+                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, lordRoute, lordArt,
+                    borderRiders, borderHorseCoats);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
                 if (lordRoute != null)
                 {

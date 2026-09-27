@@ -108,6 +108,39 @@ namespace ByzantineUnits
                     logSource.LogInfo("No Byzantine unit art is installed; no editor buttons, nothing to draw.");
                     return;
                 }
+                VariantArt[] cataphractCoats = null;
+                VariantArt cataphractBase = loaded.Find(a => a.Variant.Key == "byzantine:cataphract");
+                if (cataphractBase != null)
+                {
+                    string root = Path.Combine(unitsDirectory, "Cataphract", "coats");
+                    string[] names = { "Bay", "Black", "IronGrey", "Chestnut" };
+                    bool allPresent = true;
+                    foreach (string name in names)
+                        if (!Directory.Exists(Path.Combine(root, name, cataphractBase.Variant.File.Name))) allPresent = false;
+                    if (allPresent)
+                    {
+                        try
+                        {
+                            var candidate = new VariantArt[names.Length];
+                            for (int i = 0; i < names.Length; i++)
+                            {
+                                candidate[i] = UnitArtLoader.Load(Path.Combine(root, names[i], cataphractBase.Variant.File.Name),
+                                    cataphractBase.Variant, shader);
+                                if (candidate[i].NormalCount != cataphractBase.NormalCount ||
+                                    candidate[i].AlternateCount != cataphractBase.AlternateCount ||
+                                    candidate[i].TeamColour != cataphractBase.TeamColour)
+                                    throw new InvalidDataException("Cataphract " + names[i] + " art does not match the base atlas.");
+                            }
+                            cataphractCoats = candidate;
+                            logSource.LogInfo("Cataphract: four exact-ID horse coats loaded; saved four-card bags choose each once before reshuffling.");
+                        }
+                        catch (Exception ex)
+                        {
+                            logSource.LogError("Cataphract coat atlases rejected; original coat retained. " + ex.Message);
+                        }
+                    }
+                    else logSource.LogInfo("Cataphract: four-coat art set is incomplete; original coat retained.");
+                }
                 try { placement = new UnitPlacement(logSource); placement.Install(); }
                 catch (Exception ex)
                 {
@@ -115,7 +148,7 @@ namespace ByzantineUnits
                     logSource.LogError("Byzantine editor identity route unavailable; every unit keeps stock art. " + ex);
                     return;
                 }
-                UnitSprites.Install(logSource, loaded, placement);
+                UnitSprites.Install(logSource, loaded, placement, cataphractCoats);
                 logSource.LogInfo("Byzantine units ready: SetBodySprite hook installed after the stock drawing code; exact tags only.");
                 garrisonReceipts = new GarrisonReceiptBridge(logSource, placement);
                 TryAttachGarrisonReceipts();

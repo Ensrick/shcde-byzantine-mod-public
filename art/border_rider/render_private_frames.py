@@ -24,6 +24,7 @@ from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "horse"))
 import br_common as br  # noqa: E402
 import build_mounted as bm  # noqa: E402
 import build_idle_death as bid  # noqa: E402
@@ -45,12 +46,14 @@ class SmokeLimit(Exception):
 
 
 class FrameWriter:
-    def __init__(self, root=OUT, limit=None, size=SIZE, resume=True, mask_pass=False):
+    def __init__(self, root=OUT, limit=None, size=SIZE, resume=True, mask_pass=False, coat_pass=False):
         self.root = root
         self.limit = limit
         self.size = size
         self.resume = resume
         self.mask_pass = mask_pass
+        self.coat_pass = coat_pass
+        assert not (mask_pass and coat_pass)
         self.cam = None
         self.tt = None
         self.pivot = None
@@ -81,17 +84,22 @@ class FrameWriter:
         if self.mask_pass:
             import team_mask
             self.team_regions = team_mask.prepare_scene()
+        if self.coat_pass:
+            import coat_mask
+            self.coat_regions = coat_mask.prepare_scene()
         print("## fixed camera", self.size, "px", hc.GAME_PPM, "px/m; pivot top-left", self.pivot, flush=True)
 
     def frame(self, layer, block, index, facing, alternate=False):
         if self.mask_pass and layer != "rider":
+            return
+        if self.coat_pass and layer != "horse":
             return
         if self.limit is not None and self.done >= self.limit:
             raise SmokeLimit
         self.ready()
         slot = BLOCKS[block] + 8 * index + facing
         suffix = "x" if alternate else ""
-        path = self.root / layer / f"{LAYERS[layer]}-{slot}{suffix}{'_m' if self.mask_pass else ''}.png"
+        path = self.root / layer / f"{LAYERS[layer]}-{slot}{suffix}{'_m' if self.mask_pass else '_coat_m' if self.coat_pass else ''}.png"
         if self.resume and path.is_file():
             with path.open("rb") as file:
                 header = file.read(24)
@@ -103,6 +111,9 @@ class FrameWriter:
         if self.mask_pass:
             import team_mask
             team_mask.blacken_late_materials()
+        if self.coat_pass:
+            import coat_mask
+            coat_mask.blacken_late_materials()
         self.tt.rotation_euler.z = hc.facing_turn(facing)
         bpy.context.view_layer.update()
         meshes = [o for o in bpy.data.objects if o.type == "MESH"]
@@ -140,12 +151,16 @@ class FrameWriter:
                 "canvas_px": [self.size, self.size], "px_per_m": hc.GAME_PPM,
                 "atlas_pixels_per_unit": 64, "pivot_px_top_left": list(self.pivot),
                 "render": "Blender Workbench; transparent; geometry team mask" if self.mask_pass else
+                          "Blender Workbench; transparent; geometry horse-coat mask" if self.coat_pass else
                           "Blender Workbench; transparent; draft art",
                 "mask_pass": self.mask_pass,
+                "coat_pass": self.coat_pass,
                 "written": self.done, "resumed": self.skipped}
         if self.mask_pass:
             data["team_regions"] = self.team_regions
-        path = self.root / f"{mode}{'_mask' if self.mask_pass else ''}.json"
+        if self.coat_pass:
+            data["coat_regions"] = self.coat_regions
+        path = self.root / f"{mode}{'_mask' if self.mask_pass else '_coat_mask' if self.coat_pass else ''}.json"
         path.write_text(json.dumps(data, indent=2), encoding="utf-8")
         print("## done", mode, data, flush=True)
 
@@ -286,12 +301,15 @@ def main():
     assert mode in ("mounted", "idle", "death", "death_arrow", "actions")
     extra = args[1:]
     mask_pass = "mask" in extra or any(value.startswith("mask-smoke=") for value in extra)
-    limit_option = next((value for value in extra if value.startswith(("smoke=", "mask-smoke="))), None)
+    coat_pass = "coat-mask" in extra or any(value.startswith("coat-smoke=") for value in extra)
+    limit_option = next((value for value in extra if value.startswith(("smoke=", "mask-smoke=", "coat-smoke="))), None)
     limit = int(limit_option.split("=", 1)[1]) if limit_option is not None else None
     size = DEATH_SIZE if mode in ("death", "death_arrow") else SIZE
     proof = HERE / "_work" / "team_mask_smoke" / mode if mask_pass else \
+            HERE / "_work" / "coat_mask_smoke" / mode if coat_pass else \
             HERE / "_work" / "private_smoke_final" / mode
-    writer = FrameWriter(proof if limit else OUT, limit, size, mask_pass=mask_pass)
+    root = proof if limit else (HERE / "_work" / "coat_masks" if coat_pass else OUT)
+    writer = FrameWriter(root, limit, size, mask_pass=mask_pass, coat_pass=coat_pass)
     try:
         if mode == "mounted":
             mounted(writer)

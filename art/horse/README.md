@@ -4,6 +4,9 @@ The horse for the Cataphract (Knight carrier, [`CARRIER_KNIGHT.md`](../hoplite/C
 Border Rider (Horse Archer carrier, [`CARRIER_HORSE_ARCHER.md`](../hoplite/CARRIER_HORSE_ARCHER.md)).
 It is Quaternius' CC0 horse. Source, licence and credit text are in [`SOURCES.md`](SOURCES.md).
 
+For the four Bay/Black/IronGrey/Chestnut sprite variants and saved four-card
+spawn selection, see [`COAT_VARIANTS.md`](COAT_VARIANTS.md).
+
 | Item | Builder | Output | Review |
 |---|---|---|---|
 | 1. Source horse at real size | `build_horse.py` (on `assets/Horse.blend`), `review_source.py` (on the uniform-scale base) | `Horse_RealSize.blend`, `data/horse_source.json` | `review/source_sheet.png`, `review/source_game_timing_40fps.mp4` |

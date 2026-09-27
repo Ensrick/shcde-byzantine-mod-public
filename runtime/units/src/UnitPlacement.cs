@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Threading;
+using ByzantineHorse;
 
 namespace ByzantineUnits
 {
@@ -22,12 +23,14 @@ namespace ByzantineUnits
     /// </summary>
     internal sealed class UnitPlacement : IDisposable
     {
+        private const string CoatSaveKey = "ByzantineUnits.CataphractHorseCoats";
         private delegate int StartMapper(int item);
         private delegate void PlaceMapper(int item, int x, int y, int size, int player,
             bool inGameNotEditor, bool constructingOnly, int mouseState);
 
         private readonly ManualLogSource log;
         private readonly UnitIdentities identities = new UnitIdentities();
+        private readonly HorseCoatState horseCoats = new HorseCoatState();
         private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly object engineLock;
@@ -35,6 +38,7 @@ namespace ByzantineUnits
         private StartMapper startOriginal;
         private PlaceMapper placeOriginal;
         private bool saveRegistered;
+        private bool coatSaveRegistered;
         private UnitVariant arming, armed, placing;
         private int placementDepth, revision;
 
@@ -50,6 +54,8 @@ namespace ByzantineUnits
 
         /// <summary>The exact-ID save route must be alive before a paid provider advertises readiness.</summary>
         internal bool IsReady => saveRegistered;
+
+        internal HorseCoat HorseCoatFor(int global) => horseCoats.GetOrBay(global);
 
         /// <summary>The variant whose button armed the editor tool, while that exact tool is still active.</summary>
         internal UnitVariant ArmedVariant
@@ -124,7 +130,11 @@ namespace ByzantineUnits
                     log.LogWarning("Paid Byzantine reservation could not be tagged: " + ex.Message);
                     return false;
                 }
-                if (added) Interlocked.Increment(ref revision);
+                if (added)
+                {
+                    if (variant.Key == "byzantine:cataphract") horseCoats.Assign(globalId, ownerPlayerId);
+                    Interlocked.Increment(ref revision);
+                }
             }
             if (added)
                 log.LogInfo($"Paid {variant.DisplayName} reserved as unit {unitId}/{globalId} at Garrison {garrisonId}/{garrisonGlobalId}.");
@@ -164,6 +174,24 @@ namespace ByzantineUnits
                     armed = null;
                 })) throw new InvalidOperationException($"Save handler identifier {UnitCatalog.SaveKey} is already registered.");
             saveRegistered = true;
+            if (!ModSaveDataAPI.Instance.RegisterModDataHandler(CoatSaveKey,
+                context => horseCoats.Save(),
+                (bytes, context) =>
+                {
+                    try { horseCoats.Load(bytes); }
+                    catch (Exception ex)
+                    {
+                        horseCoats.Clear();
+                        log.LogWarning("Cataphract horse-coat data was rejected; unassigned horses render Bay. " + ex.Message);
+                    }
+                    Interlocked.Increment(ref revision);
+                },
+                () => { horseCoats.Clear(); Interlocked.Increment(ref revision); }))
+            {
+                Dispose();
+                throw new InvalidOperationException("Cataphract horse-coat save handler could not be registered.");
+            }
+            coatSaveRegistered = true;
             try { InstallHooks(); }
             catch { Dispose(); throw; }
         }
@@ -186,7 +214,15 @@ namespace ByzantineUnits
                     global = (int)unit->r_GlobalId;
                     try
                     {
-                        if (identities.Add(global, variant)) Interlocked.Increment(ref revision);
+                        if (identities.Add(global, variant))
+                        {
+                            if (variant.Key == "byzantine:cataphract")
+                            {
+                                int owner = (int)unit->r_ControllableForPlayerId;
+                                horseCoats.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
+                            }
+                            Interlocked.Increment(ref revision);
+                        }
                     }
                     catch (InvalidOperationException ex)
                     {
@@ -214,7 +250,11 @@ namespace ByzantineUnits
                     if (global > 0 &&
                         (!GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* after) || after == null ||
                          after->r_GlobalId != (uint)global || after->r_AliveState == 0) &&
-                        identities.Remove(global)) Interlocked.Increment(ref revision);
+                        identities.Remove(global))
+                    {
+                        horseCoats.Remove(global);
+                        Interlocked.Increment(ref revision);
+                    }
                 }
             }));
 
@@ -243,6 +283,12 @@ namespace ByzantineUnits
                 catch (Exception ex) { log.LogWarning("Event subscription could not unwind: " + ex.Message); }
             }
             subscriptions.Clear();
+            if (coatSaveRegistered)
+            {
+                coatSaveRegistered = false;
+                try { ModSaveDataAPI.Instance.UnregisterModDataHandler(CoatSaveKey); }
+                catch (Exception ex) { log.LogWarning("Cataphract horse-coat save handler could not unwind: " + ex.Message); }
+            }
             if (saveRegistered)
             {
                 saveRegistered = false;

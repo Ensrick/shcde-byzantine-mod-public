@@ -9,6 +9,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using GameGM = Enums.GM;
+using ByzantineHorse;
 
 namespace ByzantineUnits
 {
@@ -29,6 +30,7 @@ namespace ByzantineUnits
 
         // Static roots: the hook and its art live for the whole process.
         private static readonly VariantArt[] artByVariant = new VariantArt[UnitCatalog.Variants.Length];
+        private static VariantArt[] cataphractCoats;
         private static readonly bool[] coveredFile = new bool[1024];
         private static readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
         private static readonly Dictionary<SpriteRenderer, Binding> bindings =
@@ -71,11 +73,20 @@ namespace ByzantineUnits
         /// <summary>True when this variant's art is installed in the hook.</summary>
         internal static bool Covers(UnitVariant variant) => artByVariant[variant.Index] != null;
 
-        internal static void Install(ManualLogSource logSource, IEnumerable<VariantArt> art, UnitPlacement route)
+        private static VariantArt ArtFor(UnitVariant variant, HorseCoat coat) =>
+            variant.Key == "byzantine:cataphract" && cataphractCoats != null
+                ? cataphractCoats[(int)coat] : artByVariant[variant.Index];
+
+        internal static void Install(ManualLogSource logSource, IEnumerable<VariantArt> art, UnitPlacement route,
+            VariantArt[] horseCoats = null)
         {
             if (hook != null) throw new InvalidOperationException("The sprite hook is already installed.");
             log = logSource;
             placement = route ?? throw new ArgumentNullException(nameof(route));
+            if (horseCoats != null && (horseCoats.Length != 4 ||
+                Array.Exists(horseCoats, a => a == null || a.Variant.Key != "byzantine:cataphract")))
+                throw new ArgumentException("Cataphract horse-coat atlases must contain all four exact variants.", nameof(horseCoats));
+            cataphractCoats = horseCoats;
             try
             {
                 foreach (VariantArt entry in art)
@@ -157,6 +168,7 @@ namespace ByzantineUnits
                 // still-active detour passes every stock sprite through untouched.
                 if (hookDisposed) { hook = null; original = null; }
                 Array.Clear(artByVariant, 0, artByVariant.Length);
+                cataphractCoats = null;
                 Array.Clear(coveredFile, 0, coveredFile.Length);
                 bindings.Clear();
                 placement = null;
@@ -193,7 +205,12 @@ namespace ByzantineUnits
                     if (!binding.HasFrame || (uint)binding.File >= (uint)coveredFile.Length || !coveredFile[binding.File]) continue;
                     route.TryReadTag(binding.UnitId, out _, out UnitVariant variant, out _, out _);
                     bool shouldDraw = variant != null && variant.File.Gm == binding.File && artByVariant[variant.Index] != null;
-                    if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null)) continue;
+                    HorseCoat coat = HorseCoat.Bay;
+                    if (shouldDraw && variant.Key == "byzantine:cataphract" &&
+                        route.TryReadTag(binding.UnitId, out int coatGlobal, out _, out _, out _))
+                        coat = route.HorseCoatFor(coatGlobal);
+                    if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null) &&
+                        (!shouldDraw || binding.DrawnCoat == coat)) continue;
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
                 }
                 catch (Exception ex) { LogFailure("visual refresh", ex); }
@@ -297,9 +314,11 @@ namespace ByzantineUnits
             if (binding.CheerDrawn) return false; // the audition clock owns this frame until its next step
             UnitPlacement route = placement;
             UnitVariant drawn = binding.DrawnVariant;
-            VariantArt art = drawn == null ? null : artByVariant[drawn.Index];
+            VariantArt art = drawn == null ? null : ArtFor(drawn, binding.DrawnCoat);
             if (route == null || art == null) return false;
-            if (!route.TryReadTag(binding.UnitId, out _, out UnitVariant live, out int aiState, out int facing) || !ReferenceEquals(live, drawn))
+            if (!route.TryReadTag(binding.UnitId, out int global, out UnitVariant live, out int aiState, out int facing) ||
+                !ReferenceEquals(live, drawn) || (live.Key == "byzantine:cataphract" &&
+                route.HorseCoatFor(global) != binding.DrawnCoat))
                 return true;
             int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
             if (aiState > 0) binding.LastState = aiState;
@@ -336,7 +355,7 @@ namespace ByzantineUnits
                 UnitPlacement route = placement;
                 if (route == null) return;
                 bool ghost = false;
-                int aiState = -1, facing = 0;
+                int aiState = -1, facing = 0, global = 0;
                 UnitVariant armed = route.ArmedVariant;
                 if ((armed != null || binding != null) && IsEditorCursor(renderer))
                 {
@@ -351,7 +370,7 @@ namespace ByzantineUnits
                 else
                 {
                     if (binding == null) return;
-                    if (!route.TryReadTag(binding.UnitId, out _, out variant, out aiState, out facing) ||
+                    if (!route.TryReadTag(binding.UnitId, out global, out variant, out aiState, out facing) ||
                         variant.File.Gm != file)
                     {
                         // An ordinary Archer, Swordsman or Knight can join the temporary
@@ -360,7 +379,9 @@ namespace ByzantineUnits
                         return;
                     }
                 }
-                VariantArt art = artByVariant[variant.Index];
+                HorseCoat horseCoat = variant.Key == "byzantine:cataphract" && !ghost
+                    ? route.HorseCoatFor(global) : HorseCoat.Bay;
+                VariantArt art = ArtFor(variant, horseCoat);
                 if (art == null) return;
                 // All six carrier files map image to slot image - 1 (SpriteMapping.getBodyImage).
                 int slot = image - 1;
@@ -416,6 +437,7 @@ namespace ByzantineUnits
                 {
                     binding.Drawn = true; binding.DrawnVariant = variant;
                     binding.DrawnArtSlot = artSlot; binding.CheerDrawn = cheer;
+                    binding.DrawnCoat = horseCoat;
                 }
                 if (loggedOnce.Add($"applied:{variant.Index}{(ghost ? ":ghost" : "")}"))
                     log.LogInfo($"{variant.DisplayName}: first frame drawn over the {variant.Carrier} " +
@@ -451,6 +473,7 @@ namespace ByzantineUnits
             // LastState: the unit's last non-zero AI state, which owns the image while it decides in 0.
             internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot, LastState;
             internal bool Alternate, HasFrame, Drawn, CheerDrawn;
+            internal HorseCoat DrawnCoat;
             internal UnitVariant DrawnVariant;
             internal Chimp Chimp;
         }

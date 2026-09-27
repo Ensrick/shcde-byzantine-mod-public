@@ -223,6 +223,43 @@ foreach ($unit in $Units) {
         Add-ToPlan $portrait 'units\Lord\portrait.png'
     }
 }
+if ($Units -ccontains 'BorderRider') {
+    $baseHorse = Join-Path $unitsRoot 'BorderRider\body_horse_archer'
+    $baseHorseManifest = Get-Content -LiteralPath (Join-Path $baseHorse 'manifest.json') -Raw | ConvertFrom-Json
+    $coatRoot = Join-Path $unitsRoot 'BorderRider\coats'
+    if (Test-Path -LiteralPath $coatRoot) {
+        foreach ($coat in @('Bay','Black','IronGrey','Chestnut')) {
+            $atlas = Join-Path $coatRoot "$coat\body_horse_archer"
+            if (-not (Test-Path -LiteralPath $atlas)) { throw "Border Rider coat set is incomplete: $coat is missing." }
+            $manifest = Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json
+            if ($manifest.unit -cne 'BorderRider' -or $manifest.file -cne 'body_horse_archer' -or
+                $manifest.horseCoat.name -cne $coat -or
+                [int]$manifest.frames -ne [int]$baseHorseManifest.frames -or
+                $manifest.framesSha256 -cne $baseHorseManifest.framesSha256 -or
+                @($manifest.pages).Count -ne @($baseHorseManifest.pages).Count) {
+                throw "Border Rider coat $coat differs from the exact base slot table."
+            }
+            for ($i = 0; $i -lt @($manifest.pages).Count; $i++) {
+                $page = $manifest.pages[$i]
+                $basePage = $baseHorseManifest.pages[$i]
+                if ([int]$page.width -ne [int]$basePage.width -or [int]$page.height -ne [int]$basePage.height -or
+                    $page.maskSha256 -cne $basePage.maskSha256 -or $page.name -cne $basePage.name -or
+                    $page.mask -cne $basePage.mask) { throw "Border Rider $coat page $i changed geometry or team mask." }
+                if ((Get-Sha (Join-Path $atlas $page.name)) -cne $page.sha256 -or
+                    (Get-Sha (Join-Path $atlas $page.mask)) -cne $page.maskSha256) {
+                    throw "Border Rider $coat page $i failed manifest SHA-256."
+                }
+                Add-ToPlan (Join-Path $atlas $page.name) "units\BorderRider\coats\$coat\body_horse_archer\$($page.name)"
+                Add-ToPlan (Join-Path $atlas $page.mask) "units\BorderRider\coats\$coat\body_horse_archer\$($page.mask)"
+            }
+            if ((Get-Sha (Join-Path $atlas 'frames.tsv')) -cne $manifest.framesSha256) {
+                throw "Border Rider $coat frames.tsv failed manifest SHA-256."
+            }
+            Add-ToPlan (Join-Path $atlas 'frames.tsv') "units\BorderRider\coats\$coat\body_horse_archer\frames.tsv"
+            Add-ToPlan (Join-Path $atlas 'manifest.json') "units\BorderRider\coats\$coat\body_horse_archer\manifest.json"
+        }
+    }
+}
 if (-not $hasTeamBase) { throw 'Hoplite body_pikeman atlas is missing.' }
 if ($Units -ccontains 'Lord') {
     $lordFiles = @($unitSummaries | Where-Object { $_.unit -ceq 'Lord' } | ForEach-Object { $_.file })

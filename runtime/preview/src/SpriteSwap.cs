@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using GameGM = Enums.GM;
+using ByzantineHorse;
 
 namespace ByzantinePreview
 {
@@ -44,6 +45,7 @@ namespace ByzantinePreview
         private static FileArt hopliteRestArt;
         private static FileArt hopliteDigArt;
         private static BorderRiderPlacement borderRiders;
+        private static FileArt[] borderHorseCoats;
         private static LordAppearanceRoute lords;
         private static FileArt lordArt;
         private static Hook hook;
@@ -68,7 +70,7 @@ namespace ByzantinePreview
         internal static void Install(ManualLogSource logSource, IEnumerable<FileArt> files, HoplitePlacement placement,
             FileArt alertArt, FileArt restArt, FileArt digArt,
             LordAppearanceRoute lordRoute, FileArt privateLordArt,
-            BorderRiderPlacement borderRoute = null)
+            BorderRiderPlacement borderRoute = null, FileArt[] horseCoats = null)
         {
             if (hook != null) throw new InvalidOperationException("The preview hook is already installed.");
             try
@@ -79,6 +81,10 @@ namespace ByzantinePreview
             hopliteRestArt = placement == null ? null : restArt;
             hopliteDigArt = placement == null ? null : digArt;
             borderRiders = borderRoute;
+            if (horseCoats != null && (horseCoats.Length != 4 || Array.Exists(horseCoats,
+                a => a == null || a.File.Gm != 199 || a.Unit.Name != "BorderRider")))
+                throw new ArgumentException("Border Rider horse coats must include all four horse-layer atlases.", nameof(horseCoats));
+            borderHorseCoats = horseCoats;
             lords = lordRoute;
             lordArt = lordRoute == null ? null : privateLordArt;
             foreach (FileArt art in files)
@@ -169,6 +175,7 @@ namespace ByzantinePreview
                 hopliteRestArt = null;
                 hopliteDigArt = null;
                 borderRiders = null;
+                borderHorseCoats = null;
                 lords = null;
                 lordArt = null;
                 celebratePreviewActive = false;
@@ -183,7 +190,9 @@ namespace ByzantinePreview
             int colour, bool alternate, int chopFeet, int transparency)
         {
             borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
-            if (binding.BorderGlobal != global || binding.WasBorder != tagged || !binding.HasFrame)
+            HorseCoat coat = tagged ? borderRiders.CoatFor(global) : HorseCoat.Bay;
+            if (binding.BorderGlobal != global || binding.WasBorder != tagged ||
+                (file == 199 && borderHorseCoats != null && binding.BorderCoat != coat) || !binding.HasFrame)
                 SpriteMapping.SetBodySprite(renderer, file, image, colour, alternate, chopFeet, transparency);
         }
 
@@ -288,7 +297,9 @@ namespace ByzantinePreview
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (binding.File != 199 && binding.File != 194)) continue;
                     borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
-                    if (binding.BorderGlobal != global || binding.WasBorder != tagged)
+                    HorseCoat coat = tagged ? borderRiders.CoatFor(global) : HorseCoat.Bay;
+                    if (binding.BorderGlobal != global || binding.WasBorder != tagged ||
+                        (binding.File == 199 && borderHorseCoats != null && binding.BorderCoat != coat))
                         pendingRefresh.Add(new RefreshRequest(renderer, binding));
                 }
                 catch (Exception ex) { LogFailure("Border Rider identity refresh", ex); }
@@ -560,6 +571,7 @@ namespace ByzantinePreview
             try
             {
                 bool ghost = false;
+                HorseCoat chosenBorderCoat = HorseCoat.Bay;
                 if (privateLord)
                 {
                     if (!bindings.TryGetValue(renderer, out Binding binding)) return;
@@ -631,6 +643,11 @@ namespace ByzantinePreview
                         if (!bindings.TryGetValue(renderer, out Binding binding) || borderRiders == null) return;
                         borderRiders.ReadIdentity(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
                         if (!binding.WasBorder) return;
+                    }
+                    if (file == 199 && borderHorseCoats != null)
+                    {
+                        chosenBorderCoat = ghost ? HorseCoat.Bay : borderRiders.CoatFor(bindings[renderer].BorderGlobal);
+                        art = borderHorseCoats[(int)chosenBorderCoat];
                     }
                 }
                 // Every carrier file the preview covers maps image to slot image - 1
@@ -756,7 +773,10 @@ namespace ByzantinePreview
                 if (privateLord && bindings.TryGetValue(renderer, out Binding lordBinding))
                     lordBinding.PreviewingLord = true;
                 if (art.Unit.Name == "BorderRider" && bindings.TryGetValue(renderer, out Binding borderBinding))
+                {
                     borderBinding.PreviewingBorder = true;
+                    if (file == 199) borderBinding.BorderCoat = chosenBorderCoat;
+                }
                 if (loggedOnce.Add($"applied:{file}"))
                     log.LogInfo($"{art.Unit.Name}: first preview frame drawn over the {art.Unit.Carrier} " +
                         $"({art.File.Name} native slot {slots.NativeSlot}, art slot {slots.ArtSlot}{(ghost ? ", editor cursor idle" : "")}).");
@@ -777,6 +797,7 @@ namespace ByzantinePreview
             internal byte LordOwner;
             internal bool WasLord, PreviewingLord;
             internal int BorderGlobal;
+            internal HorseCoat BorderCoat;
             internal bool WasBorder, PreviewingBorder;
             internal bool HasPreviewSelection, PreviewSelection;
             internal bool PreviewingAlert, AlertStarted, PreviewingRest, PreviewingDig;

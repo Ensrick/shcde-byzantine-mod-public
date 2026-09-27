@@ -617,6 +617,11 @@ internal static class Program
             if (unit == null) { Fail("asset folder for an unknown unit: " + unitDir); continue; }
             foreach (string fileDir in Directory.GetDirectories(unitDir))
             {
+                if (unit.Name == "BorderRider" && Path.GetFileName(fileDir) == "coats")
+                {
+                    CheckBorderCoats(unitDir, fileDir);
+                    continue;
+                }
                 CarrierFile file = unit.Files.FirstOrDefault(f => f.Name == Path.GetFileName(fileDir));
                 bool privateAlert = unit.Name == "Hoplite" &&
                     Path.GetFileName(fileDir) == PreviewCatalog.HopliteAlertFile.Name;
@@ -672,6 +677,48 @@ internal static class Program
             }
         }
         Report(folders > 0, $"{folders} unit asset folder(s) found");
+    }
+
+    private static void CheckBorderCoats(string unitDir, string coatRoot)
+    {
+        string baseAtlas = Path.Combine(unitDir, "body_horse_archer");
+        using JsonDocument baseJson = JsonDocument.Parse(File.ReadAllText(Path.Combine(baseAtlas, "manifest.json")));
+        JsonElement baseMeta = baseJson.RootElement;
+        string baseTable = Sha(Path.Combine(baseAtlas, "frames.tsv"));
+        string[] names = { "Bay", "Black", "IronGrey", "Chestnut" };
+        Report(Directory.GetDirectories(coatRoot).Length == 4, "Border Rider has exactly four horse-coat folders");
+        foreach (string name in names)
+        {
+            string folder = Path.Combine(coatRoot, name, "body_horse_archer");
+            try
+            {
+                using JsonDocument json = JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "manifest.json")));
+                JsonElement meta = json.RootElement;
+                bool okay = meta.GetProperty("unit").GetString() == "BorderRider" &&
+                    meta.GetProperty("file").GetString() == "body_horse_archer" &&
+                    meta.GetProperty("horseCoat").GetProperty("name").GetString() == name &&
+                    meta.GetProperty("frames").GetInt32() == baseMeta.GetProperty("frames").GetInt32() &&
+                    meta.GetProperty("framesSha256").GetString() == baseTable &&
+                    Sha(Path.Combine(folder, "frames.tsv")) == baseTable;
+                JsonElement.ArrayEnumerator pages = meta.GetProperty("pages").EnumerateArray();
+                JsonElement.ArrayEnumerator sourcePages = baseMeta.GetProperty("pages").EnumerateArray();
+                while (pages.MoveNext())
+                {
+                    if (!sourcePages.MoveNext()) { okay = false; break; }
+                    JsonElement page = pages.Current, source = sourcePages.Current;
+                    okay &= page.GetProperty("name").GetString() == source.GetProperty("name").GetString() &&
+                        page.GetProperty("mask").GetString() == source.GetProperty("mask").GetString() &&
+                        page.GetProperty("width").GetInt32() == source.GetProperty("width").GetInt32() &&
+                        page.GetProperty("height").GetInt32() == source.GetProperty("height").GetInt32() &&
+                        page.GetProperty("maskSha256").GetString() == source.GetProperty("maskSha256").GetString() &&
+                        Sha(Path.Combine(folder, page.GetProperty("name").GetString())) == page.GetProperty("sha256").GetString() &&
+                        Sha(Path.Combine(folder, page.GetProperty("mask").GetString())) == page.GetProperty("maskSha256").GetString();
+                }
+                okay &= !sourcePages.MoveNext();
+                Report(okay, $"Border Rider {name}: exact table and team mask, verified colour page hashes");
+            }
+            catch (Exception ex) { Fail("Border Rider " + name + ": " + ex.Message); }
+        }
     }
 
     private static (int, int) PngSize(string path)

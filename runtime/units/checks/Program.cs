@@ -597,7 +597,7 @@ internal static class Program
             "Sprite hook calls the chained original first");
         Report(sprites.Contains("GetGMSprite((GameGM)file, slot, alternateFrame)") && sprites.Contains("if (!ReferenceEquals(renderer.sprite, stock))"),
             "Sprite hook leaves a sprite alone when another mod already changed it");
-        Report(sprites.Contains("!route.TryReadTag(binding.UnitId, out _, out variant, out aiState, out facing) ||") &&
+        Report(sprites.Contains("!route.TryReadTag(binding.UnitId, out global, out variant, out aiState, out facing) ||") &&
                sprites.Contains("variant.File.Gm != file)") &&
                sprites.Contains("TryDrawStockCheer(renderer, binding, file, image - 1, alternateFrame)") &&
                !sprites.Contains("CHIMP_TYPE"),
@@ -690,6 +690,7 @@ internal static class Program
                 VerifiedAtlas verified = AtlasManifest.ReadVerified(atlas, v);
                 AtlasManifest m = verified.Manifest;
                 CrossCheckJson(atlas, m, v);
+                if (v.DisplayName == "Cataphract") CheckCataphractCoats(atlas, v, m);
                 var normal = new SortedSet<int>(verified.Frames.Where(f => !f.Alternate).Select(f => f.Slot));
                 int alternate = verified.Frames.Count(f => f.Alternate);
                 int cursorIdle = EditorGhostFrame.IdleSlot(v);
@@ -720,6 +721,45 @@ internal static class Program
             }
         }
         Report(found > 0, $"{found} of {UnitCatalog.Variants.Length} atlases present");
+    }
+
+    private static void CheckCataphractCoats(string baseAtlas, UnitVariant variant, AtlasManifest original)
+    {
+        string coatRoot = Path.Combine(Path.GetDirectoryName(baseAtlas), "coats");
+        if (!Directory.Exists(coatRoot))
+        {
+            Console.WriteLine("INFO Cataphract: no optional horse-coat atlases; legacy Bay art remains available.");
+            return;
+        }
+        string[] names = { "Bay", "Black", "IronGrey", "Chestnut" };
+        Report(Directory.GetDirectories(coatRoot).Length == names.Length,
+            "Cataphract has exactly four horse-coat folders");
+        string sourceHash = AtlasManifest.Sha256(File.ReadAllBytes(Path.Combine(baseAtlas, "manifest.json")));
+        foreach (string name in names)
+        {
+            string folder = Path.Combine(coatRoot, name, "body_knight");
+            try
+            {
+                VerifiedAtlas verified = AtlasManifest.ReadVerified(folder, variant);
+                AtlasManifest m = verified.Manifest;
+                using JsonDocument json = JsonDocument.Parse(File.ReadAllText(Path.Combine(folder, "manifest.json")));
+                JsonElement coat = json.RootElement.GetProperty("horseCoat");
+                bool same = coat.GetProperty("name").GetString() == name &&
+                    coat.GetProperty("sourceAtlasSha256").GetString() == sourceHash &&
+                    m.FramesSha256 == original.FramesSha256 &&
+                    m.Normal == original.Normal && m.Alternate == original.Alternate &&
+                    m.TeamColour == original.TeamColour && m.Pages.Count == original.Pages.Count;
+                for (int i = 0; same && i < m.Pages.Count; i++)
+                {
+                    ManifestPage page = m.Pages[i], source = original.Pages[i];
+                    same &= page.Name == source.Name && page.Mask == source.Mask &&
+                        page.Width == source.Width && page.Height == source.Height &&
+                        page.MaskSha256 == source.MaskSha256;
+                }
+                Report(same, $"Cataphract {name}: verified atlas with exact slot table and team masks");
+            }
+            catch (Exception ex) { Fail($"Cataphract {name}: {ex.Message}"); }
+        }
     }
 
     /// <summary>The plugin's own JSON reader must agree with System.Text.Json on every real manifest.</summary>
