@@ -125,6 +125,40 @@ Siphoner), never a mix of the two. `button.png` comes from the same folder, or f
 when that folder has none. The offline checks make the choice and verify that atlas, and the dry
 run names the source, any other source left unused, and where the button picture came from.
 
+## Varangian voice
+
+Exact-tagged Varangians speak the author's recordings (`art/varangian/audio`, script
+`art/voices/VARANGIAN.md`); ordinary Swordsmen keep the native voice.
+
+- **One native speech owner.** ByzantinePreview's `HopliteAudioRuntime` already detours the game's
+  three native speech entry points, and a second detour would fail its guard. This plugin registers
+  the native `Sword_` family with `src/ByzantineVoiceApi.cs`, and ByzantinePreview's route asks it
+  about each queued line that is not an exact Hoplite's (`runtime/preview/src/ByzantineVoiceBridge.cs`,
+  by reflection).
+- **Who speaks.** The unit being clicked, else the first selected live unit of the speaking carrier
+  owned by the local player, which is the unit the game speaks for (the Hoplite route's rule).
+  `src/VarangianVoices.cs` answers only when that unit is a live, local Swordsman with an exact
+  `byzantine:varangian` tag, in single player. In a mixed selection, an ordinary Swordsman that
+  speaks keeps the native voice.
+- **Which line.** `src/VarangianVoiceNames.cs` maps the 19 native Sword lines one to one
+  (`Sword_s1` to `Varangian_s1` and so on); the game queues them as `fx\speech\sword_s1.wav`. Its
+  Swordsman table also names `sword_atks1-4`, which have no game WAV and no recording, so they stay
+  native like every other file. `Varangian_Recruit1` is optional (not recorded yet) and nothing plays it.
+- **Pack.** `BepInEx\plugins\ByzantineUnits\VarangianVoices.dat` holds the recordings in the
+  HopliteVoices.dat layout, with its own magic and key; a clip is decoded in memory for the game's
+  `MyAudioManager` speech channel. The game's own WAVs are never replaced.
+- **When it is off.** No pack, no loaded Varangian atlas, batch mode, multiplayer, or no running
+  ByzantinePreview Hoplite voice route (it starts only with the Hoplite art): Varangians keep the
+  Swordsman voice.
+
+The pack is a git-ignored build output (`runtime\preview\out\audio\VarangianVoices.dat` and its
+JSON); install.ps1 copies it when it is built: `py -3.13 -B art/varangian/audio/build_voice_pack.py`.
+The offline checks cover the voice API's registry rules, every installed `Sword_*.wav` with a master
+mapping to it (also as the native queue spells it), the native table names that stay native, and the
+pack decoding to its WAV masters and rebuilding byte for byte. Log lines: `Varangian voice ready`
+(ByzantineUnits) and `Voice families from ByzantineUnits connected` (ByzantinePreview, at the first
+non-Hoplite speech line).
+
 ## Commands
 
 Dry run (builds, runs the offline checks and prints what would be copied where; changes nothing):
@@ -186,5 +220,7 @@ tagging, the cursor art, save and reload, starting a game on a map made in the e
 coexistence with ByzantinePreview installed alongside. Tags follow global unit IDs, which the
 Expansion mod's tests showed surviving an editor save and reload; whether a game started from the
 map keeps them is unknown. If it renumbers them, other units of the same carrier type could show
-our art, so check that only the units placed with our buttons do. The offline checks prove only the catalog,
-the save format, the game and Script Extender members, the built DLL's references and the atlases.
+our art, so check that only the units placed with our buttons do. The Varangian voice has not been
+heard in game: which moments speak, the volume, and that ordinary Swordsmen stay native. The offline
+checks prove only the catalog, the save format, the game and Script Extender members, the built DLL's
+references, the atlases and the voice route's tables and pack.

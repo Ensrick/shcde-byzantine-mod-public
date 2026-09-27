@@ -122,6 +122,11 @@ internal static class Program
             runtime.Contains("ResolveSpeaker() > 0") &&
             runtime.Contains("queueHook.Trampoline(manager, replacement == IntPtr.Zero ? filename : replacement)"),
             "Voice redirect is exact-Hoplite gated and ordinary Pike queues retain native filenames");
+        string bridge = File.ReadAllText(Path.Combine(preview, "src", "ByzantineVoiceBridge.cs"));
+        Report(Regex.IsMatch(runtime, @"exactSpeech\.Value = true;\s*//[^\r\n]*\s*else if \(!disposed && !GameNetworkAPI\.IsMultiplayerGame\(\)\)\s*sharedChimp\.Value = chimpType;") &&
+            runtime.Contains("else if (!disposed && sharedChimp.Value != 0 && filename != IntPtr.Zero)") &&
+            bridge.Contains("int speaker = clickedUnit > 0 ? clickedUnit : FirstSelectedLocal(chimpType);"),
+            "ByzantineUnits voice families are asked only for single-player lines that are not an exact Hoplite's");
     }
 
     private static void CheckHopliteIdentities()

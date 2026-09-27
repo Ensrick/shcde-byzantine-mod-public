@@ -21,6 +21,8 @@ namespace ByzantinePreview
     /// Exact-tagged Hoplite speech. The native selection/generation/queue chain fixes the speaker
     /// *before* DE's async speech playback; a later selection change cannot give an ordinary
     /// Pikeman the Hoplite voice. Native hooks fail closed if another mod owns an entry point.
+    /// These hooks are the only native speech owner: a line that is not an exact Hoplite's may be
+    /// answered by a ByzantineUnits voice family (<see cref="ByzantineVoiceBridge"/>), else stays native.
     /// </summary>
     internal sealed unsafe class HopliteAudioRuntime : IDisposable
     {
@@ -35,6 +37,7 @@ namespace ByzantinePreview
         private delegate Task<AudioClip> LoadClipDelegate(MyAudioManager manager, string path);
 
         private const string SpeechMarker = "hoplite:";
+        private const string SharedMarker = "byzvoice:";
         private const int RecruitChannel = 2;
         private readonly ManualLogSource log;
         private readonly HoplitePlacement placement;
@@ -45,6 +48,8 @@ namespace ByzantinePreview
             new Queue<(int, int, bool)>();
         private readonly ThreadLocal<int> selectedUnit = new ThreadLocal<int>(() => 0);
         private readonly ThreadLocal<bool> exactSpeech = new ThreadLocal<bool>(() => false);
+        private readonly ThreadLocal<int> sharedChimp = new ThreadLocal<int>(() => 0);
+        private readonly ByzantineVoiceBridge sharedVoices;
         private X64ManagedFunctionDetour<SelectUnitDelegate> selectHook;
         private X64ManagedFunctionDetour<SpeechDelegate> speechHook;
         private X64ManagedFunctionDetour<QueueSpeechDelegate> queueHook;
@@ -63,6 +68,7 @@ namespace ByzantinePreview
             this.placement = placement ?? throw new ArgumentNullException(nameof(placement));
             pack = HopliteVoicePack.Load(datPath);
             silent = Application.isBatchMode;
+            sharedVoices = new ByzantineVoiceBridge(log);
         }
 
         internal void Install(IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
@@ -152,16 +158,25 @@ namespace ByzantinePreview
         private void GenerateSpeech(IntPtr manager, int chimpType, int category, int target)
         {
             bool previous = exactSpeech.Value;
+            int previousShared = sharedChimp.Value;
             exactSpeech.Value = false;
+            sharedChimp.Value = 0;
             try
             {
                 if (!disposed && chimpType == (int)eChimps.CHIMP_TYPE_PIKEMAN &&
                     !GameNetworkAPI.IsMultiplayerGame() && ResolveSpeaker() > 0)
                     exactSpeech.Value = true;
+                // Not an exact Hoplite: a ByzantineUnits voice family may claim the queued file.
+                else if (!disposed && !GameNetworkAPI.IsMultiplayerGame())
+                    sharedChimp.Value = chimpType;
             }
             catch (Exception ex) { log.LogWarning("Hoplite speaker identity unavailable: " + ex.Message); }
             try { speechHook.Trampoline(manager, chimpType, category, target); }
-            finally { exactSpeech.Value = previous; }
+            finally
+            {
+                exactSpeech.Value = previous;
+                sharedChimp.Value = previousShared;
+            }
         }
 
         private void QueueSpeech(IntPtr manager, IntPtr filename)
@@ -174,6 +189,15 @@ namespace ByzantinePreview
                 {
                     replacement = Marshal.StringToHGlobalAnsi(SpeechMarker + name);
                     log.LogDebug("Hoplite voice queued: " + name);
+                }
+                else if (!disposed && sharedChimp.Value != 0 && filename != IntPtr.Zero)
+                {
+                    string token = sharedVoices.Resolve(Marshal.PtrToStringAnsi(filename), sharedChimp.Value, selectedUnit.Value);
+                    if (token != null)
+                    {
+                        replacement = Marshal.StringToHGlobalAnsi(SharedMarker + token);
+                        log.LogDebug("Byzantine voice queued: " + token);
+                    }
                 }
             }
             catch (Exception ex) { log.LogWarning("Hoplite speech capture unavailable: " + ex.Message); }
@@ -192,11 +216,20 @@ namespace ByzantinePreview
                         ignoreSpeechMuting, ignorePauseState);
                 return;
             }
+            if (path != null && path.StartsWith(SharedMarker, StringComparison.Ordinal))
+            {
+                if (!disposed && !silent)
+                    MyAudioManager.Instance.PlaySpeech(channel, "*", ByzantineVoiceBridge.PathPrefix +
+                        path.Substring(SharedMarker.Length), true, true, ignoreSpeechMuting, ignorePauseState);
+                return;
+            }
             originalPlaySpeech(manager, channel, path, volume, ignoreSpeechMuting, ignorePauseState);
         }
 
         private Task<AudioClip> LoadClip(MyAudioManager manager, string path)
         {
+            string token = ByzantineVoiceBridge.TokenFromPath(path);
+            if (token != null) return Task.FromResult(!disposed ? sharedVoices.LoadClip(token) : null);
             string name = pack.NameFromMarker(path);
             if (name == null) return originalLoadClip(manager, path);
             try { return Task.FromResult(!disposed ? pack.GetClip(name) : null); }

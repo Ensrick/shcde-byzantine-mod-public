@@ -95,6 +95,25 @@ namespace ByzantineUnits
         }
 
         /// <summary>
+        /// The tag of a live unit owned by the local player, as one engine-locked read; null for every
+        /// other unit, an ordinary carrier included. The Varangian voice asks this about a speaker.
+        /// The owner is the native WORD, as ByzantinePreview's speech route reads it.
+        /// </summary>
+        internal unsafe UnitVariant LiveLocalVariant(int unitId)
+        {
+            if (unitId <= 0) return null;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                    (unit->r_ControllableForPlayerId | (unit->N00000569 << 8)) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
+                    !identities.TryGet((int)unit->r_GlobalId, out UnitVariant variant) || (int)unit->r_UnitChimp != variant.Chimp)
+                    return null;
+                return variant;
+            }
+        }
+
+        /// <summary>
         /// Accept only the precise paid reservation reported by the separate Imperial Garrison.
         /// The Garrison validates the native payment and transition before publishing its receipt;
         /// this independently checks the live building, player, unit global ID and target carrier.

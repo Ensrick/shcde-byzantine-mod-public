@@ -49,6 +49,15 @@ starts it first; because both plugins would otherwise detour the same native
 speech entry points, the Hoplite voice guard leaves Ranger's hooks alone and
 the Hoplite keeps native Pikeman speech until a shared voice API exists.
 
+**Shared voice families (voice-route, 2026-09-27).** These hooks stay the only native speech owner.
+A single-player line that is not an exact Hoplite's may be claimed by a family registered with
+ByzantineUnits' `ByzantineVoiceApi`; presently that is the Varangian's `Sword_` family. `src/ByzantineVoiceBridge.cs`
+binds to it by reflection, and ByzantineUnits may be absent or load later. Its speaker is the clicked
+unit, else the first selected live local unit of the speaking carrier. A claimed line is queued as
+`byzvoice:<token>` (at most 57 characters, inside the native 64-byte buffer). The line is played and
+loaded through the same `MyAudioManager` path from the family's own pack. Any other line keeps its
+native filename. The Hoplite branch is unchanged. See `runtime/units/README.md`, "Varangian voice".
+
 Offline checks:
 
 ```powershell

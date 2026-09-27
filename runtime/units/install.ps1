@@ -21,7 +21,9 @@
        runtime\preview\out\identity_units\<unit>\ when that holds it, else from
        runtime\preview\out\units\<unit>\ (the checks choose and verify it; the dry run names it).
        Every planned atlas file must match its manifest's SHA-256 at planning time. A unit without
-       an atlas is reported and skipped; its editor button stays disabled in game.
+       an atlas is reported and skipped; its editor button stays disabled in game. The Varangian
+       voice pack (runtime\preview\out\audio\VarangianVoices.dat) is copied to the plugin folder when
+       it is built, checked against the SHA-256 in its JSON; without it Varangians keep the Swordsman voice.
        With -DryRun the script stops here. It prints the plan and each unit's block coverage and
        changes nothing in the game folder, in backups\ or in installed.json.
     3. Refuses while the game is running. Moves an earlier install (BepInEx\plugins\ByzantineUnits)
@@ -244,6 +246,16 @@ if ($cat -and $cover[$cat.Index].Status -eq 'art' -and $cat.Source -ne '-') {
         }
     }
 }
+# The Varangian voice pack is a git-ignored build output of art\varangian\audio\build_voice_pack.py and
+# is optional: without it Varangians keep the Swordsman voice. The checks above parsed it and compared it
+# with its WAV masters; the copy must match the SHA-256 its JSON records.
+$voicePack = Join-Path $artRoot 'audio\VarangianVoices.dat'
+$voiceState = 'not built; Varangians keep the Swordsman voice'
+if (Test-Path -LiteralPath $voicePack) {
+    $voiceManifest = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($voicePack, '.json')) -Raw | ConvertFrom-Json
+    Add-ToPlan $voicePack 'VarangianVoices.dat' $voiceManifest.containerSHA256
+    $voiceState = "$($voiceManifest.clips) recordings from $(Show-Path $voicePack)"
+}
 $totalMegabytes = [math]::Round((($plan | Measure-Object -Property bytes -Sum).Sum) / 1MB, 1)
 
 if ($DryRun) {
@@ -262,6 +274,7 @@ if ($DryRun) {
         }
         else { Write-Host ("  {0}: skipped, {1}; its button stays disabled" -f $u.unit, $u.reason) }
     }
+    Write-Host "Varangian voice pack: $voiceState."
     if (Test-Path -LiteralPath $paths.Target) { Write-Host "Would move the existing $($paths.Target) into runtime\units\backups\<stamp>-install\ first." }
     else { Write-Host "There is no earlier install at $($paths.Target); nothing would be moved." }
     $configState = if (Test-Path -LiteralPath $paths.ConfigFile) { 'exists and would be left as it is' } else { 'does not exist; BepInEx would write it at the first game start' }
@@ -354,6 +367,7 @@ foreach ($u in $unitSummaries) {
     if ($u.installed) { Write-Host ("  {0}: {1} frames + {2} in-betweens; {3}" -f $u.unit, $u.frames, $u.inBetweens, $u.blocks) }
     else { Write-Host ("  {0}: not installed ({1}); its button stays disabled" -f $u.unit, $u.reason) }
 }
+Write-Host "Varangian voice pack: $voiceState."
 if ($hadInstall) { Write-Host "The earlier install was moved to $moved." }
 Write-Host "Build: 0 warnings. Offline checks: $passed passed on the source art, $installedPassed on the installed folder."
 if ($changed.Count -eq 0) { Write-Host "Other plugins and configs: $($after.Count) files compared, none changed." }

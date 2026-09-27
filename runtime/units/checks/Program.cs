@@ -17,6 +17,8 @@ using ByzantineUnits;
 ///  4. Every member the built DLL references resolves in the installed game.
 ///  5. Every atlas that exists passes the same manifest and SHA-256 verification the plugin runs,
 ///     fits its carrier's slots, and its block coverage is reported (COVER lines).
+///  6. The Varangian voice route: the voice API, the Sword_ table against the game, and
+///     VarangianVoices.dat against its WAV masters (VoiceChecks.cs).
 /// Usage: UnitsChecks [gameDir] [unitsDir] [artRoot] [source|installed]
 ///   source: artRoot is runtime\preview\out (atlas at artRoot\identity_units\&lt;unit&gt;\&lt;file&gt;,
 ///           else artRoot\units\&lt;unit&gt;\&lt;file&gt;; the first that exists is used)
@@ -65,6 +67,7 @@ internal static class Program
         else Fail("built plugin not found: " + built);
         CheckSourceGuards(units);
         CheckArt(artRoot, layout);
+        VoiceChecks.Check(game, units, artRoot, layout, Report);
 
         Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
         return failures == 0 ? 0 : 1;
@@ -384,7 +387,7 @@ internal static class Program
         // assembly/type names are not save keys, plugin GUID declarations, or sprite prefixes.
         var bridgeNames = new HashSet<string>(StringComparer.Ordinal) {
             "ByzantineUnits", "ByzantineUnits.ByzantineEditorMenuApi",
-            "ByzantineUnits.ByzantineCheerApi"
+            "ByzantineUnits.ByzantineCheerApi", "ByzantineUnits.ByzantineVoiceApi"
         };
         var clash = others.Where(o => (o.Literal.StartsWith("ByzantineUnits", StringComparison.Ordinal) ||
                                        o.Literal == UnitCatalog.SaveKey) &&

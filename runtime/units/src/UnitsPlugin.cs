@@ -152,6 +152,10 @@ namespace ByzantineUnits
                 logSource.LogInfo("Byzantine units ready: SetBodySprite hook installed after the stock drawing code; exact tags only.");
                 garrisonReceipts = new GarrisonReceiptBridge(logSource, placement);
                 TryAttachGarrisonReceipts();
+                // Last, so a failed start never leaves it registered. Only while a Varangian atlas is
+                // live, never in batch mode; ByzantinePreview's speech route plays it.
+                if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:varangian"))
+                    VarangianVoices.TryRegister(logSource, placement, Path.GetDirectoryName(unitsDirectory));
             }
             catch (Exception ex)
             {
