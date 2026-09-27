@@ -337,21 +337,29 @@ internal static class Program
                        SlotRemap.ArtSlot(18, 689, SlotRemap.EffectiveState(0, 7), 0, all) == 641;
         Report(carried, "State 0 (deciding, writes no image) keeps the previous state's choice: a cheer's last frame " +
             "stays corrected until the next state paints; melee 576 is still its own");
-        // Skirmisher (the Vanguard): in the alert idle (8) every loop B request draws loop A.
-        bool alert = true;
+        // Skirmisher (the Vanguard): in the alert idle (8) every loop B request draws loop A, and in
+        // the relaxed idle (11) the end-of-pass frame (loop A's first frame) draws loop B's first pose.
+        bool idles = true;
         for (int state = 0; state <= 130; state++)
             for (int slot = 0; slot <= 2427; slot++)
             {
                 bool loopB = (slot >= 1112 && slot <= 1239) || (slot >= 1368 && slot <= 1495);
-                int expect = state == 8 && loopB ? slot - 128 : slot;
-                alert &= SlotRemap.ArtSlot(212, slot, state, slot & 7, all) == expect &&
-                         SlotRemap.MayRemap(212, slot) == loopB;
+                bool endOfPass = (slot >= 984 && slot <= 991) || (slot >= 1240 && slot <= 1247);
+                int expect = state == 8 && loopB ? slot - 128 : state == 11 && endOfPass ? slot + 128 : slot;
+                idles &= SlotRemap.ArtSlot(212, slot, state, slot & 7, all) == expect &&
+                         SlotRemap.MayRemap(212, slot) == (loopB || endOfPass);
             }
-        Report(alert && SlotRemap.ArtSlot(212, 1112, 8, 0, all) == 984 && SlotRemap.ArtSlot(212, 1495, 8, 7, all) == 1367 &&
+        Report(idles && SlotRemap.ArtSlot(212, 1112, 8, 0, all) == 984 && SlotRemap.ArtSlot(212, 1495, 8, 7, all) == 1367 &&
                SlotRemap.ArtSlot(212, 1239, SlotRemap.EffectiveState(0, 8), 7, all) == 1111 &&
                SlotRemap.ArtSlot(212, 1300, 8, 4, all) == 1300 && SlotRemap.ArtSlot(212, 1112, 8, 0, none) == 1112,
             "Vanguard alert idle (state 8): every loop B request of either kit (1112-1239, 1368-1495) draws the same step of " +
             "loop A 128 slots earlier, also through state 0; loop A, the relaxed idle (11) and every other state stay native");
+        Report(idles && SlotRemap.ArtSlot(212, 984, 11, 0, all) == 1112 && SlotRemap.ArtSlot(212, 1247, 11, 7, all) == 1375 &&
+               SlotRemap.ArtSlot(212, 991, SlotRemap.EffectiveState(0, 11), 7, all) == 1119 &&
+               SlotRemap.ArtSlot(212, 984, 8, 0, all) == 984 && SlotRemap.ArtSlot(212, 984, 7, 0, all) == 984 &&
+               SlotRemap.ArtSlot(212, 984, 11, 0, none) == 984,
+            "Vanguard relaxed idle (state 11): the one-update end-of-pass frame, loop A's first frame (984-991, 1240-1247), " +
+            "draws loop B's first pose 128 slots later, also through state 0; alert and celebrate keep loop A's first frame");
         bool otherFiles = true;
         foreach (int gm in UnitCatalog.CoveredGms().Where(g => g != 44 && g != 18 && g != 212))
             for (int state = 0; state <= 130; state++)
@@ -399,19 +407,29 @@ internal static class Program
 
         IdleClip spin = clips[0];
         Func<int, Func<int, bool>> upTo = phases => s => s >= spin.First && s < spin.First + 8 * phases;
-        bool measure = RelaxedIdle.MeasureLength(spin, upTo(32)) == 32 && RelaxedIdle.MeasureLength(spin, upTo(24)) == 24 &&
-            RelaxedIdle.MeasureLength(spin, upTo(16)) == 16 && RelaxedIdle.MeasureLength(spin, upTo(15)) == 0 &&
-            RelaxedIdle.MeasureLength(spin, _ => false) == 0 &&
-            RelaxedIdle.MeasureLength(spin, s => upTo(24)(s) && s != spin.Slot(9, 5)) == 0 &&
-            RelaxedIdle.MeasureLength(spin, s => upTo(20)(s) || s == spin.Slot(30, 0)) == 0 &&
+        bool measure = RelaxedIdle.MeasureLength(spin, upTo(32)) == 32 && RelaxedIdle.MeasureLength(spin, upTo(16)) == 16 &&
+            RelaxedIdle.MeasureLength(spin, upTo(24)) == 0 && RelaxedIdle.MeasureLength(spin, upTo(20)) == 0 &&
+            RelaxedIdle.MeasureLength(spin, upTo(15)) == 0 && RelaxedIdle.MeasureLength(spin, _ => false) == 0 &&
+            RelaxedIdle.MeasureLength(spin, s => upTo(32)(s) && s != spin.Slot(9, 5)) == 0 &&
+            RelaxedIdle.MeasureLength(spin, s => upTo(16)(s) || s == spin.Slot(30, 0)) == 0 &&
             RelaxedIdle.MeasureLength(clips[1], upTo(32)) == 0;
-        Report(measure, "Relaxed idle: a clip plays only when phases 1-N (N 16-32) are complete in all 8 facings; a gap, a " +
-            "stray later frame or fewer than 16 phases turn it off, and no clip counts another's frames");
+        Report(measure, "Relaxed idle: a clip plays only when it has exactly 16 or 32 phases (one or two whole passes of loop " +
+            "B), complete in all 8 facings; other lengths, a gap or a stray later frame turn it off, and no clip counts another's frames");
 
-        // A relaxed unit: the game requests loop B, one new image per phase, and each image steps the clock.
-        static int Request(IdleKit kit, int phase, int facing) => (kit == IdleKit.Javelin ? 976 : 1232) + 8 * phase + facing;
-        int[] lengths = { 24, 16, 32 };
-        bool seams = true, order = true, timing = true, kits = true, recheck = true, bothSword = false;
+        // A relaxed unit as the game drives it (SkirmisherUpdate case 11, DEC:213007-213041): loop B's
+        // phases 17-32, one new image each, then one update of the end-of-pass frame (loop A's first
+        // frame, here "phase 33"), pass after pass. Each image is drawn in the sprite hook's order: the
+        // state-gated remap first, then a playing clip replaces it.
+        static int Request(IdleKit kit, int phase, int facing) =>
+            (kit == IdleKit.Javelin ? 976 : 1232) + 8 * (phase == 33 ? 1 : phase) + facing;
+        int[] lengths = { 16, 32, 32 }; // the spin, the glance and the swing as hoplite-actions made them (abe580f)
+        int Compose(RelaxedIdle.State s, int request, int state)
+        {
+            int remapped = SlotRemap.ArtSlot(SlotRemap.SkirmisherGm, request, state, request & 7, _ => true);
+            int clipSlot = RelaxedIdle.ArtSlot(s, clips, lengths, request, state);
+            return clipSlot != request ? clipSlot : remapped;
+        }
+        bool seams = true, order = true, timing = true, kits = true, recheck = true, endFrames = true, bothSword = false;
         var firstStarts = new HashSet<int>();
         int starts = 0;
         foreach (IdleKit kit in new[] { IdleKit.Javelin, IdleKit.Sword })
@@ -421,26 +439,34 @@ internal static class Program
                 int facing = global & 7, lastEnd = -1, clip = -1, shown = 0;
                 var seen = new bool[clips.Length];
                 for (int pass = 0; pass < 300; pass++)
-                    for (int phase = 17; phase <= 32; phase++)
+                    for (int phase = 17; phase <= 33; phase++)
                     {
                         int request = Request(kit, phase, facing);
                         RelaxedIdle.Advance(ref s, clips, lengths, request, RelaxedIdle.RelaxedState, global);
-                        int art = RelaxedIdle.ArtSlot(s, clips, lengths, request, RelaxedIdle.RelaxedState);
-                        recheck &= art == request || s.IsPlaying;
-                        if (art == request)
+                        int art = Compose(s, request, RelaxedIdle.RelaxedState);
+                        recheck &= art == request || SlotRemap.MayRemap(SlotRemap.SkirmisherGm, request) || s.IsPlaying;
+                        int c = Array.FindIndex(clips, x => art >= x.First && art <= x.Last);
+                        if (phase == 33)
                         {
+                            // Never loop A between passes: a clip's phase on show stays, else loop B's first pose.
+                            endFrames &= clip >= 0 ? c == clip && (art - clips[c].First) / 8 + 1 == shown
+                                                   : art == Request(kit, 17, facing);
+                            continue;
+                        }
+                        if (c < 0)
+                        {
+                            kits &= art == request;
                             if (clip >= 0)
                             {
-                                // The clip gave way to loop B: only on a seam, and only after its last phase.
+                                // Loop B's phase 17 comes straight after the clip's last phase: nothing held.
                                 order &= phase == 17 && shown == lengths[clip];
                                 clip = -1;
                                 lastEnd = pass;
                             }
                             continue;
                         }
-                        int c = Array.FindIndex(clips, x => art >= x.First && art <= x.Last);
-                        int p = c < 0 ? 0 : (art - clips[c].First) / 8 + 1;
-                        kits &= c >= 0 && clips[c].Kit == kit && (art - clips[c].First) % 8 == facing;
+                        int p = (art - clips[c].First) / 8 + 1;
+                        kits &= clips[c].Kit == kit && (art - clips[c].First) % 8 == facing;
                         if (clip < 0)
                         {
                             seams &= phase == 17 && p == 1;
@@ -450,18 +476,22 @@ internal static class Program
                             clip = c;
                             shown = 1;
                             starts++;
-                            if (c >= 0) seen[c] = true;
+                            seen[c] = true;
                         }
                         else
                         {
-                            order &= c == clip && (p == shown + 1 || (p == shown && shown == lengths[clip]));
+                            // One phase per new image, on loop B's own phase counted round its 16.
+                            order &= c == clip && p == shown + 1 && (p - 1) % 16 == phase - 17;
                             shown = p;
                         }
                     }
                 if (kit == IdleKit.Sword) bothSword |= seen[1] && seen[2];
             }
-        Report(seams && order && recheck, "Relaxed idle: a clip starts only on loop B's seam with its phase 1, plays its " +
-            "phases in order, holds its last phase until the next seam and then gives way to loop B; every clip frame is re-checked each frame");
+        Report(seams && order && recheck, "Relaxed idle: a clip starts on loop B's seam with its phase 1, runs one phase per " +
+            "native step on loop B's own phase, and loop B's phase 17 follows its last phase, so no frame is held or " +
+            "doubled at either seam; every changed frame is re-checked each frame");
+        Report(endFrames, "Relaxed idle: the end-of-pass frame between passes never shows loop A: it keeps a playing " +
+            "clip's phase, and otherwise shows loop B's first pose, neither stepping nor ending a clip");
         Report(timing && starts > 1000, $"Relaxed idle: {starts} simulated clips each start after {RelaxedIdle.MinWaitPasses}-" +
             $"{RelaxedIdle.MaxWaitPasses} passes of loop B (6-16 s) since the last clip or since the unit relaxed");
         Report(kits && bothSword, "Relaxed idle: the javelin kit plays only the javelin spin and the sword kit both sword clips, " +
@@ -473,11 +503,11 @@ internal static class Program
             var s = default(RelaxedIdle.State);
             var drawn = new List<int>();
             for (int pass = 0; pass < 60; pass++)
-                for (int phase = 17; phase <= 32; phase++)
+                for (int phase = 17; phase <= 33; phase++)
                 {
                     int request = Request(IdleKit.Sword, phase, 3);
                     RelaxedIdle.Advance(ref s, clips, lengths, request, RelaxedIdle.RelaxedState, global);
-                    drawn.Add(RelaxedIdle.ArtSlot(s, clips, lengths, request, RelaxedIdle.RelaxedState));
+                    drawn.Add(Compose(s, request, RelaxedIdle.RelaxedState));
                 }
             return drawn;
         }
@@ -504,16 +534,13 @@ internal static class Program
         Report(stops, "Relaxed idle: alert (8), celebrate (7), a kit change or any other request stops a clip at once; " +
             "the update a unit spends deciding in state 0 keeps it");
 
-        // The sprite hook's order: the state-gated remap first, then a playing clip replaces it.
-        int Compose(RelaxedIdle.State s, int request, int state)
-        {
-            int remapped = SlotRemap.ArtSlot(SlotRemap.SkirmisherGm, request, state, request & 7, _ => true);
-            int clipSlot = RelaxedIdle.ArtSlot(s, clips, lengths, request, state);
-            return clipSlot != request ? clipSlot : remapped;
-        }
         var still = default(RelaxedIdle.State);
-        int loopBFrame = Request(IdleKit.Javelin, 21, 6);
+        int loopBFrame = Request(IdleKit.Javelin, 21, 6), endFrame = Request(IdleKit.Javelin, 33, 6);
         bool transition = SlotRemap.MayRemap(SlotRemap.SkirmisherGm, loopBFrame) &&
+            SlotRemap.MayRemap(SlotRemap.SkirmisherGm, endFrame) &&
+            Compose(still, endFrame, RelaxedIdle.RelaxedState) == Request(IdleKit.Javelin, 17, 6) &&
+            Compose(still, endFrame, 8) == endFrame &&
+            Compose(t, Request(IdleKit.Javelin, 33, 2), RelaxedIdle.RelaxedState) == Compose(t, request2, RelaxedIdle.RelaxedState) &&
             SlotRemap.MayRemap(SlotRemap.SkirmisherGm, request2) &&
             Compose(still, loopBFrame, RelaxedIdle.RelaxedState) == loopBFrame &&
             Compose(still, loopBFrame, 8) == loopBFrame - 128 &&
@@ -523,8 +550,8 @@ internal static class Program
             Compose(t, request2, 8) == request2 - 128 &&
             Compose(t, request2, SlotRemap.EffectiveState(0, RelaxedIdle.RelaxedState)) > 2427;
         Report(transition, "Vanguard relaxed to alert on the same image (an even-index unit keeps requesting loop B): the " +
-            "drawn slot changes from loop B or a clip to loop A, and back again, and every such request is one the " +
-            "per-frame re-check covers; state 0 keeps whichever was on show");
+            "drawn slot changes from loop B or a clip to loop A, and back again, and every such request (the end-of-pass " +
+            "frame too) is one the per-frame re-check covers; state 0 keeps whichever was on show");
 
         bool off = true;
         foreach (int[] set in new[] { new[] { 0, 0, 0 }, new[] { 0, 16, 32 } })
@@ -544,11 +571,12 @@ internal static class Program
         off &= !bare.IsPlaying && RelaxedIdle.ArtSlot(bare, null, null, 1112, RelaxedIdle.RelaxedState) == 1112;
         Report(off, "Relaxed idle: a kit whose clips are missing, or a unit without clips, keeps the native loop B");
 
-        string line = RelaxedIdle.Describe("Vanguard", clips, new[] { 24, 0, 0 },
-            s => (s >= spin.First && s < spin.First + 8 * 24) || s == clips[1].First + 20);
-        Report(line.Contains("javelin spin 24 phases") && line.Contains("glance at the sword incomplete, so off") &&
+        string line = RelaxedIdle.Describe("Vanguard", clips, new[] { 16, 0, 0 },
+            s => (s >= spin.First && s < spin.First + 8 * 16) || s == clips[1].First + 20);
+        Report(line.Contains("javelin spin 16 phases") &&
+            line.Contains("glance at the sword off (not 16 or 32 whole phases in all 8 facings)") &&
             line.Contains("practice swing not in the atlas"),
-            "Relaxed idle: the startup log line gives each clip's phases, or says it is incomplete or not in the atlas");
+            "Relaxed idle: the startup log line gives each clip's phases, or says it is off or not in the atlas");
     }
 
     private static bool Rejects(byte[] data)
@@ -953,8 +981,8 @@ internal static class Program
                         if (clipFrames > 0)
                             Report(length > 0, $"{v.DisplayName}: relaxed idle clip '{clip.Name}' ({clip.First}-{clip.Last}) " +
                                 (length > 0 ? $"is complete, {length} phases x 8 facings" :
-                                    $"is incomplete ({clipFrames} frames): phases 1-N, N 16-32, in all 8 facings"));
-                        blocks += $"; idle clip {clip.Name} " + (clipFrames == 0 ? "absent" : length > 0 ? $"{length} phases" : "incomplete");
+                                    $"is off ({clipFrames} frames): it needs phases 1-16 or 1-32 in all 8 facings, nothing more"));
+                        blocks += $"; idle clip {clip.Name} " + (clipFrames == 0 ? "absent" : length > 0 ? $"{length} phases" : "off");
                     }
                 }
                 Console.WriteLine($"INFO {v.DisplayName}: team colour '{m.TeamColour ?? "not stated"}'; slots {ranges}");

@@ -3,7 +3,7 @@ using System;
 namespace ByzantineUnits
 {
     /// <summary>
-    /// Native requests that miss our authored layout (the celebrates, and the Vanguard's alert idle),
+    /// Native requests that miss our authored layout (the celebrates, and the Vanguard's idles),
     /// corrected per carrier file. A remap
     /// of slots that other animations also request is gated on the unit's AI state (see
     /// <see cref="EffectiveState"/>) as well as the slot. The sprite hook still compares the native
@@ -16,8 +16,8 @@ namespace ByzantineUnits
         public const int KnightCelebrateState = 3;
         /// <summary>CARRIER_ARCHER.md, "Celebrate (state 7)": the Archer's celebrate AI state.</summary>
         public const int ArcherCelebrateState = 7;
-        /// <summary>CARRIER_SKIRMISHER.md, "Idle (states 8 and 11)": the Skirmisher's alert idle state.</summary>
-        public const int SkirmisherAlertState = 8;
+        /// <summary>CARRIER_SKIRMISHER.md, "Idle (states 8 and 11)": the Skirmisher's alert and relaxed idle states.</summary>
+        public const int SkirmisherAlertState = 8, SkirmisherRelaxedState = 11;
         /// <summary>Loop A and loop B of each Skirmisher idle kit are 16 phases (128 slots) apart.</summary>
         public const int SkirmisherLoopOffset = 128;
         public const int KnightGm = 44, ArcherGm = 18, SkirmisherGm = 212;
@@ -80,6 +80,13 @@ namespace ByzantineUnits
             if (gm == SkirmisherGm && aiState == SkirmisherAlertState && RelaxedIdle.IsLoopB(nativeSlot, out _, out _) &&
                 hasFrame(nativeSlot - SkirmisherLoopOffset))
                 return nativeSlot - SkirmisherLoopOffset;
+            // Each pass of loop B ends with one update of the end-of-pass frame, loop A's first frame
+            // (RelaxedIdle.IsEndOfPass: DEC:213022, the table at RVA 0x3210D8 ending in 0). In the
+            // relaxed idle it would flash the on-guard pose between two relaxed passes, so in state 11
+            // it draws loop B's first pose, 128 slots later. A playing clip draws its own phase instead.
+            if (gm == SkirmisherGm && aiState == SkirmisherRelaxedState && RelaxedIdle.IsEndOfPass(nativeSlot, out _) &&
+                hasFrame(nativeSlot + SkirmisherLoopOffset))
+                return nativeSlot + SkirmisherLoopOffset;
             return nativeSlot;
         }
 
@@ -104,6 +111,6 @@ namespace ByzantineUnits
         public static bool MayRemap(int gm, int nativeSlot) =>
             (gm == KnightGm && ((nativeSlot >= 481 && nativeSlot <= 576) || (nativeSlot >= 1201 && nativeSlot <= 1296))) ||
             (gm == ArcherGm && ((nativeSlot >= 640 && nativeSlot <= 643) || (nativeSlot >= 688 && nativeSlot <= 690))) ||
-            (gm == SkirmisherGm && RelaxedIdle.IsLoopB(nativeSlot, out _, out _));
+            (gm == SkirmisherGm && (RelaxedIdle.IsLoopB(nativeSlot, out _, out _) || RelaxedIdle.IsEndOfPass(nativeSlot, out _)));
     }
 }

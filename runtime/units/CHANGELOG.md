@@ -1,5 +1,26 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.23 (2026-09-27)
+
+- **Idle clip seams follow hoplite-actions' rule (abe580f):**
+  - a clip is exactly 16 or 32 phases (one or two whole passes of loop B);
+  - its phase 1 is loop B's first pose, drawn in place of loop B's phase 17;
+  - its last phase leads into that pose as loop B's phase 32 does, and loop B's phase 17 follows it.
+  So no frame is doubled or held at either seam. Other lengths are off: the checks fail them and the
+  plugin does not play them.
+- **Fixed: the idle loops' end-of-pass frame.**
+  - Every pass of the Skirmisher's idle loops ends with one update of phase 1, loop A's first frame.
+    The tables at RVA 0x3210B0 and 0x3210D8, read from the installed CrusaderDE.dll, are 1-16 and
+    17-32, each followed by 0, and at the 0 the handler draws image facing + 0x3D9 (SkirmisherUpdate
+    case 11, DEC:213022).
+  - In 0.1.21 and 0.1.22 that frame counted as leaving the relaxed idle, so no clip would ever have
+    started. It would also have flashed the on-guard pose between relaxed passes.
+  - Now, in state 11, it shows loop B's first pose (`src/SlotRemap.cs`), or a playing clip's current
+    phase, and it neither steps nor ends a clip. The per-frame re-check covers those slots.
+- The checks simulate the idle as the game drives it, end-of-pass frames included, with the clip
+  lengths as made (16, 32, 32). The remap log names the new correction "relaxed idle end-of-pass".
+- Not installed.
+
 ## 0.1.22 (2026-09-27)
 
 - **Tagged Vanguards in the alert idle (state 8) now always draw loop A, in both kits**

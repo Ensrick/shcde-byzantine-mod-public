@@ -9,7 +9,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-27): version 0.1.22 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-27): version 0.1.23 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -87,8 +87,8 @@ masquerade as gold.
 
 ### Celebrate corrections (src/SlotRemap.cs)
 
-Two carriers ask for celebrate frames that miss our authored layout, and the Vanguard's alert idle
-asks for our relaxed loop. Each correction applies only
+Two carriers ask for celebrate frames that miss our authored layout, and the Vanguard's idles
+need two corrections of their own. Each correction applies only
 to a tagged unit, and where the slots involved are also real slots of other animations, only while
 the unit is in its celebrate state. The conflict guard still compares the native slot.
 
@@ -117,6 +117,12 @@ the unit is in its celebrate state. The conflict guard still compares the native
   So in state 8 a loop B request (1112-1239 or 1368-1495) draws the same step of loop A, 128 slots
   earlier, and every alert Vanguard stands on guard. The relaxed idle and every other state stay
   native.
+- **Vanguard (Skirmisher, state 11), end of each pass.** When a loop's table ends (the tables at RVA
+  `0x3210B0` and `0x3210D8` are 1-16 and 17-32, each followed by 0), the idle handler draws phase 1
+  for one update (image facing + `0x3D9`, SkirmisherUpdate case 11 at DEC:213022). That is loop A's
+  first frame (984-991, or 1240-1247 without the javelin). Between two relaxed passes it would flash
+  the on-guard pose, so in state 11 it draws loop B's first pose, 128 slots later. A playing idle
+  clip keeps its own phase there instead.
 
 The game does not repaint while the image number stays the same (GameMap.addUpdateChimp, noted in
 the Expansion mod's HOBILAR_RUNTIME_ROUTE.md), for example when the Knight's last celebrate
@@ -134,8 +140,11 @@ In the relaxed idle (Skirmisher state 11) a tagged Vanguard now and then plays a
 - the glance at the sword or the practice swing with the sword kit.
 
 How the clips are scheduled:
-- Each clip starts at the seam of the carrier's idle loop B and holds its last pose until the next
-  seam.
+- A clip is 16 or 32 phases, one or two whole passes of loop B. It starts at loop B's seam, with
+  its phase 1 drawn in place of loop B's phase 17, and loop B's phase 17 follows its last phase. So
+  no frame is held or doubled at either seam.
+- The end-of-pass frame between passes keeps the clip's current phase. It neither steps nor ends a
+  clip.
 - A unit waits 3-8 loop passes (6-16 s) between clips. The waits and picks come from its global ID.
 - Only a new native image steps a unit's clock, and nothing is saved.
 - Alert, a kit change or any other request stops a clip, and the same per-frame re-check as the
@@ -268,7 +277,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.22 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.23 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`

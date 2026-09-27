@@ -462,7 +462,8 @@ namespace ByzantineUnits
                 }
                 if (!ghost && !cheer && !idleClip && artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
                     log.LogInfo($"{variant.DisplayName}: " +
-                        (file == SlotRemap.SkirmisherGm && aiState == SlotRemap.SkirmisherAlertState ? "alert idle" : "celebrate") +
+                        (file != SlotRemap.SkirmisherGm ? "celebrate" :
+                            aiState == SlotRemap.SkirmisherAlertState ? "alert idle" : "relaxed idle end-of-pass") +
                         $" request for {variant.File.Name} slot {slot} " +
                         $"(AI state {aiState}) drawn from our slot {artSlot}; later ones like it are not logged.");
                 if (idleClip && loggedOnce.Add($"clip:{variant.Index}:{binding.Idle.Clip}"))
