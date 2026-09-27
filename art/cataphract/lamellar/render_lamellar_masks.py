@@ -33,7 +33,6 @@ def parse():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--raw", type=Path, required=True,
                         help="matching raw root, used to seal each block's frames.json")
-    parser.add_argument("--resume", action="store_true")
     return parser.parse_args(argv)
 
 
@@ -66,9 +65,6 @@ def main():
             if args.keys and key not in args.keys:
                 continue
             target = output / (key + "_lamellar_m.png")
-            if args.resume and target.is_file():
-                records.append((slot, int(alt), key))
-                continue
             pose.pose(block, phase, alt)
             pose.face(block, facing)
             bpy.context.view_layer.update()

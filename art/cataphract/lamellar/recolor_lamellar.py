@@ -25,7 +25,7 @@ def sha(path):
 
 
 def colourize(beauty: Image.Image, ids: Image.Image) -> Image.Image:
-    """Gold at original brightness, with every unselected RGB and alpha byte intact."""
+    """Muted gold with original shading; unselected RGB and alpha stay intact."""
     if beauty.size != ids.size:
         raise ValueError(f"beauty/mask size differs: {beauty.size} / {ids.size}")
     original = np.asarray(beauty.convert("RGBA"), dtype=np.uint8)

@@ -2,7 +2,8 @@
 # reads the existing outfit and raw frame records, and never saves a .blend.
 [CmdletBinding()]
 param([ValidateSet('unit_cataphract','unit_cataphract_kenchoo')][string]$UnitModule = 'unit_cataphract',
-      [string]$RawRoot, [string]$OutRoot)
+      [string]$RawRoot, [string]$OutRoot, [string[]]$Blocks = @('walk_A','walk_B','gallop_A','gallop_B',
+          'idle_A','idle_B','celebrate_A','celebrate_B','melee_A','melee_B','deathA','deathB'))
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..')).Path
 $blender = 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe'
@@ -15,6 +16,10 @@ $logs = Join-Path $repo 'art\cataphract\lamellar\_work\logs'
 $user = Join-Path $repo 'art\horse\_work\blender_user'
 New-Item -ItemType Directory -Force -Path $logs,$user,$OutRoot | Out-Null
 $env:BLENDER_USER_RESOURCES = $user
+$Blocks = @($Blocks | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+$valid = @('walk_A','walk_B','gallop_A','gallop_B','idle_A','idle_B','celebrate_A','celebrate_B',
+    'melee_A','melee_B','deathA','deathB')
+foreach ($block in $Blocks) { if ($block -cnotin $valid) { throw "unknown Cataphract block: $block" } }
 
 function Invoke-Masks([string]$name, [string[]]$blocks) {
     $stdout = Join-Path $logs "$stem`_$name.log"
@@ -33,6 +38,7 @@ function Invoke-Masks([string]$name, [string[]]$blocks) {
     Write-Host "$name complete: $stdout"
 }
 
-Invoke-Masks 'movement' @('walk_A','walk_B','gallop_A','gallop_B',
-    'idle_A','idle_B','celebrate_A','celebrate_B','melee_A','melee_B')
-Invoke-Masks 'deaths' @('deathA','deathB')
+$movement = @($Blocks | Where-Object { $_ -cnotin @('deathA','deathB') })
+$deaths = @($Blocks | Where-Object { $_ -cin @('deathA','deathB') })
+if ($movement.Count) { Invoke-Masks 'movement' $movement }
+if ($deaths.Count) { Invoke-Masks 'deaths' $deaths }
