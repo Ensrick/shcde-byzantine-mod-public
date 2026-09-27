@@ -81,7 +81,7 @@ def weapon_note(cks):
 
 LOADOUT = vo.Loadout(
     state="sword_shield", title="Varangian B3, loadout 2: sword and round shield", weapon="sword",
-    build_weapon=vc.build_sword, reach=(-0.10, vc.SWORD["guard_z"] + 0.022 + vc.SWORD["blade"]),
+    build_weapon=vc.varangian_sword, reach=(-0.10, vc.SWORD["guard_z"] + 0.022 + vc.SWORD["blade"]),
     keys=KEYS, phases=PHASES, names=NAMES,
     variants={0: ("Varangian_B3_Sword_Cut", f"variant 0: overhead cut (slots {vo.SLOTS[0]}; also attacking buildings)"),
               1: ("Varangian_B3_Sword_Lunge", f"variant 1: lunging thrust (slots {vo.SLOTS[1]})")},

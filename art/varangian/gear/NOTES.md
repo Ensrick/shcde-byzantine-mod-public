@@ -160,12 +160,18 @@ Run once per model after a fresh download; each writes `<key>.blend` and `<key>.
 
 ## Using them
 
-- `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` in `b3/var_common.py` build
-  the models by default.
-  - `VARANGIAN_GEAR=procedural`, or `var_common.GEAR["source"] = "procedural"`, builds the old meshes
-    instead: `build_hand_axe_procedural`, `build_danish_axe_procedural`, `build_sword_procedural`,
-    `build_round_shield_procedural`.
+- The Varangian's own loadout code asks for the models by name, with `varangian_hand_axe`,
+  `varangian_danish_axe`, `varangian_sword` and `varangian_round_shield` in `b3/var_common.py`.
+  - `VARANGIAN_GEAR=procedural`, or `var_common.GEAR["source"] = "procedural"`, gives the old meshes instead.
   - A missing prepared file stops the build with a message; it never falls back silently.
+- The shared builders `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` always
+  build the procedural props; their earlier `*_procedural` names still work.
+  - Other units import `var_common`: the Icon Bearer (`art/icon_bearer/ib_common.py`) and the shared
+    motions (`art/shared_motions/sm_common.py`). Neither asks for the models, so they never reach another
+    unit's renders.
+  - From be87cec until this change, the shared builders returned the models to every importer: the axe and
+    the shield from be87cec, the Danish axe from b1becf1 and the sword from ccfa671. Only the Icon Bearer
+    calls one, `build_sword` for its spathion, and it was pinned to `build_sword_procedural` meanwhile.
 - `varangian_core_common.existing_kit` swaps the models onto `Varangian_Core.blend`'s saved props: every
   loadout's shield and weapon (its `weapon_model`).
 - The review sheets name the models from the mesh (`varangian_core_common.gear_note`).

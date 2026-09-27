@@ -14,9 +14,12 @@ their outputs at art/varangian/b3/ and adds, in this process:
     on the haft;
   - props: the Danish axe and the round shield on the back (loadout 1).
 
-The one-handed axe and the round shield are downloaded models (art/varangian/gear/NOTES.md), framed by
-gear/prepare_gear.py like the procedural props here; GEAR["source"] "procedural" (or the environment's
-VARANGIAN_GEAR=procedural) builds the procedural ones instead.
+The builders build_danish_axe, build_round_shield, build_sword and build_hand_axe always build the procedural
+props, for every unit that imports this module (the Icon Bearer, art/shared_motions). The Varangian's own
+loadouts ask for the downloaded models (art/varangian/gear/NOTES.md, framed by gear/prepare_gear.py like the
+procedural props) by name: varangian_danish_axe, varangian_round_shield, varangian_sword and varangian_hand_axe,
+which build the procedural props instead with GEAR["source"] "procedural" (or the environment's
+VARANGIAN_GEAR=procedural).
 """
 
 import json
@@ -260,17 +263,8 @@ AXE = {"haft": 1.38, "radius": 0.0175, "grip_l": 0.045, "grip_r": 0.275,
 
 
 def build_danish_axe(ctx, name="Varangian_B3_Danish_Axe"):
-    """Danish axe: the downloaded axe (Taylor's), 1.38 m overall, its haft round and about 31 mm across where
-    the fists hold it, or with GEAR["source"] "procedural" the procedural one. Object space: origin at the
-    butt, +Z up the haft, +Y the edge's direction."""
-    if GEAR["source"] == "model":
-        return link_mesh(ctx, name, model_mesh("danish_axe"))
-    return build_danish_axe_procedural(ctx, name)
-
-
-def build_danish_axe_procedural(ctx, name="Varangian_B3_Danish_Axe"):
-    """Long haft and a broad crescent blade (edge 0.30 m, horn to horn), slightly oversized for the
-    sprite scale. Object space: origin at the butt, +Z up the haft, +Y the edge's direction."""
+    """The procedural Danish axe: long haft and a broad crescent blade (edge 0.30 m, horn to horn), slightly
+    oversized for the sprite scale. Object space: origin at the butt, +Z up the haft, +Y the edge's direction."""
     wood = material("spear_wood", (0.36, 0.22, 0.11, 1.0))
     iron = material("spear_iron", (0.62, 0.64, 0.66, 1.0), metallic=0.8, roughness=0.35)
     mb = MeshBuilder()
@@ -290,17 +284,8 @@ SHIELD_RIM = 0.006       # the procedural rim band stands this far outside the b
 
 
 def build_round_shield(ctx, name="Varangian_B3_Round_Shield", radius=None):
-    """Large round shield (0.86 m board unless `radius` is given): the downloaded Viking Shield, its rim's
-    outer edge where the procedural one's is, or with GEAR["source"] "procedural" the procedural shield.
+    """The procedural large round shield (0.86 m across unless `radius` is given): board, iron rim and boss.
     Object space: origin at the board's centre, +Y out of the face (the boss side), +Z the board's up."""
-    if GEAR["source"] == "model":
-        return link_mesh(ctx, name, model_mesh("round_shield", radius or SHIELD_BACK["radius"]))
-    return build_round_shield_procedural(ctx, name, radius)
-
-
-def build_round_shield_procedural(ctx, name="Varangian_B3_Round_Shield", radius=None):
-    """Large round shield (0.86 m across unless `radius` is given): board, iron rim and boss. Object
-    space: origin at the board's centre, +Y out of the face (the boss side), +Z the board's up."""
     wood = material("shield_back_wood", (0.40, 0.26, 0.14, 1.0))
     rim = material("shield_rim", (0.45, 0.45, 0.46, 1.0), metallic=0.7)
     boss = material("shield_boss_iron", (0.55, 0.56, 0.58, 1.0), metallic=0.8)
@@ -354,16 +339,7 @@ SWORD = {"blade": 0.84, "base": 0.056, "tip_w": 0.034, "grip": (-0.055, 0.045), 
 
 
 def build_sword(ctx, name="Varangian_B3_Sword"):
-    """Sword: the downloaded Viking sword, 0.98 m overall (blade 0.84 m from the guard), its grip about 31 mm
-    across where the fist holds it, or with GEAR["source"] "procedural" the procedural one. Object space: origin
-    at the fist's grip socket, 4.5 cm below the guard, +Z to the tip, +Y across the blade (an edge's direction)."""
-    if GEAR["source"] == "model":
-        return link_mesh(ctx, name, model_mesh("sword"))
-    return build_sword_procedural(ctx, name)
-
-
-def build_sword_procedural(ctx, name="Varangian_B3_Sword"):
-    """Broad double-edged sword of the period (blade 0.84 m, 5.6 cm at the guard), a straight crossguard
+    """The procedural sword: a broad double-edged sword of the period (blade 0.84 m, 5.6 cm at the guard), a straight crossguard
     and a lobed pommel, the blade a little thick so it reads at sprite scale. Object space: origin at the
     fist's grip socket (mid-grip), +Z to the tip, +Y across the blade (an edge's direction)."""
     steel = material("spear_iron", (0.62, 0.64, 0.66, 1.0), metallic=0.8, roughness=0.35)
@@ -385,17 +361,7 @@ HAND_AXE = {"haft": 0.78, "radius": 0.016, "grip": 0.11, "head_z": 0.70}
 
 
 def build_hand_axe(ctx, name="Varangian_B3_Hand_Axe"):
-    """One-handed axe: the downloaded axe (Cyril43's), 0.78 m overall, its grip about 31 mm across where the
-    fist holds it, or with GEAR["source"] "procedural" the procedural bearded axe. Object space: origin at
-    the fist's grip socket, 0.11 m above the butt, +Z up the haft (through the fist), +Y the edge's
-    direction."""
-    if GEAR["source"] == "model":
-        return link_mesh(ctx, name, model_mesh("hand_axe"))
-    return build_hand_axe_procedural(ctx, name)
-
-
-def build_hand_axe_procedural(ctx, name="Varangian_B3_Hand_Axe"):
-    """One-handed bearded axe: a 0.78 m haft and a bearded head (edge 0.19 m, horn to beard), slightly
+    """The procedural one-handed bearded axe: a 0.78 m haft and a bearded head (edge 0.19 m, horn to beard), slightly
     oversized for the sprite scale. Object space: origin at the fist's grip socket, 0.11 m above the butt,
     +Z up the haft, +Y the edge's direction."""
     wood = material("spear_wood", (0.36, 0.22, 0.11, 1.0))
@@ -423,9 +389,47 @@ sys.path.insert(0, str(GEAR_DIR))
 import gear_models  # noqa: E402  (the models' loader, shared with the in-game atlas renderer)
 
 MODEL_FILES, GEAR, model_mesh = gear_models.FILES, gear_models.GEAR, gear_models.model_mesh
-PROCEDURAL = {"hand_axe": build_hand_axe_procedural, "danish_axe": build_danish_axe_procedural,
-              "sword": build_sword_procedural, "round_shield": build_round_shield_procedural}
+PROCEDURAL = {"hand_axe": build_hand_axe, "danish_axe": build_danish_axe, "sword": build_sword,
+              "round_shield": build_round_shield}
+# the earlier names of the procedural builders (the Icon Bearer's spathion is build_sword_procedural)
+build_hand_axe_procedural, build_danish_axe_procedural = build_hand_axe, build_danish_axe
+build_sword_procedural, build_round_shield_procedural = build_sword, build_round_shield
 _SWAPPED = {}
+
+
+def varangian_gear(ctx, key, name, radius=None):
+    """The Varangian's own loadouts only: the downloaded model `key` (hand_axe, danish_axe, sword, round_shield,
+    the shield scaled to the board `radius`) on a new object, or the procedural prop with GEAR["source"]
+    "procedural". No other unit asks for these, so the models never reach another unit's renders."""
+    shield = key == "round_shield"
+    if GEAR["source"] == "model":
+        return link_mesh(ctx, name, model_mesh(key, (radius or SHIELD_BACK["radius"]) if shield else None))
+    return PROCEDURAL[key](ctx, name, **({"radius": radius} if shield else {}))
+
+
+def varangian_danish_axe(ctx, name="Varangian_B3_Danish_Axe"):
+    """Taylor's axe, 1.38 m overall, its haft round and about 31 mm across where the fists hold it (the procedural
+    axe's frame: origin at the butt, +Z up the haft, +Y the edge's direction)."""
+    return varangian_gear(ctx, "danish_axe", name)
+
+
+def varangian_round_shield(ctx, name="Varangian_B3_Round_Shield", radius=None):
+    """The Viking Shield, its rim's outer edge where the procedural shield's is (its frame: origin at the board's
+    centre, +Y out of the face, +Z the board's up)."""
+    return varangian_gear(ctx, "round_shield", name, radius)
+
+
+def varangian_sword(ctx, name="Varangian_B3_Sword"):
+    """The Viking sword, 0.98 m overall, its grip about 31 mm across where the fist holds it (the procedural
+    sword's frame: origin at the fist's grip socket, 4.5 cm below the guard, +Z to the tip, +Y across the
+    blade)."""
+    return varangian_gear(ctx, "sword", name)
+
+
+def varangian_hand_axe(ctx, name="Varangian_B3_Hand_Axe"):
+    """Cyril43's axe, 0.78 m overall, its grip about 31 mm across where the fist holds it (the procedural axe's
+    frame: origin at the fist's grip socket, 0.11 m above the butt, +Z up the haft, +Y the edge's direction)."""
+    return varangian_gear(ctx, "hand_axe", name)
 
 
 def use_model(obj, key, radius=None):

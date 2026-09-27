@@ -97,7 +97,7 @@ class Kit:
         self.refs = b1.references(ctx)
         self.body = vc.Body(ctx, self.refs)
         self.weapon = cfg.build_weapon(ctx)
-        self.shield = vc.build_round_shield(ctx, "Varangian_B3_Round_Shield_Arm", cfg.shield_radius)
+        self.shield = vc.varangian_round_shield(ctx, "Varangian_B3_Round_Shield_Arm", cfg.shield_radius)
         self.masks = vc.hand_masks(ctx)
 
     def place_shield(self, pose, sh):

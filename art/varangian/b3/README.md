@@ -37,9 +37,11 @@ also locations), both hands' power-grip digits and every prop's matrix in armatu
   - the props: the Danish axe, the sword, the one-handed bearded axe and the round shield (0.86 m on
     the back, 0.80 m on the arm), and the shield on the left forearm (the Hoplite's strap socket,
     `b2.place_shield`).
-  - Since 2026-09-27, `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` load
-    downloaded models framed the same way (`../gear/NOTES.md`). `VARANGIAN_GEAR=procedural` builds the
-    procedural ones described below.
+  - The Varangian's builders ask for downloaded models framed the same way (`../gear/NOTES.md`) by
+    name: `varangian_hand_axe`, `varangian_danish_axe`, `varangian_sword` and `varangian_round_shield`.
+    `VARANGIAN_GEAR=procedural` gives the procedural ones described below.
+  - `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` always build the
+    procedural props, since other units import this module (the Icon Bearer, `art/shared_motions`).
   - All three builders were re-run with the downloaded gear (2026-09-27). The poses and prop frames came
     out identical; only the checks changed.
     - No crossing anywhere, except the Danish axe's known one: at variant 0 phase 8 the butt still brushes

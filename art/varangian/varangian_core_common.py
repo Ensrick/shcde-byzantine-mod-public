@@ -37,19 +37,19 @@ b2.DATA, b2.WORK = DATA, WORK
 LOADOUTS = {
     "danish_axe": {
         "attack": "Varangian_B3_Danish_Axe_Chop", "weapon": "axe",
-        "weapon_builder": vc.build_danish_axe, "shield_radius": 0.43,
+        "weapon_builder": vc.varangian_danish_axe, "shield_radius": 0.43,
         "shield_bone": "spine_03", "title": "Danish axe, shield on back",
         "weapon_model": "danish_axe",
     },
     "sword_shield": {
         "attack": "Varangian_B3_Sword_Cut", "weapon": "sword",
-        "weapon_builder": vc.build_sword, "shield_radius": 0.40,
+        "weapon_builder": vc.varangian_sword, "shield_radius": 0.40,
         "shield_bone": "lowerarm_l", "title": "Sword and round shield",
         "weapon_model": "sword",
     },
     "one_hand_axe": {
         "attack": "Varangian_B3_Hand_Axe_Chop", "weapon": "axe",
-        "weapon_builder": vc.build_hand_axe, "shield_radius": 0.40,
+        "weapon_builder": vc.varangian_hand_axe, "shield_radius": 0.40,
         "shield_bone": "lowerarm_l", "title": "One-handed axe and round shield",
         "weapon_model": "hand_axe",
     },
@@ -99,7 +99,7 @@ def make_kit(ctx, state, default_fingers):
     else:
         vc.LEFT["power"] = False
     weapon = cfg["weapon_builder"](ctx, f"Varangian_Core_{state}_Weapon")
-    shield = vc.build_round_shield(ctx, f"Varangian_Core_{state}_Shield", cfg["shield_radius"])
+    shield = vc.varangian_round_shield(ctx, f"Varangian_Core_{state}_Shield", cfg["shield_radius"])
     b1.apply_pose(ctx, guard)
     pb = ctx.rig.pose.bones
     anchor = {

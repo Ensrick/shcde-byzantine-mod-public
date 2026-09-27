@@ -82,7 +82,7 @@ def weapon_note(cks):
 
 LOADOUT = vo.Loadout(
     state="one_hand_axe", title="Varangian B3, loadout 3: one-handed axe and round shield", weapon="axe",
-    build_weapon=vc.build_hand_axe, reach=(-vc.HAND_AXE["grip"], vc.HAND_AXE["haft"] - vc.HAND_AXE["grip"]),
+    build_weapon=vc.varangian_hand_axe, reach=(-vc.HAND_AXE["grip"], vc.HAND_AXE["haft"] - vc.HAND_AXE["grip"]),
     keys=KEYS, phases=PHASES, names=NAMES,
     variants={0: ("Varangian_B3_Hand_Axe_Chop", f"variant 0: overhead chop (slots {vo.SLOTS[0]}; also attacking buildings)"),
               1: ("Varangian_B3_Hand_Axe_Cut", f"variant 1: diagonal cut with a lunging step (slots {vo.SLOTS[1]})")},
