@@ -11,8 +11,8 @@ atlas keeps the native art.
 | Unit | Atlas state (2026-09-26) |
 |---|---|
 | Varangian | Complete, all three loadouts |
-| Cataphract | Partial: see its `coverage.json` |
-| Icon Bearer | Partial: see its `coverage.json` |
+| Cataphract | Partial: walk, gallop, idle, celebrate and melee for both families; the shared deaths keep the native frames (`coverage.json`) |
+| Icon Bearer | Partial, rebuilt as the brass outfit's states land (`coverage.json`) |
 
 ## The three units
 
@@ -127,6 +127,11 @@ Wiring:
 4. **The horse** comes from the stables (DESIGN.md); that is gameplay code. The corpse fade
    releases the stable link as for a Knight.
 
+Atlas: `out/identity_units/Cataphract/body_knight/` (manifest unit `Cataphract`), from cavalry's
+`art/cataphract/b3/` (walk, gallop, idle, celebrate) and cataphract-helper's `b3/melee/` through
+`tools/unit_cataphract.py`. Button picture: `out/identity_units/Cataphract/button.png` (the rider
+and the horse's head from family A's walk, phase 0, facing 2).
+
 ## Icon Bearer on the Bedouin healer
 
 Slots (CARRIER_BEDOUIN_HEALER.md, "Render plan for the Icon Bearer"): walk 0-127 + `x`, heal (the
@@ -139,9 +144,30 @@ carried; no ladder, moat, celebrate or sit.
 
 ## Rebuilding
 
-Frames are posed from the art data by `tools/unit_varangian.py` (and `unit_cataphract.py`,
-`unit_icon_bearer.py` when their art lands) through `tools/render_unit_sprites.py`. Varangian, per
-loadout `<l>`:
+Frames are posed from the art data by `tools/unit_varangian.py`, `unit_cataphract.py` and
+`unit_icon_bearer.py` through `tools/render_unit_sprites.py` (headless Blender 4.4, `--resume`); one
+Blender can render several blocks of a unit (`--blocks a b c`), so a unit's scene is set up once.
+
+Cataphract (blocks `<state>_<A|B>` for walk, gallop, idle, celebrate, melee), then the finish:
+
+```
+blender --background -t 2 --factory-startup --python-exit-code 1 --python runtime\preview\tools\render_unit_sprites.py
+     -- --unit cataphract --out runtime\preview\out\cataphract --resume --blocks walk_A walk_B ...
+py -3.13 -B runtime\preview\tools\alpha_masks.py --raw runtime\preview\out\cataphract\raw --groups <blocks>
+py -3.13 -B art\hoplite\sprites\finish_sprites.py --raw runtime\preview\out\cataphract\raw
+     --out runtime\preview\out\cataphract\frames --groups <blocks>
+py -3.13 -B runtime\preview\tools\build_preview_assets.py --unit Cataphract
+     --replace runtime\preview\out\cataphract\frames --max-slot 1823 --out runtime\preview\out\identity_units
+py -3.13 -B runtime\preview\tools\identity_coverage.py runtime\preview\out\identity_units\Cataphract\body_knight
+py -3.13 -B runtime\preview\tools\unit_cataphract.py buttons
+```
+
+The Icon Bearer is the same with `icon_bearer`, `IconBearer`, `body_bedouin_healer` and
+`--max-slot 1599`; its module reads the committed data (git HEAD, or the commit
+`UNIT_ICON_BEARER_REV` names, set for both the render and the build) and lists as blocks only the
+states made on the outfit `ib_common.OUTFIT` names.
+
+Varangian, per loadout `<l>`:
 
 ```
 pwsh -NoProfile -File runtime\preview\tools\refresh_unit.ps1 -Unit varangian -BlenderUser <scratch>
