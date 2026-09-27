@@ -2,13 +2,13 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.16",
-  "installedAt": "2026-09-27T06:44:44-05:00",
+  "version": "0.1.17",
+  "installedAt": "2026-09-27T07:01:25-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "1d12b515c67134529a1187813e0c1cdcc21686a2",
-  "builtFrom": "git archive 1d12b515c67134529a1187813e0c1cdcc21686a2 -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\1d12b515c6-20260927-064433",
+  "sourceCommit": "0d4ec467c33dc0e76e89e3c67c894d86ef388b30",
+  "builtFrom": "git archive 0d4ec467c33dc0e76e89e3c67c894d86ef388b30 -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\0d4ec467c3-20260927-070115",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/shared/checks/bin/",
@@ -22,12 +22,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "8B0C8697EF73D517A7B4D71AA6A16D32F6434129C110B3001D53D9626F057180",
+      "sha256": "F74113ED72E09973C6460EDAB262E4BE49DD301175574B743069DBA04D1229B7",
       "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "5E765010FA6E9029680EC835B5F89A0213BAF09AED5B72B7B7404E17321E4D01",
+      "sha256": "7658330B521A2559EBB0C7DBBD7B9C631023ED8B5415E7767B140800B61A09A3",
       "bytes": 360
     },
     {
@@ -137,28 +137,28 @@
     },
     {
       "path": "units\\Sentinel\\body_archer\\page0.png",
-      "sha256": "A6990B29FB2E63B2D8157520050276DDFC0AE5C4E49876FFEA160C98D86DA717",
-      "bytes": 13456020
+      "sha256": "FAB77A00295F48E0FC0165B4CC668B53AE50122C3FBEE406B39B3E9DC34E65BA",
+      "bytes": 13244923
     },
     {
       "path": "units\\Sentinel\\body_archer\\page0_m.png",
-      "sha256": "97ACF6C186454895403299F1783EACAC1AA9A3DD75810616D4015BEDB1488978",
-      "bytes": 4478722
+      "sha256": "60780AF208CA28C9D7DF68DFAB69AC4AC67283F6BA4D5F979F63BA73516C6253",
+      "bytes": 4465382
     },
     {
       "path": "units\\Sentinel\\body_archer\\frames.tsv",
-      "sha256": "A640F5039A33AB28F20F1CFECC3B5036521FD3C91B1012422D315D19A0FD5DF0",
-      "bytes": 93338
+      "sha256": "8D78E80D29F9DC0F38BC1921BAAE68FEBCE000A0EFDE29C6A66C19AF4DA29413",
+      "bytes": 93814
     },
     {
       "path": "units\\Sentinel\\body_archer\\manifest.json",
-      "sha256": "399890D81AF0B98BA592EE4171CE67BB5F4B17E43EBDA3327C2DDBAAAEA186F7",
+      "sha256": "3CB40960371573ACFF030300EBAA206B8A31F086ECAAFF4532ACADBA1D899737",
       "bytes": 23651
     },
     {
       "path": "units\\Sentinel\\button.png",
-      "sha256": "8E675B44A18E839C5962C12BEE5915BD05364C1EDD003C6215215331CC86C208",
-      "bytes": 4299
+      "sha256": "17387167D3A58BF16BC4CD23D45E75E530B9214BFEA3164F419813808C8D6441",
+      "bytes": 4326
     },
     {
       "path": "units\\FireSiphoner\\body_arab_grenadier\\page0.png",
@@ -531,7 +531,7 @@
         "runtime\\preview\\out\\units\\Sentinel\\body_archer"
       ],
       "files": 5,
-      "megabytes": 17.2
+      "megabytes": 17.0
     },
     {
       "unit": "FireSiphoner",
@@ -635,7 +635,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-064440-install",
+  "backup": "runtime\\units\\backups\\20260927-070121-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
