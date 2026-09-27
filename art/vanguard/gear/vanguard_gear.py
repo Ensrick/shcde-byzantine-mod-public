@@ -40,12 +40,12 @@ import sulitsa  # noqa: E402
 
 # the javelin-count kits (DESIGN.md, the author 2026-09-26: sprites for 3, 2, 1 and 0 javelins; kits.py)
 KITS = {"javelin3": 3, "javelin2": 2, "javelin1": 1, "sword": 0}
-# the look (NOTES.md, "Look 2"): "1" is the one the in-game atlas was rendered with, kept until the author's OK of
-# look 2; "2" adds the war helmet, the spares in the shield hand's fist angled across the shield, the belt
-# scabbard with the sword in it in the javelin kits, the lamellar ending at the belt, the new colours and the ready
-# javelin carried at his right side in the javelin kit's idle (idles.install_guard; the throw starts from it).
-# VANGUARD_LOOK picks it for a run.
-LOOK = os.environ.get("VANGUARD_LOOK", "1")
+# the look (NOTES.md, "Look 2"): "2", the default since the author's OK (2026-09-27), adds the war helmet, the spares
+# in the shield hand's fist angled across the shield, the belt scabbard with the sword in it in the javelin kits,
+# the lamellar ending at the belt, the new colours, the ready javelin carried at his right side in the javelin
+# kit's idle (idles.install_guard), the throw aimed along his forward and the right arm held weapon-led (kits.py,
+# right_hold.py); "1" is the look the atlas had before it. VANGUARD_LOOK picks it for a run.
+LOOK = os.environ.get("VANGUARD_LOOK", "2")
 # (metallic, roughness, tone): the tone scales the node's base colour, for Cycles only (None: kept). Measured in
 # Cycles with the sprite rig's lights at 57.37 px/m by metal_check.py (pixels at 250 or more over the eight
 # facings of an idle and a walk pose in the javelin kit and an idle in the sword kit):

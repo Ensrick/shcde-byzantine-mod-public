@@ -585,11 +585,12 @@ behind the should[er, i.e. shield] on the lower side at an angle and the upper s
 his sword on his belt, with his sword in the sheath when he is holding a javelin"; and "he simply will have at
 most, 2 javelins in his left hand".
 
-**The switch.** `vanguard_gear.LOOK` (`VANGUARD_LOOK`): "1", the default, is the look his in-game atlas was
-rendered with, unchanged; "2" adds everything below. With the author's OK the default becomes "2" and every state
-and kit is rendered again. All of look 2 is render-time: Sol's outfit files are never edited, and a test save with
-it on (save a copy, reopen it) found the copy exactly as Sol's file has it (materials, slots, material indices,
-modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on after the save.
+**The switch.** `vanguard_gear.LOOK` (`VANGUARD_LOOK`): "2", everything below, is the default since the author's OK
+(the lead, 2026-09-27: "GO ... Take this as the approval of look 2"), and carrier-measure renders every state, kit
+and idle clip in it; "1" is the look his atlas had before, kept for comparison (`VANGUARD_LOOK=1`). All of look 2 is
+render-time: Sol's outfit files are never edited, and a test save with it on (save a copy, reopen it) found the
+copy exactly as Sol's file has it (materials, slots, material indices, modifiers, vertex groups, the helmet shown,
+no look-2 data), with look 2 back on after the save.
 
 - **The war helmet** (`war_helmet.install`, [above](#polynexs-war-helmet-for-the-authors-review)).
 - **The spares in the fist** (`fit_grip.py`, `grip_socket.json`; `kits.grip`). His left fingers curl round a
