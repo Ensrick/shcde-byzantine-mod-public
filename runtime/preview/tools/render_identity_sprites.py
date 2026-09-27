@@ -1,0 +1,328 @@
+"""Render a unit module's frames for an identity atlas (headless Blender 4.4): render_unit_sprites.py with the team
+colour. The unit's .blend is opened and never saved.
+
+Everything render_unit_sprites.py does (the Hoplite sprite pipeline's camera, scale, pivot, render settings and
+lights; the unit module's blocks, posing and facings; the ground shadow; --resume), and, where the rendered scene
+has team-colour parts, a second pass per frame for the team mask:
+  - a material is team colour when it carries the custom property team_colour (true), as the units' builders tag
+    them (cavalry's Cataphract plume and pennon, hoplite-actions' Vanguard shield face);
+  - the beauty pass renders them as the scene has them (the builders' neutral albedo, about 0.67);
+  - the mask pass shows every material as flat emission under the Raw view, red (1, 0, 0) for team colour and black
+    for everything else (an object without a material gets a black one), at the beauty's samples, so each frame's
+    <key>_raw_m.png has R = team coverage and alpha = the beauty's; finish_sprites.py takes the team region from R.
+Without team-colour parts no mask pass is rendered, and alpha_masks.py writes the alpha-only masks as before. The
+atlas is then packed with build_preview_assets.py --preserve-team-colour --team-mask-strength 0.76.
+
+Per block, under --out/raw/<block>/: <key>.png, <key>_raw_m.png (team units), <key>.shadow.npz, frames.json.
+
+  blender --background -t 2 --factory-startup --python-exit-code 1 \
+      --python runtime/preview/tools/render_identity_sprites.py -- --unit cataphract \
+      --out runtime/preview/out/cataphract --blocks walk_A [--samples 8] [--keys ...] [--resume]
+"""
+import argparse
+import hashlib
+import importlib
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+import bpy  # noqa: E402
+import numpy as np  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+SPRITES = REPO / "art" / "hoplite" / "sprites"
+ACTIONS = REPO / "art" / "hoplite" / "actions"
+TURNTABLE = "Shared_Humanoid_Height"
+TEAM = (1.0, 0.0, 0.0, 1.0)
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def parse():
+    argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--unit", required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--blocks", nargs="+", required=True)
+    ap.add_argument("--keys", nargs="*", help="render only these frame keys")
+    ap.add_argument("--samples", type=int, help="override for smoke tests; recorded in frames.json")
+    ap.add_argument("--resume", action="store_true")
+    return ap.parse_args(argv)
+
+
+def render_collections():
+    """Collections that render: not excluded from the view layer and not hidden for render, all the way up."""
+    on = set()
+
+    def walk(lc, parent_on):
+        ok = parent_on and not lc.exclude and not lc.collection.hide_render
+        if ok:
+            on.add(lc.collection)
+        for child in lc.children:
+            walk(child, ok)
+
+    walk(bpy.context.view_layer.layer_collection, True)
+    return on
+
+
+def rendered_meshes(collections):
+    return [o for o in bpy.data.objects if o.type == "MESH" and not o.hide_render
+            and any(c in collections for c in o.users_collection)]
+
+
+class Geometry:
+    """Bounds and the ground shadow of the rendered meshes in the current pose (render_sprites.Geometry's
+    method on the unit's own objects): vertices sheared onto the ground, triangles kept for the finisher."""
+
+    def __init__(self, cfg, cam, exclude):
+        self.cam, self.exclude = cam, exclude
+        self.shear = cfg["shadow"]["shear"]
+        self.ground_z = cfg["ground_z"]
+        self.collections = render_collections()
+        self.topology, self.topology_file = None, None
+
+    def meshes(self):
+        objs = rendered_meshes(self.collections)
+        shadow = [o for o in objs if not any(o.name.startswith(e) for e in self.exclude)]
+        return objs, shadow
+
+    def frame(self, key, out_dir):
+        objs, shadow_objs = self.meshes()
+        dg = bpy.context.evaluated_depsgraph_get()
+        cam = self.cam
+        body, pts, tris, off = [], [], [], 0
+        for o in objs:
+            ev = o.evaluated_get(dg)
+            me = ev.to_mesh()
+            co = np.empty(len(me.vertices) * 3, dtype=np.float64)
+            me.vertices.foreach_get("co", co)
+            m = np.array(ev.matrix_world)
+            world = co.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3]
+            body.append(world)
+            if o in shadow_objs and len(world):
+                me.calc_loop_triangles()
+                t = np.empty(len(me.loop_triangles) * 3, dtype=np.int32)
+                me.loop_triangles.foreach_get("vertices", t)
+                z = np.maximum(0.0, world[:, 2] - self.ground_z)
+                g = np.stack([world[:, 0] + self.shear[0] * z, world[:, 1] + self.shear[1] * z,
+                              np.full(len(world), self.ground_z)], axis=1)
+                pts.append(cam.to_px(g))
+                tris.append(t.reshape(-1, 3) + off)
+                off += len(world)
+            ev.to_mesh_clear()
+        body_px = cam.to_px(np.vstack(body))
+        pts, tris = np.vstack(pts), np.vstack(tris)
+        if self.topology is None or len(self.topology) != len(tris) or not np.array_equal(self.topology, tris):
+            self.topology = tris
+            self.topology_file = out_dir / f"{key}.topology.npy"
+            np.save(self.topology_file, tris)
+        q = np.round(pts * 32.0).astype(np.int32)
+        np.savez_compressed(out_dir / f"{key}.shadow.npz", pts32=q, topology=np.array(self.topology_file.name))
+        both = np.vstack([body_px, pts])
+        return {"bounds_px": [round(float(both[:, 0].min()), 2), round(float(both[:, 1].min()), 2),
+                              round(float(both[:, 0].max()), 2), round(float(both[:, 1].max()), 2)],
+                "body_bounds_px": [round(float(body_px[:, 0].min()), 2), round(float(body_px[:, 1].min()), 2),
+                                   round(float(body_px[:, 0].max()), 2), round(float(body_px[:, 1].max()), 2)],
+                "rendered_objects": len(objs), "shadow_objects": len(shadow_objs),
+                "shadow_vertices": int(len(pts)), "shadow_triangles": int(len(tris))}
+
+
+def team_materials(objs):
+    """The team-colour materials (custom property team_colour true) on the rendered meshes."""
+    return sorted({m.name for o in objs for m in o.data.materials if m is not None and m.get("team_colour")})
+
+
+def emission(name, rgba):
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = rgba
+    em.inputs["Strength"].default_value = 1.0
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    return mat
+
+
+class TeamMask:
+    """The mask pass's materials: every material slot of the rendered meshes shows flat red (team colour) or black
+    emission, an object without a material gets black; restore() puts every slot back. Applied before each mask
+    frame (after the pose, which may rebuild or re-dress a prop) and restored after the block."""
+
+    def __init__(self):
+        self.red, self.black = emission("Identity_Mask_Team", TEAM), emission("Identity_Mask_Other", (0, 0, 0, 1))
+        self.slots, self.added = {}, []
+
+    def apply(self, objs):
+        for o in objs:
+            if not len(o.material_slots):
+                o.data.materials.append(self.black)
+                self.added.append(o.data)
+                continue
+            for i, slot in enumerate(o.material_slots):
+                mat = slot.material
+                if mat in (self.red, self.black):
+                    continue
+                self.slots[(o.name, i)] = (o, i, mat)
+                slot.material = self.red if (mat is not None and mat.get("team_colour")) else self.black
+
+    def restore(self):
+        for o, i, mat in self.slots.values():
+            if i < len(o.material_slots) and o.material_slots[i].material in (self.red, self.black):
+                o.material_slots[i].material = mat
+        for data in self.added:
+            if len(data.materials) and data.materials[len(data.materials) - 1] == self.black:
+                data.materials.pop(index=len(data.materials) - 1)
+        self.slots, self.added = {}, []
+
+
+def set_view(scene, transform, look="None"):
+    vs = scene.view_settings
+    vs.view_transform, vs.look = transform, look
+    vs.exposure, vs.gamma = 0.0, 1.0
+    vs.use_curve_mapping = False
+
+
+def main():
+    args = parse()
+    sys.path[:0] = [str(HERE), str(ACTIONS), str(SPRITES), str(REPO / "art" / "tools")]
+    unit = importlib.import_module(f"unit_{args.unit}")
+    bpy.ops.wm.open_mainfile(filepath=str(unit.BLEND))
+    import render_sprites as rs  # noqa: E402  (camera, render settings and lights; the shared file is only read)
+
+    cfg = json.loads((SPRITES / "sprite_config.json").read_text(encoding="utf-8"))
+    samples = args.samples or cfg["render"]["samples"]
+    preset = cfg["lighting"]["preset"]
+    rs.setup_render(cfg, samples)
+    scene = bpy.context.scene
+    scene.render.use_motion_blur = False          # whatever the unit's file had
+    scene.render.use_border = False
+    bpy.context.view_layer.material_override = None
+    cam = rs.Camera(cfg)
+    light_info = rs.setup_lights(cfg, preset)
+    ground = bpy.data.objects.get("Ground")
+    if ground:
+        ground.hide_render = True
+    turntable = bpy.data.objects[TURNTABLE]
+    posing = unit.Posing()
+    geo = Geometry(cfg, cam, unit.SHADOW_EXCLUDE)
+    mask = TeamMask()
+    blend_sha = sha256(unit.BLEND)
+    source = {"source": str(unit.BLEND.relative_to(REPO)).replace("\\", "/"), "sha256": blend_sha,
+              "unit_module": Path(unit.__file__).name, "unit_module_sha256": sha256(unit.__file__)}
+    fingerprint = hashlib.sha256(json.dumps(
+        {"render": cfg["render"], "camera": cfg["camera"], "canvas": cfg["canvas"], "px_per_m": cfg["px_per_m"],
+         "ground_z": cfg["ground_z"], "shadow": cfg["shadow"], "lighting": cfg["lighting"]["presets"][preset],
+         "samples": samples, "source": source, "renderer_sha256": sha256(__file__)},
+        sort_keys=True).encode()).hexdigest()
+    print("## setup", json.dumps({"unit": unit.UNIT, "file": unit.FILE, "camera": cam.info(), "samples": samples}))
+
+    for block in args.blocks:
+        out_dir = args.out / "raw" / block
+        out_dir.mkdir(parents=True, exist_ok=True)
+        geo.topology = None
+        records = []
+        for phase, facing, alt, slot in unit.frames(block):
+            key = f"{block}_p{phase:02d}{'x' if alt else ''}_f{facing}"
+            if args.keys and key not in args.keys:
+                continue
+            records.append({"key": key, "block": block, "phase": phase, "facing": facing, "alt": alt,
+                            "slot": f"{unit.FILE}-{slot}{'x' if alt else ''}",
+                            "source": dict(source, action=posing.describe(block, phase, alt))})
+        man_path = out_dir / "frames.json"
+        done, done_mask = set(), set()
+        if args.resume and man_path.exists():
+            prev = json.loads(man_path.read_text(encoding="utf-8"))
+            if prev.get("fingerprint") == fingerprint:
+                done = {f["key"] for f in prev["frames"]}
+                if prev.get("team_colour", {}).get("mask") == "rendered":
+                    done_mask = done
+
+        def pose(rec):
+            posing.pose(rec["block"], rec["phase"], rec["alt"])
+            # a unit whose builder turns its own turntable (props parented beside the body) says so
+            face = getattr(posing, "face", None)
+            if face is not None:
+                face(rec["block"], rec["facing"])
+            else:
+                turntable.rotation_euler.z = math.radians((3 - rec["facing"]) * 45)
+            bpy.context.view_layer.update()
+
+        t0 = time.time()
+        clipped, margin, team = [], cfg["canvas"]["margin_px"], set()
+        for rec in records:
+            pose(rec)
+            rec.update(geo.frame(rec["key"], out_dir))
+            team.update(team_materials(geo.meshes()[0]))
+            x0, y0, x1, y1 = rec["bounds_px"]
+            if x0 < margin or y0 < margin or x1 > cam.W - margin or y1 > cam.H - margin:
+                clipped.append((rec["key"], rec["bounds_px"]))
+        print(f"## geometry {block} {len(records)} frames {time.time() - t0:.1f}s; team colour {sorted(team) or 'none'}",
+              flush=True)
+        if clipped:
+            for k, b in clipped[:20]:
+                print("## CLIPS", k, b)
+            raise SystemExit(f"{block}: {len(clipped)} frames reach the {cam.W}x{cam.H} canvas edge")
+
+        t0 = time.time()
+        for i, rec in enumerate(records):
+            path = out_dir / f"{rec['key']}.png"
+            rec["image"], rec["raw_mask"], rec["shadow"] = path.name, f"{rec['key']}_raw_m.png", f"{rec['key']}.shadow.npz"
+            if rec["key"] in done and path.is_file():
+                continue
+            pose(rec)
+            t1 = time.time()
+            bpy.context.scene.render.filepath = str(path)
+            bpy.ops.render.render(write_still=True)
+            assert path.is_file(), path
+            print(f"## beauty {i + 1}/{len(records)} {rec['key']} {time.time() - t1:.2f}s", flush=True)
+        print(f"## beauty pass {block} {len(records)} frames {time.time() - t0:.1f}s", flush=True)
+
+        if team:                                      # the mask pass: team colour red, everything else black
+            t0 = time.time()
+            set_view(scene, cfg["render"]["mask_view_transform"])
+            dither = scene.render.dither_intensity
+            scene.render.dither_intensity = 0.0       # exact 0 and 255, no dither noise in the mask
+            try:
+                for i, rec in enumerate(records):
+                    path = out_dir / rec["raw_mask"]
+                    if rec["key"] in done_mask and path.is_file():
+                        continue
+                    pose(rec)
+                    mask.apply(geo.meshes()[0])
+                    bpy.context.view_layer.update()
+                    t1 = time.time()
+                    bpy.context.scene.render.filepath = str(path)
+                    bpy.ops.render.render(write_still=True)
+                    assert path.is_file(), path
+                    print(f"## mask {i + 1}/{len(records)} {rec['key']} {time.time() - t1:.2f}s", flush=True)
+            finally:
+                mask.restore()
+                scene.render.dither_intensity = dither
+                set_view(scene, cfg["render"]["view_transform"], cfg["render"]["look"])
+            print(f"## mask pass {block} {len(records)} frames {time.time() - t0:.1f}s", flush=True)
+        posing.restore()
+        man = {"schema": "preview_unit_raw/1", "unit": unit.UNIT, "file": unit.FILE, "group": block,
+               "camera": cam.info(), "render": dict(cfg["render"], samples=samples), "shadow": dict(
+                   cfg["shadow"], exclude_objects=list(unit.SHADOW_EXCLUDE)), "mask": cfg["mask"],
+               "lighting": light_info, "atlas_pixels_per_unit": cfg["atlas"]["pixels_per_unit"],
+               "readability": {"shaft_scale": None, "note": "the unit's own props, not thickened"},
+               "team_colour": ({"mask": "rendered", "materials": sorted(team),
+                                "pass": "Raw view, no dither, flat emission: team_colour materials (1, 0, 0), all else "
+                                        "black", "samples": samples} if team else
+                               {"mask": "none", "note": "no team-colour material rendered: alpha_masks.py writes the mask"}),
+               "fingerprint": fingerprint, "blender": bpy.app.version_string, "frames": records,
+               "written": time.strftime("%Y-%m-%d %H:%M:%S")}
+        man_path.write_text(json.dumps(man, indent=1), encoding="utf-8")
+        print("## manifest", man_path, len(records), flush=True)
+
+
+main()
