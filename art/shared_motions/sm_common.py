@@ -144,6 +144,22 @@ def vanguard_gear():
     return gear
 
 
+def review_specular():
+    """The review renders' Workbench with its specular highlight on, which is what shows metal there (the metal
+    standard: the reviews show the sheen the atlas will have), as var_common.varangian_look does for the
+    Varangian: b1.setup_render wrapped, in this process only."""
+    if getattr(b1.setup_render, "specular", False) or getattr(b1.setup_render, "varangian_specular", False):
+        return
+    plain = b1.setup_render
+
+    def setup_render(ctx, transparent=True):
+        plain(ctx, transparent)
+        ctx.scene.display.shading.show_specular_highlight = True
+
+    setup_render.specular = True
+    b1.setup_render = setup_render
+
+
 def vanguard_kit(args):
     """The Vanguard's javelin-count kit named in a script's arguments (javelin3, javelin2, javelin1, sword),
     or None (his three javelins, as Sol's kit)."""
@@ -185,6 +201,7 @@ def _stow(ctx, unit, hip, javelins=3):
         bpy.data.objects.remove(scab)
         if gear:
             gear.dress_stowed(out)
+            review_specular()
     else:
         out["shield"] = attach(ctx, src["Sentinel_Shield_Back"], "spine_03", None, "SM_Sentinel_Shield_Back")
         out["quiver"] = attach(ctx, src["Sentinel_Hip_Quiver"], "pelvis", None, "SM_Sentinel_Quiver")
@@ -202,11 +219,6 @@ def _stow(ctx, unit, hip, javelins=3):
         out["bow"] = attach(ctx, src["Sentinel_Bow"], "spine_03", bow, "SM_Sentinel_Bow_Slung")
         out["bowstring"] = attach(ctx, src["Sentinel_Bowstring"], "spine_03", bow, "SM_Sentinel_Bowstring_Slung")
         # no hand axe: Sol's Sentinel shows it only in melee (art/sentinel/README.md, the action loadouts)
-        # the author's recurve bow, its string and arrows, and the helmet's steel (art/sentinel/gear/NOTES.md;
-        # SENTINEL_GEAR=procedural keeps Sol's props). Render-time only: nothing here saves a .blend.
-        sys.path.insert(0, str(ART / "sentinel" / "gear"))
-        import sentinel_gear
-        sentinel_gear.dress_stowed(out)
     return out
 
 
