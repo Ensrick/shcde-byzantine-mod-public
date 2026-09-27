@@ -47,25 +47,70 @@ varangian-gear's method (`art/varangian/gear/prepare_armour.py`, only read):
   his hidden seat); an edge through thin tack (the cantle) lifts both its ends over it; the pushes are smoothed
   along the skirt, so it moves as one semi-rigid piece. No swing yet.
 
+## The Chi-Rho shield: `chi_rho_shield.py`
+
+The author (2026-09-27, DESIGN.md): a small round shield with the Chi-Rho in gold on a team-coloured field, on the
+Border Riders only. Our own procedural model (the Chi-Rho is a public-domain symbol; nothing downloaded, so no new
+credit). Opt-in: only the review's variant `shield` builds it.
+
+- 0.56 m across, 14 mm board, the face domed 15 mm. The face is team colour: its material and object carry
+  `team_colour = 1`, albedo 0.67 for the atlas's colour pass (the mask pass would mark it red); the reviews tint it
+  as the game's shader does, (1 - m) + m x team with m = 0.76, in palette 1 (red) or 2 (blue).
+- The Chi-Rho in gold paint 2 mm proud, strokes 60 mm (3.4 px at 57.37 px/m); metallic 0.5, roughness 0.4, Cycles'
+  base at 0.55 of its colour (at 0.8 the gold blew out where the shield faces the key light).
+- Iron rim and boss at the metal standard (0.9 / 0.3, Cycles' base at half). On the back two forearm loops and a
+  carrying strap.
+
+Where he carries it (the author decides from the sheet):
+- **Riding, shooting and falling: at the saddle**, hung from its back on the horse's left haunch (Torso2 frame
+  centre (-0.33, -0.58, 0.05)), behind his leg and the bow case, hiding neither from his left. His back is taken by
+  the slung spear, and the flank behind his thigh by the bow case (left) and the quiver (right). Searched over 16
+  gallop and walk samples; checked at every rendered pose.
+- **Melee: on his left forearm**, 60 % along it from the elbow, the forearm 8 cm behind the board, the face out to
+  his left. In Sol's melee the rein fist (`build_actions.REINS_HAND`) sits in front of his belly with the forearm
+  across it; a shield there cuts through him (about 1,300 triangle pairs). So with the shield the left arm holds the
+  reins out at his left side (`HOLD`: the wrist at (0.25, -0.31, 0.34) in the saddle frame, the elbow out, back and
+  down, the hand straight on the forearm), a render-time wrap of `Actions.melee_pose` for that arm only; his reins
+  then run to that fist. His own checks on it: arms reach, left wrist 0 deg, spear/rider 0.
+
+Shield crossings (triangle pairs, worst over every pose of each state):
+
+| State | Poses | Horse | Tack and reins | Rider | Quiver, case, bow, spear |
+|---|---|---|---|---|---|
+| Gallop (saddle) | 32 | 0 | 0 | 0 | 0 |
+| Walk (saddle) | 32 | 0 | 0 | 0 | 0 |
+| Standing shot (saddle) | 32 | 0 | 0 | 0 | 0 |
+| Melee (arm) | 18 | 0 | 0 | 0 (18 where the loops wrap his forearm) | 0 |
+| Death (saddle) | 24 | 14 to 42 from phase 16 | 0 | 0 | 0 |
+
+In the death the horse falls on its left side, onto the shield: from phase 16 it lies under the horse's flank, its
+lower edge 5 to 7 cm below the ground line, hidden by the horse in the game's views.
+
 ## The review: `render_review.py`, `compose_review.py`
 
 His private atlas's camera, pivot and 57.37 px/m; his atlas renders in Workbench (`render_private_frames.py`,
 "a rough Workbench art pass"), so each frame is shown as now (Workbench), new (Workbench) and new (Cycles, where
-the metal reads). The atlas's "ride" block is the gallop; the walk is his mounted builder's review gait.
+the metal reads). New is the variant `shield`: the outfit, the cavalry bow and the shield. The atlas's "ride" block
+is the gallop; the walk is his mounted builder's review gait. The sheet adds the shield alone (red and blue, close
+up and at game scale), where he carries it, and gallop phase 1 and melee phase 8 from his left in red and in blue.
 
-Crossings of the draped skirt (triangle pairs), at the rendered poses:
+Crossings of the draped skirt (triangle pairs), at the rendered poses (variant `shield`, every pose draped in turn):
 
 | Pose | Skirt / horse | Skirt / tack |
 |---|---|---|
 | Gallop, phases 1 and 5 | 0 | 39, 47 |
-| Walk, phases 1 and 5 | 0 | 34, 24 |
-| Standing shot, phases 20 and 22 (chest turned) | 0 | 83, 107 |
+| Walk, phases 1 and 5 | 0 | 34, 67 |
+| Standing shot, phases 20 and 22 (chest turned) | 0 | 83, 77 |
+| Melee, phases 4 and 8 | 0 | 62, 71 |
 | Death: 6 (rearing), 12, 24 | 0 | 85, 0, 0 |
 
-Before the drape the skirt crossed the horse by about 140 pairs and the tack by about 540.
+Before the drape the skirt crossed the horse by about 140 pairs and the tack by about 540. The skirt/tack counts
+move by tens between runs of the same pose (the push follows the nearest face, and near-ties flip with the scene's
+turn), so read them as a range.
 
-Open for the author's OK: textures (Textures.rar), team colour (the red tunic and sleeves are the natural
-region), the skirt's swing, the atlas's layer split (the draped skirt lies on the horse), the credits.
+Open for the author's OK: textures (Textures.rar), the skirt's swing, the atlas's layer split (the draped skirt
+lies on the horse; the shield at the saddle goes with the horse), the credits. DESIGN.md now has the tunic and
+sleeves team-coloured ("Yes to the tunic and sleeves having team color"); the review does not tint them yet.
 
 ## Commands
 
@@ -74,7 +119,10 @@ From the repository root, one Blender process at a time:
 ```powershell
 $base = "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"
 pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/prepare_warrior.py prepare_warrior
-foreach ($m in "ride", "walk", "shot", "death") { foreach ($v in "new", "now") {
+foreach ($m in "ride", "walk", "shot", "death") { foreach ($v in "shield", "now") {
     pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/render_review.py "review_${m}_$v" $m $v } }
+pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/render_review.py review_lone_shield lone shield
 py -3 art/border_rider_warrior/compose_review.py
 ```
+
+The variant `new` (the outfit and the bow without the shield) still renders; the sheet uses `shield`.
