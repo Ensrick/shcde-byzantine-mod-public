@@ -42,7 +42,8 @@ import sulitsa  # noqa: E402
 KITS = {"javelin3": 3, "javelin2": 2, "javelin1": 1, "sword": 0}
 # the look (NOTES.md, "Look 2"): "1" is the one the in-game atlas was rendered with, kept until the author's OK of
 # look 2; "2" adds the war helmet, the spares in the shield hand's fist angled across the shield, the belt
-# scabbard with the sword in it in the javelin kits, the lamellar ending at the belt and the new colours.
+# scabbard with the sword in it in the javelin kits, the lamellar ending at the belt, the new colours and the ready
+# javelin carried at his right side in the javelin kit's idle (idles.install_guard; the throw starts from it).
 # VANGUARD_LOOK picks it for a run.
 LOOK = os.environ.get("VANGUARD_LOOK", "1")
 # (metallic, roughness, tone): the tone scales the node's base colour, for Cycles only (None: kept). Measured in
@@ -173,6 +174,9 @@ def install(team="sample"):
     out["metal"] = metal_look(True)
     if actions:
         import kits                               # the actions file only (core_common reads its objects)
+        if LOOK == "2":                           # the ready javelin at his right side in the guard, before the
+            import idles                          # throw is rebuilt from the guard's first pose
+            out["guard"] = idles.install_guard()
         out["kits"] = kits.install()
     for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):
         if fn not in handlers:

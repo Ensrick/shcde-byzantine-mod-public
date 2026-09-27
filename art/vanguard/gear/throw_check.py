@@ -1,6 +1,7 @@
 """The rebuilt throw (kits.throw_action, kits.throw_path) checked: it starts and ends on the idle's ready hold,
 keeps Sol's phases 13-23, moves smoothly, holds the javelin in the right fist from phase 1 to the release, and
-the javelin and the right arm stay clear of the body, the shield and the spares. Writes gear/throw_check.json.
+the javelin and the right arm stay clear of the body, the shield and the spares. Writes gear/throw_check.json (look
+1; VANGUARD_LOOK=2: gear/throw_check_look2.json, the throw rebuilt from look 2's guard).
 
   blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend \
       --python art/vanguard/gear/throw_check.py
@@ -12,6 +13,7 @@ from pathlib import Path
 
 import bpy
 import numpy as np
+from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 
 HERE = Path(__file__).resolve().parent
@@ -21,7 +23,7 @@ import core_common as c  # noqa: E402
 import gear_kit as gk  # noqa: E402
 import vanguard_gear  # noqa: E402
 
-OUT = HERE / "throw_check.json"
+OUT = HERE / ("throw_check.json" if vanguard_gear.LOOK == "1" else f"throw_check_look{vanguard_gear.LOOK}.json")
 
 
 def pose_diff(a, b):
@@ -80,8 +82,21 @@ def main():
     report["javelin_off_the_fist_mm"] = {"to_the_release": max(fist[p] for p in range(1, kits.RELEASE_PHASE)),
                                          "per_phase": fist}
     report["javelin_touches_before_release"] = touches
+    # where the point (+Z) aims: degrees off his forward (-Y), on this throw's path and on Sol's own
+    forward = Vector((0.0, -1.0, 0.0))
+    aims = {}
+    for tag, path in (("rebuilt", kits.THROW_PATH), ("sol", kits.THROW_PATH + "_Sol")):
+        c.ac.play(c.RIG, bpy.data.actions[kits.THROW if tag == "rebuilt" else kits.THROW + "_Sol"])
+        c.ac.play(c.JAVELIN, bpy.data.actions[path])
+        aims[tag] = {}
+        for phase in range(1, 33):
+            scene.frame_set(phase)
+            point = c.JAVELIN.matrix_world.to_3x3() @ Vector((0.0, 0.0, 1.0))
+            aims[tag][phase] = round(math.degrees(point.angle(forward)), 1)
+    report["point_off_forward_deg"] = aims
     OUT.write_text(json.dumps(report, indent=1), encoding="utf-8")
-    print("## throw", json.dumps({k: v for k, v in report.items() if k not in ("step_per_phase_deg",)}))
+    print("## throw", json.dumps({k: v for k, v in report.items() if k not in ("step_per_phase_deg", "point_off_forward_deg")}))
+    print("## point off forward", json.dumps(report["point_off_forward_deg"]))
 
 
 main()

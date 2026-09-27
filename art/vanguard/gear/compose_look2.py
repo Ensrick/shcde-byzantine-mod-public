@@ -1,5 +1,6 @@
 """Look 2's review sheet (look2_review.ps1's renders) as review/look2_sheet.png: the idle's guard at game scale now
-beside new; the new look's walk, throw, sword thrust and a death; the javelin count's four kits; which shaft is
+beside new from his right, the front and his left; the new look's walk, throw, sword thrust and a death; the throw
+from the front, now and new; the javelin count's four kits; which shaft is
 which in the 3-javelin kit, now and new (shafts_review.py); the team colour as the game tints it (palettes 1 and 2)
 with TeamMaskChecks' counts; close-ups of the lamellar's new edge, the colours, the grip, the belt scabbard and the
 helmet's pointed crown beside the author's reference.
@@ -33,14 +34,25 @@ TINT_KEYS = (("idle_javelin", "idle_javelin_p01_f3", "idle, front"), ("walk_jave
 # which shaft is which (shafts_review.py): the ready javelin red, the spares blue
 MARK = {"ready": (235, 45, 45), "spare B": (70, 150, 255), "spare C": (70, 150, 255)}
 SHAFTS_CAPTION = ("Which shaft is which, 3 javelins, the idle's guard at game scale shown 4x: the ready javelin red, the 2 "
-                  "spares blue (only these 3 render). The guard holds the ready one across his chest, its head over his "
-                  "left shoulder, so it can read as a third spare: now from either side, new from the front and his left")
+                  "spares blue (only these 3 render). Now the guard holds the ready one across his chest, its head by "
+                  "the spares' (it read as a third spare); new carries it at his right side, apart from them")
 
 
 def on_grey(path, scale=1, crop=True, box=None):
     with Image.open(REPO / path if not Path(path).is_absolute() else path) as src:
         im = src.convert("RGBA")
     return grey_image(im, scale, crop, box)
+
+
+def union_box(paths, pad=6):
+    """One crop box (as on_grey's `box`) holding every frame's figure, so a strip keeps one framing."""
+    boxes = []
+    for path in paths:
+        with Image.open(REPO / path) as im:
+            boxes.append(im.getchannel("A").getbbox())
+    x0, y0 = min(b[0] for b in boxes) - pad, min(b[1] for b in boxes) - pad
+    x1, y1 = max(b[2] for b in boxes) + pad, max(b[3] for b in boxes) + pad
+    return lambda im: (max(0, x0), max(0, y0), min(im.width, x1), min(im.height, y1))
 
 
 def grey_image(im, scale=1, crop=True, box=None):
@@ -101,13 +113,20 @@ def main():
     counts, passed = team_counts()
     rows = []
     cells = []
-    for view in ("front", "side", "back"):
-        cells += [(f"{view}, now", on_grey(now["game"][f"idle_{view}"], 4)),
-                  (f"{view}, new", on_grey(new["game"][f"idle_{view}"], 4))]
-    rows.append(("The idle's guard (A01) at game scale, 57.37 px/m, shown 4x: now beside new", cells))
+    for view, tag in (("his right", "idle_side"), ("front", "idle_front"), ("his left", "idle_left")):
+        cells += [(f"{view}, now", on_grey(now["game"][tag], 4)), (f"{view}, new", on_grey(new["game"][tag], 4))]
+    rows.append(("The idle's guard (A01) at game scale, 57.37 px/m, shown 4x: now beside new; new carries the ready "
+                 "javelin at his right side, in the throwing hand", cells))
     rows.append(("New, game scale, shown 4x", [(label, on_grey(new["game"][tag], 4)) for tag, label in (
         ("walk_04", "walk, phase 4"), ("throw_12", "throw cocked (12)"), ("throw_20", "throw released (20)"),
         ("thrust_12", "sword thrust (12)"), ("death_back_14", "backward death (14), 3 javelins"))]))
+    strip = [f"throw_{p:02d}" for p in (1, 4, 8, 12, 16, 20, 24, 28, 32)]
+    for name, rep in (("now", now), ("new", new)):
+        # framed on him up to the release; the javelin's later flight runs out of that frame
+        box = union_box([rep["game"][t] for t in strip if int(t[-2:]) <= 20])
+        rows.append((f"The throw, {name}, from the front at game scale shown 4x: phase 1 is the guard, 12 cocked, 20 the "
+                     f"release, 32 back on the guard", [(f"phase {int(t[-2:])}", on_grey(rep["game"][t], 4, box=box))
+                                                        for t in strip]))
     rows.append(("The javelin count, new, game scale, shown 4x: one ready in his throwing hand, the spares in the shield "
                  "hand", [(label, on_grey(new["game"][tag], 4)) for tag, label in (
                      ("idle_front", "3 javelins: 1 ready + 2 spares"), ("kit2_idle", "2 javelins: 1 ready + 1 spare"),

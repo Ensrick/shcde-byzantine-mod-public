@@ -26,6 +26,12 @@ the glance, the head) follow keyed holds in the pelvis's frame, eased between; t
 Sword_Regular_A and its recovery (retargeted): the right arm wholly, the spine, neck and head about a third
 (SWING_KEEP), eased in from the hold and back to it, the legs and the shield arm left in loop B's.
 
+Look 2 also carries the ready javelin this way in the guard (the lead, 2026-09-27: the author read the ready
+javelin, held across his chest with its head over his left shoulder by the spares' heads, as a third spare):
+install_guard() writes Vanguard_Idle_Javelin in place of Sol's (and its javelin path), both loops with
+HOLDS["javelin"] on Sol's bodies (loop B is relaxed()). vanguard_gear.install() calls it in look 2 before kits, whose
+throw starts from the idle's first pose.
+
   import idles                  # art/vanguard/gear on sys.path, after vanguard_gear.install()
   idles.build()                 # -> {action name: frames}
 """
@@ -38,6 +44,8 @@ from mathutils import Matrix, Quaternion, Vector
 import core_common as c                          # noqa: E402  (art/vanguard, on the path through kits)
 
 TAG = "vanguard_idles"
+GUARD = "Vanguard_Idle_Javelin"                  # Sol's javelin-kit idle; install_guard() writes look 2's in its place
+GUARD_TAG = "vanguard_guard"
 FRONT, RIGHT, UP = Vector((0.0, -1.0, 0.0)), Vector((-1.0, 0.0, 0.0)), Vector((0.0, 0.0, 1.0))
 
 
@@ -47,11 +55,16 @@ def uvec(fwd=0.0, right=0.0, up=0.0):
 
 # the relaxed holds, standing (m and directions in his forward, right, up; the palm point relative to the ground under
 # his pelvis): "palm" the grip's centre, "axis" the shaft's direction (the javelin's head, the sword's point),
-# "wrist" the side of the shaft his wrist is on
-HOLDS = {"javelin": {"palm": (0.20, 0.20, 1.00), "axis": (0.08, 0.05, 1.0), "wrist": (-1.0, 0.25, -0.35)},
+# "wrist" the side of the shaft his wrist is on. The javelin's palm is 0.24 m forward and 0.23 m out: at 0.20 and
+# 0.20 its shaft ran through the front of his right thigh (Sol's idle has it forward); here it clears it by 28-36 mm
+HOLDS = {"javelin": {"palm": (0.24, 0.23, 1.00), "axis": (0.08, 0.05, 1.0), "wrist": (-1.0, 0.25, -0.35)},
          "sword": {"palm": (0.10, 0.25, 0.90), "axis": (0.62, 0.12, -0.78), "wrist": (-0.3, 0.05, 1.0)}}
 DRIFT = 0.006                    # m: the relaxed fist's slow drift over loop B
-SPIN_CONE = 22.0                 # degrees: the javelin's head circles this far off its upright in the spin
+# the spin: the javelin's head circles this far off its upright (degrees), while the fist comes this far forward and
+# out (m) and lifts; with the head tipped forward and out the butt swings back and in, and at 18 degrees or more, or
+# with the fist left at his side, the shaft ran through his thigh or his lamellar
+SPIN_CONE = 14.0
+SPIN_REACH = (0.12, 0.08, 0.05)  # forward, out, up
 # how much of the donor swing's motion each region takes: the arm all of it; the spine and neck a third, since the
 # donor's cut comes with a deep crouch that, on his straight legs, folded him forward
 SWING_KEEP = {"arm_r": 1.0, "spine": 0.35, "neck": 0.3}
@@ -102,17 +115,26 @@ def solve_right(ctx, pose, point, rot):
     return c.b1.capture(rig), short
 
 
-def body_loop(ctx, kit):
-    """Sol's loop B for the kit: 16 poses (Vanguard_Idle_<Kit> phases 17-32)."""
-    action = bpy.data.actions["Vanguard_Idle_" + kit.capitalize()]
-    return c.b1.sample(ctx, action, list(range(17, 33)))
+def _sol(name):
+    """Sol's own action of that name, also while install_guard() has it renamed aside."""
+    return bpy.data.actions.get(name + "_Sol") or bpy.data.actions[name]
+
+
+def body_loop(ctx, kit, first=17):
+    """16 poses of Sol's idle for the kit from phase `first`: 17 his loop B, 1 his loop A (the guard)."""
+    return c.b1.sample(ctx, _sol("Vanguard_Idle_" + kit.capitalize()), list(range(first, first + 16)))
 
 
 def relaxed(ctx, kit):
     """Loop B relaxed: Sol's loop B body with the right arm in HOLDS[kit], drifting a few mm; 16 poses."""
+    return carried(ctx, kit, 17)
+
+
+def carried(ctx, kit, first):
+    """Sol's loop from phase `first` (body_loop) with the right arm in HOLDS[kit], drifting a few mm; 16 poses."""
     out = []
     hold = HOLDS[kit]
-    for i, body in enumerate(body_loop(ctx, kit)):
+    for i, body in enumerate(body_loop(ctx, kit, first)):
         ang = 2 * math.pi * i / 16
         drifted = dict(hold)
         drifted["palm"] = (hold["palm"][0] + DRIFT * math.sin(ang), hold["palm"][1],
@@ -146,9 +168,9 @@ def keyed_holds(ctx, kit, keys, phases):
     return out
 
 
-def _turned(hold, spin_deg, cone_deg=0.0, phase_deg=0.0, lift=0.0, fwd=0.0):
+def _turned(hold, spin_deg, cone_deg=0.0, phase_deg=0.0, lift=0.0, fwd=0.0, out=0.0):
     """`hold` with its shaft tipped `cone_deg` from its own axis toward the direction at `phase_deg` round it, the
-    shaft rolled `spin_deg` about itself, and the palm lifted `lift` m and moved `fwd` m forward."""
+    shaft rolled `spin_deg` about itself, and the palm lifted `lift` m and moved `fwd` m forward and `out` m out."""
     axis = uvec(*hold["axis"]).normalized()
     a = (uvec(fwd=1.0) - axis * uvec(fwd=1.0).dot(axis)).normalized()
     b = axis.cross(a)
@@ -157,19 +179,21 @@ def _turned(hold, spin_deg, cone_deg=0.0, phase_deg=0.0, lift=0.0, fwd=0.0):
     new_axis = (axis * math.cos(math.radians(cone_deg)) + tip * math.sin(math.radians(cone_deg))).normalized()
     wrist = Matrix.Rotation(math.radians(spin_deg), 3, new_axis) @ uvec(*hold["wrist"])
     unit = lambda v: (-v.y, -v.x, v.z)       # noqa: E731  (forward, right, up) of a world vector
-    return {"palm": (hold["palm"][0] + fwd, hold["palm"][1], hold["palm"][2] + lift), "axis": unit(new_axis),
+    return {"palm": (hold["palm"][0] + fwd, hold["palm"][1] + out, hold["palm"][2] + lift), "axis": unit(new_axis),
             "wrist": unit(wrist)}
 
 
 def spin(ctx):
-    """The javelin spin, 16 phases: the fist lifts a little and twirls the javelin from the wrist, its head drawing
-    one and a half circles SPIN_CONE degrees round the upright, and sets it back."""
+    """The javelin spin, 16 phases: the fist comes a little forward, out and up (SPIN_REACH) and twirls the javelin
+    from the wrist, its head drawing one and a half circles SPIN_CONE degrees round the upright, and sets it back."""
     hold = HOLDS["javelin"]
     keys = [(0, hold)]
+    reach_fwd, reach_out, lift = SPIN_REACH
     for i in range(2, 15):
         f = (i - 2) / 12.0
-        cone = SPIN_CONE * math.sin(math.pi * f) ** 0.6
-        keys.append((i, _turned(hold, 0.0, cone, 540.0 * f, lift=0.05 * math.sin(math.pi * f))))
+        k = math.sin(math.pi * f)
+        keys.append((i, _turned(hold, 0.0, SPIN_CONE * k ** 0.6, 540.0 * f, lift=lift * k, fwd=reach_fwd * k,
+                                out=reach_out * k)))
     keys.append((16, hold))
     return keyed_holds(ctx, "javelin", keys, 16)
 
@@ -277,29 +301,89 @@ def build():
         rig.animation_data.action, rig.animation_data.action_slot = kept
     bpy.context.scene.frame_set(frame)
     _STATE["built"] = out
-    for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):
-        if fn not in handlers:
-            handlers.append(fn)
+    _register()
     return out
 
 
+def install_guard():
+    """Look 2 (the lead, 2026-09-27, after the author read the ready javelin in the guard as a third spare): the
+    javelin kit's idle with the ready javelin carried at his right side in the throwing hand, as loop B's relaxed
+    hold carries it, in both loops: phases 1-16 (loop A, the guard) on Sol's loop A body and 17-32 on his loop B
+    body (relaxed()), each with HOLDS["javelin"] and its drift. Written in place of Sol's action and its javelin
+    path (renamed <name>_Sol until any save); vanguard_gear installs it before kits, so the throw, which starts from
+    the idle's first pose (kits.READY), is rebuilt from it. Returns {"action", "frames"}."""
+    ctx = _ctx()
+    rig = ctx.rig
+    kept = (rig.animation_data.action, rig.animation_data.action_slot) if rig.animation_data else (None, None)
+    frame = bpy.context.scene.frame_current
+    strip_guard()
+    poses = carried(ctx, "javelin", 1) + carried(ctx, "javelin", 17)
+    sol = bpy.data.actions[GUARD]
+    n = int(round(sol.frame_range[1]))              # Sol's: 32 phases and the closure
+    sol.name = GUARD + "_Sol"
+    sol_path = bpy.data.actions.get(GUARD + "_Javelin_Path")
+    if sol_path is not None:
+        sol_path.name = GUARD + "_Javelin_Path_Sol"
+    frames = list(range(1, n + 1))
+    action = c.b1.write_action(ctx, GUARD, frames, [poses[(f - 1) % 32] for f in frames])
+    c.add_grip_keys(action, frames)
+    path = c.socket_path(ctx, poses, GUARD + "_Javelin_Path", closure=0)
+    for a in (action, path):
+        a[GUARD_TAG] = 1
+        a.use_fake_user = False
+    if kept[0] is not None and kept[0] == sol:
+        kept = (action, action.slots[0])
+    if kept[0] is not None:
+        rig.animation_data.action, rig.animation_data.action_slot = kept
+    bpy.context.scene.frame_set(frame)
+    _register()
+    return {"action": action.name, "frames": n}
+
+
+def strip_guard():
+    """Sol's idle and its javelin path back in place of install_guard()'s. Returns whether it was installed."""
+    ours = [a for a in bpy.data.actions if a.get(GUARD_TAG)]
+    for action in ours:
+        name = action.name
+        sol = bpy.data.actions.get(name + "_Sol")
+        for obj in bpy.data.objects:
+            ad = obj.animation_data
+            if ad and ad.action == action:
+                ad.action = sol
+                if sol is not None:
+                    ad.action_slot = sol.slots[0]
+        bpy.data.actions.remove(action)
+        if sol is not None:
+            sol.name = name
+    return bool(ours)
+
+
 def strip():
-    """The actions built here out of bpy.data. Returns whether there were any."""
+    """The actions build() made out of bpy.data. Returns whether there were any."""
     built = [a for a in bpy.data.actions if a.get(TAG)]
     for a in built:
         bpy.data.actions.remove(a)
     return bool(built)
 
 
-_WAS = {"on": False}
+def _register():
+    for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):
+        if fn not in handlers:
+            handlers.append(fn)
+
+
+_WAS = {"on": False, "guard": False}
 
 
 @persistent
 def _before_save(_path):
     _WAS["on"] = strip()
+    _WAS["guard"] = strip_guard()
 
 
 @persistent
 def _after_save(_path):
+    if _WAS["guard"]:
+        install_guard()
     if _WAS["on"]:
         build()

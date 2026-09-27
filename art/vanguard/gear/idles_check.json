@@ -1,0 +1,283 @@
+{
+ "radius_mm": 13.0,
+ "fist_mm": 90.0,
+ "hold": {
+  "palm": [
+   0.24,
+   0.23,
+   1.0
+  ],
+  "axis": [
+   0.08,
+   0.05,
+   1.0
+  ],
+  "wrist": [
+   -1.0,
+   0.25,
+   -0.35
+  ]
+ },
+ "spin": {
+  "cone_deg": 14.0,
+  "reach_m": [
+   0.12,
+   0.08,
+   0.05
+  ]
+ },
+ "actions": {
+  "Vanguard_Idle_Javelin": {
+   "least_clearance_mm": 28.0,
+   "nearest": "Male_Peasant_Body",
+   "phases": {
+    "1": {
+     "clearance_mm": 32.8,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "2": {
+     "clearance_mm": 34.1,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "3": {
+     "clearance_mm": 35.2,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "4": {
+     "clearance_mm": 35.9,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.59
+    },
+    "5": {
+     "clearance_mm": 36.0,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.59
+    },
+    "6": {
+     "clearance_mm": 35.5,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "7": {
+     "clearance_mm": 34.6,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "8": {
+     "clearance_mm": 33.5,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "9": {
+     "clearance_mm": 32.1,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "10": {
+     "clearance_mm": 30.7,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "11": {
+     "clearance_mm": 29.4,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "12": {
+     "clearance_mm": 28.5,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "13": {
+     "clearance_mm": 28.3,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "14": {
+     "clearance_mm": 28.6,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "15": {
+     "clearance_mm": 29.7,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "16": {
+     "clearance_mm": 31.2,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "17": {
+     "clearance_mm": 32.9,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "18": {
+     "clearance_mm": 34.4,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "19": {
+     "clearance_mm": 35.5,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "20": {
+     "clearance_mm": 36.1,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.59
+    },
+    "21": {
+     "clearance_mm": 35.9,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.59
+    },
+    "22": {
+     "clearance_mm": 35.3,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "23": {
+     "clearance_mm": 34.5,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "24": {
+     "clearance_mm": 33.4,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "25": {
+     "clearance_mm": 32.1,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "26": {
+     "clearance_mm": 30.7,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "27": {
+     "clearance_mm": 29.3,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "28": {
+     "clearance_mm": 28.3,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "29": {
+     "clearance_mm": 28.0,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "30": {
+     "clearance_mm": 28.3,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "31": {
+     "clearance_mm": 29.5,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "32": {
+     "clearance_mm": 31.1,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    }
+   }
+  },
+  "Vanguard_Idle_Javelin_Spin": {
+   "least_clearance_mm": 32.2,
+   "nearest": "Male_Peasant_Body",
+   "phases": {
+    "1": {
+     "clearance_mm": 32.9,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "2": {
+     "clearance_mm": 33.0,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "3": {
+     "clearance_mm": 32.8,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "4": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.91
+    },
+    "5": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.93
+    },
+    "6": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.94
+    },
+    "7": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.94
+    },
+    "8": {
+     "clearance_mm": 39.4,
+     "nearest": "Vanguard_Javelin_Left_C",
+     "at_z_m": 0.63
+    },
+    "9": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.95
+    },
+    "10": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.95
+    },
+    "11": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.95
+    },
+    "12": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.94
+    },
+    "13": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.93
+    },
+    "14": {
+     "clearance_mm": 43.1,
+     "nearest": "Male_Peasant_Arms",
+     "at_z_m": 0.91
+    },
+    "15": {
+     "clearance_mm": 32.2,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    },
+    "16": {
+     "clearance_mm": 32.6,
+     "nearest": "Male_Peasant_Body",
+     "at_z_m": 0.6
+    }
+   }
+  }
+ }
+}

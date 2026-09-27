@@ -2,9 +2,10 @@
 run is in: VANGUARD_LOOK=1 renders "now", VANGUARD_LOOK=2 "new", into art/vanguard/_work/look2/<now|new>/ with
 <now|new>.json listing them. All his gear on, the shield in palette 1 ("sample"); nothing is saved.
 
-  - game scale (the sprite camera, 57.37 px/m): the idle's guard (A01) from the front, side and back; the walk
-    (phase 4); the throw cocked (12) and at the release (20); the sword thrust (12); the backward death (14) in the
-    3-javelin kit; the idle front in the 2-javelin kit (one spare), the 1-javelin kit (none) and the sword kit;
+  - game scale (the sprite camera, 57.37 px/m): the idle's guard (A01) from his right, the front and his left; the
+    walk (phase 4); the throw from the front at phases 1 (the guard), 4, 8, 12 (cocked), 16, 20 (the release), 24,
+    28 and 32; the sword thrust (12); the backward death (14) in the 3-javelin kit; the idle front in the
+    2-javelin kit (one spare), the 1-javelin kit (none) and the sword kit;
   - close up, on a camera of its own (the same lights): the waist (the lamellar's new edge, the belt and the
     skirt) front, side and back, the javelins, spares and shield hidden; his right arm and leg (the sleeves and
     trousers) and his lower legs (the trousers and boots), the javelin hidden; the shield hand's grip seen from
@@ -39,11 +40,11 @@ WORK = HERE.parent / "_work" / "look2" / NAME
 CFG = json.loads((REPO / "art" / "hoplite" / "sprites" / "sprite_config.json").read_text(encoding="utf-8"))
 # (tag, action, frame, javelins (3, 2, 1; 0 the sword kit), facing)
 GAME = (("idle_front", "Vanguard_Idle_Javelin", 1, 3, 3), ("idle_side", "Vanguard_Idle_Javelin", 1, 3, 1),
-        ("idle_back", "Vanguard_Idle_Javelin", 1, 3, 7), ("walk_04", "Vanguard_Walk_Javelin", 9, 3, 3),
-        ("throw_12", "Vanguard_Throw", 12, 3, 3), ("throw_20", "Vanguard_Throw", 20, 3, 3),
+        ("idle_left", "Vanguard_Idle_Javelin", 1, 3, 5), ("walk_04", "Vanguard_Walk_Javelin", 9, 3, 3),
         ("thrust_12", "Vanguard_Sword_Thrust", 12, 0, 3), ("death_back_14", "death:back", 14, 3, 3),
         ("kit2_idle", "Vanguard_Idle_Javelin", 1, 2, 3), ("kit1_idle", "Vanguard_Idle_Javelin", 1, 1, 3),
-        ("sword_idle", "Vanguard_Idle_Sword", 1, 0, 3))
+        ("sword_idle", "Vanguard_Idle_Sword", 1, 0, 3)) + tuple(
+    (f"throw_{p:02d}", "Vanguard_Throw", p, 3, 3) for p in (1, 4, 8, 12, 16, 20, 24, 28, 32))
 SIZE = 480                                   # px, the close-ups' square
 
 
