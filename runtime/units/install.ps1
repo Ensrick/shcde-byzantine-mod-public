@@ -4,6 +4,15 @@
     copy and where. Never starts the game.
 
 .DESCRIPTION
+    0. Takes the plugin's source from the commit, never from the working tree: a clean
+       git archive of HEAD (runtime\units, runtime\shared and runtime\preview\src, which the checks
+       scan) is unpacked into a new build folder under -WorkRoot, with the release build's
+       Directory.Build.props (tools\release\build_release.ps1: no local paths, no debug
+       information). Uncommitted files, such as another agent's work in progress, can never reach
+       the game, and the installed build is always a commit the release agent can package. When
+       this script already runs from such an export (the release build runs it that way), that
+       folder is the source. The unit atlases are git-ignored build outputs, so they are read from
+       the working tree's runtime\preview\out and verified against their manifests (step 2).
     1. Builds the plugin in Release from scratch (a warning fails) and the offline checks in checks\,
        then runs the checks on the source art under runtime\preview\out: catalog, saved identity
        format, Script Extender and game members, and every atlas's manifest and SHA-256.
@@ -34,6 +43,10 @@
     Where the atlases are read from. Default: runtime\preview\out. Another root is for testing the
     plan with -DryRun.
 
+.PARAMETER WorkRoot
+    Where build folders are made (one per run, never deleted, a few MB each). Default:
+    %TEMP%\shcde-byzantine-units-install.
+
 .EXAMPLE
     pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\units\install.ps1 -DryRun
 #>
@@ -41,17 +54,67 @@
 param(
     [string]$GamePath,
     [switch]$DryRun,
-    [string]$ArtRoot
+    [string]$ArtRoot,
+    [string]$WorkRoot
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
-$units = $PSScriptRoot
+$units = $PSScriptRoot # installed.json and backups\ stay here, next to rollback.ps1
 $repo = Split-Path (Split-Path $units -Parent) -Parent
 $artRoot = if ($ArtRoot) { [IO.Path]::GetFullPath($ArtRoot).TrimEnd('\') } else { Join-Path $repo 'runtime\preview\out' }
 if (-not $DryRun -and $artRoot -ne (Join-Path $repo 'runtime\preview\out')) { throw '-ArtRoot is for dry runs only.' }
-# Paths in messages and the record are shown relative to the repo when they are inside it.
+
+# 0. The build source: a clean export of HEAD, unless this script already runs from one -----------
+$exportPaths = @('runtime/units', 'runtime/shared', 'runtime/preview/src')
+$exportRoot = $null
+$commit = $null
+$liveChanges = @()
+$top = Invoke-Native 'git' @('-C', $repo, 'rev-parse', '--show-toplevel')
+if ($top.ExitCode -eq 0 -and [string]::Equals([IO.Path]::GetFullPath($top.Output.Trim()).TrimEnd('\'), $repo,
+        [StringComparison]::OrdinalIgnoreCase)) {
+    $head = Invoke-Native 'git' @('-C', $repo, 'rev-parse', '--verify', 'HEAD^{commit}')
+    if ($head.ExitCode -ne 0) { throw "Could not read HEAD:`n$($head.Output)" }
+    $commit = $head.Output.Trim()
+    $status = Invoke-Native 'git' (@('-C', $repo, 'status', '--porcelain', '--') + $exportPaths + @(':!runtime/units/installed.json'))
+    $liveChanges = @($status.Output -split "`r?`n" | Where-Object { $_ -and $_ -notlike 'warning:*' })
+    if (-not $WorkRoot) { $WorkRoot = Join-Path ([IO.Path]::GetTempPath()) 'shcde-byzantine-units-install' }
+    $run = Join-Path ([IO.Path]::GetFullPath($WorkRoot)) ($commit.Substring(0, 10) + '-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    if (Test-Path -LiteralPath $run) { throw "Build folder already exists: $run" }
+    $exportRoot = Join-Path $run 'src'
+    New-Item -ItemType Directory -Path $exportRoot -Force | Out-Null
+    $tar = Join-Path $run 'export.tar'
+    $archive = Invoke-Native 'git' (@('-C', $repo, 'archive', '--format=tar', '-o', $tar, $commit, '--') + $exportPaths)
+    if ($archive.ExitCode -ne 0) { throw "git archive failed:`n$($archive.Output)" }
+    $untar = Invoke-Native 'tar.exe' @('-xf', $tar, '-C', $exportRoot)
+    if ($untar.ExitCode -ne 0) { throw "Could not unpack the export:`n$($untar.Output)" }
+    [IO.File]::WriteAllText((Join-Path $exportRoot 'Directory.Build.props'), @'
+<Project>
+  <!-- Written by runtime/units/install.ps1 into its build export only, as tools/release/build_release.ps1
+       does for a release: no local paths and no debug information in the DLL. -->
+  <PropertyGroup>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+</Project>
+'@, $Utf8NoBom)
+    $source = Join-Path $exportRoot 'runtime\units'
+    Write-Host "Build source: commit $commit, a clean git archive of $($exportPaths -join ', ') in $run."
+    if ($liveChanges.Count -gt 0) {
+        Write-Host ("Uncommitted changes in the working tree are left out:`n  " + ($liveChanges -join "`n  "))
+    }
+}
+else {
+    # Already an export: tools\release\build_release.ps1 runs this script from its own git archive.
+    $source = $units
+    Write-Host "Build source: this folder ($units), which is not the repo's working tree."
+}
+# Paths in messages and the record: the commit's files as @<commit>:<path>, the repo's by path.
 function Show-Path([string]$path) {
+    if ($exportRoot -and $path.StartsWith($exportRoot + '\', [StringComparison]::OrdinalIgnoreCase)) {
+        return '@' + $commit.Substring(0, 10) + ':' + $path.Substring($exportRoot.Length + 1)
+    }
     if ($path.StartsWith($repo + '\', [StringComparison]::OrdinalIgnoreCase)) { $path.Substring($repo.Length + 1) } else { $path }
 }
 
@@ -63,18 +126,18 @@ $extenderVersion = (Get-Content -LiteralPath $extenderInfo -Raw | ConvertFrom-Js
 
 # 1. Build from scratch and run the offline checks ------------------------------------------------
 Write-Host 'Building the plugin (Release, warnings are errors)...'
-$build = Invoke-Native 'dotnet' @('build', (Join-Path $units 'ByzantineUnits.csproj'), '-c', 'Release', '-nologo',
+$build = Invoke-Native 'dotnet' @('build', (Join-Path $source 'ByzantineUnits.csproj'), '-c', 'Release', '-nologo',
     '--no-incremental', "-p:GameDir=$($paths.Game)")
 if ($build.ExitCode -ne 0) { throw "The plugin build failed:`n$($build.Output)" }
 if ($build.Output -notmatch '(?m)^\s*0 Warning\(s\)') { throw "The plugin build reported warnings:`n$($build.Output)" }
 Write-Host 'Building and running the offline checks...'
-$checksBuild = Invoke-Native 'dotnet' @('build', (Join-Path $units 'checks\UnitsChecks.csproj'), '-c', 'Release', '-nologo', '--no-incremental')
+$checksBuild = Invoke-Native 'dotnet' @('build', (Join-Path $source 'checks\UnitsChecks.csproj'), '-c', 'Release', '-nologo', '--no-incremental')
 if ($checksBuild.ExitCode -ne 0 -or $checksBuild.Output -notmatch '(?m)^\s*0 Warning\(s\)') {
     throw "The checks build failed or warned:`n$($checksBuild.Output)"
 }
-$checksDll = Join-Path $units 'checks\bin\Release\net9.0\UnitsChecks.dll'
+$checksDll = Join-Path $source 'checks\bin\Release\net9.0\UnitsChecks.dll'
 function Invoke-Checks([string]$root, [string]$layout) {
-    $result = Invoke-Native 'dotnet' @($checksDll, $paths.Game, $units, $root, $layout)
+    $result = Invoke-Native 'dotnet' @($checksDll, $paths.Game, $source, $root, $layout)
     if ($result.ExitCode -ne 0 -or $result.Output -notmatch 'ALL CHECKS PASSED') {
         throw "The offline checks failed ($layout art):`n$($result.Output)"
     }
@@ -83,7 +146,7 @@ function Invoke-Checks([string]$root, [string]$layout) {
 $checks = Invoke-Checks $artRoot 'source'
 $passed = ([regex]::Matches($checks.Output, '(?m)^PASS ')).Count
 
-$info = Get-Content -LiteralPath (Join-Path $units 'info.json') -Raw | ConvertFrom-Json
+$info = Get-Content -LiteralPath (Join-Path $source 'info.json') -Raw | ConvertFrom-Json
 $pluginVersion = [regex]::Match($checks.Output, 'BepInPlugin\(ByzantineUnits, ([0-9.]+)\)').Groups[1].Value
 if ($pluginVersion -ne $info.Version) { throw "Version mismatch: the plugin says '$pluginVersion', info.json says '$($info.Version)'." }
 
@@ -107,9 +170,9 @@ function Add-ToPlan([string]$source, [string]$relative, [string]$expected) {
     if ($expected -and $sha -ne $expected.ToUpperInvariant()) { throw "$source changed since the checks: it no longer matches its manifest." }
     $plan.Add([pscustomobject]@{ path = $relative; sha256 = $sha; bytes = (Get-Item -LiteralPath $source).Length; source = $source })
 }
-Add-ToPlan (Join-Path $units 'bin\Release\net481\ByzantineUnits.dll') 'ByzantineUnits.dll' $null
-Add-ToPlan (Join-Path $units 'info.json') 'info.json' $null
-foreach ($asset in @(Get-ChildItem -LiteralPath (Join-Path $units 'assets') -File -Filter '*.png' | Sort-Object Name)) {
+Add-ToPlan (Join-Path $source 'bin\Release\net481\ByzantineUnits.dll') 'ByzantineUnits.dll' $null
+Add-ToPlan (Join-Path $source 'info.json') 'info.json' $null
+foreach ($asset in @(Get-ChildItem -LiteralPath (Join-Path $source 'assets') -File -Filter '*.png' | Sort-Object Name)) {
     Add-ToPlan $asset.FullName "assets\$($asset.Name)" $null
 }
 
@@ -185,7 +248,7 @@ $totalMegabytes = [math]::Round((($plan | Measure-Object -Property bytes -Sum).S
 
 if ($DryRun) {
     Write-Host ''
-    Write-Host "DRY RUN: $($info.Name) $($info.Version). Build: 0 warnings. Offline checks: $passed passed, 0 failed."
+    Write-Host "DRY RUN: $($info.Name) $($info.Version) from commit $(if ($commit) { $commit } else { '(export)' }). Build: 0 warnings. Offline checks: $passed passed, 0 failed."
     Write-Host "Would copy $($plan.Count) files ($totalMegabytes MB) into $($paths.Target):"
     foreach ($p in $plan) { Write-Host ("  {0,-62} <- {1}" -f $p.path, (Show-Path $p.source)) }
     Write-Host 'Per unit:'
@@ -214,8 +277,6 @@ $hadInstall = Test-Path -LiteralPath $paths.Target
 $configExists = Test-Path -LiteralPath $paths.ConfigFile
 # The config is ours unless it existed before our first install.
 $configExistedBefore = if ($previous -and $previous.installed) { [bool]$previous.config.existedBeforeFirstInstall } else { $configExists }
-$git = Invoke-Native 'git' @('-C', $repo, 'rev-parse', 'HEAD')
-$gitDirty = Invoke-Native 'git' @('-C', $repo, 'status', '--porcelain', '--', 'runtime/units', ':!runtime/units/installed.json')
 
 $before = Get-OthersFingerprint $paths
 $backup = New-BackupFolder 'install'
@@ -263,8 +324,13 @@ $record = [ordered]@{
     installedAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
     game = $paths.Game
     scriptExtender = $extenderVersion
-    sourceCommit = $git.Output.Trim()
-    uncommittedSourceChanges = @($gitDirty.Output -split "`r?`n" | Where-Object { $_ })
+    sourceCommit = $commit
+    builtFrom = $(if ($exportRoot) { "git archive $commit -- $($exportPaths -join ' ')" } else { 'an export (not the working tree)' })
+    buildFolder = $(if ($exportRoot) { Split-Path $exportRoot -Parent } else { $source })
+    # The build comes from the commit, so it carries no uncommitted source by construction; working
+    # tree changes that existed at install time are listed as left out.
+    uncommittedSourceChanges = @()
+    workingTreeChangesLeftOut = $liveChanges
     pluginFolder = 'BepInEx\plugins\ByzantineUnits'
     files = @($plan | ForEach-Object { [ordered]@{ path = $_.path; sha256 = $_.sha256; bytes = $_.bytes } })
     units = $unitSummaries
@@ -292,4 +358,4 @@ if ($hadInstall) { Write-Host "The earlier install was moved to $moved." }
 Write-Host "Build: 0 warnings. Offline checks: $passed passed on the source art, $installedPassed on the installed folder."
 if ($changed.Count -eq 0) { Write-Host "Other plugins and configs: $($after.Count) files compared, none changed." }
 else { Write-Warning ("Files outside this plugin changed during the install (not by this script):`n" + ($changed -join "`n")) }
-Write-Host 'Recorded in runtime\units\installed.json. The game was not started. Undo: runtime\units\rollback.ps1'
+Write-Host ("Installed from commit {0}. Recorded in runtime\units\installed.json. The game was not started. Undo: runtime\units\rollback.ps1" -f $(if ($commit) { $commit } else { '(export)' }))
