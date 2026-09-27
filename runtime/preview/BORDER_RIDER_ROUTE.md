@@ -25,9 +25,10 @@ Horse Archer tool under that name would place an ordinary Horse Archer.
 
 The art in `art/border_rider/` is a rough draft. Its private packer must emit
 both `pageN.png`, `pageN_m.png`, `frames.tsv`, and `manifest.json` directories.
-The horse mask is currently neutral brown and the rider team mask is still a
-rough-art limitation. Existing native Horse Archers use coat color by unit
-slot and team color on the rider; the candidate has not yet replicated that.
+The horse mask is neutral brown. A 0.76-strength mask now selects the rider's
+pale skirt and cloth sleeves, leaving skin and equipment neutral. Existing
+native Horse Archers use coat color by unit slot and team color on the rider;
+coat variants and the extreme independent aiming turn still need live QA.
 
 After both atlases pass the exact slot checks, stage them under
 `runtime/preview/out/units/BorderRider/` and run the preview build and offline

@@ -23,10 +23,57 @@ rough-carrier limitation, not an atlas slot or camera error: changing the
 single upper-body shot sprite to favour one horse heading necessarily changes
 the other seven pairings.
 
-Keep the current source/slot choice until live QA can capture moving and
-standing fire at 135° and 180° relative target angles. Inspect draw, full
-draw, release and recovery at the true game cadence. If the twist is too
-obvious, the clean solution requires a runtime direction-pair variant or a
-different targeting/horse-turn rule; neither is a safe 2D-only adjustment to
-this first package. Preserve the existing 2,848-slot and common-pivot package
-while evaluating those options.
+## Native control, measured offline
+
+`review_native_split.py` reads the *installed* Firefly `resources.assets` and
+recomposes the native standing-shot horse phase 14 (slots 1048–1055) with the
+native drawn-bow rider phase 20 (slots 424–431) at each Sprite's actual
+64 px/unit pivot. It saves the 8×8 sheet under ignored `_work/` only; **do not
+commit or share that image**. This read-only comparison shows how the stock
+assets look when the target-facing upper body turns independently of the
+mount, including the eight opposite-heading pairings allowed by the carrier
+slot contract. It does not show how often those pairings occur in play. The native sprite
+usually keeps the bow lower and hides the waist join with a compact seated
+silhouette. Our high bow and back-slung spear make the turn more noticeable,
+but the cause is the same two-layer rule, not our frame mapping or camera.
+
+Run the reference survey with the bundled Python 3.12 and the local UnityPy
+dependencies from the Ranger prototype; no game process is launched:
+
+```powershell
+$py = 'C:\Users\danjo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+& $py art/border_rider/review_native_split.py
+```
+
+## Decision and smallest safe route
+
+Keep the reviewed 2,848-slot package as the baseline. A global edit to any
+one of the eight rider shot facings changes all eight horse pairings; rotating
+the horse sprite to the target would misrepresent its movement, and clamping
+the rider's bow direction would misrepresent the projectile. None is a safe
+art-only fix. The stock comparison also shows that some reverse shooting is
+intended, so the static sheet alone does not justify a second atlas.
+
+First, have the author live-test one exact-tagged Border Rider beside an
+ordinary Horse Archer while both shoot at 90°, 135° and 180° to their mount's
+heading, standing and moving. Capture the draw, held aim, release and recovery
+at the true game cadence. Log the same update's `file1/image1`, `file2/image2`,
+unit global ID, movement heading and target heading. Record whether the mount
+actually maintains each severe angle or turns before firing. This settles
+both visual severity and real frequency without changing player-visible art.
+
+If those shots are unacceptable, render an **optional private** upper-rider
+variant atlas for the severe relative facings only: 16 pairs at ±135° and 8
+opposite pairs, each with all 32 shot phases (768 frames). Its sprites must
+share the baseline ground pivot, bow release phase, team mask and seated waist
+height. At runtime, an exact-tagged `byzantine:border_rider` visual can select
+the variant using the *same* `Chimp` snapshot's horse slot and rider shot slot;
+the normal 2,848-slot atlas stays untouched. For the rider, phase is
+`(image2 - 1 - 272) / 8` and target facing is `(image2 - 1 - 272) % 8` in
+slots 272–527. The horse facing is `(image1 - 1 - base) % 8`, with base 944
+for standing shots or 272 for moving shots. Verify those ranges and both GM
+files (199/194) before substituting. Refresh when *either* layer changes so a
+moving mount cannot leave a stale upper-body variant. Ordinary Horse Archers
+must never use this path; a missing variant or other mod's changed stock
+sprite must fall back to the present exact-tagged baseline. Implement this
+only after the live trace and a small native-pixel draw/release proof pass.
