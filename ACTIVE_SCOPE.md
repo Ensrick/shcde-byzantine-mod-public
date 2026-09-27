@@ -5,8 +5,8 @@ The author narrowed this Codex work to these three subjects on 2026-09-26. Claud
 ## Hoplite
 
 - **Installed candidate:** the exact-identity v0.1.5 preview has the 0.90-scale, subdued team-colour main atlas, brown padded short outer skirt, smaller chest arrow, Greek voice DAT, and optional verified-purchase bridge. It is not yet accepted in game. Ordinary Pikemen must remain unchanged.
-- **Separate staged art:** all-facing B4 alert, corrected relaxed rest, and the verified 256-slot private jog atlas have strict offline checks, but have not been installed. The installer can select alert/rest independently after the baseline is reviewed. The jog has no runtime route yet. A private B4 dig atlas is being rendered separately.
-- **Still open:** a measured solo/group movement gate for jog; dig atlas and live route; ladder climbing permission and art; smoother/longer attacks; helmet shine; victory-button live check. The source-only art and measured routes are in `art/hoplite/REVIEW_2026-09-26.md` and `runtime/preview/HOPLITE_JOG_SPEED_ROUTE.md`.
+- **Separate staged art:** all-facing B4 alert, corrected relaxed rest, verified 256-slot private jog, and verified 120-slot B4 dig atlas pass offline checks. None has been installed. The installer can select alert, rest, or dig independently after the baseline is reviewed. The jog has no runtime route yet; the dig route is source-complete but needs live dig/fill QA.
+- **Still open:** a measured solo/group movement gate for jog; live dig/fill trace; ladder climbing permission and runtime; smoother/longer attacks; helmet shine; victory-button live check. The source-only art and measured routes are in `art/hoplite/REVIEW_2026-09-26.md`, `runtime/preview/HOPLITE_JOG_SPEED_ROUTE.md`, and `runtime/preview/HOPLITE_DIG_RUNTIME_ROUTE.md`.
 - **Next live acceptance:** place one tagged Hoplite beside an ordinary Pikeman; verify graphics, team colours, Greek speech, recruitment payment, transformation, and save/load. Review each later animation track one at a time. Do not launch the game for this automatically.
 
 ## Border Rider
