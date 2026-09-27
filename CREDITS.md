@@ -16,6 +16,7 @@ Each applies once renders of it ship with the mod.
 | "Javelin Medieval" | diolator (https://www.cgtrader.com/designers/diolator) | https://www.cgtrader.com/free-3d-models/military/other/throwing-weapon-medieval | CGTrader Royalty Free License (No AI) | The Vanguard's javelins (the sulitsa): the one in his throwing hand, the spares in his shield hand and the one he throws, rendered into the unit's sprites |
 | "Recurve Bow" | formidabelt (https://www.cgtrader.com/designers/formidabelt) | https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc | CGTrader Royalty Free License (No AI) | The Sentinel's bow and arrows: the bow in his hand, the arrow he draws and the arrows in his quiver, rendered into the unit's sprites |
 | "Magpie" | Tom McGrath (https://sketchfab.com/TomMcGrath) | https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859 | Sketchfab Free Standard | The Vanguard's sword, rendered into the unit's sprites |
+| "Kite Shield / Каплевидный Щит" | mypPi (https://sketchfab.com/mypPi) | https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Vanguard's kite shield, rendered into the unit's sprites |
 | "Medieval mace, shield and helmet." | sheffrator (https://sketchfab.com/sheffrator) | https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Cataphract's helmet with its face mask and scale aventail, rendered into the unit's sprites |
 
 Our changes to Cyril43's axe:
@@ -43,7 +44,8 @@ Our changes to the mace:
 
 Our changes to the javelin:
 - rescaled uniformly to 1.71 m;
-- its one grey material replaced by wood on the shaft and iron on the head.
+- its one grey material replaced by wood on the shaft and iron on the head;
+- a leather grip binding, 31 mm across, where the hands hold it.
 
 Our changes to the recurve bow and its arrow:
 - the bow rescaled to 1.20 m tip to tip, the arrow to 0.73 m;
@@ -55,6 +57,14 @@ Our changes to the recurve bow and its arrow:
 Our changes to the Magpie sword:
 - its grip made round, 31 mm across, from the pommel to the guard, and the ring round the grip removed;
 - only its colour texture kept, at a lower resolution.
+
+Our changes to mypPi's kite shield:
+- rescaled to 1.17 m from point to top;
+- its leather and wood (the face, the back, the arm pad and the straps) turned a neutral grey that the
+  game tints in the team's colour, keeping their grain as light and shade;
+- a steel sheen added to the rim, the boss and the rivets over their own colours;
+- only its colour textures kept, at a lower resolution;
+- slung on the unit's back, shown without its arm straps.
 
 Our changes to sheffrator's helmet:
 - only the helmet used, not the set's mace or shield;
