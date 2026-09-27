@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 static class Program
 {
@@ -75,6 +76,14 @@ static class Program
         Check(!LordAppearanceData.TryAIKey(" " + LordAppearanceData.IsaacKey, out _), "AI key whitespace");
         for (int i = -1; i <= 8; i++)
             Check(LordAppearanceData.IsNativeLordType(i) == (i >= 0 && i <= 7), "native LordType " + i);
+        Check(LordAppearanceData.ByzantineBaseLordType == 0 &&
+              LordAppearanceData.CrusaderTileCommand == -18 &&
+              !LordAppearanceData.UsesMosqueBuildings(LordAppearanceData.ByzantineBaseLordType),
+              "Byzantine uses native Crusader cathedral base");
+        foreach (int type in new[] { 1, 2, 6, 7 })
+            Check(LordAppearanceData.UsesMosqueBuildings(type), "Arabic or Bedouin mosque type " + type);
+        foreach (int type in new[] { 0, 3, 4, 5 })
+            Check(!LordAppearanceData.UsesMosqueBuildings(type), "Crusader cathedral type " + type);
         foreach (int command in new[] { -18, -19, -199, -198, -197, -196, -195, -194 })
             Check(LordAppearanceData.IsNativeTileCommand(command), "stock tile " + command);
         foreach (int command in new[] { -18, -19, -199, -197, -196, -195, -194 })
@@ -86,6 +95,16 @@ static class Program
               "unlocked Scribe tile clears Byzantine choice");
         Check(!LordAppearanceData.AppliesNativeLordChoice(-17, true),
               "non-Lord click does not clear Byzantine choice");
+        Check(!LordAppearanceData.ClearsByzantineChoice(-18, true, true, true),
+              "internal Crusader base command preserves Byzantine choice");
+        Check(LordAppearanceData.ClearsByzantineChoice(-18, true, true, false),
+              "player Crusader choice clears Byzantine choice");
+        Check(LordAppearanceData.ClearsByzantineChoice(-19, true, true, true),
+              "another native command still clears during base transition");
+        Check(!LordAppearanceData.ClearsByzantineChoice(-19, true, false, false),
+              "multiplayer native choice preserves single-player preference");
+        Check(!LordAppearanceData.ClearsByzantineChoice(-198, false, true, false),
+              "locked Scribe prompt preserves Byzantine choice");
         foreach (int command in new[] { -17, -193, -1900, 0, 8 })
             Check(!LordAppearanceData.IsNativeTileCommand(command), "non-Lord tile " + command);
         foreach (int gm in new[] { 100, 205, 226, 227, 228, 230, 231, 232 })
@@ -110,12 +129,13 @@ static class Program
         duplicate[1680] = (256, true);
         Check(!LordAppearanceData.IsCompleteAtlas(duplicate), "alternate slot overflow");
 
-        // The private choice must not extend or write the engine's 0-7 setting.
+        // The private choice must use the game's native Lord command rather than
+        // assigning a ninth LordType or sending an unguarded engine action.
         string source = File.ReadAllText(Path.Combine("runtime", "preview", "src", "LordOptionsSelector.cs")) +
                         File.ReadAllText(Path.Combine("runtime", "preview", "src", "LordAppearanceRoute.cs"));
-        Check(!source.Contains("Settings_LordType =") &&
+        Check(!Regex.IsMatch(source, @"Settings_LordType\s*=(?!=)") &&
               !source.Contains("GameActionCommand.LordType"),
-              "Byzantine choice writes native LordType");
+              "Byzantine choice writes LordType outside native Options");
         Console.WriteLine("LORD_ROUTE_CHECKS_OK " + checks);
     }
 }

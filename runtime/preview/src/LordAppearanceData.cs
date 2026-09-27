@@ -29,6 +29,10 @@ namespace ByzantinePreview
     internal static class LordAppearanceData
     {
         internal const int MaxTags = 8;
+        // The game's building UI uses lord_Type 1/2/6/7 for mosque names and
+        // sketches. Byzantine art uses the native Crusader type for cathedrals.
+        internal const int ByzantineBaseLordType = 0;
+        internal const int CrusaderTileCommand = -18;
         // The game takes custom lordName from the local package folder name. Keep these
         // Windows-folder-safe and require the complete registered name, not a suffix.
         internal const string IsaacKey = "Byzantine_Isaac_II_Angelos";
@@ -51,6 +55,10 @@ namespace ByzantinePreview
 
         internal static bool IsNativeLordType(int value) => value >= 0 && value <= 7;
 
+        internal static bool UsesMosqueBuildings(int nativeLordType) =>
+            nativeLordType == 1 || nativeLordType == 2 ||
+            nativeLordType == 6 || nativeLordType == 7;
+
         internal static bool IsNativeTileCommand(int value)
         {
             switch (value)
@@ -66,6 +74,14 @@ namespace ByzantinePreview
         // signup prompt without changing the native LordType, so it must not clear our overlay.
         internal static bool AppliesNativeLordChoice(int command, bool scribeUnlocked) =>
             IsNativeTileCommand(command) && (command != -198 || scribeUnlocked);
+
+        // The Byzantine tile forwards the Crusader command through the native UI so
+        // the game saves and sends LordType 0. That internal click must not clear the
+        // separate Byzantine appearance choice.
+        internal static bool ClearsByzantineChoice(int command, bool scribeUnlocked,
+            bool singlePlayer, bool internalCrusaderBaseClick) =>
+            singlePlayer && !(internalCrusaderBaseClick && command == CrusaderTileCommand) &&
+            AppliesNativeLordChoice(command, scribeUnlocked);
 
         internal static bool IsLordGM(int gm)
         {

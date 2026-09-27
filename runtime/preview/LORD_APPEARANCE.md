@@ -4,9 +4,10 @@ The Lord carrier analysis in
 [CARRIER_LORD.md](../../art/hoplite/CARRIER_LORD.md) shows why a ninth native
 LordType value is unsafe: the engine's appearance switch recognizes only 0-7
 and rewrites the Lord GM file on every update. It also shows that all eight
-native Lord GM files use the same 1,936-slot layout. This route leaves
-LordType 0-7 alone and draws the private Byzantine atlas for one exact Lord
-unit after the stock draw.
+native Lord GM files use the same 1,936-slot layout. This route keeps LordType
+within the stock 0-7 range and draws the private Byzantine atlas for one exact
+Lord unit after the stock draw. The Byzantine player choice uses native
+Crusader LordType 0 as its building style.
 
 ## Guarded runtime route
 
@@ -25,8 +26,10 @@ unit after the stock draw.
   Lord portrait grid. Its image is cropped from our own native-size Lord sprite;
   `BYZ` text is the fallback if the portrait is absent. The game shows this
   grid in pregame single-player Options and collapses it while a simulation is
-  running. Clicking the tile saves the BepInEx player preference for the next
-  Lord creation; a saved game's exact Lord tag is persisted separately. A
+  running. Clicking the tile first applies the game's normal Crusader choice,
+  which saves and sends LordType 0, then saves the BepInEx Byzantine appearance
+  preference for the next Lord creation. A saved game's exact Lord tag is
+  persisted separately. A
   successful click on any of the eight native Lord choices clears the private
   choice after the game's usual LordType action. The button is hidden in
   multiplayer until appearance choice can be synchronized across clients.
@@ -41,6 +44,18 @@ unit after the stock draw.
   The native Scribe tile is locked until newsletter signup. Opening its signup
   prompt does not change LordType and must leave a Byzantine choice selected;
   selecting Scribe after unlock clears the private choice like the other tiles.
+  An internal Crusader command from the Byzantine tile is guarded so it does
+  not clear the Byzantine preference. A direct player click on Crusader does
+  clear it. A Byzantine preference left by an older profile is reconciled to
+  LordType 0 in the frontend before a new single-player map starts. While
+  Byzantine is selected, the underlying Crusader portrait uses its normal
+  border so the Options page shows one selected portrait.
+- The game's `HUD_Buildings` and `HUD_Main` logic branches on native
+  `lord_Type`: Arabic types 1 and 6 and Bedouin types 2 and 7 show mosque names,
+  sketches and tooltips. Crusader type 0 uses church/cathedral content, as do
+  the other non-Arabic stock types 3-5. The private sprite route changes only
+  the chosen Lord's appearance; type 0 for Byzantine keeps cathedral buildings
+  while retaining the existing Arabic/Bedouin choices.
 - [PreviewPlugin.cs](src/PreviewPlugin.cs), [PreviewArt.cs](src/PreviewArt.cs)
   and [SpriteSwap.cs](src/SpriteSwap.cs) load the Lord atlas only after a
   complete-table preflight, and keep it separate from the carrier-wide GM
@@ -113,7 +128,10 @@ Lord route, then run this local in-game QA sequence:
 1. Before starting a single-player match, open Options and inspect the 60×60
    ninth tile and selection styling. Hover all eight stock portraits: their names
    should appear, then Byzantine should return on pointer leave. Clicking the
-   locked Scribe tile should open its prompt without clearing Byzantine.
+   locked Scribe tile should open its prompt without clearing Byzantine. Choose
+   Arabic or Bedouin, then Byzantine: the next match should offer cathedrals.
+   Directly choose Arabic or Bedouin again and confirm their mosque names and
+   sketches return.
 2. In separate pregame trials, choose each available native Lord type 0–7 and
    then the Byzantine tile before starting the match. Unlock Scribe before its
    native-type trial; otherwise use its locked-prompt test in step 1. With a
