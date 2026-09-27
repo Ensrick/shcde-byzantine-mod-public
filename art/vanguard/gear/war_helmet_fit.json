@@ -1,0 +1,52 @@
+{
+ "scale": 1.62,
+ "offset_m": [
+  -0.00182,
+  0.13738,
+  0.0147
+ ],
+ "bone": "Head",
+ "margin_m": 0.004,
+ "placed": "the brim band's centre at his bowl's rim centre, moved 0.035 m up and -0.000 m forward",
+ "rim_centre_bone_m": [
+  -0.00182,
+  0.10238,
+  0.0147
+ ],
+ "head_clearance_mm_at_idle": 4.3,
+ "size_m_at_idle": [
+  0.2219,
+  0.2136,
+  0.3311
+ ],
+ "candidates_tested": 6069,
+ "per_pose": {
+  "idle A01": {
+   "head_clearance_mm": 4.3,
+   "head_crossing_pairs": 0
+  },
+  "walk 04": {
+   "head_clearance_mm": 4.3,
+   "head_crossing_pairs": 0
+  },
+  "throw 12": {
+   "head_clearance_mm": 4.2,
+   "head_crossing_pairs": 0
+  },
+  "throw 20": {
+   "head_clearance_mm": 4.4,
+   "head_crossing_pairs": 0,
+   "outfit_crossing_pairs": {
+    "Male_Peasant_Body": 6
+   }
+  },
+  "thrust 12": {
+   "head_clearance_mm": 4.4,
+   "head_crossing_pairs": 0
+  },
+  "death back 14": {
+   "head_clearance_mm": 3.9,
+   "head_crossing_pairs": 0
+  }
+ }
+}

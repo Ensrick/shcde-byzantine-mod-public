@@ -1,0 +1,198 @@
+"""The PolyNex war helmet on the Vanguard, for the author's review (his candidate: it stops here until his OK).
+Rendered in Cycles as the in-game atlas renders (the sprite rig: art/hoplite/sprites/sprite_config.json, its
+camera at 57.37 px/m, its lights and samples), with all his gear on (vanguard_gear) and the shield in palette 1:
+  - the idle's guard (A01) from the front, the side and the back (facings 3, 1 and 7), his helmet now and the
+    war helmet (war_helmet.install);
+  - the war helmet in the throw (phase 12, the cock), the sword thrust (phase 12, the contact) and the backward
+    death (phase 14), from the front;
+  - his face and the helmet close up (640 px/m), front and three-quarter, now and with the war helmet.
+On every game-scale render of the war helmet it counts its pixels at 250 or more in any channel (a flat mask
+of its two steels). Nothing is saved; the Vanguard's committed render inputs are not touched.
+
+Writes the renders to art/vanguard/_work/war_helmet/ and gear/war_helmet_review.json, which
+compose_war_helmet.py lays out as review/war_helmet_sheet.png.
+
+  blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend \
+      --python art/vanguard/gear/war_helmet_review.py
+  py -3 art/vanguard/gear/compose_war_helmet.py
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Vector
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(REPO / "art" / "hoplite" / "sprites"))
+import core_common as c  # noqa: E402
+import gear_kit as gk  # noqa: E402
+import render_sprites as rs  # noqa: E402
+import vanguard_gear  # noqa: E402
+import war_helmet  # noqa: E402
+
+WORK = HERE.parent / "_work" / "war_helmet"
+OUT = HERE / "war_helmet_review.json"
+CFG = json.loads((REPO / "art" / "hoplite" / "sprites" / "sprite_config.json").read_text(encoding="utf-8"))
+BLOWN = 250
+CLOSE_PPM = 640.0
+IDLE = ("Vanguard_Idle_Javelin", 1, 3)                        # action, frame, javelins
+FACINGS = (("front", 3), ("side", 1), ("back", 7))
+ACTIONS = (("throw, phase 12 (the cock)", "Vanguard_Throw", 12, 3),
+           ("sword thrust, phase 12 (the contact)", "Vanguard_Sword_Thrust", 12, 0),
+           ("backward death, phase 14", "Vanguard_Death_Back", 14, 0))
+
+
+def render(path):
+    """Renders to `path`; returns it relative to the repo (as the report records it)."""
+    bpy.context.scene.render.filepath = str(path)
+    bpy.ops.render.render(write_still=True)
+    return Path(path).relative_to(REPO).as_posix()
+
+
+def pixels(path):
+    img = bpy.data.images.load(str(REPO / path), check_existing=False)
+    w, h = img.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(px)
+    bpy.data.images.remove(img)
+    return px.reshape(h, w, 4)
+
+
+def mask(path, helmet):
+    """The war helmet's pixels red, all else black: Workbench, flat material colours, no antialiasing."""
+    scene = bpy.context.scene
+    kept = {m.name: tuple(m.diffuse_color) for m in bpy.data.materials}
+    ours = {m.name for m in helmet.data.materials}
+    for m in bpy.data.materials:
+        m.diffuse_color = (1.0, 0.0, 0.0, 1.0) if m.name in ours else (0.0, 0.0, 0.0, 1.0)
+    scene.render.engine = "BLENDER_WORKBENCH"
+    scene.display.render_aa = "OFF"
+    sh = scene.display.shading
+    sh.light, sh.color_type = "FLAT", "MATERIAL"
+    sh.show_shadows = sh.show_specular_highlight = False
+    scene.render.film_transparent = True
+    try:
+        return render(path)
+    finally:
+        for m in bpy.data.materials:
+            m.diffuse_color = kept[m.name]
+        rs.setup_render(CFG, CFG["render"]["samples"])
+
+
+def blown(shot, m):
+    img, msk = pixels(shot), pixels(m)
+    sel = (msk[..., 0] > 0.5) & (msk[..., 1] < 0.5) & (msk[..., 3] > 0.5)
+    vals = img[..., :3].max(axis=2)
+    return {"helmet_pixels": int(sel.sum()), "blown": int((sel & (vals >= BLOWN / 255.0)).sum()),
+            "brightest": round(float(vals[sel].max()) * 255) if sel.any() else 0}
+
+
+def pose(action, frame, javelins):
+    """The frame posed with its props as the Vanguard's own render scripts show them (render_core.py,
+    render_vanguard.py, render_melee_b3.py)."""
+    import kits
+    melee = bpy.data.objects["Vanguard_Kite_Shield_Melee"]
+    copies = [o for o in bpy.data.objects if o.name.startswith("Vanguard_Death_") and o.type == "MESH"]
+    for o in copies:
+        o.hide_render = True
+    melee.hide_render = True
+    c.ac.play(c.RIG, bpy.data.actions[action])
+    if action.startswith("Vanguard_Death"):
+        spec = kits.death("back", "sword")
+        for o in (c.SHIELD, c.SWORD, c.JAVELIN, *c.SPARES):
+            o.hide_render = True
+        for key, name in spec["props"].items():
+            copy = bpy.data.objects["Vanguard_Death_" + key.capitalize()]
+            c.ac.play(copy, bpy.data.actions[name])
+            copy.hide_render = False
+    elif action == "Vanguard_Sword_Thrust":
+        kits.show(0)
+        c.SHIELD.hide_render = True                  # the rebuilt attacks' own shield, on its own path
+        melee.hide_render = False
+        c.ac.play(melee, bpy.data.actions["Vanguard_Kite_Shield_Melee_Path"])
+    else:
+        path = "Vanguard_Throw_Javelin_Path" if action == "Vanguard_Throw" else action + "_Javelin_Path"
+        c.ac.play(c.JAVELIN, bpy.data.actions[path])
+        kits.show(javelins)
+    bpy.context.scene.frame_set(frame)
+
+
+def main():
+    WORK.mkdir(parents=True, exist_ok=True)
+    scene = bpy.context.scene
+    vanguard_gear.install("sample")
+    helmet = war_helmet.install()
+    old = bpy.data.objects[war_helmet.HELMET]
+    ground = bpy.data.objects.get("Ground")
+    if ground:
+        ground.hide_render = True
+    cam = rs.Camera(CFG)
+    rs.setup_lights(CFG, CFG["lighting"]["preset"])
+    rs.setup_render(CFG, CFG["render"]["samples"])
+    sprite = (cam.cam.location.copy(), cam.cam.data.ortho_scale)
+
+    def wear(new):
+        helmet.hide_render, old.hide_render = not new, new
+
+    def game(tag, facing):
+        c.ROOT.rotation_euler.z = math.radians((3 - facing) * 45)
+        bpy.context.view_layer.update()
+        scene.camera = cam.cam
+        cam.cam.location, cam.cam.data.ortho_scale = sprite
+        return render(WORK / f"{tag}.png")
+
+    rows = {"idle": {}, "actions": {}, "close": {}}
+    pose(*IDLE)
+    for name, facing in FACINGS:
+        entry = {}
+        for new in (False, True):
+            wear(new)
+            label = "war_helmet" if new else "now"
+            entry[label] = game(f"idle_{name}_{label}", facing)
+        wear(True)
+        m = mask(WORK / f"idle_{name}_mask.png", helmet)
+        entry["metal"] = blown(entry["war_helmet"], m)
+        rows["idle"][name] = entry
+    for label, action, frame, javelins in ACTIONS:
+        pose(action, frame, javelins)
+        wear(True)
+        tag = action.replace("Vanguard_", "").lower() + f"_{frame:02d}"
+        shot = game(tag, 3)
+        rows["actions"][label] = {"path": shot, "metal": blown(shot, mask(WORK / f"{tag}_mask.png", helmet))}
+    # close up: the head's centre, 640 px/m
+    pose(*IDLE)
+    for view, facing in (("front", 3), ("three-quarter", 2)):
+        c.ROOT.rotation_euler.z = math.radians((3 - facing) * 45)
+        bpy.context.view_layer.update()
+        co, _tr = gk.world_mesh(bpy.data.objects["CC0_Head_Only"])
+        co = np.asarray(co)
+        core = co[np.abs(co[:, 0] - np.median(co[:, 0])) < 0.15]
+        centre = Vector(((core.min(axis=0) + core.max(axis=0)) / 2).tolist()) + Vector((0, 0, 0.03))
+        cam.cam.data.ortho_scale = max(cam.W, cam.H) / CLOSE_PPM
+        cam.cam.location = centre - cam.d * CFG["camera"]["distance_m"]
+        scene.camera = cam.cam
+        entry = {}
+        for new in (False, True):
+            wear(new)
+            label = "war_helmet" if new else "now"
+            entry[label] = render(WORK / f"close_{view}_{label}.png")
+        rows["close"][view] = entry
+    cam.cam.location, cam.cam.data.ortho_scale = sprite
+    c.ROOT.rotation_euler.z = 0.0
+    fit = war_helmet.fit()
+    worst = max([e["metal"]["blown"] for e in rows["idle"].values()] + [e["metal"]["blown"] for e in rows["actions"].values()])
+    report = {"steel": list(war_helmet.STEEL), "tone": war_helmet.TONE,
+              "fit": {k: fit[k] for k in ("scale", "offset_m", "head_clearance_mm_at_idle")},
+              "blown_at": BLOWN, "blown_most_in_one_view": worst, "samples": CFG["render"]["samples"], "renders": rows}
+    OUT.write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print("## review", json.dumps({"worst_blown": worst, "idle": {k: v["metal"] for k, v in rows["idle"].items()},
+                                   "actions": {k: v["metal"] for k, v in rows["actions"].items()}}))
+
+
+main()

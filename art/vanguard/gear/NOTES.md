@@ -12,6 +12,8 @@ kits. The credits are in [`CREDITS.md`](../../../CREDITS.md).
 - [The shield-hand bundle](#the-shield-hand-bundle) (the spares' new socket)
 - [The javelin-count kits](#the-javelin-count-kits) (and the deaths in every kit)
 - [Rendering with all of it, and the atlas](#rendering-with-all-of-it-and-the-atlas)
+- [PolyNex's war helmet, for the author's review](#polynexs-war-helmet-for-the-authors-review) (a
+  candidate: not in any render but its own review)
 
 `vanguard_gear.install(team)` puts all of it on the open file (`use_gear.py` runs it as a `--python`
 pre-script). Every module takes its part off before any save and puts it back after, so a script that
@@ -413,3 +415,96 @@ py -3 art/vanguard/gear/compose_kits.py helmet
   blocks (as the Varangian's loadouts: one atlas each); the calls are `kits.show(n)` (walk, run, idle),
   `kits.spares(n)` (the throw) and `kits.death(kind, kit)`, and the runtime must choose the atlas by the
   javelin count.
+
+# PolyNex's war helmet, for the author's review
+
+The author (2026-09-27): "I downloaded a helmet OBJ that might be useful for the Vanguard". The lead: fit it
+in place of his steel helmet, his own head and face showing under it, "No clipping into the face"; keep the
+pointed front, remove the chin tab and "the thin wire too". It is a candidate only: `vanguard_gear` does
+not load it, the atlas does not render it, and none of the Vanguard's render inputs changed for it. It
+stops at the review sheet until the author's OK; the credits (`CREDITS.md`, the release registry) come
+with the OK.
+
+## Source
+
+| | |
+|---|---|
+| Model | "War helmet" by PolyNex (CGTrader, item 2558312), https://www.cgtrader.com/free-3d-models/military/other/war-helmet-b73c121d-1831-4347-81ea-12df9e6a1b84 |
+| Licence | CGTrader Royalty Free License, No AI variant: verified on the item page as Firefox cached it at the download (cache entry `8F876E21302FA96B8C5341616B72DFBB3D95E902`); the file's Zone.Identifier names `secure-files.cgtrader.com/uploads/files/2558312/helmet.obj.rar` |
+| Downloaded file | `helmet.obj.rar`, 1,130,065 bytes, SHA-256 `01bc21e7584d5589042062922cd15e37bbdeee92606b0270222982e7b3b754f2`: RAR5 holding `helmet.obj` (34,268 vertices, 33,296 faces, 79 loose parts) and `helmet.mtl` (one plain white material; no textures) |
+| What it holds | a pointed bowl on a riveted brim band with a pointed brow, a visor plate hung from the brim over the nose, mouth and chin, hinged cheek plates, a neck guard, a thin wire crest over the crown, and their rivets, hinges and straps |
+
+Unpacked into `gear/_source/war_helmet/` (git-ignored, as the other downloads; the licence forbids passing
+the model on, and the No AI variant forbids training AI on it: we only render it); the rar in Downloads is
+only read. `war_helmet.install()` registers a save handler, as the other models do: before any save it
+takes the helmet off and out of the file and shows his own again (`strip()`), after the save it puts it
+back. A test save (the gear and the war helmet on, save a copy, reopen it) found no war helmet data in the
+copy and his own helmet shown; the helmet was back on after the save.
+
+## Preparing it (`prepare_war_helmet.py`, to `_source/prepared/war_helmet.blend` and `war_helmet.json`)
+
+- **Units and frame:** read as the OBJ's centimetres (x0.01): 13.4 cm across, 15.5 cm front to back and
+  18.1 cm tall after the parts left out. +Z up, the pointed brow toward -Y, the origin at the brim band's
+  centre.
+- **Left out:** the thin wire crest (3,298 vertices), the visor plate (3,637) and the nine small parts on
+  it or holding it (its centre tab, its rivets and the straps to the cheek plates; 2,902). "The chin tab"
+  is read as the whole visor plate, whose lower end is the tab over the chin; if only that tip was meant,
+  the plate can come back without it. Kept: the pointed bowl, the brim band with its pointed brow and brow
+  clasp, the cheek plates and the neck guard, with their rivets and hinges (24,431 vertices, 23,632 faces,
+  68 loose parts).
+- **Materials:** the shells (the bowl, the cheek plates and the neck guard) take the colour of his
+  javelins' `Vanguard_Weapon_Steel` (0.64, 0.69, 0.73), the fittings (the brim band and its rivets, the brow
+  clasp, the hinges and straps) his `Vanguard_Dark_Steel` (0.33, 0.37, 0.41); smooth shading.
+
+## The fit (`fit_war_helmet.py`, to `war_helmet_fit.json`)
+
+- On his head bone (`Head`). His helmet (`Byzantine_Fitted_Helmet`: the bowl and the mail) is hidden while
+  it is on; his head, eyes and eyebrows stay.
+- The smallest scale (1.30 to 2.20 in steps of 0.02) and a place (the brim band's centre within 4 cm of his
+  bowl's rim centre, up and forward, in 5 mm steps) at which his whole head (face, skull, jaw and neck; not
+  its two stray vertices), eyes and eyebrows are 4 mm or more from the helmet: **1.62x** the model's
+  centimetres (21.7 cm across, 25.0 cm front to back, 29.3 cm tall with the neck guard), the brim band 35 mm
+  above his bowl's rim; 6,069 places tried.
+- His head's least clearance (mm) through the motions, with no crossing in any: idle 4.3, walk phase 4
+  4.3, throw 12 4.2, throw 20 4.4, sword thrust 12 4.4, backward death 14 3.9. The outfit: at the throw's
+  release (20) the neck guard meets his body mesh (`Male_Peasant_Body`) in 6 triangle pairs; the mail
+  gorget and liner, the padded sleeves and the lamellar coat and plates are clear in all six.
+
+## The metal
+
+Metallic 0.9 on both steels and roughness 0.65, on the node and the viewport values (Cycles and
+Workbench), and the node's base colours at 0.65 of the prepared ones (Cycles only; `war_helmet.STEEL`,
+`TONE`). Asked for: metallic 0.9, roughness 0.55, no clipped pixels. Over the idle's eight
+facings and the throw, thrust and death frames at game scale (the sprite rig, 64 samples; blown = 250 or
+more in any channel on the helmet), the most blown pixels in one view:
+
+| Roughness | Base colour | Most blown in a view | Mean brightest channel |
+|---|---|---|---|
+| 0.55 | as prepared | 37 | |
+| 0.55 | x0.75 | 19 | |
+| 0.65 | as prepared | 34 | |
+| 0.65 | x0.8 | 6 | |
+| 0.75 | x0.8 | 0 | 153 (a whiter steel) |
+| **0.65** | **x0.65** | **0** | **139** |
+| His helmet now (0.9 / 0.3) | | | 132 |
+
+Its big smooth shells, the neck guard most, take the key light harder than his fitted helmet. 0.65 / x0.65
+is the least rough with none clipped, about as bright as his helmet now. (The other rows were measured
+while the cheek plates were still in the dark steel.)
+
+## The review
+
+`review/war_helmet_sheet.png`, rendered in Cycles as the atlas renders (the sprite rig at 57.37 px/m, its
+lights and samples), with all his gear on and the shield in palette 1: the idle's guard (A01) from the
+front, side and back at game scale, his helmet now beside the war helmet; the war helmet in the throw
+(phase 12), the sword thrust (12) and the backward death (14); his face and the helmet close up (640 px/m),
+front and three-quarter, now and with it. Every game-scale view has 0 blown pixels on the helmet
+(`war_helmet_review.json`).
+
+```powershell
+# once: unpack helmet.obj.rar into art/vanguard/gear/_source/war_helmet/ (helmet.obj, helmet.mtl)
+blender --background -t 2 --factory-startup --python-exit-code 1 --python art/vanguard/gear/prepare_war_helmet.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/fit_war_helmet.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/war_helmet_review.py
+py -3 art/vanguard/gear/compose_war_helmet.py
+```

@@ -1,0 +1,86 @@
+{
+ "steel": [
+  0.9,
+  0.65
+ ],
+ "tone": 0.65,
+ "fit": {
+  "scale": 1.62,
+  "offset_m": [
+   -0.00182,
+   0.13738,
+   0.0147
+  ],
+  "head_clearance_mm_at_idle": 4.3
+ },
+ "blown_at": 250,
+ "blown_most_in_one_view": 0,
+ "samples": 64,
+ "renders": {
+  "idle": {
+   "front": {
+    "now": "art/vanguard/_work/war_helmet/idle_front_now.png",
+    "war_helmet": "art/vanguard/_work/war_helmet/idle_front_war_helmet.png",
+    "metal": {
+     "helmet_pixels": 77,
+     "blown": 0,
+     "brightest": 224
+    }
+   },
+   "side": {
+    "now": "art/vanguard/_work/war_helmet/idle_side_now.png",
+    "war_helmet": "art/vanguard/_work/war_helmet/idle_side_war_helmet.png",
+    "metal": {
+     "helmet_pixels": 164,
+     "blown": 0,
+     "brightest": 239
+    }
+   },
+   "back": {
+    "now": "art/vanguard/_work/war_helmet/idle_back_now.png",
+    "war_helmet": "art/vanguard/_work/war_helmet/idle_back_war_helmet.png",
+    "metal": {
+     "helmet_pixels": 196,
+     "blown": 0,
+     "brightest": 233
+    }
+   }
+  },
+  "actions": {
+   "throw, phase 12 (the cock)": {
+    "path": "art/vanguard/_work/war_helmet/throw_12.png",
+    "metal": {
+     "helmet_pixels": 91,
+     "blown": 0,
+     "brightest": 231
+    }
+   },
+   "sword thrust, phase 12 (the contact)": {
+    "path": "art/vanguard/_work/war_helmet/sword_thrust_12.png",
+    "metal": {
+     "helmet_pixels": 111,
+     "blown": 0,
+     "brightest": 235
+    }
+   },
+   "backward death, phase 14": {
+    "path": "art/vanguard/_work/war_helmet/death_back_14.png",
+    "metal": {
+     "helmet_pixels": 102,
+     "blown": 0,
+     "brightest": 214
+    }
+   }
+  },
+  "close": {
+   "front": {
+    "now": "art/vanguard/_work/war_helmet/close_front_now.png",
+    "war_helmet": "art/vanguard/_work/war_helmet/close_front_war_helmet.png"
+   },
+   "three-quarter": {
+    "now": "art/vanguard/_work/war_helmet/close_three-quarter_now.png",
+    "war_helmet": "art/vanguard/_work/war_helmet/close_three-quarter_war_helmet.png"
+   }
+  }
+ }
+}
