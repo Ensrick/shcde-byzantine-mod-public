@@ -15,7 +15,7 @@ held 6, 27-32, and loops, so 32 flows into 1. State 2 (an enemy within 400) play
     smooth loop (ib_common.smooth_left).
 
 Run from the repository root (add "quick" for the checks only):
-  blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_icon_bearer.blend \
+  blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_idle.py
 then:  py -3 art/icon_bearer/ib_sheet.py idle
 """
@@ -55,9 +55,29 @@ def glance(k):
     return 0.0
 
 
+PARTS = {"arm_l": "left arm", "arm_r": "right arm", "Male_Peasant_Body": "tunic", "Male_Peasant_Legs": "legs",
+         "Byzantine_Mail_Gorget": "mail collar", "Byzantine_Fitted_Helmet": "helmet",
+         "Byzantine_Padded_Sleeve_L": "left sleeve", "Byzantine_Padded_Sleeve_R": "right sleeve",
+         "CC0_Head_Only": "head"}
+
+
+def coat_max(ck):
+    """Per part the coat meets (shell and plates together), the most triangle pairs in any phase."""
+    out = {}
+    for c in ck:
+        per = {}
+        for key, n in c["coat"].items():
+            part = key.split("|", 1)[1]
+            part = PARTS.get(part, part)
+            per[part] = per.get(part, 0) + n
+        for part, n in per.items():
+            out[part] = max(out.get(part, 0), n)
+    return out
+
+
 def main():
     ctx = b1.Ctx()
-    assert ctx.uniform, "open art/outfits/outfit_icon_bearer.blend"
+    assert ctx.uniform, f"open {ib.OUTFIT.relative_to(ib.ART.parent).as_posix()}"
     refs = b1.references(ctx)
     body = vc.Body(ctx, refs)
     grip_check = ib.setup(ctx)
@@ -101,8 +121,8 @@ def main():
             touch["arms without the left hand"] = n
         ck.append({"icon_body": touch, "sword_body": {f"{o.name}|{part}": n for o in sword
                                                        for part, n in ib.overlaps(ctx, o, skip=("IB_Spathion", "IB_Scabbard")).items()},
-                   "icon_sword": sum(b2.overlap_count(icon, o) for o in sword), "lowest_mm": b1.lowest_mm(ctx, p),
-                   "stance_mm": b1.stance_match(ctx, p, refs["canonical_ankles"])})
+                   "icon_sword": sum(b2.overlap_count(icon, o) for o in sword), "coat": ib.coat_checks(ctx, (arms, masks)),
+                   "lowest_mm": b1.lowest_mm(ctx, p), "stance_mm": b1.stance_match(ctx, p, refs["canonical_ankles"])})
     hook.restore()
     elbow = b3.elbow_path(ctx, poses, side="l")
     steps = ib.joint_steps(ctx, poses)
@@ -138,7 +158,11 @@ def main():
              f"sword in {sum(1 for c in ck if c['sword_body'])} of {PHASES} phases. Largest joint move per phase "
              f"{max(steps)} game px.",
              "Movie: state 1's table twice (1 held 9, 2-8, 9 held 6, 10-25, 26 held 6, 27-32), then state 2's twice "
-             "(1-9, 9 held, 8-1, 1 held), 3 updates an entry, 40 per second."]
+             "(1-9, 9 held, 8-1, 1 held), 3 updates an entry, 40 per second.",
+             "Outfit: the Fire Siphoner's brass lamellar coat and helmet (ib_outfit.py), his own hands. The coat "
+             "meets " + ", ".join(f"{p} ({n})" for p, n in sorted(coat_max(ck).items())) + " triangle pairs at "
+             "most: the arms and the tunic's sleeves under the armpits and at the shoulders, where the arms "
+             "already meet the tunic, and the mail collar, the helmet's mail and the tunic's neck at the collar."]
     vc.write_manifest(NAME, "sheet", [block], "Icon Bearer idle: 32 phases (Bedouin healer, slots 640-895)", notes,
                       per_row=16)
     print("## movie", movie)

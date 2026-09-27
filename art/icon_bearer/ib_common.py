@@ -6,9 +6,12 @@ The unit (DESIGN.md): a support unit carrying a holy icon into battle; equipment
 every state. The icon standard is our own placeholder: a painted panel on a pole with a crossbar and a
 cross finial, held upright in the left hand in the B3 power grip (mirrored).
 
-Every builder opens Sol's outfit (art/outfits/outfit_icon_bearer.blend: cloth and cap), read only and never
-saved. The pose tools are the Hoplite B3 and Varangian B3 kits (art/hoplite/actions/, art/varangian/b3/),
-used read only: no bytecode is written beside them and their outputs point here.
+Every builder opens the Icon Bearer's outfit, never saved: outfit_icon_bearer_brass.blend here (ib_outfit.py:
+the Fire Siphoner's brass lamellar coat and helmet from Sol's recipe, fixed in our copy where the coat met
+the body, his own hands; the author, 2026-09-26), which replaced Sol's cloth and cap
+(art/outfits/outfit_icon_bearer.blend); coat_checks() counts what still meets the coat. The pose tools are
+the Hoplite B3 and Varangian B3 kits (art/hoplite/actions/, art/varangian/b3/), used read only: no bytecode
+is written beside them and their outputs point here.
 """
 
 import json
@@ -32,7 +35,7 @@ DATA, WORK, REVIEW = HERE / "data", HERE / "_work", HERE / "review"
 b1.DATA, b1.WORK, b1.REVIEW = DATA, WORK, REVIEW
 b2.DATA, b2.WORK = DATA, WORK
 vc.DATA, vc.WORK, vc.REVIEW = DATA, WORK, REVIEW
-OUTFIT = ART / "outfits" / "outfit_icon_bearer.blend"
+OUTFIT = HERE / "outfit_icon_bearer_brass.blend"
 PPM_GAME = vc.PPM_GAME
 
 # the icon standard, object space: origin at the left fist's grip, +Z up the pole, the painted faces toward
@@ -237,6 +240,29 @@ def visible_body(ctx):
 def overlaps(ctx, prop, skip=()):
     return {o.name: n for o in visible_body(ctx) if o.name not in skip and o is not prop
             and (n := b2.overlap_count(prop, o))}
+
+
+COAT = ("Sol_Lamellar_Coat", "Sol_Lamellar_Plates")
+
+
+def coat_checks(ctx, hands=None):
+    """Triangle pairs where the brass coat (shell or plates) meets any other rendered part, in the current
+    pose; the arms mesh split into the left and right arm (`hands`: vc.hand_masks(ctx), when at hand).
+    Empty when the coat is clear."""
+    arms, masks = hands or vc.hand_masks(ctx)
+    coat = [o for o in ctx.skinned if o.name in COAT and not o.hide_render]
+    out = {}
+    for c in coat:
+        for o in visible_body(ctx):
+            if o.name in COAT:
+                continue
+            if o == arms:
+                for s in "lr":
+                    if n := b2.overlap_count(c, arms, masks[f"arm_{s}"]):
+                        out[f"{c.name}|arm_{s}"] = n
+            elif n := b2.overlap_count(c, o):
+                out[f"{c.name}|{o.name}"] = n
+    return out
 
 
 def joint_steps(ctx, poses, cyclic=True):

@@ -38,7 +38,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 |---|---|---|---|---|---|---|---|---|---|
 | Carrier | Pikeman | Skirmisher | Archer | Knight | Horse Archer | Bedouin healer | Swordsman | Fire Thrower | Lord |
 | Carrier measured | yes | yes | yes | yes (doc untracked) | yes | yes | yes | yes | yes |
-| Placeholder outfit | current look | REVIEW (steel lamellar) | REVIEW (Hoplite look) | REVIEW (dark steel lamellar) | REVIEW (light cloth, no shield) | REVIEW (cloth, cap) | REVIEW (steel lamellar, mail-skirt helmet) | REVIEW (brass lamellar, big brown gloves) | TODO |
+| Placeholder outfit | current look | REVIEW (steel lamellar) | REVIEW (Hoplite look) | REVIEW (dark steel lamellar) | REVIEW (light cloth, no shield) | REVIEW (brass lamellar and helmet, own hands) | REVIEW (steel lamellar, mail-skirt helmet) | REVIEW (brass lamellar, big brown gloves) | TODO |
 | Walk | REVIEW (92d25a8) | REVIEW, 2 kits (40f48b3) | REVIEW (59bd678, bow low 153a561) | REVIEW, mace + lance (15a875a) | REVIEW (df7b382, 3b9ed54) | REVIEW (553fed8) | REVIEW, 3 loadouts (e7e2dc0) | REVIEW (e3b3254) | TODO |
 | Run | jog REVIEW (67e3eef), needs our code | REVIEW, 2 kits (2bb3433) | REVIEW (d6f8afe, 153a561) | REVIEW, gallop, mace + lance (15a875a) | N/A (the ride moves at run speed) | REVIEW (4f8cafe) | N/A | N/A | N/A |
 | Idle | REVIEW, alert glance (e82b8b7) | REVIEW, 2 kits (673d2b1) | REVIEW, alert + rest (023fcea) | REVIEW, mace + lance (200d258) | REVIEW (40f6de1) | REVIEW (47c33dd) | REVIEW, 3 loadouts (6d32283) | REVIEW, alert (d66d2ba) + rest (0487a3a) | N/A |

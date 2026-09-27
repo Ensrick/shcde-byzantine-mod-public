@@ -3,8 +3,14 @@
 A quality placeholder for the Icon Bearer on the Bedouin healer carrier
 (`art/hoplite/CARRIER_BEDOUIN_HEALER.md`), built one state at a time (art/NIGHT_SHIFT.md, evening task).
 
-- **Outfit:** Sol's `art/outfits/outfit_icon_bearer.blend` (cloth and cap), opened read only and never
-  saved.
+- **Outfit:** `outfit_icon_bearer_brass.blend` here, built by `ib_outfit.py` (the author, 2026-09-26:
+  gold armour like the Fire Siphoner's): Sol's Fire Siphoner armour from `art/outfits/outfit_common.py`,
+  imported read only, the brass lamellar coat and the brass helmet, his own hands (not the Fire
+  Siphoner's big gloves). Where the recipe's coat met the body it is fixed in our copy: its upper corners
+  lay inside the shoulders (the tunic showed through) and are kept outside the torso, the belt buckle
+  came through the coat and is hidden, and the mail slit liner's top came through the lowest rows and
+  is cut. The builders open it read only and never save it. It replaced Sol's cloth and cap
+  (`art/outfits/outfit_icon_bearer.blend`).
 - **Icon standard** (our own art, `ib_common.build_icon`): a 1.62 m wooden pole with an iron ferrule, a
   gold crossbar, a gold-framed panel 0.34 x 0.44 m painted on both faces (deep blue field, a gold halo
   round a face, a red robe) and a gold cross finial. It is held upright in the left hand, 0.30 m above
@@ -25,9 +31,13 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
 Run from the repository root (Blender 4.4, headless), then compose the sheet:
 
 ```
-blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_icon_bearer.blend --python art/icon_bearer/ib_walk.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend --python art/icon_bearer/ib_outfit.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend --python art/icon_bearer/ib_walk.py
 py -3 art/icon_bearer/ib_sheet.py walk
 ```
+
+The first line rebuilds the outfit (only when `ib_outfit.py` changes); the older file is renamed
+`.bak.v<n>`, which git ignores.
 
 ## Walk
 
