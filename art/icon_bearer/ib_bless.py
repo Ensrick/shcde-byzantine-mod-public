@@ -122,6 +122,7 @@ def main():
     body = vc.Body(ctx, refs)
     grip_check = ib.setup(ctx)
     ib.relaxed_right(ctx, RIGHT_OPEN)
+    ib.refresh_digits(ctx)                     # the saved digits are the open hand the review shows
     b1.apply_pose(ctx, body.base)
     sword = ib.attach_sword(ctx)
     chest0 = iw.chest(ctx, body.base)
@@ -215,7 +216,9 @@ def main():
                    "bless_wrist_world": list(BLESS), "wrist_extension_deg": WRIST_EXT, "icon": ib.ICON,
                    "checks": checks,
                    "carrier": "state 7 (heal), slots 384-639, 32 phases x 8 facings, 3 updates an entry, 1-32 in a "
-                              "loop; frames 1-12 also stand in for the unreachable climb"})
+                              "loop; frames 1-12 also stand in for the unreachable climb"},
+                  finger_policy=f"left hand: the B3 power grip mirrored; right hand: {RIGHT_OPEN * 100:.0f} % of the way "
+                                f"to it (open, blessing)")
     names = {1: "rest", 4: "raise", 8: "raised", 11: "cross up", 15: "cross down", 18: "cross left",
              21: "cross right", 24: "hold", 28: "lower"}
     labels = [f"{k + 1}" + (f" {names[k + 1]}" if k + 1 in names else "") for k in range(PHASES)]

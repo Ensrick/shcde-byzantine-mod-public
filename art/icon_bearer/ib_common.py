@@ -302,12 +302,16 @@ def joint_steps(ctx, poses, cyclic=True):
 
 # --------------------------------------------------------------------------- output
 
-def save_state(state, actions, meta):
+FINGER_POLICY = "left hand: the B3 power grip mirrored; right hand: 30 % of the way to it (relaxed)"
+
+
+def save_state(state, actions, meta, finger_policy=FINGER_POLICY):
     """data/<state>.json: per action the frames, the body bones' local rotations (root and pelvis also
-    locations) and the props' armature-space matrices per frame; the digits of both hands."""
+    locations) and the props' armature-space matrices per frame; the digits of both hands (DIGITS_NOW: a
+    builder that changes a hand after setup() calls refresh_digits, and says so in `finger_policy`)."""
     DATA.mkdir(parents=True, exist_ok=True)
     body = {"schema": "icon_bearer_state/1", "state": state, "rig": b1.RIG, "base": OUTFIT.name,
-            "finger_policy": "left hand: the B3 power grip mirrored; right hand: 30 % of the way to it (relaxed)",
+            "finger_policy": finger_policy,
             "digit_pose_wxyz": {n: [round(v, 9) for v in q] for n, q in sorted(DIGITS_NOW.items())},
             "meta": meta, "actions": {}}
     for name, (frames, poses, props) in actions.items():
@@ -321,6 +325,14 @@ def save_state(state, actions, meta):
 
 
 DIGITS_NOW = {}
+
+
+def refresh_digits(ctx):
+    """DIGITS_NOW taken again from the hands as they are now (setup() takes it once)."""
+    DIGITS_NOW.clear()
+    DIGITS_NOW.update({n: q.copy() for n, q in ctx.finger_pose.items()
+                       if n.rsplit("_", 1)[-1] in ("l", "r") and n.split("_")[0] in
+                       ("index", "middle", "ring", "pinky", "thumb")})
 
 
 def setup(ctx):
