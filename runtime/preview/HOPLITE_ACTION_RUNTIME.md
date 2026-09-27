@@ -23,8 +23,9 @@ is for animation QA, not a gameplay command.
   (192-221). The exact-tagged B4 route now selects a separate 240-frame atlas using live
   `r_Direction` and an 89-update clock. The atlas passed all eight-facing, mask, pivot and hash
   checks and is staged locally, but the guarded 0.1.5 install deliberately includes only the
-  main Hoplite body atlas. The B4 motion still needs a separate author review in game before
-  enabling the private alert track.
+  main Hoplite body atlas. The installer can include `-HopliteTracks Alert` for a separate
+  author review; it refuses a track whose mask or scale differs from the main atlas. The B4
+  motion still needs that in-game review before acceptance.
 - **Jog.** The Pikeman has one 16-phase walking gait and no run slots; changing its sprite file
   alone cannot add a second gait. B3 has an isolated 16+16-frame jog candidate. A private atlas can
   index it by the existing walk phase/facing, but a tagged-only switch needs a defined movement
