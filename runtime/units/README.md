@@ -6,7 +6,7 @@ that place these units on their stock carriers and draws our art only on the exa
 that way. Units placed with the stock tiles keep stock art, even standing next to ours. Gameplay is
 the carrier's; nothing here changes stats, speech, recruitment or AI.
 
-**Status (2026-09-26): version 0.1.3 is built and offline-checked, and NOT installed.** Nothing has
+**Status (2026-09-26): version 0.1.4 is built and offline-checked, and NOT installed.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -38,16 +38,16 @@ Numbers checked against the installed Script Extender 2.10.4 and the game's Asse
 (SHA-256 `BC8B6A39...`); the offline checks re-read each one, including the slot counts straight
 from `spriteLoader.addGMFile` in the game's IL.
 
-| Button | Saved key (+ loadout) | Carrier | Unit type | Editor tool | Sprite file | Slots | Art source (runtime/preview/out/) |
+| Button | Saved key (+ loadout) | Carrier | Unit type | Editor tool | Sprite file | Slots | Art folder (under identity_units/ or units/) |
 |---|---|---|---|---|---|---|---|
-| Vanguard | `byzantine:vanguard` | Bedouin Skirmisher | 82 `CHIMP_TYPE_BEDOUIN_SKIRMISHER` | 404 `MAPPER_PEOPLE_BEDOUIN_SKIRMISHER` | 212 `body_skirmisher` | 0-2427 | `units/Vanguard/` |
-| Sentinel | `byzantine:sentinel` | Archer | 22 `CHIMP_TYPE_ARCHER` | 270 `MAPPER_PEOPLE_ARCHERS` | 18 `body_archer` | 0-1751 | `units/Sentinel/` |
-| Fire Siphoner | `byzantine:fire_siphoner` | Arabian grenadier | 76 `CHIMP_TYPE_ARAB_GRENADIER` | 356 `MAPPER_PEOPLE_ARAB_GRENADIER` | 196 `body_arab_grenadier` | 0-1255 | `units/FireSiphoner/` |
-| Cataphract | `byzantine:cataphract` | Knight | 28 `CHIMP_TYPE_KNIGHT` | 276 `MAPPER_PEOPLE_KNIGHTS` | 44 `body_knight` | 0-1823 | `identity_units/Cataphract/` |
-| Icon Bearer | `byzantine:icon_bearer` | Bedouin healer | 79 `CHIMP_TYPE_BEDOUIN_HEALER` | 401 `MAPPER_PEOPLE_BEDOUIN_HEALER` | 209 `body_bedouin_healer` | 0-1599 | `identity_units/IconBearer/` |
-| Varangian, Danish axe | `byzantine:varangian` + `danish_axe` | Swordsman | 27 `CHIMP_TYPE_SWORDSMAN` | 275 `MAPPER_PEOPLE_SWORDSMEN` | 42 `body_swordsman` | 0-1087 | `identity_units/Varangian/danish_axe/` |
-| Varangian, sword and shield | `byzantine:varangian` + `sword_shield` | Swordsman | 27 | 275 | 42 | 0-1087 | `identity_units/Varangian/sword_shield/` |
-| Varangian, one-hand axe | `byzantine:varangian` + `one_hand_axe` | Swordsman | 27 | 275 | 42 | 0-1087 | `identity_units/Varangian/one_hand_axe/` |
+| Vanguard | `byzantine:vanguard` | Bedouin Skirmisher | 82 `CHIMP_TYPE_BEDOUIN_SKIRMISHER` | 404 `MAPPER_PEOPLE_BEDOUIN_SKIRMISHER` | 212 `body_skirmisher` | 0-2427 | `Vanguard/` |
+| Sentinel | `byzantine:sentinel` | Archer | 22 `CHIMP_TYPE_ARCHER` | 270 `MAPPER_PEOPLE_ARCHERS` | 18 `body_archer` | 0-1751 | `Sentinel/` |
+| Fire Siphoner | `byzantine:fire_siphoner` | Arabian grenadier | 76 `CHIMP_TYPE_ARAB_GRENADIER` | 356 `MAPPER_PEOPLE_ARAB_GRENADIER` | 196 `body_arab_grenadier` | 0-1255 | `FireSiphoner/` |
+| Cataphract | `byzantine:cataphract` | Knight | 28 `CHIMP_TYPE_KNIGHT` | 276 `MAPPER_PEOPLE_KNIGHTS` | 44 `body_knight` | 0-1823 | `Cataphract/` |
+| Icon Bearer | `byzantine:icon_bearer` | Bedouin healer | 79 `CHIMP_TYPE_BEDOUIN_HEALER` | 401 `MAPPER_PEOPLE_BEDOUIN_HEALER` | 209 `body_bedouin_healer` | 0-1599 | `IconBearer/` |
+| Varangian, Danish axe | `byzantine:varangian` + `danish_axe` | Swordsman | 27 `CHIMP_TYPE_SWORDSMAN` | 275 `MAPPER_PEOPLE_SWORDSMEN` | 42 `body_swordsman` | 0-1087 | `Varangian/danish_axe/` |
+| Varangian, sword and shield | `byzantine:varangian` + `sword_shield` | Swordsman | 27 | 275 | 42 | 0-1087 | `Varangian/sword_shield/` |
+| Varangian, one-hand axe | `byzantine:varangian` + `one_hand_axe` | Swordsman | 27 | 275 | 42 | 0-1087 | `Varangian/one_hand_axe/` |
 
 All six sprite files map an image to slot = image - 1 (`SpriteMapping.getBodyImage`). The Knight's
 two art families (even unit index mace, odd index lance) are already in the image index, so the
@@ -110,6 +110,12 @@ before it loads anything; a failure disables that unit's art and its button, wit
 atlases have the team-colour mask red zeroed, so our units show no team colour. install.ps1 copies
 whatever atlases exist at the time; a unit without an atlas keeps a disabled button.
 
+Each atlas comes from `runtime/preview/out/identity_units/<unit>/` when that folder holds it, else
+from `runtime/preview/out/units/<unit>/` (the older builds of the Vanguard, Sentinel and Fire
+Siphoner), never a mix of the two. `button.png` comes from the same folder, or from the other one
+when that folder has none. The offline checks make the choice and verify that atlas, and the dry
+run names the source, any other source left unused, and where the button picture came from.
+
 ## Commands
 
 Dry run (builds, runs the offline checks and prints what would be copied where; changes nothing):
@@ -157,7 +163,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.3 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.4 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Map Editor "Byzantine" buttons ready`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`.

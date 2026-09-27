@@ -44,11 +44,12 @@ namespace ByzantineUnits
     {
         internal UnitVariant(int index, string key, string loadout, string unit, string label,
             string manifestUnit, string carrier, string chimpName, int chimp, string mapperName, int mapper,
-            CarrierFile file, string folder, string source)
+            CarrierFile file, string folder)
         {
             Index = index; Key = key; Loadout = loadout; Unit = unit; Label = label;
             ManifestUnit = manifestUnit; Carrier = carrier; ChimpName = chimpName; Chimp = chimp;
-            MapperName = mapperName; Mapper = mapper; File = file; Folder = folder; Source = source;
+            MapperName = mapperName; Mapper = mapper; File = file; Folder = folder;
+            Sources = new[] { "identity_units/" + folder, "units/" + folder };
         }
 
         /// <summary>Position in <see cref="UnitCatalog.Variants"/>; never persisted.</summary>
@@ -73,8 +74,13 @@ namespace ByzantineUnits
         public CarrierFile File { get; }
         /// <summary>Folder under the installed units\ directory holding button.png and the atlas folder.</summary>
         public string Folder { get; }
-        /// <summary>Folder under runtime\preview\out that install.ps1 copies the art from.</summary>
-        public string Source { get; }
+        /// <summary>
+        /// Folders under runtime\preview\out that install.ps1 may copy the art from, in order of
+        /// preference: the identity-route build (identity_units\) before the old carrier-wide build
+        /// (units\). The whole atlas comes from the first one holding this variant's atlas folder,
+        /// never a mix; button.png comes from that folder too, or from the other when it has none.
+        /// </summary>
+        public string[] Sources { get; }
 
         /// <summary>Human-readable name for logs: "Varangian (danish_axe)".</summary>
         public string DisplayName => Loadout == null ? Unit : Unit + " (" + Loadout + ")";
@@ -147,28 +153,28 @@ namespace ByzantineUnits
         {
             new UnitVariant(0, "byzantine:vanguard", null, "Vanguard", "Vanguard", "Vanguard",
                 "Bedouin Skirmisher", "CHIMP_TYPE_BEDOUIN_SKIRMISHER", 82, "MAPPER_PEOPLE_BEDOUIN_SKIRMISHER", 404,
-                Skirmisher, "Vanguard", "units/Vanguard"),
+                Skirmisher, "Vanguard"),
             new UnitVariant(1, "byzantine:sentinel", null, "Sentinel", "Sentinel", "Sentinel",
                 "Archer", "CHIMP_TYPE_ARCHER", 22, "MAPPER_PEOPLE_ARCHERS", 270,
-                Archer, "Sentinel", "units/Sentinel"),
+                Archer, "Sentinel"),
             new UnitVariant(2, "byzantine:fire_siphoner", null, "FireSiphoner", "Fire\nSiphoner", "FireSiphoner",
                 "Arabian grenadier (Fire Thrower)", "CHIMP_TYPE_ARAB_GRENADIER", 76, "MAPPER_PEOPLE_ARAB_GRENADIER", 356,
-                Grenadier, "FireSiphoner", "units/FireSiphoner"),
+                Grenadier, "FireSiphoner"),
             new UnitVariant(3, "byzantine:cataphract", null, "Cataphract", "Cataphract", "Cataphract",
                 "Knight", "CHIMP_TYPE_KNIGHT", 28, "MAPPER_PEOPLE_KNIGHTS", 276,
-                Knight, "Cataphract", "identity_units/Cataphract"),
+                Knight, "Cataphract"),
             new UnitVariant(4, "byzantine:icon_bearer", null, "IconBearer", "Icon\nBearer", "IconBearer",
                 "Bedouin healer", "CHIMP_TYPE_BEDOUIN_HEALER", 79, "MAPPER_PEOPLE_BEDOUIN_HEALER", 401,
-                BedouinHealer, "IconBearer", "identity_units/IconBearer"),
+                BedouinHealer, "IconBearer"),
             new UnitVariant(5, "byzantine:varangian", DanishAxe, "Varangian", "Varangian\nDanish axe", "Varangian/" + DanishAxe,
                 "Swordsman", "CHIMP_TYPE_SWORDSMAN", 27, "MAPPER_PEOPLE_SWORDSMEN", 275,
-                Swordsman, "Varangian/" + DanishAxe, "identity_units/Varangian/" + DanishAxe),
+                Swordsman, "Varangian/" + DanishAxe),
             new UnitVariant(6, "byzantine:varangian", SwordShield, "Varangian", "Varangian\nsword+shield", "Varangian/" + SwordShield,
                 "Swordsman", "CHIMP_TYPE_SWORDSMAN", 27, "MAPPER_PEOPLE_SWORDSMEN", 275,
-                Swordsman, "Varangian/" + SwordShield, "identity_units/Varangian/" + SwordShield),
+                Swordsman, "Varangian/" + SwordShield),
             new UnitVariant(7, "byzantine:varangian", OneHandAxe, "Varangian", "Varangian\n1-hand axe", "Varangian/" + OneHandAxe,
                 "Swordsman", "CHIMP_TYPE_SWORDSMAN", 27, "MAPPER_PEOPLE_SWORDSMEN", 275,
-                Swordsman, "Varangian/" + OneHandAxe, "identity_units/Varangian/" + OneHandAxe),
+                Swordsman, "Varangian/" + OneHandAxe),
         };
 
         /// <summary>Only the Varangian carries a loadout; every other key must have none.</summary>

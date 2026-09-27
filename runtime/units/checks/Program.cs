@@ -18,7 +18,8 @@ using ByzantineUnits;
 ///  5. Every atlas that exists passes the same manifest and SHA-256 verification the plugin runs,
 ///     fits its carrier's slots, and its block coverage is reported (COVER lines).
 /// Usage: UnitsChecks [gameDir] [unitsDir] [artRoot] [source|installed]
-///   source: artRoot is runtime\preview\out (atlas at artRoot\&lt;variant source&gt;\&lt;file&gt;)
+///   source: artRoot is runtime\preview\out (atlas at artRoot\identity_units\&lt;unit&gt;\&lt;file&gt;,
+///           else artRoot\units\&lt;unit&gt;\&lt;file&gt;; the first that exists is used)
 ///   installed: artRoot is the plugin's units folder (atlas at artRoot\&lt;variant folder&gt;\&lt;file&gt;)
 /// </summary>
 internal static class Program
@@ -85,7 +86,9 @@ internal static class Program
             "Catalog: the Varangian has exactly the loadouts danish_axe, sword_shield and one_hand_axe");
         Report(v.Where(x => x.Key != "byzantine:varangian").All(x => x.Loadout == null), "Catalog: only the Varangian carries a loadout");
         Report(v.Select(x => x.Folder).Distinct().Count() == v.Length && v.Select(x => x.Label).Distinct().Count() == v.Length &&
-               v.Select(x => x.Source).Distinct().Count() == v.Length, "Catalog: folders, sources and button labels are unique");
+               v.SelectMany(x => x.Sources).Distinct().Count() == 2 * v.Length, "Catalog: folders, art sources and button labels are unique");
+        Report(v.All(x => x.Sources.Length == 2 && x.Sources[0] == "identity_units/" + x.Folder && x.Sources[1] == "units/" + x.Folder),
+            "Catalog: every unit prefers identity_units/<unit> over units/<unit>");
         Report(v.Where(x => x.Loadout != null).All(x => x.ManifestUnit == "Varangian/" + x.Loadout && x.Folder == "Varangian/" + x.Loadout),
             "Catalog: each Varangian loadout has its own atlas (Varangian/<loadout>), never another loadout's");
         foreach (IGrouping<string, UnitVariant> unit in v.GroupBy(x => x.Unit))
@@ -527,17 +530,28 @@ internal static class Program
         int found = 0;
         foreach (UnitVariant v in UnitCatalog.Variants)
         {
-            // install.ps1 plans its copies from these lines, so the catalog stays the only list of units.
-            Console.WriteLine($"ART\t{v.Index}\t{v.DisplayName}\t{v.Folder}\t{v.Source}\t{v.File.Name}");
-            string folder = Path.Combine(artRoot, (layout == "source" ? v.Source : v.Folder).Replace('/', Path.DirectorySeparatorChar));
-            string atlas = Path.Combine(folder, v.File.Name);
-            string button = Path.Combine(folder, "button.png");
-            if (!Directory.Exists(atlas))
+            // The first candidate holding the atlas folder is the source; the button picture comes
+            // from the same folder, or from the other candidate when that folder has none.
+            string[] candidates = layout == "source" ? v.Sources : new[] { v.Folder };
+            string[] present = candidates.Where(c => Directory.Exists(Path.Combine(ArtFolder(artRoot, c), v.File.Name))).ToArray();
+            string source = present.FirstOrDefault();
+            string buttonSource = new[] { source }.Concat(candidates).Where(c => c != null)
+                .FirstOrDefault(c => File.Exists(Path.Combine(ArtFolder(artRoot, c), "button.png")));
+            // install.ps1 plans its copies from these lines, so the catalog stays the only list of
+            // units and what the checks verify is exactly what it copies.
+            Console.WriteLine($"ART\t{v.Index}\t{v.DisplayName}\t{v.Folder}\t{source ?? "-"}\t{v.File.Name}\t" +
+                $"{(buttonSource == null ? "-" : buttonSource + "/button.png")}\t{string.Join(",", present.Skip(1))}");
+            if (source == null)
             {
-                Console.WriteLine($"INFO {v.DisplayName}: no atlas at {atlas}; its button stays disabled.");
+                Console.WriteLine($"INFO {v.DisplayName}: no atlas in {string.Join(" or ", candidates.Select(c => c + "/" + v.File.Name))}; " +
+                    "its button stays disabled.");
                 Console.WriteLine($"COVER\t{v.Index}\t{v.DisplayName}\tnone\t0\t0\t-\t-");
                 continue;
             }
+            if (present.Length > 1)
+                Console.WriteLine($"INFO {v.DisplayName}: using {source}/{v.File.Name}; {string.Join(", ", present.Skip(1))} is also present and not used.");
+            string atlas = Path.Combine(ArtFolder(artRoot, source), v.File.Name);
+            string button = buttonSource == null ? null : Path.Combine(ArtFolder(artRoot, buttonSource), "button.png");
             found++;
             try
             {
@@ -557,10 +571,10 @@ internal static class Program
                 Console.WriteLine($"INFO {v.DisplayName}: team colour '{m.TeamColour ?? "not stated"}'; slots {ranges}");
                 Console.WriteLine($"INFO {v.DisplayName} blocks: {blocks}");
                 Console.WriteLine($"COVER\t{v.Index}\t{v.DisplayName}\tart\t{normal.Count}\t{alternate}\t{ranges}\t{blocks}");
-                if (File.Exists(button))
+                if (button != null)
                 {
                     (int w, int h) = AtlasManifest.PngSize(File.ReadAllBytes(button), button);
-                    Report(w > 0 && h > 0 && w <= 256 && h <= 256, $"{v.DisplayName}: button.png is a {w}x{h} PNG");
+                    Report(w > 0 && h > 0 && w <= 256 && h <= 256, $"{v.DisplayName}: button.png ({buttonSource}) is a {w}x{h} PNG");
                 }
                 else Console.WriteLine($"INFO {v.DisplayName}: no button.png; the button shows its name.");
             }
@@ -574,6 +588,9 @@ internal static class Program
     }
 
     /// <summary>The plugin's own JSON reader must agree with System.Text.Json on every real manifest.</summary>
+    private static string ArtFolder(string artRoot, string relative) =>
+        Path.Combine(artRoot, relative.Replace('/', Path.DirectorySeparatorChar));
+
     private static void CrossCheckJson(string atlas, AtlasManifest m, UnitVariant v)
     {
         using JsonDocument doc = JsonDocument.Parse(File.ReadAllText(Path.Combine(atlas, "manifest.json")));

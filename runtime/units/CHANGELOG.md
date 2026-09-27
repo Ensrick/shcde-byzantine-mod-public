@@ -1,5 +1,15 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.4 (2026-09-26)
+
+- Art source preference: each atlas comes from `runtime/preview/out/identity_units/<unit>/` when
+  that folder holds it, else from `runtime/preview/out/units/<unit>/`, never a mix; `button.png`
+  from the same folder, else the other. The offline checks choose and verify the source, and the
+  dry run names it, any source left unused, and the button's source. Ready for carrier-measure's
+  rebuilt Sentinel in `identity_units/Sentinel/body_archer/`.
+- install.ps1 `-ArtRoot` (dry runs only) to test the plan against another art folder.
+- Dry run only; not installed, not tested in game.
+
 ## 0.1.3 (2026-09-26)
 
 - Celebrate corrections (new `src/SlotRemap.cs`), each only for a tagged unit in its live

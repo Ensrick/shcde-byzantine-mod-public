@@ -8,9 +8,11 @@
        then runs the checks on the source art under runtime\preview\out: catalog, saved identity
        format, Script Extender and game members, and every atlas's manifest and SHA-256.
     2. Plans the copy: the DLL, info.json, and for each unit whose atlas exists, the pages, masks,
-       frames.tsv and manifest.json that the manifest lists, plus button.png. Every planned atlas
-       file must match its manifest's SHA-256 at planning time. A unit without an atlas is reported
-       and skipped; its editor button stays disabled in game.
+       frames.tsv and manifest.json that the manifest lists, plus button.png. The atlas comes from
+       runtime\preview\out\identity_units\<unit>\ when that holds it, else from
+       runtime\preview\out\units\<unit>\ (the checks choose and verify it; the dry run names it).
+       Every planned atlas file must match its manifest's SHA-256 at planning time. A unit without
+       an atlas is reported and skipped; its editor button stays disabled in game.
        With -DryRun the script stops here. It prints the plan and each unit's block coverage and
        changes nothing in the game folder, in backups\ or in installed.json.
     3. Refuses while the game is running. Moves an earlier install (BepInEx\plugins\ByzantineUnits)
@@ -28,20 +30,30 @@
 .PARAMETER DryRun
     Build, check and print the plan only.
 
+.PARAMETER ArtRoot
+    Where the atlases are read from. Default: runtime\preview\out. Another root is for testing the
+    plan with -DryRun.
+
 .EXAMPLE
     pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\units\install.ps1 -DryRun
 #>
 [CmdletBinding()]
 param(
     [string]$GamePath,
-    [switch]$DryRun
+    [switch]$DryRun,
+    [string]$ArtRoot
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
 $units = $PSScriptRoot
 $repo = Split-Path (Split-Path $units -Parent) -Parent
-$artRoot = Join-Path $repo 'runtime\preview\out'
+$artRoot = if ($ArtRoot) { [IO.Path]::GetFullPath($ArtRoot).TrimEnd('\') } else { Join-Path $repo 'runtime\preview\out' }
+if (-not $DryRun -and $artRoot -ne (Join-Path $repo 'runtime\preview\out')) { throw '-ArtRoot is for dry runs only.' }
+# Paths in messages and the record are shown relative to the repo when they are inside it.
+function Show-Path([string]$path) {
+    if ($path.StartsWith($repo + '\', [StringComparison]::OrdinalIgnoreCase)) { $path.Substring($repo.Length + 1) } else { $path }
+}
 
 if (-not $DryRun) { Assert-GameClosed }
 $paths = Get-UnitsPaths $GamePath
@@ -76,9 +88,11 @@ $pluginVersion = [regex]::Match($checks.Output, 'BepInPlugin\(ByzantineUnits, ([
 if ($pluginVersion -ne $info.Version) { throw "Version mismatch: the plugin says '$pluginVersion', info.json says '$($info.Version)'." }
 
 # 2. Plan the files, from the catalog lines the checks print ---------------------------------------
+# Each ART line names the source the checks verified: identity_units\<unit> when it holds the atlas,
+# else units\<unit> ('-' for none), the button picture's source, and any other source left unused.
 $variants = @($checks.Output -split "`r?`n" | Where-Object { $_ -like "ART`t*" } | ForEach-Object {
     $f = $_ -split "`t"
-    [pscustomobject]@{ Index = [int]$f[1]; Name = $f[2]; Folder = $f[3]; Source = $f[4]; File = $f[5] }
+    [pscustomobject]@{ Index = [int]$f[1]; Name = $f[2]; Folder = $f[3]; Source = $f[4]; File = $f[5]; Button = $f[6]; Unused = $f[7] }
 })
 $cover = @{}
 foreach ($line in ($checks.Output -split "`r?`n" | Where-Object { $_ -like "COVER`t*" })) {
@@ -99,12 +113,15 @@ Add-ToPlan (Join-Path $units 'info.json') 'info.json' $null
 $unitSummaries = @()
 foreach ($v in ($variants | Sort-Object Index)) {
     $c = $cover[$v.Index]
-    $sourceFolder = Join-Path $artRoot ($v.Source -replace '/', '\')
     $installFolder = 'units\' + ($v.Folder -replace '/', '\')
-    if ($c.Status -ne 'art') {
-        $unitSummaries += [pscustomobject][ordered]@{ unit = $v.Name; installed = $false; reason = 'no atlas at ' + $sourceFolder.Substring($repo.Length + 1) + '\' + $v.File }
+    if ($c.Status -ne 'art' -or $v.Source -eq '-') {
+        $folder = $v.Folder -replace '/', '\'
+        $unitSummaries += [pscustomobject][ordered]@{ unit = $v.Name; installed = $false
+            reason = ('no atlas in {0} or {1}' -f (Show-Path (Join-Path $artRoot "identity_units\$folder\$($v.File)")),
+                (Show-Path (Join-Path $artRoot "units\$folder\$($v.File)"))) }
         continue
     }
+    $sourceFolder = Join-Path $artRoot ($v.Source -replace '/', '\')
     $atlas = Join-Path $sourceFolder $v.File
     $manifest = Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json
     $first = $plan.Count
@@ -114,13 +131,18 @@ foreach ($v in ($variants | Sort-Object Index)) {
     }
     Add-ToPlan (Join-Path $atlas 'frames.tsv') "$installFolder\$($v.File)\frames.tsv" $manifest.framesSha256
     Add-ToPlan (Join-Path $atlas 'manifest.json') "$installFolder\$($v.File)\manifest.json" $null
-    $button = Join-Path $sourceFolder 'button.png'
-    if (Test-Path -LiteralPath $button) { Add-ToPlan $button "$installFolder\button.png" $null }
+    $buttonFrom = $null
+    if ($v.Button -and $v.Button -ne '-') {
+        $buttonFrom = Join-Path $artRoot ($v.Button -replace '/', '\')
+        Add-ToPlan $buttonFrom "$installFolder\button.png" $null
+    }
     $bytes = ($plan | Select-Object -Skip $first | Measure-Object -Property bytes -Sum).Sum
     $unitSummaries += [pscustomobject][ordered]@{
         unit = $v.Name; installed = $true; file = $v.File; frames = $c.Frames; inBetweens = $c.InBetweens
         slots = $c.Slots; blocks = $c.Blocks; teamColour = $manifest.teamColour
-        from = $atlas.Substring($repo.Length + 1); to = "BepInEx\plugins\ByzantineUnits\$installFolder\$($v.File)"
+        from = (Show-Path $atlas); to = "BepInEx\plugins\ByzantineUnits\$installFolder\$($v.File)"
+        button = $(if ($buttonFrom) { Show-Path $buttonFrom } else { $null })
+        unusedSources = @($v.Unused -split ',' | Where-Object { $_ } | ForEach-Object { Show-Path (Join-Path $artRoot (($_ -replace '/', '\') + '\' + $v.File)) })
         files = $plan.Count - $first; megabytes = [math]::Round($bytes / 1MB, 1)
     }
 }
@@ -130,14 +152,14 @@ if ($DryRun) {
     Write-Host ''
     Write-Host "DRY RUN: $($info.Name) $($info.Version). Build: 0 warnings. Offline checks: $passed passed, 0 failed."
     Write-Host "Would copy $($plan.Count) files ($totalMegabytes MB) into $($paths.Target):"
-    foreach ($p in $plan) {
-        $from = if ($p.source.StartsWith($repo, [StringComparison]::OrdinalIgnoreCase)) { $p.source.Substring($repo.Length + 1) } else { $p.source }
-        Write-Host ("  {0,-62} <- {1}" -f $p.path, $from)
-    }
+    foreach ($p in $plan) { Write-Host ("  {0,-62} <- {1}" -f $p.path, (Show-Path $p.source)) }
     Write-Host 'Per unit:'
     foreach ($u in $unitSummaries) {
         if ($u.installed) {
             Write-Host ("  {0}: {1} frames + {2} in-betweens, {3} files, {4} MB, team colour '{5}'" -f $u.unit, $u.frames, $u.inBetweens, $u.files, $u.megabytes, $u.teamColour)
+            Write-Host ("    source: {0}" -f $u.from)
+            if (@($u.unusedSources).Count -gt 0) { Write-Host ("    also present, not used: {0}" -f (@($u.unusedSources) -join ', ')) }
+            Write-Host ("    button: {0}" -f $(if ($u.button) { $u.button } else { 'none; the button shows its name' }))
             Write-Host ("    blocks: {0}" -f $u.blocks)
         }
         else { Write-Host ("  {0}: skipped, {1}; its button stays disabled" -f $u.unit, $u.reason) }
