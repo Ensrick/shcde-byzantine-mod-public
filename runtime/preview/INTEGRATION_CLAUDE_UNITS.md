@@ -12,7 +12,7 @@ atlas keeps the native art.
 |---|---|
 | Varangian | Complete, all three loadouts |
 | Cataphract | Partial: walk, gallop, idle, celebrate and melee for both families; the shared deaths keep the native frames (`coverage.json`) |
-| Icon Bearer | Partial, rebuilt as the brass outfit's states land (`coverage.json`) |
+| Icon Bearer | Partial: walk, run, idle and blessing on the brass outfit; the deaths keep the native frames (`coverage.json`) |
 
 ## The three units
 
@@ -141,6 +141,12 @@ run 1472-1599 + `x`. The run is what an ordinary move order shows. 128-383 are n
 Carrier facts for the route (the same doc): the native heal stays active (+10 HP per update to one
 own unit in range) unless our code switches it off; there is no melee state, so the sword is only
 carried; no ladder, moat, celebrate or sit.
+
+Atlas: `out/identity_units/IconBearer/body_bedouin_healer/` (manifest unit `IconBearer`), from
+hoplite-actions' `art/icon_bearer/` on the brass outfit (idle 02aff87, walk df66a72, run 3beee42,
+blessing 5203f6d and its saved digits 1a8e150) through `tools/unit_icon_bearer.py`. Button
+picture: `out/identity_units/IconBearer/button.png` (the icon and the upper body from the idle's
+phase 1, facing 2).
 
 ## Rebuilding
 
