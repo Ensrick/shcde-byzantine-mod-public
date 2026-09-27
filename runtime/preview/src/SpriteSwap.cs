@@ -31,6 +31,8 @@ namespace ByzantinePreview
         private static readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
         private static readonly Dictionary<SpriteRenderer, Binding> bindings =
             new Dictionary<SpriteRenderer, Binding>(RendererReferenceComparer.Instance);
+        private static readonly Dictionary<SpriteRenderer, GhostOriginal> borderGhosts =
+            new Dictionary<SpriteRenderer, GhostOriginal>(RendererReferenceComparer.Instance);
         private static readonly List<SpriteRenderer> staleBindings = new List<SpriteRenderer>();
         private static readonly List<RefreshRequest> pendingRefresh = new List<RefreshRequest>();
         private static readonly List<IDisposable> subscriptions = new List<IDisposable>();
@@ -168,6 +170,7 @@ namespace ByzantinePreview
                 lords = null;
                 lordArt = null;
                 celebratePreviewActive = false;
+                ReleaseBorderRiderGhost();
                 Array.Clear(artByFile, 0, artByFile.Length);
                 bindings.Clear();
                 throw;
@@ -501,6 +504,20 @@ namespace ByzantinePreview
             ghostNativeMaterial = null;
         }
 
+        /// <summary>The editor's two Horse Archer cursor layers must both return to stock on disarm.</summary>
+        internal static void ReleaseBorderRiderGhost()
+        {
+            if (borderGhosts.Count == 0) return;
+            var restore = new List<KeyValuePair<SpriteRenderer, GhostOriginal>>(borderGhosts);
+            borderGhosts.Clear();
+            foreach (KeyValuePair<SpriteRenderer, GhostOriginal> pair in restore)
+            {
+                if (pair.Key == null) continue;
+                try { pair.Key.sprite = pair.Value.Sprite; pair.Key.sharedMaterial = pair.Value.Material; }
+                catch (Exception ex) { LogFailure("Border Rider editor ghost release", ex); }
+            }
+        }
+
         private static void LogFailure(string operation, Exception ex)
         {
             if (loggedOnce.Add("failure:" + operation))
@@ -533,6 +550,7 @@ namespace ByzantinePreview
             // Native just repainted this renderer. Its previous Hoplite ghost ownership is gone,
             // even if the new request is for another sprite file.
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetHopliteGhost();
+            if (!ReferenceEquals(renderer, null)) borderGhosts.Remove(renderer);
             if (art == null || renderer == null) return;
             try
             {
@@ -569,9 +587,18 @@ namespace ByzantinePreview
                 }
                 else if (art.Unit.Name == "BorderRider")
                 {
-                    if (!bindings.TryGetValue(renderer, out Binding binding) || borderRiders == null) return;
-                    borderRiders.ReadIdentity(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
-                    if (!binding.WasBorder) return;
+                    ghost = IsEditorCursor(renderer);
+                    if (ghost)
+                    {
+                        bindings.Remove(renderer);
+                        if (borderRiders == null || !borderRiders.IsArmed) return;
+                    }
+                    else
+                    {
+                        if (!bindings.TryGetValue(renderer, out Binding binding) || borderRiders == null) return;
+                        borderRiders.ReadIdentity(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
+                        if (!binding.WasBorder) return;
+                    }
                 }
                 // Every carrier file the preview covers maps image to slot image - 1
                 // (SpriteMapping.getBodyImage, the image - 1 branch).
@@ -662,9 +689,14 @@ namespace ByzantinePreview
                 }
                 if (ghost)
                 {
-                    ghostRenderer = renderer;
-                    ghostNativeSprite = renderer.sprite;
-                    ghostNativeMaterial = renderer.sharedMaterial;
+                    if (art.Unit.Name == "BorderRider")
+                        borderGhosts[renderer] = new GhostOriginal(renderer.sprite, renderer.sharedMaterial);
+                    else
+                    {
+                        ghostRenderer = renderer;
+                        ghostNativeSprite = renderer.sprite;
+                        ghostNativeMaterial = renderer.sharedMaterial;
+                    }
                 }
                 renderer.sprite = frame.Sprite;
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
@@ -710,6 +742,14 @@ namespace ByzantinePreview
             internal bool PreviewingAlert, AlertStarted, PreviewingRest, PreviewingDig;
             internal int AlertSlot;
             internal float AlertStartedAt;
+        }
+
+        private sealed class GhostOriginal
+        {
+            internal readonly Sprite Sprite;
+            internal readonly Material Material;
+            internal GhostOriginal(Sprite sprite, Material material)
+            { Sprite = sprite; Material = material; }
         }
 
         private readonly struct RefreshRequest

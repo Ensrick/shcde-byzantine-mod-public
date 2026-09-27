@@ -56,7 +56,7 @@ function New-DefaultConfig([string]$version, $catalog) {
         if ($isHoplite) {
             $text += "$nl## Draw the Hoplite only on exact-tagged Hoplite units. Takes effect at the next game start.$nl"
         } elseif ($isBorderRider) {
-            $text += "$nl## Draw the Border Rider only on exact-tagged Garrison purchases; Horse Archers stay stock.$nl"
+            $text += "$nl## Draw the Border Rider only on exact-tagged Garrison purchases or editor placements; Horse Archers stay stock.$nl"
         } else {
             $text += "$nl## $($unit.Name) is withheld until it has an exact unit identity route; ordinary $($unit.Carrier) keep stock art.$nl"
         }

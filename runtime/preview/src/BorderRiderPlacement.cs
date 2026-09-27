@@ -1,4 +1,5 @@
 using BepInEx.Logging;
+using MonoMod.RuntimeDetour;
 using R3;
 using SHCDESE.API;
 using SHCDESE.EventAPI;
@@ -15,16 +16,25 @@ namespace ByzantinePreview
     /// <summary>
     /// Keeps Garrison-bought Border Riders separate from ordinary Horse Archers. The paid receipt
     /// identifies the reserved native unit; the saved global ID survives its native transition.
-    /// An editor placement route can be added later without changing this identity contract.
+    /// The editor route tags only units spawned through our own armed Horse Archer tool.
     /// </summary>
     internal sealed class BorderRiderPlacement : IDisposable
     {
         private const string SaveKey = "ByzantinePreview.BorderRider";
+        private const int Mapper = (int)global::Enums.eMappers.MAPPER_PEOPLE_ARAB_HORSEMAN;
+        private delegate int StartMapper(int item);
+        private delegate void PlaceMapper(int item, int x, int y, int size, int player,
+            bool inGameNotEditor, bool constructingOnly, int mouseState);
         private readonly ManualLogSource log;
         private readonly BorderRiderIdentities identities = new BorderRiderIdentities();
         private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly object engineLock;
+        private Hook startHook, placeHook;
+        private StartMapper startOriginal;
+        private PlaceMapper placeOriginal;
+        private bool arming, armed;
+        private int placementDepth;
         private bool saveRegistered;
         private int revision;
 
@@ -36,6 +46,28 @@ namespace ByzantinePreview
         }
 
         internal int Revision => Volatile.Read(ref revision);
+
+        internal bool IsArmed => armed && MainControls.instance != null &&
+            MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == Mapper;
+
+        internal void Arm(Action nativeArm)
+        {
+            Disarm();
+            arming = true;
+            try { nativeArm(); }
+            finally { arming = false; }
+        }
+
+        internal void Sync(bool troopTabVisible)
+        {
+            if (armed && (!troopTabVisible || !IsArmed)) Disarm();
+        }
+
+        private void Disarm()
+        {
+            armed = false;
+            SpriteSwap.ReleaseBorderRiderGhost();
+        }
 
         internal unsafe bool TryTagPaidReservation(int unitId, int globalId, int ownerPlayerId,
             int garrisonId, int garrisonGlobalId)
@@ -90,12 +122,31 @@ namespace ByzantinePreview
                 },
                 () =>
                 {
-                    lock (engineLock) { identities.Clear(); deleting.Clear(); }
+                    lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
                     Interlocked.Increment(ref revision);
+                    Disarm();
                 })) throw new InvalidOperationException("Border Rider save handler identifier is already registered.");
             saveRegistered = true;
             try
             {
+                subscriptions.Add(UnitR3EventHooks.OnUnitCreate.Observable.Subscribe(args =>
+                {
+                    if (args.Phase != EventHookPhase.Post ||
+                        args.UnitType != eChimps.CHIMP_TYPE_ARAB_HORSEMAN || args.ReturnValue <= 0 ||
+                        args.ReturnValue > int.MaxValue) return;
+                    int id = (int)args.ReturnValue;
+                    int global;
+                    lock (engineLock)
+                    {
+                        if (placementDepth <= 0 ||
+                            !GameUnitManagerAPI.Instance.TryGetUnitById(id, out GameUnit* unit) || unit == null ||
+                            unit->r_UnitChimp != eChimps.CHIMP_TYPE_ARAB_HORSEMAN ||
+                            unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue) return;
+                        global = (int)unit->r_GlobalId;
+                        if (identities.Add(global)) Interlocked.Increment(ref revision);
+                    }
+                    log.LogInfo($"Border Rider editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
+                }));
                 subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
                 {
                     int id = (int)args.UnitId;
@@ -115,12 +166,27 @@ namespace ByzantinePreview
                             identities.Remove(global)) Interlocked.Increment(ref revision);
                     }
                 }));
+                const BindingFlags flags = BindingFlags.Public | BindingFlags.Static;
+                MethodInfo start = typeof(global::EngineInterface).GetMethod("StartMapperItem", flags)
+                    ?? throw new MissingMethodException("EngineInterface.StartMapperItem");
+                MethodInfo place = typeof(global::EngineInterface).GetMethod("PlaceMapperItem", flags)
+                    ?? throw new MissingMethodException("EngineInterface.PlaceMapperItem");
+                startHook = new Hook(start, (StartMapper)StartMapperDetour);
+                startOriginal = startHook.GenerateTrampoline<StartMapper>();
+                placeHook = new Hook(place, (PlaceMapper)PlaceMapperDetour);
+                placeOriginal = placeHook.GenerateTrampoline<PlaceMapper>();
+                log.LogInfo("Border Rider editor identity route ready; ordinary Horse Archers retain stock art.");
             }
             catch { Dispose(); throw; }
         }
 
         public void Dispose()
         {
+            Disarm();
+            try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }
+            catch (Exception ex) { log.LogWarning("Border Rider place hook could not unwind: " + ex.Message); }
+            try { startHook?.Dispose(); startHook = null; startOriginal = null; }
+            catch (Exception ex) { log.LogWarning("Border Rider arm hook could not unwind: " + ex.Message); }
             for (int i = subscriptions.Count - 1; i >= 0; i--)
             {
                 try { subscriptions[i].Dispose(); }
@@ -137,6 +203,28 @@ namespace ByzantinePreview
                 }
                 catch (Exception ex) { log.LogWarning("Border Rider save handler could not unwind: " + ex.Message); }
             }
+        }
+
+        private int StartMapperDetour(int item)
+        {
+            // Every native editor tile also passes through here. Only our own button sets arming.
+            Disarm();
+            int result = startOriginal(item);
+            if (arming && item == Mapper && result >= 0) armed = true;
+            return result;
+        }
+
+        private void PlaceMapperDetour(int item, int x, int y, int size, int player,
+            bool inGameNotEditor, bool constructingOnly, int mouseState)
+        {
+            if (!IsArmed || item != Mapper || inGameNotEditor || constructingOnly || mouseState != 3)
+            {
+                placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState);
+                return;
+            }
+            lock (engineLock) placementDepth++;
+            try { placeOriginal(item, x, y, size, player, inGameNotEditor, constructingOnly, mouseState); }
+            finally { lock (engineLock) placementDepth--; }
         }
     }
 }

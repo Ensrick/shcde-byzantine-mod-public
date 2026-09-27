@@ -25,7 +25,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.5";
+        public const string Version = "0.1.6";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -61,7 +61,7 @@ namespace ByzantinePreview
                     exactHoplite
                         ? "Draw only editor-tagged Hoplites; ordinary Pikemen keep their original sprites."
                         : exactBorderRider
-                        ? "Draw only Garrison-bought, exact-tagged Border Riders; ordinary Horse Archers keep stock art."
+                        ? "Draw only exact-tagged Garrison-bought or editor-placed Border Riders; ordinary Horse Archers keep stock art."
                         : "Withheld until a separate exact-unit identity route exists; this setting cannot enable a carrier-wide swap.");
                 if (entry.Value && (exactHoplite || exactBorderRider)) enabledUnits.Add(unit);
                 else if (entry.Value) log.LogWarning(unit.Name +
@@ -350,7 +350,7 @@ namespace ByzantinePreview
                 var entries = new List<EditorButtons.Entry>();
                 foreach (PreviewUnit unit in enabledUnits)
                 {
-                    if (unit.Name == "BorderRider") continue; // No exact editor placement route yet.
+                    if (unit.Name == "BorderRider") continue; // Its exact action lives on the unified Byzantine troop strip.
                     if (unit.EditorMapper == null || !SpriteSwap.Covers(unit) ||
                         (unit.Name == "Hoplite" && hoplites == null)) continue;
                     global::Enums.eMappers mapper;
@@ -369,7 +369,23 @@ namespace ByzantinePreview
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
                 EditorButtons buttons = entries.Count > 0 ? new EditorButtons(logSource, entries, hoplites) : null;
-                PreviewDriver.Run(() => { buttons?.Update(); lordOptions?.Update(); SpriteSwap.Refresh(); voices?.Tick(); });
+                var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory);
+                PreviewDriver.Run(() =>
+                {
+                    menu.TryRegister();
+                    buttons?.Update(menu.Registered);
+                    if (menu.Registered)
+                    {
+                        bool active = menu.IsActive;
+                        hoplites?.Sync(active);
+                        borderRiders?.Sync(active);
+                        if (!active) SpriteSwap.CancelHopliteCelebratePreview();
+                    }
+                    else borderRiders?.Sync(false);
+                    lordOptions?.Update();
+                    SpriteSwap.Refresh();
+                    voices?.Tick();
+                });
                 if (entries.Count == 0) return;
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +
                     "they show on the editor's troop tabs.");

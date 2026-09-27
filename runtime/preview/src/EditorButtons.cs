@@ -58,11 +58,20 @@ namespace ByzantinePreview
         }
 
         /// <summary>Each frame: attach to the current editor HUD, show the panel on the troop tabs.</summary>
-        internal void Update()
+        internal void Update(bool unifiedMenuRegistered = false)
         {
             if (failed) return;
             try
             {
+                // The ByzantineUnits troop strip owns the placement controls once it accepts
+                // the exact callbacks. Keep this old panel only as the optional-plugin fallback.
+                if (unifiedMenuRegistered)
+                {
+                    if (toggle != null) toggle.Visibility = Visibility.Hidden;
+                    if (panel != null) panel.Visibility = Visibility.Hidden;
+                    previewPanelWasVisible = false;
+                    return;
+                }
                 if (viewModelField == null) throw new MissingFieldException(nameof(MainViewModel), "instance");
                 MainViewModel vm = ViewModel();
                 if (vm == null)
