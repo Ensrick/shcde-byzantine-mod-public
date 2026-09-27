@@ -2,13 +2,13 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.17",
-  "installedAt": "2026-09-27T07:01:25-05:00",
+  "version": "0.1.18",
+  "installedAt": "2026-09-27T07:17:03-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "0d4ec467c33dc0e76e89e3c67c894d86ef388b30",
-  "builtFrom": "git archive 0d4ec467c33dc0e76e89e3c67c894d86ef388b30 -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\0d4ec467c3-20260927-070115",
+  "sourceCommit": "ec6a17a61610293bd0a87cf51f3e372461de7503",
+  "builtFrom": "git archive ec6a17a61610293bd0a87cf51f3e372461de7503 -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\ec6a17a616-20260927-071654",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/shared/checks/bin/",
@@ -22,12 +22,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "F74113ED72E09973C6460EDAB262E4BE49DD301175574B743069DBA04D1229B7",
+      "sha256": "CE9EC104EF9D3CCDF5507AA0027BB138464FDDC5761659749C88E9EC48F1C1F4",
       "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "7658330B521A2559EBB0C7DBBD7B9C631023ED8B5415E7767B140800B61A09A3",
+      "sha256": "C53C48B306D1483CF00EB3764F7A63B852330670DB6624A45C0EF1F2E5D80777",
       "bytes": 360
     },
     {
@@ -232,28 +232,28 @@
     },
     {
       "path": "units\\IconBearer\\body_bedouin_healer\\page0.png",
-      "sha256": "E893D8F521E4696A764FE361B3FC36B6F213C509E35867F62B1A84686AC8D473",
-      "bytes": 13462047
+      "sha256": "0305F90236D17816D0BEC0DAA79960795948167785DF2A31E9D7AC4ECB0090C6",
+      "bytes": 13593620
     },
     {
       "path": "units\\IconBearer\\body_bedouin_healer\\page0_m.png",
-      "sha256": "260B4BC11883549CD076B2AC3DA8A1B2F04E039DC283AC9B8063CEEE87EA7E79",
-      "bytes": 4107616
+      "sha256": "CC2E122A508246769ED622863C2E05BBD6A53C9C33E0EF7B4B3E80DE39EF1063",
+      "bytes": 4107626
     },
     {
       "path": "units\\IconBearer\\body_bedouin_healer\\frames.tsv",
-      "sha256": "8575710EDF00519F3D88F2675A0A00B678EA6CA960C5414985AE4317E524E8E0",
-      "bytes": 80402
+      "sha256": "29CACAE11B6E9511E9564FA3397ECE168B22AF10F2C0F35F644ACBEF95D6BB67",
+      "bytes": 80384
     },
     {
       "path": "units\\IconBearer\\body_bedouin_healer\\manifest.json",
-      "sha256": "93200B9E2B07BD0878B4BB849A27CD85A74897A71CBE751B8A89815FF0140F4D",
+      "sha256": "A7CA3819829C2807922EF47A2CA0DFE5AB7089C3F29C14312B5454F273077606",
       "bytes": 4855
     },
     {
       "path": "units\\IconBearer\\button.png",
-      "sha256": "464F586EA10872A8E47E87FD5B88DBE2E55DFE293333A6267E917538A87D6540",
-      "bytes": 4439
+      "sha256": "FFBF484990D125B76EF849B4A0C45F147112854FBE56941F4CA64EB97CC91452",
+      "bytes": 4477
     },
     {
       "path": "units\\Varangian\\danish_axe\\body_swordsman\\page0.png",
@@ -579,7 +579,7 @@
       "button": "runtime\\preview\\out\\identity_units\\IconBearer\\button.png",
       "unusedSources": [],
       "files": 5,
-      "megabytes": 16.8
+      "megabytes": 17.0
     },
     {
       "unit": "Varangian (danish_axe)",
@@ -635,7 +635,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-070121-install",
+  "backup": "runtime\\units\\backups\\20260927-071659-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
