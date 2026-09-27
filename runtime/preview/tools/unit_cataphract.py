@@ -11,9 +11,13 @@ Rider's seat and tack), the carry from the stored calibration (data/ride.json), 
   idle           cat_idle.idle_frames
   celebrate      cat_celebrate.celebrate_frames (after the idle frames, as its builder does)
   melee          cataphract-helper's melee/cat_melee.py: Melee.frames, Melee.solve_arms and props per family
+  deaths         cataphract-helper's deaths/cat_deaths.py: Deaths.build per death (A, then B), shown by
+                 Deaths.show; shared by both families
 One Stage per process (a second would add a second horse): cat_melee.Melee builds it when a melee block comes
-first, and is bound to the Stage already built otherwise. Blocks are named <state>_<family>. Frames are
-computed once per group, in the builders' order, and cached.
+first, and is bound to the Stage already built otherwise. The deaths' scene (cat_deaths.Deaths: its own Stage,
+the arrow and the blood pools, the horse lifted off the ground) cannot share a process with the other blocks.
+Blocks are named <state>_<family>, and deathA / deathB. Frames are computed once per group, in the builders'
+order, and cached.
 
 Slots (CARRIER_KNIGHT.md; family B adds 720; slot = image - 1):
   walk       8 x phase + facing, phases 0-15, with the in-betweens (x): 0-127 / 720-847
@@ -22,8 +26,8 @@ Slots (CARRIER_KNIGHT.md; family B adds 720; slot = image - 1):
   celebrate  8 x phase + 376 + facing, phases 13-24, as authored: 480-575 / 1200-1295 (the game requests
              one slot late, like the native art)
   melee      8 x phase + 568 + facing, phases 1-18: 576-719 / 1296-1439 (also the attack on a building)
-Not yet built: the shared deaths (1440-1823); ByzantineUnits keeps the native frame for every slot the atlas
-lacks.
+  deathA     state 111: 8 x phase + 1432 + facing, phases 1-24: 1440-1631, both families
+  deathB     states 112-116 (the arrow): 8 x phase + 1624 + facing: 1632-1823, both families
 
 Button picture (system Python, after the atlas is built):
   py -3.13 runtime/preview/tools/unit_cataphract.py buttons [atlas root]
@@ -47,22 +51,27 @@ MAX_SLOT = 1823              # the file's highest slot (PreviewCatalog, spriteLo
 # INPUTS[0] is the .blend; the others are what the frames are made from (all imported or read unchanged)
 INPUTS = ("art/outfits/outfit_cataphract.blend", "art/cataphract/b3/cat_common.py", "art/cataphract/b3/cat_ride.py",
           "art/cataphract/b3/cat_idle.py", "art/cataphract/b3/cat_celebrate.py", "art/cataphract/b3/melee/cat_melee.py",
-          "art/cataphract/b3/data/ride.json", "art/border_rider/br_common.py", "art/border_rider/build_mounted.py",
-          "art/border_rider/data/mounted.json", "art/horse/horse_common.py", "art/horse/horse_gaits.py",
-          "art/horse/Horse_Gaits.blend", "art/hoplite/actions/grip/power_grip_hand_local_b3.json", "art/tools/gear_kit.py")
+          "art/cataphract/b3/deaths/cat_deaths.py", "art/cataphract/b3/data/ride.json", "art/border_rider/br_common.py",
+          "art/border_rider/build_mounted.py", "art/border_rider/data/mounted.json", "art/horse/horse_common.py",
+          "art/horse/horse_gaits.py", "art/horse/Horse_Gaits.blend", "art/hoplite/actions/grip/power_grip_hand_local_b3.json",
+          "art/tools/gear_kit.py")
 FAMILY_OFFSET = {"A": 0, "B": 720}
 GAITS = {"walk": ("Horse_Walk", 0), "gallop": ("Horse_Canter", 128)}     # cat_ride.GAITS: horse action, family A base
 STATES = ("walk", "gallop", "idle", "celebrate", "melee")
-BLOCKS = [f"{state}_{fam}" for state in STATES for fam in "AB"]
+DEATHS = {"deathA": ("A", 1432), "deathB": ("B", 1624)}                    # cat_deaths.BLOCKS: death, slot base
+BLOCKS = [f"{state}_{fam}" for state in STATES for fam in "AB"] + list(DEATHS)
 # left out of the ground shadow: the 3.3 m lance and its pennant, whose shadow would lie on the ground as a long
-# line (the Hoplite pipeline leaves out its spear for the same reason)
-SHADOW_EXCLUDE = ("Cataphract_Lance", "Cataphract_Pennant")
+# line (the Hoplite pipeline leaves out its spear for the same reason), and the flat blood pools
+SHADOW_EXCLUDE = ("Cataphract_Lance", "Cataphract_Pennant", "Cataphract_Blood_")
 FACINGS = range(8)
 SAMPLES = 32                 # cat_ride.N
 BUTTON_SLOT = 2              # family A's walk, phase 0, facing 2
 
 
 def split(block):
+    """(state, family), or ("death", which death) for deathA / deathB."""
+    if block in DEATHS:
+        return "death", DEATHS[block][0]
     state, _, fam = block.rpartition("_")
     if state not in STATES or fam not in FAMILY_OFFSET:
         raise SystemExit(f"{block}: not a Cataphract block ({', '.join(BLOCKS)})")
@@ -71,6 +80,8 @@ def split(block):
 
 def frames(block):
     """(phase, facing, in-between, slot) for every frame of a block."""
+    if block in DEATHS:
+        return [(p, f, False, 8 * p + DEATHS[block][1] + f) for p in range(1, 25) for f in FACINGS]
     state, fam = split(block)
     off = FAMILY_OFFSET[fam]
     if state in GAITS:
@@ -86,14 +97,17 @@ class Posing:
     """Poses one frame through the builders' Stage; the .blend is never saved."""
 
     def __init__(self):
-        sys.path[:0] = [str(B3), str(B3 / "melee")]
+        sys.path[:0] = [str(B3), str(B3 / "melee"), str(B3 / "deaths")]
         import cat_common as cc
         self.cc = cc
         self.st = None           # the Stage, built on first use (see stage())
         self.me = None           # cat_melee.Melee on that Stage, for the melee
+        self.dt = None           # cat_deaths.Deaths, whose scene only the deaths use
         self.made = {}           # (state, family, phase, in-between) -> (horse action or None, frame or basis, pose, props)
 
     def stage(self, melee=False):
+        if self.dt is not None:
+            raise SystemExit("the deaths' scene is set up in this process: render the other blocks in another one")
         if self.st is None:
             if melee:
                 import cat_melee as ccm
@@ -150,29 +164,48 @@ class Posing:
                 self.made[("melee", fam, f["p"], False)] = ("Idle", f["frame"], f["pose"], f["props"])
         print(f"## melee frames made: {sum(1 for k in self.made if k[0] == 'melee')}", flush=True)
 
+    def _deaths(self):
+        """cat_deaths.main's frames: death A, then death B, on the Deaths scene (built first in this process)."""
+        if self.st is not None:
+            raise SystemExit("the deaths need their own scene: render deathA and deathB in a process of their own")
+        import cat_deaths as cd
+        self.dt = cd.Deaths()
+        self.st, self.me = self.dt.st, self.dt.me
+        for which in "AB":
+            for f in self.dt.build(which):
+                self.made[("death", which, f["p"], False)] = f
+        print(f"## death frames made: {sum(1 for k in self.made if k[0] == 'death')}", flush=True)
+
     def frame(self, block, phase, alt):
         state, fam = split(block)
         key = (state, fam, phase, bool(alt))
         if key not in self.made:
-            (self._ride if state in GAITS else self._melee if state == "melee" else self._idle_celebrate)()
+            (self._ride if state in GAITS else self._melee if state == "melee" else
+             self._deaths if state == "death" else self._idle_celebrate)()
         return self.made[key]
 
     def describe(self, block, phase, alt):
         state, fam = split(block)
         if state in GAITS:
             return f"cat_ride {state}: {GAITS[state][0]} sample {2 * phase + (1 if alt else 0)}, family {fam}"
+        if state == "death":
+            return f"cat_deaths death {fam} phase {phase}, both families"
         return f"cat_{state} phase {phase}, family {fam}"
 
     def restore(self):
         pass
 
     def face(self, block, facing):
-        # the review turntable carries the horse and the rider together (br_common.Scene; hc.facing_turn)
-        self.stage(split(block)[0] == "melee").sc.tt.rotation_euler.z = math.radians((3 - facing) * 45)
+        # the review turntable carries the horse, the rider and the props together (br_common.Scene;
+        # hc.facing_turn); pose() has built the scene by now
+        self.st.sc.tt.rotation_euler.z = math.radians((3 - facing) * 45)
 
     def pose(self, block, phase, alt):
-        action, frame, pose, props = self.frame(block, phase, alt)
-        self.st.show(action, frame, pose, props)
+        f = self.frame(block, phase, alt)
+        if split(block)[0] == "death":
+            self.dt.show(f)
+        else:
+            self.st.show(*f)
 
 
 def buttons(root):

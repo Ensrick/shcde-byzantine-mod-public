@@ -11,8 +11,8 @@ atlas keeps the native art.
 | Unit | Atlas state (2026-09-26) |
 |---|---|
 | Varangian | Complete, all three loadouts |
-| Cataphract | Partial: walk, gallop, idle, celebrate and melee for both families; the shared deaths keep the native frames (`coverage.json`) |
-| Icon Bearer | Partial: walk, run, idle and blessing on the brass outfit; the deaths keep the native frames (`coverage.json`) |
+| Cataphract | Complete: walk, gallop, idle, celebrate and melee for both families, and the shared deaths A and B (2,080 frames) |
+| Icon Bearer | Complete on the brass outfit: walk, run, idle, blessing and the three deaths (1,600 frames) |
 
 ## The three units
 
@@ -128,9 +128,11 @@ Wiring:
    releases the stable link as for a Knight.
 
 Atlas: `out/identity_units/Cataphract/body_knight/` (manifest unit `Cataphract`), from cavalry's
-`art/cataphract/b3/` (walk, gallop, idle, celebrate) and cataphract-helper's `b3/melee/` through
-`tools/unit_cataphract.py`. Button picture: `out/identity_units/Cataphract/button.png` (the rider
-and the horse's head from family A's walk, phase 0, facing 2).
+`art/cataphract/b3/` (walk, gallop, idle, celebrate) and cataphract-helper's `b3/melee/` and
+`b3/deaths/` (4f4eda0) through `tools/unit_cataphract.py`; the deaths render in a Blender of their
+own (their scene adds the arrow and the pools and lifts the horse). Button picture:
+`out/identity_units/Cataphract/button.png` (the rider and the horse's head from family A's walk,
+phase 0, facing 2).
 
 ## Icon Bearer on the Bedouin healer
 
@@ -144,7 +146,8 @@ carried; no ladder, moat, celebrate or sit.
 
 Atlas: `out/identity_units/IconBearer/body_bedouin_healer/` (manifest unit `IconBearer`), from
 hoplite-actions' `art/icon_bearer/` on the brass outfit (idle 02aff87, walk df66a72, run 3beee42,
-blessing 5203f6d and its saved digits 1a8e150) through `tools/unit_icon_bearer.py`. Button
+blessing 5203f6d and its saved digits 1a8e150) and icon-helper's `deaths/` (3378421) through
+`tools/unit_icon_bearer.py`. Button
 picture: `out/identity_units/IconBearer/button.png` (the icon and the upper body from the idle's
 phase 1, facing 2).
 
