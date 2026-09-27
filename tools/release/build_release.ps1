@@ -527,6 +527,7 @@ $values = [ordered]@{
         else { "8. Hoplites: listen for their new voice lines when you select them and give orders. Stock Pikemen`n   keep their normal voices." })
     VOICE_NOTE = $(if ($varangianVoices) { "Only the Hoplite and the Varangian have their own voices; the other units still use their stock`n  unit's voice. Neither has a victory line yet, and the Hoplite's ladder lines are unverified." }
         else { "Only the Hoplite has its own voice; the other units still use their stock unit's voice. The`n  Hoplite has no victory line, and its ladder lines are unverified." })
+    VOICE_MULTIPLAYER = $(if ($varangianVoices) { 'The Hoplite and Varangian voices are switched off in multiplayer.' } else { 'The Hoplite voices are switched off in multiplayer.' })
     MODEL_CREDIT = $(if ($thirdParty) { ', and some weapons and shields from models by other artists' } else { '' })
     CHANGES = $(if (Test-Path -LiteralPath $changesFile) { "## Changes in $tag`n`n" + ((Get-Content -LiteralPath $changesFile -Raw) -replace "`r`n", "`n").Trim() + "`n`n" } else { '' })
 }

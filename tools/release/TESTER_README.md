@@ -96,8 +96,7 @@ their victory animation, so that art can be checked.
   resolution.
 - {{TEAM_COLOUR_NOTE}}
 - {{VOICE_NOTE}}
-- Multiplayer is untested; please test in single player only. The Hoplite voices are switched off
-  in multiplayer.
+- Multiplayer is untested; please test in single player only. {{VOICE_MULTIPLAYER}}
 - These log lines are expected in this build: `Optional spear impacts unavailable; native combat
   sounds remain` and `Imperial Garrison add-on is absent`.
 - Maps and saves made with this build should still open without it, with the placed units shown
