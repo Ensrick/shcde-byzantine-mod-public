@@ -147,16 +147,22 @@ TORSO_PARTS = ("Sol_Lamellar_Coat", "Sol_Lamellar_Plates", "Male_Peasant_Body", 
 # (1 - m) + m x team, m = the mask's red x 0.76; the plume renders neutral for the atlas and in a sample colour
 # for the reviews
 TEAM_BASE, TEAM_MASK_STRENGTH = 0.67, 0.76  # the Hoplite's cloth albedo; the mask's red factor
+TEAM_SAMPLE = (0.800, 0.109, 0.219)         # the game's palette 1 (preview_hoplite_team_colour.PALETTE)
 # the metal's sheen (the author, 2026-09-27: "All the troops helmets should look metallic, I see we haven't got them
 # all with that steel shien"). Cycles (the atlas) reads a material's Principled node, Workbench (the reviews) its
-# viewport values, which default to 0 and 0.4: both are set, (metallic, roughness); a material without a node tree
-# gets a Principled one (Cycles renders a node-less material as plain diffuse). Sol's metal keeps its node values,
-# copied to its viewport values in our scene only (his file is never saved). The barding's flat plates mirror the
-# key light: at 0.8 / 0.35 they blow out (752 of 10,828 barding pixels at 250 or more, game scale, four facings),
-# at 0.6 / 0.45 they shine without it (44).
-SHEEN = {"Cataphract_Helmet_Steel": (0.9, 0.3), "br_iron": (0.9, 0.3), "cat_barding_1": (0.6, 0.45)}
-SHEEN_FROM_NODES = ("Sol_Lamellar_Light", "Sol_Lamellar_Dark", "mail", "mail.001")
-TEAM_SAMPLE = (0.800, 0.109, 0.219)         # the game's palette 1 (preview_hoplite_team_colour.PALETTE)
+# viewport values, which default to 0 and 0.4: both are set, (metallic, roughness, tone). A material without a node
+# tree gets a Principled one (Cycles renders a node-less material as plain diffuse). The tone scales the node's base
+# colour for Cycles only (None: the prepared helmet has its tone in its own node tree), so the sprite rig's key light
+# leaves glints, not blown patches, at the game's 57.37 px/m (pixels at 250 or more, both families at walk 0 and
+# gallop 8, facings 1, 3, 5, 7): the barding's flat plates at 0.8 / 0.35 blew out in clusters of up to 62 pixels,
+# at 0.6 / 0.45 and tone 0.65 in 6 pixels in two clusters; Sol's lamellar plates at his 0.83 / 0.30 and
+# 0.80 / 0.36 blew out 176 pixels in clusters of up to 15, overridden here in our scene only (his file is never
+# saved) to 0.6 / 0.45 at tone 0.5: 5 pixels, clusters of 2 at most. His mail keeps its own values (none blown),
+# copied to the viewport.
+SHEEN = {"Cataphract_Helmet_Steel": (0.9, 0.3, None), "Cataphract_Helmet_Scales": (0.9, 0.5, None),
+         "br_iron": (0.9, 0.3, 1.0), "cat_barding_1": (0.6, 0.45, 0.65),
+         "Sol_Lamellar_Light": (0.6, 0.45, 0.5), "Sol_Lamellar_Dark": (0.6, 0.45, 0.5)}
+SHEEN_FROM_NODES = ("mail", "mail.001")
 
 
 def material(name, rgb):
@@ -166,8 +172,9 @@ def material(name, rgb):
 
 
 def metal_sheen():
-    """SHEEN on the node (where the material has one) and in the viewport values; SHEEN_FROM_NODES' node values
-    copied to their viewport values. Returns what each material now has."""
+    """SHEEN on the node (where the material has one; the tone on its base colour, from the base it first had) and
+    in the viewport values; SHEEN_FROM_NODES' node values copied to their viewport values. Returns what each
+    material now has."""
     out = {}
     for name in list(SHEEN) + list(SHEEN_FROM_NODES):
         mat = bpy.data.materials.get(name)
@@ -178,9 +185,15 @@ def metal_sheen():
             mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = tuple(mat.diffuse_color)
         bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.use_nodes and mat.node_tree else None
         if name in SHEEN:
-            metallic, rough = SHEEN[name]
+            metallic, rough, tone = SHEEN[name]
             if bsdf is not None:
                 bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value = metallic, rough
+                base = bsdf.inputs["Base Color"]
+                if tone is not None and not base.is_linked:
+                    if "sheen_base" not in mat:
+                        mat["sheen_base"] = list(base.default_value)
+                    b = mat["sheen_base"]
+                    base.default_value = (b[0] * tone, b[1] * tone, b[2] * tone, b[3])
         elif bsdf is not None:
             metallic, rough = bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value
         else:

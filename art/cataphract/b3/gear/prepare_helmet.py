@@ -16,9 +16,9 @@ The outfit is only read (the steel of Sol's helmet); nothing saves it.
   cat_common.HELMET fits it to the rider's head.
 - Material: the model has no colour map. Its base colour is the steel of Sol's helmet (Sol_Cataphract_Helmet)
   times its ambient-occlusion map, baked into a colour texture, with its normal map; polished steel, metallic
-  0.9 and roughness 0.3 (SHINE), on the node and in the viewport values. Cycles takes the texture times
-  STEEL_TONE, so the highlights do not blow out at the game's scale; Workbench shows the colour texture itself
-  (the active image).
+  0.9 and roughness 0.3 (SHINE), on the node and in the viewport values; the aventail's scales on a copy,
+  roughness 0.5 (SCALES). Cycles takes the texture times STEEL_TONE, so the highlights stay glints at the
+  game's scale; Workbench shows the colour texture itself (the active image).
 """
 
 import json
@@ -43,9 +43,13 @@ STEEL = {"base": (0.35, 0.40, 0.45), "metallic": 0.88, "roughness": 0.26}    # S
 # polished steel (the author, 2026-09-27: "All the troops helmets should look metallic, I see we haven't got them all
 # with that steel shien"): on the node (Cycles, the atlas) and in the viewport values (Workbench, the reviews)
 SHINE = {"metallic": 0.9, "roughness": 0.3}
-# Cycles' base colour is the baked steel times this tone, so the key light's reflection does not blow out at the
-# game's 57.37 px/m (the helmet's pixels at 250 or more over facings 1, 3, 5 and 7 of the walk: 119 of 1187 at
-# tone 1.0, 23 at 0.5, under the sprite rig's light); Workbench shows the baked texture itself
+# the aventail's scales on their own copy of the steel, a little rougher: at 0.3 their rows mirrored the key light
+# as a streak down the back (clusters of 13 blown pixels at the game's scale, facing 7)
+SCALES = {"metallic": 0.9, "roughness": 0.5}
+# Cycles' base colour is the baked steel times this tone, so the key light's reflection stays a glint at the
+# game's 57.37 px/m (the helmet's pixels at 250 or more, family A at walk 0 and gallop 8, facings 1, 3, 5, 7, the
+# sprite rig's light: at tone 1.0 119 over the walk's four facings alone; at 0.5, with the scales at 0.5, 20 over all
+# eight, in clusters of 4 pixels at most); Workbench shows the baked texture itself
 STEEL_TONE = 0.5
 TEXTURE_PX = 1024
 
@@ -154,7 +158,12 @@ def steel_material(steel):
     mat.diffuse_color = (*mean, 1.0)
     mat.metallic, mat.roughness = SHINE["metallic"], SHINE["roughness"]
     mat["gear_model"] = KEY
-    return mat, {"ao_px": list(ao_size), "normal_px": list(nrm_size), "ao_mean": round(float(occ.mean()), 4)}
+    scales = mat.copy()                                 # the aventail's scales: the same steel, rougher
+    scales.name = "Cataphract_Helmet_Scales"
+    scales.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = SCALES["roughness"]
+    scales.metallic, scales.roughness = SCALES["metallic"], SCALES["roughness"]
+    scales["gear_model"] = KEY
+    return (mat, scales), {"ao_px": list(ao_size), "normal_px": list(nrm_size), "ao_mean": round(float(occ.mean()), 4)}
 
 
 def main():
@@ -164,7 +173,8 @@ def main():
     bpy.ops.import_scene.fbx(filepath=str(FBX))
     new = {o.name: o for o in bpy.data.objects if o not in before}
     bpy.context.view_layer.update()
-    report = {"key": KEY, "source": SOURCE, "steel": steel, "shine": SHINE, "cycles_tone": STEEL_TONE, "pieces": {}}
+    report = {"key": KEY, "source": SOURCE, "steel": steel, "shine": SHINE, "scales": SCALES, "cycles_tone": STEEL_TONE,
+              "pieces": {}}
     parts = []
     for name in PIECES:
         o = new[name]
@@ -208,10 +218,14 @@ def main():
     bm_.to_mesh(helmet)
     bm_.free()
     helmet.uv_layers[0].name = "UVMap"
-    mat, tex_info = steel_material(steel)
-    helmet.materials.append(mat)
+    mats, tex_info = steel_material(steel)
+    for mat in mats:
+        helmet.materials.append(mat)
+    piece = [0] * len(helmet.polygons)
+    helmet.attributes["piece"].data.foreach_get("value", piece)
+    k_av = PIECES.index("Aventail_Low")
     for p in helmet.polygons:
-        p.material_index = 0
+        p.material_index = 1 if piece[p.index] == k_av else 0
         p.use_smooth = True
     co = co_of(helmet)
     helmet["gear_model"] = KEY

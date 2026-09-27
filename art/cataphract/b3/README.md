@@ -73,14 +73,24 @@ the rider's Head bone; Sol's outfit is only read:
   the head 3 mm or more inside everywhere. The head under the helmet wears a dark padded coif (an
   object-level material), so the mask's eye slits read dark.
 - **The steel's sheen** (author, 2026-09-27: "All the troops helmets should look metallic, I see we haven't
-  got them all with that steel shien"): the helmet is polished steel, metallic 0.9 and roughness 0.3, on its
-  material's node (Cycles, the atlas) and in its viewport values (Workbench, the reviews). Cycles takes the
-  baked steel at half brightness (`STEEL_TONE`), so the key light's reflection stays a glint: at 57.37 px/m,
-  23 of the helmet's 1,187 pixels reach 250 over facings 1, 3, 5 and 7 (119 at full brightness). `SHEEN` and
-  `metal_sheen()` set the other metal: the lance's blade and the tack's irons 0.9 / 0.3, the barding's plates
-  0.6 / 0.45 (at 0.8 / 0.35 their flat plates blow out), Sol's lamellar and mail their own node values in the
-  viewport too. The reviews render with Workbench's specular on (`hc.setup_render` wrapped). Workbench draws
-  metal darker than Cycles does: `review/cat_helmet_sheen.png` shows both.
+  got them all with that steel shien"): the helmet's bowl, finial and mask are polished steel, metallic 0.9
+  and roughness 0.3, its aventail's scales 0.9 / 0.5 (at 0.3 their rows mirrored the key light as a streak),
+  on the materials' nodes (Cycles, the atlas) and in their viewport values (Workbench, the reviews). Cycles
+  takes the baked steel at half brightness (`STEEL_TONE`). `SHEEN` and `metal_sheen()` set the other metal,
+  with a tone on Cycles' base colour where it is needed: the lance's blade and the tack's irons 0.9 / 0.3;
+  the barding's plates 0.6 / 0.45 at 0.65; Sol's lamellar plates overridden in our scene to 0.6 / 0.45 at 0.5
+  (his file is never saved); his mail keeps its own values. The reviews render with Workbench's specular on
+  (`hc.setup_render` wrapped). Workbench draws metal darker than Cycles does: `review/cat_helmet_sheen.png`
+  shows both.
+- **Blown pixels** (250 or more) at 57.37 px/m, in Cycles under the sprite rig's light, both families at walk
+  sample 0 and gallop sample 8, facings 1, 3, 5, 7:
+
+  | Part | Blown pixels | Largest patch | Before |
+  |---|---|---|---|
+  | Helmet | 39 of 4,751 | 4 px | 119 over the walk's four facings alone, at full brightness |
+  | Rider's lamellar plates | 5 of 5,605 | 2 px | 176, patches of up to 15 px (Sol's values) |
+  | Barding | 6 of 43,073 | 3 px | patches of up to 62 px at 0.8 / 0.35 |
+  | Lance | 0 of 1,759 | | |
 - **The plume** (`Plume`): one tuft of horse-hair from the finial, spreading toward its end, in two lengths
   (15 + 17 cm). Each length is the same pendulum (a ball joint, not hinged) hanging from the end of the one
   above. The upper length is sprung from the socket (2.2 Hz), the lower is loose (1.0 Hz), both damped at

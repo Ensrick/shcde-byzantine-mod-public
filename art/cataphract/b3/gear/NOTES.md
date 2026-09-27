@@ -37,9 +37,12 @@ Run once after a fresh download; it writes `gear/_source/prepared/helmet.blend` 
   (-0.0053, -0.0119, 0.3855) m.
 - Material: the steel of Sol's helmet (`Sol_Cataphract_Helmet`: base (0.35, 0.40, 0.45)) times the occlusion
   map, baked into a colour texture, with the normal map. Polished steel (the author: "All the troops helmets
-  should look metallic"): metallic 0.9, roughness 0.3, on the node and in the viewport values. Cycles takes
-  the texture times 0.5 (`STEEL_TONE`), so the key light's reflection stays a glint at 57.37 px/m; Workbench
-  shows the colour texture itself (the active image).
+  should look metallic"): metallic 0.9, roughness 0.3, on the node and in the viewport values; the aventail's
+  scales on a copy of the material (`Cataphract_Helmet_Scales`), roughness 0.5, as at 0.3 their rows mirrored
+  the key light as a streak. Cycles takes the texture times 0.5 (`STEEL_TONE`), so the key light's reflection
+  stays a glint at 57.37 px/m (39 of the helmet's 4,751 pixels at 250 or more, both families at walk 0 and
+  gallop 8, facings 1, 3, 5, 7, glints of 4 pixels at most); Workbench shows the colour texture itself (the
+  active image).
 
 ## Fitting it: `cat_common.HELMET` and `build_helmet`
 
