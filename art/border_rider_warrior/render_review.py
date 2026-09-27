@@ -52,7 +52,7 @@ CLOSE = {"front": (Vector((0.0, 1.0, -0.5)), 1.45), "back": (Vector((0.0, -1.0, 
          "3q": (Vector((0.8, 1.0, -0.5)), 1.45), "3q_left": (Vector((-0.8, 1.0, -0.5)), 1.45)}
 # the team colour (the tunic, the shield's face): these frames in blue too (the game's palette 2; red, palette 1,
 # elsewhere) at these facings (the front; his left, the shield's side)
-BLUE, BLUE_FACINGS = {("ride", 0), ("shot", 19)}, (3, 5)
+BLUE, BLUE_FACINGS = {("ride", 0), ("shot", 19), ("melee", 7)}, (3, 5)
 # the shield's close-ups where he carries it (view, m across); alone: px and m across, close up and at game scale
 SHIELD_CLOSE = {"saddle": (Vector((-1.0, 0.25, -0.3)), 1.5), "arm": (Vector((-0.9, 1.0, -0.3)), 1.4)}
 LONE = {"close": (480, 0.66), "game": (38, 38 / hc.GAME_PPM)}

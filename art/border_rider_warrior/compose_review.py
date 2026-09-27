@@ -1,12 +1,14 @@
-"""Compose the review sheet review/border_rider_warrior_review.png from render_review.py's frames (system Python with
-Pillow, from the repository root, after test_atlas.py and TeamMaskChecks, whose output is _work/review/teammask.txt):
+"""Compose the review sheets review/border_rider_warrior_review.png and, for the author, the compact
+review/border_rider_warrior_compact.png (under 4000 px tall) from render_review.py's frames (system Python with Pillow,
+from the repository root, after test_atlas.py and TeamMaskChecks, whose output is _work/review/teammask.txt):
   py -3 art/border_rider_warrior/compose_review.py
 
-The rider close up from the front, the back and three-quarters; the team colour in red and in blue with the
-TeamMaskChecks counts; the Chi-Rho shield; then each picked frame at game scale in facings 1, 3, 5 and 7, as three
-rows: now (Workbench, as his atlas renders), new (Workbench) and new (Cycles, so the metal reads), new being the
+The full sheet: the rider close up from the front, the back and three-quarters; the team colour in red and in blue
+with the TeamMaskChecks counts; the Chi-Rho shield; then each picked frame at game scale in facings 1, 3, 5 and 7, as
+three rows: now (Workbench, as his atlas renders), new (Workbench) and new (Cycles, so the metal reads), new being the
 warrior outfit with the cavalry bow and the Chi-Rho shield (render_review.py's variant "shield"); each group of cells
-cropped to what the three show, then enlarged by nearest neighbour."""
+cropped to what the three show, then enlarged by nearest neighbour. The compact sheet: only the new look, the
+close-ups (Cycles), the gallop and the melee in red and in blue, one shot and one death."""
 import re
 import sys
 from pathlib import Path
@@ -19,6 +21,7 @@ import sheet  # noqa: E402
 
 WORK = HERE / "_work" / "review"
 OUT = HERE / "review" / "border_rider_warrior_review.png"
+COMPACT = HERE / "review" / "border_rider_warrior_compact.png"
 FACINGS = (1, 3, 5, 7)
 NEW = "shield"
 ROWS = (("now", "workbench", ["now", "Workbench", "(his atlas)"]), (NEW, "workbench", ["new", "Workbench"]),
@@ -142,24 +145,67 @@ def shield_block():
                           "the Chi-Rho shield: 0.56 m, gold Chi-Rho on the team colour, iron rim and boss")
 
 
-def main():
-    parts = [close_block(), tint_block(), shield_block()] + [block(*s) for s in STATES]
+COMPACT_TITLE = "Border Rider: black beard, riding slit, team-coloured tunic and the Chi-Rho shield (compact review)"
+COMPACT_NOTES = [
+    "The author's asks: \"can we make his beard black instead of blonde, and add a parting down the middle of his armor? and a gap in the skirt\"; "
+    "\"Yes to the tunic and sleeves having team color\"; the Chi-Rho shield.",
+    "The parting: the mail and the red tunic under it are split front and back from the belt into a riding slit, 22 cm at the hem; each half hangs either "
+    "side of the saddle, clear of the horse and the tack.",
+    "Team colour: the tunic's skirt, hem and sleeves, and the shield's face (neutral in the atlas, red in the team mask of his rider layer), shown in red "
+    f"(the game's palette 1) and blue (palette 2). TeamMaskChecks: now {MASK['now'][0]:,}, new {MASK[NEW][0]:,} red pixels, both PASS.",
+    "The shield hangs at the back of the saddle on the horse's left haunch while he rides and shoots; in melee it is on his left forearm, his reins fist held "
+    "out at his left side so it clears him (a change to that arm's pose).",
+    "Game scale is 57.37 px/m; Workbench as his atlas renders, Cycles where the metal reads. Everything else, with \"now\" beside it: border_rider_warrior_review.png.",
+]
+
+
+def compact_tint(state, p, label):
+    """One row: the frame from the front and from his left in red and in blue (Workbench), and from his left in Cycles."""
+    cells = [(e, f, s) for e, fs in (("workbench", (3, 5)), ("cycles", (5,))) for f in fs for s in ("", "_blue")]
+    ims = crop_group([WORK / NEW / e / f"{state}_{p:02d}_f{f}{s}.png" for e, f, s in cells])
+    names = [f"facing {f}, {'blue' if s else 'red'}{', Cycles' if e == 'cycles' else ''}" for e, f, s in cells]
+    return ([label, "57.37 px/m, 2x"], [game_cell(im, 2) for im in ims], names)
+
+
+def compact_row(state, p, label, scale):
+    """One row: a frame in facings 1, 3, 5 and 7 (Workbench, red), each cropped to what it shows."""
+    ims = [crop_group([WORK / NEW / "workbench" / f"{state}_{p:02d}_f{f}.png"])[0] for f in FACINGS]
+    return ([label, f"57.37 px/m, {scale}x"], [game_cell(im, scale) for im in ims], [f"facing {f}" for f in FACINGS])
+
+
+def compact():
+    shots = (("front", "front"), ("back", "back"), ("3q", "three-quarter"))
+    close = [sheet.cell(WORK / NEW / "cycles" / f"close_{n}.png", 1, sheet.BG_3Q, None) for n, _l in shots]
+    return [sheet._compose([(["the rider", "gallop phase 1", "Cycles"], close, [l for _n, l in shots])],
+                           "the rider close up: the black beard, the parting in the mail and the tunic, the team-coloured tunic (red)"),
+            sheet._compose([compact_tint("ride", 1, "gallop phase 1"), compact_tint("melee", 8, "melee phase 8")],
+                           "team colour in red and in blue: the tunic and the shield (at the saddle, and on his arm in melee)"),
+            sheet._compose([compact_row("shot", 20, "standing shot, phase 20", 2), compact_row("death", 12, "death, phase 12", 2)],
+                           "a shot and a death, in red (Workbench, as his atlas renders)")]
+
+
+def write(path, title, notes, parts):
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    head_h = 46 + 20 * len(NOTES) + 10
-    width = max([p.width for p in parts] + [sheet.PAD * 2 + int(probe.textlength(TITLE, font=sheet.F_TITLE))]
-                + [sheet.PAD * 2 + int(probe.textlength(n, font=sheet.F_BODY)) for n in NOTES])
+    head_h = 46 + 20 * len(notes) + 10
+    width = max([p.width for p in parts] + [sheet.PAD * 2 + int(probe.textlength(title, font=sheet.F_TITLE))]
+                + [sheet.PAD * 2 + int(probe.textlength(n, font=sheet.F_BODY)) for n in notes])
     img = Image.new("RGBA", (width, head_h + sum(p.height + 4 for p in parts)), (12, 12, 14, 255))
     d = ImageDraw.Draw(img)
-    d.text((sheet.PAD, 8), TITLE, font=sheet.F_TITLE, fill=sheet.TEXT)
-    for i, line in enumerate(NOTES):
+    d.text((sheet.PAD, 8), title, font=sheet.F_TITLE, fill=sheet.TEXT)
+    for i, line in enumerate(notes):
         d.text((sheet.PAD, 46 + 20 * i), line, font=sheet.F_BODY, fill=sheet.MUTED)
     y = head_h
     for p in parts:
         img.alpha_composite(p, (0, y))
         y += p.height + 4
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    img.convert("RGB").save(OUT, optimize=True)
-    print("wrote", OUT, img.size)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.convert("RGB").save(path, optimize=True)
+    print("wrote", path, img.size)
+
+
+def main():
+    write(OUT, TITLE, NOTES, [close_block(), tint_block(), shield_block()] + [block(*s) for s in STATES])
+    write(COMPACT, COMPACT_TITLE, COMPACT_NOTES, compact())
 
 
 main()

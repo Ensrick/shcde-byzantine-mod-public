@@ -132,6 +132,9 @@ The atlas's "ride" block is the gallop. The sheet: the rider close up from the f
 (from above, as the game's camera, so the parting shows over the saddle); the team colour in red and in blue
 (gallop phase 1 and shot phase 20, facings 3 and 5) with the TeamMaskChecks counts; the shield alone and where he
 carries it; the gallop, the shot and the melee at game scale. The walk and the death are left out of this sheet.
+For the author, `review/border_rider_warrior_compact.png` (2404 x 2366) has only the new look: the close-ups from
+the front, the back and three-quarters (Cycles); the gallop (phase 1) and the melee (phase 8) in red and in blue from
+the front and his left; the standing shot (phase 20) and the death (phase 12, the fall) in red at game scale.
 
 Crossings of the draped skirt with the parting (triangle pairs; variant `shield`, every pose draped in turn):
 
