@@ -20,7 +20,10 @@ and its sidecar's key and source), for the release gate.
 
   blender --background -t 2 --factory-startup --python-exit-code 1 \
       --python runtime/preview/tools/render_identity_sprites.py -- --unit cataphract \
-      --out runtime/preview/out/cataphract --blocks walk_A [--samples 8] [--keys ...] [--resume]
+      --out runtime/preview/out/cataphract --blocks walk_A [--samples 8] [--keys ...] [--resume] [--gear-only]
+
+--gear-only renders nothing: it poses every frame of each block and makes its gear record again, over frames already
+rendered from the same .blend and unit module (when the record's own rules change), noting it in frames.json.
 """
 import argparse
 import hashlib
@@ -57,6 +60,9 @@ def parse():
     ap.add_argument("--keys", nargs="*", help="render only these frame keys")
     ap.add_argument("--samples", type=int, help="override for smoke tests; recorded in frames.json")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--gear-only", action="store_true",
+                    help="make each block's gear record again over the frames already rendered from these inputs (the "
+                         "images are not touched)")
     return ap.parse_args(argv)
 
 
@@ -152,10 +158,12 @@ class Gear:
     """The prepared third-party gear files (art/*/gear/_source/prepared/, the gear agents' output, and the gear units
     share, art/shared_gear/*/_source/prepared/) the rendered frames show: a prepared .blend whose meshes a rendered
     object uses, an image file under a prepared folder that a rendered material reads. Each with its path, SHA-256
-    and its sidecar .json's key and source, for the release gate."""
+    and its sidecar .json's key and source, for the release gate. A mesh copied from a prepared model under another
+    name (the Cataphract's helmet, fitted to the head as Cataphract_Helmet_Mesh) is known by the model's key in its
+    gear_model property, where one prepared .blend's sidecar has that key."""
 
     def __init__(self):
-        self.meshes = {}                          # mesh name -> prepared .blend
+        self.meshes, self.keys = {}, {}           # mesh name -> prepared .blend; sidecar key -> prepared .blends
         blends = sorted((REPO / "art").glob("*/gear/_source/prepared/*.blend"))
         blends += sorted((REPO / "art").glob("*/*/gear/_source/prepared/*.blend"))    # a unit's B3 gear: the helmet
         blends += sorted((REPO / "art" / "shared_gear").glob("*/_source/prepared/*.blend"))
@@ -163,13 +171,25 @@ class Gear:
             with bpy.data.libraries.load(str(blend), link=False) as (src, _dst):
                 for name in src.meshes:           # only the names are read; nothing is appended
                     self.meshes.setdefault(name, blend)
-        self.used = {}
+            key = self.sidecar(blend).get("key")
+            if key:
+                self.keys.setdefault(key, []).append(blend)
+        self.used, self.unsure = {}, set()
 
     def note(self, objs):
         for o in objs:
-            blend = self.meshes.get(base_name(o.data.name))
+            name = base_name(o.data.name)
+            blend = self.meshes.get(name)
+            if blend is None and o.data.get("gear_model"):
+                found = self.keys.get(o.data.get("gear_model"), [])
+                if len(found) == 1:
+                    blend = found[0]
+                elif (name, o.data.get("gear_model")) not in self.unsure:
+                    self.unsure.add((name, o.data.get("gear_model")))
+                    print(f"## GEAR UNSURE {name}: gear_model {o.data.get('gear_model')} is the key of "
+                          f"{len(found)} prepared files", flush=True)
             if blend is not None:
-                self.used.setdefault(blend, set()).add(base_name(o.data.name))
+                self.used.setdefault(blend, set()).add(name)
             for m in o.data.materials:
                 if m is None or not m.use_nodes:
                     continue
@@ -330,6 +350,26 @@ def main():
             else:
                 turntable.rotation_euler.z = math.radians((3 - rec["facing"]) * 45)
             bpy.context.view_layer.update()
+
+        if args.gear_only:                            # the record only, over frames rendered from these same inputs
+            if not man_path.exists():
+                raise SystemExit(f"{block}: not rendered yet ({man_path})")
+            prev = json.loads(man_path.read_text(encoding="utf-8"))
+            was = prev["frames"][0]["source"]
+            if (was["sha256"], was["unit_module_sha256"]) != (source["sha256"], source["unit_module_sha256"]) \
+                    or len(prev["frames"]) != len(records):
+                raise SystemExit(f"{block}: its frames were rendered from other inputs than these: render it again")
+            for rec in records:
+                pose(rec)
+                gear.note(geo.meshes()[0])
+            posing.restore()
+            prev["gear"] = gear.report()
+            prev["gear_recorded"] = {"renderer_sha256": sha256(__file__), "written": time.strftime("%Y-%m-%d %H:%M:%S"),
+                                     "note": "the gear record made again over the frames as rendered (--gear-only); "
+                                             "their images are untouched"}
+            man_path.write_text(json.dumps(prev, indent=1), encoding="utf-8")
+            print("## gear recorded", block, [g["path"] for g in prev["gear"]], flush=True)
+            continue
 
         t0 = time.time()
         clipped, margin, team = [], cfg["canvas"]["margin_px"], set()
