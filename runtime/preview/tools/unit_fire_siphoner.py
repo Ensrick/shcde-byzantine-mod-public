@@ -12,8 +12,14 @@ phase p is frame p (the rest's frames are 16-40); the deaths put Sol's arrow, ba
 680-871, 872-1063 and 1064-1255, with the siphon copy falling on its own action and the blood pool from
 phase 18. The idle block takes the alert for phases 1-15 and the rest for 16-40 (Sol joins them exactly at
 16).
+
+The look at render time, as icon-helper's review scripts have it (art/fire_siphoner/fs_look.py; the .blend is
+not edited): metal_look() makes the helmet polished brass and the coat's plates and shoulder guards softer
+brass (the metal standard), and b2_arrow() puts the Hoplite B2 arrow the author prefers (14 mm thick, 0.58 m
+showing) in place of Sol's in the arrow death.
 """
 import json
+import sys
 from pathlib import Path
 
 try:
@@ -30,7 +36,8 @@ MAX_SLOT = 1255              # the file's highest slot (PreviewCatalog, spriteLo
 # INPUTS[0] is the .blend; the others are the reports the maps come from
 INPUTS = ("art/fire_siphoner/Fire_Siphoner_Actions.blend", "art/fire_siphoner/deaths_report.json",
           "art/fire_siphoner/walk_report.json", "art/fire_siphoner/alert_report.json",
-          "art/fire_siphoner/melee_report.json", "art/fire_siphoner/fire_siphoner_report.json")
+          "art/fire_siphoner/melee_report.json", "art/fire_siphoner/fire_siphoner_report.json",
+          "art/fire_siphoner/fs_look.py", "art/hoplite/actions/b2_death.py")
 SHADOW_EXCLUDE = ("Fire_Siphoner_Death_Blood",)       # the flat blood pool casts nothing
 FACINGS = range(8)
 FRONT = 3
@@ -66,6 +73,11 @@ class Posing:
         self.arrow = obj["Fire_Siphoner_Death_Arrow_Prop"]
         self.blood = obj["Fire_Siphoner_Death_Blood"]
         self.deaths = json.loads((FOLDER / "deaths_report.json").read_text(encoding="utf-8"))["kinds"]
+        if str(FOLDER) not in sys.path:
+            sys.path.insert(0, str(FOLDER))
+        import fs_look
+        print(f"## metal look (metallic, roughness before) {fs_look.metal_look()}", flush=True)
+        print(f"## B2 arrow {fs_look.b2_arrow(self.rig, self.arrow)}", flush=True)
         self.active = None
         self.restore()
 
