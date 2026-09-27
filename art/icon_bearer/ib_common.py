@@ -199,6 +199,34 @@ def smooth_left(ctx, poses, frames, harmonics=2, pole=POLE_L, pole_weight=0.3):
     return out, reps, first
 
 
+def path_left(ctx, poses, frames, pole=(-0.3, -0.7, -1.0), harmonics=6, window=8.0):
+    """The left arm over a loop whose hold changes a lot (a raise): the fist's turn on the pole and the elbow
+    swivel chosen for the whole loop at once (the Hoplite B3 dig's arm_path: each phase's arm cost plus a
+    cost on turning the hand, swinging the elbow or twisting the forearm between phases), smoothed round the
+    loop, and every phase solved again near them (the straightest wrist within `window` deg). Returns
+    (poses, reports)."""
+    import b3_dig as d3                          # read only; its settings are set here for the pole's grip
+    d3.GRIP_AT = {"l": 0.0, "r": 0.0}
+    d3.POLE = dict(d3.POLE, l=pole)
+    d3.PATH_WEIGHTS = dict(d3.PATH_WEIGHTS, side=0.0)
+    path = d3.arm_path(ctx, poses, frames, "l", [0.0] * len(poses))
+    rolls = d3.loop_smooth([r for r, _w in path], harmonics)
+    swivels = d3.loop_smooth([w for _r, w in path], harmonics)
+    pole_v = uvec(*pole).normalized()
+    out, reps = [], []
+    for pose, frame, r, s in zip(poses, frames, rolls, swivels):
+        if window:                               # the straightest wrist within `window` deg of the smooth loop
+            b1.apply_pose(ctx, pose)
+            rs, ss = np.arange(r - window, r + window + 0.1, 2.0), np.arange(s - window, s + window + 0.1, 2.0)
+            n, val = b2.shaft_search(ctx, "l", frame.translation, hand_rots(frame, rs), pole_v, ss,
+                                     limit=b2.WRIST_LIMIT - 0.5)
+            r, s = float(rs[n]), float(val["swivel"])
+        p, rep = left_fixed(ctx, pose, frame, r, s, pole_v)
+        out.append(p)
+        reps.append(rep)
+    return out, reps
+
+
 # --------------------------------------------------------------------------- checks
 
 def visible_body(ctx):

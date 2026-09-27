@@ -20,6 +20,7 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
 | Walk | 0-127 + x (16 phases + 16 x) | `ib_walk.py` | `data/walk.json` | `review/walk_sheet.png`, `review/ib_walk_game_timing_40fps.mp4` |
 | Run | 1472-1599 + x (16 phases + 16 x) | `ib_run.py` | `data/run.json` | `review/run_sheet.png`, `review/ib_run_game_timing_40fps.mp4` |
 | Idle | 640-895 (32 phases) | `ib_idle.py` | `data/idle.json` | `review/idle_sheet.png`, `review/ib_idle_game_timing_40fps.mp4` |
+| Blessing (heal, state 7) | 384-639 (32 phases) | `ib_bless.py` | `data/bless.json` | `review/bless_sheet.png`, `review/ib_bless_game_timing_40fps.mp4` |
 
 Run from the repository root (Blender 4.4, headless), then compose the sheet:
 
@@ -51,3 +52,15 @@ UAL1 Idle_Loop sampled 32 times round its loop on the upright posture, feet on t
 right arm hanging relaxed, the icon held as in the walk. From phase 9 his eyes go up to the icon (head,
 neck and a little of the chest), hold through 14-21 and come back by 25. Phases 1-9 are breathing only,
 which suits state 2's short 1-9 ping-pong; state 1 loops 1-32 with holds at 1, 9 and 26.
+
+## Blessing (his special, the carrier's heal)
+
+The idle's breathing body underneath, so phase 1 is the idle's phase 1 and 32 flows back into it. In
+1-8 he straightens, the chest lifts and leans back 5 deg, and his eyes go up to the icon. The icon rises
+from the walk's hold to above his shoulder: the fist goes up to 1.50 m, the highest place where the
+wrist stays straight, and the pole follows 80 % of his lean and sway. The right hand comes up by his
+head, palm out. In 9-24 the right hand traces a cross in the air (up, down, across and back) while he
+sways from side to side with the icon; in 25-32 he settles back. The left arm is solved over the whole
+loop at once with the Hoplite B3 dig's arm path (`ib_common.path_left`), since its hold changes too much
+for a single smooth fit. The right arm is solved at the cross's key phases, eased between them and
+blended with the idle's hanging arm.
