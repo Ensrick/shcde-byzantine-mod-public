@@ -37,11 +37,13 @@ namespace ByzantinePreview
         private static BorderRiderPlacement borderRiders;
         private static GarrisonReceiptBridge garrisonReceipts;
         private static HopliteAudioRuntime voices;
+        private static HopliteMovementTrace movementTrace;
         private static SpearImpactAudioRuntime spearAudio;
         private static LordAppearanceRoute lordRoute;
         private static LordOptionsSelector lordOptions;
         private static ConfigEntry<bool> lordPrivateEnabled;
         private static ConfigEntry<bool> playerLordChoice;
+        private static ConfigEntry<bool> hopliteMovementTraceEnabled;
         private static bool subscribed;
 
         private void Awake()
@@ -54,6 +56,8 @@ namespace ByzantinePreview
                 "Use a complete private Byzantine Lord atlas for exact tagged Lords only. Takes effect at the next game start.");
             playerLordChoice = Config.Bind("Lord", "PlayerByzantineAppearance", false,
                 "The player's ninth Lord appearance choice. Native LordType remains 0-7; multiplayer player choice remains stock.");
+            hopliteMovementTraceEnabled = Config.Bind("Hoplite", "MovementTrace", false,
+                "Read-only 180-second TSV trace of exact Hoplites and stock Pikemen, Archers and Crossbowmen. No jog or speed change. Off by default.");
             foreach (PreviewUnit unit in PreviewCatalog.Units)
             {
                 bool exactHoplite = unit.Name == "Hoplite";
@@ -363,6 +367,17 @@ namespace ByzantinePreview
                     spearAudio = null;
                     logSource.LogWarning("Optional spear impacts unavailable; native combat sounds remain. " + ex.Message);
                 }
+                if (hoplites != null && hopliteMovementTraceEnabled != null &&
+                    hopliteMovementTraceEnabled.Value && !SHCDESE.API.GameNetworkAPI.IsMultiplayerGame())
+                {
+                    try { movementTrace = new HopliteMovementTrace(logSource, hoplites); }
+                    catch (Exception ex)
+                    {
+                        movementTrace?.Dispose();
+                        movementTrace = null;
+                        logSource.LogWarning("Optional Hoplite movement trace unavailable; native movement is unchanged. " + ex.Message);
+                    }
+                }
             }
             catch (Exception ex)
             {
@@ -374,6 +389,8 @@ namespace ByzantinePreview
                 borderRiders = null;
                 spearAudio?.Dispose();
                 spearAudio = null;
+                movementTrace?.Dispose();
+                movementTrace = null;
                 garrisonReceipts?.Dispose();
                 garrisonReceipts = null;
                 lordOptions?.Dispose();

@@ -3,6 +3,29 @@
 Status: research and integration plan, 2026-09-26. Nothing in this document is installed or
 enabled. The approved B3 walk and every stock Pikeman remain unchanged.
 
+## Read-only movement evidence now staged (2026-09-27)
+
+`HopliteMovementTrace` is an opt-in source-only diagnostic. It does **not** enable the jog,
+change unit speed, or affect stock troops. It starts after a live, exact-tagged Hoplite appears,
+then records up to three minutes of native ticks for at most four Hoplites and two each of stock
+Pikemen, Archers, and Crossbowmen. It writes AI/path state, selection, speed/bonus/delay,
+attempt marker, unit clock, world position, and direction to
+`BepInEx/config/ByzantinePreview/HopliteMovementTrace-*.tsv`. Multiplayer is excluded.
+Enable `[Hoplite] MovementTrace = true` in `BepInEx/config/ByzantinePreview.cfg` before an
+author-initiated game start. The plugin remains silent until a tagged Hoplite exists. For a
+useful trace, place one of each comparison unit on flat open ground, give the Hoplite a solo
+move order, then give it a mixed group order with a Crossbowman. Note the tick boundaries from
+the TSV and summarize each interval separately with
+`py -3 runtime/preview/tools/summarize_hoplite_movement.py TRACE.tsv --ticks START:END`.
+Repeat on a sloped/blocked route. The summary reports marker intervals, actual substeps per
+update, and negative-bonus pauses; it does not infer whether units belong to a group.
+The source builds and offline checks pass, but this trace has not been installed or captured.
+
+The current main Hoplite atlas has scale 0.90 and team-mask strength 1.0. The matching staged
+jog is `out/hoplite_archer_colour_jog/units/Hoplite/body_pikeman_jog/` with 128 primary and
+128 alternate frames at those same settings. The older `hoplite_team_colour_jog` candidate
+uses strength 0.76; do not pair it with the current main atlas.
+
 ## What is measured
 
 The installed `CrusaderDE.dll` with SHA-256
