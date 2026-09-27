@@ -3,18 +3,25 @@
   "installed": true,
   "name": "Byzantine animation preview",
   "version": "0.1.8",
-  "installedAt": "2026-09-27T14:36:51-05:00",
+  "installedAt": "2026-09-27T18:18:46-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
-  "scriptExtender": "2.10.4",
-  "sourceCommit": "53ba4fbda0e82572185c4572ac04a6a8532c5455",
+  "scriptExtender": "2.12.0",
+  "sourceCommit": "c002973f9bde95d8dd155b8db057b7d16f4f4b44",
   "uncommittedSourceChanges": [
-    "?? runtime/preview/tools/unit_cataphract_kenchoo.py"
+    " M runtime/preview/install_hoplite_art.ps1",
+    " M runtime/preview/out/units/Lord/body_lord/frames.tsv",
+    " M runtime/preview/out/units/Lord/body_lord/manifest.json",
+    " M runtime/preview/out/units/Lord/body_lord/page0.png",
+    " M runtime/preview/out/units/Lord/body_lord/page0_m.png",
+    " D runtime/preview/out/units/Lord/body_lord/page1.png",
+    " D runtime/preview/out/units/Lord/body_lord/page1_m.png",
+    " M runtime/preview/out/units/Lord/portrait.png"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "CF6D62EB8EA2B4E9DD1C00BB88F69F295EB5AAA5EFD95FE5437E051F97EED895",
+      "sha256": "5D96AD6CB691F4D796E2D2000EDC75837B3CB48130E890B955548F8468E1C4C3",
       "bytes": 133632
     },
     {
@@ -31,56 +38,6 @@
       "path": "SpearAudio\\SpearImpacts.dat",
       "sha256": "E691A71563A79D782E7EDB95D24F3141B6D499551F7F68CEB93439886B790FFD",
       "bytes": 153660
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
-      "sha256": "06A1A6550809EB6B1A1788DDDC7A2A6573D850C5763E18A96E04267CAA3B330A",
-      "bytes": 69956
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman\\manifest.json",
-      "sha256": "5EFA0625D31EF077E8580F44FBA8A8546C92C101C31A4C69B8A0A36C678B06CE",
-      "bytes": 7559
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
-      "sha256": "AAC1682F2E69CD6BE617A7F23CFAE1BC605F6AAFA5891E8AFB392F35F032F2B1",
-      "bytes": 4325502
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman\\page0.png",
-      "sha256": "E7DA29A8F15B93AAD73637BE472DA5A6D86A6A7D02B335FEE592405336CA74C5",
-      "bytes": 9019892
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
-      "sha256": "385707F7823952492C3D098A3C08791B4AF91DC9F9379600F9337776BDC8B464",
-      "bytes": 225954
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman\\page1.png",
-      "sha256": "2609B7AF4EAD29025D78181DAB88C691E50A9281AE6029BEC6F06C77B1BD9822",
-      "bytes": 457533
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman_alert\\frames.tsv",
-      "sha256": "B1959F5C1837CC8ACDED0BE890F03E9D32E1F0E5B8130AE797E432F84804FEB0",
-      "bytes": 12722
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman_alert\\manifest.json",
-      "sha256": "ABB4F2A08B83353A81FEF189D81A04B32E06DF329E5F9C87C2C27F345A7FB3F7",
-      "bytes": 1309
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman_alert\\page0_m.png",
-      "sha256": "34589976A4342DBCF787E060F77F8E2AABF86E3D913E3B51C2ABE505834099A6",
-      "bytes": 267653
-    },
-    {
-      "path": "units\\Hoplite\\body_pikeman_alert\\page0.png",
-      "sha256": "965F82FF5CE4E086512D765EB993033BACE9A4AA8E62CD1D916C47848A4FA965",
-      "bytes": 903534
     },
     {
       "path": "units\\Hoplite\\button.png",
@@ -144,38 +101,28 @@
     },
     {
       "path": "units\\Lord\\body_lord\\frames.tsv",
-      "sha256": "A340F5DAA301ED8D5BE3BC9022F6179E2A748991D6AAB44B2A911D907535E35B",
-      "bytes": 97679
+      "sha256": "D375623E9E5FAD6FDE128462A7558FFE30C4E4FD88D69FEC10EBBD0357C607F3",
+      "bytes": 97779
     },
     {
       "path": "units\\Lord\\body_lord\\manifest.json",
-      "sha256": "839CADD57BC19C40B1912F409C0DA51E8F7938FE149A721FE30C1E161D43F13F",
-      "bytes": 1460
+      "sha256": "9B74A63A3AEDE29BF5DB18767241EBFE2940A32F42E5919E926BBB8DA4D56029",
+      "bytes": 1511
     },
     {
       "path": "units\\Lord\\body_lord\\page0_m.png",
-      "sha256": "0F2BDFF212981FD4553C621AB5352589953921C1F32CDE0A415268BC0B77A383",
-      "bytes": 3060561
+      "sha256": "F3DA8540AA24A1CA66F18FA84CB523FB0D97EF33E5063CF7358BBD7BE49F8B83",
+      "bytes": 2835674
     },
     {
       "path": "units\\Lord\\body_lord\\page0.png",
-      "sha256": "A959C79EDC3308F61EAEFE8F4F133D6F6EDC012AF463F6F15AD144A2B0FC0C1C",
-      "bytes": 13144968
-    },
-    {
-      "path": "units\\Lord\\body_lord\\page1_m.png",
-      "sha256": "ABF6B3F6D59DBEF71C4C224C965AAFDD87D6285E5017927813876B6D526C5077",
-      "bytes": 19251
-    },
-    {
-      "path": "units\\Lord\\body_lord\\page1.png",
-      "sha256": "45E2F7ADBB44A51AD3441ECDC0F2C13CDBE684E0CF77843A8138D4F8AB20E3D2",
-      "bytes": 69852
+      "sha256": "82CC9A1609FD582D6CDB37D1E86E88EB56DC9E6CA7611FBD129C0781A16A6683",
+      "bytes": 12650197
     },
     {
       "path": "units\\Lord\\portrait.png",
-      "sha256": "2A313D9C7261384C250532DCC03D624581D3AF581B698D19F05C3380F0634741",
-      "bytes": 4680
+      "sha256": "D7E4632C15668A4A798C201B547FAA1A2212EA6EA5932DE4B6EAA2B88BF955AB",
+      "bytes": 4668
     },
     {
       "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\page0.png",
@@ -296,6 +243,56 @@
       "path": "units\\BorderRider\\coats\\Chestnut\\body_horse_archer\\manifest.json",
       "sha256": "901B04132242CF8A4CBB7A520B794717E203BFB2B0C13E9BC3BF2AA2464AA3BF",
       "bytes": 1792
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
+      "sha256": "06A1A6550809EB6B1A1788DDDC7A2A6573D850C5763E18A96E04267CAA3B330A",
+      "bytes": 69956
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\manifest.json",
+      "sha256": "8088E970BF8DA7BA7C4DA99DCD9FBD91BC6239BEED2E4456BA650A7FA108A1DF",
+      "bytes": 7559
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
+      "sha256": "AAC1682F2E69CD6BE617A7F23CFAE1BC605F6AAFA5891E8AFB392F35F032F2B1",
+      "bytes": 4325502
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page0.png",
+      "sha256": "EA92E1ED13B22F842D725F26AA299451781AC8B7743AB0FF37D49528CFAD38BB",
+      "bytes": 8957709
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
+      "sha256": "385707F7823952492C3D098A3C08791B4AF91DC9F9379600F9337776BDC8B464",
+      "bytes": 225954
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page1.png",
+      "sha256": "A457CBD9B282743E9422728EDA8B186E37D99723350B820C6552E2630FD288B2",
+      "bytes": 453716
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman_alert\\frames.tsv",
+      "sha256": "B1959F5C1837CC8ACDED0BE890F03E9D32E1F0E5B8130AE797E432F84804FEB0",
+      "bytes": 12722
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman_alert\\manifest.json",
+      "sha256": "F45630C794AB1F56EE0A1A4C522E0FC3C8CE5F01A1E17A94183F5F12BDC6B0F3",
+      "bytes": 1309
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman_alert\\page0_m.png",
+      "sha256": "34589976A4342DBCF787E060F77F8E2AABF86E3D913E3B51C2ABE505834099A6",
+      "bytes": 267653
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman_alert\\page0.png",
+      "sha256": "FCB7DBA08C21722B195462E5F795A256F25A6149354C94FAEF69107E11F0EC50",
+      "bytes": 895301
     }
   ],
   "units": [
@@ -335,7 +332,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "32B9F3AE58252AF8A952842893564EFDBB06399941E9F7201FBE93D0550EF229",
+          "framesJsonSha256": "5B88EFFD53387179452FD2AC99E35E7FAB5C3D611834D4A2FC53DBBE71A770DC",
           "framesHere": 64
         },
         {
@@ -352,7 +349,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "60CA7DF0B83F8C0ED8D3197B0C22043255D00E41C6691BC4B68535D8577ACAEB",
+          "framesJsonSha256": "18C9151BC62272E449F1369282F803F6E868C3D6AD93B53651208E75A4B8303D",
           "framesHere": 192
         },
         {
@@ -369,7 +366,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "570D099C45A3B47901E5BE231C7305A303642315E8F8AEA256AE8479ADC32F9C",
+          "framesJsonSha256": "5DDE59B9CB5DA0EE81404D76A09B6D6520775FF3E3F8D92DBD8FF54DEB7C99F8",
           "framesHere": 192
         },
         {
@@ -386,7 +383,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "0BDB499DAF4EAB7E70ABC6657214ECB4C3B4D6CB2029F77A3C14BD1256E10BEF",
+          "framesJsonSha256": "5A2C4E6A6062A5B29B92AD8FEBDE295A4BFA4A1DA8B507556EEE8E94A5371669",
           "framesHere": 192
         },
         {
@@ -403,7 +400,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "DB2BD8167D7A8102208F88763D035FA05FAB7F66C7E8F39A6A300867F094C023",
+          "framesJsonSha256": "FEF938F4D2273592F823720DE7CC091552F64581F1231E456CDA02C371D78E14",
           "framesHere": 120
         },
         {
@@ -420,7 +417,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "8ED0674F8CD12B3F9A1B3970F55687F570A751A87A681CE094B3F8D66ED83C32",
+          "framesJsonSha256": "38F2C58DCA2A1EE1500FDBE344291B4A423D5E388307BFE2554E041AEB609B3D",
           "framesHere": 30
         },
         {
@@ -437,7 +434,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "954C2F096AB8D7715623A1394BE607A5CB6026ABF90588AD43D464A73D61B956",
+          "framesJsonSha256": "7FB459755C1CCBD9A39D6D79201102E77EA620A239B3A4B37F506B30EF320E7C",
           "framesHere": 64
         },
         {
@@ -454,7 +451,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "96AA9C5027D09606B488D50B7289C2F3FD5FDF10C61FF1C6229CE520B6C800C9",
+          "framesJsonSha256": "CA09E85FE8B74D9B2130E3050F508672490ECC02274E0AAC2D06FD2F140EAC97",
           "framesHere": 64
         },
         {
@@ -471,7 +468,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "6477600E9056D11BBECB32A702F8A6508AEA86B96A2B4F4E04BE8682BE842ADA",
+          "framesJsonSha256": "9E81B818BEE2EE08F31AF882F9137C57B6C352C99D21A6554DDCC21D13DC3465",
           "framesHere": 64
         },
         {
@@ -488,7 +485,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "1C5047194486607675153AF19EDF42565DA61A04E0BC28F30DB26BA4F091B1F3",
+          "framesJsonSha256": "F36FF38C15E4578B9BC040608E44A17B6725A55CF35963CD44E5FE187D5F5AD6",
           "framesHere": 32
         },
         {
@@ -505,7 +502,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "7C0C09E755321BC095EB84D601E6DC836B793D34EF31407808638CBFDF280E8E",
+          "framesJsonSha256": "89ACD8905A7DDECCDE4E8CC325A1FA378B178509C8C743D6D4572D1D1A9718FC",
           "framesHere": 128
         },
         {
@@ -522,7 +519,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "077B0FE35D482B0A9CAA40D445E89E06C0F39AF259AC82A7999357C88DEA23E5",
+          "framesJsonSha256": "5F4519CE17FD3E76200C072DCE17649D28577734C648C19AB1358EF367DBC3A0",
           "framesHere": 128
         }
       ]
@@ -551,7 +548,7 @@
         "lightingPreset": "hoplite-b",
         "samples": 64,
         "shaftScale": 1.4,
-        "framesJsonSha256": "51A0DCEB1982F45D6B05B404BFF5CE62E66A04BD26F98320215AFF1CF48060FB",
+        "framesJsonSha256": "26B658B0D247620F5DA044E0A8887F0870C04C61D74A046DC2509A673EC0CB2E",
         "framesHere": 240
       }
     },
@@ -601,11 +598,15 @@
       "file": "body_lord",
       "frames": 1680,
       "inBetweens": 256,
-      "pages": 2,
+      "pages": 1,
       "source": {
         "blend": "art/lord/Lord_Gilded_Lamellar_Candidate.blend",
         "blendSha256": "2F232A035B8E2B9595227684FFEFE23146724848F4A540A2C2B758E3FB9F822A",
-        "rawManifestSha256": "43D26AB3DA9C224A4A21C5A46498896EF5177461CA4D557E9E123FB1B8C51775"
+        "rawManifestSha256": "43D26AB3DA9C224A4A21C5A46498896EF5177461CA4D557E9E123FB1B8C51775",
+        "helmetModel": "Helmet Mask by Monsoon Guy",
+        "helmetSourceUrl": "https://sketchfab.com/3d-models/helmet-mask-df1a0f98d4424202b609f3b96c6e4edd",
+        "helmetModelSha256": "4F6EAF9AB73139418BF88228C7B08F1E729A1878F4C7B46A8F991DFD0A200C08",
+        "helmetFitSha256": "D51209D9544E543F641B1F957045AE8CE209A3AD3B0BBD0774AF9BD47BC80B68"
       },
       "framesFrom": null,
       "replacements": null
@@ -617,13 +618,16 @@
     "existedBeforePreview": false,
     "sha256": "27B06714867B8C1235502018EBAFED69562CAE1657C202A06C1FBBEF7DC5BCEC"
   },
-  "backup": "runtime\\preview\\backups\\20260927-143649-install",
+  "backup": "runtime\\preview\\backups\\20260927-181844-hoplite-art",
   "replacedEarlierInstall": true,
   "validation": {
-    "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "107 passed, 0 failed",
-    "otherFilesCompared": 590,
+    "build": "carried from verified previous install; DLL SHA-256 unchanged",
+    "offlineChecks": "Hoplite candidate atlas hashes, dimensions, table, scale/team mask and per-track slot coverage passed",
+    "otherFilesCompared": 1394,
     "otherFilesChanged": []
   },
-  "gameStarted": false
+  "gameStarted": false,
+  "assetOnlyCorrection": "Hoplite body_pikeman + body_pikeman_alert atlas only; all other files retained from verified previous install.",
+  "artSourceDirectory": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\hoplite_darker_colour_candidate\\units\\Hoplite\\body_pikeman",
+  "alertArtSourceDirectory": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\hoplite_darker_colour_alert_candidate\\units\\Hoplite\\body_pikeman_alert"
 }
