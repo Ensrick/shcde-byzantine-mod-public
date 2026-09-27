@@ -1,17 +1,26 @@
 <#
 .SYNOPSIS
-    Replaces only the installed Hoplite main atlas for one-change-at-a-time art QA.
+    Replaces the installed Hoplite main atlas, optionally with its alert atlas, for art QA.
 
 .DESCRIPTION
     Requires a verified existing ByzantinePreview install and a complete Hoplite body_pikeman
-    atlas. Verifies every installed file against installed.json, validates the candidate's
-    manifest, PNG pairs and frames.tsv, and requires the same carrier slot coverage. The entire
-    old plugin folder and receipt are backed up before the swap. The DLL, audio, config and all
-    other files are carried from the old install and verified byte-for-byte. Never starts the game.
+    atlas. An optional, separate -AlertAtlasPath stages body_pikeman_alert in the same atomic
+    swap. Verifies every installed file against installed.json, validates both candidates'
+    manifests, PNG pairs and frames.tsv, and requires the same carrier slot coverage for each.
+    The entire old plugin folder and receipt are backed up before the swap. The DLL, audio,
+    config and all other files are carried from the old install and verified byte-for-byte.
+    Never starts the game.
     -DryRun performs all read-only preflight checks without making a backup or writing any file.
 
+.PARAMETER AtlasPath
+    Complete Hoplite body_pikeman candidate folder; defaults to out\units\Hoplite\body_pikeman.
+
+.PARAMETER AlertAtlasPath
+    Optional complete body_pikeman_alert candidate folder. When supplied, both atlases are
+    validated and replaced together; when omitted, the installed alert atlas is retained.
+
 .EXAMPLE
-    pwsh -NoProfile -File runtime\preview\install_hoplite_art.ps1 -DryRun
+    pwsh -NoProfile -File runtime\preview\install_hoplite_art.ps1 -AlertAtlasPath C:\candidate\body_pikeman_alert -DryRun
 
 .EXAMPLE
     pwsh -NoProfile -File runtime\preview\install_hoplite_art.ps1
@@ -20,6 +29,7 @@
 param(
     [string]$GamePath,
     [string]$AtlasPath,
+    [string]$AlertAtlasPath,
     [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
@@ -27,8 +37,8 @@ $ErrorActionPreference = 'Stop'
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
 if (-not $AtlasPath) { $AtlasPath = Join-Path $PSScriptRoot 'out\units\Hoplite\body_pikeman' }
 $AtlasPath = [IO.Path]::GetFullPath($AtlasPath).TrimEnd('\')
+if ($AlertAtlasPath) { $AlertAtlasPath = [IO.Path]::GetFullPath($AlertAtlasPath).TrimEnd('\') }
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-$atlasPrefix = 'units\Hoplite\body_pikeman\'
 $culture = [Globalization.CultureInfo]::InvariantCulture
 
 function Assert-EqualHash([string]$path, [string]$expected) {
@@ -74,13 +84,13 @@ function Get-PngDimensions([string]$path) {
     finally { $stream.Dispose() }
 }
 
-function Read-Atlas([string]$folder) {
+function Read-Atlas([string]$folder, [string]$track) {
     if (-not (Test-Path -LiteralPath $folder -PathType Container)) { throw "Atlas folder is missing: $folder" }
     $manifestPath = Join-Path $folder 'manifest.json'
     $tablePath = Join-Path $folder 'frames.tsv'
     $m = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
     if ($m.schema -cne 'byzantine_preview_assets/1' -or $m.unit -cne 'Hoplite' -or
-        $m.file -cne 'body_pikeman') { throw "Not a Hoplite body_pikeman atlas: $manifestPath" }
+        $m.file -cne $track) { throw "Not a Hoplite $track atlas: $manifestPath" }
     if (@($m.pages).Count -lt 1 -or [int]$m.frames -ne ([int]$m.normal + [int]$m.alternate) -or
         [int]$m.normal -lt 1 -or [int]$m.alternate -lt 0 -or
         [double]$m.spriteScale -le 0 -or [double]$m.teamMaskStrength -le 0 -or
@@ -151,7 +161,7 @@ function Read-Atlas([string]$folder) {
     }
     $files = @($actualNames | Sort-Object | ForEach-Object {
         $source = Join-Path $folder $_
-        [pscustomobject]@{ path = $atlasPrefix + $_; source = $source; sha256 = Get-Sha $source;
+        [pscustomobject]@{ path = "units\Hoplite\$track\$_"; source = $source; sha256 = Get-Sha $source;
             bytes = (Get-Item -LiteralPath $source).Length }
     })
     [pscustomobject]@{ Manifest = $m; Slots = $slots; Files = $files }
@@ -159,9 +169,12 @@ function Read-Atlas([string]$folder) {
 
 Assert-GameClosed
 $paths = Get-PreviewPaths $GamePath
-if ($AtlasPath.StartsWith($paths.Target + '\', [StringComparison]::OrdinalIgnoreCase) -or
-    [string]::Equals($AtlasPath, $paths.Target, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'The candidate atlas must be outside the installed plugin folder.'
+foreach ($candidatePath in @($AtlasPath, $AlertAtlasPath)) {
+    if (-not $candidatePath) { continue }
+    if ($candidatePath.StartsWith($paths.Target + '\', [StringComparison]::OrdinalIgnoreCase) -or
+        [string]::Equals($candidatePath, $paths.Target, [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Candidate atlases must be outside the installed plugin folder.'
+    }
 }
 $previous = Read-Record
 $receiptHash = Get-Sha $RecordPath
@@ -193,49 +206,79 @@ if ($actual.Count -ne $oldFiles.Count -or
     @($actual | Where-Object { -not $oldPaths.Contains($_.FullName.Substring($paths.Target.Length + 1)) }).Count -gt 0) {
     throw 'The installed plugin contains unrecorded files or is missing recorded files.'
 }
-$oldAtlasFolder = Join-Path $paths.Target 'units\Hoplite\body_pikeman'
-$oldAtlas = Read-Atlas $oldAtlasFolder
-$newAtlas = Read-Atlas $AtlasPath
-$hopliteSummaries = @($previous.units | Where-Object { $_.unit -ceq 'Hoplite' -and $_.file -ceq 'body_pikeman' })
-if ($hopliteSummaries.Count -ne 1) { throw 'installed.json must have exactly one Hoplite body_pikeman summary.' }
-if ($oldAtlas.Slots.Count -ne $newAtlas.Slots.Count -or
-    @($oldAtlas.Slots | Where-Object { -not $newAtlas.Slots.Contains($_) }).Count -gt 0) {
-    throw 'The candidate changes carrier slot coverage; use the full installer after reviewing the runtime route.'
+$candidates = @([pscustomobject]@{ Track = 'body_pikeman'; Folder = $AtlasPath })
+if ($AlertAtlasPath) {
+    $candidates += [pscustomobject]@{ Track = 'body_pikeman_alert'; Folder = $AlertAtlasPath }
 }
+$artPlans = @()
+foreach ($candidate in $candidates) {
+    $track = $candidate.Track
+    $prefix = "units\Hoplite\$track\"
+    $oldAtlas = Read-Atlas (Join-Path $paths.Target "units\Hoplite\$track") $track
+    $newAtlas = Read-Atlas $candidate.Folder $track
+    $summaries = @($previous.units | Where-Object { $_.unit -ceq 'Hoplite' -and $_.file -ceq $track })
+    if ($summaries.Count -ne 1) { throw "installed.json must have exactly one Hoplite $track summary." }
+    if ($oldAtlas.Slots.Count -ne $newAtlas.Slots.Count -or
+        @($oldAtlas.Slots | Where-Object { -not $newAtlas.Slots.Contains($_) }).Count -gt 0) {
+        throw "The $track candidate changes carrier slot coverage; use the full installer after reviewing the runtime route."
+    }
+    $artPlans += [pscustomobject]@{
+        Track = $track; Prefix = $prefix; Folder = $candidate.Folder
+        Old = $oldAtlas; New = $newAtlas; Summary = $summaries[0]
+    }
+}
+$mainManifest = $artPlans[0].New.Manifest
 foreach ($track in @('body_pikeman_alert', 'body_pikeman_rest', 'body_pikeman_dig')) {
-    $trackManifestPath = Join-Path $paths.Target "units\Hoplite\$track\manifest.json"
-    if (Test-Path -LiteralPath $trackManifestPath) {
+    $replacement = @($artPlans | Where-Object { $_.Track -ceq $track })
+    if ($replacement.Count) {
+        $trackManifest = $replacement[0].New.Manifest
+    } else {
+        $trackManifestPath = Join-Path $paths.Target "units\Hoplite\$track\manifest.json"
+        if (-not (Test-Path -LiteralPath $trackManifestPath)) { continue }
         $trackManifest = Get-Content -LiteralPath $trackManifestPath -Raw | ConvertFrom-Json
-        if ([double]$trackManifest.spriteScale -ne [double]$newAtlas.Manifest.spriteScale -or
-            [double]$trackManifest.teamMaskStrength -ne [double]$newAtlas.Manifest.teamMaskStrength) {
-            throw "Installed $track would no longer match main Hoplite scale/team mask."
-        }
+    }
+    if ([double]$trackManifest.spriteScale -ne [double]$mainManifest.spriteScale -or
+        [double]$trackManifest.teamMaskStrength -ne [double]$mainManifest.teamMaskStrength -or
+        [long]$trackManifest.teamMaskRedPixels -le 0) {
+        throw "Hoplite $track would not match the main atlas scale/team mask."
     }
 }
 if (-not (Test-Path -LiteralPath $paths.ConfigFile -PathType Leaf)) { throw 'The installed preview config is missing.' }
 $configHash = Get-Sha $paths.ConfigFile
-$retained = @($oldFiles | Where-Object { -not $_.path.StartsWith($atlasPrefix, [StringComparison]::OrdinalIgnoreCase) })
+if (-not $previous.config -or $previous.config.path -cne 'BepInEx\config\ByzantinePreview.cfg' -or
+    -not [string]::Equals($configHash, [string]$previous.config.sha256,
+        [StringComparison]::OrdinalIgnoreCase)) {
+    throw 'The installed preview config does not match installed.json.'
+}
+$retained = @($oldFiles | Where-Object {
+    $relative = $_.path
+    -not @($artPlans | Where-Object { $relative.StartsWith($_.Prefix, [StringComparison]::OrdinalIgnoreCase) }).Count
+})
 if (@($retained | Where-Object { $_.path -ceq 'ByzantinePreview.dll' }).Count -ne 1) {
     throw 'The current install has no recorded DLL to retain.'
 }
+$newArtFiles = @($artPlans | ForEach-Object { $_.New.Files })
+$oldArtFiles = @($artPlans | ForEach-Object { $_.Old.Files })
 $newFiles = @($retained | ForEach-Object { [ordered]@{ path = $_.path; sha256 = $_.sha256; bytes = $_.bytes } }) +
-    @($newAtlas.Files | ForEach-Object { [ordered]@{ path = $_.path; sha256 = $_.sha256; bytes = $_.bytes } })
-$changes = @($newAtlas.Files | Where-Object {
-    $candidate = $_
+    @($newArtFiles | ForEach-Object { [ordered]@{ path = $_.path; sha256 = $_.sha256; bytes = $_.bytes } })
+$changes = @($newArtFiles | Where-Object {
+    $candidateFile = $_
     -not @($oldFiles | Where-Object {
-        $_.path -ceq $candidate.path -and $_.sha256 -ceq $candidate.sha256
+        $_.path -ceq $candidateFile.path -and $_.sha256 -ceq $candidateFile.sha256
     }).Count
 })
-$removals = @($oldAtlas.Files | Where-Object {
+$removals = @($oldArtFiles | Where-Object {
     $old = $_
-    -not @($newAtlas.Files | Where-Object { $_.path -ceq $old.path }).Count
+    -not @($newArtFiles | Where-Object { $_.path -ceq $old.path }).Count
 })
-Write-Host ("Hoplite art preflight passed: {0} frames, {1} atlas files, {2} changed/new files; {3} non-art files retained." -f
-    $newAtlas.Slots.Count, $newAtlas.Files.Count, $changes.Count, $retained.Count)
+$frameCount = 0
+foreach ($artPlan in $artPlans) { $frameCount += $artPlan.New.Slots.Count }
+Write-Host ("Hoplite art preflight passed: {0} track(s), {1} frames, {2} atlas files, {3} changed/new files; {4} other files retained." -f
+    $artPlans.Count, $frameCount, $newArtFiles.Count, $changes.Count, $retained.Count)
 foreach ($file in $changes) { Write-Host ("  art change: {0}" -f $file.path) }
 foreach ($file in $removals) { Write-Host ("  old art page removed: {0}" -f $file.path) }
 if ($DryRun) { Write-Host 'Dry run only: no backup, install, or receipt was written.'; return }
-if ($changes.Count -eq 0 -and $oldAtlas.Files.Count -eq $newAtlas.Files.Count) {
+if ($changes.Count -eq 0 -and $oldArtFiles.Count -eq $newArtFiles.Count) {
     Write-Host 'The candidate atlas is already installed; nothing changed.'
     return
 }
@@ -245,7 +288,7 @@ Assert-GameClosed
 if ((Get-Sha $RecordPath) -ne $receiptHash) {
     throw 'The install receipt changed during preflight.'
 }
-foreach ($file in $newAtlas.Files) { Assert-EqualHash $file.source $file.sha256 }
+foreach ($file in $newArtFiles) { Assert-EqualHash $file.source $file.sha256 }
 foreach ($entry in $oldFiles) { Assert-EqualHash (Join-Path $paths.Target $entry.path) $entry.sha256 }
 $before = Get-OthersFingerprint $paths
 $backup = New-BackupFolder 'hoplite-art'
@@ -267,7 +310,7 @@ try {
         New-Item -ItemType Directory -Path (Split-Path $destination -Parent) -Force | Out-Null
         Copy-Item -LiteralPath (Join-Path $moved $entry.path) -Destination $destination
     }
-    foreach ($file in $newAtlas.Files) {
+    foreach ($file in $newArtFiles) {
         $destination = Join-Path $paths.Target $file.path
         New-Item -ItemType Directory -Path (Split-Path $destination -Parent) -Force | Out-Null
         Copy-Item -LiteralPath $file.source -Destination $destination
@@ -296,19 +339,27 @@ try {
     $updated.replacedEarlierInstall = $true
     $updated.files = $newFiles
     $updated.config.sha256 = $configHash
-    $summary = $hopliteSummaries[0]
-    $summary.frames = [int]$newAtlas.Manifest.normal
-    $summary.inBetweens = [int]$newAtlas.Manifest.alternate
-    $summary.pages = @($newAtlas.Manifest.pages).Count
-    $summary.source = $newAtlas.Manifest.source
-    $summary.framesFrom = $newAtlas.Manifest.framesFrom
-    $summary.replacements = $(if ($newAtlas.Manifest.replacements) { @($newAtlas.Manifest.replacements) } else { @() })
+    foreach ($artPlan in $artPlans) {
+        $summary = $artPlan.Summary
+        $manifest = $artPlan.New.Manifest
+        $summary.frames = [int]$manifest.normal
+        $summary.inBetweens = [int]$manifest.alternate
+        $summary.pages = @($manifest.pages).Count
+        $summary.source = $manifest.source
+        $summary.framesFrom = $manifest.framesFrom
+        $summary.replacements = $(if ($manifest.replacements) { @($manifest.replacements) } else { @() })
+    }
     $updated.validation.build = 'carried from verified previous install; DLL SHA-256 unchanged'
-    $updated.validation.offlineChecks = 'Hoplite atlas hashes, dimensions, table and slot coverage passed'
+    $updated.validation.offlineChecks = 'Hoplite candidate atlas hashes, dimensions, table, scale/team mask and per-track slot coverage passed'
     $updated.validation.otherFilesCompared = $after.Count
     $updated.validation.otherFilesChanged = @()
-    $updated | Add-Member -NotePropertyName assetOnlyCorrection -NotePropertyValue 'Hoplite main atlas only; all non-art files retained from verified previous install.' -Force
+    $updated | Add-Member -NotePropertyName assetOnlyCorrection -NotePropertyValue (
+        'Hoplite {0} atlas only; all other files retained from verified previous install.' -f
+        (($artPlans | ForEach-Object { $_.Track }) -join ' + ')) -Force
     $updated | Add-Member -NotePropertyName artSourceDirectory -NotePropertyValue $AtlasPath -Force
+    if ($AlertAtlasPath) {
+        $updated | Add-Member -NotePropertyName alertArtSourceDirectory -NotePropertyValue $AlertAtlasPath -Force
+    }
     Write-Json $receiptTmp $updated
     Move-Item -LiteralPath $receiptTmp -Destination $RecordPath -Force
     Write-Host "Installed Hoplite art only; prior complete install and receipt backed up at $backup. The game was not started."
