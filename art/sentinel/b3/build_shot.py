@@ -2,9 +2,11 @@
 (art/hoplite/CARRIER_ARCHER.md), level, up and down.
 
 The Sentinel wears the Hoplite's look as Sol dressed it (art/outfits/outfit_sentinel.blend, by way of
-art/sentinel/Sentinel_Actions.blend, which is only read, never saved). The bow, the thick review arrow, the
-hip quiver and the small round shield on the back are Sol's meshes; Sol's held shield and hand axe stay
-hidden, and the bowstring is rebuilt every frame through the nocking point.
+art/sentinel/Sentinel_Actions.blend, which is only read, never saved). The bow and arrow are the author's
+recurve bow (art/sentinel/gear/NOTES.md: the CGTrader "Recurve Bow" by formidabelt), swapped onto Sol's
+props by art/sentinel/gear/sentinel_gear.py, and the hip quiver holds three of its arrows; SENTINEL_GEAR=procedural
+keeps Sol's bow, thick review arrow and quiver instead. The small round shield on the back is Sol's; his held
+shield and hand axe stay hidden, and the bowstring is rebuilt every frame through the nocking point.
 
 Whole-body motion: the feet are set side-on (left foot toward the target) for the whole shot; the hips and
 the chest turn until the shoulders line up with the arrow and the head faces the target; the draw goes to
@@ -24,8 +26,9 @@ Carrier (delay 2: 3 updates per table entry):
 
 Run from the repository root:
   blender --background -t 2 --factory-startup --python-exit-code 1 art/sentinel/Sentinel_Actions.blend \
-      --python art/sentinel/b3/build_shot.py -- level [up down] [norender]
+      --python art/sentinel/b3/build_shot.py -- level [up down] [norender] [still]
 then:  py -3 art/horse/sheet.py shot_<height> art/sentinel/b3
+"still" also renders full draw for the old/new bow sheet (art/sentinel/b3/compare_bow.py).
 """
 
 import json
@@ -42,7 +45,10 @@ from mathutils.bvhtree import BVHTree
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent.parent
 sys.path.insert(0, str(ART / "border_rider"))
+sys.path.insert(0, str(ART / "sentinel" / "gear"))
 import br_common as br  # noqa: E402  (the humanoid pose tools: Pose, two-bone IK, wrist bend, B3 grip)
+import grip_enclosure as ge  # noqa: E402  (art/tools, on the path through br_common)
+import sentinel_gear as sg  # noqa: E402  (the bow and arrows: the author's recurve bow, or Sol's props)
 
 hc = br.hc
 hc.WORK, hc.REVIEW = HERE / "_work", HERE / "review"      # this process renders into art/sentinel/b3/
@@ -70,6 +76,15 @@ BRACE = 0.21
 ARROW_PASS = 0.05       # the arrow crosses the bow this far above the grip's centre (it rests on the bow hand)
 SOL_ARROW = Matrix.Translation((0.0, 0.0, 0.09))
 QUIVER_TOP = 0.30                            # the fletchings above the quiver's mouth (quiver frame)
+# The switch (art/sentinel/gear/NOTES.md): the author's recurve bow and arrow, framed as Sol's meshes so SOL_BOW and
+# SOL_ARROW hold for both, or Sol's procedural props with SENTINEL_GEAR=procedural. The model's bow is strung from
+# its own string nocks over its recurves (brace 0.12 m); its arrow lies beside the riser on the archer's left
+# (the bow frame's -X, as a Mediterranean loose has it), on the top of the bow hand, its cock feather away from
+# the bow. Sol's arrow crosses the bow's centre line.
+MODEL = sg.GEAR["source"] == "model"
+ARROW_SIDE = -1.0
+ARROW_ROLL = -90.0 if MODEL else 0.0         # deg about the nocked arrow from up: the cock feather to the left
+ARMS = "Male_Peasant_Arms"
 
 GRIP_ROLLS = [float(r) for r in range(0, 360, 15)]
 FULL_CANTS = (0.0, 10.0, 20.0, 30.0)
@@ -213,6 +228,20 @@ class Sentinel:
         self.arrow = bpy.data.objects["Sentinel_Arrow"]
         self.quiver = bpy.data.objects["Sentinel_Hip_Quiver"]
         self.shield = bpy.data.objects["Sentinel_Shield_Back"]
+        # the file also holds the later states' own bows and strings (carry, low carry, celebrate, rest, deaths),
+        # saved visible or not by their builds: only this shot's props render
+        for o in bpy.data.objects:
+            if o.name.startswith("Sentinel_") and o not in (self.bow, self.arrow, self.quiver, self.shield):
+                o.hide_render = o.hide_viewport = True
+        self.bow.hide_render = self.bow.hide_viewport = False
+        self.ends, self.brace, self.arrow_pass = STRING_ENDS, BRACE, Vector((0.0, 0.0, ARROW_PASS))
+        if MODEL:                                          # the author's recurve bow (never saved: this file is read only)
+            sg.use_model(self.bow, "bow")
+            sg.use_model(self.arrow, "arrow")
+            if sg.GEAR["quiver"] == "model":
+                sg.use_quiver(self.quiver)
+            self.ends = tuple(SOL_BOW @ v for v in sg.string_nocks())
+            self.brace = -(SOL_BOW @ Vector((0.0, sg.rest_y(), 0.0))).y
         self.quiver_rest = self.H.inverted() @ self.quiver.matrix_world
         self.pelvis_rest = self.pose0.m["pelvis"].copy()
         self.bow_pts = [SOL_BOW @ v.co for v in self.bow.data.vertices]
@@ -367,8 +396,8 @@ class Sentinel:
             return top + qz * 0.22 + self.chest_front(pose) * 0.06, qz
         if mode == "to_bow":
             return bow @ Vector((0.0, -BRACE - 0.06, 0.10)), z_b
-        if mode == "string":
-            e = spec["right"][1]
+        if mode == "string":                               # (the hand keeps the path set by Sol's 0.21 m brace:
+            e = spec["right"][1]                           # the model's string, braced at 0.12 m, follows it)
             length = self.draw_length(pose, pitch, prm)
             return bow @ Vector((0.0, -(BRACE + e * (length - BRACE)), ARROW_PASS)), z_b
         a = self.anchor(pose)
@@ -514,13 +543,156 @@ class Sentinel:
             aim = (-qz * 0.6 + self.chest_front(pose) * 0.55 + TARGET * 0.35).normalized()
             arrow = frame_z(fist - aim * 0.05, aim, 0.0, TARGET)
         elif mode == "bow":
-            aim = (bow @ Vector((0.0, 0.0, ARROW_PASS)) - fist).normalized()
-            arrow = frame_z(fist - aim * 0.05, aim, 0.0, UP)
+            aim = (bow @ self.arrow_pass - fist).normalized()
+            arrow = frame_z(fist - aim * 0.05, aim, ARROW_ROLL, UP)
         elif mode == "string":                           # over the bow hand, on the arrow pass
-            aim = (bow @ Vector((0.0, 0.0, ARROW_PASS)) - fist).normalized()
-            arrow = frame_z(fist, aim, 0.0, UP)
-        nock = fist if spec["right"][0] == "string" else bow @ Vector((0.0, -BRACE, 0.0))
+            aim = (bow @ self.arrow_pass - fist).normalized()
+            arrow = frame_z(fist, aim, ARROW_ROLL, UP)
+        nock = fist if spec["right"][0] == "string" else bow @ Vector((0.0, -self.brace, 0.0))
         return {"bow": bow, "arrow": arrow, "nock": nock}
+
+    # ------------------------------------------------------------------ the model's string and arrow rest
+    def string_points(self, nock):
+        """The model's string (bow frame) from the upper string nock over the recurve to the nocking point `nock`
+        and on to the lower one; and the nocking point's index."""
+        pts, k = sg.string_path(SOL_BOW.inverted() @ nock)
+        return [SOL_BOW @ p for p in pts], k
+
+    def arrow_rest(self, pose, bow):
+        """Where the model's arrow crosses the bow (bow frame): beside the riser on the archer's left, its shaft
+        on the top of the bow hand's fist. The fist holds the bow the same way in every phase, so one pose serves."""
+        self.apply(pose)
+        co, _tr = hc.ac.world_mesh(bpy.data.objects[ARMS])
+        inv = np.array((self.H @ bow).inverted())
+        local = co @ inv[:3, :3].T + inv[:3, 3]
+        g = sg.model_data()
+        r = g["arrow"]["shaft_diameter_m"] / 2.0
+        x = ARROW_SIDE * (g["bow"]["at_arrow_pass"]["half_width_x"] + r + 0.0005)
+        under = local[(np.abs(local[:, 0] - x) < r + 0.003) & (np.abs(local[:, 1]) < 0.03)
+                      & (local[:, 2] > 0.0) & (local[:, 2] < 0.15)]
+        if not len(under):
+            print("## arrow rest: no fist under the arrow's line; it crosses at ARROW_PASS")
+            return Vector((x, 0.0, ARROW_PASS)), {"fist_top_m": None}
+        top = float(under[:, 2].max())
+        return Vector((x, 0.0, top + r + 0.0005)), {"side_m": round(x, 4), "fist_top_m": round(top, 4),
+                                                    "pass_m": round(top + r + 0.0005, 4)}
+
+    def rest_gaps(self, f, r):
+        """The nocked arrow where it crosses the bow: the gap (mm) between its shaft and the bow hand's skin, and
+        between its shaft and the bow, within 4 cm of the crossing (negative: into it)."""
+        m = self.H @ f["arrow"]
+        o, d = np.array(m.translation), np.array(m.to_3x3().col[2].normalized())
+        p = np.array(self.H @ f["bow"] @ self.arrow_pass)
+        out = {}
+        for key, obj in (("hand", bpy.data.objects[ARMS]), ("bow", self.bow)):
+            co, _tr = hc.ac.world_mesh(obj)
+            near = co[np.linalg.norm(co - p, axis=1) < 0.04]
+            v = near - o
+            gap = np.linalg.norm(v - np.outer(v @ d, d), axis=1) - r
+            out[key] = round(float(gap.min()) * 1000, 1) if len(near) else None
+        return out
+
+
+def string_bm(points, k, across):
+    """br_common.string_mesh through more points: from the upper nock over the recurve to the nocking point
+    (index k) and on to the lower nock; the square section kept square to `across` (the string plane's normal)."""
+    bm = bmesh.new()
+    br.add_tube(bm, points[:k + 1], 0.0045, segments=4, ups=[across] * (k + 1))
+    br.add_tube(bm, points[k:], 0.0045, segments=4, ups=[across] * (len(points) - k))
+    return bm
+
+
+def grip_shell(bow):
+    """The model's grip for the enclosure gate: the leather's outer face alone (the gate casts from the grip's
+    axis, and the leather is a 3 mm shell over the wooden riser), as a temporary object on the bow's matrix."""
+    me = bow.data
+    leather = {i for i, m in enumerate(me.materials) if m.name.startswith("sentinel_gear_grip_leather")}
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    inner = [f for f in bm.faces if f.material_index not in leather
+             or Vector((f.calc_center_median().x, f.calc_center_median().y + 0.10, 0.0)).dot(f.normal) <= 0.0]
+    bmesh.ops.delete(bm, geom=inner, context="FACES")
+    shell = bpy.data.meshes.new("Sentinel_Gate_Grip_Shell")
+    bm.to_mesh(shell)
+    bm.free()
+    shell["gear_model"] = sg.KEY
+    obj = bpy.data.objects.new("Sentinel_Gate_Grip_Shell", shell)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.hide_render = True
+    obj.matrix_world = bow.matrix_world.copy()
+    bpy.context.view_layer.update()
+    return obj
+
+
+def fist_gate(sen):
+    """grip_enclosure's gate for the bow hand on the bow's grip (the pose on show): is the grip held in the fist?"""
+    prop = grip_shell(sen.bow) if MODEL else sen.bow
+    rep = ge.check_enclosure(sen.rig, bpy.data.objects[ARMS], prop, side="l", grip_center_local_m=(0.0, -0.10, 0.0),
+                             shaft_axis_local=(0.0, 0.0, 1.0), grip_half_span_m=0.04)
+    if MODEL:
+        shell = prop.data
+        bpy.data.objects.remove(prop, do_unlink=True)
+        bpy.data.meshes.remove(shell)
+    return {"pass": rep["passes_enclosure_gate"],
+            "failed": [k for k, v in rep["criteria"].items() if not v],
+            "palm_gap_mm": round(rep["palm"]["palmar_gap_m"] * 1000, 2),
+            "palm_overlap_mm": round(rep["palm"]["overlap_m"] * 1000, 2),
+            "finger_overlap_mm": {d: round(e["overlap_m"] * 1000, 2) for d, e in rep["digits"].items()},
+            "finger_pad_gap_mm": {d: round(min(e["proximal_pad_gap_m"], e["middle_pad_gap_m"]) * 1000, 2)
+                                  for d, e in rep["digits"].items()},
+            "coverage_deg": round(rep["coverage"]["palm_and_fingers_deg"], 1),
+            "knuckle_row_deg": round(rep["knuckle_axis_error_deg"], 2),
+            "grip_radius_mm_flat_vertex": [round(rep["shaft"]["flat_radius_m"] * 1000, 2),
+                                           round(rep["shaft"]["vertex_radius_m"] * 1000, 2)],
+            "summary": ge.summary_lines(rep)}
+
+
+def frame_box(name, centre, half):
+    """Eight loose vertices round `centre`: a close-up's framing for hc.render_views (it renders nothing)."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(Vector(centre) + Vector((sx, sy, sz)) * half) for sx in (-1, 1) for sy in (-1, 1)
+                    for sz in (-1, 1)], [], [])
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def still(sen, frames, show, checks):
+    """Full draw (draw 8) for compare_bow.py's old/new sheet: the review sheet's three views, then close-ups of the
+    bow, the bow hand from the front and from behind (the arrow's side) and the draw hand; into _work/still_<gear>/."""
+    i = next(k for k, f in enumerate(frames) if (f["block"], f["phase"]) == ("draw", 8))
+    f = frames[i]
+    gear = sg.GEAR["source"]
+    state = f"still_{gear}"
+    everything = lambda: sen.body + [sen.bow, sen.arrow, sen.string, sen.quiver, sen.shield]  # noqa: E731
+    views = hc.render_views(state, 1, lambda _k: show(i), everything, ["draw 8"], tag="body", turntable=sen.tt)["views"]
+    boxes = {"bow_hand": frame_box("Still_Frame_Bow_Hand", sen.H @ (f["pose"].m["hand_l"] @ sen.sock_l).translation, 0.09),
+             "draw_hand": frame_box("Still_Frame_Draw_Hand", sen.H @ (f["pose"].m["hand_r"] @ sen.sock_r).translation, 0.11)}
+    three_q = hc.THREE_Q_DIR
+    for name, direction, ppm, framed in (
+            ("bow", three_q, 300.0, lambda: [sen.bow, sen.string, sen.arrow]),
+            ("bow_hand", three_q, 1000.0, lambda: [boxes["bow_hand"]]),
+            ("bow_hand_back", (-1.0, 0.25, -0.35), 1000.0, lambda: [boxes["bow_hand"]]),
+            ("draw_hand", three_q, 800.0, lambda: [boxes["draw_hand"]])):
+        hc.THREE_Q_DIR = direction
+        try:
+            v = hc.render_views(state, 1, lambda _k: show(i), framed, ["draw 8"], views=("3q",), tag=name,
+                                ppm={"3q": ppm}, turntable=sen.tt)["views"]["3q"]
+        finally:
+            hc.THREE_Q_DIR = three_q
+        v["direction"] = list(direction)
+        views[name] = v
+    for box in boxes.values():
+        bpy.data.objects.remove(box, do_unlink=True)
+    at = {k: (v[i] if isinstance(v, list) else v) for k, v in checks["crossings_per_phase"].items()}
+    hc.write_json(hc.WORK / state / "still.json", {"gear": gear, "phase": "draw 8", "views": views,
+                                                    "crossings": at, "crossings_max": checks["crossings_max"],
+                                                    "crossings_per_phase": checks["crossings_per_phase"],
+                                                    "bow": checks.get("bow"),
+                                                    "arrow_rest_gaps_mm": checks["arrow_rest_gaps_mm"].get("draw 8"),
+                                                    "fist_gate": checks["fist_gate_draw_8"],
+                                                    "draw_length_m": checks["draw_length_m"]})
+    print("## still", state, {k: v["paths"][0] for k, v in views.items()})
 
 
 def main():
@@ -532,6 +704,7 @@ def main():
     old = DATA / "shot.json"
     if old.exists():                                   # rebuilding some heights keeps the others' records
         report = json.loads(old.read_text(encoding="utf-8"))
+    print("## gear", sg.GEAR["source"], "brace", round(sen.brace, 4), "string ends", [tuple(round(v, 4) for v in e) for e in sen.ends])
     base = shot_phases("level")
     base_poses = [sen.body_pose(s, pt)[0] for _b, _p, s, pt in base]
     prm = sen.search_grip(base, base_poses)
@@ -544,6 +717,11 @@ def main():
             poses.append(pose)
             body_reps.append(rep)
         bows, draw_pts, reps = sen.solve_arms(phases, poses, prm)
+        rest_rep = None
+        if MODEL:                                      # the arrow's crossing: on the fist, beside the riser
+            full = next(i for i, (b, p, _s, _pt) in enumerate(phases) if (b, p) == ("draw", 8))
+            sen.arrow_pass, rest_rep = sen.arrow_rest(poses[full], bows[full])
+            print("## arrow rest", rest_rep)
         frames = []
         for (block, phase, spec, pitch), pose, bow, (point, _z), rep, brep in zip(phases, poses, bows, draw_pts, reps, body_reps):
             f = {"block": block, "phase": phase, "pose": pose, "rep": {**rep, **brep}, "spec": spec}
@@ -557,13 +735,20 @@ def main():
             sen.arrow.hide_render = f["arrow"] is None
             if f["arrow"] is not None:
                 sen.arrow.matrix_basis = sen.H @ f["arrow"] @ SOL_ARROW
-            top, bottom = (sen.H @ f["bow"] @ e for e in STRING_ENDS)
-            br.replace_mesh(sen.string, br.string_mesh(top, sen.H @ f["nock"], bottom))
+            if MODEL:                                  # over the recurves while slack, straight to the tips once drawn
+                pts, k = sen.string_points(f["bow"].inverted() @ f["nock"])
+                world = sen.H @ f["bow"]
+                br.replace_mesh(sen.string, string_bm([world @ p for p in pts], k, world.to_3x3() @ Vector((1.0, 0.0, 0.0))))
+            else:
+                top, bottom = (sen.H @ f["bow"] @ e for e in STRING_ENDS)
+                br.replace_mesh(sen.string, br.string_mesh(top, sen.H @ f["nock"], bottom))
             bpy.context.view_layer.update()
 
         # checks
         labels = [f"{f['block']} {f['phase']}" for f in frames]
-        cross = {"bow_body": [], "arrow_body": []}
+        cross = {"bow_body": [], "arrow_body": [], "string_body": [], "arrow_bow": [], "quiver_body": []}
+        rest_gaps = {}
+        r_arrow = sg.model_data()["arrow"]["shaft_diameter_m"] / 2.0 if MODEL else 0.017
         for i, f in enumerate(frames):
             show(i)
             grip = (f["pose"].m["hand_l"] @ sen.sock_l).translation
@@ -574,8 +759,19 @@ def main():
                                        crossings_away(sen.arrow, sen.body + ([sen.shield] if f["spec"]["arrow"] == "hand"
                                                                              else [sen.quiver, sen.shield]),
                                                       [sen.H @ fist, sen.H @ grip], 0.12))
+            # the string past the fists; the arrow through the bow; the quiver's arrows past the draw fist
+            cross["string_body"].append(crossings_away(sen.string, sen.body + [sen.quiver, sen.shield],
+                                                       [sen.H @ fist, sen.H @ grip], 0.12))
+            cross["arrow_bow"].append(0 if sen.arrow.hide_render else hc.ac.overlap_pairs(sen.arrow, sen.bow))
+            cross["quiver_body"].append(crossings_away(sen.quiver, sen.body, [sen.H @ fist], 0.12))
+            if f["spec"]["arrow"] == "string":
+                rest_gaps[labels[i]] = sen.rest_gaps(f, r_arrow)
+        full = labels.index("draw 8")
+        show(full)
+        gate = fist_gate(sen)
+        print("## fist gate, draw 8:", gate["pass"], gate["failed"], *gate["summary"], sep="\n## ")
         for i in range(len(frames)):                       # (for the log: what each prop crosses, and where on it)
-            for key, obj in (("arrow_body", sen.arrow), ("bow_body", sen.bow)):
+            for key, obj in (("arrow_body", sen.arrow), ("bow_body", sen.bow), ("string_body", sen.string)):
                 if not cross[key][i]:
                     continue
                 show(i)
@@ -611,13 +807,19 @@ def main():
             "draw_length_m": round(sen.draw_length(frames[7]["pose"], 0.0, prm), 3),
             "pitch_deg": PITCH[height],
             "arrow_leaves": f"release phase 6 (frame {release_at + 1} of the sheet)",
-            "grip": prm}
+            "grip": prm,
+            "bow": bow_record(sen),
+            "arrow_rest": rest_rep,
+            "arrow_rest_gaps_mm": rest_gaps,
+            "fist_gate_draw_8": {k: v for k, v in gate.items() if k != "summary"}}
         print("## checks", height, {k: v for k, v in checks.items() if k not in ("phases", "crossings_per_phase",
                                                                                   "elbow_past_wrist_cm_per_step")})
         print("## per phase", height, labels, cross, past,
               {x: [round(f["rep"][f"arm_{x}"]["short_mm"]) for f in frames] for x in "lr"})
         report["heights"][height] = {"checks": checks,
                                      "slots": {"draw": "256-319", "aim": SLOTS[height][0], "release": SLOTS[height][1]}}
+        if "still" in argv and height == "level":
+            still(sen, frames, show, checks)
         if not render:
             continue
         state = f"shot_{height}"
@@ -642,10 +844,39 @@ def main():
 TITLES = {"level": "Sentinel shot, level (B3): Archer draw 1-8, aim 1, release 1-8",
           "up": "Sentinel shot, up (B3): Archer draw 1-8, aim up 1-4, release up 1-8",
           "down": "Sentinel shot, down (B3): Archer draw 1-8, aim down 1-4, release down 1-8"}
+if MODEL:
+    TITLES = {k: v.replace(" (B3):", " (B3), the author's recurve bow:") for k, v in TITLES.items()}
+
+
+def bow_record(sen):
+    """Which bow and arrow the run used, for shot.json and the sheet's notes."""
+    if not MODEL:
+        return {"gear": "procedural", "bow": "Sol's procedural bow, 0.96 m", "brace_m": BRACE,
+                "arrow": "Sol's review arrow, 0.87 m, 34 mm thick", "quiver": "Sol's, three wooden stubs"}
+    g = sg.model_data()
+    return {"gear": "model", "source": g["source"], "scale": g["bow"]["scale"],
+            "bow_tip_to_tip_m": g["bow"]["tip_to_tip_m"], "grip_leather_m": g["bow"]["grip_leather_m"],
+            "brace_m": round(sen.brace, 4),
+            "string": "ours (9 mm, br_common), from the model's string nocks over the recurves to the nocking point",
+            "arrow_length_m": g["arrow"]["length_m"], "arrow_shaft_m": g["arrow"]["shaft_diameter_m"],
+            "quiver": ("Sol's case holding three of the model's arrows" if sg.GEAR["quiver"] == "model"
+                       else "Sol's, three wooden stubs")}
 
 
 def notes(height, c, prm):
     aim, release = SLOTS[height]
+    if MODEL:
+        b = c["bow"]
+        gaps = [g for g in c["arrow_rest_gaps_mm"].values()]
+        gear = (f"The author's recurve bow (CGTrader \"Recurve Bow\" by formidabelt), {b['bow_tip_to_tip_m']:.2f} m tip to tip, "
+                f"strung from its own nocks over the recurves (brace {b['brace_m']:.2f} m); its {b['arrow_length_m']:.2f} m "
+                f"arrow lies on the bow fist, left of the riser. {b['quiver'].replace('case', 'quiver')}; Sol's back shield.")
+        rest = (f" The nocked arrow: shaft to the fist {min(g['hand'] for g in gaps)} to {max(g['hand'] for g in gaps)} mm, "
+                f"to the bow {min(g['bow'] for g in gaps)} mm or more. Bow fist, grip gate at full draw: "
+                + ("pass." if c["fist_gate_draw_8"]["pass"] else f"fails {', '.join(c['fist_gate_draw_8']['failed'])}."))
+    else:
+        gear, rest = "Sol's bow, arrow (34 mm thick), quiver and back shield.", ""
+    x = c["crossings_max"]
     return [
         f"Carrier: Archer. Draw 256-319 (8 phases, table 1 x4, 2 x3, 3-8 x2), aim {aim} "
         f"({'phase 1' if height == 'level' else '4 phases, 1,1,2,2,3,3,4,4'}), release {release} (8 phases, 1, 2 x2, 3 x3, "
@@ -657,13 +888,13 @@ def notes(height, c, prm):
            "bending sideways at the waist, the arms keeping their line."),
         f"One grip on the bow throughout (turned {prm['roll']:.0f} deg in the fist), canted {prm['full_cant']:.0f} deg at full "
         f"draw ({c['draw_length_m']} m to the jaw), nocked in front of the chest; the draw hand closes on the string like on "
-        "a thin shaft (grip-wrap's B3 power grip). Sol's bow, arrow (34 mm thick), quiver and back shield.",
+        f"a thin shaft (grip-wrap's B3 power grip). {gear}",
         f"Wrists from straight, worst phase: bow hand {c['wrist_deg_max']['l']} deg, draw hand {c['wrist_deg_max']['r']} deg. "
         f"Elbow moves past the wrist's between phases: at most {c['elbow_past_wrist_cm_max']['l']} / "
         f"{c['elbow_past_wrist_cm_max']['r']} cm. Arms short: {c['arms_short_mm_max']['l']} / {c['arms_short_mm_max']['r']} mm; "
         f"legs short {c['legs']['short_mm_max']} mm, feet planted within {c['legs']['ankle_off_mm_max']} mm.",
-        f"Crossings: bow/body {c['crossings_max']['bow_body']}, arrow/body {c['crossings_max']['arrow_body']} (the fists on "
-        "what they hold left out).",
+        f"Crossings, worst phase: bow/body {x['bow_body']}, arrow/body {x['arrow_body']}, string/body {x['string_body']}, "
+        f"arrow/bow {x['arrow_bow']}, quiver/body {x['quiver_body']} (the fists on what they hold left out).{rest}",
         "Movie timing: the game's tables, one frame per update at 40 per second, twice."]
 
 

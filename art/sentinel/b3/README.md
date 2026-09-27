@@ -8,6 +8,16 @@ Sol's props are reused: the bow, the thick review arrow (34 mm shaft), the hip q
 shield on the back. Sol's held shield and hand axe stay hidden. The bowstring is rebuilt every frame
 through the nocking point.
 
+**Bow (2026-09-27):** the **level shot** now uses the author's recurve bow and its arrow, the CGTrader "Recurve
+Bow" by formidabelt (`art/sentinel/gear/NOTES.md`).
+- The bow is 1.20 m tip to tip, strung from its own nocks over its recurves (brace 0.12 m).
+- The arrow is 0.73 m, sized to the draw, and three more stand in the quiver.
+- `SENTINEL_GEAR=procedural` renders Sol's props instead and reproduces the 369ca61 solve exactly.
+- The up and down shots still show Sol's bow until the author approves the look.
+- Every other state's bow and string saved in `Sentinel_Actions.blend` (carry, low carry, celebrate, rest,
+  deaths) is hidden here. The walk builds had saved the low-carry pair visible, and a re-render showed it
+  in the bow hand.
+
 **Carrier:** Archer (`art/hoplite/CARRIER_ARCHER.md`), 3 updates per table entry.
 
 | Height | Draw | Aim | Release | Arrow leaves |
@@ -32,6 +42,8 @@ through the nocking point.
 so the bow never turns over in the hand. The draw hand closes on the string like on a thin shaft. The arrow
 rests on the bow hand (it crosses the bow 5 cm above the grip's centre). Each phase is one sprite frame. Both
 arms are solved over the whole sequence at once (dynamic programming) for straight wrists and no elbow pops.
+With the recurve bow the arrow lies on top of the fist on the archer's left of the riser, 0.5 mm above the fist
+and 1 mm off the riser, instead of on the bow's centre line.
 
 **Checks (`data/shot.json`, all three heights):**
 
@@ -44,12 +56,26 @@ arms are solved over the whole sequence at once (dynamic programming) for straig
 | Arrow crossing the body (the fists on what they hold left out) | 0, except draw 5 and 6 (8 and 12 triangle pairs), where it rests on the bow hand's wrist as the bow is raised |
 | Draw length | 0.605 m to the jaw |
 
+**Level shot with the recurve bow (2026-09-27, `data/shot.json`):** the same motion and the same numbers as above,
+except:
+
+| Check | Result |
+|---|---|
+| Arrow crossing the body; crossing the bow | 0; 0 (Sol's arrow ran through his grip: 100 pairs) |
+| Arrow on the rest | 0.5 mm above the bow fist, 1.0-1.3 mm off the riser, every nocked phase |
+| Bow fist on the grip (`art/tools/grip_enclosure.py`, full draw) | palm 0.9 mm off, fingers at most 1.9 mm in, wrapped 260 deg; fails only on the ring finger, 3.9 mm off (3 mm allowed) |
+| String crossing the body (the fists left out) | at most 50 pairs (Sol's bow: 92): the bow arm's shoulder at full draw, its padded sleeve after the loose, the helmet's rim at the anchor |
+
 **Review:** `review/shot_level_sheet.png`, `shot_up_sheet.png`, `shot_down_sheet.png`, with a movie for each
 at game timing (`review/shot_<height>_game_timing_40fps.mp4`). The sheets show the three-quarter view and the
-game camera at facings 1 and 3.
+game camera at facings 1 and 3. `review/shot_level_bow_old_new.png` sets full draw with Sol's bow beside full
+draw with the recurve bow, with close-ups of the bow and both hands.
 
 **Open:**
-- The bow is short (Sol's, 0.96 m), so a draw to the jaw bends the string into a deep V.
+- With Sol's bow (0.96 m, still in the up and down shots), a draw to the jaw bends the string into a deep V.
+- The string crosses the bow arm's shoulder at full draw and its sleeve after the loose, with either bow: that
+  is the pose (anchor, cant, bow arm).
+- The recurve bow's arrow is true to size (7.5 mm), a faint line at game scale.
 - Release 8 and draw 1 both keep the hand near the quiver, so repeated shots loop smoothly. The walk and
   idle, not made yet, will need to meet draw 1's side-on stance.
 
@@ -62,3 +88,7 @@ review tools in `art/horse/` (`horse_common.py`, `sheet.py`, `blender.ps1`).
 pwsh -File art/horse/blender.ps1 art/sentinel/Sentinel_Actions.blend art/sentinel/b3/build_shot.py sen_shot level up down
 py -3 art/horse/sheet.py shot_level art/sentinel/b3    # and shot_up, shot_down
 ```
+
+The recurve bow needs `art/sentinel/gear/_source/prepared/` (`gear/NOTES.md`). Add `still` for full draw into
+`_work/still_<gear>/`; run it once more with `SENTINEL_GEAR=procedural` and `norender`, then
+`py -3 art/sentinel/b3/compare_bow.py` for the old/new sheet.

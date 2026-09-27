@@ -14,6 +14,7 @@ Each applies once renders of it ship with the mod.
 | "Viking Shield" | IChikiBrikiI | https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20 | CGTrader Royalty Free License | The Varangian's round shield, rendered into the unit's sprites |
 | "Ornate Fantasy Mace - Game-Ready PBR Melee Weapon" | neofigurelab | https://www.cgtrader.com/free-3d-models/military/other/ornate-fantasy-mace-game-ready-pbr-melee-weapon | CGTrader Royalty Free License | The Cataphract mace riders' mace, rendered into the unit's sprites |
 | "Javelin Medieval" | diolator (https://www.cgtrader.com/designers/diolator) | https://www.cgtrader.com/free-3d-models/military/other/throwing-weapon-medieval | CGTrader Royalty Free License (No AI) | The Vanguard's javelins (the sulitsa): the one in his throwing hand, the spares in his shield hand and the one he throws, rendered into the unit's sprites |
+| "Recurve Bow" | formidabelt (https://www.cgtrader.com/designers/formidabelt) | https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc | CGTrader Royalty Free License (No AI) | The Sentinel's bow and arrows: the bow in his hand, the arrow he draws and the arrows in his quiver, rendered into the unit's sprites |
 
 Our changes to Cyril43's axe:
 - rescaled to 0.78 m;
@@ -42,10 +43,17 @@ Our changes to the javelin:
 - rescaled uniformly to 1.71 m;
 - its one grey material replaced by wood on the shaft and iron on the head.
 
+Our changes to the recurve bow and its arrow:
+- the bow rescaled to 1.20 m tip to tip, the arrow to 0.73 m;
+- the bow's leather grip made round, 31 mm across, where the hand holds it;
+- its bowstring replaced by our own, strung over the recurves;
+- its materials replaced by flat colours taken from its own look;
+- in the quiver, only the arrows' fletched ends.
+
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
   rendered, and never used to train AI.
-- The javelin is under the No AI variant. Our use fits it in the same way.
+- The javelin and the recurve bow are under the No AI variant. Our use fits it in the same way.
 - The model files themselves are not part of this repository or of the mod. Only our renders of them
   are.
 
