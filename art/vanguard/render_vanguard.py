@@ -62,6 +62,9 @@ vg=sys.modules.get('vanguard_gear')
 if vg:
     import kits
 THROW_KITS=[k for k,n in kits.KITS.items() if n] if vg else [None]
+if vg and 'throw' in STATES:
+    # the throw from and back to the idle's ready hold, the javelin in hand throughout (gear/kits.py)
+    STATES['throw']['labels']=['ready','wind-up','cock','draw','release','follow','ready']
 
 
 def gear(state,phase,kit=None):

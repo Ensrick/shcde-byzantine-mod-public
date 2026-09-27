@@ -13,9 +13,14 @@ hand whenever he has one, the rest in the shield hand, the sword when he has non
   sword      the sword       none
 
   - walk, run and idle: Sol's javelin-kit actions for javelin3/2/1, his sword-kit ones for sword (show());
-  - the throw: Sol's (the right hand takes a javelin from the shield hand over phases 2-12 and releases it at
-    20) starts with all N in the shield hand: the thrown one in slot A and the N - 1 spares (spares()); there
-    is no throw at 0;
+  - the throw starts with the javelin in the right hand, as the idle holds it (the lead, 2026-09-27: "the throw
+    must start with the javelin in the right hand. There should be no draw from the shield hand and no pop
+    between idle and throw"). throw_action rebuilds Sol's throw: phases 1-12 go from the idle's first pose
+    (the ready hold) into his cock (12), 13-23 are his (the draw, the release at 20, the follow), and 24-32
+    return from his recovery to the ready hold, so the throw loops and hands back to the idle without a pop
+    (the right hand is empty after the release; the next javelin is in it when the idle comes back). The
+    javelin rides the right fist from phase 1 to the release (throw_path); the shield hand keeps the kit's
+    spares throughout (spares(); slot A is no longer used); there is no throw at 0;
   - the sword attacks: the sword kit only (the author: melee always with the sword);
   - the deaths: each of Sol's three in every kit (death()). Sol built the arrow death in the javelin kit's
     guard and the back and forward deaths in the sword kit's; the other guard of each is built here the way
@@ -23,8 +28,7 @@ hand whenever he has one, the rest in the shield hand, the sword when he has non
     prop's path is built again here as build_deaths.py builds it, for the models' own ground contact and the
     spares' new socket.
 
-The bundle (fit_bundle.py, bundle_socket.json): the three slot props (A, B, C) go on the new socket, and the
-throw's javelin path takes its javelin from slot A there (phases 1-12 rebuilt as build_vanguard.py built them).
+The bundle (fit_bundle.py, bundle_socket.json): the three slot props (A, B, C) go on the new socket.
 
   import kits                   # vanguard_gear.install() installs the bundle
   kits.show(2)                  # a walk, run or idle frame in the 2-javelin kit
@@ -47,7 +51,11 @@ import core_common as c  # noqa: E402
 import b2_common as b2  # noqa: E402  (on the path through core_common)
 from vanguard_gear import KITS  # noqa: E402,F401  (kit: javelins)
 SOCKET = HERE / "bundle_socket.json"
+THROW = "Vanguard_Throw"
 THROW_PATH = "Vanguard_Throw_Javelin_Path"
+READY = ("Vanguard_Idle_Javelin", 1)          # the ready hold the throw starts from and returns to
+OPEN, RETURN = (1, 12), (23, 32)               # the phases blended from and back to it; 13-23 are Sol's
+RELEASE_PHASE = 20
 TAG = "vanguard_kits"
 # build_deaths.py's: the ground, the phases each prop leaves the hand and falls over, and its gear
 GROUND = 0.006
@@ -60,7 +68,7 @@ _STATE = {"bundle": None, "throw": None, "deaths": None}
 # --------------------------------------------------------------------------- kits
 
 def spares(count):
-    """The shield hand's spares for `count` javelins: B from 2, C at 3; slot A is the throw's."""
+    """The shield hand's spares for `count` javelins: B from 2, C at 3; slot A unused."""
     a, b, cc = c.SPARES
     a.hide_render = True
     b.hide_render = count < 2
@@ -97,35 +105,85 @@ def bundle():
     return local
 
 
-def throw_path(local):
-    """Sol's throw path with phases 1-12 from the new socket: the javelin leaves slot A at phase 1 and reaches
-    the right fist at 12 (build_vanguard.py's lerp); phases 13-32 are his."""
-    sol = bpy.data.actions.get(THROW_PATH + "_Sol") or bpy.data.actions[THROW_PATH]
+def _sol(name):
+    """Sol's own action of that name, also once it has been renamed aside here."""
+    return bpy.data.actions.get(name + "_Sol") or bpy.data.actions[name]
+
+
+def _ctx():
+    if _STATE.get("ctx") is None:
+        _STATE["ctx"] = c.b1.Ctx()
+    return _STATE["ctx"]
+
+
+def _keep_rig():
+    rig, scene = c.RIG, bpy.context.scene
+    kept = (rig.animation_data.action, rig.animation_data.action_slot) if rig.animation_data else (None, None)
+    return kept, scene.frame_current
+
+
+def _put_rig(kept):
+    (action, slot), frame = kept
+    if action is not None:
+        c.RIG.animation_data.action, c.RIG.animation_data.action_slot = action, slot
+    bpy.context.scene.frame_set(frame)
+
+
+def _smooth(t):
+    t = min(max(t, 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def _blend(a, b, t):
+    return {n: (a[n][0].slerp(b[n][0], t), a[n][1].lerp(b[n][1], t)) for n in a}
+
+
+def throw_action():
+    """Sol's throw from and back to the ready hold (the module's notes): phases 1-12 blend the idle's first pose
+    into his phase 12, 13-23 are his, 24-32 blend his recovery into the ready hold; the right hand keeps the B3
+    grip keys throughout, as his. Written in place of his (renamed <name>_Sol until any save)."""
+    kept = _keep_rig()
+    ctx = _ctx()
+    sol_action = _sol(THROW)
+    sol = c.b1.sample(ctx, sol_action, range(1, 33))
+    ready = c.b1.sample(ctx, bpy.data.actions[READY[0]], [READY[1]])[0]
+    poses = []
+    for phase in range(1, 33):
+        pose = sol[phase - 1]
+        if phase <= OPEN[1]:
+            pose = _blend(ready, sol[OPEN[1] - 1], _smooth((phase - OPEN[0]) / (OPEN[1] - OPEN[0])))
+        elif phase > RETURN[0]:
+            pose = _blend(pose, ready, _smooth((phase - RETURN[0]) / (RETURN[1] - RETURN[0])))
+        poses.append(pose)
+    sol_action.name = THROW + "_Sol"
+    action = c.b1.write_action(ctx, THROW, list(range(1, 33)), poses)
+    action.use_fake_user = False
+    action[TAG] = 1
+    c.add_grip_keys(action, list(range(1, 33)))
+    _put_rig(kept)
+    return action
+
+
+def throw_path():
+    """The thrown javelin in the right fist (the B3 palm socket) from phase 1 to its release at RELEASE_PHASE on the
+    rebuilt throw; from the release on, Sol's flight."""
+    kept = _keep_rig()
+    sol = _sol(THROW_PATH)
     sol.name = THROW_PATH + "_Sol"
     new = sol.copy()
     new.name = THROW_PATH
     new[TAG] = 1
     new.use_fake_user = False
-    scene = bpy.context.scene
-    rig = c.RIG
-    keep = (rig.animation_data.action, rig.animation_data.action_slot) if rig.animation_data else (None, None)
-    was = scene.frame_current
-    c.ac.play(rig, bpy.data.actions["Vanguard_Throw"])
+    scene, rig = bpy.context.scene, c.RIG
+    c.ac.play(rig, bpy.data.actions[THROW])
     rows = {}
-    for phase in range(1, 13):
+    for phase in range(1, RELEASE_PHASE):
         scene.frame_set(phase)
-        left = rig.matrix_world @ rig.pose.bones["hand_l"].matrix @ local
-        right = c.sockets.body_socket_world(rig, "hand_r", c.PALM)
-        u = (phase - 1) / 11
-        u = u * u * (3 - 2 * u)
-        pos = left.translation.lerp(right.translation, u)
-        rot = left.to_quaternion().slerp(right.to_quaternion(), u)
-        m = c.ROOT.matrix_world.inverted() @ (Matrix.Translation(pos) @ rot.to_matrix().to_4x4())
+        m = c.ROOT.matrix_world.inverted() @ c.sockets.body_socket_world(rig, "hand_r", c.PALM)
         rows[phase] = (m.translation.copy(), m.to_quaternion())
     bag = new.layers[0].strips[0].channelbags[0]
-    q13 = Quaternion([bag.fcurves.find("rotation_quaternion", index=i).evaluate(13) for i in range(4)])
-    prev = q13
-    for phase in range(12, 0, -1):                       # quaternion signs continuous into Sol's phase 13
+    prev = Quaternion([bag.fcurves.find("rotation_quaternion", index=i).evaluate(RELEASE_PHASE) for i in range(4)])
+    for phase in range(RELEASE_PHASE - 1, 0, -1):         # quaternion signs continuous into Sol's release
         q = rows[phase][1]
         if prev.dot(q) < 0:
             q.negate()
@@ -138,9 +196,7 @@ def throw_path(local):
                 loc, q = rows[phase]
                 kp.co[1] = (loc if fc.data_path == "location" else q)[fc.array_index]
         fc.update()
-    if keep[0] is not None:
-        rig.animation_data.action, rig.animation_data.action_slot = keep
-    scene.frame_set(was)
+    _put_rig(kept)
     return new
 
 
@@ -266,9 +322,13 @@ def _build_deaths():
     was_frame, was_turn = scene.frame_current, c.ROOT.rotation_euler.z
     c.ROOT.rotation_euler.z = 0
     bpy.context.view_layer.update()
-    ctx = c.b1.Ctx()
+    ctx = _ctx()
     relaxed = c.b1.sample(ctx, bpy.data.actions["Sol_Outfit_Idle_UAL2_Upright"], [0])[0]
-    guards = {g: c.guard_pose(ctx, g) for g in ("javelin", "sword")}
+    # core_common.guard_pose's guards, from Sol's own throw (the file's Vanguard_Throw is the rebuilt one here)
+    ready, cock = c.b1.sample(ctx, _sol(THROW), [1, 12])
+    for n in ("upperarm_r", "lowerarm_r", "hand_r"):
+        ready[n] = cock[n]
+    guards = {"javelin": ready, "sword": c.b1.sample(ctx, bpy.data.actions["Vanguard_Sword_Thrust"], [1])[0]}
     sources = {"shield": c.SHIELD, "sword": c.SWORD, "spare_b": c.SPARES[1], "spare_c": c.SPARES[2]}
     copies = {k: bpy.data.objects["Vanguard_Death_" + k.capitalize()] for k in RELEASE}
     out = {}
@@ -333,32 +393,37 @@ def death(kind, kit):
 # --------------------------------------------------------------------------- install and the save guard
 
 def install():
-    """The spares on the new socket and the throw path from it; the save guard registered."""
-    local = bundle()
-    _STATE["throw"] = throw_path(local).name
+    """The spares on the new socket, the throw from the ready hold and its javelin in the fist; the save guard
+    registered."""
+    bundle()
+    _STATE["throw"] = [throw_action().name, throw_path().name]
     for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):
         if fn not in handlers:
             handlers.append(fn)
     entry = json.loads(SOCKET.read_text(encoding="utf-8"))["socket"]
-    return {"bundle_socket": {k: entry[k] for k in ("translation_m", "rotation_wxyz")}, "throw_path": _STATE["throw"]}
+    return {"bundle_socket": {k: entry[k] for k in ("translation_m", "rotation_wxyz")}, "throw": _STATE["throw"]}
 
 
 def strip():
-    """Sol's socket, throw path and actions back; everything built here out of bpy.data."""
+    """Sol's socket, throw and throw path back; everything built here out of bpy.data."""
     for name, basis in (_STATE["bundle"] or {}).items():
         obj = bpy.data.objects.get(name)
         if obj is not None:
             obj.matrix_basis = basis
-    sol = bpy.data.actions.get(THROW_PATH + "_Sol")
     for action in [a for a in bpy.data.actions if a.get(TAG)]:
+        name = action.name
+        sol = bpy.data.actions.get(name + "_Sol")
         for obj in bpy.data.objects:
-            if obj.animation_data and obj.animation_data.action == action:
-                obj.animation_data.action = sol if action.name == THROW_PATH else None
+            ad = obj.animation_data
+            if ad and ad.action == action:
+                ad.action = sol
+                if sol is not None:
+                    ad.action_slot = sol.slots[0]
         bpy.data.actions.remove(action)
-    if sol is not None:
-        sol.name = THROW_PATH
+        if sol is not None:
+            sol.name = name
     built = _STATE["deaths"] is not None
-    _STATE.update(bundle=None, throw=None, deaths=None)
+    _STATE.update(bundle=None, throw=None, deaths=None, ctx=None)
     bpy.context.view_layer.update()
     return built
 

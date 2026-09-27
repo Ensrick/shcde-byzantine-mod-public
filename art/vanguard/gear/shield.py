@@ -35,7 +35,10 @@ def stowed_model():
     if len(_MESH) < 2:
         import bmesh
         me = model().copy()
-        me.name = model().name + "_Stowed"
+        # a numeric suffix: the identity atlas renderer (runtime/preview/tools/render_identity_sprites.py, base_name)
+        # then traces the copy to its prepared file for the release gate
+        me.name = model().name + ".900"
+        me["gear_stowed"] = 1
         index = [m.name for m in me.materials].index(STRAPS)
         bm = bmesh.new()
         bm.from_mesh(me)

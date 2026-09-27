@@ -1,15 +1,15 @@
-"""The helmet's steel sheen (vanguard_gear.HELMET_STEEL) checked: the helmet close up before and after (the
+"""The helmet's steel (vanguard_gear.SHEEN, metal_look) checked in Workbench, as the reviews render it (metal_check.py
+checks every metal part in Cycles, as the atlas renders it): the helmet close up before and after (the
 idle's first pose, three-quarter and front, 600 px/m), and at game scale (57.37 px/m, the review's game
 camera, all eight turns of the idle's first pose, a walk pose and the forward death's phases 4 and 5, where
 the crown turns to the light) how bright its pixels get. Helmet pixels are found by rendering once more
 with it hidden.
 
-Writes gear/helmet_check.json and the renders that compose_kits.py lays out as
-review/helmet_steel_closeup.png.
+Writes gear/helmet_check.json and its renders to art/vanguard/_work/helmet_check/ (the review sheet,
+review/helmet_steel_closeup.png, is metal_check.py's).
 
   blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend \
       --python art/vanguard/gear/helmet_check.py
-  py -3 art/vanguard/gear/compose_kits.py helmet
 """
 import json
 import math
@@ -47,7 +47,7 @@ c.ac.play(c.RIG, bpy.data.actions["Vanguard_Idle_Javelin"])
 c.ac.play(c.JAVELIN, bpy.data.actions["Vanguard_Idle_Javelin_Javelin_Path"])
 kits.show(3)
 scene.frame_set(1)
-helmet = bpy.data.objects[vanguard_gear.HELMETS[0]]
+helmet = bpy.data.objects["Byzantine_Fitted_Helmet"]
 
 
 def pixels(path):
@@ -80,7 +80,7 @@ def close(direction, tag):
 
 mat = helmet.data.materials[0]
 report = {"helmet": helmet.name, "material": mat.name, "base_colour": [round(v, 3) for v in mat.diffuse_color],
-          "steel": {"metallic": vanguard_gear.HELMET_STEEL[0], "roughness": vanguard_gear.HELMET_STEEL[1]},
+          "steel": dict(zip(("metallic", "roughness", "tone"), vanguard_gear.SHEEN["Sol_Vanguard_Helmet"])),
           "game": "per pose and turn (eighths of a circle): helmet pixels' brightest channel, 0-255, now and before "
                   "(the outfit's own material), and how many are 245 or more now",
           "per_pose": {}}
@@ -94,9 +94,9 @@ for action, frame in (("Vanguard_Idle_Javelin", 1), ("Vanguard_Walk_Javelin", 9)
         helmet.hide_render = True
         off = pixels(game(turn, "nohelmet"))
         helmet.hide_render = False
-        vanguard_gear.steel_helmet(False)
+        vanguard_gear.metal_look(False)
         before = pixels(game(turn, "before"))
-        vanguard_gear.steel_helmet(True)
+        vanguard_gear.metal_look(True)
         mask = np.abs(on - off).max(axis=2) > 0.02
         vals, was = on[mask].max(axis=1), before[mask].max(axis=1)
         rows[turn] = {"pixels": int(mask.sum()), "brightest": round(float(vals.max()) * 255),
@@ -108,9 +108,9 @@ c.ac.play(c.RIG, bpy.data.actions["Vanguard_Idle_Javelin"])
 scene.frame_set(1)
 for tag, d in (("3q", (2.7, 5.0, -0.85)), ("front", (0.0, 1.0, -0.25))):
     close(d, f"{tag}_steel")
-    vanguard_gear.steel_helmet(False)
+    vanguard_gear.metal_look(False)
     close(d, f"{tag}_before")
-    vanguard_gear.steel_helmet(True)
+    vanguard_gear.metal_look(True)
 c.ROOT.rotation_euler.z = 0
 (HERE / "helmet_check.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
 print("## helmet", json.dumps(report))

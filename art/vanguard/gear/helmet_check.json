@@ -9,274 +9,275 @@
  ],
  "steel": {
   "metallic": 0.9,
-  "roughness": 0.55
+  "roughness": 0.3,
+  "tone": null
  },
  "game": "per pose and turn (eighths of a circle): helmet pixels' brightest channel, 0-255, now and before (the outfit's own material), and how many are 245 or more now",
  "per_pose": {
   "Vanguard_Idle_Javelin 1": {
    "0": {
-    "pixels": 178,
-    "brightest": 190,
-    "mean": 77,
+    "pixels": 176,
+    "brightest": 221,
+    "mean": 70,
     "at_or_over_245": 0,
     "before_brightest": 155,
-    "before_mean": 87
-   },
-   "1": {
-    "pixels": 193,
-    "brightest": 227,
-    "mean": 76,
-    "at_or_over_245": 0,
-    "before_brightest": 165,
     "before_mean": 86
    },
+   "1": {
+    "pixels": 195,
+    "brightest": 255,
+    "mean": 71,
+    "at_or_over_245": 1,
+    "before_brightest": 165,
+    "before_mean": 87
+   },
    "2": {
-    "pixels": 241,
-    "brightest": 229,
-    "mean": 73,
-    "at_or_over_245": 0,
+    "pixels": 242,
+    "brightest": 255,
+    "mean": 67,
+    "at_or_over_245": 3,
     "before_brightest": 167,
     "before_mean": 82
    },
    "3": {
-    "pixels": 272,
-    "brightest": 222,
-    "mean": 63,
-    "at_or_over_245": 0,
+    "pixels": 274,
+    "brightest": 254,
+    "mean": 58,
+    "at_or_over_245": 2,
     "before_brightest": 166,
     "before_mean": 72
    },
    "4": {
-    "pixels": 298,
-    "brightest": 220,
-    "mean": 62,
-    "at_or_over_245": 0,
+    "pixels": 299,
+    "brightest": 255,
+    "mean": 58,
+    "at_or_over_245": 1,
     "before_brightest": 164,
     "before_mean": 70
    },
    "5": {
-    "pixels": 267,
-    "brightest": 227,
-    "mean": 66,
-    "at_or_over_245": 0,
+    "pixels": 265,
+    "brightest": 255,
+    "mean": 60,
+    "at_or_over_245": 3,
     "before_brightest": 168,
     "before_mean": 74
    },
    "6": {
-    "pixels": 247,
-    "brightest": 236,
-    "mean": 74,
-    "at_or_over_245": 0,
+    "pixels": 248,
+    "brightest": 255,
+    "mean": 68,
+    "at_or_over_245": 2,
     "before_brightest": 169,
-    "before_mean": 83
+    "before_mean": 82
    },
    "7": {
-    "pixels": 214,
-    "brightest": 221,
-    "mean": 76,
-    "at_or_over_245": 0,
+    "pixels": 216,
+    "brightest": 245,
+    "mean": 69,
+    "at_or_over_245": 1,
     "before_brightest": 167,
-    "before_mean": 86
+    "before_mean": 87
    }
   },
   "Vanguard_Walk_Javelin 9": {
    "0": {
-    "pixels": 177,
-    "brightest": 232,
-    "mean": 79,
-    "at_or_over_245": 0,
+    "pixels": 173,
+    "brightest": 255,
+    "mean": 75,
+    "at_or_over_245": 1,
     "before_brightest": 167,
     "before_mean": 89
    },
    "1": {
-    "pixels": 190,
-    "brightest": 215,
-    "mean": 76,
-    "at_or_over_245": 0,
+    "pixels": 187,
+    "brightest": 255,
+    "mean": 70,
+    "at_or_over_245": 1,
     "before_brightest": 164,
     "before_mean": 86
    },
    "2": {
-    "pixels": 243,
-    "brightest": 238,
-    "mean": 73,
-    "at_or_over_245": 0,
+    "pixels": 239,
+    "brightest": 255,
+    "mean": 67,
+    "at_or_over_245": 3,
     "before_brightest": 170,
     "before_mean": 82
    },
    "3": {
-    "pixels": 275,
-    "brightest": 235,
-    "mean": 65,
-    "at_or_over_245": 0,
+    "pixels": 276,
+    "brightest": 255,
+    "mean": 59,
+    "at_or_over_245": 2,
     "before_brightest": 170,
     "before_mean": 73
    },
    "4": {
-    "pixels": 300,
-    "brightest": 232,
-    "mean": 62,
-    "at_or_over_245": 0,
+    "pixels": 302,
+    "brightest": 255,
+    "mean": 58,
+    "at_or_over_245": 2,
     "before_brightest": 168,
-    "before_mean": 70
+    "before_mean": 71
    },
    "5": {
-    "pixels": 262,
-    "brightest": 235,
-    "mean": 64,
-    "at_or_over_245": 0,
+    "pixels": 261,
+    "brightest": 255,
+    "mean": 59,
+    "at_or_over_245": 2,
     "before_brightest": 170,
     "before_mean": 73
    },
    "6": {
-    "pixels": 245,
-    "brightest": 232,
-    "mean": 73,
-    "at_or_over_245": 0,
+    "pixels": 248,
+    "brightest": 255,
+    "mean": 67,
+    "at_or_over_245": 4,
     "before_brightest": 168,
     "before_mean": 82
    },
    "7": {
-    "pixels": 207,
-    "brightest": 232,
-    "mean": 76,
-    "at_or_over_245": 0,
+    "pixels": 209,
+    "brightest": 255,
+    "mean": 68,
+    "at_or_over_245": 2,
     "before_brightest": 169,
     "before_mean": 87
    }
   },
   "Vanguard_Death_Forward 4": {
    "0": {
-    "pixels": 181,
-    "brightest": 235,
-    "mean": 79,
-    "at_or_over_245": 0,
+    "pixels": 184,
+    "brightest": 255,
+    "mean": 72,
+    "at_or_over_245": 2,
     "before_brightest": 168,
     "before_mean": 88
    },
    "1": {
-    "pixels": 209,
-    "brightest": 238,
-    "mean": 81,
-    "at_or_over_245": 0,
+    "pixels": 210,
+    "brightest": 255,
+    "mean": 75,
+    "at_or_over_245": 3,
     "before_brightest": 170,
     "before_mean": 88
    },
    "2": {
-    "pixels": 253,
-    "brightest": 230,
-    "mean": 70,
-    "at_or_over_245": 0,
+    "pixels": 254,
+    "brightest": 255,
+    "mean": 63,
+    "at_or_over_245": 1,
     "before_brightest": 169,
     "before_mean": 80
    },
    "3": {
-    "pixels": 313,
-    "brightest": 221,
-    "mean": 66,
-    "at_or_over_245": 0,
+    "pixels": 315,
+    "brightest": 255,
+    "mean": 62,
+    "at_or_over_245": 2,
     "before_brightest": 165,
-    "before_mean": 74
+    "before_mean": 75
    },
    "4": {
-    "pixels": 307,
-    "brightest": 208,
-    "mean": 65,
+    "pixels": 311,
+    "brightest": 227,
+    "mean": 62,
     "at_or_over_245": 0,
     "before_brightest": 162,
     "before_mean": 74
    },
    "5": {
     "pixels": 287,
-    "brightest": 227,
-    "mean": 69,
-    "at_or_over_245": 0,
+    "brightest": 255,
+    "mean": 63,
+    "at_or_over_245": 2,
     "before_brightest": 168,
-    "before_mean": 78
+    "before_mean": 77
    },
    "6": {
-    "pixels": 245,
-    "brightest": 240,
-    "mean": 73,
-    "at_or_over_245": 0,
+    "pixels": 246,
+    "brightest": 255,
+    "mean": 67,
+    "at_or_over_245": 3,
     "before_brightest": 171,
-    "before_mean": 82
+    "before_mean": 81
    },
    "7": {
-    "pixels": 219,
-    "brightest": 243,
-    "mean": 81,
-    "at_or_over_245": 0,
+    "pixels": 220,
+    "brightest": 255,
+    "mean": 76,
+    "at_or_over_245": 8,
     "before_brightest": 172,
     "before_mean": 90
    }
   },
   "Vanguard_Death_Forward 5": {
    "0": {
-    "pixels": 198,
-    "brightest": 243,
-    "mean": 84,
-    "at_or_over_245": 0,
+    "pixels": 200,
+    "brightest": 255,
+    "mean": 79,
+    "at_or_over_245": 8,
     "before_brightest": 171,
-    "before_mean": 96
+    "before_mean": 95
    },
    "1": {
-    "pixels": 229,
-    "brightest": 210,
-    "mean": 77,
+    "pixels": 227,
+    "brightest": 244,
+    "mean": 70,
     "at_or_over_245": 0,
     "before_brightest": 162,
     "before_mean": 87
    },
    "2": {
-    "pixels": 275,
-    "brightest": 229,
-    "mean": 70,
-    "at_or_over_245": 0,
+    "pixels": 269,
+    "brightest": 255,
+    "mean": 63,
+    "at_or_over_245": 1,
     "before_brightest": 167,
     "before_mean": 79
    },
    "3": {
-    "pixels": 328,
-    "brightest": 229,
-    "mean": 70,
-    "at_or_over_245": 0,
+    "pixels": 329,
+    "brightest": 255,
+    "mean": 65,
+    "at_or_over_245": 1,
     "before_brightest": 167,
     "before_mean": 77
    },
    "4": {
     "pixels": 288,
-    "brightest": 222,
-    "mean": 72,
-    "at_or_over_245": 0,
+    "brightest": 255,
+    "mean": 67,
+    "at_or_over_245": 1,
     "before_brightest": 165,
     "before_mean": 81
    },
    "5": {
-    "pixels": 283,
-    "brightest": 218,
-    "mean": 68,
-    "at_or_over_245": 0,
+    "pixels": 280,
+    "brightest": 252,
+    "mean": 62,
+    "at_or_over_245": 1,
     "before_brightest": 162,
     "before_mean": 78
    },
    "6": {
     "pixels": 250,
-    "brightest": 235,
-    "mean": 72,
-    "at_or_over_245": 0,
+    "brightest": 255,
+    "mean": 66,
+    "at_or_over_245": 6,
     "before_brightest": 170,
     "before_mean": 80
    },
    "7": {
-    "pixels": 221,
-    "brightest": 238,
-    "mean": 79,
-    "at_or_over_245": 0,
+    "pixels": 217,
+    "brightest": 255,
+    "mean": 74,
+    "at_or_over_245": 6,
     "before_brightest": 170,
     "before_mean": 89
    }
   }
  },
- "brightest_anywhere": 243
+ "brightest_anywhere": 255
 }

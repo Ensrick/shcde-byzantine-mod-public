@@ -1,6 +1,6 @@
 """The right fist's enclosure gate (art/tools/grip_enclosure.py) on the sulitsa with its grip binding
 (prepare_sulitsa.py), wherever the right hand holds the javelin: the idle, walk and run in the javelin kits and
-the throw from the cock to the release. Writes art/vanguard/gear/grip_check.json.
+the throw (kits.throw_action) from the ready hold to the release. Writes art/vanguard/gear/grip_check.json.
 
   blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend \
       --python art/vanguard/gear/grip_check.py
@@ -20,7 +20,7 @@ import vanguard_gear  # noqa: E402
 
 OUT = HERE / "grip_check.json"
 FRAMES = {"Vanguard_Idle_Javelin": range(1, 33, 4), "Vanguard_Walk_Javelin": range(1, 34, 4),
-          "Vanguard_Run_Javelin": range(1, 34, 4), "Vanguard_Throw": range(12, 20)}
+          "Vanguard_Run_Javelin": range(1, 34, 4), "Vanguard_Throw": range(1, 20)}
 
 
 def main():

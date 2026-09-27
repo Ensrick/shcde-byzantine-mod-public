@@ -13,15 +13,17 @@ throw) found:
   - room beyond the wrist, behind the board's edge. PLACE is the place there nearest the fist: the row
     runs from the back of his hand (slot B, about 25 mm off it) out to the board's edge (slot C), 12 cm
     behind the board;
-  - one exception everywhere: in the throw's follow-through (phases 24-30) the shield presses against his
+  - one exception everywhere: in Sol's throw's follow-through (phases 24-30) the shield presses against his
     side, and every place behind it meets his hip. The best place anywhere keeps 10 mm less than a shaft's
     radius off it; PLACE keeps 12.6 mm less (the shaft's axis on the hip's surface).
-The three slots are the bundle's: A, the middle, where the throw takes its javelin from, and B and C 33 mm
-either side (sulitsa.SPREAD).
+The three slots are the bundle's: A, the middle (Sol's throw took its javelin from it; the rebuilt throw,
+kits.throw_action, starts with it in the right hand, so A is no longer shown), and B and C 33 mm either side
+(sulitsa.SPREAD), the spares.
 
 Writes art/vanguard/gear/bundle_socket.json: the socket in the left hand's frame (the frames file's form),
-where PLACE came from, and each slot's clearance to the board, the left sleeve, the forearm, the body and the
-hand over the idle, walk, run and throw (javelin kits). kits.py puts the spares on it for every render.
+where PLACE came from, and the spares' (B and C) clearance to the board, the left sleeve, the forearm, the body
+and the hand over the idle, walk, run and the rebuilt throw (javelin kits). kits.py puts the spares on it for
+every render.
 
   blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend \
       --python art/vanguard/gear/fit_bundle.py
@@ -101,6 +103,8 @@ def clearance(obj, xoff, t):
 def main():
     scene = bpy.context.scene
     sulitsa.install(), magpie.install(), shield.install("sample")      # the models, the spares on Sol's socket
+    import kits
+    kits.throw_action()                            # the rebuilt throw (the spares are left on Sol's socket here)
     rig, hand = c.RIG, c.RIG.pose.bones["hand_l"]
     c.ac.play(rig, bpy.data.actions["Vanguard_Idle_Javelin"])
     c.ac.play(c.JAVELIN, bpy.data.actions["Vanguard_Idle_Javelin_Javelin_Path"])
@@ -133,8 +137,8 @@ def main():
                  "body": tree(body), "hand": tree([arms], hand_l)}
         row = {}
         for k, xoff in SLOTS.items():
-            if state == "throw" and k == "A" and f > 1:
-                continue                                  # A's slot is the thrown javelin, gone from phase 2
+            if k == "A":
+                continue                                  # no longer shown (the module's notes)
             row[k] = {name: clearance(c.SPARES[0], xoff, t) for name, t in trees.items()}
             for name, v in row[k].items():
                 worst[name] = min(worst.get(name, 9e9), v)

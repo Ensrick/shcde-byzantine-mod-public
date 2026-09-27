@@ -7,7 +7,7 @@ view), one block of rows per kit:
   throw             review/throw_sheet.png: the three javelin kits
   deaths            review/deaths_sheet.png: all twelve (three deaths in four kits) at game facing 1;
                     review/deaths_<kit>_sheet.png: one kit's three deaths in all three views
-  helmet            review/helmet_steel_closeup.png, from helmet_check.py's renders
+  helmet            review/helmet_steel_closeup.png, from metal_check.py's renders
 
   py -3 art/vanguard/gear/compose_kits.py walk run idle throw deaths helmet
 """
@@ -107,33 +107,35 @@ def core(state):
 
 
 def helmet():
-    """helmet_check.py's renders: the close-ups before and after, and the idle's eight turns at game scale
-    (cropped to the head, 6x), before and after."""
-    work = WORK / "helmet_check"
-    check = json.loads((Path(__file__).resolve().parent / "helmet_check.json").read_text(encoding="utf-8"))
-    steel = check["steel"]
-    rows = [(f"HELMET · CLOSE UP, 600 PX/M · BEFORE (THE OUTFIT'S MATERIAL) AND STEEL (METALLIC {steel['metallic']}, "
-             f"ROUGHNESS {steel['roughness']})",
-             [(text, work / f"close_{name}.png", 2) for text, name in
-              (("3q before", "3q_before"), ("3q steel", "3q_steel"), ("front before", "front_before"),
-               ("front steel", "front_steel"))])]
+    """metal_check.py's renders: the helmet close up in Cycles (the atlas's renderer) before and after, and the
+    idle's eight facings at game scale (the metal parts cropped, 4x): Cycles before and after, Workbench after
+    (the reviews), each captioned with its blown pixels (250 or more) on the helmet and the lamellar."""
+    work = WORK / "metal_check"
+    check = json.loads((Path(__file__).resolve().parent / "metal_check.json").read_text(encoding="utf-8"))
+    rows = [("HELMET · CLOSE UP IN CYCLES (THE ATLAS'S RENDERER), 640 PX/M · SOL'S OWN VALUES, THEN THE METAL STANDARD",
+             [(f"{look}", check["close_up"][look], 1) for look in ("before", "after")])]
     crops = work / "crops"
     crops.mkdir(exist_ok=True)
-    idle = check["per_pose"]["Vanguard_Idle_Javelin 1"]
-    for tag, label in (("before", "BEFORE"), ("steel", "STEEL")):
+    idle = {(r["facing"], r["engine"], r["look"]): r for r in check["per_render"] if r["pose"] == "idle A01"}
+    for engine, look, label in (("cycles", "before", "CYCLES, SOL'S OWN VALUES"), ("cycles", "after", "CYCLES, AFTER"),
+                                ("workbench", "after", "WORKBENCH (THE REVIEWS), AFTER")):
         cells = []
-        for turn in range(8):
-            with Image.open(work / f"t{turn}_nohelmet.png") as a, Image.open(work / f"t{turn}_steel.png") as b:
-                diff = np.abs(np.asarray(a.convert("RGB"), dtype=int) - np.asarray(b.convert("RGB"), dtype=int)).max(axis=2) > 5
-            ys, xs = np.nonzero(diff)
-            box = (int(xs.min()) - 6, int(ys.min()) - 6, int(xs.max()) + 7, int(ys.max()) + 7)
-            with Image.open(work / f"t{turn}_{tag}.png") as src:
-                out = crops / f"t{turn}_{tag}.png"
-                src.convert("RGB").crop(box).save(out)
-            r = idle[str(turn)]
-            bright = r["brightest"] if tag == "steel" else r["before_brightest"]
-            cells.append((f"turn {turn}: brightest {bright}", out, 6))
-        rows.append((f"HELMET · GAME SCALE 57.37 PX/M, 6× · IDLE A01, EIGHT TURNS · {label}", cells))
+        for facing in range(8):
+            r = idle[(facing, engine, look)]
+            with Image.open(r["mask"]) as m:
+                a = np.asarray(m.convert("RGBA"))
+            ys, xs = np.nonzero((a[..., 3] > 128) & (a[..., :3].max(axis=2) > 128))
+            box = (int(xs.min()) - 4, int(ys.min()) - 4, int(xs.max()) + 5, int(ys.max()) + 5)
+            with Image.open(r["path"]) as src:
+                im = Image.new("RGBA", src.size, (58, 60, 64, 255))
+                im.alpha_composite(src.convert("RGBA"))
+                out = crops / f"{engine}_{look}_f{facing}.png"
+                im.convert("RGB").crop(box).save(out)
+            parts = r["parts"]
+            text = (f"f{facing}: helmet {parts.get('helmet', {}).get('blown', 0)}, "
+                    f"lamellar {parts.get('lamellar', {}).get('blown', 0)} blown")
+            cells.append((text, out, 4))
+        rows.append((f"METAL · GAME SCALE 57.37 PX/M, 4× · IDLE A01, EIGHT FACINGS · {label}", cells))
     sheet(rows, REVIEW / "helmet_steel_closeup.png")
 
 

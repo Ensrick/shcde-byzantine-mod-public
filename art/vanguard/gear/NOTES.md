@@ -1,14 +1,14 @@
-# Vanguard gear: the javelin, sword and shield, the helmet's steel, the kits
+# Vanguard gear: the javelin, sword and shield, the metal, the kits
 
 Three downloaded models the author picked for the Vanguard, each swapped onto the Vanguard's props at render
 time and never saved into a committed `.blend`, and the render-time layer that puts his gear together: the
-helmet's steel, the shield-hand bundle on its new socket and the javelin-count kits. The credits are in
-[`CREDITS.md`](../../../CREDITS.md).
+metal's look, the shield-hand bundle on its new socket, the throw from the ready hold and the javelin-count
+kits. The credits are in [`CREDITS.md`](../../../CREDITS.md).
 
 - [The sulitsa javelin](#the-sulitsa-javelin) (with its grip binding)
 - [The Magpie sword](#the-magpie-sword)
 - [mypPi's kite shield](#mypPis-kite-shield) (team colour)
-- [The helmet's steel](#the-helmets-steel)
+- [The metal](#the-metal) (both renderers)
 - [The shield-hand bundle](#the-shield-hand-bundle) (the spares' new socket)
 - [The javelin-count kits](#the-javelin-count-kits) (and the deaths in every kit)
 - [Rendering with all of it, and the atlas](#rendering-with-all-of-it-and-the-atlas)
@@ -230,8 +230,9 @@ only read.
   edges; the boss stands 66 mm out (old 115 mm). The model's straps sit high on its board, so on the same
   arm frame it reaches 0.17 m lower than the old shield (z -0.82 to +0.35 m; old -0.65 to +0.52 m).
 - **Textures:** each part keeps its own base colour, downscaled to 1024 px; the AO, metallic, normal and
-  roughness maps are dropped (Workbench shows colour only). The rim and the boss take a steel sheen
-  (Workbench metallic 0.9, roughness 0.3); none of their pixels clip at game scale in the reviews.
+  roughness maps are dropped. The rim and the boss take a steel sheen, metallic 0.9 and roughness 0.3 on
+  both the node and the viewport values: at game scale, single and double-pixel glints in Cycles, none in
+  the Workbench reviews ([The metal](#the-metal)).
 - **Team colour,** as the Cataphract's plume (`art/cataphract/b3/cat_common.py`): the face leather, the
   back's wood, the arm pad and the straps are team colour. Their materials and the shield objects carry
   `team_colour = 1` (what the atlas's mask pass marks), and each material has two images: **neutral**,
@@ -249,23 +250,45 @@ only read.
   cleared him), so the stowed copy goes without them (`shield.STOWED`), as straps would lie flat under a
   slung shield; the dig then moves it out only 10 mm to clear him.
 
-# The helmet's steel
+# The metal
 
 The author (2026-09-27): "All the troops helmets should look metallic, I see we haven't got them all with
-that steel shien." The lead: metallic about 0.9, roughness about 0.3, as a material override in our own
-scripts at render time (Sol's outfit `.blend` is not edited), with no blown-out highlights at 57.37 px/m.
+that steel shien." The lead's metal standard for every unit (`art/NIGHT_2026-09-27.md`): helmets polished
+steel at metallic 0.9, roughness 0.3, with a few single-pixel glints; Sol's lamellar toned down (about 0.6
+and 0.45-0.5, "tuned until only single-pixel glints clip") so it no longer blows out into white blocks at
+game scale; set at render time only (Sol's outfit `.blend` is not edited).
 
-- The outfit's helmet material (`Sol_Vanguard_Helmet` on `Byzantine_Fitted_Helmet`) sets metallic only
-  in its shader nodes; Workbench reads the material's own metallic and roughness, so the helmet rendered
-  matte. `vanguard_gear.steel_helmet` sets those two for the run and puts them back before any save.
-- **Roughness 0.55, not 0.3:** at 0.3 to 0.45 the highlight clips to white (255) in most of the eight
-  facings of an idle and a walk pose, and at 0.5 still in the forward death's phases 4 and 5 (the crown
-  turned to the light). At **metallic 0.9, roughness 0.55** the brightest helmet pixel over all eight
-  turns of those four poses is **243**, none at 245 or more (`gear/helmet_check.json`; before, the matte
-  helmet's brightest was 172). It reads as dark polished steel with a soft highlight; the mean helmet pixel
-  goes from 80 to 71.
-- `review/helmet_steel_closeup.png`: the helmet close up (600 px/m) before and after, three-quarter and
-  front, and the idle's eight turns at game scale (6x) before and after.
+- **Two renderers read two sets of values.** The in-game atlas is rendered in Cycles, which reads a
+  material's Principled node; the reviews in Workbench, which reads the material's viewport values (0 and
+  0.4 in Sol's files, whatever the node says). `vanguard_gear.metal_look` sets both, as the Cataphract's
+  `cat_common.metal_sheen` does (the same values on the same Sol lamellar materials): `SHEEN`'s materials
+  get (metallic, roughness) on both and a tone on the node's base colour (Cycles only), and every other
+  material's viewport values follow its node (0 and 0.8 where a texture drives them), so the reviews, with
+  Workbench's specular highlight on, show what the atlas will. Everything goes back before any save.
+- **Measured in Cycles with the sprite rig** (`metal_check.py`: the atlas's camera at 57.37 px/m, its
+  lights and 64 samples; all eight facings of the idle's first pose and walk phase 4 in the javelin kit and
+  the idle in the sword kit; a pixel is blown at 250 or more in any channel; `metal_sweep.json` for the
+  candidates):
+
+  | Part | Sol's (or the model's) values | Blown pixels in 24 views, largest cluster | Now | Blown, largest |
+  |---|---|---|---|---|
+  | Lamellar plates (`Sol_Lamellar_Light`, `_Dark`) | 0.83 / 0.30, 0.80 / 0.36 | 556, 16 | 0.6 / 0.5, tone 0.4 | 0 |
+  | Javelins' iron (`Vanguard_Weapon_Steel`, the sulitsa's head) | 0.83 / 0.28 | 29, 5 | 0.8 / 0.45, tone 0.5 | 0 |
+  | Helmet (`Sol_Vanguard_Helmet`) | 0.88 / 0.26 | 165, 7 | 0.9 / 0.3 (the standard) | 190, 8 |
+  | Shield rim and boss (the model) | 0.9 / 0.3 | 25, 2 | kept | 25, 2 |
+  | Magpie, mail, buckle | 0.6 / 0.45, 0.45 / 0.7, 0.72 / 0.37 | 0 | kept (viewport from node) | 0 |
+
+  The shoulder guards (`Sol_Vanguard_Shoulder_L`, `_R`) get the lamellar's values; they sit under the
+  coat's plates in these views. At the lamellar's first candidate, the Cataphract's 0.6 / 0.45 tone 0.5, 40
+  pixels blew in clusters of up to 6; at 0.6 / 0.5 tone 0.45, 7 in clusters of 4.
+- **The helmet at the standard 0.9 / 0.3** clips in clusters of up to 8 pixels in Cycles, about 8 pixels a
+  view, as Sol's own values did; a darker tone does not shrink the clusters (tone 0.6: 70 pixels, clusters
+  of 7), only a rougher surface would. It is kept at the standard so the units match (the lead). In the
+  Workbench reviews it clips in clusters of up to 4. (Before the metal standard it was set, for Workbench
+  only, to 0.9 / 0.55.)
+- `review/helmet_steel_closeup.png`: the helmet close up in Cycles (640 px/m) with Sol's values and now,
+  and the idle's eight facings at game scale (4x): Cycles before, Cycles now, and Workbench now, each
+  captioned with its blown helmet and lamellar pixels. `gear/metal_check.json` has every view.
 
 # The shield-hand bundle
 
@@ -283,15 +306,15 @@ socket to `gear/bundle_socket.json`; `kits.py` puts the three slot props on it f
 - **The new place** is beyond the wrist, behind the board's edge: the row runs from the back of his hand
   (slot B, 6 mm off it) out to the board's edge (slot C), 12 cm behind the board, the shafts along the
   shield. It is 87 mm from Sol's socket and turned 90 degrees about the shafts.
-- **Clearances** (mm from each slot's axis to the surface, less the shaft's radius; `bundle_socket.json`
-  per pose): the board at least 22, the sleeve 34, the forearm 51, and the slots 33 mm apart centre to
-  centre (the 31 mm bindings 2 mm apart). The body is clear in the idle, walk, run and the throw's phases
-  1-23 and 31-32 (the closest: 2.8 mm, a boot in the run). **In the throw's follow-through (phases 24-30)**
-  the shield presses against his side and the spares meet his hip, up to 12.6 mm (the shaft's axis on the
-  surface); no place behind the shield does better than 10 mm there.
-- The throw takes its javelin from slot A: `kits.throw_path` rebuilds phases 1-12 of
-  `Vanguard_Throw_Javelin_Path` from the new socket as `build_vanguard.py` built them (phase 1 in slot A,
-  phase 12 in the right fist; Sol's 13-32 are kept).
+- **Clearances** (mm from each spare's axis to the surface, less the shaft's radius; `bundle_socket.json`
+  per pose, over the idle, walk, run and the rebuilt throw): the board at least 22, the sleeve 34, the
+  forearm 51, and the spares 66 mm apart centre to centre. The body is clear in the idle, walk and run (the
+  closest: 2.8 mm, a boot in the run). In the throw's follow-through the shield presses against his side
+  and spare B meets his hip, up to 10.8 mm less than a shaft's radius (the axis just outside the skin), at
+  phases 24-28 of the rebuilt throw (at 24-30 of Sol's, up to 12.6 mm, where no place behind the shield did
+  better than 10 mm).
+- Slot A, the middle, was where Sol's throw took its javelin from. The rebuilt throw starts with the javelin
+  in the right hand ([below](#the-javelin-count-kits)), so A is no longer shown.
 
 # The javelin-count kits
 
@@ -300,14 +323,25 @@ hand whenever he has one; with none left he holds the sword; in melee always the
 
 | Kit | Right hand | Shield hand | Walk, run, idle | Throw | Deaths |
 |---|---|---|---|---|---|
-| `javelin3` | the javelin | spares B and C | Sol's javelin-kit action | all three in the shield hand at phase 1 (the thrown one in slot A) | javelin guard, 4 props fall |
-| `javelin2` | the javelin | spare B (by the hand) | Sol's javelin-kit action | two (A and B) | javelin guard, 3 props |
-| `javelin1` | the javelin | none | Sol's javelin-kit action | one (A) | javelin guard, 2 props |
+| `javelin3` | the javelin | spares B and C | Sol's javelin-kit action | the javelin in hand, spares B and C | javelin guard, 4 props fall |
+| `javelin2` | the javelin | spare B (by the hand) | Sol's javelin-kit action | the javelin in hand, spare B | javelin guard, 3 props |
+| `javelin1` | the javelin | none | Sol's javelin-kit action | the javelin in hand | javelin guard, 2 props |
 | `sword` | the sword | none | Sol's sword-kit action | none | sword guard, shield and sword |
 
-- **Walk, run, idle:** `kits.show(n)`. **Throw:** `kits.spares(n)` (Sol's throw draws its javelin from
-  the shield hand over phases 2-12, so an idle with a javelin in the right hand meets a throw that starts
-  with an empty right hand; that is Sol's design, left as it is). **Sword attacks:** the sword kit only.
+- **Walk, run, idle:** `kits.show(n)`. **Sword attacks:** the sword kit only.
+- **Throw** (the lead, 2026-09-27: "the throw must start with the javelin in the right hand. There should
+  be no draw from the shield hand and no pop between idle and throw"): Sol's throw drew its javelin from
+  the shield hand over phases 2-12, its phase 1 51 degrees (at the most-turned bone) from the idle that
+  holds one ready. `kits.throw_action` rebuilds it in memory under the same name: phases 1-12 blend the
+  idle's first pose (the ready hold) into Sol's cock (12), 13-23 are his (the draw, the release at 20,
+  the follow, within 0.04 degrees), and 24-32 blend his recovery back into the ready hold. Phase 1 and
+  phase 32 are the ready hold exactly, so the throw starts from the idle, loops, and hands back to it; the
+  hand is empty after the release, and the next javelin is in it when the idle comes back. The largest
+  bone step between phases is 23.9 degrees (Sol's 25.0). `kits.throw_path` keeps the javelin in the right
+  fist (0.0 mm off it) from phase 1 to 19, then Sol's flight. The shield hand shows the kit's spares
+  throughout (`kits.spares(n)`); there is no throw at 0. `throw_check.py` (`throw_check.json`) measures
+  all this; its javelin touches spare B at phases 4-6 as the arms wind up (1.6-7.8 mm), and the helmet's
+  back at phases 8-14 (up to 21 mm at 12, where Sol's cock already had it).
 - **Deaths:** `kits.death(kind, kit)`. Sol built the arrow death in the javelin guard and the back and
   forward deaths in the sword guard; `kits.py` builds the other guard of each the way `build_deaths.py`
   built his (the same B3 fall from `art/hoplite/actions/b3/`, the arms blended out of that kit's guard,
@@ -325,8 +359,9 @@ hand whenever he has one; with none left he holds the sword; in melee always the
 
 # Rendering with all of it, and the atlas
 
-Every Vanguard review is re-rendered with the sulitsa (bound), the Magpie, mypPi's shield in palette 1 and
-the steel helmet, in every kit (2026-09-27):
+Every Vanguard review is re-rendered with the sulitsa (bound), the Magpie, mypPi's shield in palette 1, the
+metal (both renderers' values; Workbench's specular highlight on) and the rebuilt throw, in every kit
+(2026-09-27):
 
 | State | Review | Kits |
 |---|---|---|
@@ -336,10 +371,10 @@ the steel helmet, in every kit (2026-09-27):
 | Deaths | `review/deaths_sheet.png` (all twelve at facing 1), `deaths_<kit>_sheet.png`, `deaths_game_timing_40fps.mp4` | 3, 2, 1, sword |
 | Dig | `art/shared_motions/review/dig_vanguard_sheet.png` and its MP4 | one (no javelins shown) |
 | Ladder climb and fall | `art/shared_motions/review/ladder_vanguard_sheet.png` (3), `ladder_vanguard_<kit>_sheet.png` (the others), and their MP4s | 3, 2, 1, sword |
-| Helmet | `review/helmet_steel_closeup.png` | |
+| The metal | `review/helmet_steel_closeup.png` (Cycles and Workbench) | |
 
 ```powershell
-# the actions file's states (Sol's render scripts, with use_gear.py first: models, bundle, kits, helmet, team "sample")
+# the actions file's states (Sol's render scripts, with use_gear.py first: models, metal, bundle, throw, kits, team "sample")
 blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/use_gear.py --python art/vanguard/render_core.py -- idle
 #   likewise "-- walk", "-- run", "-- deaths"; render_vanguard.py -- throw; render_melee_b3.py
 py -3 art/vanguard/gear/compose_kits.py idle walk run deaths throw
@@ -351,25 +386,30 @@ py -3 art/shared_motions/sm_sheet.py ladder_vanguard_javelin2
 # the checks
 blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/fit_bundle.py
 blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/grip_check.py
-blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/helmet_check.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/throw_check.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/metal_check.py
 py -3 art/vanguard/gear/compose_kits.py helmet
 ```
 
-**For the in-game atlas** (carrier-measure's `unit_vanguard.py` and `unit_vanguard_motions.py`):
+**For the in-game atlas** (carrier-measure's `runtime/preview/tools/unit_vanguard.py`,
+`unit_vanguard_motions.py` and `unit_shared_motions.py`, rendered by `render_identity_sprites.py`):
 
 - The prepared models must exist on the machine that renders: `gear/_source/prepared/sulitsa.blend`,
   `magpie.blend`, `kite_shield.blend` (git-ignored; rebuilt from the downloads by `convert_sulitsa.py`,
   `prepare_sulitsa.py`, `prepare_magpie.py`, `prepare_kite_shield.py`).
-- Open `Vanguard_Actions.blend` and call `vanguard_gear.install("neutral")` before posing (the colour
-  pass). It puts on the models, moves the spares to the new socket and rebuilds the throw's javelin path
-  in memory: play `Vanguard_Throw_Javelin_Path` after it, never before.
-- Team colour, as the Cataphract's plume: the mask pass marks the objects and materials with
-  `team_colour = 1` (the four kite shield props; `shield.team_objects()`), and the pages pack with
-  `--preserve-team-colour --team-mask-strength 0.76`.
-- Kits: every javelin-holding block in `javelin3`, `javelin2` and `javelin1` plus the sword kit's own
-  (`vanguard_gear.KITS`): walk and run and idle with `kits.show(n)`; the throw with `kits.spares(n)` (no
-  throw at 0; the thrown javelin hidden from phase 20 as now); the sword attacks as now; each death from
-  `kits.death(kind, kit)` (its body action, the `Vanguard_Death_<Key>` copies to show on their path
-  actions, the arrow for the arrow death, the blood as now at `blood_at`).
-- The shared motions: `sm_common.stow_kit(..., javelins=n)` dresses the gear itself; set
-  `VANGUARD_TEAM=neutral` for the colour pass (`VANGUARD_GEAR=procedural` renders Sol's props instead).
+- `unit_vanguard.Posing` puts the gear on (`vanguard_gear.install("neutral")`: the models, the metal, the
+  spares' socket, the rebuilt throw and its javelin path) and takes each death from `kits.death` in Sol's
+  kit for it (the arrow death with the javelins, the others with the sword). `VANGUARD_GEAR=procedural`
+  keeps Sol's props.
+- The shared motions: `sm_common.stow_kit` dresses the stowed gear itself; the team colour is neutral in
+  the atlas renderers without being asked (`vanguard_gear.team`: `VANGUARD_TEAM` when set, else neutral in
+  `render_identity_sprites.py` and `render_unit_sprites.py`, palette 1 elsewhere).
+- Team colour, as the Cataphract's plume: the kite shield's team materials carry `team_colour`, which
+  `render_identity_sprites.py`'s mask pass marks red; the pages pack with `--preserve-team-colour
+  --team-mask-strength 0.76`. A smoke test through `render_identity_sprites.py` (walk, idle, throw phases
+  1, 12, 20 and 32, the thrust, two deaths) rendered the gear, the shield's face in the mask and its boss
+  and rim out of it, and recorded the three prepared files in each block's `frames.json`.
+- The javelin-count kits 2 and 1, and the deaths in the kits Sol did not build them in, need their own
+  blocks (as the Varangian's loadouts: one atlas each); the calls are `kits.show(n)` (walk, run, idle),
+  `kits.spares(n)` (the throw) and `kits.death(kind, kit)`, and the runtime must choose the atlas by the
+  javelin count.

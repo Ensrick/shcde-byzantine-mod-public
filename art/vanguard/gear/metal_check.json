@@ -1,0 +1,3139 @@
+{
+ "sheen": {
+  "Sol_Vanguard_Helmet": [
+   0.9,
+   0.3,
+   null
+  ],
+  "Sol_Lamellar_Light": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Sol_Lamellar_Dark": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Sol_Vanguard_Shoulder_L": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Sol_Vanguard_Shoulder_R": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Vanguard_Weapon_Steel": [
+   0.8,
+   0.45,
+   0.5
+  ],
+  "Vanguard_Dark_Steel": [
+   0.75,
+   0.5,
+   0.5
+  ]
+ },
+ "applied": {
+  "Sol_Lamellar_Dark": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Sol_Lamellar_Light": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Sol_Vanguard_Helmet": [
+   0.9,
+   0.3,
+   null
+  ],
+  "Sol_Vanguard_Shoulder_L": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Sol_Vanguard_Shoulder_R": [
+   0.6,
+   0.5,
+   0.4
+  ],
+  "Vanguard_Dark_Steel": [
+   0.75,
+   0.5,
+   0.5
+  ],
+  "Vanguard_Weapon_Steel": [
+   0.8,
+   0.45,
+   0.5
+  ]
+ },
+ "blown_at": 250,
+ "samples": 64,
+ "sprite_lighting": {
+  "key": {
+   "location_m": [
+    -4.6,
+    -2.6,
+    5.8
+   ],
+   "energy_w": 380.0,
+   "size_m": 1.600000023841858,
+   "aimed_at_target": true,
+   "rotation_euler": [
+    0.833352,
+    0.0,
+    -1.056345
+   ]
+  },
+  "fill": {
+   "location_m": [
+    -0.4,
+    -5.0,
+    2.4
+   ],
+   "energy_w": 220.0,
+   "size_m": 4.0,
+   "aimed_at_target": true,
+   "rotation_euler": [
+    1.298615,
+    -0.0,
+    -0.07983
+   ]
+  },
+  "world": {
+   "color": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "strength": 0.4
+  },
+  "preset": "hoplite-b"
+ },
+ "summary": {
+  "cycles before": {
+   "helmet": {
+    "blown_total": 165,
+    "largest_cluster": 7,
+    "brightest": 255,
+    "renders": 24
+   },
+   "lamellar": {
+    "blown_total": 556,
+    "largest_cluster": 16,
+    "brightest": 255,
+    "renders": 24
+   },
+   "shoulders": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 0,
+    "renders": 0
+   },
+   "shield metal": {
+    "blown_total": 25,
+    "largest_cluster": 2,
+    "brightest": 255,
+    "renders": 24
+   },
+   "javelin iron": {
+    "blown_total": 29,
+    "largest_cluster": 5,
+    "brightest": 255,
+    "renders": 16
+   },
+   "sword": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 178,
+    "renders": 8
+   },
+   "mail and buckle": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 221,
+    "renders": 24
+   }
+  },
+  "cycles after": {
+   "helmet": {
+    "blown_total": 190,
+    "largest_cluster": 8,
+    "brightest": 255,
+    "renders": 24
+   },
+   "lamellar": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 248,
+    "renders": 24
+   },
+   "shoulders": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 0,
+    "renders": 0
+   },
+   "shield metal": {
+    "blown_total": 25,
+    "largest_cluster": 2,
+    "brightest": 255,
+    "renders": 24
+   },
+   "javelin iron": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 237,
+    "renders": 16
+   },
+   "sword": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 178,
+    "renders": 8
+   },
+   "mail and buckle": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 146,
+    "renders": 24
+   }
+  },
+  "workbench after": {
+   "helmet": {
+    "blown_total": 40,
+    "largest_cluster": 4,
+    "brightest": 255,
+    "renders": 24
+   },
+   "lamellar": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 232,
+    "renders": 24
+   },
+   "shoulders": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 0,
+    "renders": 0
+   },
+   "shield metal": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 170,
+    "renders": 24
+   },
+   "javelin iron": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 164,
+    "renders": 16
+   },
+   "sword": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 145,
+    "renders": 8
+   },
+   "mail and buckle": {
+    "blown_total": 0,
+    "largest_cluster": 0,
+    "brightest": 119,
+    "renders": 24
+   }
+  }
+ },
+ "close_up": {
+  "before": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_close_before.png",
+  "after": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_close_after.png"
+ },
+ "per_render": [
+  {
+   "pose": "idle A01",
+   "facing": 0,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f0_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 105,
+     "blown": 5,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 333,
+     "blown": 22,
+     "largest_cluster": 9,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 231
+    },
+    "javelin iron": {
+     "pixels": 21,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 245
+    },
+    "mail and buckle": {
+     "pixels": 135,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 137
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 0,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f0_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 105,
+     "blown": 7,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 333,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 205
+    },
+    "shield metal": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 231
+    },
+    "javelin iron": {
+     "pixels": 21,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 188
+    },
+    "mail and buckle": {
+     "pixels": 135,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 137
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 0,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f0_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 105,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 252
+    },
+    "lamellar": {
+     "pixels": 333,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 168
+    },
+    "shield metal": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 102
+    },
+    "javelin iron": {
+     "pixels": 21,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 142
+    },
+    "mail and buckle": {
+     "pixels": 135,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 70
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 1,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f1_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 110,
+     "blown": 7,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 211,
+     "blown": 13,
+     "largest_cluster": 8,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 116
+    },
+    "javelin iron": {
+     "pixels": 24,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "mail and buckle": {
+     "pixels": 117,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 140
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 1,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f1_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 110,
+     "blown": 8,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 211,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 211
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 116
+    },
+    "javelin iron": {
+     "pixels": 24,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 175
+    },
+    "mail and buckle": {
+     "pixels": 117,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 113
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 1,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f1_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 110,
+     "blown": 3,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 211,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 127
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 91
+    },
+    "javelin iron": {
+     "pixels": 24,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 120
+    },
+    "mail and buckle": {
+     "pixels": 117,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 79
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 2,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f2_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 96,
+     "blown": 9,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 266,
+     "blown": 21,
+     "largest_cluster": 8,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 234
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 190
+    },
+    "mail and buckle": {
+     "pixels": 112,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 108
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 2,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f2_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 96,
+     "blown": 8,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 266,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 214
+    },
+    "shield metal": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 234
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 172
+    },
+    "mail and buckle": {
+     "pixels": 112,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 107
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 2,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f2_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 96,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 266,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 232
+    },
+    "shield metal": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 161
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 125
+    },
+    "mail and buckle": {
+     "pixels": 112,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 86
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 3,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f3_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 79,
+     "blown": 4,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 199,
+     "blown": 23,
+     "largest_cluster": 10,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 175,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 7,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "mail and buckle": {
+     "pixels": 65,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 211
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 3,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f3_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 79,
+     "blown": 4,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 199,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 244
+    },
+    "shield metal": {
+     "pixels": 175,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 236
+    },
+    "mail and buckle": {
+     "pixels": 65,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 3,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f3_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 79,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 220
+    },
+    "lamellar": {
+     "pixels": 199,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 204
+    },
+    "shield metal": {
+     "pixels": 175,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 139
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 148
+    },
+    "mail and buckle": {
+     "pixels": 65,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 119
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 4,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f4_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 5,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 197
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 246
+    },
+    "mail and buckle": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 134
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 4,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f4_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 6,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 173
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 167
+    },
+    "mail and buckle": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 119
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 4,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f4_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 244
+    },
+    "lamellar": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 110
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 167
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 67
+    },
+    "mail and buckle": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 60
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 5,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f5_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 111,
+     "blown": 9,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 21,
+     "largest_cluster": 9,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 172,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 3,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "mail and buckle": {
+     "pixels": 106,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 110
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 5,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f5_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 111,
+     "blown": 10,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 200
+    },
+    "shield metal": {
+     "pixels": 172,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 190
+    },
+    "mail and buckle": {
+     "pixels": 106,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 110
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 5,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f5_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 111,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 121
+    },
+    "shield metal": {
+     "pixels": 172,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 164
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 76
+    },
+    "mail and buckle": {
+     "pixels": 106,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 68
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 6,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f6_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 107,
+     "blown": 8,
+     "largest_cluster": 7,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 365,
+     "blown": 17,
+     "largest_cluster": 10,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 112,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 190
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 6,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f6_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 107,
+     "blown": 9,
+     "largest_cluster": 7,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 365,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 219
+    },
+    "shield metal": {
+     "pixels": 112,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 155
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 6,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f6_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 107,
+     "blown": 3,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 365,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 162
+    },
+    "shield metal": {
+     "pixels": 112,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 170
+    },
+    "javelin iron": {
+     "pixels": 23,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 86
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 85
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 7,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f7_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 5,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 407,
+     "blown": 75,
+     "largest_cluster": 16,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 99,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 240
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 143
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 7,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_idle_f7_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 6,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 407,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 223
+    },
+    "shield metal": {
+     "pixels": 99,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 171
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 144
+    }
+   }
+  },
+  {
+   "pose": "idle A01",
+   "facing": 7,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_idle_f7_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_idle_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 407,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 168
+    },
+    "shield metal": {
+     "pixels": 99,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 131
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 75
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 71
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 0,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f0_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 8,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 339,
+     "blown": 26,
+     "largest_cluster": 9,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 186
+    },
+    "javelin iron": {
+     "pixels": 26,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 244
+    },
+    "mail and buckle": {
+     "pixels": 130,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 140
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 0,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f0_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 9,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 339,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 206
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 186
+    },
+    "javelin iron": {
+     "pixels": 26,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 181
+    },
+    "mail and buckle": {
+     "pixels": 130,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 140
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 0,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f0_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 339,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 174
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 81
+    },
+    "javelin iron": {
+     "pixels": 26,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 153
+    },
+    "mail and buckle": {
+     "pixels": 130,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 70
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 1,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f1_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 109,
+     "blown": 6,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 212,
+     "blown": 14,
+     "largest_cluster": 9,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 140
+    },
+    "javelin iron": {
+     "pixels": 28,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "mail and buckle": {
+     "pixels": 113,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 136
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 1,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f1_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 109,
+     "blown": 11,
+     "largest_cluster": 7,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 212,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 220
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 140
+    },
+    "javelin iron": {
+     "pixels": 28,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 168
+    },
+    "mail and buckle": {
+     "pixels": 113,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 108
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 1,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f1_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 109,
+     "blown": 3,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 212,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 144
+    },
+    "shield metal": {
+     "pixels": 71,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 95
+    },
+    "javelin iron": {
+     "pixels": 28,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 164
+    },
+    "mail and buckle": {
+     "pixels": 113,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 103
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 2,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f2_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 97,
+     "blown": 8,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 249,
+     "blown": 10,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 129,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 224
+    },
+    "mail and buckle": {
+     "pixels": 101,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 131
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 2,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f2_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 97,
+     "blown": 11,
+     "largest_cluster": 7,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 249,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 231
+    },
+    "shield metal": {
+     "pixels": 129,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 167
+    },
+    "mail and buckle": {
+     "pixels": 101,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 130
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 2,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f2_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 97,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 249,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 231
+    },
+    "shield metal": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 160
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 143
+    },
+    "mail and buckle": {
+     "pixels": 101,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 110
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 3,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f3_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 79,
+     "blown": 5,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 189,
+     "blown": 20,
+     "largest_cluster": 8,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 188,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 10,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "mail and buckle": {
+     "pixels": 73,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 83
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 3,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f3_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 79,
+     "blown": 5,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 189,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 246
+    },
+    "shield metal": {
+     "pixels": 188,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 237
+    },
+    "mail and buckle": {
+     "pixels": 73,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 83
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 3,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f3_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 79,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 251
+    },
+    "lamellar": {
+     "pixels": 189,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 190
+    },
+    "shield metal": {
+     "pixels": 188,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 141
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 139
+    },
+    "mail and buckle": {
+     "pixels": 73,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 95
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 4,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f4_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 104,
+     "blown": 7,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 202
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 27,
+     "blown": 4,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "mail and buckle": {
+     "pixels": 77,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 103
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 4,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f4_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 104,
+     "blown": 7,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 177
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 27,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 190
+    },
+    "mail and buckle": {
+     "pixels": 77,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 98
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 4,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f4_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 104,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 112
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 152
+    },
+    "javelin iron": {
+     "pixels": 27,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 75
+    },
+    "mail and buckle": {
+     "pixels": 77,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 96
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 5,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f5_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 108,
+     "blown": 10,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 21,
+     "largest_cluster": 9,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 186,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 253
+    },
+    "mail and buckle": {
+     "pixels": 108,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 93
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 5,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f5_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 108,
+     "blown": 10,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 203
+    },
+    "shield metal": {
+     "pixels": 186,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 185
+    },
+    "mail and buckle": {
+     "pixels": 108,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 93
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 5,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f5_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 108,
+     "blown": 4,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 112
+    },
+    "shield metal": {
+     "pixels": 186,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 164
+    },
+    "javelin iron": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 129
+    },
+    "mail and buckle": {
+     "pixels": 108,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 66
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 6,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f6_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 106,
+     "blown": 8,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 366,
+     "blown": 17,
+     "largest_cluster": 10,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 109,
+     "blown": 3,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 24,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 180
+    },
+    "mail and buckle": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 108
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 6,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f6_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 106,
+     "blown": 11,
+     "largest_cluster": 8,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 366,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 215
+    },
+    "shield metal": {
+     "pixels": 109,
+     "blown": 3,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 24,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 151
+    },
+    "mail and buckle": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 108
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 6,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f6_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 106,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 366,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 154
+    },
+    "shield metal": {
+     "pixels": 109,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 159
+    },
+    "javelin iron": {
+     "pixels": 24,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 150
+    },
+    "mail and buckle": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 61
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 7,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f7_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 6,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 396,
+     "blown": 66,
+     "largest_cluster": 15,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 104,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "mail and buckle": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 7,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_walk_f7_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 7,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 396,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 223
+    },
+    "shield metal": {
+     "pixels": 104,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 180
+    },
+    "mail and buckle": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    }
+   }
+  },
+  {
+   "pose": "walk 04",
+   "facing": 7,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_walk_f7_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_walk_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 396,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 169
+    },
+    "shield metal": {
+     "pixels": 104,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 104
+    },
+    "javelin iron": {
+     "pixels": 16,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 82
+    },
+    "mail and buckle": {
+     "pixels": 126,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 83
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 0,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f0_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 105,
+     "blown": 5,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 307,
+     "blown": 21,
+     "largest_cluster": 9,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 88,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 231
+    },
+    "sword": {
+     "pixels": 73,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 149
+    },
+    "mail and buckle": {
+     "pixels": 135,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 139
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 0,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f0_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 105,
+     "blown": 7,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 307,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 215
+    },
+    "shield metal": {
+     "pixels": 88,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 231
+    },
+    "sword": {
+     "pixels": 73,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 149
+    },
+    "mail and buckle": {
+     "pixels": 135,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 139
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 0,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f0_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f0.png",
+   "parts": {
+    "helmet": {
+     "pixels": 105,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 252
+    },
+    "lamellar": {
+     "pixels": 307,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 191
+    },
+    "shield metal": {
+     "pixels": 88,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 102
+    },
+    "sword": {
+     "pixels": 73,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 108
+    },
+    "mail and buckle": {
+     "pixels": 135,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 70
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 1,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f1_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 110,
+     "blown": 7,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 194,
+     "blown": 16,
+     "largest_cluster": 8,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 107,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 164
+    },
+    "sword": {
+     "pixels": 31,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 130
+    },
+    "mail and buckle": {
+     "pixels": 115,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 127
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 1,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f1_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 110,
+     "blown": 8,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 194,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 211
+    },
+    "shield metal": {
+     "pixels": 107,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 162
+    },
+    "sword": {
+     "pixels": 31,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 129
+    },
+    "mail and buckle": {
+     "pixels": 115,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 111
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 1,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f1_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f1.png",
+   "parts": {
+    "helmet": {
+     "pixels": 110,
+     "blown": 3,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 194,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 127
+    },
+    "shield metal": {
+     "pixels": 107,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 112
+    },
+    "sword": {
+     "pixels": 31,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 86
+    },
+    "mail and buckle": {
+     "pixels": 115,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 78
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 2,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f2_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 106,
+     "blown": 9,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 257,
+     "blown": 17,
+     "largest_cluster": 11,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 125,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 238
+    },
+    "sword": {
+     "pixels": 21,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 153
+    },
+    "mail and buckle": {
+     "pixels": 121,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 119
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 2,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f2_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 106,
+     "blown": 8,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 257,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 218
+    },
+    "shield metal": {
+     "pixels": 125,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 238
+    },
+    "sword": {
+     "pixels": 21,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 153
+    },
+    "mail and buckle": {
+     "pixels": 121,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 113
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 2,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f2_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f2.png",
+   "parts": {
+    "helmet": {
+     "pixels": 106,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 257,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 232
+    },
+    "shield metal": {
+     "pixels": 125,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 161
+    },
+    "sword": {
+     "pixels": 21,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 85
+    },
+    "mail and buckle": {
+     "pixels": 121,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 86
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 3,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f3_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 102,
+     "blown": 6,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 210,
+     "blown": 25,
+     "largest_cluster": 13,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 175,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 123
+    },
+    "mail and buckle": {
+     "pixels": 100,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 221
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 3,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f3_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 102,
+     "blown": 6,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 210,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 248
+    },
+    "shield metal": {
+     "pixels": 175,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 123
+    },
+    "mail and buckle": {
+     "pixels": 100,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 136
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 3,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f3_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f3.png",
+   "parts": {
+    "helmet": {
+     "pixels": 102,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 210,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 207
+    },
+    "shield metal": {
+     "pixels": 175,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 139
+    },
+    "sword": {
+     "pixels": 25,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 78
+    },
+    "mail and buckle": {
+     "pixels": 100,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 119
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 4,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f4_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 6,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 19,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 197
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 12,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 111
+    },
+    "mail and buckle": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 136
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 4,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f4_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 7,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 19,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 174
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 12,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 111
+    },
+    "mail and buckle": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 125
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 4,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f4_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f4.png",
+   "parts": {
+    "helmet": {
+     "pixels": 103,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 244
+    },
+    "lamellar": {
+     "pixels": 19,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 110
+    },
+    "shield metal": {
+     "pixels": 183,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 167
+    },
+    "sword": {
+     "pixels": 12,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 60
+    },
+    "mail and buckle": {
+     "pixels": 74,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 60
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 5,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f5_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 111,
+     "blown": 9,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 21,
+     "largest_cluster": 9,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 172,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 33,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 68
+    },
+    "mail and buckle": {
+     "pixels": 106,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 110
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 5,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f5_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 111,
+     "blown": 10,
+     "largest_cluster": 6,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 200
+    },
+    "shield metal": {
+     "pixels": 172,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 33,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 67
+    },
+    "mail and buckle": {
+     "pixels": 106,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 110
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 5,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f5_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f5.png",
+   "parts": {
+    "helmet": {
+     "pixels": 111,
+     "blown": 2,
+     "largest_cluster": 2,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 167,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    },
+    "shield metal": {
+     "pixels": 172,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 164
+    },
+    "sword": {
+     "pixels": 33,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 56
+    },
+    "mail and buckle": {
+     "pixels": 106,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 68
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 6,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f6_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 107,
+     "blown": 8,
+     "largest_cluster": 7,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 361,
+     "blown": 17,
+     "largest_cluster": 10,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 112,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 51,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 78
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 6,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f6_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 107,
+     "blown": 9,
+     "largest_cluster": 7,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 361,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 219
+    },
+    "shield metal": {
+     "pixels": 112,
+     "blown": 2,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 51,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 78
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 135
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 6,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f6_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f6.png",
+   "parts": {
+    "helmet": {
+     "pixels": 107,
+     "blown": 3,
+     "largest_cluster": 3,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 361,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 159
+    },
+    "shield metal": {
+     "pixels": 112,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 170
+    },
+    "sword": {
+     "pixels": 51,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 67
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 85
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 7,
+   "engine": "cycles",
+   "look": "before",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f7_before.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 5,
+     "largest_cluster": 4,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 390,
+     "blown": 73,
+     "largest_cluster": 16,
+     "brightest": 255
+    },
+    "shield metal": {
+     "pixels": 99,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 75,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 178
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 145
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 7,
+   "engine": "cycles",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\cycles_swordidle_f7_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 6,
+     "largest_cluster": 5,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 390,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 223
+    },
+    "shield metal": {
+     "pixels": 99,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "sword": {
+     "pixels": 75,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 178
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 146
+    }
+   }
+  },
+  {
+   "pose": "swordidle A01",
+   "facing": 7,
+   "engine": "workbench",
+   "look": "after",
+   "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\workbench_swordidle_f7_after.png",
+   "mask": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\vanguard\\_work\\metal_check\\parts_swordidle_f7.png",
+   "parts": {
+    "helmet": {
+     "pixels": 98,
+     "blown": 1,
+     "largest_cluster": 1,
+     "brightest": 255
+    },
+    "lamellar": {
+     "pixels": 390,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 168
+    },
+    "shield metal": {
+     "pixels": 99,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 131
+    },
+    "sword": {
+     "pixels": 75,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 145
+    },
+    "mail and buckle": {
+     "pixels": 129,
+     "blown": 0,
+     "largest_cluster": 0,
+     "brightest": 71
+    }
+   }
+  }
+ ]
+}

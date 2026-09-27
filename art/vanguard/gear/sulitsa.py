@@ -58,7 +58,10 @@ def model(xoff=0.0):
         print(f"## sulitsa: {me.name} from {MODEL.name} ({me.get('gear_source')})")
     if key not in _MESHES:
         me = _MESHES[0.0].copy()
-        me.name = f"{_MESHES[0.0].name}_x{key:+.3f}"
+        # a numeric suffix: the identity atlas renderer (runtime/preview/tools/render_identity_sprites.py, base_name)
+        # then traces the copy to its prepared file for the release gate
+        me.name = f"{_MESHES[0.0].name}.{900 + len(_MESHES)}"
+        me["gear_offset_m"] = key
         me.transform(Matrix.Translation((key, 0.0, 0.0)))
         _MESHES[key] = me
     return _MESHES[key]
