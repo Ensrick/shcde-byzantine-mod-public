@@ -1,0 +1,160 @@
+# Wiring the Varangian, Cataphract and Icon Bearer into the exact-identity route
+
+Written 2026-09-26 by Claude (carrier-measure) for whoever wires these units: Sol, Claude once Sol's
+rework is committed, or the separate ByzantineUnits plugin (`runtime/units/`, Claude's units-runtime
+agent), which reads these atlases at install time. Nothing here is installed, enabled or tested in
+game. The atlases are private build output under the git-ignored `out/identity_units/`, which
+`install.ps1` (Hoplite only) never reads. Wire each unit the way `HOPLITE_SEPARATION_ROUTE.md` wires
+the Hoplite: an exact `r_GlobalId` tag decides, never the carrier type, and a missing or incomplete
+atlas keeps the native art.
+
+| Unit | Atlas state (2026-09-26) |
+|---|---|
+| Varangian | Complete, all three loadouts |
+| Cataphract | Partial: see its `coverage.json` |
+| Icon Bearer | Partial: see its `coverage.json` |
+
+## The three units
+
+| Unit | Carrier | Chimp type | Editor mapper | Carrier file | Slots | Private atlas |
+|---|---|---|---|---|---|---|
+| Varangian | Swordsman | 27 `CHIMP_TYPE_SWORDSMAN` | 275 `MAPPER_PEOPLE_SWORDSMEN` | `body_swordsman`, GM 42 `GM_BODY_SWORDSMAN` | 0-1087 | `out/identity_units/Varangian/<loadout>/body_swordsman/`, one per loadout |
+| Cataphract | Knight | 28 `CHIMP_TYPE_KNIGHT` | 276 `MAPPER_PEOPLE_KNIGHTS` | `body_knight`, GM 44 `GM_BODY_KNIGHT` | 0-1823 | `out/identity_units/Cataphract/body_knight/`, both families in one atlas |
+| Icon Bearer | Bedouin healer (type 79, not the European healer) | 79 `CHIMP_TYPE_BEDOUIN_HEALER` | 401 `MAPPER_PEOPLE_BEDOUIN_HEALER` | `body_bedouin_healer`, GM 209 `GM_BODY_BEDOUIN_HEALER` | 0-1599 | `out/identity_units/IconBearer/body_bedouin_healer/` |
+
+Sources: GM numbers, highest slots and mapper numbers are `src/PreviewCatalog.cs` (mappers from
+Assembly-CSharp `Enums.eMappers`; the plugin and the offline checks re-check the GM numbers against
+the Script Extender's enum). Chimp types, slot ranges and slot = image - 1 are the carrier docs
+`art/hoplite/CARRIER_SWORDSMAN.md`, `CARRIER_KNIGHT.md` and `CARRIER_BEDOUIN_HEALER.md`. In code,
+use the enum names (`global::Enums.eMappers.MAPPER_PEOPLE_SWORDSMEN`, as `HoplitePlacement` does)
+rather than the numbers.
+
+Suggested stable keys, after the route doc's `byzantine:hoplite`: `byzantine:varangian`,
+`byzantine:cataphract`, `byzantine:icon_bearer`.
+
+## Atlas format and location
+
+- **Format:** the same as `out/units/<Unit>/<file>/`: `pageN.png` and `pageN_m.png` (4096 px wide),
+  `frames.tsv` and `manifest.json` (schema `byzantine_preview_assets/1`, SHA-256 of every page and
+  of the table). `PreviewArt` can load a folder unchanged.
+- **Coverage:** `coverage.json` beside each manifest (`tools/identity_coverage.py`, schema
+  `byzantine_identity_coverage/1`) lists every carrier block as complete, partial or missing, with
+  frame counts and the table's SHA-256. A slot missing from `frames.tsv` must keep the native frame.
+- **Provenance:** `sources.json` in the loadout (or unit) folder records the build time, the
+  blocks and the SHA-256 of every input.
+- **Build options:** `build_preview_assets.py` defaults: team colour zeroed (manifest
+  `"teamColour": "none (mask red zeroed)"`), sprite scale 1.0. The Varangian's manifests name the
+  unit `Varangian/<loadout>`. To apply the Hoplite's team-colour or scale decision here as well,
+  rebuild from the kept finished frames (below) with `--preserve-team-colour`,
+  `--team-mask-strength` or `--sprite-scale`; no new render is needed.
+- **Why not `out/units/`:** `checks/Program.cs` `CheckAssets` fails any folder under
+  `out/units/<Unit>/` that is not one of the catalog's carrier files ("asset folder for a file the
+  unit does not use"), and `install.ps1` runs those checks on the whole of `out/units`. A loadout
+  level there would stop the Hoplite install.
+- **Installed layout (suggestion):** `units/Varangian/<loadout>/body_swordsman/`,
+  `units/Cataphract/body_knight/`, `units/IconBearer/body_bedouin_healer/`, with a loadout list for
+  the Varangian in `PreviewCatalog` and `CheckAssets` taught the loadout level.
+
+## Varangian: three loadouts on the Swordsman
+
+| Loadout folder | Equipment (DESIGN.md, author 2026-09-26) |
+|---|---|
+| `danish_axe` | Danish axe used two-handed, large round shield on the back |
+| `sword_shield` | Sword and shield |
+| `one_hand_axe` | One-handed axe and round shield |
+
+Each folder is a complete `body_swordsman` atlas: 1,056 frames plus the walk's 128 `x` in-betweens,
+slots 0-415 and 448-1087 (416-447 do not exist in the native file).
+
+**Loadout rule** (DESIGN.md, Varangian row): "the first recruit gets a random loadout, the second a
+random one of the other two, the third the remaining one; then a new random order repeats." That is
+a shuffle bag: deal the three loadouts in a random order without replacement, and deal a fresh
+random order when the bag is empty.
+
+Wiring:
+1. **The loadout belongs to the identity, not only the art.** Store it with the tag, persisted with
+   the global ID (for example `byzantine:varangian` plus a loadout field, or one variant key per
+   loadout). DESIGN.md gives the loadouts different combat traits (Danish axe: more vulnerable to
+   arrows, more devastating in melee; sword and shield: more durable), so art and stats must read
+   the same stored value.
+2. **Draw from the bag in the transaction that tags a paid recruit** (route step 3). Map Editor
+   placement does not draw: give each loadout its own button, so the tester chooses. Button
+   pictures: `out/identity_units/Varangian/<loadout>/button.png` (96 x 76, the upper body from
+   walk phase 0, facing 2, slot 2, where each loadout's weapon shows).
+3. **SpriteSwap:** for a tagged Varangian, draw from `Varangian/<its loadout>/body_swordsman`, slot
+   = image - 1 as for the Hoplite. If that loadout's atlas is missing or incomplete, keep the native
+   art; never fall back to another loadout's art.
+4. **Nothing else to route.** Every atlas already covers the carrier's behaviour
+   (CARRIER_SWORDSMAN.md): melee alternates variant 0 (overhead, 224-319) and variant 1 (lunge,
+   320-415) on each attack, attacks on buildings use variant 0, idle is 24 phases per facing pair
+   (128-223). Celebrate (448-511) is laid out phase-major, the way the native formula reads it (the
+   stock art is facing-major and seems to turn in play), so it needs no remap.
+
+Open for the author (not decided in DESIGN.md): one bag per player (my reading) or one per game, and
+whether the bag's position survives save and load.
+
+## Cataphract: two families on the Knight
+
+The Knight carrier draws two art families, chosen by the parity of the unit's array index
+(CARRIER_KNIGHT.md, "Two art families by unit-array index"). Family A is the even index (the native
+sword knight), family B the odd index (the native lance knight). Our assignment (lead, 2026-09-26):
+**family A = mace, family B = lance**. One atlas holds both:
+
+| Block | Family A, mace (even index) | Family B, lance (odd index) |
+|---|---|---|
+| Walk | 0-127 + `x` | 720-847 + `x` |
+| Gallop (the ordinary move) | 128-255 + `x` | 848-975 + `x` |
+| Idle | 384-479 | 1104-1199 |
+| Celebrate | 480-575 | 1200-1295 |
+| Melee and attack a building | 576-719 | 1296-1439 |
+| Death A (111) | 1440-1631, shared | 1440-1631, shared |
+| Death B (112-116) | 1632-1823, shared | 1632-1823, shared |
+
+Slots 256-383 and 976-1103 do not exist. Total 1,568 frames plus 512 `x`.
+
+Wiring:
+1. **No family logic is needed for the art.** The native image index already carries the family
+   (+720 for an odd index), so slot = image - 1 lands in the right family. The family is fixed by
+   the engine per unit slot, not chosen by us: a group of Cataphracts shows mace and lance riders
+   mixed.
+2. **If the author wants to choose the family** (DESIGN.md still asks whether to keep the lance),
+   there are two ways. Render family B with the mace art as well (the carrier doc allows "the same
+   art twice"), or remap in SpriteSwap by 720 between 0-719 and 720-1439. A remap must allow for
+   two native quirks: family B's idle plays 13 phases (its 13th is the first celebrate frame,
+   1200-1207), and state 3 requests celebrate one slot late (481-576 and 1201-1296; the HRR:46-63
+   remap in the carrier doc).
+3. **Deaths are shared** by both families, so the death art is one fall for either rider.
+4. **The horse** comes from the stables (DESIGN.md); that is gameplay code. The corpse fade
+   releases the stable link as for a Knight.
+
+## Icon Bearer on the Bedouin healer
+
+Slots (CARRIER_BEDOUIN_HEALER.md, "Render plan for the Icon Bearer"): walk 0-127 + `x`, heal (the
+blessing) 384-639, idle 640-895, deaths 896-1087 (arrow), 1088-1279 and 1280-1471 (doubled over),
+run 1472-1599 + `x`. The run is what an ordinary move order shows. 128-383 are never requested.
+
+Carrier facts for the route (the same doc): the native heal stays active (+10 HP per update to one
+own unit in range) unless our code switches it off; there is no melee state, so the sword is only
+carried; no ladder, moat, celebrate or sit.
+
+## Rebuilding
+
+Frames are posed from the art data by `tools/unit_varangian.py` (and `unit_cataphract.py`,
+`unit_icon_bearer.py` when their art lands) through `tools/render_unit_sprites.py`. Varangian, per
+loadout `<l>`:
+
+```
+pwsh -NoProfile -File runtime\preview\tools\refresh_unit.ps1 -Unit varangian -BlenderUser <scratch>
+     -RenderOnly -Blocks <l>_walk,<l>_melee0,<l>_melee1,<l>_idle,<l>_celebrate,<l>_deathA,<l>_deathC,<l>_deathB
+py -3.13 -B runtime\preview\tools\alpha_masks.py --raw runtime\preview\out\varangian\raw --groups <8 blocks>
+py -3.13 -B art\hoplite\sprites\finish_sprites.py --raw runtime\preview\out\varangian\raw
+     --out runtime\preview\out\varangian\frames_<l> --groups <8 blocks>
+py -3.13 -B runtime\preview\tools\build_preview_assets.py --unit Varangian/<l>
+     --replace runtime\preview\out\varangian\frames_<l> --max-slot 1087 --out runtime\preview\out\identity_units
+py -3.13 -B runtime\preview\tools\identity_coverage.py runtime\preview\out\identity_units\Varangian\<l>\body_swordsman
+py -3.13 -B runtime\preview\tools\unit_varangian.py buttons
+```
+
+Do not use `refresh_unit.ps1` without `-RenderOnly` for the Varangian: its build step writes to
+`out/units/Varangian/`, which the install checks scan, and with all 24 blocks it would put three
+loadouts' frames on the same slots.
