@@ -52,7 +52,7 @@ Our changes to the recurve bow and its arrow:
 - its materials replaced by flat colours taken from its own look;
 - in the quiver, only the arrows' fletched ends.
 
-Our changes to the Magpie:
+Our changes to the Magpie sword:
 - its grip made round, 31 mm across, from the pommel to the guard, and the ring round the grip removed;
 - only its colour texture kept, at a lower resolution.
 
