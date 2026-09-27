@@ -10,20 +10,20 @@
    "name": "page0.png",
    "mask": "page0_m.png",
    "width": 4096,
-   "height": 4032,
-   "sha256": "120E95F39C7FD67C973E4CC86CCDBC42A54EB874CCCAFDE557DBCA963431994F",
-   "maskSha256": "5E64E7835CABD24B90D4F18D5528969751AFE1F5F1FC7FEA3F48B1EAB1EDD046"
+   "height": 4096,
+   "sha256": "649307685847DA8998B3665C3B2BEDC592EC593A8C347FCDFC9F9DDAF992FF45",
+   "maskSha256": "1699623EF9632092675D3197953EED9F813E382BD5ACF2C5E31446410F5FF259"
   },
   {
    "name": "page1.png",
    "mask": "page1_m.png",
    "width": 4096,
-   "height": 1024,
-   "sha256": "4396A1BCAB4E5E0DAE4AF21DDB88E313927B4C812E9BE6DF57B69604B4A7CBB2",
-   "maskSha256": "02DC811F5A47E5AF89BA4A2AB4E3DC9C7B53DFE152E931CD5CB2FA9550621C67"
+   "height": 1984,
+   "sha256": "072825D81D0A00EB5325F3B7E660C313FC3E8B11B0B42F8469158EAB1FF23546",
+   "maskSha256": "0D65A50D7447BCA0C17094BDA9B22746A04EDBD0A4106D2F74816108E10D804C"
   }
  ],
- "framesSha256": "697D723DD6A1A71375779810E055B16D7D10741D4D95001EF28E2CEFAA047EDF",
+ "framesSha256": "F89821F6F66B31CE1E78F51357B9371C5554182C9AB92F54582A0A84B5FDB17C",
  "teamColour": "none (mask red zeroed; rough candidate)",
  "teamMaskStrength": 0.0,
  "teamMaskRedPixels": 0,
@@ -31,6 +31,9 @@
  "source": {
   "builder": "art/border_rider/render_private_frames.py",
   "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"
+ },
+ "shadow": {
+  "method": "posed mesh projected onto ground; black alpha 149/255; 3x union raster"
  },
  "framesFrom": {
   "arrow_death": 192,
