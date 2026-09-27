@@ -49,8 +49,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import core_common as c  # noqa: E402
 import b2_common as b2  # noqa: E402  (on the path through core_common)
-from vanguard_gear import KITS  # noqa: E402,F401  (kit: javelins)
+from vanguard_gear import KITS, LOOK  # noqa: E402,F401  (kit: javelins)
 SOCKET = HERE / "bundle_socket.json"
+GRIP = HERE / "grip_socket.json"             # look 2: the spares through the shield hand's fist (fit_grip.py)
 THROW = "Vanguard_Throw"
 THROW_PATH = "Vanguard_Throw_Javelin_Path"
 READY = ("Vanguard_Idle_Javelin", 1)          # the ready hold the throw starts from and returns to
@@ -89,8 +90,35 @@ def socket():
     return Matrix.Translation(entry["translation_m"]) @ Quaternion(entry["rotation_wxyz"]).to_matrix().to_4x4()
 
 
+def _frame(entry):
+    return Matrix.Translation(entry["translation_m"]) @ Quaternion(entry["rotation_wxyz"]).to_matrix().to_4x4()
+
+
+def grip():
+    """Look 2: the spares B and C through the shield hand's fist, each on its own frame in it (fit_grip.py,
+    grip_socket.json: angled across the shield and fanned), their meshes' slot shift (sulitsa.SPREAD) undone so
+    both shafts pass through the fist's centre; A (never shown) rides with B. Returns the fist's frame."""
+    entry = json.loads(GRIP.read_text(encoding="utf-8"))
+    fist = _frame(entry["fist"])
+    rig, hand = c.RIG, c.RIG.pose.bones["hand_l"]
+    bpy.context.view_layer.update()
+    if _STATE["bundle"] is None:
+        _STATE["bundle"] = {s.name: s.matrix_basis.copy() for s in c.SPARES}
+    for s, key in zip(c.SPARES, ("B", "B", "C")):
+        xoff = float(s.data.get("gear_offset_m", 0.0))
+        local = fist @ _frame(entry["spares"][key]) @ Matrix.Translation((-xoff, 0.0, 0.0))
+        parent = s.matrix_world @ s.matrix_basis.inverted()
+        want = rig.matrix_world @ hand.matrix @ local
+        want = Matrix.LocRotScale(want.translation, want.to_quaternion(), s.matrix_world.to_scale())
+        s.matrix_basis = parent.inverted() @ want
+    bpy.context.view_layer.update()
+    return fist
+
+
 def bundle():
-    """The three slot props on the new socket (their bone parent kept); returns the socket."""
+    """The three slot props on the new socket (their bone parent kept); returns the socket. Look 2: grip()."""
+    if LOOK == "2":
+        return grip()
     local = socket()
     rig, hand = c.RIG, c.RIG.pose.bones["hand_l"]
     bpy.context.view_layer.update()
@@ -400,6 +428,9 @@ def install():
     for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):
         if fn not in handlers:
             handlers.append(fn)
+    if LOOK == "2":
+        entry = json.loads(GRIP.read_text(encoding="utf-8"))
+        return {"grip": {"fist": entry["fist"]["translation_m"], "turn": entry["turn"]}, "throw": _STATE["throw"]}
     entry = json.loads(SOCKET.read_text(encoding="utf-8"))["socket"]
     return {"bundle_socket": {k: entry[k] for k in ("translation_m", "rotation_wxyz")}, "throw": _STATE["throw"]}
 

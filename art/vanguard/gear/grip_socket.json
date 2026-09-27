@@ -1,0 +1,1099 @@
+{
+ "fist": {
+  "bone_role": "left_hand",
+  "bone": "hand_l",
+  "description": "The left fist's channel at the idle's first pose (fit_grip.py): its centre and axis (Z, toward the index finger), Y along the shield's normal.",
+  "translation_m": [
+   0.033315,
+   0.095063,
+   -0.004615
+  ],
+  "rotation_wxyz": [
+   0.1801733,
+   -0.0716338,
+   -0.1470018,
+   -0.9699467
+  ]
+ },
+ "turn": {
+  "tilt_deg": 10.0,
+  "lean_deg": 8.0,
+  "fan_deg": 4.0,
+  "shift_m": 0.0
+ },
+ "spares": {
+  "B": {
+   "translation_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_wxyz": [
+    0.9901284,
+    -0.0692365,
+    -0.1215725,
+    -0.0085012
+   ]
+  },
+  "C": {
+   "translation_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rotation_wxyz": [
+    0.9961969,
+    -0.0696608,
+    -0.0522085,
+    -0.0036508
+   ]
+  }
+ },
+ "shows_beyond_board_m": {
+  "B": {
+   "above": 0.48,
+   "below": 0.6
+  },
+  "C": {
+   "above": 0.52,
+   "below": 0.56
+  }
+ },
+ "clearance": "mm from each spare's axis to the nearest surface less the shaft's radius (15.5 mm on the grip binding, 12.7 mm elsewhere); negative is a crossing. The fist holds them; the left forearm and sleeves are measured only beyond FIST of its centre.",
+ "worst_mm": {
+  "shield": 59.4,
+  "body": -6.6,
+  "right arm": 263.6,
+  "left forearm": 30.8,
+  "sleeves": 16.8
+ },
+ "worst_where": {
+  "shield": {
+   "pose": "walk 33",
+   "spare": "B",
+   "along_m": 0.42,
+   "object": "Vanguard_Kite_Shield"
+  },
+  "body": {
+   "pose": "throw 25",
+   "spare": "C",
+   "along_m": -0.3,
+   "object": "Male_Peasant_Body"
+  },
+  "right arm": {
+   "pose": "walk 9",
+   "spare": "C",
+   "along_m": 0.1,
+   "object": "Male_Peasant_Arms"
+  },
+  "left forearm": {
+   "pose": "throw 11",
+   "spare": "B",
+   "along_m": 0.26,
+   "object": "Male_Peasant_Arms"
+  },
+  "sleeves": {
+   "pose": "walk 1",
+   "spare": "B",
+   "along_m": 0.1,
+   "object": "Byzantine_Padded_Sleeve_L"
+  }
+ },
+ "ranked": [
+  {
+   "turn": [
+    10.0,
+    8.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": 59.4,
+    "body": -6.6,
+    "right arm": 263.6,
+    "left forearm": 30.8,
+    "sleeves": 16.8
+   },
+   "where": {
+    "shield": [
+     "walk 33",
+     "B",
+     [
+      0.42,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "throw 25",
+     "C",
+     [
+      -0.3,
+      "Male_Peasant_Body"
+     ]
+    ],
+    "right arm": [
+     "walk 9",
+     "C",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "throw 11",
+     "B",
+     [
+      0.26,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 1",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.48,
+     0.6
+    ],
+    [
+     0.52,
+     0.56
+    ]
+   ]
+  },
+  {
+   "turn": [
+    10.0,
+    16.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": 3.5,
+    "body": -11.9,
+    "right arm": 270.3,
+    "left forearm": 29.1,
+    "sleeves": 6.7
+   },
+   "where": {
+    "shield": [
+     "walk 33",
+     "B",
+     [
+      0.42,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "throw 27",
+     "C",
+     [
+      -0.3,
+      "Male_Peasant_Body"
+     ]
+    ],
+    "right arm": [
+     "run 9",
+     "C",
+     [
+      0.02,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.48,
+     0.6
+    ],
+    [
+     0.48,
+     0.56
+    ]
+   ]
+  },
+  {
+   "turn": [
+    0.0,
+    16.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": 18.2,
+    "body": -12.3,
+    "right arm": 268.2,
+    "left forearm": 37.3,
+    "sleeves": 17.3
+   },
+   "where": {
+    "shield": [
+     "walk 1",
+     "B",
+     [
+      0.42,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "throw 27",
+     "C",
+     [
+      -0.42,
+      "Male_Peasant_Legs"
+     ]
+    ],
+    "right arm": [
+     "run 9",
+     "C",
+     [
+      0.06,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.48,
+     0.56
+    ],
+    [
+     0.52,
+     0.52
+    ]
+   ]
+  },
+  {
+   "turn": [
+    20.0,
+    16.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": -9.5,
+    "body": -12.4,
+    "right arm": 271.7,
+    "left forearm": 1.6,
+    "sleeves": -4.0
+   },
+   "where": {
+    "shield": [
+     "walk 17",
+     "B",
+     [
+      0.42,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "throw 23",
+     "B",
+     [
+      0.26,
+      "Male_Peasant_Body"
+     ]
+    ],
+    "right arm": [
+     "run 9",
+     "C",
+     [
+      0.02,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "throw 11",
+     "B",
+     [
+      0.22,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 1",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.48,
+     0.6
+    ],
+    [
+     0.48,
+     0.6
+    ]
+   ]
+  },
+  {
+   "turn": [
+    -10.0,
+    16.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": 29.8,
+    "body": -12.5,
+    "right arm": 265.4,
+    "left forearm": 43.3,
+    "sleeves": 27.0
+   },
+   "where": {
+    "shield": [
+     "walk 1",
+     "C",
+     [
+      0.38,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "throw 25",
+     "C",
+     [
+      -0.3,
+      "Male_Peasant_Legs"
+     ]
+    ],
+    "right arm": [
+     "run 9",
+     "C",
+     [
+      0.06,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.52,
+     0.48
+    ],
+    [
+     0.56,
+     0.44
+    ]
+   ]
+  },
+  {
+   "turn": [
+    0.0,
+    8.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": 71.2,
+    "body": -12.6,
+    "right arm": 257.1,
+    "left forearm": 47.4,
+    "sleeves": 27.4
+   },
+   "where": {
+    "shield": [
+     "walk 1",
+     "B",
+     [
+      0.06,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "run 13",
+     "C",
+     [
+      -0.38,
+      "Male_Peasant_Legs"
+     ]
+    ],
+    "right arm": [
+     "walk 9",
+     "C",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.52,
+     0.56
+    ],
+    [
+     0.52,
+     0.52
+    ]
+   ]
+  },
+  {
+   "turn": [
+    -10.0,
+    8.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": 72.9,
+    "body": -12.6,
+    "right arm": 252.0,
+    "left forearm": 54.3,
+    "sleeves": 36.6
+   },
+   "where": {
+    "shield": [
+     "walk 17",
+     "B",
+     [
+      0.02,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "throw 21",
+     "B",
+     [
+      0.46,
+      "Vanguard_War_Helmet"
+     ]
+    ],
+    "right arm": [
+     "walk 9",
+     "C",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "walk 1",
+     "B",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.52,
+     0.52
+    ],
+    [
+     0.56,
+     0.44
+    ]
+   ]
+  },
+  {
+   "turn": [
+    0.0,
+    0.0,
+    4.0,
+    0.0
+   ],
+   "worst_mm": {
+    "shield": 69.8,
+    "body": -12.7,
+    "right arm": 224.1,
+    "left forearm": 57.0,
+    "sleeves": 37.1
+   },
+   "where": {
+    "shield": [
+     "walk 17",
+     "B",
+     [
+      -0.18,
+      "Vanguard_Kite_Shield"
+     ]
+    ],
+    "body": [
+     "throw 25",
+     "C",
+     [
+      0.66,
+      "Vanguard_War_Helmet"
+     ]
+    ],
+    "right arm": [
+     "throw 21",
+     "C",
+     [
+      0.38,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "left forearm": [
+     "walk 33",
+     "B",
+     [
+      0.1,
+      "Male_Peasant_Arms"
+     ]
+    ],
+    "sleeves": [
+     "walk 1",
+     "B",
+     [
+      0.1,
+      "Byzantine_Padded_Sleeve_L"
+     ]
+    ]
+   },
+   "shows_m": [
+    [
+     0.52,
+     0.56
+    ],
+    [
+     0.52,
+     0.52
+    ]
+   ]
+  }
+ ],
+ "per_pose_mm_untilted": {
+  "idle 1": {
+   "B shield": 69.8,
+   "B body": 4.0,
+   "B right arm": 253.2,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -5.9,
+   "C right arm": 245.7,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "idle 9": {
+   "B shield": 69.8,
+   "B body": 4.0,
+   "B right arm": 253.2,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -5.9,
+   "C right arm": 245.7,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "idle 17": {
+   "B shield": 69.8,
+   "B body": 3.7,
+   "B right arm": 252.6,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -5.6,
+   "C right arm": 245.1,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "idle 25": {
+   "B shield": 69.8,
+   "B body": 4.3,
+   "B right arm": 253.8,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -6.0,
+   "C right arm": 246.3,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "walk 1": {
+   "B shield": 69.9,
+   "B body": 3.9,
+   "B right arm": 252.9,
+   "B left forearm": 57.0,
+   "B sleeves": 37.1,
+   "C shield": 70.9,
+   "C body": -6.1,
+   "C right arm": 245.5,
+   "C left forearm": 62.3,
+   "C sleeves": 44.4
+  },
+  "walk 5": {
+   "B shield": 69.9,
+   "B body": 2.3,
+   "B right arm": 250.2,
+   "B left forearm": 57.0,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -4.8,
+   "C right arm": 242.6,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "walk 9": {
+   "B shield": 69.8,
+   "B body": 1.6,
+   "B right arm": 249.1,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -4.2,
+   "C right arm": 241.5,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "walk 13": {
+   "B shield": 69.8,
+   "B body": 2.4,
+   "B right arm": 250.3,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -4.5,
+   "C right arm": 242.8,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "walk 17": {
+   "B shield": 69.8,
+   "B body": 4.0,
+   "B right arm": 253.2,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -5.6,
+   "C right arm": 245.7,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "walk 21": {
+   "B shield": 69.8,
+   "B body": 5.6,
+   "B right arm": 255.9,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -6.9,
+   "C right arm": 248.6,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "walk 25": {
+   "B shield": 69.8,
+   "B body": 6.2,
+   "B right arm": 257.0,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -7.5,
+   "C right arm": 249.7,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "walk 29": {
+   "B shield": 69.9,
+   "B body": 5.5,
+   "B right arm": 255.8,
+   "B left forearm": 57.0,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -7.1,
+   "C right arm": 248.4,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "walk 33": {
+   "B shield": 69.9,
+   "B body": 3.9,
+   "B right arm": 252.9,
+   "B left forearm": 57.0,
+   "B sleeves": 37.1,
+   "C shield": 70.9,
+   "C body": -6.1,
+   "C right arm": 245.5,
+   "C left forearm": 62.3,
+   "C sleeves": 44.4
+  },
+  "run 1": {
+   "B shield": 69.9,
+   "B body": 3.9,
+   "B right arm": 253.0,
+   "B left forearm": 57.0,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -6.0,
+   "C right arm": 245.5,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "run 5": {
+   "B shield": 69.9,
+   "B body": 2.3,
+   "B right arm": 250.2,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -4.8,
+   "C right arm": 242.6,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "run 9": {
+   "B shield": 69.8,
+   "B body": 1.7,
+   "B right arm": 249.1,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -4.2,
+   "C right arm": 241.5,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "run 13": {
+   "B shield": 69.8,
+   "B body": 2.4,
+   "B right arm": 250.4,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -4.5,
+   "C right arm": 242.8,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "run 17": {
+   "B shield": 69.8,
+   "B body": 4.0,
+   "B right arm": 253.2,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -5.6,
+   "C right arm": 245.7,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "run 21": {
+   "B shield": 69.8,
+   "B body": 5.6,
+   "B right arm": 255.9,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -6.9,
+   "C right arm": 248.6,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "run 25": {
+   "B shield": 69.8,
+   "B body": 6.2,
+   "B right arm": 257.0,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -7.5,
+   "C right arm": 249.7,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "run 29": {
+   "B shield": 69.9,
+   "B body": 5.5,
+   "B right arm": 255.8,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -7.1,
+   "C right arm": 248.4,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "run 33": {
+   "B shield": 69.9,
+   "B body": 3.9,
+   "B right arm": 253.0,
+   "B left forearm": 57.0,
+   "B sleeves": 37.1,
+   "C shield": 70.8,
+   "C body": -6.0,
+   "C right arm": 245.5,
+   "C left forearm": 62.3,
+   "C sleeves": 44.5
+  },
+  "throw 1": {
+   "B shield": 69.8,
+   "B body": 4.0,
+   "B right arm": 253.2,
+   "B left forearm": 57.1,
+   "B sleeves": 37.1,
+   "C shield": 70.7,
+   "C body": -5.9,
+   "C right arm": 245.7,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  },
+  "throw 3": {
+   "B shield": 69.9,
+   "B body": 5.5,
+   "B right arm": 254.1,
+   "B left forearm": 57.5,
+   "B sleeves": 37.6,
+   "C shield": 70.9,
+   "C body": -7.8,
+   "C right arm": 246.6,
+   "C left forearm": 62.7,
+   "C sleeves": 45.0
+  },
+  "throw 5": {
+   "B shield": 70.0,
+   "B body": 5.4,
+   "B right arm": 256.2,
+   "B left forearm": 58.6,
+   "B sleeves": 38.9,
+   "C shield": 71.2,
+   "C body": -12.6,
+   "C right arm": 248.4,
+   "C left forearm": 63.7,
+   "C sleeves": 46.0
+  },
+  "throw 7": {
+   "B shield": 70.2,
+   "B body": 1.0,
+   "B right arm": 258.4,
+   "B left forearm": 59.9,
+   "B sleeves": 40.4,
+   "C shield": 71.6,
+   "C body": -12.2,
+   "C right arm": 249.7,
+   "C left forearm": 64.9,
+   "C sleeves": 47.4
+  },
+  "throw 9": {
+   "B shield": 70.3,
+   "B body": 0.2,
+   "B right arm": 260.0,
+   "B left forearm": 61.1,
+   "B sleeves": 41.8,
+   "C shield": 72.0,
+   "C body": -8.7,
+   "C right arm": 246.2,
+   "C left forearm": 65.9,
+   "C sleeves": 48.6
+  },
+  "throw 11": {
+   "B shield": 70.5,
+   "B body": -1.5,
+   "B right arm": 260.4,
+   "B left forearm": 61.9,
+   "B sleeves": 42.7,
+   "C shield": 72.2,
+   "C body": -7.3,
+   "C right arm": 242.8,
+   "C left forearm": 66.6,
+   "C sleeves": 49.4
+  },
+  "throw 13": {
+   "B shield": 70.5,
+   "B body": -2.5,
+   "B right arm": 260.7,
+   "B left forearm": 62.0,
+   "B sleeves": 42.9,
+   "C shield": 72.2,
+   "C body": -7.1,
+   "C right arm": 241.2,
+   "C left forearm": 66.8,
+   "C sleeves": 49.5
+  },
+  "throw 15": {
+   "B shield": 70.5,
+   "B body": -2.7,
+   "B right arm": 260.0,
+   "B left forearm": 62.0,
+   "B sleeves": 42.9,
+   "C shield": 72.2,
+   "C body": -6.4,
+   "C right arm": 239.3,
+   "C left forearm": 66.8,
+   "C sleeves": 49.5
+  },
+  "throw 17": {
+   "B shield": 70.5,
+   "B body": -3.0,
+   "B right arm": 258.0,
+   "B left forearm": 62.0,
+   "B sleeves": 42.9,
+   "C shield": 72.2,
+   "C body": -11.9,
+   "C right arm": 236.4,
+   "C left forearm": 66.8,
+   "C sleeves": 49.5
+  },
+  "throw 19": {
+   "B shield": 70.5,
+   "B body": -3.8,
+   "B right arm": 252.1,
+   "B left forearm": 62.0,
+   "B sleeves": 42.9,
+   "C shield": 72.2,
+   "C body": -10.6,
+   "C right arm": 230.6,
+   "C left forearm": 66.8,
+   "C sleeves": 49.5
+  },
+  "throw 21": {
+   "B shield": 70.5,
+   "B body": -8.9,
+   "B right arm": 241.4,
+   "B left forearm": 62.0,
+   "B sleeves": 42.8,
+   "C shield": 72.2,
+   "C body": -10.0,
+   "C right arm": 224.1,
+   "C left forearm": 66.8,
+   "C sleeves": 49.5
+  },
+  "throw 23": {
+   "B shield": 70.5,
+   "B body": -8.3,
+   "B right arm": 243.5,
+   "B left forearm": 62.0,
+   "B sleeves": 42.8,
+   "C shield": 72.2,
+   "C body": -10.8,
+   "C right arm": 226.3,
+   "C left forearm": 66.8,
+   "C sleeves": 49.5
+  },
+  "throw 25": {
+   "B shield": 70.4,
+   "B body": -12.4,
+   "B right arm": 252.6,
+   "B left forearm": 61.4,
+   "B sleeves": 42.1,
+   "C shield": 72.0,
+   "C body": -12.7,
+   "C right arm": 235.9,
+   "C left forearm": 66.2,
+   "C sleeves": 48.9
+  },
+  "throw 27": {
+   "B shield": 70.2,
+   "B body": -8.6,
+   "B right arm": 255.4,
+   "B left forearm": 59.8,
+   "B sleeves": 40.3,
+   "C shield": 71.6,
+   "C body": -3.3,
+   "C right arm": 246.3,
+   "C left forearm": 64.8,
+   "C sleeves": 47.3
+  },
+  "throw 29": {
+   "B shield": 69.9,
+   "B body": 1.9,
+   "B right arm": 255.3,
+   "B left forearm": 57.8,
+   "B sleeves": 38.0,
+   "C shield": 71.0,
+   "C body": -11.9,
+   "C right arm": 247.8,
+   "C left forearm": 63.0,
+   "C sleeves": 45.3
+  },
+  "throw 31": {
+   "B shield": 69.8,
+   "B body": 3.9,
+   "B right arm": 253.3,
+   "B left forearm": 57.1,
+   "B sleeves": 37.2,
+   "C shield": 70.7,
+   "C body": -6.0,
+   "C right arm": 245.8,
+   "C left forearm": 62.4,
+   "C sleeves": 44.5
+  }
+ },
+ "poses": 38
+}

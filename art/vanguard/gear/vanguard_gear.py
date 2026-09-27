@@ -40,6 +40,11 @@ import sulitsa  # noqa: E402
 
 # the javelin-count kits (DESIGN.md, the author 2026-09-26: sprites for 3, 2, 1 and 0 javelins; kits.py)
 KITS = {"javelin3": 3, "javelin2": 2, "javelin1": 1, "sword": 0}
+# the look (NOTES.md, "Look 2"): "1" is the one the in-game atlas was rendered with, kept until the author's OK of
+# look 2; "2" adds the war helmet, the spares in the shield hand's fist angled across the shield, the belt
+# scabbard with the sword in it in the javelin kits, the lamellar ending at the belt and the new colours.
+# VANGUARD_LOOK picks it for a run.
+LOOK = os.environ.get("VANGUARD_LOOK", "1")
 # (metallic, roughness, tone): the tone scales the node's base colour, for Cycles only (None: kept). Measured in
 # Cycles with the sprite rig's lights at 57.37 px/m by metal_check.py (pixels at 250 or more over the eight
 # facings of an idle and a walk pose in the javelin kit and an idle in the sword kit):
@@ -152,10 +157,21 @@ def dress_stowed(kit):
 
 
 def install(team="sample"):
-    """All of it; returns what went where."""
-    out = {"javelins": sulitsa.install(), "sword": magpie.install(), "shield": shield.install(team),
-           "metal": metal_look(True), "team": team}
-    if "Vanguard_Javelin_Left_A" in bpy.context.scene.objects and bpy.data.actions.get("Vanguard_Throw"):
+    """All of it, in LOOK; returns what went where."""
+    out = {"javelins": sulitsa.install(), "sword": magpie.install(), "shield": shield.install(team), "team": team,
+           "look": LOOK}
+    actions = "Vanguard_Javelin_Left_A" in bpy.context.scene.objects and bpy.data.actions.get("Vanguard_Throw")
+    if LOOK == "2":
+        import outfit_look
+        import scabbard
+        import war_helmet
+        out["helmet"] = war_helmet.install().name
+        out["outfit"] = outfit_look.install(team)
+        rig = bpy.data.objects.get("Shared_Humanoid_CC0_Rig")
+        if actions and rig is not None:            # the shared motions keep the sword stowed on his back
+            out["scabbard"] = [o.name for o in scabbard.install(scabbard_fit(), magpie.model(), rig)]
+    out["metal"] = metal_look(True)
+    if actions:
         import kits                               # the actions file only (core_common reads its objects)
         out["kits"] = kits.install()
     for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):

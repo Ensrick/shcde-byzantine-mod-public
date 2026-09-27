@@ -1,0 +1,129 @@
+{
+ "at": {
+  "grip": [
+   0.1,
+   -0.23,
+   1.06
+  ],
+  "blade": [
+   -0.62874,
+   -0.20791,
+   -0.7493
+  ],
+  "back_deg": 40.0,
+  "out_deg": 12.0
+ },
+ "bone": "pelvis",
+ "worst": {
+  "pairs": 0,
+  "near_mm": 24.6,
+  "where": "shield, run 9"
+ },
+ "deaths_lowest_above_ground_mm": {
+  "arrow javelin3": 28.3,
+  "arrow sword": 28.3,
+  "back javelin3": 28.3,
+  "back sword": 28.3,
+  "forward javelin3": 37.5,
+  "forward sword": 37.5
+ },
+ "ranked": [
+  {
+   "grip": [
+    0.1,
+    -0.23,
+    1.06
+   ],
+   "back_deg": 40.0,
+   "out_deg": 12.0,
+   "pairs": 0,
+   "near_mm": 24.6,
+   "where": "shield, run 9"
+  },
+  {
+   "grip": [
+    0.1,
+    -0.23,
+    1.06
+   ],
+   "back_deg": 40.0,
+   "out_deg": 8.0,
+   "pairs": 0,
+   "near_mm": 20.4,
+   "where": "skirt and body, throw 11"
+  },
+  {
+   "grip": [
+    0.1,
+    -0.23,
+    1.03
+   ],
+   "back_deg": 40.0,
+   "out_deg": 12.0,
+   "pairs": 0,
+   "near_mm": 19.9,
+   "where": "shield, throw 25"
+  },
+  {
+   "grip": [
+    0.1,
+    -0.23,
+    1.06
+   ],
+   "back_deg": 32.0,
+   "out_deg": 12.0,
+   "pairs": 0,
+   "near_mm": 17.5,
+   "where": "skirt and body, thrust 11"
+  },
+  {
+   "grip": [
+    0.1,
+    -0.23,
+    1.03
+   ],
+   "back_deg": 40.0,
+   "out_deg": 8.0,
+   "pairs": 0,
+   "near_mm": 17.4,
+   "where": "skirt and body, thrust 11"
+  },
+  {
+   "grip": [
+    0.06,
+    -0.23,
+    1.03
+   ],
+   "back_deg": 32.0,
+   "out_deg": 12.0,
+   "pairs": 0,
+   "near_mm": 16.8,
+   "where": "skirt and body, run 17"
+  },
+  {
+   "grip": [
+    0.06,
+    -0.23,
+    1.03
+   ],
+   "back_deg": 40.0,
+   "out_deg": 12.0,
+   "pairs": 0,
+   "near_mm": 15.0,
+   "where": "skirt and body, run 19"
+  },
+  {
+   "grip": [
+    0.1,
+    -0.23,
+    1.06
+   ],
+   "back_deg": 40.0,
+   "out_deg": 4.0,
+   "pairs": 0,
+   "near_mm": 14.0,
+   "where": "skirt and body, thrust 11"
+  }
+ ],
+ "note": "pairs: triangle pairs crossing summed over the poses; near_mm: the least distance from the scabbard's (and, sheathed, the sword's) vertices to the skirt and body, legs, feet, shield and spares (capped at 25 mm for ranking)"
+}

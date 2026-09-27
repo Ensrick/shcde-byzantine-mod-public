@@ -144,4 +144,5 @@ def main():
     print(out, sheet.size)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- runtime/units/checks/TeamMaskChecks.cs, compiled here unchanged (read only), run on the Vanguard's look-2 test
+       atlas folders (look2_review.ps1): the red pixels of every mask page and the manifest's claim. Offline; it
+       never touches the game. The same harness as art/cataphract/b3/cloak/teammask. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\..\..\..\runtime\units\checks\TeamMaskChecks.cs" Link="TeamMaskChecks.cs" />
+  </ItemGroup>
+</Project>

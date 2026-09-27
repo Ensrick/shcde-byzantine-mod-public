@@ -1,0 +1,161 @@
+"""Look 2's review sheet (look2_review.ps1's renders) as review/look2_sheet.png: the idle's guard at game scale now
+beside new; the new look's walk, throw, sword thrust and a death; the javelin count's four kits; the team colour
+as the game tints it (palettes 1 and 2) with TeamMaskChecks' counts; close-ups of the lamellar's new edge, the
+colours, the grip, the belt scabbard and the helmet's pointed crown beside the author's reference.
+
+  py -3 art/vanguard/gear/compose_look2.py
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parents[2]
+WORK = HERE.parent / "_work" / "look2"
+REVIEW = HERE.parent / "review"
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(REPO / "runtime" / "preview" / "tools"))
+from compose_war_helmet import profile_panel  # noqa: E402
+from preview_hoplite_team_colour import PALETTE  # noqa: E402  (the game's palette, read from the installed game)
+
+FONT = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 20)
+BIG = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 26)
+SMALL = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 16)
+BG, PAPER, INK, SOFT = (34, 37, 42), (118, 122, 128), (236, 232, 221), (205, 200, 190)
+STRENGTH = 0.76
+TINT_KEYS = (("idle_javelin", "idle_javelin_p01_f3", "idle, front"), ("walk_javelin", "walk_javelin_p04_f3", "walk"),
+             ("throw", "throw_p12_f3", "throw, cocked"), ("idle_javelin", "idle_javelin_p01_f7", "idle, back"))
+
+
+def on_grey(path, scale=1, crop=True, box=None):
+    with Image.open(REPO / path if not Path(path).is_absolute() else path) as src:
+        im = src.convert("RGBA")
+    if box:
+        im = im.crop(box(im))
+    elif crop:
+        bb = im.getchannel("A").getbbox()
+        if bb:
+            pad = 6
+            im = im.crop((max(0, bb[0] - pad), max(0, bb[1] - pad), min(im.width, bb[2] + pad), min(im.height, bb[3] + pad)))
+    back = Image.new("RGBA", im.size, PAPER + (255,))
+    back.alpha_composite(im)
+    im = back.convert("RGB")
+    return im.resize((im.width * scale, im.height * scale), Image.Resampling.NEAREST) if scale > 1 else im
+
+
+def tinted(frames, group, key, team, scale=4):
+    """A finished frame as the game tints it: colour x ((1 - m) + m x team), m = round(mask red x STRENGTH)/255."""
+    colour = np.asarray(Image.open(frames / group / f"{key}.png").convert("RGBA"), dtype=np.float64)
+    mask = np.asarray(Image.open(frames / group / f"{key}_m.png").convert("RGBA"), dtype=np.float64)
+    red = np.rint(mask[:, :, 0:1] * STRENGTH) / 255.0
+    out = colour.copy()
+    out[:, :, :3] = np.rint(colour[:, :, :3] * ((1.0 - red) + red * np.array(team)))
+    im = Image.fromarray(out.astype(np.uint8), "RGBA")
+    bb = im.getchannel("A").getbbox()
+    im = im.crop((max(0, bb[0] - 4), max(0, bb[1] - 4), min(im.width, bb[2] + 4), min(im.height, bb[3] + 4)))
+    back = Image.new("RGBA", im.size, (103, 95, 83, 255))
+    back.alpha_composite(im)
+    return back.convert("RGB").resize((back.width * scale, back.height * scale), Image.Resampling.NEAREST)
+
+
+def team_counts():
+    text = (WORK / "teammask.txt").read_text(encoding="utf-8", errors="replace")
+    counts = {}
+    for name in ("now", "new"):
+        m = re.search(rf"identity_{name}.*?team colour in (\d+) pixels", text)
+        counts[name] = int(m.group(1)) if m else None
+    passed = sum(1 for ln in text.splitlines() if ln.startswith("PASS "))
+    return counts, passed
+
+
+def main():
+    now = json.loads((WORK / "now.json").read_text(encoding="utf-8"))
+    new = json.loads((WORK / "new.json").read_text(encoding="utf-8"))
+    helmet = json.loads((HERE / "war_helmet_review.json").read_text(encoding="utf-8"))
+    counts, passed = team_counts()
+    rows = []
+    cells = []
+    for view in ("front", "side", "back"):
+        cells += [(f"{view}, now", on_grey(now["game"][f"idle_{view}"], 4)),
+                  (f"{view}, new", on_grey(new["game"][f"idle_{view}"], 4))]
+    rows.append(("The idle's guard (A01) at game scale, 57.37 px/m, shown 4x: now beside new", cells))
+    rows.append(("New, game scale, shown 4x", [(label, on_grey(new["game"][tag], 4)) for tag, label in (
+        ("walk_04", "walk, phase 4"), ("throw_12", "throw cocked (12)"), ("throw_20", "throw released (20)"),
+        ("thrust_12", "sword thrust (12)"), ("death_back_14", "backward death (14), 3 javelins"))]))
+    rows.append(("The javelin count, new, game scale, shown 4x: one ready in his hand and the spares in the shield hand",
+                 [(label, on_grey(new["game"][tag], 4)) for tag, label in (
+                     ("idle_front", "3: two spares"), ("kit2_idle", "2: one spare"), ("kit1_idle", "1: no spare"),
+                     ("sword_idle", "none: the sword out"))]))
+    cells = []
+    for group, key, label in TINT_KEYS:
+        for name, team, tname in (("new", PALETTE[1], "red"), ("new", PALETTE[2], "blue")):
+            cells.append((f"{label}, {tname}", tinted(WORK / f"identity_{name}" / "frames", group, key, team)))
+    rows.append((f"Team colour as the game tints it (mask strength {STRENGTH}), new: shoulders and skirt with the shield's "
+                 f"face. TeamMaskChecks on the test atlases: now {counts['now']} px, new {counts['new']} px "
+                 f"({passed} of 2 agree with their manifests)", cells))
+    cells = []
+    for view in ("front", "side", "back"):
+        cells += [(f"{view}, now", on_grey(now["close"][f"waist_{view}"], 1, crop=False)),
+                  (f"{view}, new", on_grey(new["close"][f"waist_{view}"], 1, crop=False))]
+    rows.append(("The lamellar ends at the belt; the skirt below it in team colour (javelins and shield hidden)", cells))
+    cells = [("arm and leg, now", on_grey(now["close"]["arm_and_leg"], 1, crop=False)),
+             ("arm and leg, new: sleeves and trousers one brown", on_grey(new["close"]["arm_and_leg"], 1, crop=False)),
+             ("legs, now", on_grey(now["close"]["lower_legs"], 1, crop=False)),
+             ("legs, new: boots darker", on_grey(new["close"]["lower_legs"], 1, crop=False))]
+    rows.append(("The browns: sleeves and trousers one lighter brown, boots darker, the belt between", cells))
+    cells = [("grip, now", on_grey(now["close"]["grip_behind_shield"], 1, crop=False)),
+             ("grip, new: through the fist, angled", on_grey(new["close"]["grip_behind_shield"], 1, crop=False)),
+             ("hip, new: sheathed (javelin kit)", on_grey(new["close"]["hip_sheathed"], 1, crop=False)),
+             ("hip, new: empty (sword kit)", on_grey(new["close"]["hip_empty"], 1, crop=False))]
+    rows.append(("The spares' grip from his body's side of the shield (all but his arms, the shield and the spares hidden); "
+                 "the belt scabbard", cells))
+    crown = helmet["renders"]["crown"]
+    cells = [(f"{view}, pointed", on_grey(entry["pointed"], 1, crop=False,
+                                          box=lambda im: (0, 0, im.width, im.height * 3 // 5)))
+             for view, entry in crown.items()]
+    cells.append(("front outline beside the reference, same bowl width", profile_panel(helmet["crown_profile"], 220)))
+    rows.append(("The helmet's pointed crown (1600 px/m, a level camera) and its outline beside the author's reference", cells))
+    pad = 14
+    probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
+    rows = [(caption, [(t, im, max(im.width, int(probe.textlength(t, font=SMALL)) + 4)) for t, im in cells])
+            for caption, cells in rows]
+    title = "Vanguard, look 2 for review: the war helmet, the lamellar to the belt, the team-coloured coat, the browns, the grip and the scabbard"
+    notes = ("Rendered in Cycles as the game renders (the sprite rig's lights and samples); the reviews' shield and coat in "
+             "palette 1. Nothing here changes his atlas until the author's OK.",)
+    width = max([sum(w for _t, _im, w in cells) + pad * (len(cells) + 1) for _c, cells in rows]
+                + [int(probe.textlength(title, font=BIG)) + 2 * pad]
+                + [int(probe.textlength(c, font=FONT)) + 2 * pad for c, _cells in rows])
+    top = 50 + 24 * len(notes) + 16
+    height = top + sum(max(im.height for _t, im, _w in cells) + 70 for _c, cells in rows)
+    sheet = Image.new("RGB", (width, height), BG)
+    d = ImageDraw.Draw(sheet)
+    d.text((pad, 12), title, font=BIG, fill=INK)
+    for k, note in enumerate(notes):
+        d.text((pad, 50 + 24 * k), note, font=SMALL, fill=SOFT)
+    y = top
+    for caption, cells in rows:
+        d.text((pad, y), caption, font=FONT, fill=INK)
+        y += 30
+        x = pad
+        row_h = max(im.height for _t, im, _w in cells)
+        for text, im, w in cells:
+            sheet.paste(im, (x, y + row_h - im.height))
+            d.text((x, y + row_h + 4), text, font=SMALL, fill=SOFT)
+            x += w + pad
+        y += row_h + 40
+    out = REVIEW / "look2_sheet.png"
+    if out.exists():
+        n = 1
+        while out.with_name(out.name + f".bak.v{n}").exists():
+            n += 1
+        out.rename(out.with_name(out.name + f".bak.v{n}"))
+    sheet.save(out)
+    print(out, sheet.size)
+
+
+if __name__ == "__main__":
+    main()

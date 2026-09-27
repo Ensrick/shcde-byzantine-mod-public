@@ -14,6 +14,9 @@ kits. The credits are in [`CREDITS.md`](../../../CREDITS.md).
 - [Rendering with all of it, and the atlas](#rendering-with-all-of-it-and-the-atlas)
 - [PolyNex's war helmet, for the author's review](#polynexs-war-helmet-for-the-authors-review) (a
   candidate: not in any render but its own review)
+- [Look 2](#look-2-the-helmet-the-lamellar-to-the-belt-the-coats-team-colour-the-browns-the-grip-and-the-scabbard)
+  (VANGUARD_LOOK=2, for the author's review: the war helmet, the lamellar to the belt, the coat's team colour, the
+  browns, the spares in the fist, the belt scabbard)
 
 `vanguard_gear.install(team)` puts all of it on the open file (`use_gear.py` runs it as a `--python`
 pre-script). Every module takes its part off before any save and puts it back after, so a script that
@@ -570,3 +573,64 @@ Our changes to PolyNex's helmet:
   unchanged;
 - given two steels (the model has no textures): the shells bright, the fittings dark, metallic 0.9 and
   roughness 0.65.
+
+# Look 2: the helmet, the lamellar to the belt, the coat's team colour, the browns, the grip and the scabbard
+
+The author (2026-09-27), after approving the war helmet (option B, with the pointed top): "make his lamellar vest
+actually not extend below the belt"; "Maybe just he padded coat under the lamellar, so not the sleeves, just the
+shoulders and skirt, make the pants on the Vanguard match the sleeves"; "let's have the boots be a darker brown,
+the pants and sleeves be a slightly lighter brown"; "The extra javelins in-hand are actually not quite in the area
+where his grip would be, they should be at an angle with the shield so that we see the shafts poking out from
+behind the should[er, i.e. shield] on the lower side at an angle and the upper side"; "He also needs a sheath for
+his sword on his belt, with his sword in the sheath when he is holding a javelin"; and "he simply will have at
+most, 2 javelins in his left hand".
+
+**The switch.** `vanguard_gear.LOOK` (`VANGUARD_LOOK`): "1", the default, is the look his in-game atlas was
+rendered with, unchanged; "2" adds everything below. With the author's OK the default becomes "2" and every state
+and kit is rendered again. All of look 2 is render-time: Sol's outfit files are never edited, and a test save with
+it on (save a copy, reopen it) found the copy exactly as Sol's file has it (materials, slots, material indices,
+modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on after the save.
+
+- **The war helmet** (`war_helmet.install`, [above](#polynexs-war-helmet-for-the-authors-review)).
+- **The spares in the fist** (`fit_grip.py`, `grip_socket.json`; `kits.grip`). His left fingers curl round a
+  channel whose axis (little finger to index) leans 25 degrees out from the shield's upright; both spares go
+  through the channel's centre, turned 10 degrees further out and 8 degrees toward the board (35 from upright:
+  heads up and out over the top edge, butts down and in), fanned 4 degrees either way in the board's plane. Over
+  the idle, walk, run and throw: the board at least 59 mm off, his left forearm and sleeves at least 17 mm beyond
+  the fist, the throwing arm far; one crossing, spare C into his hip at the throw's follow-through (phases 23-27,
+  up to 6.6 mm; the old socket had 10.8 mm there). About 0.5 m of each shaft shows beyond the board's outline
+  above and below the fist from the front. The butts cannot come out below the shield's point: the grip binding
+  is 0.76 m from the butt and the board reaches 0.82 m below the fist, so they come out past its lower inner
+  edge, in front of his legs. The kits already held at most two spares (3: two, 2: one, 1: none, 0: the sword).
+- **The belt scabbard** (`scabbard.py`, `fit_scabbard.py`, `scabbard_fit.json`). Built at render time for the
+  Magpie (from just above its guard to past its point): a flat oval leather body (sRGB 0.28, 0.12, 0.08, apart
+  from his other browns) narrowing to a rounded end, a steel locket and chape (`Vanguard_Weapon_Steel`) and a
+  strap up to the belt; hung from the pelvis on his left hip, the grip 0.10 m forward, 0.23 m to his left and
+  1.06 m up (standing), the blade 40 degrees back and 12 out. The sheathed Magpie shows whenever no other sword
+  does (a render_pre handler), so the javelin kits show it sheathed and the sword kit's scabbard is empty. Over the
+  idle, walk, run, throw, sword thrust and swing: no crossing, at least 24.6 mm from his skirt, legs, feet, the
+  shields and the spares. In the deaths the pelvis would carry its end through the floor (by 0.34-0.36 m in the
+  arrow and back deaths); it turns about its mouth, just enough, to rest on the ground beside him
+  (`scabbard.lifted`, a frame_change_post handler, so every render script's frames get it): its lowest point stays
+  28-38 mm above the ground. The shared motions (the dig, the ladder) still carry the sword stowed on his back.
+- **The lamellar to the belt** (`outfit_look.lamellar_to_belt`). His belt is the tunic's band at the buckle
+  (rest z 0.93-1.00). The plates hang in rows 4.6 cm tall: the three at and under the belt (their lowest rest z
+  0.849, 0.907, 0.967) are hidden, and the coat's backing cloth under the plates is kept down to its row at
+  0.999, a 3 cm hem that meets the belt's top; so the lamellar ends at the belt, the belt shows all round, and the
+  skirt below it. (With the row over the belt kept, the belt hid behind it but for a sliver at the front.)
+- **The coat's team colour** (`outfit_look.colours`): its padded linen on his body (it shows at the shoulders; its
+  faces the arm bones lead are the coat's sleeves and take the sleeves' brown) and the skirt below the belt (the
+  tunic's faces wholly under rest z 1.0 whose texture is mostly light; the belt and the skirt's dark bands keep
+  their colour), done as the kite shield's leather: team_colour on each copy, "neutral" (brightness as grey, its
+  middle at 0.67 linear, spread to the power 0.5) for the atlas and "sample" (palette 1 at 0.76) for the reviews.
+  TeamMaskChecks on the review's test atlases (8 frames each): look 1, 6,340 red pixels (the shield); look 2,
+  9,436 (the shield, shoulders and skirt); both agree with their manifests.
+- **The browns** (`outfit_look.RECOLOUR`): the sleeves (the padded forearm sleeves, the coat's upper sleeves and the
+  tunic's under them) and the trousers one brown, sRGB (0.33, 0.22, 0.14), a little lighter than the padded
+  sleeves rendered (about 0.27, 0.18, 0.11; the trousers were 0.14, 0.08, 0.04); the boots (0.16, 0.10, 0.055),
+  darker than their (0.26, 0.19, 0.09); the belt keeps its (0.23, 0.15, 0.07), between them. Each keeps its
+  texture's light and shade.
+
+The review: `look2_review.ps1` (the renders in both looks, `look2_review.py`; the team-colour test through
+`render_identity_sprites.py`, `finish_sprites.py`, `build_preview_assets.py` and `teammask/`; `compose_look2.py`)
+writes `review/look2_sheet.png`.
