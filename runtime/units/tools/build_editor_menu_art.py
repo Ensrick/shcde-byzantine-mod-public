@@ -8,11 +8,12 @@ import csv
 from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image
 
 REPO = Path(__file__).resolve().parents[3]
 ART = REPO / "runtime/preview/out"
 OUT = REPO / "runtime/units/assets"
+TAB_SOURCES = REPO / "runtime/units/art_sources"
 
 
 @dataclass(frozen=True)
@@ -87,37 +88,61 @@ def unit_button(spec: Idle) -> None:
     button.save(OUT / f"menu_{spec.key}.png")
 
 
-def spear_shield() -> Image.Image:
-    """Bronze shield and leaf spearhead at the native 60x70 resource size."""
-    s = 4
-    im = Image.new("RGBA", (60 * s, 70 * s))
-    d = ImageDraw.Draw(im)
-    def rect(v):
-        return tuple(n * s for n in v)
-    d.rounded_rectangle(rect((2, 2, 57, 67)), radius=5*s,
-                        fill=(42, 36, 29, 255), outline=(153, 125, 75, 255), width=4*s)
-    outline = [(14, 10), (46, 10), (50, 16), (48, 42), (43, 51), (30, 62),
-               (17, 51), (12, 42), (10, 16)]
-    inner = [(17, 14), (43, 14), (46, 19), (44, 40), (40, 48), (30, 57),
-             (20, 48), (16, 40), (14, 19)]
-    d.polygon([(x*s, y*s) for x, y in outline], fill=(156, 126, 72, 255),
-              outline=(220, 188, 110, 255))
-    d.polygon([(x*s, y*s) for x, y in inner], fill=(82, 62, 43, 255),
-              outline=(38, 31, 26, 255))
-    d.rectangle(rect((28, 26, 32, 49)), fill=(139, 100, 59, 255))
-    d.line(rect((28, 26, 28, 49)), fill=(203, 150, 77, 255), width=s)
-    d.polygon([(30*s, 12*s), (37*s, 24*s), (32*s, 32*s),
-               (28*s, 32*s), (23*s, 24*s)], fill=(168, 173, 163, 255),
-              outline=(45, 46, 43, 255))
-    d.line([(30*s, 14*s), (30*s, 31*s)], fill=(226, 225, 207, 255), width=s)
-    return im.resize((60, 70), Image.Resampling.LANCZOS)
-
-
 def tab_art() -> None:
-    normal = spear_shield()
-    for name, brightness in (("normal", 1.0), ("hover", 1.12),
-                             ("active", 1.2), ("disabled", 0.48)):
-        ImageEnhance.Brightness(normal).enhance(brightness).save(OUT / f"tab_{name}.png")
+    """Use the author's exact shield pixels; tint only interaction states."""
+    source = TAB_SOURCES / "user_byzantine_shield_cutout.png"
+    with Image.open(source) as image:
+        art = image.convert("RGBA")
+    if art.size != (960, 1120):
+        raise ValueError(f"{source}: unexpected approved source dimensions {art.size}")
+    normal = art.resize((60, 70), Image.Resampling.LANCZOS)
+    normal.save(OUT / "tab_normal.png")
+
+    width, height = normal.size
+    pixels = [normal.getpixel((x, y)) for y in range(height) for x in range(width)]
+    opaque = [p[3] > 64 for p in pixels]
+
+    def transformed(name: str) -> Image.Image:
+        result = []
+        for index, (red, green, blue, alpha) in enumerate(pixels):
+            x, y = index % width, index // width
+            if alpha == 0:
+                result.append((red, green, blue, alpha))
+                continue
+            # The gold spear follows a narrow lower-left to upper-right axis.
+            # Keep the user's metal/wood pixels intact while colouring the shield.
+            on_spear = (red > 100 and green > 70 and green - blue > 24 and
+                        abs(x + y - 60) <= (13 if y < 30 else 7))
+            if name == "disabled":
+                if on_spear:
+                    colour = (round(red * .54), round(green * .54), round(blue * .54))
+                else:
+                    grey = round((.30 * red + .59 * green + .11 * blue) * .57)
+                    colour = (grey, grey, grey)
+            elif on_spear:
+                glow = 1.13 if name == "hover" else 1.09
+                colour = tuple(min(255, round(c * glow)) for c in (red, green, blue))
+            elif name == "hover":
+                colour = (min(255, round(red * 1.03)), round(green * .74),
+                          min(255, round(blue * 1.25)))
+            else:  # selected: clearly red wood, as on the native troop tabs.
+                colour = (min(255, round(red * 1.30 + 8)), round(green * .34),
+                          round(blue * .50))
+
+            if name in ("hover", "active") and alpha > 64:
+                near = ((x == 0 or not opaque[index - 1]) or
+                        (x == width - 1 or not opaque[index + 1]) or
+                        (y == 0 or not opaque[index - width]) or
+                        (y == height - 1 or not opaque[index + width]))
+                if near:
+                    colour = (213, 202, 157) if name == "hover" else (228, 205, 145)
+            result.append((*colour, alpha))
+        output = Image.new("RGBA", normal.size)
+        output.putdata(result)
+        return output
+
+    for name in ("hover", "active", "disabled"):
+        transformed(name).save(OUT / f"tab_{name}.png")
 
 
 def main() -> None:

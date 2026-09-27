@@ -1,5 +1,15 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.11 (2026-09-27)
+
+- The native Map Editor Byzantine tab has ten unframed full-body unit buttons,
+  including direct buttons for all three Varangian loadouts. Its spear shield
+  uses separate 60×70 normal, hover, active and disabled artwork matched to the
+  game's faction tabs.
+- Cataphracts draw one of four horse coats per player from a saved shuffled bag.
+  The source atlases preserve all frame tables, team masks and silhouettes.
+- Built and checked offline; live editor and recruitment QA remains.
+
 ## 0.1.9 (2026-09-26)
 
 - Art picked up from carrier-measure's rebuilds (48975db8), now with the shared moat digging,

@@ -3,9 +3,19 @@
 The editor tab is owned by `ByzantineUnits` (`src/EditorPanel.cs`). It is inserted after the
 native Bedouin tab in `HUD_Main.BottomTabs1`, using the native `BTN_RADIO_Image` style. Its icons
 are derived from real idle atlas frames by `tools/build_editor_menu_art.py`.
-The 30×35 tab artwork and ten transparent 44×55 unit icons are copied by `install.ps1` into the plugin's
+The 60×70 spear-shield resource displays at 30×35 in the native tab. It and ten
+transparent 44×55 unit icons are copied by `install.ps1` into the plugin's
 `assets` folder. The static 496×90 strip proof is
 `review/editor_byzantine_tab_mock.png`; it is **not** an in-game screenshot.
+
+The spear shield uses the author's chosen image. `tools/cutout_user_shield.py`
+removes only its white background and external cast shadow without repainting
+the shield; `tools/build_editor_menu_art.py` makes the four 60×70 states from
+that transparent cutout. The source, exact reduction code and color rules live
+in `art_sources/` and `tools/`. The normal icon keeps the author's pixels,
+while hover, selected and disabled change the interaction palette. Native
+reference crops can be extracted locally from the installed game with
+`review/extract_native_tabs.py`; they are intentionally not committed.
 
 Clicking the new tab sets the game's native Bedouin editor page (`SubMode=51`,
 `buildScreenID=20`). The eight native Bedouin buttons are temporarily hidden and our ten
