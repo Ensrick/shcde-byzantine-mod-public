@@ -10,8 +10,21 @@ candidate) belong to another agent; nothing here reads or writes them.
 **Look:** Sol's Cataphract outfit (`art/outfits/outfit_cataphract.blend`, only read): dark steel lamellar,
 the fitted helmet with its mail aventail, a mail gorget. The horse is the Quaternius horse of `art/horse/`
 under the Border Rider's saddle and tack. Family A's mace is the gear kit's flanged mace, 20 % larger;
-family B's lance is the Border Rider's spear stretched to 3.3 m, with a swallow-tailed pennant in two colours
-(no team colour).
+family B's lance is the Border Rider's spear stretched to 3.3 m.
+
+**Pennant** (author, 2026-09-27: "make the pennant on the cataphract's lance triangular and make it 100% team
+colored"; "A little smaller too"): `build_pennant`.
+- **Shape:** one tapering triangle of cloth from the shaft to a point, 3/4 of the way up the hoist, rippled a
+  little. No swallowtail, no stripes.
+- **Size:** 22 % smaller than the swallow-tailed pennant it replaces. Hoist 0.26 to 0.20 m along the shaft,
+  fly 0.48 to 0.37 m.
+- **Place:** lashed to the shaft just under the blade, its top edge 0.40 m below the lance's point. The old
+  pennant hung on the blade itself, which is the top 0.385 m of the stretched spear, with its top edge
+  0.16 m below the point.
+- **Team colour:** all of it, like the plume (see Helmet). Its material `Cataphract_Pennant_Team` and its
+  object carry `team_colour = 1`.
+- **Motion:** as before. It stirs about the shaft in the idle and the celebrate (their `swing`) and hangs
+  still in the walk and the gallop.
 
 **Barding** (author, 2026-09-27: "hang long over the flanks and the front with a parting on the back side
 for the tail and behind"; "It will need basic physics, semi-rigid"). Lamellar in rows of steel plates
@@ -56,16 +69,16 @@ Head bone; Sol's outfit is only read:
   from the helmet's mesh, plus 3 cm. Loops as the barding's.
 - **Team colour:** see `runtime/preview/HOPLITE_TEAM_COLOUR.md`. The game's shader multiplies the sprite by
   (1 - m) + m x team, where m is the mask's red x 0.76.
-  - The plume's material `Cataphract_Plume_Team` and its object carry the custom property `team_colour = 1`;
-    `Stage.team_objects()` lists it.
-  - `Stage.team_colour(None)` renders it neutral (albedo 0.67, the Hoplite's cloth). That is the atlas's
+  - The plume's material `Cataphract_Plume_Team` and the pennant's `Cataphract_Pennant_Team`, and both objects,
+    carry the custom property `team_colour = 1`; `Stage.team_objects()` lists them.
+  - `Stage.team_colour(None)` renders them neutral (albedo 0.67, the Hoplite's cloth). That is the atlas's
     colour pass.
-  - `Stage.team_colour(rgb)` renders it as the game would tint it (`team_tint`). The reviews use the game's
-    palette 1 (red).
-  - **The atlas step must keep it:** render the plume neutral, write its pixels into the mask's red (255,
-    then x 0.76 as the Hoplite's), and pack with `--preserve-team-colour --team-mask-strength 0.76`.
-    Today's atlases zero the team mask (`render_unit_sprites.py` writes alpha-only masks), which would show
-    the plume neutral grey.
+  - `Stage.team_colour(rgb)` renders them as the game would tint them (`team_tint`). The Stage starts in the
+    game's palette 1 (red), which the reviews show.
+  - **The atlas step must keep them:** render them neutral, write their pixels into the mask's red (255, then
+    x 0.76 as the Hoplite's), and pack with `--preserve-team-colour --team-mask-strength 0.76`. Today's
+    atlases zero the team mask (`render_unit_sprites.py` writes alpha-only masks), and the Stage starts in the
+    red review colour, so both would show red for every owner.
 
 **Seat and hands:** the Border Rider's calibrated seat, stirrups and chest bounce
 (`art/border_rider/data/mounted.json`, imported read only). The fists ride 80 % of the chest's bounce. Reins

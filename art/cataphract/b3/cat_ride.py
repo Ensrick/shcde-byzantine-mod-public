@@ -129,7 +129,8 @@ def main():
             "Rider: Sol's Cataphract outfit (dark steel lamellar, the fitted helmet with its mail aventail, mail gorget), the helmet with a "
             "spike and a horse-hair plume (here in the team colour of the game's palette 1) and a mail veil over the face (two narrow eye "
             "slits). Reins in the left fist over the pommel; family A carries a flanged mace at the right hip, head up and forward; "
-            "family B a 3.3 m lance upright with a pennant, its butt ahead of the right foot.",
+            "family B a 3.3 m lance upright with a triangular pennon all in the team colour (0.20 x 0.37 m), its butt ahead of "
+            "the right foot.",
             f"Horse: a lamellar caparison (rows of steel plates on dark lines). The shell moves with the horse; {len(st.skirt.panels)} "
             f"rigid panels hang from it on hinges along their top edges, over the flanks and the chest to {cc.SKIRT_HEM:.2f} m above the "
             f"ground (about the knees), parted at the back for the tail and hindquarters.",

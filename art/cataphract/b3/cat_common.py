@@ -14,7 +14,7 @@ and the horse folder's (art/horse/), imported read only. Added here:
 - the helmet's point, its team-coloured horse-hair plume (two damped pendulums; Plume) and a mail veil over
   the face with two eye slits;
 - the two families' weapons (the Knight draws even unit indices from family A, odd ones from family B):
-  family A a flanged mace, family B a 3.3 m lance with a pennant;
+  family A a flanged mace, family B a 3.3 m lance with a triangular pennon in the team colour;
 - the reins in the left fist over the pommel.
 """
 
@@ -48,7 +48,13 @@ br.HIDE = ("Byzantine_Left_Forearm_Shield", "Shield_Band_lower_Rivet", "Shield_B
 
 MACE_SCALE, MACE_GRIP = 1.2, 0.12           # the gear kit's mace, 20 % larger for the sprite; grip from its butt
 LANCE_LEN, LANCE_GRIP = 3.30, 1.05          # the lance: the Border Rider's spear stretched; the fist near its balance
-PENNANT_AT = 0.42                           # the pennant's hoist, this far below the lance's tip
+# the pennon, triangular and all team colour, 22 % smaller than the swallow-tailed one it replaces (hoist 0.26 m,
+# fly 0.48 m); lashed to the shaft just under the blade (the stretched spear's blade is the top 0.385 m; the old
+# pennant hung on the blade itself, its top 0.16 m below the tip)
+PENNANT_SCALE = 0.78
+PENNANT_HOIST, PENNANT_FLY = 0.26 * PENNANT_SCALE, 0.48 * PENNANT_SCALE     # 0.20 m along the shaft, 0.37 m out
+PENNANT_TIP, PENNANT_RIPPLE = 0.75, 0.025 * PENNANT_SCALE                   # the point's height up the hoist
+PENNANT_AT = 0.40 + PENNANT_HOIST          # the hoist's foot, this far below the lance's tip (its top 0.40 m below)
 # carry poses in the saddle frame (x left, y back, z up): where the fist holds, and the shaft's directions
 # tried (clear of rider and horse, then the straightest wrist, cat_common.calibrate)
 CARRY = {"A": (Vector((-0.27, -0.30, 0.28)),                                   # mace upright at the right hip
@@ -231,23 +237,27 @@ def build_lance():
 
 
 def build_pennant():
-    """A swallow-tailed pennant, two colours (no team colour): hoist along +Z (0.26 m), fly along +X
-    (0.48 m), rippled a little. Pennant space: the hoist's foot at the origin."""
+    """The lance's pennon (author, 2026-09-27: "make the pennant on the cataphract's lance triangular and make it
+    100% team colored"; "A little smaller too"): one tapering triangle of cloth, PENNANT_HOIST along the shaft
+    (+Z) and PENNANT_FLY out (+X) to a point PENNANT_TIP of the way up the hoist, rippled a little; all of it
+    team colour (its material and object carry team_colour = 1, as the plume's). Pennant space: the hoist's
+    foot at the origin."""
     bm_ = bmesh.new()
     cols = 8
-    inner_verts = {}
-    for band, (outer, inner) in enumerate(((0.0, 0.13), (0.26, 0.13))):
-        grid = []
-        for c in range(cols + 1):
-            x = 0.48 * c / cols
-            xi = round(min(x, 0.30), 4)                          # the swallow tail: the middle stops short
-            if xi not in inner_verts:
-                inner_verts[xi] = bm_.verts.new((xi, 0.025 * math.sin(xi * 11.0), inner))
-            grid.append((bm_.verts.new((x, 0.025 * math.sin(x * 11.0), outer)), inner_verts[xi]))
-        for (a0, a1), (b0, b1) in zip(grid, grid[1:]):
-            bm_.faces.new((a0, b0, b1, a1) if b1 is not a1 else (a0, b0, a1)).material_index = band
-    return br.mesh_object("Cataphract_Pennant", bm_, [material("cat_pennant_light", (0.82, 0.78, 0.66)),
-                                                     material("cat_pennant_dark", (0.45, 0.10, 0.08))])
+    columns = []
+    for c in range(cols + 1):
+        f = c / cols
+        x = PENNANT_FLY * f
+        y = PENNANT_RIPPLE * math.sin(x * 11.0 / PENNANT_SCALE)
+        lo, hi = PENNANT_HOIST * PENNANT_TIP * f, PENNANT_HOIST * (1.0 - (1.0 - PENNANT_TIP) * f)
+        columns.append((bm_.verts.new((x, y, lo)),) if c == cols else (bm_.verts.new((x, y, lo)), bm_.verts.new((x, y, hi))))
+    for a, b in zip(columns, columns[1:]):
+        bm_.faces.new((a[0], b[0], b[1], a[1]) if len(b) == 2 else (a[0], b[0], a[1]))
+    cloth = material("Cataphract_Pennant_Team", (TEAM_BASE,) * 3)
+    cloth["team_colour"] = 1.0                          # for the atlas's mask pass: this material is team colour
+    obj = br.mesh_object("Cataphract_Pennant", bm_, cloth)
+    obj["team_colour"] = 1.0
+    return obj
 
 
 # --------------------------------------------------------------------------- the long skirt
@@ -855,6 +865,7 @@ class Stage:
         for o in (self.spike, self.veil):
             br.parent_keep(o, sc.rig, "Head")
         self.plume = Plume(sc, rider_head, socket, bpy.data.objects["Byzantine_Fitted_Helmet"])
+        self.team_colour(TEAM_SAMPLE)                       # the reviews show the team cloth in the sample colour
         self.body = list(sc.body) + [self.spike, self.veil]
         self._phys = {}
 
@@ -1094,13 +1105,18 @@ class Stage:
         return [self.barding, self.skirt.obj]
 
     def team_objects(self):
-        """What the atlas's mask pass must mark as team colour (their materials carry team_colour = 1): the plume.
-        Render them with team_colour(None) for the atlas's colour pass."""
-        return [self.plume.obj]
+        """What the atlas's mask pass must mark as team colour (they and their materials carry team_colour = 1):
+        the plume and the pennant. Render them with team_colour(None) for the atlas's colour pass."""
+        return [self.plume.obj, self.pennant]
 
     def team_colour(self, team=TEAM_SAMPLE):
-        """The plume in a team's colour as the game would show it (reviews), or neutral (None: the atlas)."""
-        self.plume.tint(team)
+        """The team-colour cloth (the plume, the pennant) in a team's colour as the game would show it (reviews),
+        or neutral (None: the atlas's colour pass)."""
+        rgb = team_tint(team) if team is not None else (TEAM_BASE,) * 3
+        for o in self.team_objects():
+            for m in o.data.materials:
+                if m.get("team_colour"):
+                    m.diffuse_color = tuple(rgb) + (1.0,)
 
     def gait_probes(self, actions, samples=(0, 8, 16, 24)):
         sc = self.sc
