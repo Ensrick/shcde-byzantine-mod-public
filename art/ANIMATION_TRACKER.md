@@ -1,5 +1,7 @@
 # Animation tracker
 
+> **Animation production snapshot.** Some `In-game preview` cells below predate later installs. See [CURRENT_STATUS.md](../CURRENT_STATUS.md) for the receipt-checked deployed status and live QA queue.
+
 One place to see which animations every Byzantine unit needs, which exist, and which are missing.
 Each unit must fill the animation slots of the stock unit it runs on (its "carrier", DESIGN.md
 "Behaviour bases"). Measured carrier tables live next to the Hoplite's (`hoplite/CARRIER_*.md`).

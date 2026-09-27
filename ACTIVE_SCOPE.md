@@ -1,5 +1,7 @@
 # Active Byzantine work: Hoplite, Border Rider, custom Lord
 
+> **Historical scope snapshot (2026-09-26).** Installation claims below were overtaken by later deploys. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for the receipt-checked 2026-09-27 in-game status and open QA.
+
 The author narrowed this Codex work to these three subjects on 2026-09-26. Claude is handling the other Byzantine units. Work on the Imperial Garrison building and its recruitment panel is coordinated in a separate chat; this repository's preview plugin consumes its verified purchase receipts. Do not treat work on other units in the shared checkout as part of this pass.
 
 ## Hoplite

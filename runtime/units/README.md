@@ -1,5 +1,7 @@
 # Byzantine units (runtime/units)
 
+> **Deployment/QA status:** see [CURRENT_STATUS.md](../../CURRENT_STATUS.md). This implementation guide contains historical status prose; the installed receipt and the author's live observations determine what is actually visible and accepted.
+
 A separate BepInEx plugin, GUID `ByzantineUnits`, for Claude's six units: Vanguard, Sentinel,
 Fire Siphoner, Varangian (three loadouts), Cataphract and Icon Bearer. It adds a native-size Map
 Editor troop tab with ten unit choices, including external Hoplite and Border Rider callbacks. It

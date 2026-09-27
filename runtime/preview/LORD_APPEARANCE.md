@@ -1,5 +1,7 @@
 # Exact Byzantine Lord appearance route
 
+> **Deployment update (2026-09-27):** The private Lord atlas and Options portrait are installed in ByzantinePreview 0.1.8 and loaded at startup. The newer gilded-helmet output remains staged; player selection and save/load still need live QA. See [CURRENT_STATUS.md](../../CURRENT_STATUS.md). The older "not installed" text in the build history below describes the earlier candidate.
+
 The Lord carrier analysis in
 [CARRIER_LORD.md](../../art/hoplite/CARRIER_LORD.md) shows why a ninth native
 LordType value is unsafe: the engine's appearance switch recognizes only 0-7
