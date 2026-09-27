@@ -1,0 +1,174 @@
+using BepInEx;
+using BepInEx.Configuration;
+using BepInEx.Logging;
+using SHCDESE.API.LowLevel;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using UnityEngine;
+using ExtenderChimps = SHCDESE.Interop.eChimps;
+using ExtenderGM = SHCDESE.Interop.GM;
+
+namespace ByzantineUnits
+{
+    /// <summary>
+    /// Map Editor placement and art for the Vanguard, Sentinel, Fire Siphoner, Varangian (three
+    /// loadouts), Cataphract and Icon Bearer. A unit shows our art only when it was placed through
+    /// our editor button and its exact global unit ID was tagged; units placed with the stock tiles
+    /// keep stock art, even standing next to ours. Gameplay stays the carrier's. Separate from
+    /// ByzantinePreview (the Hoplite): disjoint GUID, config, save key, log source and sprite files.
+    /// </summary>
+    [BepInPlugin(Guid, Name, Version)]
+    [BepInDependency(ScriptExtenderGuid)]
+    // Load after these when present so the order of the chained editor and sprite hooks is fixed.
+    [BepInDependency("ByzantinePreview", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
+    public sealed class UnitsPlugin : BaseUnityPlugin
+    {
+        public const string Guid = "ByzantineUnits";
+        public const string Name = "Byzantine units";
+        public const string Version = "0.1.0";
+        private const string ScriptExtenderGuid = "000shcdese";
+
+        // The game destroys the plugin's own object during startup, so the log, the settings and the
+        // loaded art are held in static fields for the whole process.
+        private static ManualLogSource log;
+        private static string unitsDirectory;
+        private static readonly HashSet<string> enabledUnits = new HashSet<string>(StringComparer.Ordinal);
+        private static UnitPlacement placement;
+        private static EditorPanel panel;
+        private static bool subscribed;
+
+        private void Awake()
+        {
+            log = Logger;
+            unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
+            ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
+                "Master switch. false = no Byzantine editor buttons and every unit keeps its stock sprites. Takes effect at the next game start.");
+            foreach (UnitVariant variant in UnitCatalog.Variants)
+            {
+                if (enabledUnits.Contains(variant.Unit)) continue;
+                ConfigEntry<bool> entry = Config.Bind("Units", variant.Unit, true,
+                    $"Editor button and art for the {variant.Unit} (carrier: {variant.Carrier}). Only units placed with our button " +
+                    "are affected; takes effect at the next game start.");
+                if (entry.Value) enabledUnits.Add(variant.Unit);
+            }
+            if (!master.Value)
+            {
+                log.LogInfo("Byzantine units switched off in the config; no buttons, every unit keeps its stock sprites.");
+                return;
+            }
+            if (subscribed) return;
+            subscribed = true;
+            CrusaderLibrary.Instance.LibraryLoaded += context => Start(log);
+            log.LogInfo($"{Name} {Version} waiting for the Script Extender; units switched on: {string.Join(", ", enabledUnits)}.");
+        }
+
+        private static void Start(ManualLogSource logSource)
+        {
+            try
+            {
+                Shader shader = Shader.Find("Unlit/TeamColour");
+                if (shader == null)
+                {
+                    logSource.LogError("The game's Unlit/TeamColour shader was not found; Byzantine units stay off.");
+                    return;
+                }
+                var loaded = new List<VariantArt>();
+                var timer = Stopwatch.StartNew();
+                foreach (UnitVariant variant in UnitCatalog.Variants)
+                {
+                    if (!enabledUnits.Contains(variant.Unit) || !MatchesGame(variant, logSource)) continue;
+                    string directory = Path.Combine(Path.Combine(unitsDirectory, variant.Folder.Replace('/', Path.DirectorySeparatorChar)),
+                        variant.File.Name);
+                    if (!Directory.Exists(directory))
+                    {
+                        logSource.LogInfo($"{variant.DisplayName}: no art installed yet; its button stays disabled.");
+                        continue;
+                    }
+                    try
+                    {
+                        VariantArt art = UnitArtLoader.Load(directory, variant, shader);
+                        loaded.Add(art);
+                        logSource.LogInfo($"{variant.DisplayName}: {art.NormalCount} frames and {art.AlternateCount} in-between frames " +
+                            $"loaded for {variant.File.Name} (manifest and SHA-256 verified; team colour: {art.TeamColour ?? "not stated"}). " +
+                            "Slots without a frame keep the native art.");
+                    }
+                    catch (Exception ex)
+                    {
+                        logSource.LogError($"{variant.DisplayName}: art disabled, its button stays disabled and stock art stays. {ex.Message}");
+                    }
+                }
+                logSource.LogInfo($"Byzantine unit art checked and loaded in {timer.ElapsedMilliseconds} ms.");
+                if (loaded.Count == 0)
+                {
+                    logSource.LogInfo("No Byzantine unit art is installed; no editor buttons, nothing to draw.");
+                    return;
+                }
+                try { placement = new UnitPlacement(logSource); placement.Install(); }
+                catch (Exception ex)
+                {
+                    placement = null; // Fail closed: no art can apply without exact identities.
+                    logSource.LogError("Byzantine editor identity route unavailable; every unit keeps stock art. " + ex);
+                    return;
+                }
+                UnitSprites.Install(logSource, loaded, placement);
+                logSource.LogInfo("Byzantine units ready: SetBodySprite hook installed after the stock drawing code; exact tags only.");
+            }
+            catch (Exception ex)
+            {
+                // A failed start must not leave the save handler or the editor detours behind.
+                placement?.Dispose();
+                placement = null;
+                logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
+                return;
+            }
+            try
+            {
+                panel = new EditorPanel(logSource, placement, unitsDirectory);
+                UnitsDriver.Run(() => { panel?.Update(); UnitSprites.Refresh(); });
+            }
+            catch (Exception ex)
+            {
+                logSource.LogError("Byzantine editor buttons could not start; tagged units keep their art. " + ex);
+            }
+        }
+
+        /// <summary>
+        /// Re-check the catalog against this install: the carrier file against the Script Extender's GM
+        /// enum, the carrier type against its eChimps enum, and the editor tool against the game's
+        /// Enums.eMappers. A mismatch leaves that variant off.
+        /// </summary>
+        private static bool MatchesGame(UnitVariant variant, ManualLogSource logSource)
+        {
+            try
+            {
+                object gm = Enum.ToObject(typeof(ExtenderGM), variant.File.Gm);
+                if (!Enum.IsDefined(typeof(ExtenderGM), gm) || gm.ToString() != variant.File.GmName)
+                {
+                    logSource.LogError($"{variant.DisplayName}: GM {variant.File.Gm} is not {variant.File.GmName} in this Script Extender; left off.");
+                    return false;
+                }
+                object chimp = Enum.ToObject(typeof(ExtenderChimps), variant.Chimp);
+                if (!Enum.IsDefined(typeof(ExtenderChimps), chimp) || chimp.ToString() != variant.ChimpName)
+                {
+                    logSource.LogError($"{variant.DisplayName}: unit type {variant.Chimp} is not {variant.ChimpName} in this Script Extender; left off.");
+                    return false;
+                }
+                var mapper = (global::Enums.eMappers)Enum.Parse(typeof(global::Enums.eMappers), variant.MapperName);
+                if ((int)mapper != variant.Mapper)
+                {
+                    logSource.LogError($"{variant.DisplayName}: {variant.MapperName} is {(int)mapper} in this game, not {variant.Mapper}; left off.");
+                    return false;
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                logSource.LogError($"{variant.DisplayName}: could not check its carrier against the game; left off. {ex.Message}");
+                return false;
+            }
+        }
+    }
+}
