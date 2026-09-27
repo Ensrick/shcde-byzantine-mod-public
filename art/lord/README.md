@@ -80,9 +80,12 @@ mismatch. The narrowest frame still has 2,244 visible pixels. The finished
 raw-slot-307 portrait matches the proof-derived 60×60 tile pixel for pixel.
 The tight-crop walk/death median heights are 114/118 px against stock rect
 medians of 127/130 px (stock includes roughly 3–4 px transparent padding per
-side). The death block's maximum width is 123 px against stock's 153 px; our
-side collapse is deliberately narrower. Further camera enlargement would
-consume the final pose's 7 px edge margin.
+side). The death block's maximum tight alpha width is 123 px; stock's 153 px
+figure is its maximum Sprite-rectangle width at a different pose. The
+[native motion audit](NATIVE_MOTION_AUDIT.md) compares like-for-like alpha,
+true pivots and all facings. The draft's final grounded pose has only a 7 px
+minimum canvas margin, so camera enlargement would risk clipping rather than
+solve the pose difference.
 
 This is a rough draft: the mantle is bone-weighted without cloth simulation,
 the face uses the shared humanoid's simple material, and the melee spin still
