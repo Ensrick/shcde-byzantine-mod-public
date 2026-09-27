@@ -189,6 +189,12 @@ the weapons dropping.
 
 ## Open issues
 
+- **Bow-to-spear switch:** the Horse Archer carrier has no separate draw/stow
+  state. The ride, idle and shooting art has the bow in hand and the spear on
+  its sling; melee phase 1 already has the spear in hand and the bow cased.
+  Moving the switch into melee phases 1-4 would replay it on every 18-phase
+  attack loop. The first switch therefore needs live visual QA; a true
+  one-time transition would require exact-tagged runtime state handling.
 - **Deaths:**
   - There is no blood pool (the native art has one at phase 24); it can be added at sprite time.
   - The rider's fall is eased from the seat to a lying pose, not simulated.
