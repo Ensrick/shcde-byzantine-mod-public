@@ -27,7 +27,13 @@
 .PARAMETER HopliteTracks
     Optional exact-Hoplite visual tracks to install for separate QA: Alert, Rest, and/or Dig.
     The default omits all three. Each selected track must match the main body's scale and
-    team-mask strength; unselected tracks are never copied.
+    team-mask strength; unselected tracks are never copied. An omission that would remove an
+    installed track is refused unless -AllowHopliteArtChange is passed deliberately.
+
+.PARAMETER AllowHopliteArtChange
+    Explicitly permit this full install to replace or remove currently installed Hoplite art.
+    Without this switch, the install refuses before any game files move if staged art differs
+    from the installed receipt or a private Hoplite track would be omitted.
 
 .EXAMPLE
     pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\install.ps1
@@ -36,10 +42,12 @@
 param(
     [string]$GamePath,
     [string[]]$Units,
-    [string[]]$HopliteTracks
+    [string[]]$HopliteTracks,
+    [switch]$AllowHopliteArtChange
 )
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
+. (Join-Path $PSScriptRoot 'install_guard.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
 $preview = $PSScriptRoot
 $repo = Split-Path (Split-Path $preview -Parent) -Parent
@@ -279,6 +287,8 @@ if ($Units -ccontains 'BorderRider') {
 
 # 3. Swap the plugin folder -----------------------------------------------------------------------
 $previous = Read-Record
+Assert-HopliteArtPreserved -Plan $plan -Previous $previous -Target $paths.Target `
+    -AllowChange ([bool]$AllowHopliteArtChange)
 $hadInstall = Test-Path -LiteralPath $paths.Target
 $configExists = Test-Path -LiteralPath $paths.ConfigFile
 $configExistedBeforePreview = if ($previous -and $previous.installed) { [bool]$previous.config.existedBeforePreview } else { $configExists }
