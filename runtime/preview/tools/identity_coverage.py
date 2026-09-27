@@ -3,7 +3,7 @@
 The ByzantineUnits plugin (runtime/units/) keeps the native frame for any slot missing from frames.tsv, so an
 atlas may be partial; this records how far each one is. Block tables are the carrier docs' render plans
 (art/hoplite/CARRIER_SWORDSMAN.md, CARRIER_KNIGHT.md, CARRIER_BEDOUIN_HEALER.md, CARRIER_ARCHER.md,
-CARRIER_SKIRMISHER.md).
+CARRIER_SKIRMISHER.md, CARRIER_FIRE_THROWER.md).
 
   py -3.13 runtime/preview/tools/identity_coverage.py runtime/preview/out/identity_units/Cataphract/body_knight
 """
@@ -30,6 +30,10 @@ CARRIERS = {
         ("walk", 0, 127, True), ("heal (the blessing)", 384, 639, False), ("idle", 640, 895, False),
         ("death with arrow (111)", 896, 1087, False), ("death (114-116)", 1088, 1279, False),
         ("death, doubled over (113)", 1280, 1471, False), ("run", 1472, 1599, True)]),
+    "body_arab_grenadier": (1255, [
+        ("walk", 0, 127, True), ("melee (also a building)", 128, 383, False), ("throw", 384, 639, False),
+        ("idle, front (alert 1-16, rest 16-40)", 640, 679, False), ("death, arrow (111)", 680, 871, False),
+        ("death (113)", 872, 1063, False), ("death (112, 114-116)", 1064, 1255, False)]),
     "body_skirmisher": (2427, [
         ("walk, javelin in hand", 0, 127, True), ("walk, no javelin", 128, 255, True),
         ("run, javelin in hand", 256, 383, True), ("run, no javelin", 384, 511, True),

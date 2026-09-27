@@ -1,0 +1,127 @@
+<#
+.SYNOPSIS
+    Build rendered blocks into a unit's git-ignored identity atlas: runtime/preview/out/identity_units/<Unit>/<file>/
+    with coverage.json beside the manifest, and sources.json (inputs, the prepared gear the frames show) beside it.
+
+.DESCRIPTION
+    The blocks come from render_identity_sprites.py (or render_unit_sprites.py) under runtime/preview/out/<Unit>/raw:
+    1. Every block must come from its .blend as that file is now (each block's frames.json names its own).
+    2. Blocks without a rendered team mask get alpha-only masks (alpha_masks.py); blocks with one keep it.
+    3. finish_sprites.py (shadow, the game's _m mask), then build_preview_assets.py; with -TeamColour the mask's red is
+       kept at strength 0.76 (--preserve-team-colour --team-mask-strength 0.76), otherwise zeroed.
+    4. identity_coverage.py; identity_gear.py merges the blocks' prepared gear files with their registry keys.
+    Renames, never deletes: an earlier frames folder, atlas or sources.json is set aside as .bak.v<n>.
+
+.PARAMETER Unit
+    The unit module (unit_<Unit>.py): the atlas's unit, file and highest slot, and the raw folder out/<Unit>/raw.
+.PARAMETER Blocks
+    The blocks to build, all of them for a full atlas.
+.PARAMETER AlsoUnits
+    Other unit modules whose blocks were rendered into the same raw folder (their inputs are recorded too).
+.PARAMETER AtlasUnit
+    The atlas's unit folder instead of the module's (the Varangian's loadouts: Varangian/<loadout>).
+.PARAMETER FramesName
+    The finished frames' folder under out/<Unit>/ (default frames; the Varangian's loadouts: frames_<loadout>).
+.PARAMETER TeamColour
+    Keep the rendered team mask (every team-colour block must have one).
+
+.EXAMPLE
+    pwsh -NoProfile -File runtime\preview\tools\build_identity.ps1 -Unit cataphract -TeamColour `
+        -Blocks walk_A,walk_B,gallop_A,gallop_B,idle_A,idle_B,celebrate_A,celebrate_B,melee_A,melee_B,deathA,deathB
+#>
+param([Parameter(Mandatory)] [string]$Unit, [Parameter(Mandatory)] [string[]]$Blocks, [string[]]$AlsoUnits = @(),
+      [string]$AtlasUnit, [string]$FramesName = 'frames', [switch]$TeamColour)
+$ErrorActionPreference = 'Stop'
+$tools = $PSScriptRoot
+$repo = (Resolve-Path (Join-Path $tools '..\..\..')).Path
+# a comma list passed through -File arrives as one string
+$Blocks = @($Blocks | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+$AlsoUnits = @($AlsoUnits | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
+$spec = (& py -3.13 -B (Join-Path $tools 'unit_info.py') $Unit) | ConvertFrom-Json
+$atlasUnit = if ($AtlasUnit) { $AtlasUnit } else { $spec.unit }
+$work = Join-Path $repo "runtime\preview\out\$Unit"
+$raw = Join-Path $work 'raw'
+$identity = Join-Path $repo 'runtime\preview\out\identity_units'
+
+function Set-Aside([string]$path) {
+    if (-not (Test-Path -LiteralPath $path)) { return }
+    $n = 1
+    while (Test-Path -LiteralPath "$path.bak.v$n") { $n++ }
+    Rename-Item -LiteralPath $path -NewName ((Split-Path $path -Leaf) + ".bak.v$n")
+    Write-Host "set aside $path as .bak.v$n"
+}
+
+$shas = @{}
+$alphaOnly = @()
+$teamBlocks = @()
+foreach ($block in $Blocks) {
+    $manifest = Join-Path (Join-Path $raw $block) 'frames.json'
+    if (-not (Test-Path -LiteralPath $manifest)) { throw "$block has not been rendered ($manifest)." }
+    $m = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+    $source = $m.frames[0].source
+    if (-not $shas.ContainsKey($source.source)) {
+        $shas[$source.source] = (Get-FileHash -LiteralPath (Join-Path $repo $source.source) -Algorithm SHA256).Hash.ToLowerInvariant()
+    }
+    if ($source.sha256 -ne $shas[$source.source]) { throw "$block was rendered from another version of $($source.source)." }
+    if ($m.team_colour -and $m.team_colour.mask -eq 'rendered') {
+        $teamBlocks += $block
+        $team = 'team mask rendered: ' + ($m.team_colour.materials -join ', ')
+    } else {
+        $alphaOnly += $block
+        $team = 'no team colour'
+    }
+    Write-Host ("{0}: {1} frames from {2} ({3}), written {4}; {5}" -f $block, @($m.frames).Count, $source.source,
+        $source.unit_module, $m.written, $team)
+}
+if ($TeamColour -and -not $teamBlocks.Count) { throw '-TeamColour, but no block has a rendered team mask.' }
+if ($teamBlocks.Count -and -not $TeamColour) { throw "Blocks $($teamBlocks -join ', ') have team masks: build with -TeamColour." }
+if ($alphaOnly.Count) {
+    & py -3.13 -B (Join-Path $tools 'alpha_masks.py') --raw $raw --groups @alphaOnly
+    if ($LASTEXITCODE -ne 0) { throw "alpha_masks.py failed ($LASTEXITCODE)" }
+}
+$frames = Join-Path $work $FramesName
+Set-Aside $frames
+& py -3.13 -B (Join-Path $repo 'art\hoplite\sprites\finish_sprites.py') --raw $raw --out $frames --groups @Blocks
+if ($LASTEXITCODE -ne 0) { throw "finish_sprites.py failed ($LASTEXITCODE)" }
+$pack = @('--unit', $atlasUnit, '--replace', $frames, '--max-slot', "$($spec.maxSlot)", '--out', $identity)
+if ($TeamColour) { $pack += @('--preserve-team-colour', '--team-mask-strength', '0.76') }
+& py -3.13 -B (Join-Path $tools 'build_preview_assets.py') @pack
+if ($LASTEXITCODE -ne 0) { throw "build_preview_assets.py failed ($LASTEXITCODE)" }
+$atlas = Join-Path (Join-Path $identity $atlasUnit) $spec.file
+& py -3.13 -B (Join-Path $tools 'identity_coverage.py') $atlas
+if ($LASTEXITCODE -ne 0) { throw "identity_coverage.py failed ($LASTEXITCODE)" }
+
+$inputs = [ordered]@{}
+$modules = @($Unit) + $AlsoUnits
+$rels = @()
+foreach ($u in $modules) {
+    $s = (& py -3.13 -B (Join-Path $tools 'unit_info.py') $u) | ConvertFrom-Json
+    $rels += @($s.inputs) + @("runtime/preview/tools/unit_$u.py")
+}
+$rels += @('runtime/preview/tools/render_identity_sprites.py', 'runtime/preview/tools/render_unit_sprites.py',
+    'runtime/preview/tools/build_identity.ps1', 'runtime/preview/tools/identity_gear.py')
+foreach ($rel in ($rels | Select-Object -Unique)) {
+    $commit = (& git -C $repo log -1 --format=%h -- $rel)
+    $dirty = [bool](& git -C $repo status --porcelain -- $rel)
+    $inputs[$rel] = [ordered]@{ commit = $commit; localChanges = $dirty
+        sha256 = (Get-FileHash -LiteralPath (Join-Path $repo $rel) -Algorithm SHA256).Hash.ToLowerInvariant() }
+}
+$gearJson = (& py -3.13 -B (Join-Path $tools 'identity_gear.py') $raw @Blocks)
+if ($LASTEXITCODE -ne 0) { throw "identity_gear.py failed ($LASTEXITCODE): $gearJson" }
+$gear = $gearJson | ConvertFrom-Json
+foreach ($g in $gear.files) {
+    Write-Host ("gear {0} {1} ({2})" -f $(if ($g.registryKey) { $g.registryKey } else { '(no registry key)' }), $g.path,
+        $g.sha256.Substring(0, 12))
+}
+$src = Join-Path (Join-Path $identity $atlasUnit) 'sources.json'
+Set-Aside $src
+[ordered]@{
+    builtAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); unit = $atlasUnit; file = $spec.file; blocks = $Blocks
+    modules = $modules; inputs = $inputs; gear = $gear; samples = 'config (64)'
+    head = (& git -C $repo rev-parse --short HEAD)
+    teamColour = $(if ($TeamColour) { 'mask red from the rendered team mask pass, packed at strength 0.76' } else { 'none (mask red zeroed)' })
+    note = ('localChanges: the working copy differed from its commit when the atlas was built; a unit module that ' +
+        'reads committed data (git HEAD) is unaffected. gear: every prepared third-party gear file the frames show ' +
+        '(path, SHA-256, registry key from tools/release/third_party_models.json)')
+} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $src -Encoding utf8NoBOM
+Write-Host "Done: $atlasUnit/$($spec.file)"

@@ -153,9 +153,25 @@ phase 1, facing 2).
 
 ## Rebuilding
 
-Frames are posed from the art data by `tools/unit_varangian.py`, `unit_cataphract.py` and
-`unit_icon_bearer.py` through `tools/render_unit_sprites.py` (headless Blender 4.4, `--resume`); one
-Blender can render several blocks of a unit (`--blocks a b c`), so a unit's scene is set up once.
+From 2026-09-27 every identity atlas is rendered with `tools/render_identity_sprites.py` (as
+`render_unit_sprites.py`, plus the team-colour mask pass where the scene has materials tagged
+`team_colour`, and each block's prepared third-party gear files in its `frames.json`) and built with
+`tools/build_identity.ps1` (the steps below in one script: alpha-only masks for blocks without a
+team mask, the finish, the pack, `-TeamColour` for `--preserve-team-colour --team-mask-strength 0.76`,
+coverage, and `sources.json` with the inputs and the gear from `tools/identity_gear.py`, whose
+registry keys come from `tools/release/third_party_models.json`):
+
+```
+blender --background -t 2 --factory-startup --python-exit-code 1 --python runtime\preview\tools\render_identity_sprites.py
+     -- --unit cataphract --out runtime\preview\out\cataphract --resume --blocks walk_A walk_B ...
+pwsh -NoProfile -File runtime\preview\tools\build_identity.ps1 -Unit cataphract -TeamColour -Blocks walk_A,walk_B,...
+pwsh -NoProfile -File runtime\preview\tools\build_identity.ps1 -Unit varangian -AtlasUnit Varangian/danish_axe
+     -FramesName frames_danish_axe -Blocks danish_axe_walk,...
+```
+
+The step-by-step commands below are what the script runs. Frames are posed from the art data by
+`tools/unit_varangian.py`, `unit_cataphract.py` and `unit_icon_bearer.py`; one Blender can render
+several blocks of a unit (`--blocks a b c`), so a unit's scene is set up once.
 
 Cataphract (blocks `<state>_<A|B>` for walk, gallop, idle, celebrate, melee), then the finish:
 
