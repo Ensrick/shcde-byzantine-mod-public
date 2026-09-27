@@ -23,12 +23,15 @@ namespace ByzantineUnits
         internal VariantArt(UnitVariant variant, FrameArt[] normal, FrameArt[] alternate, string teamColour)
         {
             Variant = variant; Normal = normal; Alternate = alternate; TeamColour = teamColour;
+            HasFrameAt = slot => (uint)slot < (uint)Normal.Length && Normal[slot] != null;
         }
 
         internal UnitVariant Variant { get; }
         internal FrameArt[] Normal { get; }
         internal FrameArt[] Alternate { get; }
         internal string TeamColour { get; }
+        /// <summary>Whether our atlas has a frame at a slot; built once so the sprite hook allocates nothing.</summary>
+        internal Func<int, bool> HasFrameAt { get; }
 
         internal int NormalCount => Count(Normal);
         internal int AlternateCount => Count(Alternate);

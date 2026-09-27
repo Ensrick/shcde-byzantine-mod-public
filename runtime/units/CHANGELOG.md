@@ -1,5 +1,20 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.3 (2026-09-26)
+
+- Celebrate corrections (new `src/SlotRemap.cs`), each only for a tagged unit in its live
+  celebrate AI state:
+  - Cataphract (Knight, state 3): requests 481-576 and 1201-1296 draw the authored 480-575 and
+    1200-1295, so every cheer frame shows its own facing (CARRIER_KNIGHT.md, Celebrate). Melee
+    keeps 576 and 1296.
+  - Sentinel (Archer, state 7): the end-of-pass requests 640-642 draw phase 1 of their facing pair
+    (643-645) instead of stock art; phase 12 of facing pairs 1-3 (688-690, idle slots) draws
+    640-642 once those frames are in the atlas, and phase 11 (684-686) until then
+    (CARRIER_ARCHER.md, Celebrate; DEC:183869-183878).
+- A unit showing a remappable request is repainted when its AI state changes the choice, because
+  the game does not repaint an unchanged image number.
+- Offline checks for both (146 passed). Dry run only; not installed, not tested in game.
+
 ## 0.1.2 (2026-09-26)
 
 - Cataphract art picked up (carrier-measure's partial atlas, 3 pages, 1,184 frames + 512

@@ -1,0 +1,71 @@
+using System;
+
+namespace ByzantineUnits
+{
+    /// <summary>
+    /// Native celebrate requests that miss our authored frames, corrected per carrier file. Each
+    /// remap is gated on the unit's live AI state as well as the requested slot, because the slots
+    /// it touches are also real slots of other blocks. The sprite hook still compares the native
+    /// slot for its conflict guard; only the art it draws comes from the remapped slot. No Unity
+    /// types, so the offline checks run the same code.
+    /// </summary>
+    public static class SlotRemap
+    {
+        /// <summary>CARRIER_KNIGHT.md, "Celebrate (state 3)": the Knight's celebrate AI state.</summary>
+        public const int KnightCelebrateState = 3;
+        /// <summary>CARRIER_ARCHER.md, "Celebrate (state 7)": the Archer's celebrate AI state.</summary>
+        public const int ArcherCelebrateState = 7;
+        public const int KnightGm = 44, ArcherGm = 18;
+
+        /// <summary>
+        /// The slot of our atlas to draw for a native request. <paramref name="hasFrame"/> says
+        /// whether our atlas has a frame at a slot; a remap never picks a slot without one, and an
+        /// unmapped or unmatched request returns the native slot (per-slot fallback as usual).
+        /// </summary>
+        public static int ArtSlot(int gm, int nativeSlot, int aiState, Func<int, bool> hasFrame)
+        {
+            if (hasFrame == null) throw new ArgumentNullException(nameof(hasFrame));
+            // Knight, CARRIER_KNIGHT.md "Celebrate (state 3)" and KnightUpdate case 3 (DEC:188347-188376):
+            // image = facing + 8 x phase + 0x17A (0x44A for odd unit indices), phases 13-24, so slots
+            // 481-576 and 1201-1296, one after the authored 480-575 and 1200-1295: every celebrate frame
+            // would show the neighbouring facing, and phase 24 facing 7 the first melee frame. 576 and
+            // 1296 are real melee slots (states 106 and 107) too, hence the state gate. The pass ends
+            // without a new image, so there is no end-of-pass request to correct.
+            if (gm == KnightGm && aiState == KnightCelebrateState &&
+                ((nativeSlot >= 481 && nativeSlot <= 576) || (nativeSlot >= 1201 && nativeSlot <= 1296)) &&
+                hasFrame(nativeSlot - 1))
+                return nativeSlot - 1;
+            if (gm == ArcherGm && aiState == ArcherCelebrateState)
+            {
+                // Archer, CARRIER_ARCHER.md "Celebrate (state 7)" and ArcherUpdate case 7
+                // (DEC:183869-183878): during a pass image = facing / 2 + 0x280 + 4 x phase, so slot
+                // 639 + 4 x phase + pair (643-690); our Sentinel frame for phase p, pair h sits at that
+                // requested slot. At the end of a pass image = facing / 2 + 0x281, so slot 640 + pair
+                // (640-643): pairs 0-2 would draw stock art there, so they get their phase 1 at 643-645.
+                // Pair 3's end request is 643, the same slot as pair 0's phase 1, so it stays.
+                if (nativeSlot >= 640 && nativeSlot <= 642 && hasFrame(nativeSlot + 3)) return nativeSlot + 3;
+                // Phase 12 of pairs 1-3 requests 688-690, the first idle frames, which the idle needs.
+                // Those three frames belong at 640-642, which nothing else requests once the end-of-pass
+                // requests above are moved. Until they are in the atlas, phase 11 of the same pair
+                // (684-686) stands in, so the cheer never shows an idle pose.
+                if (nativeSlot >= 688 && nativeSlot <= 690)
+                {
+                    if (hasFrame(nativeSlot - 48)) return nativeSlot - 48;
+                    if (hasFrame(nativeSlot - 4)) return nativeSlot - 4;
+                }
+            }
+            return nativeSlot;
+        }
+
+        /// <summary>
+        /// True when <see cref="ArtSlot"/> can move this request in some AI state. The sprite route
+        /// re-checks such a request whenever the unit's state may have changed, because the game
+        /// does not repaint while the image number stays the same (GameMap.addUpdateChimp, noted in
+        /// the Expansion mod's HOBILAR_RUNTIME_ROUTE.md): the Knight's last celebrate request 576 is
+        /// also the first melee frame.
+        /// </summary>
+        public static bool MayRemap(int gm, int nativeSlot) =>
+            (gm == KnightGm && ((nativeSlot >= 481 && nativeSlot <= 576) || (nativeSlot >= 1201 && nativeSlot <= 1296))) ||
+            (gm == ArcherGm && ((nativeSlot >= 640 && nativeSlot <= 642) || (nativeSlot >= 688 && nativeSlot <= 690)));
+    }
+}

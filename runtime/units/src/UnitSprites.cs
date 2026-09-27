@@ -85,10 +85,19 @@ namespace ByzantineUnits
                         if (chimp == null || chimp.objectID <= 0 || chimp.sprRenderer == null) return;
                         if (!bindings.TryGetValue(chimp.sprRenderer, out Binding binding) || binding.UnitId != chimp.objectID)
                             bindings[chimp.sprRenderer] = binding = new Binding { UnitId = chimp.objectID };
-                        // A renderer bound after its first native paint: paint it once through the hook.
-                        if (binding.HasFrame || (uint)chimp.file1 >= (uint)coveredFile.Length || !coveredFile[chimp.file1]) return;
-                        SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
-                            chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
+                        if (!binding.HasFrame)
+                        {
+                            // A renderer bound after its first native paint: paint it once through the hook.
+                            if ((uint)chimp.file1 >= (uint)coveredFile.Length || !coveredFile[chimp.file1]) return;
+                            SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
+                                chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
+                            return;
+                        }
+                        // A celebrate remap follows the live AI state, but the game does not repaint while
+                        // the image number stays the same, so repaint when the remap decision changes.
+                        if (binding.Drawn && SlotRemap.MayRemap(binding.File, binding.Image - 1) && RemapChanged(binding))
+                            SpriteMapping.SetBodySprite(chimp.sprRenderer, binding.File, binding.Image, binding.Colour,
+                                binding.Alternate, binding.ChopFeet, binding.Transparency);
                     }
                     catch (Exception ex) { LogFailure("visual interpolation", ex); }
                 }));
@@ -155,7 +164,7 @@ namespace ByzantineUnits
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (uint)binding.File >= (uint)coveredFile.Length || !coveredFile[binding.File]) continue;
-                    route.TryReadTag(binding.UnitId, out _, out UnitVariant variant);
+                    route.TryReadTag(binding.UnitId, out _, out UnitVariant variant, out _);
                     bool shouldDraw = variant != null && variant.File.Gm == binding.File && artByVariant[variant.Index] != null;
                     if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null)) continue;
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
@@ -220,6 +229,21 @@ namespace ByzantineUnits
                    (secondCursorRenderer != null && secondCursorRenderer == renderer);
         }
 
+        /// <summary>
+        /// True when the art on show no longer matches what the live unit should get for the same
+        /// native request: its celebrate remap now picks another slot, or its tag is gone.
+        /// </summary>
+        private static bool RemapChanged(Binding binding)
+        {
+            UnitPlacement route = placement;
+            UnitVariant drawn = binding.DrawnVariant;
+            VariantArt art = drawn == null ? null : artByVariant[drawn.Index];
+            if (route == null || art == null) return false;
+            if (!route.TryReadTag(binding.UnitId, out _, out UnitVariant live, out int aiState) || !ReferenceEquals(live, drawn))
+                return true;
+            return SlotRemap.ArtSlot(binding.File, binding.Image - 1, aiState, art.HasFrameAt) != binding.DrawnArtSlot;
+        }
+
         private static void LogFailure(string operation, Exception ex)
         {
             if (loggedOnce.Add("failure:" + operation))
@@ -249,6 +273,7 @@ namespace ByzantineUnits
                 UnitPlacement route = placement;
                 if (route == null) return;
                 bool ghost = false;
+                int aiState = -1;
                 UnitVariant armed = route.ArmedVariant;
                 if ((armed != null || binding != null) && IsEditorCursor(renderer))
                 {
@@ -262,23 +287,30 @@ namespace ByzantineUnits
                 }
                 else
                 {
-                    if (binding == null || !route.TryReadTag(binding.UnitId, out _, out variant) || variant.File.Gm != file) return;
+                    if (binding == null || !route.TryReadTag(binding.UnitId, out _, out variant, out aiState) ||
+                        variant.File.Gm != file) return;
                 }
                 VariantArt art = artByVariant[variant.Index];
                 if (art == null) return;
                 // All six carrier files map image to slot image - 1 (SpriteMapping.getBodyImage).
                 int slot = image - 1;
                 if (slot < 0 || slot >= art.Normal.Length) return;
-                FrameArt frame = (alternateFrame ? art.Alternate[slot] : null) ?? art.Normal[slot];
+                // A tagged unit's celebrate can draw from another art slot (SlotRemap, gated on its
+                // live AI state); the conflict guard below still compares the native slot.
+                int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, art.HasFrameAt);
+                FrameArt frame = (alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
                 if (frame == null)
                 {
-                    if (missingSlotLogs < MissingSlotLogLimit && loggedOnce.Add($"missing:{variant.Index}:{slot}"))
+                    if (missingSlotLogs < MissingSlotLogLimit && loggedOnce.Add($"missing:{variant.Index}:{artSlot}"))
                     {
                         missingSlotLogs++;
-                        log.LogInfo($"{variant.DisplayName}: no frame for {variant.File.Name} slot {slot}; the stock frame is shown.");
+                        log.LogInfo($"{variant.DisplayName}: no frame for {variant.File.Name} slot {artSlot}; the stock frame is shown.");
                     }
                     return;
                 }
+                if (artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
+                    log.LogInfo($"{variant.DisplayName}: celebrate request for {variant.File.Name} slot {slot} " +
+                        $"(AI state {aiState}) drawn from our slot {artSlot}; later ones like it are not logged.");
                 if (spriteLoader.instance != null)
                 {
                     Sprite stock = spriteLoader.instance.GetGMSprite((GameGM)file, slot, alternateFrame);
@@ -297,7 +329,7 @@ namespace ByzantineUnits
                 }
                 renderer.sprite = frame.Sprite;
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
-                if (binding != null) { binding.Drawn = true; binding.DrawnVariant = variant; }
+                if (binding != null) { binding.Drawn = true; binding.DrawnVariant = variant; binding.DrawnArtSlot = artSlot; }
                 if (loggedOnce.Add($"applied:{variant.Index}{(ghost ? ":ghost" : "")}"))
                     log.LogInfo($"{variant.DisplayName}: first frame drawn over the {variant.Carrier} " +
                         $"({variant.File.Name} slot {slot}{(ghost ? ", editor cursor" : "")}).");
@@ -311,7 +343,7 @@ namespace ByzantineUnits
 
         private sealed class Binding
         {
-            internal int UnitId, File, Image, Colour, ChopFeet, Transparency;
+            internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot;
             internal bool Alternate, HasFrame, Drawn;
             internal UnitVariant DrawnVariant;
         }

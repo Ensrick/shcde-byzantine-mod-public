@@ -61,13 +61,14 @@ namespace ByzantineUnits
         }
 
         /// <summary>
-        /// Read the live unit and its tag as one engine-locked snapshot. A tag applies only while the
-        /// live unit still has the tagged global ID and is still the variant's carrier type.
+        /// Read the live unit, its AI state and its tag as one engine-locked snapshot. A tag applies
+        /// only while the live unit still has the tagged global ID and is still the variant's carrier type.
         /// </summary>
-        internal unsafe bool TryReadTag(int unitId, out int global, out UnitVariant variant)
+        internal unsafe bool TryReadTag(int unitId, out int global, out UnitVariant variant, out int aiState)
         {
             global = 0;
             variant = null;
+            aiState = -1;
             if (unitId <= 0) return false;
             lock (engineLock)
             {
@@ -76,6 +77,7 @@ namespace ByzantineUnits
                 global = (int)unit->r_GlobalId;
                 if (!identities.TryGet(global, out UnitVariant tagged) || (int)unit->r_UnitChimp != tagged.Chimp) return false;
                 variant = tagged;
+                aiState = (int)unit->r_AIState;
                 return true;
             }
         }
