@@ -2,20 +2,20 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.20",
-  "installedAt": "2026-09-27T14:15:44-05:00",
+  "version": "0.1.23",
+  "installedAt": "2026-09-27T17:20:43-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "2b2fa36a0ec7e199f2795b36e932f5da30c98bce",
-  "builtFrom": "git archive 2b2fa36a0ec7e199f2795b36e932f5da30c98bce -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\shcde-byzantine-units-install\\2b2fa36a0e-20260927-141532",
+  "sourceCommit": "d902e84bf2c43ed1820f7e1bae8d66d1ca99d2d8",
+  "builtFrom": "git archive d902e84bf2c43ed1820f7e1bae8d66d1ca99d2d8 -- runtime/units runtime/shared runtime/preview/src art/cataphract/lamellar/check_gold_atlases.py art/cataphract/lamellar/recolor_lamellar.py art/cataphract/lamellar/render_lamellar_masks.py art/cataphract/lamellar/material_mask.py",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\shcde-byzantine-units-install\\d902e84bf2-20260927-172020",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
-    "?? runtime/shared/checks/bin/",
-    "?? runtime/shared/checks/obj/",
     "?? runtime/units/review/coat_icon_dryrun.log",
     "?? runtime/units/review/deploy_ui_dryrun.log",
     "?? runtime/units/review/deploy_ui_install.log",
+    "?? runtime/units/review/kenchoo_final_dryrun_20260927.log",
+    "?? runtime/units/review/kenchoo_final_install_20260927.log",
     "?? runtime/units/review/spearhead_native_size.png",
     "?? runtime/units/review/user_byzantine_shield_checker.png",
     "?? runtime/units/review/user_shield_install.log"
@@ -24,12 +24,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "9E2C670D6CB6E5E5F387A4959820DFA87D137D08F7CC3733C09B0EA7846F6091",
-      "bytes": 108544
+      "sha256": "82CE10C266004988DD559C573495E44287ABAAC1B90ABE31DA4FEDE110454D30",
+      "bytes": 133632
     },
     {
       "path": "info.json",
-      "sha256": "96B31462C0B5B7D08390D0547D0B37657D43E63F47F87D77233A73984D674DAA",
+      "sha256": "1C4F1291031284EEFB14E7C724679C225C5AF9FE4D112A2DE97F8F74766667E3",
       "bytes": 360
     },
     {
@@ -189,48 +189,48 @@
     },
     {
       "path": "units\\Cataphract\\body_knight\\page0.png",
-      "sha256": "7F96EB3F3FA7B6D663D50F7F0BD6667DCF499478F24C5845527DFFFEF2BF7605",
-      "bytes": 10318734
+      "sha256": "FAB8E17DB65B82AA8F688BB47E8B2E4B1550BFF8A6111CA633FED82F7ED26BB2",
+      "bytes": 11641573
     },
     {
       "path": "units\\Cataphract\\body_knight\\page0_m.png",
-      "sha256": "D703FDD0F6E4CE5CB62375FDC8BBD04ECD719DD8C5C911772BB15D138E729811",
-      "bytes": 2803081
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
     },
     {
       "path": "units\\Cataphract\\body_knight\\page1.png",
-      "sha256": "08AF2163FE2EAF87A89E4C4BB5B7AA9CED5E03C46A8BEF9AE25D49ACFCAB3E82",
-      "bytes": 13755523
+      "sha256": "1DD68F2F36734FC763AD00C10754C84BA575409E14D35B566899B3DA6D94D60B",
+      "bytes": 16373145
     },
     {
       "path": "units\\Cataphract\\body_knight\\page1_m.png",
-      "sha256": "D6E11217CB80B3D2881BB22C2DB649818FD79F4EC448043D6099F1CB200D0AB3",
-      "bytes": 3525468
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
     },
     {
       "path": "units\\Cataphract\\body_knight\\page2.png",
-      "sha256": "E24E8A0A355EE351083145B78DFAAA45D143288055A2938516E6A4149FCE6035",
-      "bytes": 13555239
+      "sha256": "1F008341BBB824670B4AB0AF2C06DCD7CAE7550F591C79009C65C5D8C5ED7BF3",
+      "bytes": 6680738
     },
     {
       "path": "units\\Cataphract\\body_knight\\page2_m.png",
-      "sha256": "EF412E4D903C2C8ACA697851D924866D8D33FB86C7623C75E96CB828606E9835",
-      "bytes": 3319599
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
     },
     {
       "path": "units\\Cataphract\\body_knight\\frames.tsv",
-      "sha256": "0ABBF6424B84E30B9B5BD7D242FE2D991BCF1859351248ED78435077CE77CE58",
-      "bytes": 106981
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
     },
     {
       "path": "units\\Cataphract\\body_knight\\manifest.json",
-      "sha256": "A89DFD93AEFD8165A47B1B12EC1D059761E3CFA0FFFAFB9ADF2B92A956F83CF6",
+      "sha256": "2191E4A44E0F7D2D02784175A241F37161257F9C06DC0933AB2F700454640B6F",
       "bytes": 66594
     },
     {
       "path": "units\\Cataphract\\button.png",
-      "sha256": "7C1245DB0353CFD2A82A77CD16F143D99DDADC169FC1B7C923C78647A8A2023E",
-      "bytes": 10264
+      "sha256": "6E2FC92F12065825C74879211572DB1DBA42390BAEE7FEF60CC481C3ACD6D243",
+      "bytes": 9077
     },
     {
       "path": "units\\IconBearer\\body_bedouin_healer\\page0.png",
@@ -334,168 +334,333 @@
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\page0.png",
-      "sha256": "D6135C6196FC8D5C89F03ED0C23D86DD005E99052C697A44C9E9FEAD66287738",
-      "bytes": 10481000
+      "sha256": "FAB8E17DB65B82AA8F688BB47E8B2E4B1550BFF8A6111CA633FED82F7ED26BB2",
+      "bytes": 11641573
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\page0_m.png",
-      "sha256": "D703FDD0F6E4CE5CB62375FDC8BBD04ECD719DD8C5C911772BB15D138E729811",
-      "bytes": 2803081
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\page1.png",
-      "sha256": "DFBCD704E91114ADE81107AD3B10F037C9DA73AB48D395CE184FD68E6FF1580D",
-      "bytes": 14038933
+      "sha256": "1DD68F2F36734FC763AD00C10754C84BA575409E14D35B566899B3DA6D94D60B",
+      "bytes": 16373145
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\page1_m.png",
-      "sha256": "D6E11217CB80B3D2881BB22C2DB649818FD79F4EC448043D6099F1CB200D0AB3",
-      "bytes": 3525468
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\page2.png",
-      "sha256": "16968F0911702C606CC58D63A61519DF5CA73BCA2C8D5BA1106391FBC2DC8C10",
-      "bytes": 13773032
+      "sha256": "1F008341BBB824670B4AB0AF2C06DCD7CAE7550F591C79009C65C5D8C5ED7BF3",
+      "bytes": 6680738
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\page2_m.png",
-      "sha256": "EF412E4D903C2C8ACA697851D924866D8D33FB86C7623C75E96CB828606E9835",
-      "bytes": 3319599
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\frames.tsv",
-      "sha256": "0ABBF6424B84E30B9B5BD7D242FE2D991BCF1859351248ED78435077CE77CE58",
-      "bytes": 106981
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\manifest.json",
-      "sha256": "0513CCB82E9BF44867C5A0FD8BF7A16159365E89C0EEBF63A2E97DFC8BA16EC5",
-      "bytes": 66861
+      "sha256": "782BB45F6184C9951E5F982ED02009434038892047F9AB1D25E59B36B54F41AA",
+      "bytes": 67112
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\page0.png",
-      "sha256": "0159FFB0A10FAB74D8F1F1EFA8E65613EADD58A94350BD0131395F2A2904341D",
-      "bytes": 10556115
+      "sha256": "41DEEBA7F2312DC679661E3FC3906A9ADB0D50B8F168C6C6F68A771EFFD40772",
+      "bytes": 11525841
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\page0_m.png",
-      "sha256": "D703FDD0F6E4CE5CB62375FDC8BBD04ECD719DD8C5C911772BB15D138E729811",
-      "bytes": 2803081
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\page1.png",
-      "sha256": "49AB7A6F68DB62CBAFEB0AB6129EEB8B7D1CD489FE011E6FDAF76B40EB78D9EB",
-      "bytes": 14118889
+      "sha256": "68A59164AD07126B5946062839883DA63763CE6E656818EF1B351E0A4555E590",
+      "bytes": 16338078
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\page1_m.png",
-      "sha256": "D6E11217CB80B3D2881BB22C2DB649818FD79F4EC448043D6099F1CB200D0AB3",
-      "bytes": 3525468
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\page2.png",
-      "sha256": "71B143E455C100FF2CA90D06CF48F3453BC9DA11F689E7DA56E84ECF749466CB",
-      "bytes": 13886880
+      "sha256": "877844F8391F4820592CDBEA44A15C6065965DE32E70393B371D5928B02325BD",
+      "bytes": 6616036
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\page2_m.png",
-      "sha256": "EF412E4D903C2C8ACA697851D924866D8D33FB86C7623C75E96CB828606E9835",
-      "bytes": 3319599
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\frames.tsv",
-      "sha256": "0ABBF6424B84E30B9B5BD7D242FE2D991BCF1859351248ED78435077CE77CE58",
-      "bytes": 106981
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
     },
     {
       "path": "units\\Cataphract\\coats\\Black\\body_knight\\manifest.json",
-      "sha256": "D8193B3340073C236B3C54929BA5347F8B91A75B6EE496384876E7A14755B0C1",
-      "bytes": 66863
+      "sha256": "3339286A66EAA1882EB7EE8C8884908D280693D660BFE5FAD1AB2A61995F5433",
+      "bytes": 67120
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\page0.png",
-      "sha256": "FF4EC7FB7A3C2E82E651D726230B1D0FB0E08EB7002CE5123D81B4ECB6D574F1",
-      "bytes": 10866405
+      "sha256": "ABF920BE607B21E2CE4F44CF177430614CF74AFEB162BEEB70636C46019612AB",
+      "bytes": 11655255
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\page0_m.png",
-      "sha256": "D703FDD0F6E4CE5CB62375FDC8BBD04ECD719DD8C5C911772BB15D138E729811",
-      "bytes": 2803081
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\page1.png",
-      "sha256": "885F2DEED821CC3957E5CBE55694B29A7FA25C9082A21E078653DE5E29373BD2",
-      "bytes": 14547473
+      "sha256": "E19D24B5AA8FE8A7E8F603F860056FAC0BC20FBF54857EBBF90B94DA357BB8C0",
+      "bytes": 16521267
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\page1_m.png",
-      "sha256": "D6E11217CB80B3D2881BB22C2DB649818FD79F4EC448043D6099F1CB200D0AB3",
-      "bytes": 3525468
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\page2.png",
-      "sha256": "AB3A897CB445E2644650ECF87A6E3CF214532912C44D0E6BF76931DC7177D6E3",
-      "bytes": 14318321
+      "sha256": "2C0BC65F7B2103F5B78F752B75BF34B2793BE6289EE92CB8D8E0449B1815C69B",
+      "bytes": 6697239
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\page2_m.png",
-      "sha256": "EF412E4D903C2C8ACA697851D924866D8D33FB86C7623C75E96CB828606E9835",
-      "bytes": 3319599
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\frames.tsv",
-      "sha256": "0ABBF6424B84E30B9B5BD7D242FE2D991BCF1859351248ED78435077CE77CE58",
-      "bytes": 106981
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
     },
     {
       "path": "units\\Cataphract\\coats\\IronGrey\\body_knight\\manifest.json",
-      "sha256": "BFAE64363B00CFC98765E277172BBEE5A50B152E7E251293709FD6AE621F4D2F",
-      "bytes": 66866
+      "sha256": "05EB5F5674AE6EA17B2B844FB2BFE212DDD16CC161C91F27507CA78752BD8039",
+      "bytes": 67123
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\page0.png",
-      "sha256": "8A0E646E6F4EB67FDB5EBA6647B33FBC76ADB8B9D98C04EC769461768C84A705",
-      "bytes": 10662460
+      "sha256": "87057D1C3E50685AE40D091429033AC64BD04EF206E9B9CB57EE6910AB964AAF",
+      "bytes": 11673717
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\page0_m.png",
-      "sha256": "D703FDD0F6E4CE5CB62375FDC8BBD04ECD719DD8C5C911772BB15D138E729811",
-      "bytes": 2803081
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\page1.png",
-      "sha256": "ED16B4A3F6DF0F52F1AA8506C1F598F142FF67938BFE69A5D7AAF06DD98EB25B",
-      "bytes": 14275975
+      "sha256": "D8CD4A9D8AB6AA1C27F2057C17F9958B4AEC096BEB367DDA3C498A4DEA8B449A",
+      "bytes": 16548704
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\page1_m.png",
-      "sha256": "D6E11217CB80B3D2881BB22C2DB649818FD79F4EC448043D6099F1CB200D0AB3",
-      "bytes": 3525468
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\page2.png",
-      "sha256": "4C3DC077C611EDDD7F6CB5EC77D986A205B6AC6BF63B05744355DD2F89AF9BE9",
-      "bytes": 14033497
+      "sha256": "7BB0A9530EC5F1D230FDEBD9BF9789836222B69168CEBBE14CE2F45E113FC298",
+      "bytes": 6700759
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\page2_m.png",
-      "sha256": "EF412E4D903C2C8ACA697851D924866D8D33FB86C7623C75E96CB828606E9835",
-      "bytes": 3319599
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\frames.tsv",
-      "sha256": "0ABBF6424B84E30B9B5BD7D242FE2D991BCF1859351248ED78435077CE77CE58",
-      "bytes": 106981
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
     },
     {
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\manifest.json",
-      "sha256": "F451469C4E48E7F9F414FD9978696B01E05C92D2C538C79B536174B176C8F3CC",
-      "bytes": 66866
+      "sha256": "159E497E05FD49E3A3F55BA77E44424F939DE6E71707C0BECC8A9FC3280375FB",
+      "bytes": 67123
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\page0.png",
+      "sha256": "CDBB2A63DE9C8B20013DC11D0678A805C4DA084EF33E9EE28D10C74A2A3CF37F",
+      "bytes": 11994636
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\page0_m.png",
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\page1.png",
+      "sha256": "82EAAAF4CB647BB0AE109B1A9A64D9D46DBD76B3227F93421BDFD5DA072133F7",
+      "bytes": 16946861
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\page1_m.png",
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\page2.png",
+      "sha256": "637AA91B9EE788BA630CC034F0E491C18A80664DD4A39DE0A352BDBFF470E043",
+      "bytes": 6821704
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\page2_m.png",
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\frames.tsv",
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Bay\\body_knight\\manifest.json",
+      "sha256": "25B6DFAA440CDEBB94E76D9F18B9E842588EFCBDCAC18B8720B66CBA6F0F02DD",
+      "bytes": 67756
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\page0.png",
+      "sha256": "721EBA71F45F448F102F4C211C09A20AF0E67196AAE3EF70E13289026E440BEA",
+      "bytes": 11838160
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\page0_m.png",
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\page1.png",
+      "sha256": "5461F28CA37F2AB0A3F9A5F35B70F886C7FAAC5307FE5A15918FAC706A98E0D8",
+      "bytes": 16768348
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\page1_m.png",
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\page2.png",
+      "sha256": "77CEC558AE89C13F1AA3639253B757FA6D2517DB622ECCEDEB3AE70C06660EC6",
+      "bytes": 6757523
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\page2_m.png",
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\frames.tsv",
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Black\\body_knight\\manifest.json",
+      "sha256": "5E551EE0F9D6983BE3E1C120B2288C5E8D399A98FBE388EBFC4EB0D14246E69C",
+      "bytes": 67764
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\page0.png",
+      "sha256": "894005F72AD2D4AC002CDB5BC2A95101553F62B7AD5C2596FB2D755F66A22632",
+      "bytes": 11978387
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\page0_m.png",
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\page1.png",
+      "sha256": "BB5A611BC8245749588E427C8B2504D2C5C39E15769A17037C0B8D0B16255E46",
+      "bytes": 16969556
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\page1_m.png",
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\page2.png",
+      "sha256": "DD2C8604932A31564EA9630D389BEFE85377C1A97C4C54407F95779353E66739",
+      "bytes": 6846614
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\page2_m.png",
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\frames.tsv",
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\IronGrey\\body_knight\\manifest.json",
+      "sha256": "1BD58D69EAA074D0D67A550B23B513122EAF1EC478F13446CF3ED583E7CF947E",
+      "bytes": 67767
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\page0.png",
+      "sha256": "B9AF71A1ADC6D5425F580E00C809ACFDE4B6136A2C7260F8C27716BA091300A4",
+      "bytes": 11961406
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\page0_m.png",
+      "sha256": "9EB0D8621A8186D28B09C9D13B13897B11E15ECCF3479ED84062E4CBC7450573",
+      "bytes": 2911125
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\page1.png",
+      "sha256": "535B83D520640ECBD7A3311D86265DDDC38AA6EC09602293138131F3657165C8",
+      "bytes": 16940778
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\page1_m.png",
+      "sha256": "FF066D014A21E38354B814D9973A73929DEF546A17EC7F585821F6A8CE44C64C",
+      "bytes": 3882166
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\page2.png",
+      "sha256": "96C7E97D599A8B67932858C1EF83682989F33D86499D5CB0FED2E835BEA98996",
+      "bytes": 6828393
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\page2_m.png",
+      "sha256": "1AC2C12CA8DAA315E5F610A0121C6CA7AD1F861A6BB1A96E016273D65E6341DF",
+      "bytes": 1622929
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\frames.tsv",
+      "sha256": "26D249B1FBE72CE0DD2F20EB068C174C12FBA0ADA3CEE329A7C8986836108C8B",
+      "bytes": 106631
+    },
+    {
+      "path": "units\\Cataphract\\gold\\coats\\Chestnut\\body_knight\\manifest.json",
+      "sha256": "F31344EA2E89BF3D28AD755BF83BC99AF94B9A64AA819FA834882B62081C6427",
+      "bytes": 67767
     },
     {
       "path": "VarangianVoices.dat",
       "sha256": "1C1D79DD0D3A7EA83BD30A787FF85C1F59EADD40F4D24E42EB3A9490D6EA1501",
       "bytes": 2646951
+    },
+    {
+      "path": "ArmorOrders.dat",
+      "sha256": "A9810949B0B429620A0B6F332CB5DBE276F3D00DFDD1AF763AABB34D480A157B",
+      "bytes": 2380892
     }
   ],
   "units": [
@@ -506,7 +671,7 @@
       "frames": 2392,
       "inBetweens": 512,
       "slots": "0-2135, 2172-2427",
-      "blocks": "walk, javelin full; walk, no javelin full; run, javelin full; run, no javelin full; melee full; dig/fill moat full; climb full; idle, javelin full; idle, no javelin full; throw full; death 111 full; death 114-116 full; death 113 full; fall from ladder full; team colour in 1722883 pixels",
+      "blocks": "walk, javelin full; walk, no javelin full; run, javelin full; run, no javelin full; melee full; dig/fill moat full; climb full; idle, javelin full; idle, no javelin full; throw full; death 111 full; death 114-116 full; death 113 full; fall from ladder full; team colour in 1722883 pixels; idle clip javelin spin absent; idle clip glance at the sword absent; idle clip practice swing absent",
       "teamColour": "source mask red attenuated",
       "from": "runtime\\preview\\out\\identity_units\\Vanguard\\body_skirmisher",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Vanguard\\body_skirmisher",
@@ -560,14 +725,14 @@
       "frames": 1568,
       "inBetweens": 512,
       "slots": "0-255, 384-975, 1104-1823",
-      "blocks": "walk, mace full; gallop, mace full; idle, mace full; celebrate, mace full; melee, mace full; walk, lance full; gallop, lance full; idle, lance full; celebrate, lance full; melee, lance full; death A (111) full; death B (112-116) full; team colour in 197896 pixels",
+      "blocks": "walk, mace full; gallop, mace full; idle, mace full; celebrate, mace full; melee, mace full; walk, lance full; gallop, lance full; idle, lance full; celebrate, lance full; melee, lance full; death A (111) full; death B (112-116) full; team colour in 198148 pixels",
       "teamColour": "source mask red attenuated",
       "from": "runtime\\preview\\out\\identity_units\\Cataphract\\body_knight",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Cataphract\\body_knight",
       "button": "runtime\\preview\\out\\identity_units\\Cataphract\\button.png",
       "unusedSources": [],
       "files": 9,
-      "megabytes": 45.3
+      "megabytes": 41.3
     },
     {
       "unit": "IconBearer",
@@ -639,12 +804,12 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-141539-install",
+  "backup": "runtime\\units\\backups\\20260927-172038-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "218 passed on the source art, 217 passed on the installed folder, 0 failed",
-    "otherFilesCompared": 545,
+    "offlineChecks": "257 passed on the source art, 255 passed on the installed folder, 0 failed",
+    "otherFilesCompared": 1316,
     "otherFilesChanged": []
   },
   "gameStarted": false
