@@ -25,7 +25,7 @@ namespace ByzantinePreview
     {
         public const string Guid = "ByzantinePreview";
         public const string Name = "Byzantine animation preview";
-        public const string Version = "0.1.6";
+        public const string Version = "0.1.7";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup (as SkinTest notes), so the log,
@@ -37,6 +37,7 @@ namespace ByzantinePreview
         private static BorderRiderPlacement borderRiders;
         private static GarrisonReceiptBridge garrisonReceipts;
         private static HopliteAudioRuntime voices;
+        private static SpearImpactAudioRuntime spearAudio;
         private static LordAppearanceRoute lordRoute;
         private static LordOptionsSelector lordOptions;
         private static ConfigEntry<bool> lordPrivateEnabled;
@@ -318,6 +319,19 @@ namespace ByzantinePreview
                         logSource.LogError("Hoplite voice unavailable; Pikeman speech stays native. " + ex);
                     }
                 }
+                try
+                {
+                    string datPath = Path.Combine(Path.GetDirectoryName(unitsDirectory),
+                        "SpearAudio", "SpearImpacts.dat");
+                    spearAudio = new SpearImpactAudioRuntime(logSource, borderRiders, datPath);
+                    spearAudio.Install();
+                }
+                catch (Exception ex)
+                {
+                    spearAudio?.Dispose();
+                    spearAudio = null;
+                    logSource.LogWarning("Optional spear impacts unavailable; native combat sounds remain. " + ex.Message);
+                }
             }
             catch (Exception ex)
             {
@@ -327,6 +341,8 @@ namespace ByzantinePreview
                 hoplites = null;
                 borderRiders?.Dispose();
                 borderRiders = null;
+                spearAudio?.Dispose();
+                spearAudio = null;
                 garrisonReceipts?.Dispose();
                 garrisonReceipts = null;
                 lordOptions?.Dispose();
@@ -368,24 +384,24 @@ namespace ByzantinePreview
                     entries.Add(new EditorButtons.Entry(unit.Name, unit.Carrier, mapper,
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
-                EditorButtons buttons = entries.Count > 0 ? new EditorButtons(logSource, entries, hoplites) : null;
+                EditorButtons buttons = new EditorButtons(logSource, entries, hoplites);
                 var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory);
                 PreviewDriver.Run(() =>
                 {
                     menu.TryRegister();
                     bool unifiedMenuAvailable = menu.Registered && menu.IsAvailable;
-                    buttons?.Update(unifiedMenuAvailable);
+                    buttons.Update(unifiedMenuAvailable);
                     if (unifiedMenuAvailable)
                     {
                         bool active = menu.IsActive;
                         hoplites?.Sync(active);
                         borderRiders?.Sync(active);
-                        if (!active) SpriteSwap.CancelHopliteCelebratePreview();
                     }
                     else borderRiders?.Sync(false);
                     lordOptions?.Update();
                     SpriteSwap.Refresh();
                     voices?.Tick();
+                    spearAudio?.Tick();
                 });
                 if (entries.Count == 0) return;
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +

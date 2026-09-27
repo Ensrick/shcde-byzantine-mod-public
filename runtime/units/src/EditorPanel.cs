@@ -10,7 +10,7 @@ namespace ByzantineUnits
 {
     /// <summary>
     /// One Map Editor tab next to the native troop tabs. It displays eight Byzantine unit types
-    /// inside the native 496 x 90 Bedouin strip, while preserving all stock tabs and callbacks.
+    /// inside the native 496 x 90 troop panel, while preserving stock tabs and callbacks.
     /// Exact external placement is supplied only by ByzantinePreview's registered callbacks.
     /// </summary>
     internal sealed class EditorPanel
@@ -47,7 +47,6 @@ namespace ByzantineUnits
         private SolidColorBrush captionBrush, disabledBrush;
         private StackPanel tabs;
         private RadioButton byzantineTab, bedouinTab;
-        private Button cheer;
         private Grid varangianChoices;
         private bool stockHidden, choosingVarangian, failed;
 
@@ -102,12 +101,6 @@ namespace ByzantineUnits
                 }
                 if (varangianChoices != null)
                     varangianChoices.Visibility = active && choosingVarangian ? Visibility.Visible : Visibility.Hidden;
-                if (cheer != null)
-                {
-                    var action = ByzantineEditorMenuApi.GetAuxiliary("byzantine:hoplite:cheer");
-                    cheer.Visibility = active && !choosingVarangian ? Visibility.Visible : Visibility.Hidden;
-                    cheer.IsEnabled = active && !choosingVarangian && Ready(action, "cheer");
-                }
             }
             catch (Exception ex)
             {
@@ -152,20 +145,19 @@ namespace ByzantineUnits
 
             Tile[] ordered = {
                 External("byzantine:hoplite", "Hoplite", "hoplite"),
-                Internal("byzantine:vanguard", "Vanguard", "vanguard"),
                 Internal("byzantine:sentinel", "Sentinel", "sentinel"),
-                Internal("byzantine:varangian", "Varangian", "varangian"),
-                Internal("byzantine:fire_siphoner", "Fire Siphoner", "fire_siphoner"),
-                Internal("byzantine:icon_bearer", "Icon Bearer", "icon_bearer"),
+                Internal("byzantine:vanguard", "Vanguard", "vanguard"),
                 External("byzantine:border_rider", "Border Rider", "border_rider"),
-                Internal("byzantine:cataphract", "Cataphract", "cataphract")
+                Internal("byzantine:cataphract", "Cataphract", "cataphract"),
+                Internal("byzantine:varangian", "Varangian", "varangian"),
+                Internal("byzantine:icon_bearer", "Icon Bearer", "icon_bearer"),
+                Internal("byzantine:fire_siphoner", "Fire Siphoner", "fire_siphoner")
             };
             for (int i = 0; i < ordered.Length; i++) AddTile(ordered[i], i);
-            AddCheer();
             AddVarangianChoices();
             ByzantineEditorMenuApi.SetAvailable(true);
             if (loggedOnce.Add("attached"))
-                log.LogInfo("Place Byzantine Troops tab attached: eight unit types, native Bedouin row. " +
+                log.LogInfo("Place Byzantine Troops tab attached: eight unit types on the native troop panel. " +
                     "External tiles require exact placement callbacks.");
         }
 
@@ -220,28 +212,6 @@ namespace ByzantineUnits
             tile.Caption = caption;
             AddOwned(caption);
             tiles.Add(tile);
-        }
-
-        private void AddCheer()
-        {
-            cheer = new Button
-            {
-                Content = "Cheer", Width = 46, Height = 26, FontSize = 10,
-                Margin = new Thickness(426, 54, 0, 0),
-                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
-                Background = new SolidColorBrush(Color.FromArgb(255, 82, 68, 47)),
-                Foreground = captionBrush,
-                ToolTip = "Preview the Hoplite victory animation", Visibility = Visibility.Hidden,
-                IsEnabled = false
-            };
-            cheer.Click += delegate
-            {
-                var action = ByzantineEditorMenuApi.GetAuxiliary("byzantine:hoplite:cheer");
-                if (!ByzantineEditorMenuApi.IsActive || !Ready(action, "cheer")) return;
-                try { action.TryArm(); }
-                catch (Exception ex) { LogOnce("cheer-action", "Hoplite Cheer failed: " + ex.Message); }
-            };
-            AddOwned(cheer);
         }
 
         private void AddVarangianChoices()
@@ -302,7 +272,7 @@ namespace ByzantineUnits
             if (vm == null || !vm.IsMapEditorMode || vm.MEMode != 1) return;
             foreach (RadioButton stockTab in stockTabs) stockTab.IsChecked = false;
             byzantineTab.IsChecked = true;
-            vm.SubMode = 51; // Native eight-slot Bedouin screen; our buttons own the strip.
+            vm.SubMode = 51; // Native eight-slot Bedouin screen; our buttons own the troop panel.
             EditorDirector.instance?.reportSubModeTabChange(51);
             hud.SetupNewBuildScreen(20);
             // The game may reselect its Bedouin radio while preparing screen 20. Reassert our
@@ -450,7 +420,6 @@ namespace ByzantineUnits
                 PropEx.SetButtonVisibility(tile.Button, Visibility.Hidden);
                 tile.Caption.Visibility = Visibility.Hidden;
             }
-            if (cheer != null) cheer.Visibility = Visibility.Hidden;
             if (varangianChoices != null) varangianChoices.Visibility = Visibility.Hidden;
         }
 
@@ -474,7 +443,6 @@ namespace ByzantineUnits
             captionBrush = disabledBrush = null;
             tabs = null;
             byzantineTab = bedouinTab = null;
-            cheer = null;
             varangianChoices = null;
             choosingVarangian = false;
             stockHidden = false;

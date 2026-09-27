@@ -19,6 +19,7 @@ namespace ByzantinePreview
     {
         private const string AssemblyName = "StrongholdStaticPreview";
         private const string EventTypeName = "StrongholdStaticPreview.GarrisonRecruitmentEvents";
+        private const string ProviderTypeName = "StrongholdStaticPreview.GarrisonRecruitmentProviderApi";
         private const string EventName = "NativePurchaseReserved";
         private const string HopliteKey = "byzantine:hoplite";
         private const string BorderRiderKey = "byzantine:border_rider";
@@ -28,6 +29,8 @@ namespace ByzantinePreview
         private readonly BorderRiderPlacement riders;
         private EventInfo purchaseEvent;
         private Delegate callback;
+        private MethodInfo unregisterProvider;
+        private Func<bool> hopliteReady, borderRiderReady;
         private bool warnedMalformed;
 
         internal GarrisonReceiptBridge(ManualLogSource log, HoplitePlacement hoplites,
@@ -47,6 +50,14 @@ namespace ByzantinePreview
                 string.Equals(a.GetName().Name, AssemblyName, StringComparison.Ordinal));
             if (assembly == null) return false;
             Type type = assembly.GetType(EventTypeName, throwOnError: false);
+            Type providerType = assembly.GetType(ProviderTypeName, throwOnError: false)
+                ?? throw new MissingMemberException(ProviderTypeName);
+            MethodInfo register = providerType.GetMethod("TryRegister", BindingFlags.Public | BindingFlags.Static,
+                null, new[] { typeof(string), typeof(int), typeof(Func<bool>), typeof(string).MakeByRefType() }, null)
+                ?? throw new MissingMethodException(ProviderTypeName, "TryRegister");
+            unregisterProvider = providerType.GetMethod("Unregister", BindingFlags.Public | BindingFlags.Static,
+                null, new[] { typeof(string), typeof(int), typeof(Func<bool>) }, null)
+                ?? throw new MissingMethodException(ProviderTypeName, "Unregister");
             EventInfo found = type?.GetEvent(EventName, BindingFlags.Public | BindingFlags.Static);
             MethodInfo invoke = found?.EventHandlerType?.GetMethod("Invoke");
             ParameterInfo[] parameters = invoke?.GetParameters();
@@ -66,8 +77,32 @@ namespace ByzantinePreview
                     Expression.Convert(receipt, typeof(object))), receipt).Compile();
             try { found.AddEventHandler(null, callback); purchaseEvent = found; }
             catch { callback = null; throw; }
+            try
+            {
+                if (hoplites != null)
+                {
+                    hopliteReady = () => callback != null &&
+                        SpriteSwap.Covers(Array.Find(PreviewCatalog.Units, u => u.Name == "Hoplite"));
+                    Register(register, HopliteKey, (int)eChimps.CHIMP_TYPE_PIKEMAN, hopliteReady);
+                }
+                if (riders != null)
+                {
+                    borderRiderReady = () => callback != null &&
+                        SpriteSwap.Covers(Array.Find(PreviewCatalog.Units, u => u.Name == "BorderRider"));
+                    Register(register, BorderRiderKey, (int)eChimps.CHIMP_TYPE_ARAB_HORSEMAN, borderRiderReady);
+                }
+            }
+            catch { Dispose(); throw; }
             log.LogInfo("Exact Byzantine unit receipt bridge attached to Imperial Garrison purchases.");
             return true;
+        }
+
+        private static void Register(MethodInfo register, string key, int carrier, Func<bool> ready)
+        {
+            object[] args = { key, carrier, ready, null };
+            if (!(bool)register.Invoke(null, args))
+                throw new InvalidOperationException("Garrison provider registration failed for " + key +
+                    ": " + args[3]);
         }
 
         private void Handle(object receipt)
@@ -107,6 +142,21 @@ namespace ByzantinePreview
 
         public void Dispose()
         {
+            if (unregisterProvider != null)
+            {
+                try
+                {
+                    if (hopliteReady != null)
+                        unregisterProvider.Invoke(null, new object[] {
+                            HopliteKey, (int)eChimps.CHIMP_TYPE_PIKEMAN, hopliteReady });
+                    if (borderRiderReady != null)
+                        unregisterProvider.Invoke(null, new object[] {
+                            BorderRiderKey, (int)eChimps.CHIMP_TYPE_ARAB_HORSEMAN, borderRiderReady });
+                }
+                catch (Exception ex) { log.LogWarning("Garrison provider could not unwind: " + ex.Message); }
+            }
+            unregisterProvider = null;
+            hopliteReady = borderRiderReady = null;
             if (purchaseEvent != null && callback != null)
             {
                 try { purchaseEvent.RemoveEventHandler(null, callback); }

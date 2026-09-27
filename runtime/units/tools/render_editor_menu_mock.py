@@ -1,26 +1,26 @@
-"""Static 496x90 native-size Byzantine editor strip; uses only existing unit button art.
+"""Offline layout proof for the native Map Editor troop panel and tab.
 
-This is an offline layout proof, not an in-game screenshot. Border Rider's real portrait is
-shown dimmed until its exact identity route is ready.
+This does not claim to be an in-game screenshot. It uses the exact button and
+tab PNGs the plugin loads, at their native UI sizes and in the specified order.
 """
 
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+
+from PIL import Image, ImageDraw, ImageFont
 
 REPO = Path(__file__).resolve().parents[3]
-OUT = REPO / "runtime/units/review/editor_byzantine_tab_mock.png"
-ART = REPO / "runtime/preview/out"
 ASSETS = REPO / "runtime/units/assets"
-SOURCES = [
-    ("Hoplite", "units/Hoplite/button.png"),
-    ("Vanguard", "units/Vanguard/button.png"),
-    ("Sentinel", "units/Sentinel/button.png"),
-    ("Varangian", "identity_units/Varangian/danish_axe/button.png"),
-    ("Fire Siphoner", "units/FireSiphoner/button.png"),
-    ("Icon Bearer", "identity_units/IconBearer/button.png"),
-    ("Border Rider", "units/BorderRider/button.png"),
-    ("Cataphract", "identity_units/Cataphract/button.png"),
-]
+OUT = REPO / "runtime/units/review/editor_byzantine_tab_mock.png"
+ORDER = (
+    ("Hoplite", "hoplite"),
+    ("Sentinel", "sentinel"),
+    ("Vanguard", "vanguard"),
+    ("Border Rider", "border_rider"),
+    ("Cataphract", "cataphract"),
+    ("Varangian", "varangian"),
+    ("Icon Bearer", "icon_bearer"),
+    ("Fire Siphoner", "fire_siphoner"),
+)
 
 
 def font(size):
@@ -28,31 +28,35 @@ def font(size):
 
 
 def main():
-    # The upper 496x90 pixels are the actual HUD_Main.BuildMenuGrid dimensions.
-    canvas = Image.new("RGBA", (496, 128), (0, 0, 0, 0))
-    d = ImageDraw.Draw(canvas)
-    d.rectangle((0, 0, 495, 89), fill=(48, 37, 28, 255), outline=(147, 122, 76, 255), width=2)
-    d.rectangle((2, 2, 493, 87), outline=(77, 62, 42, 255), width=1)
-    art_keys = ("hoplite", "vanguard", "sentinel", "varangian", "fire_siphoner",
-                "icon_bearer", "border_rider", "cataphract")
-    for index, (label, path) in enumerate(SOURCES):
+    canvas = Image.new("RGBA", (496, 162), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((0, 0, 495, 89), fill=(48, 37, 28, 255),
+                   outline=(147, 122, 76, 255), width=2)
+    draw.rectangle((2, 2, 493, 87), outline=(77, 62, 42, 255))
+    for index, (label, key) in enumerate(ORDER):
         x = 4 + 53 * index
-        enabled = path is not None and label != "Border Rider"
-        image = Image.open(ASSETS / f"menu_{art_keys[index]}.png").convert("RGBA")
-        if not enabled:
-            image = ImageEnhance.Brightness(image).enhance(0.54)
-        canvas.alpha_composite(image, (x, 5))
-        title = label.replace(" ", "\n") if label in {"Fire Siphoner", "Icon Bearer", "Border Rider"} else label
-        # Tiny captions fit within the native 90-pixel strip and are not part of the source art.
-        lines = title.splitlines()
+        with Image.open(ASSETS / f"menu_{key}.png") as file:
+            canvas.alpha_composite(file.convert("RGBA"), (x, 3))
+        lines = label.split(" ") if len(label) > 11 else (label,)
         for j, line in enumerate(lines):
-            d.text((x + 25, 65 + j * 10), line, anchor="mm", font=font(9 if len(line) < 10 else 8),
-                   fill=(239, 221, 169, 255) if enabled else (142, 142, 142, 255))
-    # Auxiliary QA control; not a ninth troop slot.
-    d.rounded_rectangle((426, 52, 472, 81), radius=2, fill=(72, 60, 43, 255), outline=(139, 116, 77, 255))
-    d.text((449, 67), "Cheer", anchor="mm", font=font(11), fill=(240, 224, 180, 255))
-    d.text((4, 104), "BYZANTINE TROOPS  ·  native-size layout proof  ·  Border Rider placement pending",
-           font=font(11), fill=(224, 209, 174, 255))
+            draw.text((x + 25, 66 + j * 10), line, anchor="mm",
+                      font=font(8 if len(line) > 9 else 9), fill=(239, 221, 169, 255))
+    # Schematic adjacent native troop-type tabs. Only the spear shield is our
+    # real source art; other labels stand in for the game's protected UI images.
+    draw.text((5, 105), "Troop tabs (Byzantine after Bedouin):", font=font(11),
+              fill=(230, 215, 180, 255))
+    x0 = 245
+    for i, label in enumerate(("Crusader", "Arab", "Bedouin")):
+        x = x0 + 38 * i
+        draw.rectangle((x, 122, x + 29, 156), fill=(74, 62, 46, 255),
+                       outline=(139, 115, 73, 255), width=2)
+        draw.text((x + 15, 138), label[:2], anchor="mm", font=font(10),
+                  fill=(224, 203, 159, 255))
+    with Image.open(ASSETS / "tab_active.png") as file:
+        tab = file.convert("RGBA").resize((30, 35), Image.Resampling.LANCZOS)
+    canvas.alpha_composite(tab, (x0 + 114, 122))
+    draw.text((365, 104), "offline preview", font=font(9),
+              fill=(180, 169, 148, 255))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(OUT)
     print(OUT)

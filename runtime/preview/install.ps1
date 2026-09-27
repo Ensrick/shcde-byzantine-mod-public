@@ -173,6 +173,18 @@ foreach ($entry in $voiceManifest.entries) {
     }
 }
 Add-ToPlan $voicePack 'HopliteAudio\HopliteVoices.dat'
+$spearPack = Join-Path $preview 'out\audio\SpearImpacts.dat'
+$spearManifestPath = Join-Path $preview 'out\audio\SpearImpacts.json'
+if (Test-Path -LiteralPath $spearPack) {
+    if (-not (Test-Path -LiteralPath $spearManifestPath)) { throw "Spear impact manifest is missing: $spearManifestPath" }
+    $spearManifest = Get-Content -LiteralPath $spearManifestPath -Raw | ConvertFrom-Json
+    if ($spearManifest.pack_sha256.ToUpperInvariant() -ne (Get-Sha $spearPack) -or
+        [long]$spearManifest.pack_size -ne (Get-Item -LiteralPath $spearPack).Length -or
+        @($spearManifest.clips).Count -ne 4) {
+        throw 'Spear impact pack does not match its four-clip QA manifest.'
+    }
+    Add-ToPlan $spearPack 'SpearAudio\SpearImpacts.dat'
+}
 $unitSummaries = @()
 $hasTeamBase = $false
 foreach ($unit in $Units) {

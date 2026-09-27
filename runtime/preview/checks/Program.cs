@@ -190,6 +190,7 @@ internal static class Program
             using var addon = new Md(matches[0]);
             TypeDefinition events = addon.FindType("StrongholdStaticPreview", "GarrisonRecruitmentEvents");
             TypeDefinition receipt = addon.FindType("StrongholdStaticPreview", "GarrisonRecruitmentReceipt");
+            TypeDefinition providers = addon.FindType("StrongholdStaticPreview", "GarrisonRecruitmentProviderApi");
             bool published = events.GetEvents().Any(h =>
                 addon.Reader.GetString(addon.Reader.GetEventDefinition(h).Name) == "NativePurchaseReserved");
             var properties = receipt.GetProperties().Select(h =>
@@ -197,8 +198,11 @@ internal static class Program
             bool shape = new[] { "UnitKey", "NativeCarrier", "UnitId", "UnitGlobalId",
                 "OwnerPlayerId", "GarrisonId", "GarrisonGlobalId", "GoldPaid" }
                 .All(properties.Contains);
-            Report(published && shape,
-                "Installed Imperial Garrison add-on exposes the exact purchase receipt ABI");
+            var methods = providers.GetMethods().Select(h =>
+                addon.Reader.GetString(addon.Reader.GetMethodDefinition(h).Name)).ToHashSet();
+            Report(published && shape && methods.Contains("TryRegister") &&
+                methods.Contains("IsReady") && methods.Contains("Unregister"),
+                "Installed Imperial Garrison exposes the verified purchase and provider ABI");
         }
         catch (Exception ex) { Fail("Imperial Garrison receipt ABI unreadable: " + ex.Message); }
     }
