@@ -28,6 +28,9 @@ blood=c.bpy.data.objects['Sentinel_Death_Blood']
 for obj in (c.BOW_ORIGINAL,c.STRING_ORIGINAL,c.BOW,c.STRING,c.HELD,c.AXE,c.ARROW):obj.hide_render=True
 c.BACK.hide_render=False;c.QUIVER.hide_render=False
 bow.hide_render=string.hide_render=False
+sys.path.insert(0,str(c.HERE/'gear'))
+import sentinel_gear as sg  # the author's bow, arrows, axe and the helmet's steel (gear/NOTES.md); render-time only
+sg.dress()
 
 
 def camera(view,kind,ortho,ppm):

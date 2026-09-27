@@ -202,6 +202,11 @@ def _stow(ctx, unit, hip, javelins=3):
         out["bow"] = attach(ctx, src["Sentinel_Bow"], "spine_03", bow, "SM_Sentinel_Bow_Slung")
         out["bowstring"] = attach(ctx, src["Sentinel_Bowstring"], "spine_03", bow, "SM_Sentinel_Bowstring_Slung")
         # no hand axe: Sol's Sentinel shows it only in melee (art/sentinel/README.md, the action loadouts)
+        # the author's recurve bow, its string and arrows, and the helmet's steel (art/sentinel/gear/NOTES.md;
+        # SENTINEL_GEAR=procedural keeps Sol's props). Render-time only: nothing here saves a .blend.
+        sys.path.insert(0, str(ART / "sentinel" / "gear"))
+        import sentinel_gear
+        sentinel_gear.dress_stowed(out)
     return out
 
 

@@ -56,6 +56,10 @@ The same with `sentinel`, and with `sm_dig.py` / `dig_<unit>`. Add `build` to re
   and 0.10 m to his left of Sol's place, top turned 6 deg out, with the bow flat across it; the quiver
   at his right hip, 50 mm back and 60 mm out from Sol's place, clear of the lifted thigh and the
   shield's rim. No hand axe: Sol's Sentinel shows it only in melee.
+- **The Sentinel's gear (2026-09-27, sentinel-bow):** `_stow` hands his stowed kit to
+  `art/sentinel/gear/sentinel_gear.dress_stowed`, so the slung bow and its string are the author's recurve bow,
+  the quiver holds three of its arrows, and the helmet renders as steel (`art/sentinel/gear/NOTES.md`).
+  `SENTINEL_GEAR=procedural` keeps Sol's props.
 - The guide ladder in the renders is for review only.
 - Sol's `art/sentinel/` already has a Sentinel ladder fall (1f416f0, released bow); the one here is the
   shared fall rendered in the Sentinel's kit.

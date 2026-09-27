@@ -23,6 +23,9 @@ scene.world.color=(.25,.26,.28)
 ground=c.bpy.data.objects.get('Ground')
 if ground:ground.hide_render=True
 c.gear_core(low=True)
+sys.path.insert(0,str(c.HERE/'gear'))
+import sentinel_gear as sg  # the author's bow, arrows, axe and the helmet's steel (gear/NOTES.md); render-time only
+sg.dress()
 c.ac.play(c.RIG,c.bpy.data.actions['Sentinel_'+state.capitalize()])
 
 

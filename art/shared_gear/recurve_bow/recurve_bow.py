@@ -63,8 +63,7 @@ def mesh(part, variant="", frame=None):
         return base
     key = (part, variant, tuple(tuple(round(v, 9) for v in row) for row in frame))
     if key not in _FRAMED:
-        me = base.copy()
-        me.name = f"{base.name}_Framed"
+        me = base.copy()                # (named base.001 and on: the identity renderer strips the suffix to know it)
         me.transform(frame)
         _FRAMED[key] = me
     return _FRAMED[key]

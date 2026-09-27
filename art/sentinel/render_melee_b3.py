@@ -45,6 +45,9 @@ bpy.data.objects['Sentinel_Hand_Axe'].hide_render = False
 bpy.data.objects['Sentinel_Hip_Quiver'].hide_render = False
 ac.play(shield, bpy.data.actions['Sentinel_Shield_Held_Melee_Path'])
 ac.play(rig, bpy.data.actions['Sentinel_Melee'])
+sys.path.insert(0, str(HERE / 'gear'))
+import sentinel_gear as sg  # noqa: E402  (the author's bow, arrows, axe and the helmet's steel; render-time only)
+sg.dress()
 
 review = HERE / 'review'
 work = HERE / '_work' / 'melee_b3'

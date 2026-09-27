@@ -42,3 +42,10 @@ hand holds their centre at hip height, with the bow upright beside the leg and
 a small cyclic arm swing. The older carry pair remains for the idle and death
 states. `render_core.py` selects the low pair for walk and run; its sheets and
 movies in `review/` replace the fourth-list walk and run reviews.
+
+The author's gear (2026-09-27): every render script here, `b3/build_shot.py`
+and the shared dig, ladder and fall dress the Sentinel at render time with the
+author's recurve bow and arrows, iedalton's hand axe and a steel helmet
+(`gear/sentinel_gear.py`; `gear/NOTES.md`). The bows Sol held on the older B2
+palm socket are turned onto the B3 fist there. `Sentinel_Actions.blend` itself
+is unchanged, and `SENTINEL_GEAR=procedural` renders Sol's props.

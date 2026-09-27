@@ -235,11 +235,8 @@ class Sentinel:
                 o.hide_render = o.hide_viewport = True
         self.bow.hide_render = self.bow.hide_viewport = False
         self.ends, self.brace, self.arrow_pass = STRING_ENDS, BRACE, Vector((0.0, 0.0, ARROW_PASS))
-        if MODEL:                                          # the author's recurve bow (never saved: this file is read only)
-            sg.use_bow(self.bow)
-            sg.use_arrow(self.arrow)
-            if sg.GEAR["quiver"] == "model":
-                sg.use_quiver(self.quiver)
+        if MODEL:                                          # the author's gear (never saved: this file is read only)
+            sg.dress()                                     # the bow, arrows, quiver, axe and the helmet's steel
             self.ends, self.brace = sg.string_nocks(), sg.brace()      # (bow space is this script's bow frame)
         self.quiver_rest = self.H.inverted() @ self.quiver.matrix_world
         self.pelvis_rest = self.pose0.m["pelvis"].copy()
@@ -550,6 +547,47 @@ class Sentinel:
         nock = fist if spec["right"][0] == "string" else bow @ Vector((0.0, -self.brace, 0.0))
         return {"bow": bow, "arrow": arrow, "nock": nock}
 
+    # ------------------------------------------------------------------ one height, one frame (main() and the atlas)
+    def solve(self, height, prm):
+        """The height's frames in order, each {"block", "phase", "spec", "pose", "rep", "bow", "arrow", "nock"}: the
+        body, both arms solved over the sequence, and the props; for the model, the arrow's rest found on the way.
+        runtime/preview/tools/unit_sentinel.py builds the atlas's shot frames from this and show()."""
+        phases = shot_phases(height)
+        poses, body_reps = [], []
+        for _b, _p, spec, pitch in phases:
+            pose, rep = self.body_pose(spec, pitch)
+            poses.append(pose)
+            body_reps.append(rep)
+        bows, draw_pts, reps = self.solve_arms(phases, poses, prm)
+        rest_rep = None
+        if MODEL:                                      # the arrow's crossing: on the fist, beside the riser
+            full = next(i for i, (b, p, _s, _pt) in enumerate(phases) if (b, p) == ("draw", 8))
+            self.arrow_pass, rest_rep = self.arrow_rest(poses[full], bows[full])
+        frames = []
+        for (block, phase, spec, pitch), pose, bow, (point, _z), rep, brep in zip(phases, poses, bows, draw_pts, reps,
+                                                                                   body_reps):
+            f = {"block": block, "phase": phase, "pose": pose, "rep": {**rep, **brep}, "spec": spec}
+            f.update(self.props(pose, spec, bow, point, prm, pitch))
+            frames.append(f)
+        return frames, rest_rep
+
+    def show(self, f):
+        """One of solve()'s frames on the scene: the pose, the bow, the arrow, and the string rebuilt through the
+        nocking point (for the model, over the recurves while slack, straight to the tips once drawn)."""
+        self.apply(f["pose"])
+        self.bow.matrix_basis = self.H @ f["bow"] @ SOL_BOW
+        self.arrow.hide_render = f["arrow"] is None
+        if f["arrow"] is not None:
+            self.arrow.matrix_basis = self.H @ f["arrow"] @ SOL_ARROW
+        if MODEL:
+            pts, k = self.string_points(f["bow"].inverted() @ f["nock"])
+            world = self.H @ f["bow"]
+            br.replace_mesh(self.string, string_bm([world @ p for p in pts], k, world.to_3x3() @ Vector((1.0, 0.0, 0.0))))
+        else:
+            top, bottom = (self.H @ f["bow"] @ e for e in STRING_ENDS)
+            br.replace_mesh(self.string, br.string_mesh(top, self.H @ f["nock"], bottom))
+        bpy.context.view_layer.update()
+
     # ------------------------------------------------------------------ the model's string and arrow rest
     def string_points(self, nock):
         """The model's string (bow frame) from the upper string nock over the recurve to the nocking point `nock`
@@ -708,39 +746,11 @@ def main():
     prm = sen.search_grip(base, base_poses)
     print("## grip chosen", prm)
     for height in heights:
-        phases = shot_phases(height)
-        poses, body_reps = [], []
-        for _b, _p, spec, pitch in phases:
-            pose, rep = sen.body_pose(spec, pitch)
-            poses.append(pose)
-            body_reps.append(rep)
-        bows, draw_pts, reps = sen.solve_arms(phases, poses, prm)
-        rest_rep = None
-        if MODEL:                                      # the arrow's crossing: on the fist, beside the riser
-            full = next(i for i, (b, p, _s, _pt) in enumerate(phases) if (b, p) == ("draw", 8))
-            sen.arrow_pass, rest_rep = sen.arrow_rest(poses[full], bows[full])
-            print("## arrow rest", rest_rep)
-        frames = []
-        for (block, phase, spec, pitch), pose, bow, (point, _z), rep, brep in zip(phases, poses, bows, draw_pts, reps, body_reps):
-            f = {"block": block, "phase": phase, "pose": pose, "rep": {**rep, **brep}, "spec": spec}
-            f.update(sen.props(pose, spec, bow, point, prm, pitch))
-            frames.append(f)
+        frames, rest_rep = sen.solve(height, prm)
+        print("## arrow rest", rest_rep)
 
         def show(i, frames=frames):
-            f = frames[i]
-            sen.apply(f["pose"])
-            sen.bow.matrix_basis = sen.H @ f["bow"] @ SOL_BOW
-            sen.arrow.hide_render = f["arrow"] is None
-            if f["arrow"] is not None:
-                sen.arrow.matrix_basis = sen.H @ f["arrow"] @ SOL_ARROW
-            if MODEL:                                  # over the recurves while slack, straight to the tips once drawn
-                pts, k = sen.string_points(f["bow"].inverted() @ f["nock"])
-                world = sen.H @ f["bow"]
-                br.replace_mesh(sen.string, string_bm([world @ p for p in pts], k, world.to_3x3() @ Vector((1.0, 0.0, 0.0))))
-            else:
-                top, bottom = (sen.H @ f["bow"] @ e for e in STRING_ENDS)
-                br.replace_mesh(sen.string, br.string_mesh(top, sen.H @ f["nock"], bottom))
-            bpy.context.view_layer.update()
+            sen.show(frames[i])
 
         # checks
         labels = [f"{f['block']} {f['phase']}" for f in frames]

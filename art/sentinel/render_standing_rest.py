@@ -46,6 +46,9 @@ for name in ('Sentinel_Arrow', 'Sentinel_Shield_Held',
 bow.hide_render = string.hide_render = False
 bpy.data.objects['Sentinel_Shield_Back'].hide_render = False
 bpy.data.objects['Sentinel_Hip_Quiver'].hide_render = False
+sys.path.insert(0, str(HERE / 'gear'))
+import sentinel_gear as sg  # noqa: E402  (the author's bow, arrows, axe and the helmet's steel; render-time only)
+sg.dress()
 
 review = HERE / 'review'
 work = HERE / '_work' / 'standing_rest'
