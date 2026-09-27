@@ -44,11 +44,11 @@ namespace ByzantineUnits
     {
         internal UnitVariant(int index, string key, string loadout, string unit, string label,
             string manifestUnit, string carrier, string chimpName, int chimp, string mapperName, int mapper,
-            CarrierFile file, string folder)
+            CarrierFile file, string folder, IdleClip[] idleClips = null)
         {
             Index = index; Key = key; Loadout = loadout; Unit = unit; Label = label;
             ManifestUnit = manifestUnit; Carrier = carrier; ChimpName = chimpName; Chimp = chimp;
-            MapperName = mapperName; Mapper = mapper; File = file; Folder = folder;
+            MapperName = mapperName; Mapper = mapper; File = file; Folder = folder; IdleClips = idleClips;
             Sources = new[] { "identity_units/" + folder, "units/" + folder };
         }
 
@@ -81,6 +81,13 @@ namespace ByzantineUnits
         /// never a mix; button.png comes from that folder too, or from the other when it has none.
         /// </summary>
         public string[] Sources { get; }
+        /// <summary>
+        /// Occasional relaxed-idle clips packed above the carrier's own slots (RelaxedIdle,
+        /// IDLE_CLIPS.md); null for every variant without them.
+        /// </summary>
+        public IdleClip[] IdleClips { get; }
+        /// <summary>Highest slot this variant's atlas may use: the carrier's last, or the last clip slot.</summary>
+        public int MaxArtSlot => IdleClips == null || IdleClips.Length == 0 ? File.MaxSlot : IdleClips[IdleClips.Length - 1].Last;
 
         /// <summary>Human-readable name for logs: "Varangian (danish_axe)".</summary>
         public string DisplayName => Loadout == null ? Unit : Unit + " (" + Loadout + ")";
@@ -108,6 +115,15 @@ namespace ByzantineUnits
             new SlotBlock("idle, no javelin", 1240, 1495), new SlotBlock("throw", 1496, 1751),
             new SlotBlock("death 111", 1752, 1943), new SlotBlock("death 114-116", 1944, 2135),
             new SlotBlock("death 113", 2172, 2363), new SlotBlock("fall from ladder", 2364, 2427));
+
+        // IDLE_CLIPS.md: the Vanguard's occasional relaxed-idle clips, one 32-phase, eight-facing
+        // block each, packed from 2428, one past the Skirmisher's last slot.
+        internal static readonly IdleClip[] VanguardIdleClips =
+        {
+            new IdleClip("javelin spin", IdleKit.Javelin, 2428),
+            new IdleClip("glance at the sword", IdleKit.Sword, 2684),
+            new IdleClip("practice swing", IdleKit.Sword, 2940),
+        };
 
         // CARRIER_ARCHER.md, "Slot map".
         internal static readonly CarrierFile Archer = new CarrierFile("body_archer", "GM_BODY_ARCHER", 18, 1751,
@@ -153,7 +169,7 @@ namespace ByzantineUnits
         {
             new UnitVariant(0, "byzantine:vanguard", null, "Vanguard", "Vanguard", "Vanguard",
                 "Bedouin Skirmisher", "CHIMP_TYPE_BEDOUIN_SKIRMISHER", 82, "MAPPER_PEOPLE_BEDOUIN_SKIRMISHER", 404,
-                Skirmisher, "Vanguard"),
+                Skirmisher, "Vanguard", VanguardIdleClips),
             new UnitVariant(1, "byzantine:sentinel", null, "Sentinel", "Sentinel", "Sentinel",
                 "Archer", "CHIMP_TYPE_ARCHER", 22, "MAPPER_PEOPLE_ARCHERS", 270,
                 Archer, "Sentinel"),

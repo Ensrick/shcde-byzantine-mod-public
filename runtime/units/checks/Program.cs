@@ -48,6 +48,7 @@ internal static class Program
         CheckEditorMenu(units);
         CheckIdentities();
         CheckSlotRemap();
+        CheckRelaxedIdle();
         CheckCataphractWeaponSlots();
         CheckEditorCheer();
         CheckSeparation(units);
@@ -353,6 +354,166 @@ internal static class Program
         Report(covered, "Every request a remap can move is one the sprite route re-checks when the AI state or facing changes");
     }
 
+    // The Vanguard's occasional relaxed-idle clips (RelaxedIdle, IDLE_CLIPS.md).
+    private static void CheckRelaxedIdle()
+    {
+        UnitVariant vanguard = UnitCatalog.Variants.Single(x => x.Key == "byzantine:vanguard");
+        IdleClip[] clips = vanguard.IdleClips;
+        bool layout = clips != null && clips.Length == 3 && vanguard.File.MaxSlot == 2427 && clips[0].First == 2428 &&
+            clips[0].Kit == IdleKit.Javelin && clips[1].Kit == IdleKit.Sword && clips[2].Kit == IdleKit.Sword &&
+            vanguard.MaxArtSlot == 3195;
+        for (int i = 0; layout && i < clips.Length; i++)
+            layout &= clips[i].Last - clips[i].First + 1 == 256 && (i == 0 || clips[i].First == clips[i - 1].Last + 1) &&
+                clips[i].Slot(1, 0) == clips[i].First && clips[i].Slot(32, 7) == clips[i].Last;
+        Report(layout, "Relaxed idle: the Vanguard's clips fill whole 32-phase, 8-facing blocks from 2428: javelin spin " +
+            "2428-2683, glance at the sword 2684-2939, practice swing 2940-3195");
+        Report(UnitCatalog.Variants.Where(x => !ReferenceEquals(x, vanguard)).All(x => x.IdleClips == null && x.MaxArtSlot == x.File.MaxSlot),
+            "Relaxed idle: no other variant has clips or art slots above its carrier's");
+        if (!layout) return;
+
+        bool loopB = true;
+        for (int slot = 0; slot <= 2427; slot++)
+        {
+            bool javelin = slot >= 984 && slot <= 1239, sword = slot >= 1240 && slot <= 1495;
+            int phase = javelin ? (slot - 976) / 8 : sword ? (slot - 1232) / 8 : 0;
+            bool got = RelaxedIdle.IsLoopB(slot, out IdleKit kit, out bool seam);
+            loopB &= got == (phase >= 17) && (!got || (kit == (javelin ? IdleKit.Javelin : IdleKit.Sword) && seam == (phase == 17)));
+        }
+        Report(loopB, "Relaxed idle: loop B is phases 17-32 of both idle kits (1112-1239 with the javelin, 1368-1495 " +
+            "without), and its seam is phase 17");
+
+        IdleClip spin = clips[0];
+        Func<int, Func<int, bool>> upTo = phases => s => s >= spin.First && s < spin.First + 8 * phases;
+        bool measure = RelaxedIdle.MeasureLength(spin, upTo(32)) == 32 && RelaxedIdle.MeasureLength(spin, upTo(24)) == 24 &&
+            RelaxedIdle.MeasureLength(spin, upTo(16)) == 16 && RelaxedIdle.MeasureLength(spin, upTo(15)) == 0 &&
+            RelaxedIdle.MeasureLength(spin, _ => false) == 0 &&
+            RelaxedIdle.MeasureLength(spin, s => upTo(24)(s) && s != spin.Slot(9, 5)) == 0 &&
+            RelaxedIdle.MeasureLength(spin, s => upTo(20)(s) || s == spin.Slot(30, 0)) == 0 &&
+            RelaxedIdle.MeasureLength(clips[1], upTo(32)) == 0;
+        Report(measure, "Relaxed idle: a clip plays only when phases 1-N (N 16-32) are complete in all 8 facings; a gap, a " +
+            "stray later frame or fewer than 16 phases turn it off, and no clip counts another's frames");
+
+        // A relaxed unit: the game requests loop B, one new image per phase, and each image steps the clock.
+        static int Request(IdleKit kit, int phase, int facing) => (kit == IdleKit.Javelin ? 976 : 1232) + 8 * phase + facing;
+        int[] lengths = { 24, 16, 32 };
+        bool seams = true, order = true, timing = true, kits = true, recheck = true, bothSword = false;
+        var firstStarts = new HashSet<int>();
+        int starts = 0;
+        foreach (IdleKit kit in new[] { IdleKit.Javelin, IdleKit.Sword })
+            for (int global = 1; global <= 40; global++)
+            {
+                var s = default(RelaxedIdle.State);
+                int facing = global & 7, lastEnd = -1, clip = -1, shown = 0;
+                var seen = new bool[clips.Length];
+                for (int pass = 0; pass < 300; pass++)
+                    for (int phase = 17; phase <= 32; phase++)
+                    {
+                        int request = Request(kit, phase, facing);
+                        RelaxedIdle.Advance(ref s, clips, lengths, request, RelaxedIdle.RelaxedState, global);
+                        int art = RelaxedIdle.ArtSlot(s, clips, lengths, request, RelaxedIdle.RelaxedState);
+                        recheck &= art == request || s.IsPlaying;
+                        if (art == request)
+                        {
+                            if (clip >= 0)
+                            {
+                                // The clip gave way to loop B: only on a seam, and only after its last phase.
+                                order &= phase == 17 && shown == lengths[clip];
+                                clip = -1;
+                                lastEnd = pass;
+                            }
+                            continue;
+                        }
+                        int c = Array.FindIndex(clips, x => art >= x.First && art <= x.Last);
+                        int p = c < 0 ? 0 : (art - clips[c].First) / 8 + 1;
+                        kits &= c >= 0 && clips[c].Kit == kit && (art - clips[c].First) % 8 == facing;
+                        if (clip < 0)
+                        {
+                            seams &= phase == 17 && p == 1;
+                            int waited = pass - Math.Max(lastEnd, 0);
+                            timing &= waited >= RelaxedIdle.MinWaitPasses && waited <= RelaxedIdle.MaxWaitPasses;
+                            if (lastEnd < 0) firstStarts.Add(pass);
+                            clip = c;
+                            shown = 1;
+                            starts++;
+                            if (c >= 0) seen[c] = true;
+                        }
+                        else
+                        {
+                            order &= c == clip && (p == shown + 1 || (p == shown && shown == lengths[clip]));
+                            shown = p;
+                        }
+                    }
+                if (kit == IdleKit.Sword) bothSword |= seen[1] && seen[2];
+            }
+        Report(seams && order && recheck, "Relaxed idle: a clip starts only on loop B's seam with its phase 1, plays its " +
+            "phases in order, holds its last phase until the next seam and then gives way to loop B; every clip frame is re-checked each frame");
+        Report(timing && starts > 1000, $"Relaxed idle: {starts} simulated clips each start after {RelaxedIdle.MinWaitPasses}-" +
+            $"{RelaxedIdle.MaxWaitPasses} passes of loop B (6-16 s) since the last clip or since the unit relaxed");
+        Report(kits && bothSword, "Relaxed idle: the javelin kit plays only the javelin spin and the sword kit both sword clips, " +
+            "each in the facing the game requests");
+        Report(firstStarts.Count >= 4, $"Relaxed idle: 80 units that relax together play their first clips on {firstStarts.Count} different passes");
+
+        List<int> Trace(int global)
+        {
+            var s = default(RelaxedIdle.State);
+            var drawn = new List<int>();
+            for (int pass = 0; pass < 60; pass++)
+                for (int phase = 17; phase <= 32; phase++)
+                {
+                    int request = Request(IdleKit.Sword, phase, 3);
+                    RelaxedIdle.Advance(ref s, clips, lengths, request, RelaxedIdle.RelaxedState, global);
+                    drawn.Add(RelaxedIdle.ArtSlot(s, clips, lengths, request, RelaxedIdle.RelaxedState));
+                }
+            return drawn;
+        }
+        Report(Trace(77).SequenceEqual(Trace(77)) && !Trace(77).SequenceEqual(Trace(78)),
+            "Relaxed idle: a unit's clips depend only on its global ID and its own requests");
+
+        var t = default(RelaxedIdle.State);
+        int request2 = 0;
+        for (int step = 0; !t.IsPlaying && step < 16 * 20; step++)
+        {
+            request2 = Request(IdleKit.Javelin, 17 + step % 16, 2);
+            RelaxedIdle.Advance(ref t, clips, lengths, request2, RelaxedIdle.RelaxedState, 5);
+        }
+        int swordRequest = Request(IdleKit.Sword, 18, 2);
+        bool stops = t.IsPlaying && RelaxedIdle.ArtSlot(t, clips, lengths, request2, RelaxedIdle.RelaxedState) != request2 &&
+            RelaxedIdle.ArtSlot(t, clips, lengths, request2, SlotRemap.EffectiveState(0, RelaxedIdle.RelaxedState)) != request2 &&
+            RelaxedIdle.ArtSlot(t, clips, lengths, request2, 8) == request2 && RelaxedIdle.ArtSlot(t, clips, lengths, request2, 7) == request2 &&
+            RelaxedIdle.ArtSlot(t, clips, lengths, swordRequest, RelaxedIdle.RelaxedState) == swordRequest;
+        RelaxedIdle.State alert = t, kitChange = t, walk = t;
+        RelaxedIdle.Advance(ref alert, clips, lengths, Request(IdleKit.Javelin, 18, 2), 8, 5);
+        RelaxedIdle.Advance(ref kitChange, clips, lengths, swordRequest, RelaxedIdle.RelaxedState, 5);
+        RelaxedIdle.Advance(ref walk, clips, lengths, 300, RelaxedIdle.RelaxedState, 5);
+        stops &= !alert.IsPlaying && !kitChange.IsPlaying && !walk.IsPlaying;
+        Report(stops, "Relaxed idle: alert (8), celebrate (7), a kit change or any other request stops a clip at once; " +
+            "the update a unit spends deciding in state 0 keeps it");
+
+        bool off = true;
+        foreach (int[] set in new[] { new[] { 0, 0, 0 }, new[] { 0, 16, 32 } })
+            for (int global = 1; global <= 10; global++)
+            {
+                var s = default(RelaxedIdle.State);
+                for (int pass = 0; pass < 100; pass++)
+                    for (int phase = 17; phase <= 32; phase++)
+                    {
+                        int request = Request(IdleKit.Javelin, phase, 1);
+                        RelaxedIdle.Advance(ref s, clips, set, request, RelaxedIdle.RelaxedState, global);
+                        off &= RelaxedIdle.ArtSlot(s, clips, set, request, RelaxedIdle.RelaxedState) == request;
+                    }
+            }
+        var bare = default(RelaxedIdle.State);
+        RelaxedIdle.Advance(ref bare, null, null, 1112, RelaxedIdle.RelaxedState, 1);
+        off &= !bare.IsPlaying && RelaxedIdle.ArtSlot(bare, null, null, 1112, RelaxedIdle.RelaxedState) == 1112;
+        Report(off, "Relaxed idle: a kit whose clips are missing, or a unit without clips, keeps the native loop B");
+
+        string line = RelaxedIdle.Describe("Vanguard", clips, new[] { 24, 0, 0 },
+            s => (s >= spin.First && s < spin.First + 8 * 24) || s == clips[1].First + 20);
+        Report(line.Contains("javelin spin 24 phases") && line.Contains("glance at the sword incomplete, so off") &&
+            line.Contains("practice swing not in the atlas"),
+            "Relaxed idle: the startup log line gives each clip's phases, or says it is incomplete or not in the atlas");
+    }
+
     private static bool Rejects(byte[] data)
     {
         try { new UnitIdentities().Load(data); return false; }
@@ -633,9 +794,14 @@ internal static class Program
                sprites.Contains("SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt)") &&
                sprites.Contains("(!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot]"),
             "Sprite hook shows one private idle frame on an armed editor cursor and remaps only live tagged units");
-        Report(sprites.Contains("binding.Drawn && SlotRemap.MayRemap(binding.File, binding.Image - 1) && RemapChanged(binding)") &&
+        Report(sprites.Contains("binding.Drawn && (SlotRemap.MayRemap(binding.File, binding.Image - 1) || binding.Idle.IsPlaying) &&") &&
+               sprites.Contains("RemapChanged(binding))") &&
                sprites.Contains("binding.DrawnArtSlot = artSlot;"),
-            "A shown remappable request is repainted when the unit's AI state changes the remap (same image, no native repaint)");
+            "A shown remappable request or idle clip is repainted when the unit's AI state changes the choice (same image, no native repaint)");
+        Report(sprites.Contains("newImage = !binding.HasFrame || binding.File != file || binding.Image != image;") &&
+               sprites.Contains("if (newImage) RelaxedIdle.Advance(ref binding.Idle,") &&
+               sprites.Contains("RelaxedIdle.ArtSlot(binding.Idle, live.IdleClips, art.IdleClipLengths, binding.Image - 1, owner)"),
+            "Relaxed idle clips step only on a new native image (our repaints replay the same one), and the re-check asks without stepping");
         Report(sprites.Contains("TryDrawStockCheer(renderer, binding, file, image - 1, alternateFrame)") &&
                sprites.Contains("if (!ReferenceEquals(renderer.sprite, native)) return;") &&
                sprites.Contains("binding.CheerDrawn = cheer;"),
@@ -728,7 +894,9 @@ internal static class Program
                 Report(cursorIdle >= 0 && normal.Contains(cursorIdle),
                     $"{v.DisplayName}: editor ghost idle slot {cursorIdle} exists in the verified private atlas");
                 Report(true, $"{v.DisplayName}/{v.File.Name}: {normal.Count} frames + {alternate} in-betweens on {m.Pages.Count} page(s), " +
-                    $"slots {normal.Min}-{normal.Max} of 0-{v.File.MaxSlot}; manifest and SHA-256 verified");
+                    $"slots {normal.Min}-{normal.Max} of 0-{v.MaxArtSlot}" +
+                    (v.IdleClips == null ? "" : $" (carrier 0-{v.File.MaxSlot}, idle clips {v.IdleClips[0].First}-{v.MaxArtSlot})") +
+                    "; manifest and SHA-256 verified");
                 string ranges = Ranges(normal);
                 string blocks = string.Join("; ", v.File.Blocks.Select(b =>
                 {
@@ -736,6 +904,22 @@ internal static class Program
                     return b.Name + " " + (have == size ? "full" : have == 0 ? "native" : $"partial {have}/{size}");
                 }));
                 blocks += "; " + TeamMaskChecks.Check(atlas, v.DisplayName, Report);
+                if (v.IdleClips != null)
+                {
+                    // IDLE_CLIPS.md: a clip may be absent, but one that is present must be whole.
+                    Report(!verified.Frames.Any(f => f.Alternate && f.Slot > v.File.MaxSlot),
+                        $"{v.DisplayName}: the relaxed idle clips have no in-between frames");
+                    foreach (IdleClip clip in v.IdleClips)
+                    {
+                        int clipFrames = normal.Count(s => s >= clip.First && s <= clip.Last);
+                        int length = RelaxedIdle.MeasureLength(clip, normal.Contains);
+                        if (clipFrames > 0)
+                            Report(length > 0, $"{v.DisplayName}: relaxed idle clip '{clip.Name}' ({clip.First}-{clip.Last}) " +
+                                (length > 0 ? $"is complete, {length} phases x 8 facings" :
+                                    $"is incomplete ({clipFrames} frames): phases 1-N, N 16-32, in all 8 facings"));
+                        blocks += $"; idle clip {clip.Name} " + (clipFrames == 0 ? "absent" : length > 0 ? $"{length} phases" : "incomplete");
+                    }
+                }
                 Console.WriteLine($"INFO {v.DisplayName}: team colour '{m.TeamColour ?? "not stated"}'; slots {ranges}");
                 Console.WriteLine($"INFO {v.DisplayName} blocks: {blocks}");
                 Console.WriteLine($"COVER\t{v.Index}\t{v.DisplayName}\tart\t{normal.Count}\t{alternate}\t{ranges}\t{blocks}");

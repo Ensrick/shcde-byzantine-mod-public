@@ -1,5 +1,29 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.21 (2026-09-27)
+
+- **Occasional relaxed-idle clips for the Vanguard** (`src/RelaxedIdle.cs`, `IDLE_CLIPS.md`).
+  - In the relaxed idle (Skirmisher state 11) a tagged Vanguard now and then plays a clip: the
+    javelin spin with the javelin kit, or the glance at the sword or the practice swing with the
+    sword kit.
+  - A clip starts at the seam of idle loop B and holds its last pose until the next seam.
+  - A unit waits 3-8 loop passes (6-16 s) between clips. The waits and picks come from its global
+    ID, and nothing is saved.
+  - Alert, a kit change or any other request stops a clip at once.
+  - Inert for now: no clip frames exist yet, so the Vanguard still plays loop B.
+- The Vanguard's atlas may now hold slots 2428-3195 above the carrier's 2427, one 32-phase,
+  8-facing block per clip. The loader accepts them for the Vanguard only.
+- The offline checks cover:
+  - the layout and the schedule, simulated over 80 units and 300 passes;
+  - clips stopping, and falling back to loop B;
+  - clips reported per atlas as absent, whole or incomplete (incomplete fails).
+- Not installed. The lead asks the author before any install.
+- Also in this version: other agents' commits after 0.1.20 that kept the version number.
+  - c6ccf45: the native page sound on the Byzantine editor tab.
+  - 5b27d8b: the polished spear-shield tab images.
+  - 57bebf7: Cataphract appearances balanced over saved 56-unit cycles.
+  - b794563: a check of the Cataphract gold atlases' provenance before install.
+
 ## 0.1.20 (2026-09-27)
 
 - The Byzantine tab's unit pictures (`assets\menu_*.png`) are regenerated from the rebuilt art with

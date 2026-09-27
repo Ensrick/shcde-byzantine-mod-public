@@ -9,7 +9,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-27): version 0.1.20 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-27): version 0.1.21 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -43,7 +43,7 @@ from `spriteLoader.addGMFile` in the game's IL.
 
 | Button | Saved key (+ loadout) | Carrier | Unit type | Editor tool | Sprite file | Slots | Art folder (under identity_units/ or units/) |
 |---|---|---|---|---|---|---|---|
-| Vanguard | `byzantine:vanguard` | Bedouin Skirmisher | 82 `CHIMP_TYPE_BEDOUIN_SKIRMISHER` | 404 `MAPPER_PEOPLE_BEDOUIN_SKIRMISHER` | 212 `body_skirmisher` | 0-2427 | `Vanguard/` |
+| Vanguard | `byzantine:vanguard` | Bedouin Skirmisher | 82 `CHIMP_TYPE_BEDOUIN_SKIRMISHER` | 404 `MAPPER_PEOPLE_BEDOUIN_SKIRMISHER` | 212 `body_skirmisher` | 0-2427, plus idle clips 2428-3195 | `Vanguard/` |
 | Sentinel | `byzantine:sentinel` | Archer | 22 `CHIMP_TYPE_ARCHER` | 270 `MAPPER_PEOPLE_ARCHERS` | 18 `body_archer` | 0-1751 | `Sentinel/` |
 | Fire Siphoner | `byzantine:fire_siphoner` | Arabian grenadier | 76 `CHIMP_TYPE_ARAB_GRENADIER` | 356 `MAPPER_PEOPLE_ARAB_GRENADIER` | 196 `body_arab_grenadier` | 0-1255 | `FireSiphoner/` |
 | Cataphract | `byzantine:cataphract` | Knight | 28 `CHIMP_TYPE_KNIGHT` | 276 `MAPPER_PEOPLE_KNIGHTS` | 44 `body_knight` | 0-1823 | `Cataphract/` |
@@ -118,6 +118,25 @@ again each frame and repainted when its state changes the choice. State 0, where
 decide their next state, writes no image (ArcherUpdate DEC:183387-183510, KnightUpdate
 DEC:188285-188314), so the state before it keeps owning the image on show; otherwise the end of
 every cheer pass would flip the last frame for the update the unit spends deciding.
+
+### Vanguard relaxed-idle clips (src/RelaxedIdle.cs)
+
+In the relaxed idle (Skirmisher state 11) a tagged Vanguard now and then plays a short clip:
+- the javelin spin with the javelin kit;
+- the glance at the sword or the practice swing with the sword kit.
+
+How the clips are scheduled:
+- Each clip starts at the seam of the carrier's idle loop B and holds its last pose until the next
+  seam.
+- A unit waits 3-8 loop passes (6-16 s) between clips. The waits and picks come from its global ID.
+- Only a new native image steps a unit's clock, and nothing is saved.
+- Alert, a kit change or any other request stops a clip, and the same per-frame re-check as the
+  celebrate corrections repaints it.
+
+The clips live in slots 2428-3195 of the Vanguard atlas, above the carrier's 2427. The loader
+accepts those slots for the Vanguard only. [IDLE_CLIPS.md](IDLE_CLIPS.md) has the slot layout,
+the splice rule for the animation and the rules for the atlas build. No clip frames exist yet, so
+the relaxed idle plays loop B as before.
 
 ## How the identity route works
 
@@ -241,10 +260,12 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.20 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.21 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
-reload `Loaded N Byzantine unit identities`.
+reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`
+with each clip's phases or `not in the atlas`, and `first relaxed idle clip '<clip>' drawn` the
+first time each clip plays.
 
 ## Not verified yet
 
@@ -254,6 +275,7 @@ coexistence with ByzantinePreview installed alongside. Tags follow global unit I
 Expansion mod's tests showed surviving an editor save and reload; whether a game started from the
 map keeps them is unknown. If it renumbers them, other units of the same carrier type could show
 our art, so check that only the units placed with our buttons do. The Varangian voice has not been
-heard in game: which moments speak, the volume, and that ordinary Swordsmen stay native. The offline
+heard in game: which moments speak, the volume, and that ordinary Swordsmen stay native. The Vanguard's
+relaxed-idle clips have no frames yet; their schedule is proved only in the offline simulation. The offline
 checks prove only the catalog, the save format, the game and Script Extender members, the built DLL's
 references, the atlases and the voice route's tables and pack.

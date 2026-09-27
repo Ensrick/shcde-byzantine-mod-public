@@ -104,6 +104,9 @@ namespace ByzantineUnits
                         throw new ArgumentOutOfRangeException(nameof(art), $"GM {gm} is outside the hook's table.");
                     artByVariant[entry.Variant.Index] = entry;
                     coveredFile[gm] = true;
+                    if (entry.IdleClipLengths != null)
+                        log.LogInfo(RelaxedIdle.Describe(entry.Variant.DisplayName, entry.Variant.IdleClips,
+                            entry.IdleClipLengths, entry.HasFrameAt));
                 }
                 MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
                     BindingFlags.Public | BindingFlags.Static, null,
@@ -135,9 +138,10 @@ namespace ByzantineUnits
                                 chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
                             return;
                         }
-                        // A celebrate remap follows the live AI state, but the game does not repaint while
-                        // the image number stays the same, so repaint when the remap decision changes.
-                        if (binding.Drawn && SlotRemap.MayRemap(binding.File, binding.Image - 1) && RemapChanged(binding))
+                        // A celebrate remap or an idle clip follows the live AI state, but the game does not
+                        // repaint while the image number stays the same, so repaint when the decision changes.
+                        if (binding.Drawn && (SlotRemap.MayRemap(binding.File, binding.Image - 1) || binding.Idle.IsPlaying) &&
+                            RemapChanged(binding))
                             SpriteMapping.SetBodySprite(chimp.sprRenderer, binding.File, binding.Image, binding.Colour,
                                 binding.Alternate, binding.ChopFeet, binding.Transparency);
                     }
@@ -345,6 +349,11 @@ namespace ByzantineUnits
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
             if (live.Key == "byzantine:cataphract")
                 artSlot = CataphractWeaponSlots.ArtSlot(artSlot, drawnAppearance.Weapon, art.HasFrameAt);
+            if (art.IdleClipLengths != null)
+            {
+                int clipSlot = RelaxedIdle.ArtSlot(binding.Idle, live.IdleClips, art.IdleClipLengths, binding.Image - 1, owner);
+                if (clipSlot != binding.Image - 1) artSlot = clipSlot;
+            }
             return artSlot != binding.DrawnArtSlot;
         }
 
@@ -359,8 +368,11 @@ namespace ByzantineUnits
         {
             original(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
             Binding binding = null;
+            bool newImage = false;
             if (!ReferenceEquals(renderer, null) && bindings.TryGetValue(renderer, out binding))
             {
+                // Our own repaints replay the recorded request; only a new image steps idle clips.
+                newImage = !binding.HasFrame || binding.File != file || binding.Image != image;
                 // Record every native paint, covered or not, so a later refresh can never replay a
                 // stale request onto a renderer the game has reused for another sprite file.
                 binding.File = file; binding.Image = image; binding.Colour = colour;
@@ -423,6 +435,16 @@ namespace ByzantineUnits
                     EditorCheerSequence.TrySlot(file, slot, CheerUpdate(), facing, out cheerSlot);
                 int artSlot = ghost ? EditorGhostFrame.IdleSlot(variant) : cheer ? cheerSlot :
                     SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
+                int[] clipLengths = ghost || cheer || binding == null ? null : art.IdleClipLengths;
+                if (clipLengths != null)
+                {
+                    // Occasional relaxed-idle clips (RelaxedIdle, IDLE_CLIPS.md), gated on the state
+                    // that owns the image, like the celebrate remaps.
+                    if (newImage) RelaxedIdle.Advance(ref binding.Idle, variant.IdleClips, clipLengths, slot, aiState, global);
+                    int clipSlot = RelaxedIdle.ArtSlot(binding.Idle, variant.IdleClips, clipLengths, slot, aiState);
+                    if (clipSlot != slot) artSlot = clipSlot;
+                }
+                bool idleClip = clipLengths != null && artSlot > variant.File.MaxSlot;
                 if (!ghost && variant.Key == "byzantine:cataphract")
                     artSlot = CataphractWeaponSlots.ArtSlot(artSlot, appearance.Weapon, art.HasFrameAt);
                 if (artSlot < 0 || artSlot >= art.Normal.Length) return;
@@ -438,9 +460,15 @@ namespace ByzantineUnits
                     }
                     return;
                 }
-                if (!ghost && !cheer && artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
+                if (!ghost && !cheer && !idleClip && artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
                     log.LogInfo($"{variant.DisplayName}: celebrate request for {variant.File.Name} slot {slot} " +
                         $"(AI state {aiState}) drawn from our slot {artSlot}; later ones like it are not logged.");
+                if (idleClip && loggedOnce.Add($"clip:{variant.Index}:{binding.Idle.Clip}"))
+                {
+                    IdleClip clip = variant.IdleClips[binding.Idle.Clip];
+                    log.LogInfo($"{variant.DisplayName}: first relaxed idle clip '{clip.Name}' drawn over {variant.File.Name} " +
+                        $"slot {slot} from our slots {clip.First}-{clip.Last}; later ones are not logged.");
+                }
                 if (spriteLoader.instance != null)
                 {
                     Sprite stock = spriteLoader.instance.GetGMSprite((GameGM)file, slot, alternateFrame);
@@ -506,6 +534,8 @@ namespace ByzantineUnits
             internal CataphractLamellar DrawnLamellar;
             internal UnitVariant DrawnVariant;
             internal Chimp Chimp;
+            // The unit's relaxed-idle clip clock (RelaxedIdle); stepped only by new native images.
+            internal RelaxedIdle.State Idle;
         }
 
         private readonly struct RefreshRequest

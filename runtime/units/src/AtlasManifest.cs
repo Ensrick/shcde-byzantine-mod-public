@@ -103,7 +103,8 @@ namespace ByzantineUnits
         /// <summary>
         /// Read and verify a whole atlas folder: every page, mask and frames.tsv must match the
         /// manifest's SHA-256, sizes must agree, no unlisted page may exist, and frames.tsv must parse
-        /// within the carrier's slots with the manifest's frame counts. Returns the verified bytes.
+        /// within the variant's slots (the carrier's, plus any idle clips) with the manifest's frame
+        /// counts. Returns the verified bytes.
         /// </summary>
         public static VerifiedAtlas ReadVerified(string directory, UnitVariant variant)
         {
@@ -130,7 +131,8 @@ namespace ByzantineUnits
                 sizes.Add((width, height));
             }
             byte[] table = ReadMatching(directory, "frames.tsv", manifest.FramesSha256);
-            List<FrameEntry> frames = FrameTable.Parse(Encoding.UTF8.GetString(table), sizes, variant.File.MaxSlot);
+            // The carrier's slots, plus the variant's idle-clip slots above them (IDLE_CLIPS.md).
+            List<FrameEntry> frames = FrameTable.Parse(Encoding.UTF8.GetString(table), sizes, variant.MaxArtSlot);
             int normal = 0;
             foreach (FrameEntry frame in frames) if (!frame.Alternate) normal++;
             if (normal != manifest.Normal || frames.Count - normal != manifest.Alternate)

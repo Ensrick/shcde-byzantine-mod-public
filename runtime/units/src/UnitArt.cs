@@ -24,6 +24,7 @@ namespace ByzantineUnits
         {
             Variant = variant; Normal = normal; Alternate = alternate; TeamColour = teamColour;
             HasFrameAt = slot => (uint)slot < (uint)Normal.Length && Normal[slot] != null;
+            IdleClipLengths = RelaxedIdle.Measure(variant.IdleClips, HasFrameAt);
         }
 
         internal UnitVariant Variant { get; }
@@ -32,6 +33,8 @@ namespace ByzantineUnits
         internal string TeamColour { get; }
         /// <summary>Whether our atlas has a frame at a slot; built once so the sprite hook allocates nothing.</summary>
         internal Func<int, bool> HasFrameAt { get; }
+        /// <summary>Playable length of each of the variant's relaxed-idle clips (0 = off); null when it has none.</summary>
+        internal int[] IdleClipLengths { get; }
 
         internal int NormalCount => Count(Normal);
         internal int AlternateCount => Count(Alternate);
@@ -71,8 +74,8 @@ namespace ByzantineUnits
                     pages.Add((colour, mask, null));
                     pages[page] = (colour, mask, ChopMaterials(shader, mask, label));
                 }
-                var normal = new FrameArt[variant.File.MaxSlot + 1];
-                var alternate = new FrameArt[variant.File.MaxSlot + 1];
+                var normal = new FrameArt[variant.MaxArtSlot + 1];
+                var alternate = new FrameArt[variant.MaxArtSlot + 1];
                 foreach (FrameEntry entry in atlas.Frames)
                 {
                     (Texture2D colour, Texture2D _, Material[] chop) = pages[entry.Page];
