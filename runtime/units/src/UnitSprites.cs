@@ -47,6 +47,26 @@ namespace ByzantineUnits
         private static SpriteRenderer ghostRenderer;
         private static Sprite ghostNativeSprite;
         private static Material ghostNativeMaterial;
+        private static bool cheerActive;
+        private static float cheerStarted;
+        private static int lastCheerStep = -1;
+
+        internal static void StartCheer()
+        {
+            if (placement == null) return;
+            cheerStarted = Time.realtimeSinceStartup;
+            lastCheerStep = -1;
+            cheerActive = true;
+            log?.LogInfo("Developer Cheer preview started for idle Archers, Swordsmen and Knights, stock and Byzantine.");
+        }
+
+        internal static void StopCheer()
+        {
+            if (!cheerActive && lastCheerStep < 0) return;
+            cheerActive = false;
+            lastCheerStep = -1;
+            RefreshCheer(force: true);
+        }
 
         /// <summary>True when this variant's art is installed in the hook.</summary>
         internal static bool Covers(UnitVariant variant) => artByVariant[variant.Index] != null;
@@ -85,6 +105,7 @@ namespace ByzantineUnits
                         if (chimp == null || chimp.objectID <= 0 || chimp.sprRenderer == null) return;
                         if (!bindings.TryGetValue(chimp.sprRenderer, out Binding binding) || binding.UnitId != chimp.objectID)
                             bindings[chimp.sprRenderer] = binding = new Binding { UnitId = chimp.objectID };
+                        binding.Chimp = chimp;
                         if (!binding.HasFrame)
                         {
                             // A renderer bound after its first native paint: paint it once through the hook.
@@ -105,7 +126,8 @@ namespace ByzantineUnits
                 {
                     SpriteRenderer renderer = args?.Chimp?.sprRenderer;
                     if (ReferenceEquals(renderer, null)) return;
-                    if (bindings.TryGetValue(renderer, out Binding binding) && binding.Drawn && renderer != null && original != null)
+                    if (bindings.TryGetValue(renderer, out Binding binding) &&
+                        (binding.Drawn || binding.CheerDrawn) && renderer != null && original != null)
                     {
                         // The renderer may be pooled for an ordinary unit: put its native frame back first.
                         try
@@ -136,6 +158,8 @@ namespace ByzantineUnits
                 Array.Clear(coveredFile, 0, coveredFile.Length);
                 bindings.Clear();
                 placement = null;
+                cheerActive = false;
+                lastCheerStep = -1;
                 throw;
             }
         }
@@ -152,6 +176,7 @@ namespace ByzantineUnits
             if (route == null) return;
             // Every way a session can end (another tool, leaving the tab, a map unload) lands here.
             if (ghostRenderer != null && route.ArmedVariant == null) ReleaseGhost();
+            RefreshCheer(force: false);
             int revision = route.Revision;
             if (revision == lastRefreshRevision) return;
             staleBindings.Clear();
@@ -184,6 +209,38 @@ namespace ByzantineUnits
             staleBindings.Clear();
             pendingRefresh.Clear();
             lastRefreshRevision = revision;
+        }
+
+        private static void RefreshCheer(bool force)
+        {
+            int update = cheerActive ? (int)((Time.realtimeSinceStartup - cheerStarted) *
+                EditorCheerSequence.UpdatesPerSecond) : -1;
+            if (update >= EditorCheerSequence.TotalUpdates) cheerActive = false;
+            int step = cheerActive ? update / 5 : -1;
+            if (!force && step == lastCheerStep) return;
+            lastCheerStep = step;
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                SpriteRenderer renderer = pair.Key;
+                Binding binding = pair.Value;
+                if (renderer == null) { staleBindings.Add(renderer); continue; }
+                if (!binding.HasFrame || binding.Chimp == null || IsEditorCursor(renderer)) continue;
+                bool eligible = cheerActive && EditorCheerSequence.TrySlot(binding.File,
+                    binding.Image - 1, update, binding.Chimp.rotation8TargetFacing & 7, out _);
+                if (eligible || binding.CheerDrawn)
+                    pendingRefresh.Add(new RefreshRequest(renderer, binding));
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("developer Cheer refresh", ex); }
+            }
+            pendingRefresh.Clear();
+            staleBindings.Clear();
         }
 
         /// <summary>Put the editor cursor's native sprite back when our placement session ends.</summary>
@@ -235,6 +292,7 @@ namespace ByzantineUnits
         /// </summary>
         private static bool RemapChanged(Binding binding)
         {
+            if (binding.CheerDrawn) return false; // the audition clock owns this frame until its next step
             UnitPlacement route = placement;
             UnitVariant drawn = binding.DrawnVariant;
             VariantArt art = drawn == null ? null : artByVariant[drawn.Index];
@@ -264,11 +322,12 @@ namespace ByzantineUnits
                 binding.File = file; binding.Image = image; binding.Colour = colour;
                 binding.Alternate = alternateFrame; binding.ChopFeet = chopFeet;
                 binding.Transparency = transparency; binding.HasFrame = true;
-                binding.Drawn = false; binding.DrawnVariant = null;
+                binding.Drawn = false; binding.DrawnVariant = null; binding.CheerDrawn = false;
             }
             // The game just repainted this renderer, so any ghost art we put on it is gone.
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetGhost();
-            if ((uint)file >= (uint)coveredFile.Length || !coveredFile[file] || renderer == null) return;
+            if ((uint)file >= (uint)coveredFile.Length || renderer == null ||
+                (!coveredFile[file] && !(cheerActive && EditorCheerSequence.HasVictoryArt(file)))) return;
             UnitVariant variant = null;
             try
             {
@@ -289,8 +348,15 @@ namespace ByzantineUnits
                 }
                 else
                 {
-                    if (binding == null || !route.TryReadTag(binding.UnitId, out _, out variant, out aiState, out facing) ||
-                        variant.File.Gm != file) return;
+                    if (binding == null) return;
+                    if (!route.TryReadTag(binding.UnitId, out _, out variant, out aiState, out facing) ||
+                        variant.File.Gm != file)
+                    {
+                        // An ordinary Archer, Swordsman or Knight can join the temporary
+                        // comparison without inheriting any Byzantine identity or stats.
+                        TryDrawStockCheer(renderer, binding, file, image - 1, alternateFrame);
+                        return;
+                    }
                 }
                 VariantArt art = artByVariant[variant.Index];
                 if (art == null) return;
@@ -305,8 +371,15 @@ namespace ByzantineUnits
                     if (aiState > 0) binding.LastState = aiState;
                     aiState = owner;
                 }
-                int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
-                FrameArt frame = (alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
+                int cheerSlot = -1;
+                bool cheer = !ghost && cheerActive &&
+                    EditorCheerSequence.TrySlot(file, slot, CheerUpdate(), facing, out cheerSlot);
+                int artSlot = ghost ? EditorGhostFrame.IdleSlot(variant) : cheer ? cheerSlot :
+                    SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
+                if (artSlot < 0 || artSlot >= art.Normal.Length) return;
+                // The editor's preview is one still pose, even if the stock cursor requests
+                // alternate walk frames. A live tagged unit retains its normal alternate frames.
+                FrameArt frame = (!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
                 if (frame == null)
                 {
                     if (missingSlotLogs < MissingSlotLogLimit && loggedOnce.Add($"missing:{variant.Index}:{artSlot}"))
@@ -316,7 +389,7 @@ namespace ByzantineUnits
                     }
                     return;
                 }
-                if (artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
+                if (!ghost && !cheer && artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
                     log.LogInfo($"{variant.DisplayName}: celebrate request for {variant.File.Name} slot {slot} " +
                         $"(AI state {aiState}) drawn from our slot {artSlot}; later ones like it are not logged.");
                 if (spriteLoader.instance != null)
@@ -337,10 +410,14 @@ namespace ByzantineUnits
                 }
                 renderer.sprite = frame.Sprite;
                 renderer.sharedMaterial = frame.ChopMaterials[chopFeet > 0 ? Math.Min(6, chopFeet / 4) : 0];
-                if (binding != null) { binding.Drawn = true; binding.DrawnVariant = variant; binding.DrawnArtSlot = artSlot; }
+                if (binding != null)
+                {
+                    binding.Drawn = true; binding.DrawnVariant = variant;
+                    binding.DrawnArtSlot = artSlot; binding.CheerDrawn = cheer;
+                }
                 if (loggedOnce.Add($"applied:{variant.Index}{(ghost ? ":ghost" : "")}"))
                     log.LogInfo($"{variant.DisplayName}: first frame drawn over the {variant.Carrier} " +
-                        $"({variant.File.Name} slot {slot}{(ghost ? ", editor cursor" : "")}).");
+                        $"({variant.File.Name} native slot {slot}, art slot {artSlot}{(ghost ? ", editor cursor idle" : "")}).");
             }
             catch (Exception ex)
             {
@@ -349,12 +426,31 @@ namespace ByzantineUnits
             }
         }
 
+        private static int CheerUpdate() => (int)((Time.realtimeSinceStartup - cheerStarted) *
+            EditorCheerSequence.UpdatesPerSecond);
+
+        private static void TryDrawStockCheer(SpriteRenderer renderer, Binding binding, int file,
+            int nativeSlot, bool alternateFrame)
+        {
+            if (!cheerActive || binding.Chimp == null || IsEditorCursor(renderer) ||
+                !EditorCheerSequence.TrySlot(file, nativeSlot, CheerUpdate(),
+                    binding.Chimp.rotation8TargetFacing & 7, out int cheerSlot) ||
+                spriteLoader.instance == null) return;
+            Sprite native = spriteLoader.instance.GetGMSprite((GameGM)file, nativeSlot, alternateFrame);
+            if (!ReferenceEquals(renderer.sprite, native)) return;
+            Sprite victory = spriteLoader.instance.GetGMSprite((GameGM)file, cheerSlot, false);
+            if (victory == null) return;
+            renderer.sprite = victory;
+            binding.CheerDrawn = true;
+        }
+
         private sealed class Binding
         {
             // LastState: the unit's last non-zero AI state, which owns the image while it decides in 0.
             internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot, LastState;
-            internal bool Alternate, HasFrame, Drawn;
+            internal bool Alternate, HasFrame, Drawn, CheerDrawn;
             internal UnitVariant DrawnVariant;
+            internal Chimp Chimp;
         }
 
         private readonly struct RefreshRequest

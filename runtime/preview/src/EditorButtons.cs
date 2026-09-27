@@ -3,21 +3,14 @@ using CrusaderDE;
 using Noesis;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Reflection;
 
 namespace ByzantinePreview
 {
     /// <summary>
-    /// Map Editor buttons that place our preview units. A button arms the editor's own unit tool for the
-    /// stock unit that carries ours, exactly as that unit's tile on the Units tab does
-    /// (EditorDirector.placeBuildingInteraction with its MAPPER_PEOPLE_* mapper, which placeEditorTroop
-    /// turns into MainControls action 7). The Hoplite button additionally arms an exact editor
-    /// placement scope; ordinary Pikemen keep their own sprites. The panel sits where the Expansion
-    /// mod's "+ Custom" editor panel was: a
-    /// "Preview" toggle with the unit buttons above it, on the editor's European, Arabian and Bedouin troop
-    /// tabs. Technique from ranger-sprite-prototype/ui-research/RangerHudAdapter.cs. Unity thread only; a
-    /// failure logs once and removes the panel, never the sprite preview.
+    /// The single legacy developer control left outside the native troop tabs. All eight Byzantine
+    /// placement buttons live on the native-style tab; this control previews cheering so their
+    /// motion can be compared with stock troops. Unity thread only.
     /// </summary>
     internal sealed class EditorButtons
     {
@@ -34,26 +27,23 @@ namespace ByzantinePreview
             internal string IconPath { get; }
         }
 
-        // The Expansion mod's editor panel geometry (RangerHudAdapter.AttachMain, HobilarUiPolicy).
-        private const float ToggleLeft = 278, ToggleTop = 112, PanelLeft = 284, PanelTop = 44, PanelHeight = 65;
-        private const float ButtonWidth = 56, ButtonHeight = 57, ButtonStep = 60;
+        private const float PanelLeft = 284, PanelTop = 44, PanelHeight = 34;
+        private const float ButtonWidth = 56, ButtonHeight = 27;
         // MainViewModel.Instance creates the view model when it does not exist yet; the buttons only
         // ever read the game's own one, through its backing field.
         private static readonly FieldInfo viewModelField =
             typeof(MainViewModel).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic);
         private readonly ManualLogSource log;
-        private readonly List<Entry> entries;
         private readonly HoplitePlacement hoplites;
         private readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
         private HUD_Main attached;
         private Grid root, panel;
-        private Button toggle;
-        private bool expanded = true, failed, previewPanelWasVisible;
+        private bool failed, previewPanelWasVisible;
 
         internal EditorButtons(ManualLogSource log, List<Entry> entries, HoplitePlacement hoplites)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
-            this.entries = entries ?? throw new ArgumentNullException(nameof(entries));
+            if (entries == null) throw new ArgumentNullException(nameof(entries));
             this.hoplites = hoplites;
         }
 
@@ -63,39 +53,30 @@ namespace ByzantinePreview
             if (failed) return;
             try
             {
-                // The ByzantineUnits troop strip owns the placement controls once it accepts
-                // the exact callbacks. Keep this old panel only as the optional-plugin fallback.
-                if (unifiedMenuRegistered)
-                {
-                    if (toggle != null) toggle.Visibility = Visibility.Hidden;
-                    if (panel != null) panel.Visibility = Visibility.Hidden;
-                    previewPanelWasVisible = false;
-                    return;
-                }
+                // The ByzantineUnits troop tab has the placement controls. This developer
+                // Cheer button stays visible beside it, and beside the stock troop tabs.
                 if (viewModelField == null) throw new MissingFieldException(nameof(MainViewModel), "instance");
                 MainViewModel vm = ViewModel();
                 if (vm == null)
                 {
                     hoplites?.Sync(false);
-                    SpriteSwap.CancelHopliteCelebratePreview();
+                    StopCheer();
                     previewPanelWasVisible = false;
                     return;
                 }
                 if (vm.HUDmain != null && !ReferenceEquals(vm.HUDmain, attached)) Attach(vm.HUDmain);
-                if (toggle == null)
+                if (panel == null)
                 {
                     hoplites?.Sync(false);
-                    SpriteSwap.CancelHopliteCelebratePreview();
+                    StopCheer();
                     previewPanelWasVisible = false;
                     return;
                 }
                 bool show = vm.IsMapEditorMode && vm.Show_HUD_Main && vm.MEMode == 1 && IsTroopTab(vm.SubMode, vm.buildScreenID);
                 hoplites?.Sync(show);
-                bool panelVisible = show && expanded;
-                if (previewPanelWasVisible && !panelVisible) SpriteSwap.CancelHopliteCelebratePreview();
+                bool panelVisible = show;
+                if (previewPanelWasVisible && !panelVisible) StopCheer();
                 previewPanelWasVisible = panelVisible;
-                toggle.Visibility = show ? Visibility.Visible : Visibility.Hidden;
-                toggle.Content = (expanded ? "- " : "+ ") + "Preview";
                 panel.Visibility = panelVisible ? Visibility.Visible : Visibility.Hidden;
             }
             catch (Exception ex)
@@ -118,85 +99,37 @@ namespace ByzantinePreview
             Detach();
             attached = hud;
             root = hud.FindName("LayoutRoot") as Grid ?? throw new InvalidOperationException("HUD_Main.LayoutRoot was not found.");
-            toggle = MakeButton("- Preview", 76, 20);
-            toggle.FontSize = 11;
-            toggle.Margin = new Thickness(ToggleLeft, ToggleTop, 0, 0);
-            toggle.Click += delegate { expanded = !expanded; };
-            bool hasHoplite = hoplites != null && entries.Exists(e => e.Label == "Hoplite");
             panel = new Grid
             {
-                Width = 4 + ButtonStep * (entries.Count + (hasHoplite ? 1 : 0)), Height = PanelHeight,
+                Width = 64, Height = PanelHeight,
                 Margin = new Thickness(PanelLeft, PanelTop, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
                 Background = new SolidColorBrush(Color.FromArgb(248, 35, 42, 30)),
                 Visibility = Visibility.Hidden
             };
             var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(4) };
-            foreach (Entry entry in entries)
-            {
-                Button button = MakeUnitButton(entry);
-                Entry placed = entry;
-                button.Click += delegate { Place(placed); };
-                row.Children.Add(button);
-            }
-            if (hasHoplite)
-            {
-                Button victory = MakeButton("Cheer", ButtonWidth, ButtonHeight);
-                victory.Visibility = Visibility.Visible;
-                victory.Margin = new Thickness(0, 0, ButtonStep - ButtonWidth, 0);
-                victory.Click += delegate { PreviewVictory(); };
-                row.Children.Add(victory);
-            }
+            Button victory = MakeButton("Cheer", ButtonWidth, ButtonHeight);
+            victory.Visibility = Visibility.Visible;
+            victory.Click += delegate { PreviewVictory(); };
+            row.Children.Add(victory);
             panel.Children.Add(row);
-            Panel.SetZIndex(toggle, 100);
             Panel.SetZIndex(panel, 100);
-            root.Children.Add(toggle);
             root.Children.Add(panel);
             if (loggedOnce.Add("attached"))
-                log.LogInfo($"Map Editor preview buttons ready on the troop tabs: {string.Join(", ", entries.ConvertAll(e => e.Label))}.");
+                log.LogInfo("Map Editor developer Cheer button ready on the troop tabs.");
         }
 
         private void Detach()
         {
-            SpriteSwap.CancelHopliteCelebratePreview();
+            StopCheer();
             previewPanelWasVisible = false;
             hoplites?.Sync(false);
             if (root != null)
             {
-                if (toggle != null) root.Children.Remove(toggle);
                 if (panel != null) root.Children.Remove(panel);
             }
             root = panel = null;
-            toggle = null;
             attached = null;
-        }
-
-        /// <summary>Arms the editor's unit tool for the carrier, as its Units-tab tile does.</summary>
-        private void Place(Entry entry)
-        {
-            try
-            {
-                SpriteSwap.CancelHopliteCelebratePreview();
-                MainViewModel vm = ViewModel();
-                if (vm == null || !vm.IsMapEditorMode || EditorDirector.instance == null) return;
-                if (entry.Label == "Hoplite")
-                {
-                    if (hoplites == null) return;
-                    hoplites.Arm(() => EditorDirector.instance.placeBuildingInteraction(entry.Mapper));
-                }
-                else EditorDirector.instance.placeBuildingInteraction(entry.Mapper);
-                bool armed = entry.Label == "Hoplite" ? hoplites.IsArmed :
-                    MainControls.instance != null && MainControls.instance.CurrentAction == 7 &&
-                    MainControls.instance.CurrentSubAction == (int)entry.Mapper;
-                if (loggedOnce.Add("place:" + entry.Label))
-                    log.LogInfo($"{entry.Label} button: the editor's {entry.Carrier} tool ({entry.Mapper}) " +
-                        (armed ? "is armed; click the map to place." : "did not arm (the game may be paused)."));
-            }
-            catch (Exception ex)
-            {
-                if (loggedOnce.Add("error:" + entry.Label))
-                    log.LogWarning($"{entry.Label} button could not arm the editor's {entry.Carrier} tool: {ex.Message}");
-            }
         }
 
         private void PreviewVictory()
@@ -205,14 +138,38 @@ namespace ByzantinePreview
             {
                 MainViewModel vm = ViewModel();
                 if (vm == null || !vm.IsMapEditorMode || !vm.Show_HUD_Main || vm.MEMode != 1 ||
-                    !IsTroopTab(vm.SubMode, vm.buildScreenID) || !expanded || hoplites == null) return;
+                    !IsTroopTab(vm.SubMode, vm.buildScreenID)) return;
                 SpriteSwap.PreviewHopliteCelebrate();
+                InvokeUnitsCheer("Start");
             }
             catch (Exception ex)
             {
-                SpriteSwap.CancelHopliteCelebratePreview();
+                StopCheer();
                 if (loggedOnce.Add("victory-preview-error"))
-                    log.LogWarning("Hoplite victory preview could not start: " + ex.Message);
+                    log.LogWarning("Developer Cheer preview could not start: " + ex.Message);
+            }
+        }
+
+        private void StopCheer()
+        {
+            SpriteSwap.CancelHopliteCelebratePreview();
+            InvokeUnitsCheer("Stop");
+        }
+
+        private void InvokeUnitsCheer(string method)
+        {
+            try
+            {
+                Assembly units = Array.Find(AppDomain.CurrentDomain.GetAssemblies(), a =>
+                    string.Equals(a.GetName().Name, "ByzantineUnits", StringComparison.Ordinal));
+                Type api = units?.GetType("ByzantineUnits.ByzantineCheerApi", throwOnError: false);
+                api?.GetMethod(method, BindingFlags.Public | BindingFlags.Static)?.Invoke(null, null);
+            }
+            catch (Exception ex)
+            {
+                if (loggedOnce.Add("units-cheer:" + method))
+                    log.LogWarning("Unit Cheer preview could not " + method.ToLowerInvariant() +
+                        "; the Hoplite/Pikeman preview continues: " + ex.Message);
             }
         }
 
@@ -229,40 +186,5 @@ namespace ByzantinePreview
             };
         }
 
-        /// <summary>A 56 x 57 tile like the native building buttons: our portrait over the unit's name.</summary>
-        private Button MakeUnitButton(Entry entry)
-        {
-            Button button = MakeButton(entry.Label, ButtonWidth, ButtonHeight);
-            button.Visibility = Visibility.Visible;
-            button.Margin = new Thickness(0, 0, ButtonStep - ButtonWidth, 0);
-            ImageSource icon = LoadIcon(entry);
-            if (icon == null) return button;
-            var stack = new StackPanel { Orientation = Orientation.Vertical };
-            stack.Children.Add(new Image { Source = icon, Width = 48, Height = 38, Stretch = Stretch.Uniform });
-            stack.Children.Add(new TextBlock
-            {
-                Text = entry.Label, FontSize = 10, Width = 48, TextAlignment = TextAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-                Foreground = new SolidColorBrush(Color.FromArgb(255, 255, 242, 202))
-            });
-            button.Content = stack;
-            return button;
-        }
-
-        private ImageSource LoadIcon(Entry entry)
-        {
-            try
-            {
-                MainViewModel vm = ViewModel();
-                if (vm == null || entry.IconPath == null || !File.Exists(entry.IconPath)) return null;
-                return vm.LoadImageFile(File.ReadAllBytes(entry.IconPath));
-            }
-            catch (Exception ex)
-            {
-                if (loggedOnce.Add("icon:" + entry.Label))
-                    log.LogWarning($"{entry.Label} button picture could not be loaded; the button shows its name only. {ex.Message}");
-                return null;
-            }
-        }
     }
 }

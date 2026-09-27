@@ -112,6 +112,7 @@ namespace ByzantinePreview
                         {
                             if (!bindings.TryGetValue(chimp.sprRenderer, out Binding binding) || binding.UnitId != chimp.objectID)
                                 bindings[chimp.sprRenderer] = binding = new Binding { UnitId = chimp.objectID };
+                            binding.Chimp = chimp;
                             if (chimp.file1 == 40 && hoplites != null)
                             {
                                 hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
@@ -135,6 +136,7 @@ namespace ByzantinePreview
                         {
                             if (!bindings.TryGetValue(chimp.sprRenderer2, out Binding second) || second.UnitId != chimp.objectID)
                                 bindings[chimp.sprRenderer2] = second = new Binding { UnitId = chimp.objectID };
+                            second.Chimp = chimp;
                             RefreshBorderLayer(chimp.sprRenderer2, second, chimp.file2, chimp.image2,
                                 chimp.colour2, false, chimp.chopFeet, chimp.transparency);
                         }
@@ -207,7 +209,7 @@ namespace ByzantinePreview
         }
 
         /// <summary>
-        /// Start a short, visual-only action on idle exact-tagged Hoplites. It never changes the
+        /// Start a short, visual-only action on idle Hoplites and stock Pikemen. It never changes the
         /// native unit state, orders, animation counters or save data.
         /// </summary>
         internal static void PreviewHopliteCelebrate()
@@ -216,7 +218,7 @@ namespace ByzantinePreview
             foreach (Binding binding in bindings.Values) binding.HasPreviewSelection = false;
             celebratePreviewStarted = Time.realtimeSinceStartup;
             celebratePreviewActive = true;
-            log?.LogInfo("Hoplite victory visual preview started for idle tagged Hoplites.");
+            log?.LogInfo("Developer Cheer preview started for idle Hoplites and ordinary Pikemen.");
         }
 
         /// <summary>Stop the preview and repaint any held renderers from their native frames.</summary>
@@ -383,8 +385,11 @@ namespace ByzantinePreview
                 if (!binding.HasFrame || binding.File != 40) continue;
                 bool idle = binding.Image - 1 >= 192 && binding.Image - 1 <= 253;
                 bool selected = false;
-                bool eligible = celebratePreviewActive && idle && binding.WasHoplite &&
+                bool taggedEligible = celebratePreviewActive && idle && binding.WasHoplite &&
                     hoplites.TryReadIdlePreviewFacing(binding.UnitId, binding.Global, out _, out selected);
+                bool stockEligible = celebratePreviewActive && idle && !binding.WasHoplite &&
+                    binding.Chimp != null;
+                bool eligible = taggedEligible || stockEligible;
                 // A selection, deletion, identity change or new order ends the whole audition.
                 if (binding.HasPreviewSelection &&
                     (!eligible || binding.PreviewSelection != selected)) celebratePreviewActive = false;
@@ -582,7 +587,35 @@ namespace ByzantinePreview
                         hoplites.ReadIdentity(binding.UnitId, out binding.Global, out binding.WasHoplite);
                         if (binding.Global != priorGlobal || binding.WasHoplite != priorTag)
                         { binding.AlertStarted = false; binding.PreviewingAlert = false; }
-                        if (!binding.WasHoplite) return;
+                        if (!binding.WasHoplite)
+                        {
+                            // The dev-only Cheer includes ordinary Pikemen beside Hoplites. No
+                            // identity or AI state is touched; their own native victory art is
+                            // shown over their idle request for the same brief interval.
+                            if (celebratePreviewActive && HopliteAlertSequence.IsNativeIdleSlot(image - 1) &&
+                                binding.Chimp != null && spriteLoader.instance != null)
+                            {
+                                int update = (int)Math.Floor((Time.realtimeSinceStartup - celebratePreviewStarted) *
+                                    HopliteCelebrateSequence.UpdatesPerSecond);
+                                int stockFacing = binding.Chimp.rotation8TargetFacing & 7;
+                                if (HopliteCelebrateSequence.TrySlot(update, stockFacing, out int stockCheerSlot))
+                                {
+                                    Sprite native = spriteLoader.instance.GetGMSprite((GameGM)file,
+                                        image - 1, alternateFrame);
+                                    if (ReferenceEquals(renderer.sprite, native))
+                                    {
+                                        Sprite victory = spriteLoader.instance.GetGMSprite((GameGM)file,
+                                            stockCheerSlot, false);
+                                        if (victory != null)
+                                        {
+                                            renderer.sprite = victory;
+                                            binding.PreviewingCelebrate = true;
+                                        }
+                                    }
+                                }
+                            }
+                            return;
+                        }
                     }
                 }
                 else if (art.Unit.Name == "BorderRider")
@@ -603,6 +636,11 @@ namespace ByzantinePreview
                 // Every carrier file the preview covers maps image to slot image - 1
                 // (SpriteMapping.getBodyImage, the image - 1 branch).
                 SpriteSlotSelection slots = new SpriteSlotSelection(image);
+                if (ghost)
+                {
+                    if (!EditorGhostFrame.TryIdleSlot(art.Unit.Name, file, out int idleSlot)) return;
+                    slots = slots.WithArtSlot(idleSlot);
+                }
                 bool previewCelebrate = false;
                 bool previewAlert = false;
                 bool previewRest = false;
@@ -624,7 +662,7 @@ namespace ByzantinePreview
                     }
                 }
                 if (slots.ArtSlot < 0 || slots.ArtSlot >= art.Normal.Length) return;
-                FrameArt frame = (alternateFrame ? art.Alternate[slots.ArtSlot] : null) ??
+                FrameArt frame = (!ghost && alternateFrame ? art.Alternate[slots.ArtSlot] : null) ??
                                  art.Normal[slots.ArtSlot];
                 if (!ghost && art.Unit.Name == "Hoplite" && bindings.TryGetValue(renderer, out Binding alertBinding))
                 {
@@ -720,7 +758,8 @@ namespace ByzantinePreview
                 if (art.Unit.Name == "BorderRider" && bindings.TryGetValue(renderer, out Binding borderBinding))
                     borderBinding.PreviewingBorder = true;
                 if (loggedOnce.Add($"applied:{file}"))
-                    log.LogInfo($"{art.Unit.Name}: first preview frame drawn over the {art.Unit.Carrier} ({art.File.Name} slot {slots.ArtSlot}).");
+                    log.LogInfo($"{art.Unit.Name}: first preview frame drawn over the {art.Unit.Carrier} " +
+                        $"({art.File.Name} native slot {slots.NativeSlot}, art slot {slots.ArtSlot}{(ghost ? ", editor cursor idle" : "")}).");
             }
             catch (Exception ex)
             {
@@ -732,6 +771,7 @@ namespace ByzantinePreview
         private sealed class Binding
         {
             internal int UnitId, Global, File, Image, Colour, ChopFeet, Transparency;
+            internal Chimp Chimp;
             internal bool Alternate, WasHoplite, HasFrame, PreviewingCelebrate;
             internal uint LordGlobal;
             internal byte LordOwner;

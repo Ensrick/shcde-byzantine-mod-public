@@ -45,6 +45,7 @@ internal static class Program
         CheckEditorMenu(units);
         CheckIdentities();
         CheckSlotRemap();
+        CheckEditorCheer();
         CheckSeparation(units);
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))
@@ -106,8 +107,8 @@ internal static class Program
             Report(PngSize(Path.Combine(assets, "menu_" + name + ".png"), 50, 55),
                 "Editor tile " + name + " is a 50x55 real-art PNG");
         foreach (string state in new[] { "normal", "hover", "active", "disabled" })
-            Report(PngSize(Path.Combine(assets, "tab_" + state + ".png"), 30, 35),
-                "Editor tab " + state + " is a 30x35 PNG");
+            Report(PngSize(Path.Combine(assets, "tab_" + state + ".png"), 60, 70),
+                "Editor tab " + state + " is a native-resolution 60x70 PNG displayed at 30x35");
     }
 
     private static bool PngSize(string path, int width, int height)
@@ -379,7 +380,8 @@ internal static class Program
         // Preview intentionally reflects the public editor-menu bridge in this assembly. Its
         // assembly/type names are not save keys, plugin GUID declarations, or sprite prefixes.
         var bridgeNames = new HashSet<string>(StringComparer.Ordinal) {
-            "ByzantineUnits", "ByzantineUnits.ByzantineEditorMenuApi"
+            "ByzantineUnits", "ByzantineUnits.ByzantineEditorMenuApi",
+            "ByzantineUnits.ByzantineCheerApi"
         };
         var clash = others.Where(o => (o.Literal.StartsWith("ByzantineUnits", StringComparison.Ordinal) ||
                                        o.Literal == UnitCatalog.SaveKey) &&
@@ -593,14 +595,21 @@ internal static class Program
         Report(sprites.Contains("GetGMSprite((GameGM)file, slot, alternateFrame)") && sprites.Contains("if (!ReferenceEquals(renderer.sprite, stock))"),
             "Sprite hook leaves a sprite alone when another mod already changed it");
         Report(sprites.Contains("!route.TryReadTag(binding.UnitId, out _, out variant, out aiState, out facing) ||") &&
-               sprites.Contains("variant.File.Gm != file) return;") && !sprites.Contains("CHIMP_TYPE"),
+               sprites.Contains("variant.File.Gm != file)") &&
+               sprites.Contains("TryDrawStockCheer(renderer, binding, file, image - 1, alternateFrame)") &&
+               !sprites.Contains("CHIMP_TYPE"),
             "Sprite hook draws only an exact tag of this file, never by carrier type");
-        Report(sprites.Contains("int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);") &&
-               sprites.Contains("(alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot]"),
-            "Sprite hook draws the remapped slot only for a live tagged unit (never the editor cursor) and guards the native one");
+        Report(sprites.Contains("ghost ? EditorGhostFrame.IdleSlot(variant) :") &&
+               sprites.Contains("SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt)") &&
+               sprites.Contains("(!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot]"),
+            "Sprite hook shows one private idle frame on an armed editor cursor and remaps only live tagged units");
         Report(sprites.Contains("binding.Drawn && SlotRemap.MayRemap(binding.File, binding.Image - 1) && RemapChanged(binding)") &&
                sprites.Contains("binding.DrawnArtSlot = artSlot;"),
             "A shown remappable request is repainted when the unit's AI state changes the remap (same image, no native repaint)");
+        Report(sprites.Contains("TryDrawStockCheer(renderer, binding, file, image - 1, alternateFrame)") &&
+               sprites.Contains("if (!ReferenceEquals(renderer.sprite, native)) return;") &&
+               sprites.Contains("binding.CheerDrawn = cheer;"),
+            "Developer Cheer also previews untagged stock troops without changing their saved identity");
         Report(Regex.Matches(sprites, @"SlotRemap\.EffectiveState\(aiState, binding\.LastState\)").Count == 2 &&
                Regex.Matches(sprites, @"if \(aiState > 0\) binding\.LastState = aiState;").Count == 2,
             "The sprite hook and the repaint check both judge a request by the state that owns the image");
@@ -609,6 +618,28 @@ internal static class Program
             "Any editor tool, including a stock tile, ends our session; only our button arms it");
         Report(placement.Contains("placementDepth <= 0 || variant == null || (int)args.UnitType != variant.Chimp"),
             "A unit is tagged only inside our PlaceMapperItem scope and only when it is the armed carrier type");
+    }
+
+    private static void CheckEditorCheer()
+    {
+        bool all = true;
+        foreach (var (gm, idleFirst, idleLast, cheerFirst, cheerLast) in new[]
+        {
+            (18, 688, 703, 640, 687), (42, 128, 223, 448, 511),
+            (44, 384, 479, 480, 575), (44, 1104, 1199, 1200, 1295)
+        })
+        {
+            for (int facing = 0; facing < 8; facing++)
+                for (int update = 0; update < EditorCheerSequence.TotalUpdates; update++)
+                    all &= EditorCheerSequence.TrySlot(gm, idleFirst, update, facing, out int slot) &&
+                        slot >= cheerFirst && slot <= cheerLast;
+            all &= !EditorCheerSequence.TrySlot(gm, idleLast + 1, 0, 0, out _);
+        }
+        all &= !EditorCheerSequence.TrySlot(212, 984, 0, 0, out _) &&
+            !EditorCheerSequence.TrySlot(196, 640, 0, 0, out _) &&
+            !EditorCheerSequence.TrySlot(209, 640, 0, 0, out _) &&
+            !EditorCheerSequence.TrySlot(18, 688, EditorCheerSequence.TotalUpdates, 0, out _);
+        Report(all, "Developer Cheer maps only documented native victory blocks and stops after one audition");
     }
 
     // 5. Art -----------------------------------------------------------------------------------------
@@ -648,6 +679,9 @@ internal static class Program
                 CrossCheckJson(atlas, m, v);
                 var normal = new SortedSet<int>(verified.Frames.Where(f => !f.Alternate).Select(f => f.Slot));
                 int alternate = verified.Frames.Count(f => f.Alternate);
+                int cursorIdle = EditorGhostFrame.IdleSlot(v);
+                Report(cursorIdle >= 0 && normal.Contains(cursorIdle),
+                    $"{v.DisplayName}: editor ghost idle slot {cursorIdle} exists in the verified private atlas");
                 Report(true, $"{v.DisplayName}/{v.File.Name}: {normal.Count} frames + {alternate} in-betweens on {m.Pages.Count} page(s), " +
                     $"slots {normal.Min}-{normal.Max} of 0-{v.File.MaxSlot}; manifest and SHA-256 verified");
                 string ranges = Ranges(normal);

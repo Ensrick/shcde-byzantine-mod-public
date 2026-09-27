@@ -38,6 +38,7 @@ internal static class Program
         CheckHopliteIdentities();
         CheckBorderRiderIdentities();
         CheckBorderRiderSlots();
+        CheckEditorGhostFrame();
         CheckSpriteSlotSelection(preview);
         CheckHopliteCelebrateSequence();
         CheckHopliteAlertSequence(preview);
@@ -245,6 +246,21 @@ internal static class Program
         Report(Regex.IsMatch(source,
                 @"GetGMSprite\s*\(\s*\(GameGM\)file\s*,\s*slots\.NativeSlot\s*,\s*alternateFrame\s*\)"),
             "Sprite hook compares the game-rendered native sprite before applying preview art");
+        Report(source.Contains("if (!binding.WasHoplite)") &&
+               source.Contains("GetGMSprite((GameGM)file,") &&
+               source.Contains("binding.PreviewingCelebrate = true;") &&
+               source.Contains("stockEligible = celebratePreviewActive"),
+            "Developer Cheer repaints idle stock Pikemen beside exact-tagged Hoplites without tagging them");
+    }
+
+    private static void CheckEditorGhostFrame()
+    {
+        bool exact = EditorGhostFrame.TryIdleSlot("Hoplite", 40, out int hoplite) && hoplite == 192 &&
+            EditorGhostFrame.TryIdleSlot("BorderRider", 199, out int horse) && horse == 1200 &&
+            EditorGhostFrame.TryIdleSlot("BorderRider", 194, out int rider) && rider == horse &&
+            !EditorGhostFrame.TryIdleSlot("Hoplite", 18, out _) &&
+            !EditorGhostFrame.TryIdleSlot("BorderRider", 40, out _);
+        Report(exact, "Editor ghost selects one real idle frame for Hoplite and both Border Rider layers only");
     }
 
     private static void CheckHopliteCelebrateSequence()
@@ -621,6 +637,10 @@ internal static class Program
                         sizes.Add((w, h));
                     }
                     List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(fileDir, "frames.tsv")), sizes, file.MaxSlot);
+                    if (!privateAlert && !privateRest && !privateDig &&
+                        EditorGhostFrame.TryIdleSlot(unit.Name, file.Gm, out int ghostSlot))
+                        Report(frames.Any(f => f.Slot == ghostSlot && !f.Alternate),
+                            $"{unit.Name}/{file.Name}: editor ghost idle slot {ghostSlot} exists in private art");
                     int normal = frames.Count(f => !f.Alternate), alternate = frames.Count - normal;
                     if (privateAlert)
                         Report(HopliteAlertSequence.IsCompleteAtlas(frames),
