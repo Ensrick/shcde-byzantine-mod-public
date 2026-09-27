@@ -9,11 +9,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image
+from polish_tab_shield import OUTPUT as POLISHED_SHIELD, polished_shield
 
 REPO = Path(__file__).resolve().parents[3]
 ART = REPO / "runtime/preview/out"
 OUT = REPO / "runtime/units/assets"
-TAB_SOURCES = REPO / "runtime/units/art_sources"
 
 
 @dataclass(frozen=True)
@@ -89,13 +89,9 @@ def unit_button(spec: Idle) -> None:
 
 
 def tab_art() -> None:
-    """Use the author's exact shield pixels; tint only interaction states."""
-    source = TAB_SOURCES / "user_byzantine_shield_cutout.png"
-    with Image.open(source) as image:
-        art = image.convert("RGBA")
-    if art.size != (960, 1120):
-        raise ValueError(f"{source}: unexpected approved source dimensions {art.size}")
-    normal = art.resize((60, 70), Image.Resampling.LANCZOS)
+    """Fit the author's spear to the stock scale, then tint interaction states."""
+    normal = polished_shield()
+    normal.save(POLISHED_SHIELD)
     normal.save(OUT / "tab_normal.png")
 
     width, height = normal.size

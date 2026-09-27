@@ -9,11 +9,11 @@ transparent 44×55 unit icons are copied by `install.ps1` into the plugin's
 `review/editor_byzantine_tab_mock.png`; it is **not** an in-game screenshot.
 
 The spear shield uses the author's chosen image. `tools/cutout_user_shield.py`
-removes only its white background and external cast shadow without repainting
-the shield; `tools/build_editor_menu_art.py` makes the four 60×70 states from
-that transparent cutout. The source, exact reduction code and color rules live
-in `art_sources/` and `tools/`. The normal icon keeps the author's pixels,
-while hover, selected and disabled change the interaction palette. Native
+removes its white background and external cast shadow. `tools/polish_tab_shield.py`
+reduces the spear within that shield, softens its fine detail at native size, and
+preserves the shield silhouette. `tools/build_editor_menu_art.py` rebuilds this
+60×70 normal icon and its hover, selected and disabled palette states. The
+source and repeatable reduction rules live in `art_sources/` and `tools/`. Native
 reference crops can be extracted locally from the installed game with
 `review/extract_native_tabs.py`; they are intentionally not committed.
 
