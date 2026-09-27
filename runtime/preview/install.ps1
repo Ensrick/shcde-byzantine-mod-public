@@ -200,6 +200,12 @@ foreach ($unit in $Units) {
     }
 }
 if (-not $hasTeamBase) { throw 'Hoplite body_pikeman atlas is missing.' }
+if ($Units -ccontains 'Lord') {
+    $lordFiles = @($unitSummaries | Where-Object { $_.unit -ceq 'Lord' } | ForEach-Object { $_.file })
+    if ($lordFiles.Count -ne 1 -or $lordFiles[0] -cne 'body_lord') {
+        throw 'Lord requires one complete body_lord atlas alongside its Options portrait.'
+    }
+}
 if ($Units -ccontains 'BorderRider') {
     $borderFiles = @($unitSummaries | Where-Object { $_.unit -ceq 'BorderRider' } | ForEach-Object { $_.file })
     if ($borderFiles.Count -ne 2 -or $borderFiles -cnotcontains 'body_horse_archer' -or
