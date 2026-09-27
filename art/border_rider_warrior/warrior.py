@@ -272,7 +272,10 @@ def drape(sc, kit, ground=None):
     local = final @ inv[:3, :3].T + inv[:3, 3]
     disp.data.vertices.foreach_set("co", local.reshape(-1))
     disp.data.update()
-    src.hide_render, disp.hide_render = True, False
+    src.hide_render, disp.hide_render = True, "parts" in _STATE
+    for part, index in _STATE.get("parts", {}).values():         # (build_parts: the same draped points, per part)
+        part.data.vertices.foreach_set("co", local[index].reshape(-1))
+        part.data.update()
     skirt_faces = [p.index for p in me.polygons if all(depth[v] > 0.0 for v in p.vertices)]
     draped_t = tree(skirt_faces, final)
     _STATE["crossings"] = {"skirt_horse": len(draped_t.overlap(trees[0][0])), "skirt_tack": len(draped_t.overlap(trees[1][0]))}
@@ -282,6 +285,58 @@ def drape(sc, kit, ground=None):
 def crossings():
     """The last drape's triangle pairs: the skirt against the horse and against the tack."""
     return dict(_STATE.get("crossings", {}))
+
+
+PARTS = {"upper": "Warrior_Part_Upper", "skirt_l": "Warrior_Part_Skirt_L", "skirt_r": "Warrior_Part_Skirt_R",
+         "leg_l": "Warrior_Part_Leg_L", "leg_r": "Warrior_Part_Leg_R"}
+
+
+def build_parts():
+    """The draped outfit as five objects for his atlas's two layers (layer_split.py): each side's skirt (the mail's and
+    the tunic's faces below the belt) and each leg (trousers, wraps, boot), by his rest pose's x (+ his left), and the
+    rest (the upper body). Each is the display copy's faces of that part, its points copied from the display after
+    every drape; the display copy then stays hidden. Returns {part: object}."""
+    disp, src = _STATE["display"], _STATE["source"]
+    me = disp.data
+    depth, legs = _STATE["depth"], set(_STATE["leg_faces"])
+    rest = np.empty(len(src.data.vertices) * 3)
+    src.data.vertices.foreach_get("co", rest)
+    rest = rest.reshape(-1, 3)
+    faces = {k: [] for k in PARTS}
+    for p in me.polygons:
+        side = "_l" if rest[list(p.vertices), 0].mean() > 0.0 else "_r"
+        if p.index in legs:
+            faces["leg" + side].append(p.index)
+        elif all(depth[v] > 0.0 for v in p.vertices):
+            faces["skirt" + side].append(p.index)
+        else:
+            faces["upper"].append(p.index)
+    parts = {}
+    for key, name in PARTS.items():
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        layer = bm.verts.layers.int.new("display_index")
+        for v in bm.verts:
+            v[layer] = v.index
+        keep = set(faces[key])
+        bm.faces.ensure_lookup_table()
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in keep], context="FACES")
+        index = np.array([v[layer] for v in bm.verts])
+        pm = bpy.data.meshes.new(name + "_Mesh")
+        bm.to_mesh(pm)
+        bm.free()
+        for m in me.materials:
+            pm.materials.append(m)
+        pm["gear_model"] = KEY
+        obj = bpy.data.objects.new(name, pm)
+        bpy.context.scene.collection.objects.link(obj)
+        obj.parent = disp.parent
+        obj.matrix_parent_inverse = Matrix.Identity(4)
+        obj["warrior_part"] = key
+        parts[key] = (obj, index)
+    _STATE["parts"] = parts
+    disp.hide_render = True
+    return {k: o for k, (o, _i) in parts.items()}
 
 
 def team_materials():
@@ -300,7 +355,10 @@ def tint(team):
 
 
 def strip():
-    """Before saving any .blend: the outfit, its display copy and the cavalry bow's model data leave bpy.data."""
+    """Before saving any .blend: the outfit, its display copy and parts and the cavalry bow's model data leave
+    bpy.data."""
+    for obj, _index in _STATE.pop("parts", {}).values():
+        bpy.data.objects.remove(obj)
     for name in ("source", "display"):
         obj = _STATE.pop(name, None)
         if obj is not None:

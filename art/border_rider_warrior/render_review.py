@@ -402,4 +402,5 @@ def main():
     print(f"## done {mode} {variant} {kind}: {writer.done} frames; team regions {writer.team_regions}", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

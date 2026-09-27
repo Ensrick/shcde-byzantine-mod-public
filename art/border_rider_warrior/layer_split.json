@@ -1,0 +1,453 @@
+{
+ "method": "For each facing and every split (each subset of the 8 movable parts put in the horse layer, 256), over every measured\npose of the gallop, the shot and the melee, counted exactly from the tallied pixel kinds:\n- wrongly drawn: the rider layer covers the pixel (a fixed rider part, or a movable part left in the rider layer,\n  covers it) and the object in front there is in the horse layer (the horse, the tack, the reins, or a moved part);\n- team colour lost: the pixel shows team colour and the object in front is a moved part (his packer keeps the horse\n  layer's mask empty).\nPer facing two splits: the one with the fewest wrongly drawn pixels among those that lose no team colour\n(\"keep_team_colour\", the one used: it needs no change to his packer), and the one with the fewest wrongly drawn pixels\nat all (\"fewest_errors\": it moves team-coloured parts into the horse layer, whose mask his packer keeps empty); ties:\nleast team colour lost, then fewest parts moved. Writes art/border_rider_warrior/layer_split.json (both splits, and\neach facing's numbers for his rule, both splits and every part moved).",
+ "poses": {
+  "ride": 16,
+  "shot": 16,
+  "melee": 18
+ },
+ "movable": [
+  "leg_l",
+  "leg_r",
+  "skirt_l",
+  "skirt_r",
+  "shield",
+  "arm_shield",
+  "case",
+  "quiver"
+ ],
+ "horse_layer": {
+  "0": [
+   "leg_l",
+   "leg_r",
+   "shield",
+   "case"
+  ],
+  "1": [
+   "leg_l",
+   "shield",
+   "arm_shield",
+   "case"
+  ],
+  "2": [
+   "leg_l",
+   "leg_r",
+   "shield",
+   "arm_shield",
+   "case"
+  ],
+  "3": [
+   "leg_l",
+   "leg_r"
+  ],
+  "4": [
+   "leg_l",
+   "leg_r",
+   "quiver"
+  ],
+  "5": [
+   "leg_r",
+   "quiver"
+  ],
+  "6": [
+   "leg_l",
+   "leg_r",
+   "quiver"
+  ],
+  "7": [
+   "leg_l",
+   "leg_r"
+  ]
+ },
+ "splits": {
+  "keep_team_colour": {
+   "0": [
+    "leg_l",
+    "leg_r",
+    "shield",
+    "case"
+   ],
+   "1": [
+    "leg_l",
+    "shield",
+    "arm_shield",
+    "case"
+   ],
+   "2": [
+    "leg_l",
+    "leg_r",
+    "shield",
+    "arm_shield",
+    "case"
+   ],
+   "3": [
+    "leg_l",
+    "leg_r"
+   ],
+   "4": [
+    "leg_l",
+    "leg_r",
+    "quiver"
+   ],
+   "5": [
+    "leg_r",
+    "quiver"
+   ],
+   "6": [
+    "leg_l",
+    "leg_r",
+    "quiver"
+   ],
+   "7": [
+    "leg_l",
+    "leg_r"
+   ]
+  },
+  "fewest_errors": {
+   "0": [
+    "leg_l",
+    "leg_r",
+    "skirt_l",
+    "skirt_r",
+    "shield",
+    "case"
+   ],
+   "1": [
+    "leg_l",
+    "leg_r",
+    "skirt_l",
+    "skirt_r",
+    "shield",
+    "arm_shield",
+    "case"
+   ],
+   "2": [
+    "leg_l",
+    "leg_r",
+    "skirt_l",
+    "skirt_r",
+    "shield",
+    "arm_shield",
+    "case"
+   ],
+   "3": [
+    "leg_l",
+    "leg_r",
+    "skirt_l"
+   ],
+   "4": [
+    "leg_l",
+    "leg_r",
+    "skirt_l",
+    "skirt_r",
+    "quiver"
+   ],
+   "5": [
+    "leg_l",
+    "leg_r",
+    "skirt_l",
+    "skirt_r",
+    "quiver"
+   ],
+   "6": [
+    "leg_l",
+    "leg_r",
+    "skirt_l",
+    "skirt_r",
+    "quiver"
+   ],
+   "7": [
+    "leg_l",
+    "leg_r"
+   ]
+  }
+ },
+ "facings": {
+  "0": {
+   "his_rule": {
+    "wrongly_drawn": 24229,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "shield",
+     "case"
+    ],
+    "wrongly_drawn": 4118,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "skirt_l",
+     "skirt_r",
+     "shield",
+     "case"
+    ],
+    "wrongly_drawn": 2394,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 3722
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 3637,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 3722
+   }
+  },
+  "1": {
+   "his_rule": {
+    "wrongly_drawn": 28222,
+    "of_them_the_reins": 144,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_l",
+     "shield",
+     "arm_shield",
+     "case"
+    ],
+    "wrongly_drawn": 2541,
+    "of_them_the_reins": 4,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "skirt_l",
+     "skirt_r",
+     "shield",
+     "arm_shield",
+     "case"
+    ],
+    "wrongly_drawn": 1295,
+    "of_them_the_reins": 4,
+    "team_colour_lost": 3976
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 3493,
+    "of_them_the_reins": 4,
+    "team_colour_lost": 3976
+   }
+  },
+  "2": {
+   "his_rule": {
+    "wrongly_drawn": 19629,
+    "of_them_the_reins": 178,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "shield",
+     "arm_shield",
+     "case"
+    ],
+    "wrongly_drawn": 4293,
+    "of_them_the_reins": 36,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "skirt_l",
+     "skirt_r",
+     "shield",
+     "arm_shield",
+     "case"
+    ],
+    "wrongly_drawn": 1259,
+    "of_them_the_reins": 36,
+    "team_colour_lost": 2987
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 2541,
+    "of_them_the_reins": 36,
+    "team_colour_lost": 2987
+   }
+  },
+  "3": {
+   "his_rule": {
+    "wrongly_drawn": 9536,
+    "of_them_the_reins": 1156,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_l",
+     "leg_r"
+    ],
+    "wrongly_drawn": 2243,
+    "of_them_the_reins": 831,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "skirt_l"
+    ],
+    "wrongly_drawn": 1363,
+    "of_them_the_reins": 222,
+    "team_colour_lost": 974
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 2726,
+    "of_them_the_reins": 176,
+    "team_colour_lost": 3619
+   }
+  },
+  "4": {
+   "his_rule": {
+    "wrongly_drawn": 15207,
+    "of_them_the_reins": 742,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "quiver"
+    ],
+    "wrongly_drawn": 4139,
+    "of_them_the_reins": 470,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "skirt_l",
+     "skirt_r",
+     "quiver"
+    ],
+    "wrongly_drawn": 1781,
+    "of_them_the_reins": 273,
+    "team_colour_lost": 2631
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 7012,
+    "of_them_the_reins": 273,
+    "team_colour_lost": 19257
+   }
+  },
+  "5": {
+   "his_rule": {
+    "wrongly_drawn": 11278,
+    "of_them_the_reins": 17,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_r",
+     "quiver"
+    ],
+    "wrongly_drawn": 2351,
+    "of_them_the_reins": 17,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "skirt_l",
+     "skirt_r",
+     "quiver"
+    ],
+    "wrongly_drawn": 1804,
+    "of_them_the_reins": 17,
+    "team_colour_lost": 3346
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 6011,
+    "of_them_the_reins": 17,
+    "team_colour_lost": 25040
+   }
+  },
+  "6": {
+   "his_rule": {
+    "wrongly_drawn": 16760,
+    "of_them_the_reins": 2,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "quiver"
+    ],
+    "wrongly_drawn": 3959,
+    "of_them_the_reins": 2,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r",
+     "skirt_l",
+     "skirt_r",
+     "quiver"
+    ],
+    "wrongly_drawn": 2195,
+    "of_them_the_reins": 2,
+    "team_colour_lost": 3148
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 4487,
+    "of_them_the_reins": 2,
+    "team_colour_lost": 17451
+   }
+  },
+  "7": {
+   "his_rule": {
+    "wrongly_drawn": 9895,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 0
+   },
+   "keep_team_colour": {
+    "parts": [
+     "leg_l",
+     "leg_r"
+    ],
+    "wrongly_drawn": 608,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 0
+   },
+   "fewest_errors": {
+    "parts": [
+     "leg_l",
+     "leg_r"
+    ],
+    "wrongly_drawn": 608,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 0
+   },
+   "every_part_moved": {
+    "wrongly_drawn": 2781,
+    "of_them_the_reins": 0,
+    "team_colour_lost": 1994
+   }
+  }
+ },
+ "totals": {
+  "his_rule": {
+   "wrongly_drawn": 134756,
+   "team_colour_lost": 0
+  },
+  "keep_team_colour": {
+   "wrongly_drawn": 24252,
+   "team_colour_lost": 0
+  },
+  "fewest_errors": {
+   "wrongly_drawn": 12699,
+   "team_colour_lost": 20784
+  }
+ }
+}

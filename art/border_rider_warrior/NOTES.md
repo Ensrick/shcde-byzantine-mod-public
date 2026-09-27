@@ -149,8 +149,68 @@ the skirt crossed the horse by about 140 pairs and the tack by about 540. The sk
 runs of the same pose (the push follows the nearest face, and near-ties flip with the scene's turn), so read them as
 a range.
 
-Open for the author's OK: textures (Textures.rar), the skirt's swing, the atlas's layer split (the draped skirt
-lies on the horse; the saddle shield rides the horse but lands in the rider layer), the credits.
+Open for the author's OK: textures (Textures.rar), the skirt's swing, the credits. The layer split: below.
+
+## The two layers: `layer_split.py`, `layer_choose.py`, `layer_proof.py`
+
+The game draws the horse layer (`body_horse_archer`), then the rider layer (`body_horse_archer_top`) over it. Sol's
+writer (`render_private_frames.FrameWriter.frame`) puts the horse, `BR_Tack`, `BR_Reins` and his own legs and feet
+(`LOWER`) in the horse layer and every other mesh in the rider layer, so the outfit's far leg and skirt, the saddle
+shield and his quiver and bow case on the horse's far side were drawn over the horse. The lead (2026-09-27): solve it
+with a per-facing split, his writer and packer unchanged.
+
+**Per facing, whole parts.** The rider's shot frames (272-527) are drawn over two horse blocks, the standing loop
+(944-1199, on its own clock) and the gallop (272-399) (`art/hoplite/CARRIER_HORSE_ARCHER.md`), so rider frames cut where
+one horse pose covers them would be wrong over the other. A part moved to the horse layer is drawn in every horse
+frame of that facing, posed as that horse block's scene poses it, as his legs are. `warrior.build_parts` splits the
+draped outfit into objects (the upper body; each side's skirt below the belt; each leg), synced after every drape.
+The movable parts: the legs, the skirts, the saddle shield, the arm shield, his quiver and bow case; fixed in the
+rider layer: the upper body, his hands, the bow, the spear, an arrow.
+
+**Method.** `layer_split.py ... measure`: the gallop (16 phases), the shot (every other phase, 16) and the melee (18)
+at the 8 facings (400 frames), without antialiasing: the object-ID render of the whole scene (which object is in
+front at each pixel), its team-colour pass, and each movable part's silhouette alone and the fixed parts' together.
+The rider layer covers the union of its parts' silhouettes; a pixel is drawn wrongly when the rider layer covers it
+and the object in front is in the horse layer. `layer_choose.py` counts that exactly for all 256 splits at each
+facing, and the team-coloured pixels a split moves into the horse layer, whose mask his packer keeps empty. The split
+used: the fewest wrongly drawn pixels among those that lose no team colour (`layer_split.json`):
+
+| Facing | Horse layer adds | Wrongly drawn (400 frames): his rule | The split used | Fewest errors (team colour lost) |
+|---|---|---|---|---|
+| 0 right-back | both legs, saddle shield, bow case | 24,229 | 4,118 | 2,394 (3,722), also both skirts |
+| 1 right | left leg, saddle shield, arm shield, bow case | 28,222 | 2,541 | 1,295 (3,976), also the right leg, both skirts |
+| 2 right-front | both legs, saddle shield, arm shield, bow case | 19,629 | 4,293 | 1,259 (2,987), also both skirts |
+| 3 front | both legs | 9,536 | 2,243 | 1,363 (974), also the left skirt |
+| 4 left-front | both legs, quiver | 15,207 | 4,139 | 1,781 (2,631), also both skirts |
+| 5 left | right leg, quiver | 11,278 | 2,351 | 1,804 (3,346), also the left leg, both skirts |
+| 6 left-back | both legs, quiver | 16,760 | 3,959 | 2,195 (3,148), also both skirts |
+| 7 back | both legs | 9,895 | 608 | 608 (0) |
+| All | | 134,756 | 24,252 (-82 %), no team colour lost | 12,699 (-91 %), 20,784 px of team colour lost |
+
+**Proof.** `layer_split.py ... proof` renders the review's phases (gallop 1 and 5, shot 20 and 22, melee 4 and 8) at
+the 8 facings, each layer as his atlas renders it, for his rule and both splits; `layer_proof.py` packs each into test
+atlases (his layout; the rider mask by his `team_mask_pixels.from_id`; the horse mask empty), reads the frames back,
+draws them as the game does (horse layer, then the rider layer tinted by the game's shader in palette 1) beside the
+plain render, and flags every pixel where the rider layer is drawn over a horse-layer object that the object-ID
+render shows in front (`review/border_rider_layers_proof.png`, `_work/layers/proof.json`). Over the 48 frames:
+
+| | Flagged pixels | Of them inside (not the one-pixel fringe where antialiased layers meet) | Team colour lost |
+|---|---|---|---|
+| His rule | 15,487 | 9,494 | 0 |
+| The split used | 2,530 | 627 | 0 |
+| Fewest errors | 1,183 | 272 | 653 |
+
+What is left with the split used, by the object in front: the tack 894, the legs 1,171 (skirt edges drawn over a leg
+that is in front), the horse 207, the reins 145, the bow case 66, the quiver 45. His rule's were the horse (8,746) and
+the tack (6,505).
+
+Limits: the proof draws each rider frame over the horse frame of the same moment; in the game the shot's rider frames
+also run over the standing loop on its own clock and over the gallop, where the moved parts come from each horse
+block's own frames (so they stay right) but the rider layer does not bounce with the gallop (as now). The idle and
+the deaths take the same split but are not proven here. Nothing is in his atlas yet: his writer would draw each
+facing's frames with this membership (a render-time override of `FrameWriter.frame`'s layer sets). Moving the
+team-coloured skirts as well (fewest errors) would need his packer to keep a team mask for the horse layer; it zeroes
+it now.
 
 ## Commands
 
@@ -171,3 +231,14 @@ py -3 art/border_rider_warrior/compose_review.py
 
 The walk and the death still render (`walk`, `death`); the variant `new` (the outfit and the bow without the shield)
 too; the sheet uses `shield`.
+
+The two layers:
+
+```powershell
+foreach ($m in "ride", "shot") {
+    pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/layer_split.py "layers_${m}_measure" $m measure }
+py -3 art/border_rider_warrior/layer_choose.py
+foreach ($m in "ride", "shot") {
+    pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/layer_split.py "layers_${m}_proof" $m proof }
+py -3 art/border_rider_warrior/layer_proof.py
+```
