@@ -261,6 +261,20 @@ if ($cat -and $cover[$cat.Index].Status -eq 'art' -and $cat.Source -ne '-') {
         if ($goldCheck.ExitCode -ne 0 -or $goldCheck.Output -notmatch 'GOLD CATAPHRACT ATLAS CHECKS PASSED') {
             throw "Cataphract gold art failed pixel/alpha/source validation:`n$($goldCheck.Output)"
         }
+        function Get-RecipeSha([string]$path) {
+            [byte[]]$bytes = [IO.File]::ReadAllBytes($path)
+            $normal = [IO.MemoryStream]::new($bytes.Length)
+            try {
+                for ($i = 0; $i -lt $bytes.Length; $i++) {
+                    if ($bytes[$i] -eq 13 -and $i + 1 -lt $bytes.Length -and $bytes[$i + 1] -eq 10) { continue }
+                    $normal.WriteByte($bytes[$i])
+                }
+                $sha = [Security.Cryptography.SHA256]::Create()
+                try { return ([BitConverter]::ToString($sha.ComputeHash($normal.ToArray()))).Replace('-', '') }
+                finally { $sha.Dispose() }
+            }
+            finally { $normal.Dispose() }
+        }
         $goldRecipes = @(
             [pscustomobject]@{ Field = 'materialIdPass'; Path = 'art/cataphract/lamellar/material_mask.py' },
             [pscustomobject]@{ Field = 'maskRenderer'; Path = 'art/cataphract/lamellar/render_lamellar_masks.py' },
@@ -286,7 +300,7 @@ if ($cat -and $cover[$cat.Index].Status -eq 'art' -and $cat.Source -ne '-') {
                 $hashField = $field + 'Sha256'
                 $script = Join-Path $recipeRoot ($recipe.Path -replace '/', '\')
                 if ($manifest.lamellar.$field -cne $recipe.Path -or
-                    $manifest.lamellar.$hashField -cne (Get-Sha $script)) {
+                    $manifest.lamellar.$hashField -cne (Get-RecipeSha $script)) {
                     throw "Cataphract gold $coat has a stale or missing $field recipe hash."
                 }
             }

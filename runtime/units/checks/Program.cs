@@ -1064,6 +1064,18 @@ internal static class Program
         ("compositor", "art/cataphract/lamellar/recolor_lamellar.py")
     };
 
+    // Git archives use LF while Windows working trees can use CRLF. Hash the
+    // recipe's bytes with only CRLF normalized so both layouts pin one recipe.
+    private static string RecipeSha256(string path)
+    {
+        byte[] input = File.ReadAllBytes(path);
+        using var normalized = new MemoryStream(input.Length);
+        for (int i = 0; i < input.Length; i++)
+            if (input[i] != 13 || i + 1 >= input.Length || input[i + 1] != 10)
+                normalized.WriteByte(input[i]);
+        return AtlasManifest.Sha256(normalized.ToArray());
+    }
+
     private static bool ValidGoldMetadata(JsonElement manifest, string steelManifestHash, string recipeRoot)
     {
         try
@@ -1076,7 +1088,7 @@ internal static class Program
             {
                 string script = Path.Combine(recipeRoot, path.Replace('/', Path.DirectorySeparatorChar));
                 if (lamellar.GetProperty(field).GetString() != path ||
-                    lamellar.GetProperty(field + "Sha256").GetString() != AtlasManifest.Sha256(File.ReadAllBytes(script)))
+                    lamellar.GetProperty(field + "Sha256").GetString() != RecipeSha256(script))
                     return false;
             }
             return true;
