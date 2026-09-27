@@ -1,5 +1,17 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.17 (2026-09-27)
+
+- Sentinel art rebuilt with the author's downloaded gear (carrier-measure's atlas from
+  sentinel-bow's 5dcde32): the recurve bow with strung arrows and a quiver, iedalton's hand axe
+  (melee only) and a steel helmet; the bow is stowed for the dig and the ladder climb, and the
+  celebrate no longer passes the bow through the body. 1,623 frames + 256 in-betweens, every block
+  complete including the dig, ladder climb and fall; a new editor button from the new art.
+- The celebrate's three end-of-pass frames stay packed at 640-642, so the 0.1.3 celebrate
+  correction still draws them.
+- No team colour on the Sentinel (the checks decode 0 red mask pixels, matching the manifest).
+- No code change.
+
 ## 0.1.16 (2026-09-27)
 
 - Vanguard art rebuilt with the author's downloaded gear (carrier-measure's atlas from
