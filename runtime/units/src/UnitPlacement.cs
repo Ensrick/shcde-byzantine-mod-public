@@ -115,6 +115,71 @@ namespace ByzantineUnits
         }
 
         /// <summary>
+        /// The Vanguard does not dig or fill moats (MoatRule). Right after a tribe's dig or fill order,
+        /// give each tagged Vanguard among these units back the "move here" command that the order's
+        /// own move left on it, so it stands where the move takes it, as a unit type that cannot dig
+        /// does. Engine-locked; a stock unit is never written. Returns how many units it changed.
+        /// </summary>
+        internal unsafe int WithholdMoatOrders(List<int> unitIds)
+        {
+            int changed = 0;
+            lock (engineLock)
+            {
+                foreach (int unitId in unitIds)
+                {
+                    if (unitId <= 0 || !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
+                        unit == null || !IsTaggedVanguard(in *unit) ||
+                        !MoatRule.IsMoatCommand(unit->r_AI_LastIssuedTribeCommand)) continue;
+                    unit->r_AI_LastIssuedTribeCommand = MoatRule.NoMoatCommand;
+                    changed++;
+                }
+            }
+            return changed;
+        }
+
+        /// <summary>
+        /// Fallback for moat work that did not come through a tribe order, for example a tagged
+        /// Vanguard saved while digging. A pending dig or fill command becomes "move here", and a
+        /// Vanguard in a dig or fill state leaves it as the dig handler itself does, animation
+        /// counter 0 and state 0 (DEC:213092-213093, 213105-213106, 213174-213176). It only does so
+        /// at the end of a tile step (r_MovementSubstep 8), the moment melee targeting also waits for
+        /// before it changes a unit's state (native-decomp-195170.txt:376). Engine-locked sweep of the
+        /// unit table; returns how many units it changed.
+        /// </summary>
+        internal unsafe int StopVanguardMoatWork()
+        {
+            int changed = 0;
+            lock (engineLock)
+            {
+                Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
+                for (int i = 0; i < units.Length; i++)
+                {
+                    ref GameUnit unit = ref units[i];
+                    if ((int)unit.r_UnitChimp != Vanguard.Chimp || !IsTaggedVanguard(in unit)) continue;
+                    bool moatState = MoatRule.IsMoatState(unit.r_AIState);
+                    if (!moatState && !MoatRule.IsMoatCommand(unit.r_AI_LastIssuedTribeCommand)) continue;
+                    if (moatState && unit.r_MovementSubstep != 8) continue; // mid-step: the next sweep
+                    unit.r_AI_LastIssuedTribeCommand = MoatRule.NoMoatCommand;
+                    if (moatState)
+                    {
+                        unit.r_AnimationTimer = 0;
+                        unit.r_AIState = 0;
+                    }
+                    changed++;
+                }
+            }
+            return changed;
+        }
+
+        private static readonly UnitVariant Vanguard = Array.Find(UnitCatalog.Variants, v => v.Key == "byzantine:vanguard");
+
+        /// <summary>An exact tagged Vanguard: alive, with its tagged global ID, still the Vanguard's carrier.</summary>
+        private bool IsTaggedVanguard(in GameUnit unit) =>
+            unit.r_AliveState == AliveState.IsAlive && unit.r_GlobalId != 0 && unit.r_GlobalId <= int.MaxValue &&
+            identities.TryGet((int)unit.r_GlobalId, out UnitVariant variant) && ReferenceEquals(variant, Vanguard) &&
+            (int)unit.r_UnitChimp == variant.Chimp;
+
+        /// <summary>
         /// The native order sound represents the whole selected group. Replace it only when every
         /// selected local unit is an exact Vanguard or Varangian of the anchor's family. A mixed
         /// selection keeps all native order sounds.

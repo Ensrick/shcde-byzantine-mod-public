@@ -1,5 +1,34 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.24 (2026-09-27)
+
+- **Tagged Vanguards no longer dig or fill moats** (the author: "These guys also won't be able to
+  dig moats"; `src/VanguardMoatGuard.cs`, `src/MoatRule.cs`).
+  - The native tribe order (FUN_18011e960, the Script Extender's `c_game_tribe_issueorder_withtarget`)
+    first moves the whole group (DEC:164538 and 166432), then gives dig (6) or fill (7) to every
+    member that can dig (DEC:166413-166456).
+  - In the Script Extender's Post phase of that order, still before any unit updates, each tagged
+    Vanguard in the group gets back command 3, "move here". So it walks with the group and stands,
+    as a Swordsman does in the same selection. Stock Skirmishers keep the order.
+  - A sweep about once a second catches moat work that came another way, such as a save made while
+    a Vanguard was digging. The command becomes 3, and a dig or fill state ends as the dig handler
+    itself ends it (counter 0, state 0), only at the end of a tile step.
+  - Both parts write only exact tagged Vanguards, save nothing new, and stay off in multiplayer.
+- The checks cover:
+  - the rule's numbers;
+  - the Script Extender members it uses (`TribeR3EventHooks.OnTribeIssueOrderWithTarget`,
+    `GameTribeManagerAPI.GetUnits`, `TribeAICommand` 6 and 3);
+  - the Post-phase-only and multiplayer gates, and the exact-tag write path.
+- Not installed.
+- Also in this version: other agents' commits after 0.1.23 that kept the version number.
+  - b4c29e5: exact-tag armor order accents for the Vanguard and Varangian.
+  - cbd1396: the accents fail open.
+  - 20a04a3: canonical Cataphract gold recipe hashes.
+  - 8ba1137: native Varangian order cues and the selected tribe.
+  - a77b4e4: building and wall orders with owned-tribe validation.
+  - 71ef000, 2292f56 and 654f22b: records and docs.
+  - The "0.1.23" installed at 17:51 was built from a77b4e4, not from 79db9b6.
+
 ## 0.1.23 (2026-09-27)
 
 - **Idle clip seams follow hoplite-actions' rule (abe580f):**

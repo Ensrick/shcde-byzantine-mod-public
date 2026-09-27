@@ -11,7 +11,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-27): version 0.1.23 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-27): version 0.1.24 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -157,6 +157,38 @@ accepts those slots for the Vanguard only. [IDLE_CLIPS.md](IDLE_CLIPS.md) has th
 the splice rule for the animation and the rules for the atlas build. No clip frames exist yet, so
 the relaxed idle plays loop B as before.
 
+### Vanguards do not dig or fill moats (src/VanguardMoatGuard.cs, src/MoatRule.cs)
+
+The author: "These guys also won't be able to dig moats". The Skirmisher carrier can: state 0 turns
+last command 6 or 7 into the dig and fill states 124 and 125 (`art/hoplite/CARRIER_SKIRMISHER.md`,
+Dig and fill moat). Two parts stop a tagged Vanguard.
+
+**At the order.**
+- A dig or fill order runs through the native tribe order FUN_18011e960, the Script Extender's
+  `c_game_tribe_issueorder_withtarget` (RVA `0x11E960`).
+- It first moves the whole selected group there with the tribe move (RVA `0x11B520`, DEC:166432).
+  The move leaves every unit command 3, "move here" (DEC:164538).
+- It then gives command 6 or 7 to each member whose type can dig (DEC:166413-166456).
+- In the Script Extender's Post phase of that order, still inside it and before any unit updates,
+  each tagged Vanguard in the group gets command 3 back. So it walks with its group and then stands,
+  as a Swordsman (who cannot dig) does in the same selection.
+- Stock Skirmishers keep the order and dig. Command 3 is also what state 0 itself writes when it
+  finds no moat work to reach (DEC:212598, 212616).
+
+**Fallback.** About once a second a sweep looks for tagged Vanguards with a dig or fill command or
+state that came another way, for example a save made while one was digging.
+- The command becomes 3.
+- A dig or fill state ends the way the dig handler itself ends it: counter 0, state 0
+  (DEC:213092-213093). This happens only at the end of a tile step (`r_MovementSubstep` 8), the
+  moment melee targeting also waits for.
+
+Nothing new is saved. Both parts stay off in multiplayer, where every client must run the same
+simulation. Log lines:
+- at startup, `Vanguard moat rule ready`;
+- the first time an order is withheld, `Vanguard: a dig moat order left N tagged Vanguard(s) of
+  tribe T standing`;
+- if the sweep ever acts, `Vanguard: stopped moat work that bypassed the order check`.
+
 ## How the identity route works
 
 1. A Byzantine button calls the editor's own `EditorDirector.placeBuildingInteraction` for the
@@ -289,7 +321,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.23 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.24 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`

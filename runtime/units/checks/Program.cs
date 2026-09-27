@@ -49,6 +49,7 @@ internal static class Program
         CheckIdentities();
         CheckSlotRemap();
         CheckRelaxedIdle();
+        CheckMoatRule(units);
         CheckCataphractWeaponSlots();
         CheckEditorCheer();
         CheckSeparation(units);
@@ -580,6 +581,43 @@ internal static class Program
             "Relaxed idle: the startup log line gives each clip's phases, or says it is off or not in the atlas");
     }
 
+    // The Vanguard does not dig or fill moats (MoatRule, VanguardMoatGuard).
+    private static void CheckMoatRule(string units)
+    {
+        bool numbers = MoatRule.DigCommand == 6 && MoatRule.FillCommand == 7 && MoatRule.NoMoatCommand == 3;
+        for (int value = -1; value <= 200; value++)
+            numbers &= MoatRule.IsMoatCommand(value) == (value == 6 || value == 7) &&
+                       MoatRule.IsMoatState(value) == (value == 124 || value == 125 || value == 12 || value == 13);
+        Report(numbers, "Vanguard moat rule: dig and fill are commands 6 and 7, states 124 and 125 (aliases 12 and 13); " +
+            "a withheld order leaves command 3, move here, as the tribe move and state 0 themselves do");
+
+        string guard = File.ReadAllText(Path.Combine(units, "src", "VanguardMoatGuard.cs"));
+        string placement = File.ReadAllText(Path.Combine(units, "src", "UnitPlacement.cs"));
+        string plugin = File.ReadAllText(Path.Combine(units, "src", "UnitsPlugin.cs"));
+        Report(guard.Contains("TribeR3EventHooks.OnTribeIssueOrderWithTarget.Observable.Subscribe(OnTribeOrder)") &&
+               guard.Contains("args.Phase != EventHookPhase.Post || !MoatRule.IsMoatCommand((int)args.AICommand) ||") &&
+               guard.Contains("GameTribeManagerAPI.Instance.GetUnits(args.TribeId, members)") &&
+               guard.Contains("placement.WithholdMoatOrders(members)") &&
+               guard.Contains("catch (Exception ex) { Warn(\"moat order\", ex); }"),
+            "Vanguard moat rule: only after a dig or fill order (the Post phase), only that tribe's units, and never " +
+            "an exception back into the native order");
+        Report(Regex.Matches(guard, @"GameNetworkAPI\.IsMultiplayerGame\(\)").Count == 2,
+            "Vanguard moat rule: both the order check and the sweep stay off in multiplayer");
+        Report(placement.Contains("identities.TryGet((int)unit.r_GlobalId, out UnitVariant variant) && ReferenceEquals(variant, Vanguard) &&") &&
+               placement.Contains("(int)unit.r_UnitChimp == variant.Chimp;") &&
+               Regex.Matches(placement, @"!IsTaggedVanguard\(in ").Count == 2 &&
+               placement.Contains("unit->r_AI_LastIssuedTribeCommand = MoatRule.NoMoatCommand;"),
+            "Vanguard moat rule: a unit is written only when its exact global ID is tagged as a Vanguard and it is " +
+            "still the Vanguard's carrier; stock Skirmishers are never touched");
+        Report(placement.Contains("if (moatState && unit.r_MovementSubstep != 8) continue;") &&
+               placement.Contains("unit.r_AnimationTimer = 0;") && placement.Contains("unit.r_AIState = 0;"),
+            "Vanguard moat rule: the fallback sweep leaves a dig or fill state only at the end of a tile step, " +
+            "with the dig handler's own exit (counter 0, state 0)");
+        Report(plugin.Contains("moatGuard = new VanguardMoatGuard(logSource, placement);") &&
+               plugin.Contains("moatGuard?.Tick();") && plugin.Contains("moatGuard?.Dispose();"),
+            "Vanguard moat rule: installed with the identity route, swept each frame, removed on a failed start");
+    }
+
     private static bool Rejects(byte[] data)
     {
         try { new UnitIdentities().Load(data); return false; }
@@ -692,6 +730,16 @@ internal static class Program
         TypeDefinition manager = se.FindType("SHCDESE.API", "GameUnitManagerAPI");
         Report(manager.GetMethods().Any(h => se.Reader.GetString(se.Reader.GetMethodDefinition(h).Name) == "TryGetUnitById"),
             "SHCDESE: GameUnitManagerAPI.TryGetUnitById");
+        // The Vanguard moat rule (VanguardMoatGuard).
+        Report(se.HasField(se.FindType("SHCDESE.EventAPI", "TribeR3EventHooks"), "OnTribeIssueOrderWithTarget", true),
+            "SHCDESE: TribeR3EventHooks.OnTribeIssueOrderWithTarget");
+        Report(se.FindType("SHCDESE.API", "GameTribeManagerAPI").GetMethods()
+                .Any(h => se.Reader.GetString(se.Reader.GetMethodDefinition(h).Name) == "GetUnits"),
+            "SHCDESE: GameTribeManagerAPI.GetUnits");
+        Dictionary<string, long> orders = se.EnumValues("SHCDESE.Interop.Enums", "TribeAICommand");
+        Report(orders.TryGetValue("DigMoatTileId", out long dig) && dig == MoatRule.DigCommand &&
+               orders.TryGetValue("MoveHerePosition", out long move) && move == MoatRule.NoMoatCommand,
+            $"SHCDESE: TribeAICommand.DigMoatTileId = {MoatRule.DigCommand} and MoveHerePosition = {MoatRule.NoMoatCommand}");
 
         Dictionary<string, long> gm = se.EnumValues("SHCDESE.Interop", "GM");
         Dictionary<string, long> chimps = se.EnumValues("SHCDESE.Interop", "eChimps");
