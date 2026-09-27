@@ -28,10 +28,13 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest().upper()
 
 
-def colourize(beauty: Image.Image, ids: Image.Image) -> Image.Image:
-    """Muted gold with original shading; unselected RGB and alpha stay intact."""
+def colourize(beauty: Image.Image, ids: Image.Image,
+              team_mask: Image.Image | None = None) -> Image.Image:
+    """Muted gold with original shading; team-colour pixels stay exact."""
     if beauty.size != ids.size:
         raise ValueError(f"beauty/mask size differs: {beauty.size} / {ids.size}")
+    if team_mask is not None and beauty.size != team_mask.size:
+        raise ValueError(f"beauty/team-mask size differs: {beauty.size} / {team_mask.size}")
     original = np.asarray(beauty.convert("RGBA"), dtype=np.uint8)
     mask = np.asarray(ids.convert("RGBA"), dtype=np.float32) / 255.0
     # Workbench writes nonzero RGB even for fully transparent background pixels.
@@ -43,6 +46,11 @@ def colourize(beauty: Image.Image, ids: Image.Image) -> Image.Image:
     gold = np.clip(luminance[..., None] * GOLD, 0, 245)
     output = original.copy()
     output[..., :3] = np.clip(np.rint(rgb * (1.0 - total) + gold * total), 0, 255).astype(np.uint8)
+    if team_mask is not None:
+        # Material-ID and team-mask antialiasing can overlap at plate/cloth
+        # boundaries. Any team-tinted pixel must retain its exact steel RGB.
+        protected = np.asarray(team_mask.getchannel("R")) > 0
+        output[protected, :3] = original[protected, :3]
     return Image.fromarray(output, "RGBA")
 
 
@@ -72,16 +80,35 @@ def read_rows(atlas):
         return list(csv.DictReader(file, delimiter="\t"))
 
 
+def check_live_source(raw, source_hashes):
+    """Reject raw frames whose recorded pose inputs no longer match disk."""
+    sources = {
+        (frame["source"]["source"], frame["source"]["sha256"],
+         frame["source"]["unit_module"], frame["source"]["unit_module_sha256"])
+        for frame in raw["frames"]
+    }
+    assert len(sources) == 1, (raw["group"], "mixed raw pose sources")
+    blend, blend_hash, module, module_hash = sources.pop()
+    assert Path(module).name == module, module
+    for path, expected in ((REPO / blend, blend_hash),
+                           (REPO / "runtime/preview/tools" / module, module_hash)):
+        if path not in source_hashes:
+            source_hashes[path] = sha(path).lower()
+        assert source_hashes[path] == expected.lower(), (raw["group"], path, "source hash")
+
+
 def raw_keys(raw_root, mask_root, unit):
     keys = {}
     blocks = 0
     raw_unit = None
+    source_hashes = {}
     for path in sorted(raw_root.glob("*/frames.json")):
         block = path.parent.name
         source = json.loads(path.read_text(encoding="utf-8"))
         if block not in {"walk_A", "walk_B", "gallop_A", "gallop_B", "idle_A", "idle_B",
                          "celebrate_A", "celebrate_B", "melee_A", "melee_B", "deathA", "deathB"}:
             continue
+        check_live_source(source, source_hashes)
         if raw_unit is None:
             raw_unit = source["unit"]
         assert source["unit"] == raw_unit
@@ -161,6 +188,9 @@ def build(args):
         for page_num, info in enumerate(manifest["pages"]):
             with Image.open(base / info["name"]) as image:
                 page = image.convert("RGBA")
+            with Image.open(base / info["mask"]) as image:
+                team_page = image.convert("RGBA")
+            assert page.size == team_page.size
             for row in by_page[page_num]:
                 pair = (int(row["slot"]), int(row["alt"]))
                 with Image.open(keys[pair]) as image:
@@ -170,7 +200,7 @@ def build(args):
                 y = page.height - int(row["y"]) - int(row["h"])
                 rect = (x, y, x + int(row["w"]), y + int(row["h"]))
                 before = page.crop(rect)
-                after = colourize(before, ids)
+                after = colourize(before, ids, team_page.crop(rect))
                 page.paste(after, (x, y))
                 changed += int(np.count_nonzero(np.any(np.asarray(before)[..., :3] !=
                                                         np.asarray(after)[..., :3], axis=2)))

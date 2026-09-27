@@ -59,6 +59,10 @@ def check(source_root, gold_root):
                 b = np.asarray(b.convert("RGBA"))
                 assert a.shape == b.shape
                 assert np.array_equal(a[..., 3], b[..., 3]), (coat, old_page["name"], "alpha")
+                with Image.open(source / old_page["mask"]) as team_image:
+                    protected = np.asarray(team_image.getchannel("R")) > 0
+                assert np.array_equal(a[protected, :3], b[protected, :3]), (
+                    coat, old_page["name"], "team-colour RGB")
                 changed += int(np.count_nonzero(np.any(a[..., :3] != b[..., :3], axis=2)))
             page_hashes.append(new_page["sha256"])
         assert changed == new["lamellar"]["changedRgbPixels"] and changed > 10000

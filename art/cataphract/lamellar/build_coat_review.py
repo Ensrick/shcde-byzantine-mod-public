@@ -13,6 +13,8 @@ def frame(base, masks, family):
     row = next(row for row in read_rows(base) if int(row["slot"]) == slot and int(row["alt"]) == 0)
     with Image.open(base / f"page{row['page']}.png") as image:
         page = image.convert("RGBA")
+    with Image.open(base / f"page{row['page']}_m.png") as image:
+        team_page = image.convert("RGBA")
     x = int(row["x"])
     y = page.height - int(row["y"]) - int(row["h"])
     w, h = int(row["w"]), int(row["h"])
@@ -20,7 +22,7 @@ def frame(base, masks, family):
     key = f"walk_{family}_p00_f2_lamellar_m.png"
     with Image.open(masks / f"walk_{family}" / key) as image:
         ids = image.convert("RGBA").crop(raw_crop(row))
-    return steel, colourize(steel, ids)
+    return steel, colourize(steel, ids, team_page.crop((x, y, x + w, y + h)))
 
 
 def main():

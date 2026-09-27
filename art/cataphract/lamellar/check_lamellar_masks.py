@@ -7,12 +7,17 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from recolor_lamellar import IDS, MATERIAL_ID_PASS, MASK_RENDERER, REPO, sha
+from recolor_lamellar import (IDS, MATERIAL_ID_PASS, MASK_RENDERER, REPO,
+                              check_live_source, sha)
+
+
+_source_hashes = {}
 
 
 def check(raw_root, mask_root, block):
     source = raw_root / block / "frames.json"
     raw = json.loads(source.read_text(encoding="utf-8"))
+    check_live_source(raw, _source_hashes)
     proof = json.loads((mask_root / block / "mask_manifest.json").read_text(encoding="utf-8"))
     assert raw["group"] == proof["block"] == block
     assert raw["unit"] == proof["unit"]

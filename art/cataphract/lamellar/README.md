@@ -29,7 +29,9 @@ red = `Sol_Lamellar_Light`, green = `Sol_Lamellar_Dark`, blue =
 plates. The in-memory ID materials never change the source `.blend`.
 `recolor_lamellar.py` then uses those IDs on each finished horse-coat atlas,
 preserves each pixel's brightness, and copies sprite alpha and team masks byte
-for byte. Its output lives beside the steel coats at
+for byte. Every pixel with nonzero red team-mask coverage also keeps its exact
+steel RGB, including antialiased plate/cloth boundaries. Its output lives beside
+the steel coats at
 `<selected Cataphract source>/gold/coats/{Bay,Black,IronGrey,Chestnut}/body_knight`.
 The base atlas and its four steel coats are read only.
 
@@ -80,7 +82,8 @@ py -3.13 art/cataphract/lamellar/check_gold_atlases.py `
 
 The composer verifies the exact `frames.json` SHA of every mask block,
 the hashes of the material-ID and rendering scripts, checks all 2,080 mask
-files before writing, and works with either candidate. Re-run the mask pass
+files and the raw frames' recorded blend and unit-module hashes before writing,
+and works with either candidate. Re-run the mask pass
 whenever the selected model, poses, source frame records, camera, or mask
 recipe changes; an old pass is rejected by the compositor. Each gold manifest
 records the SHA256 of its source steel manifest and the exact material-ID,
@@ -94,7 +97,8 @@ their existing shared death slots.
 
 The checker verifies all four atlas manifests and page hashes, 2,080 unchanged
 slot rows, both weapon families, byte-identical team masks, identical alpha,
-visible gold RGB changes, and four distinct horse coats. The generated atlases
+exact RGB under team-mask coverage, visible gold RGB changes, and four distinct
+horse coats. The generated atlases
 and the in-between material IDs are ignored by Git. The current source has
 shared mace death animations, including for the lance family; separate lance
 death art is a separate animation task.
