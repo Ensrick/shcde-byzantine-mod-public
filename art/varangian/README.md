@@ -50,8 +50,11 @@ and strip them before any save.
 - The helmet and all the mail render as polished steel (metallic 0.9, roughness 0.3), set at render time for the
   reviews and the atlases alike; `review/helmet_steel_sheet.png` shows the helmet before and after. The reviews'
   Workbench has its specular highlight on, and every other material shows its own Cycles look.
-- The Danish loadout's back shield and axe fall along new paths in the deaths, so they cross neither the body
-  nor the arms (`varangian_deaths.DANISH_DROP`, gear/NOTES.md).
+- Sol's lamellar plates and shoulder guards are toned down at render time (metallic 0.6, roughness 0.5, half
+  their colour in Cycles), so they no longer blow out into white blocks at game scale.
+- The Danish loadout's back shield and axe fall along new paths in the deaths, and in the celebrate the shield
+  swings out a degree over the arch, so they cross neither the body nor the arms
+  (`varangian_deaths.DANISH_DROP`, `varangian_celebrate.clear_back_shield`, gear/NOTES.md).
 - The in-game atlas renderer (`runtime/preview/tools/unit_varangian.py`, `Posing`) puts them on with
   `gear/gear_models.py`'s `wear_core_kit()`, and each rendered block's `frames.json` lists the prepared files it shows.
 

@@ -297,6 +297,25 @@ Every state of all three loadouts was re-rendered again, in the same order, with
 - The saved `Varangian_Core.blend` holds none of the models' data, and the helmet and mail keep their own
   values (checked in Blender).
 
+## Third re-render: the lamellar toned down, the Danish celebrate, 2026-09-27
+
+The lead's decisions: keep the helmet at 0.9/0.3, and tone Sol's lamellar down so it stops blowing out into white
+blocks. The Danish celebrate's back shield is fixed in the same pass, so all three loadouts are re-rendered once.
+- **The lamellar and shoulder guards** (`gear_models.TAME`): metallic 0.6, roughness 0.5 and half their base colour
+  (in Cycles only), at render time like the helmet, on the atlas path (`Posing`) and in the reviews.
+  - These are the Cataphract rider's values (88df4d4), except the roughness: 0.45 there left a 5 px patch here.
+  - Over four poses (idle, celebrate, melee contact, walk) and eight facings at game scale, the plates had
+    412 blown pixels of 6,821, in patches of up to 14 px. They now have none (`review/helmet_steel_sheet.png`).
+- **The Danish celebrate:** in the cheer's arch the back shield's lower half met his seat. It now swings out
+  about its top edge, just far enough to clear: 1 degree in phases 6-12 and 0.5 in phase 13
+  (`varangian_celebrate.clear_back_shield`; the celebrate's checks record it). Its crossings went from 21 pairs to 0.
+- **Crossings** (`state_crossings.json`): none in any state, except the Danish axe's butt at variant 0 phase 8
+  (31 pairs). That is a 5 mm graze at the left hip, 0.3 px at game scale. Fixing it would mean re-solving the B3
+  chop, so it is left.
+- **The data:** unchanged except the Danish celebrate's shield in phases 6-13. The saved
+  `Varangian_Core.blend` keeps Sol's own values for the helmet, mail, lamellar and shoulder guards (checked in
+  Blender).
+
 ## Steel helmet and mail, 2026-09-27
 
 The author: "All the troops helmets should look metallic, I see we haven't got them all with that steel shien."

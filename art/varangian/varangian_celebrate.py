@@ -14,7 +14,7 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Quaternion, Vector
+from mathutils import Matrix, Quaternion, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import varangian_core_common as core
@@ -99,6 +99,37 @@ def build_celebrate(ctx, kit):
             fix_danish_left_grip(ctx, kit)
         poses.append(b1.capture(rig))
     return poses
+
+
+SWING_STEP_DEG, SWING_MAX_DEG = 0.5, 20.0
+
+
+def clear_back_shield(ctx, kit, poses, mats):
+    """The Danish shield rides the chest (spine_03). In the cheer's arch its lower half meets his seat, so in those
+    phases it swings out about its top edge, as a slung shield would, just far enough to clear the body and arms
+    (SWING_STEP_DEG steps). Each phase takes the largest swing of its neighbours, so it eases in and out. Returns
+    the swing per phase (deg); mats are changed in place."""
+    shield = kit["objects"]["shield"]
+    top = Vector((0.0, 0.0, kit["cfg"]["shield_radius"] + vc.SHIELD_RIM))    # its frame: +Y out of the face
+
+    def hinge(deg):
+        return Matrix.Translation(top) @ Matrix.Rotation(math.radians(deg), 4, "X") @ Matrix.Translation(-top)
+
+    need = []
+    for pose, props in zip(poses, mats):
+        b1.apply_pose(ctx, pose)
+        deg = 0.0
+        while True:
+            core.place_props(ctx, kit, {"shield": props["shield"] @ hinge(deg)})
+            if not sum(vc.overlaps(ctx, shield).values()):
+                break
+            deg += SWING_STEP_DEG
+            assert deg <= SWING_MAX_DEG, "the back shield cannot swing clear of the body"
+        need.append(deg)
+    swing = [max(need[max(0, i - 1):i + 2]) for i in range(len(need))]
+    for props, deg in zip(mats, swing):
+        props["shield"] = props["shield"] @ hinge(deg)
+    return swing
 
 
 def shield_face_clearance(ctx, kit, pose, props):
@@ -238,7 +269,10 @@ def main():
         core.activate(ctx, kit, kits)
         poses = build_celebrate(ctx, kit)
         mats = [core.prop_matrices(ctx, kit, pose) for pose in poses]
+        swing = clear_back_shield(ctx, kit, poses, mats) if state == "danish_axe" else None
         checks = validate(ctx, kit, poses, mats)
+        if swing is not None:
+            checks["back_shield_swing_deg"] = swing
         results[state] = {"kit": kit, "poses": poses, "mats": mats, "checks": checks}
         print("## celebrate", state, checks, flush=True)
     if quick:

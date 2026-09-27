@@ -15,7 +15,8 @@ Sources, all read only (the .blend is opened and never saved):
                                  files in art/varangian/gear/_source/prepared/, which each block's frames.json
                                  lists; VARANGIAN_GEAR=procedural keeps the .blend's own props. The states and
                                  attacks were re-made with this gear in a903526 and cee0748. The helmet and the
-                                 mail render as polished steel (gear_models.steel_look), in memory as well.
+                                 mail render as polished steel and Sol's lamellar toned down
+                                 (gear_models.steel_look), in memory as well.
 Every frame is posed from the JSON rows (body bones, root and pelvis locations, digits) and the props'
 armature-space matrices, the way Sol's builders pose them (varangian_core_common.py: place_props; the deaths'
 blood from phase 20 at its armature-space place, the arrow in death B). The keyed actions in the .blend are

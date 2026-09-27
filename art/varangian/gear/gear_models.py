@@ -8,8 +8,8 @@ must never reach a committed .blend: var_common.strip_models() removes them befo
 
 GEAR["source"] "procedural" (or the environment's VARANGIAN_GEAR=procedural) turns the models off.
 
-steel_look() gives the outfit's helmet and mail their polished steel at render time, for the reviews and the atlases
-alike; plain_look() takes it off before any save.
+steel_look() gives the outfit's helmet and mail their polished steel, and tones Sol's lamellar down, at render time,
+for the reviews and the atlases alike; plain_look() takes it off before any save.
 """
 
 import os
@@ -66,32 +66,53 @@ def clear():
 STEEL = {"metallic": 0.9, "roughness": 0.3}
 STEEL_PARTS = {"Byzantine_Fitted_Helmet": ("Sol_Varangian_Helmet", "mail"),
                "Byzantine_Mail_Gorget": ("mail",), "Byzantine_Mail_Front_Slit_Liner": ("mail",)}
-_PLAIN = {}               # material name -> its own (node metallic, node roughness, display metallic, display roughness)
+# Sol's lamellar plates and shoulder guards (metallic 0.74-0.83, roughness 0.30-0.36) blow out into white blocks
+# under the sprite rig: 412 of 6,821 plate pixels at 250 or more over four poses and eight facings, in patches of up
+# to 14 px. They are toned down at render time like the Cataphract rider's (88df4d4): (metallic, roughness, tone),
+# the tone scaling their base colour in Cycles only. At roughness 0.5 no plate pixel clips; at 0.45 a 5 px patch did.
+TAME = dict.fromkeys(("Sol_Lamellar_Light", "Sol_Lamellar_Dark", "Sol_Varangian_Shoulder_L",
+                      "Sol_Varangian_Shoulder_R"), (0.6, 0.5, 0.5))
+_PLAIN = {}               # material name -> its own values, for plain_look
 
 
 def _bsdf(mat):
     return next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
 
 
+def _set_metal(mat, metallic, roughness, tone=1.0):
+    node = _bsdf(mat).inputs
+    metal, rough, base = node["Metallic"], node["Roughness"], node["Base Color"]
+    assert not (metal.is_linked or rough.is_linked or (tone != 1.0 and base.is_linked)), \
+        f"{mat.name}: metallic, roughness or colour comes from a node"
+    _PLAIN[mat.name] = {"metallic": metal.default_value, "roughness": rough.default_value,
+                        "base": tuple(base.default_value), "display_metallic": mat.metallic,
+                        "display_roughness": mat.roughness}
+    metal.default_value = mat.metallic = metallic
+    rough.default_value = mat.roughness = roughness
+    if tone != 1.0:
+        base.default_value = tuple(v * tone for v in base.default_value[:3]) + (base.default_value[3],)
+
+
 def steel_look():
     """Render time only: the helmet and the mail (STEEL_PARTS) as polished steel (STEEL), their colours and textures
-    kept. Sets the Principled BSDF's metallic and roughness, which Cycles renders the in-game atlases from, and the
-    material's display values, which Workbench renders the review sheets and movies from. plain_look() puts the
-    materials' own values back before any save. Returns {material: its own values}."""
+    kept, and Sol's lamellar and shoulder guards toned down (TAME). Sets the Principled BSDF's values, which Cycles
+    renders the in-game atlases from, and the material's display metallic and roughness, which Workbench renders
+    the review sheets and movies from. plain_look() puts the materials' own values back before any save. Returns
+    {material: its own values}."""
     for obj_name, prefixes in STEEL_PARTS.items():
         obj = bpy.data.objects.get(obj_name)
         if obj is None:
             continue
         for slot in obj.material_slots:
             mat = slot.material
-            if mat is None or not mat.name.startswith(prefixes) or mat.name in _PLAIN:
-                continue
-            metal, rough = _bsdf(mat).inputs["Metallic"], _bsdf(mat).inputs["Roughness"]
-            assert not (metal.is_linked or rough.is_linked), f"{mat.name}: metallic or roughness comes from a node"
-            _PLAIN[mat.name] = (metal.default_value, rough.default_value, mat.metallic, mat.roughness)
-            metal.default_value = mat.metallic = STEEL["metallic"]
-            rough.default_value = mat.roughness = STEEL["roughness"]
-    return {name: tuple(round(v, 3) for v in own) for name, own in _PLAIN.items()}
+            if mat is not None and mat.name.startswith(prefixes) and mat.name not in _PLAIN:
+                _set_metal(mat, STEEL["metallic"], STEEL["roughness"])
+    for name, (metallic, roughness, tone) in TAME.items():
+        mat = bpy.data.materials.get(name)
+        if mat is not None and mat.name not in _PLAIN:
+            _set_metal(mat, metallic, roughness, tone)
+    return {name: {k: (round(v, 3) if not isinstance(v, tuple) else [round(x, 3) for x in v]) for k, v in own.items()}
+            for name, own in _PLAIN.items()}
 
 
 _SHOWN = {}               # material name -> its own (display metallic, display roughness), for review_look
@@ -117,10 +138,12 @@ def review_look():
 def plain_look():
     """Before any save: the steel parts' materials get their own values back (steel_look), and every other
     material its own display values (review_look)."""
-    for name, (metal, rough, shown_metal, shown_rough) in _PLAIN.items():
+    for name, own in _PLAIN.items():
         mat = bpy.data.materials[name]
-        _bsdf(mat).inputs["Metallic"].default_value, _bsdf(mat).inputs["Roughness"].default_value = metal, rough
-        mat.metallic, mat.roughness = shown_metal, shown_rough
+        node = _bsdf(mat).inputs
+        node["Metallic"].default_value, node["Roughness"].default_value = own["metallic"], own["roughness"]
+        node["Base Color"].default_value = own["base"]
+        mat.metallic, mat.roughness = own["display_metallic"], own["display_roughness"]
     for name, (shown_metal, shown_rough) in _SHOWN.items():
         mat = bpy.data.materials.get(name)
         if mat is not None:

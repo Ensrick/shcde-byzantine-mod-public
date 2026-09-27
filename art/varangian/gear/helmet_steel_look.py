@@ -1,13 +1,14 @@
 """Varangian helmet steel, look check (the author, 2026-09-27: "All the troops helmets should look metallic").
 
-The helmet bowl, its mail skirt and the mail at the neck as polished steel (gear_models.steel_look: metallic 0.9,
-roughness gear_models.STEEL, set at render time), before and after, posed as the in-game atlas poses the idle's
-phase 1 (unit_varangian.Posing; the helmet is the same on every loadout):
+The helmet bowl, its mail skirt and the mail at the neck as polished steel, and Sol's lamellar and shoulder guards
+toned down (gear_models.steel_look: STEEL and TAME, set at render time), before and after, posed as the in-game atlas
+poses the idle's phase 1 (unit_varangian.Posing; the helmet is the same on every loadout):
   - Cycles with the sprite rig's lights and camera (art/hoplite/sprites/sprite_config.json), as the in-game atlas
     renders it: 57.37 px/m at game facings 1, 3, 5 and 7, and a close-up of the head at 640 px/m;
   - Workbench as the review sheets and movies render it (b1.setup_render; after: specular highlight on);
-  - for each view, a mask: the helmet bowl red, the mail green, everything else black (Workbench, flat material
-    colours, no antialiasing), so helmet_steel_sheet.py counts blown highlights on the steel parts only.
+  - for each view, a mask: the helmet bowl red, the mail green, the lamellar and shoulder guards blue, everything
+    else black (Workbench, flat material colours, no antialiasing), so helmet_steel_sheet.py counts blown
+    highlights on each part only.
 "sweep" renders only the game scale, all eight facings, at roughness 0.30, 0.35, 0.40 and 0.45.
 Writes the renders and helmet_steel.json (or sweep.json) to art/varangian/_work/core/helmet_steel/.
 Varangian_Core.blend is opened read only, never saved.
@@ -68,15 +69,18 @@ def render(scene, path):
 
 
 def render_mask(scene, path, steel):
-    """The steel parts' pixels: the helmet bowl red, the mail green, all else black (Workbench, flat material
-    colours, no antialiasing); every material's display colour and the shading are put back after."""
+    """The parts' pixels: the helmet bowl red, the mail green, the lamellar and shoulder guards blue, all else black
+    (Workbench, flat material colours, no antialiasing); every material's display colour and the shading are put
+    back after."""
     mats = {m.name: tuple(m.diffuse_color) for m in bpy.data.materials}
     sh, disp = scene.display.shading, scene.display
     kept = (scene.render.engine, sh.light, sh.color_type, disp.render_aa, sh.show_specular_highlight,
             sh.show_shadows, sh.show_cavity, sh.show_object_outline, scene.render.film_transparent)
     for m in bpy.data.materials:
         m.diffuse_color = (0.0, 0.0, 0.0, 1.0)
-        if m.name in steel:
+        if m.name in gear_models.TAME:
+            m.diffuse_color = (0.0, 0.0, 1.0, 1.0)
+        elif m.name in steel:
             m.diffuse_color = (1.0, 0.0, 0.0, 1.0) if m.name.startswith("Sol_Varangian_Helmet") else (0.0, 1.0, 0.0, 1.0)
     scene.render.engine, sh.light, sh.color_type, disp.render_aa = "BLENDER_WORKBENCH", "FLAT", "MATERIAL", "OFF"
     sh.show_specular_highlight = sh.show_shadows = sh.show_cavity = sh.show_object_outline = False
@@ -92,6 +96,8 @@ def render_mask(scene, path, steel):
 
 def set_roughness(steel, value):
     for name in steel:
+        if name in gear_models.TAME:
+            continue
         m = bpy.data.materials[name]
         gear_models._bsdf(m).inputs["Roughness"].default_value = m.roughness = value
 
@@ -150,10 +156,10 @@ def main():
                     print(f"## {path.name} ({time.time() - t0:.0f} s)", flush=True)
     cam.cam.location, cam.cam.data.ortho_scale = sprite["loc"], sprite["ortho"]
     report = {"block": BLOCK, "phase": 1, "facings": list(facings), "steel": gear_models.STEEL,
+              "tame": {k: dict(zip(("metallic", "roughness", "tone"), v)) for k, v in gear_models.TAME.items()},
               "sweep_roughness": list(SWEEP) if sweep else None,
               "parts": {k: list(v) for k, v in gear_models.STEEL_PARTS.items()},
-              "own_values": {k: dict(zip(("metallic", "roughness", "display_metallic", "display_roughness"), v))
-                             for k, v in own.items()},
+              "own_values": own,
               "sprite_lighting": lights, "samples": CFG["render"]["samples"], "renders": renders}
     out = OUT / ("sweep.json" if sweep else "helmet_steel.json")
     out.write_text(json.dumps(report, indent=1), encoding="utf-8")
