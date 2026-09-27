@@ -1,29 +1,29 @@
 # Border Rider — English line review
 
-Carrier: Arabian Horse Archer. All 19 Ahorse troop WAV names below exist in the installed inventory. The proposed Border Rider clips need exact-unit routing so ordinary Horse Archers keep their voices. The Greek is a first draft (Claude, 2026-09-26), to be adapted to the author's English edits. Voice: alert frontier scout, accustomed to distance, horses and sudden contact. The design has a bow and strapped spear, no shield and no armour. ATKA/ATKH/ATKM are **unverified attack categories**, so do not assume they encode mounted bow versus lance.
+Carrier: Arabian Horse Archer. All 19 Ahorse troop WAV names below exist in the installed inventory. The proposed Border Rider clips need exact-unit routing so ordinary Horse Archers keep their voices. The Greek is a first draft (Claude, 2026-09-26), to be adapted to the author's English edits. Record only the Greek text; the [bracketed] cue before each line is an ElevenLabs direction and is never spoken. Voice: alert frontier scout, accustomed to distance, horses and sudden contact. The design has a bow and strapped spear, no shield and no armour. ATKA/ATKH/ATKM are **unverified attack categories**, so do not assume they encode mounted bow versus lance.
 
-| Proposed WAV | Carrier WAV | Event / confidence | English draft — edit this column | Greek | Direction |
-| --- | --- | --- | --- | --- | --- |
-| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | I watch the frontier. | Φυλάω τα σύνορα. | Alert, open air. |
-| BorderRider_S2.wav | Ahorse_S2.wav | Selection; inferred | My horse is ready. | Το άλογό μου, έτοιμο. | Relaxed confidence. |
-| BorderRider_S3.wav | Ahorse_S3.wav | Selection; inferred | I can scout ahead. | Μπορώ να ανιχνεύσω μπροστά. | Quick, eager. |
-| BorderRider_S4.wav | Ahorse_S4.wav | Selection; inferred | Bow and spear are set. | Τόξο και κοντάρι, έτοιμα. | Matter of fact. |
-| BorderRider_S5.wav | Ahorse_S5.wav | Selection; inferred | There is a path through. | Υπάρχει πέρασμα. | Observant. |
-| BorderRider_S6.wav | Ahorse_S6.wav | Selection; inferred | Give me the road. | Δείξτε μου τον δρόμο. | Ready to ride. |
-| BorderRider_M1.wav | Ahorse_M1.wav | Move; inferred | Riding out. | Φεύγω καβάλα. | Prompt. |
-| BorderRider_M2.wav | Ahorse_M2.wav | Move; inferred | Taking the open ground. | Βγαίνω στον κάμπο. | Brisk. |
-| BorderRider_M3.wav | Ahorse_M3.wav | Move; inferred | I will circle around. | Θα κάνω κύκλο. | Light, tactical. |
-| BorderRider_M4.wav | Ahorse_M4.wav | Move branch; exact meaning unverified | I will hold there. | Θα κρατήσω εκεί. | Alert. |
-| BorderRider_M5.wav | Ahorse_M5.wav | Likely long move; verify | Far from here? We can ride it. | Μακριά; Με τα άλογα θα φτάσουμε. | Untroubled by distance. |
-| BorderRider_ATKA1.wav | Ahorse_ATKA1.wav | Attack variant; meaning unverified | I have them in sight! | Τους βλέπω! | Fast, focused. |
-| BorderRider_ATKH1.wav | Ahorse_ATKH1.wav | Attack variant; meaning unverified | Close the distance! | Κλείστε την απόσταση! | Urgent. |
-| BorderRider_ATKM1.wav | Ahorse_ATKM1.wav | Attack variant; meaning unverified | Loose on the move! | Ρίξτε εν κινήσει! | Sharp. |
-| BorderRider_ATKM2.wav | Ahorse_ATKM2.wav | Attack variant; meaning unverified | Keep them turning! | Κάντε τους να γυρίζουν! | Tactical, brisk. |
-| BorderRider_ATKM3.wav | Ahorse_ATKM3.wav | Attack variant; meaning unverified | I will ride them down! | Θα τους ποδοπατήσω! | Forceful, controlled. |
-| BorderRider_ATKM4.wav | Ahorse_ATKM4.wav | Attack variant; meaning unverified | Strike and withdraw! | Χτυπήστε και φύγετε! | Quick order. |
-| BorderRider_Disband1.wav | Ahorse_Disband1.wav | Dismissal; inferred | I ride home, then. | Γυρίζω σπίτι, λοιπόν. | Respectful, a little disappointed. |
-| BorderRider_Moat1.wav | Ahorse_Moat1.wav | Moat work; inferred, carrier may not work moat | I will help where needed. | Θα βοηθήσω όπου χρειαστεί. | Neutral; event needs verification. |
-| BorderRider_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Horse saddled. Ready to ride. | Σελωμένο το άλογο. Έτοιμος. | Confident, crisp. |
+| Proposed WAV | Carrier WAV | Event / confidence | English draft — edit this column | Greek line with direction |
+| --- | --- | --- | --- | --- |
+| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | I watch the frontier. | [Alert, open air.] Φυλάω τα σύνορα. |
+| BorderRider_S2.wav | Ahorse_S2.wav | Selection; inferred | My horse is ready. | [Relaxed confidence.] Το άλογό μου, έτοιμο. |
+| BorderRider_S3.wav | Ahorse_S3.wav | Selection; inferred | I can scout ahead. | [Quick, eager.] Μπορώ να ανιχνεύσω μπροστά. |
+| BorderRider_S4.wav | Ahorse_S4.wav | Selection; inferred | Bow and spear are set. | [Matter of fact.] Τόξο και κοντάρι, έτοιμα. |
+| BorderRider_S5.wav | Ahorse_S5.wav | Selection; inferred | There is a path through. | [Observant.] Υπάρχει πέρασμα. |
+| BorderRider_S6.wav | Ahorse_S6.wav | Selection; inferred | Give me the road. | [Ready to ride.] Δείξτε μου τον δρόμο. |
+| BorderRider_M1.wav | Ahorse_M1.wav | Move; inferred | Riding out. | [Prompt.] Φεύγω καβάλα. |
+| BorderRider_M2.wav | Ahorse_M2.wav | Move; inferred | Taking the open ground. | [Brisk.] Βγαίνω στον κάμπο. |
+| BorderRider_M3.wav | Ahorse_M3.wav | Move; inferred | I will circle around. | [Light, tactical.] Θα κάνω κύκλο. |
+| BorderRider_M4.wav | Ahorse_M4.wav | Move branch; exact meaning unverified | I will hold there. | [Alert.] Θα κρατήσω εκεί. |
+| BorderRider_M5.wav | Ahorse_M5.wav | Likely long move; verify | Far from here? We can ride it. | [Untroubled by distance.] Μακριά; Με τα άλογα θα φτάσουμε. |
+| BorderRider_ATKA1.wav | Ahorse_ATKA1.wav | Attack variant; meaning unverified | I have them in sight! | [Fast, focused.] Τους βλέπω! |
+| BorderRider_ATKH1.wav | Ahorse_ATKH1.wav | Attack variant; meaning unverified | Close the distance! | [Urgent.] Κλείστε την απόσταση! |
+| BorderRider_ATKM1.wav | Ahorse_ATKM1.wav | Attack variant; meaning unverified | Loose on the move! | [Sharp.] Ρίξτε εν κινήσει! |
+| BorderRider_ATKM2.wav | Ahorse_ATKM2.wav | Attack variant; meaning unverified | Keep them turning! | [Tactical, brisk.] Κάντε τους να γυρίζουν! |
+| BorderRider_ATKM3.wav | Ahorse_ATKM3.wav | Attack variant; meaning unverified | I will ride them down! | [Forceful, controlled.] Θα τους ποδοπατήσω! |
+| BorderRider_ATKM4.wav | Ahorse_ATKM4.wav | Attack variant; meaning unverified | Strike and withdraw! | [Quick order.] Χτυπήστε και φύγετε! |
+| BorderRider_Disband1.wav | Ahorse_Disband1.wav | Dismissal; inferred | I ride home, then. | [Respectful, a little disappointed.] Γυρίζω σπίτι, λοιπόν. |
+| BorderRider_Moat1.wav | Ahorse_Moat1.wav | Moat work; inferred, carrier may not work moat | I will help where needed. | [Neutral.] Θα βοηθήσω όπου χρειαστεί. |
+| BorderRider_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Horse saddled. Ready to ride. | [Confident, crisp.] Σελωμένο το άλογο. Έτοιμος. |
 
 Do not spend ElevenLabs credits on the moat line until a horse-archer moat order is shown to queue it. No victory bark is proposed.
 
