@@ -1,5 +1,12 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.2 (2026-09-26)
+
+- Cataphract art picked up (carrier-measure's partial atlas, 3 pages, 1,184 frames + 512
+  in-betweens): walk, gallop, idle, celebrate and melee complete for both Knight families (mace and
+  lance); the shared deaths 1440-1823 keep the native frames. Its editor button is now enabled. No
+  code change. Dry run only; not installed, not tested in game.
+
 ## 0.1.1 (2026-09-26)
 
 - Editor buttons: a two-line name (Fire Siphoner, Icon Bearer, the Varangian loadouts) gets a
