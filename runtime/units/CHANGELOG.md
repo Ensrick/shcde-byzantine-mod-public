@@ -1,5 +1,16 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.12 (2026-09-27)
+
+- Varangian voices, by voice-route (c10ba73): tagged Varangians of the local player speak with
+  their own recorded lines from `VarangianVoices.dat` (19 clips), through ByzantinePreview's speech
+  route (its `ByzantineVoiceBridge`), so this needs a ByzantinePreview build with c10ba73.
+  Without the pack or that build, Varangians keep the Swordsman voice.
+- install.ps1 builds and installs from a clean git archive of the commit, never from the working
+  tree (f7a4236); the offline checks now prove team colour from the mask pages themselves and the
+  dry run shows "team colour in N pixels" per unit (76ef44f).
+- No art change.
+
 ## 0.1.11 (2026-09-27)
 
 - The native Map Editor Byzantine tab has ten unframed full-body unit buttons,
