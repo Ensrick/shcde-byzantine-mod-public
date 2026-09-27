@@ -57,8 +57,28 @@ py -3.13 art/cataphract/lamellar/check_gold_atlases.py `
 
 For the Kenchoo mount candidate, pass `-UnitModule unit_cataphract_kenchoo`
 to the PowerShell mask command, and use `cataphract_kenchoo` for the raw and
-mask roots and `CataphractKenchoo` for the identity-unit source and output
-roots. The composer verifies the exact `frames.json` SHA of every mask block,
+mask roots. Its isolated atlas is normalized as Cataphract under
+`runtime/preview/out/cataphract_kenchoo/identity_units/Cataphract/`, with
+`coats` and `gold/coats` as siblings of `body_knight`. The composer accepts
+the candidate raw unit name with that normalized atlas:
+
+```powershell
+pwsh -NoProfile -File art/cataphract/lamellar/run_lamellar_masks.ps1 `
+  -UnitModule unit_cataphract_kenchoo
+py -3.13 art/cataphract/lamellar/check_lamellar_masks.py `
+  --raw runtime/preview/out/cataphract_kenchoo/raw `
+  --masks runtime/preview/out/cataphract_kenchoo/lamellar_masks
+py -3.13 art/cataphract/lamellar/recolor_lamellar.py build `
+  --coats runtime/preview/out/cataphract_kenchoo/identity_units/Cataphract/coats `
+  --raw runtime/preview/out/cataphract_kenchoo/raw `
+  --mask-root runtime/preview/out/cataphract_kenchoo/lamellar_masks `
+  --out runtime/preview/out/cataphract_kenchoo/identity_units/Cataphract/gold/coats
+py -3.13 art/cataphract/lamellar/check_gold_atlases.py `
+  --coats runtime/preview/out/cataphract_kenchoo/identity_units/Cataphract/coats `
+  --gold runtime/preview/out/cataphract_kenchoo/identity_units/Cataphract/gold/coats
+```
+
+The composer verifies the exact `frames.json` SHA of every mask block,
 the hashes of the material-ID and rendering scripts, checks all 2,080 mask
 files before writing, and works with either candidate. Re-run the mask pass
 whenever the selected model, poses, source frame records, camera, or mask
