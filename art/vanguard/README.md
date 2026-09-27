@@ -2,6 +2,8 @@
 
 `Vanguard_Actions.blend` starts from `art/outfits/outfit_vanguard.blend` on the uniform-scale body. It contains the teardrop kite shield on the left forearm, three bundled javelins in the shield hand, and a sword with the corrected Hoplite B3 power grip in the right. The throwing javelin transfers from the bundle to the right hand and leaves at phase 20. `attachment_frames_vanguard.json` keeps the two new body sockets local to this item; shared gear manifests remain read only.
 
+**Javelins (author, 2026-09-27):** the author's sulitsa (CGTrader "Javelin Medieval" by diolator) replaces the procedural javelin in the same frame and length. Its licence keeps it out of git, so the `.blend` keeps the procedural javelin and `gear/use_sulitsa.py`, run before a render script, swaps the model onto every javelin prop for that run (`gear/NOTES.md`). Only the idle review shows it so far; the other states follow after the author's look check.
+
 | Action | CC0 whole-body source | Carrier phases | Timing | Review |
 |---|---|---|---|---|
 | `Vanguard_Throw` | UAL2 `OverhandThrow` | Skirmisher throw 1–32, release at 20 | 3 updates/phase, 40 fps | `review/throw_sheet.png`, `review/throw_game_timing_40fps.mp4` |
@@ -54,6 +56,8 @@ pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/build_id
 pwsh -NoProfile -File art/vanguard/run_blender.ps1 -Script art/vanguard/render_core.py -Tag idle_render -ScriptArgs idle
 py -3 art/vanguard/compose_core.py idle
 ```
+
+The committed idle review (2026-09-27) was rendered with the sulitsa: `render_core.py` run after `gear/use_sulitsa.py` in the same Blender call (the command is in `gear/NOTES.md`).
 
 The three Skirmisher deaths occupy separate 24-phase, eight-facing blocks:
 

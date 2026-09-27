@@ -8,6 +8,7 @@ The Byzantine mod uses these third-party models and animations.
 |---|---|---|---|---|
 | "axe" | Cyril43 | https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's one-handed axe, rendered into the unit's sprites |
 | "Viking Shield" | IChikiBrikiI | https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20 | CGTrader Royalty Free License | The Varangian's round shield, rendered into the unit's sprites |
+| "Javelin Medieval" | diolator (https://www.cgtrader.com/designers/diolator) | https://www.cgtrader.com/free-3d-models/military/other/throwing-weapon-medieval | CGTrader Royalty Free License (No AI) | The Vanguard's javelins (the sulitsa): the one in his throwing hand, the spares in his shield hand and the one he throws, rendered into the unit's sprites |
 
 Our changes to the axe:
 - rescaled to 0.78 m;
@@ -20,9 +21,14 @@ Our changes to the shield:
 - the hand-grip bar on its back removed;
 - only its colour texture kept, at a lower resolution.
 
+Our changes to the javelin:
+- rescaled uniformly to 1.71 m;
+- its one grey material replaced by wood on the shaft and iron on the head.
+
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
   rendered, and never used to train AI.
+- The javelin is under the No AI variant. Our use fits it in the same way.
 - The model files themselves are not part of this repository or of the mod. Only our renders of them
   are.
 
