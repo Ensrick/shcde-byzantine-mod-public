@@ -1,0 +1,1374 @@
+{
+ "state": "sword_shield",
+ "blend": "Varangian_Core.blend",
+ "phases": 24,
+ "gear": {
+  "old": {
+   "meshes": {
+    "sword": "Varangian_Core_sword_shield_Weapon_Mesh",
+    "shield": "Varangian_Core_sword_shield_Shield_Mesh"
+   },
+   "max_intersecting_triangle_pairs_over_phases": {
+    "sword_body": 0,
+    "sword_arms_but_right_hand": 0,
+    "sword_right_hand": 120,
+    "shield_body": 0,
+    "shield_right_arm": 0,
+    "shield_left_arm": 250,
+    "sword_shield": 0
+   },
+   "min_face_to_shield_mm": 141.1,
+   "min_helmet_to_shield_mm": 138.3,
+   "min_sword_to_body_mm": [
+    "Sol_Lamellar_Plates",
+    273.3
+   ],
+   "min_shield_to_body_mm": [
+    "Male_Peasant_Body",
+    61.4
+   ],
+   "max_left_arm_forward_mm_under_boss_outside": [
+    20.3,
+    4.8
+   ],
+   "right_fist_gate_phase_1": {
+    "pass": false,
+    "failed": [
+     "overlap"
+    ],
+    "palm_gap_mm": 0.76,
+    "palm_overlap_mm": 0.0,
+    "finger_overlap_mm": {
+     "index": 3.73,
+     "middle": 0.64,
+     "ring": 1.51,
+     "pinky": 1.79,
+     "thumb": 0.0
+    },
+    "finger_middle_pad_gap_mm": {
+     "index": -3.01,
+     "middle": 7.09,
+     "ring": 8.72,
+     "pinky": 7.78,
+     "thumb": 14.77
+    },
+    "coverage_deg": 260.0,
+    "knuckle_row_deg": 0.0,
+    "shaft_radius_mm_flat_vertex": [
+     15.17,
+     15.87
+    ],
+    "summary": [
+     "ENCLOSURE FAIL palm_contact=ok finger_wrap=ok wrap_coverage=ok thumb=ok knuckle_row=ok overlap=FAIL no_crossing=ok",
+     "palm gap 0.76 mm, palm overlap 0.00 mm",
+     "index: pad gaps P -2.48 mm M -3.01 mm D -0.40 mm; overlap 3.73 mm; sweep 148.3 deg",
+     "middle: pad gaps P -0.16 mm M 7.09 mm D -0.64 mm; overlap 0.64 mm; sweep 189.0 deg",
+     "ring: pad gaps P 2.74 mm M 8.72 mm D -1.51 mm; overlap 1.51 mm; sweep 182.2 deg",
+     "pinky: pad gaps P -1.79 mm M 7.78 mm D -1.75 mm; overlap 1.79 mm; sweep 135.2 deg",
+     "thumb: pad gaps P 15.40 mm M 14.77 mm D 15.90 mm; overlap 0.00 mm; sweep -84.1 deg",
+     "coverage 260 deg (open window 84), with thumb 260 deg; per finger index 126, middle 122, ring 94, pinky 156",
+     "thumb: shaft gap 13.08 mm, index/middle gap -1.00 mm, counter-sweep 84.1 deg",
+     "knuckle row 0.00 deg; wrist gap 33.94 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 16, middle-ring 0, ring-pinky 113, thumb-index 0, thumb-middle 20",
+     "shaft radius flat 15.17 mm vertex 15.87 mm; prop length 1.0040 m; tilt 42.64 deg"
+    ]
+   },
+   "per_phase": [
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.3
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      61.4
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      61.6
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.1
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.8,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.6
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.9
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.7,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      63.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.2,
+     "helmet_to_shield_mm": 138.6,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      64.9
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.2,
+     "helmet_to_shield_mm": 138.6,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      66.1
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.2,
+     "helmet_to_shield_mm": 138.5,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      67.2
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      68.2
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      69.0
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      69.6
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      69.9
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      69.9
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      69.5
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      68.9
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.1,
+     "helmet_to_shield_mm": 138.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      68.0
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.2,
+     "helmet_to_shield_mm": 138.5,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      67.0
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.2,
+     "helmet_to_shield_mm": 138.6,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      65.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.2,
+     "helmet_to_shield_mm": 138.6,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Coat",
+      273.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      64.7
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.7,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      63.6
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.8,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.7
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.0
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.3
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      61.5
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 120,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 250,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 141.3,
+     "helmet_to_shield_mm": 138.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      273.3
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      61.4
+     ]
+    }
+   ]
+  },
+  "new": {
+   "meshes": {
+    "sword": "Varangian_Gear_Sword_Mesh",
+    "shield": "Varangian_Gear_Round_Shield_Mesh"
+   },
+   "max_intersecting_triangle_pairs_over_phases": {
+    "sword_body": 0,
+    "sword_arms_but_right_hand": 0,
+    "sword_right_hand": 516,
+    "shield_body": 0,
+    "shield_right_arm": 0,
+    "shield_left_arm": 502,
+    "sword_shield": 0
+   },
+   "min_face_to_shield_mm": 138.1,
+   "min_helmet_to_shield_mm": 136.8,
+   "min_sword_to_body_mm": [
+    "Sol_Lamellar_Plates",
+    252.6
+   ],
+   "min_shield_to_body_mm": [
+    "Male_Peasant_Body",
+    51.8
+   ],
+   "max_left_arm_forward_mm_under_boss_outside": [
+    20.3,
+    4.8
+   ],
+   "right_fist_gate_phase_1": {
+    "pass": true,
+    "failed": [],
+    "palm_gap_mm": 1.14,
+    "palm_overlap_mm": 0.0,
+    "finger_overlap_mm": {
+     "index": 0.55,
+     "middle": 0.54,
+     "ring": 0.55,
+     "pinky": 1.39,
+     "thumb": 0.0
+    },
+    "finger_middle_pad_gap_mm": {
+     "index": 0.53,
+     "middle": 7.14,
+     "ring": 8.95,
+     "pinky": 7.92,
+     "thumb": 14.82
+    },
+    "coverage_deg": 248.0,
+    "knuckle_row_deg": 0.0,
+    "shaft_radius_mm_flat_vertex": [
+     15.07,
+     15.07
+    ],
+    "summary": [
+     "ENCLOSURE PASS palm_contact=ok finger_wrap=ok wrap_coverage=ok thumb=ok knuckle_row=ok overlap=ok no_crossing=ok",
+     "palm gap 1.14 mm, palm overlap 0.00 mm",
+     "index: pad gaps P -0.55 mm M 0.53 mm D -0.54 mm; overlap 0.55 mm; sweep 148.3 deg",
+     "middle: pad gaps P -0.07 mm M 7.14 mm D -0.54 mm; overlap 0.54 mm; sweep 189.0 deg",
+     "ring: pad gaps P 2.76 mm M 8.95 mm D -0.55 mm; overlap 0.55 mm; sweep 182.2 deg",
+     "pinky: pad gaps P -1.26 mm M 7.92 mm D -1.39 mm; overlap 1.39 mm; sweep 135.2 deg",
+     "thumb: pad gaps P 14.75 mm M 14.82 mm D 16.13 mm; overlap 0.00 mm; sweep -84.1 deg",
+     "coverage 248 deg (open window 88), with thumb 248 deg; per finger index 114, middle 118, ring 70, pinky 152",
+     "thumb: shaft gap 14.82 mm, index/middle gap -1.00 mm, counter-sweep 84.1 deg",
+     "knuckle row 0.00 deg; wrist gap 25.52 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 16, middle-ring 0, ring-pinky 113, thumb-index 0, thumb-middle 20",
+     "shaft radius flat 15.07 mm vertex 15.07 mm; prop length 0.9849 m; tilt 42.64 deg"
+    ]
+   },
+   "per_phase": [
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.4,
+     "helmet_to_shield_mm": 137.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      252.6
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.4,
+     "helmet_to_shield_mm": 137.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      252.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.4,
+     "helmet_to_shield_mm": 137.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      253.0
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.3,
+     "helmet_to_shield_mm": 137.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      253.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.3,
+     "helmet_to_shield_mm": 137.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      253.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.3,
+     "helmet_to_shield_mm": 137.2,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      254.3
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.2,
+     "helmet_to_shield_mm": 137.1,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      254.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.2,
+     "helmet_to_shield_mm": 137.0,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      255.3
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      255.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      256.1
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.8,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      256.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.8,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      256.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.8,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      256.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.8,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      256.3
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      255.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.1,
+     "helmet_to_shield_mm": 136.9,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      255.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.2,
+     "helmet_to_shield_mm": 137.0,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      255.1
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.2,
+     "helmet_to_shield_mm": 137.1,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      254.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.3,
+     "helmet_to_shield_mm": 137.2,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      254.0
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.3,
+     "helmet_to_shield_mm": 137.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      253.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.3,
+     "helmet_to_shield_mm": 137.3,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      253.1
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.4,
+     "helmet_to_shield_mm": 137.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      252.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.4,
+     "helmet_to_shield_mm": 137.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      252.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    },
+    {
+     "sword_body": {},
+     "sword_arms_but_right_hand": 0,
+     "sword_right_hand": 516,
+     "shield_body": {},
+     "shield_right_arm": 0,
+     "shield_left_arm": 502,
+     "sword_shield": 0,
+     "left_arm_most_forward_mm": [
+      20.3,
+      4.8
+     ],
+     "face_to_shield_mm": 138.4,
+     "helmet_to_shield_mm": 137.4,
+     "sword_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      252.6
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      51.8
+     ]
+    }
+   ]
+  }
+ },
+ "prepared_sword": {
+  "key": "sword",
+  "source": {
+   "title": "High Quality Viking Sword",
+   "author": "UNVERIFIED",
+   "file": "Viking-Sword-fbx.fbx",
+   "licence": "UNVERIFIED (treated as the CGTrader Royalty Free License)",
+   "url": "https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword"
+  },
+  "mesh": "Varangian_Gear_Sword_Mesh",
+  "vertices": 16771,
+  "faces": 10722,
+  "materials": [
+   "varangian_sword_steel",
+   "varangian_sword_iron",
+   "varangian_sword_grip"
+  ],
+  "scale": 1.83164,
+  "source_size_m": {
+   "overall": 0.5377,
+   "blade_guard_to_point": 0.4586,
+   "grip_across_widest_narrowest": [
+    0.0206,
+    0.0094
+   ]
+  },
+  "overall_length_m": 0.9849,
+  "point_z_m": 0.885,
+  "pommel_end_z_m": -0.0999,
+  "guard_z_m": [
+   0.045,
+   0.0773
+  ],
+  "guard_width_m": 0.1206,
+  "blade_width_at_guard_m": 0.0646,
+  "blade_thickness_m": 0.0071,
+  "pommel_width_m": 0.0848,
+  "grip_length_m": 0.0917,
+  "grip_outer_diameter_mm_by_z": {
+   "z=-0.045": 31.4,
+   "z=+0.000": 31.3,
+   "z=+0.040": 31.4
+  },
+  "grip_shell_mm": [
+   30.6,
+   31.4
+  ],
+  "grip_core_mm": 30.2,
+  "tang_vertices_removed": 51,
+  "hidden_grip_faces_removed": 6000,
+  "faces_turned_outward": 0,
+  "colours_srgb": {
+   "steel": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "iron": [
+    0.4,
+    0.41,
+    0.43
+   ],
+   "grip": [
+    0.3,
+    0.19,
+    0.11
+   ]
+  }
+ },
+ "prepared_round_shield": {
+  "key": "round_shield",
+  "source": {
+   "title": "Viking Shield",
+   "author": "IChikiBrikiI",
+   "file": "Blend.zip (Shield.blend)",
+   "licence": "CGTrader Royalty Free License",
+   "url": "https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20"
+  },
+  "mesh": "Varangian_Gear_Round_Shield_Mesh",
+  "vertices": 851,
+  "faces": 880,
+  "materials": [
+   "varangian_round_shield"
+  ],
+  "scale": 0.72463,
+  "left_out": [
+   "handle_mount_01_low",
+   "handle_mount_02_low",
+   "handle_winding_low",
+   "wooden_handle_low"
+  ],
+  "source_size_m": {
+   "rim_diameter": 1.1206,
+   "board_diameter": 1.0421,
+   "board_thickness": 0.0295,
+   "front_axis": "-Y"
+  },
+  "rim_diameter_m": 0.812,
+  "board_diameter_m": 0.7552,
+  "board_y_m": [
+   -0.0107,
+   0.0107
+  ],
+  "front_y_max_m": 0.0751,
+  "back_y_min_m": -0.0206,
+  "rim_y_m": [
+   -0.0185,
+   0.0188
+  ],
+  "boss_diameter_m": 0.2161,
+  "boss_front_y_m": 0.0751,
+  "texture": {
+   "image": "varangian_round_shield_basecolor_1024",
+   "px": 1024,
+   "mean_srgb": [
+    0.401,
+    0.368,
+    0.364
+   ]
+  }
+ }
+}

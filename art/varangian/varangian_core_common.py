@@ -45,6 +45,7 @@ LOADOUTS = {
         "attack": "Varangian_B3_Sword_Cut", "weapon": "sword",
         "weapon_builder": vc.build_sword, "shield_radius": 0.40,
         "shield_bone": "lowerarm_l", "title": "Sword and round shield",
+        "weapon_model": "sword",
     },
     "one_hand_axe": {
         "attack": "Varangian_B3_Hand_Axe_Chop", "weapon": "axe",
@@ -143,7 +144,8 @@ def existing_kit(ctx, state):
 
 def gear_note(kit):
     """A review sheet's line naming the downloaded models the loadout shows (None with procedural gear)."""
-    names = [f'"{me["gear_title"]}" by {me["gear_author"]} ({me["gear_licence"]})'
+    names = [f'"{me["gear_title"]}" by {me["gear_author"]} ({me["gear_licence"]})' if me["gear_author"] != "UNVERIFIED"
+             else f'"{me["gear_title"]}" (author and licence not yet confirmed)'
              for me in (obj.data for obj in kit["objects"].values()) if "gear_title" in me]
     return "Gear: " + " and ".join(names) + "; see CREDITS.md." if names else None
 

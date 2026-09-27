@@ -37,9 +37,10 @@ also locations), both hands' power-grip digits and every prop's matrix in armatu
   - the props: the Danish axe, the sword, the one-handed bearded axe and the round shield (0.86 m on
     the back, 0.80 m on the arm), and the shield on the left forearm (the Hoplite's strap socket,
     `b2.place_shield`).
-  - Since 2026-09-27, `build_hand_axe`, `build_danish_axe` and `build_round_shield` load downloaded models
-    framed the same way (`../gear/NOTES.md`). `VARANGIAN_GEAR=procedural` builds the procedural ones
-    described below. The data and reviews in this folder were made with the procedural props.
+  - Since 2026-09-27, `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` load
+    downloaded models framed the same way (`../gear/NOTES.md`). `VARANGIAN_GEAR=procedural` builds the
+    procedural ones described below. The data and reviews in this folder were made with the procedural
+    props.
 - `var_one_hand.py` is the builder for a one-handed weapon with the round shield on the left forearm;
   loadouts 2 and 3 are its configurations (`Loadout`: keys, phases, weapon, shield size, roll range).
 - The builders author key poses and mix in-betweens from them with eased shares. Each in-between is

@@ -46,7 +46,14 @@ KEY = (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [""])[0]
 HAND_AXE = {"length": 0.78, "grip": 0.11, "haft_d": 0.031, "fade": 0.05, "fist_half": 0.045, "straight": 0.03}
 SHIELD = {"radius": 0.40, "rim": 0.006, "texture_px": 1024}
 DANISH_AXE = {"length": 1.38, "grip_l": 0.045, "grip_r": 0.275, "zone": 0.345, "neck": 0.15, "top_d": 0.036}
+SWORD = {"blade": 0.84, "socket_below_guard": 0.045}          # var_common.SWORD: blade 0.84 m, grip socket 4.5 cm below
+# The sword's FBX came without its textures: flat colours (sRGB) near the procedural sword's steel, a darker
+# iron for the guard and pommel, and a brown leather grip.
+SWORD_COLOURS = {"steel": (0.62, 0.63, 0.66), "iron": (0.40, 0.41, 0.43), "grip": (0.30, 0.19, 0.11)}
 SOURCES = {
+    "viking_sword": {"title": "High Quality Viking Sword", "author": "UNVERIFIED", "file": "Viking-Sword-fbx.fbx",
+                     "licence": "UNVERIFIED (treated as the CGTrader Royalty Free License)",
+                     "url": "https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword"},
     "taylor_axe": {"title": "Axe", "author": "Taylor", "file": "axe.zip (source/*.rar.rar: Axe_Mesh.FBX)",
                    "licence": "CC BY 4.0", "url": "https://sketchfab.com/3d-models/axe-ae71823d5dc8451c96c7ca0f56d83a07"},
     "cyril43_axe": {"title": "axe", "author": "Cyril43", "file": "axe(1).zip (source/axe.fbx)", "licence": "CC BY 4.0",
@@ -882,6 +889,149 @@ def prepare_taylor_axe():
     save(key, me, report, src)
 
 
+def prepare_viking_sword():
+    """The author's CGTrader "High Quality Viking Sword" (licence and author still unverified): blade (with its
+    tang), crossguard, a wire-wound grip and a lobed pommel, four meshes; its textures were not downloaded.
+
+    - Scaled uniformly so the blade runs 0.84 m from the guard to the point, the procedural sword's; the whole
+      sword is then 1.02 m (Viking swords: 84 to 105 cm overall, blades 70 to 90 cm).
+    - Framed as var_common.build_sword: origin at the fist's grip socket, on the grip's line 4.5 cm below the
+      guard; +Z toward the point; +Y across the blade (an edge's direction).
+    - The fist closes on about 31 mm (HAND_AXE); the grip is a flat 38 x 17 mm wire winding round the tang.
+      So a round core, 30.2 mm across, is added from the pommel to the guard, the winding is pressed into a
+      shell 30.6 to 31.4 mm across on it (its hidden inner and side faces removed), and the tang, hidden in
+      the grip, is removed.
+    - Flat colours as the procedural sword's: steel blade, dark iron guard and pommel, leather grip."""
+    key, src = "sword", SOURCES["viking_sword"]
+    names = {"blade": "pCube1", "guard": "Cross_guard_low:pCube2", "grip": "pHelix1", "pommel": "swordtop2:pCube1"}
+    meshes = {k: baked(n) for k, n in names.items()}
+    pts = {k: co(me) for k, me in meshes.items()}
+    B = pts["blade"]
+    _c, _w, b_v = pca(B)
+    axis = b_v[:, 2] * np.sign(b_v[0, 2])                     # along the blade, toward the point (+X here)
+    across = b_v[:, 1] - axis * (b_v[:, 1] @ axis)
+    across /= np.linalg.norm(across)                          # the blade's width: an edge's direction
+    along = lambda p: p @ axis                                # noqa: E731
+    guard_low = along(pts["guard"]).min()                     # the guard's face toward the grip
+    tip = along(B).max()
+    s = SWORD["blade"] / (tip - guard_low)
+    m = 1.0 / s
+    G = pts["grip"]
+    centre = np.array([(G[:, k].min() + G[:, k].max()) / 2 for k in range(3)])
+    centre = centre - axis * (centre @ axis)                  # a point on the grip's line
+    socket = centre + axis * (guard_low - SWORD["socket_below_guard"] * m)
+    pommel_in = along(pts["pommel"]).max()                    # the pommel's face toward the grip
+
+    def polar(p):
+        d = p - socket
+        a = d @ axis
+        dp = d - axis * a
+        rho = float(np.linalg.norm(dp))
+        return a, dp / max(rho, 1e-12), rho
+
+    r_bare = HAND_AXE["haft_d"] / 2 * m
+    r_out, r_in, r_core = r_bare + 0.0002 * m, r_bare - 0.0002 * m, r_bare - 0.0004 * m
+    # The winding into a thin shell on the core.
+    radii = np.array([polar(p)[2] for p in G])
+    lo, hi = np.percentile(radii, 1), np.percentile(radii, 99)
+    new = G.copy()
+    for i, p in enumerate(G):
+        a, u, rho = polar(p)
+        new[i] = socket + axis * a + u * (r_in + (r_out - r_in) * float(np.clip((rho - lo) / (hi - lo), 0.0, 1.0)))
+    set_co(meshes["grip"], new)
+    # The tang, hidden in the grip, is removed: the enclosure gate takes the first surface out from the grip's
+    # line as the grip's, and the tang is inside the core.
+    tang = np.array([along(p) < guard_low + 0.002 * m for p in B])
+    bm = bmesh.new()
+    bm.from_mesh(meshes["blade"])
+    bm.verts.ensure_lookup_table()
+    n_tang = len([v for v in bm.verts if tang[v.index]])
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if tang[v.index]], context="VERTS")
+    bm.to_mesh(meshes["blade"])
+    bm.free()
+    meshes["blade"].update()
+    pts["blade"] = B = co(meshes["blade"])
+    # The core: a round rod from inside the pommel to inside the guard.
+    a0 = pommel_in - 0.003 * m - (socket @ axis)
+    a1 = guard_low + 0.003 * m - (socket @ axis)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, cap_tris=False, segments=32, radius1=r_core, radius2=r_core, depth=a1 - a0)
+    core = bpy.data.meshes.new("Varangian_Gear_Sword_Grip_Core")
+    bm.to_mesh(core)
+    bm.free()
+    z = axis
+    y = across
+    x = np.cross(y, z)
+    R = np.column_stack([x, y, z])
+    core.transform(Matrix.Translation(Vector(tuple(socket + axis * (a0 + a1) / 2))) @ Matrix(R.tolist()).to_4x4())
+    mats = [flat_material(f"varangian_sword_{k}", SWORD_COLOURS[k], key) for k in ("steel", "iron", "grip")]
+    parts_in_order = [("blade", 0), ("guard", 1), ("pommel", 1), ("grip", 2)]
+    for k, mi in parts_in_order:
+        for p in meshes[k].polygons:
+            p.material_index = mi
+    for p in core.polygons:
+        p.material_index = 2
+    me = join([meshes[k] for k, _mi in parts_in_order] + [core], "Varangian_Gear_Sword_Mesh")
+    for mat in mats:
+        me.materials.append(mat)
+    while me.uv_layers:
+        me.uv_layers.remove(me.uv_layers[0])
+    to_local = Matrix.Scale(s, 4) @ Matrix(R.T.tolist()).to_4x4() @ Matrix.Translation(Vector(tuple(-socket)))
+    me.transform(to_local)
+    flipped = outward_normals(me)
+    counts = [len(pts[k]) for k, _mi in parts_in_order]
+    g0 = sum(counts[:3])
+    grip_v = np.zeros(len(me.vertices), bool)
+    grip_v[g0:g0 + counts[3]] = True
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    hidden = []
+    for fc in bm.faces:
+        if all(grip_v[v.index] for v in fc.verts):
+            cen = fc.calc_center_median()
+            away = Vector((cen.x, cen.y, 0.0))
+            if away.length > 1e-6 and fc.normal.dot(away.normalized()) < 0.3:
+                hidden.append(fc)
+    bmesh.ops.delete(bm, geom=hidden, context="FACES_ONLY")
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    # Measurements in the framed mesh (m).
+    Q = co(me)
+    blade_l = Q[:counts[0]]
+    guard_l = Q[counts[0]:counts[0] + counts[1]]
+    pommel_l = Q[counts[0] + counts[1]:g0]
+    outer = Q[g0:]                                            # the grip's shell and core
+    grip = {}
+    for zz in (-0.045, 0.0, 0.04):
+        ring = outer[np.abs(outer[:, 2] - zz) < 0.003]
+        grip[f"z={zz:+.3f}"] = round(float(2 * np.linalg.norm(ring[:, :2], axis=1).max()) * 1000, 1)
+    report = {
+        "scale": round(s, 5),
+        "source_size_m": {"overall": round(float(along(np.vstack(list(pts.values()))).max()
+                                                  - along(np.vstack(list(pts.values()))).min()), 4),
+                          "blade_guard_to_point": round(float(tip - guard_low), 4),
+                          "grip_across_widest_narrowest": [round(float(np.ptp(G @ across)), 4),
+                                                           round(float(np.ptp(G @ np.cross(axis, across))), 4)]},
+        "overall_length_m": round(float(np.ptp(Q[:, 2])), 4),
+        "point_z_m": round(float(blade_l[:, 2].max()), 4), "pommel_end_z_m": round(float(pommel_l[:, 2].min()), 4),
+        "guard_z_m": [round(float(guard_l[:, 2].min()), 4), round(float(guard_l[:, 2].max()), 4)],
+        "guard_width_m": round(float(np.ptp(guard_l[:, 1])), 4),
+        "blade_width_at_guard_m": round(float(np.ptp(blade_l[np.abs(blade_l[:, 2] - guard_l[:, 2].max() - 0.01) < 0.01, 1])), 4),
+        "blade_thickness_m": round(float(np.ptp(blade_l[blade_l[:, 2] > 0.2, 0])), 4),
+        "pommel_width_m": round(float(np.ptp(pommel_l[:, 1])), 4),
+        "grip_length_m": round(float(guard_l[:, 2].min() - pommel_l[:, 2].max()), 4),
+        "grip_outer_diameter_mm_by_z": grip,
+        "grip_shell_mm": [round(2 * r_in * s * 1000, 1), round(2 * r_out * s * 1000, 1)],
+        "grip_core_mm": round(2 * r_core * s * 1000, 1),
+        "tang_vertices_removed": n_tang,
+        "hidden_grip_faces_removed": len(hidden), "faces_turned_outward": flipped,
+        "colours_srgb": SWORD_COLOURS,
+    }
+    print("## frame in source units: socket", socket.round(4), "axis", axis.round(4), "across", across.round(4))
+    save(key, me, report, src)
+
+
 # --------------------------------------------------------------------------- the shield
 
 def prepare_round_shield():
@@ -937,6 +1087,8 @@ elif KEY == "hand_axe":
     prepare_cyril43_axe()
 elif KEY == "danish_axe":
     prepare_taylor_axe()
+elif KEY == "sword":
+    prepare_viking_sword()
 elif KEY == "round_shield":
     prepare_round_shield()
 else:

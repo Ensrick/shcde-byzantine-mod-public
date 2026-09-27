@@ -35,18 +35,18 @@ launch are part of this item.
 
 ## Downloaded gear (2026-09-27)
 
-Both axes and the round shield now come from downloaded models, prepared and checked in `gear/`
+All the Varangian's gear now comes from downloaded models, prepared and checked in `gear/`
 (provenance, licences and numbers in [`gear/NOTES.md`](gear/NOTES.md), credits in `CREDITS.md` at the
 repository root):
 - the one-handed axe is Sketchfab "axe" by Cyril43, CC BY 4.0;
 - the Danish axe is Sketchfab "Axe" by Taylor, CC BY 4.0;
+- the sword is CGTrader "High Quality Viking Sword", its licence and designer not yet confirmed;
 - the round shield is CGTrader "Viking Shield" by IChikiBrikiI.
 
 `Varangian_Core.blend` keeps the procedural props; the core scripts swap the models in when they render,
-and strip them before any save. So far only `review/idle_one_hand_axe_*` and `review/idle_danish_axe_*` show
-them, beside the old gear in `review/one_hand_axe_gear_old_new_sheet.png` and
-`review/danish_axe_gear_old_new_sheet.png`. Every other review still shows the procedural props until the
-author approves the look.
+and strip them before any save. So far only the three idle reviews (`review/idle_*`) show them, beside the
+old gear in `review/*_gear_old_new_sheet.png`. The attacks, walks, celebrations and deaths still show the
+procedural props until the author approves the look.
 
 ## Swordsman core states
 

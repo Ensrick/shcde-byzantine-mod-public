@@ -1,4 +1,4 @@
-# Varangian gear: the downloaded axes and shield
+# Varangian gear: the downloaded axes, sword and shield
 
 The author (2026-09-27): "Let's try to shape up the Varangian Axe, I downloaded a one-handed axe model
 (check latest one), and a viking shield, they each may come with some kind of free license, so we'll need
@@ -16,6 +16,15 @@ attribution with our mod." Minutes later: "I found a better one-handed axe, try 
 | Downloaded file | `axe(1).zip`, 13,859,844 bytes, SHA-256 `80b2bcf078966e89754ecad594ba7e7dc500a3235c9c94e93d5c132188b36fac`: `source/axe.fbx` and 2048 px textures | `axe.zip`, 21,851,424 bytes, SHA-256 `3ef0d8fcd5275ea45d394990d0e282d2253e7a351369815515552d850d5351b9`: a nested `source/*.rar.rar` holding `Axe_Mesh.FBX` (SHA-256 `b0fb1901ff927666e016547a2d2332f4a2365fc1fbd3e16b2ba7477390f2d1cf`) and its textures | `Blend.zip`, 32,380,214 bytes, SHA-256 `567cc9cacd46ad4289c199a94cbe33b53ed46332337729becbfa383a3ac355c2`, holding `Shield.blend` (Blender 4.4, SHA-256 `8fd7597c00014808b0e85ad27ff8326769235c81c87bbf515600d7fdc7919a6d`) |
 | What it holds | head (162 vertices), handle (146), and one mesh of leather wraps, bindings and a lanyard (9,724) | one mesh, 8,844 faces, every face loose: head, haft, three leather straps and three bands; one texture set | 8 low-poly parts, 1,073 vertices; one 4096 px texture set |
 
+- The sword (the author: "I downloaded a good viking sword for the Varangians"):
+  - Model: CGTrader "High Quality Viking Sword",
+    https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword (item 650381).
+  - File: `Viking-Sword-fbx.fbx`, 1,035,008 bytes, SHA-256
+    `72331dfe5d44db0a06dbe1bdb282c72542f938b55598f97100d02eca6c4e4dae`. It holds blade, crossguard, a
+    wire-wound grip and a lobed pommel. Its textures were not in the download.
+  - **The licence and designer are not yet confirmed:** CGTrader's bot check blocked the lead, and the FBX
+    names no author. Until they are, it is treated as Royalty Free (never redistributed), and `CREDITS.md`
+    has no line for it.
 - The author's first one-handed pick, CGTrader "Viking Axe" by tim-1982 (`Viking+Axe.blend`, Blender 2.79,
   31,087,080 bytes, SHA-256 `4980f62690ed65d4653c3a8eb71ba60e99e960fee7c93593ac2d62e925a41aa0`), is kept
   unused in `_source/`.
@@ -101,6 +110,24 @@ Run once per model after a fresh download; each writes `<key>.blend` and `<key>.
   check's lineup.
 - **Material:** its one diffuse texture is kept, downscaled to 1024 px (the FBX carried no material).
 
+### The sword
+
+- **Native size:** 0.54 m overall, with the blade 0.46 m from the guard's lower face.
+- **Scale:** ×1.832 so the blade runs **0.84 m** from the guard, the procedural sword's. Then:
+  - the sword is 0.98 m overall (Wikipedia, "Viking sword": 84 to 105 cm overall, blades 70 to 90 cm);
+  - the blade is 6.5 cm wide at the guard (the old 5.6 cm) and 7 mm thick;
+  - the guard is 12 cm wide, the grip 9.2 cm long and the pommel 8.5 cm wide.
+- **Frame:** as `build_sword`'s. The origin is at the fist's grip socket, on the grip's line 4.5 cm below
+  the guard (as the old); +Z points to the tip; +Y runs across the blade (an edge's direction).
+- **Grip:** a flat wire winding, 38 × 17 mm, round a tang.
+  - A round core, 30.2 mm across, now runs from the pommel to the guard.
+  - The winding is pressed into a shell 30.6-31.4 mm across on it, with 6,000 hidden inner and side faces
+    removed.
+  - The tang, hidden in the grip, is removed. Otherwise the enclosure gate found it first: it takes the
+    first surface out from the grip's line as the grip.
+- **Materials:** flat colours, since the textures are missing: steel blade, darker iron guard and pommel,
+  brown leather grip.
+
 ### The axe (tim-1982, first pick)
 
 `prepare_gear.py hand_axe viking_axe` still builds it into the same `hand_axe.blend`.
@@ -133,17 +160,18 @@ Run once per model after a fresh download; each writes `<key>.blend` and `<key>.
 
 ## Using them
 
-- `build_hand_axe`, `build_danish_axe` and `build_round_shield` in `b3/var_common.py` build the models by
-  default.
+- `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` in `b3/var_common.py` build
+  the models by default.
   - `VARANGIAN_GEAR=procedural`, or `var_common.GEAR["source"] = "procedural"`, builds the old meshes
-    instead: `build_hand_axe_procedural`, `build_danish_axe_procedural`, `build_round_shield_procedural`.
+    instead: `build_hand_axe_procedural`, `build_danish_axe_procedural`, `build_sword_procedural`,
+    `build_round_shield_procedural`.
   - A missing prepared file stops the build with a message; it never falls back silently.
 - `varangian_core_common.existing_kit` swaps the models onto `Varangian_Core.blend`'s saved props: every
-  loadout's shield, and each axe loadout's axe (its `weapon_model`).
+  loadout's shield and weapon (its `weapon_model`).
 - The review sheets name the models from the mesh (`varangian_core_common.gear_note`).
-- **Only the two axe loadouts' idle reviews show the new gear so far.** The B3 attack data
-  (`b3/data/*.json`), the walks, celebrations, deaths and the sword loadout's reviews were made with the
-  procedural props. They are re-rendered only after the author approves these look checks.
+- **Only the three loadouts' idle reviews show the new gear so far.** The B3 attack data
+  (`b3/data/*.json`), the walks, celebrations and deaths were made with the procedural props. They are
+  re-rendered only after the author approves these look checks.
 
 ## Look check: the one-handed axe, 2026-09-27
 
@@ -189,6 +217,22 @@ Run once per model after a fresh download; each writes `<key>.blend` and `<key>.
     arms (other than the hands) and shield, and the shield against body and arms.
   - The back shield stays at least 54 mm off the body (old 54 mm).
 
+## Look check: the sword, 2026-09-27
+
+- `review/sword_shield_gear_old_new_sheet.png` shows the old and new gear side by side
+  (`gear_compare_sword.py`): the props alone over a 1 m bar, the guard in three views, and the right fist
+  close up.
+- `review/idle_sword_shield_sheet.png` and `review/idle_sword_shield_game_timing_40fps.mp4` are the idle
+  re-rendered with the new gear.
+- `gear_check_sword.json` holds the numbers, over all 24 idle phases:
+  - **Right fist**, the enclosure gate: the new sword **passes**. Palm gap 1.14 mm; finger overlap at most
+    1.39 mm (pinky); wrap 248 degrees.
+  - The old procedural sword fails it: its index finger sinks 3.7 mm into the old grip and guard.
+  - **Crossings**, new as old: **none**. That covers the sword and the shield against body and arms, and
+    against each other.
+  - The strapped left sleeve meets the board's back exactly as before.
+  - The face stays at least 138 mm behind the board (old 141 mm).
+
 ## Commands
 
 From the repository root, one Blender process at a time
@@ -208,6 +252,12 @@ pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Cor
 py -3 art/varangian/varangian_core_sheet.py danish_axe_gear_old_new
 pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/varangian_idle.py -Tag idle_danish_review -ScriptArgs "review_only,danish_axe"
 py -3 art/varangian/varangian_core_sheet.py idle_danish_axe
+pwsh -File art/varangian/gear/run_blender.ps1 -Script art/varangian/gear/import_fbx.py -Tag import_sword -ScriptArgs art/varangian/gear/_source/viking_sword/Viking-Sword-fbx.fbx
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/viking_sword/Viking-Sword-fbx.blend -Script art/varangian/gear/prepare_gear.py -Tag prepare_sword -ScriptArgs sword
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/gear_compare_sword.py -Tag gear_compare_sword
+py -3 art/varangian/varangian_core_sheet.py sword_shield_gear_old_new
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/varangian_idle.py -Tag idle_sword_review -ScriptArgs "review_only,sword_shield"
+py -3 art/varangian/varangian_core_sheet.py idle_sword_shield
 ```
 
 - `axe(1).zip` is unzipped to `gear/_source/cyril43_axe/`.

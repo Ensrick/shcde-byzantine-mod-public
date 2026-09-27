@@ -80,19 +80,19 @@ def left_arm_forward(shield, arms, masks, sleeves):
     return [round(float(p[:, 1].max()) * 1000, 1) if len(p) else None for p in (under, outside)]
 
 
-def phase_checks(ctx, kit, weapon, shield, arms, masks, sleeves, face):
-    """One phase, props placed: intersecting triangle pairs and clearances."""
+def phase_checks(ctx, kit, weapon, shield, arms, masks, sleeves, face, name="axe"):
+    """One phase, props placed: intersecting triangle pairs and clearances (`name`: the weapon's, for the keys)."""
     head, fmask = face
-    out = {"axe_body": vc.overlaps(ctx, weapon, skip=(b2.ARMS_MESH, *b2.SLEEVE.values())),
-           "axe_arms_but_right_hand": b2.overlap_count(weapon, arms, ~masks["hand_r"])
+    out = {f"{name}_body": vc.overlaps(ctx, weapon, skip=(b2.ARMS_MESH, *b2.SLEEVE.values())),
+           f"{name}_arms_but_right_hand": b2.overlap_count(weapon, arms, ~masks["hand_r"])
            + sum(b2.overlap_count(weapon, s) for s in sleeves.values()),
-           "axe_right_hand": b2.overlap_count(weapon, arms, masks["hand_r"]),
+           f"{name}_right_hand": b2.overlap_count(weapon, arms, masks["hand_r"]),
            "shield_body": vc.overlaps(ctx, shield, skip=(b2.ARMS_MESH, *b2.SLEEVE.values())),
            "shield_right_arm": b2.overlap_count(shield, arms, ~masks["arm_l"])
            + (b2.overlap_count(shield, sleeves["r"]) if "r" in sleeves else 0),
            "shield_left_arm": b2.overlap_count(shield, arms, masks["arm_l"])
            + (b2.overlap_count(shield, sleeves["l"]) if "l" in sleeves else 0),
-           "axe_shield": b2.overlap_count(weapon, shield)}
+           f"{name}_shield": b2.overlap_count(weapon, shield)}
     out["left_arm_most_forward_mm"] = left_arm_forward(shield, arms, masks, sleeves)
     tree, _co = vc.tree(shield)
     hco, _t = b1.ac.world_mesh(head)
@@ -101,7 +101,7 @@ def phase_checks(ctx, kit, weapon, shield, arms, masks, sleeves, face):
     out["helmet_to_shield_mm"] = round(min(tree.find_nearest(Vector(p))[3] for p in mco[::5]) * 1000, 1)
     near = {o.name: nearest_mm(weapon, o) for o in body_parts(ctx)}
     part = min(near, key=near.get)
-    out["axe_to_body_mm"] = [part, near[part]]
+    out[f"{name}_to_body_mm"] = [part, near[part]]
     left = {o.name: nearest_mm(shield, o) for o in body_parts(ctx)}
     part = min(left, key=left.get)
     out["shield_to_body_mm"] = [part, left[part]]
