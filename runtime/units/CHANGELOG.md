@@ -1,5 +1,17 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.16 (2026-09-27)
+
+- Vanguard art rebuilt with the author's downloaded gear (carrier-measure's atlas from
+  hoplite-actions' 7851301): sulitsa javelins, the Magpie sword, the mypPi kite shield and a steel
+  helmet, and the throw starting from the ready hold. 2,392 frames + 512 in-betweens, every block
+  complete including the dig, ladder climb and fall; a new editor button from the new art.
+- Team colour on the kite shield's leather and wood; the boss and rim stay metal (mask strength
+  0.76; the checks decode 1,722,883 red mask pixels, matching the manifest).
+- The javelin blocks show the three-javelin kit and the sword blocks the empty-handed kit, as
+  before; separate two- and one-javelin atlases are still to come.
+- No code change.
+
 ## 0.1.15 (2026-09-27)
 
 - Cataphract art rebuilt with the author's downloaded gear (carrier-measure's atlas from cavalry's
