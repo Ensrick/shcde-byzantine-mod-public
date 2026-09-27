@@ -19,6 +19,7 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
 |---|---|---|---|---|
 | Walk | 0-127 + x (16 phases + 16 x) | `ib_walk.py` | `data/walk.json` | `review/walk_sheet.png`, `review/ib_walk_game_timing_40fps.mp4` |
 | Run | 1472-1599 + x (16 phases + 16 x) | `ib_run.py` | `data/run.json` | `review/run_sheet.png`, `review/ib_run_game_timing_40fps.mp4` |
+| Idle | 640-895 (32 phases) | `ib_idle.py` | `data/idle.json` | `review/idle_sheet.png`, `review/ib_idle_game_timing_40fps.mp4` |
 
 Run from the repository root (Blender 4.4, headless), then compose the sheet:
 
@@ -43,3 +44,10 @@ the hips 6 cm higher than its crouch, the torso leaning 8 deg, the pole tipped 8
 3 cm higher. The stride is 2.2 m a cycle, about twice the walk's, as the carrier moves him four tiles a
 run cycle against two a walk cycle. The movie shows each phase for 2 updates and each x frame for 1
 (48 a cycle).
+
+## Idle
+
+UAL1 Idle_Loop sampled 32 times round its loop on the upright posture, feet on the canonical stance, the
+right arm hanging relaxed, the icon held as in the walk. From phase 9 his eyes go up to the icon (head,
+neck and a little of the chest), hold through 14-21 and come back by 25. Phases 1-9 are breathing only,
+which suits state 2's short 1-9 ping-pong; state 1 loops 1-32 with holds at 1, 9 and 26.
