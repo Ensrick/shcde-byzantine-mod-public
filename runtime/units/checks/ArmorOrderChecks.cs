@@ -134,6 +134,10 @@ internal static class ArmorOrderChecks
                 "293da8c67ba16182fdbd41a25f5ca0aea396aa7824b63924baa95f2905297fb9" &&
             Sha(raw.AsSpan(0x11CC30 - 0xC00, 256).ToArray()) ==
                 "f47fafc7a78f8eb887a90d6302bbfe2fa34d95c91afccc2c503c50da42b47fc7" &&
+            Sha(raw.AsSpan(0x11C3F0 - 0xC00, 256).ToArray()) ==
+                "e51b3f0c7a2d3ca2554cdca6a157b662d200d85ab86997cf434f2caec58d0780" &&
+            Sha(raw.AsSpan(0x11C490 - 0xC00, 256).ToArray()) ==
+                "a35e1ddeb99178bcbd44288c09e6f5364c8fc110c8cfa90a973493a6933cb750" &&
             Sha(raw.AsSpan(0x11C650 - 0xC00, 256).ToArray()) ==
                 "7b84f3f84e6cb88d7134e3d329bfc1cf6595c7c3f5536c6e64887dcfc8b70a12" &&
             Sha(raw.AsSpan(0x2990 - 0xC00, 64).ToArray()) ==
@@ -142,7 +146,7 @@ internal static class ArmorOrderChecks
                 "f587b4cd734d322a05198da91ac5d6eec405b816d6609fafe291187d73aa1083" &&
             Sha(raw.AsSpan(0x1A41E0 - 0xC00, 128).ToArray()) ==
                 "2df29c3f7f7c0a197b22757f3c2619db6efeb68e90b2060e65dc6d22bbcc2a82";
-        report(match, "Native order callers, representative selector, mode-1 wrapper and sound queue match the guarded build");
+        report(match, "Native move, target, building and wall callers, representative selector, mode-1 wrapper and queue match the guarded build");
     }
 
     private static string Sha(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();

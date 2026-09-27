@@ -848,10 +848,13 @@ internal static class Program
         string sprites = File.ReadAllText(Path.Combine(units, "src", "UnitSprites.cs"));
         string placement = File.ReadAllText(Path.Combine(units, "src", "UnitPlacement.cs"));
         string armor = File.ReadAllText(Path.Combine(units, "src", "ArmorOrderAudioRuntime.cs"));
-        Report(Regex.IsMatch(armor,
-                @"if \(moveHook\.Trampoline == null \|\| targetHook\.Trampoline == null \|\|\s*!moveHook\.IsHooked\(\) \|\| !targetHook\.IsHooked\(\)\)") &&
+        Report(armor.Contains("moveHook.Trampoline == null || targetHook.Trampoline == null ||") &&
+               armor.Contains("buildingHook.Trampoline == null || wallHook.Trampoline == null ||") &&
+               armor.Contains("!moveHook.IsHooked() || !targetHook.IsHooked() ||") &&
+               armor.Contains("!buildingHook.IsHooked() || !wallHook.IsHooked()") &&
+               armor.Contains("wallHook?.Dispose();") && armor.Contains("buildingHook?.Dispose();") &&
                armor.Contains("targetHook?.Dispose();") && armor.Contains("moveHook?.Dispose();"),
-            "Armor order native detours require both installed hooks and trampolines; partial install disposes both");
+            "Armor order native detours require four installed hooks and trampolines; partial install disposes all");
         Report(Regex.IsMatch(armor,
                 @"private void Prepare\([^)]*\)\s*\{.*?if \(disposed \|\| silent\) return;\s*try\s*\{.*?if \(GameNetworkAPI\.IsMultiplayerGame\(\)\)",
                 RegexOptions.Singleline) &&
@@ -864,9 +867,19 @@ internal static class Program
         Report(armor.Contains("Guard(imageBase, image, RepresentativeRva,") &&
                armor.Contains("representative(unitManager, 1)") &&
                armor.Contains("TryArmorOrderGroup(tribeId, unitId,") &&
-               placement.Contains("selectedTribeId != local || anchorId > units.Length") &&
+               placement.Contains("anchorId > units.Length") &&
+               placement.Contains("TryGetTribeById(selectedTribeId, out GameTribe* tribe)") &&
+               placement.Contains("tribe->r_AliveState != AliveState.IsAlive || tribe->r_GlobalId == 0") &&
+               placement.Contains("tribe->r_PlayerIdOwner != local") &&
+               placement.Contains("anchor->r_TribeId != selectedTribeId") &&
+               placement.Contains("unit.r_TribeId != selectedTribeId") &&
                placement.Contains("anchor->r_UnitHover") && placement.Contains("unit.r_UnitHover"),
-            "Armor orders resolve the native selected representative, then require local hover selection and a valid unit ID");
+            "Armor orders resolve native representative and distinct selected tribe, then require owned hovered exact units");
+        Report(armor.Contains("Guard(imageBase, image, BuildingOrderRva,") &&
+               armor.Contains("Guard(imageBase, image, WallOrderRva,") &&
+               armor.Contains("buildingHook.Trampoline(tribeManager, tribeId);") &&
+               armor.Contains("wallHook.Trampoline(tribeManager, tribeId);"),
+            "Building-target and wall/tile-target orders retain native speech and order work before exact-tag audio replacement");
         Report(Regex.IsMatch(sprites, @"SetBodySpriteHook\([^)]*\)\s*\{\s*original\(renderer, file, image, colour, alternateFrame, chopFeet, transparency\);"),
             "Sprite hook calls the chained original first");
         Report(sprites.Contains("GetGMSprite((GameGM)file, slot, alternateFrame)") && sprites.Contains("if (!ReferenceEquals(renderer.sprite, stock))"),

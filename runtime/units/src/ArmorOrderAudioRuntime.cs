@@ -25,9 +25,12 @@ namespace ByzantineUnits
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         private delegate void TargetOrderDelegate(IntPtr manager, int tribeId, int targetId);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+        private delegate void RoutedOrderDelegate(IntPtr tribeManager, int tribeId);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         private delegate int RepresentativeDelegate(IntPtr unitManager, int selectionMode);
 
         private const int MoveRva = 0x195E30, TargetRva = 0x11CC30;
+        private const int BuildingOrderRva = 0x11C3F0, WallOrderRva = 0x11C490;
         private const int CueChooserRva = 0x11C650, CueWrapperRva = 0x2990;
         private const int RepresentativeRva = 0x18D460, UnitManagerRva = 0x67E8400;
         private const int QueueAppendRva = 0x1A41E0, ReturnQueueRva = 0xA98820;
@@ -46,13 +49,15 @@ namespace ByzantineUnits
         private readonly HashSet<string> diagnostics = new HashSet<string>(StringComparer.Ordinal);
         private MoveOrderDelegate moveCallback;
         private TargetOrderDelegate targetCallback;
+        private RoutedOrderDelegate buildingCallback, wallCallback;
         private X64ManagedFunctionDetour<MoveOrderDelegate> moveHook;
         private X64ManagedFunctionDetour<TargetOrderDelegate> targetHook;
+        private X64ManagedFunctionDetour<RoutedOrderDelegate> buildingHook, wallHook;
         private AudioClip[] clips;
         private int singleVariation;
         private bool disposed, warned, clipsFailed;
         private volatile bool ready, playbackAvailable;
-        private int moveCalls, targetCalls, exactGroups, mutedCues, queuedClips, playedClips;
+        private int moveCalls, targetCalls, buildingCalls, wallCalls, exactGroups, mutedCues, queuedClips, playedClips;
 
         internal ArmorOrderAudioRuntime(ManualLogSource log, UnitPlacement placement, string packPath,
             IntPtr imageBase, ReadOnlySpan<byte> image)
@@ -67,6 +72,12 @@ namespace ByzantineUnits
             Guard(imageBase, image, TargetRva,
                 "f47fafc7a78f8eb887a90d6302bbfe2fa34d95c91afccc2c503c50da42b47fc7",
                 "48895c240848896c2418565741564883ec20");
+            Guard(imageBase, image, BuildingOrderRva,
+                "e51b3f0c7a2d3ca2554cdca6a157b662d200d85ab86997cf434f2caec58d0780",
+                "48895c24084889742410574883ec208bfa488bd9");
+            Guard(imageBase, image, WallOrderRva,
+                "a35e1ddeb99178bcbd44288c09e6f5364c8fc110c8cfa90a973493a6933cb750",
+                "48895c24084889742410574883ec208bf2488bf9");
             CheckImage(image, CueChooserRva, 256,
                 "7b84f3f84e6cb88d7134e3d329bfc1cf6595c7c3f5536c6e64887dcfc8b70a12");
             // This wrapper passes mode 1 to the queue append. The flag-0 wrapper at 0x2960
@@ -86,15 +97,23 @@ namespace ByzantineUnits
             {
                 moveCallback = OnMoveOrder;
                 targetCallback = OnTargetOrder;
+                buildingCallback = OnBuildingOrder;
+                wallCallback = OnWallOrder;
                 ulong baseAddress = unchecked((ulong)imageBase.ToInt64());
                 moveHook = new X64ManagedFunctionDetour<MoveOrderDelegate>(baseAddress + MoveRva, moveCallback, true);
                 targetHook = new X64ManagedFunctionDetour<TargetOrderDelegate>(baseAddress + TargetRva, targetCallback, true);
+                buildingHook = new X64ManagedFunctionDetour<RoutedOrderDelegate>(baseAddress + BuildingOrderRva, buildingCallback, true);
+                wallHook = new X64ManagedFunctionDetour<RoutedOrderDelegate>(baseAddress + WallOrderRva, wallCallback, true);
                 if (moveHook.Trampoline == null || targetHook.Trampoline == null ||
-                    !moveHook.IsHooked() || !targetHook.IsHooked())
+                    buildingHook.Trampoline == null || wallHook.Trampoline == null ||
+                    !moveHook.IsHooked() || !targetHook.IsHooked() ||
+                    !buildingHook.IsHooked() || !wallHook.IsHooked())
                     throw new InvalidOperationException("Armor order detours did not install.");
             }
             catch
             {
+                wallHook?.Dispose();
+                buildingHook?.Dispose();
                 targetHook?.Dispose();
                 moveHook?.Dispose();
                 throw;
@@ -117,6 +136,24 @@ namespace ByzantineUnits
             Note("target-hook", "native target caller reached: selected tribe " + tribeId + ", target " + targetId);
             Prepare(tribeId, out Context context, out QueueSnapshot before);
             targetHook.Trampoline(manager, tribeId, targetId);
+            Finish(context, before);
+        }
+
+        private void OnBuildingOrder(IntPtr tribeManager, int tribeId)
+        {
+            Interlocked.Increment(ref buildingCalls);
+            Note("building-hook", "native building-target order reached: selected tribe " + tribeId);
+            Prepare(tribeId, out Context context, out QueueSnapshot before);
+            buildingHook.Trampoline(tribeManager, tribeId);
+            Finish(context, before);
+        }
+
+        private void OnWallOrder(IntPtr tribeManager, int tribeId)
+        {
+            Interlocked.Increment(ref wallCalls);
+            Note("wall-hook", "native wall/tile-target order reached: selected tribe " + tribeId);
+            Prepare(tribeId, out Context context, out QueueSnapshot before);
+            wallHook.Trampoline(tribeManager, tribeId);
             Finish(context, before);
         }
 
@@ -388,6 +425,7 @@ namespace ByzantineUnits
                     if (!diagnostics.Add(reason)) return;
                 log.LogInfo("Armor order diagnostic [" + reason + "]: " + detail +
                     " (move=" + Volatile.Read(ref moveCalls) + ", target=" + Volatile.Read(ref targetCalls) +
+                    ", building=" + Volatile.Read(ref buildingCalls) + ", wall=" + Volatile.Read(ref wallCalls) +
                     ", exact=" + Volatile.Read(ref exactGroups) + ", muted=" + Volatile.Read(ref mutedCues) +
                     ", queued=" + Volatile.Read(ref queuedClips) + ", played=" + Volatile.Read(ref playedClips) + ").");
             }
@@ -400,6 +438,8 @@ namespace ByzantineUnits
             disposed = true;
             ready = false;
             playbackAvailable = false;
+            wallHook?.Dispose();
+            buildingHook?.Dispose();
             targetHook?.Dispose();
             moveHook?.Dispose();
             lock (pendingLock) { pending.Clear(); recent.Clear(); }

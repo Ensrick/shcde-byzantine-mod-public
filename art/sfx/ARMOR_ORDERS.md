@@ -36,7 +36,8 @@ including this DAT in a public release.
 Installed `CrusaderDE.dll` calls RVA `0x11C650` from the move-order caller at
 `0x195E30`; the Swordsman branch queues positional SFX IDs 173, 174, or 175
 for one, two, or at least three selected men. UI target orders call `0x11CC30`,
-which queues the same family. These are `fx/oneswdsmanwalk_01/02`,
+and building-target and wall/tile-target order feedback calls `0x11C3F0` and
+`0x11C490`; all queue the same family. These are `fx/oneswdsmanwalk_01/02`,
 `fx/twoswdsmanwalk_01`, and `fx/multswdsmanwalk_01` in the installed managed
 SFX catalog. They are one-off order/selection accents, not gait loops. Vanguard
 uses the Bedouin Skirmisher carrier, which has no Swordsman walk cue. It gains
@@ -46,7 +47,17 @@ the custom accent on these order paths; stock Skirmishers keep native sound.
 prologues before detouring. It runs the native order code first. For a Varangian
 only, it inspects records appended to the native sound queue and changes one
 record's ID to FX_NULL if the command, tile, pan/volume flags, Swordsman cue,
-and group size all match. Speech and other SFX records stay byte-for-byte.
+mode-1 wrapper, and group size all match. Speech and other SFX records stay
+byte-for-byte. The Swordsman cue wrapper at RVA `0x2990` writes mode 1 into the
+42-byte queued record; mode 0 belongs to another wrapper and must not match.
+The order hooks' second argument is the selected tribe, not a unit ID. The
+guarded native selector at RVA `0x18D460` supplies the representative unit and
+its current tile, just as the native cue does. Group validation uses the
+native `r_UnitHover` selection flag; `r_UnitSelected` can be stale after a group
+reselection. The selected tribe is a distinct index whose live record must
+belong to the local player; its number is not the local player ID. A returned
+unit ID outside the unit array, that tribe, or the local exact group leaves the
+native cue untouched.
 Every selected local unit must be an exact Vanguard or exact Varangian of the
 same family, so mixed stock/custom selections retain native audio. All three
 Varangian loadouts share that key. Batch mode and multiplayer leave native
@@ -55,6 +66,12 @@ another detour leaves the feature off or preserves the original cue.
 The main thread must also confirm loaded clips, an audio manager, camera, and
 map before any Varangian record is silenced. This is a best-effort preflight:
 the manager can still disappear between the native order and Unity playback.
+The runtime writes each diagnostic reason only once per process, with move,
+target, building, wall, exact-group, muted, queued, and played counters. A `cue-NoCue` line
+includes the first queued record fields for debugging without changing them.
+If a command gives no corresponding `move-hook`, `target-hook`, `building-hook`
+or `wall-hook` diagnostic, its cue originates in another route and needs
+separate inspection before broader interception.
 
 ```powershell
 py -3 -B art/sfx/build_armor_order_pack.py

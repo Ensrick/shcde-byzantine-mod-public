@@ -129,11 +129,15 @@ namespace ByzantineUnits
             {
                 int local = GamePlayerManagerAPI.Instance.GetLocalPlayerId();
                 Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
-                if (selectedTribeId != local || anchorId > units.Length) return false;
+                if (anchorId > units.Length ||
+                    !GameTribeManagerAPI.Instance.TryGetTribeById(selectedTribeId, out GameTribe* tribe) || tribe == null ||
+                    tribe->r_AliveState != AliveState.IsAlive || tribe->r_GlobalId == 0 ||
+                    tribe->r_PlayerIdOwner != local) return false;
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(anchorId, out GameUnit* anchor) || anchor == null ||
                     anchor->r_AliveState != AliveState.IsAlive || anchor->r_GlobalId == 0 ||
                     anchor->r_GlobalId > int.MaxValue || (ushort)anchor->r_UnitHover == 0 ||
-                    (ushort)anchor->N0000019A != 0 ||
+                    anchor->N0000019A != 0 ||
+                    anchor->r_TribeId != selectedTribeId ||
                     (anchor->r_ControllableForPlayerId | (anchor->N00000569 << 8)) != local ||
                     !identities.TryGet((int)anchor->r_GlobalId, out UnitVariant variant) ||
                     (int)anchor->r_UnitChimp != variant.Chimp ||
@@ -145,9 +149,10 @@ namespace ByzantineUnits
                 foreach (GameUnit unit in units)
                 {
                     if (unit.r_AliveState != AliveState.IsAlive || (ushort)unit.r_UnitHover == 0 ||
-                        (ushort)unit.N0000019A != 0 ||
+                        unit.N0000019A != 0 ||
                         (unit.r_ControllableForPlayerId | (unit.N00000569 << 8)) != local) continue;
                     if (unit.r_GlobalId == 0 || unit.r_GlobalId > int.MaxValue ||
+                        unit.r_TribeId != selectedTribeId ||
                         !identities.TryGet((int)unit.r_GlobalId, out UnitVariant selected) ||
                         selected.Key != key || (int)unit.r_UnitChimp != selected.Chimp) return false;
                     count++;
