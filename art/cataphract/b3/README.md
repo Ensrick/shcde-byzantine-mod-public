@@ -121,11 +121,12 @@ and aft, 13 cm outside it).
 | Wrists from straight, rein / lance hand (B) | 4.1 / 4.3 deg | 4.6 / 3.9 deg |
 | Arms short of their targets; feet off the treads | 0 mm | 0 mm |
 | Weapon crossing the horse or barding (A; B) | 0; 0 | 0; 0 (was 14: the lance's butt and the right shoulder's panel) |
-| Weapon crossing the rider (fist left out) or the helmet's point and veil; hands through the veil | 0; 0; 0 | 0; 0; 0 |
+| Weapon crossing the rider (fist left out) or the helmet; hands through the helmet; the head through it | 0; 0; 0 | 0; 0; 0 |
 | Horse legs through the skirt, every sample (triangle pairs) | 0 in 32 of 32 | 0 in 32 of 32 |
 | The panels: largest swing from their hang; largest step between samples; the loop's join | 18 deg; 6.5 deg; 0.0 deg | 58 deg; 12.7 deg; 0.0 deg |
-| The plume: largest swing from its hang; step; join; through the helmet or rider | 43 deg; 7.4 deg; 0.0 deg; 0 | 45 deg; 12.7 deg; 0.0 deg; 0 |
+| The plume: largest swing from its hang; step; join; through the rider, the helmet or the weapon | 20 deg; 3.8 deg; 0.0 deg; 0 | 26 deg; 8.0 deg; 0.0 deg; 0 |
 | Horse skin under the shell (haunch, chest) through the panels' top edges | up to 82 | up to 80 |
+| The aventail pressing the coat and the shoulders (triangle pairs) | 16 | 24 |
 | Rider's legs pressing the barrel / the shell / the skirt (triangle pairs) | 318 / 270 / 472 | 320 / 278 / 477 |
 
 The rider's legs press the barrel as in the Border Rider's ride. His feet hang over the skirt's upper edge
@@ -148,11 +149,11 @@ its tip leans 9 deg forward (was 3 deg), and the lance hand's wrist is straighte
 - `review/cat_helmet_look.png`: sheffrator's helmet with the plume (family A) and the lance's pennon (family
   B), close up and at game scale.
 
-The walk is rendered with the panels, the helmet and the lance's new carry; so far that is the only state
-re-rendered, as a look check. The gallop's sheet and movie, the idle's and the celebrate's still show the
-short caparison without the helmet's props, and family B's lance at its old slant, until the author has seen
-the walk. The idle's and the celebrate's checks below are from those renders. `CAT_GAITS=walk` renders only
-the walk; both gaits are always checked.
+All four states (walk, gallop, idle, celebrate) are rendered with the barding's panels and their physics,
+sheffrator's helmet with the team plume on its finial, the triangular team pennon, the ornate mace and the
+lance's new carry (2026-09-27, for the in-game atlas). `CAT_GAITS=walk` renders only the walk; both gaits
+are always checked. The aventail is rigid on the head, so where the head turns or tips back it presses the
+coat and the shoulders; that is counted, like the legs pressing the barrel.
 
 ## 2. Idle
 
@@ -166,9 +167,11 @@ reads the same played backwards. The horse stands and sways its head, with a swi
 source `Idle`, frames 0-30 and back). The rider keeps the walk's hold, breathes (the chest 1.2 deg either
 way), looks up to 10 deg to either side; the pennant stirs 12 deg about the lance.
 
-**Checks (`data/idle.json`):** wrists rein / mace 1.5 / 1.6 deg (A), rein / lance 1.5 / 7.5 deg (B); arms
-short and feet off the treads 0 mm; weapon crossings 0. Largest bone turn between phases: rider 5.0 deg
-(12 to 1: 5.0), horse 36.6 deg at the tail's tip (12 to 1: 0.4).
+**Checks (`data/idle.json`):** wrists rein / mace 1.5 / 1.6 deg (A), rein / lance 1.5 / 2.9 deg (B); arms
+short and feet off the treads 0 mm; weapon crossings with the horse, the barding, the rider and the helmet 0;
+hands and head through the helmet 0; the plume 0; the aventail presses the coat and the shoulders (15 triangle
+pairs). Largest bone turn between phases: rider 5.0 deg (12 to 1: 5.0), horse 36.6 deg at the tail's tip
+(12 to 1: 0.4). The skirt's panels and the plume hang still (the horse stands).
 
 **Review:** `review/cat_idle_sheet.png`; `review/cat_idle_game_timing_40fps.mp4` plays family A's table once,
 then family B's loop four times (its own table, with phase 13, comes with the celebrate).
@@ -199,12 +202,15 @@ How it is built:
 
 | Check | A | B |
 |---|---|---|
-| Wrist, weapon hand, worst phase | 23.9 deg (the mace held aloft) | 24.8 deg (the lance pumped up) |
+| Wrist, weapon hand, worst phase | 23.9 deg (the mace held aloft) | 15.7 deg (the lance pumped up) |
 | Wrist, rein hand | 5.3 deg | 1.8 deg |
-| Largest rider bone turn between phases the table plays | 41.5 deg (16 to 23) | 30.2 deg (24 to idle 1) |
-| 12 to 13 / 24 to 13 / 24 to idle 1 (rider) | 24.0 / 14.5 / 36.7 deg | 19.8 / 10.6 / 30.2 deg (13 to idle 1: 19.7) |
+| Largest rider bone turn between phases the table plays | 41.5 deg (16 to 23) | 30.3 deg (24 to idle 1) |
+| 12 to 13 / 24 to 13 / 24 to idle 1 (rider) | 24.0 / 14.5 / 36.7 deg | 19.7 / 10.9 / 30.3 deg (13 to idle 1: 19.6) |
 | Largest horse bone turn | 18.9 deg (the tail's tip) | the same |
 | Weapon crossing the rider, horse or caparison; arms short | 0; 0 mm | 0; 0 mm |
+| Weapon or hands through the helmet; the plume | 0; 0 | 0; 0 |
+| The head through the helmet (triangle pairs) | 0 | 10, at phases 17 and 21 (the lance at the top, the head tipped back) |
+| The aventail pressing the coat and the shoulders, worst phase | 92 (the head tipped back) | 82 |
 
 **Review:** `review/cat_celebrate_sheet.png` and `review/cat_celebrate_game_timing_40fps.mp4`:
 - family A: idle 9-12, the celebrate table, idle 1-4;
