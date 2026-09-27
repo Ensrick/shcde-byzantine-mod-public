@@ -32,13 +32,29 @@ Hoplite starts a fresh alert cycle.
 Visual removal restores the renderer's last native request before pooling.
 The visual track never edits orders, native animation counters, or save data.
 
-This is **not installed and not in-game tested**. Version 0.1.4 is unchanged.
-The full 240-frame beauty/mask atlas has been rendered, finished and packed in
-the isolated output folder below. The checker passes: 240 unique normal slots,
-no clipped frames (minimum 86-pixel canvas margin), exact source-to-page crops,
-matching pivots and hashes, and 337,526 preserved red team-mask pixels. The
-native-size eight-facing contact sheet has been inspected. The art still needs
-the author's motion review and an in-game test before promotion.
+This is **staged locally but not installed or in-game tested**. The 240-frame
+Archer-matched atlas at `out/units/Hoplite/body_pikeman_alert/` uses the same
+1.0 team-mask strength and 0.90 sprite scale as the staged main Hoplite body.
+It is byte-identical to the isolated
+`out/hoplite_archer_colour_alert/units/Hoplite/body_pikeman_alert/` candidate.
+The independent recolour and optional-track checks pass: 240 unique normal
+slots, no clipped frames (minimum 86-pixel canvas margin), exact source-to-page
+crops, pivots and hashes, and 404,171 preserved red team-mask pixels. The
+native-size simulated shader contact sheet has been inspected. Staging did not
+touch the main body atlas. The author's in-game motion and colour review remains.
+
+For a later **opt-in** installation, after closing the game, run from the
+repository root:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File runtime/preview/install.ps1 `
+  -Units Hoplite -HopliteTracks Alert
+```
+
+`install.ps1` refuses to run while the game is open, rebuilds and checks the
+plugin, verifies the optional track against the main body's scale/team mask,
+and backs up the previous preview installation. A default install without
+`-HopliteTracks Alert` still excludes this track.
 
 To render the full track, from the repository root, use one hidden, low-priority
 Blender process. The wrapper opens the approved base in the normal sprite pipeline,
@@ -73,8 +89,7 @@ pixel pivots, input and output hashes, and exact source-to-page crop matches. It
 also writes `runtime/preview/out/hoplite_alert/alert_8_facing_native_size.png`
 with seven representative poses at one image pixel per sprite pixel. Its raw
 white shield has not received the game's team-colour shader.
-Do not install it until the 240-frame atlas has been checked at native size in
-all eight facings. `dotnet build runtime/preview/ByzantinePreview.csproj -c Release`
+The 240-frame atlas has been checked at native size in all eight facings. `dotnet build runtime/preview/ByzantinePreview.csproj -c Release`
 and `dotnet run --project runtime/preview/checks/PreviewChecks.csproj -c Release`
 must pass after the atlas is added. The offline checks validate slot coverage
 and package hashes; only the author's in-game QA can confirm playback, facing,
