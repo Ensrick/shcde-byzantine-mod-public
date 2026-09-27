@@ -94,13 +94,39 @@ def steel_look():
     return {name: tuple(round(v, 3) for v in own) for name, own in _PLAIN.items()}
 
 
+_SHOWN = {}               # material name -> its own (display metallic, display roughness), for review_look
+
+
+def review_look():
+    """For the Workbench reviews with the specular highlight on (var_common.varangian_look): every other material's
+    display metallic and roughness follow its Principled BSDF, its look in Cycles, and are matte (0, 0.8) where a
+    texture drives them. Without this, Workbench's default roughness of 0.4 makes cloth and skin glossy.
+    plain_look() puts them back."""
+    for mat in bpy.data.materials:
+        if mat.name in _PLAIN or mat.name in _SHOWN or not mat.use_nodes:
+            continue
+        bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if bsdf is None:
+            continue
+        metal, rough = bsdf.inputs["Metallic"], bsdf.inputs["Roughness"]
+        _SHOWN[mat.name] = (mat.metallic, mat.roughness)
+        mat.metallic = 0.0 if metal.is_linked else metal.default_value
+        mat.roughness = 0.8 if rough.is_linked else rough.default_value
+
+
 def plain_look():
-    """Before any save: the steel parts' materials get their own values back (steel_look)."""
+    """Before any save: the steel parts' materials get their own values back (steel_look), and every other
+    material its own display values (review_look)."""
     for name, (metal, rough, shown_metal, shown_rough) in _PLAIN.items():
         mat = bpy.data.materials[name]
         _bsdf(mat).inputs["Metallic"].default_value, _bsdf(mat).inputs["Roughness"].default_value = metal, rough
         mat.metallic, mat.roughness = shown_metal, shown_rough
+    for name, (shown_metal, shown_rough) in _SHOWN.items():
+        mat = bpy.data.materials.get(name)
+        if mat is not None:
+            mat.metallic, mat.roughness = shown_metal, shown_rough
     _PLAIN.clear()
+    _SHOWN.clear()
 
 
 def wear_core_kit():

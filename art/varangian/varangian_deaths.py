@@ -30,6 +30,20 @@ KINDS = {
     "B": {"source": "death_back_arrow", "slots": "896-1087", "slot_base": 888},
 }
 ORDER = ("A", "C", "B")
+# Where a released prop lands: offset from where it lets go (m; x toward his left, y behind him) and the phases it
+# takes to land. A weapon lands on his right; the shield rolls off to his left.
+DROP = {"weapon": {"offset": (-0.55, -0.25), "land_n": 6}, "shield": {"offset": (0.72, -0.18), "land_n": 6}}
+# The Danish shield starts behind the chest and falls later off that side. These drops, and the axe's in death C, keep
+# the falling shield and the dropped axe clear of the falling body and arms in every phase (searched 2026-09-27; the
+# earlier ones, offset (0.86, -0.18) for the shield and 6 phases, crossed the body at phases 9-12 and the arms at 6-7).
+DANISH_DROP = {("A", "shield"): {"offset": (0.86, 0.40), "land_n": 5},
+               ("B", "shield"): {"offset": (0.86, 0.40), "land_n": 5},
+               ("C", "shield"): {"offset": (0.86, 0.00), "land_n": 6},
+               ("C", "weapon"): {"offset": (-0.75, -0.25), "land_n": 4}}
+
+
+def drop_for(state, kind, prop):
+    return DANISH_DROP.get((kind, prop), DROP[prop]) if state == "danish_axe" else DROP[prop]
 
 
 def smooth(t):
@@ -107,7 +121,7 @@ def drop_path(obj, held, release, land_n, goal_xy, final_q):
     return out
 
 
-def prop_paths(ctx, kit, poses, info):
+def prop_paths(ctx, kit, poses, info, kind):
     weapon = kit["cfg"]["weapon"]
     held = [core.prop_matrices(ctx, kit, pose) for pose in poses]
     verts = kit["objects"]
@@ -117,20 +131,19 @@ def prop_paths(ctx, kit, poses, info):
                       if bottom(verts[name], h[name]) < GROUND + 0.006), None)
         if touch is not None and touch <= releases[name]:
             releases[name] = max(2, touch - 1)
+    drops = {weapon: drop_for(kit["state"], kind, "weapon"), "shield": drop_for(kit["state"], kind, "shield")}
     start_weapon = held[releases[weapon] - 1][weapon]
     start_shield = held[releases["shield"] - 1]["shield"]
-    # A weapon lands on his right; the shield rolls off to his left.  The
-    # Danish shield starts behind the chest and falls later off that side.
-    weapon_goal = start_weapon.translation + Vector((-0.55, -0.25, 0.0))
-    shield_goal = start_shield.translation + Vector((0.72 if kit["state"] != "danish_axe" else 0.86,
-                                                       -0.18, 0.0))
+    weapon_goal = start_weapon.translation + Vector((*drops[weapon]["offset"], 0.0))
+    shield_goal = start_shield.translation + Vector((*drops["shield"]["offset"], 0.0))
     shaft_dir = Vector((-0.93, -0.36, 0.0)).normalized()
     weapon_q = Vector((0, 0, 1)).rotation_difference(shaft_dir)
     shield_q = Quaternion(Vector((1, 0, 0)), math.radians(90))
-    wp = drop_path(verts[weapon], [h[weapon] for h in held], releases[weapon], 6, weapon_goal, weapon_q)
-    sp = drop_path(verts["shield"], [h["shield"] for h in held], releases["shield"], 6,
+    wp = drop_path(verts[weapon], [h[weapon] for h in held], releases[weapon], drops[weapon]["land_n"],
+                   weapon_goal, weapon_q)
+    sp = drop_path(verts["shield"], [h["shield"] for h in held], releases["shield"], drops["shield"]["land_n"],
                    shield_goal, shield_q)
-    return [{weapon: wp[i], "shield": sp[i]} for i in range(PHASES)], releases
+    return [{weapon: wp[i], "shield": sp[i]} for i in range(PHASES)], releases, drops
 
 
 def make_material(name, color):
@@ -224,8 +237,9 @@ def corpse_blood_mat(ctx, pose):
     return Matrix.Translation((p.x, p.y, GROUND + 0.002))
 
 
-def validate(ctx, kit, kind, poses, mats, releases):
+def validate(ctx, kit, kind, poses, mats, releases, drops):
     weapon = kit["cfg"]["weapon"]
+    land = {name: min(PHASES, releases[name] + drops[name]["land_n"]) for name in releases}
     held_r, held_l, lows = [], [], {weapon: [], "shield": []}
     for i, (pose, props) in enumerate(zip(poses, mats)):
         b1.apply_pose(ctx, pose)
@@ -242,7 +256,7 @@ def validate(ctx, kit, kind, poses, mats, releases):
     floor = [b1.lowest_mm(ctx, pose) for pose in poses]
     settled = {name: {"lowest_mm": lows[name][-1],
                        "motion_after_landing_mm": round(max((mats[i][name].translation - mats[-1][name].translation).length
-                                                            for i in range(min(PHASES - 1, releases[name] + 6), PHASES)) * 1000, 2)}
+                                                            for i in range(min(PHASES - 1, land[name]), PHASES)) * 1000, 2)}
                for name in lows}
     rotation_steps = sorted((round(math.degrees(a[name][0].rotation_difference(b[name][0]).angle), 2), i + 1, name)
                             for i, (a, b) in enumerate(zip(poses[:-1], poses[1:])) for name in a)
@@ -250,7 +264,8 @@ def validate(ctx, kit, kind, poses, mats, releases):
               "slot_formula": f"{KINDS[kind]['slot_base']} + 8*phase + facing",
               "timing": "phase 1-23 x 3 updates, corpse phase 24 x 180 = 249 updates at 40 Hz",
               "release_phase": releases,
-              "land_phase": {name: min(24, releases[name] + 6) for name in releases},
+              "land_phase": land,
+              "drop": {name: {"offset_m": list(d["offset"]), "land_phases": d["land_n"]} for name, d in drops.items()},
               "held_right_grip_miss_mm_max": round(max(held_r), 2),
               "held_left_grip_miss_mm_max": round(max(held_l), 2) if held_l else None,
               "body_floor_mm_min": min(floor), "body_floor_mm_final": floor[-1],
@@ -384,8 +399,8 @@ def main():
         per_kind = {}
         for kind in ORDER:
             poses, body = body_poses(ctx, kit, kind)
-            mats, releases = prop_paths(ctx, kit, poses, body)
-            checks = validate(ctx, kit, kind, poses, mats, releases)
+            mats, releases, drops = prop_paths(ctx, kit, poses, body, kind)
+            checks = validate(ctx, kit, kind, poses, mats, releases, drops)
             per_kind[kind] = {"poses": poses, "mats": mats, "releases": releases,
                               "body": body, "checks": checks}
             print("## death", state, kind, checks, flush=True)

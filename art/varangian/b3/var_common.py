@@ -468,8 +468,9 @@ def strip_models(ctx):
 def varangian_look():
     """The Varangian's own builders only (no other unit that imports this module calls it): the helmet and the
     mail as polished steel (gear_models.steel_look), and the review renders' Workbench with its specular highlight
-    on, which is what shows metal there (b1.setup_render wrapped, in this process). Returns the steel parts'
-    own values."""
+    on, which is what shows metal there (b1.setup_render wrapped, in this process), every other material's display
+    values following its own Cycles look so cloth and skin stay matte (gear_models.review_look). Returns the steel
+    parts' own values."""
     if not getattr(b1.setup_render, "varangian_specular", False):
         plain = b1.setup_render
 
@@ -479,7 +480,9 @@ def varangian_look():
 
         setup_render.varangian_specular = True
         b1.setup_render = setup_render
-    return gear_models.steel_look()
+    steel = gear_models.steel_look()
+    gear_models.review_look()
+    return steel
 
 
 SHIELD_ON_ARM = 0.055    # m from the forearm strap's centre to the board's centre, along the board's face

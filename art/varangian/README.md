@@ -48,7 +48,10 @@ and strip them before any save.
 - Every state of every loadout was re-rendered with them on 2026-09-27: walk, idle, celebrate, both melee
   blocks and the three deaths. The old gear stands beside the new in `review/*_gear_old_new_sheet.png`.
 - The helmet and all the mail render as polished steel (metallic 0.9, roughness 0.3), set at render time for the
-  reviews and the atlases alike; `review/helmet_steel_sheet.png` shows the helmet before and after.
+  reviews and the atlases alike; `review/helmet_steel_sheet.png` shows the helmet before and after. The reviews'
+  Workbench has its specular highlight on, and every other material shows its own Cycles look.
+- The Danish loadout's back shield and axe fall along new paths in the deaths, so they cross neither the body
+  nor the arms (`varangian_deaths.DANISH_DROP`, gear/NOTES.md).
 - The in-game atlas renderer (`runtime/preview/tools/unit_varangian.py`, `Posing`) puts them on with
   `gear/gear_models.py`'s `wear_core_kit()`, and each rendered block's `frames.json` lists the prepared files it shows.
 

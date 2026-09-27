@@ -273,8 +273,29 @@ loadouts was re-rendered with the new gear, in this order:
     - variant 0 phase 8, the butt against the left hip (31 triangle pairs; 22 before);
     - the celebrate's phases 7 to 12, the back shield against the body (21; 8 before);
     - deaths A and B phases 9 to 11, and C phases 11 and 12, the shield falling from his back through the
-      falling body and arms;
-    - death C phases 6 and 7, the axe against the arms.
+      falling body and arms (fixed in the second re-render below);
+    - death C phases 6 and 7, the axe against the arms (fixed below).
+
+## Second re-render: steel and the Danish deaths, 2026-09-27
+
+Every state of all three loadouts was re-rendered again, in the same order, with the steel helmet and mail
+(below) and new drops for the Danish loadout's deaths.
+- **The Danish deaths' drops** (`varangian_deaths.DANISH_DROP`) were searched for paths that cross neither
+  the falling body nor the arms in any phase. Each drop is an offset from where the prop lets go (x toward
+  his left, y behind him) and the phases it takes to land:
+  - the back shield in deaths A and B: (0.86, 0.40) m in 5 phases, where it was (0.86, -0.18) m in 6;
+  - the back shield in death C: (0.86, 0.00) m in 6 phases;
+  - the axe in death C: (-0.75, -0.25) m in 4 phases, where it was (-0.55, -0.25) m in 6.
+  - The other loadouts' drops are unchanged, and every death's checks now record its drops.
+- **The data:** the B3 attacks, the walk, the idle and the celebrate come out identical. In the deaths only the
+  Danish props' paths change.
+- **Crossings** (`state_crossings.json`): none in any state of the sword and one-handed axe loadouts, and none
+  in the Danish deaths. Two small Danish ones remain from before the new gear:
+  - variant 0 phase 8, the butt against the left hip (31 pairs);
+  - the celebrate's phases 7 to 12, the back shield against the body (21 pairs).
+  - In deaths A and B the fingers still touch the haft in phase 6, as they open just after letting go.
+- The saved `Varangian_Core.blend` holds none of the models' data, and the helmet and mail keep their own
+  values (checked in Blender).
 
 ## Steel helmet and mail, 2026-09-27
 
@@ -285,6 +306,10 @@ The author: "All the troops helmets should look metallic, I see we haven't got t
     display values, which Workbench renders the reviews from. Their colours and textures are kept.
   - `var_common.varangian_look()` also turns Workbench's specular highlight on for the reviews, in the
     Varangian's own processes only.
+  - With the highlight on, Workbench's default display roughness (0.4) made cloth and skin glossy. So
+    `gear_models.review_look()` gives every other material its Cycles metallic and roughness for display,
+    or matte (0, 0.8) where a texture drives them. The lamellar plates now show as the metal they are
+    in the atlases.
   - The outfit .blend is never edited, and `strip_models()` takes the steel off before any save.
 - Who calls it: the B3 kits, the core kits (`make_kit`, `existing_kit`), and the atlas renderer's `Posing`.
 - Their own values were: helmet 0.88/0.26 in Cycles (Sol's steel already), the mail 0.45/0.70, and 0/0.4 on

@@ -42,6 +42,8 @@ also locations), both hands' power-grip digits and every prop's matrix in armatu
     `VARANGIAN_GEAR=procedural` gives the procedural ones described below.
   - `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` always build the
     procedural props, since other units import this module (the Icon Bearer, `art/shared_motions`).
+  - The reviews show the helmet and mail as polished steel, with Workbench's specular highlight on
+    (`varangian_look`, `../gear/NOTES.md`).
   - All three builders were re-run with the downloaded gear (2026-09-27). The poses and prop frames came
     out identical; only the checks changed.
     - No crossing anywhere, except the Danish axe's known one: at variant 0 phase 8 the butt still brushes
