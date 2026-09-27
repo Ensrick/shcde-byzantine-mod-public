@@ -2,13 +2,20 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.11",
-  "installedAt": "2026-09-27T00:34:28-05:00",
+  "version": "0.1.12",
+  "installedAt": "2026-09-27T02:10:49-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "d366c8cd694bc6e0eda09adc67478f8112b26837",
-  "uncommittedSourceChanges": [
+  "sourceCommit": "806353a6c0e67f77a58da0fc6add56970e07dd3e",
+  "builtFrom": "git archive 806353a6c0e67f77a58da0fc6add56970e07dd3e -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\806353a6c0-20260927-021037",
+  "uncommittedSourceChanges": [],
+  "workingTreeChangesLeftOut": [
+    " M runtime/preview/src/PreviewPlugin.cs",
     " M runtime/units/assets/menu_border_rider.png",
+    " M runtime/units/checks/VoiceChecks.cs",
+    "?? runtime/shared/checks/bin/",
+    "?? runtime/shared/checks/obj/",
     "?? runtime/units/review/coat_icon_dryrun.log",
     "?? runtime/units/review/spearhead_native_size.png",
     "?? runtime/units/review/user_byzantine_shield_checker.png",
@@ -18,18 +25,18 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "A98A7CBA5921A8F429FF06410C06AA007C36EE7BA5BCC7E01D0BA50232EE4CF8",
-      "bytes": 100352
+      "sha256": "206575A564F88610103473E5A4B264D4951B0DA263DCF89DA66C74D005E9FBA0",
+      "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "3C5F8179796114501401CE84C5980316D876302F9881529229E0E385814E8576",
-      "bytes": 352
+      "sha256": "E6366EA33CA97328BBEFA0A6114032E4B8E7D591CA627550665F5B727AD5FD0A",
+      "bytes": 360
     },
     {
       "path": "assets\\menu_border_rider.png",
-      "sha256": "7CBFC01B025545CCFE6E6B5060962005170BBE6D934D069170A2672D3F336EFF",
-      "bytes": 2911
+      "sha256": "A6060AC2ECE078DCCC6BB745B7408776087B63842B6F319FC0777F4116C2E3D3",
+      "bytes": 2984
     },
     {
       "path": "assets\\menu_cataphract.png",
@@ -485,6 +492,11 @@
       "path": "units\\Cataphract\\coats\\Chestnut\\body_knight\\manifest.json",
       "sha256": "68626EE656277C97715666264458391DACB5E6101944DBF1B4B0AEC5B082F37C",
       "bytes": 66856
+    },
+    {
+      "path": "VarangianVoices.dat",
+      "sha256": "1C1D79DD0D3A7EA83BD30A787FF85C1F59EADD40F4D24E42EB3A9490D6EA1501",
+      "bytes": 2646951
     }
   ],
   "units": [
@@ -495,7 +507,7 @@
       "frames": 2392,
       "inBetweens": 512,
       "slots": "0-2135, 2172-2427",
-      "blocks": "walk, javelin full; walk, no javelin full; run, javelin full; run, no javelin full; melee full; dig/fill moat full; climb full; idle, javelin full; idle, no javelin full; throw full; death 111 full; death 114-116 full; death 113 full; fall from ladder full",
+      "blocks": "walk, javelin full; walk, no javelin full; run, javelin full; run, no javelin full; melee full; dig/fill moat full; climb full; idle, javelin full; idle, no javelin full; throw full; death 111 full; death 114-116 full; death 113 full; fall from ladder full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\identity_units\\Vanguard\\body_skirmisher",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Vanguard\\body_skirmisher",
@@ -513,7 +525,7 @@
       "frames": 1623,
       "inBetweens": 256,
       "slots": "0-327, 384-718, 792-1751",
-      "blocks": "walk full; run full; draw full; aim, level full; release, level full; aim, up full; release, up full; aim, down full; release, down full; celebrate full; idle full; sit and rest full; melee full; climb full; fall from ladder full; dig/fill moat full; death, arrow full; death, forward full; death, backward full",
+      "blocks": "walk full; run full; draw full; aim, level full; release, level full; aim, up full; release, up full; aim, down full; release, down full; celebrate full; idle full; sit and rest full; melee full; climb full; fall from ladder full; dig/fill moat full; death, arrow full; death, forward full; death, backward full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\identity_units\\Sentinel\\body_archer",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Sentinel\\body_archer",
@@ -531,7 +543,7 @@
       "frames": 1256,
       "inBetweens": 128,
       "slots": "0-1255",
-      "blocks": "walk full; melee full; throw full; idle full; death 111 full; death 113 full; death 112-116 full",
+      "blocks": "walk full; melee full; throw full; idle full; death 111 full; death 113 full; death 112-116 full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\units\\FireSiphoner\\body_arab_grenadier",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\FireSiphoner\\body_arab_grenadier",
@@ -547,7 +559,7 @@
       "frames": 1568,
       "inBetweens": 512,
       "slots": "0-255, 384-975, 1104-1823",
-      "blocks": "walk, mace full; gallop, mace full; idle, mace full; celebrate, mace full; melee, mace full; walk, lance full; gallop, lance full; idle, lance full; celebrate, lance full; melee, lance full; death A (111) full; death B (112-116) full",
+      "blocks": "walk, mace full; gallop, mace full; idle, mace full; celebrate, mace full; melee, mace full; walk, lance full; gallop, lance full; idle, lance full; celebrate, lance full; melee, lance full; death A (111) full; death B (112-116) full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\identity_units\\Cataphract\\body_knight",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Cataphract\\body_knight",
@@ -563,7 +575,7 @@
       "frames": 1344,
       "inBetweens": 256,
       "slots": "0-127, 384-1599",
-      "blocks": "walk full; heal (blessing) full; idle full; death, arrow full; death, doubled over A full; death, doubled over B full; run full",
+      "blocks": "walk full; heal (blessing) full; idle full; death, arrow full; death, doubled over A full; death, doubled over B full; run full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\identity_units\\IconBearer\\body_bedouin_healer",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\IconBearer\\body_bedouin_healer",
@@ -579,7 +591,7 @@
       "frames": 1056,
       "inBetweens": 128,
       "slots": "0-415, 448-1087",
-      "blocks": "walk full; idle full; melee, chop full; melee, lunge full; celebrate full; death A full; death C full; death B, arrow full",
+      "blocks": "walk full; idle full; melee, chop full; melee, lunge full; celebrate full; death A full; death C full; death B, arrow full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\identity_units\\Varangian\\danish_axe\\body_swordsman",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Varangian\\danish_axe\\body_swordsman",
@@ -595,7 +607,7 @@
       "frames": 1056,
       "inBetweens": 128,
       "slots": "0-415, 448-1087",
-      "blocks": "walk full; idle full; melee, chop full; melee, lunge full; celebrate full; death A full; death C full; death B, arrow full",
+      "blocks": "walk full; idle full; melee, chop full; melee, lunge full; celebrate full; death A full; death C full; death B, arrow full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\identity_units\\Varangian\\sword_shield\\body_swordsman",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Varangian\\sword_shield\\body_swordsman",
@@ -611,7 +623,7 @@
       "frames": 1056,
       "inBetweens": 128,
       "slots": "0-415, 448-1087",
-      "blocks": "walk full; idle full; melee, chop full; melee, lunge full; celebrate full; death A full; death C full; death B, arrow full",
+      "blocks": "walk full; idle full; melee, chop full; melee, lunge full; celebrate full; death A full; death C full; death B, arrow full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
       "from": "runtime\\preview\\out\\identity_units\\Varangian\\one_hand_axe\\body_swordsman",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Varangian\\one_hand_axe\\body_swordsman",
@@ -626,11 +638,11 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-003425-install",
+  "backup": "runtime\\units\\backups\\20260927-021044-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "193 passed on the source art, 193 passed on the installed folder, 0 failed",
+    "offlineChecks": "221 passed on the source art, 217 passed on the installed folder, 0 failed",
     "otherFilesCompared": 521,
     "otherFilesChanged": []
   },
