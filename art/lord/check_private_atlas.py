@@ -13,10 +13,12 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 VARIANT = os.environ.get("LORD_ATLAS_VARIANT", "")
 assert not VARIANT or (VARIANT.isidentifier() and VARIANT.isascii()), VARIANT
-BLEND = (HERE / "Lord_Gilded_Lamellar_Candidate.blend" if VARIANT == "gilded_lamellar"
+SOURCE_VARIANT = os.environ.get("LORD_ATLAS_SOURCE_VARIANT", VARIANT)
+assert not SOURCE_VARIANT or (SOURCE_VARIANT.isidentifier() and SOURCE_VARIANT.isascii()), SOURCE_VARIANT
+BLEND = (HERE / "Lord_Gilded_Lamellar_Candidate.blend" if SOURCE_VARIANT == "gilded_lamellar"
          else HERE / "Lord_Rough.blend")
 PACKED = HERE.parents[1] / "runtime" / "preview" / "out" / VARIANT / "units" / "Lord" / "body_lord"
-RAW = HERE / "out" / VARIANT / "raw"
+RAW = HERE / "out" / SOURCE_VARIANT / "raw"
 
 
 def digest(path):

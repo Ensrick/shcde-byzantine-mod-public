@@ -44,6 +44,11 @@ The candidate package is
 `runtime/preview/out/gilded_lamellar/units/Lord/`: 1,936 verified source
 frames packed into two private atlas pages, plus a 60×60 Options portrait.
 That output is ignored by Git. The existing installer reads
-`runtime/preview/out/units/Lord/`, so live deployment requires promoting this
-verified package there as an intentional integration step. Game selection,
+`runtime/preview/out/units/Lord/`. The verified candidate was promoted to that
+tracked default on 2026-09-27, with the prior default preserved under ignored
+`runtime/preview/out/old/lord_before_gilded_20260927/`. Game selection,
 save/reload, and all Lord action groups still need live QA.
+
+Once promoted, verify the tracked default package against the candidate's raw
+source with `LORD_ATLAS_SOURCE_VARIANT=gilded_lamellar` and no
+`LORD_ATLAS_VARIANT`. The default path then remains the package under test.
