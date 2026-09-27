@@ -21,6 +21,8 @@ Clicking the new tab sets the game's native Bedouin editor page (`SubMode=51`,
 `buildScreenID=20`). The eight native Bedouin buttons are temporarily hidden and our ten
 unit-choice buttons occupy the panel at x=1+47i, y=2. Each picture shows the complete idle
 silhouette without a button border. The last picture ends at x=468, inside the native HUD clip.
+The tab starts the game's own scroll transition and page sound when selected, including when
+switching directly from the Bedouin tab, which shares native screen 20.
 The plugin hides only the stock buttons' attached
 `PropEx.ButtonVisibility` while its tab is active and restores the value captured immediately
 before hiding them on exit or HUD detach. The game alone controls each native button's

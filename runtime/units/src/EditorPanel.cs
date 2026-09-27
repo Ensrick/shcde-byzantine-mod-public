@@ -228,11 +228,15 @@ namespace ByzantineUnits
         {
             MainViewModel vm = ViewModel();
             if (vm == null || !vm.IsMapEditorMode || vm.MEMode != 1) return;
+            bool wasActive = ByzantineEditorMenuApi.IsActive;
             foreach (RadioButton stockTab in stockTabs) stockTab.IsChecked = false;
             byzantineTab.IsChecked = true;
             vm.SubMode = 51; // Native eight-slot Bedouin screen; our buttons own the troop panel.
             EditorDirector.instance?.reportSubModeTabChange(51);
-            hud.SetupNewBuildScreen(20);
+            bool screenChanged = hud.SetupNewBuildScreen(20);
+            // Native troop tabs start this transition after changing screens. Switching from
+            // Bedouin also changes our panel contents while retaining native screen 20.
+            if (screenChanged || !wasActive) hud.StartScrollSwish();
             // The game may reselect its Bedouin radio while preparing screen 20. Reassert our
             // tab after setup; assigning IsChecked does not invoke either tab's Click handler.
             foreach (RadioButton stockTab in stockTabs) stockTab.IsChecked = false;
