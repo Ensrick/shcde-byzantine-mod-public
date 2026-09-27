@@ -602,6 +602,17 @@ modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on
   above and below the fist from the front. The butts cannot come out below the shield's point: the grip binding
   is 0.76 m from the butt and the board reaches 0.82 m below the fist, so they come out past its lower inner
   edge, in front of his legs. The kits already held at most two spares (3: two, 2: one, 1: none, 0: the sword).
+- **Which shaft is which** (`shafts_review.py`; the lead, 2026-09-27: the author saw what looked like a third spare
+  in the shield hand). Each kit renders only its own javelins (3: the ready one and spares B and C; 2: the ready
+  one and B; 1: the ready one; spare A in none), so no shaft is doubled. The third is the ready javelin: the idle's
+  guard (A01, Sol's; the throw starts from it) holds it across his chest, its head over his left shoulder, by the
+  spares' heads. At game scale the tops of the ready javelin and the spares are, now, 5-6 px apart from his right
+  (the three stand upright together), 13 from his left and 20 from the front (where spare B hides behind C: 13 px
+  of it show to C's 126, so the spares read as one); new, 20-23 px from his right, 10-15 from the front (the ready
+  javelin lies parallel to the spares) and 22-27 from his left (only its top, 33 px, shows above the shield). The
+  sheet marks the ready javelin red and the spares blue, and names each kit's count. The relaxed loop B
+  ([below](#the-relaxed-idles-for-the-authors-review)) stands the ready javelin at his right side, apart from the
+  spares.
 - **The belt scabbard** (`scabbard.py`, `fit_scabbard.py`, `scabbard_fit.json`). Built at render time for the
   Magpie (from just above its guard to past its point): a flat oval leather body (sRGB 0.28, 0.12, 0.08, apart
   from his other browns) narrowing to a rounded end, a steel locket and chape (`Vanguard_Weapon_Steel`) and a
@@ -631,9 +642,9 @@ modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on
   darker than their (0.26, 0.19, 0.09); the belt keeps its (0.23, 0.15, 0.07), between them. Each keeps its
   texture's light and shade.
 
-The review: `look2_review.ps1` (the renders in both looks, `look2_review.py`; the team-colour test through
-`render_identity_sprites.py`, `finish_sprites.py`, `build_preview_assets.py` and `teammask/`; `compose_look2.py`)
-writes `review/look2_sheet.png`.
+The review: `look2_review.ps1` (the renders in both looks, `look2_review.py` and `shafts_review.py`; the team-colour
+test through `render_identity_sprites.py`, `finish_sprites.py`, `build_preview_assets.py` and `teammask/`;
+`compose_look2.py`) writes `review/look2_sheet.png`.
 
 # The relaxed idles, for the author's review
 

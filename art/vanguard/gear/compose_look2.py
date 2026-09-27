@@ -1,7 +1,8 @@
 """Look 2's review sheet (look2_review.ps1's renders) as review/look2_sheet.png: the idle's guard at game scale now
-beside new; the new look's walk, throw, sword thrust and a death; the javelin count's four kits; the team colour
-as the game tints it (palettes 1 and 2) with TeamMaskChecks' counts; close-ups of the lamellar's new edge, the
-colours, the grip, the belt scabbard and the helmet's pointed crown beside the author's reference.
+beside new; the new look's walk, throw, sword thrust and a death; the javelin count's four kits; which shaft is
+which in the 3-javelin kit, now and new (shafts_review.py); the team colour as the game tints it (palettes 1 and 2)
+with TeamMaskChecks' counts; close-ups of the lamellar's new edge, the colours, the grip, the belt scabbard and the
+helmet's pointed crown beside the author's reference.
 
   py -3 art/vanguard/gear/compose_look2.py
 """
@@ -29,11 +30,20 @@ BG, PAPER, INK, SOFT = (34, 37, 42), (118, 122, 128), (236, 232, 221), (205, 200
 STRENGTH = 0.76
 TINT_KEYS = (("idle_javelin", "idle_javelin_p01_f3", "idle, front"), ("walk_javelin", "walk_javelin_p04_f3", "walk"),
              ("throw", "throw_p12_f3", "throw, cocked"), ("idle_javelin", "idle_javelin_p01_f7", "idle, back"))
+# which shaft is which (shafts_review.py): the ready javelin red, the spares blue
+MARK = {"ready": (235, 45, 45), "spare B": (70, 150, 255), "spare C": (70, 150, 255)}
+SHAFTS_CAPTION = ("Which shaft is which, 3 javelins, the idle's guard at game scale shown 4x: the ready javelin red, the 2 "
+                  "spares blue (only these 3 render). The guard holds the ready one across his chest, its head over his "
+                  "left shoulder, so it can read as a third spare: now from either side, new from the front and his left")
 
 
 def on_grey(path, scale=1, crop=True, box=None):
     with Image.open(REPO / path if not Path(path).is_absolute() else path) as src:
         im = src.convert("RGBA")
+    return grey_image(im, scale, crop, box)
+
+
+def grey_image(im, scale=1, crop=True, box=None):
     if box:
         im = im.crop(box(im))
     elif crop:
@@ -45,6 +55,18 @@ def on_grey(path, scale=1, crop=True, box=None):
     back.alpha_composite(im)
     im = back.convert("RGB")
     return im.resize((im.width * scale, im.height * scale), Image.Resampling.NEAREST) if scale > 1 else im
+
+
+def marked(rep, facing, scale=4):
+    """A shafts_review.py frame with the ready javelin's pixels in MARK's red and the spares' in its blue, found from
+    the frame's ID render."""
+    frame = rep["frames"][facing]
+    game = np.array(Image.open(REPO / frame["game"]).convert("RGBA"))
+    ids = np.asarray(Image.open(REPO / frame["id"]).convert("RGBA")).astype(int)
+    for key, colour in MARK.items():
+        hit = (ids[:, :, 3] > 0) & (np.abs(ids[:, :, :3] - np.array(rep["ids"][key])).sum(axis=2) < 40)
+        game[hit] = colour + (255,)
+    return grey_image(Image.fromarray(game, "RGBA"), scale)
 
 
 def tinted(frames, group, key, team, scale=4):
@@ -86,10 +108,15 @@ def main():
     rows.append(("New, game scale, shown 4x", [(label, on_grey(new["game"][tag], 4)) for tag, label in (
         ("walk_04", "walk, phase 4"), ("throw_12", "throw cocked (12)"), ("throw_20", "throw released (20)"),
         ("thrust_12", "sword thrust (12)"), ("death_back_14", "backward death (14), 3 javelins"))]))
-    rows.append(("The javelin count, new, game scale, shown 4x: one ready in his hand and the spares in the shield hand",
-                 [(label, on_grey(new["game"][tag], 4)) for tag, label in (
-                     ("idle_front", "3: two spares"), ("kit2_idle", "2: one spare"), ("kit1_idle", "1: no spare"),
-                     ("sword_idle", "none: the sword out"))]))
+    rows.append(("The javelin count, new, game scale, shown 4x: one ready in his throwing hand, the spares in the shield "
+                 "hand", [(label, on_grey(new["game"][tag], 4)) for tag, label in (
+                     ("idle_front", "3 javelins: 1 ready + 2 spares"), ("kit2_idle", "2 javelins: 1 ready + 1 spare"),
+                     ("kit1_idle", "1 javelin: 1 ready, no spare"), ("sword_idle", "0 javelins: the sword out"))]))
+    shafts = {name: json.loads((WORK / f"shafts_{name}.json").read_text(encoding="utf-8")) for name in ("now", "new")}
+    assert all(len(s["meshes"]["3"]) == 3 for s in shafts.values()), "the 3-javelin kit must render 3 javelins"
+    rows.append((SHAFTS_CAPTION, [(f"{view}, {name}", marked(shafts[name], facing, 4))
+                                  for facing, view in (("1", "his right"), ("3", "front"), ("5", "his left"))
+                                  for name in ("now", "new")]))
     cells = []
     for group, key, label in TINT_KEYS:
         for name, team, tname in (("new", PALETTE[1], "red"), ("new", PALETTE[2], "blue")):

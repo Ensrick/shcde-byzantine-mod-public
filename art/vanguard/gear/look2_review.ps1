@@ -5,7 +5,8 @@
 .DESCRIPTION
     Everything goes to art/vanguard/_work/look2/ (git-ignored); earlier results there are set aside as .bak.v<n>.
     Headless Blender 4.4, one process at a time, below-normal priority, with a timeout:
-    1. look2_review.py in look 1 ("now") and look 2 ("new"): Cycles on the sprite rig, game scale and close-ups.
+    1. look2_review.py in look 1 ("now") and look 2 ("new"): Cycles on the sprite rig, game scale and close-ups;
+       shafts_review.py in both: the 3-javelin guard from his right, the front and his left, with ID frames.
     2. The team-colour test: runtime/preview/tools/render_identity_sprites.py (--unit vanguard) on a few frames in
        each look, finish_sprites.py, build_preview_assets.py with --preserve-team-colour --team-mask-strength 0.76
        into two test atlases, and TeamMaskChecks (teammask/) on both.
@@ -52,10 +53,13 @@ foreach ($name in 'now', 'new') {
     Set-Aside (Join-Path $work $name)
     Set-Aside (Join-Path $work "$name.json")
     Set-Aside (Join-Path $work "identity_$name")
+    Set-Aside (Join-Path $work "shafts_$name")
+    Set-Aside (Join-Path $work "shafts_$name.json")
 }
 $actions = Join-Path $repo 'art\vanguard\Vanguard_Actions.blend'
 foreach ($name in 'new', 'now') {
     Invoke-Blender (Join-Path $here 'look2_review.py') "review_$name" $looks[$name] @() $actions
+    Invoke-Blender (Join-Path $here 'shafts_review.py') "shafts_$name" $looks[$name] @() $actions
 }
 $renderer = Join-Path $repo 'runtime\preview\tools\render_identity_sprites.py'
 foreach ($name in 'new', 'now') {
