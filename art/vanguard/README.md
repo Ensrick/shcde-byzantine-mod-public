@@ -4,6 +4,8 @@
 
 **Javelins (author, 2026-09-27):** the author's sulitsa (CGTrader "Javelin Medieval" by diolator) replaces the procedural javelin in the same frame and length. Its licence keeps it out of git, so the `.blend` keeps the procedural javelin and `gear/use_sulitsa.py`, run before a render script, swaps the model onto every javelin prop for that run (`gear/NOTES.md`). Only the idle review shows it so far; the other states follow after the author's look check.
 
+**Sword (author, 2026-09-27):** the author's "Magpie" (Sketchfab, by Tom McGrath) replaces the procedural sword in the same grip frame, its grip made round (31 mm) where the fist closes. It is kept out of git the same way: `gear/use_magpie.py`, run before a render script, swaps it onto the sword props (`gear/NOTES.md`). Only the sword thrust review shows it so far (`render_melee_b3.py -- sword_thrust` renders that block alone).
+
 | Action | CC0 whole-body source | Carrier phases | Timing | Review |
 |---|---|---|---|---|
 | `Vanguard_Throw` | UAL2 `OverhandThrow` | Skirmisher throw 1–32, release at 20 | 3 updates/phase, 40 fps | `review/throw_sheet.png`, `review/throw_game_timing_40fps.mp4` |

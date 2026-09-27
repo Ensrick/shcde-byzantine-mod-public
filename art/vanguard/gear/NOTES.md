@@ -1,8 +1,14 @@
-# Vanguard gear: the sulitsa javelin
+# Vanguard gear: the sulitsa javelin and the Magpie sword
+
+Two downloaded models the author picked for the Vanguard, each swapped onto the Vanguard's props at render
+time and never saved into a committed `.blend`. The credits are in [`CREDITS.md`](../../../CREDITS.md).
+The sword is below the javelin (["The Magpie sword"](#the-magpie-sword)).
+
+# The sulitsa javelin
 
 The author (2026-09-27): "The Sulitsa is what we want to use for the Vanguard's javelins." It replaces
 every Vanguard javelin: the one in the throwing hand, the spares in the shield hand in every kit, the one
-thrown in the throw and the deaths' falling copies. The credit is in [`CREDITS.md`](../../../CREDITS.md).
+thrown in the throw and the deaths' falling copies.
 
 ## Source
 
@@ -84,7 +90,7 @@ them until the author decides (widening only the blade is one option).
   serve, rendered at the projectile's angles. At game scale it is a line about 98 px long and 1.5 px wide
   with its 11 px grey tip; whether it needs a little more width in flight is for that task.
 
-## Commands
+## Commands (the javelin)
 
 From the repository root, one Blender process at a time, headless at BelowNormal priority
 (`art/vanguard/run_blender.ps1` or an equivalent `Start-Process` runner).
@@ -96,4 +102,73 @@ blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Va
 py -3 art/vanguard/gear/compose_javelin_compare.py
 blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/use_sulitsa.py --python art/vanguard/render_core.py -- idle
 py -3 art/vanguard/compose_core.py idle
+```
+
+# The Magpie sword
+
+The author (2026-09-27): "I found a good sword in FBX format you can use for the Vanguard." It is his
+melee sword in every state: the thrust and the swing, the sword kit's walk, run and idle, and the deaths'
+falling copy (DESIGN.md: in melee he always uses the sword).
+
+## Source
+
+| | |
+|---|---|
+| Model | "Magpie" by Tom McGrath (Sketchfab), https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859 (profile https://sketchfab.com/TomMcGrath): a fantasy arming sword, real-world scale |
+| Licence | Sketchfab Free Standard: use in the game and in renders; no redistribution of the model; credit not required (we give it) |
+| Downloaded file | `magpie.zip`, 9,229,021 bytes, SHA-256 `285e3eab7597cea2386f7cdfea8bd5f65b3cf5ef73764e1c13efbe588a69ffc3`: `source/Magpie.zip` (SHA-256 `cebfe2ece262ab8d6ec14e728232bb71b439e60d2d39df246db85da6fc179962`, holding `Magpie.fbx` (binary FBX, which Blender 4.4 reads), `.obj` and `.stl`) and 2048 px `Magpie_Base_Colour`, `Metallic`, `Normal` and `Roughness` textures |
+| What it holds | one mesh (1,205 vertices, 2,260 faces, one UV map): a blade with a fuller, an engraved guard with a green stone, a leather grip bound with wire and a ring round its middle, and a flared pommel; 0.944 m from pommel to point |
+
+Both zips are unpacked into `gear/_source/magpie/`; the download in Downloads is only read.
+
+## Preparing it (`prepare_magpie.py`, to `_source/prepared/magpie.blend` and `magpie.json`)
+
+- **Size:** its own, 0.944 m (the old sword 0.99 m); the guard is 0.159 m wide (old 0.26 m).
+- **Frame** (`build_vanguard.sword`'s): the origin on the grip's axis at the fist's centre, +Z to the point,
+  +X along the guard. The B3 fist spans 10.3 cm along a grip (the palm's heel 54 mm below its centre, the
+  index finger 49 mm above) and the Magpie's grip, from the pommel's top to the guard's arms, is 12.0 cm,
+  so the origin is put 15.5 mm below the model's own (the ring), where the fist clears both by about 8 mm.
+  The pommel's end is then 0.116 m below the fist's centre and the point 0.828 m above it (old: 0.19 and
+  0.80 m).
+- **Grip:** round, **31 mm across**, from the pommel's neck to the guard's centre block (its oval
+  section was 23-34 by 14-17 mm), easing back over 6 mm at each end. The lower wrap was one band of faces,
+  so the grip is first cut every 5 mm along its axis; each vertex keeps its angle round the axis, so the
+  texture follows. The ring round the grip, under the middle finger, is removed (180 vertices): made
+  round with the grip it would lie inside it, facing inward.
+- **Material:** the base colour texture, downscaled to 1024 px and packed; the metallic, roughness and
+  normal maps are dropped (Workbench shows colour only). At game scale the sword is 54 px long and the
+  guard 9 px wide: a light blade with a dark hilt.
+- **On the props:** `magpie.py` swaps it onto `Vanguard_Sword` and `Vanguard_Death_Sword` and strips it
+  before any save, as `sulitsa.py` does the javelins. A test save with both models on found no model
+  mesh, material or image in the copy.
+
+## Look check, 2026-09-27
+
+- `review/sword_old_new_sheet.png`: the old and new swords alone at 300 px/m and at game scale over a
+  1 m bar, the thrust's guard (phase 1) and contact (12) in the three-quarter view and game facings 1 and
+  3, and the fist and the hilt close up.
+- `review/sword_thrust_sheet.png` and `review/sword_thrust_game_timing_40fps.mp4`: the thrust re-rendered
+  with the Magpie (`render_melee_b3.py -- sword_thrust` after `use_magpie.py`). The swing is not re-rendered.
+- `gear/sword_check.json`, over the 16 thrust phases:
+  - **Crossings:** the Magpie touches nothing (body, arms away from the right hand, the shield); the old
+    sword touched the lamellar plates in one phase.
+  - **The right fist** on the round grip, measured straight (a vertex's distance from the sword's axis
+    less 15.5 mm, over the fist's width): the palm 0.93 mm off it, the fingers 0.98-1.82 mm into it, within
+    the gate's 2 mm, the thumb over the index finger. The hold is the same in every phase: the sword rides
+    the hand.
+  - **The gate** (`art/tools/grip_enclosure.py`, given the grip alone): passes at phases 1 and 16. At 8
+    and 12 it fails on overlap, reading one point of the palm 44 mm and one of the middle finger 25 mm
+    "inside", for the same hold: the gate takes inside and outside from the normal of the nearest face,
+    which misreads hand points far from the grip on this mesh. The old sword's 34 mm grip fails it on
+    overlap in every phase (fingers up to 4 mm in).
+
+## Commands (the sword)
+
+```powershell
+py -3 -c "import zipfile; zipfile.ZipFile(r'$HOME\Downloads\magpie.zip').extractall('art/vanguard/gear/_source/magpie'); zipfile.ZipFile('art/vanguard/gear/_source/magpie/source/Magpie.zip').extractall('art/vanguard/gear/_source/magpie/source')"
+blender --background -t 2 --factory-startup --python-exit-code 1 --python art/vanguard/gear/prepare_magpie.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/sword_compare.py
+py -3 art/vanguard/gear/compose_sword_compare.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/use_magpie.py --python art/vanguard/render_melee_b3.py -- sword_thrust
+py -3 art/vanguard/compose_vanguard.py
 ```

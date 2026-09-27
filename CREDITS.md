@@ -15,6 +15,7 @@ Each applies once renders of it ship with the mod.
 | "Ornate Fantasy Mace - Game-Ready PBR Melee Weapon" | neofigurelab | https://www.cgtrader.com/free-3d-models/military/other/ornate-fantasy-mace-game-ready-pbr-melee-weapon | CGTrader Royalty Free License | The Cataphract mace riders' mace, rendered into the unit's sprites |
 | "Javelin Medieval" | diolator (https://www.cgtrader.com/designers/diolator) | https://www.cgtrader.com/free-3d-models/military/other/throwing-weapon-medieval | CGTrader Royalty Free License (No AI) | The Vanguard's javelins (the sulitsa): the one in his throwing hand, the spares in his shield hand and the one he throws, rendered into the unit's sprites |
 | "Recurve Bow" | formidabelt (https://www.cgtrader.com/designers/formidabelt) | https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc | CGTrader Royalty Free License (No AI) | The Sentinel's bow and arrows: the bow in his hand, the arrow he draws and the arrows in his quiver, rendered into the unit's sprites |
+| "Magpie" | Tom McGrath (https://sketchfab.com/TomMcGrath) | https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859 | Sketchfab Free Standard | The Vanguard's sword, rendered into the unit's sprites |
 
 Our changes to Cyril43's axe:
 - rescaled to 0.78 m;
@@ -50,10 +51,16 @@ Our changes to the recurve bow and its arrow:
 - its materials replaced by flat colours taken from its own look;
 - in the quiver, only the arrows' fletched ends.
 
+Our changes to the sword:
+- its grip made round, 31 mm across, from the pommel to the guard, and the ring round the grip removed;
+- only its colour texture kept, at a lower resolution.
+
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
   rendered, and never used to train AI.
 - The javelin and the recurve bow are under the No AI variant. Our use fits it in the same way.
+- The sword's Sketchfab Free Standard licence lets us use it in the game and in renders, and does not
+  ask for credit.
 - The model files themselves are not part of this repository or of the mod. Only our renders of them
   are.
 

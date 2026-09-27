@@ -52,6 +52,10 @@ states = {
                     [17, 20, 24, 26, 28, 29, 31, 32],
                     ['guard', 'raise', 'cocked', 'cut', 'contact', 'follow', 'recover', 'guard']),
 }
+# `-- sword_thrust` renders only the named blocks (a look check of one); none given renders both.
+only = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+if only:
+    states = {k: v for k, v in states.items() if k in only}
 
 
 def camera(view, ortho, ppm):

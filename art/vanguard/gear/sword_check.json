@@ -1,0 +1,618 @@
+{
+ "old": {
+  "per_phase": [
+   {
+    "frame": 1,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 2,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 3,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 4,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 5,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 6,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 7,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 8,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 9,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 10,
+    "sword": {
+     "Sol_Lamellar_Plates": 2
+    },
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 11,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 12,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 13,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 14,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 15,
+    "sword": {},
+    "right hand (holds it)": 175
+   },
+   {
+    "frame": 16,
+    "sword": {},
+    "right hand (holds it)": 175
+   }
+  ],
+  "right_fist_gate": {
+   "1": {
+    "pass": false,
+    "failed": [
+     "overlap"
+    ],
+    "shaft_radius_mm": 17.12,
+    "palm_gap_mm": -0.71,
+    "palm_overlap_mm": 0.71,
+    "finger_pad_gap_mm": {
+     "index": -3.03,
+     "middle": -2.05,
+     "ring": 1.13,
+     "pinky": -3.64
+    },
+    "finger_overlap_mm": {
+     "index": 3.03,
+     "middle": 2.75,
+     "ring": 2.7,
+     "pinky": 3.98,
+     "thumb": 0.0
+    },
+    "wrap_deg": 276.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   },
+   "8": {
+    "pass": false,
+    "failed": [
+     "overlap"
+    ],
+    "shaft_radius_mm": 17.12,
+    "palm_gap_mm": -0.71,
+    "palm_overlap_mm": 0.71,
+    "finger_pad_gap_mm": {
+     "index": -3.03,
+     "middle": -2.05,
+     "ring": 1.13,
+     "pinky": -3.64
+    },
+    "finger_overlap_mm": {
+     "index": 3.03,
+     "middle": 2.75,
+     "ring": 2.7,
+     "pinky": 3.98,
+     "thumb": 0.0
+    },
+    "wrap_deg": 276.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   },
+   "12": {
+    "pass": false,
+    "failed": [
+     "overlap"
+    ],
+    "shaft_radius_mm": 17.12,
+    "palm_gap_mm": -0.71,
+    "palm_overlap_mm": 0.71,
+    "finger_pad_gap_mm": {
+     "index": -3.03,
+     "middle": -2.05,
+     "ring": 1.13,
+     "pinky": -3.64
+    },
+    "finger_overlap_mm": {
+     "index": 3.03,
+     "middle": 2.75,
+     "ring": 2.7,
+     "pinky": 3.98,
+     "thumb": 0.0
+    },
+    "wrap_deg": 276.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   },
+   "16": {
+    "pass": false,
+    "failed": [
+     "overlap"
+    ],
+    "shaft_radius_mm": 17.12,
+    "palm_gap_mm": -0.71,
+    "palm_overlap_mm": 0.71,
+    "finger_pad_gap_mm": {
+     "index": -3.03,
+     "middle": -2.05,
+     "ring": 1.13,
+     "pinky": -3.64
+    },
+    "finger_overlap_mm": {
+     "index": 3.03,
+     "middle": 2.75,
+     "ring": 2.7,
+     "pinky": 3.98,
+     "thumb": 0.0
+    },
+    "wrap_deg": 276.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   }
+  },
+  "fist_along_grip_m": {
+   "index_01_r": 0.0361,
+   "pinky_01_r": -0.0359,
+   "index_03_r_tip": 0.0289,
+   "pinky_03_r_tip": -0.0237
+  },
+  "fist_on_round_grip_mm": null,
+  "sword_touches": [
+   "Sol_Lamellar_Plates"
+  ],
+  "phases_touching": 1,
+  "right_hand_pairs_max": 175
+ },
+ "new": {
+  "per_phase": [
+   {
+    "frame": 1,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 2,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 3,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 4,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 5,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 6,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 7,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 8,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 9,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 10,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 11,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 12,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 13,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 14,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 15,
+    "sword": {},
+    "right hand (holds it)": 212
+   },
+   {
+    "frame": 16,
+    "sword": {},
+    "right hand (holds it)": 212
+   }
+  ],
+  "right_fist_gate": {
+   "1": {
+    "pass": true,
+    "failed": [],
+    "shaft_radius_mm": 14.93,
+    "palm_gap_mm": 0.95,
+    "palm_overlap_mm": 0.0,
+    "finger_pad_gap_mm": {
+     "index": -0.92,
+     "middle": -0.1,
+     "ring": 2.91,
+     "pinky": -1.62
+    },
+    "finger_overlap_mm": {
+     "index": 0.94,
+     "middle": 0.91,
+     "ring": 0.89,
+     "pinky": 1.63,
+     "thumb": 0.0
+    },
+    "wrap_deg": 248.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   },
+   "8": {
+    "pass": false,
+    "failed": [
+     "overlap"
+    ],
+    "shaft_radius_mm": 15.03,
+    "palm_gap_mm": 0.95,
+    "palm_overlap_mm": 44.48,
+    "finger_pad_gap_mm": {
+     "index": -0.92,
+     "middle": -0.1,
+     "ring": 2.91,
+     "pinky": -1.62
+    },
+    "finger_overlap_mm": {
+     "index": 0.94,
+     "middle": 0.91,
+     "ring": 0.89,
+     "pinky": 1.63,
+     "thumb": 0.0
+    },
+    "wrap_deg": 248.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   },
+   "12": {
+    "pass": false,
+    "failed": [
+     "overlap"
+    ],
+    "shaft_radius_mm": 14.91,
+    "palm_gap_mm": 0.95,
+    "palm_overlap_mm": 0.0,
+    "finger_pad_gap_mm": {
+     "index": -0.92,
+     "middle": -0.1,
+     "ring": 2.91,
+     "pinky": -1.62
+    },
+    "finger_overlap_mm": {
+     "index": 0.94,
+     "middle": 24.59,
+     "ring": 0.89,
+     "pinky": 1.63,
+     "thumb": 0.0
+    },
+    "wrap_deg": 248.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   },
+   "16": {
+    "pass": true,
+    "failed": [],
+    "shaft_radius_mm": 14.93,
+    "palm_gap_mm": 0.95,
+    "palm_overlap_mm": 0.0,
+    "finger_pad_gap_mm": {
+     "index": -0.92,
+     "middle": -0.1,
+     "ring": 2.91,
+     "pinky": -1.62
+    },
+    "finger_overlap_mm": {
+     "index": 0.94,
+     "middle": 0.91,
+     "ring": 0.89,
+     "pinky": 1.63,
+     "thumb": 0.0
+    },
+    "wrap_deg": 248.0,
+    "knuckle_row_deg": 0.0,
+    "limits_mm": {
+     "overlap": 2.0,
+     "palm_overlap": 2.0
+    }
+   }
+  },
+  "fist_along_grip_m": {
+   "index_01_r": 0.0361,
+   "pinky_01_r": -0.0359,
+   "index_03_r_tip": 0.0289,
+   "pinky_03_r_tip": -0.0237
+  },
+  "fist_on_round_grip_mm": {
+   "hand": 0.93,
+   "thumb": 14.71,
+   "index": -0.98,
+   "middle": -0.98,
+   "ring": -0.98,
+   "pinky": -1.82
+  },
+  "sword_touches": [],
+  "phases_touching": 0,
+  "right_hand_pairs_max": 212
+ },
+ "model": {
+  "source": {
+   "title": "Magpie",
+   "author": "Tom McGrath",
+   "site": "Sketchfab",
+   "url": "https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859",
+   "profile": "https://sketchfab.com/TomMcGrath",
+   "licence": "Sketchfab Free Standard",
+   "file": "magpie.zip (source/Magpie.zip: Magpie.fbx; textures/Magpie_Base_Colour.png)"
+  },
+  "native": {
+   "length_m": 0.9438,
+   "pommel_end_z_m": -0.1318,
+   "point_z_m": 0.8121,
+   "guard_width_m": 0.1592
+  },
+  "frame": {
+   "origin_from_model_origin_m": -0.0155,
+   "grip_ends_m": [
+    -0.0625,
+    0.0455
+   ],
+   "pommel_end_z_m": -0.1163,
+   "point_z_m": 0.8276,
+   "guard_z_m": [
+    0.0455,
+    0.0905
+   ]
+  },
+  "at_57_37_px_per_m": {
+   "length_px": 54.1,
+   "guard_px": 9.1
+  },
+  "old_procedural": {
+   "length_m": 0.99,
+   "pommel_z_m": -0.19,
+   "guard_z_m": [
+    0.105,
+    0.15
+   ],
+   "guard_width_m": 0.26,
+   "blade_m": 0.65,
+   "blade_base_width_mm": 108.0,
+   "grip_diameter_mm": 36.0
+  },
+  "grip": {
+   "round_diameter_mm": 31.0,
+   "round_from_to_m": [
+    -0.0625,
+    0.0455
+   ],
+   "ramp_m": 0.006,
+   "ring_vertices_removed": 180,
+   "fist_from_to_m": [
+    -0.054,
+    0.049
+   ],
+   "section_before_mm": [
+    [
+     -0.062,
+     22.6,
+     14.0
+    ],
+    [
+     -0.053,
+     25.4,
+     15.2
+    ],
+    [
+     -0.043,
+     24.9,
+     14.3
+    ],
+    [
+     -0.033,
+     25.0,
+     13.9
+    ],
+    [
+     -0.023,
+     26.0,
+     14.7
+    ],
+    [
+     -0.013,
+     27.7,
+     15.5
+    ],
+    [
+     -0.003,
+     29.7,
+     16.3
+    ],
+    [
+     0.007,
+     31.8,
+     17.0
+    ],
+    [
+     0.017,
+     33.8,
+     17.7
+    ],
+    [
+     0.027,
+     33.1,
+     17.4
+    ],
+    [
+     0.037,
+     31.9,
+     16.8
+    ]
+   ],
+   "section_after_mm": [
+    [
+     -0.062,
+     22.6,
+     14.0
+    ],
+    [
+     -0.052,
+     31.0,
+     31.0
+    ],
+    [
+     -0.042,
+     31.0,
+     31.0
+    ],
+    [
+     -0.032,
+     31.0,
+     31.0
+    ],
+    [
+     -0.022,
+     31.0,
+     31.0
+    ],
+    [
+     -0.012,
+     31.0,
+     31.0
+    ],
+    [
+     -0.002,
+     31.0,
+     31.0
+    ],
+    [
+     0.008,
+     31.0,
+     31.0
+    ],
+    [
+     0.018,
+     31.0,
+     31.0
+    ],
+    [
+     0.028,
+     31.0,
+     31.0
+    ],
+    [
+     0.038,
+     31.0,
+     31.0
+    ]
+   ]
+  }
+ },
+ "props_on_magpie": [
+  "Vanguard_Sword",
+  "Vanguard_Death_Sword"
+ ],
+ "body_parts": [
+  "Byzantine_Mail_Front_Slit_Liner",
+  "Byzantine_Mail_Gorget",
+  "Byzantine_Padded_Sleeve_L",
+  "Byzantine_Padded_Sleeve_R",
+  "CC0_Eyebrows",
+  "CC0_Eyes",
+  "CC0_Head_Only",
+  "Male_Peasant_Body",
+  "Male_Peasant_Feet",
+  "Male_Peasant_Legs",
+  "Shared_Humanoid_Rectangular_Buckle",
+  "Sol_Lamellar_Coat",
+  "Sol_Lamellar_Plates",
+  "Byzantine_Fitted_Helmet"
+ ]
+}
