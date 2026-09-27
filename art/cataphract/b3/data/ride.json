@@ -1,0 +1,125 @@
+{
+ "calibration": {
+  "reins": {
+   "axis": [
+    0.2686,
+    0.4653,
+    0.8434
+   ],
+   "roll": 315.0,
+   "swivel": -105.0,
+   "wrist_deg": 4.48,
+   "short": false
+  },
+  "A": {
+   "direction": [
+    -0.3369,
+    -0.4211,
+    0.8422
+   ],
+   "roll": 60.0,
+   "swivel": 90.0,
+   "wrist_deg": 2.42,
+   "short": false,
+   "crossings": 0
+  },
+  "B": {
+   "direction": [
+    0.02,
+    -0.0499,
+    0.9986
+   ],
+   "roll": 60.0,
+   "swivel": 75.0,
+   "wrist_deg": 8.13,
+   "short": false,
+   "crossings": 0
+  }
+ },
+ "gaits": {
+  "walk": {
+   "horse_action": "Horse_Walk",
+   "slots": "0-127 / 720-847",
+   "checks": {
+    "A": {
+     "wrist_deg_max": {
+      "l": 4.1,
+      "r": 2.7
+     },
+     "arms_short_mm_max": {
+      "l": 0.0,
+      "r": 0.0
+     },
+     "ball_off_stirrup_mm_max": 0.0,
+     "crossings_max_every_4th_sample": {
+      "legs_horse": 318,
+      "legs_barding": 291,
+      "body_horse": 25,
+      "weapon_horse": 0,
+      "weapon_rider": 0
+     }
+    },
+    "B": {
+     "wrist_deg_max": {
+      "l": 4.1,
+      "r": 8.2
+     },
+     "arms_short_mm_max": {
+      "l": 0.0,
+      "r": 0.0
+     },
+     "ball_off_stirrup_mm_max": 0.0,
+     "crossings_max_every_4th_sample": {
+      "legs_horse": 318,
+      "legs_barding": 291,
+      "body_horse": 25,
+      "weapon_horse": 0,
+      "weapon_rider": 0
+     }
+    }
+   }
+  },
+  "gallop": {
+   "horse_action": "Horse_Canter",
+   "slots": "128-255 / 848-975",
+   "checks": {
+    "A": {
+     "wrist_deg_max": {
+      "l": 4.6,
+      "r": 2.6
+     },
+     "arms_short_mm_max": {
+      "l": 0.0,
+      "r": 0.0
+     },
+     "ball_off_stirrup_mm_max": 0.0,
+     "crossings_max_every_4th_sample": {
+      "legs_horse": 320,
+      "legs_barding": 291,
+      "body_horse": 25,
+      "weapon_horse": 0,
+      "weapon_rider": 0
+     }
+    },
+    "B": {
+     "wrist_deg_max": {
+      "l": 4.6,
+      "r": 8.3
+     },
+     "arms_short_mm_max": {
+      "l": 0.0,
+      "r": 0.0
+     },
+     "ball_off_stirrup_mm_max": 0.0,
+     "crossings_max_every_4th_sample": {
+      "legs_horse": 320,
+      "legs_barding": 291,
+      "body_horse": 25,
+      "weapon_horse": 0,
+      "weapon_rider": 0
+     }
+    }
+   }
+  }
+ }
+}
