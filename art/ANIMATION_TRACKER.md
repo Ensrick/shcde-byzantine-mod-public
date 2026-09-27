@@ -49,7 +49,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Special | (building attack uses melee) | N/A | | TODO | REVIEW, shot while riding (2c2eb5d) | REVIEW, blessing, brass (5203f6d) | | N/A (spray is our code) | TODO (greet, inspect) |
 | Dig / fill moat | REVIEW (e135024) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
 | Climb ladder | N/A | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Deaths | PART, 3 (6882cd1); chest arrow too large | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | TODO | REVIEW, 2 (40f6de1) | TODO | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
+| Deaths | PART, 3 (6882cd1); chest arrow too large | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | REVIEW, 2, shared by both families (4f4eda0) | REVIEW, 2 (40f6de1) | TODO | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
 | Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
 | In-game preview | rolled back (635d616); exact-identity 0.1.5 not yet installed (Sol) | rolled back (635d616); returning via `runtime/units/` | rolled back (635d616); returning via `runtime/units/` | building (`runtime/units/`) | TODO | building (`runtime/units/`) | building, one button per loadout (`runtime/units/`) | rolled back (635d616); returning via `runtime/units/` | TODO |
