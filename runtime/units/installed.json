@@ -2,18 +2,15 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.12",
-  "installedAt": "2026-09-27T02:10:49-05:00",
+  "version": "0.1.13",
+  "installedAt": "2026-09-27T02:35:32-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "806353a6c0e67f77a58da0fc6add56970e07dd3e",
-  "builtFrom": "git archive 806353a6c0e67f77a58da0fc6add56970e07dd3e -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\806353a6c0-20260927-021037",
+  "sourceCommit": "9e7c74b4f7a4cc0d65ea155c961f0f6b094a49a5",
+  "builtFrom": "git archive 9e7c74b4f7a4cc0d65ea155c961f0f6b094a49a5 -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\9e7c74b4f7-20260927-023518",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
-    " M runtime/preview/src/PreviewPlugin.cs",
-    " M runtime/units/assets/menu_border_rider.png",
-    " M runtime/units/checks/VoiceChecks.cs",
     "?? runtime/shared/checks/bin/",
     "?? runtime/shared/checks/obj/",
     "?? runtime/units/review/coat_icon_dryrun.log",
@@ -25,18 +22,18 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "206575A564F88610103473E5A4B264D4951B0DA263DCF89DA66C74D005E9FBA0",
+      "sha256": "EAAC504D1A3B3EB83B8E2CA0C5795AD8A6F7425BA6D4A05E42795FF00EA061F4",
       "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "E6366EA33CA97328BBEFA0A6114032E4B8E7D591CA627550665F5B727AD5FD0A",
+      "sha256": "AD7B0B72D7F1BA8B6AE14FBA8FDA62981B4B7EB33F4AF148D92A4C1948F40C00",
       "bytes": 360
     },
     {
       "path": "assets\\menu_border_rider.png",
-      "sha256": "A6060AC2ECE078DCCC6BB745B7408776087B63842B6F319FC0777F4116C2E3D3",
-      "bytes": 2984
+      "sha256": "7CBFC01B025545CCFE6E6B5060962005170BBE6D934D069170A2672D3F336EFF",
+      "bytes": 2911
     },
     {
       "path": "assets\\menu_cataphract.png",
@@ -638,12 +635,12 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-021044-install",
+  "backup": "runtime\\units\\backups\\20260927-023527-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "221 passed on the source art, 217 passed on the installed folder, 0 failed",
-    "otherFilesCompared": 521,
+    "offlineChecks": "218 passed on the source art, 217 passed on the installed folder, 0 failed",
+    "otherFilesCompared": 545,
     "otherFilesChanged": []
   },
   "gameStarted": false
