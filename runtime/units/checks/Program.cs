@@ -42,6 +42,7 @@ internal static class Program
         if (layout != "source" && layout != "installed") { Fail("layout must be 'source' or 'installed'"); return 1; }
 
         CheckCatalog();
+        CheckEditorMenu(units);
         CheckIdentities();
         CheckSlotRemap();
         CheckSeparation(units);
@@ -68,12 +69,55 @@ internal static class Program
         return failures == 0 ? 0 : 1;
     }
 
+    private static void CheckEditorMenu(string units)
+    {
+        const string key = "test:editor-bridge";
+        int invoked = 0;
+        Report(!ByzantineEditorMenuApi.IsActive, "Editor bridge starts inactive");
+        Report(ByzantineEditorMenuApi.RegisterExternal(key, "Preview", () => false,
+            () => { invoked++; return true; }, "first.png"), "Editor bridge accepts first exact owner");
+        Report(ByzantineEditorMenuApi.RegisterExternal(key, "Preview", () => true,
+            () => { invoked += 10; return true; }, "second.png"), "Editor bridge same-owner retry replaces callbacks");
+        Report(!ByzantineEditorMenuApi.RegisterExternal(key, "OtherMod", () => true,
+            () => { invoked += 100; return true; }, "hijack.png"), "Editor bridge rejects another owner for the same key");
+        var action = ByzantineEditorMenuApi.GetExternal(key);
+        Report(action != null && action.Ready() && action.TryArm() && invoked == 10 &&
+            action.IconPath == "second.png", "Editor bridge retains the authorized callback and icon path");
+        Report(ByzantineEditorMenuApi.GetExternal("byzantine:border_rider") == null,
+            "Unregistered Border Rider has no stock placement fallback");
+        Report(ByzantineEditorMenuApi.RegisterAuxiliary("test:cheer", "Preview", () => true,
+            () => true, null) && ByzantineEditorMenuApi.GetAuxiliary("test:cheer") != null,
+            "Auxiliary Cheer registration is independent of unit placement");
+        ByzantineEditorMenuApi.SetActive(true);
+        Report(ByzantineEditorMenuApi.IsActive, "Editor bridge exposes active tab state");
+        ByzantineEditorMenuApi.SetActive(false);
+
+        string assets = Path.Combine(units, "assets");
+        string[] names = { "hoplite", "vanguard", "sentinel", "varangian", "fire_siphoner",
+            "icon_bearer", "border_rider", "cataphract" };
+        foreach (string name in names)
+            Report(PngSize(Path.Combine(assets, "menu_" + name + ".png"), 50, 55),
+                "Editor tile " + name + " is a 50x55 real-art PNG");
+        foreach (string state in new[] { "normal", "hover", "active", "disabled" })
+            Report(PngSize(Path.Combine(assets, "tab_" + state + ".png"), 30, 35),
+                "Editor tab " + state + " is a 30x35 PNG");
+    }
+
+    private static bool PngSize(string path, int width, int height)
+    {
+        if (!File.Exists(path)) return false;
+        byte[] bytes = File.ReadAllBytes(path);
+        return bytes.Length >= 24 && bytes[0] == 137 && bytes[1] == 80 && bytes[2] == 78 && bytes[3] == 71 &&
+            bytes[16] == 0 && bytes[17] == 0 && bytes[18] == 0 && bytes[19] == width &&
+            bytes[20] == 0 && bytes[21] == 0 && bytes[22] == 0 && bytes[23] == height;
+    }
+
     // 1. Catalog and identities ----------------------------------------------------------------------
 
     private static void CheckCatalog()
     {
         UnitVariant[] v = UnitCatalog.Variants;
-        Report(v.Length == 8 && v.Select((x, i) => x.Index == i).All(b => b), "Catalog: eight buttons, indexed in order");
+        Report(v.Length == 8 && v.Select((x, i) => x.Index == i).All(b => b), "Catalog: eight variants, indexed in order");
         var keys = new HashSet<string>(StringComparer.Ordinal)
         {
             "byzantine:vanguard", "byzantine:sentinel", "byzantine:fire_siphoner", "byzantine:varangian",
@@ -307,10 +351,17 @@ internal static class Program
         }
         Report(others.Any(o => o.Literal == "ByzantinePreview.Hoplite") && others.Any(o => o.Literal == "ByzantinePreview"),
             "ByzantinePreview sources scanned (its save key ByzantinePreview.Hoplite and GUID ByzantinePreview found)");
-        var clash = others.Where(o => o.Literal.StartsWith("ByzantineUnits", StringComparison.Ordinal) ||
-                                      o.Literal == UnitCatalog.SaveKey).ToList();
-        Report(clash.Count == 0, $"No string in ByzantinePreview or the Expansion mod ({others.Count} literals) uses our " +
-            "save key, GUID or name prefix ByzantineUnits" + (clash.Count == 0 ? "" : ": " + string.Join("; ", clash)));
+        // Preview intentionally reflects the public editor-menu bridge in this assembly. Its
+        // assembly/type names are not save keys, plugin GUID declarations, or sprite prefixes.
+        var bridgeNames = new HashSet<string>(StringComparer.Ordinal) {
+            "ByzantineUnits", "ByzantineUnits.ByzantineEditorMenuApi"
+        };
+        var clash = others.Where(o => (o.Literal.StartsWith("ByzantineUnits", StringComparison.Ordinal) ||
+                                       o.Literal == UnitCatalog.SaveKey) &&
+                                      !(o.Owner == "ByzantinePreview" && bridgeNames.Contains(o.Literal))).ToList();
+        Report(clash.Count == 0, $"No string in ByzantinePreview or the Expansion mod ({others.Count} literals) " +
+            "reuses our save key, GUID or sprite prefix outside the editor bridge" +
+            (clash.Count == 0 ? "" : ": " + string.Join("; ", clash)));
         var theirKeys = others.Where(o => o.Literal.StartsWith("ByzantinePreview", StringComparison.Ordinal) ||
                                           o.Literal.StartsWith("RangerPrototype", StringComparison.Ordinal))
             .Select(o => o.Literal).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();

@@ -1,12 +1,13 @@
 # Byzantine units (runtime/units)
 
 A separate BepInEx plugin, GUID `ByzantineUnits`, for Claude's six units: Vanguard, Sentinel,
-Fire Siphoner, Varangian (three loadouts), Cataphract and Icon Bearer. It adds Map Editor buttons
-that place these units on their stock carriers and draws our art only on the exact units placed
+Fire Siphoner, Varangian (three loadouts), Cataphract and Icon Bearer. It adds a native-size Map
+Editor troop tab with eight unit types, including external Hoplite and Border Rider callbacks. It
+places its six units on their stock carriers and draws our art only on the exact units placed
 that way. Units placed with the stock tiles keep stock art, even standing next to ours. Gameplay is
 the carrier's; nothing here changes stats, speech, recruitment or AI.
 
-**Status (2026-09-26): version 0.1.6 is built and offline-checked, and NOT installed.** Nothing has
+**Status (2026-09-26): version 0.1.7 is built and offline-checked, and NOT installed.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -23,7 +24,7 @@ reads that folder and never edits or builds anything in it. Both plugins can be 
 | Log source | `Byzantine animation preview` | `Byzantine units` |
 | Sprite and texture names | `ByzantinePreview_*` | `ByzantineUnits_*` |
 | Sprite files drawn over | GM 40 (and later 194, 199, 100) | GM 18, 42, 44, 196, 209, 212 |
-| Editor controls | "Preview" toggle at HUD_Main (278, 112), panel from (284, 44) growing right | "Byzantine" toggle at (192, 112), 2 x 4 grid at x 2-274, y 0-110 |
+| Editor controls | Supplies exact Hoplite, Border Rider and Cheer callbacks when available | Owns one 30×35 native-style troop tab and eight 50×55 unit pictures in `BuildMenuGrid` (496×90) |
 
 Every hook (StartMapperItem, PlaceMapperItem, SpriteMapping.SetBodySprite) calls the next one in
 the chain. Our arming reacts only to our own buttons. The sprite hook touches only renderers of
@@ -157,18 +158,19 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 
 ## Testing in the Map Editor (for the author)
 
-1. Open the Map Editor and a troop tab: European, Arabian or Bedouin units.
-2. Above the left end of the build panel, a "- Byzantine" toggle shows the Byzantine buttons in two
-   rows: Vanguard, Sentinel, Fire Siphoner, Cataphract; then Icon Bearer and the three Varangian
-   loadouts. Faded buttons have no art installed yet.
-3. Click a unit button (it turns bronze while armed); the cursor shows our unit. Click the map to
+1. Open the Map Editor and select the Byzantine troop tab beside the native Bedouin tab.
+2. The single row shows Hoplite, Vanguard, Sentinel, Varangian, Fire Siphoner, Icon Bearer, Border
+   Rider and Cataphract. A dimmed tile has no working exact placement route or loaded art. The
+   Varangian tile opens its three loadout choices. The small Cheer control previews the Hoplite's
+   victory animation when ByzantinePreview registers it.
+3. Click an available unit button; the cursor shows our unit. Click the map to
    place it. Shift, Ctrl and Alt place 5, 20 and 50.
 4. Next to it, place the same carrier with its stock tile. That unit must stay stock.
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.6 waiting for the Script
-Extender`, one `frames ... loaded` line per unit, `Map Editor "Byzantine" buttons ready`,
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.7 waiting for the Script
+Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`.
 

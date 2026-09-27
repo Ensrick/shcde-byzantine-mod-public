@@ -109,6 +109,9 @@ function Add-ToPlan([string]$source, [string]$relative, [string]$expected) {
 }
 Add-ToPlan (Join-Path $units 'bin\Release\net481\ByzantineUnits.dll') 'ByzantineUnits.dll' $null
 Add-ToPlan (Join-Path $units 'info.json') 'info.json' $null
+foreach ($asset in @(Get-ChildItem -LiteralPath (Join-Path $units 'assets') -File -Filter '*.png' | Sort-Object Name)) {
+    Add-ToPlan $asset.FullName "assets\$($asset.Name)" $null
+}
 
 $unitSummaries = @()
 foreach ($v in ($variants | Sort-Object Index)) {
