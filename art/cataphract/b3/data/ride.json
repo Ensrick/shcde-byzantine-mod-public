@@ -51,13 +51,16 @@
       "r": 0.0
      },
      "ball_off_stirrup_mm_max": 0.0,
-     "crossings_max_every_4th_sample": {
+     "crossings_max": {
       "legs_horse": 318,
       "legs_barding": 270,
-      "legs_skirt": 658,
+      "legs_skirt": 472,
       "body_horse": 25,
       "weapon_horse": 0,
-      "weapon_rider": 0
+      "weapon_rider": 0,
+      "weapon_helmet": 0,
+      "hands_veil": 0,
+      "plume_rider_weapon": 0
      }
     },
     "skirt": {
@@ -97,8 +100,15 @@
      ],
      "horse_legs_through_skirt_max": 0,
      "samples_with_legs_through_skirt": 0,
-     "horse_body_through_skirt_max": 16,
-     "swing_from_hang_deg_max": 25.1
+     "horse_body_through_skirt_max": 82,
+     "swing_deg_max": 17.6,
+     "loop_join_deg": 0.0,
+     "step_deg_max": 6.5
+    },
+    "plume": {
+     "swing_deg_max": 42.5,
+     "loop_join_deg": 0.0,
+     "step_deg_max": 7.4
     },
     "B": {
      "wrist_deg_max": {
@@ -110,13 +120,16 @@
       "r": 0.0
      },
      "ball_off_stirrup_mm_max": 0.0,
-     "crossings_max_every_4th_sample": {
+     "crossings_max": {
       "legs_horse": 318,
       "legs_barding": 270,
-      "legs_skirt": 658,
+      "legs_skirt": 472,
       "body_horse": 25,
       "weapon_horse": 0,
-      "weapon_rider": 0
+      "weapon_rider": 0,
+      "weapon_helmet": 0,
+      "hands_veil": 0,
+      "plume_rider_weapon": 0
      }
     }
    }
@@ -135,13 +148,16 @@
       "r": 0.0
      },
      "ball_off_stirrup_mm_max": 0.0,
-     "crossings_max_every_4th_sample": {
+     "crossings_max": {
       "legs_horse": 320,
       "legs_barding": 278,
-      "legs_skirt": 735,
+      "legs_skirt": 477,
       "body_horse": 25,
       "weapon_horse": 0,
-      "weapon_rider": 0
+      "weapon_rider": 0,
+      "weapon_helmet": 0,
+      "hands_veil": 0,
+      "plume_rider_weapon": 0
      }
     },
     "skirt": {
@@ -181,8 +197,15 @@
      ],
      "horse_legs_through_skirt_max": 0,
      "samples_with_legs_through_skirt": 0,
-     "horse_body_through_skirt_max": 38,
-     "swing_from_hang_deg_max": 44.4
+     "horse_body_through_skirt_max": 80,
+     "swing_deg_max": 57.7,
+     "loop_join_deg": 0.0,
+     "step_deg_max": 12.7
+    },
+    "plume": {
+     "swing_deg_max": 44.5,
+     "loop_join_deg": 0.0,
+     "step_deg_max": 12.7
     },
     "B": {
      "wrist_deg_max": {
@@ -194,13 +217,16 @@
       "r": 0.0
      },
      "ball_off_stirrup_mm_max": 0.0,
-     "crossings_max_every_4th_sample": {
+     "crossings_max": {
       "legs_horse": 320,
       "legs_barding": 278,
-      "legs_skirt": 735,
+      "legs_skirt": 477,
       "body_horse": 25,
-      "weapon_horse": 0,
-      "weapon_rider": 0
+      "weapon_horse": 14,
+      "weapon_rider": 0,
+      "weapon_helmet": 0,
+      "hands_veil": 0,
+      "plume_rider_weapon": 0
      }
     }
    }

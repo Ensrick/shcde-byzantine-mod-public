@@ -8,9 +8,11 @@ Rider's (art/border_rider/br_common.py and build_mounted.py, the calibrated seat
 and the horse folder's (art/horse/), imported read only. Added here:
 - barding: a lamellar caparison on the Quaternius horse in rows of steel plates on dark lines: a shell
   12 mm off its neck, body and haunches that deforms with it (open under the saddle and behind), and a long
-  skirt hanging from it over the flanks and the chest to about the knees, parted at the back for the tail and
-  hindquarters, semi-rigid (chains of stiff lamellar links swinging with the horse's motion, pushed clear of
-  the legs; Skirt);
+  skirt of flat panels hung on hinges from it over the flanks and the chest to about the knees, parted at the
+  back for the tail and hindquarters, semi-rigid (each panel a damped pendulum on its hinge, pushed out by the
+  horse's skin; Skirt);
+- the helmet's point, its team-coloured horse-hair plume (two damped pendulums; Plume) and a mail veil over
+  the face with two eye slits;
 - the two families' weapons (the Knight draws even unit indices from family A, odd ones from family B):
   family A a flanged mace, family B a 3.3 m lance with a pennant;
 - the reins in the left fist over the pommel.
@@ -70,23 +72,48 @@ BARDING_LINE = 0.025                        # a dark line under each row of plat
 BARDING_REAR = (0.56, 1.20)                 # the shell leaves the buttocks free: behind this y, below this height
 
 # the long skirt (author, 2026-09-27: "hang long over the flanks and the front with a parting on the back side
-# for the tail and behind"): columns hung from a top line round the flanks and the chest, open at the back
+# for the tail and behind"; "It will need basic physics, semi-rigid"): flat lamellar panels hung by their top
+# edges from a line round the flanks and the chest, open at the back
 SKIRT_HEM = 0.55            # the hem's height at rest, about the knees (front knee 0.48 m, hock 0.54 m); the
                             # shell's rows run on down the skirt (0.95 - 5 x 0.08)
 SKIRT_TOP = ((-0.55, 1.08), (-0.40, 1.03), (0.10, 1.01), (0.30, 1.08), (0.62, 1.17))   # the top line: (y, height)
 SKIRT_FRONT_Y = -0.55       # the chest's arc is centred here; the flanks run from it back to the parting
 SKIRT_REAR = 0.62           # each flank's skirt ends here: behind it the tail and hindquarters are free
 SKIRT_OFF, SKIRT_FLARE = 0.035, 0.04        # the top line off the skin; the hem hangs this much further out
-SKIRT_STEP, SKIRT_ROWS = 0.05, 46           # m between columns along the top line; rows of vertices per column
+SKIRT_PANELS = (4, 4, 4)    # panels on the left flank, round the chest, on the right flank
+SKIRT_OVERLAP, SKIRT_STAGGER = 0.03, 0.006  # each panel runs past its neighbours; every other one sits further out
 SKIRT_THICK, SKIRT_EDGE = 0.008, 0.03       # the lamellar's thickness; the leather edge along the hem
-# semi-rigid physics: each column a chain of SKIRT_LINKS stiff links, every node a damped spring toward the
-# column's straight hang (half carried by the body, half hanging plumb); the legs push nodes out (their bones
-# as capsules; the thighs', under the shell and far fatter than a capsule, only past each node's rest clearance)
-SKIRT_LINKS = 7
-SKIRT_HZ, SKIRT_DAMPING, SKIRT_PLUMB = 2.5, 0.35, 0.5
-SKIRT_SUBSTEPS, SKIRT_CYCLES = 6, 4
-LEG_BONES = ("FrontUpperLeg", "FrontLowerLeg", "BackLeg", "BackUpperLeg", "BackLowerLeg")
-LEG_MARGIN = 0.02
+# semi-rigid physics, the Border Rider's slung-spear pendulum (br_common.simulate_spear) on a hinge: each panel
+# a flat rigid plate swinging about its top edge, a damped spring toward its hang as the body carries it, with
+# gravity and the hinge's acceleration; the horse's skin (its legs) pushes it out, SKIN_CLEAR behind the panel
+PANEL_HZ, PANEL_DAMPING = 3.0, 0.4          # above the gaits' second harmonic (2.5 Hz), so the loops do not ring
+PHYS_CYCLES, PHYS_STEPS = 8, 384            # a loop is run this many times round, this many steps a cycle
+GAIT_ACTIONS, GAIT_SAMPLES = ("Horse_Walk", "Horse_Canter"), 32   # cat_ride's loops (Stage.gait_physics)
+SKIN_CLEAR = 0.015                          # m: the skin stays this far behind a panel
+SKIRT_FLARE_MAX = 30.0                      # deg: a panel over the skin at rest (the shoulders) flares out this far at most
+GRAVITY = Vector((0.0, 0.0, -9.81))
+
+# the helmet (author, 2026-09-27): "give it a point with a team colored horse-hair plume with physics as well";
+# "The cataphracts face should be covered by the chainmail skirt on the helmet"
+SPIKE_LEN, SPIKE_R, SOCKET = 0.10, 0.016, (0.009, 0.025)     # the point on the crown; the plume's socket on it
+PLUME_LINKS = (0.15, 0.17)                  # m: the horse-hair's two lengths, from the socket
+PLUME_REST = ((0.0, 0.75, -0.66), (0.0, 0.45, -0.89))       # their hang in the rest pose (the unit faces -y): sprung
+                                            # back from the socket, then down the back of the helmet
+PLUME_BODY = (0.6, 0.3)                     # each length's hang: this share carried by the head, the rest plumb
+PLUME_HZ, PLUME_DAMPING = (2.2, 1.0), 0.6   # hair: sprung near the socket, loose below (gravity does most of the
+                                            # hanging there), damped against spring and gravity so the loops settle
+PLUME_SPREAD = ((0.012, 0.012), (0.030, 0.025), (0.045, 0.035))  # the tuft's half width and depth: socket, joint, end
+# the helmet and its mail as a solid of revolution about the head's axis (rest pose: the axis through HEAD_AXIS),
+# its radius at each height from the helmet's mesh plus HEAD_CLEAR: the plume stays outside it
+HEAD_AXIS, HEAD_CLEAR = (0.0, -0.01), 0.03
+VEIL = {"centre": (0.0, -0.01), "radius": 0.15, "top": (1.56, 0.132), "bottom": 1.37, "span": 105.0,
+        "eyes": ((-0.019, 0.047), 0.046, (1.524, 1.542))}   # the mail over the face: two narrow eye slits
+MAIL_UV_PER_M = 1.76                        # the outfit's mail texture density (its helmet mail)
+# team colour (runtime/preview/HOPLITE_TEAM_COLOUR.md): the in-game shader multiplies the sprite by
+# (1 - m) + m x team, m = the mask's red x 0.76; the plume renders neutral for the atlas and in a sample colour
+# for the reviews
+TEAM_BASE, TEAM_MASK_STRENGTH = 0.67, 0.76  # the Hoplite's cloth albedo; the mask's red factor
+TEAM_SAMPLE = (0.800, 0.109, 0.219)         # the game's palette 1 (preview_hoplite_team_colour.PALETTE)
 
 
 def material(name, rgb):
@@ -240,14 +267,36 @@ def _unit(v):
     return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 
 
+def _skin_weights(kd, mesh, names, point, n=4):
+    """Bone weights at a point from the nearest skin vertices (inverse distance), the largest four, normalised."""
+    w = {}
+    for _co, idx, dist in kd.find_n(point, n):
+        for g in mesh.data.vertices[idx].groups:
+            w[names[g.group]] = w.get(names[g.group], 0.0) + g.weight / (dist + 1e-3)
+    w = sorted(w.items(), key=lambda kv: -kv[1])[:4]
+    total = sum(v for _b, v in w)
+    return [(b, v / total) for b, v in w]
+
+
+def cycle_fit(samples):
+    """br_common.smooth_cycle over samples of any shape (n, ...): f(t, order) in the samples' shape, t in cycles."""
+    arr = np.asarray(samples, dtype=float)
+    fit = br.smooth_cycle(arr.reshape(len(arr), -1))
+    return lambda t, order=0: np.asarray(fit(t, order)).reshape(arr.shape[1:])
+
+
+def _dot(a, b):
+    return np.einsum("...i,...i->...", a, b)
+
+
 class Skirt:
-    """The barding's long lamellar skirt, open at the back (the parting). Columns hang from a top line that runs
-    round the flanks and the chest SKIRT_OFF off the horse's skin, each a chain of SKIRT_LINKS stiff links (the
-    lamellar's rows laced together) down to the hem; a column's top rides the skin (the nearest skin vertices'
-    bone weights). Semi-rigid physics (simulate): every node springs toward its column's straight hang, the
-    links keep their length, neighbouring columns stay together, and the legs push the nodes out (their bones as
-    capsules sized from the horse's mesh; each node only from as close as it sits at rest). `show` sets the mesh
-    for one frame. Positions are in the horse armature's space (the skirt is parented to it)."""
+    """The barding's long lamellar skirt, open at the back (the parting): SKIRT_PANELS flat rigid panels hung by
+    their top edges from a line that runs round the flanks and the chest SKIRT_OFF off the horse's skin, their
+    hems at SKIRT_HEM at rest. A panel's top edge rides the skin (the nearest skin vertices' bone weights); the
+    panel swings about it by one angle, theta, outward from its hang as the body carries it: a damped pendulum
+    (simulate: the Border Rider's slung spear, br_common.simulate_spear, hinged), pushed out by the skin (need:
+    the horse's evaluated vertices, so the legs and the rest of it exactly).
+    `show` sets the mesh for one frame. Positions are in the horse armature's space (the skirt is parented to it)."""
 
     def __init__(self, sc, hr):
         self.sc, self.hr = sc, hr
@@ -260,79 +309,89 @@ class Skirt:
         kd.balance()
         names = {g.index: g.name for g in mesh.vertex_groups}
         self.dominant = [names[max(v.groups, key=lambda e: e.weight).group] if v.groups else "" for v in mesh.data.vertices]
-        # the top line: the left flank from the parting forward, the chest's arc, the right flank back
-        left = []
-        y = SKIRT_REAR
-        while y > SKIRT_FRONT_Y + 0.01:
-            left.append((Vector((0.0, y, _top_z(y))), Vector((1.0, 0.0, 0.0))))
-            y -= SKIRT_STEP
-        arc = []
-        for k in range(15):
-            phi = math.radians(180.0 * k / 14)
-            arc.append((Vector((0.0, SKIRT_FRONT_Y, _top_z(SKIRT_FRONT_Y))), Vector((math.cos(phi), -math.sin(phi), 0.0))))
-        right = [(Vector((0.0, c.y, c.z)), Vector((-n.x, n.y, n.z))) for c, n in reversed(left)]
-        cols = []
-        for centre, n in left + arc + right:
+
+        def ray(centre, n):
             hit = tree.ray_cast(centre + n * 1.5, -n)
             if hit[0] is None:
                 raise RuntimeError(f"skirt: no skin at {tuple(centre)} along {tuple(n)}")
-            top = hit[0] + n * SKIRT_OFF
-            w = {}
-            for co, idx, dist in kd.find_n(hit[0], 4):
-                for g in mesh.data.vertices[idx].groups:
-                    w[names[g.group]] = w.get(names[g.group], 0.0) + g.weight / (dist + 1e-3)
-            w = sorted(w.items(), key=lambda kv: -kv[1])[:4]
-            total = sum(v for _b, v in w)
-            d = n * SKIRT_FLARE + Vector((0.0, 0.0, SKIRT_HEM - top.z))
-            cols.append({"top": top, "n": n.copy(), "w": [(b, v / total) for b, v in w], "L": d.length,
-                         "d": d.normalized()})
-        self.cols = cols
-        self.bones = sorted({b for c in cols for b, _w in c["w"]})
-        self.top_rest = np.array([list(c["top"]) + [1.0] for c in cols])
-        self.d_rest = np.array([list(c["d"]) for c in cols])
-        self.n_rest = np.array([list(c["n"]) for c in cols])
-        self.L = np.array([c["L"] for c in cols])
-        self.frac = np.linspace(0.0, 1.0, SKIRT_LINKS + 1)
-        self.link = self.L / SKIRT_LINKS
-        # the legs: their bones as capsules, each radius from the mesh (the vertices it leads, 80th percentile)
-        self.legs = [f"{b}.{s}" for b in LEG_BONES for s in "LR"]
-        radii = []
-        for b in self.legs:
-            h = np.array(hr[b].translation)
-            axis = np.array(hr[b] @ Vector((0.0, sc.horse.data.bones[b].length, 0.0))) - h
-            pts = np.array([list(vco[i]) for i, g in enumerate(self.dominant) if g == b])
-            u = np.clip((pts - h) @ axis / (axis @ axis), 0.0, 1.0)
-            radii.append(float(np.percentile(np.linalg.norm(pts - (h + u[:, None] * axis), axis=1), 80)) + LEG_MARGIN)
-        self.leg_r = np.array(radii)
-        # the thighs (BackLeg, under the shell, far fatter than a capsule) push a node only from as close as it
-        # sits at rest; the other leg bones with their full radius; neighbouring columns' node spacing at rest
-        T0, D0, caps0 = self.pose(hr)
-        X0 = self.hang(T0, D0)
-        dist, _away = self._cap(X0, caps0)
-        thigh = np.array([b.startswith("BackLeg.") for b in self.legs])
-        full = np.broadcast_to(self.leg_r[None, None, :], dist.shape)
-        self.r = np.where(thigh[None, None, :], np.minimum(full, dist - 0.005), full)
-        self.nb = np.linalg.norm(X0[1:] - X0[:-1], axis=-1)
-        X0 = self.solve(T0, X0, caps0, self._out, 8)              # the rest shape, draped over the legs
-        self.nb = np.linalg.norm(X0[1:] - X0[:-1], axis=-1)
-        # the mesh: a grid of columns x rows, parted at the back; faces keep their plate row from the rest height
-        rows = SKIRT_ROWS
-        n_cols = len(cols)
+            return hit[0] + n * SKIRT_OFF, n
+        # the top line: the left flank from the parting forward, the chest's arc, the right flank back
+        flank = [ray(Vector((0.0, y, _top_z(y))), Vector((1.0, 0.0, 0.0))) for y in np.linspace(SKIRT_REAR, SKIRT_FRONT_Y, 60)]
+        arc = [ray(Vector((0.0, SKIRT_FRONT_Y, _top_z(SKIRT_FRONT_Y))), Vector((math.cos(a), -math.sin(a), 0.0)))
+               for a in np.radians(np.linspace(0.0, 180.0, 46))[1:-1]]
+        right = [(Vector((-p.x, p.y, p.z)), Vector((-n.x, n.y, n.z))) for p, n in reversed(flank)]
+        line = flank + arc + right
+        pts = np.array([list(p) for p, _n in line])
+        nrm = np.array([list(n) for _p, n in line])
+        s = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+        nf, na = len(flank), len(arc)
+        edges = [0.0, s[nf - 1], s[nf + na], s[-1]]
+
+        def at(x):
+            x = min(max(x, 0.0), s[-1])
+            return Vector([float(np.interp(x, s, pts[:, c])) for c in range(3)])
+        spans = [(edges[k] + (edges[k + 1] - edges[k]) * j / cnt, edges[k] + (edges[k + 1] - edges[k]) * (j + 1) / cnt)
+                 for k, cnt in enumerate(SKIRT_PANELS) for j in range(cnt)]
+        down = Vector((0.0, 0.0, -1.0))
+
+        def frame(s0, s1, flare=0.0):
+            """A panel's rest frame: its top corners, its hang turned `flare` rad out, normal and lengths."""
+            ta, tb = at(s0 - SKIRT_OVERLAP), at(s1 + SKIRT_OVERLAP)
+            n = Vector(nrm[(s >= s0 - 1e-9) & (s <= s1 + 1e-9)].mean(axis=0))
+            n.z = 0.0
+            n.normalize()
+            h = (tb - ta).normalized()
+            d = (down - h * down.dot(h)).normalized()
+            out = (n - h * n.dot(h) - d * n.dot(d)).normalized()
+            u0 = (d * (0.5 * (ta.z + tb.z) - SKIRT_HEM) + out * SKIRT_FLARE).normalized()
+            side = 1.0 if h.cross(u0).dot(n) > 0 else -1.0
+            n0 = h.cross(u0).normalized() * side
+            u0, n0 = u0 * math.cos(flare) + n0 * math.sin(flare), n0 * math.cos(flare) - u0 * math.sin(flare)
+            m0 = (ta + tb) * 0.5
+            return {"ta": ta, "tb": tb, "m0": m0, "h0": h, "u0": u0, "n0": n0, "side": side, "flare": flare,
+                    "la": (ta.z - SKIRT_HEM) / -u0.z, "lb": (tb.z - SKIRT_HEM) / -u0.z, "W": (tb - ta).length,
+                    "w": [_skin_weights(kd, mesh, names, p) for p in (ta, tb, m0)]}
+        # a panel that hangs over the skin at rest (the shoulders) flares out to clear it, up to SKIRT_FLARE_MAX
+        self.panels = [frame(s0, s1) for s0, s1 in spans]
+        self.bones = sorted({b for p in self.panels for w in p["w"] for b, _v in w})
+        rest_skin = np.array([list(v) for v in vco])
+        flares = np.clip(self.need(self.pose(hr), rest_skin), 0.0, math.radians(SKIRT_FLARE_MAX))
+        self.panels = [frame(s0, s1, float(fl)) for (s0, s1), fl in zip(spans, flares)]
+        verts, faces, bands = [], [], []
+        for i, p in enumerate(self.panels):
+            ta, tb, u0, n0, la, lb = p["ta"], p["tb"], p["u0"], p["n0"], p["la"], p["lb"]
+            shift = n0 * (SKIRT_STAGGER if i % 2 else 0.0)
+            corners = [ta + shift, tb + shift, tb + u0 * lb + shift, ta + u0 * la + shift]
+            bm_ = bmesh.new()
+            face = bm_.faces.new([bm_.verts.new(c) for c in corners])
+            if face.normal.dot(n0) < 0:
+                face.normal_flip()
+            lo, hi = min(c.z for c in corners), max(c.z for c in corners)
+            cuts, z = [SKIRT_HEM + SKIRT_EDGE], BARDING_HEM + BARDING_ROW * math.floor((lo - BARDING_HEM) / BARDING_ROW)
+            while z < hi:
+                cuts += [z, z + BARDING_LINE]
+                z += BARDING_ROW
+            for zc in sorted(set(round(c, 5) for c in cuts)):
+                if lo + 1e-4 < zc < hi - 1e-4:
+                    bmesh.ops.bisect_plane(bm_, geom=bm_.verts[:] + bm_.edges[:] + bm_.faces[:], dist=1e-6,
+                                           plane_co=(0.0, 0.0, zc), plane_no=(0.0, 0.0, 1.0))
+            bm_.verts.index_update()
+            base = len(verts)
+            verts += [list(v.co) for v in bm_.verts]
+            for f in bm_.faces:
+                faces.append(tuple(base + v.index for v in f.verts))
+                zc = f.calc_center_median().z
+                bands.append(2 if zc < SKIRT_HEM + SKIRT_EDGE else (0 if (zc - BARDING_HEM) % BARDING_ROW < BARDING_LINE else 1))
+            p["block"] = (base, len(verts))
+            bm_.free()
+        self.rest = np.array(verts)
+        self.bones = sorted({b for p in self.panels for w in p["w"] for b, _v in w})
+        self.inertia = self.L ** 2 / 3.0                        # a plate about its top edge, per unit mass
+        self.l_cm = self.L / 2.0
+        self.k = self.inertia * (2 * math.pi * PANEL_HZ) ** 2
+        self.c = 2 * PANEL_DAMPING * np.sqrt(self.k * self.inertia)
+        # the mesh, every panel in one object
         me = bpy.data.meshes.new("Cataphract_Skirt_Mesh")
-        verts = self._grid(X0)
-        faces, bands = [], []
-        for i in range(n_cols - 1):
-            for j in range(rows):
-                a, b_, c, d = i * (rows + 1) + j, (i + 1) * (rows + 1) + j, (i + 1) * (rows + 1) + j + 1, i * (rows + 1) + j + 1
-                pa, pb, pd = Vector(verts[a]), Vector(verts[b_]), Vector(verts[d])
-                out = Vector(self.n_rest[i] + self.n_rest[i + 1])
-                faces.append((a, b_, c, d) if (pb - pa).cross(pd - pa).dot(out) > 0 else (a, d, c, b_))
-                z = float(verts[[a, b_, c, d]][:, 2].mean())
-                if z < SKIRT_HEM + SKIRT_EDGE:
-                    bands.append(2)
-                else:
-                    r = (z - BARDING_HEM) % BARDING_ROW
-                    bands.append((0 if r < BARDING_LINE else 1) if BARDING_LINE else int((z - BARDING_HEM) // BARDING_ROW) % 2)
         me.from_pydata([tuple(v) for v in verts], [], faces)
         for k, rgb in enumerate(BARDING):
             me.materials.append(material(f"cat_barding_{k}", rgb))
@@ -345,114 +404,148 @@ class Skirt:
         solid = self.obj.modifiers.new("thickness", "SOLIDIFY")
         solid.thickness, solid.offset = SKIRT_THICK, 0.0
 
-    def hang(self, T, D):
-        """The columns' nodes hanging straight from their tops T along D: (N, SKIRT_LINKS + 1, 3)."""
-        return T[:, None, :] + D[:, None, :] * (self.L[:, None] * self.frac[None, :])[..., None]
-
-    def _grid(self, X):
-        """The mesh's vertices: each column's chain resampled in SKIRT_ROWS steps, from the hem up to the top."""
-        s = np.linspace(1.0, 0.0, SKIRT_ROWS + 1) * SKIRT_LINKS         # along the chain, in links from the top
-        k = np.minimum(s.astype(int), SKIRT_LINKS - 1)
-        t = (s - k)[None, :, None]
-        return (X[:, k, :] + (X[:, k + 1, :] - X[:, k, :]) * t).reshape(-1, 3)
-
     def pose(self, hp, down=(0.0, 0.0, -1.0)):
-        """For horse pose hp (armature space): the columns' tops (N,3), their hang directions (N,3) and the leg
-        capsules (C,2,3). The hang is half carried by the body, half plumb (`down`, in the armature's space)."""
+        """For horse pose hp (armature space), per panel: the hinge's middle M (P,3), its axis h, the hang as the
+        body carries it u (square to h), the outward normal n; `down`."""
         skin = {b: np.array(hp[b] @ self.hr[b].inverted()) for b in self.bones}
-        M = np.zeros((len(self.cols), 4, 4))
-        for i, c in enumerate(self.cols):
-            for b, w in c["w"]:
-                M[i] += w * skin[b]
-        T = np.einsum("nij,nj->ni", M, self.top_rest)[:, :3]
-        R = M[:, :3, :3]
-        body = _unit(np.einsum("nij,nj->ni", R, self.d_rest))
-        out = np.einsum("nij,nj->ni", R, self.n_rest)
-        dn = np.array(down, dtype=float)
-        out = _unit(out - dn[None, :] * (out @ dn)[:, None])
-        plumb = _unit(out * SKIRT_FLARE + dn[None, :] * (self.top_rest[:, 2] - SKIRT_HEM)[:, None])
-        D = _unit((1.0 - SKIRT_PLUMB) * body + SKIRT_PLUMB * plumb)
-        caps = np.array([[list(hp[b].translation), list(hp[b] @ Vector((0.0, self.sc.horse.data.bones[b].length, 0.0)))]
-                         for b in self.legs])
-        self._out = out
-        return T, D, caps
+        P = len(self.panels)
+        M, h, u, n = (np.zeros((P, 3)) for _ in range(4))
+        for i, p in enumerate(self.panels):
+            Ta, Tb, Tm = (sum(w * skin[b] for b, w in ws) for ws in p["w"])
+            a, b = (Ta @ np.array(list(p["ta"]) + [1.0]))[:3], (Tb @ np.array(list(p["tb"]) + [1.0]))[:3]
+            M[i], h[i] = 0.5 * (a + b), (b - a) / np.linalg.norm(b - a)
+            uu = Tm[:3, :3] @ np.array(p["u0"])
+            uu -= h[i] * (uu @ h[i])
+            u[i] = uu / np.linalg.norm(uu)
+            nn = np.cross(h[i], u[i]) * p["side"]
+            n[i] = nn / np.linalg.norm(nn)
+        return {"M": M, "h": h, "u": u, "n": n, "down": np.array(down, dtype=float)}
 
-    @staticmethod
-    def _cap(X, caps):
-        """Each node's distance from each capsule's axis (N, K+1, C) and the unit direction away from it."""
-        a, ab = caps[:, 0], caps[:, 1] - caps[:, 0]
-        t = np.clip(np.einsum("nkci,ci->nkc", X[:, :, None, :] - a, ab) / np.einsum("ci,ci->c", ab, ab), 0.0, 1.0)
-        diff = X[:, :, None, :] - (a + t[..., None] * ab)
-        dist = np.linalg.norm(diff, axis=-1)
-        return dist, diff / np.maximum(dist, 1e-6)[..., None]
+    @property
+    def L(self):
+        return np.array([0.5 * (p["la"] + p["lb"]) for p in self.panels])
 
-    def solve(self, T, X, caps, out, iters=4):
-        """The constraints on the nodes X: tops on T, links at their length (from the top down), neighbouring
-        columns no further apart than 1.25 x at rest, nodes out of the leg capsules, none swung in under the top."""
-        X = X.copy()
-        for _ in range(iters):
-            X[:, 0] = T
-            for k in range(1, SKIRT_LINKS + 1):
-                X[:, k] = X[:, k - 1] + _unit(X[:, k] - X[:, k - 1]) * self.link[:, None]
-            gap = X[1:] - X[:-1]
-            dist = np.linalg.norm(gap, axis=-1)
-            excess = np.maximum(dist - 1.25 * self.nb, 0.0)[..., None] * gap / np.maximum(dist, 1e-6)[..., None] * 0.5
-            X[:-1, 1:] += excess[:, 1:]
-            X[1:, 1:] -= excess[:, 1:]
-            dist, away = self._cap(X, caps)
-            pen = np.maximum(self.r - dist, 0.0)
-            pen[:, 0] = 0.0
-            X += (away * pen[..., None]).sum(2)
-            lean = np.einsum("nki,ni->nk", X - T[:, None, :], out)
-            X -= out[:, None, :] * np.minimum(lean, 0.0)[..., None]
-        return X
+    @property
+    def W(self):
+        return np.array([p["W"] for p in self.panels])
 
-    def simulate(self, hps, cycle_s, down=(0.0, 0.0, -1.0)):
-        """The columns' nodes over a looping cycle of horse poses (a gait's samples, cycle_s long), run
-        SKIRT_CYCLES times round: one (N, K+1, 3) array per sample, and the largest swing of a column's hem
-        away from its hang (deg)."""
-        frames = [self.pose(hp, down) + (self._out,) for hp in hps]
-        n, m = len(hps), SKIRT_SUBSTEPS
-        dt = cycle_s / (n * m)
-        w = 2.0 * math.pi * SKIRT_HZ
-        damp = 2.0 * SKIRT_DAMPING * w * dt
-        T, D, caps, out = frames[0]
-        X = self.solve(T, self.hang(T, D), caps, out, 8)
-        Xp = X.copy()
-        nodes, swing = [None] * n, 0.0
-        for cyc in range(SKIRT_CYCLES):
-            for k in range(n):
-                a, b = frames[k], frames[(k + 1) % n]
-                for j in range(m):
-                    f = j / m
-                    T = a[0] + (b[0] - a[0]) * f
-                    D = _unit(a[1] + (b[1] - a[1]) * f)
-                    caps = a[2] + (b[2] - a[2]) * f
-                    out = _unit(a[3] + (b[3] - a[3]) * f)
-                    if cyc == SKIRT_CYCLES - 1 and j == 0:
-                        nodes[k] = X.copy()
-                        cosang = np.clip(np.einsum("ni,ni->n", _unit(X[:, -1] - T), D), -1.0, 1.0)
-                        swing = max(swing, float(np.degrees(np.arccos(cosang)).max()))
-                    Xn = X + (X - Xp) * (1.0 - damp) + (self.hang(T, D) - X) * (w * dt) ** 2
-                    Xp, X = X, self.solve(T, Xn, caps, out)
-        return nodes, round(swing, 1)
+    def need(self, fr, skin):
+        """The angle (rad) each panel must swing out from its hang so the horse's skin (its evaluated vertices,
+        armature space) within the panel's reach lies SKIN_CLEAR behind it: for a flat panel and a mesh, every
+        vertex behind the plane keeps every face behind it. -inf where no skin can reach the panel."""
+        rel = skin[None, :, :] - fr["M"][:, None, :]                                           # (P,V,3)
+        a = np.einsum("pvi,pi->pv", rel, fr["h"])
+        q = rel - a[..., None] * fr["h"][:, None, :]
+        qu, qn = np.einsum("pvi,pi->pv", q, fr["u"]), np.einsum("pvi,pi->pv", q, fr["n"])
+        rho = np.hypot(qu, qn)
+        ok = (np.abs(a) <= self.W[:, None] / 2 + SKIN_CLEAR) & (qu > 0.0) & (rho < self.L[:, None] + SKIN_CLEAR)
+        req = np.arctan2(qn, qu) + np.arcsin(np.clip(SKIN_CLEAR / np.maximum(rho, 1e-6), 0.0, 1.0))
+        return np.where(ok, req, -np.inf).max(axis=1)
 
-    def show(self, hp, nodes=None, ground_z=None):
-        """Set the mesh for horse pose hp: the simulated nodes (armature space), or, without them, the columns
-        hanging still (pushed clear of the legs); none below the ground (world, if ground_z is given)."""
+    def skin(self):
+        """The horse's evaluated vertices now, in its armature's space."""
+        co, _tr = hc.ac.world_mesh(self.sc.horse_mesh)
+        M = np.array(self.sc.horse.matrix_world.inverted())
+        return co @ M[:3, :3].T + M[:3, 3]
+
+    def simulate(self, hps, skins, cycle_s, down=(0.0, 0.0, -1.0)):
+        """The panels over a looping cycle of horse poses (a gait's samples, cycle_s long; `skins`: the horse's
+        evaluated vertices at each, Skirt.skin): each a hinged damped pendulum (as br_common.simulate_spear)
+        driven by the hinge's motion and gravity, pushed out by the skin (the legs), run PHYS_CYCLES times round so
+        the loop closes. Returns the angles per sample (lists of P) and a report: the largest swing from the
+        carried hang, the largest step between samples and the jump where the loop joins (deg)."""
+        frames = [self.pose(hp, down) for hp in hps]
+        n = len(frames)
+        fit = {key: cycle_fit([f[key] for f in frames]) for key in ("M", "h", "u", "n")}
+        needs = np.maximum(np.array([self.need(f, sk) for f, sk in zip(frames, skins)]), -10.0)   # (n, P)
+        g = np.array(down, dtype=float) * 9.81
+        steps = PHYS_STEPS
+        dt = 1.0 / steps
+        u, w = frames[0]["u"].copy(), np.zeros((len(self.panels), 3))
+        out, swing, join = [None] * n, 0.0, []
+        for cyc in range(PHYS_CYCLES):
+            last = cyc == PHYS_CYCLES - 1
+            for s in range(steps + (1 if last else 0)):
+                t = s / steps
+                h = _unit(fit["h"](t))
+                ut = fit["u"](t)
+                ut = _unit(ut - h * _dot(ut, h)[:, None])
+                nt = fit["n"](t)
+                nt = _unit(nt - h * _dot(nt, h)[:, None] - ut * _dot(nt, ut)[:, None])
+                if last:
+                    theta = np.arctan2(_dot(u, nt), _dot(u, ut))
+                    if s < steps and s % (steps // n) == 0:
+                        out[s // (steps // n)] = theta
+                    if s in (0, steps):
+                        join.append(theta)
+                    swing = max(swing, float(np.degrees(np.abs(theta)).max()))
+                    if s == steps:
+                        break
+                a_p = fit["M"](t, 2) / cycle_s ** 2
+                w_ref = np.cross(ut, fit["u"](t, 1) / cycle_s)
+                tau = (np.cross(u * self.l_cm[:, None], g[None, :] - a_p) + self.k[:, None] * np.cross(u, ut)
+                       - self.c[:, None] * (w - w_ref))
+                w = w + tau / self.inertia[:, None] * dt * cycle_s
+                spin = _dot(w, h)
+                w = h * spin[:, None]                                    # the hinge: it turns about its top edge only
+                ang = spin * dt * cycle_s
+                u = u * np.cos(ang)[:, None] + np.cross(h, u) * np.sin(ang)[:, None]
+                u = _unit(u - h * _dot(u, h)[:, None])
+                # the legs: swing out to clear them, losing the speed that drove inward
+                theta = np.arctan2(_dot(u, nt), _dot(u, ut))
+                x = t * n
+                k0 = int(x) % n
+                req = needs[k0] + (needs[(k0 + 1) % n] - needs[k0]) * (x - int(x))
+                hit = theta < req
+                if hit.any():
+                    u[hit] = ut[hit] * np.cos(req[hit])[:, None] + nt[hit] * np.sin(req[hit])[:, None]
+                    inward = _dot(w, h) * np.sign(_dot(np.cross(h, ut), nt)) < 0
+                    w[hit & inward] = 0.0
+        jump = float(np.degrees(np.abs(join[1] - join[0])).max())
+        step = max(float(np.degrees(np.abs(b - a)).max()) for a, b in zip(out, out[1:] + out[:1]))
+        return ([th.tolist() for th in out],
+                {"swing_deg_max": round(swing, 1), "loop_join_deg": round(jump, 3), "step_deg_max": round(step, 1)})
+
+    def hang(self, fr, skin):
+        """Without a simulation: each panel at its hang (half as the body carries it, half plumb), out past the skin."""
+        dn = fr["down"]
+        plumb = dn[None, :] - fr["h"] * (fr["h"] @ dn)[:, None]
+        plumb = _unit(_unit(plumb) * self.L[:, None] + fr["n"] * SKIRT_FLARE)
+        theta = 0.5 * np.arctan2(_dot(plumb, fr["n"]), _dot(plumb, fr["u"]))
+        return np.maximum(theta, self.need(fr, skin))
+
+    def show(self, hp, theta=None, ground_z=None):
+        """Set the mesh for horse pose hp: the panels at the simulated angles `theta` or, without them, hanging
+        still (hang); none below the ground (world, if ground_z is given: such a panel swings the shorter way up)."""
         mw = self.sc.horse.matrix_world
         down = (mw.to_3x3().inverted() @ Vector((0.0, 0.0, -1.0))).normalized()
-        T, D, caps = self.pose(hp, tuple(down))
-        X = self.solve(T, self.hang(T, D), caps, self._out, 8) if nodes is None else np.array(nodes)
-        if ground_z is not None:
-            M = np.array(mw)
-            Xw = X @ M[:3, :3].T + M[:3, 3]
-            if (Xw[..., 2] < ground_z + 0.01).any():
-                Xw[..., 2] = np.maximum(Xw[..., 2], ground_z + 0.01)
-                X = (Xw - M[:3, 3]) @ np.linalg.inv(M[:3, :3]).T
-        self.obj.data.vertices.foreach_set("co", self._grid(X).ravel())
+        fr = self.pose(hp, tuple(down))
+        th = self.hang(fr, self.skin()) if theta is None else np.array(theta, dtype=float)
+        M = np.array(mw)
+        verts = np.zeros_like(self.rest)
+        for i, p in enumerate(self.panels):
+            a, b = p["block"]
+            placed = self._place(fr, i, th[i], self.rest[a:b])
+            if ground_z is not None and ((placed @ M[:3, :3].T + M[:3, 3])[:, 2] < ground_z + 0.01).any():
+                for cand in sorted(np.radians(np.arange(-90.0, 91.0, 5.0)), key=abs):
+                    trial = self._place(fr, i, th[i] + cand, self.rest[a:b])
+                    if ((trial @ M[:3, :3].T + M[:3, 3])[:, 2] >= ground_z + 0.01).all():
+                        th[i], placed = th[i] + cand, trial
+                        break
+            verts[a:b] = placed
+        self.obj.data.vertices.foreach_set("co", verts.ravel())
         self.obj.data.update()
-        return X
+        return th
+
+    def _place(self, fr, i, theta, pts):
+        """Panel i's rest points at swing theta on the frame fr."""
+        p = self.panels[i]
+        h, ut, nt = fr["h"][i], fr["u"][i], fr["n"][i]
+        u = ut * math.cos(theta) + nt * math.sin(theta)
+        nn = np.cross(h, u) * p["side"]
+        A = np.array([h, u, nn / np.linalg.norm(nn)])                         # rows: the axes now
+        A0 = np.array([list(p["h0"]), list(p["u0"]), list(p["n0"])])        # rows: the rest axes
+        return fr["M"][i] + ((pts - np.array(p["m0"])) @ A0.T) @ A
 
     def leg_tree(self):
         """The horse's bare legs (its evaluated triangles whose corners the leg bones lead, the thighs left out:
@@ -465,6 +558,269 @@ class Skirt:
         leg = np.array([("Leg" in g and not g.startswith("BackLeg.")) or g.startswith(("FF", "IK")) for g in self.dominant])
         is_leg = leg[tr].all(axis=1)
         return tuple(BVHTree.FromPolygons(co.tolist(), tr[sel].tolist(), all_triangles=True) for sel in (is_leg, ~is_leg))
+
+
+# --------------------------------------------------------------------------- the helmet's point, plume and veil
+
+def _srgb(c):
+    return 1.055 * c ** (1 / 2.4) - 0.055 if c > 0.0031308 else 12.92 * c
+
+
+def _linear(c):
+    return ((c + 0.055) / 1.055) ** 2.4 if c > 0.04045 else c / 12.92
+
+
+def team_tint(team=TEAM_SAMPLE, base=TEAM_BASE, strength=TEAM_MASK_STRENGTH):
+    """The plume's colour in game (linear, for the review renders): the in-game shader multiplies the sprite's
+    pixels by (1 - m) + m x team, m = strength where the mask is full (preview_hoplite_team_colour.py)."""
+    return tuple(_linear(_srgb(base) * ((1.0 - strength) + strength * t)) for t in team)
+
+
+def build_spike(helmet, head_rest):
+    """The helmet's point: a steel spike on the crown along the head's axis, the plume's socket on its tip.
+    Returns the object (the caller parents it to the Head bone) and the socket's top (the rider's rest pose)."""
+    co, _tr = hc.ac.world_mesh(helmet)
+    crown = Vector(co[co[:, 2] > co[:, 2].max() - 0.01].mean(axis=0).tolist())
+    axis = head_rest.to_3x3().col[1].normalized()                   # the Head bone's own axis, up the head
+    base = crown - axis * 0.006
+    tip = base + axis * SPIKE_LEN
+    x = axis.orthogonal().normalized()
+    y = axis.cross(x)
+    bm_ = bmesh.new()
+    ring = [bm_.verts.new(base + (x * math.cos(2 * math.pi * k / 8) + y * math.sin(2 * math.pi * k / 8)) * SPIKE_R)
+            for k in range(8)]
+    apex = bm_.verts.new(tip)
+    for k in range(8):
+        bm_.faces.new((ring[k], ring[(k + 1) % 8], apex))
+    bm_.faces.new(list(reversed(ring)))
+    socket = [tip - axis * 0.012, tip - axis * 0.012 + axis * SOCKET[1]]
+    br.add_tube(bm_, socket, SOCKET[0], segments=8)
+    steel = bpy.data.materials.get("Sol_Cataphract_Helmet") or material("cat_steel", (0.35, 0.40, 0.45))
+    return br.mesh_object("Cataphract_Helmet_Spike", bm_, steel), socket[1]
+
+
+def build_veil():
+    """The mail over the face (author: "The cataphracts face should be covered by the chainmail skirt on the
+    helmet"): a curtain round the front of the head from the helmet's rim to below the chin, overlapping the
+    helmet's own mail at the sides, with two narrow eye slits; the outfit's mail, its texture at the same density.
+    Built in the rider's rest pose; the caller parents it to the Head bone."""
+    v = VEIL
+    cx, cy = v["centre"]
+    z_top, r_top = v["top"]
+    rows = np.linspace(v["bottom"], z_top, 20)
+    cols = np.radians(np.linspace(-v["span"], v["span"], 29))
+    (ex0, ex1), ew, (ez0, ez1) = v["eyes"]
+    bm_ = bmesh.new()
+    uv = bm_.loops.layers.uv.new("UVMap")
+    grid = []
+    for z in rows:
+        k = (z - v["bottom"]) / (z_top - v["bottom"])
+        r = v["radius"] + (r_top - v["radius"]) * max(0.0, (k - 0.8) / 0.2)       # tucked in under the rim at the top
+        grid.append([bm_.verts.new((cx + r * math.sin(a), cy - r * math.cos(a), z)) for a in cols])
+    for j in range(len(rows) - 1):
+        for i in range(len(cols) - 1):
+            quad = (grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i])
+            c = sum((q.co for q in quad), Vector()) / 4
+            if ez0 <= c.z <= ez1 and any(abs(c.x - ex) <= ew / 2 for ex in (ex0, ex1)):
+                continue                                                        # the eye slits
+            f = bm_.faces.new(quad)
+            mid = f.calc_center_median()
+            if f.normal.dot(Vector((mid.x - cx, mid.y - cy, 0.0))) < 0:
+                f.normal_flip()
+            for loop in f.loops:
+                a = math.atan2(loop.vert.co.x - cx, -(loop.vert.co.y - cy))
+                loop[uv].uv = (a * v["radius"] * MAIL_UV_PER_M, loop.vert.co.z * MAIL_UV_PER_M)
+    mail = bpy.data.materials.get("mail") or material("cat_mail", (0.126, 0.133, 0.147))
+    obj = br.mesh_object("Cataphract_Mail_Veil", bm_, mail)
+    solid = obj.modifiers.new("thickness", "SOLIDIFY")
+    solid.thickness, solid.offset = 0.004, 0.0
+    return obj
+
+
+def _swing(pivot, target, L, hz, cycle_s, n, down, clear=None):
+    """One length of the plume over a looping cycle: a damped spherical pendulum (br_common.simulate_spear's
+    equation) hanging from `pivot`(t) toward `target`(t) (cycle fits), run PHYS_CYCLES times round. `clear(t, u)`
+    may push it out of the helmet. Returns its direction per sample, per step of the last cycle, the largest
+    swing from the target and the jump where the loop joins (deg)."""
+    inertia, l_cm = L * L / 3.0, L / 2.0
+    k = inertia * (2 * math.pi * hz) ** 2
+    c = 2 * PLUME_DAMPING * math.sqrt((k + l_cm * 9.81) * inertia)
+    g = np.array(down, dtype=float) * 9.81
+    steps, dt = PHYS_STEPS, 1.0 / PHYS_STEPS
+    u, w = _unit(target(0.0)), np.zeros(3)
+    out, per_step, swing, join = [None] * n, [], 0.0, []
+    for cyc in range(PHYS_CYCLES):
+        last = cyc == PHYS_CYCLES - 1
+        for s in range(steps + (1 if last else 0)):
+            t = s / steps
+            ut = _unit(target(t))
+            if last:
+                if s < steps:
+                    per_step.append(u.copy())
+                    if s % (steps // n) == 0:
+                        out[s // (steps // n)] = u.copy()
+                if s in (0, steps):
+                    join.append(u.copy())
+                swing = max(swing, math.degrees(math.acos(min(1.0, max(-1.0, float(u @ ut))))))
+                if s == steps:
+                    break
+            h = dt * cycle_s
+            a_p = pivot(t, 2) / cycle_s ** 2
+            w_ref = np.cross(ut, target(t, 1) / cycle_s)
+            tau = np.cross(u * l_cm, g - a_p) + k * np.cross(u, ut) - c * (w - w_ref)
+            w = w + tau / inertia * h
+            w -= u * (w @ u)
+            ang = np.linalg.norm(w) * h
+            if ang > 1e-12:
+                ax = w / np.linalg.norm(w)
+                u = u * math.cos(ang) + np.cross(ax, u) * math.sin(ang) + ax * (ax @ u) * (1.0 - math.cos(ang))
+                u /= np.linalg.norm(u)
+            if clear is not None:
+                u = clear(t, u)
+    jump = math.degrees(math.acos(min(1.0, max(-1.0, float(join[0] @ join[1])))))
+    return out, per_step, swing, jump
+
+
+class Plume:
+    """The horse-hair plume from the spike's socket, in the team colour: two lengths of hair, each a damped
+    spherical pendulum (br_common.simulate_spear's equation) hanging from the end of the one above, its hang partly
+    carried by the head (PLUME_BODY), the rest plumb; looser than the barding's panels. One tuft, spreading out.
+    `simulate` over a looping cycle of head poses; `show` builds the mesh for one frame (the rider's armature
+    space: the object is parented to the review turntable, like the reins)."""
+
+    def __init__(self, sc, head_rest, socket, helmet):
+        self.sc = sc
+        co, _tr = hc.ac.world_mesh(helmet)                                     # the head's solid, from the helmet
+        radial = np.hypot(co[:, 0] - HEAD_AXIS[0], co[:, 1] - HEAD_AXIS[1])
+        heights = np.arange(co[:, 2].min(), co[:, 2].max() + 0.01, 0.01)
+        radii = [radial[np.abs(co[:, 2] - z) <= 0.01].max() if (np.abs(co[:, 2] - z) <= 0.01).any() else 0.0 for z in heights]
+        self.profile = (heights, np.array(radii) + HEAD_CLEAR)
+        inv = head_rest.inverted()
+        self.root_local = inv @ socket
+        self.rest_local = [inv.to_3x3() @ Vector(d).normalized() for d in PLUME_REST]
+        self.drop = [-Vector(d).normalized().z for d in PLUME_REST]            # each length's plumb share of its hang
+        self.head_rest = head_rest.copy()
+        self.L = PLUME_LINKS
+        self.mat = material("Cataphract_Plume_Team", (TEAM_BASE,) * 3)
+        self.mat["team_colour"] = 1.0                       # for the atlas's mask pass: this material is team colour
+        self.obj = br.mesh_object("Cataphract_Plume", bmesh.new(), self.mat)
+        self.obj["team_colour"] = 1.0
+        self.obj.parent = sc.tt
+        self.tint(TEAM_SAMPLE)
+
+    def tint(self, team):
+        """Show the plume in a team's colour as the game would (team_tint), or neutral (team None: the atlas's
+        colour pass, whose team mask then carries the colour)."""
+        rgb = team_tint(team) if team is not None else (TEAM_BASE,) * 3
+        self.mat.diffuse_color = tuple(rgb) + (1.0,)
+
+    def pose(self, head, down=(0.0, 0.0, -1.0)):
+        """For the Head bone's matrix (the rider's armature space): the root, the lengths' hangs (2,3) and the
+        head's motion from its rest pose (4,4), which carries the helmet's solid (self.profile)."""
+        r3 = head.to_3x3()
+        dn = Vector(down)
+        hangs = []
+        for d, share, drop in zip(self.rest_local, PLUME_BODY, self.drop):
+            carried = (r3 @ d).normalized()
+            horiz = carried - dn * carried.dot(dn)
+            horiz = horiz.normalized() if horiz.length > 1e-6 else Vector((0.0, 1.0, 0.0))
+            plumb = horiz * math.sqrt(max(0.0, 1.0 - drop * drop)) + dn * drop
+            hangs.append(list((carried * share + plumb * (1.0 - share)).normalized()))
+        return np.array(head @ self.root_local), np.array(hangs), np.array(head @ self.head_rest.inverted())
+
+    def _out_of(self, p, end, motion):
+        """The direction from p toward `end` turned so the length (points along it) stays out of the helmet's
+        solid (carried by `motion`, 4x4), each inside point pushed out radially from the axis; None if clear."""
+        inv = np.linalg.inv(motion)
+        L = np.linalg.norm(end - p)
+        u = (end - p) / L
+        moved = False
+        for _ in range(3):
+            worst = None
+            for f in (0.35, 0.7, 1.0):
+                e = inv[:3, :3] @ (p + u * L * f) + inv[:3, 3]                 # the point in the rest pose
+                allowed = float(np.interp(e[2], *self.profile, left=0.0, right=0.0))
+                d = e[:2] - np.array(HEAD_AXIS)
+                dist = float(np.linalg.norm(d))
+                if dist < allowed:
+                    d = d / dist if dist > 1e-6 else np.array([0.0, 1.0])
+                    q = np.array([HEAD_AXIS[0] + d[0] * allowed, HEAD_AXIS[1] + d[1] * allowed, e[2]])
+                    cand = _unit(motion[:3, :3] @ q + motion[:3, 3] - p)
+                    if worst is None or cand @ u < worst @ u:
+                        worst = cand
+            if worst is None:
+                break
+            u, moved = worst, True
+        return u if moved else None
+
+    def _clear(self, root, u, motion):
+        """Keep each length's end out of the head's solid (the end pushed out, the length kept)."""
+        p, u = root, u.copy()
+        for i, L in enumerate(self.L):
+            moved = self._out_of(p, p + u[i] * L, motion)
+            if moved is not None:
+                u[i] = moved
+            p = p + u[i] * L
+        return u
+
+    def simulate(self, heads, cycle_s, down=(0.0, 0.0, -1.0)):
+        """The plume over a looping cycle of Head matrices, the upper length first (hanging from the socket), then
+        the lower (from the upper's end). Returns per sample the lengths' directions ((2,3) lists) and a report:
+        the largest swing from the hang, the largest step between samples and the jump where the loop joins (deg)."""
+        frames = [self.pose(hd, down) for hd in heads]
+        n = len(frames)
+        root, hang, motion = (cycle_fit([f[i] for f in frames]) for i in range(3))
+        L1, L2 = self.L
+
+        def clear1(t, u):
+            moved = self._out_of(root(t), root(t) + u * L1, motion(t))
+            return u if moved is None else moved
+        up1, steps1, sw1, j1 = _swing(root, lambda t, o=0: hang(t, o)[0], L1, PLUME_HZ[0], cycle_s, n, down, clear1)
+        end = cycle_fit([root(s / PHYS_STEPS) + u * L1 for s, u in enumerate(steps1)])
+
+        def clear2(t, u):
+            moved = self._out_of(end(t), end(t) + u * L2, motion(t))
+            return u if moved is None else moved
+        up2, _s2, sw2, j2 = _swing(end, lambda t, o=0: hang(t, o)[1], L2, PLUME_HZ[1], cycle_s, n, down, clear2)
+        out = [[list(a), list(b)] for a, b in zip(up1, up2)]
+        step = max(math.degrees(math.acos(min(1.0, max(-1.0, float(np.array(a[i]) @ np.array(b[i]))))))
+                   for a, b in zip(out, out[1:] + out[:1]) for i in range(2))
+        return out, {"swing_deg_max": round(max(sw1, sw2), 1), "loop_join_deg": round(max(j1, j2), 3),
+                     "step_deg_max": round(step, 1)}
+
+    def show(self, head, dirs=None, down=(0.0, 0.0, -1.0)):
+        """Build the plume for the Head matrix: its lengths along `dirs` (simulated) or hanging still. The hair is
+        one tuft, gathered at the socket and spreading sideways toward its end (PLUME_SPREAD: its half width and
+        half depth at the root, the joint and the end)."""
+        root, hangs, motion = self.pose(head, down)
+        u = self._clear(root, _unit(np.array(dirs if dirs is not None else hangs, dtype=float)), motion)
+        up = np.array(head.to_3x3().col[1])
+        up /= np.linalg.norm(up)
+        L1, L2 = self.L
+        joint = root + u[0] * L1
+        pts = [root, root + u[0] * L1 * 0.5, joint, joint + u[1] * L2 * 0.5, joint + u[1] * L2]
+        size = np.array(PLUME_SPREAD)
+        sizes = [size[0], 0.5 * (size[0] + size[1]), size[1], 0.5 * (size[1] + size[2]), size[2]]
+        bm_ = bmesh.new()
+        rings = []
+        for j, q in enumerate(pts):
+            along = _unit(pts[min(j + 1, 4)] - pts[max(j - 1, 0)])
+            side = np.cross(along, up)
+            side = _unit(side) if np.linalg.norm(side) > 1e-6 else np.array([1.0, 0.0, 0.0])
+            depth = _unit(np.cross(side, along))
+            rw, rd = sizes[j]
+            rings.append([bm_.verts.new(tuple(q + side * rw * math.cos(a) + depth * rd * math.sin(a)))
+                          for a in np.linspace(0.0, 2 * math.pi, 10, endpoint=False)])
+        for r0, r1 in zip(rings, rings[1:]):
+            for k in range(10):
+                bm_.faces.new((r0[k], r0[(k + 1) % 10], r1[(k + 1) % 10], r1[k]))
+        for ring, q in ((rings[0], pts[0]), (rings[-1], pts[-1])):
+            c = bm_.verts.new(tuple(q))
+            for k in range(10):
+                bm_.faces.new((ring[k], ring[(k + 1) % 10], c))
+        bm_.normal_update()
+        br.replace_mesh(self.obj, bm_)
+        return u
 
 
 # --------------------------------------------------------------------------- the stage
@@ -492,7 +848,15 @@ class Stage:
         self.bit = {s: head_rest.inverted() @ (head_rest @ Vector((0.0, 0.85 * sc.horse.data.bones["Head"].length, 0.0))
                                                + Vector((s * 0.05, 0.0, -0.04))) for s in (1, -1)}
         self.calib = {}
-        self.body = list(sc.body)
+        # the helmet's point, plume and mail veil: own props on the rider's Head bone (Sol's outfit is only read)
+        rider_head = sc.rig.matrix_world @ sc.rig.data.bones["Head"].matrix_local
+        self.spike, socket = build_spike(bpy.data.objects["Byzantine_Fitted_Helmet"], rider_head)
+        self.veil = build_veil()
+        for o in (self.spike, self.veil):
+            br.parent_keep(o, sc.rig, "Head")
+        self.plume = Plume(sc, rider_head, socket, bpy.data.objects["Byzantine_Fitted_Helmet"])
+        self.body = list(sc.body) + [self.spike, self.veil]
+        self._phys = {}
 
     # the targets, in the saddle frame S
     def weapon(self, S, fam, roll, point=None, direction=None):
@@ -669,10 +1033,30 @@ class Stage:
         return {"weapon": w, "pennant": self.pennant_frame(w, S, swing) if fam == "B" else None, "reins": reins,
                 "fam": fam}
 
+    def gait_physics(self, action):
+        """The barding's panels and the plume swinging over a gait's loop (its 32 samples, 0.8 s), cached:
+        {"skirt": angles per sample, "plume": directions per sample, "report": both simulations' reports}.
+        The plume rides the head as the seat carries it (the same in both families)."""
+        if action not in self._phys:
+            sc = self.sc
+            hps, skins = [], []
+            for k in range(GAIT_SAMPLES):
+                hps.append(self.horse_pose(action, k))
+                skins.append(self.skirt.skin())
+            saddles = [br.saddle_frame(hp, self.s0, self.torso_rest) for hp in hps]
+            absorb = br.absorb_pitch(saddles)
+            heads = [self.rider.body(S, absorb=th, digits=self.digits)[0].m["Head"].copy() for S, th in zip(saddles, absorb)]
+            skirt, rs = self.skirt.simulate(hps, skins, br.CYCLE_S)
+            plume, rp = self.plume.simulate(heads, br.CYCLE_S)
+            self._phys[action] = {"skirt": skirt, "plume": plume, "report": {"skirt": rs, "plume": rp}}
+        return self._phys[action]
+
     def show(self, action, frame, pose, props, rear=None):
         """Pose the scene: the horse at `frame` of `action` (or, with action None, `frame` = its bones' basis),
-        the rider, the weapon, the pennant, the reins, and the barding's skirt (props["skirt"]: its simulated hem
-        points, Skirt.simulate; without them it hangs still, clear of the legs)."""
+        the rider, the weapon, the pennant, the reins, the barding's skirt and the helmet's plume. The skirt and
+        the plume take props["skirt"] / props["plume"] (simulated: Skirt.simulate, Plume.simulate); at a gait's
+        own samples (GAIT_ACTIONS, frame 0-31) the cached gait_physics; otherwise they hang still, the skirt
+        clear of the legs and the ground."""
         sc = self.sc
         if action is None:
             self.set_horse(frame)
@@ -681,7 +1065,15 @@ class Stage:
         if rear is not None:
             sc.horse_tt.matrix_basis = rear
         bm.apply_rider(sc, pose)
-        self.skirt.show({pb.name: pb.matrix.copy() for pb in sc.horse.pose.bones}, props.get("skirt"), hc.GROUND_Z)
+        skirt, plume = props.get("skirt"), props.get("plume")
+        if (skirt is None or plume is None) and action in GAIT_ACTIONS and float(frame).is_integer() \
+                and 0 <= int(frame) < GAIT_SAMPLES:
+            phys = self.gait_physics(action)
+            self.horse_pose(action, frame)                      # (the simulation posed the horse through its loop)
+            skirt = phys["skirt"][int(frame)] if skirt is None else skirt
+            plume = phys["plume"][int(frame)] if plume is None else plume
+        self.skirt.show({pb.name: pb.matrix.copy() for pb in sc.horse.pose.bones}, skirt, hc.GROUND_Z)
+        self.plume.show(pose.m["Head"], plume)
         fam = props["fam"]
         self.mace.hide_render = fam != "A"
         self.lance.hide_render = self.pennant.hide_render = fam != "B"
@@ -694,12 +1086,21 @@ class Stage:
         bpy.context.view_layer.update()
 
     def objects(self):
-        return ([self.sc.horse_mesh, self.barding, self.skirt.obj, self.tack, self.mace, self.lance, self.pennant, self.reins]
-                + self.body)
+        return ([self.sc.horse_mesh, self.barding, self.skirt.obj, self.tack, self.mace, self.lance, self.pennant, self.reins,
+                 self.plume.obj] + self.body)
 
     def barding_objects(self):
         """The barding: its shell and its skirt (for crossing checks)."""
         return [self.barding, self.skirt.obj]
+
+    def team_objects(self):
+        """What the atlas's mask pass must mark as team colour (their materials carry team_colour = 1): the plume.
+        Render them with team_colour(None) for the atlas's colour pass."""
+        return [self.plume.obj]
+
+    def team_colour(self, team=TEAM_SAMPLE):
+        """The plume in a team's colour as the game would show it (reviews), or neutral (None: the atlas)."""
+        self.plume.tint(team)
 
     def gait_probes(self, actions, samples=(0, 8, 16, 24)):
         sc = self.sc

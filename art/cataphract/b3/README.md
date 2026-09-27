@@ -14,25 +14,58 @@ family B's lance is the Border Rider's spear stretched to 3.3 m, with a swallow-
 (no team colour).
 
 **Barding** (author, 2026-09-27: "hang long over the flanks and the front with a parting on the back side
-for the tail and behind", with basic, semi-rigid physics). Lamellar in rows of steel plates (8 cm, 4.6 px at
-57.37 px/m) on dark lines, in two parts:
+for the tail and behind"; "It will need basic physics, semi-rigid"). Lamellar in rows of steel plates
+(8 cm, 4.6 px at 57.37 px/m) on dark lines, in two parts:
 - **The shell** (`build_barding`): 12 mm off the horse's neck, body and haunches, deforming with it. It is
   open under the saddle and behind the hindquarters (behind y 0.56 m, below 1.20 m); level tops are plain.
-- **The skirt** (`Skirt`): hangs from a top line 3.5 cm off the skin round the flanks and the chest, 1.01-1.17 m
-  up. The hem is at **0.55 m, about the knees** (front knee 0.48 m, hock 0.54 m), flaring 4 cm, with a
-  leather edge. The rows continue the shell's. Each flank's skirt ends at the side of the hindquarters,
-  level with the root of the tail, so the back is **parted**: the tail and the hindquarters are free, with no
-  panel under the tail.
-- **Movement:** each of the skirt's 63 columns is a chain of 7 stiff links (the lamellar's laced rows). Each
-  column's top rides the skin, using the nearest skin vertices' bone weights. In a looping state
-  (`Skirt.simulate`), every node is a damped spring (2.5 Hz) toward the column's straight hang, half
-  carried by the body and half hanging plumb. The links keep their length, neighbouring columns stay
-  together, and the legs push the nodes out. The legs' bones are capsules sized from the horse's mesh.
-  The thighs sit under the shell and are far fatter than a capsule, so they push only past each node's
-  rest clearance.
-- **Without a simulation:** `Stage.show` hangs the skirt still, clear of the legs and above the ground.
-  This is what the other states get until they pass `props["skirt"]`. `Stage.barding_objects()` lists the
-  shell and the skirt for crossing checks.
+- **The skirt** (`Skirt`): 12 flat, rigid lamellar panels: 4 down each flank, 4 round the chest. Each hangs by
+  its top edge from a line 3.5 cm off the skin round the flanks and the chest, 1.01-1.17 m up. The hems are
+  at **0.55 m, about the knees** (front knee 0.48 m, hock 0.54 m), flaring 4 cm, with a leather edge. The
+  rows continue the shell's. Neighbouring panels overlap by 3 cm, every other one a little further out.
+  Each flank's skirt ends at the side of the hindquarters, level with the root of the tail, so the back is
+  **parted**: the tail and the hindquarters are free, with no panel under the tail. Where a panel hangs over
+  the skin at rest (the shoulders, the hips), it flares out to clear it (10-14 deg).
+- **Physics** (`Skirt.simulate`): semi-rigid. Each panel stays flat and swings on the hinge along its top
+  edge, which rides the skin (the nearest skin vertices' bone weights). The swing is the Border Rider's
+  slung-spear pendulum (`br_common.simulate_spear`) held to the hinge's axis. A damped spring (3 Hz,
+  damping 0.4) pulls the panel toward its hang as the body carries it; gravity and the hinge's acceleration
+  make it lag and sway, and it settles. The frequency sits above the gaits' second harmonic (2.5 Hz), so
+  the loops do not ring.
+- **Collision:** the horse's own skin pushes the panels out. At every sample, the horse's evaluated
+  vertices within a panel's reach must lie 1.5 cm behind it. Every vertex behind a flat panel keeps every
+  face behind it, so the legs can never pass through. A panel pushed out loses the speed that drove it in.
+- **Loops:** a gait's drive is its 32 samples fitted as one periodic curve (`br_common.smooth_cycle`), run
+  8 times round; the last cycle is kept, so it joins without a jump (measured: 0.0 deg).
+- **Without a simulation:** at a gait's own samples `Stage.show` takes the cached `Stage.gait_physics`.
+  Otherwise it hangs the panels still, out past the skin and above the ground, until a state passes
+  `props["skirt"]`. `Stage.barding_objects()` lists the shell and the skirt for crossing checks.
+
+**Helmet** (author, 2026-09-27: "give it a point with a team colored horse-hair plume with physics as well";
+"The cataphracts face should be covered by the chainmail skirt on the helmet"). Own props on the rider's
+Head bone; Sol's outfit is only read:
+- **The point** (`build_spike`): a 10 cm steel spike on the crown, along the head's axis, with the plume's
+  socket at its tip.
+- **The mail veil** (`build_veil`): a mail curtain round the front of the head, from the helmet's rim to
+  below the chin, overlapping the helmet's own mail at the sides, in the outfit's mail texture at its
+  density. Two narrow eye slits, 4.6 x 1.8 cm each. It rides the head and has no physics.
+- **The plume** (`Plume`): one tuft of horse-hair from the socket, spreading toward its end, in two lengths
+  (15 + 17 cm). Each length is the same pendulum (a ball joint, not hinged) hanging from the end of the one
+  above. The upper length is sprung from the socket (2.2 Hz), the lower is loose (1.0 Hz), both damped at
+  0.6 against spring and gravity together. Each length's hang is partly carried by the head, the rest
+  plumb. Points along each length stay outside the helmet: its shape is a solid of revolution measured
+  from the helmet's mesh, plus 3 cm. Loops as the barding's.
+- **Team colour:** see `runtime/preview/HOPLITE_TEAM_COLOUR.md`. The game's shader multiplies the sprite by
+  (1 - m) + m x team, where m is the mask's red x 0.76.
+  - The plume's material `Cataphract_Plume_Team` and its object carry the custom property `team_colour = 1`;
+    `Stage.team_objects()` lists it.
+  - `Stage.team_colour(None)` renders it neutral (albedo 0.67, the Hoplite's cloth). That is the atlas's
+    colour pass.
+  - `Stage.team_colour(rgb)` renders it as the game would tint it (`team_tint`). The reviews use the game's
+    palette 1 (red).
+  - **The atlas step must keep it:** render the plume neutral, write its pixels into the mask's red (255,
+    then x 0.76 as the Hoplite's), and pack with `--preserve-team-colour --team-mask-strength 0.76`.
+    Today's atlases zero the team mask (`render_unit_sprites.py` writes alpha-only masks), which would show
+    the plume neutral grey.
 
 **Seat and hands:** the Border Rider's calibrated seat, stirrups and chest bounce
 (`art/border_rider/data/mounted.json`, imported read only). The fists ride 80 % of the chest's bounce. Reins
@@ -57,25 +90,33 @@ butt ahead of the right foot.
 | Wrists from straight, rein / mace hand (A) | 4.1 / 2.7 deg | 4.6 / 2.6 deg |
 | Wrists from straight, rein / lance hand (B) | 4.1 / 8.2 deg | 4.6 / 8.3 deg |
 | Arms short of their targets; feet off the treads | 0 mm | 0 mm |
-| Weapon crossing the horse or barding; the rider (fist left out) | 0; 0 | 0; 0 |
+| Weapon crossing the horse or barding (A; B) | 0; 0 | 0; 14 (the lance's butt and the right shoulder's panel) |
+| Weapon crossing the rider (fist left out) or the helmet's point and veil; hands through the veil | 0; 0; 0 | 0; 0; 0 |
 | Horse legs through the skirt, every sample (triangle pairs) | 0 in 32 of 32 | 0 in 32 of 32 |
-| The skirt's largest swing from its hang | 25 deg | 44 deg |
-| Horse skin under the shell (haunch, chest) through the skirt's top edge | up to 16 | up to 38 |
-| Rider's legs pressing the barrel / the shell / the skirt (triangle pairs) | 318 / 270 / 658 | 320 / 278 / 735 |
+| The panels: largest swing from their hang; largest step between samples; the loop's join | 18 deg; 6.5 deg; 0.0 deg | 58 deg; 12.7 deg; 0.0 deg |
+| The plume: largest swing from its hang; step; join; through the helmet or rider | 43 deg; 7.4 deg; 0.0 deg; 0 | 45 deg; 12.7 deg; 0.0 deg; 0 |
+| Horse skin under the shell (haunch, chest) through the panels' top edges | up to 82 | up to 80 |
+| Rider's legs pressing the barrel / the shell / the skirt (triangle pairs) | 318 / 270 / 472 | 320 / 278 / 477 |
 
 The rider's legs press the barrel as in the Border Rider's ride. His feet hang over the skirt's upper edge
-and press into it, as a rider's legs press on barding. The skin under the shell that reaches the skirt's
-top edge has the shell over it, so no bare skin shows.
+and press into it, as a rider's legs press on barding. The skin under the shell that reaches the panels' top
+edges has the shell over it, so no bare skin shows. In the gallop the right shoulder's panel, pushed out by
+the right foreleg, swings into the butt of family B's lance. That needs the lance's butt moved back, or the
+lance made a stop for the panel, before the gallop is re-rendered.
 
-**Review:** `review/cat_walk_sheet.png` and `review/cat_gallop_sheet.png` (families A and B, phases and
-x frames, three-quarter view and the game camera at facings 1 and 3), each with a movie at game timing
-(`review/cat_<gait>_game_timing_40fps.mp4`: family A's cycle three times, then family B's).
-`review/cat_barding_compare.png` sets the walk's phase 0 before and after the long barding side by side,
-including the game camera from behind (facing 7).
+**Review:**
+- `review/cat_walk_sheet.png` and `review/cat_gallop_sheet.png`: families A and B, phases and x frames, the
+  three-quarter view and the game camera at facings 1 and 3.
+- Each has a movie at game timing, `review/cat_<gait>_game_timing_40fps.mp4`: family A's cycle three times,
+  then family B's.
+- `review/cat_barding_compare.png`: the walk's phase 0 before (the short caparison) and after, side by side,
+  including the game camera from behind (facing 7).
+- `review/cat_helmet_look.png`: the helmet's point, plume and veil, close up and at game scale.
 
-The walk is rendered with the long barding; so far that is the only state re-rendered, as a look check.
-The gallop's sheet and movie, the idle's and the celebrate's still show the short caparison until the
-author has seen the walk. `CAT_GAITS=walk` renders only the walk; both gaits are always checked.
+The walk is rendered with the panels and the helmet; so far that is the only state re-rendered, as a look
+check. The gallop's sheet and movie, the idle's and the celebrate's still show the short caparison without
+the helmet's props until the author has seen the walk. `CAT_GAITS=walk` renders only the walk; both gaits
+are always checked.
 
 ## 2. Idle
 
