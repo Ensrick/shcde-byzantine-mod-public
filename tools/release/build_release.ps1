@@ -251,6 +251,21 @@ function New-Export([string]$commit, [string]$root, [string[]]$paths) {
     # Loose git-ignored files: the Hoplite voice pack (ByzantinePreview's installer checks it
     # against the committed WAVs) and the Border Rider's editor picture (a crop of our own render).
     foreach ($name in 'audio\HopliteVoices.dat', 'audio\HopliteVoices.json', 'units\BorderRider\button.png') { $copied.Add((Copy-LiveFile $root $name)) }
+    # The Border Rider's horse coats, when the commit does not carry them and every coat was made
+    # from the commit's base horse atlas (its manifest's SHA-256); otherwise they stay out.
+    $coats = Join-Path $liveOut 'units\BorderRider\coats'
+    $base = Join-Path $root "$outRel\units\BorderRider\body_horse_archer\manifest.json"
+    if ((Test-Path -LiteralPath $coats) -and (Test-Path -LiteralPath $base) -and
+        -not (Test-Path -LiteralPath (Join-Path $root "$outRel\units\BorderRider\coats"))) {
+        $baseSha = Get-Sha $base
+        $made = @(Get-ChildItem -LiteralPath $coats -Recurse -File -Filter 'manifest.json' |
+            ForEach-Object { [string](Read-Json $_.FullName).horseCoat.sourceAtlasSha256 })
+        if ($made.Count -gt 0 -and -not ($made | Where-Object { $_.ToUpperInvariant() -ne $baseSha })) {
+            Copy-Tree $coats (Join-Path $root "$outRel\units\BorderRider\coats") -Verify
+            $copied.Add("$outRel\units\BorderRider\coats")
+        }
+        else { Write-Host "Border Rider coats left out of the $($commit.Substring(0, 10)) export: they were made from another base horse atlas." }
+    }
 
     # Pins: files from an earlier published release, byte for byte.
     $pinned = New-Object System.Collections.Generic.List[string]
@@ -355,6 +370,7 @@ $unitsPlugin = $plugins[0]
 $previewPlugin = $plugins[1]
 $pluginsRoot = Join-Path $package 'BepInEx\plugins'
 $catCoats = Test-Path -LiteralPath (Join-Path $pluginsRoot 'ByzantineUnits\units\Cataphract\coats')
+$riderCoats = Test-Path -LiteralPath (Join-Path $pluginsRoot 'ByzantinePreview\units\BorderRider\coats')
 $alertTrack = Test-Path -LiteralPath (Join-Path $pluginsRoot 'ByzantinePreview\units\Hoplite\body_pikeman_alert')
 
 # 5. Gates: only reviewed art, only verified and credited models ---------------------------------
@@ -488,9 +504,14 @@ $teamNote = if ($withoutColour.Count -eq 0) { 'Every unit shows team colour; che
 # 6. README and credits, audit, zip --------------------------------------------------------------
 $thirdParty = @($modelUse.Keys | Where-Object { $_ -ne 'quaternius' })
 $extraSteps = @()
-if ($catCoats) {
-    $extraSteps += "9. Cataphracts come in four horse colours (bay, black, iron grey and chestnut). Every four`n" +
-        '   Cataphracts a player gets use each colour once, in a shuffled order.'
+if ($catCoats -and $riderCoats) {
+    $extraSteps += "9. Cataphracts and Border Riders come in four horse colours (bay, black, iron grey and chestnut).`n" +
+        '   For each of the two units, every four a player gets use each colour once, in a shuffled order.'
+}
+elseif ($catCoats -or $riderCoats) {
+    $who = if ($catCoats) { 'Cataphracts' } else { 'Border Riders' }
+    $extraSteps += "9. $who come in four horse colours (bay, black, iron grey and chestnut). Every four`n" +
+        "   $who a player gets use each colour once, in a shuffled order."
 }
 if ($alertTrack) { $extraSteps += "$(9 + $extraSteps.Count). Idle Hoplites should look to the right and then to the left (their alert idle)." }
 $changesFile = Join-Path $PSScriptRoot "changes\$tag.md"
@@ -637,10 +658,11 @@ $info = [ordered]@{
     release = $tag; zip = $zipName; zipBytes = $zipBytes; zipSha256 = $zipSha; files = $packaged.Count; unpackedBytes = $unpackedBytes
     commit = $commitHash; previewCommit = $previewHash; commitDate = $commitDate.ToString('o'); scriptExtender = $seVersion; bepInEx = $bepInExVersion
     plugins = @($plugins | ForEach-Object { [ordered]@{ name = $_.Name; version = $_.Version; commit = $_.Commit; files = $_.Files; lastChange = $_.LastChange; offlineChecks = $_.Checks } })
-    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; varangianVoices = $varangianVoices; readmeInZip = $ReadmeName; creditsInZip = $CreditsName
+    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; borderRiderCoats = $riderCoats; varangianVoices = $varangianVoices; readmeInZip = $ReadmeName; creditsInZip = $CreditsName
     liveArtCopied = @($export.Copied); pinnedFrom = $(if ($pins) { $pinSet.release } else { $null }); pinnedFiles = @($export.Pinned); atlasesVerified = $export.Atlases
     reviewedArtFiles = $art.Count; models = [ordered]@{}; teamColour = @($teamColour | ForEach-Object { [ordered]@{ atlas = $_.Atlas; red = $_.Red; manifest = $_.Manifest } })
-    leftOut = @('SpearAudio\SpearImpacts.dat', 'units\BorderRider\coats', 'StrongholdStaticPreview')
+    leftOut = @(@('SpearAudio\SpearImpacts.dat', 'StrongholdStaticPreview') + $(if (-not $riderCoats) { 'units\BorderRider\coats' }) +
+        $(if (-not $varangianVoices) { 'VarangianVoices.dat' }) | Where-Object { $_ })
 }
 foreach ($model in ($modelUse.Keys | Sort-Object)) { $info.models[$model] = @($modelUse[$model]).Count }
 Write-Text (Join-Path $out 'build-info.json') ($info | ConvertTo-Json -Depth 6)

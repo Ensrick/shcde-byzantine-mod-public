@@ -59,7 +59,8 @@ releases ship the repo-root `CREDITS.md`.
 
 - `SpearAudio\SpearImpacts.dat`: crops of four downloaded WAVs whose generator and licence are not
   recorded (`art/sfx/README.md`); it also changes stock Spearmen, Pikemen and Camel Lancers.
-- The Border Rider's four horse coats: built from an uncommitted base atlas.
+- The Border Rider's four horse coats, unless every coat's manifest names the build commit's base
+  horse atlas (its `horseCoat.sourceAtlasSha256`); v0.1.0-dev.1 left them out for that reason.
 - `StrongholdStaticPreview` (the Imperial Garrison and Ruins add-on): not in git. Its four arch
   sprites are renders of an image-to-3D model whose input image is unrecorded, and its current
   Garrison sprite was an AI edit that took a stock in-game screenshot as an input image (the
