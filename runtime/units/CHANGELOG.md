@@ -1,5 +1,17 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.19 (2026-09-27)
+
+- Fire Siphoner art rebuilt in metal brass (carrier-measure's atlas from icon-helper's ee02fc2,
+  with the render-time look of 102abb9): a polished brass helmet, a softer brass coat and the thin
+  B2 arrow in the arrow death. 1,256 frames + 128 in-betweens, every block complete (walk, melee,
+  throw, idle and the three deaths); a new editor button from the new art.
+- This is the Fire Siphoner's first identity atlas, so it now loads from
+  `identity_units\FireSiphoner` instead of the older `units\FireSiphoner` build, which stays in
+  place unused.
+- No team colour on the Fire Siphoner (the checks decode 0 red mask pixels, matching the manifest).
+- All six units now carry their rebuilt art. No code change.
+
 ## 0.1.18 (2026-09-27)
 
 - Icon Bearer art rebuilt in metal brass (carrier-measure's atlas from icon-helper's 31d946b): a
