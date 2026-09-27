@@ -64,10 +64,11 @@ from profile preference during this late read.
 
 ## Local build and package status
 
-The code compiles and is connected. It remains inactive until a complete
-private atlas exists under `runtime/preview/out/units/Lord/body_lord/` and is
-included in an optional local preview package. The existing Lord entry in
-PreviewCatalog remains disabled as a carrier-wide route.
+The code compiles and is connected. The complete 1,936-frame private atlas and
+60×60 Options portrait are staged under `runtime/preview/out/units/Lord/` for
+the optional local preview package. They have not been installed or tested in
+game. The existing Lord entry in PreviewCatalog remains disabled as a
+carrier-wide route.
 
 `install.ps1` defaults to Hoplite, with an optional `-Units Hoplite,Lord` path
 after the Lord atlas and portrait are built. No live install or game launch was
@@ -80,7 +81,10 @@ Build and validate the model and atlas as described in
 [art/lord/README.md](../../art/lord/README.md). The offline Lord policy checks
 run with `dotnet run --project runtime/preview/lord-checks/LordChecks.csproj -c Release`.
 The shared preview checks validate page hashes and exact Lord slot completeness
-whenever the local output folder exists.
+whenever the local output folder exists. The packed candidate passed the
+all-frame alpha, pivot and pixel audit, 85 Lord policy checks, and shared
+PreviewChecks. The death block's tighter 123 px maximum width versus the
+stock 153 px is a rough-art difference, not a missing frame.
 
 Before release, a local in-game QA pass still needs to check player switching
 from stock to Byzantine and back, save/reload, all four registered AI packages,

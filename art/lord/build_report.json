@@ -1,0 +1,44 @@
+{
+  "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+  "model": "imperial purple tunic, crimson mantle, gold circlet and collar, Byzantine spathion",
+  "slot_contract": {
+    "primary": 1680,
+    "alternates": 256,
+    "total": 1936,
+    "action_frames": {
+      "Lord_Rough_Calm_Walk": 32,
+      "Lord_Rough_Armed_Walk": 32,
+      "Lord_Rough_Greet": 48,
+      "Lord_Rough_Melee": 70,
+      "Lord_Rough_Defeat": 28,
+      "Lord_Rough_Inspect": 30
+    }
+  },
+  "actions": {
+    "Lord_Rough_Calm_Walk": {
+      "frames": 32,
+      "max_body_rotation_step_deg": 18.58
+    },
+    "Lord_Rough_Armed_Walk": {
+      "frames": 32,
+      "max_body_rotation_step_deg": 38.16
+    },
+    "Lord_Rough_Greet": {
+      "frames": 48,
+      "max_body_rotation_step_deg": 6.67
+    },
+    "Lord_Rough_Melee": {
+      "frames": 70,
+      "max_body_rotation_step_deg": 34.1
+    },
+    "Lord_Rough_Defeat": {
+      "frames": 28,
+      "max_body_rotation_step_deg": 26.04
+    },
+    "Lord_Rough_Inspect": {
+      "frames": 30,
+      "max_body_rotation_step_deg": 8.0
+    }
+  },
+  "visibility": "Call set_gear(sample.held_sword, sample.dropped_sword) before rendering each slot."
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "byzantine_preview_assets/1",
+  "unit": "Lord",
+  "file": "body_lord",
+  "normal": 1680,
+  "alternate": 256,
+  "frames": 1936,
+  "pages": [
+    {
+      "name": "page0.png",
+      "mask": "page0_m.png",
+      "width": 4096,
+      "height": 4096,
+      "sha256": "B80A5BD38E365CDAF6AFC34045670257C72E72A845FD1C83AF738789D95BB3FA",
+      "maskSha256": "5F75D5FE628D984D0DF0815CD5E5C97689AA3A307C109D016EBDA378134BDD84"
+    }
+  ],
+  "framesSha256": "D144078998EED6B118769A79E4C0CE344173BF29DA74FA94735D3C9A3EF146A1",
+  "teamColour": "none (mask red zeroed)",
+  "source": {
+    "blend": "art/lord/Lord_Rough.blend",
+    "blendSha256": "E595A7B879A5865A49323E7FB5FDE8BF8968BE7520615ADB8A969DFAE9F484C7",
+    "rawManifestSha256": "43D26AB3DA9C224A4A21C5A46498896EF5177461CA4D557E9E123FB1B8C51775"
+  },
+  "camera": {
+    "canvas": [
+      256,
+      256
+    ],
+    "pivot_px_bottom_left": [
+      128,
+      80
+    ],
+    "pixels_per_m": 72,
+    "pixels_per_unit": 64,
+    "elevation_deg": 30,
+    "facing_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+}
