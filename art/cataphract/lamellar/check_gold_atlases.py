@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 from recolor_lamellar import (COATS, COMPOSITOR, MASK_RENDERER, MATERIAL_ID_PASS, REPO,
-                              read_rows, sha)
+                              read_rows, recipe_sha, sha)
 
 
 def check(source_root, gold_root):
@@ -34,7 +34,7 @@ def check(source_root, gold_root):
         for name, path in (("materialIdPass", MATERIAL_ID_PASS), ("maskRenderer", MASK_RENDERER),
                            ("compositor", COMPOSITOR)):
             assert new["lamellar"][name] == path
-            assert new["lamellar"][name + "Sha256"] == sha(REPO / path)
+            assert new["lamellar"][name + "Sha256"] == recipe_sha(REPO / path)
         assert new["framesFrom"] == old["framesFrom"]
         assert new["framesFrom"]["walk_A"] == new["framesFrom"]["walk_B"] == 256
         assert new["framesFrom"]["melee_A"] == new["framesFrom"]["melee_B"] == 144

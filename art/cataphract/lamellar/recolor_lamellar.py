@@ -28,6 +28,11 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest().upper()
 
 
+def recipe_sha(path):
+    """Hash script text as LF, independent of Git's Windows checkout endings."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest().upper()
+
+
 def colourize(beauty: Image.Image, ids: Image.Image,
               team_mask: Image.Image | None = None) -> Image.Image:
     """Muted gold with original shading; team-colour pixels stay exact."""
@@ -120,8 +125,8 @@ def raw_keys(raw_root, mask_root, unit):
         assert proof["schema"] == "cataphract_lamellar_masks/1"
         assert proof["unit"] == raw_unit and proof["block"] == block
         assert proof["sourceFramesSha256"] == sha(path), f"stale material IDs: {block}"
-        assert proof["materialIdPassSha256"] == sha(REPO / MATERIAL_ID_PASS), f"stale ID recipe: {block}"
-        assert proof["maskRendererSha256"] == sha(REPO / MASK_RENDERER), f"stale renderer: {block}"
+        assert proof["materialIdPassSha256"] == recipe_sha(REPO / MATERIAL_ID_PASS), f"stale ID recipe: {block}"
+        assert proof["maskRendererSha256"] == recipe_sha(REPO / MASK_RENDERER), f"stale renderer: {block}"
         assert tuple(proof["ids"]) == IDS
         assert proof["frames"] == len(source["frames"])
         assert proof["size"] == [384, 384]
@@ -214,9 +219,9 @@ def build(args):
         shutil.copy2(base / "frames.tsv", destination / "frames.tsv")
         updated = dict(manifest, pages=pages, lamellar={
             "finish": "gold", "sourceAtlasSha256": sha(base / "manifest.json"),
-            "materialIdPass": MATERIAL_ID_PASS, "materialIdPassSha256": sha(REPO / MATERIAL_ID_PASS),
-            "maskRenderer": MASK_RENDERER, "maskRendererSha256": sha(REPO / MASK_RENDERER),
-            "compositor": COMPOSITOR, "compositorSha256": sha(REPO / COMPOSITOR),
+            "materialIdPass": MATERIAL_ID_PASS, "materialIdPassSha256": recipe_sha(REPO / MATERIAL_ID_PASS),
+            "maskRenderer": MASK_RENDERER, "maskRendererSha256": recipe_sha(REPO / MASK_RENDERER),
+            "compositor": COMPOSITOR, "compositorSha256": recipe_sha(REPO / COMPOSITOR),
             "changedRgbPixels": changed})
         (destination / "manifest.json").write_text(json.dumps(updated, indent=1) + "\n", encoding="utf-8")
         assert changed > 10000, (coat, changed)

@@ -8,7 +8,7 @@ import numpy as np
 from PIL import Image
 
 from recolor_lamellar import (IDS, MATERIAL_ID_PASS, MASK_RENDERER, REPO,
-                              check_live_source, sha)
+                              check_live_source, recipe_sha, sha)
 
 
 _source_hashes = {}
@@ -25,8 +25,8 @@ def check(raw_root, mask_root, block):
     assert tuple(proof["ids"]) == IDS and proof["size"] == [384, 384]
     assert proof["frames"] == len(raw["frames"])
     assert proof["sourceFramesSha256"] == sha(source)
-    assert proof["materialIdPassSha256"] == sha(REPO / MATERIAL_ID_PASS)
-    assert proof["maskRendererSha256"] == sha(REPO / MASK_RENDERER)
+    assert proof["materialIdPassSha256"] == recipe_sha(REPO / MATERIAL_ID_PASS)
+    assert proof["maskRendererSha256"] == recipe_sha(REPO / MASK_RENDERER)
     totals = np.zeros(3, dtype=np.int64)
     expected = set()
     for frame in raw["frames"]:

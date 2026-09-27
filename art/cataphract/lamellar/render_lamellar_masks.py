@@ -40,6 +40,11 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest().upper()
 
 
+def recipe_sha(path):
+    """Hash script text as LF, independent of Git's Windows checkout endings."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest().upper()
+
+
 def main():
     args = parse()
     args.out = args.out.resolve()
@@ -80,8 +85,8 @@ def main():
             assert len(records) == len(raw["frames"]), (block, len(records), len(raw["frames"]))
             index = {"schema": "cataphract_lamellar_masks/1", "unit": cat.UNIT,
                      "block": block, "sourceFramesSha256": sha(raw_json),
-                     "materialIdPassSha256": sha(HERE / "material_mask.py"),
-                     "maskRendererSha256": sha(Path(__file__).resolve()),
+                     "materialIdPassSha256": recipe_sha(HERE / "material_mask.py"),
+                     "maskRendererSha256": recipe_sha(Path(__file__).resolve()),
                      "ids": list(material_mask.IDS), "frames": len(records),
                      "size": [cfg["canvas"]["width"], cfg["canvas"]["height"]]}
             (output / "mask_manifest.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")

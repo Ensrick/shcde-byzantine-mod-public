@@ -90,7 +90,9 @@ and works with either candidate. Re-run the mask pass
 whenever the selected model, poses, source frame records, camera, or mask
 recipe changes; an old pass is rejected by the compositor. Each gold manifest
 records the SHA256 of its source steel manifest and the exact material-ID,
-mask-renderer, and recolor scripts. The checker rejects stale or copied steel
+mask-renderer, and recolor scripts. Script hashes normalize CRLF to LF so
+they match a clean Git export on Windows and other platforms. The checker
+rejects stale or copied steel
 art even if it sits under `gold/coats`; it also requires every steel coat to
 point at the sibling selected base atlas.
 The material-mask checker can also validate one sealed block before the full
