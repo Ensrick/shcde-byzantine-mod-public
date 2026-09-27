@@ -17,7 +17,7 @@ Each applies once renders of it ship with the mod.
 | "Recurve Bow" | formidabelt (https://www.cgtrader.com/designers/formidabelt) | https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc | CGTrader Royalty Free License (No AI) | The Sentinel's bow and arrows: the bow in his hand, the arrow he draws and the arrows in his quiver, rendered into the unit's sprites |
 | "Magpie" | Tom McGrath (https://sketchfab.com/TomMcGrath) | https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859 | Sketchfab Free Standard | The Vanguard's sword, rendered into the unit's sprites |
 | "Kite Shield / Каплевидный Щит" | mypPi (https://sketchfab.com/mypPi) | https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Vanguard's kite shield, rendered into the unit's sprites |
-| "Medieval mace, shield and helmet." | sheffrator (https://sketchfab.com/sheffrator) | https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Cataphract's helmet with its face mask and scale aventail, rendered into the unit's sprites |
+| "Medieval mace, shield and helmet." | sheffrator (https://sketchfab.com/sheffrator) | https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Cataphract's helmet with its face mask and scale aventail, and his long teardrop shield, rendered into the unit's sprites |
 | "Basic Medieval Axe" | iedalton (https://sketchfab.com/iedalton) | https://sketchfab.com/3d-models/basic-medieval-axe-70cb38e6c10d492896218f0886dcd263 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Sentinel's hand axe, rendered into the unit's sprites |
 | "Viking lamellar armor" | nordwar (https://sketchfab.com/nordwar) | https://sketchfab.com/3d-models/viking-lamellar-armor-297c2536534c4045aa0be028d10d39d4 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's armour from head to toe on all three of his loadouts: helmet, lamellar coat, gambeson, trousers and boots, rendered into the unit's sprites |
 
@@ -69,12 +69,19 @@ Our changes to mypPi's kite shield:
 - slung on the unit's back, shown without its arm straps.
 
 Our changes to sheffrator's helmet:
-- only the helmet used, not the set's mace or shield;
+- the set's helmet and shield used (the shield's own list is below), not its mace;
 - its sculpted horse-tail removed: our own team-coloured horse-hair plume hangs from its finial instead;
 - rescaled to 1.05 times and fitted to the rider's head;
 - its scale aventail lengthened at the back and flared toward its hem, so it clears the head and covers the
   nape;
 - a steel colour made from its ambient-occlusion map (it has no colour map), with its normal map kept.
+
+Our changes to sheffrator's shield:
+- the two long loose straps hanging down its back, and the small keeper at the end of one, removed;
+- rescaled to 1.30 m from point to top and carried on the rider's left arm;
+- its painted face turned a neutral grey that the game tints in the team's colour;
+- a steel colour for its boss, rim clips and rivets and a leather colour for its back and straps, made from its
+  ambient-occlusion map (it has no colour map), with its normal map kept.
 
 Our changes to iedalton's axe:
 - rescaled to 0.80 m;

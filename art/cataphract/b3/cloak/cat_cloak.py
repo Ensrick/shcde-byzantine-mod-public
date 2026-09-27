@@ -14,10 +14,12 @@ damping; distance constraints along the rows and the columns (it does not stretc
 and over every second node (bending stiffness); friction where it rests. Colliders, measured at every sample of a
 state: the rider's back and shoulders as depth fields seen from behind and from above, carried by his chest; the
 horse, its barding (shell and skirt), the saddle and the rider's legs as a height field seen from above, carried by
-the horse's back; the ground; the weapon and the plume as capsules, and in a death the helmet. A spring holds the
-cloth near its drape at rest as the body carries it (SHAPE_HZ). Loops (walk, gallop, idle, melee) run LOOP_CYCLES times round and
-keep the last, so they join (as the barding's panels); a death runs in order from a settled start, so the cloak
-falls with him.
+the horse's back; the ground; the weapon and the plume as capsules, and in a death the helmet. With the shield
+(cat_shield.py) the board is a collider too: its outline in its plane and the depth from its boss to its straps, a
+node inside that (with PLATE_CLEAR round it) goes out the nearest way, in front of it, behind it or past its rim, so
+the cloak's left edge drapes behind or over it. A spring holds the cloth near its drape at rest as the body carries it
+(SHAPE_HZ). Loops (walk, gallop, idle, melee) run LOOP_CYCLES times round and keep the last, so they join (as the
+barding's panels); a death runs in order from a settled start, so the cloak falls with him.
 """
 
 import math
@@ -44,6 +46,8 @@ SEG = 0.065                     # m between rows: 1.17 m from the shoulders to t
 HEM_SPAN = 1.0                  # m across the hem (the top row is the neckline, about 0.52 m round the shoulders)
 THICK = 0.008                   # the wool's thickness (a solidify modifier)
 CLEAR = 0.02                    # m: the cloth's middle stays this far off every surface (its faces sag between nodes)
+PLATE_CLEAR = 0.04              # m: off the shield's board, faces and rim: a face from a node behind it to one past
+                                # its rim then clears the corner between them
 NECK_OFF = 0.02                 # m: the pins off the coat
 STIFF = {"stretch": 1.0, "shear": 0.7, "bend": 0.08}
 ITER, OMEGA = 8, 1.0            # constraint passes per step; Jacobi relaxation
@@ -145,9 +149,16 @@ class Cloak:
     """The cloak on a cat_common.Stage: its mesh and brooch (parented to the review turntable, so every facing
     carries them; vertex positions in the turntable's space), its pins, its colliders and its simulations."""
 
-    def __init__(self, st):
+    def __init__(self, st, shield=None):
         self.st, self.sc = st, st.sc
         sc = self.sc
+        self.shield = shield
+        if shield is not None:                             # the board's outline: each edge's outward normal and offset
+            P = np.asarray(shield.outline, dtype=float)
+            E = np.roll(P, -1, axis=0) - P
+            nrm = np.stack([E[:, 1], -E[:, 0]], axis=1)
+            nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
+            self.edge_n, self.edge_d = nrm, (nrm * P).sum(axis=1)
         # the flat cloth: a trapezoid, the neckline at the top, HEM_SPAN at the bottom
         self.n = ROWS * COLS
         self.idx = np.arange(self.n).reshape(ROWS, COLS)
@@ -161,6 +172,8 @@ class Cloak:
         self._pins()
         self._layout()
         self._helmet_capsule()
+        if shield is not None:                             # the drape at rest with the shield's rein fist (the same
+            self.ref = shield.ref                          # chest, collarbones and head: the pins ride as they did)
         # the horse's back at rest, for the height field's frame
         sc.horse_rest()
         bpy.context.view_layer.update()
@@ -168,8 +181,12 @@ class Cloak:
         # the drape at rest: settled under gravity on the rider and the horse at rest; the shape the cloth sways about
         self.rest_back = None
         st.show("Idle", 0.0, self.ref, st.props(self.ref, st.horse_pose("Idle", 0.0), st.s0, "A", None))
+        plate = None
+        if shield is not None:
+            plate = shield.matrix(self.ref, st.s0)
+            shield.show(plate)
         bpy.context.view_layer.update()
-        s = self.sample(self.ref, None)
+        s = self.sample(self.ref, None, plate=plate)
         X = self.simulate([s], 0.1, loop=False, settle=REST_SETTLE_S)[0][0]
         ib, ih = np.linalg.inv(s["d_back"]), np.linalg.inv(s["d_horse"])
         self.rest_back = X @ ib[:3, :3].T + ib[:3, 3]
@@ -356,11 +373,12 @@ class Cloak:
                                     @ Vector((0.0, 0.0, 1.0)).rotation_difference(n).to_matrix().to_4x4())
 
     # ------------------------------------------------------------------------------------------ colliders
-    def sample(self, pose, weapon=None, helmet=False):
+    def sample(self, pose, weapon=None, helmet=False, plate=None):
         """What the cloth meets at one sample, as the scene now stands (posed, turntable at facing 3): the pins; the
         back's depth field (from behind, in the chest's rest frame) and the horse's height field (from above, in its
         back's rest frame), each with the frame carrying it; the capsules of the weapon and the plume, and with
-        `helmet` (a death, where the cloak can fly over his head) the helmet's."""
+        `helmet` (a death, where the cloak can fly over his head) the helmet's; with the shield, its matrix `plate`
+        (kept without its scale, as a rigid frame for the fit between samples)."""
         sc, st = self.sc, self.st
         d_back = np.array(pose.m["spine_03"] @ self.ref.m["spine_03"].inverted())
         m_horse = np.array(sc.horse.matrix_world @ sc.horse.pose.bones["Torso2"].matrix)
@@ -386,8 +404,12 @@ class Cloak:
             a, b, r = self.helmet_cap
             head = pose.m["Head"]
             caps += [(head @ a, head @ b, r)]
+        rigid = None
+        if plate is not None and self.shield is not None:
+            rigid = np.array(plate @ Matrix.Scale(1.0 / self.shield.scale, 4))
         return {"pins": self.pins(pose), "d_back": d_back, "d_horse": d_horse, **fields,
-                "caps": np.array([[list(a), list(b), [r, 0.0, 0.0]] for a, b, r in caps]), "pose": pose}
+                "caps": np.array([[list(a), list(b), [r, 0.0, 0.0]] for a, b, r in caps]), "pose": pose,
+                "plate": rigid}
 
     @staticmethod
     def _field(tree, d, key):
@@ -423,9 +445,41 @@ class Cloak:
         return {"grid": out, "g0": (a0, b0), "h": h, "axes": spec["axes"], "band": spec["band"]}
 
     # ------------------------------------------------------------------------------------------ the dynamics
-    def _collide(self, X, s0, s1, w, d_back, d_horse, caps, contact, moved):
-        """Push the free nodes out of the fields (blended between the two samples around this moment), the capsules
-        and the ground; mark the nodes pushed and add each push to `moved` (so it gives the node no speed)."""
+    def _plate(self, X, R, contact, moved):
+        """Push the free nodes out of the shield at rigid frame R (sample(): the model's units times its scale): out
+        of its outline in its plane (x, z) and the depth it spans (y), PLATE_CLEAR round both, the nearest way: in
+        front of it, behind it or past its rim."""
+        sh = self.shield
+        s = sh.scale
+        inv = np.linalg.inv(R)
+        L = (X @ inv[:3, :3].T + inv[:3, 3]) / s
+        c = PLATE_CLEAR / s
+        dist = L[:, [0, 2]] @ self.edge_n.T - self.edge_d        # per edge: + outside its line
+        out, k = dist.max(axis=1), dist.argmax(axis=1)
+        y0, y1 = sh.y_range
+        hit = (self.inv > 0) & (out < c) & (L[:, 1] > y0 - c) & (L[:, 1] < y1 + c)
+        if not hit.any():
+            return X
+        i = np.where(hit)[0]
+        ways = np.stack([L[i, 1] - (y0 - c), (y1 + c) - L[i, 1], c - out[i]])   # in front, behind, past the rim
+        way = np.argmin(ways, axis=0)
+        Lh = L[i].copy()
+        Lh[way == 0, 1] = y0 - c
+        Lh[way == 1, 1] = y1 + c
+        r = way == 2
+        nk = self.edge_n[k[i][r]]
+        Lh[r, 0] += nk[:, 0] * ways[2, r]
+        Lh[r, 2] += nk[:, 1] * ways[2, r]
+        new = (Lh * s) @ R[:3, :3].T + R[:3, 3]
+        moved[i] += new - X[i]
+        X[i] = new
+        contact[i] = True
+        return X
+
+    def _collide(self, X, s0, s1, w, d_back, d_horse, caps, contact, moved, plate=None):
+        """Push the free nodes out of the fields (blended between the two samples around this moment), the capsules,
+        the shield and the ground; mark the nodes pushed and add each push to `moved` (so it gives the node no
+        speed)."""
         for d, key in ((d_back, "back"), (d_back, "shoulders"), (d_horse, "top")):
             f0, f1 = s0[key], s1[key]
             ia, ib, ic = f0["axes"]
@@ -457,6 +511,8 @@ class Cloak:
                 moved[hit] += new - X[hit]
                 X[hit] = new
                 contact |= hit
+        if plate is not None and self.shield is not None:
+            X = self._plate(X, plate, contact, moved)
         low = X[:, 2] < hc.GROUND_Z + CLEAR
         low &= self.inv > 0
         if low.any():
@@ -512,6 +568,8 @@ class Cloak:
         backs = _frame_fit([s["d_back"] for s in samples], loop)
         horses = _frame_fit([s["d_horse"] for s in samples], loop)
         caps = _points_fit([s["caps"] for s in samples], loop)
+        plates = (_frame_fit([s["plate"] for s in samples], loop)
+                  if all(s.get("plate") is not None for s in samples) else None)
         dt = 1.0 / STEPS_PER_S
         if X0 is not None:
             X = np.array(X0, dtype=float)
@@ -545,6 +603,7 @@ class Cloak:
             moved = np.zeros_like(X)
             s0, s1, w = around(t)
             db, dh, cp = backs(t), horses(t), caps(t)
+            pl = plates(t) if plates is not None else None
             if spring:                                     # toward the drape at rest, as the body carries it
                 target = ((self.rest_back @ db[:3, :3].T + db[:3, 3]) * share
                           + (self.rest_horse @ dh[:3, :3].T + dh[:3, 3]) * (1.0 - share))
@@ -552,7 +611,7 @@ class Cloak:
             for _ in range(2):
                 X = self._constrain(X)
                 X[top] = pins(t)
-                X = self._collide(X, s0, s1, w, db, dh, cp, contact, moved)
+                X = self._collide(X, s0, s1, w, db, dh, cp, contact, moved, pl)
             Xp += moved                                    # a push moves the node; it does not throw it
             if contact.any():
                 keep = math.exp(-FRICTION * dt)

@@ -101,8 +101,8 @@
    ],
    "physics": {
     "join_mm": 0.0,
-    "largest_step_mm": 808.9,
-    "resting_share": 0.177
+    "largest_step_mm": 805.9,
+    "resting_share": 0.171
    },
    "crossings_max": {
     "horse": 0,
@@ -111,10 +111,11 @@
     "tack": 0,
     "plume": 0,
     "weapon": 0,
-    "helmet": 171,
-    "torso": 150,
+    "helmet": 184,
+    "torso": 86,
     "arms": 0,
-    "legs": 0
+    "legs": 0,
+    "shield": 0
    },
    "lowest_above_ground_m_min": 0.016
   },
@@ -250,9 +251,9 @@
     ]
    ],
    "physics": {
-    "join_mm": 17.7,
-    "largest_step_mm": 108.3,
-    "resting_share": 0.104
+    "join_mm": 23.9,
+    "largest_step_mm": 108.1,
+    "resting_share": 0.105
    },
    "crossings_max": {
     "horse": 0,
@@ -265,9 +266,10 @@
     "torso": 0,
     "arms": 0,
     "legs": 0,
-    "pennon": 0
+    "pennon": 0,
+    "shield": 0
    },
-   "lowest_above_ground_m_min": 1.046
+   "lowest_above_ground_m_min": 1.042
   },
   "idle_A": {
    "frames": [
@@ -321,9 +323,9 @@
     ]
    ],
    "physics": {
-    "join_mm": 5.0,
-    "largest_step_mm": 8.4,
-    "resting_share": 0.14
+    "join_mm": 1.7,
+    "largest_step_mm": 8.9,
+    "resting_share": 0.148
    },
    "crossings_max": {
     "horse": 0,
@@ -335,9 +337,10 @@
     "helmet": 0,
     "torso": 0,
     "arms": 0,
-    "legs": 0
+    "legs": 0,
+    "shield": 0
    },
-   "lowest_above_ground_m_min": 1.139
+   "lowest_above_ground_m_min": 1.14
   },
   "melee_A": {
    "frames": [
@@ -415,9 +418,9 @@
     ]
    ],
    "physics": {
-    "join_mm": 1.2,
-    "largest_step_mm": 211.3,
-    "resting_share": 0.085
+    "join_mm": 1.6,
+    "largest_step_mm": 211.5,
+    "resting_share": 0.088
    },
    "crossings_max": {
     "horse": 0,
@@ -429,9 +432,10 @@
     "helmet": 0,
     "torso": 48,
     "arms": 0,
-    "legs": 0
+    "legs": 0,
+    "shield": 0
    },
-   "lowest_above_ground_m_min": 1.14
+   "lowest_above_ground_m_min": 1.142
   },
   "melee_B": {
    "frames": [
@@ -509,8 +513,8 @@
     ]
    ],
    "physics": {
-    "join_mm": 16.9,
-    "largest_step_mm": 205.2,
+    "join_mm": 16.4,
+    "largest_step_mm": 205.7,
     "resting_share": 0.103
    },
    "crossings_max": {
@@ -524,9 +528,10 @@
     "torso": 22,
     "arms": 0,
     "legs": 0,
-    "pennon": 0
+    "pennon": 0,
+    "shield": 0
    },
-   "lowest_above_ground_m_min": 1.125
+   "lowest_above_ground_m_min": 1.126
   },
   "walk_A": {
    "frames": [
@@ -660,9 +665,9 @@
     ]
    ],
    "physics": {
-    "join_mm": 6.9,
-    "largest_step_mm": 49.7,
-    "resting_share": 0.158
+    "join_mm": 3.0,
+    "largest_step_mm": 49.2,
+    "resting_share": 0.157
    },
    "crossings_max": {
     "horse": 0,
@@ -674,28 +679,415 @@
     "helmet": 0,
     "torso": 0,
     "arms": 0,
-    "legs": 0
+    "legs": 0,
+    "shield": 0
    },
-   "lowest_above_ground_m_min": 1.0
+   "lowest_above_ground_m_min": 0.999
+  }
+ },
+ "shield": {
+  "carry": {
+   "along": 0.75,
+   "out": 0.12,
+   "normal": [
+    1.0,
+    -0.3,
+    0.1
+   ],
+   "up": [
+    0.0,
+    -0.02,
+    1.0
+   ],
+   "length": 1.3,
+   "hand": [
+    0.18,
+    0.0,
+    -0.05
+   ],
+   "swivel": -105.0,
+   "turn": 0.5
+  },
+  "every_group": {
+   "celebrate_A": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.684,
+    "lower_third_clear_m_min": {
+     "horse": 0.1782,
+     "shell": 0.1878,
+     "skirt": 0.1468
+    },
+    "rein_arm": {
+     "frames_holding": 12,
+     "wrist_deg_max": 12.9,
+     "short_mm_max": 37.8
+    }
+   },
+   "celebrate_B": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "pennon": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.693,
+    "lower_third_clear_m_min": {
+     "horse": 0.1784,
+     "shell": 0.191,
+     "skirt": 0.1467
+    },
+    "rein_arm": {
+     "frames_holding": 12,
+     "wrist_deg_max": 10.9,
+     "short_mm_max": 28.3
+    }
+   },
+   "death_A": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "reins": 0,
+     "cloak": 0,
+     "blood": 0
+    },
+    "lowest_above_ground_m_min": -0.0,
+    "lower_third_clear_m_min": {},
+    "rein_arm": {
+     "frames_holding": 8,
+     "wrist_deg_max": 12.9,
+     "short_mm_max": 24.3
+    },
+    "drop": {
+     "let_go_after_phase": 8,
+     "throw_m_per_s": 3.0,
+     "throw_aim_deg": 0.0,
+     "arm_speed_m_per_s": 3.07,
+     "crossings_after": 0,
+     "rests_at_m": [
+      0.71,
+      -1.26
+     ]
+    }
+   },
+   "death_B": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "arrow": 0,
+     "reins": 0,
+     "cloak": 0,
+     "blood": 0
+    },
+    "lowest_above_ground_m_min": 0.0,
+    "lower_third_clear_m_min": {},
+    "rein_arm": {
+     "frames_holding": 4,
+     "wrist_deg_max": 21.3,
+     "short_mm_max": 45.8
+    },
+    "drop": {
+     "let_go_after_phase": 4,
+     "throw_m_per_s": 2.5,
+     "throw_aim_deg": 0.0,
+     "arm_speed_m_per_s": 0.71,
+     "crossings_after": 0,
+     "rests_at_m": [
+      1.78,
+      -0.25
+     ]
+    }
+   },
+   "gallop_A": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.667,
+    "lower_third_clear_m_min": {
+     "horse": 0.1579,
+     "shell": 0.188,
+     "skirt": 0.0064
+    },
+    "rein_arm": {
+     "frames_holding": 32,
+     "wrist_deg_max": 13.0,
+     "short_mm_max": 39.5
+    }
+   },
+   "gallop_B": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "pennon": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.667,
+    "lower_third_clear_m_min": {
+     "horse": 0.1579,
+     "shell": 0.188,
+     "skirt": 0.0064
+    },
+    "rein_arm": {
+     "frames_holding": 32,
+     "wrist_deg_max": 13.0,
+     "short_mm_max": 39.5
+    }
+   },
+   "idle_A": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.704,
+    "lower_third_clear_m_min": {
+     "horse": 0.1783,
+     "shell": 0.1912,
+     "skirt": 0.1458
+    },
+    "rein_arm": {
+     "frames_holding": 12,
+     "wrist_deg_max": 11.0,
+     "short_mm_max": 28.7
+    }
+   },
+   "idle_B": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "pennon": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.704,
+    "lower_third_clear_m_min": {
+     "horse": 0.1783,
+     "shell": 0.1912,
+     "skirt": 0.1458
+    },
+    "rein_arm": {
+     "frames_holding": 12,
+     "wrist_deg_max": 11.0,
+     "short_mm_max": 28.7
+    }
+   },
+   "melee_A": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.689,
+    "lower_third_clear_m_min": {
+     "horse": 0.0876,
+     "shell": 0.1096,
+     "skirt": 0.0648
+    },
+    "rein_arm": {
+     "frames_holding": 18,
+     "wrist_deg_max": 24.7,
+     "short_mm_max": 89.9
+    }
+   },
+   "melee_B": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "pennon": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.685,
+    "lower_third_clear_m_min": {
+     "horse": 0.1249,
+     "shell": 0.1413,
+     "skirt": 0.0865
+    },
+    "rein_arm": {
+     "frames_holding": 18,
+     "wrist_deg_max": 26.1,
+     "short_mm_max": 70.3
+    }
+   },
+   "walk_A": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.63,
+    "lower_third_clear_m_min": {
+     "horse": 0.1696,
+     "shell": 0.1929,
+     "skirt": 0.0785
+    },
+    "rein_arm": {
+     "frames_holding": 32,
+     "wrist_deg_max": 11.6,
+     "short_mm_max": 25.4
+    }
+   },
+   "walk_B": {
+    "crossings_max": {
+     "horse": 0,
+     "shell": 0,
+     "skirt": 0,
+     "tack": 0,
+     "plume": 0,
+     "weapon": 0,
+     "helmet": 0,
+     "torso": 0,
+     "arms": 0,
+     "legs": 0,
+     "pennon": 0,
+     "reins": 0,
+     "cloak": 0
+    },
+    "lowest_above_ground_m_min": 0.63,
+    "lower_third_clear_m_min": {
+     "horse": 0.1696,
+     "shell": 0.1929,
+     "skirt": 0.0785
+    },
+    "rein_arm": {
+     "frames_holding": 32,
+     "wrist_deg_max": 11.6,
+     "short_mm_max": 25.4
+    }
+   }
+  },
+  "cloak_crossings_max": {
+   "celebrate_A": 0,
+   "celebrate_B": 0,
+   "death_A": 0,
+   "death_B": 0,
+   "gallop_A": 0,
+   "gallop_B": 0,
+   "idle_A": 0,
+   "idle_B": 0,
+   "melee_A": 0,
+   "melee_B": 0,
+   "walk_A": 0,
+   "walk_B": 0
   }
  },
  "team_mask": {
   "now": {
    "teamColour": "source mask red attenuated",
    "teamMaskStrength": 0.76,
-   "teamMaskRedPixels": 1761
+   "teamMaskRedPixels": 2070
   },
   "cloak": {
    "teamColour": "source mask red attenuated",
    "teamMaskStrength": 0.76,
-   "teamMaskRedPixels": 27134
+   "teamMaskRedPixels": 45873
   }
  },
  "team_mask_checks": [
-  "PASS Cataphract/body_knight: team mask red in 1761 pixels across its mask pages; manifest 'source mask red attenuated', strength 0.76, teamMaskRedPixels 1761",
-  "RESULT art\\cataphract\\b3\\cloak\\_work\\now\\units\\Cataphract\\body_knight: team colour in 1761 pixels",
-  "PASS Cataphract/body_knight: team mask red in 27134 pixels across its mask pages; manifest 'source mask red attenuated', strength 0.76, teamMaskRedPixels 27134",
-  "RESULT art\\cataphract\\b3\\cloak\\_work\\cloak\\units\\Cataphract\\body_knight: team colour in 27134 pixels"
+  "PASS Cataphract/body_knight: team mask red in 2070 pixels across its mask pages; manifest 'source mask red attenuated', strength 0.76, teamMaskRedPixels 2070",
+  "RESULT C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\b3\\cloak\\_work\\now\\units\\Cataphract\\body_knight: team colour in 2070 pixels",
+  "PASS Cataphract/body_knight: team mask red in 45873 pixels across its mask pages; manifest 'source mask red attenuated', strength 0.76, teamMaskRedPixels 45873",
+  "RESULT C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\b3\\cloak\\_work\\cloak\\units\\Cataphract\\body_knight: team colour in 45873 pixels"
  ],
  "frames": {
   "idle, family A (mace), phase 1": [
@@ -707,12 +1099,14 @@
   "walk, family A (mace), phase 0": [
    "walk_A_p00_f1",
    "walk_A_p00_f3",
+   "walk_A_p00_f5",
    "walk_A_p00_f6",
    "walk_A_p00_f7"
   ],
   "gallop, family B (lance), phase 4": [
    "gallop_B_p04_f1",
    "gallop_B_p04_f3",
+   "gallop_B_p04_f5",
    "gallop_B_p04_f6",
    "gallop_B_p04_f7"
   ],
@@ -722,14 +1116,18 @@
    "melee_B_p08_f1",
    "melee_B_p08_f6"
   ],
-  "death A: thrown (12), down (16), lying (24)": [
+  "death A: the shield let go (11), thrown (12), down (16), lying (24)": [
+   "deathA_p11_f5",
    "deathA_p12_f1",
    "deathA_p16_f1",
    "deathA_p24_f1",
    "deathA_p24_f7"
   ]
  },
- "tint_frame": "walk_A_p00_f6",
+ "tint_frames": [
+  "walk_A_p00_f6",
+  "walk_A_p00_f5"
+ ],
  "palette": {
   "1": [
    0.8,

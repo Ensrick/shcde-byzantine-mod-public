@@ -1,12 +1,13 @@
-"""Compose the cloak's review sheet (system Python 3 with Pillow and numpy), after the renders, the finish, the test
-pack and the team mask check (README.md, "Rebuild the review"):
+"""Compose the review sheet of the cloak and the shield (system Python 3 with Pillow and numpy), after the renders, the
+checks, the finish, the test pack and the team mask check (README.md, "Rebuild the review"):
 
   py -3 art/cataphract/b3/cloak/cloak_sheet.py
 
 Reads _work/now/ and _work/cloak/ (render_identity_sprites.py's frames, finished by finish_sprites.py and packed by
-build_preview_assets.py with --preserve-team-colour --team-mask-strength 0.76), _work/checks/*.json (the cloak's
-checks from the same render processes), _work/teammask.txt (TeamMaskChecks on both test atlases) and
-_work/closeups/ (cloak_review.py). Writes review/cat_cloak_review.png and data/cloak.json.
+build_preview_assets.py with --preserve-team-colour --team-mask-strength 0.76), _work/checks/*.json (the checks of
+the sheet's groups from the same render processes), _work/checks_all/*.json (every group of both families,
+cloak_review.py), _work/teammask.txt (TeamMaskChecks on both test atlases) and _work/closeups/ (cloak_review.py).
+Writes review/cat_cloak_review.png and data/cloak.json.
 """
 import json
 import sys
@@ -27,14 +28,19 @@ STRENGTH = 0.76
 SCALE = 3
 GROUND, BG, TEXT, MUTED, ACCENT = (128, 112, 80), (20, 20, 22), (236, 236, 236), (172, 174, 180), (242, 196, 92)
 ROWS = [("idle, family A (mace), phase 1", ["idle_A_p01_f1", "idle_A_p01_f3", "idle_A_p01_f6", "idle_A_p01_f7"]),
-        ("walk, family A (mace), phase 0", ["walk_A_p00_f1", "walk_A_p00_f3", "walk_A_p00_f6", "walk_A_p00_f7"]),
-        ("gallop, family B (lance), phase 4", ["gallop_B_p04_f1", "gallop_B_p04_f3", "gallop_B_p04_f6",
-                                               "gallop_B_p04_f7"]),
+        ("walk, family A (mace), phase 0", ["walk_A_p00_f1", "walk_A_p00_f3", "walk_A_p00_f5", "walk_A_p00_f6",
+                                            "walk_A_p00_f7"]),
+        ("gallop, family B (lance), phase 4", ["gallop_B_p04_f1", "gallop_B_p04_f3", "gallop_B_p04_f5",
+                                               "gallop_B_p04_f6", "gallop_B_p04_f7"]),
         ("melee A (mace): the blow cocked back (4) and struck (8); melee B (lance): the thrust held (8)",
          ["melee_A_p04_f6", "melee_A_p08_f1", "melee_B_p08_f1", "melee_B_p08_f6"]),
-        ("death A: thrown (12), down (16), lying (24)", ["deathA_p12_f1", "deathA_p16_f1", "deathA_p24_f1",
-                                                         "deathA_p24_f7"])]
-TINT_KEY = "walk_A_p00_f6"
+        ("death A: the shield let go (11), thrown (12), down (16), lying (24)",
+         ["deathA_p11_f5", "deathA_p12_f1", "deathA_p16_f1", "deathA_p24_f1", "deathA_p24_f7"])]
+TINT_KEYS = ["walk_A_p00_f6", "walk_A_p00_f5"]
+CLOSE = [("back", "now", "from behind, now"), ("back", "cloak", "from behind, with the cloak and the shield"),
+         ("threequarter", "now", "three-quarter, now"), ("threequarter", "cloak", "three-quarter, with them"),
+         ("shield", "now", "his left side, now"), ("shield", "cloak", "the shield, palette 1 (red)"),
+         ("shield", "cloak_p2", "the shield, palette 2 (blue)")]
 
 
 def font(size, bold=False):
@@ -88,46 +94,62 @@ def pair(key, team):
     facing = key.rsplit("_f", 1)[1]
     d.text((2, 2), f"{key.rsplit('_f', 1)[0].replace('_p', ' phase ')}, facing {facing}", font=F_SMALL, fill=MUTED)
     d.text((2, 22), "now", font=F_SMALL, fill=ACCENT)
-    d.text((a.width + 8, 22), "with the cloak", font=F_SMALL, fill=ACCENT)
+    d.text((a.width + 8, 22), "with the cloak and shield", font=F_SMALL, fill=ACCENT)
     tile.alpha_composite(a, (0, 44))
     tile.alpha_composite(b, (a.width + 6, 44))
     return tile
 
 
+def load_checks(folder):
+    return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((WORK / folder).glob("*.json"))}
+
+
 def main():
-    checks = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((WORK / "checks").glob("*.json"))}
+    cl = load_checks("checks")                       # the sheet's groups, checked as rendered
+    every = dict(load_checks("checks_all"), **cl)     # every group of both families (the rendered ones as rendered)
     manifests = {w: json.loads((WORK / w / "units" / "Cataphract" / "body_knight" / "manifest.json").read_text(
         encoding="utf-8")) for w in ("now", "cloak")}
     teammask = (WORK / "teammask.txt").read_text(encoding="utf-8").splitlines()
     passed = [ln for ln in teammask if ln.startswith("PASS ")]
     red, blue = PALETTE[1], PALETTE[2]
+    n_frames = sum(len(keys) for _l, keys in ROWS)
     # the game-scale rows
-    blocks = []
-    for label, keys in ROWS:
-        tiles = [pair(k, red) for k in keys]
-        blocks.append((label, tiles))
-    # the team colour copies: one frame with the cloak, red and blue, and the mask
-    colour, mask = frame("cloak", TINT_KEY)
-    base = Image.fromarray(colour.astype(np.uint8), "RGBA")
-    box = crop_box([base])
-    tint_tiles = []
-    for name, im in (("palette 1 (red)", tinted(colour, mask, red)), ("palette 2 (blue)", tinted(colour, mask, blue)),
-                     ("as the atlas stores it (neutral)", base),
-                     ("team mask (red: team colour)", Image.fromarray(np.dstack([mask[:, :, 0], np.zeros_like(mask[:, :, 0]),
-                                                                                 np.zeros_like(mask[:, :, 0]),
-                                                                                 mask[:, :, 3]]).astype(np.uint8), "RGBA"))):
-        tint_tiles.append((name, on_ground(im.crop(box), 4)))
+    blocks = [(label, [pair(k, red) for k in keys]) for label, keys in ROWS]
+    # the team colour copies: frames with the cloak and the shield, red and blue, neutral and the mask
+    tint_rows = []
+    for key in TINT_KEYS:
+        colour, mask = frame("cloak", key)
+        base = Image.fromarray(colour.astype(np.uint8), "RGBA")
+        box = crop_box([base])
+        tiles = []
+        for name, im in (("palette 1 (red)", tinted(colour, mask, red)), ("palette 2 (blue)", tinted(colour, mask, blue)),
+                         ("as the atlas stores it (neutral)", base),
+                         ("team mask (red: team colour)", Image.fromarray(np.dstack(
+                             [mask[:, :, 0], np.zeros_like(mask[:, :, 0]), np.zeros_like(mask[:, :, 0]),
+                              mask[:, :, 3]]).astype(np.uint8), "RGBA"))):
+            tiles.append((name, on_ground(im.crop(box), 4)))
+        tint_rows.append((key, tiles))
     # the close-ups
-    close = [(f"{v} ({'now' if w == 'now' else 'with the cloak'})", Image.open(WORK / "closeups" / f"close_{v}_{w}.png")
-              .convert("RGBA")) for v in ("back", "threequarter") for w in ("now", "cloak")]
-    # notes, from the checks the render processes wrote
-    cl = checks
-    worst = {}
-    for g, c in cl.items():
+    close = [(label, Image.open(WORK / "closeups" / f"close_{v}_{w}.png").convert("RGBA")) for v, w, label in CLOSE]
+    # notes, from the checks
+    worst, sworst = {}, {}
+    for c in cl.values():
         for k, v in c["crossings_max"].items():
             worst[k] = max(worst.get(k, 0), v)
+    for c in every.values():
+        for k, v in c["shield"]["crossings_max"].items():
+            sworst[k] = max(sworst.get(k, 0), v)
+    cloak_shield = max(c["crossings_max"].get("shield", 0) for c in every.values())
     phys = {g: c["physics"] for g, c in cl.items()}
     cloth = next(iter(cl.values()))["cloth"]
+    carry = next(iter(cl.values()))["shield"]["carry"]
+    gallops = [c["shield"]["lower_third_clear_m_min"] for g, c in every.items() if g.startswith("gallop")]
+    skirt, horse = min(c["skirt"] for c in gallops), min(c["horse"] for c in gallops)
+    arm = {g: c["shield"]["rein_arm"] for g, c in every.items() if c["shield"]["rein_arm"]["frames_holding"]}
+    bent = max(arm, key=lambda g: arm[g]["wrist_deg_max"])
+    ride = max(a["wrist_deg_max"] for g, a in arm.items() if g.split("_")[0] in ("walk", "gallop", "idle"))
+    drops = {g[-1]: every[g]["shield"]["drop"] for g in ("death_A", "death_B") if g in every}
+    groups_all = sorted(every)
 
     def rider_at(g):
         """The worst frame's crossings with the rider's body and arms, and its phase."""
@@ -138,36 +160,68 @@ def main():
     quiet = [g.split("_")[0] for g in ("idle_A", "walk_A", "gallop_B") if rider_at(g)[0] == 0]
     ma, mb, da = rider_at("melee_A"), rider_at("melee_B"), rider_at("death_A")
     helm = cl["death_A"]["crossings_per_frame"]["helmet"]
+    shield_parts = [k for k in ("horse", "shell", "skirt", "tack", "reins", "weapon", "pennon", "plume", "helmet",
+                                "torso", "arms", "legs", "cloak", "arrow", "blood") if k in sworst]
+    names = {"shell": "barding shell", "skirt": "barding skirt", "tack": "saddle", "torso": "his body",
+             "arms": "his arms", "legs": "his legs", "blood": "the blood"}
+    land = cl["death_A"]["frames"][int(np.argmax(helm))][0]
+    if da[0] and da[1] == land:
+        death = (f"in death A as he lands (phase {land}), {da[0]} with his body and {max(helm)} with the aventail "
+                 "pressing the cloak's top")
+    else:
+        death = ((f"in death A {da[0]} with his body (phase {da[1]}); " if da[0] else "in death A none with his body; ")
+                 + f"as he lands (phase {land}) {max(helm)} with the aventail pressing the cloak's top")
     notes = [
         "The author: \"Can we give the cataphract a team colored cloak?\" A chlamys pinned by a gold brooch at the right "
         "shoulder, so the weapon arm stays free; it hangs from the shoulders down the back and over the cantle onto the "
         f"croup, {(cloth['ROWS'] - 1) * cloth['SEG']:.2f} m long and {cloth['HEM_SPAN']:.1f} m wide at the hem.",
-        "All the cloth is team colour, as the plume and the pennon: neutral (0.67) in the colour pass, red in the mask pass, "
-        f"packed with --preserve-team-colour --team-mask-strength 0.76. TeamMaskChecks on the two test atlases (20 frames "
-        f"each): now {manifests['now']['teamMaskRedPixels']:,} red mask pixels, with the cloak "
+        "And: \"it also had a long shield which I wanted for the Cataphract\": the long teardrop shield of sheffrator's "
+        f"set (whose helmet he wears), {carry['length']:.2f} m long, the longest that fits in 5 cm steps: at "
+        f"{carry['length'] + 0.05:.2f} m its point touches the barding's skirt at the horse's shoulder in the gallop; at "
+        f"{carry['length']:.2f} m its lower third clears the skirt by {skirt * 1000:.0f} mm and the horse by "
+        f"{horse * 100:.0f} cm in the gallop. It rides his left arm in every state: the rein fist moved out to his left, so the "
+        "forearm runs outside his thigh, the arm pad on the forearm, the face turned out and a little forward, the point "
+        "hanging out over the barding; the reins run to the moved fist. The lance stays couched under his right arm.",
+        "Team colour, as the plume, the pennon and the cloak: all the cloak's cloth and the shield's painted face, neutral "
+        "(0.67) in the colour pass and red in the mask pass, packed with --preserve-team-colour --team-mask-strength 0.76. "
+        "The shield's boss, rim clips and rivets are steel at the metal standard (metallic 0.9, roughness 0.3), its back "
+        "and straps leather; its colours are made from its ambient-occlusion map (it has no colour map), its normal map "
+        f"kept. TeamMaskChecks on the two test atlases ({n_frames} frames each): now "
+        f"{manifests['now']['teamMaskRedPixels']:,} red mask pixels, with the cloak and the shield "
         f"{manifests['cloak']['teamMaskRedPixels']:,}; {len(passed)} of 2 PASS (the mask pages agree with the manifests).",
         f"Cloth: semi-rigid, like the barding. {cloth['ROWS']} x {cloth['COLS']} nodes that do not stretch, stiff across and "
         f"a little against bending, damped, with friction where it rests; a {cloth['SHAPE_HZ']['both']:g} Hz spring holds it "
         "near its drape at rest as the rider's chest and the horse's back carry it, so it lags and sways. It rests on the "
-        "rider's back and shoulders, the cantle, the barding and the croup, and keeps off the weapon and the plume.",
+        "rider's back and shoulders, the cantle, the barding and the croup, and keeps off the weapon and the plume. The "
+        f"shield is one of its colliders ({cloth['PLATE_CLEAR'] * 100:.0f} cm round the board): its left edge drapes "
+        f"behind or over the shield, {cloak_shield} crossings between them in any frame of any group.",
         f"Loops as the barding's ({cloth['LOOP_CYCLES']} times round, the last kept): the idle settles (the hem moves at "
         f"most {phys['idle_A']['largest_step_mm']:.0f} mm between phases); walk {phys['walk_A']['largest_step_mm']:.0f} mm, "
         f"gallop {phys['gallop_B']['largest_step_mm']:.0f} mm, melee "
-        f"{max(phys['melee_A']['largest_step_mm'], phys['melee_B']['largest_step_mm']):.0f} mm. In a death it falls with "
-        "him: it streams behind as he is thrown, then lies spread on the ground beyond his head.",
-        f"Crossings (triangle pairs, worst frame; every frame of each group on this sheet): horse {worst.get('horse', 0)}, "
-        f"barding shell {worst.get('shell', 0)} and skirt {worst.get('skirt', 0)}, plume {worst.get('plume', 0)}, pennon "
-        f"{worst.get('pennon', 0)}, weapon {worst.get('weapon', 0)}, saddle {worst.get('tack', 0)}. With the rider: none in "
-        f"the {', '.join(quiet)}; in each melee one frame where his shoulder rises into the neckline ({ma[0]} at melee A "
-        f"phase {ma[1]}, {mb[0]} at melee B phase {mb[1]}); in death A as he lands (phase {da[1]}) {da[0]} with his back and "
-        f"{max(helm)} with the aventail pressing the cloak's top.",
+        f"{max(phys['melee_A']['largest_step_mm'], phys['melee_B']['largest_step_mm']):.0f} mm. In a death the cloak falls "
+        "with him: it streams behind as he is thrown, then lies spread on the ground beyond his head. The shield drops "
+        f"from his arm as he lets go of the reins (death A after phase {drops['A']['let_go_after_phase']}, B after "
+        f"{drops['B']['let_go_after_phase']}), flung out to his left ({drops['A']['throw_m_per_s']:.1f} and "
+        f"{drops['B']['throw_m_per_s']:.1f} m/s: the least throw that keeps it clear), and lies face up on the ground, "
+        "clear of the horse as it goes down.",
+        f"Crossings (triangle pairs, worst frame). The shield, every frame of every group of both families "
+        f"({len(groups_all)} groups: idle, walk, gallop, melee, celebrate, both deaths): "
+        f"{', '.join(f'{names.get(k, k)} {sworst[k]}' for k in shield_parts)}. The cloak, every frame of each group "
+        f"on this sheet: horse {worst.get('horse', 0)}, barding shell {worst.get('shell', 0)} and skirt "
+        f"{worst.get('skirt', 0)}, plume {worst.get('plume', 0)}, pennon {worst.get('pennon', 0)}, weapon "
+        f"{worst.get('weapon', 0)}, saddle {worst.get('tack', 0)}, shield {worst.get('shield', 0)}. With the rider: "
+        f"none in the {', '.join(quiet)}; in each melee one frame where his shoulder rises into the neckline ({ma[0]} at "
+        f"melee A phase {ma[1]}, {mb[0]} at melee B phase {mb[1]}); {death}.",
+        f"The rein arm with the shield: the wrist bends at most {arm[bent]['wrist_deg_max']:.0f} deg "
+        f"({bent.replace('_', ' ')}), at most {ride:.0f} deg in the ride and the idle.",
         "Opt-in and not in the game: new files only (art/cataphract/b3/cloak/); cat_common, the builders and the atlas's "
         "unit module are unchanged. Game scale: 57.37 px/m shown 3x, Cycles as the atlas renders it, in the game's "
         "palette 1 by its shader equation. Close-ups: Cycles, the sprite rig's light, 260 px/m."]
     # layout
     pad = 16
     width = max(sum(t.width for t in tiles) + pad * (len(tiles) + 1) for _l, tiles in blocks)
-    width = max(width, sum(t.width for _n, t in tint_tiles) + pad * 5, sum(im.width for _n, im in close) + pad * 5)
+    width = max(width, max(sum(t.width for _n, t in tiles) + pad * 5 for _k, tiles in tint_rows),
+                sum(im.width for _n, im in close) + pad * (len(close) + 1))
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     lines = []
     for n in notes:                                   # wrap each note to the sheet's width
@@ -183,11 +237,12 @@ def main():
         lines.append("")
     head_h = 60 + 22 * len(lines)
     rows_h = sum(max(t.height for t in tiles) + 40 for _l, tiles in blocks)
-    tint_h = max(t.height for _n, t in tint_tiles) + 70
+    tint_h = sum(max(t.height for _n, t in tiles) + 70 for _k, tiles in tint_rows)
     close_h = max(im.height for _n, im in close) + 70
     sheet = Image.new("RGBA", (width, head_h + rows_h + tint_h + close_h + 40), BG + (255,))
     d = ImageDraw.Draw(sheet)
-    d.text((pad, 14), "Cataphract: a team-coloured cloak, for the author's review", font=F_TITLE, fill=TEXT)
+    d.text((pad, 14), "Cataphract: a team-coloured cloak and the long teardrop shield, for the author's review",
+           font=F_TITLE, fill=TEXT)
     y = 60
     for ln in lines:
         d.text((pad, y), ln, font=F_BODY, fill=MUTED)
@@ -200,16 +255,17 @@ def main():
             sheet.alpha_composite(t, (x, y + 34))
             x += t.width + pad
         y += max(t.height for t in tiles) + 40
-    d.text((pad, y + 6), f"Team colour: {TINT_KEY.replace('_p', ' phase ').replace('_f', ', facing ')}, with the cloak, "
-                         "4x", font=F_HEAD, fill=ACCENT)
-    x = pad
-    for name, t in tint_tiles:
-        d.text((x, y + 36), name, font=F_SMALL, fill=MUTED)
-        sheet.alpha_composite(t, (x, y + 58))
-        x += t.width + pad
-    y += tint_h
-    d.text((pad, y + 6), "Close up: walk, family A, phase 0, from behind (facing 7) and the three-quarter view, "
-                         "palette 1", font=F_HEAD, fill=ACCENT)
+    for key, tiles in tint_rows:
+        d.text((pad, y + 6), f"Team colour: {key.replace('_p', ' phase ').replace('_f', ', facing ')}, with the cloak "
+                             "and the shield, 4x", font=F_HEAD, fill=ACCENT)
+        x = pad
+        for name, t in tiles:
+            d.text((x, y + 36), name, font=F_SMALL, fill=MUTED)
+            sheet.alpha_composite(t, (x, y + 58))
+            x += t.width + pad
+        y += max(t.height for _n, t in tiles) + 70
+    d.text((pad, y + 6), "Close up: walk, family A, phase 0: from behind (facing 7), the three-quarter view and his left "
+                         "side (facing 5), palette 1 unless named", font=F_HEAD, fill=ACCENT)
     x = pad
     for name, im in close:
         d.text((x, y + 36), name, font=F_SMALL, fill=MUTED)
@@ -223,9 +279,13 @@ def main():
     DATA.write_text(json.dumps({
         "groups": {g: {k: c[k] for k in ("frames", "physics", "crossings_max", "lowest_above_ground_m_min")}
                    for g, c in cl.items()},
+        "shield": {"carry": carry, "every_group": {
+            g: {k: c["shield"][k] for k in ("crossings_max", "lowest_above_ground_m_min", "lower_third_clear_m_min",
+                                            "rein_arm", "drop") if k in c["shield"]} for g, c in every.items()},
+            "cloak_crossings_max": {g: c["crossings_max"].get("shield", 0) for g, c in every.items()}},
         "team_mask": {w: {k: manifests[w][k] for k in ("teamColour", "teamMaskStrength", "teamMaskRedPixels")}
                       for w in ("now", "cloak")},
-        "team_mask_checks": teammask, "frames": {label: keys for label, keys in ROWS}, "tint_frame": TINT_KEY,
+        "team_mask_checks": teammask, "frames": {label: keys for label, keys in ROWS}, "tint_frames": TINT_KEYS,
         "palette": {"1": red, "2": blue}}, indent=1), encoding="utf-8")
     print("wrote", OUT, sheet.size, "and", DATA)
 

@@ -1,9 +1,10 @@
-# Cataphract: the team-coloured cloak (cataphract-helper, 2026-09-27, for the author's review)
+# Cataphract: the team-coloured cloak and the long teardrop shield (cataphract-helper, 2026-09-27, for the author's review)
 
-The author: "Can we give the cataphract a team colored cloak?" It is **opt-in and not in the game**: new files
-in this folder only. `cat_common.py`, the builders and the atlas's unit module (`runtime/preview/tools/
-unit_cataphract.py`) are unchanged, and no atlas input changes before the author's OK. The review sheet is
-`review/cat_cloak_review.png`, its numbers are in `data/cloak.json`.
+The author: "Can we give the cataphract a team colored cloak?", and of sheffrator's set: "it also had a long shield
+which I wanted for the Ctaphract" (DESIGN.md). Both are **opt-in and not in the game**: new files in this folder
+only. `cat_common.py`, the builders and the atlas's unit module (`runtime/preview/tools/unit_cataphract.py`) are
+unchanged, and no atlas input changes before the author's OK. The review sheet is `review/cat_cloak_review.png`,
+its numbers are in `data/cloak.json`.
 
 ## The cloak
 
@@ -18,8 +19,36 @@ unit_cataphract.py`) are unchanged, and no atlas input changes before the author
   --team-mask-strength 0.76`. `Cloak.tint(rgb)` shows it in a team's colour as the game would, for the close-ups.
 - **The brooch:** a gold disc, 64 mm across, on the front of the right shoulder, riding the collarbone; metal at
   the metal standard (metallic 0.9, roughness 0.3).
-- His other gear is unchanged: sheffrator's face-mask helmet and its team plume, the barding, the ornate mace or
-  the lance with its triangular team pennon.
+
+## The shield
+
+- **The model:** the long teardrop shield of sheffrator's "Medieval mace, shield and helmet." (Sketchfab,
+  CC BY 4.0; the set whose helmet he wears; CREDITS.md, `tools/release/third_party_models.json`
+  `sheffrator_shield`). `prepare_shield.py` makes it from the git-ignored copy in `../gear/_source/sheffrator/`
+  into `../gear/_source/prepared/shield.blend` and `shield.json`, as `../gear/prepare_helmet.py` made the helmet.
+  Nothing made from the model is committed.
+- **Our changes:** the two long loose straps hanging down its back (and the small keeper at one's end) removed,
+  as they would swing into his leg; rescaled to 1.30 m; the painted face team colour (neutral albedo 0.67,
+  `team_colour = 1` on its material `Cataphract_Shield_Team`, so the mask pass marks it); the boss, the rim clips,
+  the buckle and the rivets steel at the metal standard; the back, the arm pad and the straps leather. It has no
+  colour map: each colour is multiplied by its ambient-occlusion map, as cavalry did for the helmet, and its normal
+  map is kept.
+- **The carry** (`cat_shield.py`): on his left arm in every state. The rein fist is moved 0.18 m out to his left
+  and 0.05 m down (the saddle's frame) and the arm solved again at the ride's rein swivel, so the forearm runs
+  outside his thigh; the reins run to the moved fist. The shield is fitted once in the seated pose (the arm pad at
+  three quarters of the forearm, 0.12 m out from its axis; the face turned out to his left and a little forward and
+  up, so the board leans in at the top and the point hangs out over the barding) and then carried by the forearm:
+  at the same point along it, turned with the saddle and by half the turn of the forearm's line. The lance stays
+  couched under his right arm.
+- **The length:** the longest that fits him on the horse in 5 cm steps: at 1.35 m the point touches the barding's
+  skirt at the horse's shoulder in the gallop; at 1.30 m its lower third clears the skirt by 6 mm.
+- **In a death** it drops from his arm when he lets go of the reins (cat_deaths' timing: A after phase 8, B after
+  4), with the arm's speed and the least throw out to his left that keeps it clear of the horse, its barding and
+  saddle, the reins, the rider, the mace, the arrow and the blood in every later phase (3.0 and 2.5 m/s), and comes
+  to rest face up on the ground (`cat_deaths.drop`, as the mace).
+
+`unit_cataphract_cloak.py` is `unit_cataphract` with the shield's rein fist on every frame (in a death, in
+`cat_deaths`' own order, before the arms let go and the fall eases from them), the shield, and the cloak.
 
 ## The cloth (`cat_cloak.py`)
 
@@ -30,15 +59,18 @@ Semi-rigid, like the barding's skirt:
   every second node it resists bending a little.
 - **Friction:** where the cloth rests, it loses its speed (25 per second). A push out of a collider moves a node
   but never throws it.
-- **Its shape:** a 2 Hz spring pulls every node toward the cloak's drape at rest (settled on the rider and the
-  horse at rest), as the rider's chest carries the part on his back and the horse's back carries the part on the
-  croup. Gravity and the motion make it lag and sway about that shape.
+- **Its shape:** a 2 Hz spring pulls every node toward the cloak's drape at rest (settled on the rider, the shield
+  and the horse at rest), as the rider's chest carries the part on his back and the horse's back carries the part
+  on the croup. Gravity and the motion make it lag and sway about that shape.
 
 **What it meets**, measured at every sample of a state:
 - the rider's back and shoulders: depth fields seen from behind and from above, carried by his chest;
 - the horse, its barding's shell and skirt, the saddle and his legs: a height field seen from above, carried by the
   horse's back. Each field is grown by a cell or two, so a face between two nodes clears a ridge (the cantle)
   under it;
+- the shield: its board's outline in its plane and the depth from its boss to its straps, 4 cm round both; a node
+  inside goes out the nearest way (in front of it, behind it or past its rim), so the cloak's left edge drapes
+  behind or over it and a face between two nodes clears its rim;
 - the ground;
 - capsules for the weapon (the cloth kept 5 cm from a shaft's axis, so it drapes over the lance) and the plume;
 - in a death, also the helmet.
@@ -50,40 +82,41 @@ Semi-rigid, like the barding's skirt:
 - **A death:** runs through its phases in order from a settled start, without the shape spring, so the cloak falls
   with him. It streams behind as he is thrown and lies spread on the ground beyond his head.
 
-`unit_cataphract_cloak.py` is `unit_cataphract` with the cloak on every frame: each group (a state and a family,
-or a death) is simulated once over its frames in time order, as the atlas poses them. `render_cloak_frames.py`
-runs `render_identity_sprites.py` with it (`--unit cataphract_cloak`), into this folder's `_work/`.
+`render_cloak_frames.py` runs `render_identity_sprites.py` with `unit_cataphract_cloak` (`--unit
+cataphract_cloak`), into this folder's `_work/`.
 
 ## The review (`build_review.ps1`)
 
-Rendered as the atlas renders (Cycles, the sprite rig's camera and light, beauty and mask passes), "now" and with
-the cloak, at game scale:
-- idle, walk and gallop at facings 1, 3, 6 and 7;
+Needs `../gear/_source/prepared/shield.blend`: run `prepare_shield.py` first after a fresh download (its
+docstring has the command). Rendered as the atlas renders (Cycles, the sprite rig's camera and light, beauty and
+mask passes), "now" and with the cloak and the shield, at game scale:
+- idle at facings 1, 3, 6 and 7; walk and gallop also at facing 5 (his left side, the shield's face);
 - family A's melee (the blow cocked back, and struck) and family B's (the thrust held);
-- death A (thrown, down, lying).
+- death A (the shield let go, thrown, down, lying).
 
 Then:
-- finished and packed into two test atlases (20 frames each) with the team mask kept at 0.76;
+- finished and packed into two test atlases (23 frames each) with the team mask kept at 0.76;
 - TeamMaskChecks run on both (`teammask/` compiles `runtime/units/checks/TeamMaskChecks.cs` unchanged);
-- a frame with the cloak tinted red and blue by the game's shader equation (the game's palettes 1 and 2);
-- Cycles close-ups from behind and in the three-quarter view (`cloak_review.py closeups`).
+- two frames with the cloak and the shield tinted red and blue by the game's shader equation (the game's palettes
+  1 and 2): the back and his left side, and the neutral colour pass and the mask beside them;
+- Cycles close-ups from behind, in the three-quarter view and of the shield from his left, in palette 1 and the
+  shield also in palette 2 (`cloak_review.py closeups`).
 
-**Checks** (`data/cloak.json`, every frame of each group on the sheet, made in the render processes):
-- **Crossings, triangle pairs, worst frame:**
-  - 0 with the horse, the barding's shell and skirt, the plume, the pennon, the weapon and the saddle;
-  - none with the rider in the idle, the walk and the gallop;
-  - in each melee, one frame where his right shoulder rises into the neckline (48 at melee A phase 6, 22 at melee B
-    phase 13);
-  - in death A as he lands (phase 16), 150 with his back and 171 with the aventail pressing the cloak's top.
-- **Motion:** the hem moves at most 8 mm between the idle's phases; walk 50, gallop 108, melee 211 mm.
-- **Team mask:** 1,761 red pixels now, 27,134 with the cloak. Both PASS (the mask pages agree with their manifests).
-
-`cloak_review.py states` and `cloak_review.py deaths` check every group of both families the same way, into
-`_work/checks/`.
+**Checks** (`data/cloak.json`): the sheet's groups as rendered, in the render processes (`_work/checks/`); every
+group of both families, including the celebrate and death B, with `cloak_review.py states` and `cloak_review.py
+deaths` (`_work/checks_all/`). Crossings are triangle pairs, worst frame:
+- **The shield:** 0 with the horse, the barding's shell and skirt, the saddle, the reins, the weapon, the pennon,
+  the plume, the helmet, the cloak and every part of him, in every frame of every group; in the deaths also 0 with
+  the arrow and the blood, and it lies on the ground.
+- **The cloak:** 0 with the horse, the barding, the plume, the pennon, the weapon, the saddle and the shield; none
+  with the rider in the idle, the walk and the gallop; in each melee one frame where his right shoulder rises into
+  the neckline (48 at melee A phase 6, 22 at melee B phase 13, as before the shield); in death A as he lands
+  (phase 16), 86 with his body and 184 with the aventail pressing the cloak's top.
+- **The rein arm:** the wrist bends at most 26 deg (the melee), 13 deg in the ride and the idle.
 
 ## After the author's OK (not done)
 
-- The cloak goes into the atlas, either by rendering the Cataphract's blocks with `--unit cataphract_cloak` or by
-  moving it into `cat_common`.
-- The celebrate is simulated in order from its start, like a death, but it has not been reviewed.
-- The DESIGN.md line is the lead's.
+- The cloak and the shield go into the atlas, either by rendering the Cataphract's blocks with `--unit
+  cataphract_cloak` or by moving them into `cat_common`.
+- The celebrate is checked (both families) but not on the sheet.
+- The DESIGN.md lines are the lead's.
