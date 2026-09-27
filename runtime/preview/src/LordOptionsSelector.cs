@@ -1,0 +1,183 @@
+using BepInEx.Logging;
+using CrusaderDE;
+using MonoMod.RuntimeDetour;
+using Noesis;
+using SHCDESE.API;
+using System;
+using System.IO;
+using System.Reflection;
+
+namespace ByzantinePreview
+{
+    /// <summary>
+    /// A ninth, project-owned tile on the existing Options Lord page. It never sends a new
+    /// native LordType value: 0-7 remain the engine's values and the private appearance route
+    /// decides which exact Lord renderer gets Byzantine art.
+    ///
+    /// The own-art portrait occupies the unused centre position in the native 60x60 Lord grid.
+    /// Its placement and visual style still need in-game QA.
+    /// </summary>
+    internal sealed class LordOptionsSelector : IDisposable
+    {
+        private delegate void ButtonClickedDelegate(HUD_Options self, int command);
+        private static readonly FieldInfo ViewModelField =
+            typeof(MainViewModel).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic);
+        private readonly ManualLogSource log;
+        private readonly LordAppearanceRoute route;
+        private readonly string portraitPath;
+        private Hook nativeClickHook;
+        private ButtonClickedDelegate nativeClickOriginal;
+        private HUD_Options attached;
+        private Grid lordGrid;
+        private Button tile;
+        private Button nativeCrusaderTile;
+        private SolidColorBrush normalBrush, selectedBrush;
+        private bool? lastSelected;
+        private bool portraitLoaded;
+        private bool failed;
+
+        internal LordOptionsSelector(ManualLogSource log, LordAppearanceRoute route, string portraitPath)
+        {
+            this.log = log ?? throw new ArgumentNullException(nameof(log));
+            this.route = route ?? throw new ArgumentNullException(nameof(route));
+            this.portraitPath = portraitPath;
+        }
+
+        internal void Install()
+        {
+            MethodInfo click = typeof(HUD_Options).GetMethod(nameof(HUD_Options.ButtonClicked),
+                BindingFlags.Public | BindingFlags.Instance)
+                ?? throw new MissingMethodException(nameof(HUD_Options), nameof(HUD_Options.ButtonClicked));
+            nativeClickHook = new Hook(click, (ButtonClickedDelegate)NativeButtonClicked);
+            nativeClickOriginal = nativeClickHook.GenerateTrampoline<ButtonClickedDelegate>();
+        }
+
+        private void NativeButtonClicked(HUD_Options self, int command)
+        {
+            nativeClickOriginal(self, command);
+            // All eight stock Lord tiles; their hover commands use different negative values.
+            if (LordAppearanceData.IsNativeTileCommand(command))
+                route.SelectNative();
+        }
+
+        /// <summary>Call on the Unity thread from PreviewDriver.Update.</summary>
+        internal void Update()
+        {
+            if (failed) return;
+            try
+            {
+                MainViewModel vm = ViewModelField?.GetValue(null) as MainViewModel;
+                HUD_Options options = vm?.HUDOptions;
+                if (!ReferenceEquals(options, attached)) Attach(options);
+                if (tile == null || nativeCrusaderTile == null) return;
+                bool lordPage = options != null && options.IsVisible && nativeCrusaderTile.IsVisible;
+                bool multiplayer = GameNetworkAPI.IsMultiplayerGame() ||
+                                   GameNetworkAPI.IsNetworkedEnvironment();
+                tile.Visibility = lordPage && !multiplayer ? Visibility.Visible : Visibility.Hidden;
+                if (lastSelected != route.PlayerSelected)
+                {
+                    lastSelected = route.PlayerSelected;
+                    if (!portraitLoaded) tile.Content = route.PlayerSelected ? "BYZ ✓" : "BYZ";
+                    tile.Background = route.PlayerSelected ? selectedBrush : normalBrush;
+                }
+                if (lordPage && route.PlayerSelected)
+                    vm.Options_CurrentLord = "Byzantine";
+            }
+            catch (Exception ex)
+            {
+                failed = true;
+                log.LogError("Byzantine Lord Options tile unavailable; stock choices remain. " + ex);
+                Detach();
+            }
+        }
+
+        private void Attach(HUD_Options options)
+        {
+            Detach();
+            if (options == null) return;
+            attached = options;
+            nativeCrusaderTile = options.FindName("CrusaderLordButton") as Button
+                ?? throw new InvalidOperationException("The stock Lord selector is missing.");
+            lordGrid = nativeCrusaderTile.Parent as Grid
+                ?? throw new InvalidOperationException("The stock Lord selector parent grid is missing.");
+            normalBrush = new SolidColorBrush(Color.FromArgb(255, 58, 39, 69));
+            selectedBrush = new SolidColorBrush(Color.FromArgb(255, 117, 81, 38));
+            // The eight stock portraits are 60x60 on four columns and two rows. This
+            // unoccupied centre cell on row two uses the same size and click region.
+            tile = new Button
+            {
+                Content = "BYZ", Width = 60, Height = 60, FontSize = 11,
+                Padding = new Thickness(2),
+                Margin = new Thickness(0, 95, 0, 5),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Top,
+                Background = normalBrush,
+                Foreground = new SolidColorBrush(Color.FromArgb(255, 248, 227, 172)),
+                Visibility = Visibility.Hidden
+            };
+            ImageSource icon = LoadPortrait();
+            if (icon != null)
+            {
+                var stack = new StackPanel { Orientation = Orientation.Vertical };
+                stack.Children.Add(new Image { Source = icon, Width = 52, Height = 43,
+                    Stretch = Stretch.Uniform });
+                stack.Children.Add(new TextBlock { Text = "BYZ", FontSize = 9, Width = 52,
+                    TextAlignment = TextAlignment.Center,
+                    Foreground = new SolidColorBrush(Color.FromArgb(255, 248, 227, 172)) });
+                tile.Content = stack;
+                portraitLoaded = true;
+            }
+            tile.Click += OnByzantineClick;
+            Panel.SetZIndex(tile, 100);
+            lordGrid.Children.Add(tile);
+        }
+
+        private ImageSource LoadPortrait()
+        {
+            if (string.IsNullOrEmpty(portraitPath) || !File.Exists(portraitPath)) return null;
+            try
+            {
+                MainViewModel vm = ViewModelField?.GetValue(null) as MainViewModel;
+                return vm?.LoadImageFile(File.ReadAllBytes(portraitPath));
+            }
+            catch (Exception ex)
+            {
+                log.LogWarning("Byzantine Lord portrait could not load; using text on its Options tile. " + ex.Message);
+                return null;
+            }
+        }
+
+        private void OnByzantineClick(object sender, RoutedEventArgs args)
+        {
+            if (GameNetworkAPI.IsMultiplayerGame() || GameNetworkAPI.IsNetworkedEnvironment())
+                return;
+            route.SelectByzantine();
+            MainViewModel vm = ViewModelField?.GetValue(null) as MainViewModel;
+            if (vm != null) vm.Options_CurrentLord = "Byzantine";
+        }
+
+        private void Detach()
+        {
+            if (lordGrid != null && tile != null)
+            {
+                tile.Click -= OnByzantineClick;
+                lordGrid.Children.Remove(tile);
+            }
+            tile = nativeCrusaderTile = null;
+            lordGrid = null;
+            attached = null;
+            normalBrush = selectedBrush = null;
+            lastSelected = null;
+            portraitLoaded = false;
+        }
+
+        public void Dispose()
+        {
+            Detach();
+            try { nativeClickHook?.Dispose(); }
+            catch (Exception ex) { log.LogWarning("Lord Options hook could not unwind: " + ex.Message); }
+            nativeClickHook = null;
+            nativeClickOriginal = null;
+        }
+    }
+}

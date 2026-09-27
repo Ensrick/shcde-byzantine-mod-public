@@ -65,6 +65,27 @@ namespace ByzantinePreview
                 "Private rest atlas requires slots 0–31, each once, normal only.");
         }
 
+        internal static void PreflightCompleteLord(string directory, int maxSlot)
+        {
+            PreflightCompletePrivateAtlas(directory, maxSlot, IsCompleteLordAtlas,
+                "Private Lord atlas requires all 1,680 normal and 256 alternate slots, each once.");
+        }
+
+        internal static void PreflightCompleteBorderRider(string directory, int maxSlot, bool horse)
+        {
+            PreflightCompletePrivateAtlas(directory, maxSlot,
+                horse ? BorderRiderSlots.IsCompleteHorseAtlas : BorderRiderSlots.IsCompleteRiderAtlas,
+                horse ? "Border Rider horse atlas requires 1,296 normal and 256 alternate sparse slots."
+                      : "Border Rider rider atlas requires 1,168 normal and 128 alternate sparse slots.");
+        }
+
+        private static bool IsCompleteLordAtlas(IReadOnlyList<FrameEntry> entries)
+        {
+            var keys = new List<(int Slot, bool Alternate)>(entries.Count);
+            foreach (FrameEntry entry in entries) keys.Add((entry.Slot, entry.Alternate));
+            return LordAppearanceData.IsCompleteAtlas(keys);
+        }
+
         private static void PreflightCompletePrivateAtlas(string directory, int maxSlot,
             Func<IReadOnlyList<FrameEntry>, bool> isComplete, string incompleteMessage)
         {
@@ -86,7 +107,9 @@ namespace ByzantinePreview
         }
 
         internal static FileArt Load(string directory, PreviewUnit unit, CarrierFile file, Shader shader,
-            bool requireCompleteAlert = false, bool requireCompleteRest = false)
+            bool requireCompleteAlert = false, bool requireCompleteRest = false,
+            bool requireCompleteLord = false, bool requireCompleteBorderHorse = false,
+            bool requireCompleteBorderRider = false)
         {
             var pages = new List<(Texture2D Colour, Material[] Chop)>();
             var sizes = new List<(int Width, int Height)>();
@@ -118,6 +141,12 @@ namespace ByzantinePreview
                     throw new InvalidDataException("Private alert atlas changed after preflight and is incomplete.");
                 if (requireCompleteRest && !HopliteRestSequence.IsCompleteAtlas(entries))
                     throw new InvalidDataException("Private rest atlas changed after preflight and is incomplete.");
+                if (requireCompleteLord && !IsCompleteLordAtlas(entries))
+                    throw new InvalidDataException("Private Lord atlas changed after preflight and is incomplete.");
+                if (requireCompleteBorderHorse && !BorderRiderSlots.IsCompleteHorseAtlas(entries))
+                    throw new InvalidDataException("Border Rider horse atlas changed after preflight and is incomplete.");
+                if (requireCompleteBorderRider && !BorderRiderSlots.IsCompleteRiderAtlas(entries))
+                    throw new InvalidDataException("Border Rider rider atlas changed after preflight and is incomplete.");
                 foreach (FrameEntry entry in entries)
                 {
                     (Texture2D colour, Material[] chop) = pages[entry.Page];

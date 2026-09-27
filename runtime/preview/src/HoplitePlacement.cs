@@ -49,6 +49,62 @@ namespace ByzantinePreview
         /// <summary>Only fires after this editor route tags a newly placed Pikeman.</summary>
         internal event Action<int> HoplitePlaced;
 
+        /// <summary>Only fires after a verified, paid Garrison reservation gains a Hoplite tag.</summary>
+        internal event Action<int, int> HoplitePaidReserved;
+
+        /// <summary>
+        /// Accept the exact unit returned by the Imperial Garrison's audited native purchase
+        /// route. The purchase callback must have verified payment and the transition receipt;
+        /// we independently recheck its live unit and building before recording the global ID.
+        /// A reserved peasant is tagged now and receives Hoplite art only after it becomes a
+        /// Pikeman. Ordinary Barracks purchases cannot enter through this method.
+        /// </summary>
+        internal unsafe bool TryTagPaidReservation(int unitId, int globalId, int ownerPlayerId,
+            int garrisonId, int garrisonGlobalId)
+        {
+            if (!saveRegistered || unitId <= 0 || globalId <= 0 || ownerPlayerId < 1 || ownerPlayerId > 8 ||
+                garrisonId <= 0 || garrisonGlobalId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
+            bool added;
+            lock (engineLock)
+            {
+                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(garrisonId, out GameBuilding* building) ||
+                    building == null || building->r_GlobalId != (uint)garrisonGlobalId ||
+                    building->r_PlayerIdOwner != ownerPlayerId ||
+                    building->r_AliveState != AliveState.IsAlive ||
+                    building->r_BuildingType != eStructs.STRUCT_BARRACKS_STONE ||
+                    !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
+                    unit == null || unit->r_GlobalId != (uint)globalId ||
+                    unit->r_AliveState != AliveState.IsAlive ||
+                    unit->r_ControllableForPlayerId != ownerPlayerId ||
+                    unit->r_TransformIntoUnitOfType != eChimps.CHIMP_TYPE_PIKEMAN) return false;
+                added = identities.Add(globalId);
+                if (added) Interlocked.Increment(ref revision);
+            }
+            if (added)
+            {
+                log.LogInfo($"Hoplite paid reservation tagged id={unitId} global={globalId} garrison={garrisonId}/{garrisonGlobalId}.");
+                try { HoplitePaidReserved?.Invoke(unitId, globalId); }
+                catch (Exception ex) { log.LogWarning("Hoplite purchase notification failed: " + ex.Message); }
+            }
+            return added;
+        }
+
+        /// <summary>Validate a purchased reservation before playing its one-time recruit bark.</summary>
+        internal unsafe bool IsTaggedLocalReservation(int unitId, int expectedGlobal)
+        {
+            if (unitId <= 0 || expectedGlobal <= 0) return false;
+            lock (engineLock)
+            {
+                return GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) &&
+                    unit != null && unit->r_GlobalId == (uint)expectedGlobal &&
+                    unit->r_AliveState == AliveState.IsAlive &&
+                    unit->r_ControllableForPlayerId == GamePlayerManagerAPI.Instance.GetLocalPlayerId() &&
+                    identities.Contains(expectedGlobal) &&
+                    (unit->r_TransformIntoUnitOfType == eChimps.CHIMP_TYPE_PIKEMAN ||
+                     unit->r_UnitChimp == eChimps.CHIMP_TYPE_PIKEMAN);
+            }
+        }
+
         internal bool IsArmed => armed && MainControls.instance != null &&
             MainControls.instance.CurrentAction == 7 && MainControls.instance.CurrentSubAction == Mapper;
 

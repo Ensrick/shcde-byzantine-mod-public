@@ -1,4 +1,4 @@
-# Hoplite voice route (source 0.1.5)
+# Hoplite voice route (installed preview 0.1.5; live QA pending)
 
 The author's 27 named MP3 files in Downloads were converted without modifying the MP3s.
 The WAV masters are `art/hoplite/audio/Hoplite_*.wav`: mono, 44,100 Hz, signed
@@ -34,11 +34,16 @@ to `Spear_Ladder1–3`; those are mapped to `Hoplite_Ladder1–3` only if the ga
 actually queues them for an exact Hoplite. Ladder order playback remains
 unverified. No wall-order or victory bark has been invented.
 
-The current Hoplite creation path is the Map Editor button. After it places
-and tags an exact Hoplite, the Unity-frame driver previews the recruit line
-once for the local player, with a short debounce and no voice stacking.
-Barracks recruitment is not yet implemented; its future completion callback
-must invoke the same recruit bark. The voice route is disabled in multiplayer
+The Map Editor button tags an exact Hoplite and queues the recruit line once.
+The installed preview also listens for the Imperial Garrison add-on's
+`NativePurchaseReserved` receipt. Only `byzantine:hoplite` with a Pikeman
+carrier and the same live unit, owner, and Stone Barracks global IDs gains the
+Hoplite tag and queues its recruit line. The add-on verifies the payment and
+native transition before publishing the receipt. This route has compiled,
+passed offline checks, and was installed with the main Hoplite candidate at
+2026-09-26 19:48 local. In-game purchase/audio playback remain unverified.
+The Unity-frame driver debounces recruitment speech and
+avoids stacking clips. The voice route is disabled in multiplayer
 and in batch mode. If `RangerPrototype` is installed, its soft dependency
 starts it first; because both plugins would otherwise detour the same native
 speech entry points, the Hoplite voice guard leaves Ranger's hooks alone and
@@ -59,4 +64,4 @@ found no clipped PCM samples in any clip. `Hoplite_Moat1.wav` has about 0.65 s
 of leading quiet; that file is intentionally left as recorded for the author
 to audition. Automated analysis cannot verify whether any ElevenLabs
 direction text was spoken. Playback, speech timing, volume, selection changes,
-and save/load behavior still need in-game QA; no game was launched for this work.
+and save/load behavior still need in-game QA; the installer did not launch the game.

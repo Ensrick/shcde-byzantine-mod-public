@@ -20,6 +20,7 @@ namespace ByzantinePreview
     // RangerPrototype owns the same three native speech entry points when present. Let it
     // initialize first; the Hoplite guard then leaves its voice hooks untouched.
     [BepInDependency("RangerPrototype", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("StrongholdStaticPreview", BepInDependency.DependencyFlags.SoftDependency)]
     public sealed class PreviewPlugin : BaseUnityPlugin
     {
         public const string Guid = "ByzantinePreview";
@@ -33,7 +34,13 @@ namespace ByzantinePreview
         private static string unitsDirectory;
         private static readonly List<PreviewUnit> enabledUnits = new List<PreviewUnit>();
         private static HoplitePlacement hoplites;
+        private static BorderRiderPlacement borderRiders;
+        private static GarrisonReceiptBridge garrisonReceipts;
         private static HopliteAudioRuntime voices;
+        private static LordAppearanceRoute lordRoute;
+        private static LordOptionsSelector lordOptions;
+        private static ConfigEntry<bool> lordPrivateEnabled;
+        private static ConfigEntry<bool> playerLordChoice;
         private static bool subscribed;
 
         private void Awake()
@@ -42,14 +49,21 @@ namespace ByzantinePreview
             unitsDirectory = Path.Combine(Path.GetDirectoryName(Info.Location), "units");
             ConfigEntry<bool> master = Config.Bind("General", "Enabled", true,
                 "Master switch. false = every unit keeps its stock sprites. Takes effect at the next game start.");
+            lordPrivateEnabled = Config.Bind("Lord", "PrivateAppearance", true,
+                "Use a complete private Byzantine Lord atlas for exact tagged Lords only. Takes effect at the next game start.");
+            playerLordChoice = Config.Bind("Lord", "PlayerByzantineAppearance", false,
+                "The player's ninth Lord appearance choice. Native LordType remains 0-7; multiplayer player choice remains stock.");
             foreach (PreviewUnit unit in PreviewCatalog.Units)
             {
                 bool exactHoplite = unit.Name == "Hoplite";
-                ConfigEntry<bool> entry = Config.Bind("Units", unit.Name, exactHoplite,
+                bool exactBorderRider = unit.Name == "BorderRider";
+                ConfigEntry<bool> entry = Config.Bind("Units", unit.Name, exactHoplite || exactBorderRider,
                     exactHoplite
                         ? "Draw only editor-tagged Hoplites; ordinary Pikemen keep their original sprites."
+                        : exactBorderRider
+                        ? "Draw only Garrison-bought, exact-tagged Border Riders; ordinary Horse Archers keep stock art."
                         : "Withheld until a separate exact-unit identity route exists; this setting cannot enable a carrier-wide swap.");
-                if (entry.Value && exactHoplite) enabledUnits.Add(unit);
+                if (entry.Value && (exactHoplite || exactBorderRider)) enabledUnits.Add(unit);
                 else if (entry.Value) log.LogWarning(unit.Name +
                     " preview withheld: its carrier-wide art route would overwrite existing units.");
             }
@@ -77,6 +91,7 @@ namespace ByzantinePreview
                 var loaded = new List<FileArt>();
                 foreach (PreviewUnit unit in enabledUnits)
                 {
+                    if (unit.Name == "BorderRider") continue; // Both layers must pass one atomic preflight below.
                     foreach (CarrierFile file in unit.Files)
                     {
                         string directory = Path.Combine(Path.Combine(unitsDirectory, unit.Name), file.Name);
@@ -101,7 +116,79 @@ namespace ByzantinePreview
                         }
                     }
                 }
-                if (loaded.Count == 0)
+                PreviewUnit borderUnit = enabledUnits.Find(unit => unit.Name == "BorderRider");
+                if (borderUnit != null)
+                {
+                    CarrierFile horseFile = borderUnit.Files[0], riderFile = borderUnit.Files[1];
+                    string horseDirectory = Path.Combine(Path.Combine(unitsDirectory, borderUnit.Name), horseFile.Name);
+                    string riderDirectory = Path.Combine(Path.Combine(unitsDirectory, borderUnit.Name), riderFile.Name);
+                    if (Directory.Exists(horseDirectory) && Directory.Exists(riderDirectory))
+                    {
+                        try
+                        {
+                            foreach (CarrierFile file in borderUnit.Files)
+                            {
+                                object gmValue = Convert.ChangeType(file.Gm, Enum.GetUnderlyingType(typeof(ExtenderGM)));
+                                if (!Enum.IsDefined(typeof(ExtenderGM), gmValue) ||
+                                    ((ExtenderGM)file.Gm).ToString() != file.GmName)
+                                    throw new InvalidDataException("Border Rider GM does not match this Script Extender: " + file.Name);
+                            }
+                            PreviewArtLoader.PreflightCompleteBorderRider(horseDirectory, horseFile.MaxSlot, horse: true);
+                            PreviewArtLoader.PreflightCompleteBorderRider(riderDirectory, riderFile.MaxSlot, horse: false);
+                            borderRiders = new BorderRiderPlacement(logSource);
+                            borderRiders.Install();
+                            FileArt horse = PreviewArtLoader.Load(horseDirectory, borderUnit, horseFile, shader,
+                                requireCompleteBorderHorse: true);
+                            FileArt rider = PreviewArtLoader.Load(riderDirectory, borderUnit, riderFile, shader,
+                                requireCompleteBorderRider: true);
+                            // Publish the two-layer carrier only after both file loads succeed.
+                            loaded.Add(horse);
+                            loaded.Add(rider);
+                            logSource.LogInfo("Border Rider: both complete sparse private layers loaded for exact paid identities only.");
+                        }
+                        catch (Exception ex)
+                        {
+                            borderRiders?.Dispose();
+                            borderRiders = null;
+                            logSource.LogError("Border Rider two-layer atlas unavailable; ordinary Horse Archers stay native. " + ex);
+                        }
+                    }
+                    else logSource.LogInfo("Border Rider requires both private horse and rider atlases; stock Horse Archers stay native.");
+                }
+                FileArt lordArt = null;
+                if (lordPrivateEnabled.Value)
+                {
+                    PreviewUnit lord = Array.Find(PreviewCatalog.Units, unit => unit.Name == "Lord");
+                    CarrierFile file = lord?.Files[0];
+                    string directory = Path.Combine(Path.Combine(unitsDirectory, "Lord"), "body_lord");
+                    if (file != null && Directory.Exists(directory))
+                    {
+                        try
+                        {
+                            foreach ((int gm, string enumName) in LordAppearanceData.NativeGMContract)
+                            {
+                                object gmValue = Convert.ChangeType(gm, Enum.GetUnderlyingType(typeof(ExtenderGM)));
+                                if (!Enum.IsDefined(typeof(ExtenderGM), gmValue) ||
+                                    ((ExtenderGM)gm).ToString() != enumName)
+                                    throw new InvalidDataException($"Lord GM {gm} is not {enumName} in this Script Extender.");
+                            }
+                            PreviewArtLoader.PreflightCompleteLord(directory, file.MaxSlot);
+                            lordRoute = new LordAppearanceRoute(logSource, playerLordChoice);
+                            lordRoute.Install();
+                            lordArt = PreviewArtLoader.Load(directory, lord, file, shader,
+                                requireCompleteLord: true);
+                            logSource.LogInfo("Lord: complete 1,936-frame private atlas and exact-identity route loaded.");
+                        }
+                        catch (Exception ex)
+                        {
+                            lordRoute?.Dispose();
+                            lordRoute = null;
+                            lordArt = null;
+                            logSource.LogError("Byzantine Lord appearance unavailable; stock Lords stay native. " + ex);
+                        }
+                    }
+                }
+                if (loaded.Count == 0 && lordArt == null)
                 {
                     logSource.LogInfo("No preview sprites are installed for the units switched on; nothing to draw.");
                     return;
@@ -113,6 +200,21 @@ namespace ByzantinePreview
                     {
                         hoplites = null; // Fail closed: no Hoplite art can apply without exact IDs.
                         logSource.LogError("Hoplite editor identity route unavailable; Pikemen keep stock art. " + ex);
+                    }
+                }
+                if (hoplites != null || borderRiders != null)
+                {
+                    try
+                    {
+                        garrisonReceipts = new GarrisonReceiptBridge(logSource, hoplites, borderRiders);
+                        if (!garrisonReceipts.Install())
+                            logSource.LogInfo("Imperial Garrison add-on is absent; paid Byzantine unit tagging is unavailable.");
+                    }
+                    catch (Exception ex)
+                    {
+                        garrisonReceipts?.Dispose();
+                        garrisonReceipts = null;
+                        logSource.LogError("Byzantine Garrison receipt bridge unavailable; paid native purchases stay native. " + ex);
                     }
                 }
                 FileArt alert = null;
@@ -161,8 +263,23 @@ namespace ByzantinePreview
                         }
                     }
                 }
-                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest);
+                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, lordRoute, lordArt, borderRiders);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
+                if (lordRoute != null)
+                {
+                    try
+                    {
+                        string portrait = Path.Combine(Path.Combine(unitsDirectory, "Lord"), "portrait.png");
+                        lordOptions = new LordOptionsSelector(logSource, lordRoute, portrait);
+                        lordOptions.Install();
+                    }
+                    catch (Exception ex)
+                    {
+                        lordOptions?.Dispose();
+                        lordOptions = null;
+                        logSource.LogError("Byzantine Lord Options tile unavailable; exact AI art still works. " + ex);
+                    }
+                }
                 if (hoplites != null)
                 {
                     try
@@ -186,6 +303,14 @@ namespace ByzantinePreview
                 // handler and editor detours too. A failed startup must not leave partial hooks.
                 hoplites?.Dispose();
                 hoplites = null;
+                borderRiders?.Dispose();
+                borderRiders = null;
+                garrisonReceipts?.Dispose();
+                garrisonReceipts = null;
+                lordOptions?.Dispose();
+                lordOptions = null;
+                lordRoute?.Dispose();
+                lordRoute = null;
                 logSource.LogError("Preview start-up failed; every unit keeps its stock sprites. " + ex);
                 return;
             }
@@ -203,6 +328,7 @@ namespace ByzantinePreview
                 var entries = new List<EditorButtons.Entry>();
                 foreach (PreviewUnit unit in enabledUnits)
                 {
+                    if (unit.Name == "BorderRider") continue; // No exact editor placement route yet.
                     if (unit.EditorMapper == null || !SpriteSwap.Covers(unit) ||
                         (unit.Name == "Hoplite" && hoplites == null)) continue;
                     global::Enums.eMappers mapper;
@@ -221,7 +347,7 @@ namespace ByzantinePreview
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
                 EditorButtons buttons = entries.Count > 0 ? new EditorButtons(logSource, entries, hoplites) : null;
-                PreviewDriver.Run(() => { buttons?.Update(); SpriteSwap.Refresh(); voices?.Tick(); });
+                PreviewDriver.Run(() => { buttons?.Update(); lordOptions?.Update(); SpriteSwap.Refresh(); voices?.Tick(); });
                 if (entries.Count == 0) return;
                 logSource.LogInfo($"Map Editor buttons prepared for {string.Join(", ", entries.ConvertAll(e => e.Label))}; " +
                     "they show on the editor's troop tabs.");

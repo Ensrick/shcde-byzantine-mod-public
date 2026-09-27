@@ -1,1226 +1,332 @@
 {
   "schema": "byzantine_preview_installed/1",
-  "installed": false,
-  "rolledBackAt": "2026-09-26T18:38:20-05:00",
+  "installed": true,
+  "name": "Byzantine animation preview",
+  "version": "0.1.5",
+  "installedAt": "2026-09-26T19:48:03-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
-  "movedToBackup": "runtime\\preview\\backups\\20260926-183820-rollback",
-  "filesMoved": 28,
-  "configMoved": true,
+  "scriptExtender": "2.10.4",
+  "sourceCommit": "2ded2ef2f87417fc67079c32f612015f32b43564",
+  "uncommittedSourceChanges": [
+    " M runtime/preview/HOPLITE_AUDIO.md",
+    " M runtime/preview/HOPLITE_SEPARATION_ROUTE.md",
+    " M runtime/preview/checks/PreviewChecks.csproj",
+    " M runtime/preview/checks/Program.cs",
+    " M runtime/preview/install.ps1",
+    " M runtime/preview/src/HopliteAudioRuntime.cs",
+    " M runtime/preview/src/HoplitePlacement.cs",
+    " M runtime/preview/src/PreviewArt.cs",
+    " M runtime/preview/src/PreviewPlugin.cs",
+    " M runtime/preview/src/SpriteSwap.cs",
+    "?? runtime/preview/BORDER_RIDER_ROUTE.md",
+    "?? runtime/preview/LORD_APPEARANCE.md",
+    "?? runtime/preview/lord-checks/",
+    "?? runtime/preview/src/BorderRiderIdentities.cs",
+    "?? runtime/preview/src/BorderRiderPlacement.cs",
+    "?? runtime/preview/src/BorderRiderSlots.cs",
+    "?? runtime/preview/src/GarrisonReceiptBridge.cs",
+    "?? runtime/preview/src/LordAppearanceData.cs",
+    "?? runtime/preview/src/LordAppearanceRoute.cs",
+    "?? runtime/preview/src/LordOptionsSelector.cs",
+    "?? runtime/preview/tools/unit_cataphract.py",
+    "?? runtime/preview/tools/unit_icon_bearer.py"
+  ],
+  "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
+  "files": [
+    {
+      "path": "ByzantinePreview.dll",
+      "sha256": "401F75C94DCA978961EE52E19CEF8F30DC04A8459CF876A8736865B8C2990AD0",
+      "bytes": 107520
+    },
+    {
+      "path": "info.json",
+      "sha256": "DBB1A2EF0C520AB89E49EA132AD0DAB4310D8DD74D90640D5051605FE7CF7DFD",
+      "bytes": 355
+    },
+    {
+      "path": "HopliteAudio\\HopliteVoices.dat",
+      "sha256": "28379D8E7218029DBC807C33FFA0F0FFCB36F74A35E93C247B9B6361F3262C56",
+      "bytes": 3973842
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
+      "sha256": "06A1A6550809EB6B1A1788DDDC7A2A6573D850C5763E18A96E04267CAA3B330A",
+      "bytes": 69956
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\manifest.json",
+      "sha256": "2EA61327C970BEE96EB3B7EA027F80B47430230F6E24AF093F5052A65DCA613C",
+      "bytes": 7561
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
+      "sha256": "E03A9C670B53DFDEB8904B720B2F813F85D791E506A9BD0F6355D8815116254C",
+      "bytes": 4367060
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page0.png",
+      "sha256": "7F5214D5669B9D448BC983A6833902ADADE75778B59542714E3A69A718413CCF",
+      "bytes": 9147858
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
+      "sha256": "FAFF3C7CAB95A979097F6AD79BB3265E7A95F1CA76C860A9E1EC58D1ADC9E683",
+      "bytes": 229585
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman\\page1.png",
+      "sha256": "ACDF7856D938E9C6105F46222EFDDFF6AED0051E1DB5A1A18F419588CED4637C",
+      "bytes": 465543
+    },
+    {
+      "path": "units\\Hoplite\\button.png",
+      "sha256": "B478ED71D2549073AB9DCB614FDF38C3B459055C1845FE6B23EFCCFAE16775A8",
+      "bytes": 4559
+    }
+  ],
+  "units": [
+    {
+      "unit": "Hoplite",
+      "file": "body_pikeman",
+      "frames": 1142,
+      "inBetweens": 128,
+      "pages": 2,
+      "source": null,
+      "framesFrom": {
+        "celebrate": 64,
+        "death_back": 192,
+        "death_back_arrow": 192,
+        "death_forward": 192,
+        "dig": 120,
+        "idle": 30,
+        "melee_down": 64,
+        "melee_level": 64,
+        "melee_up": 64,
+        "sit": 32,
+        "walk": 128,
+        "walk_x": 128
+      },
+      "replacements": [
+        {
+          "group": "celebrate",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/celebrate.json",
+              "action": "Hoplite_B3_Celebrate_Phases",
+              "sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "3E6EF8ABFF0607819B8FF8EF525CDE009BB583B0F4C248AE97C438833AB003F7",
+          "framesHere": 64
+        },
+        {
+          "group": "death_back",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "b3/death_back.json",
+              "action": "Hoplite_B3_Death_Back_Phases",
+              "sha256": "ece5ed288585db0270857ae8e1ea43bbfccb2d6408301fbef1bd3f948221c54d",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "E9C61BED179C280710C0AFEE967D2FFDD18AE157B695416764B874B66B136133",
+          "framesHere": 192
+        },
+        {
+          "group": "death_back_arrow",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "b4_arrow/death_back_arrow.json",
+              "action": "Hoplite_B3_Death_BackArrow_Phases",
+              "sha256": "52fcc7be5756fea98575892763d2163d75d1afc04096ce38188dc051829db9cd",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "DA6D725F3FB9341727F8D3AAFCC5FFBC3E114F1E6CD3FFF04A25C833EEEDACB2",
+          "framesHere": 192
+        },
+        {
+          "group": "death_forward",
+          "frames": 192,
+          "sources": [
+            {
+              "source": "b3/death_forward.json",
+              "action": "Hoplite_B3_Death_Forward_Phases",
+              "sha256": "1a0042616e8325a920a0ae3c0ec02576451443bdfb345cec3c05fdf4b1331be1",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "D6C18ABBF52C2A03439A4E2BD01824B563107389ADEC15BFBED68E549BB0C1B9",
+          "framesHere": 192
+        },
+        {
+          "group": "dig",
+          "frames": 120,
+          "sources": [
+            {
+              "source": "b3/dig.json",
+              "action": "Hoplite_B3_Dig_Phases",
+              "sha256": "6d1d7e158f4086a357f08f95c1a6961aa2092f2d02f2a1f4c98209b68d78f556",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "02A27B71A19A1B29FF4F4515232FDF82B0A97FADBDAC95D50D25178D26F39A30",
+          "framesHere": 120
+        },
+        {
+          "group": "idle",
+          "frames": 30,
+          "sources": [
+            {
+              "source": "b3/alert.json",
+              "action": "Hoplite_B3_Alert_Phases",
+              "sha256": "0178bf04605f1a447660639742fe14b8c87ebedbb65ede50c3294c427237c722",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "AA01C276FD542EAC548185490F15407FB962CA3346842B68E3F725F53B1690DC",
+          "framesHere": 30
+        },
+        {
+          "group": "melee_down",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/melee_down.json",
+              "action": "Hoplite_B3_Melee_Down_Phases",
+              "sha256": "878a682b9895211e84d095bbfb0458e0aa9d05cdbf3c9753dc6126ae19fbe6c1",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "18298C05E96592BB1E5FC4E1FB55707E27692E322F839C47DA9BD3FCA423CF2E",
+          "framesHere": 64
+        },
+        {
+          "group": "melee_level",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/melee.json",
+              "action": "Hoplite_B3_Melee_Level_Phases",
+              "sha256": "85e35cdd7c4512739d13c7a7b695bebd4d80968f397bc7252a5fb3549be95ab9",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "DD974F5BDB3263FF178297FBF3BAA2F5E5B69B8F6085BFBC8AC9A136C84B89DD",
+          "framesHere": 64
+        },
+        {
+          "group": "melee_up",
+          "frames": 64,
+          "sources": [
+            {
+              "source": "b3/melee_up.json",
+              "action": "Hoplite_B3_Melee_Up_Phases",
+              "sha256": "af0d0b8d6d855aad17b86d9785e754a2ba0caa1f334dd11908a9b6bc7cf60f4f",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "43658CD54F0DB81B73080C9FB43C51A9E9E6D46318408415750FB8762400AAA9",
+          "framesHere": 64
+        },
+        {
+          "group": "sit",
+          "frames": 32,
+          "sources": [
+            {
+              "source": "b3/rest.json",
+              "action": "Hoplite_B3_Rest_Phases",
+              "sha256": "93dea5bdbc4fa76dc3b9605fe22d338377f05bed486a22bf988bc452f42e7652",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "40B75917A7BDFAAE5CE3979170216E5A93833FF6D76D4F0D596D564CB9DC2206",
+          "framesHere": 32
+        },
+        {
+          "group": "walk",
+          "frames": 128,
+          "sources": [
+            {
+              "source": "b3/walk.json",
+              "action": "Hoplite_B3_Walk_Phases",
+              "sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "C62C9BB68577DAAA8F8CE6CB192B8FC6EA565FE97BFB30FC508484DAB9921FB6",
+          "framesHere": 128
+        },
+        {
+          "group": "walk_x",
+          "frames": 128,
+          "sources": [
+            {
+              "source": "b3/walk.json",
+              "action": "Hoplite_B3_Walk_X",
+              "sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+              "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+            }
+          ],
+          "lightingPreset": "hoplite-b",
+          "samples": 64,
+          "shaftScale": 1.4,
+          "framesJsonSha256": "9A6BBDFC05677156C50E2A9B83F165F5D534DB90E9F94E8AC2268122E6682888",
+          "framesHere": 128
+        }
+      ]
+    }
+  ],
+  "config": {
+    "path": "BepInEx\\config\\ByzantinePreview.cfg",
+    "createdByThisInstall": true,
+    "existedBeforePreview": false,
+    "sha256": "765D8009B525B77BD5026EAE4F367E1111C3EADBD02CF44F3AA86C354E05414B"
+  },
+  "backup": "runtime\\preview\\backups\\20260926-194802-install",
+  "replacedEarlierInstall": false,
   "validation": {
+    "build": "0 warnings, 0 errors (--no-incremental)",
+    "offlineChecks": "82 passed, 0 failed",
     "otherFilesCompared": 484,
     "otherFilesChanged": []
-  },
-  "lastInstall": {
-    "schema": "byzantine_preview_installed/1",
-    "installed": true,
-    "name": "Byzantine animation preview",
-    "version": "0.1.3",
-    "installedAt": "2026-09-26T14:25:36-05:00",
-    "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
-    "scriptExtender": "2.10.4",
-    "sourceCommit": "0a947a1025e932dab9414e66ed525c02741b9c8d",
-    "uncommittedSourceChanges": [
-      " M runtime/preview/tools/render_unit_sprites.py",
-      " M runtime/preview/tools/unit_sentinel.py"
-    ],
-    "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
-    "files": [
-      {
-        "path": "ByzantinePreview.dll",
-        "sha256": "5C84E6DD9DD6A86F974887D295C9748929CDDD57324096670D1C40E947CA042F",
-        "bytes": 33792
-      },
-      {
-        "path": "info.json",
-        "sha256": "68443A9A5126E64438D8E36905B5466D5DC963478C8752E15178BBB132CA23E3",
-        "bytes": 344
-      },
-      {
-        "path": "Scripts\\init.lua",
-        "sha256": "4880483798B4C16F012D05D5926FEDB5C6F0D3C1854D3A455FB1F8F6B6C8FE82",
-        "bytes": 2231
-      },
-      {
-        "path": "units\\FireSiphoner\\body_arab_grenadier\\frames.tsv",
-        "sha256": "0C72DDC9AF28291D83A1AECBA3D519024C51522010716B41462D8BC3E2CDF5BF",
-        "bytes": 68820
-      },
-      {
-        "path": "units\\FireSiphoner\\body_arab_grenadier\\manifest.json",
-        "sha256": "A2585BE5A087B514197AE3C61BFE82A42F48004E5FE12C9B582D008588F0528F",
-        "bytes": 4533
-      },
-      {
-        "path": "units\\FireSiphoner\\body_arab_grenadier\\page0_m.png",
-        "sha256": "630B98DA0D3691E58093D2D1DBBBF0D4F91506DC41439E3C20B7F99033EF2F55",
-        "bytes": 3127827
-      },
-      {
-        "path": "units\\FireSiphoner\\body_arab_grenadier\\page0.png",
-        "sha256": "A71A5BBAF5804FD8DF1EF496D7F192A7CBC4F2B0E97419133782A901F3F56C5B",
-        "bytes": 10088954
-      },
-      {
-        "path": "units\\FireSiphoner\\button.png",
-        "sha256": "CF5B0FEEA451ED053E88437A1FA7FADCBE47D640D969E2ADE031093CBA507D06",
-        "bytes": 4201
-      },
-      {
-        "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
-        "sha256": "775914FCFC9DE4AA5F376CFC75B20397E8F30292A523C95DF8EA352A92742672",
-        "bytes": 63598
-      },
-      {
-        "path": "units\\Hoplite\\body_pikeman\\manifest.json",
-        "sha256": "D45FFC58076AFBF74CA22439ACB4B82025B0AA72AEC023027C0982A3D4658E71",
-        "bytes": 7836
-      },
-      {
-        "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
-        "sha256": "E040ADB7CC8A95EBD15F931E5360DA0B2C4CAA04A1D21011083DA9C346714D64",
-        "bytes": 3189731
-      },
-      {
-        "path": "units\\Hoplite\\body_pikeman\\page0.png",
-        "sha256": "80635C2A6CE9BAD5DF058C38C11EC9A025CA45B80F6DE0E6FDD2807DD0E65AB2",
-        "bytes": 9508997
-      },
-      {
-        "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
-        "sha256": "1C49B0BDB4E15C809581034C9ED9D34E3810AD36A7EBD4B12C9EB0DFAB6449F6",
-        "bytes": 179124
-      },
-      {
-        "path": "units\\Hoplite\\body_pikeman\\page1.png",
-        "sha256": "166223CAA2B50BAD89AE4C2BEFA7DD4A85CCF92D5C1D2EB5765AD02EC29FDEDB",
-        "bytes": 501273
-      },
-      {
-        "path": "units\\Hoplite\\button.png",
-        "sha256": "B478ED71D2549073AB9DCB614FDF38C3B459055C1845FE6B23EFCCFAE16775A8",
-        "bytes": 4559
-      },
-      {
-        "path": "units\\Sentinel\\body_archer\\frames.tsv",
-        "sha256": "642DB97461179511947AA8CC18A81AFFDCB4CE10B3843EF2272E560D4AED7A0F",
-        "bytes": 81824
-      },
-      {
-        "path": "units\\Sentinel\\body_archer\\manifest.json",
-        "sha256": "E0C1F80FC9E7C777E9B651C259D5AF2801C45956667DEBCCD7078917D47F2D0F",
-        "bytes": 15176
-      },
-      {
-        "path": "units\\Sentinel\\body_archer\\page0_m.png",
-        "sha256": "1F6866C42F098EF8DB5425A3EAED67DE232BE539CD665409882CAF513ACC63EB",
-        "bytes": 3761939
-      },
-      {
-        "path": "units\\Sentinel\\body_archer\\page0.png",
-        "sha256": "114B8F7757AC0E5C98BAEEB8AC5B44924B727FE8591FED87F48DE5B79EB9FBC6",
-        "bytes": 11417415
-      },
-      {
-        "path": "units\\Sentinel\\button.png",
-        "sha256": "8E675B44A18E839C5962C12BEE5915BD05364C1EDD003C6215215331CC86C208",
-        "bytes": 4299
-      },
-      {
-        "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
-        "sha256": "4EBAFEB3C0102D6ACE1DD931C39D8A36011BD5F05CD5BE46C1E7A566B9858EDF",
-        "bytes": 132263
-      },
-      {
-        "path": "units\\Vanguard\\body_skirmisher\\manifest.json",
-        "sha256": "9BD1721B086F55C343A623BDB3C0A9F80D23A496FFC8A5C39AFA4B95E73A1E88",
-        "bytes": 6788
-      },
-      {
-        "path": "units\\Vanguard\\body_skirmisher\\page0_m.png",
-        "sha256": "8CBF139406B39151BCCB1CFD5C96A561DC079E2D4B0BF18BA8F8DBE6C7F5E60F",
-        "bytes": 4955120
-      },
-      {
-        "path": "units\\Vanguard\\body_skirmisher\\page0.png",
-        "sha256": "B2847443F4F148092721F0E84629DE1F068725823ABD785908832CE0ED9DBAAD",
-        "bytes": 16118698
-      },
-      {
-        "path": "units\\Vanguard\\body_skirmisher\\page1_m.png",
-        "sha256": "2568A9A803DE576F82706DCA3F039E685D05331185FD449D535128D97E3B3313",
-        "bytes": 1703865
-      },
-      {
-        "path": "units\\Vanguard\\body_skirmisher\\page1.png",
-        "sha256": "57FC79427882A83D7365856928D42B785CEF49581A7DBF826E6F66941E3B3218",
-        "bytes": 5154798
-      },
-      {
-        "path": "units\\Vanguard\\button.png",
-        "sha256": "DF3FF49318500A680C84955F3E654DE9DE300CAD0047BE28317AF420BB8C8077",
-        "bytes": 5773
-      }
-    ],
-    "units": [
-      {
-        "unit": "FireSiphoner",
-        "file": "body_arab_grenadier",
-        "frames": 1256,
-        "inBetweens": 128,
-        "pages": 1,
-        "source": null,
-        "framesFrom": {
-          "aim": 256,
-          "death_arrow": 192,
-          "death_back": 192,
-          "death_forward": 192,
-          "idle": 40,
-          "melee": 256,
-          "walk": 256
-        },
-        "replacements": [
-          {
-            "group": "aim",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Aim",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "0EF647702B048C1FE1122DB897082FCF0BE6E5C0D6F2C599CEBA23DA9BBF0D8D",
-            "framesHere": 256
-          },
-          {
-            "group": "death_arrow",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Death_Arrow",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "71A2681089813D8DBD02BE56F44CE0C066ADFDADB90F915B079D3321FD5256DE",
-            "framesHere": 192
-          },
-          {
-            "group": "death_back",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Death_Back",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "9EA178C12091A0C60CFFEB17B43CD6F950073CB7B4E39B97904C02CEEFF70DE3",
-            "framesHere": 192
-          },
-          {
-            "group": "death_forward",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Death_Forward",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "B41E826C11950397A3B2929E0DE59CD30CEC702D5B1B83531EBE111D6DEAC5B4",
-            "framesHere": 192
-          },
-          {
-            "group": "idle",
-            "frames": 40,
-            "sources": [
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Alert",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              },
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Rest",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "3D5C026817AADD8353EE95C2BB75AE5D914B86270C6E04EF995E1FE8A5B14BD7",
-            "framesHere": 40
-          },
-          {
-            "group": "melee",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Melee",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "A63165E8BDEF00BF98C6F6703E31F78015C74AE4BC23A5683034BFB3D075DCA6",
-            "framesHere": 256
-          },
-          {
-            "group": "walk",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/fire_siphoner/Fire_Siphoner_Actions.blend",
-                "action": "Fire_Siphoner_Walk",
-                "sha256": "d95ca335bcbc9a2e4ca9f48e377bcf60bbd35008b1cb8ac5b90182ced8e38d8b",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "780A894B6856C9C3144E5E0BA738054C8C69898846A2572795CF909CDBCCA092",
-            "framesHere": 256
-          }
-        ]
-      },
-      {
-        "unit": "Hoplite",
-        "file": "body_pikeman",
-        "frames": 1142,
-        "inBetweens": 128,
-        "pages": 2,
-        "source": {
-          "index": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\sprites\\index\\atlas.json",
-          "indexSha256": "98F71384E5A28205C62BDA235CA67A6FC1A4A6F423D785D12B785E785EEC97B2",
-          "atlasSha256": "ED3AADD173ADEFD4B8F31055DB64BCD3C60716DFF5C4D7CDA8FF2A3A3E16DC4F",
-          "maskSha256": "3DCA3D1593264D8E86BD4CA73A3A40D63D61F1B913B9A6AA767BFAF6AABE4C57"
-        },
-        "framesFrom": {
-          "celebrate": 64,
-          "death_back": 192,
-          "death_back_arrow": 192,
-          "death_forward": 192,
-          "dig": 120,
-          "idle": 30,
-          "melee_down": 64,
-          "melee_level": 64,
-          "melee_up": 64,
-          "sit": 32,
-          "walk": 128,
-          "walk_x": 128
-        },
-        "replacements": [
-          {
-            "group": "celebrate",
-            "frames": 64,
-            "sources": [
-              {
-                "source": "b3/celebrate.json",
-                "action": "Hoplite_B3_Celebrate_Phases",
-                "sha256": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "08301D6141EFCCA09C4C34E2BAD30B959A78669F4476331E5B78D1B41F48D6D1",
-            "framesHere": 64
-          },
-          {
-            "group": "death_back",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "b3/death_back.json",
-                "action": "Hoplite_B3_Death_Back_Phases",
-                "sha256": "ece5ed288585db0270857ae8e1ea43bbfccb2d6408301fbef1bd3f948221c54d",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "E311C38E9B5A410DA547AFA718880E57CC36B650CA61266EE306C5CFACC66C27",
-            "framesHere": 192
-          },
-          {
-            "group": "death_back_arrow",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "b3/death_back_arrow.json",
-                "action": "Hoplite_B3_Death_BackArrow_Phases",
-                "sha256": "43d377d9c62073c7a2f5fb1b85591b92235709bdd022c7fe5c12ad84f27324d5",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "845F17235CA3E1F057123044E83BEF1832185CA29CEB02D3FC593B23B9599676",
-            "framesHere": 192
-          },
-          {
-            "group": "death_forward",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "b3/death_forward.json",
-                "action": "Hoplite_B3_Death_Forward_Phases",
-                "sha256": "1a0042616e8325a920a0ae3c0ec02576451443bdfb345cec3c05fdf4b1331be1",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "E92661952ECB6592EC8169B574E85F4580A374BC93ECA0C63F9D2E4858EFAD32",
-            "framesHere": 192
-          },
-          {
-            "group": "dig",
-            "frames": 120,
-            "sources": [
-              {
-                "source": "b3/dig.json",
-                "action": "Hoplite_B3_Dig_Phases",
-                "sha256": "6d1d7e158f4086a357f08f95c1a6961aa2092f2d02f2a1f4c98209b68d78f556",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "6F054C12926B306DBE9259711CEBD56573E0032583BBA7514B1EEB668916D34F",
-            "framesHere": 120
-          },
-          {
-            "group": "idle",
-            "frames": 30,
-            "sources": [
-              {
-                "source": "b3/alert.json",
-                "action": "Hoplite_B3_Alert_Phases",
-                "sha256": "0178bf04605f1a447660639742fe14b8c87ebedbb65ede50c3294c427237c722",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "BA0AF76A7324BE694B602E697BE5803696720249FDC67EF44D855A0BB159C989",
-            "framesHere": 30
-          },
-          {
-            "group": "melee_down",
-            "frames": 64,
-            "sources": [
-              {
-                "source": "b3/melee_down.json",
-                "action": "Hoplite_B3_Melee_Down_Phases",
-                "sha256": "878a682b9895211e84d095bbfb0458e0aa9d05cdbf3c9753dc6126ae19fbe6c1",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "BF8E321B98DBD1C00992092B9B9307999989A2C8130E15710D0F92E4D9319180",
-            "framesHere": 64
-          },
-          {
-            "group": "melee_level",
-            "frames": 64,
-            "sources": [
-              {
-                "source": "b3/melee.json",
-                "action": "Hoplite_B3_Melee_Level_Phases",
-                "sha256": "85e35cdd7c4512739d13c7a7b695bebd4d80968f397bc7252a5fb3549be95ab9",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "B0A3B9B6B2456060437958D5523F478DADD54690E21F17D96C3938930E41C0A1",
-            "framesHere": 64
-          },
-          {
-            "group": "melee_up",
-            "frames": 64,
-            "sources": [
-              {
-                "source": "b3/melee_up.json",
-                "action": "Hoplite_B3_Melee_Up_Phases",
-                "sha256": "af0d0b8d6d855aad17b86d9785e754a2ba0caa1f334dd11908a9b6bc7cf60f4f",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "4591AD9527D710C1CD95A6757F59C83EBACA7E3615755BF639DB74FC20FCEDB5",
-            "framesHere": 64
-          },
-          {
-            "group": "sit",
-            "frames": 32,
-            "sources": [
-              {
-                "source": "b3/rest.json",
-                "action": "Hoplite_B3_Rest_Phases",
-                "sha256": "93dea5bdbc4fa76dc3b9605fe22d338377f05bed486a22bf988bc452f42e7652",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "DDE3E2B2BDB0CE553B64C2CE37B16FD7F330799FCDD409EFD66D3A2E38EE5442",
-            "framesHere": 32
-          },
-          {
-            "group": "walk",
-            "frames": 128,
-            "sources": [
-              {
-                "source": "b3/walk.json",
-                "action": "Hoplite_B3_Walk_Phases",
-                "sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "9684CC41588780FBCCF073FCEA270B2E4EBE1DE2B8733B11FAF66D59F8EC68E9",
-            "framesHere": 128
-          },
-          {
-            "group": "walk_x",
-            "frames": 128,
-            "sources": [
-              {
-                "source": "b3/walk.json",
-                "action": "Hoplite_B3_Walk_X",
-                "sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
-                "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": 1.4,
-            "framesJsonSha256": "82FABDF8DF5340E7FF759AA945A0DE56B1E8A76DABDF8A5C2EA276DB7995DC9B",
-            "framesHere": 128
-          }
-        ]
-      },
-      {
-        "unit": "Sentinel",
-        "file": "body_archer",
-        "frames": 1396,
-        "inBetweens": 256,
-        "pages": 1,
-        "source": null,
-        "framesFrom": {
-          "celebrate": 45,
-          "death_arrow": 192,
-          "death_back": 192,
-          "death_forward": 192,
-          "fall": 64,
-          "idle": 16,
-          "melee": 96,
-          "rest": 15,
-          "run": 256,
-          "shot": 328,
-          "walk": 256
-        },
-        "replacements": [
-          {
-            "group": "celebrate",
-            "frames": 45,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Celebrate",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "B235898096F6CE7B49D355ECD6E1F852EA5778A83485D6B21820D69B87CEEC63",
-            "framesHere": 45
-          },
-          {
-            "group": "death_arrow",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Death_Arrow",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "6C5F46F746B245FFCB5DE569F137AF07EC38ED1E8B204D237F1CC52FA347B5E1",
-            "framesHere": 192
-          },
-          {
-            "group": "death_back",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Death_Back",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "AF9E9C0AA62D4B6F21C7301D26930CED86E41C551D7AEC74613C86AB3DA02707",
-            "framesHere": 192
-          },
-          {
-            "group": "death_forward",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Death_Forward",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "D4CE26E6F0F2D16DF80A68D4EDCB4CB4542A6C93DDF51E584A1EED22B860BD18",
-            "framesHere": 192
-          },
-          {
-            "group": "fall",
-            "frames": 64,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Death_Ladder",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "EF2BA7A7538FB1EF83A17DB80F74D70C166063DF2B752E73BE6067C18409390E",
-            "framesHere": 64
-          },
-          {
-            "group": "idle",
-            "frames": 16,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Idle_Shared",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "2B6DCD0F03D4D07751050B832C01E69DEB5A3E237217A058B1F30CE4AEEF318A",
-            "framesHere": 16
-          },
-          {
-            "group": "melee",
-            "frames": 96,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Melee",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "01013CC4EEB7F43C047EF413DEDB958709680301D564EEC4B467DD2D907E56C6",
-            "framesHere": 96
-          },
-          {
-            "group": "rest",
-            "frames": 15,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Standing_Rest",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "6E98C78442D8EF7C23959D0CED26E0375BB687D054DFFF0C26D28309CED5DC8C",
-            "framesHere": 15
-          },
-          {
-            "group": "run",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Run",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "781AC0A23CB51CDCE7F53933280DBCAAE221EACFC52F32BC6E1780DB6EAD1661",
-            "framesHere": 256
-          },
-          {
-            "group": "shot",
-            "frames": 328,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 1",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 2",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 3",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 4",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 5",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 6",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 7",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level draw 8",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level aim 1",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 1",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 2",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 3",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 4",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 5",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 6",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 7",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py level release 8",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up aim 1",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up aim 2",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up aim 3",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up aim 4",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 1",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 2",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 3",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 4",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 5",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 6",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 7",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py up release 8",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down aim 1",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down aim 2",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down aim 3",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down aim 4",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 1",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 2",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 3",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 4",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 5",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 6",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 7",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              },
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "build_shot.py down release 8",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "09AAD3BA1B677430A68A3DFB0FC0BC46C8AAC16FEDCED50B026273FBB6C28E8B",
-            "framesHere": 328
-          },
-          {
-            "group": "walk",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/sentinel/Sentinel_Actions.blend",
-                "action": "Sentinel_Walk",
-                "sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "CF0563D38AFD4ED46F8D05489A4A25AC70A8B1B0F766577924C6693ABE82A78B",
-            "framesHere": 256
-          }
-        ]
-      },
-      {
-        "unit": "Vanguard",
-        "file": "body_skirmisher",
-        "frames": 2112,
-        "inBetweens": 512,
-        "pages": 2,
-        "source": null,
-        "framesFrom": {
-          "death_arrow": 192,
-          "death_back": 192,
-          "death_forward": 192,
-          "idle_javelin": 256,
-          "idle_sword": 256,
-          "melee": 256,
-          "run_javelin": 256,
-          "run_sword": 256,
-          "throw": 256,
-          "walk_javelin": 256,
-          "walk_sword": 256
-        },
-        "replacements": [
-          {
-            "group": "death_arrow",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Death_Arrow",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "CBD53F7FE3222C534CEF9978ECC0DBD56F323028900A4773D425A96EF7365583",
-            "framesHere": 192
-          },
-          {
-            "group": "death_back",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Death_Back",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "FB2A1EAE0AAE383291D1D73C6CF308A76D495ECB778C2CB539FF6557E6DB977A",
-            "framesHere": 192
-          },
-          {
-            "group": "death_forward",
-            "frames": 192,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Death_Forward",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "FFD1C4C6CBCFF6D989716ED4D8CD7C3CA7D4CD4D433F219DD85E59DD95BB2203",
-            "framesHere": 192
-          },
-          {
-            "group": "idle_javelin",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Idle_Javelin",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "053A3C442AF4D02F5C260D569856BC2197CA1B7DDD72E3DAF3CB5266ED5D6EE4",
-            "framesHere": 256
-          },
-          {
-            "group": "idle_sword",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Idle_Sword",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "93B5455C4226E09637D895F09E63467AEC65E8AC2F94E1A139920217D71869BD",
-            "framesHere": 256
-          },
-          {
-            "group": "melee",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Sword_Thrust",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              },
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Sword_Swing",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "E53A5D51823B843A0F73A3448C096D6C94DC9916424F104EA56B626BD059A104",
-            "framesHere": 256
-          },
-          {
-            "group": "run_javelin",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Run_Javelin",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "2E1E11F2F9CAF96F5CA3B9176BDF676D8B87236AEBE3E0EAEABF6AD60FB46A28",
-            "framesHere": 256
-          },
-          {
-            "group": "run_sword",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Run_Sword",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "F62D43EFAF028E5411919863E30AA7D87379B174183161EE5FE7A73F9E906791",
-            "framesHere": 256
-          },
-          {
-            "group": "throw",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Throw",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "128EF660F18A6C8C28BDF1A344B6292641D661A0F575D3FA4C0E36142487EB30",
-            "framesHere": 256
-          },
-          {
-            "group": "walk_javelin",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Walk_Javelin",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "826812429C5C091BFF3A29FB6CE61EF476FCCD8BBA2BEA5982BBAB55385AB96B",
-            "framesHere": 256
-          },
-          {
-            "group": "walk_sword",
-            "frames": 256,
-            "sources": [
-              {
-                "source": "art/vanguard/Vanguard_Actions.blend",
-                "action": "Vanguard_Walk_Sword",
-                "sha256": "1615dbe6e4716202c4428d05ed458f84e4a7391e3632f11a184ea49f8e257478",
-                "grip_file": null
-              }
-            ],
-            "lightingPreset": "hoplite-b",
-            "samples": 64,
-            "shaftScale": null,
-            "framesJsonSha256": "2F31B8676CF61E5E0E58DCA94B02FCAE8A2CA3339729B6DE55A4A61B0A93C249",
-            "framesHere": 256
-          }
-        ]
-      }
-    ],
-    "config": {
-      "path": "BepInEx\\config\\ByzantinePreview.cfg",
-      "createdByThisInstall": false,
-      "existedBeforePreview": false,
-      "sha256": "FB41D72729CC575C2313F4E876529956D2022C104F2B700488A35CE850023A6C"
-    },
-    "backup": "runtime\\preview\\backups\\20260926-142536-install",
-    "replacedEarlierInstall": true,
-    "validation": {
-      "build": "0 warnings, 0 errors (--no-incremental)",
-      "offlineChecks": "48 passed, 0 failed",
-      "otherFilesCompared": 478,
-      "otherFilesChanged": []
-    },
-    "gameStarted": false
   },
   "gameStarted": false
 }

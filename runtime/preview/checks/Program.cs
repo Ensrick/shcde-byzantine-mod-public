@@ -36,6 +36,8 @@ internal static class Program
         Console.WriteLine($"game: {game}\npreview: {preview}");
 
         CheckHopliteIdentities();
+        CheckBorderRiderIdentities();
+        CheckBorderRiderSlots();
         CheckSpriteSlotSelection(preview);
         CheckHopliteCelebrateSequence();
         CheckHopliteAlertSequence(preview);
@@ -57,6 +59,7 @@ internal static class Program
         catch (Exception ex) { Fail("preview info.json unreadable: " + ex.Message); }
         if (File.Exists(built)) CheckBuiltAssembly(built, new[] { managed, extender, core }, version);
         else Fail("built plugin not found: " + built);
+        CheckGarrisonReceiptAbi(game);
         CheckAssets(Path.Combine(preview, "out", "units"));
 
         Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
@@ -108,9 +111,10 @@ internal static class Program
 
         string plugin = File.ReadAllText(Path.Combine(preview, "src", "PreviewPlugin.cs"));
         string runtime = File.ReadAllText(Path.Combine(preview, "src", "HopliteAudioRuntime.cs"));
-        Report(plugin.Contains("if (entry.Value && exactHoplite)") &&
-            plugin.Contains("bool exactHoplite = unit.Name == \"Hoplite\""),
-            "Carrier-wide preview art is withheld even if an old config enables it");
+        Report(plugin.Contains("if (entry.Value && (exactHoplite || exactBorderRider))") &&
+            plugin.Contains("bool exactHoplite = unit.Name == \"Hoplite\"") &&
+            plugin.Contains("bool exactBorderRider = unit.Name == \"BorderRider\""),
+            "Only exact-tagged Hoplite and Border Rider art can be enabled; other carrier-wide swaps stay withheld");
         Report(runtime.Contains("placement.ReadIdentity(unitId, out int global, out bool tagged)") &&
             runtime.Contains("if (!tagged) return false;") &&
             runtime.Contains("ResolveSpeaker() > 0") &&
@@ -143,6 +147,78 @@ internal static class Program
         loaded.Remove(111);
         loaded.Clear();
         Report(loaded.Count == 0 && !loaded.Contains(333), "Deleted and reset Hoplite tags are removed");
+    }
+
+    private static void CheckBorderRiderIdentities()
+    {
+        var riders = new BorderRiderIdentities();
+        riders.Add(501);
+        riders.Add(503);
+        riders.Add(501);
+        var loaded = new BorderRiderIdentities();
+        loaded.Add(999);
+        loaded.Load(riders.Save());
+        bool separate = loaded.Count == 2 && loaded.Contains(501) && loaded.Contains(503) &&
+            !loaded.Contains(999) && !loaded.Contains(502);
+        bool rejectsHoplite = false;
+        try
+        {
+            var hoplites = new HopliteIdentities();
+            hoplites.Add(501);
+            loaded.Load(hoplites.Save());
+        }
+        catch (InvalidDataException) { rejectsHoplite = true; }
+        Report(separate && rejectsHoplite && loaded.Contains(501) && loaded.Contains(503),
+            "Border Rider IDs persist separately and reject Hoplite save data without changing live tags");
+    }
+
+    private static void CheckGarrisonReceiptAbi(string game)
+    {
+        string plugins = Path.Combine(game, "BepInEx", "plugins");
+        string[] matches = Directory.Exists(plugins)
+            ? Directory.GetFiles(plugins, "StrongholdStaticPreview.dll", SearchOption.AllDirectories)
+            : Array.Empty<string>();
+        if (matches.Length == 0)
+        {
+            Console.WriteLine("INFO Imperial Garrison add-on is absent; exact paid-receipt bridge remains optional");
+            return;
+        }
+        try
+        {
+            using var addon = new Md(matches[0]);
+            TypeDefinition events = addon.FindType("StrongholdStaticPreview", "GarrisonRecruitmentEvents");
+            TypeDefinition receipt = addon.FindType("StrongholdStaticPreview", "GarrisonRecruitmentReceipt");
+            bool published = events.GetEvents().Any(h =>
+                addon.Reader.GetString(addon.Reader.GetEventDefinition(h).Name) == "NativePurchaseReserved");
+            var properties = receipt.GetProperties().Select(h =>
+                addon.Reader.GetString(addon.Reader.GetPropertyDefinition(h).Name)).ToHashSet();
+            bool shape = new[] { "UnitKey", "NativeCarrier", "UnitId", "UnitGlobalId",
+                "OwnerPlayerId", "GarrisonId", "GarrisonGlobalId", "GoldPaid" }
+                .All(properties.Contains);
+            Report(published && shape,
+                "Installed Imperial Garrison add-on exposes the exact purchase receipt ABI");
+        }
+        catch (Exception ex) { Fail("Imperial Garrison receipt ABI unreadable: " + ex.Message); }
+    }
+
+    private static void CheckBorderRiderSlots()
+    {
+        static IEnumerable<FrameEntry> Range(int first, int last, bool alternate) =>
+            Enumerable.Range(first, last - first + 1)
+                .Select(slot => new FrameEntry(slot, alternate, 0, 0, 0, 1, 1, 0, 0, 64));
+        var horse = Range(0, 399, false).Concat(Range(560, 1455, false))
+            .Concat(Range(0, 127, true)).Concat(Range(272, 399, true)).ToList();
+        var rider = Range(0, 527, false).Concat(Range(560, 943, false))
+            .Concat(Range(1200, 1455, false)).Concat(Range(0, 127, true)).ToList();
+        bool complete = BorderRiderSlots.IsCompleteHorseAtlas(horse) &&
+            BorderRiderSlots.IsCompleteRiderAtlas(rider);
+        var broken = horse.ToArray();
+        broken[0] = broken[1];
+        bool rejectsDuplicate = !BorderRiderSlots.IsCompleteHorseAtlas(broken);
+        bool rejectsWrongLayer = !BorderRiderSlots.IsCompleteHorseAtlas(rider) &&
+            !BorderRiderSlots.IsCompleteRiderAtlas(horse);
+        Report(complete && rejectsDuplicate && rejectsWrongLayer,
+            "Border Rider private horse/rider atlases require every sparse native slot exactly once");
     }
 
     private static void CheckSpriteSlotSelection(string preview)
@@ -503,6 +579,10 @@ internal static class Program
                     if (privateRest)
                         Report(HopliteRestSequence.IsCompleteAtlas(frames),
                             "Hoplite private rest atlas has exactly 32 normal frames and no alternates");
+                    if (unit.Name == "Lord")
+                        Report(LordAppearanceData.IsCompleteAtlas(
+                            frames.Select(f => (f.Slot, f.Alternate))),
+                            "Lord private atlas has exactly 1680 normal and 256 alternate frames");
                     Report(true, $"{unit.Name}/{file.Name}: {normal} frames + {alternate} in-betweens on {sizes.Count} page(s) " +
                         string.Join(", ", sizes.Select(s => $"{s.Width}x{s.Height}")) + $", slots 0-{frames.Max(f => f.Slot)} of 0-{file.MaxSlot}");
                     using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(fileDir, "manifest.json")));

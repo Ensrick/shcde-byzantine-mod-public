@@ -1,0 +1,96 @@
+# Exact Byzantine Lord appearance route
+
+The Lord carrier analysis in
+[CARRIER_LORD.md](../../art/hoplite/CARRIER_LORD.md) shows why a ninth native
+LordType value is unsafe: the engine's appearance switch recognizes only 0-7
+and rewrites the Lord GM file on every update. It also shows that all eight
+native Lord GM files use the same 1,936-slot layout. This route leaves
+LordType 0-7 alone and draws the private Byzantine atlas for one exact Lord
+unit after the stock draw.
+
+## Guarded runtime route
+
+- [LordAppearanceRoute.cs](src/LordAppearanceRoute.cs) records a player choice
+  and tags only a matching CHIMP_TYPE_LORD global ID. Each read rechecks unit
+  type, global ID and owner under the engine lock, so a reused native slot or
+  pooled renderer cannot inherit the appearance. Its private map-save chunk
+  persists tags. A missing chunk clears them; malformed data is rejected
+  before changing live tags.
+- [LordAppearanceData.cs](src/LordAppearanceData.cs) holds the exact AI keys,
+  native Lord GM allowlist, complete 1,936-frame atlas contract, and deterministic
+  save codec. Its focused offline checks run with
+  `dotnet run --project runtime/preview/lord-checks/LordChecks.csproj -c Release`.
+- [LordOptionsSelector.cs](src/LordOptionsSelector.cs) adds a ninth
+  **Byzantine** 60×60 button in the unused centre cell of the existing Options
+  Lord portrait grid. Its image is cropped from our own native-size Lord sprite;
+  `BYZ` text is the fallback if the portrait is absent. Clicking it saves
+  the BepInEx player preference and can update a live single-player Lord by
+  exact identity. Clicking any of the eight native Lord choices clears the
+  private choice after the game's usual LordType action. The button is hidden
+  in multiplayer until appearance choice can be synchronized across clients.
+  Its Noesis styling and position still need visual review in game.
+- [PreviewPlugin.cs](src/PreviewPlugin.cs), [PreviewArt.cs](src/PreviewArt.cs)
+  and [SpriteSwap.cs](src/SpriteSwap.cs) load the Lord atlas only after a
+  complete-table preflight, and keep it separate from the carrier-wide GM
+  art table. After the stock draw, only a renderer bound to an exact Lord
+  global ID may use it. Startup verifies the Script Extender names and values
+  of all eight native Lord GM files. Pooled visuals get a native-frame restore, and a
+  periodic read handles late custom-AI registration. Missing art or a failed
+  route leaves the eight native choices in place.
+- The four AI identities use the complete, case-insensitive Script Extender
+  registration names below. AI packages must register under these exact
+  keys; matching a display name or a substring is intentionally insufficient.
+
+| Character | Full custom-Lord key |
+|---|---|
+| Isaac II Angelos | `Byzantine_Isaac_II_Angelos` |
+| The Logothete | `Byzantine_Logothete` |
+| The Strategos | `Byzantine_Strategos` |
+| Alexios I Komnenos | `Byzantine_Alexios_I_Komnenos` |
+
+The game sets the local custom lord's internal `lordName` from its package
+folder name, so these are folder-safe names, not display names. A workshop
+package prefixes this name with its workshop ID and a backslash; this draft
+intentionally does not guess that prefix. A separate exact workshop mapping
+must be added when those published package IDs exist.
+
+The Script Extender's `GetCustomAILordNameByPlayerId` resolves the active
+skirmish/multiplayer AI-slot name. The route also requires the slot to be AI
+controlled and that complete name to be registered. When a saved AI tag no longer names
+the same character, its stock Lord art is shown. If the AI metadata appears
+after the native Lord creation event, the next exact-identity read adds that
+AI tag once the complete key is registered. A player tag is never inferred
+from profile preference during this late read.
+
+## Local build and package status
+
+The code compiles and is connected. It remains inactive until a complete
+private atlas exists under `runtime/preview/out/units/Lord/body_lord/` and is
+included in an optional local preview package. The existing Lord entry in
+PreviewCatalog remains disabled as a carrier-wide route.
+
+`install.ps1` defaults to Hoplite, with an optional `-Units Hoplite,Lord` path
+after the Lord atlas and portrait are built. No live install or game launch was
+used for this draft. Under `[Lord]`, the config entries are
+`PrivateAppearance=true` and `PlayerByzantineAppearance=false`; the
+Options tile controls the latter. An incomplete atlas or disabled private
+appearance suppresses the tile and never redirects stock Lords.
+
+Build and validate the model and atlas as described in
+[art/lord/README.md](../../art/lord/README.md). The offline Lord policy checks
+run with `dotnet run --project runtime/preview/lord-checks/LordChecks.csproj -c Release`.
+The shared preview checks validate page hashes and exact Lord slot completeness
+whenever the local output folder exists.
+
+Before release, a local in-game QA pass still needs to check player switching
+from stock to Byzantine and back, save/reload, all four registered AI packages,
+recycled visuals, each native Lord GM file, and guard/melee/death animations.
+The [carrier analysis](../../art/hoplite/CARRIER_LORD.md) also lists game-mode
+observations to confirm with a read-only trace.
+
+Multiplayer player selection remains stock until an explicit synchronized
+choice message exists. A profile's Byzantine preference remains stored but
+does not alter a multiplayer player Lord. AI Lord selection can still use this
+route if every peer has the same registered AI package and atlas; otherwise
+the local renderer falls back to stock. Campaign Lord appearance also falls
+back to stock unless the exact Lord identity was chosen through this route.

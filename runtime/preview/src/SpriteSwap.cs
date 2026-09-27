@@ -16,6 +16,7 @@ namespace ByzantinePreview
     /// <summary>
     /// After the game's own SpriteMapping.SetBodySprite, draw the preview frame for the same slot.
     /// Hoplites additionally require a renderer bound to an exact, editor-tagged Pikeman global ID.
+    /// Byzantine Lords require a separate exact global-ID tag and one of the eight Lord GM files.
     /// The stock call runs first, preserving the game's colour, transparency and sort order.
     /// </summary>
     internal static class SpriteSwap
@@ -39,9 +40,14 @@ namespace ByzantinePreview
         private static HoplitePlacement hoplites;
         private static FileArt hopliteAlertArt;
         private static FileArt hopliteRestArt;
+        private static BorderRiderPlacement borderRiders;
+        private static LordAppearanceRoute lords;
+        private static FileArt lordArt;
         private static Hook hook;
         private static SetBodySpriteDelegate original;
         private static int missingSlotLogs, lastRefreshRevision = -1;
+        private static int lastLordRevision = -1, lastBorderRevision = -1;
+        private static float lastLordSweepAt;
         private static SpriteRenderer ghostRenderer;
         private static Sprite ghostNativeSprite;
         private static Material ghostNativeMaterial;
@@ -57,7 +63,8 @@ namespace ByzantinePreview
         }
 
         internal static void Install(ManualLogSource logSource, IEnumerable<FileArt> files, HoplitePlacement placement,
-            FileArt alertArt, FileArt restArt)
+            FileArt alertArt, FileArt restArt, LordAppearanceRoute lordRoute, FileArt privateLordArt,
+            BorderRiderPlacement borderRoute = null)
         {
             if (hook != null) throw new InvalidOperationException("The preview hook is already installed.");
             try
@@ -66,10 +73,15 @@ namespace ByzantinePreview
             hoplites = placement;
             hopliteAlertArt = placement == null ? null : alertArt;
             hopliteRestArt = placement == null ? null : restArt;
+            borderRiders = borderRoute;
+            lords = lordRoute;
+            lordArt = lordRoute == null ? null : privateLordArt;
             foreach (FileArt art in files)
             {
                 if (art.File.Gm < 0 || art.File.Gm >= artByFile.Length)
                     throw new ArgumentOutOfRangeException(nameof(files), $"GM {art.File.Gm} is outside the hook's table.");
+                if (LordAppearanceData.IsLordGM(art.File.Gm))
+                    throw new InvalidOperationException("Lord art cannot be installed as a carrier-wide GM replacement.");
                 artByFile[art.File.Gm] = art;
             }
             MethodInfo method = typeof(SpriteMapping).GetMethod(nameof(SpriteMapping.SetBodySprite),
@@ -78,7 +90,7 @@ namespace ByzantinePreview
                 ?? throw new MissingMethodException(nameof(SpriteMapping), nameof(SpriteMapping.SetBodySprite));
             hook = new Hook(method, (SetBodySpriteDelegate)SetBodySpriteHook);
             original = hook.GenerateTrampoline<SetBodySpriteDelegate>();
-            if (hoplites != null)
+            if (hoplites != null || lords != null || borderRiders != null)
             {
                 subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualSpawn.Observable.Subscribe(args =>
                 {
@@ -90,35 +102,44 @@ namespace ByzantinePreview
                     try
                     {
                         Chimp chimp = args?.Chimp;
-                        if (chimp == null || chimp.objectID <= 0 || chimp.sprRenderer == null) return;
-                        if (!bindings.TryGetValue(chimp.sprRenderer, out Binding binding) || binding.UnitId != chimp.objectID)
-                            bindings[chimp.sprRenderer] = binding = new Binding { UnitId = chimp.objectID };
-                        if (chimp.file1 != 40) return;
-                        hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
-                        if (binding.Global != global || binding.WasHoplite != tagged || !binding.HasFrame)
-                            SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
-                                chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
+                        if (chimp == null || chimp.objectID <= 0) return;
+                        if (chimp.sprRenderer != null)
+                        {
+                            if (!bindings.TryGetValue(chimp.sprRenderer, out Binding binding) || binding.UnitId != chimp.objectID)
+                                bindings[chimp.sprRenderer] = binding = new Binding { UnitId = chimp.objectID };
+                            if (chimp.file1 == 40 && hoplites != null)
+                            {
+                                hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                                if (binding.Global != global || binding.WasHoplite != tagged || !binding.HasFrame)
+                                    SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
+                                        chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
+                            }
+                            else if (LordAppearanceData.IsLordGM(chimp.file1) && lords != null)
+                            {
+                                bool tagged = lords.TryRead(binding.UnitId, out uint global, out byte owner);
+                                if (binding.LordGlobal != global || binding.LordOwner != owner ||
+                                    binding.WasLord != tagged || !binding.HasFrame)
+                                    SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
+                                        chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
+                            }
+                            else if (chimp.file1 == 199 && borderRiders != null)
+                                RefreshBorderLayer(chimp.sprRenderer, binding, chimp.file1, chimp.image1,
+                                    chimp.colour1, chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
+                        }
+                        if (chimp.file2 == 194 && chimp.sprRenderer2 != null && borderRiders != null)
+                        {
+                            if (!bindings.TryGetValue(chimp.sprRenderer2, out Binding second) || second.UnitId != chimp.objectID)
+                                bindings[chimp.sprRenderer2] = second = new Binding { UnitId = chimp.objectID };
+                            RefreshBorderLayer(chimp.sprRenderer2, second, chimp.file2, chimp.image2,
+                                chimp.colour2, false, chimp.chopFeet, chimp.transparency);
+                        }
                     }
                     catch (Exception ex) { LogFailure("visual interpolation", ex); }
                 }));
                 subscriptions.Add(UnitR3EventHooks.OnUnitUnityVisualRemove.Observable.Subscribe(args =>
                 {
-                    SpriteRenderer renderer = args?.Chimp?.sprRenderer;
-                    if (ReferenceEquals(renderer, null)) return;
-                    if (bindings.TryGetValue(renderer, out Binding binding) &&
-                        (binding.PreviewingCelebrate || binding.PreviewingAlert || binding.PreviewingRest))
-                    {
-                        if (binding.PreviewingCelebrate) celebratePreviewActive = false;
-                        // The renderer may be pooled for an ordinary Pikeman. Restore its native
-                        // frame before its old exact Hoplite binding is discarded.
-                        if (renderer != null && original != null)
-                        {
-                            try { original(renderer, binding.File, binding.Image, binding.Colour,
-                                binding.Alternate, binding.ChopFeet, binding.Transparency); }
-                            catch (Exception ex) { LogFailure("Hoplite preview visual removal", ex); }
-                        }
-                    }
-                    bindings.Remove(renderer);
+                    ReleaseVisualRenderer(args?.Chimp?.sprRenderer);
+                    ReleaseVisualRenderer(args?.Chimp?.sprRenderer2);
                 }));
             }
             }
@@ -139,11 +160,42 @@ namespace ByzantinePreview
                 hoplites = null;
                 hopliteAlertArt = null;
                 hopliteRestArt = null;
+                borderRiders = null;
+                lords = null;
+                lordArt = null;
                 celebratePreviewActive = false;
                 Array.Clear(artByFile, 0, artByFile.Length);
                 bindings.Clear();
                 throw;
             }
+        }
+
+        private static void RefreshBorderLayer(SpriteRenderer renderer, Binding binding, int file, int image,
+            int colour, bool alternate, int chopFeet, int transparency)
+        {
+            borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+            if (binding.BorderGlobal != global || binding.WasBorder != tagged || !binding.HasFrame)
+                SpriteMapping.SetBodySprite(renderer, file, image, colour, alternate, chopFeet, transparency);
+        }
+
+        private static void ReleaseVisualRenderer(SpriteRenderer renderer)
+        {
+            if (ReferenceEquals(renderer, null)) return;
+            if (bindings.TryGetValue(renderer, out Binding binding) &&
+                (binding.PreviewingCelebrate || binding.PreviewingAlert || binding.PreviewingRest ||
+                 binding.PreviewingLord || binding.PreviewingBorder))
+            {
+                if (binding.PreviewingCelebrate) celebratePreviewActive = false;
+                // A pooled renderer must return to its latest native sprite before its old
+                // exact identity binding is discarded, including the rider's second layer.
+                if (renderer != null && original != null)
+                {
+                    try { original(renderer, binding.File, binding.Image, binding.Colour,
+                        binding.Alternate, binding.ChopFeet, binding.Transparency); }
+                    catch (Exception ex) { LogFailure("visual removal", ex); }
+                }
+            }
+            bindings.Remove(renderer);
         }
 
         /// <summary>
@@ -170,6 +222,8 @@ namespace ByzantinePreview
         /// <summary>Repaint held poses when saved identities or the temporary victory phase change.</summary>
         internal static void Refresh()
         {
+            RefreshLords();
+            RefreshBorderRiders();
             if (hoplites == null) return;
             try { RefreshCelebratePreview(); }
             catch (Exception ex) { FailCelebratePreview(ex); }
@@ -206,6 +260,85 @@ namespace ByzantinePreview
             staleBindings.Clear();
             pendingRefresh.Clear();
             lastRefreshRevision = revision;
+        }
+
+        private static void RefreshBorderRiders()
+        {
+            if (borderRiders == null) return;
+            int revision = borderRiders.Revision;
+            if (revision == lastBorderRevision) return;
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                try
+                {
+                    SpriteRenderer renderer = pair.Key;
+                    Binding binding = pair.Value;
+                    if (renderer == null) { staleBindings.Add(renderer); continue; }
+                    if (!binding.HasFrame || (binding.File != 199 && binding.File != 194)) continue;
+                    borderRiders.ReadIdentity(binding.UnitId, out int global, out bool tagged);
+                    if (binding.BorderGlobal != global || binding.WasBorder != tagged)
+                        pendingRefresh.Add(new RefreshRequest(renderer, binding));
+                }
+                catch (Exception ex) { LogFailure("Border Rider identity refresh", ex); }
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try
+                {
+                    SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image, request.Colour,
+                        request.Alternate, request.ChopFeet, request.Transparency);
+                }
+                catch (Exception ex) { LogFailure("Border Rider identity refresh", ex); }
+            }
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+            lastBorderRevision = revision;
+        }
+
+        /// <summary>
+        /// Repaint exact Lords after a profile or save choice changes. A small periodic sweep
+        /// also resolves AI metadata that arrives after the native Lord creation callback.
+        /// An unbound renderer is never eligible for this private atlas.
+        /// </summary>
+        private static void RefreshLords()
+        {
+            if (lords == null || lordArt == null) return;
+            float now = Time.realtimeSinceStartup;
+            int revision = lords.Revision;
+            if (revision == lastLordRevision && now - lastLordSweepAt < 1.0f) return;
+            lastLordSweepAt = now;
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                try
+                {
+                    SpriteRenderer renderer = pair.Key;
+                    Binding binding = pair.Value;
+                    if (renderer == null) { staleBindings.Add(renderer); continue; }
+                    if (!binding.HasFrame || !LordAppearanceData.IsLordGM(binding.File)) continue;
+                    bool tagged = lords.TryRead(binding.UnitId, out uint global, out byte owner);
+                    if (binding.LordGlobal != global || binding.LordOwner != owner || binding.WasLord != tagged)
+                        pendingRefresh.Add(new RefreshRequest(renderer, binding));
+                }
+                catch (Exception ex) { LogFailure("Lord identity refresh", ex); }
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try
+                {
+                    SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image, request.Colour,
+                        request.Alternate, request.ChopFeet, request.Transparency);
+                }
+                catch (Exception ex) { LogFailure("Lord visual refresh", ex); }
+            }
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+            lastLordRevision = lords.Revision;
         }
 
         private static void FailCelebratePreview(Exception ex)
@@ -366,14 +499,16 @@ namespace ByzantinePreview
         private static void LogFailure(string operation, Exception ex)
         {
             if (loggedOnce.Add("failure:" + operation))
-                log?.LogError("Hoplite " + operation + " failed; stock art is kept: " + ex);
+                log?.LogError("Preview " + operation + " failed; stock art is kept: " + ex);
         }
 
         private static void SetBodySpriteHook(SpriteRenderer renderer, int file, int image, int colour,
             bool alternateFrame, int chopFeet, int transparency)
         {
             original(renderer, file, image, colour, alternateFrame, chopFeet, transparency);
-            FileArt art = (uint)file < (uint)artByFile.Length ? artByFile[file] : null;
+            bool privateLord = LordAppearanceData.IsLordGM(file) && lords != null && lordArt != null;
+            FileArt art = privateLord ? lordArt :
+                (uint)file < (uint)artByFile.Length ? artByFile[file] : null;
             if (renderer != null && bindings.TryGetValue(renderer, out Binding previous))
             {
                 // Record *every* native paint, even when this file is not covered by the
@@ -384,6 +519,8 @@ namespace ByzantinePreview
                 previous.Transparency = transparency; previous.HasFrame = true;
                 previous.PreviewingCelebrate = false;
                 previous.PreviewingRest = false;
+                previous.PreviewingLord = false;
+                previous.PreviewingBorder = false;
                 if (file != 40 || art?.Unit.Name != "Hoplite")
                 { previous.PreviewingAlert = false; previous.AlertStarted = false; }
             }
@@ -394,7 +531,14 @@ namespace ByzantinePreview
             try
             {
                 bool ghost = false;
-                if (art.Unit.Name == "Hoplite")
+                if (privateLord)
+                {
+                    if (!bindings.TryGetValue(renderer, out Binding binding)) return;
+                    binding.WasLord = lords.TryRead(binding.UnitId,
+                        out binding.LordGlobal, out binding.LordOwner);
+                    if (!binding.WasLord) return;
+                }
+                else if (art.Unit.Name == "Hoplite")
                 {
                     ghost = IsEditorCursor(renderer);
                     if (ghost)
@@ -416,6 +560,12 @@ namespace ByzantinePreview
                         { binding.AlertStarted = false; binding.PreviewingAlert = false; }
                         if (!binding.WasHoplite) return;
                     }
+                }
+                else if (art.Unit.Name == "BorderRider")
+                {
+                    if (!bindings.TryGetValue(renderer, out Binding binding) || borderRiders == null) return;
+                    borderRiders.ReadIdentity(binding.UnitId, out binding.BorderGlobal, out binding.WasBorder);
+                    if (!binding.WasBorder) return;
                 }
                 // Every carrier file the preview covers maps image to slot image - 1
                 // (SpriteMapping.getBodyImage, the image - 1 branch).
@@ -516,6 +666,10 @@ namespace ByzantinePreview
                     alertPreviewBinding.PreviewingAlert = true;
                 if (previewRest && bindings.TryGetValue(renderer, out Binding restPreviewBinding))
                     restPreviewBinding.PreviewingRest = true;
+                if (privateLord && bindings.TryGetValue(renderer, out Binding lordBinding))
+                    lordBinding.PreviewingLord = true;
+                if (art.Unit.Name == "BorderRider" && bindings.TryGetValue(renderer, out Binding borderBinding))
+                    borderBinding.PreviewingBorder = true;
                 if (loggedOnce.Add($"applied:{file}"))
                     log.LogInfo($"{art.Unit.Name}: first preview frame drawn over the {art.Unit.Carrier} ({art.File.Name} slot {slots.ArtSlot}).");
             }
@@ -530,6 +684,11 @@ namespace ByzantinePreview
         {
             internal int UnitId, Global, File, Image, Colour, ChopFeet, Transparency;
             internal bool Alternate, WasHoplite, HasFrame, PreviewingCelebrate;
+            internal uint LordGlobal;
+            internal byte LordOwner;
+            internal bool WasLord, PreviewingLord;
+            internal int BorderGlobal;
+            internal bool WasBorder, PreviewingBorder;
             internal bool HasPreviewSelection, PreviewSelection;
             internal bool PreviewingAlert, AlertStarted, PreviewingRest;
             internal int AlertSlot;

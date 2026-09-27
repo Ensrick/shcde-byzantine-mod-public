@@ -19,13 +19,12 @@ is for animation QA, not a gameplay command.
 
 ## Remaining animation routes
 
-- **Eight-facing alert.** The current Pikeman carrier idle has only 30 front-facing slots
-  (192-221) and advances them at one update per pose. B4's 30-pose/eight-camera candidate cannot
-  be installed by replacing that stock range: it needs a private 240-frame atlas and a tagged-only
-  renderer selection using `r_Direction`, plus a clock independent of the Pikeman idle table. First
-  review the B4 motion itself: its head/neck turn while the body stays steady addresses the
-  author's complaint that the earlier idle swung the whole body. Its slower right-pause-left
-  timing and all eight facings still need in-game QA. Do not integrate it yet.
+- **Eight-facing alert.** The Pikeman carrier idle has only 30 front-facing slots
+  (192-221). The exact-tagged B4 route now selects a separate 240-frame atlas using live
+  `r_Direction` and an 89-update clock. The atlas passed all eight-facing, mask, pivot and hash
+  checks and is staged locally, but the guarded 0.1.5 install deliberately includes only the
+  main Hoplite body atlas. The B4 motion still needs a separate author review in game before
+  enabling the private alert track.
 - **Jog.** The Pikeman has one 16-phase walking gait and no run slots; changing its sprite file
   alone cannot add a second gait. B3 has an isolated 16+16-frame jog candidate. A private atlas can
   index it by the existing walk phase/facing, but a tagged-only switch needs a defined movement

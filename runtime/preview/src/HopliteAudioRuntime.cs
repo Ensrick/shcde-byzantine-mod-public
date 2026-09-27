@@ -41,7 +41,8 @@ namespace ByzantinePreview
         private readonly HopliteVoicePack pack;
         private readonly bool silent;
         private readonly object pendingGate = new object();
-        private readonly Queue<(int Unit, int Global)> pendingRecruit = new Queue<(int, int)>();
+        private readonly Queue<(int Unit, int Global, bool Paid)> pendingRecruit =
+            new Queue<(int, int, bool)>();
         private readonly ThreadLocal<int> selectedUnit = new ThreadLocal<int>(() => 0);
         private readonly ThreadLocal<bool> exactSpeech = new ThreadLocal<bool>(() => false);
         private X64ManagedFunctionDetour<SelectUnitDelegate> selectHook;
@@ -103,6 +104,7 @@ namespace ByzantinePreview
                     !queueHook.IsHooked() || !speechHook.IsHooked() || !selectHook.IsHooked())
                     throw new InvalidOperationException("Hoplite native voice trampoline unavailable.");
                 placement.HoplitePlaced += QueueEditorPlacementBark;
+                placement.HoplitePaidReserved += QueuePaidReservationBark;
                 log.LogInfo("Hoplite voice ready: 26 one-to-one speech clips plus recruitment, exact tags only; " +
                     "Pikemen keep native voice. Ladder speech depends on the game's order path.");
             }
@@ -209,13 +211,19 @@ namespace ByzantinePreview
         {
             placement.ReadIdentity(unitId, out int global, out bool tagged);
             if (!tagged) return;
-            lock (pendingGate) pendingRecruit.Enqueue((unitId, global));
+            lock (pendingGate) pendingRecruit.Enqueue((unitId, global, false));
         }
 
-        /// <summary>Called on the Unity main thread. The present creation route is editor placement.</summary>
+        private void QueuePaidReservationBark(int unitId, int globalId)
+        {
+            if (!placement.IsTaggedLocalReservation(unitId, globalId)) return;
+            lock (pendingGate) pendingRecruit.Enqueue((unitId, globalId, true));
+        }
+
+        /// <summary>Called on the Unity main thread for an exact editor placement or paid reservation.</summary>
         internal void Tick()
         {
-            (int Unit, int Global) pending;
+            (int Unit, int Global, bool Paid) pending;
             lock (pendingGate)
             {
                 if (pendingRecruit.Count == 0) return;
@@ -226,13 +234,16 @@ namespace ByzantinePreview
             try
             {
                 placement.ReadIdentity(pending.Unit, out int global, out bool tagged);
-                if (!tagged || global != pending.Global || !IsExactLocal(pending.Unit) ||
-                    GameNetworkAPI.IsMultiplayerGame()) return;
+                bool exact = pending.Paid
+                    ? placement.IsTaggedLocalReservation(pending.Unit, pending.Global)
+                    : tagged && global == pending.Global && IsExactLocal(pending.Unit);
+                if (!exact || GameNetworkAPI.IsMultiplayerGame()) return;
                 lastRecruit = DateTime.UtcNow;
                 MyAudioManager.Instance.PlaySpeech(RecruitChannel, "*",
                     pack.MarkerFor("Hoplite_Recruit1.wav"), false, true, false, false);
-                log.LogInfo("Hoplite recruitment bark previewed on exact editor placement. " +
-                    "Barracks recruitment must call the same route when implemented.");
+                log.LogInfo(pending.Paid
+                    ? "Hoplite recruitment bark queued for an exact paid Garrison reservation."
+                    : "Hoplite recruitment bark previewed on exact editor placement.");
             }
             catch (Exception ex) { log.LogWarning("Hoplite placement voice failed: " + ex.Message); }
         }
@@ -259,6 +270,7 @@ namespace ByzantinePreview
             if (disposed) return;
             disposed = true;
             placement.HoplitePlaced -= QueueEditorPlacementBark;
+            placement.HoplitePaidReserved -= QueuePaidReservationBark;
             selectHook?.Dispose();
             speechHook?.Dispose();
             queueHook?.Dispose();

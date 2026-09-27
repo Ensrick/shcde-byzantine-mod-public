@@ -10,7 +10,7 @@
        backups\<stamp>-install\ (nothing is deleted), then copies in the DLL, info.json and each
        unit's pages from out\units\, checking every file's SHA-256. If a copy fails, the new folder
        is moved aside and the earlier install is moved back.
-    4. Creates BepInEx\config\ByzantinePreview.cfg with only the exact-tagged Hoplite on,
+    4. Creates BepInEx\config\ByzantinePreview.cfg with only exact-tagged appearances on,
        only when it is missing.
        An existing config (the author's settings) is left as it is.
     5. Checks that no other file under BepInEx\plugins or BepInEx\config changed, and records the
@@ -21,8 +21,8 @@
     The game folder. Default: the Steam install on C:.
 
 .PARAMETER Units
-    Units to install (folder names under out\units). Currently only Hoplite has an
-    exact identity route, so installs are limited to Hoplite.
+    Units to install (folder names under out\units). Lord and BorderRider may be added
+    to Hoplite after their private atlases pass validation. The default remains Hoplite.
 
 .EXAMPLE
     pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\install.ps1
@@ -46,14 +46,21 @@ function New-DefaultConfig([string]$version, $catalog) {
     $text += "# Setting type: Boolean$nl# Default value: true${nl}Enabled = true$nl$nl[Units]$nl"
     foreach ($unit in $catalog) {
         $isHoplite = $unit.Name -ceq 'Hoplite'
+        $isBorderRider = $unit.Name -ceq 'BorderRider'
         if ($isHoplite) {
             $text += "$nl## Draw the Hoplite only on exact-tagged Hoplite units. Takes effect at the next game start.$nl"
+        } elseif ($isBorderRider) {
+            $text += "$nl## Draw the Border Rider only on exact-tagged Garrison purchases; Horse Archers stay stock.$nl"
         } else {
             $text += "$nl## $($unit.Name) is withheld until it has an exact unit identity route; ordinary $($unit.Carrier) keep stock art.$nl"
         }
-        $value = if ($isHoplite) { 'true' } else { 'false' }
+        $value = if ($isHoplite -or $isBorderRider) { 'true' } else { 'false' }
         $text += "# Setting type: Boolean$nl# Default value: $value$nl$($unit.Name) = $value$nl"
     }
+    $text += "$nl[Lord]$nl$nl## Use a complete private Byzantine Lord atlas for exact tagged Lords only.$nl"
+    $text += "# Setting type: Boolean$nl# Default value: true${nl}PrivateAppearance = true$nl"
+    $text += "$nl## The player's ninth Lord appearance choice. Native LordType remains 0-7.$nl"
+    $text += "# Setting type: Boolean$nl# Default value: false${nl}PlayerByzantineAppearance = false$nl"
     $text + $nl
 }
 
@@ -93,10 +100,13 @@ if (Test-Path -LiteralPath $unitsRoot) { $available = @(Get-ChildItem -LiteralPa
 if (-not $Units) { $Units = @('Hoplite') }
 if (@($Units).Count -eq 0) { throw "No unit pages in $unitsRoot. Build them first with tools\build_preview_assets.py." }
 foreach ($unit in $Units) {
-    if ($unit -cne 'Hoplite') { throw "'$unit' cannot be installed until it has an exact identity route. Install Hoplite only." }
+    if ($unit -cne 'Hoplite' -and $unit -cne 'Lord' -and $unit -cne 'BorderRider') {
+        throw "'$unit' cannot be installed until it has an exact identity route."
+    }
     if ($available -notcontains $unit) { throw "No built pages for '$unit' in $unitsRoot." }
     if (-not ($catalog | Where-Object { $_.Name -ceq $unit })) { throw "'$unit' is not a unit in src\PreviewCatalog.cs." }
 }
+if ($Units -cnotcontains 'Hoplite') { throw 'Optional Lord/BorderRider packages currently require Hoplite in -Units.' }
 
 $plan = New-Object System.Collections.Generic.List[object]
 function Add-ToPlan([string]$source, [string]$relative) {
@@ -131,8 +141,11 @@ $unitSummaries = @()
 $hasTeamBase = $false
 foreach ($unit in $Units) {
     foreach ($fileDir in (Get-ChildItem -LiteralPath (Join-Path $unitsRoot $unit) -Directory)) {
-        # Private B4 tracks remain source-only until separately approved for in-game QA.
-        if ($fileDir.Name -cne 'body_pikeman') { continue }
+        # Private Hoplite B4 tracks remain source-only until separately approved for in-game QA.
+        if ($unit -ceq 'Hoplite' -and $fileDir.Name -cne 'body_pikeman') { continue }
+        if ($unit -ceq 'Lord' -and $fileDir.Name -cne 'body_lord') { continue }
+        if ($unit -ceq 'BorderRider' -and $fileDir.Name -cne 'body_horse_archer' -and
+            $fileDir.Name -cne 'body_horse_archer_top') { continue }
         $manifest = Get-Content -LiteralPath (Join-Path $fileDir.FullName 'manifest.json') -Raw | ConvertFrom-Json
         if ($unit -ceq 'Hoplite' -and $fileDir.Name -ceq 'body_pikeman') {
             if (-not $manifest.teamMaskRedPixels -or [long]$manifest.teamMaskRedPixels -le 0) {
@@ -153,8 +166,20 @@ foreach ($unit in $Units) {
     # the Map Editor button's picture (tools\make_button_icons.py), made from the unit's own frames
     $button = Join-Path (Join-Path $unitsRoot $unit) 'button.png'
     if (Test-Path -LiteralPath $button) { Add-ToPlan $button ('units\{0}\button.png' -f $unit) }
+    if ($unit -ceq 'Lord') {
+        $portrait = Join-Path (Join-Path $unitsRoot $unit) 'portrait.png'
+        if (-not (Test-Path -LiteralPath $portrait)) { throw "Lord Options portrait is missing: $portrait" }
+        Add-ToPlan $portrait 'units\Lord\portrait.png'
+    }
 }
 if (-not $hasTeamBase) { throw 'Hoplite body_pikeman atlas is missing.' }
+if ($Units -ccontains 'BorderRider') {
+    $borderFiles = @($unitSummaries | Where-Object { $_.unit -ceq 'BorderRider' } | ForEach-Object { $_.file })
+    if ($borderFiles.Count -ne 2 -or $borderFiles -cnotcontains 'body_horse_archer' -or
+        $borderFiles -cnotcontains 'body_horse_archer_top') {
+        throw 'BorderRider requires complete body_horse_archer and body_horse_archer_top atlases together.'
+    }
+}
 
 # 3. Swap the plugin folder -----------------------------------------------------------------------
 $previous = Read-Record
@@ -241,8 +266,11 @@ foreach ($u in $unitSummaries) {
     if ($u.framesFrom) { $from = ' (' + (($u.framesFrom.PSObject.Properties | ForEach-Object { "$($_.Name) $($_.Value)" }) -join ', ') + ')' }
     Write-Host ("  {0}: {1} frames + {2} in-betweens over the stock {3}{4}" -f $u.unit, $u.frames, $u.inBetweens, $u.file, $from)
 }
-if ($configCreated) { Write-Host 'Config: created BepInEx\config\ByzantinePreview.cfg with only Hoplite enabled.' }
+if ($configCreated) { Write-Host 'Config: created BepInEx\config\ByzantinePreview.cfg with only exact-tagged Hoplite and BorderRider enabled.' }
 else { Write-Host 'Config: BepInEx\config\ByzantinePreview.cfg already existed and was left as it is.' }
+if ($Units -ccontains 'BorderRider' -and (Get-Content -LiteralPath $paths.ConfigFile -Raw) -match '(?m)^\s*BorderRider\s*=\s*false\b') {
+    Write-Warning 'BorderRider is packaged, but the existing config disables it. Set [Units] BorderRider = true for the next game start.'
+}
 if ($hadInstall) { Write-Host "The earlier preview install was moved to $moved." }
 Write-Host "Build: 0 warnings. Offline checks: $passed passed."
 if ($changed.Count -eq 0) { Write-Host "Other plugins and configs: $($after.Count) files compared, none changed." }
