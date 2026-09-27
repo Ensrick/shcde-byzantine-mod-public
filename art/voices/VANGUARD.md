@@ -24,8 +24,8 @@ Carrier: Bedouin Skirmisher. The 23 Bedouin troop WAV names below exist in the i
 | Vanguard_ATKW3.wav | Bedouin_ATKW3.wav | Attack variant; exact meaning unverified | Draw steel! | [Switch to melee, decisive.] Τραβήξτε τα σπαθιά! |
 | Vanguard_ATKW4.wav | Bedouin_ATKW4.wav | Attack variant; exact meaning unverified | Break their charge! | [Urgent but controlled.] Σπάστε την έφοδό τους! |
 | Vanguard_Disband1.wav | Bedouin_Disband1.wav | Dismissal; inferred | I stand down, as ordered. | [Disappointed, obedient.] Αποσύρομαι, όπως διατάξατε. |
-| Vanguard_Moat1.wav | Bedouin_Moat1.wav | Moat order; he refuses (cannot dig, author 2026-09-27); changed 2026-09-27 (pass 2) | We fight. We do not dig. | [Dry, proud.] Εμείς πολεμάμε, δεν σκάβουμε. |
-| Vanguard_Moat2.wav | Bedouin_Moat2.wav | Moat order; he refuses (cannot dig, author 2026-09-27); changed 2026-09-27 (pass 2) | Shovels are for others. | [Dismissive.] Τα φτυάρια, για άλλους. |
+| Vanguard_Moat1.wav | Bedouin_Moat1.wav | Moat order; he refuses (cannot dig, author 2026-09-27); changed 2026-09-27 (pass 2) | We fight. We do not dig. | [Proud, clipped.] Εμείς πολεμάμε, δεν σκάβουμε. |
+| Vanguard_Moat2.wav | Bedouin_Moat2.wav | Moat order; he refuses (cannot dig, author 2026-09-27); changed 2026-09-27 (pass 2) | The elite do not dig ditches. | [Haughty, short.] Οι επίλεκτοι δεν σκάβουν τάφρους. |
 | Vanguard_Moat3.wav | Bedouin_Moat3.wav | Moat order; he refuses (cannot dig, author 2026-09-27); changed 2026-09-27 (pass 2) | My sword, yes. A shovel, no. | [Wry, proud.] Το σπαθί μου, ναι. Φτυάρι, όχι. |
 | Vanguard_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Equipped and ready. | [One confident breath.] Εξοπλισμένος και έτοιμος. |
 
