@@ -58,6 +58,7 @@ $ordinary = @('walk_A','walk_B','gallop_A','gallop_B','idle_A','idle_B','celebra
 & 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup --python-exit-code 1 --python runtime/preview/tools/render_identity_sprites.py -- --unit cataphract_kenchoo --out $out --blocks @ordinary
 & 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe' --background -t 2 --factory-startup --python-exit-code 1 --python runtime/preview/tools/render_identity_sprites.py -- --unit cataphract_kenchoo --out $out --blocks deathA deathB
 pwsh -NoProfile -File art/cataphract/b3/build_kenchoo_atlas.ps1
+py -3.13 -B art/cataphract/b3/make_kenchoo_atlas_sheet.py
 ```
 
 The isolated pack script verifies all 2,080 raw frames and keeps the packed
@@ -66,6 +67,10 @@ The packer sets `manifest.unit` to `Cataphract` for an eventual controlled
 promotion. It does not replace the current
 `runtime/preview/out/identity_units/Cataphract/body_knight/` or install the
 candidate into the game.
+The sheet script reads the packed pages and slot table, then writes
+`runtime/preview/out/cataphract_kenchoo/kenchoo_packed_native_qa.png` with
+representative poses from all twelve blocks and every facing at one pixel per
+atlas pixel.
 
 ## Gates and current limits
 
