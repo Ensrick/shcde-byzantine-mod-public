@@ -12,9 +12,10 @@ listed there under **CC Attribution (CC BY)**. The archive itself contains no li
 archive SHA-256 is `26529b159799afce45a283bf9c8f78eeff1d7a058b4a4ce6dceab46b0594b899`.
 It contains an unrigged Collada DAE: nine meshes, no skin controller, no armature, and no actions.
 The proof retains the creator's albedo maps and keeps the raw archive out of git. If any derived art
-ships, add to the distributed credits: “Armored Horse by naminoff, Sketchfab, CC BY 4.0,” with links to
-the [model](https://sketchfab.com/3d-models/armored-horse-98c3f1c40a6b422dba76bf5403e0a3d8) and
-[licence](https://creativecommons.org/licenses/by/4.0/), and state that it was modified for this mod.
+ships, credit “Armored Horse by naminoff, Sketchfab, CC Attribution,” link the
+[model](https://sketchfab.com/3d-models/armored-horse-98c3f1c40a6b422dba76bf5403e0a3d8),
+and state that it was modified for this mod. The model page labels the licence CC Attribution; the
+downloaded archive contains no separate licence text.
 
 The other new `Downloads/horse.zip` is [Horse by kenchoo](https://sketchfab.com/3d-models/horse-86d47bdcd5ab41238ba44547e4d21f9c),
 which has one `Horse_walk` clip on a different 38-joint skeleton. Its Sketchfab licence is **CC BY-NC-SA**,
@@ -54,7 +55,7 @@ Review:
 ## Result and next step
 
 The **full new body does animate**, but its hind legs and tail fold and stretch visibly in walk and
-canter. At the current registration its body has 13 cm median distance from the donor skin, and its
+canter. At the current registration its body has 4.23 cm median distance from the donor skin, and its
 mid-canter frame has about 1.9× edge stretch at the 95th percentile. A nearest-surface skin transfer
 is insufficient; this full-body route needs a hand-authored anatomical bind and body-specific
 weights, especially at hock, knee and tail. It is not sprite-ready.

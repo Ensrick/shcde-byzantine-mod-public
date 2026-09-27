@@ -308,7 +308,7 @@ def main():
         p.color = palette[i]
     bpy.context.view_layer.update()
     report = {
-        "source": "naminoff, Armored Horse, CC BY 4.0, Sketchfab 98c3f1c40a6b422dba76bf5403e0a3d8",
+        "source": "naminoff, Armored Horse, CC Attribution, Sketchfab 98c3f1c40a6b422dba76bf5403e0a3d8",
         "source_archive": str(ARCHIVE),
         "canonical": str(GAITS),
         "alignment": {"uniform_scale": SCALE, "y_offset_m": Y_OFFSET, "z_offset_m": round(dz, 4),
