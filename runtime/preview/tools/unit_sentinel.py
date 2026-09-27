@@ -30,8 +30,9 @@ arrow, the string rebuilt through the nocking point). One block, "shot", holds a
   aim down 1-4, release down 8 x phase + 536 + facing (544-575), 8 x phase + 568 + facing (576-639)
 Its facings turn build_shot's review turntable, which carries the body and the bow, arrow and string.
 
-Not here: the ladder climb and dig are hoplite-actions' shared motions; those slots show the stock Archer
-until they are added.
+Not here: the ladder climb and dig are hoplite-actions' shared motions (unit_sentinel_motions.py, into the same
+raw folder and atlas), whose shared fall also takes the place of this module's "fall" in the atlas, so the fall
+follows the shared climb in the same kit.
 """
 import json
 import math

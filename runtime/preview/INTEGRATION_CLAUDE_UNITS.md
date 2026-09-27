@@ -193,3 +193,16 @@ py -3.13 -B runtime\preview\tools\unit_varangian.py buttons
 Do not use `refresh_unit.ps1` without `-RenderOnly` for the Varangian: its build step writes to
 `out/units/Varangian/`, which the install checks scan, and with all 24 blocks it would put three
 loadouts' frames on the same slots.
+
+## The Vanguard and the Sentinel
+
+Their identity atlases are built the same way, into `out/identity_units/Vanguard/body_skirmisher/`
+(2,904 frames) and `out/identity_units/Sentinel/body_archer/` (1,879 frames), every carrier block
+complete, with the button pictures one level up. Each atlas joins two unit modules' blocks from one
+raw folder (`out/vanguard/raw`, `out/sentinel/raw`): Sol's states through `unit_vanguard.py` and
+`unit_sentinel.py`, and hoplite-actions' shared motions (`art/shared_motions/`: the dig and fill, the
+ladder climb and the fall off a ladder) through `unit_vanguard_motions.py` and
+`unit_sentinel_motions.py` (the helpers in `unit_shared_motions.py`), rendered on the unit's outfit.
+A Blender renders either the ladder's blocks or the dig's, never both (each has its own kit). The
+Sentinel's atlas takes the shared fall (984-1047) in place of Sol's, so the fall follows the shared
+climb in the same kit.

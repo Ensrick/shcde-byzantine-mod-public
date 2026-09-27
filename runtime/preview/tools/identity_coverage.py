@@ -2,7 +2,8 @@
 
 The ByzantineUnits plugin (runtime/units/) keeps the native frame for any slot missing from frames.tsv, so an
 atlas may be partial; this records how far each one is. Block tables are the carrier docs' render plans
-(art/hoplite/CARRIER_SWORDSMAN.md, CARRIER_KNIGHT.md, CARRIER_BEDOUIN_HEALER.md, CARRIER_ARCHER.md).
+(art/hoplite/CARRIER_SWORDSMAN.md, CARRIER_KNIGHT.md, CARRIER_BEDOUIN_HEALER.md, CARRIER_ARCHER.md,
+CARRIER_SKIRMISHER.md).
 
   py -3.13 runtime/preview/tools/identity_coverage.py runtime/preview/out/identity_units/Cataphract/body_knight
 """
@@ -29,6 +30,14 @@ CARRIERS = {
         ("walk", 0, 127, True), ("heal (the blessing)", 384, 639, False), ("idle", 640, 895, False),
         ("death with arrow (111)", 896, 1087, False), ("death (114-116)", 1088, 1279, False),
         ("death, doubled over (113)", 1280, 1471, False), ("run", 1472, 1599, True)]),
+    "body_skirmisher": (2427, [
+        ("walk, javelin in hand", 0, 127, True), ("walk, no javelin", 128, 255, True),
+        ("run, javelin in hand", 256, 383, True), ("run, no javelin", 384, 511, True),
+        ("melee (also a building)", 512, 767, False), ("dig and fill a moat", 768, 887, False),
+        ("climb a ladder", 888, 983, False), ("idle, javelin in hand (and celebrate)", 984, 1239, False),
+        ("idle, no javelin (and celebrate)", 1240, 1495, False), ("javelin throw", 1496, 1751, False),
+        ("death, arrow (111)", 1752, 1943, False), ("death (114-116)", 1944, 2135, False),
+        ("death, forward (113)", 2172, 2363, False), ("fall from a ladder", 2364, 2427, False)]),
     "body_archer": (1751, [
         ("walk", 0, 127, True), ("run", 128, 255, True), ("draw", 256, 319, False), ("aim, level", 320, 327, False),
         ("release, level", 384, 447, False), ("aim, up", 448, 479, False), ("release, up", 480, 543, False),

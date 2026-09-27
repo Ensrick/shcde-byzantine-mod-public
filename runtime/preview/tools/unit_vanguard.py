@@ -12,8 +12,9 @@ Vanguard_Throw_Javelin_Path), with one change for the game:
 the thrown javelin is hidden from phase 20, where the carrier releases it and the game draws its own
 projectile (Sol's review keeps it to phase 24).
 
-Not in Sol's set, so the stock Skirmisher shows there: dig and fill (768-887), the ladder climb (888-983)
-and the fall from a ladder (2364-2427). Celebrate plays the idle's loop A, so it comes with the idle.
+Not in Sol's set: dig and fill (768-887), the ladder climb (888-983) and the fall from a ladder (2364-2427),
+which come from hoplite-actions' shared motions through unit_vanguard_motions.py into the same raw folder and
+atlas. Celebrate plays the idle's loop A, so it comes with the idle.
 """
 import json
 from pathlib import Path
