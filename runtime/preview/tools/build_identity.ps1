@@ -108,9 +108,9 @@ foreach ($rel in ($rels | Select-Object -Unique)) {
 }
 $gearJson = (& py -3.13 -B (Join-Path $tools 'identity_gear.py') $raw @Blocks)
 if ($LASTEXITCODE -ne 0) { throw "identity_gear.py failed ($LASTEXITCODE): $gearJson" }
-$gear = $gearJson | ConvertFrom-Json
-foreach ($g in $gear.files) {
-    Write-Host ("gear {0} {1} ({2})" -f $(if ($g.registryKey) { $g.registryKey } else { '(no registry key)' }), $g.path,
+$gear = ConvertFrom-Json ($gearJson -join "`n") -NoEnumerate      # a list, [] when the frames show no prepared gear
+foreach ($g in $gear) {
+    Write-Host ("gear {0} {1} ({2})" -f $(if ($g.registry) { $g.registry } else { '(no registry key)' }), $g.path,
         $g.sha256.Substring(0, 12))
 }
 $src = Join-Path (Join-Path $identity $atlasUnit) 'sources.json'
@@ -122,6 +122,6 @@ Set-Aside $src
     teamColour = $(if ($TeamColour) { 'mask red from the rendered team mask pass, packed at strength 0.76' } else { 'none (mask red zeroed)' })
     note = ('localChanges: the working copy differed from its commit when the atlas was built; a unit module that ' +
         'reads committed data (git HEAD) is unaffected. gear: every prepared third-party gear file the frames show ' +
-        '(path, SHA-256, registry key from tools/release/third_party_models.json)')
+        '(path, sha256, key, registry: the key in tools/release/third_party_models.json); [] when none')
 } | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $src -Encoding utf8NoBOM
 Write-Host "Done: $atlasUnit/$($spec.file)"

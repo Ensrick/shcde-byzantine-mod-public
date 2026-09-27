@@ -4,7 +4,9 @@ render_identity_sprites.py lists in each block's frames.json ("gear") every prep
 art/*/gear/_source/prepared/ the block's frames show, with its SHA-256 and its sidecar's key and source. This merges
 the atlas's blocks (one entry per file, the blocks that show it; a file seen in two versions is an error) and adds the
 release registry's key (tools/release/third_party_models.json, the canonical keys: matched by the model's title and
-author, or by "gear key <key>" in the registry's note). Prints JSON: {"registry": <file>, "files": [...]}.
+author, or by "gear key <key>" in the registry's note). Prints the JSON list sources.json's "gear" holds, in the
+release gate's format: [{"path", "sha256", "key", "registry", "source", "uses", "blocks"}], [] when the frames show
+no prepared gear (so an empty record differs from an older atlas without one).
 
   py -3.13 runtime/preview/tools/identity_gear.py runtime/preview/out/cataphract/raw walk_A walk_B ...
 """
@@ -35,16 +37,17 @@ def merge(raw, blocks):
     merged = {}
     for block in blocks:
         man = json.loads((Path(raw) / block / "frames.json").read_text(encoding="utf-8"))
-        for g in man.get("gear", []):
+        if "gear" not in man:                 # an older render records nothing: unknown is not "none"
+            raise SystemExit(f"{block} has no gear record (rendered by render_unit_sprites.py): render it again with "
+                             "render_identity_sprites.py")
+        for g in man["gear"]:
             e = merged.setdefault(g["path"], dict(g, blocks=[]))
             if e["sha256"] != g["sha256"]:
                 raise SystemExit(f"{g['path']}: two versions across the blocks ({e['sha256'][:12]}, {g['sha256'][:12]})")
             e["blocks"].append(block)
             e["uses"] = sorted(set(e["uses"]) | set(g["uses"]))
-    files = [{"path": path, "sha256": e["sha256"], "registryKey": registry_key(e, registry), "key": e["key"],
-              "source": e["source"], "uses": e["uses"], "blocks": e["blocks"]} for path, e in sorted(merged.items())]
-    return {"registry": str(REGISTRY.relative_to(REPO)).replace("\\", "/") if REGISTRY.is_file() else None,
-            "files": files}
+    return [{"path": path, "sha256": e["sha256"], "key": e["key"], "registry": registry_key(e, registry),
+             "source": e["source"], "uses": e["uses"], "blocks": e["blocks"]} for path, e in sorted(merged.items())]
 
 
 if __name__ == "__main__":
