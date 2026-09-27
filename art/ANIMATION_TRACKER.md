@@ -52,13 +52,15 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Deaths | PART, 3 (6882cd1); chest arrow too large | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | REVIEW, 2, shared by both families (4f4eda0) | REVIEW, 2 (40f6de1) | REVIEW, 3, brass (3378421) | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
 | Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
-| In-game preview | rolled back (635d616); exact-identity 0.1.5 not yet installed (Sol) | rolled back (635d616); returning via `runtime/units/` | rolled back (635d616); returning via `runtime/units/` | building (`runtime/units/`) | TODO | building (`runtime/units/`) | building, one button per loadout (`runtime/units/`) | rolled back (635d616); returning via `runtime/units/` | TODO |
+| In-game preview | exact-identity ByzantinePreview 0.1.5 installed (09f3794, Sol) | ready, all blocks: ByzantineUnits 0.1.9 (d1bf14a), not installed | ready, all blocks: 0.1.9, not installed | ready, all blocks: 0.1.9, not installed | TODO | ready, all blocks: 0.1.9, not installed | ready, all blocks, 3 loadouts: 0.1.9, not installed | ready, all blocks: 0.1.9, not installed | TODO |
 
 In-game preview: the carrier-wide 0.1.3 preview was rolled back (635d616) because it redrew every
 stock unit of the carrier type. Sol's ByzantinePreview 0.1.5 places exact-tagged Hoplites
 (`runtime/preview/HOPLITE_SEPARATION_ROUTE.md`). Claude's separate ByzantineUnits plugin
-(`runtime/units/`, being built 2026-09-26) adds exact-identity editor buttons for the Vanguard,
-Sentinel, Fire Siphoner, Varangian (3 loadouts), Cataphract and Icon Bearer.
+(`runtime/units/`) places exact-tagged Vanguards, Sentinels, Fire Siphoners, Varangians (3
+loadouts), Cataphracts and Icon Bearers from one Byzantine Map Editor troop tab (Sol's 0.1.7,
+9e446de), where ByzantinePreview adds the Hoplite and Border Rider tiles. ByzantineUnits 0.1.9
+(d1bf14a) draws our art for every state of those six units; it installs only on the author's go.
 
 Open for the author: the Vanguard's javelin count sprites (3 / 2 / 1 / 0) are a render-time
 variant and need our code (the Skirmisher only has "javelin ready" and "reloading"); the Hoplite's
