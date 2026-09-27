@@ -17,6 +17,9 @@ The [four-coat review](review/steel_gold_four_coats_native.png) uses finished
 packed sprites to show both weapons across every horse colour, with their
 ground shadows. Regenerate it with `build_coat_review.py --coats <coat source>
 --masks <lamellar mask root> --out <review path>`.
+The [final Kenchoo four-coat review](review/kenchoo_steel_gold_four_coats_native.png)
+shows the selected horse model at 1:1 pixel scale. All eight displayed gold
+sprites were checked byte-for-byte against the final packed gold atlases.
 
 ## Why a material-ID pass
 
