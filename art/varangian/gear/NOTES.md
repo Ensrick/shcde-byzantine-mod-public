@@ -246,9 +246,19 @@ loadouts was re-rendered with the new gear, in this order:
 - `Varangian_Core.blend` keeps the procedural props. A search of the saved file finds none of the models'
   meshes, materials, images or authors.
 - **The atlases** pose from the data on `Varangian_Core.blend`
-  (`runtime/preview/tools/unit_varangian.py`). They show the new gear once that renderer calls
-  `gear_models.wear_core_kit()` after opening the file (in `Posing.__init__`). The prepared models must be
-  on the machine (`gear/_source/prepared/`).
+  (`runtime/preview/tools/unit_varangian.py`). Its `Posing.__init__` now calls `gear_models.wear_core_kit()`,
+  so they show the new gear. The prepared models must be on the machine (`gear/_source/prepared/`), and
+  `VARANGIAN_GEAR=procedural` renders the old props.
+  - A smoke test put 18 frames through `render_identity_sprites.py` into a scratch folder: walk, both
+    blocks' contact phase, idle and death A of each loadout. The models render in Cycles with their
+    textures, beside the 2026-09-26 frames of the same keys.
+  - Each block's `frames.json` lists the prepared files it shows: the Danish axe loadout `danish_axe.blend`
+    and `round_shield.blend`, sword and shield `sword.blend` and `round_shield.blend`, the one-handed axe
+    `hand_axe.blend` and `round_shield.blend`, each with its colour images.
+  - The Danish loadout's larger shield is a scaled copy of the model's mesh. It keeps Blender's `.001` name,
+    since the renderer finds a prepared file by mesh name without that suffix.
+  - The frames reach no nearer than 77 px to the 384 px canvas edge (the 2026-09-26 frames). The models
+    change the gear's reach by a few centimetres, 2 to 3 px, so nothing clips.
 - **Crossings in every state**, posed exactly as the atlas renderer poses them (`check_states.py`,
   `state_crossings.json`):
   - The sword and one-handed axe loadouts: none, in any state.

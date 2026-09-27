@@ -28,7 +28,9 @@ _MODELS = {}
 def model_mesh(key, radius=None):
     """The prepared model's mesh, appended once per process; the shield scaled from the board radius it was
     prepared for (0.40 m) to `radius`, its rim's outer edge SHIELD_RIM outside the board as the procedural
-    shield's. Missing file: run art/varangian/gear/prepare_gear.py (gear/NOTES.md)."""
+    shield's. The scaled copy keeps Blender's own .001-style name, so the identity renderer's gear record, which
+    finds a prepared file by mesh name without that suffix, lists round_shield.blend for it too. Missing file:
+    run art/varangian/gear/prepare_gear.py (gear/NOTES.md)."""
     if key not in _MODELS:
         path = FILES[key]
         if not path.exists():
@@ -45,7 +47,6 @@ def model_mesh(key, radius=None):
         return me
     if (key, radius) not in _MODELS:
         scaled = me.copy()
-        scaled.name = f"{me.name}_r{radius:.3f}"
         scaled.transform(Matrix.Scale((radius + SHIELD_RIM) / (me["gear_reference_radius"] + SHIELD_RIM), 4))
         scaled["gear_radius"] = radius
         _MODELS[(key, radius)] = scaled

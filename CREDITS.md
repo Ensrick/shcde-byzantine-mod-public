@@ -1,7 +1,7 @@
 # Credits
 
 The Byzantine mod uses these third-party models, animations and voice tools. This file is the canonical
-credits list; the release package will switch to it.
+credits list, and the release package ships it.
 
 ## Downloaded models
 
@@ -52,7 +52,7 @@ Our changes to the recurve bow and its arrow:
 - its materials replaced by flat colours taken from its own look;
 - in the quiver, only the arrows' fletched ends.
 
-Our changes to the sword:
+Our changes to the Magpie:
 - its grip made round, 31 mm across, from the pommel to the guard, and the ring round the grip removed;
 - only its colour texture kept, at a lower resolution.
 
@@ -68,7 +68,7 @@ Our changes to sheffrator's helmet:
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
   rendered, and never used to train AI.
 - The javelin and the recurve bow are under the No AI variant. Our use fits it in the same way.
-- The sword's Sketchfab Free Standard licence lets us use it in the game and in renders, and does not
+- The Magpie's Sketchfab Free Standard licence lets us use it in the game and in renders, and does not
   ask for credit.
 - The model files themselves are not part of this repository or of the mod. Only our renders of them
   are.

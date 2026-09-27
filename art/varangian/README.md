@@ -47,7 +47,8 @@ repository root):
 and strip them before any save.
 - Every state of every loadout was re-rendered with them on 2026-09-27: walk, idle, celebrate, both melee
   blocks and the three deaths. The old gear stands beside the new in `review/*_gear_old_new_sheet.png`.
-- The in-game atlas renderer puts them on with `gear/gear_models.py`'s `wear_core_kit()`.
+- The in-game atlas renderer (`runtime/preview/tools/unit_varangian.py`, `Posing`) puts them on with
+  `gear/gear_models.py`'s `wear_core_kit()`, and each rendered block's `frames.json` lists the prepared files it shows.
 
 ## Swordsman core states
 

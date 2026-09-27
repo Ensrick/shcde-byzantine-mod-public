@@ -1,5 +1,5 @@
 """Varangian: every state of every loadout, posed exactly as the in-game atlas renderer poses it
-(runtime/preview/tools/unit_varangian.py, Posing), wearing the downloaded gear (gear_models.wear_core_kit),
+(runtime/preview/tools/unit_varangian.py, Posing, which puts on the downloaded gear with gear_models.wear_core_kit),
 checked for crossings: intersecting triangle pairs of the weapon and the shield with the body and the arms.
 
 The weapon against the arms leaves out the hands that hold it; a held shield against the arms leaves out the
@@ -33,12 +33,11 @@ def main():
     t0 = time.time()
     ctx = b1.Ctx()
     assert ctx.uniform, "open art/varangian/Varangian_Core.blend"
-    worn = gear_models.wear_core_kit()
     posing = uv.Posing()
     arms, masks = vc.hand_masks(ctx)
     sleeves = {s: bpy.data.objects[n] for s, n in b2.SLEEVE.items() if n in bpy.data.objects}
     skip = (b2.ARMS_MESH, *b2.SLEEVE.values())
-    report = {"worn": worn, "blocks": {}}
+    report = {"worn": posing.worn, "blocks": {}}
     for block in uv.BLOCKS:
         loadout, state = uv.split(block)
         kit = posing.kit[loadout]

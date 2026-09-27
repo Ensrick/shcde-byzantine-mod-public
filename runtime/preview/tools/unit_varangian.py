@@ -10,6 +10,11 @@ Sources, all read only (the .blend is opened and never saved):
                                  (e7e2dc0, 6d32283, d31b680, 4147946) on Varangian_Core.blend's rig and kit
   melee                          hoplite-actions' B3 attacks: art/varangian/b3/data/<loadout>.json (9ad1050,
                                  e36c8cd, 14a0e7b); the first action fills variant 0, the second variant 1
+  gear                           the downloaded weapon and shield models, put on every loadout's kit in memory by
+                                 art/varangian/gear/gear_models.py (wear_core_kit) from the git-ignored prepared
+                                 files in art/varangian/gear/_source/prepared/, which each block's frames.json
+                                 lists; VARANGIAN_GEAR=procedural keeps the .blend's own props. The states and
+                                 attacks were re-made with this gear in a903526 and cee0748.
 Every frame is posed from the JSON rows (body bones, root and pelvis locations, digits) and the props'
 armature-space matrices, the way Sol's builders pose them (varangian_core_common.py: place_props; the deaths'
 blood from phase 20 at its armature-space place, the arrow in death B). The keyed actions in the .blend are
@@ -49,11 +54,11 @@ BLEND = FOLDER / "Varangian_Core.blend"
 UNIT = "Varangian"
 FILE = "body_swordsman"
 MAX_SLOT = 1087              # the file's highest slot (PreviewCatalog, spriteLoader.addGMFile)
-# INPUTS[0] is the .blend; the others are the data every frame is posed from
+# INPUTS[0] is the .blend; the others are the data every frame is posed from, and the gear loader
 INPUTS = ("art/varangian/Varangian_Core.blend", "art/varangian/data/walk.json", "art/varangian/data/idle.json",
           "art/varangian/data/celebrate.json", "art/varangian/data/deaths.json",
           "art/varangian/b3/data/danish_axe.json", "art/varangian/b3/data/sword_shield.json",
-          "art/varangian/b3/data/one_hand_axe.json")
+          "art/varangian/b3/data/one_hand_axe.json", "art/varangian/gear/gear_models.py")
 # loadout: (action suffix, weapon prop key, (variant 0 attack, variant 1 attack))
 LOADOUTS = {
     "danish_axe": ("DanishAxe", "axe", ("Varangian_B3_Danish_Axe_Chop", "Varangian_B3_Danish_Axe_Cut")),
@@ -104,6 +109,13 @@ class Posing:
     """Poses one frame from the JSON data on Varangian_Core.blend; the .blend is never saved."""
 
     def __init__(self):
+        # the downloaded gear: every loadout's weapon and shield get the prepared models' meshes (none with
+        # VARANGIAN_GEAR=procedural); only in memory, as the .blend is never saved
+        if str(FOLDER / "gear") not in sys.path:
+            sys.path.insert(0, str(FOLDER / "gear"))
+        import gear_models
+        self.worn = gear_models.wear_core_kit()
+        print(f"## gear worn: {self.worn or 'none, the procedural props'}", flush=True)
         obj = bpy.data.objects
         self.rig = obj["Shared_Humanoid_CC0_Rig"]
         self.turntable = obj["Shared_Humanoid_Height"]
