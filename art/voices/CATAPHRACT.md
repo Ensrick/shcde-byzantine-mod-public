@@ -9,15 +9,15 @@ Carrier: Knight. The 19 Knight troop WAVs below exist in the installed English i
 | Cataphract_s3.wav | Knight_s3.wav | Selection; inferred | The armour is fastened. | [Matter of fact.] Η πανοπλία είναι δεμένη. |
 | Cataphract_s4.wav | Knight_s4.wav | Selection; inferred | My mace is at hand. | [Quiet confidence.] Η κορύνη μου, στο χέρι. |
 | Cataphract_s5.wav | Knight_s5.wav | Selection; inferred; changed 2026-09-27 | At your signal, my lord. | [Patient, ready.] Στο σύνθημά σας, άρχοντά μου. |
-| Cataphract_s6.wav | Knight_s6.wav | Selection; inferred | We will stand beside the line. | [Reassuring.] Θα σταθούμε πλάι στη γραμμή. |
+| Cataphract_s6.wav | Knight_s6.wav | Selection; inferred; changed 2026-09-27 (pass 2) | We are the Emperor's horsemen. | [Proud, composed.] Είμαστε οι ιππείς του βασιλέα. |
 | Cataphract_m1.wav | Knight_m1.wav | Move; inferred; changed 2026-09-27 | As you wish, my lord. | [Courteous, prompt.] Όπως επιθυμείτε, άρχοντά μου. |
 | Cataphract_m2.wav | Knight_m2.wav | Move; inferred; changed 2026-09-27 | At once. Taking position. | [Controlled.] Ευθύς. Παίρνουμε θέση. |
-| Cataphract_m3.wav | Knight_m3.wav | Move; inferred | Horsemen, forward. | [To comrades.] Ιππείς, εμπρός. |
+| Cataphract_m3.wav | Knight_m3.wav | Move; inferred; changed 2026-09-27 (pass 2) | Horsemen, forward! God is with us! | [To comrades; rising.] Ιππείς, εμπρός! Μεθ' ημών ο Θεός! |
 | Cataphract_m4.wav | Knight_m4.wav | Move branch; exact meaning unverified; changed 2026-09-27 | It will be held, general. | [Firm.] Θα κρατηθεί, στρατηγέ. |
 | Cataphract_m5.wav | Knight_m5.wav | Likely long move; verify | A long ride, but we are ready. | [Enduring, no complaint.] Μακρύς δρόμος, μα είμαστε έτοιμοι. |
 | Cataphract_ATKW1.wav | Knight_ATKW1.wav | Attack variant; meaning unverified; changed 2026-09-27 | As ordered! Into their line! | [Forceful onset.] Όπως διατάξατε! Στη γραμμή τους! |
 | Cataphract_ATKW2.wav | Knight_ATKW2.wav | Attack variant; meaning unverified | Keep the horses together! | [Commanding.] Κρατάτε τα άλογα μαζί! |
-| Cataphract_ATKW3.wav | Knight_ATKW3.wav | Attack variant; meaning unverified | Strike through! | [Heavy effort.] Διασπάστε τους! |
+| Cataphract_ATKW3.wav | Knight_ATKW3.wav | Attack variant; meaning unverified; changed 2026-09-27 (pass 2) | Crush them! For the Emperor! | [Heavy effort, fierce.] Συντρίψτε τους! Για τον βασιλέα! |
 | Cataphract_ATKW4.wav | Knight_ATKW4.wav | Attack variant; meaning unverified | Drive them back! | [Strong, controlled.] Απωθήστε τους! |
 | Cataphract_Disband1.wav | Knight_Disband1.wav | Dismissal; inferred | I will unsaddle, as ordered. | [Reluctant, respectful.] Ξεσελώνω, όπως διατάξατε. |
 | Cataphract_Moat1.wav | Knight_Moat1.wav | Moat work; inferred, carrier event unverified | We will lend our hands. | [Practical.] Θα βάλουμε ένα χέρι. |

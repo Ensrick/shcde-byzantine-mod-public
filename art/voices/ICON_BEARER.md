@@ -7,7 +7,7 @@ Carrier: Bedouin healer. **Icon Bearer** is the current gameplay/code name; the 
 | IconBearer_S1.wav | Healer_S1.wav | Selection; inferred | The icon is held high. | [Calm conviction.] Κρατώ ψηλά την εικόνα. |
 | IconBearer_S2.wav | Healer_S2.wav | Selection; inferred; changed 2026-09-27 | Where you send me, I go. | [Gentle assurance.] Όπου με στείλετε, πηγαίνω. |
 | IconBearer_S3.wav | Healer_S3.wav | Selection; inferred | I await your direction. | [Respectful.] Περιμένω την καθοδήγησή σας. |
-| IconBearer_S4.wav | Healer_S4.wav | Selection; inferred | Their courage will hold. | [Reassuring.] Το θάρρος τους θα αντέξει. |
+| IconBearer_S4.wav | Healer_S4.wav | Selection; inferred; changed 2026-09-27 (pass 2) | Lord, have mercy. | [Quiet prayer.] Κύριε ελέησον. |
 | IconBearer_S5.wav | Healer_S5.wav | Selection; inferred | The standard is safe. | [Quiet confidence.] Το λάβαρο είναι ασφαλές. |
 | IconBearer_S6.wav | Healer_S6.wav | Selection; inferred | Lead me to our men. | [Purposeful.] Οδηγήστε με στους άντρες μας. |
 | IconBearer_M1.wav | Healer_M1.wav | Move; inferred; changed 2026-09-27 | I am coming, as you ask. | [Prompt.] Έρχομαι, όπως ζητάτε. |
@@ -16,9 +16,9 @@ Carrier: Bedouin healer. **Icon Bearer** is the current gameplay/code name; the 
 | IconBearer_M4.wav | Healer_M4.wav | Move branch; exact meaning unverified; changed 2026-09-27 | As you say. I will hold that place. | [Firm.] Όπως λέτε. Θα κρατήσω τη θέση. |
 | IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | The road is long, but they need me. | [Determined, compassionate.] Μακρύς ο δρόμος, μα με χρειάζονται. |
 | IconBearer_ATKS1.wav | Healer_ATKS1.wav | Attack variant; meaning unverified | Guard the icon! | [Sharp warning.] Φυλάξτε την εικόνα! |
-| IconBearer_ATKS2.wav | Healer_ATKS2.wav | Attack variant; meaning unverified | Stand together! | [Rallying.] Σταθείτε ενωμένοι! |
+| IconBearer_ATKS2.wav | Healer_ATKS2.wav | Attack variant; meaning unverified; changed 2026-09-27 (pass 2) | God is with us! | [Rallying, fervent.] Μεθ' ημών ο Θεός! |
 | IconBearer_ATKS3.wav | Healer_ATKS3.wav | Attack variant; meaning unverified; changed 2026-09-27 | Hold firm! The general's order! | [Strong, concise.] Σταθεροί! Διαταγή του στρατηγού! |
-| IconBearer_ATKS4.wav | Healer_ATKS4.wav | Attack variant; meaning unverified | Do not break ranks! | [Controlled urgency.] Μη σπάτε τις τάξεις! |
+| IconBearer_ATKS4.wav | Healer_ATKS4.wav | Attack variant; meaning unverified; changed 2026-09-27 (pass 2) | In this sign, conquer! | [Fervent, commanding.] Εν τούτω νίκα! |
 | IconBearer_Heal1.wav | Healer_Heal1.wav | Healer action; support semantics unverified | Take heart. I am here. | [Comforting.] Θάρσει. Είμαι εδώ. |
 | IconBearer_Heal2.wav | Healer_Heal2.wav | Healer action; support semantics unverified | Stand, and breathe. | [Gentle encouragement.] Στάσου όρθιος. Ανάσανε. |
 | IconBearer_Heal3.wav | Healer_Heal3.wav | Healer action; support semantics unverified | You are not alone. | [Reassuring.] Δεν είσαι μόνος. |
