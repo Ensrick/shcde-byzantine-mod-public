@@ -3,17 +3,19 @@
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.20",
-  "installedAt": "2026-09-27T07:34:35-05:00",
+  "installedAt": "2026-09-27T14:15:44-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "01ccfd3e88995b860d8ee36232f99d213f5af27c",
-  "builtFrom": "git archive 01ccfd3e88995b860d8ee36232f99d213f5af27c -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\01ccfd3e88-20260927-073426",
+  "sourceCommit": "2b2fa36a0ec7e199f2795b36e932f5da30c98bce",
+  "builtFrom": "git archive 2b2fa36a0ec7e199f2795b36e932f5da30c98bce -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\shcde-byzantine-units-install\\2b2fa36a0e-20260927-141532",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/shared/checks/bin/",
     "?? runtime/shared/checks/obj/",
     "?? runtime/units/review/coat_icon_dryrun.log",
+    "?? runtime/units/review/deploy_ui_dryrun.log",
+    "?? runtime/units/review/deploy_ui_install.log",
     "?? runtime/units/review/spearhead_native_size.png",
     "?? runtime/units/review/user_byzantine_shield_checker.png",
     "?? runtime/units/review/user_shield_install.log"
@@ -22,7 +24,7 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "69B4B358A78D5C566D5673FF07B90231D9EB969C7C8074BF0448BEE707B7276B",
+      "sha256": "9E2C670D6CB6E5E5F387A4959820DFA87D137D08F7CC3733C09B0EA7846F6091",
       "bytes": 108544
     },
     {
@@ -82,23 +84,23 @@
     },
     {
       "path": "assets\\tab_active.png",
-      "sha256": "50929CC7934F932BECB6052E15619F27DD5E3F17A2A91401B29698D8E3822BEE",
-      "bytes": 7238
+      "sha256": "0ECC571BC6325F918B32C6F03AEAD6F8BC689BEAC850ECACAB35497F062A24A9",
+      "bytes": 7246
     },
     {
       "path": "assets\\tab_disabled.png",
-      "sha256": "31F4158F4194D8B1234759C7BB8D0FE6D8689D8605E9207A32720401E33B0402",
-      "bytes": 5051
+      "sha256": "F7AE1BFDC93D56ACE55C9190DAB486A43B387713549FD108F0543298DB660DC8",
+      "bytes": 4911
     },
     {
       "path": "assets\\tab_hover.png",
-      "sha256": "9835BF316527F750BB35CA2E33559635A66F1E9E12409E4C8D4FF653A775B385",
-      "bytes": 7747
+      "sha256": "44F6AF1EFCD692A65E8CF65E0088D06EFB51107BCEA02E9CECD1199D8B7C73F3",
+      "bytes": 7792
     },
     {
       "path": "assets\\tab_normal.png",
-      "sha256": "5BABA3ED3E079FB182A13C3524620DD31A66C8BEE8027C71D9AD9F8EEFB8A914",
-      "bytes": 7777
+      "sha256": "92DD1E960560007A959349DB14FC1217BA00D776D94AEA60F9BAA676D30863EC",
+      "bytes": 7710
     },
     {
       "path": "units\\Vanguard\\body_skirmisher\\page0.png",
@@ -637,7 +639,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-073432-install",
+  "backup": "runtime\\units\\backups\\20260927-141539-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
