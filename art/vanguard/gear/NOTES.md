@@ -634,3 +634,74 @@ modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on
 The review: `look2_review.ps1` (the renders in both looks, `look2_review.py`; the team-colour test through
 `render_identity_sprites.py`, `finish_sprites.py`, `build_preview_assets.py` and `teammask/`; `compose_look2.py`)
 writes `review/look2_sheet.png`.
+
+# The relaxed idles, for the author's review
+
+The author (2026-09-27): "For the relaxed idles when he has no javelins have him resting with the sword pointed down
+at his side occasionally looking at it, and taking a practice swing. When he has his javelins have him do a little
+spin of the javelins in relaxed stance." The lead: loop B of each kit's idle (phases 17-32) becomes a calm, relaxed
+standing loop, and occasional clips of 16 to 32 phases start and end on its first pose: the javelin spin in the
+javelin kit, a glance at the sword and a practice swing in the sword kit.
+
+units-runtime's contract, `runtime/units/IDLE_CLIPS.md`, has the rest. Loop B is drawn only in the relaxed idle (AI
+state 11, no enemy within 400; from ByzantineUnits 0.1.22 an alert Vanguard draws loop A in both kits). Each unit
+plays one clip of its kit every 3-8 passes of loop B (6-16 s), starting at loop B's seam. Each clip owns a 32-phase,
+8-facing block above slot 2427: the spin 2428-2683, the glance 2684-2939, the swing 2940-3195, phase p at facing f in
+the block's first slot + 8 x (p - 1) + f. Until our own javelin count exists, the sword kit and its clips show only
+in the 10 s cooldown after a throw.
+
+`idles.py` builds them in memory on the open actions file and never saves them (`strip()` before a save, `build()`
+after):
+
+- **Loop B, relaxed** (`Vanguard_Idle_Javelin_Relaxed`, `Vanguard_Idle_Sword_Relaxed`, 16 phases): Sol's loop B
+  (`Vanguard_Idle_<Kit>` phases 17-32: the breathing, the feet planted, the shield arm), with the right arm solved
+  each phase to a hold that rides the pelvis and drifts up to 6 mm over the loop (`HOLDS`, `DRIFT`). In the javelin
+  kit the ready javelin stands at his right side, 5 degrees off upright, the fist at his hip (the grip 0.20 m
+  forward, 0.20 m right, 1.00 m up). In the sword kit the sword points down at his side, 39 degrees forward of
+  straight down (the grip 0.90 m up).
+- **The javelin spin** (`Vanguard_Idle_Javelin_Spin`, 16 phases, 2.0 s), hand-animated: over phases 3-15 the fist
+  lifts up to 5 cm and twirls the javelin from the wrist, its head drawing one and a half circles up to 22 degrees
+  round the upright (`SPIN_CONE`), and sets it back.
+- **A glance at the sword** (`Vanguard_Idle_Sword_Glance`, 32 phases, 4.0 s): he raises the blade before him, point a
+  little up and across (phases 1-10), rolls it 70 degrees to look along it (10-14), holds it (14-18), rolls it back
+  (18-22) and lowers it to his side; his neck and head turn to the blade's middle, fully from phase 8 to 24.
+- **A practice swing** (`Vanguard_Idle_Sword_Swing`, 32 phases, 4.0 s): UAL2's Sword_Regular_A and its recovery
+  Sword_Regular_A_Rec, retargeted: from the hold into the cut's first pose (phases 1-7), the cut (7-14), the recovery
+  (14-27), back to the hold. The right arm takes all of the donor's motion; the spine, neck and head about a third
+  (`SWING_KEEP`: the donor cuts from a deep crouch, which on his straight legs folded him forward); the legs, pelvis
+  and shield arm stay in loop B's.
+- The clips run on loop B's body (clip phase p on loop B's phase p, counted round its 16), so he breathes through
+  them.
+
+**The seams.** Every clip starts on loop B's first pose, and its last phase leads into that pose as loop B's own last
+phase does. Each action carries a closing frame (17 in the spin, 33 in the glance and the swing) equal to loop B's
+first pose, 0.0 degrees apart (the largest local turn of any bone). That frame is not one of the clip's phases: after
+a clip's 16 or 32 phases the plugin goes straight on with loop B's phase 17, which draws it (IDLE_CLIPS.md holds the
+last phase only when N is not 16 or 32). In the review renders each clip's first and closing frames match loop B's
+first frame within 8 of 255, in at most 25 pixels. The largest turn of any bone between phases: loop B 0.9 degrees
+(javelin) and 0.6 (sword), its own seam included; the spin 24.8 (phases 12 to 13), the glance 25.5 (12 to 13), the
+swing 62.7 (9 to 10, in the cut).
+
+**Loop A** (phases 1-16) stays Sol's on-guard idle for the alert idle and the celebrate. Between the loops the right
+arm now turns (the forearm 113 degrees in the javelin kit, the hand 93 in the sword kit; Sol's loops met within
+0.6), and the runtime changes loops only when the unit turns alert or relaxed.
+
+The review: `idles_review.py` renders every phase in Cycles on the sprite rig (its camera at 57.37 px/m, lights and
+samples) at facings 3 (front), 1 (his right), 5 (his left) and 7 (back), in look 2; `compose_idles.py` writes
+`review/idles_relaxed_sheet.png` (each action's phases at game scale shown 3x, the 32-phase clips every other phase,
+each row ending on loop B's first pose, boxed) and `review/idles_relaxed_game_timing_40fps.mp4` (the four facings
+side by side at the idle's timing, 0.125 s a phase: the javelin kit's loop B twice, the spin, loop B; the sword
+kit's loop B twice, the glance, loop B, the swing, loop B twice; 208 phases, 26.1 s, a bar across the top at each
+seam).
+
+```powershell
+$env:VANGUARD_LOOK = "2"
+# with no names, all five actions (split across runs if it is long)
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/idles_review.py -- Vanguard_Idle_Javelin_Relaxed Vanguard_Idle_Javelin_Spin
+py -3 art/vanguard/gear/compose_idles.py
+```
+
+For the atlas, after the author's OK: loop B's frames in both kits (slots 1112-1239, 1368-1495) and the clips'
+(2428-2555, 2684-2939, 2940-3195), from these actions at all 8 facings, primary frames only, the clips into a
+separate folder until the lead says a ByzantineUnits 0.1.21 or later ships with them (IDLE_CLIPS.md, "Rules for the
+atlas").

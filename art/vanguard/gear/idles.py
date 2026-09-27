@@ -1,0 +1,305 @@
+"""The Vanguard's relaxed idles, for the author's review (NOTES.md, "The relaxed idles"). The author (2026-09-27): "For
+the relaxed idles when he has no javelins have him resting with the sword pointed down at his side occasionally
+looking at it, and taking a practice swing. When he has his javelins have him do a little spin of the javelins in
+relaxed stance." The lead: loop B (phases 17-32) of each kit's idle becomes a calm, relaxed standing loop, the ready
+javelin held easy, the sword pointed down at his side; and occasional clips, each 16 to 32 phases, start and end
+exactly on loop B's first pose: "javelin spin" in the javelin kit, "glance at the sword" and "practice swing" in the
+sword kit (the runtime plays one every 6-16 s).
+
+Built in memory on the open Vanguard_Actions.blend, never saved (strip() before any save, build() again after):
+
+  Vanguard_Idle_<Kit>_Relaxed   loop B: 16 phases and the closure, phase 17 = phase 1
+  Vanguard_Idle_Javelin_Spin    16 phases and the closure (phases 1 and 17 are loop B's first pose)
+  Vanguard_Idle_Sword_Glance    32 phases and the closure (phases 1 and 33 are loop B's first pose)
+  Vanguard_Idle_Sword_Swing     32 phases and the closure (phases 1 and 33 are loop B's first pose)
+
+and each javelin action's <name>_Javelin_Path (the javelin on the right palm's grip, core_common.socket_path). The
+closure is not a phase of a clip: after its 16 or 32 phases the plugin goes on with loop B's phase 17, which draws
+that pose (runtime/units/IDLE_CLIPS.md, units-runtime's contract for the slots and the schedule).
+
+Loop B keeps Sol's loop B body (Vanguard_Idle_<Kit> phases 17-32: its breathing, the feet locked) and his shield
+arm; only the right arm changes, solved each phase to a relaxed hold fixed in the pelvis's frame (with a slow
+drift): the javelin upright at his right side, the fist at his hip (HOLDS["javelin"]); the sword pointed down and
+forward at his side (HOLDS["sword"]). The clips run the same body poses on (phase i of a clip has loop B's body
+phase i mod 16), so the body breathes through them and each ends on loop B's first pose; their right arm (and, in
+the glance, the head) follow keyed holds in the pelvis's frame, eased between; the practice swing takes UAL2
+Sword_Regular_A and its recovery (retargeted): the right arm wholly, the spine, neck and head about a third
+(SWING_KEEP), eased in from the hold and back to it, the legs and the shield arm left in loop B's.
+
+  import idles                  # art/vanguard/gear on sys.path, after vanguard_gear.install()
+  idles.build()                 # -> {action name: frames}
+"""
+import math
+
+import bpy
+from bpy.app.handlers import persistent
+from mathutils import Matrix, Quaternion, Vector
+
+import core_common as c                          # noqa: E402  (art/vanguard, on the path through kits)
+
+TAG = "vanguard_idles"
+FRONT, RIGHT, UP = Vector((0.0, -1.0, 0.0)), Vector((-1.0, 0.0, 0.0)), Vector((0.0, 0.0, 1.0))
+
+
+def uvec(fwd=0.0, right=0.0, up=0.0):
+    return FRONT * fwd + RIGHT * right + UP * up
+
+
+# the relaxed holds, standing (m and directions in his forward, right, up; the palm point relative to the ground under
+# his pelvis): "palm" the grip's centre, "axis" the shaft's direction (the javelin's head, the sword's point),
+# "wrist" the side of the shaft his wrist is on
+HOLDS = {"javelin": {"palm": (0.20, 0.20, 1.00), "axis": (0.08, 0.05, 1.0), "wrist": (-1.0, 0.25, -0.35)},
+         "sword": {"palm": (0.10, 0.25, 0.90), "axis": (0.62, 0.12, -0.78), "wrist": (-0.3, 0.05, 1.0)}}
+DRIFT = 0.006                    # m: the relaxed fist's slow drift over loop B
+SPIN_CONE = 22.0                 # degrees: the javelin's head circles this far off its upright in the spin
+# how much of the donor swing's motion each region takes: the arm all of it; the spine and neck a third, since the
+# donor's cut comes with a deep crouch that, on his straight legs, folded him forward
+SWING_KEEP = {"arm_r": 1.0, "spine": 0.35, "neck": 0.3}
+_STATE = {"built": {}, "ctx": None}
+
+
+def _ctx():
+    if _STATE["ctx"] is None:
+        _STATE["ctx"] = c.b1.Ctx()
+    return _STATE["ctx"]
+
+
+def _palm():
+    p = c.PALM
+    return Matrix.Translation(p["translation_m"]) @ Quaternion(p["rotation_wxyz"]).to_matrix().to_4x4()
+
+
+def _frame(z, toward):
+    z = z.normalized()
+    y = (toward - z * toward.dot(z)).normalized()
+    return Matrix((y.cross(z), y, z)).transposed()
+
+
+def hold_world(ctx, pose, hold):
+    """(palm point, palm rotation) in the world for `hold` ({"palm", "axis", "wrist"} standing values) on `pose`:
+    carried by the pelvis's turn about the vertical and its place, so the hold rides his hips."""
+    c.b1.apply_pose(ctx, pose)
+    rig = ctx.rig
+    pelvis = rig.matrix_world @ rig.pose.bones["pelvis"].head
+    ground = Vector((pelvis.x, pelvis.y, 0.0))
+    point = ground + uvec(*hold["palm"])
+    palm = _palm()
+    wrist_p = palm.inverted() @ Vector((0.0, 0.0, 0.0))
+    across = Vector((wrist_p.x, wrist_p.y, 0.0)).normalized()
+    rot = _frame(uvec(*hold["axis"]), uvec(*hold["wrist"])) @ Vector((0.0, 1.0, 0.0)).rotation_difference(across).to_matrix().inverted()
+    return point, rot
+
+
+def solve_right(ctx, pose, point, rot):
+    """`pose` with the right arm solved so the palm grip's centre is at `point` with rotation `rot` (world)."""
+    rig = ctx.rig
+    c.b1.apply_pose(ctx, pose)
+    palm = _palm()
+    wrist = point + rot @ (palm.inverted() @ Vector((0.0, 0.0, 0.0)))
+    hand = rot @ palm.to_3x3().inverted()
+    arm_rot = (rig.matrix_world.to_3x3().inverted() @ hand).to_quaternion()
+    short = c.b1.solve_limb(ctx, c.b1.ARMS["r"], wrist, end_rot=arm_rot, bend_hint=(1.0, 0.3, 0.0))
+    return c.b1.capture(rig), short
+
+
+def body_loop(ctx, kit):
+    """Sol's loop B for the kit: 16 poses (Vanguard_Idle_<Kit> phases 17-32)."""
+    action = bpy.data.actions["Vanguard_Idle_" + kit.capitalize()]
+    return c.b1.sample(ctx, action, list(range(17, 33)))
+
+
+def relaxed(ctx, kit):
+    """Loop B relaxed: Sol's loop B body with the right arm in HOLDS[kit], drifting a few mm; 16 poses."""
+    out = []
+    hold = HOLDS[kit]
+    for i, body in enumerate(body_loop(ctx, kit)):
+        ang = 2 * math.pi * i / 16
+        drifted = dict(hold)
+        drifted["palm"] = (hold["palm"][0] + DRIFT * math.sin(ang), hold["palm"][1],
+                           hold["palm"][2] + 0.5 * DRIFT * (1.0 - math.cos(ang)))
+        point, rot = hold_world(ctx, body, drifted)
+        pose, _short = solve_right(ctx, body, point, rot)
+        out.append(pose)
+    return out
+
+
+def _ease(t):
+    t = min(max(t, 0.0), 1.0)
+    return t * t * (3 - 2 * t)
+
+
+def keyed_holds(ctx, kit, keys, phases):
+    """A clip of `phases` + 1 poses on loop B's body, the right arm through `keys` [(phase, hold)], eased between
+    (the palm point linearly, the rotation by slerp) in the pelvis's frame at each phase."""
+    bodies = body_loop(ctx, kit)
+    out = []
+    for i in range(phases + 1):
+        body = bodies[i % 16]
+        a = max((k for k in keys if k[0] <= i), key=lambda k: k[0])
+        b = min((k for k in keys if k[0] >= i), key=lambda k: k[0])
+        t = 0.0 if b[0] == a[0] else _ease((i - a[0]) / (b[0] - a[0]))
+        pa, ra = hold_world(ctx, body, a[1])
+        pb, rb = hold_world(ctx, body, b[1])
+        q = ra.to_quaternion().slerp(rb.to_quaternion(), t)
+        pose, _short = solve_right(ctx, body, pa.lerp(pb, t), q.to_matrix())
+        out.append(pose)
+    return out
+
+
+def _turned(hold, spin_deg, cone_deg=0.0, phase_deg=0.0, lift=0.0, fwd=0.0):
+    """`hold` with its shaft tipped `cone_deg` from its own axis toward the direction at `phase_deg` round it, the
+    shaft rolled `spin_deg` about itself, and the palm lifted `lift` m and moved `fwd` m forward."""
+    axis = uvec(*hold["axis"]).normalized()
+    a = (uvec(fwd=1.0) - axis * uvec(fwd=1.0).dot(axis)).normalized()
+    b = axis.cross(a)
+    ph = math.radians(phase_deg)
+    tip = (a * math.cos(ph) + b * math.sin(ph))
+    new_axis = (axis * math.cos(math.radians(cone_deg)) + tip * math.sin(math.radians(cone_deg))).normalized()
+    wrist = Matrix.Rotation(math.radians(spin_deg), 3, new_axis) @ uvec(*hold["wrist"])
+    unit = lambda v: (-v.y, -v.x, v.z)       # noqa: E731  (forward, right, up) of a world vector
+    return {"palm": (hold["palm"][0] + fwd, hold["palm"][1], hold["palm"][2] + lift), "axis": unit(new_axis),
+            "wrist": unit(wrist)}
+
+
+def spin(ctx):
+    """The javelin spin, 16 phases: the fist lifts a little and twirls the javelin from the wrist, its head drawing
+    one and a half circles SPIN_CONE degrees round the upright, and sets it back."""
+    hold = HOLDS["javelin"]
+    keys = [(0, hold)]
+    for i in range(2, 15):
+        f = (i - 2) / 12.0
+        cone = SPIN_CONE * math.sin(math.pi * f) ** 0.6
+        keys.append((i, _turned(hold, 0.0, cone, 540.0 * f, lift=0.05 * math.sin(math.pi * f))))
+    keys.append((16, hold))
+    return keyed_holds(ctx, "javelin", keys, 16)
+
+
+def glance(ctx):
+    """Glance at the sword, 32 phases: he lifts the blade to level in front of him (phases 1-10), turns it flat to
+    look along it (10-14), holds it (14-18), turns it back (18-22) and lowers it to his side (22-33); his head
+    turns to the blade by phase 8 and back by phase 31."""
+    hold = HOLDS["sword"]
+    up = {"palm": (0.30, 0.22, 1.10), "axis": (0.85, -0.25, 0.25), "wrist": (-0.4, 0.2, -0.8)}
+    turned = _turned(up, 70.0)
+    keys = [(0, hold), (9, up), (13, turned), (17, turned), (21, up), (32, hold)]
+    poses = keyed_holds(ctx, "sword", keys, 32)
+    return look_at_blade(ctx, poses, [(0, 0.0), (7, 1.0), (23, 1.0), (30, 0.0), (32, 0.0)])
+
+
+def look_at_blade(ctx, poses, weights):
+    """The neck and head turned toward the sword's middle, by the eased weight at each phase."""
+    rig = ctx.rig
+    out = []
+    for i, pose in enumerate(poses):
+        a = max((k for k in weights if k[0] <= i), key=lambda k: k[0])
+        b = min((k for k in weights if k[0] >= i), key=lambda k: k[0])
+        w = a[1] if b[0] == a[0] else a[1] + (b[1] - a[1]) * _ease((i - a[0]) / (b[0] - a[0]))
+        c.b1.apply_pose(ctx, pose)
+        bpy.context.view_layer.update()
+        if w > 1e-3:
+            mid = rig.matrix_world.inverted() @ (c.SWORD.matrix_world @ Vector((0.0, 0.0, 0.45)))
+            for bone, share in (("neck_01", 0.4), ("Head", 1.0)):
+                g = c.b1.gaze(rig)
+                want = (mid - rig.pose.bones["Head"].head).normalized()
+                turn = g.rotation_difference(want)
+                c.b1.rotate_local(rig, bone, turn.axis, turn.angle * w * share)
+        out.append(c.b1.capture(rig))
+    return out
+
+
+def swing(ctx):
+    """The practice swing, 32 phases: from the relaxed hold into UAL2 Sword_Regular_A's first pose (phases 1-7),
+    its cut (7-14) and Sword_Regular_A_Rec's recovery (14-27), then back to the hold (27-33): the donor's right arm,
+    and SWING_KEEP of its spine, neck and head; the legs, pelvis and shield arm left in loop B's."""
+    rig = ctx.rig
+    cut, f0, f1 = ctx.retarget("UAL2", "Sword_Regular_A")
+    rec, r0, r1 = ctx.retarget("UAL2", "Sword_Regular_A_Rec")
+    donor = (c.b1.sample(ctx, cut, [f0 + (f1 - f0) * k / 7 for k in range(8)])
+             + c.b1.sample(ctx, rec, [r0 + (r1 - r0) * k / 13 for k in range(1, 14)]))
+    upper = [n for n in c.b1.BODY if c.b1.REGION[n] in ("spine", "neck", "arm_r")]
+    bodies = body_loop(ctx, "sword")
+    start = relaxed(ctx, "sword")[0]
+    out = []
+    for i in range(33):
+        body = bodies[i % 16]
+        base = dict(body)
+        base.update({n: start[n] for n in c.b1.ARMS["r"]})
+        if i <= 6:
+            src, w = donor[0], _ease(i / 6.0)
+        elif i <= 26:
+            src, w = donor[min(i - 6, len(donor) - 1)], 1.0
+        else:
+            src, w = donor[-1], 1.0 - _ease((i - 26) / 6.0)
+        pose = dict(base)
+        for n in upper:
+            q = base[n][0].slerp(src[n][0], w * SWING_KEEP[c.b1.REGION[n]])
+            pose[n] = (q, base[n][1])
+        out.append(pose)
+    c.b1.apply_pose(ctx, out[0])
+    return out
+
+
+def _write(ctx, name, poses, javelin):
+    """The action (frames 1..n) with the grip's finger keys; the javelin's path for the javelin kit."""
+    for old in (name, name + "_Javelin_Path"):
+        if bpy.data.actions.get(old):
+            bpy.data.actions.remove(bpy.data.actions[old])
+    frames = list(range(1, len(poses) + 1))
+    action = c.b1.write_action(ctx, name, frames, poses)
+    c.add_grip_keys(action, frames)
+    action[TAG] = 1
+    action.use_fake_user = False
+    if javelin:
+        path = c.socket_path(ctx, poses[:-1], name + "_Javelin_Path", closure=0)
+        path[TAG] = 1
+        path.use_fake_user = False
+    return action
+
+
+def build():
+    """Loop B relaxed in each kit and the three clips, as actions in memory; returns {name: frames}."""
+    ctx = _ctx()
+    rig = ctx.rig
+    kept = (rig.animation_data.action, rig.animation_data.action_slot) if rig.animation_data else (None, None)
+    frame = bpy.context.scene.frame_current
+    out = {}
+    for kit in ("javelin", "sword"):
+        loop = relaxed(ctx, kit)
+        name = f"Vanguard_Idle_{kit.capitalize()}_Relaxed"
+        _write(ctx, name, loop + [loop[0]], kit == "javelin")
+        out[name] = len(loop) + 1
+    for name, poses, javelin in (("Vanguard_Idle_Javelin_Spin", spin(ctx), True),
+                                 ("Vanguard_Idle_Sword_Glance", glance(ctx), False),
+                                 ("Vanguard_Idle_Sword_Swing", swing(ctx), False)):
+        _write(ctx, name, poses, javelin)
+        out[name] = len(poses)
+    if kept[0] is not None:
+        rig.animation_data.action, rig.animation_data.action_slot = kept
+    bpy.context.scene.frame_set(frame)
+    _STATE["built"] = out
+    for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):
+        if fn not in handlers:
+            handlers.append(fn)
+    return out
+
+
+def strip():
+    """The actions built here out of bpy.data. Returns whether there were any."""
+    built = [a for a in bpy.data.actions if a.get(TAG)]
+    for a in built:
+        bpy.data.actions.remove(a)
+    return bool(built)
+
+
+_WAS = {"on": False}
+
+
+@persistent
+def _before_save(_path):
+    _WAS["on"] = strip()
+
+
+@persistent
+def _after_save(_path):
+    if _WAS["on"]:
+        build()
