@@ -14,9 +14,12 @@
     <Compile Include="Metadata.cs" />
     <Compile Include="TeamMaskChecks.cs" />
     <Compile Include="VoiceChecks.cs" />
+    <Compile Include="ArmorOrderChecks.cs" />
     <Compile Include="..\src\ByzantineVoiceApi.cs" Link="ByzantineVoiceApi.cs" />
     <Compile Include="..\src\VarangianVoiceNames.cs" Link="VarangianVoiceNames.cs" />
     <Compile Include="..\src\VarangianVoicePack.cs" Link="VarangianVoicePack.cs" />
+    <Compile Include="..\src\ArmorOrderPack.cs" Link="ArmorOrderPack.cs" />
+    <Compile Include="..\src\ArmorOrderRecord.cs" Link="ArmorOrderRecord.cs" />
     <Compile Include="..\src\UnitCatalog.cs" Link="UnitCatalog.cs" />
     <Compile Include="..\src\EditorGhostFrame.cs" Link="EditorGhostFrame.cs" />
     <Compile Include="..\src\EditorCheerSequence.cs" Link="EditorCheerSequence.cs" />

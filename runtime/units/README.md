@@ -230,6 +230,16 @@ non-Hoplite speech line).
 
 ## Commands
 
+The optional [armor order pack](../../art/sfx/ARMOR_ORDERS.md) gives exact
+Vanguards and all three Varangian loadouts one armor accent when a move or
+target order is issued. For exact Varangians it replaces only the native
+Swordsman one/two/many walk cue queued by that order; ordinary and mixed
+groups keep native audio. Build `runtime/preview/out/audio/ArmorOrders.dat`
+from the five fixed Downloads WAVs with
+`py -3 -B art/sfx/build_armor_order_pack.py` before the installer dry run.
+The pack is local QA material until the ElevenLabs account tier at generation
+is confirmed for public distribution.
+
 Dry run (builds, runs the offline checks and prints what would be copied where; changes nothing):
 
 ```

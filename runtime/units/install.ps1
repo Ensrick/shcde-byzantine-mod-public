@@ -24,6 +24,8 @@
        an atlas is reported and skipped; its editor button stays disabled in game. The Varangian
        voice pack (runtime\preview\out\audio\VarangianVoices.dat) is copied to the plugin folder when
        it is built, checked against the SHA-256 in its JSON; without it Varangians keep the Swordsman voice.
+       The optional local ArmorOrders.dat likewise comes from the five fixed WAV downloads and is
+       copied only when its manifest SHA-256 and clip count pass the offline checks.
        With -DryRun the script stops here. It prints the plan and each unit's block coverage and
        changes nothing in the game folder, in backups\ or in installed.json.
     3. Refuses while the game is running. Moves an earlier install (BepInEx\plugins\ByzantineUnits)
@@ -312,6 +314,15 @@ if (Test-Path -LiteralPath $voicePack) {
     Add-ToPlan $voicePack 'VarangianVoices.dat' $voiceManifest.containerSHA256
     $voiceState = "$($voiceManifest.clips) recordings from $(Show-Path $voicePack)"
 }
+$armorPack = Join-Path $artRoot 'audio\ArmorOrders.dat'
+$armorState = 'not built; native order sounds remain'
+if (Test-Path -LiteralPath $armorPack) {
+    $armorManifest = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($armorPack, '.json')) -Raw | ConvertFrom-Json
+    if ($armorManifest.schema -cne 'byzantine-armor-orders/1' -or [int]$armorManifest.clips -ne 5 -or
+        @($armorManifest.entries).Count -ne 5) { throw 'Armor order pack manifest is invalid.' }
+    Add-ToPlan $armorPack 'ArmorOrders.dat' $armorManifest.containerSHA256
+    $armorState = "5 recordings from $(Show-Path $armorPack)"
+}
 $totalMegabytes = [math]::Round((($plan | Measure-Object -Property bytes -Sum).Sum) / 1MB, 1)
 
 if ($DryRun) {
@@ -331,6 +342,7 @@ if ($DryRun) {
         else { Write-Host ("  {0}: skipped, {1}; its button stays disabled" -f $u.unit, $u.reason) }
     }
     Write-Host "Varangian voice pack: $voiceState."
+    Write-Host "Armor order pack: $armorState."
     if (Test-Path -LiteralPath $paths.Target) { Write-Host "Would move the existing $($paths.Target) into runtime\units\backups\<stamp>-install\ first." }
     else { Write-Host "There is no earlier install at $($paths.Target); nothing would be moved." }
     $configState = if (Test-Path -LiteralPath $paths.ConfigFile) { 'exists and would be left as it is' } else { 'does not exist; BepInEx would write it at the first game start' }
@@ -424,6 +436,7 @@ foreach ($u in $unitSummaries) {
     else { Write-Host ("  {0}: not installed ({1}); its button stays disabled" -f $u.unit, $u.reason) }
 }
 Write-Host "Varangian voice pack: $voiceState."
+Write-Host "Armor order pack: $armorState."
 if ($hadInstall) { Write-Host "The earlier install was moved to $moved." }
 Write-Host "Build: 0 warnings. Offline checks: $passed passed on the source art, $installedPassed on the installed folder."
 if ($changed.Count -eq 0) { Write-Host "Other plugins and configs: $($after.Count) files compared, none changed." }

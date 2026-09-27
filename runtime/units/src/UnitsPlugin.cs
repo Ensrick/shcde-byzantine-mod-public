@@ -37,6 +37,7 @@ namespace ByzantineUnits
         private static string unitsDirectory;
         private static readonly HashSet<string> enabledUnits = new HashSet<string>(StringComparer.Ordinal);
         private static UnitPlacement placement;
+        private static ArmorOrderAudioRuntime armorOrders;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
         private static int garrisonRetryTicks;
@@ -63,11 +64,11 @@ namespace ByzantineUnits
             }
             if (subscribed) return;
             subscribed = true;
-            CrusaderLibrary.Instance.LibraryLoaded += context => Start(log);
+            CrusaderLibrary.Instance.LibraryLoaded += context => Start(log, context.ModuleHandle, context.Memory);
             log.LogInfo($"{Name} {Version} waiting for the Script Extender; units switched on: {string.Join(", ", enabledUnits)}.");
         }
 
-        private static void Start(ManualLogSource logSource)
+        private static void Start(ManualLogSource logSource, IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
         {
             try
             {
@@ -185,12 +186,25 @@ namespace ByzantineUnits
                 // live, never in batch mode; ByzantinePreview's speech route plays it.
                 if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:varangian"))
                     VarangianVoices.TryRegister(logSource, placement, Path.GetDirectoryName(unitsDirectory));
+                if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:vanguard" ||
+                        art.Variant.Key == "byzantine:varangian"))
+                {
+                    string pack = Path.Combine(Path.GetDirectoryName(unitsDirectory), ArmorOrderPack.FileName);
+                    if (File.Exists(pack))
+                    {
+                        try { armorOrders = new ArmorOrderAudioRuntime(logSource, placement, pack, libraryHandle, originalImage); }
+                        catch (Exception ex) { logSource.LogWarning("Armor order audio unavailable; native order sounds remain. " + ex); }
+                    }
+                    else logSource.LogInfo("Armor order pack is not installed; native order sounds remain.");
+                }
             }
             catch (Exception ex)
             {
                 // A failed start must not leave the save handler or the editor detours behind.
                 garrisonReceipts?.Dispose();
                 garrisonReceipts = null;
+                armorOrders?.Dispose();
+                armorOrders = null;
                 placement?.Dispose();
                 placement = null;
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
@@ -203,6 +217,7 @@ namespace ByzantineUnits
                 {
                     panel?.Update();
                     UnitSprites.Refresh();
+                    armorOrders?.Tick();
                     // The separate structure add-on is optional and may finish loading after us.
                     // Retry while it is absent; a changed/malformed ABI fails closed for this run.
                     if (garrisonReceipts != null && !garrisonReceipts.IsInstalled && ++garrisonRetryTicks >= 120)
@@ -214,6 +229,8 @@ namespace ByzantineUnits
             }
             catch (Exception ex)
             {
+                armorOrders?.Dispose();
+                armorOrders = null;
                 logSource.LogError("Byzantine editor buttons could not start; tagged units keep their art. " + ex);
             }
         }
