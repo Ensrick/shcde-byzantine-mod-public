@@ -4,7 +4,10 @@ nordwar's armour worn (gear/armour.py), checked for the gear crossing it:
   - shield_poke: armour vertices that come out through the shield's front (inside its board's disc and in front of
     the shield's own surface there: the board's face, or the boss's dome over the middle), which would show. A held
     shield's strapped arm meets the board's back by design, and the vambrace reaches into the boss's hollow;
-    only what comes through counts.
+    only what comes through counts;
+  - body_through: the vertices of his body that armour.py shows (his head, neck and hands) that come out through
+    the armour in the pose (armour.through, on the posed meshes), per body mesh and armour piece; summed over the
+    pieces per frame.
 Writes art/varangian/gear/armour_crossings.json; Varangian_Core.blend is opened read only, never saved.
 
   pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend \
@@ -58,6 +61,54 @@ def shield_tree(shield):
     return BVHTree.FromPolygons(co.reshape(-1, 3).tolist(), t.reshape(-1, 3).tolist(), all_triangles=True)
 
 
+def posed(obj):
+    """The object's evaluated mesh in world space: points, unit normals and triangles."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev = obj.evaluated_get(dg)
+    me = ev.to_mesh()
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    no = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("normal", no)
+    me.calc_loop_triangles()
+    t = np.empty(len(me.loop_triangles) * 3, dtype=np.int64)
+    me.loop_triangles.foreach_get("vertices", t)
+    m = np.array(ev.matrix_world)
+    ev.to_mesh_clear()
+    n = no.reshape(-1, 3) @ np.linalg.inv(m[:3, :3])
+    n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+    return co.reshape(-1, 3) @ m[:3, :3].T + m[:3, 3], n, t.reshape(-1, 3)
+
+
+def tree_of(meshes):
+    pts, tris, off = [], [], 0
+    for p, _n, t in meshes:
+        pts.append(p)
+        tris.append(t + off)
+        off += len(p)
+    return BVHTree.FromPolygons(np.vstack(pts).tolist(), np.vstack(tris).tolist(), all_triangles=True)
+
+
+def body_through(objs):
+    """His shown vertices that come out through the armour in the current pose, per body mesh and armour piece
+    ("CC0_Head_Only/Helmet"); his whole body is evaluated, as the masks are off in the viewport, which the check
+    uses."""
+    pieces = {o.name.replace("Varangian_Armour_", ""): tree_of([posed(o)]) for o in objs}
+    out = {}
+    for name in armour._WORN["masked"]:
+        if name in armour.EYES:
+            continue
+        mesh = posed(bpy.data.objects[name])
+        mine = tree_of([mesh])
+        p, n, _t = mesh
+        for piece, atree in pieces.items():
+            k = sum(armour.through(Vector(p[i]), Vector(n[i]), atree, mine)
+                    for i in np.nonzero(armour._WORN["kept"][name])[0])
+            if k:
+                out[f"{name}/{piece}"] = int(k)
+    return out
+
+
 def poke(shield, tree, pieces, scale):
     """Armour vertices in front of the shield's own front surface, inside its board: (count, furthest mm, by
     piece)."""
@@ -85,7 +136,10 @@ def main():
     b1.Ctx()
     posing = uv.Posing()
     objs = armour.wear_armour()
-    report = {"worn": posing.worn, "armour": [o.name for o in objs], "blocks": {}}
+    for name in armour._WORN["masked"]:
+        bpy.data.objects[name].modifiers[armour.MASK].show_viewport = False
+    report = {"worn": posing.worn, "armour": [o.name for o in objs], "body_shown": armour._WORN["shown"],
+              "blocks": {}}
     for block in uv.BLOCKS:
         loadout, _state = uv.split(block)
         kit = posing.kit[loadout]
@@ -101,14 +155,19 @@ def main():
             bpy.context.view_layer.update()
             pieces = [(o, world_points(o)) for o in objs]
             n_poke, deep, by = poke(shield, tree, pieces, scale)
+            through = body_through(objs)
             rows.append({"phase": phase, "alt": alt,
                          "weapon_armour": sum(b2.overlap_count(weapon, o) for o in objs),
                          "shield_armour": sum(b2.overlap_count(shield, o) for o in objs),
-                         "shield_poke": n_poke, "shield_poke_mm": deep, "poke_by": by})
-        worst = {k: max(r[k] for r in rows) for k in ("weapon_armour", "shield_armour", "shield_poke", "shield_poke_mm")}
-        where = {k: [(r["phase"], r["alt"]) for r in rows if r[k]] for k in ("weapon_armour", "shield_armour", "shield_poke")}
+                         "shield_poke": n_poke, "shield_poke_mm": deep, "poke_by": by,
+                         "body_through": sum(through.values()), "through_by": through})
+        keys = ("weapon_armour", "shield_armour", "shield_poke", "shield_poke_mm", "body_through")
+        worst = {k: max(r[k] for r in rows) for k in keys}
+        where = {k: [(r["phase"], r["alt"]) for r in rows if r[k]] for k in keys if k != "shield_poke_mm"}
         report["blocks"][block] = {"frames": len(rows), "max": worst, "where": {k: v for k, v in where.items() if v},
-                                   "poke_by": {k: v for r in rows for k, v in r["poke_by"].items()}}
+                                   "poke_by": {k: v for r in rows for k, v in r["poke_by"].items()},
+                                   "through_by": {k: max(r["through_by"].get(k, 0) for r in rows)
+                                                  for k in {k for r in rows for k in r["through_by"]}}}
         print(f"## {block}: {worst} {report['blocks'][block]['where']} ({time.time() - t0:.0f} s)", flush=True)
     out = HERE / "armour_crossings.json"
     core.backup(out)

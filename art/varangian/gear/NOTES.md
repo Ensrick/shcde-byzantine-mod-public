@@ -388,12 +388,36 @@ head to tow" (DESIGN.md).
   - The gloves (37 pieces, 1,291 vertices, every piece centred past a wrist) are left out: their fingers are
     rigid and open and could not take the B3 power grip. His own hands stay, in the gloves' leather
     (`GLOVE` in `armour.py`: the BG map's mean colour).
+  - The helmet sits on his own head (`helmet_fit`). The author rejected the first sheet: "The Varangian Guard
+    has not face or head." / "You just replaced the body with the armor".
+    - It is turned 11.06 degrees as his head is at rest, and its spectacle guard's eye holes are centred on his
+      eyes.
+    - Scale, depth and height were searched until none of his head's, eyes' or brows' points come through its
+      bowl, band or guard: scale 0.97 (his eye spacing alone gives 0.965), the guard 3.5 cm in front of his
+      eye centres, 0 points through.
+    - The bowl, band and guard (1,019 vertices) move rigidly with his head. The mail veil hangs where the
+      model has it and blends down to the torso's fit at its lower edge.
   - Maps at 1,024 px. The metal follows its own metallic maps: the helmet 0.9/0.3, the lamellar, splints
     and fittings 0.6/0.45; elsewhere its own roughness.
 - **Wearing it (`armour.py`, render time only):** `wear_armour()` links the prepared pieces to his rig
-  (Armature modifiers).
-  - It hides the outfit's coat, plates, helmet, mail, sleeves and buckle, and his body and head.
-  - It keeps only his hands (a Mask modifier on `Male_Peasant_Arms`), in the glove leather.
+  (Armature modifiers) and hides the outfit's coat, plates, helmet, mail, sleeves and buckle. He wears it over
+  his own body. The author: "Keep his own head, face, eyes and neck visible inside the helmet" / "Anywhere the
+  armour leaves a gap (neck, collar, wrists, the face) must show him, not empty space."
+  - A Mask modifier on each of his body meshes hides only what the armour covers whole: his torso, arms and
+    legs, which would come through it.
+  - His head mesh (head, face, ears and neck), his eyes and brows, and his hands always show. The only
+    exception is a point that comes out through the armour: armour within 8 cm under it, before its own
+    mesh's far side, and none within 3.5 cm over it. At rest that is 29 of the head's 1,603 vertices.
+  - His model has no hair or beard: a bald head with brows.
+  - His wrists (the arms mesh within 8 cm of the hand bones) show wherever the game's camera sees them past
+    the armour, face by face. The views are 30 degrees down, plus 15 and 45 for his motion, from 16 sides.
+  - His body mesh's neck opening dips in a notch at the front, up to 7 cm below his head mesh's neck. Sol's
+    outfit covered it with its mail front-slit liner; the collar's opening showed it as a black hole.
+    `throat()` closes it with his skin: 11 columns bridging the two meshes, weighted between them.
+  - His body mesh stays hidden at the collar: it lies on the collar's own surface there, and when shown it
+    flickered through it.
+  - Shown: the head 1,574 vertices, all eyes and brows, the arms 2,032 of 3,315 (hands and wrists); the body,
+    legs and feet none.
   - `strip_armour()` undoes all of it before any save. None of the render inputs (`gear_models.py`,
     `unit_varangian.py`, the data) wear it yet.
 - **Checks (`armour_check.py`, `armour_crossings.json`, every state posed as the atlas poses it):**
@@ -404,15 +428,30 @@ head to tow" (DESIGN.md).
   - The Danish back shield clears the armour in every state except death C phase 11: 172 pairs as it falls.
     The drop was searched against the body, and the armour is bulkier. This is to redo with the armour in
     the full re-render.
-- **Metal at game scale (`armour_review.json`):** in all game-scale frames of the review, the helmet has 2
-  blown pixels of 2,306, both single pixels. The lamellar and gambeson (18,947 px) and the boots, splints and
-  vambraces (8,657 px) have none.
+  - His shown head against the helmet (`body_through`, `CC0_Head_Only/Helmet`): at most 3 points through in
+    any living state, and 13 at the end of death C, lying down. So the helmet and veil do not clip into his
+    face.
+  - His head against his arms' armour (`CC0_Head_Only/Torso` and `/BG`): 11 points in the shield loadouts'
+    idle, and 66 in the Danish idle, at his mouth, where his forearm crosses in front of it.
+  - In some melee and celebrate phases his raised arm's sleeve and vambrace pass through his face: up to 457
+    points (Danish celebrate phase 13) and 388 (sword and shield melee 0 phase 3). They are thicker than his
+    bare arms.
+  - His hands and wrists against the armour (`Male_Peasant_Arms/Torso`, `/BG` and `/Helmet`). In the living
+    states: at most 49, 32 and 7 points. In the deaths: up to 428 against the torso (Danish deaths A and B,
+    where his hands lie on his body) and 59 against the vambraces.
+  - The poses are render inputs, so this waits for the full re-render.
+- **Metal at game scale (`armour_review.json`):** in all game-scale frames of the review, the helmet has 5
+  blown pixels of 2,977, each a single pixel. The lamellar and gambeson (22,361 px) and the boots, splints and
+  vambraces (9,905 px) have none.
 - **Review (`review/armour_review_sheet.png`, `armour_review.py`, `armour_review_sheet.py`):** in Cycles with the
   sprite rig, as the atlas renders it:
   - each loadout's idle guard from the front, his right side and the back at 57.37 px/m, beside the front as he
     looks now;
   - a melee contact, a celebrate peak and a death's end per loadout;
-  - a close-up at 400 px/m.
+  - a close-up at 400 px/m;
+  - his face under the helmet at 900 px/m, front and three-quarter;
+  - his face at game scale (6x), front and three-quarter per loadout;
+  - his weapon hand and wrist at 600 px/m per loadout.
   - The full re-render waits for the author's OK on this sheet.
 
 ## Commands

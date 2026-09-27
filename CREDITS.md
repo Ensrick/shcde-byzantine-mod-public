@@ -85,6 +85,8 @@ Our changes to nordwar's armour:
 - fitted to the Varangian limb by limb, each piece stretched or shortened along his bones to his proportions,
   and made to move with his skeleton in every animation;
 - its gloves left out: his own hands, in the gloves' leather colour, hold his weapons;
+- its helmet set on his own head, which shows inside it: made a little smaller and turned as his head is,
+  its eye holes on his eyes, its mail veil hanging to his collar;
 - its metal given our steel look: the helmet polished, the lamellar and the fittings softer;
 - only its colour, metal, roughness and surface-detail textures kept, at a lower resolution.
 

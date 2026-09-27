@@ -40,6 +40,15 @@ def crop(r, margin=4):
     return str(path)
 
 
+def face_crop(r, half=12):
+    """The head at game scale: half px around his eyes' pixel place."""
+    img = Image.open(r["path"]).convert("RGBA")
+    x, y = (int(round(v)) for v in r["face_px"])
+    path = WORK / f"{Path(r['path']).stem}_face.png"
+    img.crop((x - half, y - half, x + half, y + half)).save(path)
+    return str(path)
+
+
 def main():
     rec = json.loads((WORK / "armour_review.json").read_text(encoding="utf-8"))
     renders = rec["renders"]
@@ -59,13 +68,36 @@ def main():
     close = [r for r in renders if r["row"] == "close"]
     rows.append({"label": ["close-up", "sword and shield", f"{close[0]['px_per_m']:.0f} px/m"],
                  "paths": [crop(r, 8) for r in close], "labels": [r["label"] for r in close], "scale": 1, "bg": "3q"})
+    face = [r for r in renders if r["row"] == "face_close"]
+    rows.append({"label": ["his face", "under the helmet", f"{face[0]['px_per_m']:.0f} px/m"],
+                 "paths": [crop(r, 8) for r in face], "labels": [r["label"] for r in face], "scale": 1, "bg": "3q"})
+    game_faces = []
+    for loadout in ("danish_axe", "sword_shield", "one_hand_axe"):
+        game_faces += [r for r in renders if r["row"] == loadout and r["label"] == "front"]
+        game_faces += [r for r in renders if r["row"] == "face_game" and r["label"].startswith(loadout)]
+    rows.append({"label": ["his face", "57.37 px/m, 6x"], "paths": [face_crop(r) for r in game_faces],
+                 "labels": [f"{r['block'].replace('_idle', '').replace('_', ' ')} "
+                            f"{'front' if r['label'] == 'front' else 'three-quarter'}" for r in game_faces],
+                 "scale": 6, "bg": "game"})
+    hands = [r for r in renders if r["row"] == "hand_close"]
+    rows.append({"label": ["his weapon hand", "and wrist", f"{hands[0]['px_per_m']:.0f} px/m"],
+                 "paths": [r["path"] for r in hands], "labels": [r["label"] for r in hands], "scale": 1, "bg": "game"})
     src = rec["armour"]["source"]
     gloves = rec["armour"]["pieces"]["BG"]["gloves_left_out"]
+    fit = rec["armour"]["pieces"]["Helmet"]["fit"]
     notes = [f"nordwar's \"{src['title']}\" ({src['licence']}, {src['url']}), fitted to the Varangian's rig on all "
              f"three loadouts, rendered as the in-game atlas renders (Cycles, the sprite rig's lights and camera).",
-             "Each armour piece follows his bones: its joints were matched to his, then it was skinned from his body. "
-             "His body is hidden under it; his own hands stay, in the gloves' leather, so the grip on every haft is "
-             f"unchanged (the armour's {gloves['pieces']} glove pieces are left out).",
+             "Each armour piece follows his bones: its joints were matched to his, then it was skinned from his body.",
+             "He wears it over his body: his own head, face, eyes and neck are inside the helmet and collar, and his "
+             "body is hidden only where the armour covers it whole (torso, arms, legs), since it would come through "
+             "there.",
+             "Where the armour leaves a gap (his face, his neck and throat, his wrists) the camera sees him. His hands "
+             f"stay, in the gloves' leather ({gloves['pieces']} glove pieces left out), so the grip on every haft is "
+             "unchanged.",
+             f"The helmet is seated on his head: turned as his head is, its eye holes on his eyes, scaled "
+             f"{fit['scale']} of the armour's own and set {fit['guard_forward_m'] * 100:.1f} cm in front of his eye "
+             f"centres; {fit['head_points_through']} points of his head come through it. His model has no hair or "
+             "beard: a bald head with brows, all kept.",
              "Metal from the armour's own metallic maps: helmet metallic 0.9, roughness 0.3; lamellar, splints and "
              "boots' fittings metallic 0.6, roughness 0.45.",
              "Blown pixels (a channel at 250 or more) at 57.37 px/m, all game-scale frames here: " + "; ".join(
