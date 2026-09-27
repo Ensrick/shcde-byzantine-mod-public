@@ -2,13 +2,13 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.18",
-  "installedAt": "2026-09-27T07:17:03-05:00",
+  "version": "0.1.19",
+  "installedAt": "2026-09-27T07:24:19-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "ec6a17a61610293bd0a87cf51f3e372461de7503",
-  "builtFrom": "git archive ec6a17a61610293bd0a87cf51f3e372461de7503 -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\ec6a17a616-20260927-071654",
+  "sourceCommit": "8575c3d4cb252a4cc3cd531e0f32513551686334",
+  "builtFrom": "git archive 8575c3d4cb252a4cc3cd531e0f32513551686334 -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\8575c3d4cb-20260927-072409",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/shared/checks/bin/",
@@ -22,12 +22,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "CE9EC104EF9D3CCDF5507AA0027BB138464FDDC5761659749C88E9EC48F1C1F4",
+      "sha256": "A99479D94A543D7E6B48A70B987C376328EA176858F0B22A674C794D8BC474B0",
       "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "C53C48B306D1483CF00EB3764F7A63B852330670DB6624A45C0EF1F2E5D80777",
+      "sha256": "E70171944F49DE038FF38F1ACE375F927E75AB7732640FBC86841DEF4E8D0175",
       "bytes": 360
     },
     {
@@ -162,28 +162,28 @@
     },
     {
       "path": "units\\FireSiphoner\\body_arab_grenadier\\page0.png",
-      "sha256": "A71A5BBAF5804FD8DF1EF496D7F192A7CBC4F2B0E97419133782A901F3F56C5B",
-      "bytes": 10088954
+      "sha256": "BE9C11801EDD0A9CBC954C79CA89F1C4505DDA0EBE57781E9AD262FF1D8BBD0C",
+      "bytes": 9901926
     },
     {
       "path": "units\\FireSiphoner\\body_arab_grenadier\\page0_m.png",
-      "sha256": "630B98DA0D3691E58093D2D1DBBBF0D4F91506DC41439E3C20B7F99033EF2F55",
-      "bytes": 3127827
+      "sha256": "8F9CF8D6470A2A32A15A1476DF1F6174B7AE5BDFD2F6BA4B770D427537FE25DE",
+      "bytes": 3013372
     },
     {
       "path": "units\\FireSiphoner\\body_arab_grenadier\\frames.tsv",
-      "sha256": "0C72DDC9AF28291D83A1AECBA3D519024C51522010716B41462D8BC3E2CDF5BF",
-      "bytes": 68820
+      "sha256": "67E950E1D4B6762BED56733CCFB67D0BAF530F9B3C66F80A3D998290112C024A",
+      "bytes": 68800
     },
     {
       "path": "units\\FireSiphoner\\body_arab_grenadier\\manifest.json",
-      "sha256": "A2585BE5A087B514197AE3C61BFE82A42F48004E5FE12C9B582D008588F0528F",
-      "bytes": 4533
+      "sha256": "F18F456FCE29F18D32E64A8C9C07D32D4981717EE768474C0DFD5A17DA2939FF",
+      "bytes": 4608
     },
     {
       "path": "units\\FireSiphoner\\button.png",
-      "sha256": "CF5B0FEEA451ED053E88437A1FA7FADCBE47D640D969E2ADE031093CBA507D06",
-      "bytes": 4201
+      "sha256": "2F2A8E42429E0396001A35C8C30A8CE76134BFEA5FA3117DBACAA90B0004FAD2",
+      "bytes": 4248
     },
     {
       "path": "units\\Cataphract\\body_knight\\page0.png",
@@ -542,12 +542,14 @@
       "slots": "0-1255",
       "blocks": "walk full; melee full; throw full; idle full; death 111 full; death 113 full; death 112-116 full; team colour in 0 pixels",
       "teamColour": "none (mask red zeroed)",
-      "from": "runtime\\preview\\out\\units\\FireSiphoner\\body_arab_grenadier",
+      "from": "runtime\\preview\\out\\identity_units\\FireSiphoner\\body_arab_grenadier",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\FireSiphoner\\body_arab_grenadier",
-      "button": "runtime\\preview\\out\\units\\FireSiphoner\\button.png",
-      "unusedSources": [],
+      "button": "runtime\\preview\\out\\identity_units\\FireSiphoner\\button.png",
+      "unusedSources": [
+        "runtime\\preview\\out\\units\\FireSiphoner\\body_arab_grenadier"
+      ],
       "files": 5,
-      "megabytes": 12.7
+      "megabytes": 12.4
     },
     {
       "unit": "Cataphract",
@@ -635,7 +637,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-071659-install",
+  "backup": "runtime\\units\\backups\\20260927-072415-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
