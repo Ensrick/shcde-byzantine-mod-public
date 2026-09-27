@@ -113,7 +113,7 @@ foreach ($unit in $Units) {
     if (-not ($catalog | Where-Object { $_.Name -ceq $unit })) { throw "'$unit' is not a unit in src\PreviewCatalog.cs." }
 }
 if ($Units -cnotcontains 'Hoplite') { throw 'Optional Lord/BorderRider packages currently require Hoplite in -Units.' }
-foreach ($track in @($HopliteTracks)) {
+foreach ($track in $HopliteTracks) {
     if ($track -cne 'Alert' -and $track -cne 'Rest' -and $track -cne 'Dig') {
         throw "Unknown Hoplite track '$track'; choose Alert, Rest, or Dig."
     }

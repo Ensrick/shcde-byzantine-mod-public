@@ -3,33 +3,14 @@
   "installed": true,
   "name": "Byzantine animation preview",
   "version": "0.1.5",
-  "installedAt": "2026-09-26T19:48:03-05:00",
+  "installedAt": "2026-09-26T21:35:32-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "2ded2ef2f87417fc67079c32f612015f32b43564",
+  "sourceCommit": "0cc75dd6980bc980c2b3d9248dbdecbe31e7c57f",
   "uncommittedSourceChanges": [
-    " M runtime/preview/HOPLITE_AUDIO.md",
-    " M runtime/preview/HOPLITE_SEPARATION_ROUTE.md",
-    " M runtime/preview/checks/PreviewChecks.csproj",
-    " M runtime/preview/checks/Program.cs",
     " M runtime/preview/install.ps1",
-    " M runtime/preview/src/HopliteAudioRuntime.cs",
-    " M runtime/preview/src/HoplitePlacement.cs",
-    " M runtime/preview/src/PreviewArt.cs",
-    " M runtime/preview/src/PreviewPlugin.cs",
-    " M runtime/preview/src/SpriteSwap.cs",
-    "?? runtime/preview/BORDER_RIDER_ROUTE.md",
-    "?? runtime/preview/LORD_APPEARANCE.md",
-    "?? runtime/preview/lord-checks/",
-    "?? runtime/preview/src/BorderRiderIdentities.cs",
-    "?? runtime/preview/src/BorderRiderPlacement.cs",
-    "?? runtime/preview/src/BorderRiderSlots.cs",
-    "?? runtime/preview/src/GarrisonReceiptBridge.cs",
-    "?? runtime/preview/src/LordAppearanceData.cs",
-    "?? runtime/preview/src/LordAppearanceRoute.cs",
-    "?? runtime/preview/src/LordOptionsSelector.cs",
-    "?? runtime/preview/tools/unit_cataphract.py",
-    "?? runtime/preview/tools/unit_icon_bearer.py"
+    " M runtime/preview/tools/unit_cataphract.py",
+    " M runtime/preview/tools/unit_icon_bearer.py"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
@@ -55,28 +36,28 @@
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\manifest.json",
-      "sha256": "2EA61327C970BEE96EB3B7EA027F80B47430230F6E24AF093F5052A65DCA613C",
-      "bytes": 7561
+      "sha256": "5EFA0625D31EF077E8580F44FBA8A8546C92C101C31A4C69B8A0A36C678B06CE",
+      "bytes": 7559
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page0_m.png",
-      "sha256": "E03A9C670B53DFDEB8904B720B2F813F85D791E506A9BD0F6355D8815116254C",
-      "bytes": 4367060
+      "sha256": "AAC1682F2E69CD6BE617A7F23CFAE1BC605F6AAFA5891E8AFB392F35F032F2B1",
+      "bytes": 4325502
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page0.png",
-      "sha256": "7F5214D5669B9D448BC983A6833902ADADE75778B59542714E3A69A718413CCF",
-      "bytes": 9147858
+      "sha256": "E7DA29A8F15B93AAD73637BE472DA5A6D86A6A7D02B335FEE592405336CA74C5",
+      "bytes": 9019892
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page1_m.png",
-      "sha256": "FAFF3C7CAB95A979097F6AD79BB3265E7A95F1CA76C860A9E1EC58D1ADC9E683",
-      "bytes": 229585
+      "sha256": "385707F7823952492C3D098A3C08791B4AF91DC9F9379600F9337776BDC8B464",
+      "bytes": 225954
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\page1.png",
-      "sha256": "ACDF7856D938E9C6105F46222EFDDFF6AED0051E1DB5A1A18F419588CED4637C",
-      "bytes": 465543
+      "sha256": "2609B7AF4EAD29025D78181DAB88C691E50A9281AE6029BEC6F06C77B1BD9822",
+      "bytes": 457533
     },
     {
       "path": "units\\Hoplite\\button.png",
@@ -121,7 +102,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "3E6EF8ABFF0607819B8FF8EF525CDE009BB583B0F4C248AE97C438833AB003F7",
+          "framesJsonSha256": "32B9F3AE58252AF8A952842893564EFDBB06399941E9F7201FBE93D0550EF229",
           "framesHere": 64
         },
         {
@@ -138,7 +119,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "E9C61BED179C280710C0AFEE967D2FFDD18AE157B695416764B874B66B136133",
+          "framesJsonSha256": "60CA7DF0B83F8C0ED8D3197B0C22043255D00E41C6691BC4B68535D8577ACAEB",
           "framesHere": 192
         },
         {
@@ -155,7 +136,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "DA6D725F3FB9341727F8D3AAFCC5FFBC3E114F1E6CD3FFF04A25C833EEEDACB2",
+          "framesJsonSha256": "570D099C45A3B47901E5BE231C7305A303642315E8F8AEA256AE8479ADC32F9C",
           "framesHere": 192
         },
         {
@@ -172,7 +153,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "D6C18ABBF52C2A03439A4E2BD01824B563107389ADEC15BFBED68E549BB0C1B9",
+          "framesJsonSha256": "0BDB499DAF4EAB7E70ABC6657214ECB4C3B4D6CB2029F77A3C14BD1256E10BEF",
           "framesHere": 192
         },
         {
@@ -189,7 +170,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "02A27B71A19A1B29FF4F4515232FDF82B0A97FADBDAC95D50D25178D26F39A30",
+          "framesJsonSha256": "DB2BD8167D7A8102208F88763D035FA05FAB7F66C7E8F39A6A300867F094C023",
           "framesHere": 120
         },
         {
@@ -206,7 +187,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "AA01C276FD542EAC548185490F15407FB962CA3346842B68E3F725F53B1690DC",
+          "framesJsonSha256": "8ED0674F8CD12B3F9A1B3970F55687F570A751A87A681CE094B3F8D66ED83C32",
           "framesHere": 30
         },
         {
@@ -223,7 +204,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "18298C05E96592BB1E5FC4E1FB55707E27692E322F839C47DA9BD3FCA423CF2E",
+          "framesJsonSha256": "954C2F096AB8D7715623A1394BE607A5CB6026ABF90588AD43D464A73D61B956",
           "framesHere": 64
         },
         {
@@ -240,7 +221,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "DD974F5BDB3263FF178297FBF3BAA2F5E5B69B8F6085BFBC8AC9A136C84B89DD",
+          "framesJsonSha256": "96AA9C5027D09606B488D50B7289C2F3FD5FDF10C61FF1C6229CE520B6C800C9",
           "framesHere": 64
         },
         {
@@ -257,7 +238,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "43658CD54F0DB81B73080C9FB43C51A9E9E6D46318408415750FB8762400AAA9",
+          "framesJsonSha256": "6477600E9056D11BBECB32A702F8A6508AEA86B96A2B4F4E04BE8682BE842ADA",
           "framesHere": 64
         },
         {
@@ -274,7 +255,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "40B75917A7BDFAAE5CE3979170216E5A93833FF6D76D4F0D596D564CB9DC2206",
+          "framesJsonSha256": "1C5047194486607675153AF19EDF42565DA61A04E0BC28F30DB26BA4F091B1F3",
           "framesHere": 32
         },
         {
@@ -291,7 +272,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "C62C9BB68577DAAA8F8CE6CB192B8FC6EA565FE97BFB30FC508484DAB9921FB6",
+          "framesJsonSha256": "7C0C09E755321BC095EB84D601E6DC836B793D34EF31407808638CBFDF280E8E",
           "framesHere": 128
         },
         {
@@ -308,7 +289,7 @@
           "lightingPreset": "hoplite-b",
           "samples": 64,
           "shaftScale": 1.4,
-          "framesJsonSha256": "9A6BBDFC05677156C50E2A9B83F165F5D534DB90E9F94E8AC2268122E6682888",
+          "framesJsonSha256": "077B0FE35D482B0A9CAA40D445E89E06C0F39AF259AC82A7999357C88DEA23E5",
           "framesHere": 128
         }
       ]
@@ -316,17 +297,18 @@
   ],
   "config": {
     "path": "BepInEx\\config\\ByzantinePreview.cfg",
-    "createdByThisInstall": true,
+    "createdByThisInstall": false,
     "existedBeforePreview": false,
-    "sha256": "765D8009B525B77BD5026EAE4F367E1111C3EADBD02CF44F3AA86C354E05414B"
+    "sha256": "413C054011250722A114C0A0CA12C0266A0CB6EA9EB5C5287147BDF352CB9623"
   },
-  "backup": "runtime\\preview\\backups\\20260926-194802-install",
-  "replacedEarlierInstall": false,
+  "backup": "runtime\\preview\\backups\\20260926-213532-install",
+  "replacedEarlierInstall": true,
   "validation": {
-    "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "82 passed, 0 failed",
+    "build": "95 offline checks passed on rebuilt source; original installed DLL retained for colour-only QA",
+    "offlineChecks": "95 passed, 0 failed",
     "otherFilesCompared": 484,
     "otherFilesChanged": []
   },
-  "gameStarted": false
+  "gameStarted": false,
+  "assetOnlyCorrection": "Main Hoplite atlas/team mask only; previous installed DLL restored from backup."
 }

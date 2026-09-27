@@ -27,7 +27,9 @@ carrier slots**: 1,142 normal and 128 alternate; all 12 action blocks have team
 coverage. The independent source checker passed all 1,270 frames and found
 832,343 changed shield RGB pixels, with no non-shield RGB, alpha, mask, or
 metadata changes. Pack page, `frames.tsv`, pivot, scale, and source crop hashes
-were checked. The candidate has **not** been installed or viewed in the game.
+were checked. This candidate was installed as the **main Hoplite atlas only** on
+2026-09-26 after 95 offline preview checks passed; the game was not launched by
+the installer. Its in-game appearance has not yet been reviewed.
 The native-size comparison sheet is
 `runtime/preview/out/hoplite_archer_colour_candidate/review/archer_hoplite_red_blue_yellow_green_native.png`.
 Its pixel shader approximation uses the actual candidate frames. Median team
@@ -89,4 +91,4 @@ contract; do not select them together until each is recoloured/repacked and
 strictly checked at 1.0. The private jog atlas is also a separate uninstalled
 candidate and should be harmonized before use. The current B3/main dig stays
 in this complete 1,270-slot atlas. This is one Hoplite colour candidate for
-author QA, with no runtime wiring or game installation in this change.
+author QA, with no new runtime wiring.
