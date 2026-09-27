@@ -155,6 +155,21 @@ namespace ByzantinePreview
         {
             if (!HopliteReady() || !InEditor() || !IsActive) return false;
             SpriteSwap.PreviewHopliteCelebrate();
+            // The native menu's auxiliary action must start the same stock/Byzantine
+            // audition as the small developer button. Keep the optional Units bridge
+            // reflective so Preview still works by itself.
+            try
+            {
+                Assembly units = Array.Find(AppDomain.CurrentDomain.GetAssemblies(),
+                    a => string.Equals(a.GetName().Name, "ByzantineUnits", StringComparison.Ordinal));
+                units?.GetType("ByzantineUnits.ByzantineCheerApi", throwOnError: false)?
+                    .GetMethod("Start", BindingFlags.Public | BindingFlags.Static)?.Invoke(null, null);
+            }
+            catch (Exception ex)
+            {
+                log.LogWarning("Native-menu Cheer started the Hoplite/Pikeman preview, but the " +
+                    "optional stock/Byzantine audition did not start: " + ex.Message);
+            }
             return true;
         }
     }
