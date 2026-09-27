@@ -39,8 +39,10 @@ CARRIERS = {"vanguard": {"fall": 2364, "dig": (760, 15)}, "sentinel": {"fall": 9
 GROUP = {"ladder_climb": "ladder", "ladder_fall": "ladder", "dig": "dig"}
 BLOCKS = list(GROUP)
 FACINGS = range(8)
-# the shared inputs: the builders and their data, and the kits they read (INPUTS per unit adds the outfit first)
-COMMON_INPUTS = ("art/shared_motions/sm_common.py", "art/shared_motions/sm_ladder.py", "art/shared_motions/sm_dig.py",
+# the shared inputs: the builders and their data, the kits they read and this posing module (INPUTS per unit adds the
+# outfit first)
+COMMON_INPUTS = ("runtime/preview/tools/unit_shared_motions.py",
+                 "art/shared_motions/sm_common.py", "art/shared_motions/sm_ladder.py", "art/shared_motions/sm_dig.py",
                  "art/shared_motions/data/ladder.json", "art/varangian/b3/var_common.py",
                  "art/hoplite/actions/b1_common.py", "art/hoplite/actions/b2_common.py", "art/hoplite/actions/b3_common.py",
                  "art/hoplite/actions/b3_dig.py", "art/hoplite/actions/b2_dig.py")
