@@ -177,12 +177,17 @@ class Gear:
 
     @staticmethod
     def sidecar(path):
-        """The prepared file's sidecar .json: a .blend's own; an image's, the sidecar in its folder that names it."""
+        """The prepared file's sidecar .json: a .blend's own; an image's, the sidecar in its folder that names it, or
+        else the one whose name begins the image's (ornate_mace.json for ornate_mace_basecolor_1024.png)."""
         if path.suffix == ".blend":
             side = path.with_suffix(".json")
             return json.loads(side.read_text(encoding="utf-8")) if side.is_file() else {}
-        for side in sorted(path.parent.glob("*.json")):
+        sides = sorted(path.parent.glob("*.json"))
+        for side in sides:
             if path.stem in side.read_text(encoding="utf-8"):
+                return json.loads(side.read_text(encoding="utf-8"))
+        for side in sorted(sides, key=lambda s: -len(s.stem)):
+            if path.stem.startswith(side.stem + "_"):
                 return json.loads(side.read_text(encoding="utf-8"))
         return {}
 
