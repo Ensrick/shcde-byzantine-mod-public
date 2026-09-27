@@ -44,9 +44,10 @@ repository root):
 - the round shield is CGTrader "Viking Shield" by IChikiBrikiI.
 
 `Varangian_Core.blend` keeps the procedural props; the core scripts swap the models in when they render,
-and strip them before any save. So far only the three idle reviews (`review/idle_*`) show them, beside the
-old gear in `review/*_gear_old_new_sheet.png`. The attacks, walks, celebrations and deaths still show the
-procedural props until the author approves the look.
+and strip them before any save.
+- Every state of every loadout was re-rendered with them on 2026-09-27: walk, idle, celebrate, both melee
+  blocks and the three deaths. The old gear stands beside the new in `review/*_gear_old_new_sheet.png`.
+- The in-game atlas renderer puts them on with `gear/gear_models.py`'s `wear_core_kit()`.
 
 ## Swordsman core states
 

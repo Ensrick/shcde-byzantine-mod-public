@@ -169,9 +169,7 @@ Run once per model after a fresh download; each writes `<key>.blend` and `<key>.
 - `varangian_core_common.existing_kit` swaps the models onto `Varangian_Core.blend`'s saved props: every
   loadout's shield and weapon (its `weapon_model`).
 - The review sheets name the models from the mesh (`varangian_core_common.gear_note`).
-- **Only the three loadouts' idle reviews show the new gear so far.** The B3 attack data
-  (`b3/data/*.json`), the walks, celebrations and deaths were made with the procedural props. They are
-  re-rendered only after the author approves these look checks.
+- Every state's review now shows the new gear (the full re-render below).
 
 ## Look check: the one-handed axe, 2026-09-27
 
@@ -233,6 +231,35 @@ Run once per model after a fresh download; each writes `<key>.blend` and `<key>.
   - The strapped left sleeve meets the board's back exactly as before.
   - The face stays at least 138 mm behind the board (old 141 mm).
 
+## Full re-render with the downloaded gear, 2026-09-27
+
+The author wants the Varangian "wired up and ready for in-game viewing", so every state of all three
+loadouts was re-rendered with the new gear, in this order:
+1. the B3 attacks (`b3/var_*.py`, cee0748);
+2. the walk (it rebuilds `Varangian_Core.blend` from the outfit);
+3. the idle, the celebrate and the three deaths, each with its review sheet and MP4.
+
+- **The data barely moves.** The walk, idle and celebrate poses and prop frames are unchanged: the celebrate
+  differs by at most 1e-5 in rounding.
+- The attacks' poses are unchanged too. Only the deaths' props change: they settle 5 to 20 mm differently on
+  the ground, since their lowest points are the models'.
+- `Varangian_Core.blend` keeps the procedural props. A search of the saved file finds none of the models'
+  meshes, materials, images or authors.
+- **The atlases** pose from the data on `Varangian_Core.blend`
+  (`runtime/preview/tools/unit_varangian.py`). They show the new gear once that renderer calls
+  `gear_models.wear_core_kit()` after opening the file (in `Posing.__init__`). The prepared models must be
+  on the machine (`gear/_source/prepared/`).
+- **Crossings in every state**, posed exactly as the atlas renderer poses them (`check_states.py`,
+  `state_crossings.json`):
+  - The sword and one-handed axe loadouts: none, in any state.
+  - The Danish axe loadout: only crossings that are there with the procedural props too, on the same data
+    and in the same phases (`state_crossings_procedural.json`):
+    - variant 0 phase 8, the butt against the left hip (31 triangle pairs; 22 before);
+    - the celebrate's phases 7 to 12, the back shield against the body (21; 8 before);
+    - deaths A and B phases 9 to 11, and C phases 11 and 12, the shield falling from his back through the
+      falling body and arms;
+    - death C phases 6 and 7, the axe against the arms.
+
 ## Commands
 
 From the repository root, one Blender process at a time
@@ -258,6 +285,17 @@ pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Cor
 py -3 art/varangian/varangian_core_sheet.py sword_shield_gear_old_new
 pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/varangian_idle.py -Tag idle_sword_review -ScriptArgs "review_only,sword_shield"
 py -3 art/varangian/varangian_core_sheet.py idle_sword_shield
+```
+
+The full re-render, in order (each core script saves `Varangian_Core.blend`, stripping the models first):
+
+```powershell
+foreach ($b in 'var_one_hand_axe','var_sword_shield','var_danish_axe') { pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/outfits/outfit_varangian.blend -Script "art/varangian/b3/$b.py" -Tag "b3_$b" }
+py -3 art/varangian/b3/var_sheet.py one_hand_axe; py -3 art/varangian/b3/var_sheet.py sword_shield; py -3 art/varangian/b3/var_sheet.py danish_axe; py -3 art/varangian/b3/var_sheet.py danish_axe hands
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/outfits/outfit_varangian.blend -Script art/varangian/varangian_walk.py -Tag core_walk
+foreach ($s in 'idle','celebrate','deaths') { pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script "art/varangian/varangian_$s.py" -Tag "core_$s" }
+foreach ($s in 'walk','idle','celebrate','deaths') { foreach ($l in 'danish_axe','sword_shield','one_hand_axe') { py -3 art/varangian/varangian_core_sheet.py "$($s)_$l" } }
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/check_states.py -Tag check_states
 ```
 
 - `axe(1).zip` is unzipped to `gear/_source/cyril43_axe/`.

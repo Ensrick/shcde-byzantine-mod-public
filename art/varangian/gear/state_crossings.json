@@ -1,0 +1,375 @@
+{
+ "worn": {
+  "Varangian_Core_danish_axe_Weapon": "Varangian_Gear_Danish_Axe_Mesh",
+  "Varangian_Core_danish_axe_Shield": "Varangian_Gear_Round_Shield_Mesh_r0.430",
+  "Varangian_Core_sword_shield_Weapon": "Varangian_Gear_Sword_Mesh",
+  "Varangian_Core_sword_shield_Shield": "Varangian_Gear_Round_Shield_Mesh",
+  "Varangian_Core_one_hand_axe_Weapon": "Varangian_Gear_Hand_Axe_Mesh",
+  "Varangian_Core_one_hand_axe_Shield": "Varangian_Gear_Round_Shield_Mesh"
+ },
+ "blocks": {
+  "danish_axe_walk": {
+   "frames": 32,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "danish_axe_melee0": {
+   "frames": 12,
+   "max_pairs": {
+    "weapon_body": 31,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {
+    "weapon_body": [
+     [
+      8,
+      false
+     ]
+    ]
+   }
+  },
+  "danish_axe_melee1": {
+   "frames": 12,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "danish_axe_idle": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "danish_axe_celebrate": {
+   "frames": 16,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 21,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {
+    "shield_body": [
+     [
+      7,
+      false
+     ],
+     [
+      8,
+      false
+     ],
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ],
+     [
+      12,
+      false
+     ]
+    ]
+   }
+  },
+  "danish_axe_deathA": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 442,
+    "shield_arms": 148,
+    "weapon_shield": 0
+   },
+   "where": {
+    "shield_body": [
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ]
+    ],
+    "shield_arms": [
+     [
+      11,
+      false
+     ]
+    ]
+   }
+  },
+  "danish_axe_deathC": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 443,
+    "shield_body": 254,
+    "shield_arms": 106,
+    "weapon_shield": 0
+   },
+   "where": {
+    "weapon_arms": [
+     [
+      6,
+      false
+     ],
+     [
+      7,
+      false
+     ]
+    ],
+    "shield_body": [
+     [
+      11,
+      false
+     ]
+    ],
+    "shield_arms": [
+     [
+      12,
+      false
+     ]
+    ]
+   }
+  },
+  "danish_axe_deathB": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 442,
+    "shield_arms": 148,
+    "weapon_shield": 0
+   },
+   "where": {
+    "shield_body": [
+     [
+      9,
+      false
+     ],
+     [
+      10,
+      false
+     ],
+     [
+      11,
+      false
+     ]
+    ],
+    "shield_arms": [
+     [
+      11,
+      false
+     ]
+    ]
+   }
+  },
+  "sword_shield_walk": {
+   "frames": 32,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "sword_shield_melee0": {
+   "frames": 12,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "sword_shield_melee1": {
+   "frames": 12,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "sword_shield_idle": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "sword_shield_celebrate": {
+   "frames": 16,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "sword_shield_deathA": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "sword_shield_deathC": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "sword_shield_deathB": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_walk": {
+   "frames": 32,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_melee0": {
+   "frames": 12,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_melee1": {
+   "frames": 12,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_idle": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_celebrate": {
+   "frames": 16,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_deathA": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_deathC": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  },
+  "one_hand_axe_deathB": {
+   "frames": 24,
+   "max_pairs": {
+    "weapon_body": 0,
+    "weapon_arms": 0,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "weapon_shield": 0
+   },
+   "where": {}
+  }
+ }
+}
