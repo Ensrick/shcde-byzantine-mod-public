@@ -9,9 +9,13 @@ selector decides which Cataphract receives gold.
 
 The [native-scale review](review/steel_gold_native_families.png) shows two
 facings of each weapon family. Each sprite pixel is one game pixel. The gold is
-a warm, muted hue at the existing plate brightness, with the original plate
+a warm, muted hue near the existing plate brightness, with the original plate
 shading retained. A 1:1 image makes the heavier barding read gold without
 turning the rider's helmet or mail gold.
+The [four-coat review](review/steel_gold_four_coats_native.png) uses finished
+packed sprites to show both weapons across every horse colour, with their
+ground shadows. Regenerate it with `build_coat_review.py --coats <coat source>
+--masks <lamellar mask root> --out <review path>`.
 
 ## Why a material-ID pass
 
