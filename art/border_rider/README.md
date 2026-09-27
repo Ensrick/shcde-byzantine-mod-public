@@ -2,6 +2,11 @@
 
 The Border Rider runs on the Horse Archer carrier ([`CARRIER_HORSE_ARCHER.md`](../hoplite/CARRIER_HORSE_ARCHER.md)):
 horse and rider are two sprite layers. The horse is in [`art/horse/`](../horse/README.md).
+The complete private atlas and rebuild steps are in `CARRIER_READINESS.md`.
+The rider's tunic skirt and cloth sleeves have a subdued, geometry-selected
+team-colour mask; the horse and equipment stay neutral. See the native-size
+red/blue/yellow proof in `review/team_mask_proof_native.png`. `TURN_AUDIT.md`
+records the remaining extreme rider/horse facing limitation.
 
 The author's brief (NIGHT_SHIFT.md):
 - "Border Riders will require a spear and a bow."

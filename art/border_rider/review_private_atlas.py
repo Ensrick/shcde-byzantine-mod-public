@@ -7,6 +7,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import team_mask_pixels
+
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "_work" / "private_frames"
 ATLAS = HERE / "_work" / "private_atlas" / "index.json"
@@ -59,7 +61,7 @@ def strict_roundtrip(atlas):
             colour, mask = colour_file.convert("RGBA"), mask_file.convert("RGBA")
             width, height = page["size"]
             assert colour.size == mask.size == (width, height)
-            assert mask.getchannel("R").getbbox() is None
+            assert (mask.getchannel("R").getbbox() is None) == (layer == "horse")
             for record in (r for r in records if r["layer"] == layer and r["page"] == page_number):
                 r = record["rect"]
                 key = (layer, record["slot"], record["alternate"])
@@ -76,6 +78,14 @@ def strict_roundtrip(atlas):
                 source_box = source.getchannel("A").getbbox()
                 assert source_box is not None and saved.tobytes() == source.crop(source_box).tobytes(), key
                 assert saved_mask.getchannel("A").tobytes() == saved.getchannel("A").tobytes(), key
+                if layer == "rider":
+                    with Image.open(RAW / layer / (record["name"] + "_m.png")) as raw_file:
+                        raw_crop = raw_file.convert("RGBA").crop(source_box)
+                    expected_mask = team_mask_pixels.from_id(source.crop(source_box), raw_crop)
+                    assert saved_mask.tobytes() == expected_mask.tobytes(), key
+                    assert saved_mask.getchannel("R").getbbox() is not None, key
+                else:
+                    assert saved_mask.getchannel("R").getbbox() is None, key
                 camera = atlas["render_modes"][BLOCK_MODE[record["block"]]]
                 px = camera["ground_pivot_px_top_left"][0] - source_box[0]
                 py = source_box[3] - camera["ground_pivot_px_top_left"][1]
@@ -84,7 +94,7 @@ def strict_roundtrip(atlas):
                 assert abs(float(row["pivot_x"]) - px / r["w"]) < 1e-6 and \
                        abs(float(row["pivot_y"]) - py / r["h"]) < 1e-6, key
                 assert float(row["ppu"]) == atlas["pixelsPerUnit"], key
-    print("PASS: saved page pixels, mask alpha, TSV rects and pivots reconstruct all 2,848 sources")
+    print("PASS: saved page pixels, team-mask IDs/alpha, TSV rects and pivots reconstruct all 2,848 sources")
 
 
 def sequence_pair(block, update, facing):

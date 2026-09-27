@@ -54,8 +54,10 @@ The second uses **one** held-draw upper-body sprite over a standing horse and
 four gallop poses, at facings 1 and 3; the seat join remains visually coherent.
 The full authored shot reports in `data/actions.json` recorded no bow/horse or
 arrow/horse crossings at any sampled update and minimum bow clearance of
-23.1 cm standing and 25.4 cm riding. The all-phase, all-facing native-pixel
-review remains to be done on the packed private candidate.
+23.1 cm standing and 25.4 cm riding. The packed candidate now passes
+all-phase slot, alpha and pivot round-trips. Native-pixel shot, death and all
+64 split-facing pairs are in `review/`; extreme opposing shot directions still
+need live motion QA (see `TURN_AUDIT.md`).
 
 The private atlas pipeline is `render_private_frames.py` (five resumable,
 single-process modes: `mounted`, `idle`, `death`, `death_arrow`, `actions`),
@@ -79,8 +81,13 @@ order, sprite dimensions, world pivots and source art are unchanged. The saved
 pages pass lossless crop round-trips against every source frame. The output is in
 `_work/private_atlas/{horse,rider}` with `frames.tsv`, colour pages, mask pages
 and `byzantine_preview_assets/1` manifests containing page/table SHA-256 hashes.
-The masks have matching alpha but zero team-colour red: the rider's team mask
-is **not yet authored**. `preflight/BorderRiderPreflight.csproj` compiles the
+The horse mask has matching alpha but zero team-colour red. The rider mask
+selects the pale tunic skirt and cloth sleeves at 0.76 strength, leaving skin,
+tack, belt, spear and horse neutral. Its Blender material-ID pass selects 446
+skirt and 1,408 sleeve faces from the shared source rig. The native-size red,
+blue and yellow proof is `review/team_mask_proof_native.png`;
+`team_mask_pixels.py` converts the ID pass to a mask with exact beauty alpha.
+`preflight/BorderRiderPreflight.csproj` compiles the
 same `FrameTable.cs` and `BorderRiderSlots.cs` as the runtime and passes exact
 slot coverage, page dimensions and hashes for both private layers. The atlas
 and raw frames are ignored scratch outputs, retained locally for review; no
@@ -88,7 +95,10 @@ game asset was overwritten or installed.
 
 After review, an exact file-for-file copy of those two atlases was staged at
 `runtime/preview/out/units/BorderRider/{body_horse_archer,body_horse_archer_top}`.
-All ten staged files hash-identically match `_work/private_atlas`. This is a
+All ten staged files hash-identically match `_work/private_atlas`. The team-mask
+revision changed only the rider `page0_m.png` and `manifest.json` from the
+initial staged package: all six horse files, the rider beauty page and its
+frame table remain byte-for-byte identical. This is a
 checked-in **preview candidate**, not an installed mod. The shared offline
 `runtime/preview/checks/PreviewChecks.csproj` passed there, including native
 GM 199/194 registration, `frames.tsv` parsing, full sparse slots, and all
@@ -117,6 +127,11 @@ pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/
 pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_death -Mode death
 pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_arrow_death -Mode death_arrow
 pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_actions -Mode actions
+pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_mask_mounted -Mode mounted -Extra mask
+pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_mask_idle -Mode idle -Extra mask
+pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_mask_death -Mode death -Extra mask
+pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_mask_arrow_death -Mode death_arrow -Extra mask
+pwsh -File art/border_rider/run_proof.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/render_private_frames.py -Name border_rider_mask_actions -Mode actions -Extra mask
 py -3 art/border_rider/pack_private_atlas.py
 dotnet run --project art/border_rider/preflight/BorderRiderPreflight.csproj -c Release -- art/border_rider/_work/private_atlas
 py -3 art/border_rider/review_private_atlas.py
@@ -133,8 +148,8 @@ ignore rule, and the local `.gitattributes` rule preserves LF `frames.tsv` bytes
 so the manifest's table hash remains valid after checkout. Do not point either
 operation at the game install.
 
-**Remaining work:** author a proper rider team-colour mask, refine/approve
-the rough art (including the missing blood pool and extreme aiming turns),
+**Remaining work:** approve the rough art (including the missing blood pool
+and extreme aiming turns),
 and live-test the separate-unit identity and recruitment route. The current
 private atlas is a reviewable source artifact, not an installed unit.
 The measured slots, timing, layer order and unanswered live-trace questions are

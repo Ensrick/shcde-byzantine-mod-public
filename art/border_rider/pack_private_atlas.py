@@ -3,9 +3,10 @@
 Run after all five ``render_private_frames.py`` modes have completed. Uses
 4096-pixel pages with 2-pixel gutters and Unity bottom-left rect coordinates.
 Each private layer gets pageN.png, pageN_m.png, frames.tsv and manifest.json in
-the runtime preview format. The neutral mask has matching alpha and no team
-colour yet. The packer validates exact carrier slot coverage, common pivot,
-alpha bounds and pixel round-trips. It writes only under _work/private_atlas.
+the runtime preview format. The horse mask remains neutral; the rider mask
+selects the pale skirt and sleeves from the material-ID pass. The packer
+validates exact carrier slot coverage, common pivot, alpha bounds and pixel
+round-trips. It writes only under _work/private_atlas.
 """
 
 import json
@@ -17,6 +18,7 @@ from pathlib import Path
 from PIL import Image
 
 import slot_plan
+import team_mask_pixels
 
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "_work" / "private_frames"
@@ -76,6 +78,11 @@ def used_page_height(items):
     return height
 
 
+def red_pixel_count(path):
+    with Image.open(path) as image:
+        return sum(image.getchannel("R").histogram()[1:])
+
+
 def main():
     slot_plan.validate()
     camera = {}
@@ -83,6 +90,13 @@ def main():
         record = json.loads((RAW / f"{mode}.json").read_text(encoding="utf-8"))
         assert record["complete"], f"{mode} did not finish"
         camera[mode] = record
+        mask = json.loads((RAW / f"{mode}_mask.json").read_text(encoding="utf-8"))
+        assert mask["complete"] and mask["mask_pass"] and mask["mode"] == mode
+        for key in ("canvas_px", "px_per_m", "atlas_pixels_per_unit"):
+            assert mask[key] == record[key], (mode, key)
+        assert all(abs(a - b) < 0.001 for a, b in zip(mask["pivot_px_top_left"],
+                                                      record["pivot_px_top_left"])), mode
+        assert mask["team_regions"] == {"skirt_faces": 446, "sleeve_faces": 1408}, mode
     assert len({record["px_per_m"] for record in camera.values()}) == 1
     assert len({record["atlas_pixels_per_unit"] for record in camera.values()}) == 1
     assert all(record["canvas_px"] == ([512, 512] if mode in ("death", "death_arrow") else [256, 256])
@@ -136,9 +150,18 @@ def main():
                     crop = img.convert("RGBA").crop(item["box"])
                 assert crop.size == (item["width"], item["height"])
                 canvas.paste(crop, (item["x"], item["y"]))
-                neutral_mask = Image.new("RGBA", crop.size)
-                neutral_mask.putalpha(crop.getchannel("A"))
-                mask_canvas.paste(neutral_mask, (item["x"], item["y"]))
+                if layer == "rider":
+                    raw_path = source.with_name(source.stem + "_m.png")
+                    assert raw_path.is_file(), f"missing rider cloth ID: {raw_path}"
+                    with Image.open(raw_path) as image:
+                        assert image.size == tuple(camera[item["camera_mode"]]["canvas_px"])
+                        raw_crop = image.convert("RGBA").crop(item["box"])
+                    mask_crop = team_mask_pixels.from_id(crop, raw_crop)
+                    assert mask_crop.getchannel("R").getbbox() is not None, raw_path
+                else:
+                    mask_crop = Image.new("RGBA", crop.size)
+                    mask_crop.putalpha(crop.getchannel("A"))
+                mask_canvas.paste(mask_crop, (item["x"], item["y"]))
                 left, top, _right, bottom = item["box"]
                 frame_pivot_x, frame_pivot_y = camera[item["camera_mode"]]["pivot_px_top_left"]
                 px, py = frame_pivot_x - left, bottom - frame_pivot_y
@@ -154,7 +177,10 @@ def main():
             canvas.save(layer_out / filename, compress_level=4)
             mask_canvas.save(layer_out / mask_filename, compress_level=4)
             colour_path, mask_path = layer_out / filename, layer_out / mask_filename
-            assert mask_canvas.getchannel("R").getbbox() is None, "rough team mask must remain neutral"
+            if layer == "horse":
+                assert mask_canvas.getchannel("R").getbbox() is None, "horse coat must remain neutral"
+            else:
+                assert mask_canvas.getchannel("R").getbbox() is not None, "missing rider team cloth"
             with Image.open(colour_path) as saved_colour, Image.open(mask_path) as saved_mask:
                 assert saved_colour.size == saved_mask.size == (PAGE, page_h)
                 saved_colour.verify()
@@ -162,13 +188,20 @@ def main():
             with Image.open(colour_path) as colour_file, Image.open(mask_path) as mask_file:
                 saved_colour = colour_file.convert("RGBA")
                 saved_mask = mask_file.convert("RGBA")
-                assert saved_mask.getchannel("R").getbbox() is None
+                assert (saved_mask.getchannel("R").getbbox() is None) == (layer == "horse")
                 for item in page_items:
                     box = (item["x"], item["y"], item["x"] + item["width"], item["y"] + item["height"])
                     with Image.open(HERE / item["source"]) as source:
                         expected = source.convert("RGBA").crop(item["box"])
                     assert saved_colour.crop(box).tobytes() == expected.tobytes(), item["source"]
                     assert saved_mask.crop(box).getchannel("A").tobytes() == expected.getchannel("A").tobytes()
+                    if layer == "rider":
+                        raw_path = (HERE / item["source"]).with_name(Path(item["source"]).stem + "_m.png")
+                        with Image.open(raw_path) as raw:
+                            expected_mask = team_mask_pixels.from_id(expected, raw.convert("RGBA").crop(item["box"]))
+                        assert saved_mask.crop(box).tobytes() == expected_mask.tobytes()
+                    else:
+                        assert saved_mask.crop(box).getchannel("R").getbbox() is None
             page_info.append({"layer": layer, "page": page_num, "path": f"{layer}/{filename}",
                               "mask": f"{layer}/{mask_filename}",
                               "colour_sha256": sha256(colour_path.read_bytes()).hexdigest().upper(),
@@ -201,8 +234,11 @@ def main():
             "alternate": sum(row["alternate"] for row in layer_records),
             "pages": manifest_pages,
             "framesSha256": sha256((layer_out / "frames.tsv").read_bytes()).hexdigest().upper(),
-            "teamColour": "none (mask red zeroed; rough candidate)",
-            "teamMaskStrength": 0.0, "teamMaskRedPixels": 0,
+            "teamColour": "pale tunic skirt and cloth sleeves; geometry-selected rough candidate" if layer == "rider" else
+                          "none (mask red zeroed; rough candidate)",
+            "teamMaskStrength": team_mask_pixels.STRENGTH if layer == "rider" else 0.0,
+            "teamMaskRedPixels": sum(red_pixel_count(OUT / info["mask"])
+                                      for info in page_info if info["layer"] == layer) if layer == "rider" else 0,
             "spriteScale": 1.0,
             "source": {"builder": "art/border_rider/render_private_frames.py",
                        "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"},
@@ -230,7 +266,7 @@ def main():
              "rect_origin": "bottom-left (Unity)", "pages": page_info,
              "sprites": sorted(records, key=lambda r: (r["layer"], r["slot"], r["alternate"])),
              "native_height_comparison": comparison,
-             "team_masks": "not authored for this rough private atlas"}
+             "team_masks": "rider pale skirt and sleeves, geometry-selected at 0.76 strength; horse neutral"}
     (OUT / "index.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
     print("## PASS exact slots, fixed integer pivot, alpha bounds and pixel round-trips", flush=True)
     for name, values in comparison.items():

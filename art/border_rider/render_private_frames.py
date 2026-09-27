@@ -3,7 +3,9 @@
 One headless Blender mode at a time, all at one fixed 57.37 px/m camera and
 ground pivot. This does not alter game files or the stock Horse Archer atlas.
 Run on the uniform-scale shared body with ``-- <mode>`` (mounted, idle, death,
-death_arrow, actions). Each output can resume by skipping existing PNGs.
+death_arrow, actions). Add ``mask`` after the mode for the rider-only material-ID
+pass, or ``mask-smoke=N`` for a small isolated proof. Each output can resume by
+skipping existing PNGs of the expected canvas size.
 
 This is a rough Workbench art pass. The two-layer separation and shared shot
 must pass their small proofs before these thousands of images are rendered.
@@ -43,10 +45,12 @@ class SmokeLimit(Exception):
 
 
 class FrameWriter:
-    def __init__(self, root=OUT, limit=None, size=SIZE):
+    def __init__(self, root=OUT, limit=None, size=SIZE, resume=True, mask_pass=False):
         self.root = root
         self.limit = limit
         self.size = size
+        self.resume = resume
+        self.mask_pass = mask_pass
         self.cam = None
         self.tt = None
         self.pivot = None
@@ -74,16 +78,21 @@ class FrameWriter:
         v = world_to_camera_view(bpy.context.scene, self.cam, Vector((0.0, 0.0, hc.GROUND_Z)))
         self.pivot = (v.x * self.size, (1.0 - v.y) * self.size)
         assert all(abs(q - round(q)) < 0.02 for q in self.pivot), self.pivot
+        if self.mask_pass:
+            import team_mask
+            self.team_regions = team_mask.prepare_scene()
         print("## fixed camera", self.size, "px", hc.GAME_PPM, "px/m; pivot top-left", self.pivot, flush=True)
 
     def frame(self, layer, block, index, facing, alternate=False):
+        if self.mask_pass and layer != "rider":
+            return
         if self.limit is not None and self.done >= self.limit:
             raise SmokeLimit
         self.ready()
         slot = BLOCKS[block] + 8 * index + facing
         suffix = "x" if alternate else ""
-        path = self.root / layer / f"{LAYERS[layer]}-{slot}{suffix}.png"
-        if path.is_file():
+        path = self.root / layer / f"{LAYERS[layer]}-{slot}{suffix}{'_m' if self.mask_pass else ''}.png"
+        if self.resume and path.is_file():
             with path.open("rb") as file:
                 header = file.read(24)
             if len(header) == 24 and header[:8] == b"\x89PNG\r\n\x1a\n" and \
@@ -91,6 +100,9 @@ class FrameWriter:
                 self.skipped += 1
                 return
         path.parent.mkdir(parents=True, exist_ok=True)
+        if self.mask_pass:
+            import team_mask
+            team_mask.blacken_late_materials()
         self.tt.rotation_euler.z = hc.facing_turn(facing)
         bpy.context.view_layer.update()
         meshes = [o for o in bpy.data.objects if o.type == "MESH"]
@@ -127,9 +139,13 @@ class FrameWriter:
         data = {"schema": "border_rider_private_frames/1", "mode": mode, "complete": complete,
                 "canvas_px": [self.size, self.size], "px_per_m": hc.GAME_PPM,
                 "atlas_pixels_per_unit": 64, "pivot_px_top_left": list(self.pivot),
-                "render": "Blender Workbench; transparent; draft art",
+                "render": "Blender Workbench; transparent; geometry team mask" if self.mask_pass else
+                          "Blender Workbench; transparent; draft art",
+                "mask_pass": self.mask_pass,
                 "written": self.done, "resumed": self.skipped}
-        path = self.root / f"{mode}.json"
+        if self.mask_pass:
+            data["team_regions"] = self.team_regions
+        path = self.root / f"{mode}{'_mask' if self.mask_pass else ''}.json"
         path.write_text(json.dumps(data, indent=2), encoding="utf-8")
         print("## done", mode, data, flush=True)
 
@@ -268,9 +284,14 @@ def main():
     args = sys.argv[sys.argv.index("--") + 1:]
     mode = args[0]
     assert mode in ("mounted", "idle", "death", "death_arrow", "actions")
-    limit = int(args[1].removeprefix("smoke=")) if len(args) > 1 and args[1].startswith("smoke=") else None
+    extra = args[1:]
+    mask_pass = "mask" in extra or any(value.startswith("mask-smoke=") for value in extra)
+    limit_option = next((value for value in extra if value.startswith(("smoke=", "mask-smoke="))), None)
+    limit = int(limit_option.split("=", 1)[1]) if limit_option is not None else None
     size = DEATH_SIZE if mode in ("death", "death_arrow") else SIZE
-    writer = FrameWriter(HERE / "_work" / "private_smoke_final" / mode if limit else OUT, limit, size)
+    proof = HERE / "_work" / "team_mask_smoke" / mode if mask_pass else \
+            HERE / "_work" / "private_smoke_final" / mode
+    writer = FrameWriter(proof if limit else OUT, limit, size, mask_pass=mask_pass)
     try:
         if mode == "mounted":
             mounted(writer)
