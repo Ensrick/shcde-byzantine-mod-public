@@ -9,11 +9,30 @@ candidate) belong to another agent; nothing here reads or writes them.
 
 **Look:** Sol's Cataphract outfit (`art/outfits/outfit_cataphract.blend`, only read): dark steel lamellar,
 the fitted helmet with its mail aventail, a mail gorget. The horse is the Quaternius horse of `art/horse/`
-under the Border Rider's saddle and tack, in a placeholder **lamellar caparison**: a shell 12 mm off the
-horse's neck, body and haunches that deforms with it, in rows of steel plates (8 cm, 4.6 px at 57.37 px/m)
-on dark lines, a leather hem, level tops plain, open under the saddle. Family A's mace is the gear kit's
-flanged mace, 20 % larger; family B's lance is the Border Rider's spear stretched to 3.3 m, with a
-swallow-tailed pennant in two colours (no team colour).
+under the Border Rider's saddle and tack. Family A's mace is the gear kit's flanged mace, 20 % larger;
+family B's lance is the Border Rider's spear stretched to 3.3 m, with a swallow-tailed pennant in two colours
+(no team colour).
+
+**Barding** (author, 2026-09-27: "hang long over the flanks and the front with a parting on the back side
+for the tail and behind", with basic, semi-rigid physics). Lamellar in rows of steel plates (8 cm, 4.6 px at
+57.37 px/m) on dark lines, in two parts:
+- **The shell** (`build_barding`): 12 mm off the horse's neck, body and haunches, deforming with it. It is
+  open under the saddle and behind the hindquarters (behind y 0.56 m, below 1.20 m); level tops are plain.
+- **The skirt** (`Skirt`): hangs from a top line 3.5 cm off the skin round the flanks and the chest, 1.01-1.17 m
+  up. The hem is at **0.55 m, about the knees** (front knee 0.48 m, hock 0.54 m), flaring 4 cm, with a
+  leather edge. The rows continue the shell's. Each flank's skirt ends at the side of the hindquarters,
+  level with the root of the tail, so the back is **parted**: the tail and the hindquarters are free, with no
+  panel under the tail.
+- **Movement:** each of the skirt's 63 columns is a chain of 7 stiff links (the lamellar's laced rows). Each
+  column's top rides the skin, using the nearest skin vertices' bone weights. In a looping state
+  (`Skirt.simulate`), every node is a damped spring (2.5 Hz) toward the column's straight hang, half
+  carried by the body and half hanging plumb. The links keep their length, neighbouring columns stay
+  together, and the legs push the nodes out. The legs' bones are capsules sized from the horse's mesh.
+  The thighs sit under the shell and are far fatter than a capsule, so they push only past each node's
+  rest clearance.
+- **Without a simulation:** `Stage.show` hangs the skirt still, clear of the legs and above the ground.
+  This is what the other states get until they pass `props["skirt"]`. `Stage.barding_objects()` lists the
+  shell and the skirt for crossing checks.
 
 **Seat and hands:** the Border Rider's calibrated seat, stirrups and chest bounce
 (`art/border_rider/data/mounted.json`, imported read only). The fists ride 80 % of the chest's bounce. Reins
@@ -38,14 +57,25 @@ butt ahead of the right foot.
 | Wrists from straight, rein / mace hand (A) | 4.1 / 2.7 deg | 4.6 / 2.6 deg |
 | Wrists from straight, rein / lance hand (B) | 4.1 / 8.2 deg | 4.6 / 8.3 deg |
 | Arms short of their targets; feet off the treads | 0 mm | 0 mm |
-| Weapon crossing the horse or caparison; the rider (fist left out) | 0; 0 | 0; 0 |
-| Legs pressing the barrel / the caparison (triangle pairs) | 318 / 291 | 320 / 291 |
+| Weapon crossing the horse or barding; the rider (fist left out) | 0; 0 | 0; 0 |
+| Horse legs through the skirt, every sample (triangle pairs) | 0 in 32 of 32 | 0 in 32 of 32 |
+| The skirt's largest swing from its hang | 25 deg | 44 deg |
+| Horse skin under the shell (haunch, chest) through the skirt's top edge | up to 16 | up to 38 |
+| Rider's legs pressing the barrel / the shell / the skirt (triangle pairs) | 318 / 270 / 658 | 320 / 278 / 735 |
 
-The legs press the barrel as in the Border Rider's ride; the caparison lies 12 mm outside it.
+The rider's legs press the barrel as in the Border Rider's ride. His feet hang over the skirt's upper edge
+and press into it, as a rider's legs press on barding. The skin under the shell that reaches the skirt's
+top edge has the shell over it, so no bare skin shows.
 
 **Review:** `review/cat_walk_sheet.png` and `review/cat_gallop_sheet.png` (families A and B, phases and
 x frames, three-quarter view and the game camera at facings 1 and 3), each with a movie at game timing
 (`review/cat_<gait>_game_timing_40fps.mp4`: family A's cycle three times, then family B's).
+`review/cat_barding_compare.png` sets the walk's phase 0 before and after the long barding side by side,
+including the game camera from behind (facing 7).
+
+The walk is rendered with the long barding; so far that is the only state re-rendered, as a look check.
+The gallop's sheet and movie, the idle's and the celebrate's still show the short caparison until the
+author has seen the walk. `CAT_GAITS=walk` renders only the walk; both gaits are always checked.
 
 ## 2. Idle
 

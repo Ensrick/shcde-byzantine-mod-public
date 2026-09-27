@@ -6,9 +6,11 @@ steel lamellar, the fitted helmet with its mail aventail, and a mail gorget). Ea
 which is only read. The horse, its gaits, the saddle, the seat and the two-bone limbs are the Border
 Rider's (art/border_rider/br_common.py and build_mounted.py, the calibrated seat in its data/mounted.json)
 and the horse folder's (art/horse/), imported read only. Added here:
-- barding: a lamellar caparison on the Quaternius horse, a shell 12 mm off its neck, body and haunches
-  that deforms with it, in horizontal rows of dark and light steel with a leather hem, open under the
-  saddle;
+- barding: a lamellar caparison on the Quaternius horse in rows of steel plates on dark lines: a shell
+  12 mm off its neck, body and haunches that deforms with it (open under the saddle and behind), and a long
+  skirt hanging from it over the flanks and the chest to about the knees, parted at the back for the tail and
+  hindquarters, semi-rigid (chains of stiff lamellar links swinging with the horse's motion, pushed clear of
+  the legs; Skirt);
 - the two families' weapons (the Knight draws even unit indices from family A, odd ones from family B):
   family A a flanged mace, family B a 3.3 m lance with a pennant;
 - the reins in the left fist over the pommel.
@@ -22,7 +24,10 @@ from pathlib import Path
 
 import bmesh
 import bpy
+import numpy as np
 from mathutils import Matrix, Quaternion, Vector
+from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent.parent
@@ -62,6 +67,26 @@ FAMILIES = {"A": "mace (even unit index)", "B": "lance with a pennant (odd unit 
 BARDING = ((0.05, 0.05, 0.06), (0.34, 0.36, 0.39), (0.30, 0.16, 0.08))        # the lines, the plates, the hem
 BARDING_ROW, BARDING_HEM = 0.08, 0.95       # plate rows 8 cm high (4.6 px at 57.37 px/m); leather below 0.95 m
 BARDING_LINE = 0.025                        # a dark line under each row of plates (None: dark and light rows alike)
+BARDING_REAR = (0.56, 1.20)                 # the shell leaves the buttocks free: behind this y, below this height
+
+# the long skirt (author, 2026-09-27: "hang long over the flanks and the front with a parting on the back side
+# for the tail and behind"): columns hung from a top line round the flanks and the chest, open at the back
+SKIRT_HEM = 0.55            # the hem's height at rest, about the knees (front knee 0.48 m, hock 0.54 m); the
+                            # shell's rows run on down the skirt (0.95 - 5 x 0.08)
+SKIRT_TOP = ((-0.55, 1.08), (-0.40, 1.03), (0.10, 1.01), (0.30, 1.08), (0.62, 1.17))   # the top line: (y, height)
+SKIRT_FRONT_Y = -0.55       # the chest's arc is centred here; the flanks run from it back to the parting
+SKIRT_REAR = 0.62           # each flank's skirt ends here: behind it the tail and hindquarters are free
+SKIRT_OFF, SKIRT_FLARE = 0.035, 0.04        # the top line off the skin; the hem hangs this much further out
+SKIRT_STEP, SKIRT_ROWS = 0.05, 46           # m between columns along the top line; rows of vertices per column
+SKIRT_THICK, SKIRT_EDGE = 0.008, 0.03       # the lamellar's thickness; the leather edge along the hem
+# semi-rigid physics: each column a chain of SKIRT_LINKS stiff links, every node a damped spring toward the
+# column's straight hang (half carried by the body, half hanging plumb); the legs push nodes out (their bones
+# as capsules; the thighs', under the shell and far fatter than a capsule, only past each node's rest clearance)
+SKIRT_LINKS = 7
+SKIRT_HZ, SKIRT_DAMPING, SKIRT_PLUMB = 2.5, 0.35, 0.5
+SKIRT_SUBSTEPS, SKIRT_CYCLES = 6, 4
+LEG_BONES = ("FrontUpperLeg", "FrontLowerLeg", "BackLeg", "BackUpperLeg", "BackLowerLeg")
+LEG_MARGIN = 0.02
 
 
 def material(name, rgb):
@@ -95,10 +120,11 @@ def smooth(t):
 # --------------------------------------------------------------------------- props
 
 def build_barding(sc, back_z, row=None, line=None, name="Cataphract_Barding"):
-    """The caparison: the horse's mesh copied and pushed 12 mm out along its normals, kept on the neck,
-    body and haunches (and the upper legs above 0.72 m), open under the saddle cloth; it keeps the horse's
-    vertex groups and armature modifier, so it deforms with the horse. Rows of plates by height (the mesh
-    is cut level at every row's edge, so the rows run straight), a leather hem along the lower edge."""
+    """The caparison's shell (the long skirt below it is Skirt): the horse's mesh copied and pushed 12 mm out
+    along its normals, kept on the neck, body and haunches, open under the saddle cloth and behind the
+    hindquarters (BARDING_REAR: the parting); it keeps the horse's vertex groups and armature modifier, so it
+    deforms with the horse. Rows of plates by height (the mesh is cut level at every row's edge, so the rows
+    run straight), a leather hem along the lower edge."""
     row = BARDING_ROW if row is None else row
     line = BARDING_LINE if line is None else (line or None)
     src = sc.horse_mesh
@@ -116,7 +142,6 @@ def build_barding(sc, back_z, row=None, line=None, name="Cataphract_Barding"):
         obj.vertex_groups.new(name=g.name)
     body = {"Torso", "Torso2", "Torso3", "Back", "BackLeg.L", "BackLeg.R", "FrontShoulder.L", "FrontShoulder.R",
             "Neck1", "Neck2", "Neck3"}
-    legs = {"FrontUpperLeg.L", "FrontUpperLeg.R", "BackUpperLeg.L", "BackUpperLeg.R"}
     keep = set()
     for v in me.vertices:
         if not v.groups:
@@ -124,7 +149,8 @@ def build_barding(sc, back_z, row=None, line=None, name="Cataphract_Barding"):
         g = names[max(v.groups, key=lambda e: e.weight).group]
         p = v.co
         under_saddle = abs(p.x) < 0.21 and p.z > back_z - 0.09 and abs(p.y - br.SADDLE_Y) < 0.33
-        if (g in body or (g in legs and p.z > 0.72)) and not under_saddle:
+        behind = p.y > BARDING_REAR[0] and p.z < BARDING_REAR[1]
+        if g in body and not under_saddle and not behind:
             keep.add(v.index)
     bm_ = bmesh.new()
     bm_.from_mesh(me)
@@ -197,6 +223,250 @@ def build_pennant():
                                                      material("cat_pennant_dark", (0.45, 0.10, 0.08))])
 
 
+# --------------------------------------------------------------------------- the long skirt
+
+def _top_z(y):
+    """The skirt's top line's height at y (SKIRT_TOP, linear between its points)."""
+    pts = SKIRT_TOP
+    if y <= pts[0][0]:
+        return pts[0][1]
+    for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+        if y <= y1:
+            return z0 + (z1 - z0) * (y - y0) / (y1 - y0)
+    return pts[-1][1]
+
+
+def _unit(v):
+    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
+
+
+class Skirt:
+    """The barding's long lamellar skirt, open at the back (the parting). Columns hang from a top line that runs
+    round the flanks and the chest SKIRT_OFF off the horse's skin, each a chain of SKIRT_LINKS stiff links (the
+    lamellar's rows laced together) down to the hem; a column's top rides the skin (the nearest skin vertices'
+    bone weights). Semi-rigid physics (simulate): every node springs toward its column's straight hang, the
+    links keep their length, neighbouring columns stay together, and the legs push the nodes out (their bones as
+    capsules sized from the horse's mesh; each node only from as close as it sits at rest). `show` sets the mesh
+    for one frame. Positions are in the horse armature's space (the skirt is parented to it)."""
+
+    def __init__(self, sc, hr):
+        self.sc, self.hr = sc, hr
+        mesh = sc.horse_mesh
+        vco = [v.co.copy() for v in mesh.data.vertices]
+        tree = BVHTree.FromPolygons(vco, [tuple(p.vertices) for p in mesh.data.polygons])
+        kd = KDTree(len(vco))
+        for i, co in enumerate(vco):
+            kd.insert(co, i)
+        kd.balance()
+        names = {g.index: g.name for g in mesh.vertex_groups}
+        self.dominant = [names[max(v.groups, key=lambda e: e.weight).group] if v.groups else "" for v in mesh.data.vertices]
+        # the top line: the left flank from the parting forward, the chest's arc, the right flank back
+        left = []
+        y = SKIRT_REAR
+        while y > SKIRT_FRONT_Y + 0.01:
+            left.append((Vector((0.0, y, _top_z(y))), Vector((1.0, 0.0, 0.0))))
+            y -= SKIRT_STEP
+        arc = []
+        for k in range(15):
+            phi = math.radians(180.0 * k / 14)
+            arc.append((Vector((0.0, SKIRT_FRONT_Y, _top_z(SKIRT_FRONT_Y))), Vector((math.cos(phi), -math.sin(phi), 0.0))))
+        right = [(Vector((0.0, c.y, c.z)), Vector((-n.x, n.y, n.z))) for c, n in reversed(left)]
+        cols = []
+        for centre, n in left + arc + right:
+            hit = tree.ray_cast(centre + n * 1.5, -n)
+            if hit[0] is None:
+                raise RuntimeError(f"skirt: no skin at {tuple(centre)} along {tuple(n)}")
+            top = hit[0] + n * SKIRT_OFF
+            w = {}
+            for co, idx, dist in kd.find_n(hit[0], 4):
+                for g in mesh.data.vertices[idx].groups:
+                    w[names[g.group]] = w.get(names[g.group], 0.0) + g.weight / (dist + 1e-3)
+            w = sorted(w.items(), key=lambda kv: -kv[1])[:4]
+            total = sum(v for _b, v in w)
+            d = n * SKIRT_FLARE + Vector((0.0, 0.0, SKIRT_HEM - top.z))
+            cols.append({"top": top, "n": n.copy(), "w": [(b, v / total) for b, v in w], "L": d.length,
+                         "d": d.normalized()})
+        self.cols = cols
+        self.bones = sorted({b for c in cols for b, _w in c["w"]})
+        self.top_rest = np.array([list(c["top"]) + [1.0] for c in cols])
+        self.d_rest = np.array([list(c["d"]) for c in cols])
+        self.n_rest = np.array([list(c["n"]) for c in cols])
+        self.L = np.array([c["L"] for c in cols])
+        self.frac = np.linspace(0.0, 1.0, SKIRT_LINKS + 1)
+        self.link = self.L / SKIRT_LINKS
+        # the legs: their bones as capsules, each radius from the mesh (the vertices it leads, 80th percentile)
+        self.legs = [f"{b}.{s}" for b in LEG_BONES for s in "LR"]
+        radii = []
+        for b in self.legs:
+            h = np.array(hr[b].translation)
+            axis = np.array(hr[b] @ Vector((0.0, sc.horse.data.bones[b].length, 0.0))) - h
+            pts = np.array([list(vco[i]) for i, g in enumerate(self.dominant) if g == b])
+            u = np.clip((pts - h) @ axis / (axis @ axis), 0.0, 1.0)
+            radii.append(float(np.percentile(np.linalg.norm(pts - (h + u[:, None] * axis), axis=1), 80)) + LEG_MARGIN)
+        self.leg_r = np.array(radii)
+        # the thighs (BackLeg, under the shell, far fatter than a capsule) push a node only from as close as it
+        # sits at rest; the other leg bones with their full radius; neighbouring columns' node spacing at rest
+        T0, D0, caps0 = self.pose(hr)
+        X0 = self.hang(T0, D0)
+        dist, _away = self._cap(X0, caps0)
+        thigh = np.array([b.startswith("BackLeg.") for b in self.legs])
+        full = np.broadcast_to(self.leg_r[None, None, :], dist.shape)
+        self.r = np.where(thigh[None, None, :], np.minimum(full, dist - 0.005), full)
+        self.nb = np.linalg.norm(X0[1:] - X0[:-1], axis=-1)
+        X0 = self.solve(T0, X0, caps0, self._out, 8)              # the rest shape, draped over the legs
+        self.nb = np.linalg.norm(X0[1:] - X0[:-1], axis=-1)
+        # the mesh: a grid of columns x rows, parted at the back; faces keep their plate row from the rest height
+        rows = SKIRT_ROWS
+        n_cols = len(cols)
+        me = bpy.data.meshes.new("Cataphract_Skirt_Mesh")
+        verts = self._grid(X0)
+        faces, bands = [], []
+        for i in range(n_cols - 1):
+            for j in range(rows):
+                a, b_, c, d = i * (rows + 1) + j, (i + 1) * (rows + 1) + j, (i + 1) * (rows + 1) + j + 1, i * (rows + 1) + j + 1
+                pa, pb, pd = Vector(verts[a]), Vector(verts[b_]), Vector(verts[d])
+                out = Vector(self.n_rest[i] + self.n_rest[i + 1])
+                faces.append((a, b_, c, d) if (pb - pa).cross(pd - pa).dot(out) > 0 else (a, d, c, b_))
+                z = float(verts[[a, b_, c, d]][:, 2].mean())
+                if z < SKIRT_HEM + SKIRT_EDGE:
+                    bands.append(2)
+                else:
+                    r = (z - BARDING_HEM) % BARDING_ROW
+                    bands.append((0 if r < BARDING_LINE else 1) if BARDING_LINE else int((z - BARDING_HEM) // BARDING_ROW) % 2)
+        me.from_pydata([tuple(v) for v in verts], [], faces)
+        for k, rgb in enumerate(BARDING):
+            me.materials.append(material(f"cat_barding_{k}", rgb))
+        me.polygons.foreach_set("material_index", bands)
+        me.update()
+        self.obj = bpy.data.objects.new("Cataphract_Skirt", me)
+        bpy.context.scene.collection.objects.link(self.obj)
+        self.obj.parent = sc.horse
+        self.obj.matrix_parent_inverse = Matrix.Identity(4)
+        solid = self.obj.modifiers.new("thickness", "SOLIDIFY")
+        solid.thickness, solid.offset = SKIRT_THICK, 0.0
+
+    def hang(self, T, D):
+        """The columns' nodes hanging straight from their tops T along D: (N, SKIRT_LINKS + 1, 3)."""
+        return T[:, None, :] + D[:, None, :] * (self.L[:, None] * self.frac[None, :])[..., None]
+
+    def _grid(self, X):
+        """The mesh's vertices: each column's chain resampled in SKIRT_ROWS steps, from the hem up to the top."""
+        s = np.linspace(1.0, 0.0, SKIRT_ROWS + 1) * SKIRT_LINKS         # along the chain, in links from the top
+        k = np.minimum(s.astype(int), SKIRT_LINKS - 1)
+        t = (s - k)[None, :, None]
+        return (X[:, k, :] + (X[:, k + 1, :] - X[:, k, :]) * t).reshape(-1, 3)
+
+    def pose(self, hp, down=(0.0, 0.0, -1.0)):
+        """For horse pose hp (armature space): the columns' tops (N,3), their hang directions (N,3) and the leg
+        capsules (C,2,3). The hang is half carried by the body, half plumb (`down`, in the armature's space)."""
+        skin = {b: np.array(hp[b] @ self.hr[b].inverted()) for b in self.bones}
+        M = np.zeros((len(self.cols), 4, 4))
+        for i, c in enumerate(self.cols):
+            for b, w in c["w"]:
+                M[i] += w * skin[b]
+        T = np.einsum("nij,nj->ni", M, self.top_rest)[:, :3]
+        R = M[:, :3, :3]
+        body = _unit(np.einsum("nij,nj->ni", R, self.d_rest))
+        out = np.einsum("nij,nj->ni", R, self.n_rest)
+        dn = np.array(down, dtype=float)
+        out = _unit(out - dn[None, :] * (out @ dn)[:, None])
+        plumb = _unit(out * SKIRT_FLARE + dn[None, :] * (self.top_rest[:, 2] - SKIRT_HEM)[:, None])
+        D = _unit((1.0 - SKIRT_PLUMB) * body + SKIRT_PLUMB * plumb)
+        caps = np.array([[list(hp[b].translation), list(hp[b] @ Vector((0.0, self.sc.horse.data.bones[b].length, 0.0)))]
+                         for b in self.legs])
+        self._out = out
+        return T, D, caps
+
+    @staticmethod
+    def _cap(X, caps):
+        """Each node's distance from each capsule's axis (N, K+1, C) and the unit direction away from it."""
+        a, ab = caps[:, 0], caps[:, 1] - caps[:, 0]
+        t = np.clip(np.einsum("nkci,ci->nkc", X[:, :, None, :] - a, ab) / np.einsum("ci,ci->c", ab, ab), 0.0, 1.0)
+        diff = X[:, :, None, :] - (a + t[..., None] * ab)
+        dist = np.linalg.norm(diff, axis=-1)
+        return dist, diff / np.maximum(dist, 1e-6)[..., None]
+
+    def solve(self, T, X, caps, out, iters=4):
+        """The constraints on the nodes X: tops on T, links at their length (from the top down), neighbouring
+        columns no further apart than 1.25 x at rest, nodes out of the leg capsules, none swung in under the top."""
+        X = X.copy()
+        for _ in range(iters):
+            X[:, 0] = T
+            for k in range(1, SKIRT_LINKS + 1):
+                X[:, k] = X[:, k - 1] + _unit(X[:, k] - X[:, k - 1]) * self.link[:, None]
+            gap = X[1:] - X[:-1]
+            dist = np.linalg.norm(gap, axis=-1)
+            excess = np.maximum(dist - 1.25 * self.nb, 0.0)[..., None] * gap / np.maximum(dist, 1e-6)[..., None] * 0.5
+            X[:-1, 1:] += excess[:, 1:]
+            X[1:, 1:] -= excess[:, 1:]
+            dist, away = self._cap(X, caps)
+            pen = np.maximum(self.r - dist, 0.0)
+            pen[:, 0] = 0.0
+            X += (away * pen[..., None]).sum(2)
+            lean = np.einsum("nki,ni->nk", X - T[:, None, :], out)
+            X -= out[:, None, :] * np.minimum(lean, 0.0)[..., None]
+        return X
+
+    def simulate(self, hps, cycle_s, down=(0.0, 0.0, -1.0)):
+        """The columns' nodes over a looping cycle of horse poses (a gait's samples, cycle_s long), run
+        SKIRT_CYCLES times round: one (N, K+1, 3) array per sample, and the largest swing of a column's hem
+        away from its hang (deg)."""
+        frames = [self.pose(hp, down) + (self._out,) for hp in hps]
+        n, m = len(hps), SKIRT_SUBSTEPS
+        dt = cycle_s / (n * m)
+        w = 2.0 * math.pi * SKIRT_HZ
+        damp = 2.0 * SKIRT_DAMPING * w * dt
+        T, D, caps, out = frames[0]
+        X = self.solve(T, self.hang(T, D), caps, out, 8)
+        Xp = X.copy()
+        nodes, swing = [None] * n, 0.0
+        for cyc in range(SKIRT_CYCLES):
+            for k in range(n):
+                a, b = frames[k], frames[(k + 1) % n]
+                for j in range(m):
+                    f = j / m
+                    T = a[0] + (b[0] - a[0]) * f
+                    D = _unit(a[1] + (b[1] - a[1]) * f)
+                    caps = a[2] + (b[2] - a[2]) * f
+                    out = _unit(a[3] + (b[3] - a[3]) * f)
+                    if cyc == SKIRT_CYCLES - 1 and j == 0:
+                        nodes[k] = X.copy()
+                        cosang = np.clip(np.einsum("ni,ni->n", _unit(X[:, -1] - T), D), -1.0, 1.0)
+                        swing = max(swing, float(np.degrees(np.arccos(cosang)).max()))
+                    Xn = X + (X - Xp) * (1.0 - damp) + (self.hang(T, D) - X) * (w * dt) ** 2
+                    Xp, X = X, self.solve(T, Xn, caps, out)
+        return nodes, round(swing, 1)
+
+    def show(self, hp, nodes=None, ground_z=None):
+        """Set the mesh for horse pose hp: the simulated nodes (armature space), or, without them, the columns
+        hanging still (pushed clear of the legs); none below the ground (world, if ground_z is given)."""
+        mw = self.sc.horse.matrix_world
+        down = (mw.to_3x3().inverted() @ Vector((0.0, 0.0, -1.0))).normalized()
+        T, D, caps = self.pose(hp, tuple(down))
+        X = self.solve(T, self.hang(T, D), caps, self._out, 8) if nodes is None else np.array(nodes)
+        if ground_z is not None:
+            M = np.array(mw)
+            Xw = X @ M[:3, :3].T + M[:3, 3]
+            if (Xw[..., 2] < ground_z + 0.01).any():
+                Xw[..., 2] = np.maximum(Xw[..., 2], ground_z + 0.01)
+                X = (Xw - M[:3, 3]) @ np.linalg.inv(M[:3, :3]).T
+        self.obj.data.vertices.foreach_set("co", self._grid(X).ravel())
+        self.obj.data.update()
+        return X
+
+    def leg_tree(self):
+        """The horse's bare legs (its evaluated triangles whose corners the leg bones lead, the thighs left out:
+        the shell covers those) and the rest of it, as two BVH trees (the whole horse twice if the evaluated
+        mesh's vertices do not match the mesh's)."""
+        co, tr = hc.ac.world_mesh(self.sc.horse_mesh)
+        if len(co) != len(self.dominant):
+            t = BVHTree.FromPolygons(co.tolist(), tr.tolist(), all_triangles=True)
+            return t, t
+        leg = np.array([("Leg" in g and not g.startswith("BackLeg.")) or g.startswith(("FF", "IK")) for g in self.dominant])
+        is_leg = leg[tr].all(axis=1)
+        return tuple(BVHTree.FromPolygons(co.tolist(), tr[sel].tolist(), all_triangles=True) for sel in (is_leg, ~is_leg))
+
+
 # --------------------------------------------------------------------------- the stage
 
 class Stage:
@@ -213,6 +483,7 @@ class Stage:
         self.tack = br.build_tack(self.back_z)
         br.parent_keep(self.tack, sc.horse, "Torso2")
         self.barding = build_barding(sc, self.back_z)
+        self.skirt = Skirt(sc, self.hr)
         self.mace, self.lance, self.pennant = build_mace(), build_lance(), build_pennant()
         self.reins = br.mesh_object("Cataphract_Reins", bmesh.new(), br.material("br_strap", "strap"))
         for o in (self.mace, self.lance, self.pennant, self.reins):
@@ -362,18 +633,19 @@ class Stage:
         """Triangle pairs where the carried weapon crosses the horse or its barding (at rest) or the rider
         (the fist left out; the chest at rest and at each bounce in `absorbs`)."""
         sc = self.sc
-        sc.horse_rest()
+        hr = sc.horse_rest()
         obj = self.mace if fam == "A" else self.lance
         n = 0
         for k, th in enumerate(absorbs):
             pose, _rep, w = self.carry(self.s0, th, fam)
             bm.apply_rider(sc, pose)
+            self.skirt.show(hr)
             obj.matrix_basis = w
             bpy.context.view_layer.update()
             grip = (pose.m["hand_r"] @ self.sock_r).translation
             n += crossings([obj], bm.tree_away(self.body, grip, 0.12))
             if k == 0:
-                n += crossings([obj], tree_of([sc.horse_mesh, self.barding]))
+                n += crossings([obj], tree_of([sc.horse_mesh] + self.barding_objects()))
         return n
 
     def carry(self, S, absorb, fam, lean=None, look=(0.0, None)):
@@ -399,7 +671,8 @@ class Stage:
 
     def show(self, action, frame, pose, props, rear=None):
         """Pose the scene: the horse at `frame` of `action` (or, with action None, `frame` = its bones' basis),
-        the rider, the weapon, the pennant and the reins."""
+        the rider, the weapon, the pennant, the reins, and the barding's skirt (props["skirt"]: its simulated hem
+        points, Skirt.simulate; without them it hangs still, clear of the legs)."""
         sc = self.sc
         if action is None:
             self.set_horse(frame)
@@ -408,6 +681,7 @@ class Stage:
         if rear is not None:
             sc.horse_tt.matrix_basis = rear
         bm.apply_rider(sc, pose)
+        self.skirt.show({pb.name: pb.matrix.copy() for pb in sc.horse.pose.bones}, props.get("skirt"), hc.GROUND_Z)
         fam = props["fam"]
         self.mace.hide_render = fam != "A"
         self.lance.hide_render = self.pennant.hide_render = fam != "B"
@@ -420,7 +694,12 @@ class Stage:
         bpy.context.view_layer.update()
 
     def objects(self):
-        return [self.sc.horse_mesh, self.barding, self.tack, self.mace, self.lance, self.pennant, self.reins] + self.body
+        return ([self.sc.horse_mesh, self.barding, self.skirt.obj, self.tack, self.mace, self.lance, self.pennant, self.reins]
+                + self.body)
+
+    def barding_objects(self):
+        """The barding: its shell and its skirt (for crossing checks)."""
+        return [self.barding, self.skirt.obj]
 
     def gait_probes(self, actions, samples=(0, 8, 16, 24)):
         sc = self.sc
