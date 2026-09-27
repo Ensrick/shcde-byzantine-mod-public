@@ -71,7 +71,7 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def check(root, reference, frames_root, arrow_source=ARROW_SOURCE):
+def check(root, reference, frames_root, arrow_source=ARROW_SOURCE, expected_strength=0.76):
     packed = root / "units" / "Hoplite" / "body_pikeman"
     manifest = load(packed / "manifest.json")
     with (packed / "frames.tsv").open(newline="", encoding="utf-8") as handle:
@@ -96,9 +96,11 @@ def check(root, reference, frames_root, arrow_source=ARROW_SOURCE):
     require(manifest["frames"] == 1270 and manifest["normal"] == 1142 and
             manifest["alternate"] == 128, "incorrect total/normal/alternate counts")
     require(manifest["framesFrom"] == EXPECTED, "a B3 action was omitted or a legacy source remained")
-    require(manifest["teamColour"] == "source mask red attenuated", "team mask is not attenuated")
+    expected_team_colour = ("source mask red preserved" if expected_strength == 1.0
+                            else "source mask red attenuated")
+    require(manifest["teamColour"] == expected_team_colour, "team mask mode differs")
     strength = manifest["teamMaskStrength"]
-    require(0 < strength < 1 and abs(strength - 0.76) < 1e-9,
+    require(0 < strength <= 1 and abs(strength - expected_strength) < 1e-9,
             f"unexpected team mask strength: {strength}")
     require(manifest["framesSha256"] == sha256(packed / "frames.tsv"), "TSV hash differs")
     require(manifest["teamMaskRedPixels"] > 0, "team mask has no visible coverage")
@@ -216,9 +218,12 @@ def main():
                         help="finished source frames; defaults to <root>/frames")
     parser.add_argument("--allow-large-arrow-review", action="store_true",
                         help="validate the isolated original B3 enlarged-arrow atlas, never the final candidate")
+    parser.add_argument("--expect-strength", type=float, default=0.76,
+                        help="expected packed team mask strength (approved baseline: 0.76)")
     args = parser.parse_args()
     arrow_source = B3_REVIEW_ARROW_SOURCE if args.allow_large_arrow_review else ARROW_SOURCE
-    check(args.root, args.reference, args.frames_root or args.root / "frames", arrow_source)
+    check(args.root, args.reference, args.frames_root or args.root / "frames",
+          arrow_source, args.expect_strength)
 
 
 if __name__ == "__main__":
