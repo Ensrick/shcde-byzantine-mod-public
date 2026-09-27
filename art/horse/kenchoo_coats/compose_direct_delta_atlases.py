@@ -2,8 +2,10 @@
 
 The matching Bay/variant low-sample pair isolates the actual material change
 from lighting and rider detail. Add that delta to the 64-sample private base
-atlas per exact frame slot. The Bay page, team-mask pages and frames.tsv are
-byte-identical copies of the base atlas; every alpha byte is also preserved.
+atlas per exact frame slot, weighting antialiased edges by the raw body alpha's
+share of the finished (body plus projected shadow) alpha. The Bay page,
+team-mask pages and frames.tsv are byte-identical copies of the base atlas;
+every alpha byte is also preserved.
 """
 
 import argparse
@@ -65,16 +67,25 @@ def read_rgba(path):
     return value
 
 
-def recolor(beauty, bay, variant):
-    """Apply a matched 16-sample native coat delta without changing alpha."""
+def recolor(beauty, bay, variant, body_alpha=None):
+    """Apply the native coat delta to the body share of each finished pixel."""
     if beauty.shape != bay.shape or beauty.shape != variant.shape or beauty.shape[2] != 4:
         raise RuntimeError("Base and direct coat frame crops differ")
     if not np.array_equal(bay[..., 3], variant[..., 3]):
         raise RuntimeError("Direct Bay/variant render alpha differs")
+    if body_alpha is None:
+        body_alpha = beauty[..., 3]
+    if body_alpha.shape != beauty.shape[:2] or np.any(body_alpha > beauty[..., 3]):
+        raise RuntimeError("Raw body alpha differs from finished alpha")
     result = beauty.copy()
-    difference = variant[..., :3].astype(np.int16) - bay[..., :3].astype(np.int16)
-    new_rgb = np.clip(beauty[..., :3].astype(np.int16) + difference, 0, 255).astype(np.uint8)
-    result[..., :3] = np.where(beauty[..., 3, None] > 0, new_rgb, beauty[..., :3])
+    difference = variant[..., :3].astype(np.float32) - bay[..., :3].astype(np.float32)
+    body_share = np.divide(body_alpha.astype(np.float32),
+                           np.maximum(beauty[..., 3].astype(np.float32), 1.0),
+                           out=np.zeros(beauty.shape[:2], dtype=np.float32),
+                           where=beauty[..., 3] > 0)
+    new_rgb = np.rint(np.clip(beauty[..., :3].astype(np.float32) +
+                               difference * body_share[..., None], 0, 255)).astype(np.uint8)
+    result[..., :3] = np.where(body_alpha[..., None] > 0, new_rgb, beauty[..., :3])
     return result
 
 
@@ -116,7 +127,10 @@ def validated_records(raw_root, pass_root, texture_sha):
                 if not path.is_file() or sha(path) != image["sha256"].upper():
                     raise RuntimeError(f"{block}: direct {coat} frame SHA mismatch at {key}")
                 paths[coat] = path
-            found[pair] = {"key": key, "images": paths}
+            raw_beauty = raw_path.parent / original["image"]
+            if not raw_beauty.is_file():
+                raise RuntimeError(f"{block}: missing source raw beauty at {key}")
+            found[pair] = {"key": key, "images": paths, "raw": raw_beauty}
     return found
 
 
@@ -172,10 +186,11 @@ def build(args, texture_meta, texture_sha):
             y = source.height - int(row["y"]) - int(row["h"])
             rect = x, y, x + int(row["w"]), y + int(row["h"])
             beauty = np.asarray(source.crop(rect)).copy()
+            body_alpha = read_rgba(frame["raw"])[top:bottom, left:right, 3]
             bay = read_rgba(frame["images"]["Bay"])[top:bottom, left:right]
             for coat in COATS[1:]:
                 variant = read_rgba(frame["images"][coat])[top:bottom, left:right]
-                result = recolor(beauty, bay, variant)
+                result = recolor(beauty, bay, variant, body_alpha)
                 if not np.array_equal(result[..., 3], beauty[..., 3]):
                     raise RuntimeError(f"{frame['key']}: {coat} changed alpha")
                 changed[coat] += int(np.count_nonzero(np.any(result[..., :3] != beauty[..., :3], axis=2)))
