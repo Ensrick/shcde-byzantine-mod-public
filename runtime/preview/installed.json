@@ -2,32 +2,33 @@
   "schema": "byzantine_preview_installed/1",
   "installed": true,
   "name": "Byzantine animation preview",
-  "version": "0.1.5",
-  "installedAt": "2026-09-26T21:35:32-05:00",
+  "version": "0.1.7",
+  "installedAt": "2026-09-26T23:32:50-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "0cc75dd6980bc980c2b3d9248dbdecbe31e7c57f",
-  "uncommittedSourceChanges": [
-    " M runtime/preview/install.ps1",
-    " M runtime/preview/tools/unit_cataphract.py",
-    " M runtime/preview/tools/unit_icon_bearer.py"
-  ],
+  "sourceCommit": "1a4cef72c92d430ed31c77ba47635820734a00c5",
+  "uncommittedSourceChanges": [],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "401F75C94DCA978961EE52E19CEF8F30DC04A8459CF876A8736865B8C2990AD0",
-      "bytes": 107520
+      "sha256": "9C61530BA4184D7735D2C410734A66A5F1604081C86AEF7323DE45F86A0B90D6",
+      "bytes": 122368
     },
     {
       "path": "info.json",
-      "sha256": "DBB1A2EF0C520AB89E49EA132AD0DAB4310D8DD74D90640D5051605FE7CF7DFD",
-      "bytes": 355
+      "sha256": "942F20B2F665C491A279315FE1171F884A0317B95087E1EAC34CA6B363C6C600",
+      "bytes": 302
     },
     {
       "path": "HopliteAudio\\HopliteVoices.dat",
       "sha256": "28379D8E7218029DBC807C33FFA0F0FFCB36F74A35E93C247B9B6361F3262C56",
       "bytes": 3973842
+    },
+    {
+      "path": "SpearAudio\\SpearImpacts.dat",
+      "sha256": "E691A71563A79D782E7EDB95D24F3141B6D499551F7F68CEB93439886B790FFD",
+      "bytes": 153660
     },
     {
       "path": "units\\Hoplite\\body_pikeman\\frames.tsv",
@@ -60,9 +61,84 @@
       "bytes": 457533
     },
     {
+      "path": "units\\Hoplite\\body_pikeman_alert\\frames.tsv",
+      "sha256": "B1959F5C1837CC8ACDED0BE890F03E9D32E1F0E5B8130AE797E432F84804FEB0",
+      "bytes": 12722
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman_alert\\manifest.json",
+      "sha256": "ABB4F2A08B83353A81FEF189D81A04B32E06DF329E5F9C87C2C27F345A7FB3F7",
+      "bytes": 1309
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman_alert\\page0_m.png",
+      "sha256": "34589976A4342DBCF787E060F77F8E2AABF86E3D913E3B51C2ABE505834099A6",
+      "bytes": 267653
+    },
+    {
+      "path": "units\\Hoplite\\body_pikeman_alert\\page0.png",
+      "sha256": "965F82FF5CE4E086512D765EB993033BACE9A4AA8E62CD1D916C47848A4FA965",
+      "bytes": 903534
+    },
+    {
       "path": "units\\Hoplite\\button.png",
       "sha256": "B478ED71D2549073AB9DCB614FDF38C3B459055C1845FE6B23EFCCFAE16775A8",
       "bytes": 4559
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer\\frames.tsv",
+      "sha256": "697D723DD6A1A71375779810E055B16D7D10741D4D95001EF28E2CEFAA047EDF",
+      "bytes": 78705
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer\\manifest.json",
+      "sha256": "4C154A0E3DAA55C86496BF05040BEBE0FA9FD8CC03F36E9EE0E92F535A03D5EA",
+      "bytes": 1369
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer\\page0_m.png",
+      "sha256": "5E64E7835CABD24B90D4F18D5528969751AFE1F5F1FC7FEA3F48B1EAB1EDD046",
+      "bytes": 1609194
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer\\page0.png",
+      "sha256": "120E95F39C7FD67C973E4CC86CCDBC42A54EB874CCCAFDE557DBCA963431994F",
+      "bytes": 6023630
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer\\page1_m.png",
+      "sha256": "02DC811F5A47E5AF89BA4A2AB4E3DC9C7B53DFE152E931CD5CB2FA9550621C67",
+      "bytes": 429921
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer\\page1.png",
+      "sha256": "4396A1BCAB4E5E0DAE4AF21DDB88E313927B4C812E9BE6DF57B69604B4A7CBB2",
+      "bytes": 1686354
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer_top\\frames.tsv",
+      "sha256": "C9B6F814511809600B2DB57890BC7BBD7CD61B64728094DB3976446E429A0139",
+      "bytes": 66356
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer_top\\manifest.json",
+      "sha256": "3F1F33AB60630A0E089A10D0B26CE33188BB1748DA31B3018A57109DF98B6CF6",
+      "bytes": 1117
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer_top\\page0_m.png",
+      "sha256": "8E95CA6E467946ACDD3C5649379F8621C8074FFB5CB8D82E69803BA082D8BCE5",
+      "bytes": 2380564
+    },
+    {
+      "path": "units\\BorderRider\\body_horse_archer_top\\page0.png",
+      "sha256": "26B9F733C999A8CF08137A1054D8269BDB71E31C0B57A69AECF73622A04D1C01",
+      "bytes": 6806015
+    },
+    {
+      "path": "units\\BorderRider\\button.png",
+      "sha256": "611FA6641F2962A3C316A4B6A2FF577FF2E54C58B76E91113CA6DCBC25922157",
+      "bytes": 5977
     }
   ],
   "units": [
@@ -293,6 +369,75 @@
           "framesHere": 128
         }
       ]
+    },
+    {
+      "unit": "Hoplite",
+      "file": "body_pikeman_alert",
+      "frames": 240,
+      "inBetweens": 0,
+      "pages": 1,
+      "source": null,
+      "framesFrom": {
+        "alert_private": 240
+      },
+      "replacements": {
+        "group": "alert_private",
+        "frames": 240,
+        "sources": [
+          {
+            "source": "b4/alert.json",
+            "action": "Hoplite_B4_Alert_Phases",
+            "sha256": "39b09eb90c9f4b54369d684a5879bef4b83c82d210b1b96d462ea5bf2190895c",
+            "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+          }
+        ],
+        "lightingPreset": "hoplite-b",
+        "samples": 64,
+        "shaftScale": 1.4,
+        "framesJsonSha256": "51A0DCEB1982F45D6B05B404BFF5CE62E66A04BD26F98320215AFF1CF48060FB",
+        "framesHere": 240
+      }
+    },
+    {
+      "unit": "BorderRider",
+      "file": "body_horse_archer",
+      "frames": 1296,
+      "inBetweens": 256,
+      "pages": 2,
+      "source": {
+        "builder": "art/border_rider/render_private_frames.py",
+        "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"
+      },
+      "framesFrom": {
+        "arrow_death": 192,
+        "death": 192,
+        "idle": 256,
+        "melee": 144,
+        "moving_shot": 256,
+        "ride": 256,
+        "standing_shot": 256
+      },
+      "replacements": null
+    },
+    {
+      "unit": "BorderRider",
+      "file": "body_horse_archer_top",
+      "frames": 1168,
+      "inBetweens": 128,
+      "pages": 1,
+      "source": {
+        "builder": "art/border_rider/render_private_frames.py",
+        "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"
+      },
+      "framesFrom": {
+        "arrow_death": 192,
+        "death": 192,
+        "idle": 256,
+        "melee": 144,
+        "ride": 256,
+        "shot": 256
+      },
+      "replacements": null
     }
   ],
   "config": {
@@ -301,14 +446,13 @@
     "existedBeforePreview": false,
     "sha256": "413C054011250722A114C0A0CA12C0266A0CB6EA9EB5C5287147BDF352CB9623"
   },
-  "backup": "runtime\\preview\\backups\\20260926-213532-install",
+  "backup": "runtime\\preview\\backups\\20260926-233249-install",
   "replacedEarlierInstall": true,
   "validation": {
-    "build": "95 offline checks passed on rebuilt source; original installed DLL retained for colour-only QA",
-    "offlineChecks": "95 passed, 0 failed",
-    "otherFilesCompared": 484,
+    "build": "0 warnings, 0 errors (--no-incremental)",
+    "offlineChecks": "101 passed, 0 failed",
+    "otherFilesCompared": 494,
     "otherFilesChanged": []
   },
-  "gameStarted": false,
-  "assetOnlyCorrection": "Main Hoplite atlas/team mask only; previous installed DLL restored from backup."
+  "gameStarted": false
 }
