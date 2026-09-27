@@ -22,7 +22,6 @@ from pathlib import Path
 
 import bmesh
 import bpy
-import numpy as np
 from mathutils import Matrix, Quaternion, Vector
 
 HERE = Path(__file__).resolve().parent
@@ -240,6 +239,61 @@ class Stage:
         grip = MACE_GRIP if fam == "A" else LANCE_GRIP
         return weapon_m @ Matrix.Translation((0.0, 0.0, grip)) @ self.sock_r.inverted()
 
+    @staticmethod
+    def grip_frame(fam, weapon_m):
+        """The weapon's frame at the fist (+Z along the shaft): what a state blends between keys."""
+        return weapon_m @ Matrix.Translation((0.0, 0.0, MACE_GRIP if fam == "A" else LANCE_GRIP))
+
+    @staticmethod
+    def from_grip(fam, grip_m):
+        return grip_m @ Matrix.Translation((0.0, 0.0, -(MACE_GRIP if fam == "A" else LANCE_GRIP)))
+
+    def solve_grip(self, S, pose, fam, point, directions, rolls, swivels=None):
+        """The weapon held with the fist at `point` (saddle frame S) by a body `pose`: each direction and turn
+        in the fist with its best elbow swivel, best first: (short, wrist_deg, direction, roll, swivel)."""
+        rs, out = S.to_3x3(), []
+        for d in directions:
+            for r in rolls:
+                hand = self.weapon_hand(self.weapon(S, fam, r, point=point, direction=d), fam)
+                res = []
+                for sw in (SWIVELS if swivels is None else swivels):
+                    rep = self.rider._arm(pose.clone(), "r", hand, rs, sw)
+                    res.append((rep["short_mm"] > 1.0, rep["wrist_deg"], sw))
+                best = min(res)
+                out.append((best[0], best[1], tuple(d), r, best[2]))
+        out.sort()
+        return out
+
+    def hold(self, S, fam, grip_m, swivel, lean=None, twist=0.0, look=(0.0, None)):
+        """The seated pose on S with the reins in the left fist and the right fist on the weapon's grip frame
+        `grip_m` (world), the right elbow at `swivel`: (pose, report, weapon matrix)."""
+        rider, c = self.rider, self.calib
+        pose, rep = rider.body(S, lean=lean, twist=twist, look=look, digits=self.digits)
+        rs = S.to_3x3()
+        rep["arm_l"] = rider._arm(pose, "l", self.rein_hand(S, c["reins"]["roll"]), rs, c["reins"]["swivel"])
+        w = self.from_grip(fam, grip_m)
+        rep["arm_r"] = rider._arm(pose, "r", self.weapon_hand(w, fam), rs, swivel)
+        return pose, rep, w
+
+    # the horse posed by blending two source frames' bone transforms
+    def horse_pose(self, action, frame):
+        """The horse at `frame` of `action` from its rest pose (bones the action leaves out stay at rest)."""
+        for pb in self.sc.horse.pose.bones:
+            pb.matrix_basis = Matrix.Identity(4)
+        return self.sc.horse_pose(action, frame)
+
+    def horse_basis(self, action, frame):
+        self.horse_pose(action, frame)
+        return {pb.name: pb.matrix_basis.copy() for pb in self.sc.horse.pose.bones}
+
+    def set_horse(self, basis):
+        horse = self.sc.horse
+        horse.animation_data.action = None
+        for pb in horse.pose.bones:
+            pb.matrix_basis = basis[pb.name]
+        bpy.context.view_layer.update()
+        return {pb.name: pb.matrix.copy() for pb in horse.pose.bones}
+
     def rein_hand(self, S, roll, axis=None):
         rs = S.to_3x3()
         p = REIN_FIST[0]
@@ -344,8 +398,13 @@ class Stage:
                 "fam": fam}
 
     def show(self, action, frame, pose, props, rear=None):
+        """Pose the scene: the horse at `frame` of `action` (or, with action None, `frame` = its bones' basis),
+        the rider, the weapon, the pennant and the reins."""
         sc = self.sc
-        sc.horse_pose(action, frame)
+        if action is None:
+            self.set_horse(frame)
+        else:
+            self.horse_pose(action, frame)
         if rear is not None:
             sc.horse_tt.matrix_basis = rear
         bm.apply_rider(sc, pose)
@@ -378,10 +437,34 @@ def crossings(objs, tree):
     return bm.crossings(objs, tree)
 
 
-def pose_gap(a, b):
+def pose_gap(a, b, worst=False):
     """The largest angle (deg) between the same bone's armature-space rotation in two poses (fingers left out)."""
-    return round(max(math.degrees(a.m[n].to_quaternion().rotation_difference(b.m[n].to_quaternion()).angle)
-                     for n in a.order if not n.startswith(("index", "middle", "ring", "pinky", "thumb"))), 1)
+    def ang(n):
+        d = math.degrees(a.m[n].to_quaternion().rotation_difference(b.m[n].to_quaternion()).angle)
+        return min(d, 360.0 - d)
+    n = max((n for n in a.order if not n.startswith(("index", "middle", "ring", "pinky", "thumb"))), key=ang)
+    return (round(ang(n), 1), n) if worst else round(ang(n), 1)
+
+
+def horse_gap(a, b, worst=False):
+    """The largest angle (deg) between the same horse bone's rotation in two poses (armature space)."""
+    def ang(n):
+        d = math.degrees(a[n].to_quaternion().rotation_difference(b[n].to_quaternion()).angle)
+        return min(d, 360.0 - d)
+    n = max(a, key=ang)
+    return (round(ang(n), 1), n) if worst else round(ang(n), 1)
+
+
+def blend_basis(a, b, w):
+    """Bone transforms blended: translations lerped, rotations slerped the short way."""
+    out = {}
+    for n in a:
+        ta, qa, _ = a[n].decompose()
+        tb, qb, _ = b[n].decompose()
+        if qa.dot(qb) < 0.0:
+            qb = -qb
+        out[n] = Matrix.Translation(ta.lerp(tb, w)) @ qa.slerp(qb, w).to_matrix().to_4x4()
+    return out
 
 
 def tree_of(objs):

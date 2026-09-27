@@ -54,13 +54,7 @@ def idle_frames(st):
     return frames
 
 
-def horse_gap(a, b, worst=False):
-    """The largest angle (deg) between the same horse bone's rotation in two poses."""
-    def ang(n):
-        d = math.degrees(a[n].to_quaternion().rotation_difference(b[n].to_quaternion()).angle)
-        return min(d, 360.0 - d)
-    n = max(a, key=ang)
-    return (round(ang(n), 1), n) if worst else round(ang(n), 1)
+horse_gap = cc.horse_gap
 
 
 def main():

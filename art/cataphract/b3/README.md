@@ -66,6 +66,43 @@ short and feet off the treads 0 mm; weapon crossings 0. Largest bone turn betwee
 **Review:** `review/cat_idle_sheet.png`; `review/cat_idle_game_timing_40fps.mp4` plays family A's table once,
 then family B's loop four times (its own table, with phase 13, comes with the celebrate).
 
+## 3. Celebrate
+
+| Family | Authored slots (requested one late) | Phases | Table (delay 4, 5 updates per entry) |
+|---|---|---|---|
+| A | 480-575 (481-576) | 13-24 | 13-22, 21-16, 23, 24, twice (4.5 s) |
+| B | 1200-1295 (1201-1296) | 13-24; 13 is also the odd idle's last frame | the same |
+
+Straight on from idle phase 12. 13-15: the rider raises the weapon from the walk's hold, leaning back,
+turning to it, head up. 16-22: he shakes it overhead: family A waves the mace out and in above the right
+shoulder; family B pumps the lance up and down, and the pennant flies. The table plays the shake forward and
+back. 23-24: he brings the weapon down; 24 is close to the hold again. The horse lifts its head with the raise
+and tosses it through the shake. Those poses come from the source `Attack_Headbutt`'s high-headed frames 21-23,
+blended in from the idle's standing pose.
+
+How it is built:
+- The raised poses are solved keys. The wrist is kept as straight as it can be, with the hand's turn on the
+  forearm within 40 deg of the hold's, so the wrist never corkscrews. The shake's keys keep the elbow within
+  15 deg of the centre key's.
+- On the way up and down, the wrist and the elbow follow their own paths.
+- The mace swings up with the forearm (the wrist cocks back, up to 24 deg, as a raised weapon does). The lance
+  stays upright.
+
+**Checks (`data/celebrate.json`):**
+
+| Check | A | B |
+|---|---|---|
+| Wrist, weapon hand, worst phase | 23.9 deg (the mace held aloft) | 24.8 deg (the lance pumped up) |
+| Wrist, rein hand | 5.3 deg | 1.8 deg |
+| Largest rider bone turn between phases the table plays | 41.5 deg (16 to 23) | 30.2 deg (24 to idle 1) |
+| 12 to 13 / 24 to 13 / 24 to idle 1 (rider) | 24.0 / 14.5 / 36.7 deg | 19.8 / 10.6 / 30.2 deg (13 to idle 1: 19.7) |
+| Largest horse bone turn | 18.9 deg (the tail's tip) | the same |
+| Weapon crossing the rider, horse or caparison; arms short | 0; 0 mm | 0; 0 mm |
+
+**Review:** `review/cat_celebrate_sheet.png` and `review/cat_celebrate_game_timing_40fps.mp4`:
+- family A: idle 9-12, the celebrate table, idle 1-4;
+- family B: its idle run 1-13 and 1-12, the celebrate table, idle 1-4.
+
 **Tools:** the pose tools in `art/border_rider/br_common.py` and `build_mounted.py` and the review tools in
 `art/horse/` (`horse_common.py`, `sheet.py`, `blender.ps1`), all imported read only. `CAT_NORENDER=1` runs a
 builder's checks alone.
@@ -77,4 +114,6 @@ pwsh -File art/horse/blender.ps1 art/outfits/outfit_cataphract.blend art/cataphr
 py -3 art/horse/sheet.py cat_walk art/cataphract/b3      # and cat_gallop
 pwsh -File art/horse/blender.ps1 art/outfits/outfit_cataphract.blend art/cataphract/b3/cat_idle.py cat_idle
 py -3 art/horse/sheet.py cat_idle art/cataphract/b3
+pwsh -File art/horse/blender.ps1 art/outfits/outfit_cataphract.blend art/cataphract/b3/cat_celebrate.py cat_celebrate
+py -3 art/horse/sheet.py cat_celebrate art/cataphract/b3
 ```
