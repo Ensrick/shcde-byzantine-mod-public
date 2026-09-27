@@ -52,6 +52,14 @@ CARRIERS = {
         ("dig and fill a moat", 1048, 1175, False), ("death, arrow (111)", 1176, 1367, False),
         ("death, forward fall (113)", 1368, 1559, False), ("death, backward fall (114-116)", 1560, 1751, False)]),
 }
+# Slots above a carrier's own: the Vanguard's relaxed-idle clips (runtime/units/IDLE_CLIPS.md, ByzantineUnits 0.1.23
+# and later). Each owns a 32-phase, 8-facing block, slot = first + 8 x (phase - 1) + facing; a clip is absent, or whole
+# with exactly 16 or 32 phases and nothing after; any other fill fails the build, as the units' offline checks do.
+CLIPS = {
+    "body_skirmisher": [("relaxed idle clip: javelin spin", 2428), ("relaxed idle clip: glance at the sword", 2684),
+                        ("relaxed idle clip: practice swing", 2940)],
+}
+CLIP_PHASES = (16, 32)
 
 
 def coverage(folder):
@@ -70,14 +78,30 @@ def coverage(folder):
         status = ("complete" if have + have_x == total else "missing" if have + have_x == 0 else "partial")
         out.append({"block": name, "slots": f"{a}-{b}" + (f" + {a}x-{b}x" if x else ""), "frames": have + have_x,
                     "of": total, "status": status})
+    clips = []
+    for name, first in CLIPS.get(man["file"], []):
+        block = set(range(first, first + 8 * 32))
+        known |= block
+        have = prim & block
+        phases = len(have) // 8
+        if not have and not (alt & block):
+            status = "absent"
+        elif not (alt & block) and phases in CLIP_PHASES and have == set(range(first, first + 8 * phases)):
+            status = "complete"
+        else:
+            raise SystemExit(f"{folder}: {name} is not a whole 16- or 32-phase clip ({len(have)} frames in "
+                             f"{first}-{first + 255}, in-betweens {len(alt & block)})")
+        clips.append({"clip": name, "slots": f"{first}-{first + (8 * phases if phases else 256) - 1}",
+                      "phases": phases, "status": status})
     stray = sorted((prim | alt) - known)
-    if stray or max(prim | alt) > top:
+    if stray or max(prim | alt) > max([top] + [first + 255 for _n, first in CLIPS.get(man["file"], [])]):
         raise SystemExit(f"{folder}: slots outside the carrier's blocks: {stray[:10]}")
     doc = {"schema": "byzantine_identity_coverage/1", "unit": man["unit"], "file": man["file"], "maxSlot": top,
            "frames": len(rows), "complete": all(b["status"] == "complete" for b in out),
            "covered": [b["block"] for b in out if b["status"] == "complete"],
            "partial": [b["block"] for b in out if b["status"] == "partial"],
            "missing": [b["block"] for b in out if b["status"] == "missing"], "blocks": out,
+           **({"clips": clips} if clips else {}),
            "framesSha256": man["framesSha256"],
            "fallback": "a slot missing from frames.tsv keeps the native frame (ByzantineUnits per-slot fallback)"}
     path = folder / "coverage.json"
@@ -88,7 +112,9 @@ def coverage(folder):
         path.rename(path.with_name(f"coverage.bak.v{n}.json"))
     path.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
     print(f"{man['unit']}/{man['file']}: {len(rows)} frames; complete: {', '.join(doc['covered']) or 'none'}; "
-          f"partial: {', '.join(doc['partial']) or 'none'}; missing: {', '.join(doc['missing']) or 'none'}")
+          f"partial: {', '.join(doc['partial']) or 'none'}; missing: {', '.join(doc['missing']) or 'none'}"
+          + "".join(f"; {c['clip']}: {c['phases']} phases" if c["status"] == "complete" else f"; {c['clip']}: absent"
+                    for c in clips))
     return doc
 
 

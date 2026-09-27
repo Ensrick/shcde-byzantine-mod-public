@@ -24,13 +24,16 @@
     The finished frames' folder under out/<Unit>/ (default frames; the Varangian's loadouts: frames_<loadout>).
 .PARAMETER TeamColour
     Keep the rendered team mask (every team-colour block must have one).
+.PARAMETER MaxSlot
+    The atlas's highest slot, where it holds slots above the carrier file's (the Vanguard's relaxed-idle clips,
+    2428-3195: runtime/units/IDLE_CLIPS.md); otherwise the module's MAX_SLOT.
 
 .EXAMPLE
     pwsh -NoProfile -File runtime\preview\tools\build_identity.ps1 -Unit cataphract -TeamColour `
         -Blocks walk_A,walk_B,gallop_A,gallop_B,idle_A,idle_B,celebrate_A,celebrate_B,melee_A,melee_B,deathA,deathB
 #>
 param([Parameter(Mandatory)] [string]$Unit, [Parameter(Mandatory)] [string[]]$Blocks, [string[]]$AlsoUnits = @(),
-      [string]$AtlasUnit, [string]$FramesName = 'frames', [switch]$TeamColour)
+      [string]$AtlasUnit, [string]$FramesName = 'frames', [switch]$TeamColour, [int]$MaxSlot = 0)
 $ErrorActionPreference = 'Stop'
 $tools = $PSScriptRoot
 $repo = (Resolve-Path (Join-Path $tools '..\..\..')).Path
@@ -94,7 +97,8 @@ if (Test-Path -LiteralPath $existing) {
     Move-Item -LiteralPath $existing -Destination (Join-Path $oldRoot "$($spec.file).bak.v$n")
     Write-Host "set aside the earlier atlas as out\old\identity_units\$atlasUnit\$($spec.file).bak.v$n"
 }
-$pack = @('--unit', $atlasUnit, '--replace', $frames, '--max-slot', "$($spec.maxSlot)", '--out', $identity)
+$top = if ($MaxSlot -gt 0) { $MaxSlot } else { $spec.maxSlot }
+$pack = @('--unit', $atlasUnit, '--replace', $frames, '--max-slot', "$top", '--out', $identity)
 if ($TeamColour) { $pack += @('--preserve-team-colour', '--team-mask-strength', '0.76') }
 & py -3.13 -B (Join-Path $tools 'build_preview_assets.py') @pack
 if ($LASTEXITCODE -ne 0) { throw "build_preview_assets.py failed ($LASTEXITCODE)" }
