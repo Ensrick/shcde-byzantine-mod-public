@@ -23,6 +23,7 @@ RAW = HERE / "_work" / "private_frames"
 OUT = HERE / "_work" / "private_atlas"
 PAGE = 4096
 PAD = 2
+HEIGHT_ALIGN = 64
 SOURCE = {"horse": "body_horse_archer", "rider": "body_horse_archer_top"}
 NATIVE_MEDIAN_HEIGHT = {  # CARRIER_HORSE_ARCHER.md; native rects include margin
     ("horse", "ride"): 149, ("horse", "melee"): 158,
@@ -65,6 +66,14 @@ def layout(items):
         x += w + PAD
         row_h = max(row_h, h)
     return pages
+
+
+def used_page_height(items):
+    """Trim unused rows while retaining a gutter and texture-friendly height."""
+    used = max(item["y"] + item["height"] for item in items) + PAD
+    height = math.ceil(used / HEIGHT_ALIGN) * HEIGHT_ALIGN
+    assert 0 < height <= PAGE and height % HEIGHT_ALIGN == 0
+    return height
 
 
 def main():
@@ -118,8 +127,9 @@ def main():
         layer_out.mkdir(parents=True, exist_ok=True)
         pages = layout(items_by_layer[layer])
         for page_num, page_items in enumerate(pages):
-            canvas = Image.new("RGBA", (PAGE, PAGE))
-            mask_canvas = Image.new("RGBA", (PAGE, PAGE))
+            page_h = used_page_height(page_items)
+            canvas = Image.new("RGBA", (PAGE, page_h))
+            mask_canvas = Image.new("RGBA", (PAGE, page_h))
             for item in page_items:
                 source = HERE / item["source"]
                 with Image.open(source) as img:
@@ -135,7 +145,7 @@ def main():
                 records.append({"layer": layer, "name": f"{SOURCE[layer]}-{item['slot']}{'x' if item['alternate'] else ''}",
                                 "slot": item["slot"], "alternate": item["alternate"], "block": item["block"],
                                 "facing": item["facing"], "phase": item["phase"], "source_sample": item["source_sample"],
-                                "page": page_num, "rect": {"x": item["x"], "y": PAGE - item["y"] - item["height"],
+                                "page": page_num, "rect": {"x": item["x"], "y": page_h - item["y"] - item["height"],
                                                            "w": item["width"], "h": item["height"]},
                                 "pivot_px": {"x": px, "y": py},
                                 "pivot": {"x": px / item["width"], "y": py / item["height"]}})
@@ -146,21 +156,25 @@ def main():
             colour_path, mask_path = layer_out / filename, layer_out / mask_filename
             assert mask_canvas.getchannel("R").getbbox() is None, "rough team mask must remain neutral"
             with Image.open(colour_path) as saved_colour, Image.open(mask_path) as saved_mask:
-                assert saved_colour.size == saved_mask.size == (PAGE, PAGE)
+                assert saved_colour.size == saved_mask.size == (PAGE, page_h)
                 saved_colour.verify()
                 saved_mask.verify()
-            for item in page_items:
-                box = (item["x"], item["y"], item["x"] + item["width"], item["y"] + item["height"])
-                with Image.open(HERE / item["source"]) as source:
-                    expected = source.convert("RGBA").crop(item["box"])
-                assert canvas.crop(box).tobytes() == expected.tobytes(), item["source"]
-                assert mask_canvas.crop(box).getchannel("A").tobytes() == expected.getchannel("A").tobytes()
+            with Image.open(colour_path) as colour_file, Image.open(mask_path) as mask_file:
+                saved_colour = colour_file.convert("RGBA")
+                saved_mask = mask_file.convert("RGBA")
+                assert saved_mask.getchannel("R").getbbox() is None
+                for item in page_items:
+                    box = (item["x"], item["y"], item["x"] + item["width"], item["y"] + item["height"])
+                    with Image.open(HERE / item["source"]) as source:
+                        expected = source.convert("RGBA").crop(item["box"])
+                    assert saved_colour.crop(box).tobytes() == expected.tobytes(), item["source"]
+                    assert saved_mask.crop(box).getchannel("A").tobytes() == expected.getchannel("A").tobytes()
             page_info.append({"layer": layer, "page": page_num, "path": f"{layer}/{filename}",
                               "mask": f"{layer}/{mask_filename}",
                               "colour_sha256": sha256(colour_path.read_bytes()).hexdigest().upper(),
                               "mask_sha256": sha256(mask_path.read_bytes()).hexdigest().upper(),
-                              "size": [PAGE, PAGE], "frames": len(page_items)})
-            print("## packed", layer, filename, len(page_items), "frames", flush=True)
+                              "size": [PAGE, page_h], "frames": len(page_items)})
+            print("## packed", layer, filename, len(page_items), "frames", f"{PAGE}x{page_h}", flush=True)
         layer_records = sorted((r for r in records if r["layer"] == layer),
                                key=lambda r: (r["slot"], r["alternate"]))
         assert len(layer_records) == (1552 if layer == "horse" else 1296)
@@ -171,7 +185,8 @@ def main():
                 (record["slot"], int(record["alternate"]), record["page"],
                  r["x"], r["y"], r["w"], r["h"],
                  format(record["pivot"]["x"], ".9g"), format(record["pivot"]["y"], ".9g"), ppu)))
-        (layer_out / "frames.tsv").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        # write_text translates newlines on Windows; manifests hash exact TSV bytes.
+        (layer_out / "frames.tsv").write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
         block_counts = {}
         for record in layer_records:
             block_counts[record["block"]] = block_counts.get(record["block"], 0) + 1
@@ -179,7 +194,7 @@ def main():
                            "width": info["size"][0], "height": info["size"][1],
                            "sha256": info["colour_sha256"], "maskSha256": info["mask_sha256"]}
                           for info in page_info if info["layer"] == layer]
-        (layer_out / "manifest.json").write_text(json.dumps({
+        (layer_out / "manifest.json").write_bytes(json.dumps({
             "schema": "byzantine_preview_assets/1", "unit": "BorderRider", "file": SOURCE[layer],
             "frames": len(layer_records),
             "normal": sum(not row["alternate"] for row in layer_records),
@@ -193,7 +208,7 @@ def main():
                        "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"},
             "framesFrom": dict(sorted(block_counts.items())), "replacements": [],
             "roundTrip": "every source crop re-read identical from composed pages",
-            "provisional": True, "installed": False}, indent=1), encoding="utf-8")
+            "provisional": True, "installed": False}, indent=1).encode("utf-8"))
 
     names = {(r["layer"], r["slot"], r["alternate"]) for r in records}
     assert len(names) == len(entries)

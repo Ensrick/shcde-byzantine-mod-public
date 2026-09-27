@@ -25,10 +25,14 @@ unit after the stock draw.
   Lord portrait grid. Its image is cropped from our own native-size Lord sprite;
   `BYZ` text is the fallback if the portrait is absent. Clicking it saves
   the BepInEx player preference and can update a live single-player Lord by
-  exact identity. Clicking any of the eight native Lord choices clears the
-  private choice after the game's usual LordType action. The button is hidden
+  exact identity. A successful click on any of the eight native Lord choices
+  clears the private choice after the game's usual LordType action. The button is hidden
   in multiplayer until appearance choice can be synchronized across clients.
   Its Noesis styling and position still need visual review in game.
+
+  The native Scribe tile is locked until newsletter signup. Opening its signup
+  prompt does not change LordType and must leave a Byzantine choice selected;
+  selecting Scribe after unlock clears the private choice like the other tiles.
 - [PreviewPlugin.cs](src/PreviewPlugin.cs), [PreviewArt.cs](src/PreviewArt.cs)
   and [SpriteSwap.cs](src/SpriteSwap.cs) load the Lord atlas only after a
   complete-table preflight, and keep it separate from the carrier-wide GM

@@ -1,0 +1,39 @@
+{
+ "schema": "byzantine_preview_assets/1",
+ "unit": "BorderRider",
+ "file": "body_horse_archer_top",
+ "frames": 1296,
+ "normal": 1168,
+ "alternate": 128,
+ "pages": [
+  {
+   "name": "page0.png",
+   "mask": "page0_m.png",
+   "width": 4096,
+   "height": 3264,
+   "sha256": "26B9F733C999A8CF08137A1054D8269BDB71E31C0B57A69AECF73622A04D1C01",
+   "maskSha256": "9683FB53F70AB27AD66D7B0131CC908311C0651743C00A931193CD2853EADF51"
+  }
+ ],
+ "framesSha256": "C9B6F814511809600B2DB57890BC7BBD7CD61B64728094DB3976446E429A0139",
+ "teamColour": "none (mask red zeroed; rough candidate)",
+ "teamMaskStrength": 0.0,
+ "teamMaskRedPixels": 0,
+ "spriteScale": 1.0,
+ "source": {
+  "builder": "art/border_rider/render_private_frames.py",
+  "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"
+ },
+ "framesFrom": {
+  "arrow_death": 192,
+  "death": 192,
+  "idle": 256,
+  "melee": 144,
+  "ride": 256,
+  "shot": 256
+ },
+ "replacements": [],
+ "roundTrip": "every source crop re-read identical from composed pages",
+ "provisional": true,
+ "installed": false
+}

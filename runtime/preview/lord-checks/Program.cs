@@ -77,6 +77,15 @@ static class Program
             Check(LordAppearanceData.IsNativeLordType(i) == (i >= 0 && i <= 7), "native LordType " + i);
         foreach (int command in new[] { -18, -19, -199, -198, -197, -196, -195, -194 })
             Check(LordAppearanceData.IsNativeTileCommand(command), "stock tile " + command);
+        foreach (int command in new[] { -18, -19, -199, -197, -196, -195, -194 })
+            Check(LordAppearanceData.AppliesNativeLordChoice(command, false),
+                  "unlocked native tile applies " + command);
+        Check(!LordAppearanceData.AppliesNativeLordChoice(-198, false),
+              "locked Scribe prompt does not clear Byzantine choice");
+        Check(LordAppearanceData.AppliesNativeLordChoice(-198, true),
+              "unlocked Scribe tile clears Byzantine choice");
+        Check(!LordAppearanceData.AppliesNativeLordChoice(-17, true),
+              "non-Lord click does not clear Byzantine choice");
         foreach (int command in new[] { -17, -193, -1900, 0, 8 })
             Check(!LordAppearanceData.IsNativeTileCommand(command), "non-Lord tile " + command);
         foreach (int gm in new[] { 100, 205, 226, 227, 228, 230, 231, 232 })

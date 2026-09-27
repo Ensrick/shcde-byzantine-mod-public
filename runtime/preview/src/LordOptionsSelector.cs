@@ -54,9 +54,12 @@ namespace ByzantinePreview
 
         private void NativeButtonClicked(HUD_Options self, int command)
         {
+            // Snapshot before stock handles the click: the locked Scribe tile only opens the
+            // newsletter prompt and is not a successful choice of native Lord art.
+            bool appliesChoice = LordAppearanceData.AppliesNativeLordChoice(command,
+                FrontendMenus.newsletterSignUp);
             nativeClickOriginal(self, command);
-            // All eight stock Lord tiles; their hover commands use different negative values.
-            if (LordAppearanceData.IsNativeTileCommand(command))
+            if (appliesChoice)
                 route.SelectNative();
         }
 

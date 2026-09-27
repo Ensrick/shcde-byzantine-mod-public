@@ -1,5 +1,6 @@
 """Review private Border Rider atlas source frames at 1:1 carrier pixel scale."""
 
+import csv
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -36,6 +37,54 @@ def frame(layer, block, index, facing, alternate=False):
     slot = BASE[block] + index * 8 + facing
     suffix = "x" if alternate else ""
     return Image.open(RAW / layer / f"{PREFIX[layer]}-{slot}{suffix}.png").convert("RGBA")
+
+
+def strict_roundtrip(atlas):
+    """Prove the saved page, mask, TSV and pivot still reconstruct every source."""
+    rows = {}
+    for layer in PREFIX:
+        table = ATLAS.parent / layer / "frames.tsv"
+        with table.open(newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            for row in reader:
+                key = (layer, int(row["slot"]), bool(int(row["alt"])))
+                assert key not in rows, key
+                rows[key] = row
+    records = atlas["sprites"]
+    assert len(rows) == len(records) == 2848
+    for page in atlas["pages"]:
+        layer, page_number = page["layer"], page["page"]
+        with Image.open(ATLAS.parent / page["path"]) as colour_file, \
+                Image.open(ATLAS.parent / page["mask"]) as mask_file:
+            colour, mask = colour_file.convert("RGBA"), mask_file.convert("RGBA")
+            width, height = page["size"]
+            assert colour.size == mask.size == (width, height)
+            assert mask.getchannel("R").getbbox() is None
+            for record in (r for r in records if r["layer"] == layer and r["page"] == page_number):
+                r = record["rect"]
+                key = (layer, record["slot"], record["alternate"])
+                row = rows[key]
+                assert tuple(int(row[k]) for k in ("page", "x", "y", "w", "h")) == \
+                       (page_number, r["x"], r["y"], r["w"], r["h"]), key
+                x, top = r["x"], height - r["y"] - r["h"]
+                box = (x, top, x + r["w"], top + r["h"])
+                assert 0 <= box[0] < box[2] <= width and 0 <= box[1] < box[3] <= height, key
+                saved = colour.crop(box)
+                saved_mask = mask.crop(box)
+                with Image.open(RAW / layer / (record["name"] + ".png")) as file:
+                    source = file.convert("RGBA")
+                source_box = source.getchannel("A").getbbox()
+                assert source_box is not None and saved.tobytes() == source.crop(source_box).tobytes(), key
+                assert saved_mask.getchannel("A").tobytes() == saved.getchannel("A").tobytes(), key
+                camera = atlas["render_modes"][BLOCK_MODE[record["block"]]]
+                px = camera["ground_pivot_px_top_left"][0] - source_box[0]
+                py = source_box[3] - camera["ground_pivot_px_top_left"][1]
+                assert abs(record["pivot_px"]["x"] - px) < 0.001 and \
+                       abs(record["pivot_px"]["y"] - py) < 0.001, key
+                assert abs(float(row["pivot_x"]) - px / r["w"]) < 1e-6 and \
+                       abs(float(row["pivot_y"]) - py / r["h"]) < 1e-6, key
+                assert float(row["ppu"]) == atlas["pixelsPerUnit"], key
+    print("PASS: saved page pixels, mask alpha, TSV rects and pivots reconstruct all 2,848 sources")
 
 
 def sequence_pair(block, update, facing):
@@ -112,6 +161,7 @@ def main():
         for field, digest in (("path", "colour_sha256"), ("mask", "mask_sha256")):
             source = ATLAS.parent / page[field]
             assert sha256(source.read_bytes()).hexdigest().upper() == page[digest], source
+    strict_roundtrip(atlas)
     render_modes = atlas["render_modes"]
     living_pivot = render_modes["mounted"]["ground_pivot_px_top_left"]
     review_pivot = render_modes["death"]["ground_pivot_px_top_left"]

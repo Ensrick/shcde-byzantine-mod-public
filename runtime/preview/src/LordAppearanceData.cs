@@ -62,6 +62,11 @@ namespace ByzantinePreview
             }
         }
 
+        // Scribe Lord is locked until newsletter signup. Clicking its locked tile opens the
+        // signup prompt without changing the native LordType, so it must not clear our overlay.
+        internal static bool AppliesNativeLordChoice(int command, bool scribeUnlocked) =>
+            IsNativeTileCommand(command) && (command != -198 || scribeUnlocked);
+
         internal static bool IsLordGM(int gm)
         {
             switch (gm)

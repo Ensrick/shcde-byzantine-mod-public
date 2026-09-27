@@ -72,8 +72,11 @@ range and `x` alternates explicit.
 
 The 2026-09-26 full rough render produced **1,552 horse/lower and 1,296
 upper-rider frames**, all nonempty, all inside their canvases with at least
-14 px margin. `pack_private_atlas.py` packed these into two 4096 px horse pages
-and one 4096 px rider page with lossless crop round-trips. The output is in
+14 px margin. `pack_private_atlas.py` packed these into horse pages of
+4096×4032 and 4096×1024, plus one 4096×3264 rider page. Page heights are
+trimmed to their used rows plus a gutter and aligned to 64 pixels; the slot
+order, sprite dimensions, world pivots and source art are unchanged. The saved
+pages pass lossless crop round-trips against every source frame. The output is in
 `_work/private_atlas/{horse,rider}` with `frames.tsv`, colour pages, mask pages
 and `byzantine_preview_assets/1` manifests containing page/table SHA-256 hashes.
 The masks have matching alpha but zero team-colour red: the rider's team mask
@@ -85,8 +88,8 @@ game asset was overwritten or installed.
 
 After review, an exact file-for-file copy of those two atlases was staged at
 `runtime/preview/out/units/BorderRider/{body_horse_archer,body_horse_archer_top}`.
-All ten staged files hash-identically match `_work/private_atlas`. This is an
-ignored **build output**, not an installed mod. The shared offline
+All ten staged files hash-identically match `_work/private_atlas`. This is a
+checked-in **preview candidate**, not an installed mod. The shared offline
 `runtime/preview/checks/PreviewChecks.csproj` passed there, including native
 GM 199/194 registration, `frames.tsv` parsing, full sparse slots, and all
 page/table hashes. The dedicated preflight also passed both private and
@@ -120,11 +123,15 @@ py -3 art/border_rider/review_private_atlas.py
 ```
 
 To stage for shared preview checks, copy only the verified `horse` and
-`rider` output folders to ignored
+`rider` output folders to
 `runtime/preview/out/units/BorderRider/body_horse_archer` and
-`.../body_horse_archer_top` after checking the destination is clear. Then run
+`.../body_horse_archer_top` after verifying both destination paths and their
+expected file sets. Then run
 `dotnet run --project runtime/preview/checks/PreviewChecks.csproj -c Release`.
-Do not point either operation at the game install.
+The ten approved packed files are force-added despite the broader `out/`
+ignore rule, and the local `.gitattributes` rule preserves LF `frames.tsv` bytes
+so the manifest's table hash remains valid after checkout. Do not point either
+operation at the game install.
 
 **Remaining work:** author a proper rider team-colour mask, refine/approve
 the rough art (including the missing blood pool and extreme aiming turns),
