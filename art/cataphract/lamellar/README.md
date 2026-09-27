@@ -55,9 +55,13 @@ For the Kenchoo mount candidate, pass `-UnitModule unit_cataphract_kenchoo`
 to the PowerShell mask command, and use `cataphract_kenchoo` for the raw and
 mask roots and `CataphractKenchoo` for the identity-unit source and output
 roots. The composer verifies the exact `frames.json` SHA of every mask block,
-checks all 2,080 material-mask files before writing, and works with either
-candidate. Re-run the mask pass whenever the selected model, poses, source
-frame records, or camera changes; an old pass is rejected by the compositor.
+the hashes of the material-ID and rendering scripts, checks all 2,080 mask
+files before writing, and works with either candidate. Re-run the mask pass
+whenever the selected model, poses, source frame records, camera, or mask
+recipe changes; an old pass is rejected by the compositor. Each gold manifest
+records the SHA256 of its source steel manifest and the exact material-ID,
+mask-renderer, and recolor scripts. The checker rejects stale or copied steel
+art even if it sits under `gold/coats`.
 Both family A mace and family B lance slots are inside each gold atlas, with
 their existing shared death slots.
 

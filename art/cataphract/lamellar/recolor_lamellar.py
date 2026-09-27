@@ -15,9 +15,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+REPO = Path(__file__).resolve().parents[3]
 COATS = ("Bay", "Black", "IronGrey", "Chestnut")
 IDS = ("Sol_Lamellar_Light", "Sol_Lamellar_Dark", "cat_barding_1")
 GOLD = np.array((1.34, 1.06, 0.54), dtype=np.float32)
+MATERIAL_ID_PASS = "art/cataphract/lamellar/material_mask.py"
+MASK_RENDERER = "art/cataphract/lamellar/render_lamellar_masks.py"
+COMPOSITOR = "art/cataphract/lamellar/recolor_lamellar.py"
 
 
 def sha(path):
@@ -89,6 +93,8 @@ def raw_keys(raw_root, mask_root, unit):
         assert proof["schema"] == "cataphract_lamellar_masks/1"
         assert proof["unit"] == raw_unit and proof["block"] == block
         assert proof["sourceFramesSha256"] == sha(path), f"stale material IDs: {block}"
+        assert proof["materialIdPassSha256"] == sha(REPO / MATERIAL_ID_PASS), f"stale ID recipe: {block}"
+        assert proof["maskRendererSha256"] == sha(REPO / MASK_RENDERER), f"stale renderer: {block}"
         assert tuple(proof["ids"]) == IDS
         assert proof["frames"] == len(source["frames"])
         assert proof["size"] == [384, 384]
@@ -170,8 +176,9 @@ def build(args):
         shutil.copy2(base / "frames.tsv", destination / "frames.tsv")
         updated = dict(manifest, pages=pages, lamellar={
             "finish": "gold", "sourceAtlasSha256": sha(base / "manifest.json"),
-            "materialIdPass": "art/cataphract/lamellar/material_mask.py",
-            "compositor": "art/cataphract/lamellar/recolor_lamellar.py",
+            "materialIdPass": MATERIAL_ID_PASS, "materialIdPassSha256": sha(REPO / MATERIAL_ID_PASS),
+            "maskRenderer": MASK_RENDERER, "maskRendererSha256": sha(REPO / MASK_RENDERER),
+            "compositor": COMPOSITOR, "compositorSha256": sha(REPO / COMPOSITOR),
             "changedRgbPixels": changed})
         (destination / "manifest.json").write_text(json.dumps(updated, indent=1) + "\n", encoding="utf-8")
         assert changed > 10000, (coat, changed)
