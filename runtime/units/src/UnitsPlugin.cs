@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.9";
+        public const string Version = "0.1.10";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -38,6 +38,8 @@ namespace ByzantineUnits
         private static readonly HashSet<string> enabledUnits = new HashSet<string>(StringComparer.Ordinal);
         private static UnitPlacement placement;
         private static EditorPanel panel;
+        private static GarrisonReceiptBridge garrisonReceipts;
+        private static int garrisonRetryTicks;
         private static bool subscribed;
 
         private void Awake()
@@ -115,10 +117,14 @@ namespace ByzantineUnits
                 }
                 UnitSprites.Install(logSource, loaded, placement);
                 logSource.LogInfo("Byzantine units ready: SetBodySprite hook installed after the stock drawing code; exact tags only.");
+                garrisonReceipts = new GarrisonReceiptBridge(logSource, placement);
+                TryAttachGarrisonReceipts();
             }
             catch (Exception ex)
             {
                 // A failed start must not leave the save handler or the editor detours behind.
+                garrisonReceipts?.Dispose();
+                garrisonReceipts = null;
                 placement?.Dispose();
                 placement = null;
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
@@ -127,11 +133,34 @@ namespace ByzantineUnits
             try
             {
                 panel = new EditorPanel(logSource, placement, unitsDirectory);
-                UnitsDriver.Run(() => { panel?.Update(); UnitSprites.Refresh(); });
+                UnitsDriver.Run(() =>
+                {
+                    panel?.Update();
+                    UnitSprites.Refresh();
+                    // The separate structure add-on is optional and may finish loading after us.
+                    // Retry while it is absent; a changed/malformed ABI fails closed for this run.
+                    if (garrisonReceipts != null && !garrisonReceipts.IsInstalled && ++garrisonRetryTicks >= 120)
+                    {
+                        garrisonRetryTicks = 0;
+                        TryAttachGarrisonReceipts();
+                    }
+                });
             }
             catch (Exception ex)
             {
                 logSource.LogError("Byzantine editor buttons could not start; tagged units keep their art. " + ex);
+            }
+        }
+
+        private static void TryAttachGarrisonReceipts()
+        {
+            if (garrisonReceipts == null || garrisonReceipts.IsInstalled) return;
+            try { garrisonReceipts.Install(); }
+            catch (Exception ex)
+            {
+                garrisonReceipts.Dispose();
+                garrisonReceipts = null;
+                log.LogError("Imperial Garrison provider/receipt ABI is unavailable; Garrison recruitment for these six units remains disabled. " + ex);
             }
         }
 

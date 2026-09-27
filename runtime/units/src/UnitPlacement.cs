@@ -48,6 +48,9 @@ namespace ByzantineUnits
         /// <summary>Changes whenever a tag is added, removed, loaded or cleared.</summary>
         internal int Revision => Volatile.Read(ref revision);
 
+        /// <summary>The exact-ID save route must be alive before a paid provider advertises readiness.</summary>
+        internal bool IsReady => saveRegistered;
+
         /// <summary>The variant whose button armed the editor tool, while that exact tool is still active.</summary>
         internal UnitVariant ArmedVariant
         {
@@ -83,6 +86,49 @@ namespace ByzantineUnits
                 facing = (int)unit->r_Direction & 7;
                 return true;
             }
+        }
+
+        /// <summary>
+        /// Accept only the precise paid reservation reported by the separate Imperial Garrison.
+        /// The Garrison validates the native payment and transition before publishing its receipt;
+        /// this independently checks the live building, player, unit global ID and target carrier.
+        /// The reserving unit is still a peasant here and will draw Byzantine art only after it
+        /// transforms into its catalog carrier. A normal Barracks purchase never calls this path.
+        /// </summary>
+        internal unsafe bool TryTagPaidReservation(int unitId, int globalId, int ownerPlayerId,
+            int garrisonId, int garrisonGlobalId, UnitVariant variant)
+        {
+            if (!saveRegistered || variant == null ||
+                !UnitCatalog.TryFind(variant.Key, variant.Loadout, out UnitVariant known) ||
+                !ReferenceEquals(known, variant) || !UnitSprites.Covers(variant) ||
+                unitId <= 0 || globalId <= 0 || ownerPlayerId < 1 || ownerPlayerId > 8 ||
+                garrisonId <= 0 || garrisonGlobalId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
+            bool added;
+            lock (engineLock)
+            {
+                if (!GameBuildingManagerAPI.Instance.TryGetBuildingById(garrisonId, out GameBuilding* building) ||
+                    building == null || building->r_GlobalId != (uint)garrisonGlobalId ||
+                    building->r_PlayerIdOwner != ownerPlayerId ||
+                    building->r_AliveState != AliveState.IsAlive ||
+                    building->r_BuildingType != eStructs.STRUCT_BARRACKS_STONE ||
+                    !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
+                    unit == null || unit->r_GlobalId != (uint)globalId ||
+                    unit->r_AliveState != AliveState.IsAlive ||
+                    unit->r_ControllableForPlayerId != ownerPlayerId ||
+                    (int)unit->r_TransformIntoUnitOfType != variant.Chimp ||
+                    (variant.Key == "byzantine:cataphract" &&
+                     (unit->r_LinkedStableBuildingId == 0 || unit->r_LinkedStableGlobalId == 0))) return false;
+                try { added = identities.Add(globalId, variant); }
+                catch (InvalidOperationException ex)
+                {
+                    log.LogWarning("Paid Byzantine reservation could not be tagged: " + ex.Message);
+                    return false;
+                }
+                if (added) Interlocked.Increment(ref revision);
+            }
+            if (added)
+                log.LogInfo($"Paid {variant.DisplayName} reserved as unit {unitId}/{globalId} at Garrison {garrisonId}/{garrisonGlobalId}.");
+            return added;
         }
 
         internal unsafe void Install()
