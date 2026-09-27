@@ -12,7 +12,7 @@ icon's pole is tipped TILT deg forward, the fist a little higher than the walk's
 clip's swing.
 
 Run from the repository root (add "quick" for the checks only):
-  blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_icon_bearer.blend \
+  blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_run.py
 then:  py -3 art/icon_bearer/ib_sheet.py run
 """
@@ -30,7 +30,11 @@ RUN = dict(iw.WALK, name="run", action="Icon_Bearer_Run", donor=("UAL1", "Jog_Fw
            grip=iw.GRIP + uvec(up=0.03), tilt_deg=TILT, lean_deg=LEAN, pelvis_up=PELVIS_UP, updates=(2, 1),
            title="Icon Bearer run: 16 phases + 16 x frames (Bedouin healer, slots 1472-1599 + x)",
            carrier="slots 1472-1599 (+x), 16 phases x 8 facings, x frames halfway between phases; about 3 updates a "
-                   "phase (48 a cycle), four tile moves a cycle")
+                   "phase (48 a cycle), four tile moves a cycle",
+           coat_where="the arms and the tunic's sleeves under the armpits and at the shoulders, where the arms already "
+                      "meet the tunic, the mail collar and the helmet's mail at the neck, and the tunic's front flap "
+                      "and the thigh at the hem's front as each knee comes up, most with the right knee (the hem "
+                      "follows the thighs, but less than the knee rises), where the thighs already meet the skirt")
 
 
 def main():
