@@ -9,7 +9,13 @@ git-ignored: the licence forbids passing the model on; NOTES.md).
     width, so the bundle's spares, set side by side along X, show their blades edge to edge.
   - Material: the model's one flat grey is replaced by wood on the shaft and iron on the socket and blade
     (its loose parts: the shaft and its butt cap are wood, the socket and the blade iron); its UVs are
-    kept. The Vanguard's own wood and steel replace these two when the javelins are put on (sulitsa.py).
+    kept. The Vanguard's own wood, steel and leather replace these when the javelins are put on
+    (sulitsa.py).
+  - Grip binding (the lead, 2026-09-27): a leather binding BINDING_DIAMETER across over BINDING (along the
+    shaft, about the grip), wider than the fist, where the right fist closes on the 25 mm shaft: the size on
+    which the B3 power grip passes art/tools/grip_enclosure.py. A tube eased onto the shaft at its ends,
+    in place of the shaft's own faces under it (the gate measures the first surface out from the axis,
+    so a shaft left inside would read as the grip).
 
 Run once after convert_sulitsa.py, from the repository root (Blender 4.4, headless):
   blender --background -t 2 --factory-startup --python-exit-code 1 \
@@ -41,6 +47,13 @@ LENGTH = OLD["length_m"]
 GRIP_FROM_BUTT = OLD["grip_from_butt_m"]
 WOOD = ((0.32, 0.19, 0.085, 1.0), 0.0, 0.83)          # build_vanguard's Vanguard_Javelin_Wood
 IRON = ((0.64, 0.69, 0.73, 1.0), 0.83, 0.28)          # build_vanguard's Vanguard_Weapon_Steel
+LEATHER = ((0.29, 0.16, 0.085, 1.0), 0.0, 0.8)        # build_vanguard's Vanguard_Shield_Leather
+# the fist spans about 54 mm below its centre and 49 mm above along a grip (measured on the B3 grip on the
+# Vanguard's sword); the binding covers that and a little more, easing to the shaft over its ends
+BINDING = (-0.060, 0.056)
+BINDING_DIAMETER = 0.031
+BINDING_EASE = 0.004
+BINDING_SIDES = 20
 
 
 def backup(path):
@@ -167,19 +180,51 @@ def main():
     zs = np.array([v.co.z for v in me.vertices])
     butt, point = float(zs.min()), float(zs.max())
     socket_z = butt + socket_u * LENGTH
+    shaft_r = {z: (diameter(z) or 25.2) / 2000.0 for z in BINDING}
+    shaft_mm = {"butt": diameter(butt + 0.05), "grip": diameter(0.0),
+                "grip_plus_minus_45mm": [diameter(-0.045), diameter(0.045)], "under_socket": diameter(socket_z - 0.03)}
+
+    # the grip binding: the shaft's faces under it cut away, a tube eased from the shaft's cut ends out to
+    # BINDING_DIAMETER in their place
+    leather = material("Sulitsa_Leather", LEATHER)
+    me.materials.append(leather)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    lo, hi = BINDING
+    for z in BINDING:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0.0, 0.0, z),
+                               plane_no=(0.0, 0.0, 1.0))
+    under = [f for f in bm.faces if all(lo - 1e-6 <= v.co.z <= hi + 1e-6 for v in f.verts)]
+    bmesh.ops.delete(bm, geom=under, context="FACES")
+    rings = [(lo, shaft_r[lo]), (lo + BINDING_EASE, BINDING_DIAMETER / 2), (hi - BINDING_EASE, BINDING_DIAMETER / 2),
+             (hi, shaft_r[hi])]
+    loops = []
+    for z, r in rings:
+        loops.append([bm.verts.new((r * np.cos(2 * np.pi * k / BINDING_SIDES), r * np.sin(2 * np.pi * k / BINDING_SIDES), z))
+                      for k in range(BINDING_SIDES)])
+    for a, b in zip(loops, loops[1:]):
+        for k in range(BINDING_SIDES):
+            f = bm.faces.new((a[k], a[(k + 1) % BINDING_SIDES], b[(k + 1) % BINDING_SIDES], b[k]))
+            f.material_index = 2
+            f.smooth = True
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    tree = BVHTree.FromPolygons([v.co for v in me.vertices], [p.vertices for p in me.polygons])
     report = {
         "source": {**CREDIT, "converted": SOURCE.name},
         "native_length_m": round(native, 4), "scale": round(scale, 5), "length_m": round(point - butt, 4),
         "butt_z_m": round(butt, 4), "point_z_m": round(point, 4), "grip_from_butt_m": GRIP_FROM_BUTT,
-        "shaft_diameter_mm": {"butt": diameter(butt + 0.05), "grip": diameter(0.0),
-                              "grip_plus_minus_45mm": [diameter(-0.045), diameter(0.045)],
-                              "under_socket": diameter(socket_z - 0.03)},
+        "shaft_diameter_mm": shaft_mm,
         "head": {"from_socket_m": round(point - socket_z, 4), "socket_m": round((blade_start - socket_u) * LENGTH, 4),
                  "blade_m": round((1.0 - blade_start) * LENGTH, 4), "blade_width_mm": round(blade_w * 1000, 1),
                  "blade_thickness_mm": round(blade_h * 1000, 1)},
         "at_57_37_px_per_m": {"head_px": round((point - socket_z) * 57.37, 1),
                               "blade_width_px": round(blade_w * 57.37, 2),
-                              "shaft_px": round((diameter(0.0) or 0) / 1000 * 57.37, 2)},
+                              "shaft_px": round((shaft_mm["grip"] or 0) / 1000 * 57.37, 2)},
+        "binding": {"from_to_m": list(BINDING), "diameter_mm": BINDING_DIAMETER * 1000,
+                    "shaft_under_it_mm": [round(2000 * r, 1) for r in shaft_r.values()],
+                    "shaft_faces_replaced": len(under), "measured_at_grip_mm": diameter(0.0)},
         "old_procedural": OLD,
         "merged_seam_vertices": merged, "loose_parts": len(parts),
         "vertices": len(me.vertices), "faces": len(me.polygons),
@@ -190,7 +235,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{KEY}.blend"
     backup(path)
-    bpy.data.libraries.write(str(path), {me, wood, iron}, fake_user=True, compress=True)
+    bpy.data.libraries.write(str(path), {me, wood, iron, leather}, fake_user=True, compress=True)
     js = OUT / f"{KEY}.json"
     backup(js)
     js.write_text(json.dumps(report, indent=1), encoding="utf-8")

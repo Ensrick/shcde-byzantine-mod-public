@@ -1,0 +1,702 @@
+{
+ "gate": "art/tools/grip_enclosure.py check_enclosure, right hand, at the javelin's grip (its origin)",
+ "binding": {
+  "from_to_m": [
+   -0.06,
+   0.056
+  ],
+  "diameter_mm": 31.0,
+  "shaft_under_it_mm": [
+   25.3,
+   25.2
+  ],
+  "shaft_faces_replaced": 24,
+  "measured_at_grip_mm": 30.8
+ },
+ "passes": 34,
+ "of": 34,
+ "deepest_finger_mm": 1.74,
+ "least_wrap_deg": 254.0,
+ "per_frame": {
+  "Vanguard_Idle_Javelin 1": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Idle_Javelin 5": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Idle_Javelin 9": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Idle_Javelin 13": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Idle_Javelin 17": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Idle_Javelin 21": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Idle_Javelin 25": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Idle_Javelin 29": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 1": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 5": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 9": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 13": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 17": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 21": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 25": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 29": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Walk_Javelin 33": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 1": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 5": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 9": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 13": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 17": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 21": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 25": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 29": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Run_Javelin 33": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 12": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 13": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 14": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 15": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 16": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 17": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 18": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  },
+  "Vanguard_Throw 19": {
+   "pass": true,
+   "failed": [],
+   "grip_radius_mm": 15.31,
+   "palm_gap_mm": 0.93,
+   "finger_pad_gap_mm": {
+    "index": -0.85,
+    "middle": -0.17,
+    "ring": 2.91,
+    "pinky": -1.51
+   },
+   "finger_overlap_mm": {
+    "index": 0.85,
+    "middle": 0.79,
+    "ring": 0.88,
+    "pinky": 1.74,
+    "thumb": 0.0
+   },
+   "wrap_deg": 254.0
+  }
+ }
+}

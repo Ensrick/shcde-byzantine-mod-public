@@ -52,15 +52,27 @@ STATES={
                 'keys':[17,21,25,28,30,32],'updates':4,'ortho':3.1,
                 'labels':['guard','wind-up','arc','hit','recover','guard']},
 }
+# `-- throw` renders only the named states (render_melee_b3.py renders the rebuilt sword attacks).
+only=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+if only:
+    STATES={k:v for k,v in STATES.items() if k in only}
+# With art/vanguard/gear/use_gear.py run first (the author's models), the throw is rendered in each
+# javelin-count kit (gear/kits.py: all N javelins in the shield hand at phase 1, the thrown one in slot A).
+vg=sys.modules.get('vanguard_gear')
+if vg:
+    import kits
+THROW_KITS=[k for k,n in kits.KITS.items() if n] if vg else [None]
 
 
-def gear(state,phase):
+def gear(state,phase,kit=None):
     shield.hide_render=False
     left_b.hide_render=left_c.hide_render=False
     melee=state!='throw'
     sword.hide_render=not melee
     left_a.hide_render=not melee
     throw_jav.hide_render=melee or phase>=25
+    if kit:
+        kits.spares(kits.KITS[kit])
     bpy.context.view_layer.update()
 
 
@@ -112,33 +124,40 @@ def movie(paths,size,name,updates):
 manifest={}
 for name,spec in STATES.items():
     phases=list(spec['phases'])
-    ac.play(rig,bpy.data.actions[spec['action']])
-    outdir=WORK/name
-    outdir.mkdir(exist_ok=True)
     movie_paths=[]
-    cam,size=camera('3q',spec['ortho'],145.0)
-    for phase in phases:
-        scene.frame_set(phase)
-        gear(name,phase)
-        path=outdir/f'3q_{phase:02d}.png'
-        backup(path)
-        gk.render_png(cam,path,size)
-        movie_paths.append(str(path))
-    views={'3q':{str(p):str(outdir/f'3q_{p:02d}.png') for p in spec['keys']}}
-    for view in ('g1','g3'):
-        cam,_size=camera(view,spec['ortho'],57.37)
-        views[view]={}
-        for phase in spec['keys']:
+    groups={}
+    for kit in (THROW_KITS if name=='throw' else [None]):
+        ac.play(rig,bpy.data.actions[spec['action']])
+        if name=='throw':
+            # the file keeps the idle's path on the javelin; the throw has its own
+            ac.play(throw_jav,bpy.data.actions['Vanguard_Throw_Javelin_Path'])
+        group=f'{name}_{kit}' if kit else name
+        outdir=WORK/group
+        outdir.mkdir(exist_ok=True)
+        cam,size=camera('3q',spec['ortho'],145.0)
+        for phase in phases:
             scene.frame_set(phase)
-            gear(name,phase)
-            path=outdir/f'{view}_{phase:02d}.png'
+            gear(name,phase,kit)
+            path=outdir/f'3q_{phase:02d}.png'
             backup(path)
-            gk.render_png(cam,path,_size)
-            views[view][str(phase)]=str(path)
+            gk.render_png(cam,path,size)
+            movie_paths.append(str(path))
+        views={'3q':{str(p):str(outdir/f'3q_{p:02d}.png') for p in spec['keys']}}
+        for view in ('g1','g3'):
+            cam,_size=camera(view,spec['ortho'],57.37)
+            views[view]={}
+            for phase in spec['keys']:
+                scene.frame_set(phase)
+                gear(name,phase,kit)
+                path=outdir/f'{view}_{phase:02d}.png'
+                backup(path)
+                gk.render_png(cam,path,_size)
+                views[view][str(phase)]=str(path)
+        groups[group]={'keys':spec['keys'],'labels':spec['labels'],'views':views,'kit':kit}
     movie_path,updates_total=movie(movie_paths,size,name,spec['updates'])
-    manifest[name]={'keys':spec['keys'],'labels':spec['labels'],'views':views,
-                    'movie':movie_path,'movie_frames':updates_total,'fps':40,
-                    'updates_per_phase':spec['updates']}
+    for group,entry in groups.items():
+        manifest[group]={**entry,'movie':movie_path,'movie_frames':updates_total,'fps':40,
+                         'updates_per_phase':spec['updates']}
     print('REVIEW',name,movie_path,updates_total)
 
 out=WORK/'review_manifest.json'

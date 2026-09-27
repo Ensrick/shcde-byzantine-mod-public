@@ -1,0 +1,1733 @@
+{
+ "socket": {
+  "bone_role": "left_hand",
+  "bone": "hand_l",
+  "description": "The spares' bundle by the shield hand, beyond the wrist behind the board's edge (art/vanguard/gear/fit_bundle.py); slot A its middle, B (by the hand) and C 33 mm either side along its X, the shafts along its Z.",
+  "translation_m": [
+   -0.059631,
+   0.033124,
+   -0.005727
+  ],
+  "rotation_wxyz": [
+   0.7863303,
+   -0.1422552,
+   -0.1036276,
+   0.5922073
+  ],
+  "scale": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "replaces": {
+  "file": "art/vanguard/attachment_frames_vanguard.json",
+  "entry": "left_palm_javelin_bundle",
+  "translation_m": [
+   0.0031599439680576324,
+   -0.020084643736481667,
+   0.021716799587011337
+  ],
+  "rotation_wxyz": [
+   0.9814707636833191,
+   0.018506376072764397,
+   -0.1381925493478775,
+   -0.13143612444400787
+  ]
+ },
+ "placement": {
+  "frame": "the kite shield (shield.py) at the idle's first pose: X across the board, Y out of its face, Z up",
+  "centre_m": [
+   0.25,
+   -0.12,
+   0.013
+  ],
+  "row_deg": 230.0,
+  "slots_m": {
+   "A": 0.0,
+   "B": 0.033,
+   "C": -0.033
+  },
+  "moved_m": 0.0868,
+  "turned_deg": 90.2
+ },
+ "clearance": "mm from each slot's axis to the nearest surface less the shaft's radius there (15.5 mm on the grip binding, 12.7 mm elsewhere); negative is a crossing. The hand holds them, so it crosses them.",
+ "worst_mm": {
+  "shield": 22.1,
+  "sleeve": 34.5,
+  "forearm": 51.0,
+  "body": -12.6,
+  "hand": 6.2
+ },
+ "per_pose_mm": {
+  "idle 1": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 130.0,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 98.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 161.2,
+    "hand": 31.9
+   }
+  },
+  "idle 3": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 127.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 94.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 160.5,
+    "hand": 31.9
+   }
+  },
+  "idle 5": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 122.6,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 89.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 155.6,
+    "hand": 31.9
+   }
+  },
+  "idle 7": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 125.4,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 92.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 158.4,
+    "hand": 31.9
+   }
+  },
+  "idle 9": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 129.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 98.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 161.2,
+    "hand": 31.9
+   }
+  },
+  "idle 11": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 128.4,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 97.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 159.6,
+    "hand": 31.9
+   }
+  },
+  "idle 13": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 127.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 96.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 159.1,
+    "hand": 31.9
+   }
+  },
+  "idle 15": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 128.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 97.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 159.7,
+    "hand": 31.9
+   }
+  },
+  "idle 17": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 128.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 95.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 161.3,
+    "hand": 31.9
+   }
+  },
+  "idle 19": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 123.8,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 90.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 156.8,
+    "hand": 31.9
+   }
+  },
+  "idle 21": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 125.0,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 92.0,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 158.0,
+    "hand": 31.9
+   }
+  },
+  "idle 23": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 130.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 99.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 161.8,
+    "hand": 31.9
+   }
+  },
+  "idle 25": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 128.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 97.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 159.9,
+    "hand": 31.9
+   }
+  },
+  "idle 27": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 127.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 96.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 158.9,
+    "hand": 31.9
+   }
+  },
+  "idle 29": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 128.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 97.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 159.5,
+    "hand": 31.9
+   }
+  },
+  "idle 31": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 129.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 98.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 160.9,
+    "hand": 31.9
+   }
+  },
+  "walk 1": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.1,
+    "body": 57.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 29.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 88.6,
+    "hand": 31.9
+   }
+  },
+  "walk 3": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.1,
+    "body": 55.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 28.1,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 86.0,
+    "hand": 31.9
+   }
+  },
+  "walk 5": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.1,
+    "body": 67.0,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 37.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 98.5,
+    "hand": 31.9
+   }
+  },
+  "walk 7": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 90.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 58.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 122.8,
+    "hand": 31.9
+   }
+  },
+  "walk 9": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 56.0,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 29.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 86.5,
+    "hand": 31.9
+   }
+  },
+  "walk 11": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 34.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 14.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 64.6,
+    "hand": 31.9
+   }
+  },
+  "walk 13": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 36.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 17.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 66.0,
+    "hand": 31.9
+   }
+  },
+  "walk 15": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 57.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 34.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 86.2,
+    "hand": 31.9
+   }
+  },
+  "walk 17": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 66.6,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 41.9,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 95.8,
+    "hand": 31.9
+   }
+  },
+  "walk 19": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 68.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 43.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 97.6,
+    "hand": 31.9
+   }
+  },
+  "walk 21": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 79.8,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 53.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 109.5,
+    "hand": 31.9
+   }
+  },
+  "walk 23": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 98.0,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 69.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 128.5,
+    "hand": 31.9
+   }
+  },
+  "walk 25": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 61.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 30.1,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 94.1,
+    "hand": 31.9
+   }
+  },
+  "walk 27": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 41.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 15.1,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 72.8,
+    "hand": 31.9
+   }
+  },
+  "walk 29": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.1,
+    "body": 41.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 17.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 62.6,
+    "hand": 31.9
+   }
+  },
+  "walk 31": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.1,
+    "body": 53.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 25.9,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 85.0,
+    "hand": 31.9
+   }
+  },
+  "walk 33": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.1,
+    "body": 57.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 29.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 88.6,
+    "hand": 31.9
+   }
+  },
+  "run 1": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 9.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 9.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 13.8,
+    "hand": 31.9
+   }
+  },
+  "run 3": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 17.4,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 2.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 38.9,
+    "hand": 31.9
+   }
+  },
+  "run 5": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 35.4,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 20.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 62.8,
+    "hand": 31.9
+   }
+  },
+  "run 7": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 41.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 19.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 70.7,
+    "hand": 31.9
+   }
+  },
+  "run 9": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 27.8,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 13.9,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 55.4,
+    "hand": 31.9
+   }
+  },
+  "run 11": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 15.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 8.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 42.5,
+    "hand": 31.9
+   }
+  },
+  "run 13": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 18.6,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 9.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 45.0,
+    "hand": 31.9
+   }
+  },
+  "run 15": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 28.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 18.9,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 52.5,
+    "hand": 31.9
+   }
+  },
+  "run 17": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 44.2,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 30.7,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 68.6,
+    "hand": 31.9
+   }
+  },
+  "run 19": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 41.2,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 28.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 66.5,
+    "hand": 31.9
+   }
+  },
+  "run 21": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 50.3,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 32.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 77.1,
+    "hand": 31.9
+   }
+  },
+  "run 23": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 64.2,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 37.0,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 93.1,
+    "hand": 31.9
+   }
+  },
+  "run 25": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 25.5,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 10.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 54.8,
+    "hand": 31.9
+   }
+  },
+  "run 27": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 13.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 7.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 25.9,
+    "hand": 31.9
+   }
+  },
+  "run 29": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 14.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 13.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 21.8,
+    "hand": 31.9
+   }
+  },
+  "run 31": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 12.2,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 13.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 16.8,
+    "hand": 31.9
+   }
+  },
+  "run 33": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 9.7,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.6,
+    "forearm": 56.1,
+    "body": 9.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 13.8,
+    "hand": 31.9
+   }
+  },
+  "throw 1": {
+   "A": {
+    "shield": 48.2,
+    "sleeve": 37.5,
+    "forearm": 51.0,
+    "body": 129.9,
+    "hand": 18.3
+   },
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 98.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 161.2,
+    "hand": 31.9
+   }
+  },
+  "throw 2": {
+   "B": {
+    "shield": 74.8,
+    "sleeve": 34.6,
+    "forearm": 56.2,
+    "body": 92.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.0,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 154.8,
+    "hand": 31.9
+   }
+  },
+  "throw 3": {
+   "B": {
+    "shield": 74.6,
+    "sleeve": 34.7,
+    "forearm": 56.3,
+    "body": 81.7,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 23.8,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 143.9,
+    "hand": 31.9
+   }
+  },
+  "throw 4": {
+   "B": {
+    "shield": 74.3,
+    "sleeve": 34.9,
+    "forearm": 56.4,
+    "body": 67.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 23.5,
+    "sleeve": 44.7,
+    "forearm": 55.7,
+    "body": 128.0,
+    "hand": 31.9
+   }
+  },
+  "throw 5": {
+   "B": {
+    "shield": 73.9,
+    "sleeve": 35.1,
+    "forearm": 56.5,
+    "body": 53.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 23.1,
+    "sleeve": 44.7,
+    "forearm": 55.7,
+    "body": 112.6,
+    "hand": 32.0
+   }
+  },
+  "throw 6": {
+   "B": {
+    "shield": 73.6,
+    "sleeve": 35.3,
+    "forearm": 56.7,
+    "body": 42.7,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.8,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 98.8,
+    "hand": 32.0
+   }
+  },
+  "throw 7": {
+   "B": {
+    "shield": 73.4,
+    "sleeve": 35.5,
+    "forearm": 56.8,
+    "body": 37.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.6,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 91.5,
+    "hand": 32.0
+   }
+  },
+  "throw 8": {
+   "B": {
+    "shield": 73.2,
+    "sleeve": 35.5,
+    "forearm": 56.8,
+    "body": 34.4,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.4,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 86.7,
+    "hand": 32.0
+   }
+  },
+  "throw 9": {
+   "B": {
+    "shield": 73.1,
+    "sleeve": 35.6,
+    "forearm": 56.9,
+    "body": 33.1,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.3,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 83.2,
+    "hand": 32.0
+   }
+  },
+  "throw 10": {
+   "B": {
+    "shield": 73.0,
+    "sleeve": 35.7,
+    "forearm": 56.9,
+    "body": 33.9,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.2,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 81.7,
+    "hand": 32.0
+   }
+  },
+  "throw 11": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 56.9,
+    "body": 35.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 82.3,
+    "hand": 32.0
+   }
+  },
+  "throw 12": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 56.9,
+    "body": 37.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 83.8,
+    "hand": 32.0
+   }
+  },
+  "throw 13": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 40.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 86.5,
+    "hand": 32.0
+   }
+  },
+  "throw 14": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 43.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 90.0,
+    "hand": 32.0
+   }
+  },
+  "throw 15": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 46.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 94.0,
+    "hand": 32.0
+   }
+  },
+  "throw 16": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 51.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 99.2,
+    "hand": 32.0
+   }
+  },
+  "throw 17": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 57.9,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 106.4,
+    "hand": 32.0
+   }
+  },
+  "throw 18": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 67.1,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 116.9,
+    "hand": 32.0
+   }
+  },
+  "throw 19": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 83.9,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 135.4,
+    "hand": 32.0
+   }
+  },
+  "throw 20": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 95.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 159.9,
+    "hand": 32.0
+   }
+  },
+  "throw 21": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 42.7,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 108.7,
+    "hand": 32.0
+   }
+  },
+  "throw 22": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 19.7,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 85.4,
+    "hand": 32.0
+   }
+  },
+  "throw 23": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 1.2,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 66.6,
+    "hand": 32.0
+   }
+  },
+  "throw 24": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": -10.1,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 46.6,
+    "hand": 32.0
+   }
+  },
+  "throw 25": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 57.0,
+    "body": 10.0,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 54.6,
+    "hand": 32.0
+   }
+  },
+  "throw 26": {
+   "B": {
+    "shield": 72.9,
+    "sleeve": 35.7,
+    "forearm": 56.9,
+    "body": 7.7,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.1,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 56.2,
+    "hand": 32.0
+   }
+  },
+  "throw 27": {
+   "B": {
+    "shield": 73.0,
+    "sleeve": 35.7,
+    "forearm": 56.9,
+    "body": -6.5,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.2,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": 39.5,
+    "hand": 32.0
+   }
+  },
+  "throw 28": {
+   "B": {
+    "shield": 73.2,
+    "sleeve": 35.5,
+    "forearm": 56.8,
+    "body": -12.6,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.4,
+    "sleeve": 44.8,
+    "forearm": 55.6,
+    "body": -2.5,
+    "hand": 32.0
+   }
+  },
+  "throw 29": {
+   "B": {
+    "shield": 73.8,
+    "sleeve": 35.2,
+    "forearm": 56.6,
+    "body": -7.1,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 22.9,
+    "sleeve": 44.8,
+    "forearm": 55.7,
+    "body": -12.2,
+    "hand": 32.0
+   }
+  },
+  "throw 30": {
+   "B": {
+    "shield": 74.3,
+    "sleeve": 34.9,
+    "forearm": 56.4,
+    "body": -11.3,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 23.5,
+    "sleeve": 44.7,
+    "forearm": 55.7,
+    "body": -12.4,
+    "hand": 31.9
+   }
+  },
+  "throw 31": {
+   "B": {
+    "shield": 74.8,
+    "sleeve": 34.7,
+    "forearm": 56.2,
+    "body": 5.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 23.9,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 66.8,
+    "hand": 31.9
+   }
+  },
+  "throw 32": {
+   "B": {
+    "shield": 74.9,
+    "sleeve": 34.5,
+    "forearm": 56.1,
+    "body": 98.8,
+    "hand": 6.2
+   },
+   "C": {
+    "shield": 24.1,
+    "sleeve": 44.7,
+    "forearm": 55.8,
+    "body": 161.2,
+    "hand": 31.9
+   }
+  }
+ }
+}

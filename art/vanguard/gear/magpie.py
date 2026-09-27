@@ -19,7 +19,8 @@ from bpy.app.handlers import persistent
 HERE = Path(__file__).resolve().parent
 MODEL = HERE / "_source" / "prepared" / "magpie.blend"
 KEY = "magpie"
-PROPS = ("Vanguard_Sword", "Vanguard_Death_Sword")          # the sword in his hand and the deaths' falling copy
+# the sword in his hand, the deaths' falling copy and the shared motions' one sheathed on his back
+PROPS = ("Vanguard_Sword", "Vanguard_Death_Sword", "SM_Vanguard_Sword_Sheathed")
 _SAVED, _MESH = {}, []
 
 

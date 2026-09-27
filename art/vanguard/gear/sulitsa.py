@@ -5,8 +5,8 @@ The CGTrader licence forbids passing the model on, so it never reaches a committ
 props keep the procedural javelin (build_vanguard.javelin), install() swaps the sulitsa onto them for the
 run, and a save handler puts the saved meshes back and removes the model's data before any save (and
 swaps the sulitsa on again after it). Each prop keeps its object, frame, parent and actions; the new mesh
-is in the same frame (origin at the grip, +Z to the point), shifted along x as far as the prop's own mesh
-was (the shield-hand bundle's spares sit 31 mm either side of the middle one).
+is in the same frame (origin at the grip, +Z to the point); the shield-hand bundle's spares, whose own
+meshes sit 31 mm either side of the middle one, sit SPREAD either side.
 
   import sulitsa            # art/vanguard/gear on sys.path
   sulitsa.install()         # before rendering; use_sulitsa.py does this as a --python pre-script
@@ -21,11 +21,17 @@ from mathutils import Matrix
 HERE = Path(__file__).resolve().parent
 MODEL = HERE / "_source" / "prepared" / "sulitsa.blend"
 KEY = "sulitsa"
-# every javelin prop: the throwing javelin, the three in the shield hand, and the deaths' falling copies
+# every javelin prop: the throwing javelin, the three in the shield hand, the deaths' falling copies and the
+# shared motions' three strapped on his back (art/shared_motions/sm_common.py)
 PROPS = ("Vanguard_Javelin_Throw", "Vanguard_Javelin_Left_A", "Vanguard_Javelin_Left_B", "Vanguard_Javelin_Left_C",
-         "Vanguard_Death_Javelin", "Vanguard_Death_Spare_b", "Vanguard_Death_Spare_c")
+         "Vanguard_Death_Javelin", "Vanguard_Death_Spare_b", "Vanguard_Death_Spare_c",
+         "SM_Vanguard_Javelin_0", "SM_Vanguard_Javelin_1", "SM_Vanguard_Javelin_2")
+# the shield-hand bundle's spares: build_vanguard set them 31 mm either side of the middle one (a 33 mm
+# procedural shaft); the sulitsa's 31 mm grip bindings, side by side at the fist, need SPREAD to clear each other
+SPREAD = 0.033
 # the model's two materials become the Vanguard's own, where the open file has them
-OWN = {"Sulitsa_Wood": "Vanguard_Javelin_Wood", "Sulitsa_Iron": "Vanguard_Weapon_Steel"}
+OWN = {"Sulitsa_Wood": "Vanguard_Javelin_Wood", "Sulitsa_Iron": "Vanguard_Weapon_Steel",
+       "Sulitsa_Leather": "Vanguard_Shield_Leather"}
 _SAVED, _MESHES = {}, {}
 
 
@@ -70,6 +76,8 @@ def install():
         own = _SAVED[name]
         xs = [v.co.x for v in own.vertices]
         xoff = round((min(xs) + max(xs)) / 2.0, 4)
+        if abs(xoff) > 1e-3:
+            xoff = SPREAD if xoff > 0 else -SPREAD
         obj.data = model(xoff)
         done[name] = xoff
     for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):

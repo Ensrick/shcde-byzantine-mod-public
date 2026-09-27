@@ -10,6 +10,12 @@ import gear_kit as gk
 
 state = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else 'walk'
 assert state in ('walk', 'run', 'idle', 'deaths')
+# With art/vanguard/gear/use_gear.py run first (the author's models), the kits are the javelin counts
+# (gear/kits.py: 3, 2, 1 and the sword at 0) and the deaths come in all four; without it, Sol's two kits.
+vg = sys.modules.get('vanguard_gear')
+if vg:
+    import kits
+KITS = kits.KITS if vg else {'javelin': 3, 'sword': 0}
 scene = c.bpy.context.scene
 review = c.HERE / 'review'
 work = c.HERE / '_work' / state
@@ -48,11 +54,15 @@ def camera(view, ortho, ppm):
 
 
 def select_action(kind, kit):
-    name = f'Vanguard_{kind.capitalize()}_{kit.capitalize()}'
+    base = 'javelin' if KITS[kit] else 'sword'
+    name = f'Vanguard_{kind.capitalize()}_{base.capitalize()}'
     c.ac.play(c.RIG,c.bpy.data.actions[name])
-    if kit == 'javelin':
+    if base == 'javelin':
         c.ac.play(c.JAVELIN,c.bpy.data.actions[name+'_Javelin_Path'])
-    c.gear(kit)
+    if vg:
+        kits.show(KITS[kit])
+    else:
+        c.gear(kit)
 
 
 def movie(paths, sizes, counts):
@@ -88,7 +98,7 @@ if state in ('walk','run','idle'):
     keys = [1,5,9,13,17,21,25,29] if state=='idle' else [1,7,13,19,25,31]
     duration = (5,) if state=='idle' else ((2,1) if state == 'walk' else (1,1))
     repeats = 1 if state=='idle' else 2
-    for kit in ('javelin','sword'):
+    for kit in KITS:
         select_action(state,kit)
         views = {'3q':{},'g1':{},'g3':{}}
         outdir = work / kit
@@ -125,16 +135,19 @@ else:
     arrow=c.bpy.data.objects['Vanguard_Death_Arrow']
     blood=c.bpy.data.objects['Vanguard_Death_Blood']
     for obj in (c.SHIELD,c.SWORD,c.JAVELIN,*c.SPARES):obj.hide_render=True
-    for kind in ('arrow','back','forward'):
-        spec=report['kinds'][kind]
+    groups=([(kind,kit) for kit in KITS for kind in ('arrow','back','forward')] if vg else
+            [(kind,None) for kind in ('arrow','back','forward')])
+    for kind,kit in groups:
+        spec=kits.death(kind,kit) if vg else report['kinds'][kind]
+        group=f'{kind}_{kit}' if vg else kind
         c.ac.play(c.RIG,c.bpy.data.actions[spec['action']])
         for obj in copies.values():obj.hide_render=True
-        for key,action_name in spec['prop_actions'].items():
+        for key,action_name in (spec['props'] if vg else spec['prop_actions']).items():
             c.ac.play(copies[key],c.bpy.data.actions[action_name])
             copies[key].hide_render=False
         arrow.hide_render=kind!='arrow'
         blood.location=spec['blood_at']
-        outdir=work/kind
+        outdir=work/group
         outdir.mkdir(exist_ok=True)
         views={'3q':{},'g1':{},'g3':{}}
         cam,size=camera('3q',4.4,130.0)
@@ -161,8 +174,8 @@ else:
         for frame,path in enumerate(allpaths,1):
             movie_paths.append(path)
             movie_counts.append(12 if frame==24 else 3)
-        manifest['kinds'][kind]={'keys':keys,'views':views,'movie_frames':81,
-                                 'slots':spec['slots'],'kit':spec['kit']}
+        manifest['kinds'][group]={'keys':keys,'views':views,'movie_frames':81,
+                                  'slots':spec['slots'],'kit':spec['kit']}
 path,frames = movie(movie_paths,size,movie_counts)
 manifest['movie'] = path
 manifest['movie_frames'] = frames
