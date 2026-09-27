@@ -437,6 +437,15 @@ foreach ($file in $art) {
     $shows = if ($gear) { "; its sources.json records gear: " + (($gear | ForEach-Object { "$($_.Model) ($($_.Path))" }) -join ', ') } else { '' }
     if (-not $entry) { $problems.Add("$key is not reviewed (SHA-256 $sha$shows); record its provenance in approved_art.json"); continue }
     if ($sha -ne $entry.Value.sha256) { $problems.Add("$key differs from its reviewed version (SHA-256 now $sha$shows)"); continue }
+    # A review may name the lowest plugin version that can load the file (for example an atlas
+    # with slots an older plugin rejects).
+    foreach ($need in @($entry.Value.requires.PSObject.Properties | Where-Object { $_ })) {
+        $infoPath = Join-Path $pluginsRoot "$($need.Name)\info.json"
+        $have = if (Test-Path -LiteralPath $infoPath) { [string](Read-Json $infoPath).Version } else { $null }
+        if (-not $have -or [version]$have -lt [version]$need.Value) {
+            $problems.Add("$key needs $($need.Name) $($need.Value) or later; this package has $(if ($have) { $have } else { 'none' })")
+        }
+    }
     # A review must list every model the renderer recorded for the atlas.
     foreach ($g in $gear) {
         if (-not $registry.PSObject.Properties[$g.Model]) { $problems.Add("$key shows gear $($g.Path) ($($g.Model)), which third_party_models.json does not know") }

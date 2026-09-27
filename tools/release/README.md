@@ -36,6 +36,11 @@ It builds from a commit, not the working tree, and changes nothing in the repo o
 - Gates, all of which fail the build:
   - every packaged picture and sound must be in `approved_art.json` with the same SHA-256 (an
     atlas through its `manifest.json`), including the editor tab and menu pictures;
+  - an entry's optional `requires` (for example `{"ByzantineUnits": "0.1.24"}`) names the lowest
+    plugin version that can load it; a package with an older plugin fails. Set it when a
+    reviewed atlas uses slots older plugins reject, such as the Vanguard's idle-clip slots
+    2428-3195 (ByzantineUnits 0.1.24 and later; 0.1.20 and older fall back to stock art). The
+    plugin's own offline checks, run by its installer, also reject slots outside its catalog;
   - an atlas's review must list every third-party model its `sources.json` records as gear;
   - every model a packaged file lists must be `verified` in `third_party_models.json`, and the
     shipped `CREDITS.md` must have its row (title, author, licence) and, where it has one, its
