@@ -67,9 +67,36 @@
       "licence": "Sketchfab Free Standard",
       "status": "verified",
       "prepared": ["art/vanguard/gear/_source/prepared/magpie.blend"],
-      "creditsRows": [["\"Magpie\"", "Tom McGrath"]],
-      "changes": "Our changes to the Magpie:",
-      "note": "Vanguard arming sword. Licence from its prepared sidecar (art/vanguard/gear/_source/prepared/magpie.json); listed by the lead among the canonical credits (2026-09-27). Its CREDITS.md row and changes list must exist before its renders ship; adjust 'changes' to the heading CREDITS.md uses."
+      "creditsRows": [["\"Magpie\"", "Tom McGrath", "Sketchfab Free Standard"]],
+      "changes": "Our changes to the Magpie sword:",
+      "note": "Vanguard arming sword. Licence from its prepared sidecar and its CREDITS.md row (3365d1a); listed by the lead among the canonical credits (2026-09-27). Its changes list was headed 'Our changes to the sword:'; varangian-gear renames it to 'Our changes to the Magpie sword:' (lead, 2026-09-27)."
+    },
+    "recurve_bow": {
+      "title": "\"Recurve Bow\" by formidabelt (CGTrader)",
+      "licence": "CGTrader Royalty Free License (No AI)",
+      "status": "verified",
+      "prepared": ["art/shared_gear/recurve_bow/_source/prepared/recurve_bow.blend"],
+      "creditsRows": [["\"Recurve Bow\"", "formidabelt", "CGTrader Royalty Free License (No AI)"]],
+      "changes": "Our changes to the recurve bow and its arrow:",
+      "note": "Sentinel bow and arrows, and the Border Rider's cavalry bow variant (art/shared_gear/recurve_bow). Licence from its prepared sidecar and its CREDITS.md row."
+    },
+    "sheffrator_helmet": {
+      "title": "\"Medieval mace, shield and helmet.\" by sheffrator (Sketchfab), the helmet",
+      "licence": "CC BY 4.0 (per its prepared sidecar)",
+      "status": "pending",
+      "prepared": ["art/cataphract/b3/gear/_source/prepared/helmet.blend"],
+      "creditsRows": [["sheffrator", "CC BY 4.0"]],
+      "changes": null,
+      "note": "Cataphract helmet. Not yet in CREDITS.md and not confirmed by the lead: set 'verified' and its changes heading once CREDITS.md has its row and 'Our changes to' list (CC BY requires both)."
+    },
+    "kite_shield": {
+      "title": "\"Kite Shield\" by mypPi (Sketchfab)",
+      "licence": "CC BY 4.0 (per its prepared sidecar)",
+      "status": "pending",
+      "prepared": ["art/vanguard/gear/_source/prepared/kite_shield.blend"],
+      "creditsRows": [["Kite Shield", "mypPi", "CC BY 4.0"]],
+      "changes": null,
+      "note": "Vanguard kite shield. Not yet in CREDITS.md and not confirmed by the lead: set 'verified' and its changes heading once CREDITS.md has its row and 'Our changes to' list (CC BY requires both)."
     },
     "sword": {
       "title": "\"High Quality Viking Sword\" (CGTrader item 650381)",

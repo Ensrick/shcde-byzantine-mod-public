@@ -8,8 +8,15 @@ README and CREDITS.md. This repo's source never goes there. Published so far: v0
 Run from the repository root; the game may stay installed but must be closed:
 
 ```
-pwsh -NoProfile -ExecutionPolicy Bypass -File tools\release\build_release.ps1 -Version 0.1.0-dev.2 [-Commit HEAD] [-PinZip <dev.1 zip>]
+pwsh -NoProfile -ExecutionPolicy Bypass -File tools\release\build_release.ps1 -Version 0.1.0-dev.2 [-Commit HEAD] [-PreviewCommit <commit>] [-PinZip <dev.1 zip>]
 ```
+
+`-PreviewCommit` builds ByzantinePreview from its own export of another commit, for example to keep
+a published ByzantinePreview while HEAD carries a newer one; each plugin's commit goes into the
+release notes. The Varangian voice pack (`runtime\preview\out\audio\VarangianVoices.dat`) is
+copied, and so ships in ByzantineUnits, only when the ByzantinePreview being built has the voice
+bridge (`src\ByzantineVoiceBridge.cs`), the only thing that plays it; the gate also fails if it
+would ship without the bridge in the packaged ByzantinePreview.dll.
 
 It builds from a commit, not the working tree, and changes nothing in the repo or the game:
 
@@ -18,7 +25,8 @@ It builds from a commit, not the working tree, and changes nothing in the repo o
   are git-ignored build outputs, so they are copied from `runtime\preview\out`.
 - `pins.json` then replaces files with their copies from an earlier published release, byte for
   byte (the release zip's SHA-256 is checked; `-PinZip` passes a local copy, otherwise it is
-  downloaded). Every atlas must then match its manifest's SHA-256.
+  downloaded). Each pin's `notes` line goes into the release notes. Every atlas must then match
+  its manifest's SHA-256.
 - A `Directory.Build.props` added to the export only sets `PathMap` and no debug information, so
   the DLLs carry no local paths and no PDB is made.
 - Each plugin's own `install.ps1` runs against a staging game root that holds copies of the game's

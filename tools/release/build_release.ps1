@@ -6,15 +6,19 @@
 
 .DESCRIPTION
     1. Exports -Commit with git archive into a new run folder under -WorkRoot (runtime\, the
-       repo-root CREDITS.md and the art files the installers and offline checks read). The unit
+       repo-root CREDITS.md and the art files the installers and offline checks read), and, when
+       -PreviewCommit names another commit, exports that one as well for ByzantinePreview (for
+       example to keep a published ByzantinePreview while HEAD has a newer one). The unit
        atlases, the Hoplite voice pack and the Border Rider's editor picture are git-ignored build
        outputs, so they are copied from this working tree's runtime\preview\out. The Border Rider
        and Lord atlases are tracked, so they come from the commit. Left out on purpose: the
-       spear-impact pack (no recorded source or licence) and the Border Rider coats.
+       spear-impact pack (no recorded source or licence) and the Border Rider coats. The
+       Varangian voice pack is copied only when the ByzantinePreview being built has the voice
+       bridge (src\ByzantineVoiceBridge.cs), because only that bridge plays it.
     2. Applies pins.json: files taken byte for byte from an earlier published release (its zip's
        SHA-256 is checked), for example a loadout whose new gear is not cleared yet. Then every
        atlas in the export must match its manifest's SHA-256.
-    3. Adds a Directory.Build.props to the export only (PathMap, no debug information), so the
+    3. Adds a Directory.Build.props to each export only (PathMap, no debug information), so the
        DLLs carry no local paths and no PDB is produced.
     4. Makes a staging game root in the run folder with copies of the game's managed assemblies,
        BepInEx core and the Script Extender's top-level files (read from -GamePath, never
@@ -41,6 +45,9 @@
 
 .PARAMETER Commit
     The commit to build. Default HEAD.
+
+.PARAMETER PreviewCommit
+    The commit ByzantinePreview is built from. Default: -Commit.
 
 .PARAMETER GamePath
     The installed game, read only: reference assemblies and the Script Extender version.
@@ -69,6 +76,7 @@
 param(
     [string]$Version = '0.1.0-dev.2',
     [string]$Commit = 'HEAD',
+    [string]$PreviewCommit,
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$WorkRoot = (Join-Path ([IO.Path]::GetTempPath()) 'shcde-byzantine-release'),
     [string]$PinZip,
@@ -184,53 +192,33 @@ $extenderInfo = Join-Path $game 'BepInEx\plugins\000shcdese\info.json'
 if (-not (Test-Path -LiteralPath $extenderInfo)) { throw "No Script Extender in $game." }
 $seVersion = (Read-Json $extenderInfo).Version
 $bepInExVersion = (Get-Item -LiteralPath (Join-Path $game 'BepInEx\core\BepInEx.dll')).VersionInfo.FileVersion
-$commitHash = (Invoke-Git @('rev-parse', '--verify', "$Commit^{commit}") | Select-Object -First 1).Trim()
+function Resolve-Commit([string]$name) { (Invoke-Git @('rev-parse', '--verify', "$name^{commit}") | Select-Object -First 1).Trim() }
+$commitHash = Resolve-Commit $Commit
+$previewHash = if ($PreviewCommit) { Resolve-Commit $PreviewCommit } else { $commitHash }
 $commitDate = [DateTimeOffset]::Parse((Invoke-Git @('show', '-s', '--format=%cI', $commitHash) | Select-Object -First 1).Trim())
 $run = Join-Path ([IO.Path]::GetFullPath($WorkRoot)) ("$tag-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 if ($run.StartsWith($game + '\', [StringComparison]::OrdinalIgnoreCase)) { throw '-WorkRoot must be outside the game folder.' }
 if (Test-Path -LiteralPath $run) { throw "Run folder already exists: $run" }
 $src = Join-Path $run 'src'
+$srcPreview = if ($previewHash -eq $commitHash) { $src } else { Join-Path $run 'src-preview' }
 $stage = Join-Path $run 'game'
 $package = Join-Path $run 'package'
 $out = Join-Path $run 'out'
 New-Item -ItemType Directory -Path $src, $stage, $package, $out -Force | Out-Null
 Write-Host "Release $tag from $commitHash ($($commitDate.ToString('yyyy-MM-dd HH:mm zzz'))) in $run"
+if ($previewHash -ne $commitHash) { Write-Host "ByzantinePreview from $previewHash." }
 
-# 1. Export the commit, then the git-ignored art from this working tree ----------------------------
+# 1. Exports: each commit's files, the git-ignored art from this working tree, the pins -----------
 $exportPaths = @('runtime', 'CREDITS.md', 'art/hoplite/audio', 'art/hoplite/actions/b4/alert.json',
     'art/hoplite/actions/b4_rest_shield/rest.json', 'art/hoplite/actions/b4_dig/dig.json')
-$tar = Join-Path $run 'export.tar'
-Invoke-Git (@('archive', '--format=tar', '-o', $tar, $commitHash, '--') + $exportPaths) | Out-Null
-& tar.exe -xf $tar -C $src
-if ($LASTEXITCODE -ne 0) { throw 'Could not unpack the export.' }
-
+$outRel = 'runtime\preview\out'
+$liveOut = Join-Path $repo $outRel
 $pinSet = Read-Json (Join-Path $PSScriptRoot 'pins.json')
 $pins = @($pinSet.pins)
 # A folder pin replaces the whole folder, so nothing of the live one is copied.
 $skipLive = @($pins | Where-Object { $_.export.EndsWith('/') } | ForEach-Object { Join-Path $repo ($_.export -replace '/', '\') })
-
-$outRel = 'runtime\preview\out'
-$liveOut = Join-Path $repo $outRel
-$snapshot = New-Object System.Collections.Generic.List[string]
 $snapshotSources = @((Join-Path $liveOut 'identity_units')) + @(Get-ChildItem -LiteralPath (Join-Path $liveOut 'units') -Directory |
     Where-Object { $_.Name -cnotin @('BorderRider', 'Lord') } | ForEach-Object { $_.FullName })
-foreach ($folder in $snapshotSources) {
-    Copy-Tree $folder (Join-Path $src (Get-Relative $repo $folder)) -Verify -Skip $skipLive
-    $snapshot.Add((Get-Relative $repo $folder))
-}
-# Loose git-ignored files: the voice pack (checked by ByzantinePreview's installer against the
-# committed WAVs) and the Border Rider's editor picture (a crop of our own render).
-foreach ($name in 'audio\HopliteVoices.dat', 'audio\HopliteVoices.json', 'units\BorderRider\button.png') {
-    $from = Join-Path $liveOut $name
-    $to = Join-Path $src "$outRel\$name"
-    New-Item -ItemType Directory -Path (Split-Path $to -Parent) -Force | Out-Null
-    Copy-Item -LiteralPath $from -Destination $to
-    if ((Get-Sha $from) -ne (Get-Sha $to)) { throw "$name changed while it was copied." }
-    $snapshot.Add("$outRel\$name")
-}
-
-# 2. Pins: files from an earlier published release, byte for byte ---------------------------------
-$pinned = New-Object System.Collections.Generic.List[string]
 if ($pins.Count -gt 0) {
     if (-not $PinZip) {
         $PinZip = Join-Path $run ([IO.Path]::GetFileName(([Uri]$pinSet.zipUrl).AbsolutePath))
@@ -238,45 +226,72 @@ if ($pins.Count -gt 0) {
         Invoke-WebRequest -Uri $pinSet.zipUrl -OutFile $PinZip -UseBasicParsing
     }
     if ((Get-Sha $PinZip) -ne $pinSet.zipSha256) { throw "$PinZip is not the published $($pinSet.release) zip (SHA-256 differs)." }
-    $pinArchive = [IO.Compression.ZipFile]::OpenRead($PinZip)
-    try {
-        foreach ($pin in $pins) {
-            $target = Join-Path $src ($pin.export -replace '/', '\')
-            $isFolder = $pin.zip.EndsWith('/')
-            if ($isFolder -and (Test-Path -LiteralPath $target)) { throw "Pinned folder $($pin.export) already holds files in the export." }
-            $entries = @($pinArchive.Entries | Where-Object {
-                if ($isFolder) { $_.FullName.StartsWith($pin.zip, [StringComparison]::Ordinal) -and $_.Name } else { $_.FullName -ceq $pin.zip } })
-            if ($entries.Count -eq 0) { throw "$($pinSet.release) has nothing at $($pin.zip)." }
-            foreach ($entry in $entries) {
-                $to = if ($isFolder) { Join-Path $target ($entry.FullName.Substring($pin.zip.Length) -replace '/', '\') } else { $target }
-                New-Item -ItemType Directory -Path (Split-Path $to -Parent) -Force | Out-Null
-                [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $to, $true)
-                $pinned.Add(($pin.export.TrimEnd('/') + $(if ($isFolder) { '/' + $entry.FullName.Substring($pin.zip.Length) } else { '' })))
+}
+
+function Copy-LiveFile([string]$root, [string]$name) {
+    $from = Join-Path $liveOut $name
+    $to = Join-Path $root "$outRel\$name"
+    New-Item -ItemType Directory -Path (Split-Path $to -Parent) -Force | Out-Null
+    Copy-Item -LiteralPath $from -Destination $to
+    if ((Get-Sha $from) -ne (Get-Sha $to)) { throw "$name changed while it was copied." }
+    "$outRel\$name"
+}
+
+function New-Export([string]$commit, [string]$root, [string[]]$paths) {
+    New-Item -ItemType Directory -Path $root -Force | Out-Null
+    $tar = Join-Path $run ('export-' + $commit.Substring(0, 10) + '.tar')
+    Invoke-Git (@('archive', '--format=tar', '-o', $tar, $commit, '--') + $paths) | Out-Null
+    & tar.exe -xf $tar -C $root
+    if ($LASTEXITCODE -ne 0) { throw 'Could not unpack the export.' }
+    $copied = New-Object System.Collections.Generic.List[string]
+    foreach ($folder in $snapshotSources) {
+        Copy-Tree $folder (Join-Path $root (Get-Relative $repo $folder)) -Verify -Skip $skipLive
+        $copied.Add((Get-Relative $repo $folder))
+    }
+    # Loose git-ignored files: the Hoplite voice pack (ByzantinePreview's installer checks it
+    # against the committed WAVs) and the Border Rider's editor picture (a crop of our own render).
+    foreach ($name in 'audio\HopliteVoices.dat', 'audio\HopliteVoices.json', 'units\BorderRider\button.png') { $copied.Add((Copy-LiveFile $root $name)) }
+
+    # Pins: files from an earlier published release, byte for byte.
+    $pinned = New-Object System.Collections.Generic.List[string]
+    if ($pins.Count -gt 0) {
+        $pinArchive = [IO.Compression.ZipFile]::OpenRead($PinZip)
+        try {
+            foreach ($pin in $pins) {
+                $target = Join-Path $root ($pin.export -replace '/', '\')
+                $isFolder = $pin.zip.EndsWith('/')
+                if ($isFolder -and (Test-Path -LiteralPath $target)) { throw "Pinned folder $($pin.export) already holds files in the export." }
+                $entries = @($pinArchive.Entries | Where-Object {
+                    if ($isFolder) { $_.FullName.StartsWith($pin.zip, [StringComparison]::Ordinal) -and $_.Name } else { $_.FullName -ceq $pin.zip } })
+                if ($entries.Count -eq 0) { throw "$($pinSet.release) has nothing at $($pin.zip)." }
+                foreach ($entry in $entries) {
+                    $to = if ($isFolder) { Join-Path $target ($entry.FullName.Substring($pin.zip.Length) -replace '/', '\') } else { $target }
+                    New-Item -ItemType Directory -Path (Split-Path $to -Parent) -Force | Out-Null
+                    [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $to, $true)
+                    $pinned.Add(($pin.export.TrimEnd('/') + $(if ($isFolder) { '/' + $entry.FullName.Substring($pin.zip.Length) } else { '' })))
+                }
+                if ($root -eq $src) { Write-Host "Pinned from $($pinSet.release): $($pin.export) ($($entries.Count) files). $($pin.reason)" }
             }
-            Write-Host "Pinned from $($pinSet.release): $($pin.export) ($($entries.Count) files). $($pin.reason)"
         }
+        finally { $pinArchive.Dispose() }
     }
-    finally { $pinArchive.Dispose() }
-}
 
-# Every atlas in the export must match its own manifest; a torn copy of an atlas that another
-# agent is rewriting fails here.
-$atlasCount = 0
-foreach ($manifestFile in (Get-ChildItem -LiteralPath (Join-Path $src $outRel) -Recurse -File -Filter 'manifest.json')) {
-    $folder = $manifestFile.DirectoryName
-    $m = Read-Json $manifestFile.FullName
-    if (-not $m.pages) { continue }
-    $label = Get-Relative $src $folder
-    foreach ($page in $m.pages) {
-        if ((Get-Sha (Join-Path $folder $page.name)) -ne $page.sha256.ToUpperInvariant()) { throw "$label\$($page.name) does not match its manifest." }
-        if ($page.mask -and (Get-Sha (Join-Path $folder $page.mask)) -ne $page.maskSha256.ToUpperInvariant()) { throw "$label\$($page.mask) does not match its manifest." }
+    # Every atlas in the export must match its own manifest; a torn copy of an atlas that another
+    # agent is rewriting fails here.
+    $atlases = 0
+    foreach ($manifestFile in (Get-ChildItem -LiteralPath (Join-Path $root $outRel) -Recurse -File -Filter 'manifest.json')) {
+        $folder = $manifestFile.DirectoryName
+        $m = Read-Json $manifestFile.FullName
+        if (-not $m.pages) { continue }
+        $label = Get-Relative $root $folder
+        foreach ($page in $m.pages) {
+            if ((Get-Sha (Join-Path $folder $page.name)) -ne $page.sha256.ToUpperInvariant()) { throw "$label\$($page.name) does not match its manifest." }
+            if ($page.mask -and (Get-Sha (Join-Path $folder $page.mask)) -ne $page.maskSha256.ToUpperInvariant()) { throw "$label\$($page.mask) does not match its manifest." }
+        }
+        if ($m.framesSha256 -and (Get-Sha (Join-Path $folder 'frames.tsv')) -ne $m.framesSha256.ToUpperInvariant()) { throw "$label\frames.tsv does not match its manifest." }
+        $atlases++
     }
-    if ($m.framesSha256 -and (Get-Sha (Join-Path $folder 'frames.tsv')) -ne $m.framesSha256.ToUpperInvariant()) { throw "$label\frames.tsv does not match its manifest." }
-    $atlasCount++
-}
-Write-Host "Exported $($exportPaths -join ', '); copied $($snapshot.Count) git-ignored art sources; $($pinned.Count) pinned files; $atlasCount atlases match their manifests."
-
-Write-Text (Join-Path $src 'Directory.Build.props') @'
+    Write-Text (Join-Path $root 'Directory.Build.props') @'
 <Project>
   <!-- Written by tools/release/build_release.ps1 into the release export only: no local paths
        and no debug information in the shipped DLLs. -->
@@ -287,6 +302,22 @@ Write-Text (Join-Path $src 'Directory.Build.props') @'
   </PropertyGroup>
 </Project>
 '@
+    Write-Host "Exported $($commit.Substring(0, 10)): $($paths -join ', '); $($copied.Count) git-ignored art sources; $($pinned.Count) pinned files; $atlases atlases match their manifests."
+    [pscustomobject]@{ Copied = $copied; Pinned = $pinned; Atlases = $atlases }
+}
+$export = New-Export $commitHash $src $exportPaths
+if ($srcPreview -ne $src) { $null = New-Export $previewHash $srcPreview @($exportPaths | Where-Object { $_ -ne 'CREDITS.md' }) }
+
+# The Varangian voice pack plays only through ByzantinePreview's voice bridge, so it ships only
+# when the ByzantinePreview being built has it.
+$voiceBridge = Test-Path -LiteralPath (Join-Path $srcPreview 'runtime\preview\src\ByzantineVoiceBridge.cs')
+$varangianVoices = $voiceBridge -and (Test-Path -LiteralPath (Join-Path $liveOut 'audio\VarangianVoices.dat'))
+if ($varangianVoices) {
+    foreach ($name in 'audio\VarangianVoices.dat', 'audio\VarangianVoices.json') { $export.Copied.Add((Copy-LiveFile $src $name)) }
+    Write-Host 'Varangian voices: included; the ByzantinePreview being built has the voice bridge.'
+}
+elseif ($voiceBridge) { Write-Host 'Varangian voices: left out; there is no VarangianVoices.dat in runtime\preview\out\audio.' }
+else { Write-Host 'Varangian voices: left out; the ByzantinePreview being built has no voice bridge.' }
 
 # 3. Staging game root: copies of what the builds and checks read, never shipped ------------------
 Copy-Tree (Join-Path $game $managedRel) (Join-Path $stage $managedRel)
@@ -299,11 +330,11 @@ Get-ChildItem -LiteralPath (Join-Path $game 'BepInEx\plugins\000shcdese') -File 
 
 # 4. Each plugin's own installer, against the staging root --------------------------------------
 & (Join-Path $src 'runtime\units\install.ps1') -GamePath $stage
-& (Join-Path $src 'runtime\preview\install.ps1') -GamePath $stage -Units @('Hoplite', 'BorderRider') -HopliteTracks $HopliteTracks
+& (Join-Path $srcPreview 'runtime\preview\install.ps1') -GamePath $stage -Units @('Hoplite', 'BorderRider') -HopliteTracks $HopliteTracks
 
 $plugins = @(
-    [pscustomobject]@{ Name = 'ByzantineUnits'; Record = Join-Path $src 'runtime\units\installed.json'; Dir = 'runtime/units' },
-    [pscustomobject]@{ Name = 'ByzantinePreview'; Record = Join-Path $src 'runtime\preview\installed.json'; Dir = 'runtime/preview' }
+    [pscustomobject]@{ Name = 'ByzantineUnits'; Record = Join-Path $src 'runtime\units\installed.json'; Dir = 'runtime/units'; Commit = $commitHash },
+    [pscustomobject]@{ Name = 'ByzantinePreview'; Record = Join-Path $srcPreview 'runtime\preview\installed.json'; Dir = 'runtime/preview'; Commit = $previewHash }
 )
 foreach ($p in $plugins) {
     $record = Read-Json $p.Record
@@ -318,7 +349,7 @@ foreach ($p in $plugins) {
     $p | Add-Member -NotePropertyName Version -NotePropertyValue $record.version
     $p | Add-Member -NotePropertyName Files -NotePropertyValue $files.Count
     $p | Add-Member -NotePropertyName Checks -NotePropertyValue $record.validation.offlineChecks
-    $p | Add-Member -NotePropertyName LastChange -NotePropertyValue ((Invoke-Git @('log', '-1', '--format=%H', $commitHash, '--', $p.Dir)) | Select-Object -First 1)
+    $p | Add-Member -NotePropertyName LastChange -NotePropertyValue ((Invoke-Git @('log', '-1', '--format=%H', $p.Commit, '--', $p.Dir)) | Select-Object -First 1)
 }
 $unitsPlugin = $plugins[0]
 $previewPlugin = $plugins[1]
@@ -335,14 +366,20 @@ $problems = New-Object System.Collections.Generic.List[string]
 $modelUse = @{}
 $art = @(Get-ChildItem -LiteralPath $pluginsRoot -Recurse -File | Where-Object { $_.Extension -ne '.dll' -and $_.Name -ne 'info.json' })
 # The identity renderer records the prepared third-party gear each atlas shows in its sources.json
-# ("gear"). The source atlas is found by its manifest's hash; each gear file maps to a registry model
-# by its prepared path, else by its recorded key.
+# ("gear", one level above the atlas folder). The source atlas is found by its manifest's hash; a
+# horse coat, a recolour, shows its base atlas's gear. Each gear file maps to a registry model by
+# its prepared path, else by its recorded registry key, else by its key.
 $sourceAtlases = @{}
-foreach ($manifestFile in (Get-ChildItem -LiteralPath (Join-Path $src $outRel) -Recurse -File -Filter 'manifest.json')) {
-    $sourceAtlases[(Get-Sha $manifestFile.FullName)] = $manifestFile.DirectoryName
+foreach ($root in @($src, $srcPreview) | Select-Object -Unique) {
+    foreach ($manifestFile in (Get-ChildItem -LiteralPath (Join-Path $root $outRel) -Recurse -File -Filter 'manifest.json')) {
+        $sourceAtlases[(Get-Sha $manifestFile.FullName)] = $manifestFile.DirectoryName
+    }
 }
 function Get-RecordedGear([string]$manifestPath) {
-    $sourceFolder = $sourceAtlases[(Get-Sha $manifestPath)]
+    $hash = Get-Sha $manifestPath
+    $base = (Read-Json $manifestPath).horseCoat.sourceAtlasSha256
+    if ($base) { $hash = $base.ToUpperInvariant() }
+    $sourceFolder = $sourceAtlases[$hash]
     if (-not $sourceFolder) { return @() }
     $sources = @((Join-Path $sourceFolder 'sources.json'), (Join-Path (Split-Path $sourceFolder -Parent) 'sources.json')) |
         Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
@@ -390,6 +427,11 @@ foreach ($file in $art) {
 foreach ($name in @($approved.PSObject.Properties.Name | Where-Object { $_ -like 'ByzantineUnits/assets/*' })) {
     if (-not (Test-Path -LiteralPath (Join-Path $pluginsRoot ($name -replace '/', '\')))) { $problems.Add("$name (reviewed editor art) is missing") }
 }
+# The Varangian voice pack plays only through ByzantinePreview's voice bridge.
+$shippedVoices = @(Get-ChildItem -LiteralPath $pluginsRoot -Recurse -File -Filter 'VarangianVoices.dat')
+$bridgeInDll = [IO.File]::ReadAllText((Join-Path $pluginsRoot 'ByzantinePreview\ByzantinePreview.dll'),
+    [Text.Encoding]::GetEncoding(28591)).Contains('ByzantineVoiceBridge')
+if ($shippedVoices -and -not $bridgeInDll) { $problems.Add('VarangianVoices.dat would ship, but the packaged ByzantinePreview has no voice bridge to play it') }
 # Each model in a shipped file: verified, and credited in the canonical CREDITS.md with its licence
 # and, where it has one, the list of our changes (CC BY requires both).
 $credits = (Get-Content -LiteralPath (Join-Path $src 'CREDITS.md') -Raw) -replace "`r`n", "`n"
@@ -460,6 +502,10 @@ $values = [ordered]@{
     ISSUES_URL = "https://github.com/$buildsRepo/issues"
     EXTRA_TEST_STEPS = $(if ($extraSteps) { ($extraSteps -join "`n") + "`n" } else { '' })
     TEAM_COLOUR_NOTE = $teamNote
+    VOICE_TEST = $(if ($varangianVoices) { "8. Hoplites and Varangians: listen for their new voice lines when you select them and give orders.`n   Stock Pikemen and Swordsmen keep their normal voices." }
+        else { "8. Hoplites: listen for their new voice lines when you select them and give orders. Stock Pikemen`n   keep their normal voices." })
+    VOICE_NOTE = $(if ($varangianVoices) { "Only the Hoplite and the Varangian have their own voices; the other units still use their stock`n  unit's voice. Neither has a victory line yet, and the Hoplite's ladder lines are unverified." }
+        else { "Only the Hoplite has its own voice; the other units still use their stock unit's voice. The`n  Hoplite has no victory line, and its ladder lines are unverified." })
     MODEL_CREDIT = $(if ($thirdParty) { ', and some weapons and shields from models by other artists' } else { '' })
     CHANGES = $(if (Test-Path -LiteralPath $changesFile) { "## Changes in $tag`n`n" + ((Get-Content -LiteralPath $changesFile -Raw) -replace "`r`n", "`n").Trim() + "`n`n" } else { '' })
 }
@@ -571,9 +617,9 @@ $notes.Add('Dev build for volunteer testers, unverified in game.')
 $notes.Add('')
 $notes.Add('| Plugin | Version | Built from commit |')
 $notes.Add('|---|---|---|')
-foreach ($p in $plugins) { $notes.Add("| $($p.Name) | $($p.Version) | ``$commitHash`` |") }
+foreach ($p in $plugins) { $notes.Add("| $($p.Name) | $($p.Version) | ``$($p.Commit)`` |") }
 $notes.Add('')
-foreach ($pin in $pins) { $notes.Add("- Taken unchanged from $($pinSet.release): ``$($pin.export)``. $($pin.reason)") }
+foreach ($line in @($pins | ForEach-Object { if ($_.notes) { $_.notes } else { $_.reason } } | Select-Object -Unique)) { $notes.Add("- $line") }
 $notes.Add("- Needs BepInEx 5 and the SHCDE Script Extender $seVersion. Install, test and bug-report steps are in the README.")
 $notes.Add('- Byzantine units are placed in the Map Editor only; the Imperial Garrison is not in this build.')
 $notes.Add("- Third-party models and their licences: see CREDITS.md.")
@@ -589,10 +635,10 @@ Write-Text (Join-Path $out 'RELEASE_NOTES.md') (($notes -join "`n") + "`n")
 
 $info = [ordered]@{
     release = $tag; zip = $zipName; zipBytes = $zipBytes; zipSha256 = $zipSha; files = $packaged.Count; unpackedBytes = $unpackedBytes
-    commit = $commitHash; commitDate = $commitDate.ToString('o'); scriptExtender = $seVersion; bepInEx = $bepInExVersion
-    plugins = @($plugins | ForEach-Object { [ordered]@{ name = $_.Name; version = $_.Version; files = $_.Files; lastChange = $_.LastChange; offlineChecks = $_.Checks } })
-    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; readmeInZip = $ReadmeName; creditsInZip = $CreditsName
-    liveArtCopied = @($snapshot); pinnedFrom = $(if ($pins) { $pinSet.release } else { $null }); pinnedFiles = @($pinned); atlasesVerified = $atlasCount
+    commit = $commitHash; previewCommit = $previewHash; commitDate = $commitDate.ToString('o'); scriptExtender = $seVersion; bepInEx = $bepInExVersion
+    plugins = @($plugins | ForEach-Object { [ordered]@{ name = $_.Name; version = $_.Version; commit = $_.Commit; files = $_.Files; lastChange = $_.LastChange; offlineChecks = $_.Checks } })
+    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; varangianVoices = $varangianVoices; readmeInZip = $ReadmeName; creditsInZip = $CreditsName
+    liveArtCopied = @($export.Copied); pinnedFrom = $(if ($pins) { $pinSet.release } else { $null }); pinnedFiles = @($export.Pinned); atlasesVerified = $export.Atlases
     reviewedArtFiles = $art.Count; models = [ordered]@{}; teamColour = @($teamColour | ForEach-Object { [ordered]@{ atlas = $_.Atlas; red = $_.Red; manifest = $_.Manifest } })
     leftOut = @('SpearAudio\SpearImpacts.dat', 'units\BorderRider\coats', 'StrongholdStaticPreview')
 }

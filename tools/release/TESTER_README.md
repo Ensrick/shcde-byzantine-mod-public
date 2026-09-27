@@ -77,8 +77,7 @@ The zip also places this file, `{{README_NAME}}`, and `{{CREDITS_NAME}}` in the 
 7. Play the map and give the Byzantine units orders: walk, run, fight, use ladders and dig moats
    where the stock unit can, and let some die. Check that every animation shows the Byzantine art,
    faces the right way, and has no flicker or stock frames mixed in.
-8. Hoplites: listen for their new voice lines when you select them and give orders. Stock Pikemen
-   keep their normal voices.
+{{VOICE_TEST}}
 {{EXTRA_TEST_STEPS}}
 A small separate panel on the troop tabs has a **Cheer** button. It is a development tool: for a
 few seconds, idle Hoplites, Sentinels, Cataphracts and Varangians (and some stock units) play
@@ -96,8 +95,7 @@ their victory animation, so that art can be checked.
 - The new tab's position and look have not been checked against the real game screen, at any
   resolution.
 - {{TEAM_COLOUR_NOTE}}
-- Only the Hoplite has its own voice; the other units still use their stock unit's voice. The
-  Hoplite has no victory line, and its ladder lines are unverified.
+- {{VOICE_NOTE}}
 - Multiplayer is untested; please test in single player only. The Hoplite voices are switched off
   in multiplayer.
 - These log lines are expected in this build: `Optional spear impacts unavailable; native combat
