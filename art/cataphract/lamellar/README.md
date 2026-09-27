@@ -41,6 +41,9 @@ base atlas and four horse-coat atlases already built:
 ```powershell
 # For the current Quaternius production source:
 pwsh -NoProfile -File art/cataphract/lamellar/run_lamellar_masks.ps1
+py -3.13 art/cataphract/lamellar/check_lamellar_masks.py `
+  --raw runtime/preview/out/cataphract/raw `
+  --masks runtime/preview/out/cataphract/lamellar_masks
 py -3.13 art/cataphract/lamellar/recolor_lamellar.py build `
   --coats runtime/preview/out/identity_units/Cataphract/coats `
   --raw runtime/preview/out/cataphract/raw `
@@ -62,6 +65,8 @@ recipe changes; an old pass is rejected by the compositor. Each gold manifest
 records the SHA256 of its source steel manifest and the exact material-ID,
 mask-renderer, and recolor scripts. The checker rejects stale or copied steel
 art even if it sits under `gold/coats`.
+The material-mask checker can also validate one sealed block before the full
+render finishes: add `--blocks deathA` (or another block name).
 Both family A mace and family B lance slots are inside each gold atlas, with
 their existing shared death slots.
 
