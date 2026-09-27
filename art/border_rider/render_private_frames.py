@@ -309,7 +309,10 @@ def main():
             HERE / "_work" / "coat_mask_smoke" / mode if coat_pass else \
             HERE / "_work" / "private_smoke_final" / mode
     root = proof if limit else (HERE / "_work" / "coat_masks" if coat_pass else OUT)
-    writer = FrameWriter(root, limit, size, mask_pass=mask_pass, coat_pass=coat_pass)
+    # A coat rebuild must not silently reuse an ID mask after the model,
+    # animation, camera or shield/tack geometry has changed.
+    writer = FrameWriter(root, limit, size, resume=not coat_pass,
+                         mask_pass=mask_pass, coat_pass=coat_pass)
     try:
         if mode == "mounted":
             mounted(writer)

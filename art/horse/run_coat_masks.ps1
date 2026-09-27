@@ -34,6 +34,6 @@ if ($Unit -eq 'Border') {
     $blend = 'art\outfits\outfit_cataphract.blend'
     $script = 'art\horse\render_cataphract_coat_masks.py'
     Invoke-CoatBlender 'cat_movement' $blend $script @('--blocks','walk_A','walk_B','gallop_A','gallop_B',
-        'idle_A','idle_B','celebrate_A','celebrate_B','melee_A','melee_B','--resume')
-    Invoke-CoatBlender 'cat_deaths' $blend $script @('--blocks','deathA','deathB','--resume')
+        'idle_A','idle_B','celebrate_A','celebrate_B','melee_A','melee_B')
+    Invoke-CoatBlender 'cat_deaths' $blend $script @('--blocks','deathA','deathB')
 }

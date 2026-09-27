@@ -49,6 +49,8 @@ pwsh -NoProfile -File runtime/units/install.ps1 -DryRun
 The Border mask pass renders **1,552** frames and the Cataphract pass **2,080**.
 The source `.blend` files and poses are those of the existing sprite pipeline;
 the mask uses the *same camera, frame, facing, and slot* as each beauty frame.
+Each explicit mask run overwrites its prior ID frames so later model, pose, or
+camera edits cannot silently reuse stale masks.
 `coat_mask.py` marks `Main`, `Main_Dark`, and `Main_Light` with separate RGB
 IDs. Lower-leg polygons are selected from the four `*LowerLeg.*` vertex groups
 and given a fourth ID. All other materials render black in the ID pass. This
