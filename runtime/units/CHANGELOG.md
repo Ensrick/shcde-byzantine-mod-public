@@ -1,5 +1,18 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.9 (2026-09-26)
+
+- Art picked up from carrier-measure's rebuilds (48975db8), now with the shared moat digging,
+  ladder climb and ladder fall:
+  - Vanguard from `identity_units/Vanguard` (was `units/Vanguard`): 2,392 frames + 512
+    in-betweens, every block complete.
+  - Sentinel: 1,623 frames + 256 in-betweens, every block complete; the shared ladder fall
+    replaces the earlier one at 984-1047.
+  Every animation block of all six units' carriers now has our art.
+- Also carries Sol's editor-tab follow-up 3d38c5f (restore native troop visibility, expose menu
+  availability), which landed after 0.1.8 without a version bump; see `EDITOR_MENU.md`.
+- No code change of mine. Dry run only; not installed, not tested in game.
+
 ## 0.1.8 (2026-09-26)
 
 - Sentinel celebrate: request 643 in state 7 (pair 3's end-of-pass request, also pair 0's phase 1)
