@@ -18,9 +18,9 @@ The author narrowed this Codex work to these three subjects on 2026-09-26. Claud
 ## Custom Lord
 
 - **Rough source:** six actions on the CC0 shared humanoid, an imperial outfit, slim sheath and gorget, and a grounded defeat. The approved atlas camera is 72 px/m at a fixed (128,80) ground pivot. Its fall is narrower than the native Lord's and needs game-size review.
-- **Runtime boundary:** a ninth Options portrait chooses a private appearance for the exact player Lord; four complete custom-AI package keys may select it for exact AI Lords. Native LordType values 0–7 and all stock Lord GM files are untouched. Multiplayer player selection remains stock.
+- **Runtime boundary:** a ninth portrait in pregame single-player Options chooses a private appearance for the exact player Lord; the game's Lord grid is hidden during simulation. Four complete custom-AI package keys may select it for exact AI Lords. Native LordType values 0–7 and all stock Lord GM files are untouched. Multiplayer player selection remains stock.
 - **Staged, not installed:** the full 1,936-slot private atlas and 60×60 Options portrait pass exact source/pixel/pivot/page checks. The portrait matches raw atlas slot 307 pixel-for-pixel. The source route builds and its focused 95 checks pass. The locked Scribe Options tile now preserves a Byzantine choice, stock portrait hover names remain visible, multiplayer stock choices preserve the saved single-player Byzantine preference, and the installer rejects a Lord portrait without the required body atlas.
-- **Still open:** live UI, save/load, player switching, AI-key, and animation review. No Lord art is installed.
+- **Still open:** pregame UI, save/load persistence, native Lord appearance trials, AI-key, and animation review. No Lord art is installed.
 
 ## Working rule
 

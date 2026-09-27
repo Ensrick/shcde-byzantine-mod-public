@@ -46,8 +46,8 @@ namespace ByzantinePreview
         internal bool PlayerSelected => playerChoice.Value;
 
         /// <summary>
-        /// Called by the Byzantine tile in the ordinary Lord Options section. Native choice 0-7
-        /// remains untouched. Existing single-player Lords update by exact global ID as well.
+        /// Called by the Byzantine tile in the pregame Lord Options section. Native choice 0-7
+        /// remains untouched. The guarded refresh also supports internal changes during a match.
         /// </summary>
         internal void SelectByzantine()
         {
@@ -182,8 +182,9 @@ namespace ByzantinePreview
         }
 
         /// <summary>
-        /// Options changes take effect on a live single-player Lord, matching native tiles'
-        /// immediate appearance update. A reload still uses its own saved exact tag.
+        /// If an internal caller changes the choice during a match, update the live
+        /// single-player Lord by exact ID. Native Options hides its Lord grid during
+        /// simulation; a reload uses its own saved exact tag.
         /// </summary>
         private unsafe void RefreshLocalLordChoice()
         {

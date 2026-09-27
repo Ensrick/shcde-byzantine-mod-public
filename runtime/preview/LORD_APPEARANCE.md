@@ -23,12 +23,20 @@ unit after the stock draw.
 - [LordOptionsSelector.cs](src/LordOptionsSelector.cs) adds a ninth
   **Byzantine** 60×60 button in the unused centre cell of the existing Options
   Lord portrait grid. Its image is cropped from our own native-size Lord sprite;
-  `BYZ` text is the fallback if the portrait is absent. Clicking it saves
-  the BepInEx player preference and can update a live single-player Lord by
-  exact identity. A successful click on any of the eight native Lord choices
-  clears the private choice after the game's usual LordType action. The button is hidden
-  in multiplayer until appearance choice can be synchronized across clients.
-  Its Noesis styling and position still need visual review in game.
+  `BYZ` text is the fallback if the portrait is absent. The game shows this
+  grid in pregame single-player Options and collapses it while a simulation is
+  running. Clicking the tile saves the BepInEx player preference for the next
+  Lord creation; a saved game's exact Lord tag is persisted separately. A
+  successful click on any of the eight native Lord choices clears the private
+  choice after the game's usual LordType action. The button is hidden in
+  multiplayer until appearance choice can be synchronized across clients.
+  The installed XAML leaves the centre of the second row open at the chosen
+  position; its Noesis styling still needs visual review in game.
+
+  In the installed Script Extender 2.10.4 UI, the parent grid binds to
+  `OptionsMPLordVis`. `HUD_Options` collapses it when `SimRunning` or the
+  multiplayer Options screen is active. The native portraits send the eight
+  hover-name commands on `MouseEnter` and `-1000` on `MouseLeave`.
 
   The native Scribe tile is locked until newsletter signup. Opening its signup
   prompt does not change LordType and must leave a Byzantine choice selected;
@@ -94,26 +102,38 @@ stock 153 px is a rough-art difference, not a missing frame.
 The Options route preserves stock portrait hover names while Byzantine is selected;
 leaving a stock portrait restores the Byzantine label. A successful stock choice
 clears the private choice only in single-player. Multiplayer keeps its stock Lord
-selection and does not erase the saved single-player Byzantine preference.
+selection and does not erase the saved single-player Byzantine preference. The
+internal exact-ID refresh can restyle a live single-player Lord if an internal
+caller changes the choice, but the native Options page does not expose its Lord
+grid during a running simulation.
 
-Before release, a local in-game QA pass still needs to check:
+After an author-approved install, confirm the log reports the complete 1,936-frame
+Lord route, then run this local in-game QA sequence:
 
-1. In single-player Options, the 60×60 ninth tile and selection styling; hover all
-   eight stock portraits and confirm their names appear, then the Byzantine name
-   returns on pointer leave. Clicking the locked Scribe tile should open its prompt
-   without clearing the Byzantine appearance.
-2. Switch between Byzantine and each native Lord type 0–7 while a stock AI Lord
-   is visible. Only the exact player Lord should change. Inspect movement, guard,
-   greeting, melee, and death at game size, including scale and ground pivot.
-3. Save with Byzantine selected, switch to native, and reload; then save with native
-   selected, switch to Byzantine, and reload. Each save must restore its own exact
-   appearance. Starting a fresh map must not inherit a prior Lord global ID.
+1. Before starting a single-player match, open Options and inspect the 60×60
+   ninth tile and selection styling. Hover all eight stock portraits: their names
+   should appear, then Byzantine should return on pointer leave. Clicking the
+   locked Scribe tile should open its prompt without clearing Byzantine.
+2. In separate pregame trials, choose each available native Lord type 0–7 and
+   then the Byzantine tile before starting the match. Unlock Scribe before its
+   native-type trial; otherwise use its locked-prompt test in step 1. With a
+   stock AI Lord present, only the player's exact Lord should use private art.
+   Inspect movement, guard, greeting, melee, and death at game size, including
+   scale and ground pivot.
+   In running-game Options the native Lord grid and ninth tile should be absent.
+3. Start a match with Byzantine selected and save it. Return to the frontend,
+   choose a native Lord, then reload that save: its exact tagged Lord should
+   return Byzantine. In a separate stock-Lord match, save, return to the
+   frontend and choose Byzantine, then reload: the stock save should stay stock.
+   A fresh map must not inherit either previous Lord's global ID.
 4. Register each of the four exact local AI keys above alongside an unrelated stock
    AI and verify only the matching AI Lords draw private art through save/reload.
    A different key must retain stock art. The current route does not infer workshop
    prefixes.
-5. In multiplayer Options, the Byzantine tile must be absent and a native Lord
-   choice must not clear the stored single-player Byzantine preference.
+5. Open multiplayer Options: the native Lord grid and Byzantine tile should
+   both be absent. Return to pregame single-player Options and confirm the
+   Byzantine preference is still selected. If another multiplayer UI path
+   exposes a native Lord command, it must not clear that preference.
 
 The Lord atlas and UI changes remain staged, not installed or live-approved.
 The [carrier analysis](../../art/hoplite/CARRIER_LORD.md) also lists game-mode

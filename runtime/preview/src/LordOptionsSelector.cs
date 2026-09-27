@@ -10,9 +10,9 @@ using System.Reflection;
 namespace ByzantinePreview
 {
     /// <summary>
-    /// A ninth, project-owned tile on the existing Options Lord page. It never sends a new
-    /// native LordType value: 0-7 remain the engine's values and the private appearance route
-    /// decides which exact Lord renderer gets Byzantine art.
+    /// A ninth, project-owned tile on the pregame Options Lord page. The native grid is hidden
+    /// during a simulation. This tile never sends a new LordType value: 0-7 remain the engine's
+    /// values and the private appearance route decides which exact Lord gets Byzantine art.
     ///
     /// The own-art portrait occupies the unused centre position in the native 60x60 Lord grid.
     /// Its placement and visual style still need in-game QA.
