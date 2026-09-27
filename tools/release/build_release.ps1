@@ -210,7 +210,11 @@ if ($previewHash -ne $commitHash) { Write-Host "ByzantinePreview from $previewHa
 
 # 1. Exports: each commit's files, the git-ignored art from this working tree, the pins -----------
 $exportPaths = @('runtime', 'CREDITS.md', 'art/hoplite/audio', 'art/hoplite/actions/b4/alert.json',
-    'art/hoplite/actions/b4_rest_shield/rest.json', 'art/hoplite/actions/b4_dig/dig.json')
+    'art/hoplite/actions/b4_rest_shield/rest.json', 'art/hoplite/actions/b4_dig/dig.json',
+    'art/cataphract/lamellar/check_gold_atlases.py',
+    'art/cataphract/lamellar/recolor_lamellar.py',
+    'art/cataphract/lamellar/render_lamellar_masks.py',
+    'art/cataphract/lamellar/material_mask.py')
 $outRel = 'runtime\preview\out'
 $liveOut = Join-Path $repo $outRel
 $pinSet = Read-Json (Join-Path $PSScriptRoot 'pins.json')

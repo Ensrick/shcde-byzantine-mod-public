@@ -74,6 +74,12 @@ The Imperial Garrison currently charges one mace and one metal armour for either
 Shield iconography can later be added as a separate field on `CataphractAppearance` with a new save
 version; it does not change this 56-card distribution.
 
+Gold atlases carry the SHA-256 of their steel coat manifest and of the three mask/compositor recipe
+scripts. The offline units check rejects missing or stale proof, and the installer runs
+`art/cataphract/lamellar/check_gold_atlases.py` before planning gold files. That checker compares
+the pixels against steel, including unchanged alpha and team masks, so a copied steel atlas cannot
+masquerade as gold.
+
 ### Celebrate corrections (src/SlotRemap.cs)
 
 Two carriers ask for celebrate frames that miss our authored layout. Each correction applies only

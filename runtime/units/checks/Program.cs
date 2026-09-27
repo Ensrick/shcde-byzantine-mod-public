@@ -68,7 +68,7 @@ internal static class Program
         if (File.Exists(built)) CheckBuiltAssembly(built, new[] { managed, extender, core }, version);
         else Fail("built plugin not found: " + built);
         CheckSourceGuards(units);
-        CheckArt(artRoot, layout);
+        CheckArt(artRoot, layout, units);
         VoiceChecks.Check(game, units, artRoot, layout, Report);
 
         Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
@@ -684,7 +684,7 @@ internal static class Program
 
     // 5. Art -----------------------------------------------------------------------------------------
 
-    private static void CheckArt(string artRoot, string layout)
+    private static void CheckArt(string artRoot, string layout, string units)
     {
         int found = 0;
         foreach (UnitVariant v in UnitCatalog.Variants)
@@ -717,7 +717,11 @@ internal static class Program
                 VerifiedAtlas verified = AtlasManifest.ReadVerified(atlas, v);
                 AtlasManifest m = verified.Manifest;
                 CrossCheckJson(atlas, m, v);
-                if (v.DisplayName == "Cataphract") CheckCataphractCoats(atlas, v, m);
+                if (v.DisplayName == "Cataphract")
+                {
+                    CheckCataphractCoats(atlas, v, m);
+                    CheckCataphractGold(atlas, v, m, Path.GetFullPath(Path.Combine(units, "..", "..")));
+                }
                 var normal = new SortedSet<int>(verified.Frames.Where(f => !f.Alternate).Select(f => f.Slot));
                 int alternate = verified.Frames.Count(f => f.Alternate);
                 int cursorIdle = EditorGhostFrame.IdleSlot(v);
@@ -787,6 +791,89 @@ internal static class Program
                 Report(same, $"Cataphract {name}: verified atlas with exact slot table and team masks");
             }
             catch (Exception ex) { Fail($"Cataphract {name}: {ex.Message}"); }
+        }
+    }
+
+    private static readonly (string Field, string Path)[] GoldRecipes =
+    {
+        ("materialIdPass", "art/cataphract/lamellar/material_mask.py"),
+        ("maskRenderer", "art/cataphract/lamellar/render_lamellar_masks.py"),
+        ("compositor", "art/cataphract/lamellar/recolor_lamellar.py")
+    };
+
+    private static bool ValidGoldMetadata(JsonElement manifest, string steelManifestHash, string recipeRoot)
+    {
+        try
+        {
+            JsonElement lamellar = manifest.GetProperty("lamellar");
+            if (lamellar.GetProperty("finish").GetString() != "gold" ||
+                lamellar.GetProperty("sourceAtlasSha256").GetString() != steelManifestHash ||
+                lamellar.GetProperty("changedRgbPixels").GetInt32() <= 10000) return false;
+            foreach ((string field, string path) in GoldRecipes)
+            {
+                string script = Path.Combine(recipeRoot, path.Replace('/', Path.DirectorySeparatorChar));
+                if (lamellar.GetProperty(field).GetString() != path ||
+                    lamellar.GetProperty(field + "Sha256").GetString() != AtlasManifest.Sha256(File.ReadAllBytes(script)))
+                    return false;
+            }
+            return true;
+        }
+        catch (Exception) { return false; }
+    }
+
+    private static void CheckCataphractGold(string baseAtlas, UnitVariant variant, AtlasManifest original, string recipeRoot)
+    {
+        string root = Path.GetDirectoryName(baseAtlas);
+        string coatRoot = Path.Combine(root, "coats");
+        string goldRoot = Path.Combine(root, "gold", "coats");
+        string steelBay = Path.Combine(coatRoot, "Bay", "body_knight", "manifest.json");
+        if (File.Exists(steelBay))
+        {
+            byte[] steelBytes = File.ReadAllBytes(steelBay);
+            using JsonDocument steelJson = JsonDocument.Parse(steelBytes);
+            Report(!ValidGoldMetadata(steelJson.RootElement, AtlasManifest.Sha256(steelBytes), recipeRoot),
+                "Cataphract: a copied steel coat atlas is rejected as gold");
+        }
+        if (!Directory.Exists(goldRoot))
+        {
+            Console.WriteLine("INFO Cataphract: no optional gold lamellar atlases.");
+            return;
+        }
+        if (!Directory.Exists(coatRoot)) { Fail("Cataphract gold atlases require all four steel coats."); return; }
+        string[] names = { "Bay", "Black", "IronGrey", "Chestnut" };
+        Report(Directory.GetDirectories(goldRoot).Length == names.Length,
+            "Cataphract gold set has exactly four horse-coat folders");
+        foreach (string name in names)
+        {
+            string steel = Path.Combine(coatRoot, name, "body_knight");
+            string gold = Path.Combine(goldRoot, name, "body_knight");
+            try
+            {
+                byte[] steelManifestBytes = File.ReadAllBytes(Path.Combine(steel, "manifest.json"));
+                AtlasManifest steelManifest = AtlasManifest.ReadVerified(steel, variant).Manifest;
+                VerifiedAtlas verified = AtlasManifest.ReadVerified(gold, variant);
+                AtlasManifest m = verified.Manifest;
+                using JsonDocument steelJson = JsonDocument.Parse(steelManifestBytes);
+                using JsonDocument goldJson = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(gold, "manifest.json")));
+                bool metadata = ValidGoldMetadata(goldJson.RootElement, AtlasManifest.Sha256(steelManifestBytes), recipeRoot);
+                bool same = metadata && JsonElement.DeepEquals(
+                    steelJson.RootElement.GetProperty("horseCoat"), goldJson.RootElement.GetProperty("horseCoat")) &&
+                    m.FramesSha256 == steelManifest.FramesSha256 && m.FramesSha256 == original.FramesSha256 &&
+                    m.Normal == steelManifest.Normal && m.Alternate == steelManifest.Alternate &&
+                    m.TeamColour == steelManifest.TeamColour && m.Pages.Count == steelManifest.Pages.Count;
+                bool changedPage = false;
+                for (int i = 0; same && i < m.Pages.Count; i++)
+                {
+                    ManifestPage page = m.Pages[i], source = steelManifest.Pages[i];
+                    same &= page.Name == source.Name && page.Mask == source.Mask &&
+                        page.Width == source.Width && page.Height == source.Height &&
+                        page.MaskSha256 == source.MaskSha256;
+                    changedPage |= page.Sha256 != source.Sha256;
+                }
+                Report(same && changedPage,
+                    $"Cataphract gold {name}: verified source hash, recipe hashes, changed art, slots and team masks");
+            }
+            catch (Exception ex) { Fail($"Cataphract gold {name}: {ex.Message}"); }
         }
     }
 

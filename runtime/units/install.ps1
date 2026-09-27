@@ -68,7 +68,11 @@ $artRoot = if ($ArtRoot) { [IO.Path]::GetFullPath($ArtRoot).TrimEnd('\') } else 
 if (-not $DryRun -and $artRoot -ne (Join-Path $repo 'runtime\preview\out')) { throw '-ArtRoot is for dry runs only.' }
 
 # 0. The build source: a clean export of HEAD, unless this script already runs from one -----------
-$exportPaths = @('runtime/units', 'runtime/shared', 'runtime/preview/src')
+$exportPaths = @('runtime/units', 'runtime/shared', 'runtime/preview/src',
+    'art/cataphract/lamellar/check_gold_atlases.py',
+    'art/cataphract/lamellar/recolor_lamellar.py',
+    'art/cataphract/lamellar/render_lamellar_masks.py',
+    'art/cataphract/lamellar/material_mask.py')
 $exportRoot = $null
 $commit = $null
 $liveChanges = @()
@@ -247,16 +251,42 @@ if ($cat -and $cover[$cat.Index].Status -eq 'art' -and $cat.Source -ne '-') {
     }
     $goldRoot = Join-Path $catSource 'gold\coats'
     if (Test-Path -LiteralPath $goldRoot) {
+        if (-not (Test-Path -LiteralPath $coatRoot)) { throw 'Cataphract gold art requires the four steel coat atlases.' }
+        $recipeRoot = Split-Path (Split-Path $source -Parent) -Parent
+        $goldChecker = Join-Path $recipeRoot 'art\cataphract\lamellar\check_gold_atlases.py'
+        if (-not (Test-Path -LiteralPath $goldChecker)) { throw "Cataphract gold checker is missing: $goldChecker" }
+        $goldCheck = Invoke-Native 'py' @('-3.13', $goldChecker, '--coats', $coatRoot, '--gold', $goldRoot)
+        if ($goldCheck.ExitCode -ne 0 -or $goldCheck.Output -notmatch 'GOLD CATAPHRACT ATLAS CHECKS PASSED') {
+            throw "Cataphract gold art failed pixel/alpha/source validation:`n$($goldCheck.Output)"
+        }
+        $goldRecipes = @(
+            [pscustomobject]@{ Field = 'materialIdPass'; Path = 'art/cataphract/lamellar/material_mask.py' },
+            [pscustomobject]@{ Field = 'maskRenderer'; Path = 'art/cataphract/lamellar/render_lamellar_masks.py' },
+            [pscustomobject]@{ Field = 'compositor'; Path = 'art/cataphract/lamellar/recolor_lamellar.py' }
+        )
         foreach ($coat in @('Bay','Black','IronGrey','Chestnut')) {
             $atlas = Join-Path $goldRoot "$coat\body_knight"
             if (-not (Test-Path -LiteralPath $atlas)) { throw "Cataphract gold set is incomplete: $coat is missing." }
             $manifest = Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json
+            $steelManifest = Join-Path $coatRoot "$coat\body_knight\manifest.json"
             if ($manifest.unit -cne 'Cataphract' -or $manifest.file -cne 'body_knight' -or
                 $manifest.horseCoat.name -cne $coat -or
+                $manifest.lamellar.finish -cne 'gold' -or
+                $manifest.lamellar.sourceAtlasSha256 -cne (Get-Sha $steelManifest) -or
+                [int]$manifest.lamellar.changedRgbPixels -le 10000 -or
                 [int]$manifest.frames -ne [int]$baseManifest.frames -or
                 $manifest.framesSha256 -cne $baseManifest.framesSha256 -or
                 @($manifest.pages).Count -ne @($baseManifest.pages).Count) {
                 throw "Cataphract gold $coat differs from the exact base slot table."
+            }
+            foreach ($recipe in $goldRecipes) {
+                $field = $recipe.Field
+                $hashField = $field + 'Sha256'
+                $script = Join-Path $recipeRoot ($recipe.Path -replace '/', '\')
+                if ($manifest.lamellar.$field -cne $recipe.Path -or
+                    $manifest.lamellar.$hashField -cne (Get-Sha $script)) {
+                    throw "Cataphract gold $coat has a stale or missing $field recipe hash."
+                }
             }
             for ($i = 0; $i -lt @($manifest.pages).Count; $i++) {
                 $page = $manifest.pages[$i]
