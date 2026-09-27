@@ -101,11 +101,11 @@
     "iedalton_axe": {
       "title": "\"Basic Medieval Axe\" by iedalton (Sketchfab)",
       "licence": "CC BY 4.0",
-      "status": "pending",
-      "prepared": [],
-      "creditsRows": [["Basic Medieval Axe", "iedalton", "CC BY 4.0"]],
-      "changes": null,
-      "note": "Sentinel hand axe, Sketchfab model 70cb38e6c10d492896218f0886dcd263. Licence CC BY 4.0 confirmed by the lead through the Sketchfab API (2026-09-27). Add its prepared path, then set 'verified' and its changes heading once sentinel-bow adds its CREDITS.md row and 'Our changes to' list (the lead's condition)."
+      "status": "verified",
+      "prepared": ["art/sentinel/gear/_source/prepared/basic_medieval_axe.blend"],
+      "creditsRows": [["\"Basic Medieval Axe\"", "iedalton", "CC BY 4.0"]],
+      "changes": "Our changes to iedalton's axe:",
+      "note": "Sentinel hand axe, Sketchfab model 70cb38e6c10d492896218f0886dcd263 (sidecar key basic_medieval_axe). Licence CC BY 4.0 confirmed by the lead through the Sketchfab API (2026-09-27); credited with its changes list in CREDITS.md (aed0f63), the lead's condition for 'verified'."
     },
     "sword": {
       "title": "\"High Quality Viking Sword\" (CGTrader item 650381)",
