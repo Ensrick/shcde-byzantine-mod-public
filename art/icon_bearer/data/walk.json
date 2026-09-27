@@ -2,14 +2,14 @@
  "schema": "icon_bearer_state/1",
  "state": "walk",
  "rig": "Shared_Humanoid_CC0_Rig",
- "base": "outfit_icon_bearer.blend",
+ "base": "outfit_icon_bearer_brass.blend",
  "finger_policy": "left hand: the B3 power grip mirrored; right hand: 30 % of the way to it (relaxed)",
  "digit_pose_wxyz": {
   "index_01_l": [
-   0.862152874,
-   -0.080185562,
-   -0.008279547,
-   -0.500194132
+   0.999751985,
+   0.005646712,
+   -0.021541066,
+   -0.000219183
   ],
   "index_01_r": [
    0.996716022,
@@ -18,10 +18,10 @@
    0.019574277
   ],
   "index_02_l": [
-   0.6791991,
-   -0.149256453,
-   -0.709564328,
-   -0.11370866
+   0.999761045,
+   -0.007453848,
+   0.001277611,
+   -0.020510988
   ],
   "index_02_r": [
    0.999691665,
@@ -30,10 +30,10 @@
    0.002729508
   ],
   "index_03_l": [
-   0.618628025,
-   -0.479727715,
-   -0.284290284,
-   -0.553479671
+   0.99976474,
+   0.005621474,
+   0.020649392,
+   -0.003544679
   ],
   "index_03_r": [
    0.999686241,
@@ -42,22 +42,22 @@
    -0.004962832
   ],
   "index_04_leaf_l": [
-   0.466647506,
-   -0.829305649,
-   4.056e-06,
-   0.307395309
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "index_04_leaf_r": [
-   0.912623703,
-   0.394813895,
-   -1.696e-06,
-   0.105997026
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "middle_01_l": [
-   0.859055459,
-   -0.056096718,
-   0.044568781,
-   -0.506843686
+   0.99975282,
+   0.005683128,
+   -0.021494327,
+   -0.000282328
   ],
   "middle_01_r": [
    0.999722362,
@@ -66,10 +66,10 @@
    0.005456638
   ],
   "middle_02_l": [
-   0.676172137,
-   -0.088078901,
-   -0.728341639,
-   -0.067467652
+   0.999762177,
+   -0.00741753,
+   0.001337742,
+   -0.02046717
   ],
   "middle_02_r": [
    0.999703407,
@@ -78,10 +78,10 @@
    0.00269639
   ],
   "middle_03_l": [
-   0.620038271,
-   -0.479276597,
-   -0.287013561,
-   -0.550880969
+   0.999764919,
+   0.005663694,
+   0.020635009,
+   -0.003503259
   ],
   "middle_03_r": [
    0.999697506,
@@ -90,22 +90,22 @@
    -0.004672812
   ],
   "middle_04_leaf_l": [
-   0.446956486,
-   -0.836073041,
-   3.753e-06,
-   0.318137288
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "middle_04_leaf_r": [
-   0.920972645,
-   0.374257654,
-   6.3e-08,
-   0.108343139
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "pinky_01_l": [
-   0.854721665,
-   -0.01351279,
-   -0.030915886,
-   -0.51798892
+   0.999753594,
+   0.003290556,
+   -0.021950835,
+   0.000169602
   ],
   "pinky_01_r": [
    0.990487933,
@@ -114,10 +114,10 @@
    -0.008358935
   ],
   "pinky_02_l": [
-   0.717844605,
-   -0.098987296,
-   -0.683428347,
-   -0.088466957
+   0.999758482,
+   -0.004788032,
+   0.003013779,
+   -0.021239066
   ],
   "pinky_02_r": [
    0.999955177,
@@ -126,10 +126,10 @@
    -0.001961953
   ],
   "pinky_03_l": [
-   0.64323312,
-   -0.453944683,
-   -0.32452178,
-   -0.524281621
+   0.999759793,
+   0.003953066,
+   0.021477193,
+   -0.001883147
   ],
   "pinky_03_r": [
    0.998999596,
@@ -138,22 +138,22 @@
    -0.00880007
   ],
   "pinky_04_leaf_l": [
-   0.380232483,
-   -0.885688901,
-   9.81e-07,
-   0.266409725
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "pinky_04_leaf_r": [
-   0.945797563,
-   0.318924934,
-   7.13e-07,
-   0.06125965
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "ring_01_l": [
-   0.859169543,
-   -0.053776577,
-   0.021108301,
-   -0.508419394
+   0.999750733,
+   0.005570672,
+   -0.021619881,
+   -9.8752e-05
   ],
   "ring_01_r": [
    0.999682546,
@@ -162,10 +162,10 @@
    0.006595897
   ],
   "ring_02_l": [
-   0.666485608,
-   -0.105139837,
-   -0.733929694,
-   -0.078036986
+   0.999759555,
+   -0.007165736,
+   0.001138685,
+   -0.020695895
   ],
   "ring_02_r": [
    0.999671936,
@@ -174,10 +174,10 @@
    0.003207314
   ],
   "ring_03_l": [
-   0.610061049,
-   -0.496616453,
-   -0.286861002,
-   -0.546725273
+   0.999764383,
+   0.005192114,
+   0.020743962,
+   -0.003743837
   ],
   "ring_03_r": [
    0.999667346,
@@ -186,22 +186,22 @@
    -0.005655757
   ],
   "ring_04_leaf_l": [
-   0.447842687,
-   -0.831225932,
-   -1.5e-08,
-   0.329386234
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "ring_04_leaf_r": [
-   0.920410633,
-   0.374709457,
-   9.15e-07,
-   0.111528382
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "thumb_01_l": [
-   0.947527826,
-   0.291743815,
-   0.130103752,
-   -0.012227666
+   0.999999762,
+   -0.000236444,
+   -0.000622139,
+   1.8686e-05
   ],
   "thumb_01_r": [
    1.0,
@@ -210,10 +210,10 @@
    0.0
   ],
   "thumb_02_l": [
-   0.982011139,
-   -0.004645358,
-   0.148244172,
-   -0.116859972
+   0.999978125,
+   0.000663317,
+   0.000705757,
+   0.006538397
   ],
   "thumb_02_r": [
    0.999584496,
@@ -222,10 +222,10 @@
    -0.001066771
   ],
   "thumb_03_l": [
-   0.951031685,
-   0.005148798,
-   0.28670603,
-   -0.115376934
+   0.999801517,
+   0.011214419,
+   -0.003568971,
+   0.016080117
   ],
   "thumb_03_r": [
    0.993664443,
@@ -234,16 +234,16 @@
    0.019536117
   ],
   "thumb_04_leaf_l": [
-   0.730984032,
-   0.54066205,
-   1.04e-07,
-   -0.416345865
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ],
   "thumb_04_leaf_r": [
-   0.888958216,
-   -0.264160186,
-   2.592e-06,
-   -0.374131441
+   1.0,
+   0.0,
+   0.0,
+   0.0
   ]
  },
  "meta": {
@@ -510,6 +510,18 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 99,
+      "Sol_Lamellar_Coat|arm_r": 97,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 269,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|arm_l": 35,
+      "Sol_Lamellar_Plates|arm_r": 58,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 118,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 859,
      "lowest_mm": 1.4
     },
@@ -517,6 +529,18 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 97,
+      "Sol_Lamellar_Coat|arm_r": 97,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 270,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|arm_l": 36,
+      "Sol_Lamellar_Plates|arm_r": 58,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 118,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 855,
      "lowest_mm": 0.9
     },
@@ -524,6 +548,18 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 99,
+      "Sol_Lamellar_Coat|arm_r": 97,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 281,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|arm_l": 43,
+      "Sol_Lamellar_Plates|arm_r": 58,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 131,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 855,
      "lowest_mm": 0.7
     },
@@ -531,6 +567,18 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 98,
+      "Sol_Lamellar_Coat|arm_r": 99,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 282,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 6,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|arm_l": 44,
+      "Sol_Lamellar_Plates|arm_r": 60,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 135,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 860,
      "lowest_mm": 1.0
     },
@@ -538,6 +586,18 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 100,
+      "Sol_Lamellar_Coat|arm_r": 98,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 284,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|arm_l": 44,
+      "Sol_Lamellar_Plates|arm_r": 57,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 136,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 2
+     },
      "butt_mm": 867,
      "lowest_mm": 1.0
     },
@@ -545,6 +605,19 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 102,
+      "Sol_Lamellar_Coat|arm_r": 102,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 280,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 21,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 54,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 129,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 2
+     },
      "butt_mm": 877,
      "lowest_mm": 1.0
     },
@@ -552,6 +625,19 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 100,
+      "Sol_Lamellar_Coat|arm_r": 102,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 282,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 41,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 45,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 133,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 887,
      "lowest_mm": 1.0
     },
@@ -559,6 +645,19 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 102,
+      "Sol_Lamellar_Coat|arm_r": 106,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 286,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 69,
+      "Sol_Lamellar_Plates|arm_l": 38,
+      "Sol_Lamellar_Plates|arm_r": 49,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 127,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 899,
      "lowest_mm": 1.0
     },
@@ -566,6 +665,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 32,
+      "Sol_Lamellar_Coat|arm_l": 102,
+      "Sol_Lamellar_Coat|arm_r": 108,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 290,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 89,
+      "Sol_Lamellar_Plates|arm_l": 37,
+      "Sol_Lamellar_Plates|arm_r": 59,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 125,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 910,
      "lowest_mm": 1.0
     },
@@ -573,6 +686,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 70,
+      "Sol_Lamellar_Coat|arm_l": 102,
+      "Sol_Lamellar_Coat|arm_r": 110,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 321,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 88,
+      "Sol_Lamellar_Plates|arm_l": 37,
+      "Sol_Lamellar_Plates|arm_r": 76,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 131,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 919,
      "lowest_mm": 1.0
     },
@@ -580,6 +707,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 124,
+      "Sol_Lamellar_Coat|arm_l": 100,
+      "Sol_Lamellar_Coat|arm_r": 106,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 326,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 22,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 79,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 93,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 136,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 925,
      "lowest_mm": 1.0
     },
@@ -587,6 +728,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 26,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 150,
+      "Sol_Lamellar_Coat|arm_l": 98,
+      "Sol_Lamellar_Coat|arm_r": 130,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 316,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 22,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 76,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 102,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 137,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 925,
      "lowest_mm": 1.0
     },
@@ -594,6 +749,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 168,
+      "Sol_Lamellar_Coat|arm_l": 96,
+      "Sol_Lamellar_Coat|arm_r": 154,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 314,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 22,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 82,
+      "Sol_Lamellar_Plates|arm_l": 45,
+      "Sol_Lamellar_Plates|arm_r": 107,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 135,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 921,
      "lowest_mm": 1.0
     },
@@ -601,6 +770,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 168,
+      "Sol_Lamellar_Coat|arm_l": 97,
+      "Sol_Lamellar_Coat|arm_r": 168,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 313,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 22,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 96,
+      "Sol_Lamellar_Plates|arm_l": 44,
+      "Sol_Lamellar_Plates|arm_r": 113,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 127,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 913,
      "lowest_mm": 1.0
     },
@@ -608,6 +791,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 174,
+      "Sol_Lamellar_Coat|arm_l": 97,
+      "Sol_Lamellar_Coat|arm_r": 192,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 287,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 8,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 21,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 110,
+      "Sol_Lamellar_Plates|arm_l": 42,
+      "Sol_Lamellar_Plates|arm_r": 109,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 128,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 904,
      "lowest_mm": 1.0
     },
@@ -615,6 +812,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 182,
+      "Sol_Lamellar_Coat|arm_l": 99,
+      "Sol_Lamellar_Coat|arm_r": 202,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 291,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 8,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 21,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 120,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 113,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 126,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 895,
      "lowest_mm": 1.0
     },
@@ -622,6 +833,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 186,
+      "Sol_Lamellar_Coat|arm_l": 101,
+      "Sol_Lamellar_Coat|arm_r": 208,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 286,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 8,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 21,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 120,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 114,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 131,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 888,
      "lowest_mm": 1.2
     },
@@ -629,6 +854,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 188,
+      "Sol_Lamellar_Coat|arm_l": 102,
+      "Sol_Lamellar_Coat|arm_r": 210,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 284,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 21,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 126,
+      "Sol_Lamellar_Plates|arm_l": 38,
+      "Sol_Lamellar_Plates|arm_r": 117,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 129,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 884,
      "lowest_mm": 0.9
     },
@@ -636,6 +875,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 186,
+      "Sol_Lamellar_Coat|arm_l": 104,
+      "Sol_Lamellar_Coat|arm_r": 212,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 286,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 21,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 127,
+      "Sol_Lamellar_Plates|arm_l": 36,
+      "Sol_Lamellar_Plates|arm_r": 115,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 132,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 884,
      "lowest_mm": 0.7
     },
@@ -643,6 +896,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 180,
+      "Sol_Lamellar_Coat|arm_l": 108,
+      "Sol_Lamellar_Coat|arm_r": 196,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 286,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 21,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 119,
+      "Sol_Lamellar_Plates|arm_l": 34,
+      "Sol_Lamellar_Plates|arm_r": 112,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 129,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 886,
      "lowest_mm": 1.0
     },
@@ -650,6 +917,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 28,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 172,
+      "Sol_Lamellar_Coat|arm_l": 108,
+      "Sol_Lamellar_Coat|arm_r": 173,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 283,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 23,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 113,
+      "Sol_Lamellar_Plates|arm_l": 35,
+      "Sol_Lamellar_Plates|arm_r": 107,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 132,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 891,
      "lowest_mm": 1.0
     },
@@ -657,6 +938,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 164,
+      "Sol_Lamellar_Coat|arm_l": 106,
+      "Sol_Lamellar_Coat|arm_r": 167,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 284,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 23,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 103,
+      "Sol_Lamellar_Plates|arm_l": 38,
+      "Sol_Lamellar_Plates|arm_r": 101,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 127,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 896,
      "lowest_mm": 1.0
     },
@@ -664,6 +959,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 144,
+      "Sol_Lamellar_Coat|arm_l": 106,
+      "Sol_Lamellar_Coat|arm_r": 132,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 283,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 92,
+      "Sol_Lamellar_Plates|arm_l": 36,
+      "Sol_Lamellar_Plates|arm_r": 99,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 128,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 903,
      "lowest_mm": 1.0
     },
@@ -671,6 +980,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 124,
+      "Sol_Lamellar_Coat|arm_l": 104,
+      "Sol_Lamellar_Coat|arm_r": 106,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 289,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 80,
+      "Sol_Lamellar_Plates|arm_l": 36,
+      "Sol_Lamellar_Plates|arm_r": 95,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 128,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 909,
      "lowest_mm": 1.0
     },
@@ -678,6 +1001,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 82,
+      "Sol_Lamellar_Coat|arm_l": 104,
+      "Sol_Lamellar_Coat|arm_r": 108,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 288,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 85,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 76,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 125,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 915,
      "lowest_mm": 1.0
     },
@@ -685,6 +1022,20 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|Byzantine_Padded_Sleeve_R": 32,
+      "Sol_Lamellar_Coat|arm_l": 102,
+      "Sol_Lamellar_Coat|arm_r": 108,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 313,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 11,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 95,
+      "Sol_Lamellar_Plates|arm_l": 37,
+      "Sol_Lamellar_Plates|arm_r": 61,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 128,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 918,
      "lowest_mm": 1.0
     },
@@ -692,6 +1043,19 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 98,
+      "Sol_Lamellar_Coat|arm_r": 108,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 303,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 11,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 82,
+      "Sol_Lamellar_Plates|arm_l": 40,
+      "Sol_Lamellar_Plates|arm_r": 53,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 131,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 1
+     },
      "butt_mm": 918,
      "lowest_mm": 1.0
     },
@@ -699,6 +1063,19 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 96,
+      "Sol_Lamellar_Coat|arm_r": 102,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 300,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 5,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 56,
+      "Sol_Lamellar_Plates|arm_l": 42,
+      "Sol_Lamellar_Plates|arm_r": 46,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 140,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 2
+     },
      "butt_mm": 913,
      "lowest_mm": 1.0
     },
@@ -706,6 +1083,19 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 94,
+      "Sol_Lamellar_Coat|arm_r": 102,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 294,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 24,
+      "Sol_Lamellar_Plates|arm_l": 44,
+      "Sol_Lamellar_Plates|arm_r": 47,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 139,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 2
+     },
      "butt_mm": 904,
      "lowest_mm": 1.0
     },
@@ -713,6 +1103,19 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 96,
+      "Sol_Lamellar_Coat|arm_r": 100,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 300,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Plates|Byzantine_Padded_Sleeve_R": 14,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 51,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 122,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 2
+     },
      "butt_mm": 892,
      "lowest_mm": 1.0
     },
@@ -720,6 +1123,18 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 99,
+      "Sol_Lamellar_Coat|arm_r": 100,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 265,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 25,
+      "Sol_Lamellar_Plates|arm_l": 39,
+      "Sol_Lamellar_Plates|arm_r": 56,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 119,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 2
+     },
      "butt_mm": 879,
      "lowest_mm": 1.0
     },
@@ -727,6 +1142,18 @@
      "icon_body": {},
      "sword_body": {},
      "icon_sword": 0,
+     "coat": {
+      "Sol_Lamellar_Coat|Byzantine_Mail_Gorget": 27,
+      "Sol_Lamellar_Coat|arm_l": 99,
+      "Sol_Lamellar_Coat|arm_r": 97,
+      "Sol_Lamellar_Coat|Male_Peasant_Body": 267,
+      "Sol_Lamellar_Coat|Byzantine_Fitted_Helmet": 7,
+      "Sol_Lamellar_Plates|Byzantine_Mail_Gorget": 24,
+      "Sol_Lamellar_Plates|arm_l": 36,
+      "Sol_Lamellar_Plates|arm_r": 56,
+      "Sol_Lamellar_Plates|Male_Peasant_Body": 115,
+      "Sol_Lamellar_Plates|Byzantine_Fitted_Helmet": 2
+     },
      "butt_mm": 868,
      "lowest_mm": 1.0
     }

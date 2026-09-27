@@ -265,6 +265,34 @@ def coat_checks(ctx, hands=None):
     return out
 
 
+COAT_PARTS = {"arm_l": "left arm", "arm_r": "right arm", "Male_Peasant_Body": "tunic", "Male_Peasant_Legs": "legs",
+              "Byzantine_Mail_Gorget": "mail collar", "Byzantine_Fitted_Helmet": "helmet",
+              "Byzantine_Padded_Sleeve_L": "left sleeve", "Byzantine_Padded_Sleeve_R": "right sleeve",
+              "CC0_Head_Only": "head"}
+
+
+def coat_max(ck):
+    """Per part the coat meets (shell and plates together), the most triangle pairs in any pose of the
+    per-pose checks `ck` (each with a "coat" entry from coat_checks)."""
+    out = {}
+    for c in ck:
+        per = {}
+        for key, n in c["coat"].items():
+            part = key.split("|", 1)[1]
+            part = COAT_PARTS.get(part, part)
+            per[part] = per.get(part, 0) + n
+        for part, n in per.items():
+            out[part] = max(out.get(part, 0), n)
+    return out
+
+
+def coat_note(ck, where):
+    """The sheet's outfit note: what the coat meets (coat_max) and where (`where`, from the close renders)."""
+    parts = ", ".join(f"{p} ({n})" for p, n in sorted(coat_max(ck).items()))
+    return ("Outfit: the Fire Siphoner's brass lamellar coat and helmet (ib_outfit.py), his own hands. The coat "
+            f"meets {parts} triangle pairs at most: {where}.")
+
+
 def joint_steps(ctx, poses, cyclic=True):
     """The largest key-joint move between neighbouring poses, game px."""
     j = [b1.joints(ctx, p) for p in poses]

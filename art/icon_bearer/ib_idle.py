@@ -55,26 +55,6 @@ def glance(k):
     return 0.0
 
 
-PARTS = {"arm_l": "left arm", "arm_r": "right arm", "Male_Peasant_Body": "tunic", "Male_Peasant_Legs": "legs",
-         "Byzantine_Mail_Gorget": "mail collar", "Byzantine_Fitted_Helmet": "helmet",
-         "Byzantine_Padded_Sleeve_L": "left sleeve", "Byzantine_Padded_Sleeve_R": "right sleeve",
-         "CC0_Head_Only": "head"}
-
-
-def coat_max(ck):
-    """Per part the coat meets (shell and plates together), the most triangle pairs in any phase."""
-    out = {}
-    for c in ck:
-        per = {}
-        for key, n in c["coat"].items():
-            part = key.split("|", 1)[1]
-            part = PARTS.get(part, part)
-            per[part] = per.get(part, 0) + n
-        for part, n in per.items():
-            out[part] = max(out.get(part, 0), n)
-    return out
-
-
 def main():
     ctx = b1.Ctx()
     assert ctx.uniform, f"open {ib.OUTFIT.relative_to(ib.ART.parent).as_posix()}"
@@ -159,10 +139,9 @@ def main():
              f"{max(steps)} game px.",
              "Movie: state 1's table twice (1 held 9, 2-8, 9 held 6, 10-25, 26 held 6, 27-32), then state 2's twice "
              "(1-9, 9 held, 8-1, 1 held), 3 updates an entry, 40 per second.",
-             "Outfit: the Fire Siphoner's brass lamellar coat and helmet (ib_outfit.py), his own hands. The coat "
-             "meets " + ", ".join(f"{p} ({n})" for p, n in sorted(coat_max(ck).items())) + " triangle pairs at "
-             "most: the arms and the tunic's sleeves under the armpits and at the shoulders, where the arms "
-             "already meet the tunic, and the mail collar, the helmet's mail and the tunic's neck at the collar."]
+             ib.coat_note(ck, "the arms and the tunic's sleeves under the armpits and at the shoulders, where the "
+                              "arms already meet the tunic, and the mail collar, the helmet's mail and the tunic's "
+                              "neck at the collar")]
     vc.write_manifest(NAME, "sheet", [block], "Icon Bearer idle: 32 phases (Bedouin healer, slots 640-895)", notes,
                       per_row=16)
     print("## movie", movie)

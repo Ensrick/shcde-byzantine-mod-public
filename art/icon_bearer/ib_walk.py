@@ -14,7 +14,7 @@ elbow swivel are fitted by a smooth loop and every sample solved again at them (
 spathion hangs sheathed at his left hip.
 
 Run from the repository root (add "quick" for the checks only):
-  blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_icon_bearer.blend \
+  blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_walk.py
 then:  py -3 art/icon_bearer/ib_sheet.py walk
 """
@@ -43,7 +43,11 @@ WALK = {"name": "walk", "action": "Icon_Bearer_Walk", "donor": ("UAL1", "Walk_Lo
         "updates": (1, 1), "slots": "0-127 + x",
         "title": "Icon Bearer walk: 16 phases + 16 x frames (Bedouin healer, slots 0-127 + x)",
         "carrier": "slots 0-127 (+x), 16 phases x 8 facings, x frames halfway between phases; about 2 updates a "
-                   "phase (32 a cycle)"}
+                   "phase (32 a cycle)",
+        "coat_where": "the arms and the tunic's sleeves under the armpits and at the shoulders, where the arms already "
+                      "meet the tunic, the right elbow's sleeve at the coat's side by the waist as the arm swings, the "
+                      "mail collar and the helmet's mail at the neck, and the tunic's front flap at the hem as each "
+                      "thigh swings forward"}
 
 
 def ground_speed(ctx, poses, plant_height=0.02):
@@ -72,7 +76,7 @@ def point(ctx, pose, bone):
 def build(spec):
     """The gait loop: 32 samples, the icon in the left hand. Returns a dict of what publish() needs."""
     ctx = b1.Ctx()
-    assert ctx.uniform, "open art/outfits/outfit_icon_bearer.blend"
+    assert ctx.uniform, f"open {ib.OUTFIT.relative_to(ib.ART.parent).as_posix()}"
     refs = b1.references(ctx)
     body = vc.Body(ctx, refs)
     grip_check = ib.setup(ctx)
@@ -122,7 +126,7 @@ def build(spec):
         butt = frames[k] @ Matrix.Translation((0.0, 0.0, -ib.ICON["grip_z"]))
         ck.append({"icon_body": touch, "sword_body": {f"{o.name}|{part}": n for o in sword
                                                        for part, n in ib.overlaps(ctx, o, skip=("IB_Spathion", "IB_Scabbard")).items()},
-                   "icon_sword": sum(b2.overlap_count(icon, o) for o in sword),
+                   "icon_sword": sum(b2.overlap_count(icon, o) for o in sword), "coat": ib.coat_checks(ctx, (arms, masks)),
                    "butt_mm": round((butt.translation.z - b1.GROUND_Z) * 1000), "lowest_mm": b1.lowest_mm(ctx, p)})
     hook.restore()
     elbow = b3.elbow_path(ctx, poses, side="l")
@@ -186,7 +190,8 @@ def publish(spec, r, extra_note=""):
              f"({spec['keep']['arm_r']:.0%}), right hand relaxed. Spathion sheathed at the left hip. Largest joint move "
              f"per sample {max(steps)} game px.{extra_note}",
              f"Movie: each phase {up_p} update{'s' if up_p > 1 else ''}, each x frame {up_x} ({(up_p + up_x) * PHASES} "
-             f"updates a cycle, 40 per second), four cycles."]
+             f"updates a cycle, 40 per second), four cycles.",
+             ib.coat_note(ck, spec["coat_where"])]
     vc.write_manifest(name, "sheet", blocks, spec["title"], notes, per_row=16)
     print("## movie", movie)
 
