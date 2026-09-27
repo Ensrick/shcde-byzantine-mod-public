@@ -226,6 +226,7 @@ foreach ($unit in $Units) {
 if ($Units -ccontains 'BorderRider') {
     $baseHorse = Join-Path $unitsRoot 'BorderRider\body_horse_archer'
     $baseHorseManifest = Get-Content -LiteralPath (Join-Path $baseHorse 'manifest.json') -Raw | ConvertFrom-Json
+    $baseHorseManifestHash = Get-Sha (Join-Path $baseHorse 'manifest.json')
     $coatRoot = Join-Path $unitsRoot 'BorderRider\coats'
     if (Test-Path -LiteralPath $coatRoot) {
         foreach ($coat in @('Bay','Black','IronGrey','Chestnut')) {
@@ -234,6 +235,7 @@ if ($Units -ccontains 'BorderRider') {
             $manifest = Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json
             if ($manifest.unit -cne 'BorderRider' -or $manifest.file -cne 'body_horse_archer' -or
                 $manifest.horseCoat.name -cne $coat -or
+                $manifest.horseCoat.sourceAtlasSha256 -cne $baseHorseManifestHash -or
                 [int]$manifest.frames -ne [int]$baseHorseManifest.frames -or
                 $manifest.framesSha256 -cne $baseHorseManifest.framesSha256 -or
                 @($manifest.pages).Count -ne @($baseHorseManifest.pages).Count) {

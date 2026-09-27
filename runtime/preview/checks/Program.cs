@@ -684,6 +684,7 @@ internal static class Program
         string baseAtlas = Path.Combine(unitDir, "body_horse_archer");
         using JsonDocument baseJson = JsonDocument.Parse(File.ReadAllText(Path.Combine(baseAtlas, "manifest.json")));
         JsonElement baseMeta = baseJson.RootElement;
+        string baseManifestHash = Sha(Path.Combine(baseAtlas, "manifest.json"));
         string baseTable = Sha(Path.Combine(baseAtlas, "frames.tsv"));
         string[] names = { "Bay", "Black", "IronGrey", "Chestnut" };
         Report(Directory.GetDirectories(coatRoot).Length == 4, "Border Rider has exactly four horse-coat folders");
@@ -697,6 +698,7 @@ internal static class Program
                 bool okay = meta.GetProperty("unit").GetString() == "BorderRider" &&
                     meta.GetProperty("file").GetString() == "body_horse_archer" &&
                     meta.GetProperty("horseCoat").GetProperty("name").GetString() == name &&
+                    meta.GetProperty("horseCoat").GetProperty("sourceAtlasSha256").GetString() == baseManifestHash &&
                     meta.GetProperty("frames").GetInt32() == baseMeta.GetProperty("frames").GetInt32() &&
                     meta.GetProperty("framesSha256").GetString() == baseTable &&
                     Sha(Path.Combine(folder, "frames.tsv")) == baseTable;
@@ -715,7 +717,7 @@ internal static class Program
                         Sha(Path.Combine(folder, page.GetProperty("mask").GetString())) == page.GetProperty("maskSha256").GetString();
                 }
                 okay &= !sourcePages.MoveNext();
-                Report(okay, $"Border Rider {name}: exact table and team mask, verified colour page hashes");
+                Report(okay, $"Border Rider {name}: current source atlas, exact table and team mask, verified colour page hashes");
             }
             catch (Exception ex) { Fail("Border Rider " + name + ": " + ex.Message); }
         }
