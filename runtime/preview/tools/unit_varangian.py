@@ -14,7 +14,8 @@ Sources, all read only (the .blend is opened and never saved):
                                  art/varangian/gear/gear_models.py (wear_core_kit) from the git-ignored prepared
                                  files in art/varangian/gear/_source/prepared/, which each block's frames.json
                                  lists; VARANGIAN_GEAR=procedural keeps the .blend's own props. The states and
-                                 attacks were re-made with this gear in a903526 and cee0748.
+                                 attacks were re-made with this gear in a903526 and cee0748. The helmet and the
+                                 mail render as polished steel (gear_models.steel_look), in memory as well.
 Every frame is posed from the JSON rows (body bones, root and pelvis locations, digits) and the props'
 armature-space matrices, the way Sol's builders pose them (varangian_core_common.py: place_props; the deaths'
 blood from phase 20 at its armature-space place, the arrow in death B). The keyed actions in the .blend are
@@ -116,6 +117,9 @@ class Posing:
         import gear_models
         self.worn = gear_models.wear_core_kit()
         print(f"## gear worn: {self.worn or 'none, the procedural props'}", flush=True)
+        # the helmet and mail as polished steel (the author, 2026-09-27: every troop's helmet looks metallic)
+        self.steel = gear_models.steel_look()
+        print(f"## steel {gear_models.STEEL} on (their own values): {self.steel}", flush=True)
         obj = bpy.data.objects
         self.rig = obj["Shared_Humanoid_CC0_Rig"]
         self.turntable = obj["Shared_Humanoid_Height"]

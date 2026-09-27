@@ -149,6 +149,7 @@ class Kit:
         self.body = vc.Body(ctx, self.refs)
         self.axe = vc.varangian_danish_axe(ctx)
         self.shield = vc.varangian_round_shield(ctx)
+        self.steel = vc.varangian_look()                 # the helmet and mail as steel, for the reviews
         b1.apply_pose(ctx, self.body.base)
         # the shield slung on the back, carried by the chest (spine_03): board centre a little right of the
         # spine, its face out behind him, the top leaning in 5 deg; placed on the upright stance

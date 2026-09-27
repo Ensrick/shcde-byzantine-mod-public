@@ -276,6 +276,40 @@ loadouts was re-rendered with the new gear, in this order:
       falling body and arms;
     - death C phases 6 and 7, the axe against the arms.
 
+## Steel helmet and mail, 2026-09-27
+
+The author: "All the troops helmets should look metallic, I see we haven't got them all with that steel shien."
+- `gear_models.steel_look()` makes the helmet bowl (`Sol_Varangian_Helmet`), its mail skirt (`mail.001`), and the
+  mail gorget and front-slit liner at the neck (`mail`) polished steel at render time: metallic 0.9, roughness 0.3.
+  - It sets both the Principled BSDF values, which Cycles renders the in-game atlases from, and the materials'
+    display values, which Workbench renders the reviews from. Their colours and textures are kept.
+  - `var_common.varangian_look()` also turns Workbench's specular highlight on for the reviews, in the
+    Varangian's own processes only.
+  - The outfit .blend is never edited, and `strip_models()` takes the steel off before any save.
+- Who calls it: the B3 kits, the core kits (`make_kit`, `existing_kit`), and the atlas renderer's `Posing`.
+- Their own values were: helmet 0.88/0.26 in Cycles (Sol's steel already), the mail 0.45/0.70, and 0/0.4 on
+  display for all three.
+- `review/helmet_steel_sheet.png` shows the look check, before and after (`helmet_steel_look.py`,
+  `helmet_steel_sheet.py`, numbers in `helmet_steel.json`):
+  - idle phase 1 at game facings 1, 3, 5 and 7, as the atlas poses it;
+  - the in-game sprite in Cycles with the sprite lights at 57.37 px/m, 1:1 and the head at 4x;
+  - the review look in Workbench;
+  - close-ups at 640 px/m.
+- **In-game (Cycles):**
+  - The helmet barely changes, since it was already steel.
+  - The mail turns darker, by about 13 of 255 levels on average, with sharper ring glints.
+  - The helmet's glint clips: 24 of its 415 pixels in four facings reach 250 or more, both before and after.
+    - That is a 4-9 pixel glint per frame, not a white blob.
+    - Raising the roughness to 0.45 leaves it unchanged, because it is the sprite fill light's reflection.
+    - No pixel clips only at roughness 0.7, or 0.6 with the helmet's colour 20 % darker. That reads as satin,
+      not polished, so it is not used (`STEEL` is one constant to change).
+  - The mail clips 1 pixel in four facings.
+- **Reviews (Workbench):** the helmet was flat grey and is now dark polished steel with a highlight. 5 of its 413
+  pixels reach 250 or more in four facings.
+- Sol's lamellar plates and shoulder guards (0.80-0.83 metallic, roughness 0.30-0.36) are left as they are. At game
+  scale in Cycles they clip far more than the helmet: 121 of 1,740 pixels over eight facings; roughness 0.7 would
+  bring that to 4.
+
 ## Commands
 
 From the repository root, one Blender process at a time
@@ -312,6 +346,13 @@ pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/outfits/outfit_varangia
 foreach ($s in 'idle','celebrate','deaths') { pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script "art/varangian/varangian_$s.py" -Tag "core_$s" }
 foreach ($s in 'walk','idle','celebrate','deaths') { foreach ($l in 'danish_axe','sword_shield','one_hand_axe') { py -3 art/varangian/varangian_core_sheet.py "$($s)_$l" } }
 pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/check_states.py -Tag check_states
+```
+
+The steel look check (`-ScriptArgs sweep` first for the roughness sweep):
+
+```powershell
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/helmet_steel_look.py -Tag helmet_steel
+py -3 art/varangian/gear/helmet_steel_sheet.py; py -3 art/varangian/varangian_core_sheet.py helmet_steel
 ```
 
 - `axe(1).zip` is unzipped to `gear/_source/cyril43_axe/`.

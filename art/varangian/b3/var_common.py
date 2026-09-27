@@ -443,7 +443,8 @@ def use_model(obj, key, radius=None):
 
 def strip_models(ctx):
     """Before saving a .blend: every prop on a model mesh goes back to its procedural mesh (the one it was
-    saved with, or a new one), then the models' meshes, materials and images leave bpy.data."""
+    saved with, or a new one), then the models' meshes, materials and images leave bpy.data, and the helmet and
+    mail take off their render-time steel (varangian_look)."""
     for obj in list(bpy.data.objects):
         if obj.type != "MESH" or "gear_model" not in obj.data:
             continue
@@ -461,6 +462,24 @@ def strip_models(ctx):
         for block in [b for b in blocks if "gear_model" in b]:
             blocks.remove(block)
     gear_models.clear()
+    gear_models.plain_look()             # the helmet and mail keep their own values in the saved file
+
+
+def varangian_look():
+    """The Varangian's own builders only (no other unit that imports this module calls it): the helmet and the
+    mail as polished steel (gear_models.steel_look), and the review renders' Workbench with its specular highlight
+    on, which is what shows metal there (b1.setup_render wrapped, in this process). Returns the steel parts'
+    own values."""
+    if not getattr(b1.setup_render, "varangian_specular", False):
+        plain = b1.setup_render
+
+        def setup_render(ctx, transparent=True):
+            plain(ctx, transparent)
+            ctx.scene.display.shading.show_specular_highlight = True
+
+        setup_render.varangian_specular = True
+        b1.setup_render = setup_render
+    return gear_models.steel_look()
 
 
 SHIELD_ON_ARM = 0.055    # m from the forearm strap's centre to the board's centre, along the board's face

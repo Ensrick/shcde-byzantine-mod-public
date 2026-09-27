@@ -98,6 +98,7 @@ class Kit:
         self.body = vc.Body(ctx, self.refs)
         self.weapon = cfg.build_weapon(ctx)
         self.shield = vc.varangian_round_shield(ctx, "Varangian_B3_Round_Shield_Arm", cfg.shield_radius)
+        self.steel = vc.varangian_look()                 # the helmet and mail as steel, for the reviews
         self.masks = vc.hand_masks(ctx)
 
     def place_shield(self, pose, sh):

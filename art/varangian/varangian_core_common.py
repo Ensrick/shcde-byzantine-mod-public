@@ -100,6 +100,7 @@ def make_kit(ctx, state, default_fingers):
         vc.LEFT["power"] = False
     weapon = cfg["weapon_builder"](ctx, f"Varangian_Core_{state}_Weapon")
     shield = vc.varangian_round_shield(ctx, f"Varangian_Core_{state}_Shield", cfg["shield_radius"])
+    vc.varangian_look()                  # the helmet and mail as steel for the reviews; save_core_blend takes it off
     b1.apply_pose(ctx, guard)
     pb = ctx.rig.pose.bones
     anchor = {
@@ -136,6 +137,7 @@ def existing_kit(ctx, state):
         if cfg.get("weapon_model"):
             vc.use_model(objects[weapon], cfg["weapon_model"])
         vc.use_model(objects["shield"], "round_shield", cfg["shield_radius"])
+    vc.varangian_look()                  # the helmet and mail as steel for the reviews; save_core_blend takes it off
     return {"state": state, "cfg": cfg, "guard": guard, "digits": digits,
             "objects": objects, "anchors": anchors,
             "bones": {weapon: "hand_r", "shield": cfg["shield_bone"]},

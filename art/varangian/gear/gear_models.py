@@ -7,6 +7,9 @@ gear/_source/prepared/<key>.blend. The models' licences allow our renders, not t
 must never reach a committed .blend: var_common.strip_models() removes them before any save.
 
 GEAR["source"] "procedural" (or the environment's VARANGIAN_GEAR=procedural) turns the models off.
+
+steel_look() gives the outfit's helmet and mail their polished steel at render time, for the reviews and the atlases
+alike; plain_look() takes it off before any save.
 """
 
 import os
@@ -55,6 +58,49 @@ def model_mesh(key, radius=None):
 
 def clear():
     _MODELS.clear()
+
+
+# The author (2026-09-27): "All the troops helmets should look metallic". The outfit's helmet bowl, the mail skirt on
+# its sides and back, and the mail at the neck (gorget, front-slit liner) become polished steel at render time; the
+# outfit .blend is never changed. Materials by name prefix, per object.
+STEEL = {"metallic": 0.9, "roughness": 0.3}
+STEEL_PARTS = {"Byzantine_Fitted_Helmet": ("Sol_Varangian_Helmet", "mail"),
+               "Byzantine_Mail_Gorget": ("mail",), "Byzantine_Mail_Front_Slit_Liner": ("mail",)}
+_PLAIN = {}               # material name -> its own (node metallic, node roughness, display metallic, display roughness)
+
+
+def _bsdf(mat):
+    return next(n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+
+
+def steel_look():
+    """Render time only: the helmet and the mail (STEEL_PARTS) as polished steel (STEEL), their colours and textures
+    kept. Sets the Principled BSDF's metallic and roughness, which Cycles renders the in-game atlases from, and the
+    material's display values, which Workbench renders the review sheets and movies from. plain_look() puts the
+    materials' own values back before any save. Returns {material: its own values}."""
+    for obj_name, prefixes in STEEL_PARTS.items():
+        obj = bpy.data.objects.get(obj_name)
+        if obj is None:
+            continue
+        for slot in obj.material_slots:
+            mat = slot.material
+            if mat is None or not mat.name.startswith(prefixes) or mat.name in _PLAIN:
+                continue
+            metal, rough = _bsdf(mat).inputs["Metallic"], _bsdf(mat).inputs["Roughness"]
+            assert not (metal.is_linked or rough.is_linked), f"{mat.name}: metallic or roughness comes from a node"
+            _PLAIN[mat.name] = (metal.default_value, rough.default_value, mat.metallic, mat.roughness)
+            metal.default_value = mat.metallic = STEEL["metallic"]
+            rough.default_value = mat.roughness = STEEL["roughness"]
+    return {name: tuple(round(v, 3) for v in own) for name, own in _PLAIN.items()}
+
+
+def plain_look():
+    """Before any save: the steel parts' materials get their own values back (steel_look)."""
+    for name, (metal, rough, shown_metal, shown_rough) in _PLAIN.items():
+        mat = bpy.data.materials[name]
+        _bsdf(mat).inputs["Metallic"].default_value, _bsdf(mat).inputs["Roughness"].default_value = metal, rough
+        mat.metallic, mat.roughness = shown_metal, shown_rough
+    _PLAIN.clear()
 
 
 def wear_core_kit():
