@@ -18,6 +18,16 @@ on for its own review; nothing else loads it.
     above it, up the plate). What is left of the plate ends in its own rolled rim, as the rest of its outline
     does; its pointed V is the visor's lower edge. The visor with its centre tab, rivets and straps, the pointed
     bowl and its brim band, the cheek plates and the neck guard stay.
+  - The crown drawn up to a point (the author, 2026-09-27: "could we make the Vanguard helmet come to a bit of a
+    point on top?", "With that almost nipple-like point that I see on some pictures", and a reference picture):
+    only the bowl moves, each of its vertices straight up by a lift that depends on its distance r from the
+    apex's vertical axis. The bowl's outer profile (its highest z per 0.1 of r) is left where its slope reaches
+    JOIN_DEG; inward from there a flare, tangent to it, steepens a little to TOP_DEG (curving slightly inward)
+    and is rounded within ROUND_R of the axis; a knob, KNOB_H * exp(-(r / KNOB_R) ** KNOB_P), sits on top, about
+    a tenth of the bowl's width, with a slight neck where the flare meets it. The lift is 0 beyond the join and
+    leaves it with no change of slope, so the sides are as they were, and the centre ridge runs up into the
+    point. The bowl's edges within SUBDIVIDE_R of the axis are halved once first, so the knob is smooth. The
+    model's own round bowl is written too (war_helmet.ROUND), for the reviews.
   - Materials: the model has one plain white material and no textures. Its shells (the bowl, the visor plate,
     the cheek plates and the neck guard: the loose parts with more than SHELL vertices but the brim band) become
     bright steel, its fittings (the brim band and its rivets, the brow clasp, the visor's centre tab, rivets and
@@ -55,6 +65,12 @@ SHELL = 2000                   # vertices: the larger loose parts are the helmet
 THIN = 1.0                     # model units: a part no wider than this across X, and over 10 tall, is the wire
 CREASE = math.radians(20.0)    # the visor's flange meets the plate's rim at a sharper bend than this
 REACH_UP = 2.0                 # model units: the plate's smooth groups reach this far above the flange's top
+# the pointed crown (model units, degrees from level): the flare leaves the bowl where its slope is JOIN_DEG and
+# steepens to TOP_DEG toward the axis, rounded within ROUND_R of it; the knob on top is KNOB_H * exp(-(r/KNOB_R)^KNOB_P)
+JOIN_DEG, TOP_DEG, ROUND_R = 35.0, 38.0, 0.4
+KNOB_H, KNOB_R, KNOB_P = 0.85, 0.62, 4.0
+SUBDIVIDE_R = 1.2              # model units: the bowl's edges this near the apex's axis are halved once, for the knob
+BIN = 0.25                     # model units: the bowl's profile is read per this much radius (its vertex spacing)
 BRIGHT = (0.64, 0.69, 0.73, 1.0)      # Vanguard_Weapon_Steel's colour
 DARK = (0.33, 0.37, 0.41, 1.0)        # Vanguard_Dark_Steel's colour
 
@@ -148,6 +164,107 @@ def flange(bm, visor):
     return [f for f in faces if f.index in seen], len(crease)
 
 
+def hermite(r, points):
+    """The C1 cubic through (r, z, dz/dr) `points`, at `r` (inside their span)."""
+    out = np.zeros_like(r)
+    for (r0, z0, m0), (r1, z1, m1) in zip(points[:-1], points[1:]):
+        sel = (r >= r0) & (r <= r1)
+        t, h = (r[sel] - r0) / (r1 - r0), r1 - r0
+        out[sel] = ((2 * t ** 3 - 3 * t ** 2 + 1) * z0 + (t ** 3 - 2 * t ** 2 + t) * h * m0
+                    + (-2 * t ** 3 + 3 * t ** 2) * z1 + (t ** 3 - t ** 2) * h * m1)
+    return out
+
+
+def point_crown(bm):
+    """The bowl drawn up into a pointed crown ending in a knob (the module's notes), in place. Returns its
+    measurements (model units)."""
+    for seq in (bm.verts, bm.edges, bm.faces):
+        seq.index_update()
+        seq.ensure_lookup_table()
+    top = max(bm.verts, key=lambda v: v.co.z)
+    axis, apex_z = np.array((top.co.x, top.co.y)), top.co.z
+    bowl = set(next(p for p in loose_parts(bm) if top.index in p))
+
+    def radius(v):
+        return float(np.hypot(v.co.x - axis[0], v.co.y - axis[1]))
+
+    near = [e for e in bm.edges if e.verts[0].index in bowl and all(radius(v) < SUBDIVIDE_R for v in e.verts)]
+    bmesh.ops.subdivide_edges(bm, edges=near, cuts=1, use_grid_fill=True)
+    for seq in (bm.verts, bm.edges, bm.faces):
+        seq.index_update()
+        seq.ensure_lookup_table()
+    top = max(bm.verts, key=lambda v: v.co.z)                  # the same apex (the subdivision adds no height)
+    verts = [bm.verts[i] for i in next(p for p in loose_parts(bm) if top.index in p)]
+    r = np.array([radius(v) for v in verts])
+    z = np.array([v.co.z for v in verts])
+    # the bowl's outer surface: the highest z per BIN of radius (no finer than its vertices lie), falling outward,
+    # smoothed over three bins
+    bins = np.minimum((r / BIN).astype(int), int(r.max() / BIN))
+    zmax = np.full(bins.max() + 1, -np.inf)
+    np.maximum.at(zmax, bins, z)
+    ok = np.isfinite(zmax)
+    prof_r = (np.arange(len(zmax)) * BIN + BIN / 2)[ok]
+    prof_z = np.minimum.accumulate(zmax[ok])
+    prof_z = np.convolve(np.pad(prof_z, 1, mode="edge"), np.ones(3) / 3, mode="valid")
+    grid = np.linspace(0.0, prof_r[-1], 2000)
+    z0 = np.interp(grid, prof_r, prof_z)
+    z0[grid < prof_r[0]] = prof_z[0]
+    s0 = np.gradient(z0, grid)
+    # the flare: from where the bowl's slope reaches JOIN_DEG, inward and a little steeper (to TOP_DEG), rounded at
+    # the axis; then the knob on top
+    j = int(np.argmax(-s0 > np.tan(np.radians(JOIN_DEG))))
+    rj, zj, mj = grid[j], z0[j], s0[j]
+    mt = -np.tan(np.radians(TOP_DEG))
+    rm, mm = (rj + ROUND_R) / 2, (mj + mt) / 2 - 0.02
+    zm = zj - (rj - rm) * (mj + mm) / 2
+    zt = zm - (rm - ROUND_R) * (mm + mt) / 2
+    za = zt - ROUND_R * mt / 2
+    target = z0.copy()
+    inside = grid <= rj
+    target[inside] = hermite(grid[inside], [(0.0, za, 0.0), (ROUND_R, zt, mt), (rm, zm, mm), (rj, zj, mj)])
+    target += KNOB_H * np.exp(-(grid / KNOB_R) ** KNOB_P)
+    lift = np.where(grid <= rj, target - z0, 0.0)
+    assert lift.min() > -0.01, lift.min()
+    for v in verts:
+        v.co.z += float(np.interp(radius(v), grid, lift))
+    half = KNOB_R * math.log(2.0) ** (1.0 / KNOB_P)
+    return {"apex_raised": round(float(lift[0]), 3), "apex_z_before": round(float(apex_z), 3),
+            "join_radius": round(float(rj), 3), "join_deg": JOIN_DEG, "flare_top_deg": TOP_DEG,
+            "knob_height": KNOB_H, "knob_width_at_half_height": round(2 * half, 3),
+            "bowl_width": round(float(2 * r.max()), 3), "edges_halved_near_apex": len(near),
+            "profile_r_z_lift": [[x, round(float(np.interp(x, grid, z0)), 3), round(float(np.interp(x, grid, lift)), 3)]
+                                 for x in (0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5)],
+            "note": "model units (the OBJ's centimetres); the lift is 0 beyond join_radius"}
+
+
+def finish(bm, me, origin, bright, dark):
+    """`bm` (model units) into `me`: metres, the origin at the brim band's centre, the shells bright steel and the
+    fittings dark, smooth shading, tagged. Frees `bm`. Returns the loose parts and the shells among them."""
+    for seq in (bm.verts, bm.edges, bm.faces):
+        seq.index_update()
+        seq.ensure_lookup_table()
+    co = np.array([tuple(v.co) for v in bm.verts])
+    parts = sorted(loose_parts(bm), key=len, reverse=True)
+    band = max(parts[:6], key=lambda p: np.ptp(co[p][:, 0]) / max(np.ptp(co[p][:, 2]), 1e-6))
+    bm.transform(Matrix.Scale(UNIT, 4) @ Matrix.Translation(-origin))
+    me.materials.clear()
+    me.materials.append(bright)
+    me.materials.append(dark)
+    shell = np.zeros(len(co), bool)
+    shells = [p for p in parts if len(p) > SHELL and p is not band]
+    for p in shells:
+        shell[p] = True
+    for f in bm.faces:
+        f.material_index = 0 if all(shell[v.index] for v in f.verts) else 1
+        f.smooth = True
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    me["gear_model"] = KEY
+    me["gear_source"] = f"{CREDIT['title']} by {CREDIT['author']} ({CREDIT['site']}, {CREDIT['licence']}), {CREDIT['url']}"
+    return parts, shells
+
+
 def main():
     import war_helmet
     for o in list(bpy.data.objects):
@@ -187,29 +304,13 @@ def main():
     bmesh.ops.delete(bm, geom=flange_faces, context="FACES")
     bmesh.ops.delete(bm, geom=wire_verts, context="VERTS")
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
-    bm.verts.ensure_lookup_table()
-    bm.verts.index_update()
-    co = np.array([tuple(v.co) for v in bm.verts])
-    parts = sorted(loose_parts(bm), key=len, reverse=True)
-    band = max(parts[:6], key=lambda p: np.ptp(co[p][:, 0]) / max(np.ptp(co[p][:, 2]), 1e-6))
-    bm.transform(Matrix.Scale(UNIT, 4) @ Matrix.Translation(-origin))
+    round_bm = bm.copy()                       # the model's own bowl, kept for the reviews
+    crown = point_crown(bm)
     bright = material("War_Helmet_Steel", BRIGHT, war_helmet.STEEL)
     dark = material("War_Helmet_Dark_Steel", DARK, war_helmet.STEEL)
-    me.materials.clear()
-    me.materials.append(bright)
-    me.materials.append(dark)
-    shell = np.zeros(len(co), bool)
-    shells = [p for p in parts if len(p) > SHELL and p is not band]
-    for p in shells:
-        shell[p] = True
-    for f in bm.faces:
-        f.material_index = 0 if all(shell[v.index] for v in f.verts) else 1
-        f.smooth = True
-    bm.to_mesh(me)
-    bm.free()
-    me.update()
-    me["gear_model"] = KEY
-    me["gear_source"] = f"{CREDIT['title']} by {CREDIT['author']} ({CREDIT['site']}, {CREDIT['licence']}), {CREDIT['url']}"
+    parts, shells = finish(bm, me, origin, bright, dark)
+    me_round = bpy.data.meshes.new(war_helmet.ROUND)
+    finish(round_bm, me_round, origin, bright, dark)
     m = np.array([tuple(v.co) for v in me.vertices])
     report = {
         "key": KEY, "source": CREDIT, "unit_m": UNIT,
@@ -217,14 +318,15 @@ def main():
         "size_m": {"x": round(float(np.ptp(m[:, 0])), 4), "y": round(float(np.ptp(m[:, 1])), 4),
                    "z": round(float(np.ptp(m[:, 2])), 4)},
         "z_m": [round(float(m[:, 2].min()), 4), round(float(m[:, 2].max()), 4)],
-        "loose_parts": len(parts), "shell_parts": len(shells), "left_out": removed,
+        "loose_parts": len(parts), "shell_parts": len(shells), "left_out": removed, "crown": crown,
         "vertices": len(me.vertices), "faces": len(me.polygons),
+        "meshes": {me.name: "the helmet as used", me_round.name: "the same with the model's own round bowl, for reviews"},
         "materials": {"War_Helmet_Steel": "the shells", "War_Helmet_Dark_Steel": "the fittings"},
         "steel": list(war_helmet.STEEL)}
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{KEY}.blend"
     backup(path)
-    bpy.data.libraries.write(str(path), {me, bright, dark}, fake_user=True, compress=True)
+    bpy.data.libraries.write(str(path), {me, me_round, bright, dark}, fake_user=True, compress=True)
     js = OUT / f"{KEY}.json"
     backup(js)
     js.write_text(json.dumps(report, indent=1), encoding="utf-8")

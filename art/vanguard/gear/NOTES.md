@@ -425,7 +425,10 @@ can you remove that part", "The front should be pointed, but there's some extra 
 "Remove the thin wire too". `review/war_helmet_extra_check.png` showed the raw model with the candidates
 marked, then A (the visor's centre tab and the wire off) and B (the visor's barbed lower flange and the wire
 off); the author picked B and kept the visor ("That looks good"). A first fit without the visor (commit
-29dde69) is superseded.
+29dde69) is superseded. Then the crown: "It might be a big ask, but could we make the Vanguard helmet come to
+a bit of a point on top?", "With that almost nipple-like point that I see on some pictures", with a small
+reference picture (the lead: the upper third curving slightly inward into a small rounded tip about a
+tenth of the bowl's width; not a straight cone, not a spike).
 
 It is a candidate only: `vanguard_gear` does not load it, the atlas does not render it, and none of the
 Vanguard's render inputs changed for it. It stops at the review sheet until the author's OK; the credits
@@ -450,8 +453,8 @@ copy and his own helmet shown; the helmet was back on after the save.
 ## Preparing it (`prepare_war_helmet.py`, to `_source/prepared/war_helmet.blend` and `war_helmet.json`)
 
 - **Units and frame:** read as the OBJ's centimetres (x0.01): 13.4 cm across, 15.5 cm front to back and
-  19.5 cm tall after the parts left out. +Z up, the pointed brow toward -Y, the origin at the brim band's
-  centre.
+  19.5 cm tall after the parts left out, 21.2 cm with the pointed crown. +Z up, the pointed brow toward -Y,
+  the origin at the brim band's centre.
 - **Left out:**
   - the thin wire (its own loose part, 3,298 vertices);
   - the visor's lower flange: 896 faces, 928 vertices, 8.9 to 12.9 cm below the brim band. It is part of
@@ -460,9 +463,21 @@ copy and his own helmet shown; the helmet was back on after the save.
     group (faces joined across bends under 20 degrees) that reaches the visor's lowest point and every face
     joined to it, but not across that crease. What is left of the plate ends in its rolled rim, as the rest
     of its outline does, and its own pointed V is the visor's lower edge.
-- **Kept:** the visor with its centre tab, rivets and straps; the pointed bowl; the brim band with its
-  pointed brow and brow clasp; the cheek plates; the neck guard; their rivets and hinges (30,042 vertices,
-  29,104 faces, 78 loose parts).
+- **Kept:** the visor with its centre tab, rivets and straps; the bowl; the brim band with its pointed brow
+  and brow clasp; the cheek plates; the neck guard; their rivets and hinges (31,102 vertices, 30,112 faces,
+  78 loose parts, the crown's halved faces included).
+- **The crown drawn up to a point** (`point_crown()`): only the bowl moves, each vertex straight up by a lift
+  that depends on its distance r from the apex's vertical axis, so the centre ridge runs up into the point.
+  The bowl's outer profile (its highest z per 0.25 of r) is kept from where its slope reaches 35 degrees
+  (r 2.9 of the model's centimetres) outward; inward a flare tangent to it steepens to 38 degrees (curving
+  slightly inward, like the neck of an onion dome), rounded within 0.4 of the axis, and a knob,
+  0.85 * exp(-(r / 0.62)^4), sits on top, with a slight neck where it meets the flare. The apex rises 1.78
+  model centimetres (3.3 cm on him); the knob is 0.85 tall (1.6 cm on him) and 1.13 wide at half its height
+  (2.1 cm; the bowl is 12.6 across, so about a tenth). The lift meets the unchanged sides with no change of
+  slope. The bowl's 724 edges within 1.2 of the axis are halved once first, so the knob is smooth; its two
+  poles (12 edges each, one either side of the ridge) sit on the knob's rounded top and shade smoothly.
+  The model's own round bowl is written too (`War_Helmet_Model_Round`, `war_helmet.ROUND`), only for the
+  review's side-by-side.
 - **Materials:** the shells (the bowl, the visor plate, the cheek plates and the neck guard) take the colour
   of his javelins' `Vanguard_Weapon_Steel` (0.64, 0.69, 0.73), the fittings (the brim band and its rivets,
   the brow clasp, the visor's centre tab, rivets and straps, the hinges) his `Vanguard_Dark_Steel` (0.33,
@@ -481,8 +496,8 @@ copy and his own helmet shown; the helmet was back on after the save.
   place where the plate crossed his face's triangles (10 crossing pairs at the idle, more in the throw and
   thrust) with every tested vertex clear. Candidates are tried from the smallest scale and,
   at each scale, the least move; the first that clears everything is the fit (8,564 tried).
-- **The fit: 1.88x** the model's centimetres (25.2 cm across, 29.2 cm front to back, 36.6 cm tall with the
-  visor and neck guard; 1.62x without the visor), the brim band 40 mm above his old bowl's rim centre (the
+- **The fit: 1.88x** the model's centimetres (25.2 cm across, 29.2 cm front to back, 39.9 cm tall with the
+  visor, the neck guard and the point; 1.62x without the visor), the brim band 40 mm above his old bowl's rim centre (the
   most the search allows) and 10 mm forward. His eyes show between the brim and the visor.
 - His head's least clearance (mm), with no crossing in any pose: idle 6.4, walk phase 4 6.4, throw 12 6.5,
   throw 20 4.5, sword thrust 12 4.5, backward death 14 7.7.
@@ -490,6 +505,8 @@ copy and his own helmet shown; the helmet was back on after the save.
   throw's release (20): his body mesh (`Male_Peasant_Body`) 68, the lamellar coat 17, its plates 6. In the
   backward death (14): the lamellar coat 10, its plates 22. The mail gorget and liner and the padded
   sleeves are clear in all six.
+- Run again with the pointed crown: the same fit, place and clearances (the crown only rises away from his
+  head; his crown was not what held the scale).
 
 ## The metal
 
@@ -508,6 +525,7 @@ more in any channel on the helmet), the most blown pixels in one view:
 | 0.75 | x0.8 | 0 | 153 (a whiter steel) |
 | **0.65** | **x0.65** | **0** | **139** |
 | **0.65, with the visor** (12 views: the throw's release added) | **x0.65** | **0** | **138** |
+| **0.65, with the visor and the pointed crown** (the same 12 views) | **x0.65** | **0** | **139** |
 | His helmet now (0.9 / 0.3) | | | 132 |
 
 Its big smooth shells, the neck guard most, take the key light harder than his fitted helmet. 0.65 / x0.65
@@ -522,8 +540,19 @@ lights and samples), with all his gear on and the shield in palette 1: the idle'
 front, side and back at game scale, his helmet now beside the war helmet; the war helmet in the throw
 (phases 12 and 20), the sword thrust (12) and the backward death (14); his face and the helmet close up
 (640 px/m), front and three-quarter, now and with it; the visor's lower edge close up (1280 px/m, the
-javelins hidden), front, three-quarter and side. Every game-scale view has 0 blown pixels on the helmet
-(`war_helmet_review.json`).
+javelins hidden), front, three-quarter and side; the crown close up (1600 px/m, a level camera), front,
+side and three-quarter, the model's round bowl beside the pointed one; and the bowl's front outline beside
+the reference's, at the same bowl width (the reference traced from the author's picture, which is not kept
+here; its crop ends at its widest visible row, taken as its bowl's width). Every game-scale view has 0
+blown pixels on the helmet (`war_helmet_review.json`).
+
+```powershell
+# once: unpack helmet.obj.rar into art/vanguard/gear/_source/war_helmet/ (helmet.obj, helmet.mtl)
+blender --background -t 2 --factory-startup --python-exit-code 1 --python art/vanguard/gear/prepare_war_helmet.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/fit_war_helmet.py
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/war_helmet_review.py
+py -3 art/vanguard/gear/compose_war_helmet.py
+```
 
 `review/war_helmet_extra_check.png` (the author's pick, above) was rendered once, in Workbench, from the
 raw model with the same part finding (a scratch script, not kept).
@@ -537,13 +566,7 @@ Our changes to PolyNex's helmet:
 - the thin wire on the crown removed;
 - the barbed flange under the visor's point removed, the plate's own pointed V kept as its lower edge;
 - scaled (1.88x its centimetres) and fitted to the Vanguard's head;
+- the crown drawn up into a point ending in a small rounded knob (3.3 cm higher on him), the bowl's sides
+  unchanged;
 - given two steels (the model has no textures): the shells bright, the fittings dark, metallic 0.9 and
   roughness 0.65.
-
-```powershell
-# once: unpack helmet.obj.rar into art/vanguard/gear/_source/war_helmet/ (helmet.obj, helmet.mtl)
-blender --background -t 2 --factory-startup --python-exit-code 1 --python art/vanguard/gear/prepare_war_helmet.py
-blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/fit_war_helmet.py
-blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/war_helmet_review.py
-py -3 art/vanguard/gear/compose_war_helmet.py
-```

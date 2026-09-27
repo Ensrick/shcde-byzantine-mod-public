@@ -25,6 +25,8 @@ MODEL = HERE / "_source" / "prepared" / "war_helmet.blend"
 FIT_FILE = HERE / "war_helmet_fit.json"
 KEY = "war_helmet"
 NAME = "Vanguard_War_Helmet"
+MESH = "War_Helmet_Model"                     # the helmet as used (its crown drawn up to a point)
+ROUND = "War_Helmet_Model_Round"              # the same with the model's own round bowl, for the reviews
 RIG, BONE = "Shared_Humanoid_CC0_Rig", "Head"
 HELMET = "Byzantine_Fitted_Helmet"            # his current helmet (the outfit's bowl and mail)
 # metallic, roughness, and a tone on the node's base colour (Cycles only): steel with no clipped pixel in Cycles with
@@ -40,7 +42,7 @@ TONE = 0.65
 # the model's axes on the head bone's: its +X across, +Y back (the pointed brow is at -Y), +Z up onto the bone's +X,
 # -Z (the bone's +Z points out of his face) and +Y (up the neck to the crown)
 MODEL_TO_BONE = Matrix(((1.0, 0.0, 0.0), (0.0, 0.0, 1.0), (0.0, -1.0, 0.0)))
-_STATE = {"mesh": None, "hidden": None}
+_STATE = {"mesh": None, "hidden": None, "others": {}}
 
 
 def fit():
@@ -55,15 +57,17 @@ def local(scale, offset):
     return m
 
 
-def model():
-    """The prepared mesh with its two steels, appended once per process."""
-    if _STATE["mesh"] is None:
+def model(name=MESH):
+    """The prepared mesh `name` (MESH, or ROUND for a review) with its two steels, appended once per process."""
+    have = _STATE["mesh"] if name == MESH else _STATE["others"].get(name)
+    if have is None:
         if not MODEL.exists():
             raise FileNotFoundError(f"{MODEL} is missing: unpack helmet.obj.rar into art/vanguard/gear/_source/war_helmet/ "
                                     f"and run art/vanguard/gear/prepare_war_helmet.py (art/vanguard/gear/NOTES.md)")
         with bpy.data.libraries.load(str(MODEL), link=False) as (src, dst):
-            dst.meshes = [n for n in src.meshes if n.startswith("War_Helmet")]
-        me = dst.meshes[0]
+            assert name in src.meshes, f"{name} is not in {MODEL.name}: run prepare_war_helmet.py again"
+            dst.meshes = [name]
+        me = have = dst.meshes[0]
         me.use_fake_user = False
         for mat in me.materials:
             mat.use_fake_user = False
@@ -72,9 +76,12 @@ def model():
             base = mat.diffuse_color                         # the prepared steel colour
             bsdf.inputs["Base Color"].default_value = (base[0] * TONE, base[1] * TONE, base[2] * TONE, base[3])
             mat.metallic, mat.roughness = STEEL              # Cycles reads the node, Workbench these
-        _STATE["mesh"] = me
+        if name == MESH:
+            _STATE["mesh"] = me
+        else:
+            _STATE["others"][name] = me
         print(f"## war helmet: {me.name} from {MODEL.name} ({me.get('gear_source')})")
-    return _STATE["mesh"]
+    return have
 
 
 def place(obj, scale, offset):
@@ -124,6 +131,7 @@ def strip():
         for block in [b for b in blocks if b.get("gear_model") == KEY]:
             blocks.remove(block)
     _STATE["mesh"] = None
+    _STATE["others"].clear()
     helmet = bpy.data.objects.get(HELMET)
     if helmet is not None and _STATE["hidden"] is not None:
         helmet.hide_render = _STATE["hidden"]
