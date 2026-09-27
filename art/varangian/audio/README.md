@@ -1,0 +1,27 @@
+# Varangian voice masters
+
+**Source:** the author's ElevenLabs recordings of the Varangian lines (script: [VARANGIAN.md](../../voices/VARANGIAN.md)), 19 named MP3s in Downloads: `Varangian_s1`-`s6`, `m1`-`m5`, `ATKW1`-`ATKW4`, `Disband1` and `Moat1`-`Moat3`. The converter only reads the MP3s and checks each one's SHA-256 before and after conversion.
+
+**Format:** `Varangian_*.wav` in this folder, mono, 44,100 Hz, signed 16-bit PCM, the same as the Hoplite masters. Each WAV keeps its MP3's name, which is the native `Sword_*` carrier name with the `Varangian_` prefix (lower-case `s` and `m`, as in the game). The conversion is a straight decode: nothing is trimmed, normalised or otherwise changed.
+
+**Rebuild:**
+
+```powershell
+py -3.13 -m pip install imageio-ffmpeg==0.6.0  # only if ffmpeg is absent
+py -3.13 -B art/varangian/audio/convert_downloads.py
+py -3.13 -B art/varangian/audio/audit_voices.py  # add --json <path> to save the full report
+```
+
+The audit only reads audio: these masters, the Hoplite masters as the reference set, and the game's native `Sword_*.wav` files for length. It prints its report and writes nothing unless `--json` is given.
+
+**Recruit1 gap:** `Varangian_Recruit1` ("The guard is ready.", a custom line with no native Sword file) is not recorded yet. The converter reports it as missing and converts it once `Varangian_Recruit1.mp3` is in Downloads.
+
+**No runtime route:** nothing plays these clips yet. There is no DAT and no plugin route; which plugin will play them is still being decided. Any future route must be exact-unit, so ordinary Swordsmen keep their stock voices.
+
+**Audit, 2026-09-26:**
+- No clipped samples.
+- `s6`, `m4` and `Moat1` stop while the voice is still sounding. The cut is in the source MP3s, not the conversion.
+- `Moat2` has a 0.58 s pause after the line, followed by more voiced sound, possibly extra speech.
+- `ATKW1`-`ATKW4`, `Disband1` and `m5` are 3.6 to 6.7 dB quieter than the Hoplite masters.
+
+All clips are left as recorded for the author to audition.
