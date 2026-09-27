@@ -27,7 +27,7 @@ BLOCK = "dig_private"
 FILE = "body_pikeman_dig"
 CANVAS = (384, 384)
 PIVOT = (192, 144)
-MASK_STRENGTH = 0.76
+DEFAULT_MASK_STRENGTH = 0.76
 
 
 def load(path):
@@ -86,7 +86,7 @@ def check_action():
     return sha256(SOURCE), meta["checks"]["grip"]["grip_miss_mm_max"], math.degrees(math.acos(min_vertical))
 
 
-def check(root):
+def check(root, raw_root=None, expected_strength=DEFAULT_MASK_STRENGTH):
     source_sha, grip_miss, shield_lean = check_action()
     carrier = runpy.run_path(str(REPO / "art" / "hoplite" / "sprites" / "carrier.py"))
     native_dig = carrier["BLOCKS"]["dig"]
@@ -96,7 +96,7 @@ def check(root):
             "Pikeman's measured native dig slot contract changed")
     frame_dir = root / "frames" / BLOCK
     packed = root / "units" / "Hoplite" / FILE
-    raw = load(root / "raw" / BLOCK / "frames.json")
+    raw = load((raw_root or root) / "raw" / BLOCK / "frames.json")
     finished = load(frame_dir / "frames.json")
     manifest = load(packed / "manifest.json")
     with (packed / "frames.tsv").open(newline="", encoding="utf-8") as stream:
@@ -128,8 +128,10 @@ def check(root):
             manifest["frames"] == manifest["normal"] == 120 and manifest["alternate"] == 0 and
             manifest["framesFrom"] == {BLOCK: 120},
             "packed file, slot count, or source block differs")
-    require(manifest["teamColour"] == "source mask red attenuated" and
-            abs(manifest["teamMaskStrength"] - MASK_STRENGTH) < 1e-9 and
+    expected_team_mode = ("source mask red preserved" if expected_strength == 1.0
+                          else "source mask red attenuated")
+    require(manifest["teamColour"] == expected_team_mode and
+            abs(manifest["teamMaskStrength"] - expected_strength) < 1e-9 and
             abs(manifest["spriteScale"] - EXPECTED_SPRITE_SCALE) < 1e-9 and
             manifest["teamMaskRedPixels"] > 0,
             "B4 dig mask or scale differs from the main Hoplite")
@@ -207,7 +209,7 @@ def check(root):
         expected_colour = colour[top:bottom, left:right]
         expected_mask = mask[top:bottom, left:right].copy()
         expected_mask[:, :, 0] = np.rint(
-            expected_mask[:, :, 0].astype(np.float64) * MASK_STRENGTH).astype(np.uint8)
+            expected_mask[:, :, 0].astype(np.float64) * expected_strength).astype(np.uint8)
         require(np.array_equal(page_colour[y_top:y_top + height, x:x + width], expected_colour)
                 and np.array_equal(page_mask[y_top:y_top + height, x:x + width], expected_mask),
                 f"{rec['key']}: packed colour/mask crop differs")
@@ -219,7 +221,7 @@ def check(root):
     print(json.dumps({"status": "PASS", "frames": 120, "facings": 8,
                       "gripMissMmMax": grip_miss, "shieldLeanDegMax": round(shield_lean, 2),
                       "soilPhases": "1-11 carried, 12-13 tossed",
-                      "teamPixels": red_pixels, "maskStrength": MASK_STRENGTH,
+                      "teamPixels": red_pixels, "maskStrength": expected_strength,
                       "spriteScale": EXPECTED_SPRITE_SCALE,
                       "minEdgeMarginPx": min_margin}, indent=2))
     return by_slot, bounds
@@ -260,9 +262,14 @@ def contact_sheet(root, by_slot, bounds):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=HERE.parent / "out" / "hoplite_team_colour_dig")
+    parser.add_argument("--raw-root", type=Path,
+                        help="source raw render directory when validating a repacked or recoloured atlas")
+    parser.add_argument("--expect-strength", type=float, default=DEFAULT_MASK_STRENGTH,
+                        help="expected packed red team-mask strength (default: 0.76)")
     parser.add_argument("--contact-sheet", action="store_true")
     args = parser.parse_args()
-    by_slot, bounds = check(args.root)
+    require(0 < args.expect_strength <= 1, "expected team-mask strength must be in (0, 1]")
+    by_slot, bounds = check(args.root, args.raw_root, args.expect_strength)
     if args.contact_sheet:
         contact_sheet(args.root, by_slot, bounds)
 

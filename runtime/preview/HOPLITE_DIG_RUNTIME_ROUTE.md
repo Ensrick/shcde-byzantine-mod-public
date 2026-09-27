@@ -63,11 +63,15 @@ that the shovel's carried soil/clods read correctly in both directions.
 
 `check_hoplite_dig_atlas.py` checks the source action, all 120 phase/facing
 slots, hand/shovel clearance, soil visibility, back-shield transforms, camera
-pivot, 0.76 team mask, 0.90 sprite scale, packed page hashes, and pixel-exact
+pivot, selected team-mask strength, 0.90 sprite scale, packed page hashes, and pixel-exact
 crop round trips. It also produces a native-size all-facing review sheet.
 The private atlas lives under ignored `runtime/preview/out/` and an exact
 copy was staged at `runtime/preview/out/units/Hoplite/body_pikeman_dig/` for
 offline asset checks. `install.ps1` excludes it by default. A separate,
 explicit author QA install would pass `-HopliteTracks Dig`; the script checks
 its 120-frame manifest, mask presence, and scale/strength match to the main
-Hoplite before copying. Neither that install nor any game launch was run here.
+Hoplite before copying. The original staged copy uses a 0.76 mask and is
+incompatible with the current 1.0-mask main/alert art. Use the checked
+`runtime/preview/out/hoplite_darker_colour_dig_candidate/units/Hoplite/body_pikeman_dig/`
+for a selective dig-only QA install; its matching colour recipe is documented
+in `HOPLITE_DIG_ART.md`. No dig install or game launch was run here.

@@ -74,3 +74,49 @@ need an author-run game check. A hash-identical copy is staged at
 `runtime/preview/out/units/Hoplite/body_pikeman_dig/` so offline checks can
 parse its full table. `install.ps1` omits it unless `-HopliteTracks Dig` is
 explicitly selected for that separate QA pass.
+
+## 2026-09-27 colour-compatible dig candidate
+
+The earlier B4 export above used a 0.76 team mask. The installed Hoplite main
+and alert atlases now use a **1.0** mask and 0.90 world scale, with team-painted
+RGB darkened by 10%. The older private dig atlas must not be installed beside
+them: the installer correctly rejects its mask mismatch. A derived candidate
+at `runtime/preview/out/hoplite_darker_colour_dig_candidate/units/Hoplite/body_pikeman_dig/`
+matches the current main and alert. It keeps all 120 B4 action frames, masks,
+alpha, silhouette, lighting, pivots, and prop timing. Only team-painted RGB is
+darkened by the same formula as the installed Hoplite art.
+
+To rebuild without rerendering or touching the game, use the checked
+`runtime/preview/out/hoplite_team_colour_dig/frames/` source and new, empty
+output directories for each stage:
+
+```powershell
+$base = 'runtime/preview/out/hoplite_full_mask_dig'
+$darker = 'runtime/preview/out/hoplite_darker_colour_dig_candidate'
+New-Item -ItemType Directory -Path $base | Out-Null
+Copy-Item -LiteralPath runtime/preview/out/hoplite_team_colour_dig/frames -Destination "$base/frames" -Recurse
+py -3.13 -B runtime/preview/tools/build_preview_assets.py --unit Hoplite `
+  --replace "$base/frames" --max-slot 119 --preserve-team-colour `
+  --team-mask-strength 1.0 --sprite-scale 0.9 --out "$base/units"
+py -3.13 -B runtime/preview/tools/check_hoplite_dig_atlas.py --root $base `
+  --raw-root runtime/preview/out/hoplite_team_colour_dig --expect-strength 1.0
+py -3.13 -B art/hoplite/sprites/candidates/darker_colour/make_candidate.py `
+  --source $base --out $darker --file body_pikeman_dig --expected-frames 120
+py -3.13 -B runtime/preview/tools/build_preview_assets.py --unit Hoplite `
+  --replace "$darker/frames" --max-slot 119 --preserve-team-colour `
+  --team-mask-strength 1.0 --sprite-scale 0.9 --out "$darker/units"
+py -3.13 -B art/hoplite/sprites/candidates/darker_colour/check_candidate.py `
+  --source $base --candidate $darker --file body_pikeman_dig
+py -3.13 -B runtime/preview/tools/check_hoplite_dig_atlas.py --root $darker `
+  --raw-root runtime/preview/out/hoplite_team_colour_dig `
+  --expect-strength 1.0 --contact-sheet
+```
+
+The 1.0-mask and darker candidates passed the strict 120-frame/eight-facing
+atlas audit. The darker pass changed 110,152 team-painted RGB pixels while
+leaving every non-team pixel, mask, alpha value, and action record unchanged.
+The source guard still confirms two shovel contacts within 3.8 mm, soil on
+the blade in phases 1–11, clods in phases 12–13, and a back shield within
+11.8° of upright. The new atlas remains **not installed** until a dig-only
+install and an author-run dig/fill game check; reverse playback and state
+selection cannot be proven from offline renders alone.
