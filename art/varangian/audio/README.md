@@ -12,7 +12,7 @@ py -3.13 -B art/varangian/audio/convert_downloads.py
 py -3.13 -B art/varangian/audio/audit_voices.py  # add --json <path> to save the full report
 ```
 
-The audit only reads audio: these masters, the Hoplite masters as the reference set, and the game's native `Sword_*.wav` files for length. It prints its report and writes nothing unless `--json` is given.
+The audit only reads: these masters, the Hoplite masters as the reference set, the game's native `Sword_*.wav` files for length, and each clip's expected Greek line from the current [VARANGIAN.md](../../voices/VARANGIAN.md), so a pause between two phrases of one line is not flagged. It prints its report and writes nothing unless `--json` is given.
 
 **Recruit1 gap:** `Varangian_Recruit1` ("The guard is ready.", a custom line with no native Sword file) is not recorded yet. The converter reports it as missing and converts it once `Varangian_Recruit1.mp3` is in Downloads.
 
@@ -20,8 +20,8 @@ The audit only reads audio: these masters, the Hoplite masters as the reference 
 
 **Audit, 2026-09-26:**
 - No clipped samples.
-- `s6`, `m4` and `Moat1` stop while the voice is still sounding. The cut is in the source MP3s, not the conversion.
-- `Moat2` has a 0.58 s pause after the line, followed by more voiced sound, possibly extra speech.
+- `s6`, `m4` and `Moat1` stop while the voice is still sounding on their last word (μου, σταθώ, φτυάρι). The cut is in the source MP3s, not the conversion.
+- `Moat2` ("Να σκάψω; Με τι;") has a 0.58 s pause between its two phrases, as expected.
 - `ATKW1`-`ATKW4`, `Disband1` and `m5` are 3.6 to 6.7 dB quieter than the Hoplite masters.
 
 All clips are left as recorded for the author to audition.
