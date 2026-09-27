@@ -5,13 +5,14 @@
  ],
  "tone": 0.65,
  "fit": {
-  "scale": 1.62,
+  "scale": 1.88,
   "offset_m": [
    -0.00182,
-   0.13738,
-   0.0147
+   0.14238,
+   0.0247
   ],
-  "head_clearance_mm_at_idle": 4.3
+  "head_clearance_mm_at_idle": 6.4,
+  "head_clearance_mm_least": 4.5
  },
  "blown_at": 250,
  "blown_most_in_one_view": 0,
@@ -22,16 +23,16 @@
     "now": "art/vanguard/_work/war_helmet/idle_front_now.png",
     "war_helmet": "art/vanguard/_work/war_helmet/idle_front_war_helmet.png",
     "metal": {
-     "helmet_pixels": 77,
+     "helmet_pixels": 179,
      "blown": 0,
-     "brightest": 224
+     "brightest": 227
     }
    },
    "side": {
     "now": "art/vanguard/_work/war_helmet/idle_side_now.png",
     "war_helmet": "art/vanguard/_work/war_helmet/idle_side_war_helmet.png",
     "metal": {
-     "helmet_pixels": 164,
+     "helmet_pixels": 234,
      "blown": 0,
      "brightest": 239
     }
@@ -40,9 +41,9 @@
     "now": "art/vanguard/_work/war_helmet/idle_back_now.png",
     "war_helmet": "art/vanguard/_work/war_helmet/idle_back_war_helmet.png",
     "metal": {
-     "helmet_pixels": 196,
+     "helmet_pixels": 262,
      "blown": 0,
-     "brightest": 233
+     "brightest": 239
     }
    }
   },
@@ -50,25 +51,33 @@
    "throw, phase 12 (the cock)": {
     "path": "art/vanguard/_work/war_helmet/throw_12.png",
     "metal": {
-     "helmet_pixels": 91,
+     "helmet_pixels": 130,
      "blown": 0,
-     "brightest": 231
+     "brightest": 235
+    }
+   },
+   "throw, phase 20 (the release)": {
+    "path": "art/vanguard/_work/war_helmet/throw_20.png",
+    "metal": {
+     "helmet_pixels": 176,
+     "blown": 0,
+     "brightest": 227
     }
    },
    "sword thrust, phase 12 (the contact)": {
     "path": "art/vanguard/_work/war_helmet/sword_thrust_12.png",
     "metal": {
-     "helmet_pixels": 111,
+     "helmet_pixels": 215,
      "blown": 0,
-     "brightest": 235
+     "brightest": 237
     }
    },
    "backward death, phase 14": {
     "path": "art/vanguard/_work/war_helmet/death_back_14.png",
     "metal": {
-     "helmet_pixels": 102,
+     "helmet_pixels": 211,
      "blown": 0,
-     "brightest": 214
+     "brightest": 219
     }
    }
   },
@@ -81,6 +90,11 @@
     "now": "art/vanguard/_work/war_helmet/close_three-quarter_now.png",
     "war_helmet": "art/vanguard/_work/war_helmet/close_three-quarter_war_helmet.png"
    }
+  },
+  "edge": {
+   "front": "art/vanguard/_work/war_helmet/edge_front.png",
+   "three-quarter": "art/vanguard/_work/war_helmet/edge_three-quarter.png",
+   "side": "art/vanguard/_work/war_helmet/edge_side.png"
   }
  }
 }

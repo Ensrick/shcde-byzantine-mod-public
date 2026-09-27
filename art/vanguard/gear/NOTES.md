@@ -419,11 +419,17 @@ py -3 art/vanguard/gear/compose_kits.py helmet
 # PolyNex's war helmet, for the author's review
 
 The author (2026-09-27): "I downloaded a helmet OBJ that might be useful for the Vanguard". The lead: fit it
-in place of his steel helmet, his own head and face showing under it, "No clipping into the face"; keep the
-pointed front, remove the chin tab and "the thin wire too". It is a candidate only: `vanguard_gear` does
-not load it, the atlas does not render it, and none of the Vanguard's render inputs changed for it. It
-stops at the review sheet until the author's OK; the credits (`CREDITS.md`, the release registry) come
-with the OK.
+in place of his steel helmet, his own head inside it, "No clipping into the face". What comes off, in the
+author's words: "There's an extra little point protruding from the front of the War Helmet free 3d model,
+can you remove that part", "The front should be pointed, but there's some extra thats sticking out",
+"Remove the thin wire too". `review/war_helmet_extra_check.png` showed the raw model with the candidates
+marked, then A (the visor's centre tab and the wire off) and B (the visor's barbed lower flange and the wire
+off); the author picked B and kept the visor ("That looks good"). A first fit without the visor (commit
+29dde69) is superseded.
+
+It is a candidate only: `vanguard_gear` does not load it, the atlas does not render it, and none of the
+Vanguard's render inputs changed for it. It stops at the review sheet until the author's OK; the credits
+(`CREDITS.md`, the release registry) come with the OK ([held below](#held-for-the-credits)).
 
 ## Source
 
@@ -432,7 +438,7 @@ with the OK.
 | Model | "War helmet" by PolyNex (CGTrader, item 2558312), https://www.cgtrader.com/free-3d-models/military/other/war-helmet-b73c121d-1831-4347-81ea-12df9e6a1b84 |
 | Licence | CGTrader Royalty Free License, No AI variant: verified on the item page as Firefox cached it at the download (cache entry `8F876E21302FA96B8C5341616B72DFBB3D95E902`); the file's Zone.Identifier names `secure-files.cgtrader.com/uploads/files/2558312/helmet.obj.rar` |
 | Downloaded file | `helmet.obj.rar`, 1,130,065 bytes, SHA-256 `01bc21e7584d5589042062922cd15e37bbdeee92606b0270222982e7b3b754f2`: RAR5 holding `helmet.obj` (34,268 vertices, 33,296 faces, 79 loose parts) and `helmet.mtl` (one plain white material; no textures) |
-| What it holds | a pointed bowl on a riveted brim band with a pointed brow, a visor plate hung from the brim over the nose, mouth and chin, hinged cheek plates, a neck guard, a thin wire crest over the crown, and their rivets, hinges and straps |
+| What it holds | a pointed bowl on a riveted brim band with a pointed brow, a visor plate hung from the brim over the nose, mouth and chin (pointed at the bottom, with a small centre tab on its front and a barbed flange under its point), hinged cheek plates, a neck guard, a thin wire from the centre tab up over the crown, and their rivets, hinges and straps |
 
 Unpacked into `gear/_source/war_helmet/` (git-ignored, as the other downloads; the licence forbids passing
 the model on, and the No AI variant forbids training AI on it: we only render it); the rar in Downloads is
@@ -444,31 +450,46 @@ copy and his own helmet shown; the helmet was back on after the save.
 ## Preparing it (`prepare_war_helmet.py`, to `_source/prepared/war_helmet.blend` and `war_helmet.json`)
 
 - **Units and frame:** read as the OBJ's centimetres (x0.01): 13.4 cm across, 15.5 cm front to back and
-  18.1 cm tall after the parts left out. +Z up, the pointed brow toward -Y, the origin at the brim band's
+  19.5 cm tall after the parts left out. +Z up, the pointed brow toward -Y, the origin at the brim band's
   centre.
-- **Left out:** the thin wire crest (3,298 vertices), the visor plate (3,637) and the nine small parts on
-  it or holding it (its centre tab, its rivets and the straps to the cheek plates; 2,902). "The chin tab"
-  is read as the whole visor plate, whose lower end is the tab over the chin; if only that tip was meant,
-  the plate can come back without it. Kept: the pointed bowl, the brim band with its pointed brow and brow
-  clasp, the cheek plates and the neck guard, with their rivets and hinges (24,431 vertices, 23,632 faces,
-  68 loose parts).
-- **Materials:** the shells (the bowl, the cheek plates and the neck guard) take the colour of his
-  javelins' `Vanguard_Weapon_Steel` (0.64, 0.69, 0.73), the fittings (the brim band and its rivets, the brow
-  clasp, the hinges and straps) his `Vanguard_Dark_Steel` (0.33, 0.37, 0.41); smooth shading.
+- **Left out:**
+  - the thin wire (its own loose part, 3,298 vertices);
+  - the visor's lower flange: 896 faces, 928 vertices, 8.9 to 12.9 cm below the brim band. It is part of
+    the visor's mesh, hung from the back edge of the plate's rolled lower rim along a crease of 20 edges
+    (the only place the two meet; its barbs' upper edges are open). `flange()` takes the front-facing smooth
+    group (faces joined across bends under 20 degrees) that reaches the visor's lowest point and every face
+    joined to it, but not across that crease. What is left of the plate ends in its rolled rim, as the rest
+    of its outline does, and its own pointed V is the visor's lower edge.
+- **Kept:** the visor with its centre tab, rivets and straps; the pointed bowl; the brim band with its
+  pointed brow and brow clasp; the cheek plates; the neck guard; their rivets and hinges (30,042 vertices,
+  29,104 faces, 78 loose parts).
+- **Materials:** the shells (the bowl, the visor plate, the cheek plates and the neck guard) take the colour
+  of his javelins' `Vanguard_Weapon_Steel` (0.64, 0.69, 0.73), the fittings (the brim band and its rivets,
+  the brow clasp, the visor's centre tab, rivets and straps, the hinges) his `Vanguard_Dark_Steel` (0.33,
+  0.37, 0.41); smooth shading.
 
 ## The fit (`fit_war_helmet.py`, to `war_helmet_fit.json`)
 
 - On his head bone (`Head`). His helmet (`Byzantine_Fitted_Helmet`: the bowl and the mail) is hidden while
   it is on; his head, eyes and eyebrows stay.
 - The smallest scale (1.30 to 2.20 in steps of 0.02) and a place (the brim band's centre within 4 cm of his
-  bowl's rim centre, up and forward, in 5 mm steps) at which his whole head (face, skull, jaw and neck; not
-  its two stray vertices), eyes and eyebrows are 4 mm or more from the helmet: **1.62x** the model's
-  centimetres (21.7 cm across, 25.0 cm front to back, 29.3 cm tall with the neck guard), the brim band 35 mm
-  above his bowl's rim; 6,069 places tried.
-- His head's least clearance (mm) through the motions, with no crossing in any: idle 4.3, walk phase 4
-  4.3, throw 12 4.2, throw 20 4.4, sword thrust 12 4.4, backward death 14 3.9. The outfit: at the throw's
-  release (20) the neck guard meets his body mesh (`Male_Peasant_Body`) in 6 triangle pairs; the mail
-  gorget and liner, the padded sleeves and the lamellar coat and plates are clear in all six.
+  bowl's rim centre, up and forward, in 5 mm steps) at which his whole head (face with his nose and chin
+  under the visor, skull, jaw and neck; not its two stray vertices), eyes and eyebrows are 4 mm or more from
+  the helmet in all six poses below at once. His head is sampled over its whole surface (2.5 mm apart on
+  every triangle, 146,591 samples once the six poses are brought into the head bone's frame), not only at
+  its vertices: the first fit tested every other vertex at the idle only, and with the visor on it passed a
+  place where the plate crossed his face's triangles (10 crossing pairs at the idle, more in the throw and
+  thrust) with every tested vertex clear. Candidates are tried from the smallest scale and,
+  at each scale, the least move; the first that clears everything is the fit (8,564 tried).
+- **The fit: 1.88x** the model's centimetres (25.2 cm across, 29.2 cm front to back, 36.6 cm tall with the
+  visor and neck guard; 1.62x without the visor), the brim band 40 mm above his old bowl's rim centre (the
+  most the search allows) and 10 mm forward. His eyes show between the brim and the visor.
+- His head's least clearance (mm), with no crossing in any pose: idle 6.4, walk phase 4 6.4, throw 12 6.5,
+  throw 20 4.5, sword thrust 12 4.5, backward death 14 7.7.
+- The outfit (triangle pairs crossing the helmet): none at the idle, walk, throw 12 or thrust 12. At the
+  throw's release (20): his body mesh (`Male_Peasant_Body`) 68, the lamellar coat 17, its plates 6. In the
+  backward death (14): the lamellar coat 10, its plates 22. The mail gorget and liner and the padded
+  sleeves are clear in all six.
 
 ## The metal
 
@@ -486,20 +507,38 @@ more in any channel on the helmet), the most blown pixels in one view:
 | 0.65 | x0.8 | 6 | |
 | 0.75 | x0.8 | 0 | 153 (a whiter steel) |
 | **0.65** | **x0.65** | **0** | **139** |
+| **0.65, with the visor** (12 views: the throw's release added) | **x0.65** | **0** | **138** |
 | His helmet now (0.9 / 0.3) | | | 132 |
 
 Its big smooth shells, the neck guard most, take the key light harder than his fitted helmet. 0.65 / x0.65
-is the least rough with none clipped, about as bright as his helmet now. (The other rows were measured
-while the cheek plates were still in the dark steel.)
+is the least rough with none clipped, about as bright as his helmet now. (The rows above the chosen one
+were measured without the visor and while the cheek plates were still in the dark steel.) With the visor
+on, 0.7 / x0.6, 0.7 / x0.65 and 0.75 / x0.65 also clip nothing (means 134, 139, 139).
 
 ## The review
 
 `review/war_helmet_sheet.png`, rendered in Cycles as the atlas renders (the sprite rig at 57.37 px/m, its
 lights and samples), with all his gear on and the shield in palette 1: the idle's guard (A01) from the
 front, side and back at game scale, his helmet now beside the war helmet; the war helmet in the throw
-(phase 12), the sword thrust (12) and the backward death (14); his face and the helmet close up (640 px/m),
-front and three-quarter, now and with it. Every game-scale view has 0 blown pixels on the helmet
+(phases 12 and 20), the sword thrust (12) and the backward death (14); his face and the helmet close up
+(640 px/m), front and three-quarter, now and with it; the visor's lower edge close up (1280 px/m, the
+javelins hidden), front, three-quarter and side. Every game-scale view has 0 blown pixels on the helmet
 (`war_helmet_review.json`).
+
+`review/war_helmet_extra_check.png` (the author's pick, above) was rendered once, in Workbench, from the
+raw model with the same part finding (a scratch script, not kept).
+
+## Held for the credits
+
+For `CREDITS.md` (varangian-gear's) and the release registry, when the author OKs the helmet, a row for
+"War helmet" by PolyNex (CGTrader, Royalty Free License, No AI; the source table above), with:
+
+Our changes to PolyNex's helmet:
+- the thin wire on the crown removed;
+- the barbed flange under the visor's point removed, the plate's own pointed V kept as its lower edge;
+- scaled (1.88x its centimetres) and fitted to the Vanguard's head;
+- given two steels (the model has no textures): the shells bright, the fittings dark, metallic 0.9 and
+  roughness 0.65.
 
 ```powershell
 # once: unpack helmet.obj.rar into art/vanguard/gear/_source/war_helmet/ (helmet.obj, helmet.mtl)

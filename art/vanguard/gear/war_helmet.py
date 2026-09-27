@@ -4,10 +4,10 @@ it, the atlas does not render it, and nothing here changes the Vanguard's commit
 
 install() (after vanguard_gear.install) hides his current helmet (the outfit's Byzantine_Fitted_Helmet, its bowl
 and mail) and puts the prepared model (prepare_war_helmet.py) on his head bone at FIT (war_helmet_fit.json,
-fit_war_helmet.py: the scale and place where it clears his head, face, eyes and eyebrows). His own head stays: the
-face shows where the helmet is open. strip() takes it off and shows his helmet again; a save handler does that
-before any save and puts it back after, so no saved .blend holds the model (the CGTrader licence forbids passing it
-on).
+fit_war_helmet.py: the scale and place where it clears his head, face, eyes and eyebrows). His own head stays
+inside: his eyes show between the brim and the visor, his face at the open sides. strip() takes it off and shows
+his helmet again; a save handler does that before any save and puts it back after, so no saved .blend holds the
+model (the CGTrader licence forbids passing it on).
 
   import war_helmet            # art/vanguard/gear on sys.path
   war_helmet.install()
@@ -31,9 +31,10 @@ HELMET = "Byzantine_Fitted_Helmet"            # his current helmet (the outfit's
 # the sprite rig at 57.37 px/m, and about as bright as his helmet now. Its big smooth shells (the neck guard above
 # all) take the key light harder than his fitted helmet: over the idle's eight facings and the review's throw,
 # thrust and death frames, the most blown pixels (250 or more) in one view were 37 at 0.9 / 0.55 (the value asked
-# for, his helmet's before the metal standard), 34 at 0.65, 6 at 0.65 with tone 0.8, none at 0.65 with tone 0.65.
-# Its helmet pixels' mean brightest channel there is 139 (his helmet now, 0.9 / 0.3: 132; at 0.75 with tone 0.8,
-# also unclipped, 153, a whiter steel)
+# for, his helmet's before the metal standard), 34 at 0.65, 6 at 0.65 with tone 0.8, none at 0.65 with tone 0.65
+# (measured without the visor; with it, and the throw's release added, still none). Its helmet pixels' mean
+# brightest channel there is 138 with the visor (his helmet now, 0.9 / 0.3: 132; at 0.75 with tone 0.8, also
+# unclipped, 153, a whiter steel)
 STEEL = (0.9, 0.65)
 TONE = 0.65
 # the model's axes on the head bone's: its +X across, +Y back (the pointed brow is at -Y), +Z up onto the bone's +X,

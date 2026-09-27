@@ -1,6 +1,6 @@
 """The war helmet review sheet (war_helmet_review.py's renders) as review/war_helmet_sheet.png: the idle's guard
 at game scale, front, side and back, now and with the war helmet; the war helmet in the throw, the sword thrust
-and a death; his face and the helmet close up, now and with it.
+and a death; his face and the helmet close up, now and with it; the visor's lower edge close up.
 
   py -3 art/vanguard/gear/compose_war_helmet.py
 """
@@ -50,6 +50,9 @@ def main():
         cells.append((f"{view}, now", on_grey(entry["now"], 1, crop=False)))
         cells.append((f"{view}, war helmet", on_grey(entry["war_helmet"], 1, crop=False)))
     rows.append(("His face and the helmet close up, 640 px/m", cells))
+    cells = [(f"{view}", on_grey(path, 1, crop=False)) for view, path in r["edge"].items()]
+    rows.append(("The visor's lower edge close up, 1280 px/m (javelins hidden): the barbed flange that stuck out "
+                 "below it is gone", cells))
     pad = 14
     probe = ImageDraw.Draw(Image.new("RGB", (8, 8)))
     rows = [(caption, [(text, im, max(im.width, int(probe.textlength(text, font=SMALL)) + 4)) for text, im in cells])
@@ -57,9 +60,11 @@ def main():
     width = max(sum(w for _t, _im, w in cells) + pad * (len(cells) + 1) for _c, cells in rows)
     title = ("Vanguard: PolyNex \"War helmet\" for review, rendered in Cycles as the game renders "
              f"(steel metallic {steel[0]}, roughness {steel[1]}; blown = pixels at 250 or more on the helmet)")
-    notes = ("Left out, as asked: the thin wire crest and the visor plate over the nose, mouth and chin. "
-             f"Fitted to his head at {rep['fit']['scale']}x the model's centimetres, "
-             f"{rep['fit']['head_clearance_mm_at_idle']} mm clear of his head and face.",
+    notes = ("Left out, as asked: the thin wire, and the barbed flange under the visor's point (the visor keeps its "
+             "pointed V and its centre tab). "
+             f"Fitted to his head at {rep['fit']['scale']}x the model's centimetres: his head and face "
+             f"{rep['fit']['head_clearance_mm_at_idle']} mm clear at the idle, at least "
+             f"{rep['fit']['head_clearance_mm_least']} mm in every pose measured.",
              f"Roughness {steel[1]} and the steel colours at {rep['tone']} of their value: at roughness 0.55 its big smooth "
              "neck guard clipped up to 37 pixels in one view. About as bright as his helmet now, with none clipped.")
     width = max([width] + [int(probe.textlength(t, font=f)) + 2 * pad for t, f in ((title, BIG),) + tuple((n, SMALL) for n in notes)])

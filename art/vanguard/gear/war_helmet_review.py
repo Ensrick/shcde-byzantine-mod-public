@@ -3,9 +3,11 @@ Rendered in Cycles as the in-game atlas renders (the sprite rig: art/hoplite/spr
 camera at 57.37 px/m, its lights and samples), with all his gear on (vanguard_gear) and the shield in palette 1:
   - the idle's guard (A01) from the front, the side and the back (facings 3, 1 and 7), his helmet now and the
     war helmet (war_helmet.install);
-  - the war helmet in the throw (phase 12, the cock), the sword thrust (phase 12, the contact) and the backward
-    death (phase 14), from the front;
-  - his face and the helmet close up (640 px/m), front and three-quarter, now and with the war helmet.
+  - the war helmet in the throw (phase 12, the cock, and 20, the release), the sword thrust (phase 12, the
+    contact) and the backward death (phase 14), from the front;
+  - his face and the helmet close up (640 px/m), front and three-quarter, now and with the war helmet;
+  - the visor's lower edge close up (1280 px/m), front, three-quarter and side, with the war helmet (the javelins
+    hidden for these, so they cross nothing).
 On every game-scale render of the war helmet it counts its pixels at 250 or more in any channel (a flat mask
 of its two steels). Nothing is saved; the Vanguard's committed render inputs are not touched.
 
@@ -41,9 +43,11 @@ OUT = HERE / "war_helmet_review.json"
 CFG = json.loads((REPO / "art" / "hoplite" / "sprites" / "sprite_config.json").read_text(encoding="utf-8"))
 BLOWN = 250
 CLOSE_PPM = 640.0
+EDGE_PPM = 1280.0
 IDLE = ("Vanguard_Idle_Javelin", 1, 3)                        # action, frame, javelins
 FACINGS = (("front", 3), ("side", 1), ("back", 7))
 ACTIONS = (("throw, phase 12 (the cock)", "Vanguard_Throw", 12, 3),
+           ("throw, phase 20 (the release)", "Vanguard_Throw", 20, 3),
            ("sword thrust, phase 12 (the contact)", "Vanguard_Sword_Thrust", 12, 0),
            ("backward death, phase 14", "Vanguard_Death_Back", 14, 0))
 
@@ -147,7 +151,7 @@ def main():
         cam.cam.location, cam.cam.data.ortho_scale = sprite
         return render(WORK / f"{tag}.png")
 
-    rows = {"idle": {}, "actions": {}, "close": {}}
+    rows = {"idle": {}, "actions": {}, "close": {}, "edge": {}}
     pose(*IDLE)
     for name, facing in FACINGS:
         entry = {}
@@ -183,12 +187,30 @@ def main():
             label = "war_helmet" if new else "now"
             entry[label] = render(WORK / f"close_{view}_{label}.png")
         rows["close"][view] = entry
+    # the visor's lower edge, 1280 px/m: centred 3 cm above the visor's point (the lowest point of the helmet's
+    # front half, in its own frame: the front is toward -Y)
+    wear(True)
+    shown = [o for o in (c.JAVELIN, *c.SPARES) if not o.hide_render]       # the javelins out of the way
+    for o in shown:
+        o.hide_render = True
+    front = np.array([tuple(v.co) for v in helmet.data.vertices if v.co.y < -0.04])
+    point = front[front[:, 2] < front[:, 2].min() + 0.002].mean(axis=0)
+    for view, facing in (("front", 3), ("three-quarter", 2), ("side", 1)):
+        c.ROOT.rotation_euler.z = math.radians((3 - facing) * 45)
+        bpy.context.view_layer.update()
+        centre = helmet.matrix_world @ Vector(point.tolist()) + Vector((0, 0, 0.03))
+        cam.cam.data.ortho_scale = max(cam.W, cam.H) / EDGE_PPM
+        cam.cam.location = centre - cam.d * CFG["camera"]["distance_m"]
+        scene.camera = cam.cam
+        rows["edge"][view] = render(WORK / f"edge_{view}.png")
+    for o in shown:
+        o.hide_render = False
     cam.cam.location, cam.cam.data.ortho_scale = sprite
     c.ROOT.rotation_euler.z = 0.0
     fit = war_helmet.fit()
     worst = max([e["metal"]["blown"] for e in rows["idle"].values()] + [e["metal"]["blown"] for e in rows["actions"].values()])
     report = {"steel": list(war_helmet.STEEL), "tone": war_helmet.TONE,
-              "fit": {k: fit[k] for k in ("scale", "offset_m", "head_clearance_mm_at_idle")},
+              "fit": {k: fit[k] for k in ("scale", "offset_m", "head_clearance_mm_at_idle", "head_clearance_mm_least")},
               "blown_at": BLOWN, "blown_most_in_one_view": worst, "samples": CFG["render"]["samples"], "renders": rows}
     OUT.write_text(json.dumps(report, indent=1), encoding="utf-8")
     print("## review", json.dumps({"worst_blown": worst, "idle": {k: v["metal"] for k, v in rows["idle"].items()},
