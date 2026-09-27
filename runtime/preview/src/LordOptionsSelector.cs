@@ -33,6 +33,7 @@ namespace ByzantinePreview
         private Button nativeCrusaderTile;
         private SolidColorBrush normalBrush, selectedBrush;
         private bool? lastSelected;
+        private bool lordPageVisible;
         private bool portraitLoaded;
         private bool failed;
 
@@ -58,9 +59,20 @@ namespace ByzantinePreview
             // newsletter prompt and is not a successful choice of native Lord art.
             bool appliesChoice = LordAppearanceData.AppliesNativeLordChoice(command,
                 FrontendMenus.newsletterSignUp);
+            bool singlePlayer = !GameNetworkAPI.IsMultiplayerGame() &&
+                                !GameNetworkAPI.IsNetworkedEnvironment();
             nativeClickOriginal(self, command);
-            if (appliesChoice)
+            // Multiplayer uses stock Lord selection. It must not erase the saved
+            // single-player Byzantine preference while the ninth tile is hidden.
+            if (appliesChoice && singlePlayer)
                 route.SelectNative();
+            else if (command == -1000 && route.PlayerSelected && singlePlayer)
+            {
+                // Stock MouseLeave restores its selected native Lord label. Our ninth
+                // appearance keeps the native LordType, so restore our label here instead.
+                MainViewModel vm = ViewModelField?.GetValue(null) as MainViewModel;
+                if (vm != null) vm.Options_CurrentLord = "Byzantine";
+            }
         }
 
         /// <summary>Call on the Unity thread from PreviewDriver.Update.</summary>
@@ -76,14 +88,20 @@ namespace ByzantinePreview
                 bool lordPage = options != null && options.IsVisible && nativeCrusaderTile.IsVisible;
                 bool multiplayer = GameNetworkAPI.IsMultiplayerGame() ||
                                    GameNetworkAPI.IsNetworkedEnvironment();
+                bool enteredLordPage = lordPage && !lordPageVisible;
+                lordPageVisible = lordPage;
                 tile.Visibility = lordPage && !multiplayer ? Visibility.Visible : Visibility.Collapsed;
+                bool justSelectedByzantine = lastSelected != route.PlayerSelected && route.PlayerSelected;
                 if (lastSelected != route.PlayerSelected)
                 {
                     lastSelected = route.PlayerSelected;
                     if (!portraitLoaded) tile.Content = route.PlayerSelected ? "BYZ ✓" : "BYZ";
                     tile.Background = route.PlayerSelected ? selectedBrush : normalBrush;
                 }
-                if (lordPage && route.PlayerSelected && vm.Options_CurrentLord != "Byzantine")
+                // Native MouseEnter previews each stock portrait's name. Set our label only
+                // on page entry or selection, then let native hover/leave events own it.
+                if (lordPage && !multiplayer && route.PlayerSelected &&
+                    (enteredLordPage || justSelectedByzantine))
                     vm.Options_CurrentLord = "Byzantine";
             }
             catch (Exception ex)
@@ -171,6 +189,7 @@ namespace ByzantinePreview
             attached = null;
             normalBrush = selectedBrush = null;
             lastSelected = null;
+            lordPageVisible = false;
             portraitLoaded = false;
         }
 
