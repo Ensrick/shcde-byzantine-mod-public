@@ -8,11 +8,12 @@ game. The atlases are private build output under the git-ignored `out/identity_u
 the Hoplite: an exact `r_GlobalId` tag decides, never the carrier type, and a missing or incomplete
 atlas keeps the native art.
 
-| Unit | Atlas state (2026-09-26) |
+| Unit | Atlas state (2026-09-27, rebuilt with the downloaded gear and the metal standard) |
 |---|---|
-| Varangian | Complete, all three loadouts |
-| Cataphract | Complete: walk, gallop, idle, celebrate and melee for both families, and the shared deaths A and B (2,080 frames) |
-| Icon Bearer | Complete on the brass outfit: walk, run, idle, blessing and the three deaths (1,600 frames) |
+| Varangian | Complete, all three loadouts (1,184 frames each), from varangian-gear's 3a1d5fc |
+| Cataphract | Complete: walk, gallop, idle, celebrate and melee for both families, and the shared deaths A and B (2,080 frames), from cavalry's 88df4d4 and cataphract-helper's c816765; the plume and the pennon in team colour; four horse coats |
+| Icon Bearer | Complete on the brass outfit: walk, run, idle, blessing and the three deaths (1,600 frames), from icon-helper's 31d946b |
+| Vanguard, Sentinel, Fire Siphoner | Complete (2,904, 1,879 and 1,384 frames); see the last section |
 
 ## The three units
 
@@ -41,12 +42,13 @@ Suggested stable keys, after the route doc's `byzantine:hoplite`: `byzantine:var
   `byzantine_identity_coverage/1`) lists every carrier block as complete, partial or missing, with
   frame counts and the table's SHA-256. A slot missing from `frames.tsv` must keep the native frame.
 - **Provenance:** `sources.json` in the loadout (or unit) folder records the build time, the
-  blocks and the SHA-256 of every input.
-- **Build options:** `build_preview_assets.py` defaults: team colour zeroed (manifest
-  `"teamColour": "none (mask red zeroed)"`), sprite scale 1.0. The Varangian's manifests name the
-  unit `Varangian/<loadout>`. To apply the Hoplite's team-colour or scale decision here as well,
-  rebuild from the kept finished frames (below) with `--preserve-team-colour`,
-  `--team-mask-strength` or `--sprite-scale`; no new render is needed.
+  blocks, the commit and SHA-256 of every input, and `gear`: every prepared third-party model file
+  the frames show (path, SHA-256, its key and the release registry's key; `[]` when none).
+- **Build options:** sprite scale 1.0. Team colour: the Cataphract (its plume and pennon) and the
+  Vanguard (the kite shield's leather and wood) pack the rendered team mask at strength 0.76
+  (`--preserve-team-colour --team-mask-strength 0.76`); every other atlas has its mask red zeroed
+  (manifest `"teamColour": "none (mask red zeroed)"`). The Varangian's manifests name the unit
+  `Varangian/<loadout>`.
 - **Why not `out/units/`:** `checks/Program.cs` `CheckAssets` fails any folder under
   `out/units/<Unit>/` that is not one of the catalog's carrier files ("asset folder for a file the
   unit does not use"), and `install.ps1` runs those checks on the whole of `out/units`. A loadout
@@ -129,10 +131,13 @@ Wiring:
 
 Atlas: `out/identity_units/Cataphract/body_knight/` (manifest unit `Cataphract`), from cavalry's
 `art/cataphract/b3/` (walk, gallop, idle, celebrate) and cataphract-helper's `b3/melee/` and
-`b3/deaths/` (4f4eda0) through `tools/unit_cataphract.py`; the deaths render in a Blender of their
-own (their scene adds the arrow and the pools and lifts the horse). Button picture:
+`b3/deaths/` through `tools/unit_cataphract.py`; the deaths render in a Blender of their own (their
+scene adds the arrow and the pools and lifts the horse). The plume and family B's pennon are team
+colour: neutral in the colour pass, red in the mask. Button picture:
 `out/identity_units/Cataphract/button.png` (the rider and the horse's head from family A's walk,
-phase 0, facing 2).
+phase 0, facing 2). Horse coats: `out/identity_units/Cataphract/coats/{Bay,Black,IronGrey,Chestnut}/body_knight/`,
+Sol's recolourings of this atlas (`art/horse/COAT_VARIANTS.md`), each pinned to the SHA-256 of the
+base atlas's `manifest.json`: rebuild them whenever the base atlas is rebuilt (below).
 
 ## Icon Bearer on the Bedouin healer
 
@@ -146,8 +151,8 @@ carried; no ladder, moat, celebrate or sit.
 
 Atlas: `out/identity_units/IconBearer/body_bedouin_healer/` (manifest unit `IconBearer`), from
 hoplite-actions' `art/icon_bearer/` on the brass outfit (idle 02aff87, walk df66a72, run 3beee42,
-blessing 5203f6d and its saved digits 1a8e150) and icon-helper's `deaths/` (3378421) through
-`tools/unit_icon_bearer.py`. Button
+blessing 5203f6d and its saved digits 1a8e150) and icon-helper's `deaths/` (3378421), in icon-helper's
+metal brass (`ib_common.metal_look` in its `setup`, 31d946b), through `tools/unit_icon_bearer.py`. Button
 picture: `out/identity_units/IconBearer/button.png` (the icon and the upper body from the idle's
 phase 1, facing 2).
 
@@ -165,60 +170,70 @@ registry keys come from `tools/release/third_party_models.json`):
 blender --background -t 2 --factory-startup --python-exit-code 1 --python runtime\preview\tools\render_identity_sprites.py
      -- --unit cataphract --out runtime\preview\out\cataphract --resume --blocks walk_A walk_B ...
 pwsh -NoProfile -File runtime\preview\tools\build_identity.ps1 -Unit cataphract -TeamColour -Blocks walk_A,walk_B,...
-pwsh -NoProfile -File runtime\preview\tools\build_identity.ps1 -Unit varangian -AtlasUnit Varangian/danish_axe
-     -FramesName frames_danish_axe -Blocks danish_axe_walk,...
 ```
 
-The step-by-step commands below are what the script runs. Frames are posed from the art data by
-`tools/unit_varangian.py`, `unit_cataphract.py` and `unit_icon_bearer.py`; one Blender can render
-several blocks of a unit (`--blocks a b c`), so a unit's scene is set up once.
+Render each unit's blocks into `out/<module>/raw` (`--out runtime\preview\out\<module>`; one Blender can
+render several blocks, so a unit's scene is set up once), then build them all at once. The script
+sets aside the earlier frames, atlas and `sources.json` (the atlas under `out/old/identity_units/`),
+and refuses blocks rendered from another version of their `.blend`. Per unit, as built on 2026-09-27:
 
-Cataphract (blocks `<state>_<A|B>` for walk, gallop, idle, celebrate, melee), then the finish:
+| Module(s) | Blocks | Build |
+|---|---|---|
+| `varangian` | per loadout `<l>`: `<l>_walk`, `<l>_melee0`, `<l>_melee1`, `<l>_idle`, `<l>_celebrate`, `<l>_deathA`, `<l>_deathC`, `<l>_deathB` | `-AtlasUnit Varangian/<l> -FramesName frames_<l>` |
+| `cataphract` | `<state>_<A\|B>` for walk, gallop, idle, celebrate, melee; `deathA`, `deathB` in a Blender of their own | `-TeamColour` |
+| `vanguard` + `vanguard_motions` | walk, run and idle, each `_javelin` and `_sword`; `melee`, `throw`, `death_arrow`, `death_back`, `death_forward`; `dig`, `ladder_climb`, `ladder_fall` | `-AlsoUnits vanguard_motions -TeamColour`; render with `VANGUARD_TEAM=neutral` |
+| `sentinel` + `sentinel_motions` | `walk`, `run`, `celebrate`, `idle`, `rest`, `melee`, `death_arrow`, `death_forward`, `death_back`, `shot`; `dig`, `ladder_climb`, `ladder_fall` (not Sol's `fall`) | `-AlsoUnits sentinel_motions` |
+| `icon_bearer` | `walk`, `run`, `idle`, `bless`, `death_arrow`, `death_struck`, `death_doubled` | (reads the committed data at `UNIT_ICON_BEARER_REV`, default HEAD, for the render and the build) |
+| `fire_siphoner` | `walk`, `melee`, `aim`, `idle`, `death_arrow`, `death_back`, `death_forward` | |
 
-```
-blender --background -t 2 --factory-startup --python-exit-code 1 --python runtime\preview\tools\render_unit_sprites.py
-     -- --unit cataphract --out runtime\preview\out\cataphract --resume --blocks walk_A walk_B ...
-py -3.13 -B runtime\preview\tools\alpha_masks.py --raw runtime\preview\out\cataphract\raw --groups <blocks>
-py -3.13 -B art\hoplite\sprites\finish_sprites.py --raw runtime\preview\out\cataphract\raw
-     --out runtime\preview\out\cataphract\frames --groups <blocks>
-py -3.13 -B runtime\preview\tools\build_preview_assets.py --unit Cataphract
-     --replace runtime\preview\out\cataphract\frames --max-slot 1823 --out runtime\preview\out\identity_units
-py -3.13 -B runtime\preview\tools\identity_coverage.py runtime\preview\out\identity_units\Cataphract\body_knight
-py -3.13 -B runtime\preview\tools\unit_cataphract.py buttons
-```
+A motions module renders either the ladder's blocks or the dig's in one Blender, never both.
 
-The Icon Bearer is the same with `icon_bearer`, `IconBearer`, `body_bedouin_healer` and
-`--max-slot 1599`; its module reads the committed data (git HEAD, or the commit
-`UNIT_ICON_BEARER_REV` names, set for both the render and the build) and lists as blocks only the
-states made on the outfit `ib_common.OUTFIT` names.
+Button pictures, after the build: `py -3.13 -B runtime\preview\tools\unit_<unit>.py buttons` for the
+Varangian, the Cataphract and the Icon Bearer; `py -3.13 -B runtime\preview\tools\identity_button.py
+Vanguard Sentinel FireSiphoner` for the others (make_button_icons.py's portrait slot and crop).
 
-Varangian, per loadout `<l>`:
+The Cataphract's horse coats, after its atlas (Sol's pass, `art/horse/COAT_VARIANTS.md`): the
+material-ID frames (`art/horse/run_coat_masks.ps1 -Unit Cat`, into `out/cataphract/coat_masks`), then
 
 ```
-pwsh -NoProfile -File runtime\preview\tools\refresh_unit.ps1 -Unit varangian -BlenderUser <scratch>
-     -RenderOnly -Blocks <l>_walk,<l>_melee0,<l>_melee1,<l>_idle,<l>_celebrate,<l>_deathA,<l>_deathC,<l>_deathB
-py -3.13 -B runtime\preview\tools\alpha_masks.py --raw runtime\preview\out\varangian\raw --groups <8 blocks>
-py -3.13 -B art\hoplite\sprites\finish_sprites.py --raw runtime\preview\out\varangian\raw
-     --out runtime\preview\out\varangian\frames_<l> --groups <8 blocks>
-py -3.13 -B runtime\preview\tools\build_preview_assets.py --unit Varangian/<l>
-     --replace runtime\preview\out\varangian\frames_<l> --max-slot 1087 --out runtime\preview\out\identity_units
-py -3.13 -B runtime\preview\tools\identity_coverage.py runtime\preview\out\identity_units\Varangian\<l>\body_swordsman
-py -3.13 -B runtime\preview\tools\unit_varangian.py buttons
+py -3.13 art\horse\recolor_coat.py build --unit cat --base runtime\preview\out\identity_units\Cataphract\body_knight
+     --mask-root runtime\preview\out\cataphract\coat_masks --out runtime\preview\out\identity_units\Cataphract\coats
 ```
+
+and Sol's acceptance check (`art/horse/check_coat_atlases.py`). A rebuilt base atlas changes its
+`manifest.json` even when its pages do not (it lists each block's `frames.json` SHA-256), so the coats
+are made again after every Cataphract build.
+
+When only the gear record's rules change, `render_identity_sprites.py --gear-only` makes each block's
+record again over the frames already rendered from the same `.blend` and unit module, without
+rendering; then build again.
 
 Do not use `refresh_unit.ps1` without `-RenderOnly` for the Varangian: its build step writes to
 `out/units/Varangian/`, which the install checks scan, and with all 24 blocks it would put three
 loadouts' frames on the same slots.
 
-## The Vanguard and the Sentinel
+## The Vanguard, the Sentinel and the Fire Siphoner
 
 Their identity atlases are built the same way, into `out/identity_units/Vanguard/body_skirmisher/`
-(2,904 frames) and `out/identity_units/Sentinel/body_archer/` (1,879 frames), every carrier block
-complete, with the button pictures one level up. Each atlas joins two unit modules' blocks from one
-raw folder (`out/vanguard/raw`, `out/sentinel/raw`): Sol's states through `unit_vanguard.py` and
-`unit_sentinel.py`, and hoplite-actions' shared motions (`art/shared_motions/`: the dig and fill, the
-ladder climb and the fall off a ladder) through `unit_vanguard_motions.py` and
+(2,904 frames), `out/identity_units/Sentinel/body_archer/` (1,879 frames) and
+`out/identity_units/FireSiphoner/body_arab_grenadier/` (1,384 frames), every carrier block complete,
+with the button pictures one level up. The Vanguard's and the Sentinel's atlases each join two unit
+modules' blocks from one raw folder (`out/vanguard/raw`, `out/sentinel/raw`): Sol's states through
+`unit_vanguard.py` and `unit_sentinel.py`, and hoplite-actions' shared motions (`art/shared_motions/`:
+the dig and fill, the ladder climb and the fall off a ladder) through `unit_vanguard_motions.py` and
 `unit_sentinel_motions.py` (the helpers in `unit_shared_motions.py`), rendered on the unit's outfit.
 A Blender renders either the ladder's blocks or the dig's, never both (each has its own kit). The
 Sentinel's atlas takes the shared fall (984-1047) in place of Sol's, so the fall follows the shared
 climb in the same kit.
+
+The gear, put on at render time by each unit's module (no `.blend` is edited):
+- Vanguard (hoplite-actions, 7851301): `vanguard_gear.install("neutral")`: the sulitsa, the Magpie and
+  mypPi's kite shield, whose leather and wood are team colour (neutral in the colour pass, red in the
+  mask; set `VANGUARD_TEAM=neutral` for the shared motions too), the metal standard, the throw from the
+  ready hold. The javelin blocks are the 3-javelin kit and the sword blocks the 0 kit; atlases for the
+  2- and 1-javelin kits, and runtime code that picks one by javelin count, are still open.
+- Sentinel (sentinel-bow, 5dcde32): `sentinel_gear.dress()`: the recurve bow, its arrows, iedalton's
+  axe (melee only) and the steel helmet; the shot solved by `build_shot.Sentinel`.
+- Fire Siphoner (icon-helper, ee02fc2): `fs_look.metal_look()` (polished brass helmet, softer brass
+  coat) and `fs_look.b2_arrow()` (the Hoplite B2 arrow in the arrow death). The older preview atlas in
+  `out/units/FireSiphoner/` (ByzantinePreview) is a separate build.
