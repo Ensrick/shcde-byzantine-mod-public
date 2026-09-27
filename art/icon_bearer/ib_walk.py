@@ -45,9 +45,8 @@ WALK = {"name": "walk", "action": "Icon_Bearer_Walk", "donor": ("UAL1", "Walk_Lo
         "carrier": "slots 0-127 (+x), 16 phases x 8 facings, x frames halfway between phases; about 2 updates a "
                    "phase (32 a cycle)",
         "coat_where": "the arms and the tunic's sleeves under the armpits and at the shoulders, where the arms already "
-                      "meet the tunic, the right elbow's sleeve at the coat's side by the waist as the arm swings, the "
-                      "mail collar and the helmet's mail at the neck, and the tunic's front flap at the hem as each "
-                      "thigh swings forward"}
+                      "meet the tunic, the right elbow's sleeve at the coat's side by the waist as the arm swings, and "
+                      "the mail collar and the helmet's mail at the neck; the hem follows the thighs and meets nothing"}
 
 
 def ground_speed(ctx, poses, plant_height=0.02):
