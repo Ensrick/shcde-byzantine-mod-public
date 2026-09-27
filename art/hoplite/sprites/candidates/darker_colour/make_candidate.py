@@ -26,7 +26,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--file", choices=("body_pikeman", "body_pikeman_alert"), default="body_pikeman")
+    parser.add_argument("--file", choices=("body_pikeman", "body_pikeman_alert", "body_pikeman_rest",
+                                           "body_pikeman_dig", "body_pikeman_jog"), default="body_pikeman")
     parser.add_argument("--expected-frames", type=int, default=1270)
     args = parser.parse_args()
     source, out = args.source.resolve(), args.out.resolve()

@@ -21,3 +21,50 @@ py -3 art/hoplite/actions/b4_rest_shield_sheet.py
 ```
 
 No game launch or desktop interaction is part of this candidate.
+
+## Darker-team-paint atlas for the current Hoplite colour
+
+The 2026-09-27 Hoplite main and alert atlases were darkened by 10% only under
+their team-colour masks. The original B4 rest atlas had the earlier, brighter
+paint. An isolated 32-frame rest candidate now applies the same 0.90 factor
+to its full-strength team paint:
+
+`runtime/preview/out/hoplite_darker_colour_rest_candidate/units/Hoplite/body_pikeman_rest/`
+
+Its source is `runtime/preview/out/hoplite_archer_colour_rest/`; the B4 body,
+shield transforms, animation timing, alpha, team mask, pivots, and 0.90 world
+scale are unchanged. The frame audit found 55,077 changed team RGB pixels and
+no change outside the mask. The packed-atlas check passed all 32 slots,
+per-frame crops, hashes, mask alignment, and pivots. The B4 geometry check
+confirmed zero hand/shield intersections, at least 3.9 mm hand clearance from
+phase 8 onward, and the lower shield edge 1 mm above the ground from phase 12.
+The 32-phase native-size review is
+`runtime/preview/out/hoplite_darker_colour_rest_candidate/rest_32_phases_native_size.png`.
+This is **not installed**; it is ready for a separate, rest-only install and
+in-game review.
+
+Rebuild and validate without Blender:
+
+```powershell
+py -3.13 -B art/hoplite/sprites/candidates/darker_colour/make_candidate.py `
+  --source runtime/preview/out/hoplite_archer_colour_rest `
+  --out runtime/preview/out/hoplite_darker_colour_rest_candidate `
+  --file body_pikeman_rest --expected-frames 32
+py -3.13 -B runtime/preview/tools/build_preview_assets.py `
+  --unit Hoplite `
+  --replace runtime/preview/out/hoplite_darker_colour_rest_candidate/frames `
+  --max-slot 31 --preserve-team-colour --team-mask-strength 1.0 `
+  --sprite-scale 0.9 `
+  --out runtime/preview/out/hoplite_darker_colour_rest_candidate/units
+py -3.13 -B art/hoplite/sprites/candidates/darker_colour/check_candidate.py `
+  --source runtime/preview/out/hoplite_archer_colour_rest `
+  --candidate runtime/preview/out/hoplite_darker_colour_rest_candidate `
+  --file body_pikeman_rest
+Copy-Item -LiteralPath runtime/preview/out/hoplite_team_colour_rest/raw `
+  -Destination runtime/preview/out/hoplite_darker_colour_rest_candidate/raw -Recurse
+py -3.13 -B runtime/preview/tools/check_hoplite_rest_atlas.py `
+  --root runtime/preview/out/hoplite_darker_colour_rest_candidate --contact-sheet
+```
+
+The builder deliberately requires a new output directory. Use a fresh path
+when repeating the recipe; do not overwrite this reviewed candidate.

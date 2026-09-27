@@ -25,7 +25,8 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--candidate", type=Path, required=True)
-    parser.add_argument("--file", choices=("body_pikeman", "body_pikeman_alert"), default="body_pikeman")
+    parser.add_argument("--file", choices=("body_pikeman", "body_pikeman_alert", "body_pikeman_rest",
+                                           "body_pikeman_dig", "body_pikeman_jog"), default="body_pikeman")
     args = parser.parse_args()
     source, candidate = args.source.resolve(), args.candidate.resolve()
     report = json.loads((candidate / "darker_manifest.json").read_text(encoding="utf-8"))
