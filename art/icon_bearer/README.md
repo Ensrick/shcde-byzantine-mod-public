@@ -7,9 +7,10 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
   gold armour like the Fire Siphoner's): Sol's Fire Siphoner armour from `art/outfits/outfit_common.py`,
   imported read only, the brass lamellar coat and the brass helmet, his own hands (not the Fire
   Siphoner's big gloves). Where the recipe's coat met the body it is fixed in our copy: its upper corners
-  lay inside the shoulders (the tunic showed through) and are kept outside the torso, the belt buckle
-  came through the coat and is hidden, and the mail slit liner's top came through the lowest rows and
-  is cut. The builders open it read only and never save it. It replaced Sol's cloth and cap
+  lay inside the shoulders (the tunic showed through) and are kept outside the torso, its hem now
+  follows the thighs as the tunic's skirt does (the skirt's flaps swung out in front of it in the run),
+  the belt buckle came through the coat and is hidden, and the mail slit liner's top came through the
+  lowest rows and is cut. The builders open it read only and never save it. It replaced Sol's cloth and cap
   (`art/outfits/outfit_icon_bearer.blend`).
 - **Icon standard** (our own art, `ib_common.build_icon`): a 1.62 m wooden pole with an iron ferrule, a
   gold crossbar, a gold-framed panel 0.34 x 0.44 m painted on both faces (deep blue field, a gold halo

@@ -9,7 +9,7 @@ fitted brass lamellar coat (outfit_common.lamellar). The Fire Siphoner's enlarge
 out (they are not armour), and so is the lineup's idle action (our builders retarget their own donors).
 The icon, the sword and the scabbard are built by the state builders (ib_common), as before.
 
-Three fixes where the recipe's coat met the body (close renders of the idle, ib_common.coat_checks):
+Four fixes where the recipe's coat met the body (close renders, ib_common.coat_checks):
   - The coat's upper corners are kept outside the body and on the torso. lamellar() shrink-wraps a tube
     onto the body at rest, starting from radii that lie inside the shoulders, so there the projection ran
     on through them and parked vertices up to 0.35 m deep: dents in both upper corners where the tunic
@@ -19,6 +19,11 @@ Three fixes where the recipe's coat met the body (close renders of the idle, ib_
     is wrapped (wrapped()) so that every vertex left inside the body goes out to its outermost surface
     plus the coat's offset. (Weights from the whole body were tried: the coat's sides then follow the
     arms and the torso comes through them.)
+  - The coat's hem follows the thighs as the tunic's skirt does. Its lowest rings had mostly the pelvis's
+    weight while the skirt just below them follows the thighs about half, so in the run the skirt's front
+    flaps swung up in front of the hem as each knee came up. gear_kit.transfer_weights is wrapped for the
+    call (hem()) so that the coat's lowest HEM rings take that share of the skirt's weights from HEM_DROP
+    below them; the plates then take their weights from the coat, as in the recipe.
   - The belt buckle is hidden: it sits under the coat and came through its front.
   - The mail slit liner's top, under the coat, is cut away; it came through the coat's lowest rows.
 
@@ -50,6 +55,9 @@ UNIT = "Fire_Siphoner"                         # the colour and armour of this u
 BODY = "Male_Peasant_Body"                     # the object lamellar() wraps and weights the coat from
 ARM_BONES = ("upperarm", "lowerarm", "hand", "thumb", "index", "middle", "ring", "pinky")
 LINER_CUT_Z = 0.87                             # rest height (m) above which the slit liner is under the coat
+COAT = "Sol_Lamellar_Coat"
+HEM = (1.0, 0.66, 0.33)                        # the coat's rings from the hem up: share of the skirt's weights
+HEM_DROP = 0.04                                # m below each ring where the skirt's weights are read
 REPORT = {}
 
 
@@ -145,6 +153,50 @@ def wrapped(shell_garment, tolerance=0.003, through=0.12, relax=2):
     return shell
 
 
+def hem(transfer_weights, segments=40, limit=4):
+    """gear_kit.transfer_weights; for the coat, its lowest len(HEM) rings (lamellar() builds it ring by ring
+    from the hem, `segments` a ring) then blend in HEM of the skirt's weights read HEM_DROP below each
+    vertex (the nearest face of the wrap target, its vertices weighted by inverse distance), keep the
+    `limit` largest and normalise. Returns what transfer_weights returns, measured again for the coat."""
+    def wrapped(target, sources, *args, **kw):
+        result = transfer_weights(target, sources, *args, **kw)
+        if target.name != COAT:
+            return result
+        (source,) = sources
+        names = {g.index: g.name for g in source.vertex_groups}
+        to_source = source.matrix_world.inverted() @ target.matrix_world
+        mesh = source.data
+        tree = BVHTree.FromPolygons([v.co for v in mesh.vertices], [p.vertices for p in mesh.polygons])
+        changed = 0
+        for ring, share in enumerate(HEM):
+            for j in range(segments):
+                v = target.data.vertices[ring * segments + j]
+                loc, _n, face, _d = tree.find_nearest(to_source @ (v.co - Vector((0.0, 0.0, HEM_DROP))))
+                corners = [mesh.vertices[i] for i in mesh.polygons[face].vertices]
+                inv = [1.0 / max((c.co - loc).length, 1e-6) for c in corners]
+                skirt = {}
+                for c, k in zip(corners, inv):
+                    for g in c.groups:
+                        skirt[names[g.group]] = skirt.get(names[g.group], 0.0) + g.weight * k / sum(inv)
+                had = {target.vertex_groups[g.group].name: g.weight for g in v.groups}
+                mix = {name: w * (1.0 - share) for name, w in had.items()}
+                for name, w in skirt.items():
+                    mix[name] = mix.get(name, 0.0) + w * share
+                keep = dict(sorted(mix.items(), key=lambda kv: -kv[1])[:limit])
+                total = sum(keep.values())
+                for name in set(had) - set(keep):
+                    target.vertex_groups[name].remove([v.index])
+                for name, w in keep.items():
+                    group = target.vertex_groups.get(name) or target.vertex_groups.new(name=name)
+                    group.add([v.index], w / total, "REPLACE")
+                changed += 1
+        influences = max(len(v.groups) for v in target.data.vertices)
+        error = max(abs(sum(g.weight for g in v.groups) - 1.0) for v in target.data.vertices)
+        REPORT["hem_vertices_reweighted"] = changed
+        return influences, error
+    return wrapped
+
+
 def cut_liner(liner):
     """The slit liner's faces wholly above LINER_CUT_Z (rest) removed from its own copy of the mesh."""
     liner.data = liner.data.copy()
@@ -173,12 +225,13 @@ def main():
                 face.material_index = slot
     oc.recolor(bpy.data.objects["Byzantine_Fitted_Helmet"], 0, oc.material("IB_Brass_Helmet", color, 0.88, 0.26))
     body = bpy.data.objects[BODY]
-    own, bare, original = body.data, sleeveless(body), oc.gk.shell_garment
-    body.data, oc.gk.shell_garment = bare, wrapped(original)      # for this call only
+    own, bare = body.data, sleeveless(body)
+    shell, transfer = oc.gk.shell_garment, oc.gk.transfer_weights
+    body.data, oc.gk.shell_garment, oc.gk.transfer_weights = bare, wrapped(shell), hem(transfer)   # this call only
     try:
         plates, influences, error = oc.lamellar(rig, color)
     finally:
-        body.data, oc.gk.shell_garment = own, original
+        body.data, oc.gk.shell_garment, oc.gk.transfer_weights = own, shell, transfer
         bpy.data.meshes.remove(bare)
     oc.hide(bpy.data.objects["Shared_Humanoid_Rectangular_Buckle"])
     REPORT["liner_faces_cut"] = cut_liner(bpy.data.objects["Byzantine_Mail_Front_Slit_Liner"])
