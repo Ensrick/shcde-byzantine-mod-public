@@ -135,6 +135,15 @@ The bow is tested by triangle crossings and its nearest distance to the horse. T
 points inside the horse (6 standing, 16 riding) came from a nearest-face test that also flags points
 above the neck's crest: those points crossed no surface and were outside by ray parity.
 
+`py -3 art/border_rider/verify_combat_actions.py --frames` is the source-only
+combat acceptance gate. It checks all 1,056 private ranged/melee frames across
+eight facings and the carrier's two layers, plus bow/arrow/spear crossings,
+stirrup and hand contacts, draw length, wrist angles, the shared bow grip and
+the spear's two native hit beats. It needs no Blender or game launch. A passing
+gate proves slot and geometry consistency; the game-timed movies and native-size
+composites still require visual QA. The remaining 16.1 cm standing / 14.6 cm
+moving draw-elbow excess is explicitly reported as a review item.
+
 ## The idle and the deaths (item 5)
 
 Carrier tables are from CARRIER_HORSE_ARCHER.md; both layers use the same slots in these states.
