@@ -16,7 +16,7 @@ unreachable climb state.
     air (up, down, across and back, 9-24), then goes down again.
 
 Run from the repository root (add "quick" for the checks only):
-  blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_icon_bearer.blend \
+  blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_bless.py
 then:  py -3 art/icon_bearer/ib_sheet.py bless
 """
@@ -117,7 +117,7 @@ def eased_between(keys, k):
 
 def main():
     ctx = b1.Ctx()
-    assert ctx.uniform, "open art/outfits/outfit_icon_bearer.blend"
+    assert ctx.uniform, f"open {ib.OUTFIT.relative_to(ib.ART.parent).as_posix()}"
     refs = b1.references(ctx)
     body = vc.Body(ctx, refs)
     grip_check = ib.setup(ctx)
@@ -192,7 +192,7 @@ def main():
         ck.append({"icon_body": touch, "sword_body": {f"{o.name}|{part}": n for o in sword
                                                        for part, n in ib.overlaps(ctx, o, skip=("IB_Spathion", "IB_Scabbard")).items()},
                    "right_hand_body": hand_r, "icon_right_hand": b2.overlap_count(icon, arms, masks["hand_r"]),
-                   "lowest_mm": b1.lowest_mm(ctx, p),
+                   "coat": ib.coat_checks(ctx, (arms, masks)), "lowest_mm": b1.lowest_mm(ctx, p),
                    "stance_mm": b1.stance_match(ctx, p, refs["canonical_ankles"])})
     hook.restore()
     elbow_l, elbow_r = b3.elbow_path(ctx, poses, side="l"), b3.elbow_path(ctx, poses, side="r")
@@ -235,7 +235,10 @@ def main():
              f"{elbow_l['step_mm_max']} mm, right {elbow_r['step_mm_max']} mm. The icon touches the body in "
              f"{sum(1 for c in ck if c['icon_body'])} and the sword in {sum(1 for c in ck if c['sword_body'])} of "
              f"{PHASES} phases. Largest joint move per phase {max(steps)} game px.",
-             "Movie: 1-32 three times, 3 updates an entry (2.4 s a loop), 40 per second."]
+             "Movie: 1-32 three times, 3 updates an entry (2.4 s a loop), 40 per second.",
+             ib.coat_note(ck, "the arms and the tunic's sleeves under the armpits and at the shoulders, where the "
+                              "arms already meet the tunic (most as the right arm rises), and the mail collar and the "
+                              "helmet's mail at the neck")]
     vc.write_manifest(NAME, "sheet", [block], "Icon Bearer blessing: 32 phases (Bedouin healer heal, slots 384-639)",
                       notes, per_row=16)
     print("## movie", movie)
