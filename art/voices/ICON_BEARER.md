@@ -5,19 +5,19 @@ Carrier: Bedouin healer. **Icon Bearer** is the current gameplay/code name; the 
 | Proposed WAV | Carrier WAV | Event / confidence | English draft — edit this column | Greek line with direction |
 | --- | --- | --- | --- | --- |
 | IconBearer_S1.wav | Healer_S1.wav | Selection; inferred | The icon is held high. | [Calm conviction.] Κρατώ ψηλά την εικόνα. |
-| IconBearer_S2.wav | Healer_S2.wav | Selection; inferred | I remain with the line. | [Gentle assurance.] Παραμένω στη γραμμή. |
+| IconBearer_S2.wav | Healer_S2.wav | Selection; inferred; changed 2026-09-27 | Where you send me, I go. | [Gentle assurance.] Όπου με στείλετε, πηγαίνω. |
 | IconBearer_S3.wav | Healer_S3.wav | Selection; inferred | I await your direction. | [Respectful.] Περιμένω την καθοδήγησή σας. |
 | IconBearer_S4.wav | Healer_S4.wav | Selection; inferred | Their courage will hold. | [Reassuring.] Το θάρρος τους θα αντέξει. |
 | IconBearer_S5.wav | Healer_S5.wav | Selection; inferred | The standard is safe. | [Quiet confidence.] Το λάβαρο είναι ασφαλές. |
 | IconBearer_S6.wav | Healer_S6.wav | Selection; inferred | Lead me to our men. | [Purposeful.] Οδηγήστε με στους άντρες μας. |
-| IconBearer_M1.wav | Healer_M1.wav | Move; inferred | I am coming. | [Prompt.] Έρχομαι. |
-| IconBearer_M2.wav | Healer_M2.wav | Move; inferred | To the line. | [Clear.] Στη γραμμή. |
-| IconBearer_M3.wav | Healer_M3.wav | Move; inferred | I will stand among them. | [Warm, steady.] Θα σταθώ ανάμεσά τους. |
-| IconBearer_M4.wav | Healer_M4.wav | Move branch; exact meaning unverified | I will hold that place. | [Firm.] Θα κρατήσω εκείνη τη θέση. |
+| IconBearer_M1.wav | Healer_M1.wav | Move; inferred; changed 2026-09-27 | I am coming, as you ask. | [Prompt.] Έρχομαι, όπως ζητάτε. |
+| IconBearer_M2.wav | Healer_M2.wav | Move; inferred; changed 2026-09-27 | To the line, God willing. | [Calm, devout.] Στη γραμμή, Θεού θέλοντος. |
+| IconBearer_M3.wav | Healer_M3.wav | Move; inferred; changed 2026-09-27 | I will stand among them, general. | [Warm, steady.] Θα σταθώ ανάμεσά τους, στρατηγέ. |
+| IconBearer_M4.wav | Healer_M4.wav | Move branch; exact meaning unverified; changed 2026-09-27 | As you say. I will hold that place. | [Firm.] Όπως λέτε. Θα κρατήσω τη θέση. |
 | IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | The road is long, but they need me. | [Determined, compassionate.] Μακρύς ο δρόμος, μα με χρειάζονται. |
 | IconBearer_ATKS1.wav | Healer_ATKS1.wav | Attack variant; meaning unverified | Guard the icon! | [Sharp warning.] Φυλάξτε την εικόνα! |
 | IconBearer_ATKS2.wav | Healer_ATKS2.wav | Attack variant; meaning unverified | Stand together! | [Rallying.] Σταθείτε ενωμένοι! |
-| IconBearer_ATKS3.wav | Healer_ATKS3.wav | Attack variant; meaning unverified | Hold firm! | [Strong, concise.] Σταθεροί! |
+| IconBearer_ATKS3.wav | Healer_ATKS3.wav | Attack variant; meaning unverified; changed 2026-09-27 | Hold firm! The general's order! | [Strong, concise.] Σταθεροί! Διαταγή του στρατηγού! |
 | IconBearer_ATKS4.wav | Healer_ATKS4.wav | Attack variant; meaning unverified | Do not break ranks! | [Controlled urgency.] Μη σπάτε τις τάξεις! |
 | IconBearer_Heal1.wav | Healer_Heal1.wav | Healer action; support semantics unverified | Take heart. I am here. | [Comforting.] Θάρσει. Είμαι εδώ. |
 | IconBearer_Heal2.wav | Healer_Heal2.wav | Healer action; support semantics unverified | Stand, and breathe. | [Gentle encouragement.] Στάσου όρθιος. Ανάσανε. |
@@ -25,7 +25,7 @@ Carrier: Bedouin healer. **Icon Bearer** is the current gameplay/code name; the 
 | IconBearer_Heal4.wav | Healer_Heal4.wav | Healer action; support semantics unverified | Courage, brother. | [Close, personal.] Θάρρος, αδελφέ. |
 | IconBearer_Disband1.wav | Healer_Disband1.wav | Dismissal; inferred | I will carry the icon home. | [Solemn.] Θα πάρω την εικόνα στο σπίτι. |
 | IconBearer_Moat1.wav | Healer_Moat1.wav | Moat work; inferred | I will help the work party. | [Practical kindness.] Θα βοηθήσω τα παιδιά στη δουλειά. |
-| IconBearer_Moat2.wav | Healer_Moat2.wav | Moat work; inferred | We will finish this task. | [Encouraging.] Θα τελειώσουμε αυτό το έργο. |
+| IconBearer_Moat2.wav | Healer_Moat2.wav | Moat work; inferred; changed 2026-09-27 | By God's grace, it will be done. | [Encouraging.] Με τη χάρη του Θεού, θα γίνει. |
 | IconBearer_Moat3.wav | Healer_Moat3.wav | Moat work; inferred | Keep at it, all of you. | [Warm, not commanding.] Συνεχίστε έτσι, όλοι σας. |
 | IconBearer_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | I will carry the icon with honour. | [Reverent, concise.] Θα κρατώ την εικόνα με τιμή. |
 

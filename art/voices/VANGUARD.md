@@ -8,19 +8,19 @@ Carrier: Bedouin Skirmisher. The 23 Bedouin troop WAV names below exist in the i
 | Vanguard_S2.wav | Bedouin_S2.wav | Selection; inferred | The line is prepared. | [Alert, measured.] Η παράταξη είναι έτοιμη. |
 | Vanguard_S3.wav | Bedouin_S3.wav | Selection; inferred | My shield is raised. | [Steady assurance.] Η ασπίδα μου, υψωμένη. |
 | Vanguard_S4.wav | Bedouin_S4.wav | Selection; inferred | Javelins accounted for. | [Matter of fact.] Τα ακόντια, όλα μετρημένα. |
-| Vanguard_S5.wav | Bedouin_S5.wav | Selection; inferred | I stand with the advance. | [Quiet resolve.] Στέκομαι στην εμπροσθοφυλακή. |
+| Vanguard_S5.wav | Bedouin_S5.wav | Selection; inferred; changed 2026-09-27 | Command, and we advance. | [Quiet resolve.] Διατάξτε, και προελαύνουμε. |
 | Vanguard_S6.wav | Bedouin_S6.wav | Selection; inferred | At your service, commander. | [Respectful, concise.] Στις διαταγές σας, στρατηγέ. |
-| Vanguard_M1.wav | Bedouin_M1.wav | Move; inferred | Advancing. | [Prompt acknowledgement.] Προελαύνουμε. |
-| Vanguard_M2.wav | Bedouin_M2.wav | Move; inferred | We take that ground. | [Brisk.] Καταλαμβάνουμε το έδαφος. |
-| Vanguard_M3.wav | Bedouin_M3.wav | Move; inferred | On the march. | [Even pace.] Σε πορεία. |
+| Vanguard_M1.wav | Bedouin_M1.wav | Move; inferred; changed 2026-09-27 | At once, general. | [Prompt acknowledgement.] Αμέσως, στρατηγέ. |
+| Vanguard_M2.wav | Bedouin_M2.wav | Move; inferred; changed 2026-09-27 | As you command. | [Brisk.] Ό,τι διατάξετε. |
+| Vanguard_M3.wav | Bedouin_M3.wav | Move; inferred; changed 2026-09-27 | Yes, sir. On the march. | [Even pace.] Μάλιστα. Σε πορεία. |
 | Vanguard_M4.wav | Bedouin_M4.wav | Move branch; exact meaning unverified | Form up at the destination. | [Controlled.] Παραταχθείτε στο σημείο. |
-| Vanguard_M5.wav | Bedouin_M5.wav | Likely long move; verify | A long march. We are ready. | [Resolute, no complaint.] Μακρά πορεία. Είμαστε έτοιμοι. |
+| Vanguard_M5.wav | Bedouin_M5.wav | Likely long move; verify; changed 2026-09-27 | A long march. It will be done. | [Resolute, no complaint.] Μακρά πορεία. Θα γίνει. |
 | Vanguard_ATKS1.wav | Bedouin_ATKS1.wav | Attack variant; exact meaning unverified | Close the ranks! | [Sharp command.] Πυκνώστε τις τάξεις! |
 | Vanguard_ATKS2.wav | Bedouin_ATKS2.wav | Attack variant; exact meaning unverified | Keep the shields forward! | [Protective.] Κρατάτε τις ασπίδες μπροστά! |
 | Vanguard_ATKS3.wav | Bedouin_ATKS3.wav | Attack variant; exact meaning unverified | Stand against them! | [Firm, urgent.] Σταθείτε απέναντί τους! |
 | Vanguard_ATKS4.wav | Bedouin_ATKS4.wav | Attack variant; exact meaning unverified | Hold the ground! | [Defiant.] Κρατήστε τις θέσεις σας! |
-| Vanguard_ATKW1.wav | Bedouin_ATKW1.wav | Attack variant; exact meaning unverified | Loose the javelins! | [Quick onset.] Ρίξτε τα ακόντια! |
-| Vanguard_ATKW2.wav | Bedouin_ATKW2.wav | Attack variant; exact meaning unverified | Now, press them! | [Forceful.] Τώρα, πιέστε τους! |
+| Vanguard_ATKW1.wav | Bedouin_ATKW1.wav | Attack variant; exact meaning unverified; changed 2026-09-27 | By your order! Javelins! | [Quick onset.] Με διαταγή σας! Ακόντια! |
+| Vanguard_ATKW2.wav | Bedouin_ATKW2.wav | Attack variant; exact meaning unverified; changed 2026-09-27 | Gladly! Press them! | [Eager, forceful.] Ευχαρίστως! Πιέστε τους! |
 | Vanguard_ATKW3.wav | Bedouin_ATKW3.wav | Attack variant; exact meaning unverified | Draw steel! | [Switch to melee, decisive.] Τραβήξτε τα σπαθιά! |
 | Vanguard_ATKW4.wav | Bedouin_ATKW4.wav | Attack variant; exact meaning unverified | Break their charge! | [Urgent but controlled.] Σπάστε την έφοδό τους! |
 | Vanguard_Disband1.wav | Bedouin_Disband1.wav | Dismissal; inferred | I stand down, as ordered. | [Disappointed, obedient.] Αποσύρομαι, όπως διατάξατε. |
