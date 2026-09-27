@@ -1,2 +1,3 @@
-# Manifests hash exact TSV bytes; keep the generated LF format on Windows.
+# Keep generated metadata bytes stable on Windows; manifests hash the TSVs.
 out/units/BorderRider/**/frames.tsv text eol=lf
+out/units/BorderRider/**/manifest.json text eol=lf
