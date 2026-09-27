@@ -108,8 +108,8 @@ def phase_checks(ctx, kit, weapon, shield, arms, masks, sleeves, face):
     return out
 
 
-def fist_gate(ctx, arms, weapon):
-    rep = ge.check_enclosure(ctx.rig, arms, weapon, side="r", grip_center_local_m=(0.0, 0.0, 0.0))
+def fist_gate(ctx, arms, weapon, side="r", centre=(0.0, 0.0, 0.0)):
+    rep = ge.check_enclosure(ctx.rig, arms, weapon, side=side, grip_center_local_m=centre)
     return {"pass": rep["passes_enclosure_gate"],
             "failed": [k for k, v in rep["criteria"].items() if not v],
             "palm_gap_mm": round(rep["palm"]["palmar_gap_m"] * 1000, 2),
@@ -123,28 +123,31 @@ def fist_gate(ctx, arms, weapon):
             "summary": ge.summary_lines(rep)}
 
 
-def render_fists(ctx, kit, pose, props, wear):
-    """The right fist on the haft in the guard, old and new: from his right side and from the front."""
+def render_fists(ctx, kit, pose, props, wear, sheet=None, sides=("r",)):
+    """Each fist on the haft in the guard, old and new: from his right side and from the front."""
     b1.setup_render(ctx, transparent=True)
     cam = b1.gk.ensure_camera("Var_Gear_Fist_Camera")
-    out_dir = core.WORK / SHEET
+    out_dir = core.WORK / (sheet or SHEET)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    for view, direction, name in (("right", (2.0, 0.0, -0.16), "from his right side"),
-                                  ("front", (0.0, 2.0, -0.20), "from the front")):
-        paths = []
-        for i, gear in enumerate(("old", "new")):
-            wear(gear)
-            b1.apply_pose(ctx, pose)
-            core.place_props(ctx, kit, props)
-            b1.gk.aim_camera(cam, vc.socket_world(ctx, "r").translation, Vector(direction).normalized(), 0.30)
-            cam.data.clip_start, cam.data.clip_end = 0.1, 100.0
-            path = out_dir / f"fist_{view}_{i}.png"
-            b1.gk.render_png(cam, path, (330, 330))
-            paths.append(str(path))
-        rows.append({"label": ["right fist", name, "30 cm across"], "paths": paths, "labels": LABELS,
-                     "scale": 1, "bg": "3q"})
-    return {"heading": "the right fist on the haft in the guard (phase 1)", "custom_rows": rows, "labels": LABELS}
+    for side in sides:
+        hand = {"r": "right fist", "l": "left fist"}[side]
+        for view, direction, name in (("right", (2.0, 0.0, -0.16), "from his right side"),
+                                      ("front", (0.0, 2.0, -0.20), "from the front")):
+            paths = []
+            for i, gear in enumerate(("old", "new")):
+                wear(gear)
+                b1.apply_pose(ctx, pose)
+                core.place_props(ctx, kit, props)
+                b1.gk.aim_camera(cam, vc.socket_world(ctx, side).translation, Vector(direction).normalized(), 0.30)
+                cam.data.clip_start, cam.data.clip_end = 0.1, 100.0
+                path = out_dir / f"fist_{side}_{view}_{i}.png"
+                b1.gk.render_png(cam, path, (330, 330))
+                paths.append(str(path))
+            rows.append({"label": [hand, name, "30 cm across"], "paths": paths, "labels": LABELS,
+                         "scale": 1, "bg": "3q"})
+    heading = "the fists on the haft" if len(sides) > 1 else "the right fist on the haft"
+    return {"heading": f"{heading} in the guard (phase 1)", "custom_rows": rows, "labels": LABELS}
 
 
 def render_back(ctx, kit, pose, props, wear):
@@ -168,9 +171,15 @@ def render_back(ctx, kit, pose, props, wear):
                              "bg": "3q"}], "labels": LABELS}
 
 
-def render_lineup(ctx, sets):
-    """The props alone, upright, faces to the camera, over a 1 m bar: old axe, new axe, old shield, new shield;
-    at 300 px/m and at the game scale."""
+LINEUP = {"place": [("old", "axe", (0.0, 0.11)), ("new", "axe", (0.32, 0.11)),
+                    ("old", "shield", (0.98, 0.42)), ("new", "shield", (1.86, 0.42))],
+          "bounds": (-0.20, 2.32, -0.10, 0.86), "detail_ppm": 300.0}
+
+
+def render_lineup(ctx, sets, sheet=None, lineup=None):
+    """The props alone, upright, faces to the camera, over a 1 m bar: old axe, new axe, old shield, new shield
+    (lineup: their (x, z) and the camera's bounds); in detail and at the game scale."""
+    lineup = lineup or LINEUP
     scene = bpy.data.scenes.new("Var_Gear_Lineup")
     r = scene.render
     r.engine, r.film_transparent = "BLENDER_WORKBENCH", True
@@ -179,16 +188,12 @@ def render_lineup(ctx, sets):
     sh.light, sh.color_type = "STUDIO", "TEXTURE"
     sh.show_shadows = sh.show_cavity = sh.show_object_outline = sh.show_specular_highlight = False
     scene.view_settings.view_transform, scene.view_settings.look = "Standard", "None"
-    axe_turn = Matrix.Rotation(-math.pi / 2, 4, "Z")         # the blade's face to the camera, the edge to the right
-    shield_turn = Matrix.Rotation(math.pi, 4, "Z")           # the boss side to the camera
-    place = [("old", "axe", Matrix.Translation((0.0, 0.0, 0.11)) @ axe_turn),
-             ("new", "axe", Matrix.Translation((0.32, 0.0, 0.11)) @ axe_turn),
-             ("old", "shield", Matrix.Translation((0.98, 0.0, 0.42)) @ shield_turn),
-             ("new", "shield", Matrix.Translation((1.86, 0.0, 0.42)) @ shield_turn)]
-    for gear, prop, m in place:
+    turn = {"axe": Matrix.Rotation(-math.pi / 2, 4, "Z"),      # the blade's face to the camera, the edge right
+            "shield": Matrix.Rotation(math.pi, 4, "Z")}         # the boss side to the camera
+    for gear, prop, (px, pz) in lineup["place"]:
         obj = bpy.data.objects.new(f"Var_Gear_Lineup_{gear}_{prop}", sets[gear][prop])
         scene.collection.objects.link(obj)
-        obj.matrix_world = m
+        obj.matrix_world = Matrix.Translation((px, 0.0, pz)) @ turn[prop]
     bar = bpy.data.meshes.new("Var_Gear_Lineup_Bar")
     x0, x1, z0, z1, y0, y1 = -0.10, 0.90, -0.07, -0.058, -0.006, 0.006
     bar.from_pydata([(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], [],
@@ -201,15 +206,16 @@ def render_lineup(ctx, sets):
     scene.collection.objects.link(cam)
     scene.camera = cam
     cam.data.type = "ORTHO"
-    left, right, bottom, top = -0.20, 2.32, -0.10, 0.86
+    left, right, bottom, top = lineup["bounds"]
     width, height = right - left, top - bottom
-    cam.data.ortho_scale = width
+    cam.data.ortho_scale = max(width, height)
     cam.location = ((left + right) / 2, -10.0, (bottom + top) / 2)
     cam.rotation_euler = (math.pi / 2, 0.0, 0.0)
-    out_dir = core.WORK / SHEET
+    out_dir = core.WORK / (sheet or SHEET)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
-    for tag, ppm, scale, bg, label in (("detail", 300.0, 1, "3q", ["props alone", "300 px/m", "bar: 1 m"]),
+    detail = lineup["detail_ppm"]
+    for tag, ppm, scale, bg, label in (("detail", detail, 1, "3q", ["props alone", f"{detail:.0f} px/m", "bar: 1 m"]),
                                        ("game", GAME_PPM, 3, "game", ["props alone", f"{GAME_PPM:.1f} px/m, 3x",
                                                                       "bar: 1 m"])):
         r.resolution_x, r.resolution_y = int(round(width * ppm)), int(round(height * ppm))
@@ -327,4 +333,5 @@ def main():
     print("## review manifest", path, f"({time.time() - t0:.0f} s)")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,25 +1,42 @@
 # Credits
 
-The Byzantine mod uses these third-party models and animations.
+The Byzantine mod uses these third-party models, animations and voice tools. This file is the canonical
+credits list; the release package will switch to it.
 
 ## Downloaded models
 
+Each applies once renders of it ship with the mod.
+
 | Model | Author | Page | Licence | What we use it for |
 |---|---|---|---|---|
-| "axe" | Cyril43 | https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's one-handed axe, rendered into the unit's sprites |
+| "axe" | Cyril43 (https://sketchfab.com/Cyril43) | https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's one-handed axe, rendered into the unit's sprites |
+| "Axe" | Taylor (https://sketchfab.com/r.taylor) | https://sketchfab.com/3d-models/axe-ae71823d5dc8451c96c7ca0f56d83a07 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's two-handed Danish axe, rendered into the unit's sprites |
 | "Viking Shield" | IChikiBrikiI | https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20 | CGTrader Royalty Free License | The Varangian's round shield, rendered into the unit's sprites |
+| "Ornate Fantasy Mace - Game-Ready PBR Melee Weapon" | neofigurelab | https://www.cgtrader.com/free-3d-models/military/other/ornate-fantasy-mace-game-ready-pbr-melee-weapon | CGTrader Royalty Free License | The Cataphract mace riders' mace, rendered into the unit's sprites |
 | "Javelin Medieval" | diolator (https://www.cgtrader.com/designers/diolator) | https://www.cgtrader.com/free-3d-models/military/other/throwing-weapon-medieval | CGTrader Royalty Free License (No AI) | The Vanguard's javelins (the sulitsa): the one in his throwing hand, the spares in his shield hand and the one he throws, rendered into the unit's sprites |
 
-Our changes to the axe:
+Our changes to Cyril43's axe:
 - rescaled to 0.78 m;
 - the lanyard at the butt removed;
 - the leather grip wrap pressed thinner and the handle rounded where the hand holds it;
 - only its colour textures kept, at a lower resolution.
 
+Our changes to Taylor's axe:
+- rescaled to 1.38 m;
+- its plank-like haft made round: 31 mm across where the two hands hold it, easing to 36 mm under the head;
+- its leather straps pressed flat onto the haft;
+- only its colour texture kept, at a lower resolution.
+
 Our changes to the shield:
 - rescaled to 0.81 m across;
 - the hand-grip bar on its back removed;
 - only its colour texture kept, at a lower resolution.
+
+Our changes to the mace:
+- rescaled to 0.79 m;
+- simplified to about a tenth of its triangles;
+- the handle rounded where the hand holds it;
+- a metallic finish added over its own colour and surface-detail textures.
 
 Our changes to the javelin:
 - rescaled uniformly to 1.71 m;
@@ -43,3 +60,7 @@ Our changes to the javelin:
 | Modular Character Outfits - Fantasy | https://quaternius.com/packs/modularcharacteroutfitsfantasy.html | The Peasant body and clothing under the units' outfits, `art/shared_humanoid/assets/` |
 
 CC0 needs no credit either. We list these packs because the mod is built on them.
+
+## Voices
+
+The unit voice lines are made by the author with ElevenLabs (https://elevenlabs.io).

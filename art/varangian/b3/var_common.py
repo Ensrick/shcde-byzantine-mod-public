@@ -261,6 +261,15 @@ AXE = {"haft": 1.38, "radius": 0.0175, "grip_l": 0.045, "grip_r": 0.275,
 
 
 def build_danish_axe(ctx, name="Varangian_B3_Danish_Axe"):
+    """Danish axe: the downloaded axe (Taylor's), 1.38 m overall, its haft round and about 31 mm across where
+    the fists hold it, or with GEAR["source"] "procedural" the procedural one. Object space: origin at the
+    butt, +Z up the haft, +Y the edge's direction."""
+    if GEAR["source"] == "model":
+        return link_mesh(ctx, name, model_mesh("danish_axe"))
+    return build_danish_axe_procedural(ctx, name)
+
+
+def build_danish_axe_procedural(ctx, name="Varangian_B3_Danish_Axe"):
     """Long haft and a broad crescent blade (edge 0.30 m, horn to horn), slightly oversized for the
     sprite scale. Object space: origin at the butt, +Z up the haft, +Y the edge's direction."""
     wood = material("spear_wood", (0.36, 0.22, 0.11, 1.0))
@@ -402,9 +411,9 @@ def build_hand_axe_procedural(ctx, name="Varangian_B3_Hand_Axe"):
 # meshes live only in the git-ignored gear/_source/prepared/ and must never reach a committed .blend, so
 # strip_models() runs before any save.
 GEAR_DIR = HERE.parent / "gear"
-MODEL_FILES = {"hand_axe": GEAR_DIR / "_source" / "prepared" / "hand_axe.blend",
-               "round_shield": GEAR_DIR / "_source" / "prepared" / "round_shield.blend"}
-PROCEDURAL = {"hand_axe": build_hand_axe_procedural, "round_shield": build_round_shield_procedural}
+MODEL_FILES = {k: GEAR_DIR / "_source" / "prepared" / f"{k}.blend" for k in ("hand_axe", "danish_axe", "round_shield")}
+PROCEDURAL = {"hand_axe": build_hand_axe_procedural, "danish_axe": build_danish_axe_procedural,
+              "round_shield": build_round_shield_procedural}
 GEAR = {"source": os.environ.get("VARANGIAN_GEAR", "model")}     # "model" or "procedural"
 _MODELS, _SWAPPED = {}, {}
 

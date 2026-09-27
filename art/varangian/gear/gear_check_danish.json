@@ -1,0 +1,1160 @@
+{
+ "state": "danish_axe",
+ "blend": "Varangian_Core.blend",
+ "phases": 24,
+ "gear": {
+  "old": {
+   "meshes": {
+    "axe": "Varangian_Core_danish_axe_Weapon_Mesh",
+    "shield": "Varangian_Core_danish_axe_Shield_Mesh"
+   },
+   "max_intersecting_triangle_pairs_over_phases": {
+    "axe_body": 0,
+    "axe_arms_but_hands": 0,
+    "axe_hands": 385,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "axe_shield": 0
+   },
+   "min_axe_to_body_mm": [
+    "Sol_Lamellar_Plates",
+    73.7
+   ],
+   "min_shield_to_body_mm": [
+    "Male_Peasant_Body",
+    54.4
+   ],
+   "fist_gates_phase_1": {
+    "r": {
+     "pass": false,
+     "failed": [
+      "overlap"
+     ],
+     "palm_gap_mm": -1.26,
+     "palm_overlap_mm": 1.26,
+     "finger_overlap_mm": {
+      "index": 2.71,
+      "middle": 2.7,
+      "ring": 3.29,
+      "pinky": 3.55,
+      "thumb": 0.0
+     },
+     "finger_middle_pad_gap_mm": {
+      "index": 6.92,
+      "middle": 4.94,
+      "ring": 6.83,
+      "pinky": 5.95,
+      "thumb": 12.56
+     },
+     "coverage_deg": 278.0,
+     "knuckle_row_deg": 0.0,
+     "shaft_radius_mm_flat_vertex": [
+      17.15,
+      17.93
+     ],
+     "summary": [
+      "ENCLOSURE FAIL palm_contact=ok finger_wrap=ok wrap_coverage=ok thumb=ok knuckle_row=ok overlap=FAIL no_crossing=ok",
+      "palm gap -1.26 mm, palm overlap 1.26 mm",
+      "index: pad gaps P -2.71 mm M 6.92 mm D -2.64 mm; overlap 2.71 mm; sweep 148.3 deg",
+      "middle: pad gaps P -2.27 mm M 4.94 mm D -2.70 mm; overlap 2.70 mm; sweep 189.0 deg",
+      "ring: pad gaps P 0.83 mm M 6.83 mm D -3.29 mm; overlap 3.29 mm; sweep 182.2 deg",
+      "pinky: pad gaps P -3.46 mm M 5.95 mm D -3.55 mm; overlap 3.55 mm; sweep 135.2 deg",
+      "thumb: pad gaps P 13.25 mm M 12.56 mm D 13.72 mm; overlap 0.00 mm; sweep -84.1 deg",
+      "coverage 278 deg (open window 72), with thumb 278 deg; per finger index 140, middle 154, ring 152, pinky 166",
+      "thumb: shaft gap 12.56 mm, index/middle gap -1.00 mm, counter-sweep 84.1 deg",
+      "knuckle row 0.00 deg; wrist gap 46.48 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 16, middle-ring 0, ring-pinky 113, thumb-index 0, thumb-middle 20",
+      "shaft radius flat 17.15 mm vertex 17.93 mm; prop length 1.4200 m; tilt 48.57 deg"
+     ]
+    },
+    "l": {
+     "pass": false,
+     "failed": [
+      "overlap"
+     ],
+     "palm_gap_mm": -1.37,
+     "palm_overlap_mm": 1.37,
+     "finger_overlap_mm": {
+      "index": 3.62,
+      "middle": 3.3,
+      "ring": 4.31,
+      "pinky": 3.26,
+      "thumb": 0.0
+     },
+     "finger_middle_pad_gap_mm": {
+      "index": 5.75,
+      "middle": 5.3,
+      "ring": 7.26,
+      "pinky": 6.95,
+      "thumb": 13.25
+     },
+     "coverage_deg": 278.0,
+     "knuckle_row_deg": 2.16,
+     "shaft_radius_mm_flat_vertex": [
+      17.42,
+      18.22
+     ],
+     "summary": [
+      "ENCLOSURE FAIL palm_contact=ok finger_wrap=ok wrap_coverage=ok thumb=ok knuckle_row=ok overlap=FAIL no_crossing=ok",
+      "palm gap -1.37 mm, palm overlap 1.37 mm",
+      "index: pad gaps P -3.62 mm M 5.75 mm D -3.18 mm; overlap 3.62 mm; sweep -150.8 deg",
+      "middle: pad gaps P -2.47 mm M 5.30 mm D -3.30 mm; overlap 3.30 mm; sweep -188.4 deg",
+      "ring: pad gaps P 1.06 mm M 7.26 mm D -4.31 mm; overlap 4.31 mm; sweep -178.9 deg",
+      "pinky: pad gaps P -3.09 mm M 6.95 mm D -3.26 mm; overlap 3.26 mm; sweep -126.8 deg",
+      "thumb: pad gaps P 13.43 mm M 13.25 mm D 14.53 mm; overlap 0.00 mm; sweep 83.6 deg",
+      "coverage 278 deg (open window 72), with thumb 278 deg; per finger index 146, middle 160, ring 144, pinky 152",
+      "thumb: shaft gap 13.25 mm, index/middle gap -0.70 mm, counter-sweep 83.6 deg",
+      "knuckle row 2.16 deg; wrist gap 48.57 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 15, middle-ring 0, ring-pinky 118, thumb-index 0, thumb-middle 18",
+      "shaft radius flat 17.42 mm vertex 18.22 mm; prop length 1.4200 m; tilt 48.57 deg"
+     ]
+    }
+   },
+   "per_phase": [
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      60.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      60.3
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      59.9
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      59.3
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      58.6
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      57.8
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      56.9
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      56.1
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      55.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.9
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.4
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.4
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.7
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.9
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      55.1
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      55.7
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      56.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      57.3
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      58.1
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      58.9
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      59.6
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      60.1
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      60.4
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 385,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      73.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      60.5
+     ]
+    }
+   ]
+  },
+  "new": {
+   "meshes": {
+    "axe": "Varangian_Gear_Danish_Axe_Mesh",
+    "shield": "Varangian_Gear_Round_Shield_Mesh_r0.430"
+   },
+   "max_intersecting_triangle_pairs_over_phases": {
+    "axe_body": 0,
+    "axe_arms_but_hands": 0,
+    "axe_hands": 342,
+    "shield_body": 0,
+    "shield_arms": 0,
+    "axe_shield": 0
+   },
+   "min_axe_to_body_mm": [
+    "Sol_Lamellar_Plates",
+    75.4
+   ],
+   "min_shield_to_body_mm": [
+    "Male_Peasant_Body",
+    54.5
+   ],
+   "fist_gates_phase_1": {
+    "r": {
+     "pass": true,
+     "failed": [],
+     "palm_gap_mm": 1.18,
+     "palm_overlap_mm": 0.0,
+     "finger_overlap_mm": {
+      "index": 0.25,
+      "middle": 0.1,
+      "ring": 0.21,
+      "pinky": 0.62,
+      "thumb": 0.0
+     },
+     "finger_middle_pad_gap_mm": {
+      "index": 8.75,
+      "middle": 7.32,
+      "ring": 9.44,
+      "pinky": 8.04,
+      "thumb": 14.76
+     },
+     "coverage_deg": 244.0,
+     "knuckle_row_deg": 0.0,
+     "shaft_radius_mm_flat_vertex": [
+      14.0,
+      15.33
+     ],
+     "summary": [
+      "ENCLOSURE PASS palm_contact=ok finger_wrap=ok wrap_coverage=ok thumb=ok knuckle_row=ok overlap=ok no_crossing=ok",
+      "palm gap 1.18 mm, palm overlap 0.00 mm",
+      "index: pad gaps P -0.25 mm M 8.75 mm D -0.12 mm; overlap 0.25 mm; sweep 148.3 deg",
+      "middle: pad gaps P -0.10 mm M 7.32 mm D 0.12 mm; overlap 0.10 mm; sweep 189.0 deg",
+      "ring: pad gaps P 2.78 mm M 9.44 mm D -0.21 mm; overlap 0.21 mm; sweep 182.2 deg",
+      "pinky: pad gaps P -0.62 mm M 8.04 mm D -0.45 mm; overlap 0.62 mm; sweep 135.2 deg",
+      "thumb: pad gaps P 14.86 mm M 14.76 mm D 15.91 mm; overlap 0.00 mm; sweep -84.1 deg",
+      "coverage 244 deg (open window 94), with thumb 244 deg; per finger index 106, middle 110, ring 64, pinky 150",
+      "thumb: shaft gap 14.76 mm, index/middle gap -1.00 mm, counter-sweep 84.1 deg",
+      "knuckle row 0.00 deg; wrist gap 48.65 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 16, middle-ring 0, ring-pinky 113, thumb-index 0, thumb-middle 20",
+      "shaft radius flat 14.00 mm vertex 15.33 mm; prop length 1.3784 m; tilt 48.57 deg"
+     ]
+    },
+    "l": {
+     "pass": false,
+     "failed": [
+      "finger_wrap"
+     ],
+     "palm_gap_mm": 1.11,
+     "palm_overlap_mm": 0.0,
+     "finger_overlap_mm": {
+      "index": 1.52,
+      "middle": 0.88,
+      "ring": 1.77,
+      "pinky": 1.07,
+      "thumb": 0.0
+     },
+     "finger_middle_pad_gap_mm": {
+      "index": 8.61,
+      "middle": 7.54,
+      "ring": 9.41,
+      "pinky": 9.79,
+      "thumb": 15.36
+     },
+     "coverage_deg": 252.0,
+     "knuckle_row_deg": 2.16,
+     "shaft_radius_mm_flat_vertex": [
+      15.31,
+      15.46
+     ],
+     "summary": [
+      "ENCLOSURE FAIL palm_contact=ok finger_wrap=FAIL wrap_coverage=ok thumb=ok knuckle_row=ok overlap=ok no_crossing=ok",
+      "palm gap 1.11 mm, palm overlap 0.00 mm",
+      "index: pad gaps P -1.52 mm M 8.61 mm D -0.60 mm; overlap 1.52 mm; sweep -150.8 deg",
+      "middle: pad gaps P 0.10 mm M 7.54 mm D -0.88 mm; overlap 0.88 mm; sweep -188.4 deg",
+      "ring: pad gaps P 3.88 mm M 9.41 mm D -1.77 mm; overlap 1.77 mm; sweep -178.9 deg",
+      "pinky: pad gaps P -0.39 mm M 9.79 mm D -1.07 mm; overlap 1.07 mm; sweep -126.8 deg",
+      "thumb: pad gaps P 15.55 mm M 15.36 mm D 16.56 mm; overlap 0.00 mm; sweep 83.6 deg",
+      "coverage 252 deg (open window 86), with thumb 252 deg; per finger index 124, middle 122, ring 74, pinky 130",
+      "thumb: shaft gap 15.36 mm, index/middle gap -0.70 mm, counter-sweep 83.6 deg",
+      "knuckle row 2.16 deg; wrist gap 51.45 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 15, middle-ring 0, ring-pinky 118, thumb-index 0, thumb-middle 18",
+      "shaft radius flat 15.31 mm vertex 15.46 mm; prop length 1.3784 m; tilt 48.57 deg"
+     ]
+    }
+   },
+   "per_phase": [
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.6
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.4
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      61.9
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      61.2
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      60.2
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.6
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      59.2
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.6
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      58.1
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      57.0
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      56.1
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      55.3
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.8
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.8
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      54.6
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      55.0
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.7
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      55.6
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.6
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      56.4
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.6
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      57.4
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      58.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.5
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      59.6
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      60.6
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      61.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.1
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.5
+     ]
+    },
+    {
+     "axe_body": {},
+     "axe_arms_but_hands": 0,
+     "axe_hands": 342,
+     "shield_body": {},
+     "shield_arms": 0,
+     "axe_shield": 0,
+     "axe_to_body_mm": [
+      "Sol_Lamellar_Plates",
+      75.4
+     ],
+     "shield_to_body_mm": [
+      "Male_Peasant_Body",
+      62.6
+     ]
+    }
+   ]
+  }
+ },
+ "prepared_danish_axe": {
+  "key": "danish_axe",
+  "source": {
+   "title": "Axe",
+   "author": "Taylor",
+   "file": "axe.zip (source/*.rar.rar: Axe_Mesh.FBX)",
+   "licence": "CC BY 4.0",
+   "url": "https://sketchfab.com/3d-models/axe-ae71823d5dc8451c96c7ca0f56d83a07"
+  },
+  "mesh": "Varangian_Gear_Danish_Axe_Mesh",
+  "vertices": 8858,
+  "faces": 5040,
+  "materials": [
+   "varangian_danish_axe"
+  ],
+  "scale": 0.55136,
+  "source_size_m": {
+   "overall_butt_to_head_top": 2.5029,
+   "haft_x_y_mid": [
+    0.0466,
+    0.1183
+   ]
+  },
+  "overall_length_m": 1.38,
+  "butt_z_m": -0.0003,
+  "top_z_m": 1.3782,
+  "grip_zone_m": [
+   0.0,
+   0.345
+  ],
+  "eye_bottom_m": 1.2406,
+  "neck_m": 1.0906,
+  "grips_outer_width_xy_mm_by_offset": {
+   "left -0.045": [
+    29.1,
+    14.5
+   ],
+   "left +0.000": [
+    31.0,
+    31.0
+   ],
+   "left +0.045": [
+    30.9,
+    31.1
+   ],
+   "right -0.045": [
+    30.9,
+    31.1
+   ],
+   "right +0.000": [
+    30.7,
+    31.2
+   ],
+   "right +0.045": [
+    30.9,
+    31.2
+   ]
+  },
+  "haft_width_xy_mm_by_height": {
+   "z=0.40": [
+    31.2,
+    31.2
+   ],
+   "z=0.50": [
+    31.8,
+    31.8
+   ],
+   "z=0.70": [
+    33.3,
+    33.3
+   ],
+   "z=0.90": [
+    35.2,
+    35.2
+   ],
+   "z=1.00": [
+    35.5,
+    35.9
+   ],
+   "z=1.10": [
+    35.8,
+    36.6
+   ]
+  },
+  "straps_pressed": 6,
+  "strap_vertices_pressed": 7694,
+  "haft_ring_vertices_spread_evenly": 102,
+  "hidden_strap_faces_removed": 3804,
+  "faces_turned_outward": 0,
+  "largest_point_move_mm": 24.5,
+  "curve_upper_haft_vs_grip_axis_deg": 0.51,
+  "head_z_range_m": [
+   1.0702,
+   1.3782
+  ],
+  "edge_reach_y_m": 0.2363,
+  "poll_y_m": -0.0633,
+  "blade_mid_x_m": -0.0007,
+  "edge_points": {
+   "horn_xyz_m": [
+    -0.0014,
+    0.2121,
+    1.3782
+   ],
+   "beard_xyz_m": [
+    -0.0004,
+    0.1783,
+    1.0702
+   ],
+   "horn_to_beard_m": 0.3099
+  },
+  "texture": {
+   "varangian_danish_axe_basecolor_1024": [
+    0.364,
+    0.354,
+    0.343
+   ]
+  }
+ },
+ "prepared_round_shield": {
+  "key": "round_shield",
+  "source": {
+   "title": "Viking Shield",
+   "author": "IChikiBrikiI",
+   "file": "Blend.zip (Shield.blend)",
+   "licence": "CGTrader Royalty Free License",
+   "url": "https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20"
+  },
+  "mesh": "Varangian_Gear_Round_Shield_Mesh",
+  "vertices": 851,
+  "faces": 880,
+  "materials": [
+   "varangian_round_shield"
+  ],
+  "scale": 0.72463,
+  "left_out": [
+   "handle_mount_01_low",
+   "handle_mount_02_low",
+   "handle_winding_low",
+   "wooden_handle_low"
+  ],
+  "source_size_m": {
+   "rim_diameter": 1.1206,
+   "board_diameter": 1.0421,
+   "board_thickness": 0.0295,
+   "front_axis": "-Y"
+  },
+  "rim_diameter_m": 0.812,
+  "board_diameter_m": 0.7552,
+  "board_y_m": [
+   -0.0107,
+   0.0107
+  ],
+  "front_y_max_m": 0.0751,
+  "back_y_min_m": -0.0206,
+  "rim_y_m": [
+   -0.0185,
+   0.0188
+  ],
+  "boss_diameter_m": 0.2161,
+  "boss_front_y_m": 0.0751,
+  "texture": {
+   "image": "varangian_round_shield_basecolor_1024",
+   "px": 1024,
+   "mean_srgb": [
+    0.401,
+    0.368,
+    0.364
+   ]
+  }
+ }
+}

@@ -45,7 +45,10 @@ KEY = (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [""])[0]
 # The procedural props these replace (art/varangian/b3/var_common.py) and the B3 grip.
 HAND_AXE = {"length": 0.78, "grip": 0.11, "haft_d": 0.031, "fade": 0.05, "fist_half": 0.045, "straight": 0.03}
 SHIELD = {"radius": 0.40, "rim": 0.006, "texture_px": 1024}
+DANISH_AXE = {"length": 1.38, "grip_l": 0.045, "grip_r": 0.275, "zone": 0.345, "neck": 0.15, "top_d": 0.036}
 SOURCES = {
+    "taylor_axe": {"title": "Axe", "author": "Taylor", "file": "axe.zip (source/*.rar.rar: Axe_Mesh.FBX)",
+                   "licence": "CC BY 4.0", "url": "https://sketchfab.com/3d-models/axe-ae71823d5dc8451c96c7ca0f56d83a07"},
     "cyril43_axe": {"title": "axe", "author": "Cyril43", "file": "axe(1).zip (source/axe.fbx)", "licence": "CC BY 4.0",
                     "url": "https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768"},
     "viking_axe": {"title": "Viking Axe", "author": "tim-1982", "file": "Viking+Axe.blend",
@@ -631,6 +634,254 @@ def prepare_cyril43_axe():
     save(key, me, report, src)
 
 
+def prepare_taylor_axe():
+    """Taylor's Sketchfab "Axe", the author's Danish axe (the two-handed loadout): one FBX mesh of head, haft,
+    leather straps and bands, every face loose (welded here).
+
+    - Scaled uniformly to 1.38 m from the butt to the head's top, the procedural Danish axe's length; its edge
+      then runs about 0.31 m from horn to beard, the procedural one's 0.30 m.
+    - Framed as var_common.build_danish_axe: origin at the butt's centre, +Z up the haft (fitted over the grip
+      zone and straightened onto that line there), +Y toward the edge in the blade's plane. The fists hold it
+      0.045 m (left) and 0.275 m (right) above the butt.
+    - The model's haft is a deep oval plank, 26 x 63 mm at the butt and 81 mm deep under the head; a real Dane
+      axe's is about 35 mm round, and the fists close on about 31 mm (HAND_AXE). So the haft is made round:
+      - over the grip zone, the butt to 0.345 m: bare wood 31 mm across, 30.2 mm under the straps and bands
+        there, each ring's vertices spread evenly round it;
+      - above, easing to 36 mm across 0.15 m below the head's eye, then back into the model's shape where
+        the haft enters the eye.
+      Every strap and band is pressed into a thin shell on the new haft (30.6 to 31.4 mm across over the zone),
+      their hidden inner and side faces removed. The model as downloaded, framed and scaled the same way, is
+      also saved (danish_axe_as_downloaded.blend) for the look check's lineup.
+    - Its one colour texture is kept, downscaled."""
+    key, src = "danish_axe", SOURCES["taylor_axe"]
+    obj = bpy.data.objects["Viking_Axe_Mesh"]
+    me = obj.data.copy()
+    me.name = "Varangian_Gear_Danish_Axe_Mesh"
+    me.transform(Matrix.Rotation(-np.pi / 2, 4, "Z") @ obj.matrix_world)     # the haft along +Y, the edge +Z
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0002)              # the FBX has every face loose
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    as_downloaded = me.copy()
+    P = co(me)
+    parts = loose_parts(me)
+    head_i = max(parts, key=lambda p: P[p, 2].max())
+    haft_i = max(parts, key=lambda p: np.ptp(P[p, 1]))
+    straps = [p for p in parts if p is not head_i and p is not haft_i]
+    remap = -np.ones(len(P), dtype=np.int64)
+    remap[haft_i] = np.arange(len(haft_i))
+    E = edges(me)
+    E_h = remap[E[np.all(remap[E] >= 0, axis=1)]]
+    faces_h = [[int(remap[v]) for v in p.vertices] for p in me.polygons if all(remap[v] >= 0 for v in p.vertices)]
+    H, A = P[haft_i], P[head_i]
+    yb, yt = H[:, 1].min(), A[:, 1].max()
+    s = DANISH_AXE["length"] / (yt - yb)
+    m = 1.0 / s                                                            # source units per metre
+    cl, arc, tangents = centreline(H, E_h, yb, 0.01 * m, 0.03 * m, 0.10 * m)
+
+    def at_y(y, rows=cl):
+        return np.array([np.interp(y, cl[:, 1], rows[:, k]) for k in range(3)])
+
+    zone = DANISH_AXE["zone"] * m
+    z_c, _w, f_v = pca(cl[arc <= zone])
+    z = f_v[:, 2] * np.sign(f_v[1, 2])
+    butt = z_c + z * ((cl[0] - z_c) @ z)                                   # the butt's centre, on the grip line
+    u_c, _w, u_v = pca(cl[cl[:, 1] > cl[:, 1].max() - 0.3 * m])
+    u_dir = u_v[:, 2] * np.sign(u_v[1, 2])
+    off = A - u_c
+    radial = np.linalg.norm(off - np.outer(off @ u_dir, u_dir), axis=1)
+    blade = A[radial > 0.06 * m]
+    _b, _w, b_v = pca(blade)
+    normal = b_v[:, 0]
+    span, ramp = zone + 0.01 * m, 0.03 * m
+
+    def line_at(y):
+        """The haft's centre and direction at height y, straightened onto the grip line over the zone."""
+        on_line = float(np.clip(1.0 - ((y - yb) - span) / ramp, 0.0, 1.0))
+        c = at_y(y)
+        c = c + ((butt + z * (y - butt[1]) / z[1]) - c) * on_line
+        t = at_y(y, tangents)
+        t = t / np.linalg.norm(t)
+        t = t + (z - t) * on_line
+        return c, t / np.linalg.norm(t)
+
+    def polar(v):
+        c, t = line_at(v[1])
+        d = v - c
+        a = d @ t
+        dp = d - t * a
+        rho = float(np.linalg.norm(dp))
+        return c, t, a, dp / max(rho, 1e-9), rho
+
+    tree_h = BVHTree.FromPolygons(H.tolist(), faces_h)
+
+    def surface(v, c, u):
+        """The model's haft surface from the line in direction u at v's height (clear of the butt's end face)."""
+        inside = at_y(max(v[1], yb + 0.01 * m)) + (c - at_y(v[1]))
+        return ray_extent(tree_h, inside, u, reach=1.0 * m)
+
+    pressed = straps
+    spans = [(P[p, 1].min(), P[p, 1].max()) for p in straps if P[p, 1].min() - yb < zone]
+    r_bare = HAND_AXE["haft_d"] / 2 * m
+    r_out, r_in, r_core = r_bare + 0.0002 * m, r_bare - 0.0002 * m, r_bare - 0.0004 * m
+    h_eye = float(A[radial < 0.055 * m][:, 1].min() - yb)                 # where the haft enters the head's eye
+    neck, r_top = h_eye - DANISH_AXE["neck"] * m, DANISH_AXE["top_d"] / 2 * m
+
+    def smooth(x):
+        x = float(np.clip(x, 0.0, 1.0))
+        return x * x * (3.0 - 2.0 * x)
+
+    def target(v, c, u):
+        """(the haft's new radius in direction u at v's height, the model's): round, 31 mm over the grip zone,
+        easing to 36 mm by the neck, then back into the model's shape at the eye."""
+        surf = surface(v, c, u)
+        h = v[1] - yb
+        if h <= zone:
+            return (r_core if any(lo <= v[1] <= hi for lo, hi in spans) else r_bare), surf
+        r = r_bare + (r_top - r_bare) * smooth((h - zone) / (neck - zone))
+        return r + (surf - r) * smooth((h - neck) / (h_eye - neck)), surf
+
+    new = P.copy()
+    ring_v = []
+    for i in haft_i:
+        if P[i][1] - yb >= h_eye:
+            continue
+        c, t, a, u, rho = polar(P[i])
+        if rho < 1e-9:
+            continue
+        tgt, surf = target(P[i], c, u)
+        new[i] = c + t * a + u * rho * tgt / surf
+        if P[i][1] - yb <= zone and rho * tgt / surf > 0.8 * r_core:
+            ring_v.append((P[i][1], i, c, t, a, rho * tgt / surf))
+    # The oval haft's rings crowd their vertices at the ends of its depth: made round, they would leave 48 deg
+    # flats 1.3 mm inside the circle on the thin sides. Over the grip zone each ring's vertices are spread
+    # evenly round it instead (in their order).
+    ring_v.sort(key=lambda row: row[0])
+    rings, current = [], [ring_v[0]]
+    for row in ring_v[1:]:
+        if row[0] - current[-1][0] > 0.0005 * m:
+            rings.append(current)
+            current = []
+        current.append(row)
+    rings.append(current)
+    n_even = 0
+    for ring in rings:
+        if len(ring) < 6:
+            continue
+        t0 = ring[0][3]
+        e1 = np.cross(normal, t0)
+        e1 /= np.linalg.norm(e1)
+        e2 = np.cross(t0, e1)
+        ang = np.array([np.arctan2((new[i] - c) @ e2, (new[i] - c) @ e1) for _y, i, c, _t, _a, _r in ring])
+        order = np.argsort(ang)
+        n = len(ring)
+        even = 2 * np.pi * np.arange(n) / n
+        theta0 = np.angle(np.exp(1j * (ang[order] - even)).mean())
+        for rank, k in enumerate(order):
+            _y, i, c, t, a, r = ring[k]
+            th = theta0 + even[rank]
+            new[i] = c + t * a + (e1 * np.cos(th) + e2 * np.sin(th)) * r
+        n_even += n
+    n_pressed = 0
+    for p in pressed:
+        rows = []
+        for i in p:
+            c, t, a, u, rho = polar(P[i])
+            tgt, surf = target(P[i], c, u)
+            rows.append((i, c, t, a, u, rho - surf, tgt))
+        above = np.array([row[5] for row in rows])
+        lo, hi = np.percentile(above, 1), np.percentile(above, 99)
+        for i, c, t, a, u, ab, tgt in rows:
+            shell = r_in - r_core + (r_out - r_in) * float(np.clip((ab - lo) / max(hi - lo, 1e-9), 0.0, 1.0))
+            new[i] = c + t * a + u * (tgt + shell)
+        n_pressed += len(p)
+    moved = float(np.linalg.norm(new - P, axis=1).max() * s)
+    set_co(me, new)
+    # The frame: origin at the butt, +Y toward the edge, square to the grip line.
+    y = np.cross(z, normal)
+    y /= np.linalg.norm(y)
+    y *= np.sign((blade.mean(axis=0) - butt) @ y)
+    x = np.cross(y, z)
+    R = np.column_stack([x, y, z])
+    to_local = Matrix.Scale(s, 4) @ Matrix(R.T.tolist()).to_4x4() @ Matrix.Translation(Vector(-butt))
+    me.transform(to_local)
+    flipped = outward_normals(me)
+    in_pressed = np.zeros(len(P), bool)
+    for p in pressed:
+        in_pressed[p] = True
+    axis_l = np.array([to_local @ Vector(p) for p in cl])                  # the haft's centreline, framed
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    hidden = []
+    for fc in bm.faces:
+        if all(in_pressed[v.index] for v in fc.verts):
+            cen = fc.calc_center_median()
+            ax_x, ax_y = (float(np.interp(cen.z, axis_l[:, 2], axis_l[:, k])) for k in (0, 1))
+            away = Vector((cen.x - ax_x, cen.y - ax_y, 0.0))
+            if away.length > 1e-6 and fc.normal.dot(away.normalized()) < 0.3:
+                hidden.append(fc)
+    bmesh.ops.delete(bm, geom=hidden, context="FACES_ONLY")
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    img = bpy.data.images.load(str(Path(bpy.data.filepath).parent / "Axe_Diffuse.jpg"))
+    mat, tex, mean = texture_material("varangian_danish_axe", img, 1024, key)
+    for mesh in (me, as_downloaded):
+        mesh.materials.clear()
+        mesh.materials.append(mat)
+        for p in mesh.polygons:
+            p.material_index = 0
+    # The model as downloaded, framed and scaled the same way: the look check's lineup shows it beside ours.
+    as_downloaded.transform(to_local)
+    as_downloaded.name = "Varangian_Gear_Danish_Axe_As_Downloaded_Mesh"
+    as_downloaded["gear_model"] = "danish_axe_as_downloaded"
+    OUT.mkdir(parents=True, exist_ok=True)
+    bpy.data.libraries.write(str(OUT / "danish_axe_as_downloaded.blend"), {as_downloaded}, fake_user=True, compress=True)
+    # Measurements in the framed mesh (m).
+    Q = co(me)
+    ph, pa = Q[haft_i], Q[head_i]
+    outer = np.concatenate([haft_i] + pressed)
+    e_all = edges(me)
+    e_out = e_all[np.all(np.isin(e_all, outer), axis=1)]
+    e_haft = e_all[np.all(np.isin(e_all, haft_i), axis=1)]
+    grips = {}
+    for name, zz in (("left", DANISH_AXE["grip_l"]), ("right", DANISH_AXE["grip_r"])):
+        for dz in (-0.045, 0.0, 0.045):
+            ring = section(Q, e_out, 2, zz + dz)
+            grips[f"{name} {dz:+.3f}"] = [round(float(v) * 1000, 1) for v in np.ptp(ring[:, :2], axis=0)]
+    haft = {}
+    for zz in (0.40, 0.50, 0.70, 0.90, 1.00, 1.10):
+        ring = section(Q, e_haft, 2, zz)
+        haft[f"z={zz:.2f}"] = [round(float(v) * 1000, 1) for v in np.ptp(ring[:, :2], axis=0)] if len(ring) else None
+    t_up = np.array(R.T @ u_dir)
+    report = {
+        "scale": round(s, 5),
+        "source_size_m": {"overall_butt_to_head_top": round(yt - yb, 4),
+                          "haft_x_y_mid": [round(float(v), 4) for v in np.ptp(section(H, E_h, 1, (yb + yt) / 2), axis=0)[[0, 2]]]},
+        "overall_length_m": round(DANISH_AXE["length"], 3),
+        "butt_z_m": round(float(ph[:, 2].min()), 4), "top_z_m": round(float(Q[:, 2].max()), 4),
+        "grip_zone_m": [0.0, DANISH_AXE["zone"]],
+        "eye_bottom_m": round(h_eye * s, 4), "neck_m": round(neck * s, 4),
+        "grips_outer_width_xy_mm_by_offset": grips,
+        "haft_width_xy_mm_by_height": haft,
+        "straps_pressed": len(pressed), "strap_vertices_pressed": n_pressed,
+        "haft_ring_vertices_spread_evenly": n_even,
+        "hidden_strap_faces_removed": len(hidden), "faces_turned_outward": flipped,
+        "largest_point_move_mm": round(moved * 1000, 1),
+        "curve_upper_haft_vs_grip_axis_deg": round(float(np.degrees(np.arccos(np.clip(t_up @ [0, 0, 1], -1, 1)))), 2),
+        "head_z_range_m": [round(float(pa[:, 2].min()), 4), round(float(pa[:, 2].max()), 4)],
+        "edge_reach_y_m": round(float(pa[:, 1].max()), 4), "poll_y_m": round(float(pa[:, 1].min()), 4),
+        "blade_mid_x_m": round(float(pa[pa[:, 1] > 0.05, 0].mean()), 4),
+        "edge_points": edge_points(pa),
+        "texture": {tex.name: [round(float(v), 3) for v in mean]},
+    }
+    print("## frame in source units: butt", butt.round(4), "axis", z.round(4), "edge", y.round(4),
+          "parts", len(parts), "pressed", [(round(float(lo), 3), round(float(hi), 3)) for lo, hi in spans])
+    save(key, me, report, src)
+
+
 # --------------------------------------------------------------------------- the shield
 
 def prepare_round_shield():
@@ -684,7 +935,9 @@ if KEY == "hand_axe" and "viking_axe" in ARGS:
     prepare_viking_axe()
 elif KEY == "hand_axe":
     prepare_cyril43_axe()
+elif KEY == "danish_axe":
+    prepare_taylor_axe()
 elif KEY == "round_shield":
     prepare_round_shield()
 else:
-    raise SystemExit(f"prepare_gear.py: pass hand_axe [viking_axe] or round_shield after --, not {KEY!r}")
+    raise SystemExit(f"prepare_gear.py: pass hand_axe [viking_axe], danish_axe or round_shield after --, not {KEY!r}")

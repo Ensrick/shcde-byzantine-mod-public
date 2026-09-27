@@ -39,6 +39,7 @@ LOADOUTS = {
         "attack": "Varangian_B3_Danish_Axe_Chop", "weapon": "axe",
         "weapon_builder": vc.build_danish_axe, "shield_radius": 0.43,
         "shield_bone": "spine_03", "title": "Danish axe, shield on back",
+        "weapon_model": "danish_axe",
     },
     "sword_shield": {
         "attack": "Varangian_B3_Sword_Cut", "weapon": "sword",
