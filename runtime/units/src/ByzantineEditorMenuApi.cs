@@ -32,7 +32,10 @@ namespace ByzantineUnits
             new Dictionary<string, ExternalAction>(StringComparer.Ordinal);
         private static readonly Dictionary<string, ExternalAction> auxiliary =
             new Dictionary<string, ExternalAction>(StringComparer.Ordinal);
-        private static bool active;
+        private static bool active, available;
+
+        /// <summary>True only after the ByzantineUnits menu has attached successfully to a HUD.</summary>
+        public static bool IsAvailable { get { lock (gate) return available; } }
 
         /// <summary>True only while the Byzantine editor tab owns the Bedouin-sized troop strip.</summary>
         public static bool IsActive { get { lock (gate) return active; } }
@@ -79,6 +82,15 @@ namespace ByzantineUnits
             lock (gate) return auxiliary.TryGetValue(key, out ExternalAction entry) ? entry : null;
         }
 
-        internal static void SetActive(bool value) { lock (gate) active = value; }
+        internal static void SetActive(bool value) { lock (gate) active = value && available; }
+
+        internal static void SetAvailable(bool value)
+        {
+            lock (gate)
+            {
+                available = value;
+                if (!value) active = false;
+            }
+        }
     }
 }

@@ -73,7 +73,8 @@ internal static class Program
     {
         const string key = "test:editor-bridge";
         int invoked = 0;
-        Report(!ByzantineEditorMenuApi.IsActive, "Editor bridge starts inactive");
+        Report(!ByzantineEditorMenuApi.IsActive && !ByzantineEditorMenuApi.IsAvailable,
+            "Editor bridge starts inactive and unavailable until its HUD attaches");
         Report(ByzantineEditorMenuApi.RegisterExternal(key, "Preview", () => false,
             () => { invoked++; return true; }, "first.png"), "Editor bridge accepts first exact owner");
         Report(ByzantineEditorMenuApi.RegisterExternal(key, "Preview", () => true,
@@ -89,8 +90,14 @@ internal static class Program
             () => true, null) && ByzantineEditorMenuApi.GetAuxiliary("test:cheer") != null,
             "Auxiliary Cheer registration is independent of unit placement");
         ByzantineEditorMenuApi.SetActive(true);
+        Report(!ByzantineEditorMenuApi.IsActive,
+            "Registering callbacks alone cannot claim an unavailable menu");
+        ByzantineEditorMenuApi.SetAvailable(true);
+        ByzantineEditorMenuApi.SetActive(true);
         Report(ByzantineEditorMenuApi.IsActive, "Editor bridge exposes active tab state");
-        ByzantineEditorMenuApi.SetActive(false);
+        ByzantineEditorMenuApi.SetAvailable(false);
+        Report(!ByzantineEditorMenuApi.IsActive && !ByzantineEditorMenuApi.IsAvailable,
+            "Detaching the menu clears availability and active state");
 
         string assets = Path.Combine(units, "assets");
         string[] names = { "hoplite", "vanguard", "sentinel", "varangian", "fire_siphoner",

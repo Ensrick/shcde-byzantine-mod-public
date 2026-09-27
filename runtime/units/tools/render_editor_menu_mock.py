@@ -49,8 +49,8 @@ def main():
             d.text((x + 25, 65 + j * 10), line, anchor="mm", font=font(9 if len(line) < 10 else 8),
                    fill=(239, 221, 169, 255) if enabled else (142, 142, 142, 255))
     # Auxiliary QA control; not a ninth troop slot.
-    d.rounded_rectangle((438, 52, 488, 81), radius=2, fill=(72, 60, 43, 255), outline=(139, 116, 77, 255))
-    d.text((463, 67), "Cheer", anchor="mm", font=font(11), fill=(240, 224, 180, 255))
+    d.rounded_rectangle((426, 52, 472, 81), radius=2, fill=(72, 60, 43, 255), outline=(139, 116, 77, 255))
+    d.text((449, 67), "Cheer", anchor="mm", font=font(11), fill=(240, 224, 180, 255))
     d.text((4, 104), "BYZANTINE TROOPS  ·  native-size layout proof  ·  Border Rider placement pending",
            font=font(11), fill=(224, 209, 174, 255))
     OUT.parent.mkdir(parents=True, exist_ok=True)

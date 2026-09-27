@@ -41,8 +41,7 @@ namespace ByzantineUnits
         private readonly List<UIElement> owned = new List<UIElement>();
         private readonly List<RadioButton> stockTabs = new List<RadioButton>();
         private readonly Button[] stock = new Button[8];
-        private readonly Visibility[] stockVisibility = new Visibility[8];
-        private readonly Visibility[] stockButtonVisibility = new Visibility[8];
+        private readonly Visibility[] stockButtonVisibilityBeforeCustom = new Visibility[8];
         private HUD_Main hud;
         private Grid menu;
         private SolidColorBrush captionBrush, disabledBrush;
@@ -71,7 +70,7 @@ namespace ByzantineUnits
                 MainViewModel vm = ViewModel();
                 if (vm?.HUDmain == null)
                 {
-                    Hide();
+                    Detach();
                     placement.Sync(false);
                     return;
                 }
@@ -83,7 +82,7 @@ namespace ByzantineUnits
                 bool active = editor && byzantineTab.IsChecked == true &&
                     vm.SubMode == 51 && vm.buildScreenID == 20;
                 ByzantineEditorMenuApi.SetActive(active);
-                SetStockHidden(active);
+                SyncStockButtons(active);
                 placement.Sync(active);
                 if (!active) choosingVarangian = false;
                 foreach (Tile tile in tiles)
@@ -134,8 +133,6 @@ namespace ByzantineUnits
             {
                 stock[i] = target.FindName(nativeNames[i]) as Button
                     ?? throw new InvalidOperationException(nativeNames[i] + " is missing.");
-                stockVisibility[i] = stock[i].Visibility;
-                stockButtonVisibility[i] = PropEx.GetButtonVisibility(stock[i]);
             }
             byzantineTab = new RadioButton
             {
@@ -166,6 +163,7 @@ namespace ByzantineUnits
             for (int i = 0; i < ordered.Length; i++) AddTile(ordered[i], i);
             AddCheer();
             AddVarangianChoices();
+            ByzantineEditorMenuApi.SetAvailable(true);
             if (loggedOnce.Add("attached"))
                 log.LogInfo("Place Byzantine Troops tab attached: eight unit types, native Bedouin row. " +
                     "External tiles require exact placement callbacks.");
@@ -229,7 +227,7 @@ namespace ByzantineUnits
             cheer = new Button
             {
                 Content = "Cheer", Width = 46, Height = 26, FontSize = 10,
-                Margin = new Thickness(442, 54, 0, 0),
+                Margin = new Thickness(426, 54, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
                 Background = new SolidColorBrush(Color.FromArgb(255, 82, 68, 47)),
                 Foreground = captionBrush,
@@ -320,8 +318,9 @@ namespace ByzantineUnits
             choosingVarangian = false;
             if (byzantineTab != null) byzantineTab.IsChecked = false;
             ByzantineEditorMenuApi.SetActive(false);
-            SetStockHidden(false);
-            Update();
+            placement.Sync(false);
+            // Let the next Unity update observe the page chosen by the native Click handler.
+            // It will release only the attached visibility property we own.
         }
 
         private void OnTile(Tile tile)
@@ -418,23 +417,32 @@ namespace ByzantineUnits
             catch (Exception ex) { LogOnce("asset:" + name, "Editor menu asset failed: " + ex.Message); return null; }
         }
 
-        private void SetStockHidden(bool hide)
+        private void SyncStockButtons(bool customActive)
         {
-            if (stockHidden == hide) return;
+            if (customActive == stockHidden) return;
             for (int i = 0; i < stock.Length; i++)
             {
                 if (stock[i] == null) continue;
-                stock[i].Visibility = hide ? Visibility.Hidden : stockVisibility[i];
-                PropEx.SetButtonVisibility(stock[i],
-                    hide ? Visibility.Hidden : stockButtonVisibility[i]);
+                if (customActive)
+                    stockButtonVisibilityBeforeCustom[i] = PropEx.GetButtonVisibility(stock[i]);
+                PropEx.SetButtonVisibility(stock[i], customActive
+                    ? Visibility.Hidden : stockButtonVisibilityBeforeCustom[i]);
             }
-            stockHidden = hide;
+            stockHidden = customActive;
+        }
+
+        private void ReleaseStockButtons()
+        {
+            if (!stockHidden) return;
+            // The HUD is detaching. Restore the attached property captured immediately before
+            // our tab hid it; native Button.Visibility remains entirely the game's responsibility.
+            SyncStockButtons(false);
         }
 
         private void Hide()
         {
             ByzantineEditorMenuApi.SetActive(false);
-            SetStockHidden(false);
+            ReleaseStockButtons();
             if (byzantineTab != null) byzantineTab.Visibility = Visibility.Hidden;
             foreach (Tile tile in tiles)
             {
@@ -448,6 +456,7 @@ namespace ByzantineUnits
 
         private void Detach()
         {
+            ByzantineEditorMenuApi.SetAvailable(false);
             Hide();
             foreach (RadioButton stockTab in stockTabs) stockTab.Click -= OnStockTabClick;
             stockTabs.Clear();

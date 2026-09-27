@@ -9,9 +9,11 @@ The 30×35 tab artwork and eight 50×55 unit icons are copied by `install.ps1` i
 
 Clicking the new tab sets the game's native eight-slot Bedouin editor page (`SubMode=51`,
 `buildScreenID=20`). The eight native Bedouin buttons are temporarily hidden and our eight
-type buttons occupy their strip at x=4+53i, y=2. Clicking any native tab, leaving editor mode or
-replacing the HUD restores their original visibility and attached `ButtonVisibility`; the
-native callbacks and mapper commands are not replaced. The tab order is:
+type buttons occupy their strip at x=4+53i, y=2. The plugin hides only their attached
+`PropEx.ButtonVisibility` while its tab is active and restores the value captured immediately
+before hiding them on exit or HUD detach. The game alone controls each native button's
+`Button.Visibility`, enabled state, and page transitions. Native callbacks and mapper commands
+are not replaced. The tab order is:
 
 1. Hoplite
 2. Vanguard
@@ -37,6 +39,7 @@ bool RegisterExternal(string key, string owner, Func<bool> ready,
     Func<bool> tryArm, string iconPath);
 bool RegisterAuxiliary(string key, string owner, Func<bool> ready,
     Func<bool> tryRun, string iconPath);
+bool IsAvailable { get; }
 bool IsActive { get; }
 ```
 
@@ -50,9 +53,10 @@ pending. `iconPath` overrides the committed menu picture only when it points to 
 50×55 PNG. A raw 96×76 `button.png` leaves the committed crop in place; rerun the art script
 when a source portrait changes.
 
-The old `ByzantinePreview.EditorButtons` overlay should be suppressed after successful bridge
-registration, but retained as a fallback when `ByzantineUnits` is absent. The new Cheer button
-uses the registered auxiliary callback.
+The old `ByzantinePreview.EditorButtons` overlay should be suppressed only after successful
+bridge registration **and** `IsAvailable=true`; registration alone can succeed when the Units
+plugin is off, has no art, or fails to attach its HUD. The fallback remains in those cases.
+The new Cheer button uses the registered auxiliary callback.
 
 ## Offline validation and remaining live check
 
