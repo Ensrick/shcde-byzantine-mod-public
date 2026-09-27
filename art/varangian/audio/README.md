@@ -19,7 +19,7 @@ The audit only reads: these masters, the Hoplite masters as the reference set, t
 
 **Recruit1 gap:** `Varangian_Recruit1` ("The guard is ready.", a custom line with no native Sword file) is not recorded yet. The converter reports it as missing and converts it once `Varangian_Recruit1.mp3` is in Downloads.
 
-**Runtime route (built and checked offline, not heard in game):** ByzantineUnits installs the DAT as `BepInEx\plugins\ByzantineUnits\VarangianVoices.dat` and registers the native `Sword_` family with its voice API. ByzantinePreview's Hoplite speech route, the only owner of the native speech hooks, plays a Varangian line only for a live, local Swordsman with an exact `byzantine:varangian` tag. Ordinary Swordsmen keep their stock voices, and no game WAV is replaced. Details: `runtime/units/README.md`, "Varangian voice".
+**Runtime route (built and checked offline, not heard in game):** ByzantineUnits installs the DAT as `BepInEx\plugins\ByzantineUnits\VarangianVoices.dat` and registers the native `Sword_` family with its voice API. ByzantinePreview's Hoplite speech route, the only owner of the native speech hooks, plays a Varangian line only for a live, local Swordsman with an exact `byzantine:varangian` tag. Ordinary Swordsmen keep their stock voices, and no game WAV is replaced. The Varangian voices therefore need ByzantinePreview's Hoplite voice runtime to be running (a ByzantinePreview build with c10ba73 or later, with its Hoplite art); without it Varangians keep the Swordsman voice. Details: `runtime/units/README.md`, "Varangian voice".
 
 **Audit, 2026-09-26:**
 - No clipped samples.

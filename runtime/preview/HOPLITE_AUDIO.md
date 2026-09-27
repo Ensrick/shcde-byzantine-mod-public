@@ -74,3 +74,10 @@ of leading quiet; that file is intentionally left as recorded for the author
 to audition. Automated analysis cannot verify whether any ElevenLabs
 direction text was spoken. Playback, speech timing, volume, selection changes,
 and save/load behavior still need in-game QA; the installer did not launch the game.
+
+## Version note (voice-route, 2026-09-27)
+
+The shared voice-family change (commit c10ba73, described above) made no version edit.
+ByzantinePreview's version constant lives in `PreviewPlugin.cs`, which voice-route left to Sol.
+The change ships in the first ByzantinePreview version committed after c10ba73, which is Sol's
+pending 0.1.8. The installed 0.1.7 does not have it.

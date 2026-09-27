@@ -22,8 +22,10 @@ namespace UnityEngine
 /// The Varangian voice route, offline: the ByzantineVoiceApi registry; the closed Sword_ to Varangian_
 /// table against the installed game's speech files, its native speech table and the WAV masters; and
 /// VarangianVoices.dat, decoded by the plugin's own parser and compared with the masters byte for byte.
-/// A source that is not there (the release build's staging game, an export without art\) is reported
-/// as INFO and skipped, as the pack itself is optional.
+/// The masters are read only when these checks run from the repo (art\ beside runtime\units), never
+/// from install.ps1's export, which reads nothing outside its export and the art root. A source that
+/// is not there (the release build's staging game, an export) is reported as INFO and skipped, as the
+/// pack itself is optional.
 /// </summary>
 internal static class VoiceChecks
 {
@@ -32,7 +34,7 @@ internal static class VoiceChecks
     internal static void Check(string game, string units, string artRoot, string layout, Action<bool, string> report)
     {
         CheckApi(report);
-        string masters = FindMasters(units, artRoot, layout);
+        string masters = FindMasters(units);
         Console.WriteLine("INFO Varangian WAV masters: " + (masters ?? "not found (no art\\varangian\\audio beside this source)"));
         CheckNames(game, masters, report);
         CheckPack(artRoot, layout, masters, report);
@@ -87,12 +89,10 @@ internal static class VoiceChecks
             $"queued \"{Marker}\" marker ({Marker.Length + ByzantineVoiceApi.MaxTokenLength} at most) fits the native 64-byte speech buffer");
     }
 
-    private static string FindMasters(string units, string artRoot, string layout)
+    private static string FindMasters(string units)
     {
-        var candidates = new List<string> { Path.Combine(units, "..", "..", "art", "varangian", "audio") };
-        if (layout == "source") candidates.Add(Path.Combine(artRoot, "..", "..", "..", "art", "varangian", "audio"));
-        return candidates.Select(Path.GetFullPath)
-            .FirstOrDefault(d => Directory.Exists(d) && Directory.GetFiles(d, "Varangian_*.wav").Length > 0);
+        string masters = Path.GetFullPath(Path.Combine(units, "..", "..", "art", "varangian", "audio"));
+        return Directory.Exists(masters) && Directory.GetFiles(masters, "Varangian_*.wav").Length > 0 ? masters : null;
     }
 
     private static void CheckNames(string game, string masters, Action<bool, string> report)

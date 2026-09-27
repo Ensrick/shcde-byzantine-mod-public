@@ -130,6 +130,11 @@ run names the source, any other source left unused, and where the button picture
 Exact-tagged Varangians speak the author's recordings (`art/varangian/audio`, script
 `art/voices/VARANGIAN.md`); ordinary Swordsmen keep the native voice.
 
+**The Varangian voices need ByzantinePreview's Hoplite voice runtime to be running.** This plugin
+only supplies the recordings; that runtime plays them. It needs a ByzantinePreview build with commit
+c10ba73 or later, and it starts only when ByzantinePreview's Hoplite art loads. Without it,
+Varangians keep the Swordsman voice.
+
 - **One native speech owner.** ByzantinePreview's `HopliteAudioRuntime` already detours the game's
   three native speech entry points, and a second detour would fail its guard. This plugin registers
   the native `Sword_` family with `src/ByzantineVoiceApi.cs`, and ByzantinePreview's route asks it
@@ -147,15 +152,15 @@ Exact-tagged Varangians speak the author's recordings (`art/varangian/audio`, sc
 - **Pack.** `BepInEx\plugins\ByzantineUnits\VarangianVoices.dat` holds the recordings in the
   HopliteVoices.dat layout, with its own magic and key; a clip is decoded in memory for the game's
   `MyAudioManager` speech channel. The game's own WAVs are never replaced.
-- **When it is off.** No pack, no loaded Varangian atlas, batch mode, multiplayer, or no running
-  ByzantinePreview Hoplite voice route (it starts only with the Hoplite art): Varangians keep the
-  Swordsman voice.
+- **When it is off.** No ByzantinePreview Hoplite voice runtime (above), no pack, no loaded
+  Varangian atlas, batch mode or multiplayer: Varangians keep the Swordsman voice.
 
 The pack is a git-ignored build output (`runtime\preview\out\audio\VarangianVoices.dat` and its
 JSON); install.ps1 copies it when it is built: `py -3.13 -B art/varangian/audio/build_voice_pack.py`.
 The offline checks cover the voice API's registry rules, every installed `Sword_*.wav` with a master
 mapping to it (also as the native queue spells it), the native table names that stay native, and the
-pack decoding to its WAV masters and rebuilding byte for byte. Log lines: `Varangian voice ready`
+pack's structure and recorded SHA-256. Run from the repo, they also check that the pack decodes to its
+WAV masters and rebuilds byte for byte; install.ps1's export has no `art\`, so there that is INFO. Log lines: `Varangian voice ready`
 (ByzantineUnits) and `Voice families from ByzantineUnits connected` (ByzantinePreview, at the first
 non-Hoplite speech line).
 
