@@ -6,6 +6,7 @@ transparent 256x256 canvas, one fixed native game camera and pivot.
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -40,7 +41,9 @@ bpy.context.view_layer.update()
 ground = world_to_camera_view(ctx.scene, camera, Vector((0, 0, 0)))
 ground_px = (ground.x * 256, ground.y * 256)
 assert abs(ground_px[0] - 128) < 0.001 and abs(ground_px[1] - 80) < 0.001, ground_px
-out = HERE / "out" / "raw"
+variant = os.environ.get("LORD_ATLAS_VARIANT", "")
+assert not variant or (variant.isidentifier() and variant.isascii()), variant
+out = HERE / "out" / variant / "raw"
 out.mkdir(parents=True, exist_ok=True)
 
 previous_action = None

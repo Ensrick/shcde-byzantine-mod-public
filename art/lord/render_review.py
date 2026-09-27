@@ -7,6 +7,7 @@ native-camera images. It does not build or install a game atlas.
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -34,7 +35,7 @@ native_ppu = 72
 native_target_z = (128 - 80) / (native_ppu * math.cos(math.radians(30)))
 native_camera = gk.game_camera(target=(0, 0, native_target_z), ortho=256 / native_ppu,
                                name="Lord_Review_Native_Camera")
-review = HERE / "review"
+review = HERE / "review" / os.environ.get("LORD_REVIEW_SUBDIR", "")
 review.mkdir(exist_ok=True)
 native_review = review / "native"
 native_review.mkdir(exist_ok=True)

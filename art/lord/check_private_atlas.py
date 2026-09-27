@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+import os
 import statistics
 from pathlib import Path
 
@@ -10,8 +11,12 @@ import numpy as np
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
-PACKED = HERE.parents[1] / "runtime" / "preview" / "out" / "units" / "Lord" / "body_lord"
-RAW = HERE / "out" / "raw"
+VARIANT = os.environ.get("LORD_ATLAS_VARIANT", "")
+assert not VARIANT or (VARIANT.isidentifier() and VARIANT.isascii()), VARIANT
+BLEND = (HERE / "Lord_Gilded_Lamellar_Candidate.blend" if VARIANT == "gilded_lamellar"
+         else HERE / "Lord_Rough.blend")
+PACKED = HERE.parents[1] / "runtime" / "preview" / "out" / VARIANT / "units" / "Lord" / "body_lord"
+RAW = HERE / "out" / VARIANT / "raw"
 
 
 def digest(path):
@@ -22,7 +27,7 @@ source = json.loads((RAW / "manifest.json").read_text(encoding="utf8"))
 manifest = json.loads((PACKED / "manifest.json").read_text(encoding="utf8"))
 assert source["counts"]["total"] == manifest["frames"] == 1936
 assert (manifest["normal"], manifest["alternate"]) == (1680, 256)
-assert manifest["source"]["blendSha256"] == digest(HERE / "Lord_Rough.blend")
+assert manifest["source"]["blendSha256"] == digest(BLEND)
 assert manifest["source"]["rawManifestSha256"] == digest(RAW / "manifest.json")
 assert manifest["framesSha256"] == digest(PACKED / "frames.tsv")
 

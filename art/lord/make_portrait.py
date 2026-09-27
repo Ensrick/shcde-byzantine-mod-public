@@ -5,6 +5,7 @@ optional private portrait copied by install.ps1; no game UI pixels are used.
 """
 
 import argparse
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -15,10 +16,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--proof", action="store_true",
                     help="crop the approved 72 px/m native greeting proof before full export")
 args = parser.parse_args()
-SOURCE = (HERE / "review" / "native" / "greeting.png" if args.proof else
-          HERE / "out" / "raw" / "body_lord-307.png")
-REVIEW = HERE / "review" / "options_portrait.png"
-PACKAGE = REPO / "runtime" / "preview" / "out" / "units" / "Lord" / "portrait.png"
+VARIANT = os.environ.get("LORD_ATLAS_VARIANT", "")
+assert not VARIANT or (VARIANT.isidentifier() and VARIANT.isascii()), VARIANT
+SOURCE = (HERE / "review" / VARIANT / "native" / "greeting.png" if args.proof else
+          HERE / "out" / VARIANT / "raw" / "body_lord-307.png")
+REVIEW = HERE / "review" / VARIANT / "options_portrait.png"
+PACKAGE = REPO / "runtime" / "preview" / "out" / VARIANT / "units" / "Lord" / "portrait.png"
 
 sprite = Image.open(SOURCE).convert("RGBA")
 assert sprite.size == (256, 256), sprite.size

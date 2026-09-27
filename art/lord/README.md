@@ -1,5 +1,9 @@
 # Byzantine Lord rough draft
 
+The separate [gilded lamellar candidate](GILDED_LAMELLAR.md) builds on this
+draft with a 90-plate gold cuirass and measured native Lord scale. It has its
+own review and private atlas package while the current draft remains intact.
+
 This is an isolated, editable placeholder for the custom Lord. It derives from
 the project's CC0 uniform-scale shared humanoid and does not replace any Firefly
 model or modify a live game installation. The visual shorthand is an imperial

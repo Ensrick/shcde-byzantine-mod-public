@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -9,8 +10,12 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-RAW = HERE / "out" / "raw"
-OUT = ROOT / "runtime" / "preview" / "out" / "units" / "Lord" / "body_lord"
+VARIANT = os.environ.get("LORD_ATLAS_VARIANT", "")
+assert not VARIANT or (VARIANT.isidentifier() and VARIANT.isascii()), VARIANT
+BLEND = (HERE / "Lord_Gilded_Lamellar_Candidate.blend" if VARIANT == "gilded_lamellar"
+         else HERE / "Lord_Rough.blend")
+RAW = HERE / "out" / VARIANT / "raw"
+OUT = ROOT / "runtime" / "preview" / "out" / VARIANT / "units" / "Lord" / "body_lord"
 SIZE = 4096
 GUTTER = 2
 
@@ -98,8 +103,8 @@ manifest = {
     "framesSha256": hashlib.sha256((OUT / "frames.tsv").read_bytes()).hexdigest().upper(),
     "teamColour": "none (mask red zeroed)",
     "source": {
-        "blend": "art/lord/Lord_Rough.blend",
-        "blendSha256": hashlib.sha256((HERE / "Lord_Rough.blend").read_bytes()).hexdigest().upper(),
+        "blend": "art/lord/" + BLEND.name,
+        "blendSha256": hashlib.sha256(BLEND.read_bytes()).hexdigest().upper(),
         "rawManifestSha256": hashlib.sha256((RAW / "manifest.json").read_bytes()).hexdigest().upper(),
     },
     "camera": camera,

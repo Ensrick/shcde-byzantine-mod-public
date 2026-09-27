@@ -1,0 +1,98 @@
+[
+  {
+    "label": "calm_walk",
+    "native_slot": 3,
+    "action": "Lord_Rough_Calm_Walk",
+    "frame": 1,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": false,
+    "dropped_sword": false,
+    "png": "review\\gilded_lamellar\\calm_walk.png",
+    "native_png": "review\\gilded_lamellar\\native\\calm_walk.png"
+  },
+  {
+    "label": "armed_guard_phase5",
+    "native_slot": 171,
+    "action": "Lord_Rough_Armed_Walk",
+    "frame": 11,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": true,
+    "dropped_sword": false,
+    "png": "review\\gilded_lamellar\\armed_guard_phase5.png",
+    "native_png": "review\\gilded_lamellar\\native\\armed_guard_phase5.png"
+  },
+  {
+    "label": "greeting",
+    "native_slot": 307,
+    "action": "Lord_Rough_Greet",
+    "frame": 7,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": false,
+    "dropped_sword": false,
+    "png": "review\\gilded_lamellar\\greeting.png",
+    "native_png": "review\\gilded_lamellar\\native\\greeting.png"
+  },
+  {
+    "label": "melee_chop",
+    "native_slot": 739,
+    "action": "Lord_Rough_Melee",
+    "frame": 13,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": true,
+    "dropped_sword": false,
+    "png": "review\\gilded_lamellar\\melee_chop.png",
+    "native_png": "review\\gilded_lamellar\\native\\melee_chop.png"
+  },
+  {
+    "label": "melee_spin",
+    "native_slot": 867,
+    "action": "Lord_Rough_Melee",
+    "frame": 29,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": true,
+    "dropped_sword": false,
+    "png": "review\\gilded_lamellar\\melee_spin.png",
+    "native_png": "review\\gilded_lamellar\\native\\melee_spin.png"
+  },
+  {
+    "label": "inspect",
+    "native_slot": 1555,
+    "action": "Lord_Rough_Inspect",
+    "frame": 15,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": false,
+    "dropped_sword": false,
+    "png": "review\\gilded_lamellar\\inspect.png",
+    "native_png": "review\\gilded_lamellar\\native\\inspect.png"
+  },
+  {
+    "label": "defeat_arms",
+    "native_slot": 1339,
+    "action": "Lord_Rough_Defeat",
+    "frame": 16,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": true,
+    "dropped_sword": false,
+    "png": "review\\gilded_lamellar\\defeat_arms.png",
+    "native_png": "review\\gilded_lamellar\\native\\defeat_arms.png"
+  },
+  {
+    "label": "defeat_slump",
+    "native_slot": 1435,
+    "action": "Lord_Rough_Defeat",
+    "frame": 28,
+    "facing": 3,
+    "native_pixels_per_m": 72,
+    "held_sword": false,
+    "dropped_sword": true,
+    "png": "review\\gilded_lamellar\\defeat_slump.png",
+    "native_png": "review\\gilded_lamellar\\native\\defeat_slump.png"
+  }
+]

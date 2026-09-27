@@ -1,12 +1,13 @@
 """Arrange the eight native-slot Lord proof renders into one review sheet."""
 
 import json
+import os
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-REVIEW = HERE / "review"
+REVIEW = HERE / "review" / os.environ.get("LORD_REVIEW_SUBDIR", "")
 rows = json.loads((REVIEW / "manifest.json").read_text(encoding="utf8"))
 assert len(rows) == 8
 
