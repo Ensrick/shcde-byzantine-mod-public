@@ -26,11 +26,12 @@ def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--base-config", type=Path, help="base sprite config; defaults to the approved sprite_config.json")
     args, passthrough = parser.parse_known_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
 
-    config = json.loads((SPRITES / "sprite_config.json").read_text(encoding="utf-8"))
+    config = json.loads((args.base_config or SPRITES / "sprite_config.json").read_text(encoding="utf-8"))
     config["blocks"] = {
         BLOCK: {"source": "b4_rest_shield/rest.json",
                 "action": "Hoplite_B4_Rest_Shield_Phases", "extras": "props"}

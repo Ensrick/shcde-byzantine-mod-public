@@ -42,8 +42,9 @@ def b3_source(block, spec):
     return "b3/" + Path(spec["source"]).name, spec["action"].replace("Hoplite_B2_", "Hoplite_B3_")
 
 
-def derived_config(blocks):
-    cfg = json.loads((SPRITES / "sprite_config.json").read_text(encoding="utf-8"))
+def derived_config(blocks, base_config=None):
+    source_config = base_config or SPRITES / "sprite_config.json"
+    cfg = json.loads(source_config.read_text(encoding="utf-8"))
     for block in blocks:
         spec = cfg["blocks"].get(block)
         if spec is None:
@@ -228,11 +229,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--blocks", nargs="+", required=True)
+    ap.add_argument("--base-config", type=Path, help="base sprite config; defaults to the approved sprite_config.json")
     args, passthrough = ap.parse_known_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     config = out / "sprite_config_b3.json"
-    config.write_text(json.dumps(derived_config(args.blocks), indent=1), encoding="utf-8")
+    config.write_text(json.dumps(derived_config(args.blocks, args.base_config), indent=1), encoding="utf-8")
 
     sys.path[:0] = [str(ACTIONS), str(SPRITES)]
     import b1_common as b1  # noqa: E402

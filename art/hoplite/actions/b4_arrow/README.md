@@ -27,6 +27,12 @@ py -3 art/hoplite/actions/b4_arrow/verify_candidate.py
 `render_sprite_sample.py` selects the B3 digit grip, writes a temporary copy of
 the stock sprite configuration with just the ranged-death source changed, and
 keeps outputs inside `_work/b4_arrow/`. It never edits the stock configuration.
+For the garment/team-colour candidate, pass
+`--base-config art/hoplite/sprites/candidates/team_colour/sprite_config.candidate.json`
+and `--out runtime/preview/out/hoplite_team_colour/raw`. The wrapper then writes
+its derived configuration next to `raw/` and changes only the arrow block. The
+larger B3 arrow raw frames should be backed up first; the precise commands and
+atlas checks are in `runtime/preview/HOPLITE_TEAM_COLOUR.md`.
 The sample uses the established game camera and lighting at 57.37 px/m. The
 geometry pass checked **all 24 × 8 = 192** frames: none exceeded the 384 px
 canvas (minimum horizontal margin 20 px). The candidate and B3 action keys and

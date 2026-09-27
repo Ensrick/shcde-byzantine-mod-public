@@ -12,6 +12,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from check_hoplite_team_colour_atlas import (APPROVED_BASE_SHA256, EXPECTED_NEUTRAL,
+                                             EXPECTED_REGIONS, EXPECTED_PPU,
+                                             EXPECTED_SPRITE_SCALE)
+
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -57,7 +61,7 @@ def check_action():
           f"minimum transition/settled clearance {min(checks['nearest_hand_shield_mm'][7:]):.1f} mm")
 
 
-def check_finished(root):
+def check_finished(root, require_team_candidate=False):
     raw_dir = root / "raw" / GROUP
     frame_dir = root / "frames" / GROUP
     raw = read_json(raw_dir / "frames.json")
@@ -69,6 +73,20 @@ def check_finished(root):
     require(finished["camera"]["pivot_px_bottom_left"] == list(PIVOT), "camera pivot changed")
     require(finished["atlas_pixels_per_unit"] == 64, "atlas pixels per unit changed")
     require(read_json(frame_dir / "clipping.json") == [], "finish reported clipped frames")
+    if require_team_candidate:
+        regions = {(region["object"], region["material"], region["faces"])
+                   for region in finished["team_colour"]["regions"]}
+        neutral = {item["material"]: item["neutral_albedo"]
+                   for item in finished["team_colour"]["neutral"]}
+        require(regions == EXPECTED_REGIONS and neutral == EXPECTED_NEUTRAL,
+                "rest has stale or incomplete garment team masks")
+        overrides = finished["render_material_overrides"]
+        require(len(overrides) == 1 and overrides[0]["object"] == "Male_Peasant_Body" and
+                overrides[0]["material"] == "MI_Peasant" and overrides[0]["faces"] == 1577 and
+                overrides[0]["to_material"] == "Byzantine_Brown_Padded_Linen",
+                "rest short outer skirt does not retain the brown padded linen")
+        require(finished["base_sha256"].lower() == APPROVED_BASE_SHA256,
+                "rest used a different base model")
     sources = {
         "base_sha256": Path(raw["base"]),
         "b1_common_sha256": REPO / "art" / "hoplite" / "actions" / "b1_common.py",
@@ -109,7 +127,10 @@ def check_finished(root):
         margin = min(bounds[0], bounds[1], CANVAS[0] - bounds[2], CANVAS[1] - bounds[3])
         require(margin > 0, f"canvas edge touched at slot {slot}")
         min_margin = min(min_margin, margin)
-        red_pixels += int(np.count_nonzero(mask[:, :, 0]))
+        frame_red_pixels = int(np.count_nonzero(mask[:, :, 0]))
+        if require_team_candidate:
+            require(frame_red_pixels > 0, f"team colour missing from rest slot {slot}")
+        red_pixels += frame_red_pixels
     require(set(by_slot) == set(range(COUNT)), "slots are not exactly 0..31")
     require(red_pixels > 0, "all team mask red pixels are zero")
     print(f"FINISHED: {COUNT} frames, alpha/mask aligned, minimum edge margin {min_margin} px, "
@@ -117,7 +138,7 @@ def check_finished(root):
     return by_slot, red_pixels
 
 
-def check_packed(root, by_slot, source_red_pixels):
+def check_packed(root, by_slot, source_red_pixels, require_team_candidate=False):
     frame_dir = root / "frames" / GROUP
     packed = root / "units" / "Hoplite" / FILE
     manifest = read_json(packed / "manifest.json")
@@ -130,8 +151,16 @@ def check_packed(root, by_slot, source_red_pixels):
             all(r["alt"] == "0" for r in rows), "missing/duplicate/alternate packed slots")
     require(manifest["framesSha256"] == sha256(packed / "frames.tsv"), "TSV hash differs")
     require(manifest["framesFrom"] == {GROUP: COUNT}, "wrong frame group")
-    require(manifest["teamColour"] == "source mask red preserved" and
-            manifest["teamMaskRedPixels"] == source_red_pixels, "team red was not preserved")
+    strength = manifest.get("teamMaskStrength", 1.0)
+    require(0 < strength <= 1.0 and manifest["teamColour"] ==
+            ("source mask red preserved" if strength == 1.0 else "source mask red attenuated") and
+            manifest["teamMaskRedPixels"] > 0 and source_red_pixels > 0,
+            "team red was cleared or its strength is invalid")
+    sprite_scale = manifest.get("spriteScale", 1.0)
+    if require_team_candidate:
+        require(abs(strength - 0.76) < 1e-9 and
+                abs(sprite_scale - EXPECTED_SPRITE_SCALE) < 1e-9,
+                "rest team-mask strength or sprite scale differs from the approved candidate")
     replacements = manifest["replacements"]
     require(len(replacements) == 1 and replacements[0]["group"] == GROUP and
             replacements[0]["framesHere"] == COUNT, "replacement metadata differs")
@@ -155,10 +184,13 @@ def check_packed(root, by_slot, source_red_pixels):
         slot = int(row["slot"])
         rec = by_slot[slot]
         colour = np.asarray(Image.open(frame_dir / rec["image"]).convert("RGBA"))
-        mask = np.asarray(Image.open(frame_dir / rec["mask"]).convert("RGBA"))
+        mask = np.asarray(Image.open(frame_dir / rec["mask"]).convert("RGBA")).copy()
+        mask[:, :, 0] = np.rint(mask[:, :, 0].astype(np.float64) * strength).astype(np.uint8)
         left, top, right, bottom = rec["finished_bounds"]
         w, h = right - left, bottom - top
-        require((int(row["w"]), int(row["h"])) == (w, h) and float(row["ppu"]) == 64,
+        expected_ppu = EXPECTED_PPU if require_team_candidate else 64 / sprite_scale
+        require((int(row["w"]), int(row["h"])) == (w, h) and
+                abs(float(row["ppu"]) - expected_ppu) < 1e-4,
                 f"rect or ppu differs at slot {slot}")
         px, py = PIVOT[0] - left, PIVOT[1] - (CANVAS[1] - bottom)
         require(abs(float(row["pivot_x"]) - px / w) < 1e-8 and
@@ -176,7 +208,7 @@ def check_packed(root, by_slot, source_red_pixels):
                 np.array_equal(crop_mask, mask[top:bottom, left:right]),
                 f"colour/mask crop differs at slot {slot}")
         packed_red_pixels += int(np.count_nonzero(crop_mask[:, :, 0]))
-    require(packed_red_pixels == source_red_pixels, "packed team red count differs")
+    require(packed_red_pixels == manifest["teamMaskRedPixels"], "packed team red count differs")
     print(f"PACKED: {COUNT} normal slots on {len(pages)} page(s); hashes, pivots and "
           "colour/mask round trips valid")
 
@@ -248,11 +280,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
     parser.add_argument("--contact-sheet", action="store_true")
+    parser.add_argument("--require-team-candidate", action="store_true",
+                        help="require complete garment mask, 0.76 team strength and 90%% world scale")
     args = parser.parse_args()
     root = args.root.resolve()
     check_action()
-    by_slot, red_pixels = check_finished(root)
-    check_packed(root, by_slot, red_pixels)
+    by_slot, red_pixels = check_finished(root, args.require_team_candidate)
+    check_packed(root, by_slot, red_pixels, args.require_team_candidate)
     if args.contact_sheet:
         native_size_sheets(root, by_slot)
 

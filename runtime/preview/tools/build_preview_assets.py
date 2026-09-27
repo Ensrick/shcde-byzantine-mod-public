@@ -16,8 +16,11 @@ Output, per sprite file (for example body_pikeman), in <out>/<Unit>/<file>/:
 An earlier output folder is first moved to <out>/../old/<Unit>/<file>.bak.v<n>.
 
 By default the mask's red channel (team colour) is zeroed for the existing preview.
-Pass --preserve-team-colour for private tracks that need the source mask's red channel.
+Pass --preserve-team-colour for tracks that need the source mask's red channel.
+With that flag, --team-mask-strength can deliberately mute its influence, e.g. 0.76.
 Green (the native wall and feet cutaway ramp), blue and alpha are copied unchanged.
+--sprite-scale changes only the packed sprites' pixels per unit; it preserves the
+source pixels, atlas crops, and ground pivot while changing their game-world size.
 Every crop is checked after packing by reading it back from its page.
 
   py -3.13 runtime/preview/tools/build_preview_assets.py --unit Hoplite \
@@ -165,7 +168,17 @@ def main():
     ap.add_argument("--page-size", type=int, default=4096)
     ap.add_argument("--preserve-team-colour", action="store_true",
                     help="retain the source mask's red team-colour channel (default: clear it)")
+    ap.add_argument("--team-mask-strength", type=float, default=1.0,
+                    help="multiply preserved red team mask by this factor in [0, 1] (default: 1)")
+    ap.add_argument("--sprite-scale", type=float, default=1.0,
+                    help="world-space sprite size relative to source (default: 1; e.g. 0.9 is 10%% smaller without resampling)")
     args = ap.parse_args()
+    if not 0.0 <= args.team_mask_strength <= 1.0:
+        raise SystemExit("--team-mask-strength must be between 0 and 1")
+    if args.team_mask_strength != 1.0 and not args.preserve_team_colour:
+        raise SystemExit("--team-mask-strength requires --preserve-team-colour")
+    if not 0.0 < args.sprite_scale <= 2.0:
+        raise SystemExit("--sprite-scale must be greater than 0 and at most 2")
 
     base = [args.index, args.atlas, args.mask]
     if any(base) and not all(base):
@@ -186,6 +199,11 @@ def main():
                 raise SystemExit(f"slots past {args.max_slot}: {beyond[:10]}")
         frames.update(new)
 
+    # Unity Sprite.Create uses pixels per unit for size; the image and normalized
+    # pivot remain byte-identical. Point-filtered art stays sharp at a smaller size.
+    for frame in frames.values():
+        frame["ppu"] /= args.sprite_scale
+
     by_file = defaultdict(list)
     for (file_name, slot, alt), f in sorted(frames.items()):
         by_file[file_name].append(dict(f, file=file_name, slot=slot, alt=alt))
@@ -205,6 +223,8 @@ def main():
             m = f["mask"].copy()
             if not args.preserve_team_colour:
                 m[:, :, 0] = 0
+            elif args.team_mask_strength != 1.0:
+                m[:, :, 0] = np.rint(m[:, :, 0].astype(np.float64) * args.team_mask_strength).astype(np.uint8)
             team_pixels += int(np.count_nonzero(m[:, :, 0]))
             f["mask_out"] = m
             p, x, y = placed[i]
@@ -242,9 +262,12 @@ def main():
                        "sha256": sha256(out / f"page{p}.png"),
                        "maskSha256": sha256(out / f"page{p}_m.png")} for p in range(pages)],
             "framesSha256": sha256(out / "frames.tsv"),
-            "teamColour": ("source mask red preserved" if args.preserve_team_colour
+            "teamColour": ("source mask red preserved" if args.preserve_team_colour and args.team_mask_strength == 1.0
+                           else "source mask red attenuated" if args.preserve_team_colour
                            else "none (mask red zeroed)"),
+            "teamMaskStrength": args.team_mask_strength if args.preserve_team_colour else 0.0,
             "teamMaskRedPixels": team_pixels,
+            "spriteScale": args.sprite_scale,
             "source": ({"index": str(Path(args.index).resolve()), "indexSha256": sha256(args.index),
                         "atlasSha256": sha256(args.atlas), "maskSha256": sha256(args.mask)} if all(base) else None),
             "framesFrom": dict(sorted(origin.items())),
