@@ -23,6 +23,7 @@ namespace ByzantinePreview
         private readonly PreviewUnit borderUnit;
         private readonly string unitsDirectory;
         private PropertyInfo activeProperty;
+        private PropertyInfo availableProperty;
         private bool loggedFailure;
 
         internal EditorMenuBridge(ManualLogSource log, HoplitePlacement hoplites,
@@ -37,6 +38,17 @@ namespace ByzantinePreview
         }
 
         internal bool Registered { get; private set; }
+
+        internal bool IsAvailable
+        {
+            get
+            {
+                if (!Registered) return false;
+                if (availableProperty == null) return IsActive; // Older companion plugins.
+                try { return (bool)availableProperty.GetValue(null, null); }
+                catch { return false; }
+            }
+        }
 
         internal bool IsActive
         {
@@ -62,6 +74,7 @@ namespace ByzantinePreview
                 MethodInfo external = api?.GetMethod("RegisterExternal", signature);
                 MethodInfo auxiliary = api?.GetMethod("RegisterAuxiliary", signature);
                 PropertyInfo active = api?.GetProperty("IsActive", BindingFlags.Public | BindingFlags.Static);
+                PropertyInfo available = api?.GetProperty("IsAvailable", BindingFlags.Public | BindingFlags.Static);
                 if (external == null || auxiliary == null || active == null)
                     throw new MissingMethodException(ApiName, "RegisterExternal/RegisterAuxiliary/IsActive");
 
@@ -73,6 +86,7 @@ namespace ByzantinePreview
                 if (!hoplite || !border || !cheer)
                     throw new InvalidOperationException("Another owner already registered a Byzantine editor action.");
                 activeProperty = active;
+                availableProperty = available;
                 Registered = true;
                 log.LogInfo("Hoplite, Border Rider, and Hoplite Cheer connected to the unified Byzantine editor menu.");
             }

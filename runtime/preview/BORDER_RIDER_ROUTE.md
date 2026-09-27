@@ -29,7 +29,9 @@ does not enter this scope. The exact two-layer cursor preview is restored on
 disarm. `EditorMenuBridge` registers this action with the eight-tile **Place
 Byzantine Troops** editor tab through `ByzantineEditorMenuApi`; the Border Rider
 tile remains disabled whenever the placement hook or either art layer is not
-ready. The old Preview popup is hidden while the unified tab is registered.
+ready. The old Preview popup is hidden only while the unified tab is available;
+it remains a Hoplite fallback when the companion Units plugin is disabled or
+its editor panel cannot attach.
 The button picture is reproducibly extracted from an actual paired ride frame
 by `art/border_rider/make_editor_icon.py`.
 

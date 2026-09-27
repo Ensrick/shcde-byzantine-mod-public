@@ -373,8 +373,9 @@ namespace ByzantinePreview
                 PreviewDriver.Run(() =>
                 {
                     menu.TryRegister();
-                    buttons?.Update(menu.Registered);
-                    if (menu.Registered)
+                    bool unifiedMenuAvailable = menu.Registered && menu.IsAvailable;
+                    buttons?.Update(unifiedMenuAvailable);
+                    if (unifiedMenuAvailable)
                     {
                         bool active = menu.IsActive;
                         hoplites?.Sync(active);
