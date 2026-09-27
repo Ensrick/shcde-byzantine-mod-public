@@ -116,18 +116,16 @@ three loadouts. An exact-ID stats service must:
    create a troop or charge partially. The planned native Bedouin recruitment
    panel is display only; its stock buttons must not silently hire stock units.
 
-The separate `stronghold-static-preview/src/GarrisonRecruitment.cs` currently
-has the narrow engine-locked native purchase and receipt verification needed
-for a first version, and `ByzantinePreview/src/GarrisonReceiptBridge.cs`
-already accepts exact paid Hoplite/Border Rider receipts. It is still an
-**experiment, not complete recruitment**: its `Entries` use an older order and
-placeholder prices, and `CanRecruit`/`Request` never ask whether an exact
-Byzantine unit provider is registered and ready. Without that gate, a button
-can spend resources to produce a stock, untagged carrier when the provider is
-absent. The structures owner must make provider readiness a precondition for
-the affordability query *and* purchase, disable unavailable slots in the
-panel, and use the author's eight-unit order. This cannot safely be corrected
-by a stats-only module after payment.
+The separate `stronghold-static-preview/src/GarrisonRecruitment.cs` has the
+narrow engine-locked native purchase and receipt verification needed for a
+first version. Its provider registry now gates affordability, request and
+execution on an exact ready key/carrier, and its eight slots follow the
+author's order. `ByzantinePreview` consumes Hoplite and Border Rider receipts;
+`ByzantineUnits` 0.1.10 consumes the other six and preserves Varangian loadout
+order. This **source-level route is not yet a live-game proof**: the building
+remains experimental, gold values are placeholders, and payment, transform,
+save/load and coexistence must pass in a real game session before recruitment
+can be described as complete. None of this applies the stats proposed here.
 
 The SE event arguments provide `AttackingUnitId`, `DamagedUnitId`, `Damage`
 for melee and `AttackingUnitId`, `AttackedUnitId`, `ProjectileId`, `Damage`
