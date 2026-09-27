@@ -12,12 +12,13 @@
 | `Fire_Siphoner_Death_Arrow`, `Fire_Siphoner_Death_Back`, `Fire_Siphoner_Death_Forward` | B3-based collapses with close-set arms, a separately falling siphon, blood, and a thick chest arrow in the first block | Three 24-phase, eight-facing blocks at slots 680–871, 872–1063, and 1064–1255; phases 1–23 advance at 3 updates each, phase 24 holds 180 updates | `review/deaths_sheet.png`, `review/deaths_game_timing_40fps.mp4` |
 
 **Metal look (the author, 2026-09-27: every helmet looks metallic, brass keeping its colour).** `fs_look.py`, at
-render time (the .blend is not edited): `metal_look()` makes the helmet, the coat's plates and its shoulder
-guards polished brass (metallic 0.9, roughness 0.3, their colours kept), and `review_render(scene)` renders the
+render time (the .blend is not edited): `metal_look()` makes the helmet polished brass (metallic 0.9, roughness
+0.3) and the coat's plates and shoulder guards softer brass (0.6, 0.45, as Sol's lamellar is on every unit so it
+cannot blow out into white blocks at the game scale), their colours kept, and `review_render(scene)` renders the
 reviews as the in-game sprites are, Cycles with the sprite rig of `art/hoplite/sprites/` (Workbench shows no metal
 as metal). `render_fire_siphoner.py`, `render_core.py` and `render_deaths.py` call both; an in-game atlas built
-from this .blend calls `metal_look()` after opening it. Before and after: `review/helmet_look.png`
-(`look_helmet.py`, then `py -3 art/fire_siphoner/compose_look.py`).
+from this .blend calls `metal_look()` after opening it. Before and after, with the clipped pixels counted in the
+8 facings: `review/helmet_look.png` (`look_helmet.py`, then `py -3 art/fire_siphoner/compose_look.py`).
 
 The clips were retargeted in world space through `anim_cookbook.retarget_action`, then layered over the upright outfit stance. Both action loops move the body and keep the feet planted. The aim review MP4 uses the carrier's 7-update prepare, 2-update aiming, and 3-update recovery holds, including the long phase-32 hold. `review/hand_grip_sheet.png` checks the new two-hand grip. `fire_siphoner_report.json` records per-phase body, wrist, knuckle, and socket measurements.
 
@@ -47,4 +48,6 @@ The alert action is appended by `build_alert.py`; render and compose it with `-S
 
 The melee action is appended by `build_melee.py`; render and compose it with `-ScriptArgs melee` and `compose_core.py melee`. The two-pass movie follows the melee table at 3 updates per phase. The carrier also uses this action to strike buildings at 4 updates per phase.
 
-The three deaths are appended by `build_deaths.py`, then reviewed with `render_deaths.py` and `compose_deaths.py`. The copied siphon follows the held grip through phase 4, falls to the ground by phase 12, and replaces the held prop for these review renders. The arrow is 1 m long and 44 mm thick. The one death MP4 plays all three exact 249-update carrier blocks at 40 fps.
+The three deaths are appended by `build_deaths.py`, then reviewed with `render_deaths.py` and `compose_deaths.py`. The copied siphon follows the held grip through phase 4, falls to the ground by phase 12, and replaces the held prop for these review renders. The arrow is drawn at the Hoplite B2 size the author prefers, 14 mm thick with 0.58 m showing
+(`fs_look.b2_arrow`, which `render_deaths.py` and an in-game atlas call; the arrow built into the .blend is 1 m
+long and 44 mm thick). The one death MP4 plays all three exact 249-update carrier blocks at 40 fps.

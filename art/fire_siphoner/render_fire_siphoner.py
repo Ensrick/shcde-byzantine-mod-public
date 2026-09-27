@@ -21,7 +21,7 @@ root=bpy.data.objects['Shared_Humanoid_Height']
 rig=bpy.data.objects['Shared_Humanoid_CC0_Rig']
 sys.path.insert(0,str(HERE))
 import fs_look
-fs_look.metal_look()                 # polished brass helmet and coat (DESIGN.md)
+fs_look.metal_look()                 # polished brass helmet, softer brass coat (DESIGN.md)
 fs_look.review_render(scene)         # rendered as the in-game sprites are (Cycles, the sprite rig)
 ground=bpy.data.objects.get('Ground')
 if ground:ground.hide_render=True

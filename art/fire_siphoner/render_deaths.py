@@ -12,7 +12,7 @@ scene=c.bpy.context.scene
 review=c.HERE/'review';work=c.HERE/'_work'/'deaths'
 review.mkdir(exist_ok=True);work.mkdir(parents=True,exist_ok=True)
 import fs_look
-fs_look.metal_look()                 # polished brass helmet and coat (DESIGN.md)
+fs_look.metal_look()                 # polished brass helmet, softer brass coat (DESIGN.md)
 fs_look.review_render(scene)         # rendered as the in-game sprites are (Cycles, the sprite rig)
 ground=c.bpy.data.objects.get('Ground')
 if ground:ground.hide_render=True
@@ -64,6 +64,7 @@ def blood_at(frame):
 report=json.loads((c.HERE/'deaths_report.json').read_text('utf8'))
 prop=c.bpy.data.objects['Fire_Siphoner_Death_Siphon']
 arrow=c.bpy.data.objects['Fire_Siphoner_Death_Arrow_Prop']
+print('B2_ARROW',fs_look.b2_arrow(c.RIG,arrow))   # the Hoplite B2 size the author prefers
 blood=c.bpy.data.objects['Fire_Siphoner_Death_Blood']
 c.SIPHON.hide_render=True
 keys=[1,3,5,8,12,16,20,24]
