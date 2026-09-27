@@ -6,7 +6,7 @@ that place these units on their stock carriers and draws our art only on the exa
 that way. Units placed with the stock tiles keep stock art, even standing next to ours. Gameplay is
 the carrier's; nothing here changes stats, speech, recruitment or AI.
 
-**Status (2026-09-26): version 0.1.4 is built and offline-checked, and NOT installed.** Nothing has
+**Status (2026-09-26): version 0.1.5 is built and offline-checked, and NOT installed.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -57,8 +57,8 @@ native heal stays active, as on the carrier.
 ### Celebrate corrections (src/SlotRemap.cs)
 
 Two carriers ask for celebrate frames that miss our authored layout. Each correction applies only
-to a tagged unit whose live AI state is the celebrate state, because the slots involved are also
-real slots of other animations. The conflict guard still compares the native slot.
+to a tagged unit, and where the slots involved are also real slots of other animations, only while
+the unit is in its celebrate state. The conflict guard still compares the native slot.
 
 - **Cataphract (Knight, state 3).** The game asks for every celebrate frame one slot late: 481-576
   and 1201-1296 against the authored 480-575 and 1200-1295 (`art/hoplite/CARRIER_KNIGHT.md`,
@@ -70,7 +70,8 @@ real slots of other animations. The conflict guard still compares the native slo
   (639 + 4 x phase + facing pair, `art/hoplite/CARRIER_ARCHER.md`, Celebrate; ArcherUpdate case 7,
   DEC:183869-183878), except phase 12 of facing pairs 1-3, whose requests 688-690 are the first
   idle frames. At the end of a pass the game asks for 640 + facing pair, where our atlas has
-  nothing, so pairs 0-2 showed stock Archer art; they now draw their own phase 1 (643-645). Pair
+  nothing, so pairs 0-2 showed stock Archer art; they now draw their own phase 1 (643-645). That
+  end request is the only native request of 640-642, so this move needs no state gate. Pair
   3's end request is 643, which is also pair 0's phase 1, and stays. Phase 12 of pairs 1-3 draws
   640-642 when the atlas has frames there (nothing else asks for those slots once the end-of-pass
   requests are moved); until those three frames are rendered, phase 11 of the same pair (684-686)
@@ -80,7 +81,10 @@ real slots of other animations. The conflict guard still compares the native slo
 The game does not repaint while the image number stays the same (GameMap.addUpdateChimp, noted in
 the Expansion mod's HOBILAR_RUNTIME_ROUTE.md), for example when the Knight's last celebrate
 request 576 becomes the first melee frame 576. So a unit showing a remappable request is checked
-again each frame and repainted when its state changes the choice.
+again each frame and repainted when its state changes the choice. State 0, where both carriers
+decide their next state, writes no image (ArcherUpdate DEC:183387-183510, KnightUpdate
+DEC:188285-188314), so the state before it keeps owning the image on show; otherwise the end of
+every cheer pass would flip the last frame for the update the unit spends deciding.
 
 ## How the identity route works
 
@@ -163,7 +167,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.4 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.5 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Map Editor "Byzantine" buttons ready`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`.

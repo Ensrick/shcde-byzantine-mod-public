@@ -241,7 +241,9 @@ namespace ByzantineUnits
             if (route == null || art == null) return false;
             if (!route.TryReadTag(binding.UnitId, out _, out UnitVariant live, out int aiState) || !ReferenceEquals(live, drawn))
                 return true;
-            return SlotRemap.ArtSlot(binding.File, binding.Image - 1, aiState, art.HasFrameAt) != binding.DrawnArtSlot;
+            int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
+            if (aiState > 0) binding.LastState = aiState;
+            return SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, art.HasFrameAt) != binding.DrawnArtSlot;
         }
 
         private static void LogFailure(string operation, Exception ex)
@@ -295,8 +297,14 @@ namespace ByzantineUnits
                 // All six carrier files map image to slot image - 1 (SpriteMapping.getBodyImage).
                 int slot = image - 1;
                 if (slot < 0 || slot >= art.Normal.Length) return;
-                // A tagged unit's celebrate can draw from another art slot (SlotRemap, gated on its
-                // live AI state); the conflict guard below still compares the native slot.
+                // A tagged unit's celebrate can draw from another art slot (SlotRemap, gated on the
+                // state that owns the image); the conflict guard below still compares the native slot.
+                if (binding != null)
+                {
+                    int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
+                    if (aiState > 0) binding.LastState = aiState;
+                    aiState = owner;
+                }
                 int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, art.HasFrameAt);
                 FrameArt frame = (alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
                 if (frame == null)
@@ -343,7 +351,8 @@ namespace ByzantineUnits
 
         private sealed class Binding
         {
-            internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot;
+            // LastState: the unit's last non-zero AI state, which owns the image while it decides in 0.
+            internal int UnitId, File, Image, Colour, ChopFeet, Transparency, DrawnArtSlot, LastState;
             internal bool Alternate, HasFrame, Drawn;
             internal UnitVariant DrawnVariant;
         }

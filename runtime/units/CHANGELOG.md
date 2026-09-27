@@ -1,5 +1,15 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.5 (2026-09-26)
+
+- Celebrate corrections judge a request by the state that owns the image: state 0 (deciding,
+  writes no image, ArcherUpdate DEC:183387-183510 and KnightUpdate DEC:188285-188314) keeps the
+  previous state's choice. Without it, the end of every cheer pass flipped the last frame back for
+  one update (a Knight at facing 7 to the first melee frame).
+- The Sentinel's end-of-pass move (640-642 to 643-645) no longer needs the state gate: that end
+  request is the only native request of those slots.
+- Offline checks for both. Dry run only; not installed, not tested in game.
+
 ## 0.1.4 (2026-09-26)
 
 - Art source preference: each atlas comes from `runtime/preview/out/identity_units/<unit>/` when

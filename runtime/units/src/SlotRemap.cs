@@ -3,9 +3,9 @@ using System;
 namespace ByzantineUnits
 {
     /// <summary>
-    /// Native celebrate requests that miss our authored frames, corrected per carrier file. Each
-    /// remap is gated on the unit's live AI state as well as the requested slot, because the slots
-    /// it touches are also real slots of other blocks. The sprite hook still compares the native
+    /// Native celebrate requests that miss our authored frames, corrected per carrier file. A remap
+    /// of slots that other animations also request is gated on the unit's AI state (see
+    /// <see cref="EffectiveState"/>) as well as the slot. The sprite hook still compares the native
     /// slot for its conflict guard; only the art it draws comes from the remapped slot. No Unity
     /// types, so the offline checks run the same code.
     /// </summary>
@@ -35,20 +35,23 @@ namespace ByzantineUnits
                 ((nativeSlot >= 481 && nativeSlot <= 576) || (nativeSlot >= 1201 && nativeSlot <= 1296)) &&
                 hasFrame(nativeSlot - 1))
                 return nativeSlot - 1;
-            if (gm == ArcherGm && aiState == ArcherCelebrateState)
+            if (gm == ArcherGm)
             {
                 // Archer, CARRIER_ARCHER.md "Celebrate (state 7)" and ArcherUpdate case 7
                 // (DEC:183869-183878): during a pass image = facing / 2 + 0x280 + 4 x phase, so slot
                 // 639 + 4 x phase + pair (643-690); our Sentinel frame for phase p, pair h sits at that
                 // requested slot. At the end of a pass image = facing / 2 + 0x281, so slot 640 + pair
                 // (640-643): pairs 0-2 would draw stock art there, so they get their phase 1 at 643-645.
-                // Pair 3's end request is 643, the same slot as pair 0's phase 1, so it stays.
+                // That end request is the only native request of 640-642, so the slot alone decides
+                // and no state gate can flicker at the change of state. Pair 3's end request is 643,
+                // the same slot as pair 0's phase 1, so it stays.
                 if (nativeSlot >= 640 && nativeSlot <= 642 && hasFrame(nativeSlot + 3)) return nativeSlot + 3;
-                // Phase 12 of pairs 1-3 requests 688-690, the first idle frames, which the idle needs.
-                // Those three frames belong at 640-642, which nothing else requests once the end-of-pass
-                // requests above are moved. Until they are in the atlas, phase 11 of the same pair
-                // (684-686) stands in, so the cheer never shows an idle pose.
-                if (nativeSlot >= 688 && nativeSlot <= 690)
+                // Phase 12 of pairs 1-3 requests 688-690, the first idle frames, which the idles
+                // (states 8 and 11) need, hence the state gate. Those three frames belong at 640-642,
+                // which nothing draws directly once the end-of-pass requests above are moved. Until
+                // they are in the atlas, phase 11 of the same pair (684-686) stands in, so the cheer
+                // never shows an idle pose.
+                if (aiState == ArcherCelebrateState && nativeSlot >= 688 && nativeSlot <= 690)
                 {
                     if (hasFrame(nativeSlot - 48)) return nativeSlot - 48;
                     if (hasFrame(nativeSlot - 4)) return nativeSlot - 4;
@@ -56,6 +59,16 @@ namespace ByzantineUnits
             }
             return nativeSlot;
         }
+
+        /// <summary>
+        /// The state that owns the image on show. State 0 is where both carriers decide their next
+        /// state and it writes no image (ArcherUpdate DEC:183387-183510, KnightUpdate
+        /// DEC:188285-188314), so while a unit is in state 0 its image still belongs to the state
+        /// before; carrying that state through 0 keeps a cheer's last frame from flipping to the
+        /// uncorrected slot for the update the unit spends deciding.
+        /// </summary>
+        public static int EffectiveState(int liveState, int lastNonZeroState) =>
+            liveState == 0 ? lastNonZeroState : liveState;
 
         /// <summary>
         /// True when <see cref="ArtSlot"/> can move this request in some AI state. The sprite route

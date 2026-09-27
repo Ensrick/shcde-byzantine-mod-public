@@ -223,11 +223,20 @@ internal static class Program
         for (int state = 0; state <= 130; state++)
             for (int slot = 0; slot <= 1751; slot++)
             {
-                int expect = state != 7 ? slot : slot >= 688 && slot <= 690 ? slot - 48 : slot >= 640 && slot <= 642 ? slot + 3 : slot;
+                int expect = slot >= 640 && slot <= 642 ? slot + 3 : state == 7 && slot >= 688 && slot <= 690 ? slot - 48 : slot;
                 archerGate &= SlotRemap.ArtSlot(18, slot, state, all) == expect;
             }
         Report(archerGate && SlotRemap.ArtSlot(18, 688, 8, all) == 688 && SlotRemap.ArtSlot(18, 690, 11, all) == 690,
-            "Archer remap moves only state-7 requests 640-642 and 688-690; the idles (states 8 and 11) keep 688-690");
+            "Archer remap moves 640-642 (requested only at a celebrate pass end) in any state and 688-690 only in " +
+            "state 7; the idles (states 8 and 11) keep 688-690");
+        bool carried = SlotRemap.EffectiveState(0, 3) == 3 && SlotRemap.EffectiveState(0, 7) == 7 &&
+                       SlotRemap.EffectiveState(1, 3) == 1 && SlotRemap.EffectiveState(106, 3) == 106 &&
+                       SlotRemap.EffectiveState(0, 0) == 0 &&
+                       SlotRemap.ArtSlot(44, 576, SlotRemap.EffectiveState(0, 3), all) == 575 &&
+                       SlotRemap.ArtSlot(44, 576, SlotRemap.EffectiveState(106, 3), all) == 576 &&
+                       SlotRemap.ArtSlot(18, 689, SlotRemap.EffectiveState(0, 7), all) == 641;
+        Report(carried, "State 0 (deciding, writes no image) keeps the previous state's choice: a cheer's last frame " +
+            "stays corrected until the next state paints; melee 576 is still its own");
         bool otherFiles = true;
         foreach (int gm in UnitCatalog.CoveredGms().Where(g => g != 44 && g != 18))
             for (int state = 0; state <= 130; state++)
@@ -516,6 +525,9 @@ internal static class Program
         Report(sprites.Contains("binding.Drawn && SlotRemap.MayRemap(binding.File, binding.Image - 1) && RemapChanged(binding)") &&
                sprites.Contains("binding.DrawnArtSlot = artSlot;"),
             "A shown remappable request is repainted when the unit's AI state changes the remap (same image, no native repaint)");
+        Report(Regex.Matches(sprites, @"SlotRemap\.EffectiveState\(aiState, binding\.LastState\)").Count == 2 &&
+               Regex.Matches(sprites, @"if \(aiState > 0\) binding\.LastState = aiState;").Count == 2,
+            "The sprite hook and the repaint check both judge a request by the state that owns the image");
         Report(Regex.IsMatch(placement, @"StartMapperDetour\(int item\)\s*\{[^}]*Disarm\(\);\s*int result = startOriginal\(item\);") &&
                placement.Contains("if (variant != null && item == variant.Mapper && result >= 0) armed = variant;"),
             "Any editor tool, including a stock tile, ends our session; only our button arms it");
