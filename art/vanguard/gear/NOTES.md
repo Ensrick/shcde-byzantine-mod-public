@@ -639,8 +639,17 @@ modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on
   recovery by phase 28 (`FOLLOW`); the flight is his line and speed from the aimed release (0.10 m along it at 20,
   0.50 m more a phase), the point leading. Before the release the javelin touches nothing and clears everything
   by 28.8 mm at least (the old opening crossed spare B at 4-6); the largest step between phases is 26.2 degrees
-  (24 to 25, the recovery; Sol's own 25.0) (`throw_check_look2.json`). The review: `review/look2_throw_sheet.png`,
-  every phase from the front and from his right, now above new, arrowed along the javelin at 12, 16 and 20.
+  (24 to 25, the recovery; Sol's own 25.0) (`throw_check_look2.json`).
+- **At the release the javelin leaves the frame** (the lead, 2026-09-27: match the stock Skirmisher where the game
+  spawns its javelin). The stock throw (`body_skirmisher` slots 8 x phase + 1488 + facing, read from the game's
+  resources.assets for reference) holds the javelin at 19 and shows the hand empty, the arm thrown forward, from
+  20 on (20 and 21 in all eight facings, to 24 in four); the game spawns its javelin at 20 (CARRIER_SKIRMISHER.md). The atlas renderer
+  (`unit_vanguard.py`) already hides ours from 20; the reviews now do too (`kits.javelin_shown`), in both looks
+  (Sol's own review renders showed its flight to 24). In look 2 the fingers open as it leaves (`kits._hand_opens`:
+  0.8 of the way from the grip to their rest by 21) and close into the grip again by 32, the guard's. The review:
+  `review/look2_throw_sheet.png`: the release (phases 18-23, shown 4x, now beside new) and every phase (3x, now
+  above new), from the front and from his right, arrowed along the javelin at 12, 16 and 20 (from 20, where it
+  went).
 - **The belt scabbard** (`scabbard.py`, `fit_scabbard.py`, `scabbard_fit.json`). Built at render time for the
   Magpie (from just above its guard to past its point): a flat oval leather body (sRGB 0.28, 0.12, 0.08, apart
   from his other browns) narrowing to a rounded end, a steel locket and chape (`Vanguard_Weapon_Steel`) and a

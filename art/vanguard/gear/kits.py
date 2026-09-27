@@ -64,7 +64,9 @@ RELEASE_PHASE = 20
 # Sol's throw held it pointing to his left at the cock and let it go pointing backward (NOTES.md, "The aimed throw")
 AIM = Vector((0.0, -0.98, -0.18)).normalized()   # his flight line (build_vanguard.py): his forward, 10 deg down
 COCK = 12
-FOLLOW = 28                 # after the release, the arm's change fades into Sol's follow-through and recovery by here
+HAND_OPEN = 0.8              # how far toward the rest the right fingers open after the release (1 = the rest)
+HAND_CLOSES = (26, 32)       # the phases over which they close into the grip again
+FOLLOW = 28                # after the release, the arm's change fades into Sol's follow-through and recovery by here
 TAG = "vanguard_kits"
 # build_deaths.py's: the ground, the phases each prop leaves the hand and falls over, and its gear
 GROUND = 0.006
@@ -252,8 +254,35 @@ def throw_action():
     action.use_fake_user = False
     action[TAG] = 1
     c.add_grip_keys(action, list(range(1, 33)))
+    if LOOK == "2":
+        _hand_opens(action)
     _put_rig(kept)
     return action
+
+
+def _hand_opens(action):
+    """Look 2: the right fingers open as the javelin leaves the hand (from the grip toward the rest by phase 21)
+    and close again into the grip by phase 32, the guard's, where the next javelin is in the hand. The stock
+    Skirmisher's hand is empty from the release (phase 20), when the game spawns its javelin; the renders show
+    no javelin from there (javelin_shown)."""
+    keys = {}
+    for n, raw in c.GRIP["digit_pose"]["rotation_wxyz"].items():
+        grip, rest = Quaternion(raw), Quaternion((1.0, 0.0, 0.0, 0.0))
+        path = f'pose.bones["{n}"].rotation_quaternion'
+        values = []
+        for frame in range(1, 33):
+            opened = _smooth((frame - (RELEASE_PHASE - 1)) / 2.0) * (1.0 - _smooth((frame - HAND_CLOSES[0]) /
+                                                                                    (HAND_CLOSES[1] - HAND_CLOSES[0])))
+            values.append(grip.slerp(rest, HAND_OPEN * opened))
+        for j in range(4):
+            keys[(path, j)] = [v for f, q in enumerate(values, 1) for v in (f, q[j])]
+    c.ac.replace_keys(action, keys)
+
+
+def javelin_shown(phase):
+    """Whether the throw shows the javelin at `phase`: in the hand up to the release, then not (the game draws its
+    own; unit_vanguard.py hides it from RELEASE_PHASE in the atlas)."""
+    return phase < RELEASE_PHASE
 
 
 def throw_path():

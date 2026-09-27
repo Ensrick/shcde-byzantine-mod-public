@@ -224,55 +224,92 @@ def _arrow(d, a, b, fill, width=3, head=12):
 
 
 def throw_sheet(now, new):
-    """review/look2_throw_sheet.png: every phase of the throw from the front and from his right at game scale shown
-    3x, now above new, with an arrow from the javelin's grip to its point at ARROW_PHASES (look2_review.py's
-    "javelin" ends) and the point's angle off his forward (throw_check.py, both looks)."""
+    """review/look2_throw_sheet.png: the release (phases 18-23, shown 4x, now beside new) and every phase of the throw
+    (shown 3x, now above new), from the front and from his right at game scale, with an arrow from the javelin's
+    grip to its point (look2_review.py's "javelin" ends; from the release, where it went) and the point's angle
+    off his forward (throw_check.py, both looks)."""
     aims = {name: json.loads((HERE / f).read_text(encoding="utf-8"))["point_off_forward_deg"]["rebuilt"]
             for name, f in (("now", "throw_check.json"), ("new", "throw_check_look2.json"))}
-    scale, pad = 3, 8
+    pad = 8
+    looks = (("now", now), ("new", new))
+
+    def cells_for(facing, phases, scale, arrows):
+        """{look: [(label, image)]} for the throw's `phases` at `facing`, framed alike on him up to the release,
+        arrowed along the javelin (grip to point) at `arrows`; from the release the javelin has left the frame, and
+        the arrow shows where it went."""
+        tags = {p: f"throw_{p:02d}_f{facing}" for p in phases}
+        boxes = []
+        for _name, rep in looks:
+            for p, t in tags.items():
+                if p < 20:
+                    with Image.open(REPO / rep["game"][t]) as im:
+                        boxes.append(im.getchannel("A").getbbox())
+        x0, y0 = max(0, min(b[0] for b in boxes) - 6), max(0, min(b[1] for b in boxes) - 6)
+        x1, y1 = max(b[2] for b in boxes) + 6, max(b[3] for b in boxes) + 6
+        out = {}
+        for name, rep in looks:
+            out[name] = []
+            for p, t in tags.items():
+                im = on_grey(rep["game"][t], scale, box=lambda i: (x0, y0, min(i.width, x1), min(i.height, y1)))
+                label = f"{p}"
+                if p in arrows:
+                    ends = rep["javelin"][t]
+                    _arrow(ImageDraw.Draw(im), ((ends["grip"][0] - x0) * scale, (ends["grip"][1] - y0) * scale),
+                           ((ends["point"][0] - x0) * scale, (ends["point"][1] - y0) * scale), ARROW)
+                    label = f"{p}: point {aims[name][str(p)]:.0f} deg off his forward"
+                if p == 20:
+                    label += " (released)" if p in arrows else ": released"
+                out[name].append((label, im))
+        return out
+
+    # the release, larger: phases 18-23, now beside new
+    release = []
+    for facing, view in ((3, "front"), (1, "his right")):
+        got = cells_for(facing, range(18, 24), 4, (18, 19, 20))
+        release.append((f"{view}: now (left), new (right)", got["now"] + [None] + got["new"]))
+    # every phase, now above new
     blocks = []
     for facing, view in ((3, "front"), (1, "his right")):
-        tags = [f"throw_{p:02d}_f{facing}" for p in range(1, 33)]
-        boxes = []
-        for rep in (now, new):
-            for t in tags[:20]:                      # framed on him up to the release
-                with Image.open(REPO / rep["game"][t]) as im:
-                    boxes.append(im.getchannel("A").getbbox())
-        x0, y0 = min(b[0] for b in boxes) - 6, min(b[1] for b in boxes) - 6
-        x1, y1 = max(b[2] for b in boxes) + 6, max(b[3] for b in boxes) + 6
-        for name, rep in (("now", now), ("new", new)):
-            cells = []
-            for p, t in enumerate(tags, 1):
-                im = on_grey(rep["game"][t], scale, box=lambda i: (max(0, x0), max(0, y0), min(i.width, x1),
-                                                                     min(i.height, y1)))
-                label = f"{p}"
-                if p in ARROW_PHASES:
-                    ends = rep["javelin"][t]
-                    a = ((ends["grip"][0] - max(0, x0)) * scale, (ends["grip"][1] - max(0, y0)) * scale)
-                    b = ((ends["point"][0] - max(0, x0)) * scale, (ends["point"][1] - max(0, y0)) * scale)
-                    _arrow(ImageDraw.Draw(im), a, b, ARROW)
-                    label = f"{p}: point {aims[name][str(p)]:.0f} deg off his forward"
-                cells.append((label, im))
-            blocks.append((f"{view}, {name}", cells))
+        got = cells_for(facing, range(1, 33), 3, ARROW_PHASES)
+        blocks += [(f"{view}, {name}", got[name]) for name, _rep in looks]
     per_row = 16
+    rw = max(im.width for _c, cells in release for cell in cells if cell for im in [cell[1]])
+    rh = max(im.height for _c, cells in release for cell in cells if cell for im in [cell[1]])
     cw = max(im.width for _c, cells in blocks for _t, im in cells)
     ch = max(im.height for _c, cells in blocks for _t, im in cells)
-    width = pad + per_row * (cw + pad)
-    height = 110 + len(blocks) * (30 + 2 * (ch + 44))
+    width = max(pad + per_row * (cw + pad), pad + 13 * (rw + pad) + 40)
+    top = 110
+    height = top + 40 + len(release) * (30 + rh + 44) + 20 + len(blocks) * (30 + 2 * (ch + 44))
     sheet = Image.new("RGB", (width, height), BG)
     d = ImageDraw.Draw(sheet)
-    d.text((pad, 12), "Vanguard, look 2: the throw with the javelin aimed, now above new, every phase at game scale "
-                      "shown 3x (57.37 px/m, Cycles as the game renders)", font=BIG, fill=INK)
-    d.text((pad, 50), "Arrows from the javelin's grip to its point at 12 (cocked), 16 and 20 (the release). Now: Sol's "
-                      "throw holds the point to his left at the cock and lets it go pointing backward (it turns over in "
-                      "the air). New: along his forward from the cock to the release (10 deg down, his flight line), "
-                      "the point leading.", font=SMALL, fill=SOFT)
-    d.text((pad, 72), "Phase 1 and 32 are the guard's first pose (0.0 deg), so the throw starts and ends on the idle "
-                      "without a pop; the release stays at phase 20, as the game spawns the javelin there.",
+    d.text((pad, 12), "Vanguard, look 2: the throw with the javelin aimed, now beside and above new, at game scale "
+                      "(57.37 px/m, Cycles as the game renders)", font=BIG, fill=INK)
+    d.text((pad, 50), "Arrows from the javelin's grip to its point. Now: Sol's throw holds the point to his left at the "
+                      "cock (12) and lets it go pointing backward. New: along his forward from the cock to the release "
+                      "(10 deg down, his flight line), the point leading.", font=SMALL, fill=SOFT)
+    d.text((pad, 72), "The game spawns its javelin at phase 20; the stock Skirmisher's hand is empty from 20 in every "
+                      "facing, so ours leaves the frame there too (in both looks, as the atlas renderer draws it) and "
+                      "the new hand opens. Phase 1 and 32 are the guard's first pose (0.0 deg).",
            font=SMALL, fill=SOFT)
-    y = 110
-    for caption, cells in blocks:
+    y = top
+    d.text((pad, y), "The release, phases 18-23, shown 4x", font=FONT, fill=INK)
+    y += 40
+    for caption, cells in release:
         d.text((pad, y), caption, font=FONT, fill=INK)
+        y += 30
+        x = pad
+        for cell in cells:
+            if cell is None:
+                x += 40
+                continue
+            label, im = cell
+            sheet.paste(im, (x, y + rh - im.height))
+            d.text((x, y + rh + 4), label, font=SMALL, fill=ARROW if ":" in label else SOFT)
+            x += rw + pad
+        y += rh + 44
+    y += 20
+    for caption, cells in blocks:
+        d.text((pad, y), f"{caption}, every phase, shown 3x", font=FONT, fill=INK)
         y += 30
         for r in range(2):
             x = pad

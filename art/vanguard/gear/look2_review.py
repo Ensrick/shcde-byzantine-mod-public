@@ -85,6 +85,8 @@ def pose(action, frame, javelins):
         if bpy.data.actions.get(path):
             c.ac.play(c.JAVELIN, bpy.data.actions[path])
         kits.show(javelins)
+        if action == "Vanguard_Throw":               # gone from the release, as in the atlas and the stock frames
+            c.JAVELIN.hide_render = not kits.javelin_shown(frame)
     bpy.context.scene.frame_set(frame)
     bpy.context.view_layer.update()
 
