@@ -2,22 +2,24 @@
   "schema": "byzantine_preview_installed/1",
   "installed": true,
   "name": "Byzantine animation preview",
-  "version": "0.1.7",
-  "installedAt": "2026-09-26T23:32:50-05:00",
+  "version": "0.1.8",
+  "installedAt": "2026-09-27T02:15:02-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "1a4cef72c92d430ed31c77ba47635820734a00c5",
-  "uncommittedSourceChanges": [],
+  "sourceCommit": "dcbcfdb3909d84513c830f5c2cb60ab596fdd97c",
+  "uncommittedSourceChanges": [
+    " M runtime/preview/tools/unit_cataphract.py"
+  ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "9C61530BA4184D7735D2C410734A66A5F1604081C86AEF7323DE45F86A0B90D6",
-      "bytes": 122368
+      "sha256": "B38ED5C64690F904B8C488FE2AF92061125E65F7ADB36A2FDCA352C82D6D0B56",
+      "bytes": 132096
     },
     {
       "path": "info.json",
-      "sha256": "942F20B2F665C491A279315FE1171F884A0317B95087E1EAC34CA6B363C6C600",
+      "sha256": "50F2F23889CB6209E5B5EA25BC635CDD0C8A5D8B30CCB9118E03B067B2839CA8",
       "bytes": 302
     },
     {
@@ -87,33 +89,33 @@
     },
     {
       "path": "units\\BorderRider\\body_horse_archer\\frames.tsv",
-      "sha256": "697D723DD6A1A71375779810E055B16D7D10741D4D95001EF28E2CEFAA047EDF",
-      "bytes": 78705
+      "sha256": "F89821F6F66B31CE1E78F51357B9371C5554182C9AB92F54582A0A84B5FDB17C",
+      "bytes": 79474
     },
     {
       "path": "units\\BorderRider\\body_horse_archer\\manifest.json",
-      "sha256": "4C154A0E3DAA55C86496BF05040BEBE0FA9FD8CC03F36E9EE0E92F535A03D5EA",
-      "bytes": 1369
+      "sha256": "9F51E36BA53351000B505980FEADF9E8393A0497510424ED39DFA351FE3A3529",
+      "bytes": 1471
     },
     {
       "path": "units\\BorderRider\\body_horse_archer\\page0_m.png",
-      "sha256": "5E64E7835CABD24B90D4F18D5528969751AFE1F5F1FC7FEA3F48B1EAB1EDD046",
-      "bytes": 1609194
+      "sha256": "1699623EF9632092675D3197953EED9F813E382BD5ACF2C5E31446410F5FF259",
+      "bytes": 2341723
     },
     {
       "path": "units\\BorderRider\\body_horse_archer\\page0.png",
-      "sha256": "120E95F39C7FD67C973E4CC86CCDBC42A54EB874CCCAFDE557DBCA963431994F",
-      "bytes": 6023630
+      "sha256": "649307685847DA8998B3665C3B2BEDC592EC593A8C347FCDFC9F9DDAF992FF45",
+      "bytes": 6376879
     },
     {
       "path": "units\\BorderRider\\body_horse_archer\\page1_m.png",
-      "sha256": "02DC811F5A47E5AF89BA4A2AB4E3DC9C7B53DFE152E931CD5CB2FA9550621C67",
-      "bytes": 429921
+      "sha256": "0D65A50D7447BCA0C17094BDA9B22746A04EDBD0A4106D2F74816108E10D804C",
+      "bytes": 1056659
     },
     {
       "path": "units\\BorderRider\\body_horse_archer\\page1.png",
-      "sha256": "4396A1BCAB4E5E0DAE4AF21DDB88E313927B4C812E9BE6DF57B69604B4A7CBB2",
-      "bytes": 1686354
+      "sha256": "072825D81D0A00EB5325F3B7E660C313FC3E8B11B0B42F8469158EAB1FF23546",
+      "bytes": 2862369
     },
     {
       "path": "units\\BorderRider\\body_horse_archer_top\\frames.tsv",
@@ -139,6 +141,126 @@
       "path": "units\\BorderRider\\button.png",
       "sha256": "611FA6641F2962A3C316A4B6A2FF577FF2E54C58B76E91113CA6DCBC25922157",
       "bytes": 5977
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\page0.png",
+      "sha256": "E5BA0D4D1475D3FF6CD799F8F381E899C1A8466F20ABCEA47080CF5F00715121",
+      "bytes": 5860489
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\page0_m.png",
+      "sha256": "1699623EF9632092675D3197953EED9F813E382BD5ACF2C5E31446410F5FF259",
+      "bytes": 2341723
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\page1.png",
+      "sha256": "89726CC9A0C4AE0C6EA4D9D30F0E35CEEED7EFB3339AC20410D79712542EA8B6",
+      "bytes": 2605517
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\page1_m.png",
+      "sha256": "0D65A50D7447BCA0C17094BDA9B22746A04EDBD0A4106D2F74816108E10D804C",
+      "bytes": 1056659
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\frames.tsv",
+      "sha256": "F89821F6F66B31CE1E78F51357B9371C5554182C9AB92F54582A0A84B5FDB17C",
+      "bytes": 79474
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\manifest.json",
+      "sha256": "DEE8AC7114A0903927F86A0A3BB7B8183F8D18373197414F877001A4B82F6D32",
+      "bytes": 1787
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Black\\body_horse_archer\\page0.png",
+      "sha256": "33D5D1A74DB5A40EE36A7420D5866A97629398C6EA6B41662B47E4052C515A9E",
+      "bytes": 5685805
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Black\\body_horse_archer\\page0_m.png",
+      "sha256": "1699623EF9632092675D3197953EED9F813E382BD5ACF2C5E31446410F5FF259",
+      "bytes": 2341723
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Black\\body_horse_archer\\page1.png",
+      "sha256": "E261FDA98EE3CE74114B17A1CC4433C961025FEFFE2AC460C03013B56E57123E",
+      "bytes": 2528138
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Black\\body_horse_archer\\page1_m.png",
+      "sha256": "0D65A50D7447BCA0C17094BDA9B22746A04EDBD0A4106D2F74816108E10D804C",
+      "bytes": 1056659
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Black\\body_horse_archer\\frames.tsv",
+      "sha256": "F89821F6F66B31CE1E78F51357B9371C5554182C9AB92F54582A0A84B5FDB17C",
+      "bytes": 79474
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Black\\body_horse_archer\\manifest.json",
+      "sha256": "C97F4F00642A0A80090B4FA7ABE6968391EF5732ED66A8C394DEFDD294C7026B",
+      "bytes": 1789
+    },
+    {
+      "path": "units\\BorderRider\\coats\\IronGrey\\body_horse_archer\\page0.png",
+      "sha256": "F8A9186C5EB1F4D43FC435484943107A6DC1F1B81A96EDDB4E6C2AF2DCD5C454",
+      "bytes": 6251742
+    },
+    {
+      "path": "units\\BorderRider\\coats\\IronGrey\\body_horse_archer\\page0_m.png",
+      "sha256": "1699623EF9632092675D3197953EED9F813E382BD5ACF2C5E31446410F5FF259",
+      "bytes": 2341723
+    },
+    {
+      "path": "units\\BorderRider\\coats\\IronGrey\\body_horse_archer\\page1.png",
+      "sha256": "C26F777EF9631A6BD62DC82F6DA0B1FF49FF5A73881CDDBDE79300E4758BEA9F",
+      "bytes": 2795680
+    },
+    {
+      "path": "units\\BorderRider\\coats\\IronGrey\\body_horse_archer\\page1_m.png",
+      "sha256": "0D65A50D7447BCA0C17094BDA9B22746A04EDBD0A4106D2F74816108E10D804C",
+      "bytes": 1056659
+    },
+    {
+      "path": "units\\BorderRider\\coats\\IronGrey\\body_horse_archer\\frames.tsv",
+      "sha256": "F89821F6F66B31CE1E78F51357B9371C5554182C9AB92F54582A0A84B5FDB17C",
+      "bytes": 79474
+    },
+    {
+      "path": "units\\BorderRider\\coats\\IronGrey\\body_horse_archer\\manifest.json",
+      "sha256": "C7872FB20A6BE3B54C9182AA3FDA230E73AC52E6BDA0F70B50A32E5B579D2C52",
+      "bytes": 1792
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Chestnut\\body_horse_archer\\page0.png",
+      "sha256": "574E09C1029EDC844DABA0BC93E421FCAFDB070AAA33D763C1C49521B4699187",
+      "bytes": 6004029
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Chestnut\\body_horse_archer\\page0_m.png",
+      "sha256": "1699623EF9632092675D3197953EED9F813E382BD5ACF2C5E31446410F5FF259",
+      "bytes": 2341723
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Chestnut\\body_horse_archer\\page1.png",
+      "sha256": "30F0F14B7B8B10AF4DEA18074A7400EEDE208EE86C9BF247766F44754CA2F9D2",
+      "bytes": 2676178
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Chestnut\\body_horse_archer\\page1_m.png",
+      "sha256": "0D65A50D7447BCA0C17094BDA9B22746A04EDBD0A4106D2F74816108E10D804C",
+      "bytes": 1056659
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Chestnut\\body_horse_archer\\frames.tsv",
+      "sha256": "F89821F6F66B31CE1E78F51357B9371C5554182C9AB92F54582A0A84B5FDB17C",
+      "bytes": 79474
+    },
+    {
+      "path": "units\\BorderRider\\coats\\Chestnut\\body_horse_archer\\manifest.json",
+      "sha256": "901B04132242CF8A4CBB7A520B794717E203BFB2B0C13E9BC3BF2AA2464AA3BF",
+      "bytes": 1792
     }
   ],
   "units": [
@@ -444,14 +566,14 @@
     "path": "BepInEx\\config\\ByzantinePreview.cfg",
     "createdByThisInstall": false,
     "existedBeforePreview": false,
-    "sha256": "413C054011250722A114C0A0CA12C0266A0CB6EA9EB5C5287147BDF352CB9623"
+    "sha256": "15AD4EA346440536D26B758E77B2598EB24649D225B88F8F6AF4453053875252"
   },
-  "backup": "runtime\\preview\\backups\\20260926-233249-install",
+  "backup": "runtime\\preview\\backups\\20260927-021501-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "101 passed, 0 failed",
-    "otherFilesCompared": 494,
+    "offlineChecks": "107 passed, 0 failed",
+    "otherFilesCompared": 590,
     "otherFilesChanged": []
   },
   "gameStarted": false
