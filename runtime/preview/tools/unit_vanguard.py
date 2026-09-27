@@ -15,8 +15,17 @@ projectile (Sol's review keeps it to phase 24).
 Not in Sol's set: dig and fill (768-887), the ladder climb (888-983) and the fall from a ladder (2364-2427),
 which come from hoplite-actions' shared motions through unit_vanguard_motions.py into the same raw folder and
 atlas. Celebrate plays the idle's loop A, so it comes with the idle.
+
+The author's gear (hoplite-actions, art/vanguard/gear/NOTES.md) is put on in memory by Posing, unless
+VANGUARD_GEAR=procedural: the sulitsa, the Magpie and mypPi's kite shield (its leather and wood team colour,
+neutral here for the colour pass; the identity renderer's mask pass marks them), the metal's look (helmet steel,
+lamellar tamed), the spares on their new socket, the throw from the ready hold with the javelin in hand, and each
+death's falling props rebuilt for the models and the socket (in Sol's kit per death). The prepared model files in
+art/vanguard/gear/_source/prepared/ must exist.
 """
 import json
+import os
+import sys
 from pathlib import Path
 
 try:
@@ -32,7 +41,9 @@ FILE = "body_skirmisher"
 MAX_SLOT = 2427              # the file's highest slot (PreviewCatalog, spriteLoader.addGMFile)
 # committed inputs the refresh checks and records: the actions, and the reports the maps come from
 INPUTS = ("art/vanguard/Vanguard_Actions.blend", "art/vanguard/deaths_report.json", "art/vanguard/walk_report.json",
-          "art/vanguard/run_report.json", "art/vanguard/idle_report.json", "art/vanguard/vanguard_report.json")
+          "art/vanguard/run_report.json", "art/vanguard/idle_report.json", "art/vanguard/vanguard_report.json",
+          "art/vanguard/gear/vanguard_gear.py", "art/vanguard/gear/kits.py", "art/vanguard/gear/sulitsa.py",
+          "art/vanguard/gear/magpie.py", "art/vanguard/gear/shield.py", "art/vanguard/gear/bundle_socket.json")
 # name prefixes left out of the ground shadow: the thin javelins (as the Hoplite's spear) and the flat blood pool
 SHADOW_EXCLUDE = ("Vanguard_Javelin", "Vanguard_Death_Javelin", "Vanguard_Death_Spare", "Vanguard_Death_Blood")
 FACINGS = range(8)
@@ -84,6 +95,20 @@ class Posing:
         self.blood = obj["Vanguard_Death_Blood"]
         self.deaths = json.loads((FOLDER / "deaths_report.json").read_text(encoding="utf-8"))["kinds"]
         self.javelin_action = self.javelin.animation_data.action if self.javelin.animation_data else None
+        # the author's gear (the module's notes); Sol's kit per death: the arrow death with the javelins, the
+        # others with the sword
+        self.worn = None
+        if os.environ.get("VANGUARD_GEAR", "model") == "model":
+            if str(FOLDER / "gear") not in sys.path:
+                sys.path.insert(0, str(FOLDER / "gear"))
+            import vanguard_gear
+            import kits
+            self.worn = vanguard_gear.install("neutral")
+            for kind, sol in self.deaths.items():
+                spec = kits.death(kind, "javelin3" if sol["kit"] == "javelin" else "sword")
+                self.deaths[kind] = {**sol, "action": spec["action"], "prop_actions": spec["props"],
+                                     "blood_at": spec["blood_at"]}
+            print(f"## gear worn: {json.dumps(self.worn, default=str)[:400]}", flush=True)
         self.active = None
         self.restore()
 
