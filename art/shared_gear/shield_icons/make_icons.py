@@ -12,7 +12,8 @@ It writes, beside this script:
   shield emblems' PNGs, set in its square;
 - the Icon Bearer's icons, icon_<name>.png and .svg in full colour: 560 x 760, the panel's painted field inside its
   gold frame (0.28 x 0.38 m at 2000 px/m), in the panel's colours (ib_common.build_icon);
-- contact_sheet.png, in three sections: Shields, Icon Bearer (banners, icons) and Varangian.
+- the sheets: contact_sheet.png (the shields), contact_sheet_icon_bearer.png (its banners and icons) and
+  contact_sheet_varangian.png (its round-shield candidates beside the current raven).
 
 Emblem space: y down, the canvas centre at (0, 0), its edge at 512. A "badge" emblem is centred on its box and scaled
 so its farthest point is FIT from the centre, inside a round shield's rim; a "field" emblem is drawn in canvas units as
@@ -704,83 +705,94 @@ def card_label(d, x, y, number, name, key, rating):
         d.text((x + 20, y + 46), key + ".png", fill=GREY, font=font(13))
 
 
-def contact_sheet(emblems, varangian, icons, path):
-    sections = [("Shields", "Gold on the game's red and blue team tints, in-period designs first. Top: %d px across. "
-                 "Below: game size, %d px, and the same image at %dx." % (BIG_PX, GAME_PX, ZOOM), emblems, 430),
-                ("Icon Bearer: banners", "A bandon (a square with streamers) in the team colour, the emblem in gold. "
-                 "Below: game size for a 0.5 m square, 29 px, and the same image at 2x.", BANNERS, 330),
-                ("Icon Bearer: icons", "The panel in its gold frame: large, at game size (0.34 x 0.44 m, 20 x 25 px) "
-                 "and that at 4x. Colours of ib_common.build_icon.", icons, 330),
-                ("Varangian", "Round shield: the candidates in gold on the team tints round the iron boss and rim, "
-                 "at %d px across, at game size (%d px, 0.81 m) and that at 3x." % (BIG_PX, VAR_PX), varangian, 450)]
-    head = 118
-    height = head + sum(70 + ((len(items) + (1 if name == "Varangian" else 0) + COLS - 1) // COLS) * ch
-                        for name, _, items, ch in sections) + MARGIN
-    sheet = Image.new("RGBA", (COLS * CW + 2 * MARGIN, height), PAPER + (255,))
-    d = ImageDraw.Draw(sheet)
-    d.text((MARGIN + 20, 18), "Designs for 1181-1308: shields, the Icon Bearer, the Varangian", fill=INK,
-           font=font(30, True))
-    d.text((MARGIN + 20, 60), "Every design is our own drawing. Each carries its evidence for 1181-1308; sources, "
-           "dates and ratings are in README.md in this folder.", fill=GREY, font=font(18))
-    y = head
-    for name, sub, items, ch in sections:
-        d.line([(MARGIN + 20, y + 4), (sheet.width - MARGIN - 20, y + 4)], fill=GREY, width=2)
-        d.text((MARGIN + 20, y + 12), name, fill=INK, font=font(26, True))
-        d.text((MARGIN + 20, y + 44), sub, fill=GREY, font=font(16))
-        y += 70
-        cards = list(items)
-        if name == "Varangian":
-            cards = [("raven",)] + cards
-        for i, item in enumerate(cards):
-            x, cy = MARGIN + (i % COLS) * CW, y + (i // COLS) * ch
-            if name == "Shields":
-                key, label, alpha, rating = item
-                for j, team in enumerate(("red", "blue")):
-                    sheet.alpha_composite(swatch(alpha, team, BIG_PX), (x + 20 + j * 220, cy + 10))
-                    small = swatch(alpha, team, GAME_PX)
-                    sheet.alpha_composite(small, (x + 20 + j * 45, cy + 235 + (ZOOM * GAME_PX - GAME_PX) // 2))
-                    zoom = small.resize((GAME_PX * ZOOM, GAME_PX * ZOOM), Image.NEAREST)
-                    sheet.alpha_composite(zoom, (x + 125 + j * (GAME_PX * ZOOM + 15), cy + 235))
-                card_label(d, x, cy + 362, i + 1, label, key, rating)
-            elif name.endswith("banners"):
-                key, label, rating = item
-                alpha = emblems_alpha.get(key)
-                for j, team in enumerate(("red", "blue")):
-                    sheet.alpha_composite(banner_swatch(alpha, team, 104), (x + 12 + j * 222, cy + 10))
-                    small = banner_swatch(alpha, team, 29)
-                    sheet.alpha_composite(small, (x + 20, cy + 140 + j * 44))
-                    sheet.alpha_composite(small.resize((small.width * 2, small.height * 2), Image.NEAREST),
-                                          (x + 105 + j * 150, cy + 142))
-                card_label(d, x, cy + 250, i + 1, label, key, rating)
-            elif name.endswith("icons"):
-                key, label, icon, rating = item
-                sheet.paste(panel(icon, 500), (x + 20, cy + 10))
-                small = panel(icon, 57.37)
-                sheet.paste(small, (x + 215, cy + 10 + (100 - small.height) // 2))
-                sheet.paste(small.resize((small.width * 4, small.height * 4), Image.NEAREST), (x + 260, cy + 10))
-                card_label(d, x, cy + 245, i + 1, label, key, rating)
-            else:
-                if item[0] == "raven":
-                    now = raven_now()
-                    sheet.alpha_composite(now.resize((BIG_PX, BIG_PX), Image.LANCZOS), (x + 20, cy + 10))
-                    small = now.resize((VAR_PX, VAR_PX), Image.LANCZOS)
-                    sheet.alpha_composite(small, (x + 20, cy + 235 + (3 * VAR_PX - VAR_PX) // 2))
-                    sheet.alpha_composite(small.resize((VAR_PX * 3, VAR_PX * 3), Image.NEAREST), (x + 80, cy + 235))
-                    d.text((x + 240, cy + 40), "The raven on its\ndark red field, as\nthe downloaded\nshield has it now.",
-                           fill=GREY, font=font(15))
-                    card_label(d, x, cy + 382, "Now", "Raven (current)", None,
-                               "attested 878-1066, as a war banner only")
-                    continue
-                key, label, alpha, rating = item
-                for j, team in enumerate(("red", "blue")):
-                    sheet.alpha_composite(swatch(alpha, team, BIG_PX, boss=True), (x + 20 + j * 220, cy + 10))
-                    small = swatch(alpha, team, VAR_PX, boss=True)
-                    sheet.alpha_composite(small, (x + 20 + j * 55, cy + 235 + (3 * VAR_PX - VAR_PX) // 2))
-                    sheet.alpha_composite(small.resize((VAR_PX * 3, VAR_PX * 3), Image.NEAREST),
-                                          (x + 130 + j * (VAR_PX * 3 + 12), cy + 235))
-                card_label(d, x, cy + 382, "V%d" % i, label, key, rating)
-        y += ((len(cards) + COLS - 1) // COLS) * ch
-    sheet.convert("RGB").save(path, optimize=True)
+SHEETS = [  # (file, title, the sections on it); each section is drawn by its card below
+    ("contact_sheet.png", "Shield emblems for 1181-1308", ["Shields"]),
+    ("contact_sheet_icon_bearer.png", "The Icon Bearer's banners and icons for 1181-1308",
+     ["Icon Bearer: banners", "Icon Bearer: icons"]),
+    ("contact_sheet_varangian.png", "The Varangian's round shield: emblems for 1181-1308", ["Varangian"]),
+]
+
+
+def draw_card(sheet, d, section, i, item, x, cy):
+    """One design's card: its swatches at the top, its name, rating and file below."""
+    if section == "Shields":
+        key, label, alpha, rating = item
+        for j, team in enumerate(("red", "blue")):
+            sheet.alpha_composite(swatch(alpha, team, BIG_PX), (x + 20 + j * 220, cy + 10))
+            small = swatch(alpha, team, GAME_PX)
+            sheet.alpha_composite(small, (x + 20 + j * 45, cy + 235 + (ZOOM * GAME_PX - GAME_PX) // 2))
+            zoom = small.resize((GAME_PX * ZOOM, GAME_PX * ZOOM), Image.NEAREST)
+            sheet.alpha_composite(zoom, (x + 125 + j * (GAME_PX * ZOOM + 15), cy + 235))
+        card_label(d, x, cy + 362, i + 1, label, key, rating)
+    elif section.endswith("banners"):
+        key, label, rating = item
+        alpha = emblems_alpha.get(key)
+        for j, team in enumerate(("red", "blue")):
+            sheet.alpha_composite(banner_swatch(alpha, team, 104), (x + 12 + j * 222, cy + 10))
+            small = banner_swatch(alpha, team, 29)
+            sheet.alpha_composite(small, (x + 20, cy + 140 + j * 44))
+            sheet.alpha_composite(small.resize((small.width * 2, small.height * 2), Image.NEAREST),
+                                  (x + 105 + j * 150, cy + 142))
+        card_label(d, x, cy + 250, i + 1, label, key, rating)
+    elif section.endswith("icons"):
+        key, label, icon, rating = item
+        sheet.paste(panel(icon, 500), (x + 20, cy + 10))
+        small = panel(icon, 57.37)
+        sheet.paste(small, (x + 215, cy + 10 + (100 - small.height) // 2))
+        sheet.paste(small.resize((small.width * 4, small.height * 4), Image.NEAREST), (x + 260, cy + 10))
+        card_label(d, x, cy + 245, i + 1, label, key, rating)
+    elif item[0] == "raven":
+        now = raven_now()
+        sheet.alpha_composite(now.resize((BIG_PX, BIG_PX), Image.LANCZOS), (x + 20, cy + 10))
+        small = now.resize((VAR_PX, VAR_PX), Image.LANCZOS)
+        sheet.alpha_composite(small, (x + 20, cy + 235 + (3 * VAR_PX - VAR_PX) // 2))
+        sheet.alpha_composite(small.resize((VAR_PX * 3, VAR_PX * 3), Image.NEAREST), (x + 80, cy + 235))
+        d.text((x + 240, cy + 40), "The raven on its\ndark red field, as\nthe downloaded\nshield has it now.",
+               fill=GREY, font=font(15))
+        card_label(d, x, cy + 382, "Now", "Raven (current)", None, "attested 878-1066, war banner only")
+    else:
+        key, label, alpha, rating = item
+        for j, team in enumerate(("red", "blue")):
+            sheet.alpha_composite(swatch(alpha, team, BIG_PX, boss=True), (x + 20 + j * 220, cy + 10))
+            small = swatch(alpha, team, VAR_PX, boss=True)
+            sheet.alpha_composite(small, (x + 20 + j * 55, cy + 235 + (3 * VAR_PX - VAR_PX) // 2))
+            sheet.alpha_composite(small.resize((VAR_PX * 3, VAR_PX * 3), Image.NEAREST),
+                                  (x + 130 + j * (VAR_PX * 3 + 12), cy + 235))
+        card_label(d, x, cy + 382, "V%d" % i, label, key, rating)
+
+
+def contact_sheets(emblems, varangian, icons, out):
+    """The three sheets in SHEETS: shields, the Icon Bearer, the Varangian."""
+    sections = {"Shields": ("Gold on the game's red and blue team tints, in-period designs first. Top: %d px across. "
+                            "Below: game size, %d px, and the same image at %dx." % (BIG_PX, GAME_PX, ZOOM),
+                            emblems, 430),
+                "Icon Bearer: banners": ("A bandon (a square with streamers) in the team colour, the emblem in gold. "
+                                         "Below: game size for a 0.5 m square, 29 px, and the same image at 2x.",
+                                         BANNERS, 330),
+                "Icon Bearer: icons": ("The panel in its gold frame: large, at game size (0.34 x 0.44 m, "
+                                       "20 x 25 px) and that at 4x. Colours of ib_common.build_icon.", icons, 330),
+                "Varangian": ("Round shield: the current raven, then the candidates in gold on the team tints round "
+                              "the iron boss and rim, at %d px across, at game size (%d px, 0.81 m) and that at 3x."
+                              % (BIG_PX, VAR_PX), [("raven",)] + list(varangian), 450)}
+    for file, title, names in SHEETS:
+        head = 118
+        height = head + sum(70 + (len(sections[n][1]) + COLS - 1) // COLS * sections[n][2] for n in names) + MARGIN
+        sheet = Image.new("RGBA", (COLS * CW + 2 * MARGIN, height), PAPER + (255,))
+        d = ImageDraw.Draw(sheet)
+        d.text((MARGIN + 20, 18), title, fill=INK, font=font(30, True))
+        d.text((MARGIN + 20, 60), "Every design is our own drawing. Each carries its evidence for 1181-1308; sources, "
+               "dates and ratings are in README.md in this folder.", fill=GREY, font=font(18))
+        y = head
+        for name in names:
+            sub, cards, ch = sections[name]
+            d.line([(MARGIN + 20, y + 4), (sheet.width - MARGIN - 20, y + 4)], fill=GREY, width=2)
+            d.text((MARGIN + 20, y + 12), name, fill=INK, font=font(26, True))
+            d.text((MARGIN + 20, y + 44), sub, fill=GREY, font=font(16))
+            y += 70
+            for i, item in enumerate(cards):
+                draw_card(sheet, d, name, i, item, MARGIN + (i % COLS) * CW, y + (i // COLS) * ch)
+            y += (len(cards) + COLS - 1) // COLS * ch
+        sheet.convert("RGB").save(out / file, optimize=True)
 
 
 emblems_alpha = {}
@@ -838,8 +850,9 @@ def main():
         img.save(out / (key + ".png"), optimize=True)
         (out / (key + ".svg")).write_text(svg(ops, name, ICON_W, ICON_H, FIELD), encoding="utf-8")
         icons.append((key, name, img, rating))
-    contact_sheet(shields, varangian, icons, out / "contact_sheet.png")
-    print("wrote %d emblems, the banner, %d icons and %s" % (len(emblems_alpha), len(icons), out / "contact_sheet.png"))
+    contact_sheets(shields, varangian, icons, out)
+    print("wrote %d emblems, the banner, %d icons and the sheets %s" % (len(emblems_alpha), len(icons),
+                                                                    ", ".join(str(out / f) for f, _, _ in SHEETS)))
 
 
 if __name__ == "__main__":

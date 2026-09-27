@@ -23,11 +23,11 @@ How the folder works:
   - a 0.5 m round shield: 29 px, at the sprites' 57.37 px/m;
   - the Varangian's shield, rim 0.812 m: 47 px;
   - the icon panel, 0.34 x 0.44 m: 20 x 25 px.
-- **`contact_sheet.png`** has four parts:
-  - Shields, gold on the game's red and blue team tints, in-period designs first;
-  - Icon Bearer banners;
-  - Icon Bearer icons;
-  - Varangian, with the current raven shield beside the candidates.
+- **The sheets:**
+  - `contact_sheet.png`: the shields, gold on the game's red and blue team tints, in-period designs first (so the
+    numbers differ from the first sheet, 65a7f88; the file names do not);
+  - `contact_sheet_icon_bearer.png`: the Icon Bearer's banners and icons;
+  - `contact_sheet_varangian.png`: the Varangian's round-shield candidates beside the current raven shield.
 
 **Ratings.** Shields, banners and icons are rated by their evidence for 1181-1308:
 - **In period:** dated inside the window;
@@ -154,7 +154,7 @@ room". Every candidate is therefore drawn for a round shield, round the current 
 
 | # | Design (file) | What it is | Evidence | Rating |
 |---|---|---|---|---|
-| Now | Raven (current, the downloaded "Viking Shield") | A raven on dark red | The raven banner: from the Anglo-Saxon Chronicle's Viking force of 878 to Harald Hardrada's at Stamford Bridge in 1066. The article's only raven on a shield is on the Vendel I shield (Sweden, late 6th to early 7th century); it has nothing Byzantine or Varangian ([Raven banner](https://en.wikipedia.org/wiki/Raven_banner)). | attested 878-1066, as a war banner only |
+| Now | Raven (current, the downloaded "Viking Shield") | A raven on dark red | The raven banner: from the Anglo-Saxon Chronicle's Viking force of 878 to Harald Hardrada's at Stamford Bridge in 1066. The article's only raven on a shield is on the Vendel I shield (Sweden, late 6th to early 7th century); it has nothing Byzantine or Varangian ([Raven banner](https://en.wikipedia.org/wiki/Raven_banner)). | attested 878-1066, war banner only |
 | V1 | Rings round the boss (`varangian_rings`) | Concentric rings | A red Guard shield with rings round its boss, in the Skylitzes scene above. | Attested |
 | V2 | Band of marks (`varangian_marks`) | A band of short strokes round the boss | Two red Guard shields there have a band of letter-like marks round the boss. | Attested. Drawn as plain strokes; the painted marks look like letters. |
 | V3 | Petal wheel (`varangian_petals`) | Eight petals round the boss inside a ring | A red Guard shield there. | Attested |
