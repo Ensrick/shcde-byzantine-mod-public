@@ -625,7 +625,10 @@ internal static class Program
         bool all = true;
         foreach (var (gm, idleFirst, idleLast, cheerFirst, cheerLast) in new[]
         {
-            (18, 688, 703, 640, 687), (42, 128, 223, 448, 511),
+            (18, 688, 703, 640, 687),
+            (39, 544, 559, 480, 543), (39, 1688, 1719, 480, 543),
+            (42, 128, 223, 448, 511),
+            (43, 416, 431, 352, 415), (43, 432, 447, 352, 415),
             (44, 384, 479, 480, 575), (44, 1104, 1199, 1200, 1295)
         })
         {
@@ -633,9 +636,16 @@ internal static class Program
                 for (int update = 0; update < EditorCheerSequence.TotalUpdates; update++)
                     all &= EditorCheerSequence.TrySlot(gm, idleFirst, update, facing, out int slot) &&
                         slot >= cheerFirst && slot <= cheerLast;
-            all &= !EditorCheerSequence.TrySlot(gm, idleLast + 1, 0, 0, out _);
+            if (gm == 39 && idleLast == 559) all &= !EditorCheerSequence.TrySlot(gm, 560, 0, 0, out _);
+            else if (gm == 43 && idleLast == 431) all &= !EditorCheerSequence.TrySlot(gm, 448, 0, 0, out _);
+            else all &= !EditorCheerSequence.TrySlot(gm, idleLast + 1, 0, 0, out _);
         }
-        all &= !EditorCheerSequence.TrySlot(212, 984, 0, 0, out _) &&
+        all &= EditorCheerSequence.TrySlot(39, 1688, 0, 0, out int spearBegin) && spearBegin == 480 &&
+            EditorCheerSequence.TrySlot(39, 1688, 135, 7, out int spearEnd) && spearEnd == 543 &&
+            EditorCheerSequence.TrySlot(43, 432, 0, 0, out int maceBegin) && maceBegin == 352 &&
+            EditorCheerSequence.TrySlot(43, 432, 135, 7, out int maceEnd) && maceEnd == 355 &&
+            !EditorCheerSequence.HasVictoryArt(41) && // Crossbowman has no victory state.
+            !EditorCheerSequence.TrySlot(212, 984, 0, 0, out _) &&
             !EditorCheerSequence.TrySlot(196, 640, 0, 0, out _) &&
             !EditorCheerSequence.TrySlot(209, 640, 0, 0, out _) &&
             !EditorCheerSequence.TrySlot(18, 688, EditorCheerSequence.TotalUpdates, 0, out _);

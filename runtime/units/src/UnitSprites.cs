@@ -57,7 +57,7 @@ namespace ByzantineUnits
             cheerStarted = Time.realtimeSinceStartup;
             lastCheerStep = -1;
             cheerActive = true;
-            log?.LogInfo("Developer Cheer preview started for idle Archers, Swordsmen and Knights, stock and Byzantine.");
+            log?.LogInfo("Developer Cheer preview started for idle Archers, Spearmen, Macemen, Swordsmen and Knights, stock and Byzantine.");
         }
 
         internal static void StopCheer()
@@ -109,7 +109,9 @@ namespace ByzantineUnits
                         if (!binding.HasFrame)
                         {
                             // A renderer bound after its first native paint: paint it once through the hook.
-                            if ((uint)chimp.file1 >= (uint)coveredFile.Length || !coveredFile[chimp.file1]) return;
+                            if ((uint)chimp.file1 >= (uint)coveredFile.Length ||
+                                (!coveredFile[chimp.file1] &&
+                                 !(cheerActive && EditorCheerSequence.HasVictoryArt(chimp.file1)))) return;
                             SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
                                 chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
                             return;
