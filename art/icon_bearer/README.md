@@ -13,8 +13,9 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
   lowest rows and is cut. The builders open it read only and never save it. It replaced Sol's cloth and cap
   (`art/outfits/outfit_icon_bearer.blend`).
 - **Metal look** (the author, 2026-09-27: every helmet looks metallic, brass keeping its colour):
-  `ib_common.metal_look`, called by `setup()`, makes the brass helmet, the coat's plates and its shoulder
-  guards polished metal (metallic 0.9, roughness 0.3) at render time. The reviews render as the in-game
+  `ib_common.metal_look`, called by `setup()`, makes the brass helmet polished metal (metallic 0.9,
+  roughness 0.3) and the coat's plates and shoulder guards softer metal (0.6, 0.45: at the helmet's values
+  they blew out into white blocks at the game scale) at render time. The reviews render as the in-game
   sprites do (`ib_common.setup_render`: Cycles with the sprite rig of `art/hoplite/sprites/`, in place of the
   Hoplite kit's Workbench, which shows no metal as metal). Before and after: `review/helmet_look.png`
   (`ib_helmet_look.py`, then `py -3 art/icon_bearer/ib_sheet.py helmet look`).
@@ -22,8 +23,8 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
   gold crossbar, a gold-framed panel 0.34 x 0.44 m painted on both faces (deep blue field, a gold halo
   round a face, a red robe) and a gold cross finial. It is held upright in the left hand, 0.30 m above
   the butt, in the Hoplite B3 power grip mirrored.
-- **Spathion** (`var_common.build_sword_procedural`, from `art/varangian/b3/`: the Varangian's
-  `build_sword` now gives his downloaded Viking sword) sheathed in a leather scabbard at his left hip, hilt
+- **Spathion** (`var_common.build_sword_procedural`, from `art/varangian/b3/`, asked for by its procedural
+  name so that no downloaded model can take its place) sheathed in a leather scabbard at his left hip, hilt
   low and forward, clear of the left elbow. The carrier has no melee, so it stays sheathed.
 - **Hands:** left in the power grip; right relaxed (each digit 30 % of the way from rest to the grip).
 - **Tools:** the Hoplite B3 and Varangian B3 kits, imported read only (no bytecode written beside them,

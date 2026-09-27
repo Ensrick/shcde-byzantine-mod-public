@@ -13,9 +13,10 @@ the body, his own hands; the author, 2026-09-26), which replaced Sol's cloth and
 the Hoplite B3 and Varangian B3 kits (art/hoplite/actions/, art/varangian/b3/), used read only: no bytecode
 is written beside them and their outputs point here.
 
-The look (the author, 2026-09-27: every helmet metallic): setup() makes the brass helmet, plates and shoulder
-guards polished metal (metal_look), and every review renders as the in-game sprites do, Cycles with the sprite
-rig (setup_render, in b1's place), since b1's Workbench shows no metal as metal (review/helmet_look.png).
+The look (the author, 2026-09-27: every helmet metallic): setup() makes the brass helmet polished metal and the
+coat's plates and shoulder guards softer metal (metal_look), and every review renders as the in-game sprites do,
+Cycles with the sprite rig (setup_render, in b1's place), since b1's Workbench shows no metal as metal
+(review/helmet_look.png).
 """
 
 import json
@@ -136,7 +137,8 @@ SWORD_AT = {"grip": uvec(fwd=0.08, right=-0.22, up=0.88), "blade": uvec(fwd=-0.4
 def attach_sword(ctx):
     """The spathion sheathed at his left hip, hilt forward of the hip, blade down and back; bone-parented to
     the pelvis on the current (standing) pose. The spathion is var_common's procedural sword, the one every
-    state was built with (var_common.build_sword now returns the Varangian's downloaded Viking sword).
+    state was built with, asked for by its procedural name so that no downloaded model can take its place
+    (var_common's shared builders briefly returned the Varangian's downloaded models, ccfa671 to 4f856bd).
     Returns (sword, scabbard)."""
     frame = Matrix.Translation(SWORD_AT["grip"]) @ _frame_rot(SWORD_AT["blade"], uvec(fwd=1.0))
     out = []
@@ -160,30 +162,33 @@ def _frame_rot(z, y_hint):
 # --------------------------------------------------------------------------- look
 
 # the author (DESIGN.md, 2026-09-27): every troop's helmet looks metallic, a brass one keeping its brass colour.
-# His coat is the Fire Siphoner's gold/brass lamellar, so its plates and shoulder guards are polished metal too.
-METAL = {"metallic": 0.9, "roughness": 0.3}
-METAL_PARTS = {"Byzantine_Fitted_Helmet": ("IB_Brass_Helmet",),
-               "Sol_Lamellar_Plates": ("Sol_Lamellar_Light", "Sol_Lamellar_Dark"),
-               "Byzantine_Padded_Sleeve_L": ("IB_Brass_Shoulder_L",),
-               "Byzantine_Padded_Sleeve_R": ("IB_Brass_Shoulder_R",)}
+# His coat is the Fire Siphoner's gold/brass lamellar, polished metal too but softer, as Sol's lamellar is on every
+# unit (the lead, 2026-09-27): at the helmet's 0.9/0.3 its plates catch the key light in white blocks at the game
+# scale (up to 7 px), at 0.6/0.45 in none (review/helmet_look.png).
+METAL = {"helmet": (0.9, 0.3), "coat": (0.6, 0.45)}               # (metallic, roughness)
+METAL_PARTS = {"Byzantine_Fitted_Helmet": ("helmet", ("IB_Brass_Helmet",)),
+               "Sol_Lamellar_Plates": ("coat", ("Sol_Lamellar_Light", "Sol_Lamellar_Dark")),
+               "Byzantine_Padded_Sleeve_L": ("coat", ("IB_Brass_Shoulder_L",)),
+               "Byzantine_Padded_Sleeve_R": ("coat", ("IB_Brass_Shoulder_R",))}
 
 
 def metal_look():
-    """The brass helmet, plates and shoulder guards as polished metal (METAL), their brass colour kept, set at
+    """The brass helmet, plates and shoulder guards as polished metal (METAL per part), their brass colour kept, set at
     render time on the outfit's materials (the .blend is never saved): the Principled BSDF's metallic and
     roughness, which the sprites and the reviews render from (Cycles: setup_render), and the material's own
     display values (for a Workbench render). setup() calls it. Returns {material: (metallic, roughness)
     before}."""
     before = {}
-    for obj_name, names in METAL_PARTS.items():
+    for obj_name, (part, names) in METAL_PARTS.items():
+        metallic, roughness = METAL[part]
         mats = {s.material.name: s.material for s in bpy.data.objects[obj_name].material_slots if s.material}
         for name in names:
             m = mats[name]
             bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
             before[name] = (round(bsdf.inputs["Metallic"].default_value, 3),
                             round(bsdf.inputs["Roughness"].default_value, 3))
-            bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value =                 METAL["metallic"], METAL["roughness"]
-            m.metallic, m.roughness = METAL["metallic"], METAL["roughness"]
+            bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value = metallic, roughness
+            m.metallic, m.roughness = metallic, roughness
             m.diffuse_color = bsdf.inputs["Base Color"].default_value
     return before
 
