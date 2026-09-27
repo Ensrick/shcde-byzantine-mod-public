@@ -1,5 +1,16 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.6 (2026-09-26)
+
+- Icon Bearer art picked up (carrier-measure's brass atlas, `identity_units/IconBearer`, 768
+  frames + 256 in-betweens): walk, blessing (heal), idle and run complete; the three deaths keep
+  the native frames. Its editor button is now enabled, so all eight buttons have art.
+- Sentinel art now comes from carrier-measure's rebuild in `identity_units/Sentinel` (1,399
+  frames + 256 in-betweens) instead of `units/Sentinel`: celebrate is complete, with phase 12 of
+  facing pairs 1-3 at 640-642, which the 0.1.3 remap draws for requests 688-690 in state 7.
+  Ladder climb and moat digging keep the native frames, as before.
+- No code change. Dry run only; not installed, not tested in game.
+
 ## 0.1.5 (2026-09-26)
 
 - Celebrate corrections judge a request by the state that owns the image: state 0 (deciding,
