@@ -39,8 +39,12 @@ also locations), both hands' power-grip digits and every prop's matrix in armatu
     `b2.place_shield`).
   - Since 2026-09-27, `build_hand_axe`, `build_danish_axe`, `build_sword` and `build_round_shield` load
     downloaded models framed the same way (`../gear/NOTES.md`). `VARANGIAN_GEAR=procedural` builds the
-    procedural ones described below. The data and reviews in this folder were made with the procedural
-    props.
+    procedural ones described below.
+  - All three builders were re-run with the downloaded gear (2026-09-27). The poses and prop frames came
+    out identical; only the checks changed.
+    - No crossing anywhere, except the Danish axe's known one: at variant 0 phase 8 the butt still brushes
+      the left hip (31 triangle pairs with the model, 22 with the procedural axe).
+    - The measurements below are the procedural build's.
 - `var_one_hand.py` is the builder for a one-handed weapon with the round shield on the left forearm;
   loadouts 2 and 3 are its configurations (`Loadout`: keys, phases, weapon, shield size, roll range).
 - The builders author key poses and mix in-betweens from them with eased shares. Each in-between is

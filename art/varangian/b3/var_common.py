@@ -21,7 +21,6 @@ VARANGIAN_GEAR=procedural) builds the procedural ones instead.
 
 import json
 import math
-import os
 import sys
 from pathlib import Path
 
@@ -287,7 +286,7 @@ def build_danish_axe_procedural(ctx, name="Varangian_B3_Danish_Axe"):
 
 
 SHIELD_BACK = {"radius": 0.43, "thick": 0.022, "boss": 0.075}
-SHIELD_RIM = 0.006       # the procedural rim band stands this far outside the board
+SHIELD_RIM = 0.006       # the procedural rim band stands this far outside the board (gear_models.SHIELD_RIM)
 
 
 def build_round_shield(ctx, name="Varangian_B3_Round_Shield", radius=None):
@@ -420,39 +419,13 @@ def build_hand_axe_procedural(ctx, name="Varangian_B3_Hand_Axe"):
 # meshes live only in the git-ignored gear/_source/prepared/ and must never reach a committed .blend, so
 # strip_models() runs before any save.
 GEAR_DIR = HERE.parent / "gear"
-MODEL_FILES = {k: GEAR_DIR / "_source" / "prepared" / f"{k}.blend"
-               for k in ("hand_axe", "danish_axe", "sword", "round_shield")}
+sys.path.insert(0, str(GEAR_DIR))
+import gear_models  # noqa: E402  (the models' loader, shared with the in-game atlas renderer)
+
+MODEL_FILES, GEAR, model_mesh = gear_models.FILES, gear_models.GEAR, gear_models.model_mesh
 PROCEDURAL = {"hand_axe": build_hand_axe_procedural, "danish_axe": build_danish_axe_procedural,
               "sword": build_sword_procedural, "round_shield": build_round_shield_procedural}
-GEAR = {"source": os.environ.get("VARANGIAN_GEAR", "model")}     # "model" or "procedural"
-_MODELS, _SWAPPED = {}, {}
-
-
-def model_mesh(key, radius=None):
-    """The prepared model's mesh, appended once per process; the shield scaled from the board radius it was
-    prepared for (0.40 m) to `radius`, its rim's outer edge SHIELD_RIM outside the board as the procedural
-    shield's. Missing file: run art/varangian/gear/prepare_gear.py (gear/NOTES.md)."""
-    if key not in _MODELS:
-        path = MODEL_FILES[key]
-        if not path.exists():
-            raise FileNotFoundError(f"{path} is missing: run art/varangian/gear/prepare_gear.py, or set "
-                                    f"VARANGIAN_GEAR=procedural")
-        with bpy.data.libraries.load(str(path), link=False) as (src, dst):
-            dst.meshes = list(src.meshes)
-        me = dst.meshes[0]
-        me.use_fake_user = False
-        _MODELS[key] = me
-        print(f"## gear {key}: {me.name} from {path.name} ({me.get('gear_source')})")
-    me = _MODELS[key]
-    if key != "round_shield" or radius is None or abs(radius - me["gear_reference_radius"]) < 1e-6:
-        return me
-    if (key, radius) not in _MODELS:
-        scaled = me.copy()
-        scaled.name = f"{me.name}_r{radius:.3f}"
-        scaled.transform(Matrix.Scale((radius + SHIELD_RIM) / (me["gear_reference_radius"] + SHIELD_RIM), 4))
-        scaled["gear_radius"] = radius
-        _MODELS[(key, radius)] = scaled
-    return _MODELS[(key, radius)]
+_SWAPPED = {}
 
 
 def use_model(obj, key, radius=None):
@@ -483,7 +456,7 @@ def strip_models(ctx):
     for blocks in (bpy.data.meshes, bpy.data.materials, bpy.data.images):
         for block in [b for b in blocks if "gear_model" in b]:
             blocks.remove(block)
-    _MODELS.clear()
+    gear_models.clear()
 
 
 SHIELD_ON_ARM = 0.055    # m from the forearm strap's centre to the board's centre, along the board's face
