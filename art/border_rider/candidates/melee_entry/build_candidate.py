@@ -8,6 +8,8 @@ replaced: this proof renders phases 1-7 only.
 """
 
 import json
+import math
+import shutil
 import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -37,19 +39,22 @@ class Key:
     spear_draw: float
     right_grip: float
     left_reins: float
+    spear_clear_x: float
+    spear_clear_y: float
+    spear_clear_z: float
 
 
 # Weapon-first targets. 1 is the existing low bow carry; by 6 the spear is
 # already in the standard thrust track. 7 is copied from that track exactly,
 # so 7 -> native phase 8 is a normal melee transition, not a new jump.
 KEYS = (
-    Key(1, 6, 0, 0, 4, 0.00, 0.00, 0.00, 0.00),
-    Key(2, 8, -6, -5, 8, 0.10, 0.00, 0.48, 0.00),
-    Key(3, 9, -14, -10, 11, 0.38, 0.08, 1.00, 0.00),
-    Key(4, 8, -20, -8, 11, 0.76, 0.55, 1.00, 0.16),
-    Key(5, 7, -12, -5, 12, 0.96, 0.87, 1.00, 0.68),
-    Key(6, 10, 2, -4, 13, 1.00, 1.00, 1.00, 1.00),
-    Key(7, 13, 15, -6, 15, 1.00, 1.00, 1.00, 1.00),
+    Key(1, 6, 0, 0, 4, 0.00, 0.00, 0.00, 0.00,  0.00, 0.00, 0.00),
+    Key(2, 8, -6, -5, 8, 0.10, 0.00, 0.48, 0.00,  0.00, 0.00, 0.00),
+    Key(3, 9, -14, -10, 11, 0.38, 0.08, 1.00, 0.25, -0.08, 0.10, 0.22),
+    Key(4, 8, -20, -8, 11, 0.76, 0.55, 1.00, 0.65, -0.24, 0.08, 0.50),
+    Key(5, 7, -12, -5, 12, 0.96, 0.87, 1.00, 1.00, -0.10, 0.00, 0.32),
+    Key(6, 10, 2, -4, 13, 1.00, 1.00, 1.00, 1.00,  0.00, 0.00, 0.00),
+    Key(7, 13, 15, -6, 15, 1.00, 1.00, 1.00, 1.00,  0.00, 0.00, 0.00),
 )
 
 
@@ -87,6 +92,45 @@ def arm_to(pose, rider, side, target, saddle, previous_swivel):
     return best[2], best[1], best[3]
 
 
+def shaft_hand_target(pose, act, spear, saddle, previous_roll, previous_swivel):
+    """Choose a power-grip roll around the shaft before the elbow IK solve.
+
+    A rigidly fixed roll on the back-slung spear twisted the wrist over 110°
+    in the first proof. The rider can naturally turn the fist *around* the
+    shaft while keeping the palm centre at the same grip point.
+    """
+    best = None
+    for roll in range(0, 360, 30):
+        target = (spear @ Matrix.Rotation(math.radians(roll), 4, "Z") @
+                  Matrix.Translation((0, 0, ba.SPEAR_GRIP)) @ act.sock_r.inverted())
+        _, swivel, report = arm_to(pose, act.rider, "r", target, saddle, previous_swivel)
+        turn = min(abs(roll - previous_roll), 360 - abs(roll - previous_roll))
+        cost = report["wrist_deg"] + 0.5 * report["short_mm"] + 0.05 * turn
+        if best is None or cost < best[0]:
+            best = (cost, target, roll, swivel)
+    assert best is not None
+    return best[1], best[2]
+
+
+def bow_hand_target(pose, act, bow, saddle, previous_roll, previous_swivel):
+    """Let the bow roll in the open left fist while it moves to its case.
+
+    The bow path is fixed, but insisting on its carry grip for the whole stow
+    twists the wrist 40 degrees. Search only the physically free grip roll,
+    then ask the existing two-bone arm solver for its least strained elbow.
+    """
+    best = None
+    for delta in range(-90, 91, 15):
+        roll = previous_roll + delta
+        target = bow @ act.rider.bow_in_hand(roll).inverted()
+        _, swivel, report = arm_to(pose, act.rider, "l", target, saddle, previous_swivel)
+        cost = report["wrist_deg"] + 0.5 * report["short_mm"] + 0.025 * abs(delta)
+        if best is None or cost < best[0]:
+            best = (cost, target, roll, swivel)
+    assert best is not None
+    return best[1], best[2]
+
+
 def hanging_strap(spear):
     upper = spear @ Vector((0.0, 0.0, br.SPEAR_TIES[1]))
     lower = spear @ Vector((0.0, 0.0, br.SPEAR_TIES[0]))
@@ -104,6 +148,8 @@ def compose(act):
     act.rein_turn = (rein["yaw_deg"], rein["pitch_deg"])
     bow_start = rider.riding_bow(saddle)
     previous_swivel = {"l": rider.swivel_l, "r": rider.swivel_r}
+    previous_roll = 0
+    previous_bow_roll = rider.roll
     rows = []
     for k in KEYS:
         if k.phase == 1:
@@ -126,13 +172,16 @@ def compose(act):
             baseline_pose, _ = act.melee_pose(k.phase, saddle, melee_prm)
             held = baseline_pose.m["hand_r"] @ act.sock_r @ Matrix.Translation((0, 0, -ba.SPEAR_GRIP))
             slung = slung_spear(pose, kit["anchors"])
-            spear = matrix_blend(slung, held, k.spear_draw)
+            clearance = saddle.to_3x3() @ Vector((k.spear_clear_x, k.spear_clear_y, k.spear_clear_z))
+            spear = Matrix.Translation(clearance) @ matrix_blend(slung, held, k.spear_draw)
             bow_end = act.case(pose) @ Matrix.Translation((0, 0, -0.28))
             bow = matrix_blend(bow_start, bow_end, k.bow_case)
             thigh = rider.thigh_hand(pose)
-            spear_hand = spear @ Matrix.Translation((0, 0, ba.SPEAR_GRIP)) @ act.sock_r.inverted()
+            spear_hand, previous_roll = shaft_hand_target(
+                pose, act, spear, saddle, previous_roll, previous_swivel["r"])
             right = matrix_blend(thigh, spear_hand, k.right_grip)
-            bow_hand = bow @ rider.bow_in_hand(rider.roll).inverted()
+            bow_hand, previous_bow_roll = bow_hand_target(
+                pose, act, bow, saddle, previous_bow_roll, previous_swivel["l"])
             left = matrix_blend(bow_hand, act.reins_hand(saddle), k.left_reins)
             pose, previous_swivel["r"], rep["arm_r"] = arm_to(
                 pose, rider, "r", right, saddle, previous_swivel["r"])
@@ -153,6 +202,10 @@ def compose(act):
 
 def show(act, row):
     sc, kit = act.sc, act.kit
+    # FrameWriter leaves the review turntable on facing 7 after each phase.
+    # Diagnostics must use the same zero-facing frame as the source checks.
+    sc.tt.rotation_euler.z = 0.0
+    bpy.context.view_layer.update()
     sc.horse_pose("Horse_Idle_Phases", 1)
     bm.apply_rider(sc, row["pose"])
     bow, spear, strap, reins = (kit[n] for n in ("bow", "spear", "strap", "reins"))
@@ -177,7 +230,8 @@ def main():
     rows = compose(act)
     out = HERE / "_work" / "raw"
     rp.BLOCKS["melee_entry"] = 0
-    writer = rp.FrameWriter(out, mask_pass=(mode == "mask"), size=rp.SIZE)
+    # A changed candidate recipe must never silently reuse the prior PNGs.
+    writer = rp.FrameWriter(out, mask_pass=(mode == "mask"), size=rp.SIZE, resume=False)
     report = {"schema": "border_rider_melee_entry_candidate/1", "phase_count": 7,
               "facing_count": 8, "native_following_phase": 8,
               "keys": [asdict(k) for k in KEYS], "diagnostics": []}
@@ -198,7 +252,18 @@ def main():
             "bow_horse_crossings": bow_hits, "spear_horse_crossings": spear_hits,
             "spear_body_crossings_away_from_grip": spear_body_hits})
         for facing in range(8):
-            writer.frame("rider", "melee_entry", row["key"].phase - 1, facing)
+            if row["key"].phase == 7:
+                # Exact source phase 7 makes the following native hit join
+                # byte-for-byte identical to the approved melee cadence.
+                slot = 128 + 6 * 8 + facing
+                suffix = "_m" if mode == "mask" else ""
+                src = BR / "_work" / "private_frames" / "rider" / f"body_horse_archer_top-{slot}{suffix}.png"
+                dst = out / "rider" / f"body_horse_archer_top-{48 + facing}{suffix}.png"
+                assert src.is_file(), src
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+            else:
+                writer.frame("rider", "melee_entry", row["key"].phase - 1, facing)
     writer.finish("melee_entry", complete=True)
     if mode == "beauty":
         (HERE / "_work").mkdir(exist_ok=True)
