@@ -31,10 +31,22 @@ varangian-gear's method (`art/varangian/gear/prepare_armour.py`, only read):
 - **the face shows:** the model's own head, beard, moustache and hood ride his Head bone. The head is only moved
   (not turned or scaled) so the model's eyes sit on his; his own head, eyes and brows are hidden;
 - **the hands:** the model's open hands are left out; his own hands show below its bracers and keep the grips;
-- **the skirt, for riding:** the mail and the tunic are split front and back below the crotch (29 seam edges),
-  each half on its own thigh, the thigh's share falling to 0.45 at the hem (the rest to the pelvis).
+- **the skirt, for riding:** the mail and the tunic are split front and back from the belt down (`SPLIT`, 45 seam
+  edges; two faces of the mail's front that crossed the middle are cut on it first), each half on its own thigh,
+  the thigh's share falling to 0.45 at the hem (the rest to the pelvis);
+- **the parting** (the author, 2026-09-27: "add a parting down the middle of his armor? and a gap in the skirt"): the
+  split opens into a riding slit (`SLIT`): below the belt each half's middle is drawn toward its own side, 11 cm each
+  way, fully open 6 cm below the belt and fading out 24 cm from the middle; the mail and the tunic under it alike (a
+  wider gap in the tunic pushed it through the mail). Seated, each half hangs either side of the saddle, and the
+  saddle and his legs show between them front and back. It began at the crotch, and then 6 cm under the belt; the
+  saddle's pommel and cantle hid both;
+- **the tunic under the mail's torso** (|x| < 0.20, z 1.10 to 1.48; 258 faces) is left out: never seen, and in the
+  mounted poses it pushed through the mail's chest and belly;
 - colours: flat, sampled from the preview (`COLOURS`); the helmet is steel at 0.9 / 0.3, the mail at 0.6 / 0.45,
-  Cycles' base at half its brightness (the night's metal standard).
+  Cycles' base at half its brightness (the night's metal standard); the beard and moustache black, (48, 42, 38),
+  roughness 0.55 (the author: "can we make his beard black instead of blonde"). The model has no eyebrow pieces (its
+  38 pieces: the two beard pieces are the beard and the moustache); its brows are in its textures, not in yet; the
+  tunic neutral and team colour (below).
 
 ## At render time: `warrior.py`
 
@@ -46,6 +58,30 @@ varangian-gear's method (`art/varangian/gear/prepare_armour.py`, only read):
   his trousers and the ground; the horse and tack win over his trousers (under the seat the skirt goes up into
   his hidden seat); an edge through thin tack (the cantle) lifts both its ends over it; the pushes are smoothed
   along the skirt, so it moves as one semi-rigid piece. No swing yet.
+- `tint(team)`: the team-colour materials (the tunic) in a team's colour for the reviews, or neutral for the atlas.
+
+## Team colour: the tunic and the shield
+
+The author (2026-09-27): "Yes to the tunic and sleeves having team color". The tunic (its skirt under the mail, its
+hem below it, its sleeves and collar) is one piece of the model: its material `Warrior_Tunic` carries
+`team_colour = 1`, neutral albedo 0.67 (sRGB 214) for the atlas's colour pass. With the shield's face these are the
+team colour; everything else keeps its colours (the harness, the mail, the trousers, the boots, the helmet). Our flat
+colours have no hem pattern: the pattern is in the model's textures (Textures.rar, not in yet); when they come, the
+tunic's texture turns neutral keeping its light and shade.
+
+- **The layer:** his writer (`render_private_frames.FrameWriter.frame`) puts every mesh but the horse, `BR_Tack`,
+  `BR_Reins` and his own legs and feet (`LOWER`) in the rider layer, `body_horse_archer_top`, and his packer
+  (`pack_private_atlas.py`) keeps the horse layer's mask empty. The outfit is one object, so the whole tunic lands in
+  the rider layer's mask; so does the saddle shield (not in his horse kit). Note for the layer split (held for the
+  author): in the rider layer the far half of the skirt, his legs in the outfit and, at facing 1, the back of the
+  saddle shield draw over the horse, which the game draws first. The reviews draw both layers together.
+- **The mask pass** (`render_review.py ... layer` and `... mask`): the gallop's and the shot's picks in the rider
+  layer only, as his atlas renders them (team colour neutral) and as the team-mask ID pass (the `team_colour`
+  materials white, all else black, flat, as his `team_mask.py`; "now" is his own pass). `test_atlas.py` packs the 16
+  frames of each into a test atlas with his `team_mask_pixels.from_id` (red at 0.76 where the ID is white) and a
+  manifest; `teammask/` compiles `runtime/units/checks/TeamMaskChecks.cs` unchanged and runs it on both.
+- **TeamMaskChecks:** now 9,303 red pixels, new 6,881; both PASS (the mask pages agree with their manifests). New is
+  lower: most of the tunic is under the mail; its sleeves, collar and hem show, with the shield's face.
 
 ## The Chi-Rho shield: `chi_rho_shield.py`
 
@@ -73,7 +109,8 @@ Where he carries it (the author decides from the sheet):
   down, the hand straight on the forearm), a render-time wrap of `Actions.melee_pose` for that arm only; his reins
   then run to that fist. His own checks on it: arms reach, left wrist 0 deg, spear/rider 0.
 
-Shield crossings (triangle pairs, worst over every pose of each state):
+Shield crossings (triangle pairs, worst over every pose of each state; the walk and the death from 5d3325d, before
+the parting):
 
 | State | Poses | Horse | Tack and reins | Rider | Quiver, case, bow, spear |
 |---|---|---|---|---|---|
@@ -90,27 +127,27 @@ lower edge 5 to 7 cm below the ground line, hidden by the horse in the game's vi
 
 His private atlas's camera, pivot and 57.37 px/m; his atlas renders in Workbench (`render_private_frames.py`,
 "a rough Workbench art pass"), so each frame is shown as now (Workbench), new (Workbench) and new (Cycles, where
-the metal reads). New is the variant `shield`: the outfit, the cavalry bow and the shield. The atlas's "ride" block
-is the gallop; the walk is his mounted builder's review gait. The sheet adds the shield alone (red and blue, close
-up and at game scale), where he carries it, and gallop phase 1 and melee phase 8 from his left in red and in blue.
+the metal reads). New is the variant `shield`: the outfit, the cavalry bow and the shield, the team colour in red.
+The atlas's "ride" block is the gallop. The sheet: the rider close up from the front, the back and three-quarters
+(from above, as the game's camera, so the parting shows over the saddle); the team colour in red and in blue
+(gallop phase 1 and shot phase 20, facings 3 and 5) with the TeamMaskChecks counts; the shield alone and where he
+carries it; the gallop, the shot and the melee at game scale. The walk and the death are left out of this sheet.
 
-Crossings of the draped skirt (triangle pairs), at the rendered poses (variant `shield`, every pose draped in turn):
+Crossings of the draped skirt with the parting (triangle pairs; variant `shield`, every pose draped in turn):
 
-| Pose | Skirt / horse | Skirt / tack |
+| State | At the sheet's phases: horse; tack | Every pose: horse; tack |
 |---|---|---|
-| Gallop, phases 1 and 5 | 0 | 39, 47 |
-| Walk, phases 1 and 5 | 0 | 34, 67 |
-| Standing shot, phases 20 and 22 (chest turned) | 0 | 83, 77 |
-| Melee, phases 4 and 8 | 0 | 62, 71 |
-| Death: 6 (rearing), 12, 24 | 0 | 85, 0, 0 |
+| Gallop (32 poses) | phases 1 and 5: 0, 0; 49, 48 | 3 in one pose, else 0; 23 to 114 |
+| Standing shot (32) | phases 20 and 22: 0, 0; 79, 85 | 3 and 4 in two poses, else 0; 61 to 103 |
+| Melee (18) | phases 4 and 8: 0, 0; 79, 36 | 0; 31 to 86 |
 
-Before the drape the skirt crossed the horse by about 140 pairs and the tack by about 540. The skirt/tack counts
-move by tens between runs of the same pose (the push follows the nearest face, and near-ties flip with the scene's
-turn), so read them as a range.
+Before the parting (5d3325d), at the same phases: horse 0; tack 39 and 47, 83 and 77, 62 and 71. Before the drape
+the skirt crossed the horse by about 140 pairs and the tack by about 540. The skirt/tack counts move by tens between
+runs of the same pose (the push follows the nearest face, and near-ties flip with the scene's turn), so read them as
+a range.
 
 Open for the author's OK: textures (Textures.rar), the skirt's swing, the atlas's layer split (the draped skirt
-lies on the horse; the shield at the saddle goes with the horse), the credits. DESIGN.md now has the tunic and
-sleeves team-coloured ("Yes to the tunic and sleeves having team color"); the review does not tint them yet.
+lies on the horse; the saddle shield rides the horse but lands in the rider layer), the credits.
 
 ## Commands
 
@@ -119,10 +156,15 @@ From the repository root, one Blender process at a time:
 ```powershell
 $base = "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"
 pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/prepare_warrior.py prepare_warrior
-foreach ($m in "ride", "walk", "shot", "death") { foreach ($v in "shield", "now") {
-    pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/render_review.py "review_${m}_$v" $m $v } }
+foreach ($m in "ride", "shot") { foreach ($v in "shield", "now") { foreach ($k in "beauty", "layer", "mask") {
+    pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/render_review.py "review_${m}_${v}_$k" $m $v $k } } }
 pwsh -File art/horse/blender.ps1 $base art/border_rider_warrior/render_review.py review_lone_shield lone shield
+py -3 art/border_rider_warrior/test_atlas.py
+$w = "art/border_rider_warrior/_work/review"
+dotnet run -c Release --project art/border_rider_warrior/teammask -- "$w/now/test_atlas/body_horse_archer_top" `
+    "$w/shield/test_atlas/body_horse_archer_top" | Tee-Object "$w/teammask.txt"
 py -3 art/border_rider_warrior/compose_review.py
 ```
 
-The variant `new` (the outfit and the bow without the shield) still renders; the sheet uses `shield`.
+The walk and the death still render (`walk`, `death`); the variant `new` (the outfit and the bow without the shield)
+too; the sheet uses `shield`.

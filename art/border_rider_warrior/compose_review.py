@@ -1,10 +1,13 @@
 """Compose the review sheet review/border_rider_warrior_review.png from render_review.py's frames (system Python with
-Pillow, from the repository root):  py -3 art/border_rider_warrior/compose_review.py
+Pillow, from the repository root, after test_atlas.py and TeamMaskChecks, whose output is _work/review/teammask.txt):
+  py -3 art/border_rider_warrior/compose_review.py
 
-Each picked frame at game scale in facings 1, 3, 5 and 7, as three rows: now (Workbench, as his atlas renders), new
-(Workbench) and new (Cycles, so the metal reads), new being the warrior outfit with the cavalry bow and the Chi-Rho
-shield (render_review.py's variant "shield"); each group of cells cropped to what the three show, then enlarged by
-nearest neighbour. The close-ups of the rider and of the shield come first, then the shield in red and in blue."""
+The rider close up from the front, the back and three-quarters; the team colour in red and in blue with the
+TeamMaskChecks counts; the Chi-Rho shield; then each picked frame at game scale in facings 1, 3, 5 and 7, as three
+rows: now (Workbench, as his atlas renders), new (Workbench) and new (Cycles, so the metal reads), new being the
+warrior outfit with the cavalry bow and the Chi-Rho shield (render_review.py's variant "shield"); each group of cells
+cropped to what the three show, then enlarged by nearest neighbour."""
+import re
 import sys
 from pathlib import Path
 
@@ -20,32 +23,50 @@ FACINGS = (1, 3, 5, 7)
 NEW = "shield"
 ROWS = (("now", "workbench", ["now", "Workbench", "(his atlas)"]), (NEW, "workbench", ["new", "Workbench"]),
         (NEW, "cycles", ["new", "Cycles"]))
-STATES = (("ride", (1, 5), "gallop (the atlas's ride)", "gallop", 2), ("walk", (1, 5), "walk", "walk", 2),
-          ("shot", (20, 22), "standing shot", "shot", 2),
-          ("melee", (4, 8), "melee (the spear), the shield on his left arm", "melee", 2),
-          ("death", (6, 12, 24), "death, the fall", "death", 1))
-TINTED = (("ride", 1, "gallop phase 1"), ("melee", 8, "melee phase 8"))
-TITLE = "Border Rider in den4ikk669's Warrior outfit, with the cavalry recurve bow and the Chi-Rho shield: review (not in his atlas)"
+STATES = (("ride", (1, 5), "gallop (the atlas's ride)", "gallop", 2), ("shot", (20, 22), "standing shot", "shot", 2),
+          ("melee", (4, 8), "melee (the spear), the shield on his left arm", "melee", 2))
+TINTED = (("ride", 1, "gallop phase 1"), ("shot", 20, "shot phase 20"))
+TINT_FACINGS = (3, 5)
+
+
+def teammask():
+    """TeamMaskChecks' result per variant from _work/review/teammask.txt: (red pixels, PASS or FAIL)."""
+    out, verdict = {}, None
+    for line in (WORK / "teammask.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith(("PASS ", "FAIL ")):
+            verdict = line[:4]
+        m = re.match(r"RESULT (.+): team colour in (\d+) pixels", line)
+        if m:
+            variant = Path(m.group(1)).parts[-3]
+            out[variant] = (int(m.group(2)), verdict)
+    return out
+
+
+MASK = teammask()
+TITLE = ("Border Rider in den4ikk669's Warrior outfit, with the cavalry recurve bow, the Chi-Rho shield and team colour: "
+         "review (not in his atlas)")
 NOTES = [
     "The author: \"I downloaded a Warrior OBJ file I was wondering if we could use (minus the spear and shield) for the Border Rider\". The model is CGTrader's "
-    "\"Warrior medieval knight holding shield and sword\" by den4ikk669 (Royalty Free, No AI);",
-    "its OBJ has no spear or shield. Fitted to the rider's rig by varangian-gear's method (joints to bone targets, weights from his body, inverse skinning). "
-    "Flat colours from the preview until Textures.rar arrives.",
-    "His face shows: the model's own head, beard and hood ride his Head bone (his own head is hidden under them). The model's open hands are left out: "
-    "his own hands keep the grips.",
-    "The mail and the tunic are split front and back below the crotch, each half on its own thigh, and each frame they are pushed clear of the horse, "
-    "the tack, his trousers and the ground and smoothed (semi-rigid).",
-    "The cavalry recurve bow (art/shared_gear/recurve_bow, 1.05 m) replaces his bow, its string over the recurves. His atlas renders in Workbench, "
-    "so the metal only reads in the Cycles rows.",
-    "The Chi-Rho shield is our own model (chi_rho_shield.py): 0.56 m, the face in team colour (neutral in the atlas's colour pass, marked in the mask), "
-    "the Chi-Rho in gold, an iron rim and boss.",
-    "Shown in red (the game's palette 1) and, in the team colour block, blue (palette 2). Riding, shooting and falling it hangs from the back of the saddle "
-    "on the horse's left haunch,",
-    "behind his leg and the bow case (his back is taken by the slung spear). In the death the horse falls on its left side, onto it. In melee he takes it "
-    "on his left forearm:",
-    "his reins fist, which sits in front of his belly in Sol's melee (the shield would cut through him there), is held out at his left side instead "
-    "(a render-time change to that arm only).",
-    "Sol's files are only read: his builders pose every frame; the outfit, the shield and that arm are render-time overrides in art/border_rider_warrior/.",
+    "\"Warrior medieval knight holding shield and sword\" by den4ikk669 (Royalty Free, No AI),",
+    "fitted to the rider's rig by varangian-gear's method; flat colours from the preview until Textures.rar arrives. His face shows (the model's head, beard and "
+    "hood ride his Head bone); his own hands keep the grips.",
+    "Beard and moustache black (\"can we make his beard black instead of blonde\"). The model has no eyebrows of its own mesh: they are in its textures, "
+    "which are not in yet.",
+    "The parting (\"a parting down the middle of his armor? and a gap in the skirt\"): the mail and the red tunic under it are split front and back from "
+    "the belt and open into a riding slit, 22 cm at the hem,",
+    "so each half hangs either side of the saddle; each frame the skirt is pushed clear of the horse, the tack and the ground (semi-rigid; its swing waits "
+    "for the author).",
+    "Team colour (\"Yes to the tunic and sleeves having team color\"): the tunic's skirt, hem and sleeves, and the shield's face. In the atlas they are "
+    "neutral (albedo 0.67) and red in the team mask",
+    "of his rider layer, body_horse_archer_top (his packer keeps the horse layer's mask empty). Shown here in red (the game's palette 1) and, in the team "
+    "colour block, in blue (palette 2). TeamMaskChecks:",
+    f"now {MASK['now'][0]:,} red pixels ({MASK['now'][1]}), new {MASK[NEW][0]:,} ({MASK[NEW][1]}), on test atlases of the 16 gallop and shot frames below.",
+    "The Chi-Rho shield is our own model (chi_rho_shield.py), 0.56 m, a gold Chi-Rho, iron rim and boss. Riding and shooting it hangs from the back of "
+    "the saddle on the horse's left haunch,",
+    "behind his leg and the bow case (his back is taken by the slung spear); in melee it is on his left forearm, his reins fist held out at his left side "
+    "for it (a render-time change to that arm).",
+    "The cavalry recurve bow (art/shared_gear/recurve_bow, 1.05 m) replaces his bow. His atlas renders in Workbench, so the metal only reads in the Cycles "
+    "rows. Sol's files are only read.",
 ]
 
 
@@ -81,12 +102,27 @@ def block(state, phases, heading, short, scale):
 
 
 def close_block():
-    shots = (("now", "workbench", "front", "now, Workbench"), (NEW, "workbench", "front", "new, Workbench"),
-             (NEW, "cycles", "front", "new, Cycles"), (NEW, "cycles", "3q", "new, Cycles, three-quarter"),
-             (NEW, "cycles", "3q_left", "new, Cycles, from his left"))
-    cells = [sheet.cell(WORK / v / e / f"close_{n}.png", 1, sheet.BG_3Q, None) for v, e, n, _l in shots]
-    return sheet._compose([(["the rider", "gallop phase 1", "close-up"], cells, [s[3] for s in shots])],
-                          "the rider close up (gallop phase 1)")
+    rows = []
+    for engine, label, shots in (("workbench", "Workbench", (("now", "front", "now, front"), (NEW, "front", "new, front"),
+                                                           (NEW, "back", "new, back"), (NEW, "3q", "new, three-quarter"))),
+                                 ("cycles", "Cycles", ((NEW, "front", "new, front"), (NEW, "back", "new, back"),
+                                                       (NEW, "3q", "new, three-quarter"), (NEW, "3q_left", "new, from his left")))):
+        cells = [sheet.cell(WORK / v / engine / f"close_{n}.png", 1, sheet.BG_3Q, None) for v, n, _l in shots]
+        rows.append((["the rider", "gallop phase 1", label], cells, [s[2] for s in shots]))
+    return sheet._compose(rows, "the rider close up (gallop phase 1): the black beard, the parting in the mail and the tunic, "
+                                "the team-coloured tunic (red)")
+
+
+def tint_block():
+    """The same frames with the team colour (the tunic, the shield) in red and in blue, from the front and his left."""
+    rows = []
+    for state, p, label in TINTED:
+        for engine, name in (("workbench", "Workbench"), ("cycles", "Cycles")):
+            paths = [WORK / NEW / engine / f"{state}_{p:02d}_f{f}{s}.png" for f in TINT_FACINGS for s in ("", "_blue")]
+            cells = [game_cell(im, 2) for im in crop_group(paths)]
+            rows.append(([label, name], cells, [f"facing {f}, {t}" for f in TINT_FACINGS for t in ("red", "blue")]))
+    return sheet._compose(rows, f"team colour: the tunic and the shield in red (palette 1) and blue (palette 2); 57.37 px/m, 2x. "
+                                f"TeamMaskChecks: now {MASK['now'][0]:,}, new {MASK[NEW][0]:,} red pixels (rider layer)")
 
 
 def shield_block():
@@ -106,19 +142,8 @@ def shield_block():
                           "the Chi-Rho shield: 0.56 m, gold Chi-Rho on the team colour, iron rim and boss")
 
 
-def tint_block():
-    """The same frames with the shield in red and in blue, from his left (facing 5)."""
-    rows = []
-    for state, p, label in TINTED:
-        names = [f"{state}_{p:02d}_f5{s}.png" for s in ("", "_blue")]
-        paths = [WORK / NEW / e / n for e in ("workbench", "cycles") for n in names]
-        cells = [game_cell(im, 2) for im in crop_group(paths)]
-        rows.append(([label, "facing 5", "(his left)"], cells, ["red, Workbench", "blue, Workbench", "red, Cycles", "blue, Cycles"]))
-    return sheet._compose(rows, "team colour: the shield's face in red (the game's palette 1) and in blue (palette 2); 57.37 px/m, 2x")
-
-
 def main():
-    parts = [close_block(), shield_block(), tint_block()] + [block(*s) for s in STATES]
+    parts = [close_block(), tint_block(), shield_block()] + [block(*s) for s in STATES]
     probe = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     head_h = 46 + 20 * len(NOTES) + 10
     width = max([p.width for p in parts] + [sheet.PAD * 2 + int(probe.textlength(TITLE, font=sheet.F_TITLE))]

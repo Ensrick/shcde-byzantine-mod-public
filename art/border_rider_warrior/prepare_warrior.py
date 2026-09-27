@@ -16,13 +16,16 @@ spear and shield are not in it. Run on the uniform-scale base (only read; never 
 3. The weights: the rider's body in the model's stance; each vertex takes the nearest posed body point's weights
    within the limb of its nearest posed bone (hands left out: their weight goes to the forearm); smoothed along the
    mesh; pieces smaller than RIGID_SPAN move rigidly.
-4. The skirt, for riding: the mail and the tunic are split front and back below the crotch (SPLIT), each half on its
-   own thigh only, the thigh's share falling toward the hem to SKIRT_THIGH (the rest to the pelvis) so it hangs
-   rather than following the thigh forward. Its vertices carry "Warrior_Skirt" (0 at the belt, 1 at the hem): the
-   share warrior.py moves when it drapes the skirt over the saddle, the horse and the ground each frame.
+4. The skirt, for riding: the mail and the tunic are split front and back below the saddle's fork (SPLIT), each
+   half on its own thigh only, the thigh's share falling toward the hem to SKIRT_THIGH (the rest to the pelvis) so
+   it hangs rather than following the thigh forward. The split opens into a riding slit (SLIT): each half's middle
+   drawn toward its own side, the tunic's gap wider than the mail's. Its vertices carry "Warrior_Skirt" (0 at the
+   belt, 1 at the hem): the share warrior.py moves when it drapes the skirt over the saddle, the horse and the ground
+   each frame.
 5. The model's open hands are left out: the rider's own hands take the grips.
-Materials: flat colours sampled from the preview (COLOURS; the textures are not yet downloaded). The metal is at the
-night's standard: polished steel on the helmet, the coat standard on the mail, Cycles' base at half its brightness.
+Materials: flat colours sampled from the preview (COLOURS; the textures are not yet downloaded), the tunic neutral and
+marked team colour (TEAM). The metal is at the night's standard: polished steel on the helmet, the coat standard on the
+mail, Cycles' base at half its brightness.
 """
 
 import json
@@ -75,22 +78,36 @@ RIGID_SPAN = 0.15                                            # pieces smaller th
 # when he raises an arm; the sleeves and strips, further out, follow it)
 BODY_ONLY_X = 0.17
 SMOOTH = (12, 0.5)                                           # weight smoothing: iterations, share
-# the skirt, the model's frame: split front and back below `crotch` (the faces across the middle), for the mail and the
-# tunic; it runs from the belt to the hem; the thigh's share at the hem
-SPLIT = {"crotch": 0.88, "roles": ("mail", "tunic")}
+# the skirt, the model's frame: split front and back below `top` (the faces across the middle), for the mail and the
+# tunic: from the belt, so when he sits the parting runs from his lap over the saddle's fork (it began at the crotch,
+# 0.88, until the author asked for the parting; from 1.0 the pommel hid it); it runs from the belt to the hem; the
+# thigh's share at the hem
+SPLIT = {"top": 1.06, "roles": ("mail", "tunic")}
 SEAM_X = 1e-4                                                # m: the seam lies on the middle (x = 0)
 SKIRT = {"belt": 1.06, "hem": 0.58, "roles": ("mail", "tunic")}
 SKIRT_THIGH = 0.45
+# the riding slit (the author, 2026-09-27: "a parting down the middle of his armor ... and a gap in the skirt"): below
+# the split's top each half's middle is drawn toward its own side, so the split opens front and back, the mail and the
+# tunic under it alike (a wider gap in the tunic pushed it through the mail): half the gap (m); fully open this far
+# below the top; fading out this far from the middle
+SLIT = {"half": {"mail": 0.11, "tunic": 0.11}, "ramp": 0.06, "fall": 0.24}
+# the tunic's middle under the mail's torso (|x| below this, z between these): never seen, and in the mounted poses it
+# pushed through the mail's chest and belly (patches of team colour on the mail); left out
+TUNIC_UNDER_MAIL = {"x": 0.20, "z": (1.10, 1.48)}
 WRAPS_ABOVE = 0.14                                           # the boot piece: leg wraps above this height (m), boot below
-# (sRGB colour, metallic, roughness, Cycles tone) per role, sampled from the preview (NOTES)
-COLOURS = {"tunic": ((115, 50, 45), 0.0, 0.8, 1.0), "head": ((195, 151, 140), 0.0, 0.6, 1.0),
+# (sRGB colour, metallic, roughness, Cycles tone) per role, sampled from the preview (NOTES); the tunic (its skirt, hem
+# and sleeves) is team colour (the author, 2026-09-27: "Yes to the tunic and sleeves having team color"): neutral,
+# albedo 0.67, its material marked team_colour; the beard and moustache black ("can we make his beard black instead of
+# blonde"), a little lifted and glossy so they read as hair
+TEAM = ("tunic",)
+COLOURS = {"tunic": ((214, 214, 214), 0.0, 0.8, 1.0), "head": ((195, 151, 140), 0.0, 0.6, 1.0),
            "mail": ((150, 154, 162), 0.6, 0.45, 0.5), "eye": ((88, 96, 104), 0.0, 0.4, 1.0),
            "helmet": ((160, 170, 178), 0.9, 0.3, 0.5), "trousers": ((89, 86, 58), 0.0, 0.8, 1.0),
            "belt": ((84, 78, 82), 0.0, 0.6, 1.0), "harness": ((134, 92, 85), 0.0, 0.6, 1.0),
            "boot": ((70, 52, 47), 0.0, 0.6, 1.0), "wraps": ((130, 118, 108), 0.0, 0.9, 1.0),
            "hood": ((109, 77, 66), 0.0, 0.8, 1.0), "shoulder": ((124, 85, 75), 0.0, 0.6, 1.0),
            "buckle": ((150, 150, 155), 0.9, 0.3, 0.5), "bracer": ((76, 69, 70), 0.0, 0.6, 1.0),
-           "beard": ((181, 159, 94), 0.0, 0.9, 1.0), "strips": ((124, 85, 75), 0.0, 0.6, 1.0)}
+           "beard": ((48, 42, 38), 0.0, 0.55, 1.0), "strips": ((124, 85, 75), 0.0, 0.6, 1.0)}
 
 
 def linear(c):
@@ -313,6 +330,8 @@ def material(role):
     mat.diffuse_color = (*base, 1.0)
     mat.metallic, mat.roughness = metallic, rough
     mat["gear_model"] = KEY
+    if role in TEAM:
+        mat["team_colour"] = 1.0
     return mat
 
 
@@ -380,14 +399,31 @@ def main():
         if r == "boot" and pts[ix, 2].mean() > WRAPS_ABOVE:
             r = "wraps"
         f[layer] = role_ix.get(r, role_ix["strips"])
-    seam = [e for e in bm.edges if all(vrole[v.index] in SPLIT["roles"] and abs(v.co.x) < SEAM_X for v in e.verts)
-            and 0.5 * (e.verts[0].co.z + e.verts[1].co.z) < SPLIT["crotch"]]
+    low, high = TUNIC_UNDER_MAIL["z"]
+    hidden = [f for f in bm.faces if vrole[f.verts[0][src_layer]] == "tunic"
+              and abs(f.calc_center_median().x) < TUNIC_UNDER_MAIL["x"] and low < f.calc_center_median().z < high]
+    report["tunic_faces_left_out_under_the_mail"] = len(hidden)
+    bmesh.ops.delete(bm, geom=hidden, context="FACES")
+    # the skirt's faces that cross the middle (two at the mail's front) are cut on it first, so the split runs through;
+    # a vertex the cut makes takes its source from its nearest end
+    faces = [f for f in bm.faces if vrole[f.verts[0][src_layer]] in SPLIT["roles"] and f.calc_center_median().z < SPLIT["top"]]
+    geom = list({g for f in faces for g in (*f.edges, *f.verts)}) + faces
+    cut = bmesh.ops.bisect_plane(bm, geom=geom, plane_co=(0.0, 0.0, 0.0), plane_no=(1.0, 0.0, 0.0), dist=SEAM_X)
+    made = [g for g in cut["geom_cut"]
+            if isinstance(g, bmesh.types.BMVert) and (g.co - Vector(pts[g[src_layer]].tolist())).length > 1e-6]
+    for v in made:
+        ends = [e.other_vert(v) for e in v.link_edges if e.other_vert(v) not in made]
+        v[src_layer] = min(ends, key=lambda u: (u.co - v.co).length)[src_layer]
+    report["skirt_vertices_cut_on_the_middle"] = len(made)
+    seam = [e for e in bm.edges if all(vrole[v[src_layer]] in SPLIT["roles"] and abs(v.co.x) < SEAM_X for v in e.verts)
+            and 0.5 * (e.verts[0].co.z + e.verts[1].co.z) < SPLIT["top"]]
     report["skirt_seam_edges"] = len(seam)
     bmesh.ops.split_edges(bm, edges=seam)
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if vrole[v[src_layer]] == "hand"], context="VERTS")
     bm.verts.ensure_lookup_table()
     source = np.array([v[src_layer] for v in bm.verts])
-    side = np.sign(pts[source, 0])                                  # +1 his left, -1 his right
+    co = np.array([v.co[:] for v in bm.verts])                      # (the cut's vertices lie between their sources)
+    side = np.sign(co[:, 0])                                        # +1 his left, -1 his right
     for v in bm.verts:                                              # the seam's two copies: the side of their faces
         if abs(v.co.x) < SEAM_X and depth[v[src_layer]] > 0.0 and v.link_faces:
             side[v.index] = np.sign(sum(f.calc_center_median().x for f in v.link_faces)) or 1.0
@@ -396,7 +432,17 @@ def main():
     report["hands_left_out_vertices"] = int(len(pts) - len(set(source.tolist())))
     # the skirt's weights: each half on its own thigh, the thigh's share falling to SKIRT_THIGH at the hem, the calf's
     # to the thigh
-    w, depth, pts = w[source], depth[source], pts[source]
+    w, pts = w[source], co
+    depth = np.clip((SKIRT["belt"] - pts[:, 2]) / (SKIRT["belt"] - SKIRT["hem"]), 0.0, 1.0) * \
+        (np.isin(vrole[source], SKIRT["roles"]) & (pts[:, 2] < SKIRT["belt"]))
+    # the riding slit (SLIT), opened in the model's stance before the fit's way back to his rest pose
+    role_v = vrole[source]
+    below = np.clip((SPLIT["top"] - pts[:, 2]) / SLIT["ramp"], 0.0, 1.0)
+    for r, half in SLIT["half"].items():
+        sel = (role_v == r) & (depth > 0.0) & (below > 0.0)
+        fade = np.clip(1.0 - np.abs(pts[sel, 0]) / SLIT["fall"], 0.0, 1.0)
+        pts[sel, 0] += side[sel] * half * below[sel] * fade
+    report["slit"] = SLIT
     pelvis = names.index("pelvis")
     for s, sign in (("l", 1.0), ("r", -1.0)):
         other = "r" if s == "l" else "l"

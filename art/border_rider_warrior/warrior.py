@@ -17,6 +17,7 @@ drape(): the tunic and then the mail below the belt ("Warrior_Skirt", 0 at the b
 horse, the tack, the outfit's own trousers and boots, and the ground (DRAPE), the mail also kept outside the draped
 tunic (LAYER); the pushes are smoothed along the skirt so it moves as one semi-rigid piece; the result is shown on a
 display copy, the skinned outfit hidden from the render.
+tint(team): the tunic (team colour) in a team's colour for the reviews, or neutral for the atlas's colour pass.
 strip() takes it all off before any save (the model's licence forbids passing it on).
 """
 
@@ -281,6 +282,21 @@ def drape(sc, kit, ground=None):
 def crossings():
     """The last drape's triangle pairs: the skirt against the horse and against the tack."""
     return dict(_STATE.get("crossings", {}))
+
+
+def team_materials():
+    """The outfit's team-colour materials (prepare_warrior.TEAM: the tunic, its skirt, hem and sleeves)."""
+    return [m for m in _STATE["source"].data.materials if m is not None and m.get("team_colour")]
+
+
+def tint(team):
+    """The team-colour materials in a team's colour as the game's shader shows it (chi_rho_shield.tint_of), or neutral
+    (None: the atlas's colour pass)."""
+    import chi_rho_shield as cs
+    rgb = cs.tint_of(team)
+    for mat in team_materials():
+        mat.diffuse_color = (*rgb, 1.0)
+        mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*rgb, 1.0)
 
 
 def strip():
