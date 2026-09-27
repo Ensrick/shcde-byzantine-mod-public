@@ -1,5 +1,14 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.18 (2026-09-27)
+
+- Icon Bearer art rebuilt in metal brass (carrier-measure's atlas from icon-helper's 31d946b): a
+  polished brass helmet, a softer brass coat that no longer blows out to white, and the procedural
+  spathion. 1,344 frames + 256 in-betweens, every block complete (walk, run, idle, the blessing and
+  the three deaths); a new editor button from the new art.
+- No team colour on the Icon Bearer (the checks decode 0 red mask pixels, matching the manifest).
+- No code change.
+
 ## 0.1.17 (2026-09-27)
 
 - Sentinel art rebuilt with the author's downloaded gear (carrier-measure's atlas from
