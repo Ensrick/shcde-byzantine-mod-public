@@ -4,7 +4,7 @@ render_identity_sprites.py lists in each block's frames.json ("gear") every prep
 art/*/gear/_source/prepared/ the block's frames show, with its SHA-256 and its sidecar's key and source. This merges
 the atlas's blocks (one entry per file, the blocks that show it; a file seen in two versions is an error) and adds the
 release registry's key (tools/release/third_party_models.json, the canonical keys: matched by the model's title and
-author, or by "gear key <key>" in the registry's note). Prints the JSON list sources.json's "gear" holds, in the
+author, by "gear key <key>" in the registry's note, or by the gear key itself being a registry key). Prints the JSON list sources.json's "gear" holds, in the
 release gate's format: [{"path", "sha256", "key", "registry", "source", "uses", "blocks"}], [] when the frames show
 no prepared gear (so an empty record differs from an older atlas without one).
 
@@ -29,7 +29,7 @@ def registry_key(entry, registry):
     for key, model in registry.items():
         if f"gear key {entry['key']}" in (model.get("note") or ""):
             return key
-    return None
+    return entry["key"] if entry["key"] in registry else None     # the registry keyed by the gear key itself
 
 
 def merge(raw, blocks):
