@@ -56,11 +56,12 @@ PENNANT_HOIST, PENNANT_FLY = 0.26 * PENNANT_SCALE, 0.48 * PENNANT_SCALE     # 0.
 PENNANT_TIP, PENNANT_RIPPLE = 0.75, 0.025 * PENNANT_SCALE                   # the point's height up the hoist
 PENNANT_AT = 0.40 + PENNANT_HOIST          # the hoist's foot, this far below the lance's tip (its top 0.40 m below)
 # carry poses in the saddle frame (x left, y back, z up): where the fist holds, and the shaft's directions
-# tried (clear of rider and horse, then the straightest wrist, cat_common.calibrate)
+# tried (clear of rider, horse and barding, the panels swinging through both gaits too, then the straightest
+# wrist, cat_common.calibrate)
 CARRY = {"A": (Vector((-0.27, -0.30, 0.28)),                                   # mace upright at the right hip
                [Vector((dx, dy, 1.0)).normalized() for dx in (-0.4, -0.15, 0.1) for dy in (-0.5, -0.2, 0.1)]),
-         "B": (Vector((-0.36, -0.28, 0.40)),                                   # lance upright, butt ahead of the right foot
-               [Vector((dx, dy, 1.0)).normalized() for dx in (-0.03, 0.02, 0.07) for dy in (-0.05, 0.05, 0.12)])}
+         "B": (Vector((-0.36, -0.28, 0.40)),                                   # lance upright, butt by the right foot
+               [Vector((dx, dy, 1.0)).normalized() for dx in (-0.03, 0.02, 0.07) for dy in (-0.16, -0.10, -0.05, 0.05, 0.12)])}
 # the left fist over the pommel, thumb up: its channel axis within 45 deg of straight up
 REIN_FIST = (Vector((0.08, -0.34, 0.27)),
              [Vector((0.0, 0.0, 1.0))] + [Vector((math.cos(math.radians(e)) * math.cos(math.radians(a)),
@@ -990,6 +991,7 @@ class Stage:
         self.calib = out
         ths = [th for _S, th in probes]
         absorbs = (0.0, min(ths), max(ths))
+        swinging = self._gait_skirts()
         for fam in "AB":
             rows = []
             for i, d in enumerate(CARRY[fam][1]):          # each direction's best turn and swivel, then its crossings
@@ -997,12 +999,44 @@ class Stage:
                     self.weapon(S, fam, r, direction=d), fam)) + (r,) for r in ROLLS)
                 out[fam] = {"direction": tuple(round(v, 4) for v in d), "roll": r, "swivel": sw,
                             "wrist_deg": round(wrist, 2), "short": short}
-                rows.append((short, self.weapon_hits(fam, absorbs), wrist, i, dict(out[fam])))
+                hits = self.weapon_hits(fam, absorbs) + self.weapon_skirt_hits(fam, swinging)
+                rows.append((short, hits, wrist, i, dict(out[fam])))
             rows.sort(key=lambda t: t[:4])
             out[fam] = {**rows[0][4], "crossings": rows[0][1]}
         self.sc.horse_rest()
         print("## calibration", out)
         return out
+
+    def _gait_skirts(self):
+        """The skirt swinging through both gaits' loops (gait_physics): per sample the saddle frame, the chest's
+        bounce and a BVH tree of the panels there, for weapon_skirt_hits."""
+        out = []
+        for action in GAIT_ACTIONS:
+            phys = self.gait_physics(action)
+            hps = [self.horse_pose(action, k) for k in range(GAIT_SAMPLES)]
+            saddles = [br.saddle_frame(hp, self.s0, self.torso_rest) for hp in hps]
+            absorb = br.absorb_pitch(saddles)
+            for k, hp in enumerate(hps):
+                self.horse_pose(action, k)
+                self.skirt.show(hp, phys["skirt"][k])
+                bpy.context.view_layer.update()
+                out.append((saddles[k], absorb[k], tree_of([self.skirt.obj])))
+        self.sc.horse_rest()
+        return out
+
+    def weapon_skirt_hits(self, fam, swinging):
+        """Triangle pairs where the weapon, carried as the calibration now stands, crosses the barding's panels as
+        they swing through the gaits (the weapon's own mesh placed per sample; the skirt as _gait_skirts left it)."""
+        obj = self.mace if fam == "A" else self.lance
+        me = obj.data
+        co = np.array([list(v.co) for v in me.vertices])
+        tris = [(p.vertices[0], p.vertices[i], p.vertices[i + 1]) for p in me.polygons for i in range(1, len(p.vertices) - 1)]
+        n = 0
+        for S, th, tree in swinging:
+            w = np.array(self.follow(S, th) @ self.weapon(S, fam, self.calib[fam]["roll"]))
+            placed = co @ w[:3, :3].T + w[:3, 3]
+            n += len(BVHTree.FromPolygons(placed.tolist(), tris, all_triangles=True).overlap(tree))
+        return n
 
     def weapon_hits(self, fam, absorbs=(0.0,)):
         """Triangle pairs where the carried weapon crosses the horse or its barding (at rest) or the rider

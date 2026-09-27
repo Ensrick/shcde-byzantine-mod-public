@@ -84,7 +84,8 @@ Head bone; Sol's outfit is only read:
 (`art/border_rider/data/mounted.json`, imported read only). The fists ride 80 % of the chest's bounce. Reins
 in the left fist over the pommel, thumb up. One solve for all states (`cat_common.calibrate`, stored in
 `data/ride.json`) picks each fist's turn, the weapon's slant and each elbow's swivel: first clear of the rider,
-horse and caparison at rest and at both ends of the bounce, then the straightest wrist.
+horse and caparison at rest and at both ends of the bounce, and of the skirt's panels at every sample of both
+gaits as they swing (`Stage.weapon_skirt_hits`), then the straightest wrist.
 
 ## 1. Walk and gallop
 
@@ -93,17 +94,18 @@ horse and caparison at rest and at both ends of the bounce, then the straightest
 | walk | 0-127 / 720-847, 16 phases + 16 x | `Horse_Walk` | one phase per movement step, 0.8 s cycle |
 | gallop (the Knight's ordinary move) | 128-255 / 848-975, 16 + 16 x | `Horse_Canter`, as `art/horse/README.md` proposes | the same |
 
-Family A carries the mace at the right hip, head up and forward; family B holds the lance upright, its
-butt ahead of the right foot.
+Family A carries the mace at the right hip, head up and forward; family B holds the lance upright, its tip
+9 deg forward and 4 deg in toward the horse, its butt beside the right foot (within 5 cm of it fore
+and aft, 13 cm outside it).
 
 **Checks (`data/ride.json`):**
 
 | Check | Walk | Gallop |
 |---|---|---|
 | Wrists from straight, rein / mace hand (A) | 4.1 / 2.7 deg | 4.6 / 2.6 deg |
-| Wrists from straight, rein / lance hand (B) | 4.1 / 8.2 deg | 4.6 / 8.3 deg |
+| Wrists from straight, rein / lance hand (B) | 4.1 / 4.3 deg | 4.6 / 3.9 deg |
 | Arms short of their targets; feet off the treads | 0 mm | 0 mm |
-| Weapon crossing the horse or barding (A; B) | 0; 0 | 0; 14 (the lance's butt and the right shoulder's panel) |
+| Weapon crossing the horse or barding (A; B) | 0; 0 | 0; 0 (was 14: the lance's butt and the right shoulder's panel) |
 | Weapon crossing the rider (fist left out) or the helmet's point and veil; hands through the veil | 0; 0; 0 | 0; 0; 0 |
 | Horse legs through the skirt, every sample (triangle pairs) | 0 in 32 of 32 | 0 in 32 of 32 |
 | The panels: largest swing from their hang; largest step between samples; the loop's join | 18 deg; 6.5 deg; 0.0 deg | 58 deg; 12.7 deg; 0.0 deg |
@@ -114,8 +116,10 @@ butt ahead of the right foot.
 The rider's legs press the barrel as in the Border Rider's ride. His feet hang over the skirt's upper edge
 and press into it, as a rider's legs press on barding. The skin under the shell that reaches the panels' top
 edges has the shell over it, so no bare skin shows. In the gallop the right shoulder's panel, pushed out by
-the right foreleg, swings into the butt of family B's lance. That needs the lance's butt moved back, or the
-lance made a stop for the panel, before the gallop is re-rendered.
+the right foreleg, swung into the butt of family B's lance (14 triangle pairs). The calibration now checks
+the weapon against the panels swinging through both gaits. That moved the lance's butt back about 11 cm:
+its tip leans 9 deg forward (was 3 deg), and the lance hand's wrist is straighter (4.3 / 3.9 deg, was
+8.2 / 8.3). Family A's calibration is unchanged.
 
 **Review:**
 - `review/cat_walk_sheet.png` and `review/cat_gallop_sheet.png`: families A and B, phases and x frames, the
@@ -124,12 +128,14 @@ lance made a stop for the panel, before the gallop is re-rendered.
   then family B's.
 - `review/cat_barding_compare.png`: the walk's phase 0 before (the short caparison) and after, side by side,
   including the game camera from behind (facing 7).
-- `review/cat_helmet_look.png`: the helmet's point, plume and veil, close up and at game scale.
+- `review/cat_helmet_look.png`: the helmet's point, plume and veil (family A) and the lance's pennon (family
+  B), close up and at game scale.
 
-The walk is rendered with the panels and the helmet; so far that is the only state re-rendered, as a look
-check. The gallop's sheet and movie, the idle's and the celebrate's still show the short caparison without
-the helmet's props until the author has seen the walk. `CAT_GAITS=walk` renders only the walk; both gaits
-are always checked.
+The walk is rendered with the panels, the helmet and the lance's new carry; so far that is the only state
+re-rendered, as a look check. The gallop's sheet and movie, the idle's and the celebrate's still show the
+short caparison without the helmet's props, and family B's lance at its old slant, until the author has seen
+the walk. The idle's and the celebrate's checks below are from those renders. `CAT_GAITS=walk` renders only
+the walk; both gaits are always checked.
 
 ## 2. Idle
 
