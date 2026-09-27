@@ -42,6 +42,7 @@ from bpy.app.handlers import persistent
 from mathutils import Matrix, Quaternion, Vector
 
 import core_common as c                          # noqa: E402  (art/vanguard, on the path through kits)
+import right_hold                                # noqa: E402
 
 TAG = "vanguard_idles"
 GUARD = "Vanguard_Idle_Javelin"                  # Sol's javelin-kit idle; install_guard() writes look 2's in its place
@@ -55,20 +56,30 @@ def uvec(fwd=0.0, right=0.0, up=0.0):
 
 # the relaxed holds, standing (m and directions in his forward, right, up; the palm point relative to the ground under
 # his pelvis): "palm" the grip's centre, "axis" the shaft's direction (the javelin's head, the sword's point),
-# "wrist" the side of the shaft his wrist is on. The javelin's palm is 0.24 m forward and 0.23 m out: at 0.20 and
-# 0.20 its shaft ran through the front of his right thigh (Sol's idle has it forward); here it clears it by 28-36 mm
-HOLDS = {"javelin": {"palm": (0.24, 0.23, 1.00), "axis": (0.08, 0.05, 1.0), "wrist": (-1.0, 0.25, -0.35)},
+# "wrist" the side of the shaft the fist's turn is drawn toward (solve_right). The javelin is held as the Hoplite
+# carries his spear (b2.CARRY, the author-driven standing carry: the forearm a little above level, the shaft upright,
+# the wrist straight): its grip where that carry puts it on Sol's loop B first pose (0.332 m forward, 0.285 m out,
+# 1.165 m up). With the fist by his hip instead, the wrist bent 40 degrees (84 as first built), and at 0.20 m forward
+# and out the shaft ran through the front of his right thigh
+HOLDS = {"javelin": {"palm": (0.332, 0.285, 1.165), "axis": (0.0, 0.0, 1.0), "wrist": (-1.0, 0.25, -0.35)},
          "sword": {"palm": (0.10, 0.25, 0.90), "axis": (0.62, 0.12, -0.78), "wrist": (-0.3, 0.05, 1.0)}}
 DRIFT = 0.006                    # m: the relaxed fist's slow drift over loop B
 # the spin: the javelin's head circles this far off its upright (degrees), while the fist comes this far forward and
-# out (m) and lifts; with the head tipped forward and out the butt swings back and in, and at 18 degrees or more, or
-# with the fist left at his side, the shaft ran through his thigh or his lamellar
+# out (m) and lifts. Its butt circles the other way, low in front of his legs, where the spares' butts come out
+# past the shield: at 18 degrees or more, or with the fist brought forward, it met them (or, from the fist by his
+# hip as first built, his thigh and lamellar)
 SPIN_CONE = 14.0
-SPIN_REACH = (0.12, 0.08, 0.05)  # forward, out, up
+SPIN_REACH = (0.0, 0.08, 0.05)   # forward, out, up
 # how much of the donor swing's motion each region takes: the arm all of it; the spine and neck a third, since the
 # donor's cut comes with a deep crouch that, on his straight legs, folded him forward
 SWING_KEEP = {"arm_r": 1.0, "spine": 0.35, "neck": 0.3}
-_STATE = {"built": {}, "ctx": None}
+# on the swing's way up (phases, 0-based, between SWING_OUT's first pair) and down (its second) the fist comes this far
+# forward and out (m) at most, so the blade clears his hip: turned straight between the rest and the donor's cut,
+# and in the donor's recovery, it passed through it by up to 14 mm
+SWING_CLEAR = (0.15, 0.06)
+SWING_OUT = ((0, 8), (21, 32))
+ELBOW = uvec(fwd=-0.6, right=0.45, up=-0.65).normalized()   # where a relaxed hold's elbow is drawn: back and out
+_STATE = {"built": {}, "ctx": None, "carried": {}}
 
 
 def _ctx():
@@ -103,16 +114,15 @@ def hold_world(ctx, pose, hold):
     return point, rot
 
 
-def solve_right(ctx, pose, point, rot):
-    """`pose` with the right arm solved so the palm grip's centre is at `point` with rotation `rot` (world)."""
-    rig = ctx.rig
-    c.b1.apply_pose(ctx, pose)
-    palm = _palm()
-    wrist = point + rot @ (palm.inverted() @ Vector((0.0, 0.0, 0.0)))
-    hand = rot @ palm.to_3x3().inverted()
-    arm_rot = (rig.matrix_world.to_3x3().inverted() @ hand).to_quaternion()
-    short = c.b1.solve_limb(ctx, c.b1.ARMS["r"], wrist, end_rot=arm_rot, bend_hint=(1.0, 0.3, 0.0))
-    return c.b1.capture(rig), short
+def solve_right(ctx, pose, point, rot, near=None):
+    """`pose` with the right arm holding the grip's centre at `point`, the shaft along rot's Z (world), weapon-led
+    (right_hold): the fist's turn about the shaft, the elbow's swivel and the forearm's twist for the straightest
+    wrist. With no `near` (a first phase), every turn and swivel, the turn drawn to rot's +X (the hold's "wrist"
+    side) and the elbow to ELBOW; after that near the phase before (`near`, right_hold's hold). Returns the pose and
+    the hold."""
+    if near is None:
+        return right_hold.hold_free(ctx, pose, point, rot.col[2], ELBOW, rot.col[0])
+    return right_hold.hold_near(ctx, pose, point, rot.col[2], near)
 
 
 def _sol(name):
@@ -127,22 +137,27 @@ def body_loop(ctx, kit, first=17):
 
 def relaxed(ctx, kit):
     """Loop B relaxed: Sol's loop B body with the right arm in HOLDS[kit], drifting a few mm; 16 poses."""
-    return carried(ctx, kit, 17)
+    return carried(ctx, kit, 17)[0]
 
 
 def carried(ctx, kit, first):
-    """Sol's loop from phase `first` (body_loop) with the right arm in HOLDS[kit], drifting a few mm; 16 poses."""
-    out = []
-    hold = HOLDS[kit]
-    for i, body in enumerate(body_loop(ctx, kit, first)):
-        ang = 2 * math.pi * i / 16
-        drifted = dict(hold)
-        drifted["palm"] = (hold["palm"][0] + DRIFT * math.sin(ang), hold["palm"][1],
-                           hold["palm"][2] + 0.5 * DRIFT * (1.0 - math.cos(ang)))
-        point, rot = hold_world(ctx, body, drifted)
-        pose, _short = solve_right(ctx, body, point, rot)
-        out.append(pose)
-    return out
+    """Sol's loop from phase `first` (body_loop) with the right arm in HOLDS[kit], drifting a few mm: 16 poses and
+    their holds (solve_right), kept for the build."""
+    key = (kit, first)
+    if key not in _STATE["carried"]:
+        out, holds, near = [], [], None
+        hold = HOLDS[kit]
+        for i, body in enumerate(body_loop(ctx, kit, first)):
+            ang = 2 * math.pi * i / 16
+            drifted = dict(hold)
+            drifted["palm"] = (hold["palm"][0] + DRIFT * math.sin(ang), hold["palm"][1],
+                               hold["palm"][2] + 0.5 * DRIFT * (1.0 - math.cos(ang)))
+            point, rot = hold_world(ctx, body, drifted)
+            pose, near = solve_right(ctx, body, point, rot, near)
+            out.append(pose)
+            holds.append(near)
+        _STATE["carried"][key] = (out, holds)
+    return _STATE["carried"][key]
 
 
 def _ease(t):
@@ -152,19 +167,35 @@ def _ease(t):
 
 def keyed_holds(ctx, kit, keys, phases):
     """A clip of `phases` + 1 poses on loop B's body, the right arm through `keys` [(phase, hold)], eased between
-    (the palm point linearly, the rotation by slerp) in the pelvis's frame at each phase."""
+    (the palm point linearly, the rotation by slerp) in the pelvis's frame at each phase. Its first and last poses
+    are loop B's first. Each phase's arm is solved near the one before (solve_right) both ways, from the first
+    pose forward and from the last backward, and the two eased into each other over the clip, so the arm leaves
+    that pose and comes home to it without a jump."""
     bodies = body_loop(ctx, kit)
-    out = []
-    for i in range(phases + 1):
+    loop, holds = carried(ctx, kit, 17)
+    targets = {}
+    for i in range(1, phases):
         body = bodies[i % 16]
         a = max((k for k in keys if k[0] <= i), key=lambda k: k[0])
         b = min((k for k in keys if k[0] >= i), key=lambda k: k[0])
         t = 0.0 if b[0] == a[0] else _ease((i - a[0]) / (b[0] - a[0]))
         pa, ra = hold_world(ctx, body, a[1])
         pb, rb = hold_world(ctx, body, b[1])
-        q = ra.to_quaternion().slerp(rb.to_quaternion(), t)
-        pose, _short = solve_right(ctx, body, pa.lerp(pb, t), q.to_matrix())
+        targets[i] = (body, pa.lerp(pb, t), ra.to_quaternion().slerp(rb.to_quaternion(), t).to_matrix())
+    ways = []
+    for order in (range(1, phases), range(phases - 1, 0, -1)):
+        near, solved = holds[0], {}
+        for i in order:
+            solved[i], near = solve_right(ctx, *targets[i], near)
+        ways.append(solved)
+    out = [loop[0]]
+    for i in range(1, phases):
+        w = _ease(i / phases)
+        pose = dict(ways[0][i])
+        for n in c.b1.ARMS["r"]:
+            pose[n] = (ways[0][i][n][0].slerp(ways[1][i][n][0], w), pose[n][1])
         out.append(pose)
+    out.append(loop[0])
     return out
 
 
@@ -184,8 +215,8 @@ def _turned(hold, spin_deg, cone_deg=0.0, phase_deg=0.0, lift=0.0, fwd=0.0, out=
 
 
 def spin(ctx):
-    """The javelin spin, 16 phases: the fist comes a little forward, out and up (SPIN_REACH) and twirls the javelin
-    from the wrist, its head drawing one and a half circles SPIN_CONE degrees round the upright, and sets it back."""
+    """The javelin spin, 16 phases: the fist comes a little out and up (SPIN_REACH) and twirls the javelin from the
+    wrist, its head drawing one and a half circles SPIN_CONE degrees round the upright, and sets it back."""
     hold = HOLDS["javelin"]
     keys = [(0, hold)]
     reach_fwd, reach_out, lift = SPIN_REACH
@@ -199,13 +230,14 @@ def spin(ctx):
 
 
 def glance(ctx):
-    """Glance at the sword, 32 phases: he lifts the blade to level in front of him (phases 1-10), turns it flat to
-    look along it (10-14), holds it (14-18), turns it back (18-22) and lowers it to his side (22-33); his head
-    turns to the blade by phase 8 and back by phase 31."""
+    """Glance at the sword, 32 phases: he lifts the blade to level in front of him (phases 1-10), tips its point up
+    to look along it (10-16) and back (16-22), and lowers it to his side (22-33); his head turns to the blade by
+    phase 8 and back by phase 31. (Turning the blade flat in the fist, as first built, bent his wrist past 110
+    degrees; the weapon-led hold turns the fist for a straight wrist.)"""
     hold = HOLDS["sword"]
     up = {"palm": (0.30, 0.22, 1.10), "axis": (0.85, -0.25, 0.25), "wrist": (-0.4, 0.2, -0.8)}
-    turned = _turned(up, 70.0)
-    keys = [(0, hold), (9, up), (13, turned), (17, turned), (21, up), (32, hold)]
+    peer = {"palm": (0.28, 0.20, 1.14), "axis": (0.75, -0.35, 0.55), "wrist": (-0.4, 0.2, -0.8)}
+    keys = [(0, hold), (9, up), (15, peer), (21, up), (32, hold)]
     poses = keyed_holds(ctx, "sword", keys, 32)
     return look_at_blade(ctx, poses, [(0, 0.0), (7, 1.0), (23, 1.0), (30, 0.0), (32, 0.0)])
 
@@ -258,9 +290,21 @@ def swing(ctx):
         for n in upper:
             q = base[n][0].slerp(src[n][0], w * SWING_KEEP[c.b1.REGION[n]])
             pose[n] = (q, base[n][1])
+        for a, b in SWING_OUT:                      # the sword brought out in front on its way up and down
+            if a < i < b:
+                pose = _brought_out(ctx, pose, math.sin(math.pi * (i - a) / (b - a)))
         out.append(pose)
     c.b1.apply_pose(ctx, out[0])
     return out
+
+
+def _brought_out(ctx, pose, k):
+    """`pose` with the right fist moved SWING_CLEAR (forward, out) times k, the hand turning with the forearm."""
+    rig = ctx.rig
+    c.b1.apply_pose(ctx, pose)
+    target = rig.matrix_world @ rig.pose.bones["hand_r"].head + uvec(fwd=SWING_CLEAR[0] * k, right=SWING_CLEAR[1] * k)
+    c.b1.solve_limb(ctx, c.b1.ARMS["r"], target)
+    return c.b1.capture(rig)
 
 
 def _write(ctx, name, poses, javelin):
@@ -317,7 +361,7 @@ def install_guard():
     kept = (rig.animation_data.action, rig.animation_data.action_slot) if rig.animation_data else (None, None)
     frame = bpy.context.scene.frame_current
     strip_guard()
-    poses = carried(ctx, "javelin", 1) + carried(ctx, "javelin", 17)
+    poses = carried(ctx, "javelin", 1)[0] + carried(ctx, "javelin", 17)[0]
     sol = bpy.data.actions[GUARD]
     n = int(round(sol.frame_range[1]))              # Sol's: 32 phases and the closure
     sol.name = GUARD + "_Sol"

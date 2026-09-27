@@ -3,9 +3,9 @@ run is in: VANGUARD_LOOK=1 renders "now", VANGUARD_LOOK=2 "new", into art/vangua
 <now|new>.json listing them. All his gear on, the shield in palette 1 ("sample"); nothing is saved.
 
   - game scale (the sprite camera, 57.37 px/m): the idle's guard (A01) from his right, the front and his left; the
-    walk (phase 4); the throw from the front at phases 1 (the guard), 4, 8, 12 (cocked), 16, 20 (the release), 24,
-    28 and 32; the sword thrust (12); the backward death (14) in the 3-javelin kit; the idle front in the
-    2-javelin kit (one spare), the 1-javelin kit (none) and the sword kit;
+    walk (phase 4); every phase of the throw from the front and from his right, with where the javelin's grip and
+    point fall in each frame (<now|new>.json "javelin"); the sword thrust (12); the backward death (14) in the
+    3-javelin kit; the idle front in the 2-javelin kit (one spare), the 1-javelin kit (none) and the sword kit;
   - close up, on a camera of its own (the same lights): the waist (the lamellar's new edge, the belt and the
     skirt) front, side and back, the javelins, spares and shield hidden; his right arm and leg (the sleeves and
     trousers) and his lower legs (the trousers and boots), the javelin hidden; the shield hand's grip seen from
@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 import bpy
+from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
@@ -44,7 +45,7 @@ GAME = (("idle_front", "Vanguard_Idle_Javelin", 1, 3, 3), ("idle_side", "Vanguar
         ("thrust_12", "Vanguard_Sword_Thrust", 12, 0, 3), ("death_back_14", "death:back", 14, 3, 3),
         ("kit2_idle", "Vanguard_Idle_Javelin", 1, 2, 3), ("kit1_idle", "Vanguard_Idle_Javelin", 1, 1, 3),
         ("sword_idle", "Vanguard_Idle_Sword", 1, 0, 3)) + tuple(
-    (f"throw_{p:02d}", "Vanguard_Throw", p, 3, 3) for p in (1, 4, 8, 12, 16, 20, 24, 28, 32))
+    (f"throw_{p:02d}_f{f}", "Vanguard_Throw", p, 3, f) for f in (3, 1) for p in range(1, 33))
 SIZE = 480                                   # px, the close-ups' square
 
 
@@ -109,9 +110,17 @@ def main():
         scene.camera = cam.cam
         return render(WORK / f"{tag}.png")
 
+    out["javelin"] = {}
     for tag, action, frame, javelins, facing in GAME:
         pose(action, frame, javelins)
         out["game"][tag] = game(tag, facing)
+        if tag.startswith("throw_"):                 # where the javelin lies in the frame: its grip and its point
+            m = c.JAVELIN.matrix_world
+            ends = {}
+            for end, z in (("grip", 0.0), ("point", 0.95)):
+                u, v, _depth = world_to_camera_view(scene, cam.cam, m @ Vector((0.0, 0.0, z)))
+                ends[end] = [round(u * cam.W, 1), round((1.0 - v) * cam.H, 1)]
+            out["javelin"][tag] = ends
     # close-ups on a camera of their own, square, the same lights
     close = gk.ensure_camera("Look2_Close_Cam")
     scene.render.resolution_x = scene.render.resolution_y = SIZE

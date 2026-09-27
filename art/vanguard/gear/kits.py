@@ -20,7 +20,9 @@ hand whenever he has one, the rest in the shield hand, the sword when he has non
     return from his recovery to the ready hold, so the throw loops and hands back to the idle without a pop
     (the right hand is empty after the release; the next javelin is in it when the idle comes back). The
     javelin rides the right fist from phase 1 to the release (throw_path); the shield hand keeps the kit's
-    spares throughout (spares(); slot A is no longer used); there is no throw at 0;
+    spares throughout (spares(); slot A is no longer used); there is no throw at 0. In look 2 the right arm
+    aims the javelin along his forward from the cock to the release, the point leading (aim_arm; Sol's let it
+    go pointing backward), and its flight keeps the point first;
   - the sword attacks: the sword kit only (the author: melee always with the sword);
   - the deaths: each of Sol's three in every kit (death()). Sol built the arrow death in the javelin kit's
     guard and the back and forward deaths in the sword kit's; the other guard of each is built here the way
@@ -49,6 +51,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import core_common as c  # noqa: E402
 import b2_common as b2  # noqa: E402  (on the path through core_common)
+import right_hold  # noqa: E402
 from vanguard_gear import KITS, LOOK  # noqa: E402,F401  (kit: javelins)
 SOCKET = HERE / "bundle_socket.json"
 GRIP = HERE / "grip_socket.json"             # look 2: the spares through the shield hand's fist (fit_grip.py)
@@ -57,6 +60,11 @@ THROW_PATH = "Vanguard_Throw_Javelin_Path"
 READY = ("Vanguard_Idle_Javelin", 1)          # the ready hold the throw starts from and returns to
 OPEN, RETURN = (1, 12), (23, 32)               # the phases blended from and back to it; 13-23 are Sol's
 RELEASE_PHASE = 20
+# look 2 (the lead, 2026-09-27): from the cock to the release the javelin points at the target, the point leading.
+# Sol's throw held it pointing to his left at the cock and let it go pointing backward (NOTES.md, "The aimed throw")
+AIM = Vector((0.0, -0.98, -0.18)).normalized()   # his flight line (build_vanguard.py): his forward, 10 deg down
+COCK = 12
+FOLLOW = 28                 # after the release, the arm's change fades into Sol's follow-through and recovery by here
 TAG = "vanguard_kits"
 # build_deaths.py's: the ground, the phases each prop leaves the hand and falls over, and its gear
 GROUND = 0.006
@@ -166,10 +174,63 @@ def _blend(a, b, t):
     return {n: (a[n][0].slerp(b[n][0], t), a[n][1].lerp(b[n][1], t)) for n in a}
 
 
+def aim_arm(ctx, poses, sol):
+    """Look 2: the throw's right arm held weapon-led (right_hold: the fist's turn about the shaft, the elbow's swivel
+    and the forearm's twist for the straightest wrist) so the javelin points along AIM from the cock (12) to the
+    release (20), the fist on Sol's path: the cock over every turn and swivel, each later phase near the one
+    before. The opening (2-11) is arm-led (b2.arm_led): the upper arm and forearm turn from the guard's directions
+    to the cock's, eased as the body is, and the forearm's twist and a wrist swing within the grip's 8 degrees
+    stand the shaft as near as they can to its way from upright to AIM (right_hold.between). After the release
+    the arm's change fades into Sol's follow-through and recovery by FOLLOW. Returns the poses and a report per
+    solved phase."""
+    rig = ctx.rig
+    arm = c.b1.ARMS["r"]
+
+    def note(p, got, point, planned):
+        axis = got["socket"].to_3x3().col[2]
+        report[p] = {k: got[k] for k in ("wrist_deg", "twist_deg", "elbow_bend_deg", "short_mm", "arm_in_body")}
+        report[p].update(point_off_aim_deg=round(math.degrees(axis.angle(AIM)), 2),
+                         point_off_planned_deg=round(math.degrees(axis.angle(planned)), 2),
+                         grip_miss_mm=round((got["socket"].translation - point).length * 1000, 1))
+
+    c.b1.apply_pose(ctx, poses[0])
+    guard = right_hold.socket(rig)
+    out, report, near = list(poses), {}, None
+    for p in range(COCK, RELEASE_PHASE + 1):         # the cock, the draw and the release
+        c.b1.apply_pose(ctx, sol[p - 1])
+        point = right_hold.socket(rig).translation.copy()
+        if near is None:
+            out[p - 1], near = right_hold.hold_free(ctx, poses[p - 1], point, AIM, right_hold.elbow_dir(rig),
+                                                    Vector((0.0, 0.0, 1.0)), weight=0.0)
+            cock = near
+        else:
+            out[p - 1], near = right_hold.hold_near(ctx, poses[p - 1], point, AIM, near)
+        note(p, near, point, AIM)
+    (gu, gf, gt), (cu, cf, ct) = right_hold.arm_dirs(ctx, poses[0]), right_hold.arm_dirs(ctx, out[COCK - 1])
+    for p in range(2, COCK):                         # the opening, arm-led
+        t = _smooth((p - 1) / (COCK - 1))
+        planned = right_hold.between(guard.to_3x3(), cock["socket"].to_3x3(), t).col[2]
+        out[p - 1], got = right_hold.arm_led(ctx, poses[p - 1], gu.slerp(cu, t), gf.slerp(cf, t), gt + (ct - gt) * t,
+                                             planned)
+        got.update(elbow_bend_deg=round(math.degrees(gu.slerp(cu, t).angle(gf.slerp(cf, t))), 1), short_mm=0.0,
+                   arm_in_body=None)
+        note(p, got, got["socket"].translation, planned)
+    for p in range(RELEASE_PHASE + 1, FOLLOW):       # after the release, back into Sol's
+        f = 1.0 - _smooth((p - RELEASE_PHASE) / (FOLLOW - RELEASE_PHASE))
+        out[p - 1] = dict(out[p - 1])
+        for n in arm:
+            change = sol[RELEASE_PHASE - 1][n][0].inverted() @ out[RELEASE_PHASE - 1][n][0]
+            if change.w < 0:
+                change.negate()
+            out[p - 1][n] = (out[p - 1][n][0] @ Quaternion().slerp(change, f), out[p - 1][n][1])
+    return out, report
+
+
 def throw_action():
     """Sol's throw from and back to the ready hold (the module's notes): phases 1-12 blend the idle's first pose
     into his phase 12, 13-23 are his, 24-32 blend his recovery into the ready hold; the right hand keeps the B3
-    grip keys throughout, as his. Written in place of his (renamed <name>_Sol until any save)."""
+    grip keys throughout, as his. In look 2 the right arm aims the javelin (aim_arm). Written in place of his
+    (renamed <name>_Sol until any save)."""
     kept = _keep_rig()
     ctx = _ctx()
     sol_action = _sol(THROW)
@@ -183,6 +244,9 @@ def throw_action():
         elif phase > RETURN[0]:
             pose = _blend(pose, ready, _smooth((phase - RETURN[0]) / (RETURN[1] - RETURN[0])))
         poses.append(pose)
+    _STATE["aim"] = None
+    if LOOK == "2":
+        poses, _STATE["aim"] = aim_arm(ctx, poses, sol)
     sol_action.name = THROW + "_Sol"
     action = c.b1.write_action(ctx, THROW, list(range(1, 33)), poses)
     action.use_fake_user = False
@@ -194,7 +258,9 @@ def throw_action():
 
 def throw_path():
     """The thrown javelin in the right fist (the B3 palm socket) from phase 1 to its release at RELEASE_PHASE on the
-    rebuilt throw; from the release on, Sol's flight."""
+    rebuilt throw; from the release on, Sol's flight. In look 2 the flight is his line and speed from the aimed
+    release: 0.10 m along AIM at the release and 0.50 m more each phase, the point leading (his own turned the
+    javelin over in the air, from pointing backward at the release to forward by phase 24)."""
     kept = _keep_rig()
     sol = _sol(THROW_PATH)
     sol.name = THROW_PATH + "_Sol"
@@ -205,18 +271,31 @@ def throw_path():
     scene, rig = bpy.context.scene, c.RIG
     c.ac.play(rig, bpy.data.actions[THROW])
     rows = {}
-    for phase in range(1, RELEASE_PHASE):
+    for phase in range(1, RELEASE_PHASE + (1 if LOOK == "2" else 0)):
         scene.frame_set(phase)
         m = c.ROOT.matrix_world.inverted() @ c.sockets.body_socket_world(rig, "hand_r", c.PALM)
         rows[phase] = (m.translation.copy(), m.to_quaternion())
     bag = new.layers[0].strips[0].channelbags[0]
-    prev = Quaternion([bag.fcurves.find("rotation_quaternion", index=i).evaluate(RELEASE_PHASE) for i in range(4)])
-    for phase in range(RELEASE_PHASE - 1, 0, -1):         # quaternion signs continuous into Sol's release
-        q = rows[phase][1]
-        if prev.dot(q) < 0:
-            q.negate()
-        rows[phase] = (rows[phase][0], q)
-        prev = q
+    if LOOK == "2":
+        grip, q = rows[RELEASE_PHASE]
+        aim = c.ROOT.matrix_world.inverted().to_3x3() @ AIM
+        q = (q.to_matrix().col[2].normalized().rotation_difference(aim) @ q).normalized()
+        for phase in range(RELEASE_PHASE, 33):
+            rows[phase] = (grip + aim * (0.10 + 0.50 * (phase - RELEASE_PHASE)), q.copy())
+        prev = rows[1][1]
+        for phase in range(2, 33):                         # quaternion signs continuous from the first phase
+            q = rows[phase][1]
+            if prev.dot(q) < 0:
+                q.negate()
+            prev = q
+    else:
+        prev = Quaternion([bag.fcurves.find("rotation_quaternion", index=i).evaluate(RELEASE_PHASE) for i in range(4)])
+        for phase in range(RELEASE_PHASE - 1, 0, -1):     # quaternion signs continuous into Sol's release
+            q = rows[phase][1]
+            if prev.dot(q) < 0:
+                q.negate()
+            rows[phase] = (rows[phase][0], q)
+            prev = q
     for fc in bag.fcurves:
         for kp in fc.keyframe_points:
             phase = int(round(kp.co[0]))

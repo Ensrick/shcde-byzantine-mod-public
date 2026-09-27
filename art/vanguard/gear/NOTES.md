@@ -609,30 +609,38 @@ modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on
   heads. At game scale the tops of the ready javelin and the spares were 5-6 px apart from his right (the three
   stand upright together), 13 from his left and 20 from the front (where spare B hides behind C: 13 px of it show
   to C's 126, so the spares read as one); with the angled spares and that guard, 20-23, 22-27 and 10-15 (the ready
-  javelin parallel to the spares). With the guard below they are 28-29 px apart from his right, 30-36 from his
+  javelin parallel to the spares). With the guard below they are 25-27 px apart from his right, 36-43 from his
   left and 41-46 from the front. The sheet marks the ready javelin red and the spares blue, and names each kit's
   count.
 - **The guard carries the ready javelin at his right side** (`idles.install_guard`; the lead, 2026-09-27: "in the
   guard (loop A), carry the ready javelin at his right side, in the throwing hand, the way loop B does", for the
   author's "at most 2 javelins in his left hand"). The javelin kit's idle, `Vanguard_Idle_Javelin`, is written in
   place of Sol's (his and its javelin path renamed `<name>_Sol` until any save): both loops on his bodies, the right
-  arm in the relaxed hold ([below](#the-relaxed-idles-for-the-authors-review)), so alert and relaxed carry it alike.
-  Its seams: 1.00 degree from loop A into B, 1.12 from B into A, the largest step 1.12. `vanguard_gear.install`
-  writes it before kits, so the throw (`kits.throw_action`) starts from it and returns to it: phase 1 and 32 are
-  the guard's first pose (0.0 degrees). The throw's opening now lifts the javelin from his side, tipping it back
-  and over into Sol's cock at 12 (steps up to 14.3 degrees, a smooth rise and fall); the return is longer than
-  before, its largest step 31.0 degrees (25 to 26, the recovery; Sol's own throw 25.0, the old rebuild 23.9). The
-  javelin stays in the fist to the release and touches nothing before it but the war helmet, at phases 8-15, where
-  Sol's cock and draw carry the shaft through the head (his own helmet was crossed at 8-14); the old opening also
-  crossed spare B at 4-6 (`throw_check_look2.json`). The idle's javelin clears everything by 28.0 mm at least
-  (`idles_check.json`); at the relaxed hold's first place (0.20 m forward and right) its shaft ran through the
-  front of his right thigh.
-- **Found, not changed: where the throw aims the javelin** (`throw_check.json` and `throw_check_look2.json`,
-  "point_off_forward_deg"). Sol's own throw path, and the rebuild that keeps his phases 12-23, hold the point 103
-  degrees off his forward at the cock (to his left), swing it back through the draw (152 at 18) and let it go
-  pointing backward (166 at the release, 20), so it leaves butt first and turns over in flight, pointing forward
-  from 24. Holding it pointed forward from the cock to the release would change his throwing hand's turn or the
-  grip; it is for the lead and the author.
+  arm in the relaxed carry ([below](#the-relaxed-idles-for-the-authors-review): the Hoplite's standing carry, the
+  forearm a little above level, the javelin upright, the wrist within 7 degrees of straight), so alert and relaxed
+  carry it alike. Each loop meets itself within 0.6 degrees, and the two meet within 5.5 (where he turns alert or
+  relaxed). `vanguard_gear.install` writes it before kits, so the throw (`kits.throw_action`) starts from it and
+  returns to it: its phases 1 and 32 are the guard's first pose (0.0 degrees). The idle's javelin clears
+  everything by 34.3 mm at least (`idles_check.json`).
+- **The aimed throw** (`kits.aim_arm`, `right_hold.py`; the lead, 2026-09-27: "a javelin leaving butt-first is a
+  bug": from the cock through the release the javelin points at the target, along his forward, the point leading;
+  the throwing hand's turn and grip changed along Sol's path at render time, his timing kept, with the cock at 12
+  and the release at 20, where the game spawns its javelin). Sol's throw, and the rebuild that kept his phases
+  12-23, held the point 103 degrees off his forward at the cock (to his left), swung it back through the draw and
+  let it go pointing backward (166 degrees at the release), so it left butt first and turned over in the air; from
+  8 to 14 its shaft ran through his helmet (`throw_check.json`, look 1). In look 2 the right arm holds the javelin
+  weapon-led (`right_hold`: the fist's turn about the shaft, the elbow's swivel and the forearm's twist for the
+  straightest wrist; b2_common's arm solve with the power grip's 8 degree standard). From the cock to the release
+  the fist stays on Sol's path and the javelin points along his flight line (his forward, 10 degrees down): 0.0
+  degrees off it from 12 to 32, the wrist within 8.5 degrees, the forearm turned 67-90 degrees. The opening (2-11)
+  is arm-led (`right_hold.arm_led`): the upper arm and forearm turn from the guard's directions to the cock's, the
+  forearm's twist eased between theirs and the wrist within 8 degrees, so the javelin rises from upright at his
+  side and tips forward over his shoulder. After the release the arm's change fades into Sol's follow-through and
+  recovery by phase 28 (`FOLLOW`); the flight is his line and speed from the aimed release (0.10 m along it at 20,
+  0.50 m more a phase), the point leading. Before the release the javelin touches nothing and clears everything
+  by 28.8 mm at least (the old opening crossed spare B at 4-6); the largest step between phases is 26.2 degrees
+  (24 to 25, the recovery; Sol's own 25.0) (`throw_check_look2.json`). The review: `review/look2_throw_sheet.png`,
+  every phase from the front and from his right, now above new, arrowed along the javelin at 12, 16 and 20.
 - **The belt scabbard** (`scabbard.py`, `fit_scabbard.py`, `scabbard_fit.json`). Built at render time for the
   Magpie (from just above its guard to past its point): a flat oval leather body (sRGB 0.28, 0.12, 0.08, apart
   from his other browns) narrowing to a rounded end, a steel locket and chape (`Vanguard_Weapon_Steel`) and a
@@ -665,7 +673,8 @@ modifiers, vertex groups, the helmet shown, no look-2 data), with look 2 back on
 
 The review: `look2_review.ps1` (the renders in both looks, `look2_review.py` and `shafts_review.py`; the team-colour
 test through `render_identity_sprites.py`, `finish_sprites.py`, `build_preview_assets.py` and `teammask/`;
-`compose_look2.py`) writes `review/look2_sheet.png`.
+`compose_look2.py`) writes `review/look2_sheet.png` and `review/look2_throw_sheet.png`. The throw's numbers come from
+`throw_check.py` in each look (`throw_check.json`, `throw_check_look2.json`), which the throw sheet reads.
 
 # The relaxed idles, for the author's review
 
@@ -686,43 +695,58 @@ in the 10 s cooldown after a throw.
 after):
 
 - **Loop B, relaxed** (`Vanguard_Idle_Javelin_Relaxed`, `Vanguard_Idle_Sword_Relaxed`, 16 phases): Sol's loop B
-  (`Vanguard_Idle_<Kit>` phases 17-32: the breathing, the feet planted, the shield arm), with the right arm solved
-  each phase to a hold that rides the pelvis and drifts up to 6 mm over the loop (`HOLDS`, `DRIFT`). In the javelin
-  kit the ready javelin stands at his right side, 5 degrees off upright, the fist by his hip (the grip 0.24 m
-  forward, 0.23 m right, 1.00 m up; at 0.20 and 0.20 the shaft ran through the front of his right thigh, which
-  Sol's idle has forward). Look 2's guard carries it the same way ("The guard carries the ready javelin at his
-  right side", above). In the sword kit the sword points down at his side, 39 degrees forward of straight down (the
-  grip 0.90 m up).
+  (`Vanguard_Idle_<Kit>` phases 17-32: the breathing, the feet planted, the shield arm), with the right arm holding
+  the weapon weapon-led (`solve_right`, `right_hold.py`: the fist's turn about the shaft, the elbow's swivel and
+  the forearm's twist for the straightest wrist) at a hold that rides the pelvis and drifts up to 6 mm over the
+  loop (`HOLDS`, `DRIFT`). In the javelin kit he carries the ready javelin as the Hoplite carries his spear
+  (b2_common's `CARRY`, the author-driven standing carry): upright at his right side, the forearm a little above
+  level, the grip 0.332 m forward, 0.285 m out and 1.165 m up, the wrist within 7 degrees of straight. Look 2's
+  guard carries it the same way ("The guard carries the ready javelin at his right side", above). In the sword
+  kit the sword points down at his side, 39 degrees forward of straight down (the grip 0.90 m up), the wrist
+  turned 39-40 degrees: a straight wrist in the power grip stands the blade across the forearm, so a sword let
+  down at his side from a hanging arm needs the wrist turned. As first built the hand was set straight onto each
+  hold and the wrist bent 84 degrees (javelin) and 92 (sword); with the fist by his hip instead of carried, 40; at
+  0.20 m forward and out the javelin's shaft ran through the front of his right thigh.
 - **The javelin spin** (`Vanguard_Idle_Javelin_Spin`, 16 phases, 2.0 s), hand-animated: over phases 3-15 the fist
-  comes 12 cm forward, 8 cm out and 5 cm up and twirls the javelin from the wrist, its head drawing one and a half
-  circles up to 14 degrees round the upright (`SPIN_CONE`, `SPIN_REACH`), and sets it back. (At 22 degrees with
-  the fist left at his side, as first built, the shaft ran through his lamellar and his thigh; at 18 degrees or
-  more it still met his thigh with the head tipped forward and out.) Its javelin clears everything by 32.2 mm at
-  least (`idles_check.py`, `idles_check.json`).
+  comes 8 cm out and 5 cm up and twirls the javelin from the wrist, its head drawing one and a half circles up to
+  14 degrees round the upright (`SPIN_CONE`, `SPIN_REACH`), and sets it back; the wrist moves within 14 degrees.
+  Its butt circles low in front of his legs, where the spares' butts come out past the shield: at 18 degrees or
+  more, or with the fist brought forward, it met them (and from the fist by his hip, as first built, his thigh
+  and lamellar). Its javelin clears everything by 15.1 mm at least.
 - **A glance at the sword** (`Vanguard_Idle_Sword_Glance`, 32 phases, 4.0 s): he raises the blade before him, point a
-  little up and across (phases 1-10), rolls it 70 degrees to look along it (10-14), holds it (14-18), rolls it back
-  (18-22) and lowers it to his side; his neck and head turn to the blade's middle, fully from phase 8 to 24.
+  little up and across (phases 1-10), tips its point up to look along it (10-16) and back (16-22), and lowers it
+  to his side; his neck and head turn to the blade's middle, fully from phase 8 to 24. The fist's turn follows the
+  straightest wrist (turning the blade flat in the fist, as first built, bent the wrist past 110 degrees): 5-17
+  degrees while the blade is up, the rest's 39 at the ends.
 - **A practice swing** (`Vanguard_Idle_Sword_Swing`, 32 phases, 4.0 s): UAL2's Sword_Regular_A and its recovery
   Sword_Regular_A_Rec, retargeted: from the hold into the cut's first pose (phases 1-7), the cut (7-14), the recovery
   (14-27), back to the hold. The right arm takes all of the donor's motion; the spine, neck and head about a third
   (`SWING_KEEP`: the donor cuts from a deep crouch, which on his straight legs folded him forward); the legs, pelvis
-  and shield arm stay in loop B's.
+  and shield arm stay in loop B's. On the way up (phases 1-9) and down (22-33) the fist comes up to 15 cm forward
+  and 6 cm out (`SWING_CLEAR`, `SWING_OUT`): turned straight between the rest and the cut, and in the donor's
+  recovery, the blade passed through his hip by up to 14 mm.
 - The clips run on loop B's body (clip phase p on loop B's phase p, counted round its 16), so he breathes through
-  them.
+  them. Each phase's arm is solved near the one before, both ways (forward from the first pose and backward from
+  the last), and the two eased into each other over the clip, so the arm leaves loop B's first pose and comes home
+  to it without a jump (solved one way only, the glance's arm came home with a 35 degree step).
+- **The checks** (`idles_check.py`, `idles_check.json`): in every phase of the five actions, the weapon's clearance
+  from everything else he shows (his body and clothes, the helmet, the shield, the spares, the scabbard; its axis
+  every centimetre, less the shaft's 13 mm or the blade's 20, the fist's 9 cm either side left out) and the wrist.
+  The least clearances: loop B with the javelin 34.3 mm, with the sword 29.6; the spin 15.1 (spare C); the
+  glance 27.3; the swing 27.3.
 
 **The seams.** Every clip starts on loop B's first pose, and its last phase leads into that pose as loop B's own last
 phase does. Each action carries a closing frame (17 in the spin, 33 in the glance and the swing) equal to loop B's
 first pose, 0.0 degrees apart (the largest local turn of any bone). That frame is not one of the clip's phases: after
 a clip's 16 or 32 phases the plugin goes straight on with loop B's phase 17, which draws it (IDLE_CLIPS.md holds the
 last phase only when N is not 16 or 32). In the review renders each clip's first and closing frames match loop B's
-first frame within 8 of 255, in at most 25 pixels. The largest turn of any bone between phases: loop B 0.9 degrees
-(javelin) and 0.6 (sword), its own seam included; the spin 16.9 (phases 5 to 6), the glance 25.5 (12 to 13), the
+first frame within 8 of 255, in at most 25 pixels. The largest turn of any bone between phases: loop B 0.6 degrees
+(javelin) and 0.5 (sword), its own seam included; the spin 22.4 (phases 11 to 12), the glance 16.8 (3 to 4), the
 swing 62.7 (9 to 10, in the cut). ByzantineUnits 0.1.23 plays them this way (units-runtime, IDLE_CLIPS.md).
 
-**Loop A** (phases 1-16) stays Sol's on-guard idle for the alert idle and the celebrate in the sword kit; there the
-hand turns 93 degrees between the loops (Sol's loops met within 0.6), and the runtime changes loops only when the
-unit turns alert or relaxed. In the javelin kit look 2's guard carries the javelin as loop B does, so the loops meet
-within 1.12 degrees.
+**Loop A** (phases 1-16) stays Sol's on-guard idle for the alert idle and the celebrate in the sword kit; the arm
+changes between the loops there, and the runtime changes loops only when the unit turns alert or relaxed. In the
+javelin kit look 2's guard carries the javelin as loop B does, and the loops meet within 5.5 degrees.
 
 The review: `idles_review.py` renders every phase in Cycles on the sprite rig (its camera at 57.37 px/m, lights and
 samples) at facings 3 (front), 1 (his right), 5 (his left) and 7 (back), in look 2; `compose_idles.py` writes
@@ -737,7 +761,8 @@ $env:VANGUARD_LOOK = "2"
 # with no names, all five actions (split across runs if it is long)
 blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/idles_review.py -- Vanguard_Idle_Javelin_Relaxed Vanguard_Idle_Javelin_Spin
 py -3 art/vanguard/gear/compose_idles.py
-# the checks: the javelin's clearance in the guard idle and the spin; the throw rebuilt from the guard
+# the checks: the weapons' clearance and the wrist in the idles; the throw rebuilt from the guard and aimed (look 2;
+# with VANGUARD_LOOK=1 the same script checks the throw in the game now, into throw_check.json)
 blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/idles_check.py
 blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/throw_check.py
 ```

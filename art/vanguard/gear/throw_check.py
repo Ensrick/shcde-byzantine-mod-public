@@ -51,10 +51,15 @@ def main():
     ready = c.b1.sample(ctx, bpy.data.actions[kits.READY[0]], [kits.READY[1]])[0]
     steps_new = [pose_diff(new[i], new[(i + 1) % 32]) for i in range(32)]
     steps_sol = [pose_diff(sol[i], sol[(i + 1) % 32]) for i in range(32)]
+    right_arm = set(c.b1.ARMS["r"])
     report = {"ready_hold": list(kits.READY),
               "phase1_vs_ready_deg": pose_diff(new[0], ready), "phase32_vs_ready_deg": pose_diff(new[31], ready),
               "sol_phase1_vs_ready_deg": pose_diff(sol[0], ready),
               "phases_13_23_vs_sol_deg": max(pose_diff(new[i], sol[i]) for i in range(12, 23)),
+              "phases_13_23_vs_sol_but_the_right_arm_deg": max(
+                  pose_diff({n: v for n, v in new[i].items() if n not in right_arm},
+                            {n: v for n, v in sol[i].items() if n not in right_arm}) for i in range(12, 23)),
+              "aim_solve": {str(k): v for k, v in (kits._STATE.get("aim") or {}).items()},
               "largest_step_deg": {"rebuilt": max(steps_new), "sol": max(steps_sol)},
               "step_per_phase_deg": {"rebuilt": steps_new, "sol": steps_sol}}
     # the javelin in the right fist, then Sol's flight
@@ -82,6 +87,23 @@ def main():
     report["javelin_off_the_fist_mm"] = {"to_the_release": max(fist[p] for p in range(1, kits.RELEASE_PHASE)),
                                          "per_phase": fist}
     report["javelin_touches_before_release"] = touches
+    # the shaft's clearance before the release: its axis every cm from the butt to the point, the fist's 9 cm
+    # either side of the grip left out, to every mesh he shows (his arms too), less the shaft's 13 mm radius
+    clear = {}
+    for phase in range(1, kits.RELEASE_PHASE):
+        scene.frame_set(phase)
+        m = c.JAVELIN.matrix_world
+        axis = [m @ Vector((0.0, 0.0, z / 100.0)) for z in range(-76, 96) if abs(z) > 9]
+        worst = (1.0, None)
+        for o in body + [arms] + [s for s in c.SPARES if not s.hide_render]:
+            co, tr = gk.world_mesh(o)
+            bvh = BVHTree.FromPolygons(co.tolist(), tr.tolist(), all_triangles=True)
+            for p in axis:
+                hit = bvh.find_nearest(p, 0.1)
+                if hit[0] is not None and hit[3] - 0.013 < worst[0]:
+                    worst = (hit[3] - 0.013, o.name)
+        clear[phase] = {"mm": round(worst[0] * 1000, 1), "nearest": worst[1]}
+    report["javelin_clearance_before_release"] = {"least_mm": min(v["mm"] for v in clear.values()), "per_phase": clear}
     # where the point (+Z) aims: degrees off his forward (-Y), on this throw's path and on Sol's own
     forward = Vector((0.0, -1.0, 0.0))
     aims = {}
@@ -93,9 +115,15 @@ def main():
             scene.frame_set(phase)
             point = c.JAVELIN.matrix_world.to_3x3() @ Vector((0.0, 0.0, 1.0))
             aims[tag][phase] = round(math.degrees(point.angle(forward)), 1)
+            if tag == "rebuilt":
+                aims.setdefault("rebuilt_off_aim", {})[phase] = round(math.degrees(point.angle(kits.AIM)), 1)
     report["point_off_forward_deg"] = aims
     OUT.write_text(json.dumps(report, indent=1), encoding="utf-8")
-    print("## throw", json.dumps({k: v for k, v in report.items() if k not in ("step_per_phase_deg", "point_off_forward_deg")}))
+    print("## throw", json.dumps({k: v for k, v in report.items()
+                                  if k not in ("step_per_phase_deg", "point_off_forward_deg", "aim_solve",
+                                               "javelin_clearance_before_release")}))
+    print("## clearance", json.dumps(report["javelin_clearance_before_release"]))
+    print("## aim solve", json.dumps(report["aim_solve"]))
     print("## point off forward", json.dumps(report["point_off_forward_deg"]))
 
 

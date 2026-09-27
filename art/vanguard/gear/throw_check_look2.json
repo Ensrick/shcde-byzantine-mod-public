@@ -5,45 +5,238 @@
  ],
  "phase1_vs_ready_deg": 0.0,
  "phase32_vs_ready_deg": 0.0,
- "sol_phase1_vs_ready_deg": 93.83,
- "phases_13_23_vs_sol_deg": 0.04,
+ "sol_phase1_vs_ready_deg": 40.01,
+ "phases_13_23_vs_sol_deg": 120.35,
+ "phases_13_23_vs_sol_but_the_right_arm_deg": 0.04,
+ "aim_solve": {
+  "12": {
+   "wrist_deg": 0.67,
+   "twist_deg": -66.6,
+   "elbow_bend_deg": 106.9,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "13": {
+   "wrist_deg": 0.12,
+   "twist_deg": -70.4,
+   "elbow_bend_deg": 109.4,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "14": {
+   "wrist_deg": 1.97,
+   "twist_deg": -74.2,
+   "elbow_bend_deg": 111.5,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "15": {
+   "wrist_deg": 0.43,
+   "twist_deg": -80.5,
+   "elbow_bend_deg": 113.1,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "16": {
+   "wrist_deg": 1.24,
+   "twist_deg": -85.4,
+   "elbow_bend_deg": 115.3,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "17": {
+   "wrist_deg": 1.88,
+   "twist_deg": -90.0,
+   "elbow_bend_deg": 118.5,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "18": {
+   "wrist_deg": 2.71,
+   "twist_deg": -90.0,
+   "elbow_bend_deg": 122.0,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "19": {
+   "wrist_deg": 5.39,
+   "twist_deg": -90.0,
+   "elbow_bend_deg": 125.2,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "20": {
+   "wrist_deg": 8.49,
+   "twist_deg": -90.0,
+   "elbow_bend_deg": 127.2,
+   "short_mm": 0.0,
+   "arm_in_body": 0.0,
+   "point_off_aim_deg": 0.0,
+   "point_off_planned_deg": 0.0,
+   "grip_miss_mm": 0.0
+  },
+  "2": {
+   "wrist_deg": 6.4,
+   "twist_deg": 20.2,
+   "elbow_bend_deg": 93.3,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 98.06,
+   "point_off_planned_deg": 0.06,
+   "grip_miss_mm": 0.0
+  },
+  "3": {
+   "wrist_deg": 7.91,
+   "twist_deg": 19.6,
+   "elbow_bend_deg": 96.2,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 91.35,
+   "point_off_planned_deg": 1.51,
+   "grip_miss_mm": 0.0
+  },
+  "4": {
+   "wrist_deg": 7.91,
+   "twist_deg": 11.2,
+   "elbow_bend_deg": 100.3,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 86.42,
+   "point_off_planned_deg": 15.24,
+   "grip_miss_mm": 0.0
+  },
+  "5": {
+   "wrist_deg": 7.91,
+   "twist_deg": 0.8,
+   "elbow_bend_deg": 104.9,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 81.66,
+   "point_off_planned_deg": 30.85,
+   "grip_miss_mm": 0.0
+  },
+  "6": {
+   "wrist_deg": 8.0,
+   "twist_deg": -10.7,
+   "elbow_bend_deg": 108.9,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 71.82,
+   "point_off_planned_deg": 42.52,
+   "grip_miss_mm": 0.0
+  },
+  "7": {
+   "wrist_deg": 8.0,
+   "twist_deg": -33.2,
+   "elbow_bend_deg": 111.5,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 50.86,
+   "point_off_planned_deg": 44.87,
+   "grip_miss_mm": 0.0
+  },
+  "8": {
+   "wrist_deg": 8.0,
+   "twist_deg": -46.2,
+   "elbow_bend_deg": 112.3,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 33.83,
+   "point_off_planned_deg": 35.41,
+   "grip_miss_mm": 0.0
+  },
+  "9": {
+   "wrist_deg": 8.0,
+   "twist_deg": -56.6,
+   "elbow_bend_deg": 111.3,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 18.6,
+   "point_off_planned_deg": 20.61,
+   "grip_miss_mm": 0.0
+  },
+  "10": {
+   "wrist_deg": 8.0,
+   "twist_deg": -64.9,
+   "elbow_bend_deg": 109.4,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 7.49,
+   "point_off_planned_deg": 5.62,
+   "grip_miss_mm": 0.0
+  },
+  "11": {
+   "wrist_deg": 4.3,
+   "twist_deg": -66.5,
+   "elbow_bend_deg": 107.7,
+   "short_mm": 0.0,
+   "arm_in_body": null,
+   "point_off_aim_deg": 2.38,
+   "point_off_planned_deg": 0.07,
+   "grip_miss_mm": 0.0
+  }
+ },
  "largest_step_deg": {
-  "rebuilt": 30.95,
+  "rebuilt": 26.15,
   "sol": 25.03
  },
  "step_per_phase_deg": {
   "rebuilt": [
-   2.45,
-   6.71,
-   10.03,
-   12.4,
-   13.82,
-   14.3,
-   13.83,
-   12.41,
-   10.04,
-   6.72,
-   2.45,
-   2.88,
-   2.61,
-   2.68,
-   3.29,
-   4.81,
-   5.79,
-   8.29,
-   11.33,
-   6.68,
-   4.86,
-   4.8,
-   11.85,
-   30.47,
-   30.95,
-   21.91,
-   20.04,
-   18.46,
-   14.56,
-   9.18,
-   3.21,
+   6.37,
+   8.63,
+   9.33,
+   11.3,
+   12.22,
+   22.59,
+   13.07,
+   10.4,
+   8.58,
+   5.15,
+   3.86,
+   4.58,
+   4.32,
+   6.52,
+   5.32,
+   5.62,
+   4.96,
+   9.78,
+   17.1,
+   8.04,
+   15.16,
+   20.62,
+   22.87,
+   26.15,
+   17.49,
+   11.9,
+   12.55,
+   12.59,
+   7.37,
+   3.46,
+   1.33,
    0.0
   ],
   "sol": [
@@ -104,71 +297,127 @@
    "18": 0.0,
    "19": 0.0,
    "20": 100.0,
-   "21": 492.1,
-   "22": 910.3,
-   "23": 1330.5,
-   "24": 1730.9,
-   "25": 2157.6,
-   "26": 2677.0,
-   "27": 3250.6,
-   "28": 3878.9,
-   "29": 4534.7,
-   "30": 5135.3,
-   "31": 5676.0,
-   "32": 6185.2
+   "21": 509.9,
+   "22": 947.8,
+   "23": 1383.0,
+   "24": 1767.0,
+   "25": 2135.6,
+   "26": 2644.4,
+   "27": 3221.9,
+   "28": 3844.9,
+   "29": 4488.6,
+   "30": 5078.3,
+   "31": 5610.1,
+   "32": 6115.1
   }
  },
- "javelin_touches_before_release": {
-  "8": {
-   "Vanguard_War_Helmet": 98
-  },
-  "9": {
-   "Vanguard_War_Helmet": 216
-  },
-  "10": {
-   "Vanguard_War_Helmet": 254
-  },
-  "11": {
-   "Vanguard_War_Helmet": 306
-  },
-  "12": {
-   "Vanguard_War_Helmet": 305
-  },
-  "13": {
-   "Vanguard_War_Helmet": 341
-  },
-  "14": {
-   "Vanguard_War_Helmet": 442
-  },
-  "15": {
-   "Vanguard_War_Helmet": 223
+ "javelin_touches_before_release": {},
+ "javelin_clearance_before_release": {
+  "least_mm": 28.8,
+  "per_phase": {
+   "1": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "2": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "3": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "4": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "5": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "6": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "7": {
+    "mm": 28.8,
+    "nearest": "Vanguard_Kite_Shield"
+   },
+   "8": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "9": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "10": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "11": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "12": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "13": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "14": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "15": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "16": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "17": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "18": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "19": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   }
   }
  },
  "point_off_forward_deg": {
   "rebuilt": {
-   "1": 85.4,
-   "2": 87.3,
-   "3": 92.3,
-   "4": 99.4,
-   "5": 107.3,
-   "6": 114.2,
-   "7": 118.1,
-   "8": 117.7,
-   "9": 113.9,
-   "10": 108.8,
-   "11": 104.5,
-   "12": 102.8,
-   "13": 107.6,
-   "14": 113.3,
-   "15": 119.4,
-   "16": 127.0,
-   "17": 138.4,
-   "18": 151.6,
-   "19": 164.4,
-   "20": 166.3,
-   "21": 122.2,
-   "22": 78.1,
-   "23": 34.0,
+   "1": 90.0,
+   "2": 87.7,
+   "3": 81.0,
+   "4": 76.4,
+   "5": 72.7,
+   "6": 64.6,
+   "7": 46.6,
+   "8": 31.6,
+   "9": 17.6,
+   "10": 6.6,
+   "11": 8.0,
+   "12": 10.4,
+   "13": 10.4,
+   "14": 10.4,
+   "15": 10.4,
+   "16": 10.4,
+   "17": 10.4,
+   "18": 10.4,
+   "19": 10.4,
+   "20": 10.4,
+   "21": 10.4,
+   "22": 10.4,
+   "23": 10.4,
    "24": 10.4,
    "25": 10.4,
    "26": 10.4,
@@ -178,6 +427,40 @@
    "30": 10.4,
    "31": 10.4,
    "32": 10.4
+  },
+  "rebuilt_off_aim": {
+   "1": 100.4,
+   "2": 98.1,
+   "3": 91.4,
+   "4": 86.4,
+   "5": 81.7,
+   "6": 71.8,
+   "7": 50.9,
+   "8": 33.8,
+   "9": 18.6,
+   "10": 7.5,
+   "11": 2.4,
+   "12": 0.0,
+   "13": 0.0,
+   "14": 0.0,
+   "15": 0.0,
+   "16": 0.0,
+   "17": 0.0,
+   "18": 0.0,
+   "19": 0.0,
+   "20": 0.0,
+   "21": 0.0,
+   "22": 0.0,
+   "23": 0.0,
+   "24": 0.0,
+   "25": 0.0,
+   "26": 0.0,
+   "27": 0.0,
+   "28": 0.0,
+   "29": 0.0,
+   "30": 0.0,
+   "31": 0.0,
+   "32": 0.0
   },
   "sol": {
    "1": 90.0,

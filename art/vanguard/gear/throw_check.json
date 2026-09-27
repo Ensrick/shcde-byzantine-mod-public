@@ -7,6 +7,8 @@
  "phase32_vs_ready_deg": 0.0,
  "sol_phase1_vs_ready_deg": 51.41,
  "phases_13_23_vs_sol_deg": 0.04,
+ "phases_13_23_vs_sol_but_the_right_arm_deg": 0.04,
+ "aim_solve": {},
  "largest_step_deg": {
   "rebuilt": 23.94,
   "sol": 25.03
@@ -150,6 +152,87 @@
    "Byzantine_Fitted_Helmet": 52
   }
  },
+ "javelin_clearance_before_release": {
+  "least_mm": -12.8,
+  "per_phase": {
+   "1": {
+    "mm": -0.4,
+    "nearest": "Vanguard_Javelin_Left_C"
+   },
+   "2": {
+    "mm": 2.7,
+    "nearest": "Vanguard_Javelin_Left_C"
+   },
+   "3": {
+    "mm": 4.4,
+    "nearest": "Vanguard_Javelin_Left_B"
+   },
+   "4": {
+    "mm": -6.5,
+    "nearest": "Vanguard_Javelin_Left_B"
+   },
+   "5": {
+    "mm": -10.0,
+    "nearest": "Vanguard_Javelin_Left_B"
+   },
+   "6": {
+    "mm": -11.8,
+    "nearest": "Vanguard_Javelin_Left_B"
+   },
+   "7": {
+    "mm": -0.3,
+    "nearest": "Vanguard_Javelin_Left_B"
+   },
+   "8": {
+    "mm": -6.7,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "9": {
+    "mm": -12.8,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "10": {
+    "mm": -12.7,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "11": {
+    "mm": -11.6,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "12": {
+    "mm": -11.1,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "13": {
+    "mm": -12.7,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "14": {
+    "mm": -9.1,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "15": {
+    "mm": 12.6,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "16": {
+    "mm": 38.8,
+    "nearest": "Byzantine_Fitted_Helmet"
+   },
+   "17": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "18": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   },
+   "19": {
+    "mm": 43.1,
+    "nearest": "Male_Peasant_Arms"
+   }
+  }
+ },
  "point_off_forward_deg": {
   "rebuilt": {
    "1": 92.7,
@@ -184,6 +267,40 @@
    "30": 10.4,
    "31": 10.4,
    "32": 10.4
+  },
+  "rebuilt_off_aim": {
+   "1": 100.2,
+   "2": 100.6,
+   "3": 101.7,
+   "4": 103.2,
+   "5": 104.8,
+   "6": 106.2,
+   "7": 107.1,
+   "8": 107.6,
+   "9": 107.5,
+   "10": 107.1,
+   "11": 106.7,
+   "12": 106.5,
+   "13": 110.4,
+   "14": 115.5,
+   "15": 121.1,
+   "16": 128.1,
+   "17": 138.8,
+   "18": 151.2,
+   "19": 164.8,
+   "20": 175.5,
+   "21": 132.3,
+   "22": 88.2,
+   "23": 44.1,
+   "24": 0.0,
+   "25": 0.0,
+   "26": 0.0,
+   "27": 0.0,
+   "28": 0.0,
+   "29": 0.0,
+   "30": 0.0,
+   "31": 0.0,
+   "32": 0.0
   },
   "sol": {
    "1": 90.0,
