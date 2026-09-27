@@ -1,5 +1,14 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.13 (2026-09-27)
+
+- Border Rider editor button rebuilt by Sol from the shadowed horse atlas (ef0837a;
+  `tools/build_editor_menu_art.py` reproduces it). 0.1.11 had installed it from Sol's working tree;
+  0.1.12, built from the commit, still carried the earlier shadowless button.
+- Varangian voice checks no longer read the WAV masters from outside the build export; from the
+  repo they still compare byte for byte (044a05f, voice-route; checks and README only).
+- No other change.
+
 ## 0.1.12 (2026-09-27)
 
 - Varangian voices, by voice-route (c10ba73): tagged Varangians of the local player speak with
