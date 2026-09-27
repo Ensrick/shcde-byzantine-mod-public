@@ -1,5 +1,22 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.22 (2026-09-27)
+
+- **Tagged Vanguards in the alert idle (state 8) now always draw loop A, in both kits**
+  (`src/SlotRemap.cs`).
+  - Natively, state 8 plays loop B for even unit indices (CARRIER_SKIRMISHER.md, "Which loop
+    plays"). Loop B is now the relaxed posture of state 11, with its clips, so a loop B request in
+    state 8 (1112-1239 or 1368-1495) draws the same step of loop A, 128 slots earlier.
+  - Loop A, the relaxed idle and every other state stay native.
+  - An even-index unit that turns from relaxed to alert on the same image gets loop A through the
+    per-frame re-check, which now covers the Skirmisher's loop B slots.
+- The remap log line names this correction "alert idle" instead of "celebrate".
+- The checks cover:
+  - every state and slot of the Skirmisher file;
+  - state 0 keeping the choice;
+  - the relaxed-to-alert transition with and without a clip playing.
+- Not installed.
+
 ## 0.1.21 (2026-09-27)
 
 - **Occasional relaxed-idle clips for the Vanguard** (`src/RelaxedIdle.cs`, `IDLE_CLIPS.md`).

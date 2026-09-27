@@ -3,7 +3,8 @@ using System;
 namespace ByzantineUnits
 {
     /// <summary>
-    /// Native celebrate requests that miss our authored frames, corrected per carrier file. A remap
+    /// Native requests that miss our authored layout (the celebrates, and the Vanguard's alert idle),
+    /// corrected per carrier file. A remap
     /// of slots that other animations also request is gated on the unit's AI state (see
     /// <see cref="EffectiveState"/>) as well as the slot. The sprite hook still compares the native
     /// slot for its conflict guard; only the art it draws comes from the remapped slot. No Unity
@@ -15,7 +16,11 @@ namespace ByzantineUnits
         public const int KnightCelebrateState = 3;
         /// <summary>CARRIER_ARCHER.md, "Celebrate (state 7)": the Archer's celebrate AI state.</summary>
         public const int ArcherCelebrateState = 7;
-        public const int KnightGm = 44, ArcherGm = 18;
+        /// <summary>CARRIER_SKIRMISHER.md, "Idle (states 8 and 11)": the Skirmisher's alert idle state.</summary>
+        public const int SkirmisherAlertState = 8;
+        /// <summary>Loop A and loop B of each Skirmisher idle kit are 16 phases (128 slots) apart.</summary>
+        public const int SkirmisherLoopOffset = 128;
+        public const int KnightGm = 44, ArcherGm = 18, SkirmisherGm = 212;
 
         /// <summary>
         /// The slot of our atlas to draw for a native request. <paramref name="facing"/> is the
@@ -67,6 +72,14 @@ namespace ByzantineUnits
                     if (hasFrame(nativeSlot - 4)) return nativeSlot - 4;
                 }
             }
+            // Skirmisher (the Vanguard), CARRIER_SKIRMISHER.md "Idle (states 8 and 11)": the alert idle
+            // (state 8) plays loop A for odd unit indices and loop B for even ones (RVA 0x179DE7 and
+            // 0x179DF3). Our loop B is the relaxed posture of state 11, with its clips (RelaxedIdle), so
+            // in state 8 a loop B request (phases 17-32 of either kit) draws the same step of loop A,
+            // 16 phases earlier, and every alert Vanguard stands on guard.
+            if (gm == SkirmisherGm && aiState == SkirmisherAlertState && RelaxedIdle.IsLoopB(nativeSlot, out _, out _) &&
+                hasFrame(nativeSlot - SkirmisherLoopOffset))
+                return nativeSlot - SkirmisherLoopOffset;
             return nativeSlot;
         }
 
@@ -85,10 +98,12 @@ namespace ByzantineUnits
         /// sprite route re-checks such a request whenever the unit's state may have changed, because the game
         /// does not repaint while the image number stays the same (GameMap.addUpdateChimp, noted in
         /// the Expansion mod's HOBILAR_RUNTIME_ROUTE.md): the Knight's last celebrate request 576 is
-        /// also the first melee frame.
+        /// also the first melee frame, and an even-index Skirmisher keeps its loop B image when it
+        /// turns from relaxed (11) to alert (8).
         /// </summary>
         public static bool MayRemap(int gm, int nativeSlot) =>
             (gm == KnightGm && ((nativeSlot >= 481 && nativeSlot <= 576) || (nativeSlot >= 1201 && nativeSlot <= 1296))) ||
-            (gm == ArcherGm && ((nativeSlot >= 640 && nativeSlot <= 643) || (nativeSlot >= 688 && nativeSlot <= 690)));
+            (gm == ArcherGm && ((nativeSlot >= 640 && nativeSlot <= 643) || (nativeSlot >= 688 && nativeSlot <= 690))) ||
+            (gm == SkirmisherGm && RelaxedIdle.IsLoopB(nativeSlot, out _, out _));
     }
 }

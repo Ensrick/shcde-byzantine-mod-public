@@ -24,6 +24,11 @@ So there are three clips: the **javelin spin** for the javelin kit, and **glance
   plays idle loop B: phases 17-32, 5 updates each, so 2 s per pass, ending on its own first pose
   ([CARRIER_SKIRMISHER.md](../../art/hoplite/CARRIER_SKIRMISHER.md), "Idle (states 8 and 11)").
   A clip never plays in the alert idle (8), the celebrate (7) or any other state.
+- **Loop B belongs to the relaxed idle only (from 0.1.22).** Natively the alert idle plays loop B
+  for even unit indices (CARRIER_SKIRMISHER.md, "Which loop plays"). For tagged Vanguards the plugin
+  draws loop A instead in state 8, in both kits (`src/SlotRemap.cs`). So loop B, and every clip, is
+  seen only when the unit is relaxed. That lets loop B be a truly relaxed posture, with the sword
+  pointed down or the javelin lowered, while alert Vanguards stand on guard.
 - **The kit follows the idle block the game asks for.**
   - Javelin kit: while a javelin is in hand (slots 984-1239, cooldown 0).
   - Sword kit: while the cooldown runs (slots 1240-1495).
@@ -56,9 +61,10 @@ same way it scales the native idle.
 - **Facings:** all 8, in the carrier's order: 0 right-back, 1 right, 2 right-front, 3 front,
   4 left-front, 5 left, 6 left-back, 7 back (CARRIER_SKIRMISHER.md, "How a slot is chosen").
 - **Frames:** primary frames only, with no `x` in-betweens.
-- **If the rest pose itself should change:** the author may want the sword kit's rest pose itself to
-  be "sword pointed down at his side". That is a change to the sword kit's loop B (slots 1368-1495),
-  and the sword clips then start and end on that new pose.
+- **If the rest pose itself changes:** hoplite-actions is making loop B a truly relaxed posture,
+  with the sword pointed down and the javelin lowered. That changes loop B's first pose (slots
+  1112-1119 and 1368-1375), and the clips must then start and end on the new pose. Loop A (984-1111,
+  1240-1367) stays the on-guard idle for the alert state and the celebrate.
 
 ## Slot layout
 
@@ -103,6 +109,9 @@ Run with `dotnet checks\bin\Release\net9.0\UnitsChecks.dll <game> <units> <art> 
   - units that relax together start on different passes.
 - Stopping and fallback: alert, celebrate, a kit change or another request stops a clip, while the
   one update a unit spends deciding in state 0 does not. A kit without clips keeps loop B.
+- The alert idle (0.1.22): in state 8 every loop B request of either kit draws loop A, also through
+  state 0, and nothing else moves. A relaxed unit that turns alert on the same image (an even-index
+  unit) goes from loop B or a clip to loop A, and back, through the per-frame re-check.
 - The atlas: each clip is reported as absent, whole (with its phase count) or incomplete (a failure),
   and a slot above 3195 fails the atlas. These were tried on synthetic atlases in a scratch folder.
 

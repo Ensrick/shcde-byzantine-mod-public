@@ -9,7 +9,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-27): version 0.1.21 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-27): version 0.1.22 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -87,7 +87,8 @@ masquerade as gold.
 
 ### Celebrate corrections (src/SlotRemap.cs)
 
-Two carriers ask for celebrate frames that miss our authored layout. Each correction applies only
+Two carriers ask for celebrate frames that miss our authored layout, and the Vanguard's alert idle
+asks for our relaxed loop. Each correction applies only
 to a tagged unit, and where the slots involved are also real slots of other animations, only while
 the unit is in its celebrate state. The conflict guard still compares the native slot.
 
@@ -110,10 +111,17 @@ the unit is in its celebrate state. The conflict guard still compares the native
   requests are moved); until those three frames are rendered, phase 11 of the same pair (684-686)
   stands in. CARRIER_ARCHER.md's list of unrequested slots names 640-642, but its celebrate
   section and the decompile show the end-of-pass request.
+- **Vanguard (Skirmisher, state 8).** This one is not a celebrate. The alert idle plays loop A for
+  odd unit indices and loop B for even ones (`art/hoplite/CARRIER_SKIRMISHER.md`, Idle; RVA
+  `0x179DE7`/`0x179DF3`). Our loop B is the relaxed posture of state 11, with the idle clips below.
+  So in state 8 a loop B request (1112-1239 or 1368-1495) draws the same step of loop A, 128 slots
+  earlier, and every alert Vanguard stands on guard. The relaxed idle and every other state stay
+  native.
 
 The game does not repaint while the image number stays the same (GameMap.addUpdateChimp, noted in
 the Expansion mod's HOBILAR_RUNTIME_ROUTE.md), for example when the Knight's last celebrate
-request 576 becomes the first melee frame 576. So a unit showing a remappable request is checked
+request 576 becomes the first melee frame 576, or an even-index Vanguard turns from relaxed to alert
+on the same loop B image. So a unit showing a remappable request is checked
 again each frame and repainted when its state changes the choice. State 0, where both carriers
 decide their next state, writes no image (ArcherUpdate DEC:183387-183510, KnightUpdate
 DEC:188285-188314), so the state before it keeps owning the image on show; otherwise the end of
@@ -260,7 +268,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.21 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.22 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`

@@ -337,8 +337,23 @@ internal static class Program
                        SlotRemap.ArtSlot(18, 689, SlotRemap.EffectiveState(0, 7), 0, all) == 641;
         Report(carried, "State 0 (deciding, writes no image) keeps the previous state's choice: a cheer's last frame " +
             "stays corrected until the next state paints; melee 576 is still its own");
+        // Skirmisher (the Vanguard): in the alert idle (8) every loop B request draws loop A.
+        bool alert = true;
+        for (int state = 0; state <= 130; state++)
+            for (int slot = 0; slot <= 2427; slot++)
+            {
+                bool loopB = (slot >= 1112 && slot <= 1239) || (slot >= 1368 && slot <= 1495);
+                int expect = state == 8 && loopB ? slot - 128 : slot;
+                alert &= SlotRemap.ArtSlot(212, slot, state, slot & 7, all) == expect &&
+                         SlotRemap.MayRemap(212, slot) == loopB;
+            }
+        Report(alert && SlotRemap.ArtSlot(212, 1112, 8, 0, all) == 984 && SlotRemap.ArtSlot(212, 1495, 8, 7, all) == 1367 &&
+               SlotRemap.ArtSlot(212, 1239, SlotRemap.EffectiveState(0, 8), 7, all) == 1111 &&
+               SlotRemap.ArtSlot(212, 1300, 8, 4, all) == 1300 && SlotRemap.ArtSlot(212, 1112, 8, 0, none) == 1112,
+            "Vanguard alert idle (state 8): every loop B request of either kit (1112-1239, 1368-1495) draws the same step of " +
+            "loop A 128 slots earlier, also through state 0; loop A, the relaxed idle (11) and every other state stay native");
         bool otherFiles = true;
-        foreach (int gm in UnitCatalog.CoveredGms().Where(g => g != 44 && g != 18))
+        foreach (int gm in UnitCatalog.CoveredGms().Where(g => g != 44 && g != 18 && g != 212))
             for (int state = 0; state <= 130; state++)
                 for (int slot = 0; slot <= 2427; slot += 7)
                     otherFiles &= SlotRemap.ArtSlot(gm, slot, state, 0, all) == slot;
@@ -346,9 +361,9 @@ internal static class Program
                SlotRemap.ArtSlot(18, 641, 7, 0, none) == 641,
             "No other sprite file is remapped, and a remap never picks a slot our atlas lacks");
         bool covered = true;
-        foreach (int gm in new[] { 18, 44 })
+        foreach ((int gm, int maxSlot) in new[] { (18, 1751), (44, 1823), (212, 2427) })
             for (int state = 0; state <= 130; state++)
-                for (int slot = 0; slot <= 1823; slot++)
+                for (int slot = 0; slot <= maxSlot; slot++)
                     for (int facing = 0; facing < 8; facing++)
                         covered &= SlotRemap.ArtSlot(gm, slot, state, facing, all) == slot || SlotRemap.MayRemap(gm, slot);
         Report(covered, "Every request a remap can move is one the sprite route re-checks when the AI state or facing changes");
@@ -488,6 +503,28 @@ internal static class Program
         stops &= !alert.IsPlaying && !kitChange.IsPlaying && !walk.IsPlaying;
         Report(stops, "Relaxed idle: alert (8), celebrate (7), a kit change or any other request stops a clip at once; " +
             "the update a unit spends deciding in state 0 keeps it");
+
+        // The sprite hook's order: the state-gated remap first, then a playing clip replaces it.
+        int Compose(RelaxedIdle.State s, int request, int state)
+        {
+            int remapped = SlotRemap.ArtSlot(SlotRemap.SkirmisherGm, request, state, request & 7, _ => true);
+            int clipSlot = RelaxedIdle.ArtSlot(s, clips, lengths, request, state);
+            return clipSlot != request ? clipSlot : remapped;
+        }
+        var still = default(RelaxedIdle.State);
+        int loopBFrame = Request(IdleKit.Javelin, 21, 6);
+        bool transition = SlotRemap.MayRemap(SlotRemap.SkirmisherGm, loopBFrame) &&
+            SlotRemap.MayRemap(SlotRemap.SkirmisherGm, request2) &&
+            Compose(still, loopBFrame, RelaxedIdle.RelaxedState) == loopBFrame &&
+            Compose(still, loopBFrame, 8) == loopBFrame - 128 &&
+            Compose(still, loopBFrame, SlotRemap.EffectiveState(0, 8)) == loopBFrame - 128 &&
+            Compose(t, request2, RelaxedIdle.RelaxedState) == RelaxedIdle.ArtSlot(t, clips, lengths, request2, RelaxedIdle.RelaxedState) &&
+            Compose(t, request2, RelaxedIdle.RelaxedState) > 2427 &&
+            Compose(t, request2, 8) == request2 - 128 &&
+            Compose(t, request2, SlotRemap.EffectiveState(0, RelaxedIdle.RelaxedState)) > 2427;
+        Report(transition, "Vanguard relaxed to alert on the same image (an even-index unit keeps requesting loop B): the " +
+            "drawn slot changes from loop B or a clip to loop A, and back again, and every such request is one the " +
+            "per-frame re-check covers; state 0 keeps whichever was on show");
 
         bool off = true;
         foreach (int[] set in new[] { new[] { 0, 0, 0 }, new[] { 0, 16, 32 } })
