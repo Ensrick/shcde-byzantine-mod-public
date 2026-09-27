@@ -83,6 +83,17 @@ $frames = Join-Path $work $FramesName
 Set-Aside $frames
 & py -3.13 -B (Join-Path $repo 'art\hoplite\sprites\finish_sprites.py') --raw $raw --out $frames --groups @Blocks
 if ($LASTEXITCODE -ne 0) { throw "finish_sprites.py failed ($LASTEXITCODE)" }
+# the earlier atlas goes to out/old/identity_units/<unit>/ first: the packer's own set-aside would put a deeper atlas's
+# (Varangian/<loadout>) under identity_units/old/, where it would read as a unit folder
+$existing = Join-Path (Join-Path $identity $atlasUnit) $spec.file
+if (Test-Path -LiteralPath $existing) {
+    $oldRoot = Join-Path $repo "runtime\preview\out\old\identity_units\$atlasUnit"
+    New-Item -ItemType Directory -Force -Path $oldRoot | Out-Null
+    $n = 1
+    while (Test-Path -LiteralPath (Join-Path $oldRoot "$($spec.file).bak.v$n")) { $n++ }
+    Move-Item -LiteralPath $existing -Destination (Join-Path $oldRoot "$($spec.file).bak.v$n")
+    Write-Host "set aside the earlier atlas as out\old\identity_units\$atlasUnit\$($spec.file).bak.v$n"
+}
 $pack = @('--unit', $atlasUnit, '--replace', $frames, '--max-slot', "$($spec.maxSlot)", '--out', $identity)
 if ($TeamColour) { $pack += @('--preserve-team-colour', '--team-mask-strength', '0.76') }
 & py -3.13 -B (Join-Path $tools 'build_preview_assets.py') @pack
