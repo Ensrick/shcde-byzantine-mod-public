@@ -182,13 +182,19 @@ class ShadowWriter(private.FrameWriter):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--mode", required=True,
-                        choices=("mounted", "idle", "death", "death_arrow", "actions"))
+    modes = ("mounted", "idle", "death", "death_arrow", "actions")
+    parser.add_argument("mode_positional", nargs="?", choices=modes,
+                        help="mode as passed by run_proof.ps1")
+    parser.add_argument("--mode", choices=modes,
+                        help="explicit mode for direct Blender invocation")
     parser.add_argument("--smoke", type=int, metavar="FRAMES",
                         help="stop after this many horse slots; isolate output from production")
     parser.add_argument("--out", type=Path,
                         help="override output directory (normally _work/private_frames/shadow)")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+    args.mode = args.mode or args.mode_positional
+    if not args.mode:
+        parser.error("one mode is required")
     if args.smoke is not None and args.smoke < 1:
         parser.error("--smoke must be positive")
     out = args.out or (HERE / "_work" / "shadow_smoke" / args.mode if args.smoke else

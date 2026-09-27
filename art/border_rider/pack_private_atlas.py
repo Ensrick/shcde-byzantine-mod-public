@@ -7,8 +7,13 @@ the runtime preview format. The horse mask remains neutral; the rider mask
 selects the pale skirt and sleeves from the material-ID pass. The packer
 validates exact carrier slot coverage, common pivot, alpha bounds and pixel
 round-trips. It writes only under _work/private_atlas.
+
+Pass ``--horse-shadowed art/border_rider/_work/private_shadowed/horse`` to pack
+the separate, verified ground-shadow pass under the horse layer. The original
+transparent beauty frames and all rider images remain unchanged.
 """
 
+import argparse
 import json
 import math
 import statistics
@@ -23,6 +28,7 @@ import team_mask_pixels
 HERE = Path(__file__).resolve().parent
 RAW = HERE / "_work" / "private_frames"
 OUT = HERE / "_work" / "private_atlas"
+SHADOWED_HORSE = None
 PAGE = 4096
 PAD = 2
 HEIGHT_ALIGN = 64
@@ -44,7 +50,8 @@ BLOCK_MODE = {"ride": "mounted", "moving_shot": "mounted",
 
 def path_for(entry):
     suffix = "x" if entry["alternate"] else ""
-    return RAW / entry["layer"] / f"{SOURCE[entry['layer']]}-{entry['slot']}{suffix}.png"
+    root = SHADOWED_HORSE if entry["layer"] == "horse" and SHADOWED_HORSE else RAW / entry["layer"]
+    return root / f"{SOURCE[entry['layer']]}-{entry['slot']}{suffix}.png"
 
 
 def layout(items):
@@ -84,6 +91,20 @@ def red_pixel_count(path):
 
 
 def main():
+    global OUT, SHADOWED_HORSE
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--horse-shadowed", type=Path,
+                        help="finished horse PNG folder with all 1552 projected shadows")
+    parser.add_argument("--out", type=Path, default=OUT)
+    args = parser.parse_args()
+    OUT = args.out.resolve()
+    SHADOWED_HORSE = args.horse_shadowed.resolve() if args.horse_shadowed else None
+    if SHADOWED_HORSE:
+        report_path = SHADOWED_HORSE.parent / "finish_report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        assert report["schema"] == "border_rider_shadow_finish/1" and report["frames"] == 1552
+        assert report["alpha"] == 149 and report["supersample"] == 3
+        assert len(list(SHADOWED_HORSE.glob("body_horse_archer-*.png"))) == 1552
     slot_plan.validate()
     camera = {}
     for mode in ("mounted", "idle", "death", "death_arrow", "actions"):
@@ -242,6 +263,8 @@ def main():
             "spriteScale": 1.0,
             "source": {"builder": "art/border_rider/render_private_frames.py",
                        "body": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend"},
+            "shadow": {"method": "posed mesh projected onto ground; black alpha 149/255; 3x union raster"
+                       if SHADOWED_HORSE and layer == "horse" else "none"},
             "framesFrom": dict(sorted(block_counts.items())), "replacements": [],
             "roundTrip": "every source crop re-read identical from composed pages",
             "provisional": True, "installed": False}, indent=1).encode("utf-8"))
@@ -266,7 +289,9 @@ def main():
              "rect_origin": "bottom-left (Unity)", "pages": page_info,
              "sprites": sorted(records, key=lambda r: (r["layer"], r["slot"], r["alternate"])),
              "native_height_comparison": comparison,
-             "team_masks": "rider pale skirt and sleeves, geometry-selected at 0.76 strength; horse neutral"}
+             "team_masks": "rider pale skirt and sleeves, geometry-selected at 0.76 strength; horse neutral",
+             "horse_shadow": "posed-mesh ground silhouette, 149/255 black on horse layer"
+                             if SHADOWED_HORSE else "none"}
     (OUT / "index.json").write_text(json.dumps(index, indent=1), encoding="utf-8")
     print("## PASS exact slots, fixed integer pivot, alpha bounds and pixel round-trips", flush=True)
     for name, values in comparison.items():
