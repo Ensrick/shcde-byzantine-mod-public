@@ -1,5 +1,22 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.8 (2026-09-26)
+
+- Sentinel celebrate: request 643 in state 7 (pair 3's end-of-pass request, also pair 0's phase 1)
+  draws phase 1 of the live facing pair (`r_Direction & 7` halved, as the Expansion mod's Archer
+  route reads it); other states and a missing frame keep 643. A unit showing 643 is repainted
+  when its facing changes.
+- Art picked up from carrier-measure's rebuilds (e12270b): Cataphract with both shared deaths
+  (1,568 frames + 512 in-betweens, every block complete) and Icon Bearer with its three deaths
+  (1,344 frames + 256 in-betweens, every block complete).
+- Dry run only; not installed, not tested in game.
+
+## 0.1.7 (2026-09-26)
+
+- Native-size Byzantine Map Editor troop tab with the Hoplite and Border Rider as external
+  callbacks from ByzantinePreview, by another agent (9e446de, 1783b80); see `EDITOR_MENU.md`.
+  Not installed, not tested in game.
+
 ## 0.1.6 (2026-09-26)
 
 - Icon Bearer art picked up (carrier-measure's brass atlas, `identity_units/IconBearer`, 768

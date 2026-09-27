@@ -18,11 +18,12 @@ namespace ByzantineUnits
         public const int KnightGm = 44, ArcherGm = 18;
 
         /// <summary>
-        /// The slot of our atlas to draw for a native request. <paramref name="hasFrame"/> says
-        /// whether our atlas has a frame at a slot; a remap never picks a slot without one, and an
-        /// unmapped or unmatched request returns the native slot (per-slot fallback as usual).
+        /// The slot of our atlas to draw for a native request. <paramref name="facing"/> is the
+        /// unit's live facing, 0-7. <paramref name="hasFrame"/> says whether our atlas has a frame
+        /// at a slot; a remap never picks a slot without one, and an unmapped or unmatched request
+        /// returns the native slot (per-slot fallback as usual).
         /// </summary>
-        public static int ArtSlot(int gm, int nativeSlot, int aiState, Func<int, bool> hasFrame)
+        public static int ArtSlot(int gm, int nativeSlot, int aiState, int facing, Func<int, bool> hasFrame)
         {
             if (hasFrame == null) throw new ArgumentNullException(nameof(hasFrame));
             // Knight, CARRIER_KNIGHT.md "Celebrate (state 3)" and KnightUpdate case 3 (DEC:188347-188376):
@@ -43,9 +44,18 @@ namespace ByzantineUnits
                 // requested slot. At the end of a pass image = facing / 2 + 0x281, so slot 640 + pair
                 // (640-643): pairs 0-2 would draw stock art there, so they get their phase 1 at 643-645.
                 // That end request is the only native request of 640-642, so the slot alone decides
-                // and no state gate can flicker at the change of state. Pair 3's end request is 643,
-                // the same slot as pair 0's phase 1, so it stays.
+                // and no state gate can flicker at the change of state.
                 if (nativeSlot >= 640 && nativeSlot <= 642 && hasFrame(nativeSlot + 3)) return nativeSlot + 3;
+                // Pair 3's end request is 643, the same slot as pair 0's phase 1, so the slot cannot
+                // tell them apart; in state 7 draw phase 1 of the live facing pair (facing / 2, the
+                // game's own halving), read from r_Direction as the Expansion mod's Archer route does
+                // (runtime-research/PrivateSpriteRuntime.cs, TryReadContext). A unit that turned since
+                // the request also gets the pose of the way it now faces.
+                if (aiState == ArcherCelebrateState && nativeSlot == 643)
+                {
+                    int pair = (facing & 7) / 2;
+                    if (pair > 0 && hasFrame(643 + pair)) return 643 + pair;
+                }
                 // Phase 12 of pairs 1-3 requests 688-690, the first idle frames, which the idles
                 // (states 8 and 11) need, hence the state gate. Those three frames belong at 640-642,
                 // which nothing draws directly once the end-of-pass requests above are moved. Until
@@ -71,14 +81,14 @@ namespace ByzantineUnits
             liveState == 0 ? lastNonZeroState : liveState;
 
         /// <summary>
-        /// True when <see cref="ArtSlot"/> can move this request in some AI state. The sprite route
-        /// re-checks such a request whenever the unit's state may have changed, because the game
+        /// True when <see cref="ArtSlot"/> can move this request in some AI state or facing. The
+        /// sprite route re-checks such a request whenever the unit's state may have changed, because the game
         /// does not repaint while the image number stays the same (GameMap.addUpdateChimp, noted in
         /// the Expansion mod's HOBILAR_RUNTIME_ROUTE.md): the Knight's last celebrate request 576 is
         /// also the first melee frame.
         /// </summary>
         public static bool MayRemap(int gm, int nativeSlot) =>
             (gm == KnightGm && ((nativeSlot >= 481 && nativeSlot <= 576) || (nativeSlot >= 1201 && nativeSlot <= 1296))) ||
-            (gm == ArcherGm && ((nativeSlot >= 640 && nativeSlot <= 642) || (nativeSlot >= 688 && nativeSlot <= 690)));
+            (gm == ArcherGm && ((nativeSlot >= 640 && nativeSlot <= 643) || (nativeSlot >= 688 && nativeSlot <= 690)));
     }
 }

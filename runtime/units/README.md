@@ -7,7 +7,7 @@ places its six units on their stock carriers and draws our art only on the exact
 that way. Units placed with the stock tiles keep stock art, even standing next to ours. Gameplay is
 the carrier's; nothing here changes stats, speech, recruitment or AI.
 
-**Status (2026-09-26): version 0.1.7 is built and offline-checked, and NOT installed.** Nothing has
+**Status (2026-09-26): version 0.1.8 is built and offline-checked, and NOT installed.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -73,7 +73,9 @@ the unit is in its celebrate state. The conflict guard still compares the native
   idle frames. At the end of a pass the game asks for 640 + facing pair, where our atlas has
   nothing, so pairs 0-2 showed stock Archer art; they now draw their own phase 1 (643-645). That
   end request is the only native request of 640-642, so this move needs no state gate. Pair
-  3's end request is 643, which is also pair 0's phase 1, and stays. Phase 12 of pairs 1-3 draws
+  3's end request is 643, which is also pair 0's phase 1, so in state 7 a request for 643 draws
+  phase 1 of the pair the unit faces now (facing / 2, read from `r_Direction` as the Expansion
+  mod's Archer route does, `runtime-research/PrivateSpriteRuntime.cs` TryReadContext). Phase 12 of pairs 1-3 draws
   640-642 when the atlas has frames there (nothing else asks for those slots once the end-of-pass
   requests are moved); until those three frames are rendered, phase 11 of the same pair (684-686)
   stands in. CARRIER_ARCHER.md's list of unrequested slots names 640-642, but its celebrate
@@ -169,7 +171,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.7 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.8 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`.

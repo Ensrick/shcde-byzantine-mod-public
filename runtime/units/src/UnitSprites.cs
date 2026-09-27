@@ -164,7 +164,7 @@ namespace ByzantineUnits
                     Binding binding = pair.Value;
                     if (renderer == null) { staleBindings.Add(renderer); continue; }
                     if (!binding.HasFrame || (uint)binding.File >= (uint)coveredFile.Length || !coveredFile[binding.File]) continue;
-                    route.TryReadTag(binding.UnitId, out _, out UnitVariant variant, out _);
+                    route.TryReadTag(binding.UnitId, out _, out UnitVariant variant, out _, out _);
                     bool shouldDraw = variant != null && variant.File.Gm == binding.File && artByVariant[variant.Index] != null;
                     if (binding.Drawn == shouldDraw && ReferenceEquals(binding.DrawnVariant, shouldDraw ? variant : null)) continue;
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
@@ -239,11 +239,11 @@ namespace ByzantineUnits
             UnitVariant drawn = binding.DrawnVariant;
             VariantArt art = drawn == null ? null : artByVariant[drawn.Index];
             if (route == null || art == null) return false;
-            if (!route.TryReadTag(binding.UnitId, out _, out UnitVariant live, out int aiState) || !ReferenceEquals(live, drawn))
+            if (!route.TryReadTag(binding.UnitId, out _, out UnitVariant live, out int aiState, out int facing) || !ReferenceEquals(live, drawn))
                 return true;
             int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
             if (aiState > 0) binding.LastState = aiState;
-            return SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, art.HasFrameAt) != binding.DrawnArtSlot;
+            return SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt) != binding.DrawnArtSlot;
         }
 
         private static void LogFailure(string operation, Exception ex)
@@ -275,7 +275,7 @@ namespace ByzantineUnits
                 UnitPlacement route = placement;
                 if (route == null) return;
                 bool ghost = false;
-                int aiState = -1;
+                int aiState = -1, facing = 0;
                 UnitVariant armed = route.ArmedVariant;
                 if ((armed != null || binding != null) && IsEditorCursor(renderer))
                 {
@@ -289,7 +289,7 @@ namespace ByzantineUnits
                 }
                 else
                 {
-                    if (binding == null || !route.TryReadTag(binding.UnitId, out _, out variant, out aiState) ||
+                    if (binding == null || !route.TryReadTag(binding.UnitId, out _, out variant, out aiState, out facing) ||
                         variant.File.Gm != file) return;
                 }
                 VariantArt art = artByVariant[variant.Index];
@@ -305,7 +305,7 @@ namespace ByzantineUnits
                     if (aiState > 0) binding.LastState = aiState;
                     aiState = owner;
                 }
-                int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, art.HasFrameAt);
+                int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
                 FrameArt frame = (alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot];
                 if (frame == null)
                 {

@@ -223,19 +223,20 @@ internal static class Program
             {
                 int evenRequest = 8 * phase + 377 + facing, oddRequest = 8 * phase + 1097 + facing;
                 int evenAuthored = 480 + 8 * (phase - 13) + facing, oddAuthored = 1200 + 8 * (phase - 13) + facing;
-                knight &= SlotRemap.ArtSlot(44, evenRequest, 3, all) == evenAuthored &&
-                          SlotRemap.ArtSlot(44, oddRequest, 3, all) == oddAuthored;
+                knight &= SlotRemap.ArtSlot(44, evenRequest, 3, 0, all) == evenAuthored &&
+                          SlotRemap.ArtSlot(44, oddRequest, 3, 0, all) == oddAuthored;
             }
         Report(knight, "Knight celebrate (state 3): all 192 requests (481-576, 1201-1296) draw the authored frame of " +
             "their own phase and facing (480-575, 1200-1295)");
         bool knightGate = true;
         for (int state = 0; state <= 130; state++)
             for (int slot = 0; slot <= 1823; slot++)
-            {
-                int expect = state == 3 && ((slot >= 481 && slot <= 576) || (slot >= 1201 && slot <= 1296)) ? slot - 1 : slot;
-                knightGate &= SlotRemap.ArtSlot(44, slot, state, all) == expect;
-            }
-        Report(knightGate && SlotRemap.ArtSlot(44, 576, 106, all) == 576 && SlotRemap.ArtSlot(44, 1296, 106, all) == 1296,
+                for (int facing = 0; facing < 8; facing += 3)
+                {
+                    int expect = state == 3 && ((slot >= 481 && slot <= 576) || (slot >= 1201 && slot <= 1296)) ? slot - 1 : slot;
+                    knightGate &= SlotRemap.ArtSlot(44, slot, state, facing, all) == expect;
+                }
+        Report(knightGate && SlotRemap.ArtSlot(44, 576, 106, 0, all) == 576 && SlotRemap.ArtSlot(44, 1296, 106, 0, all) == 1296,
             "Knight remap moves only state-3 requests 481-576 and 1201-1296; melee (state 106) keeps its first frames 576 and 1296");
         SlotBlock[] knightBlocks = UnitCatalog.Variants.Single(v => v.Key == "byzantine:cataphract").File.Blocks;
         SlotBlock mace = knightBlocks.Single(b => b.Name == "celebrate, mace"), lance = knightBlocks.Single(b => b.Name == "celebrate, lance");
@@ -249,52 +250,69 @@ internal static class Program
             for (int pair = 0; pair < 4; pair++)
             {
                 int request = 639 + 4 * phase + pair; // during a pass (DEC:183878)
-                archer &= SlotRemap.ArtSlot(18, request, 7, all) == (request <= 687 ? request : request - 48);
+                archer &= SlotRemap.ArtSlot(18, request, 7, 0, all) == (request <= 687 ? request : request - 48);
             }
         Report(archer, "Archer celebrate (state 7) during a pass: requests 643-687 keep the Sentinel frame at the " +
             "requested slot; 688-690 (phase 12, facing pairs 1-3) draw 640-642");
         bool passEnd = true;
-        for (int pair = 0; pair < 3; pair++)
-            passEnd &= SlotRemap.ArtSlot(18, 640 + pair, 7, all) == 643 + pair; // end of a pass (DEC:183873)
-        Report(passEnd && SlotRemap.ArtSlot(18, 643, 7, all) == 643,
-            "Archer celebrate end of pass (640 + pair): pairs 0-2 draw their own phase 1 (643-645) instead of stock art; " +
-            "pair 3's 643 is also pair 0's phase 1 and stays");
+        for (int facing = 0; facing < 8; facing++)
+        {
+            int request = 640 + facing / 2; // end of a pass (DEC:183873)
+            passEnd &= SlotRemap.ArtSlot(18, request, 7, facing, all) == 643 + facing / 2;
+        }
+        Report(passEnd, "Archer celebrate end of pass (640 + facing pair): every facing draws its own pair's phase 1 " +
+            "(643-646), pair 3 (request 643, the same slot as pair 0's phase 1) by the live facing");
+        bool live643 = true;
+        for (int facing = 0; facing < 8; facing++)
+        {
+            live643 &= SlotRemap.ArtSlot(18, 643, 7, facing, all) == 643 + facing / 2 &&
+                       SlotRemap.ArtSlot(18, 643, 7, facing, s => s != 643 + facing / 2) == 643;
+            for (int state = 0; state <= 130; state++)
+                if (state != 7) live643 &= SlotRemap.ArtSlot(18, 643, state, facing, all) == 643;
+        }
+        Report(live643 && SlotRemap.ArtSlot(18, 643, SlotRemap.EffectiveState(0, 7), 7, all) == 646,
+            "Request 643 in state 7 draws phase 1 of the live facing pair (r_Direction / 2); other states keep 643, " +
+            "and a missing frame keeps 643");
         Func<int, bool> asBuilt = s => !(s >= 640 && s <= 642);
-        Report(SlotRemap.ArtSlot(18, 688, 7, asBuilt) == 684 && SlotRemap.ArtSlot(18, 689, 7, asBuilt) == 685 &&
-               SlotRemap.ArtSlot(18, 690, 7, asBuilt) == 686 && SlotRemap.ArtSlot(18, 641, 7, asBuilt) == 644,
+        Report(SlotRemap.ArtSlot(18, 688, 7, 0, asBuilt) == 684 && SlotRemap.ArtSlot(18, 689, 7, 0, asBuilt) == 685 &&
+               SlotRemap.ArtSlot(18, 690, 7, 0, asBuilt) == 686 && SlotRemap.ArtSlot(18, 641, 7, 0, asBuilt) == 644,
             "Without frames at 640-642 (the Sentinel atlas as built), phase 11 of the same facing pair (684-686) stands in for phase 12");
         bool archerGate = true;
         for (int state = 0; state <= 130; state++)
             for (int slot = 0; slot <= 1751; slot++)
-            {
-                int expect = slot >= 640 && slot <= 642 ? slot + 3 : state == 7 && slot >= 688 && slot <= 690 ? slot - 48 : slot;
-                archerGate &= SlotRemap.ArtSlot(18, slot, state, all) == expect;
-            }
-        Report(archerGate && SlotRemap.ArtSlot(18, 688, 8, all) == 688 && SlotRemap.ArtSlot(18, 690, 11, all) == 690,
-            "Archer remap moves 640-642 (requested only at a celebrate pass end) in any state and 688-690 only in " +
-            "state 7; the idles (states 8 and 11) keep 688-690");
+                for (int facing = 0; facing < 8; facing++)
+                {
+                    int expect = slot >= 640 && slot <= 642 ? slot + 3
+                        : state == 7 && slot >= 688 && slot <= 690 ? slot - 48
+                        : state == 7 && slot == 643 ? 643 + facing / 2 : slot;
+                    archerGate &= SlotRemap.ArtSlot(18, slot, state, facing, all) == expect;
+                }
+        Report(archerGate && SlotRemap.ArtSlot(18, 688, 8, 0, all) == 688 && SlotRemap.ArtSlot(18, 690, 11, 0, all) == 690,
+            "Archer remap moves 640-642 (requested only at a celebrate pass end) in any state, and 643 and 688-690 only " +
+            "in state 7; the idles (states 8 and 11) keep 688-690");
         bool carried = SlotRemap.EffectiveState(0, 3) == 3 && SlotRemap.EffectiveState(0, 7) == 7 &&
                        SlotRemap.EffectiveState(1, 3) == 1 && SlotRemap.EffectiveState(106, 3) == 106 &&
                        SlotRemap.EffectiveState(0, 0) == 0 &&
-                       SlotRemap.ArtSlot(44, 576, SlotRemap.EffectiveState(0, 3), all) == 575 &&
-                       SlotRemap.ArtSlot(44, 576, SlotRemap.EffectiveState(106, 3), all) == 576 &&
-                       SlotRemap.ArtSlot(18, 689, SlotRemap.EffectiveState(0, 7), all) == 641;
+                       SlotRemap.ArtSlot(44, 576, SlotRemap.EffectiveState(0, 3), 0, all) == 575 &&
+                       SlotRemap.ArtSlot(44, 576, SlotRemap.EffectiveState(106, 3), 0, all) == 576 &&
+                       SlotRemap.ArtSlot(18, 689, SlotRemap.EffectiveState(0, 7), 0, all) == 641;
         Report(carried, "State 0 (deciding, writes no image) keeps the previous state's choice: a cheer's last frame " +
             "stays corrected until the next state paints; melee 576 is still its own");
         bool otherFiles = true;
         foreach (int gm in UnitCatalog.CoveredGms().Where(g => g != 44 && g != 18))
             for (int state = 0; state <= 130; state++)
                 for (int slot = 0; slot <= 2427; slot += 7)
-                    otherFiles &= SlotRemap.ArtSlot(gm, slot, state, all) == slot;
-        Report(otherFiles && SlotRemap.ArtSlot(44, 500, 3, none) == 500 && SlotRemap.ArtSlot(18, 689, 7, none) == 689 &&
-               SlotRemap.ArtSlot(18, 641, 7, none) == 641,
+                    otherFiles &= SlotRemap.ArtSlot(gm, slot, state, 0, all) == slot;
+        Report(otherFiles && SlotRemap.ArtSlot(44, 500, 3, 0, none) == 500 && SlotRemap.ArtSlot(18, 689, 7, 0, none) == 689 &&
+               SlotRemap.ArtSlot(18, 641, 7, 0, none) == 641,
             "No other sprite file is remapped, and a remap never picks a slot our atlas lacks");
         bool covered = true;
         foreach (int gm in new[] { 18, 44 })
             for (int state = 0; state <= 130; state++)
                 for (int slot = 0; slot <= 1823; slot++)
-                    covered &= SlotRemap.ArtSlot(gm, slot, state, all) == slot || SlotRemap.MayRemap(gm, slot);
-        Report(covered, "Every request a remap can move is one the sprite route re-checks when the AI state changes");
+                    for (int facing = 0; facing < 8; facing++)
+                        covered &= SlotRemap.ArtSlot(gm, slot, state, facing, all) == slot || SlotRemap.MayRemap(gm, slot);
+        Report(covered, "Every request a remap can move is one the sprite route re-checks when the AI state or facing changes");
     }
 
     private static bool Rejects(byte[] data)
@@ -567,10 +585,10 @@ internal static class Program
             "Sprite hook calls the chained original first");
         Report(sprites.Contains("GetGMSprite((GameGM)file, slot, alternateFrame)") && sprites.Contains("if (!ReferenceEquals(renderer.sprite, stock))"),
             "Sprite hook leaves a sprite alone when another mod already changed it");
-        Report(sprites.Contains("!route.TryReadTag(binding.UnitId, out _, out variant, out aiState) ||") &&
+        Report(sprites.Contains("!route.TryReadTag(binding.UnitId, out _, out variant, out aiState, out facing) ||") &&
                sprites.Contains("variant.File.Gm != file) return;") && !sprites.Contains("CHIMP_TYPE"),
             "Sprite hook draws only an exact tag of this file, never by carrier type");
-        Report(sprites.Contains("int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, art.HasFrameAt);") &&
+        Report(sprites.Contains("int artSlot = ghost ? slot : SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);") &&
                sprites.Contains("(alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot]"),
             "Sprite hook draws the remapped slot only for a live tagged unit (never the editor cursor) and guards the native one");
         Report(sprites.Contains("binding.Drawn && SlotRemap.MayRemap(binding.File, binding.Image - 1) && RemapChanged(binding)") &&
