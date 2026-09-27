@@ -36,7 +36,7 @@ IDLES = (
     Idle("varangian_sword_shield", 131, ("identity_units/Varangian/sword_shield/body_swordsman",)),
     Idle("varangian_one_hand_axe", 131, ("identity_units/Varangian/one_hand_axe/body_swordsman",)),
     Idle("icon_bearer", 643, ("identity_units/IconBearer/body_bedouin_healer",)),
-    Idle("fire_siphoner", 643, ("units/FireSiphoner/body_arab_grenadier",)),
+    Idle("fire_siphoner", 643, ("identity_units/FireSiphoner/body_arab_grenadier",)),
 )
 
 

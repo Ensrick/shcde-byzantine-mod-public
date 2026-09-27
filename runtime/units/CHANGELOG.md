@@ -1,5 +1,19 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.20 (2026-09-27)
+
+- The Byzantine tab's unit pictures (`assets\menu_*.png`) are regenerated from the rebuilt art with
+  `tools\build_editor_menu_art.py`, so the tab shows the new gear. Eight pictures change: the
+  Sentinel, Vanguard, Cataphract, the three Varangian loadouts, the Icon Bearer and the Fire
+  Siphoner. The Hoplite's and the Border Rider's come out byte-identical, and the four tab images
+  are unchanged. The offline tab mock (`review\editor_byzantine_tab_mock.png`) is redrawn from
+  them.
+- The script now reads the Fire Siphoner from `identity_units\FireSiphoner`, the atlas the
+  installer uses since 0.1.19.
+- The pictures are stills, so the team-coloured parts show their untinted grey: the Vanguard's
+  shield face and the Cataphract's plume.
+- No code change.
+
 ## 0.1.19 (2026-09-27)
 
 - Fire Siphoner art rebuilt in metal brass (carrier-measure's atlas from icon-helper's ee02fc2,
