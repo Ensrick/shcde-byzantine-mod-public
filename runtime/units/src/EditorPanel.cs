@@ -199,7 +199,10 @@ namespace ByzantineUnits
             button.Opacity = available ? 1f : 0.45f;
             var stack = new StackPanel { Orientation = Orientation.Vertical, HorizontalAlignment = HorizontalAlignment.Center };
             ImageSource icon = available ? LoadIcon(variant) : null;
-            if (icon != null) stack.Children.Add(new Image { Source = icon, Width = 40, Height = 26, Stretch = Stretch.Uniform });
+            // Two 9 pt lines need about 24 px, so a two-line name gets a smaller picture.
+            bool twoLines = variant.Label.IndexOf('\n') >= 0;
+            if (icon != null)
+                stack.Children.Add(new Image { Source = icon, Width = 40, Height = twoLines ? 22 : 30, Stretch = Stretch.Uniform });
             stack.Children.Add(new TextBlock
             {
                 Text = variant.Label, FontSize = icon != null ? 9 : 10, Width = ButtonWidth - 4,

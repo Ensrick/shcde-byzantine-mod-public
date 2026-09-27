@@ -1,5 +1,11 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.1 (2026-09-26)
+
+- Editor buttons: a two-line name (Fire Siphoner, Icon Bearer, the Varangian loadouts) gets a
+  22 px picture instead of 26 px, so both lines fit in the 50 px button. Not installed, not tested
+  in game.
+
 ## 0.1.0 (2026-09-26)
 
 - New plugin `ByzantineUnits`, separate from ByzantinePreview: exact-identity Map Editor route

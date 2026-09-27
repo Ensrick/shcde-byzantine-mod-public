@@ -6,7 +6,7 @@ that place these units on their stock carriers and draws our art only on the exa
 that way. Units placed with the stock tiles keep stock art, even standing next to ours. Gameplay is
 the carrier's; nothing here changes stats, speech, recruitment or AI.
 
-**Status (2026-09-26): version 0.1.0 is built and offline-checked, and NOT installed.** Nothing has
+**Status (2026-09-26): version 0.1.1 is built and offline-checked, and NOT installed.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -129,7 +129,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.0 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.1 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Map Editor "Byzantine" buttons ready`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`.
@@ -138,5 +138,8 @@ reload `Loaded N Byzantine unit identities`.
 
 Everything in game: the button position against the real HUD at the author's resolution, arming,
 tagging, the cursor art, save and reload, starting a game on a map made in the editor, and
-coexistence with ByzantinePreview installed alongside. The offline checks prove only the catalog,
+coexistence with ByzantinePreview installed alongside. Tags follow global unit IDs, which the
+Expansion mod's tests showed surviving an editor save and reload; whether a game started from the
+map keeps them is unknown. If it renumbers them, other units of the same carrier type could show
+our art, so check that only the units placed with our buttons do. The offline checks prove only the catalog,
 the save format, the game and Script Extender members, the built DLL's references and the atlases.
