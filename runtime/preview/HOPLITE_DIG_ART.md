@@ -58,8 +58,8 @@ model and six team regions, fixed camera/ground pivot, colour/mask alpha,
 positive tint in every frame, 0.76 mask strength, 0.90 scale, page hashes,
 and exact packed crop round trips. It writes
 `dig_all_facing_native_size.png` at one source pixel per sheet pixel for
-visual QA. Runtime action selection and any in-game test are separate work;
-the B3/main dig stays active until explicitly changed. The exact-tag routing
+visual QA. The optional exact-tag runtime route is compiled but not installed;
+the B3/main dig stays active until an explicit QA install. The routing
 contract is in [HOPLITE_DIG_RUNTIME_ROUTE.md](HOPLITE_DIG_RUNTIME_ROUTE.md).
 
 The 2026-09-26 staged export passed this check: 120 normal frames in all
@@ -70,4 +70,7 @@ finished private package is
 Review sheets are `runtime/preview/out/hoplite_team_colour_dig/dig_all_facing_native_size.png`
 and `dig_private_p01_f3_all_palette_native.png` in the same output root. This
 export is **not installed**; live dig/fill timing and reverse playback still
-need an author-run game check before the separate runtime route is enabled.
+need an author-run game check. A hash-identical copy is staged at
+`runtime/preview/out/units/Hoplite/body_pikeman_dig/` so offline checks can
+parse its full table. `install.ps1` omits it unless `-HopliteTracks Dig` is
+explicitly selected for that separate QA pass.

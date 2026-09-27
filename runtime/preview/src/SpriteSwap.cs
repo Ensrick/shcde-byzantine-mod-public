@@ -40,6 +40,7 @@ namespace ByzantinePreview
         private static HoplitePlacement hoplites;
         private static FileArt hopliteAlertArt;
         private static FileArt hopliteRestArt;
+        private static FileArt hopliteDigArt;
         private static BorderRiderPlacement borderRiders;
         private static LordAppearanceRoute lords;
         private static FileArt lordArt;
@@ -63,7 +64,8 @@ namespace ByzantinePreview
         }
 
         internal static void Install(ManualLogSource logSource, IEnumerable<FileArt> files, HoplitePlacement placement,
-            FileArt alertArt, FileArt restArt, LordAppearanceRoute lordRoute, FileArt privateLordArt,
+            FileArt alertArt, FileArt restArt, FileArt digArt,
+            LordAppearanceRoute lordRoute, FileArt privateLordArt,
             BorderRiderPlacement borderRoute = null)
         {
             if (hook != null) throw new InvalidOperationException("The preview hook is already installed.");
@@ -73,6 +75,7 @@ namespace ByzantinePreview
             hoplites = placement;
             hopliteAlertArt = placement == null ? null : alertArt;
             hopliteRestArt = placement == null ? null : restArt;
+            hopliteDigArt = placement == null ? null : digArt;
             borderRiders = borderRoute;
             lords = lordRoute;
             lordArt = lordRoute == null ? null : privateLordArt;
@@ -160,6 +163,7 @@ namespace ByzantinePreview
                 hoplites = null;
                 hopliteAlertArt = null;
                 hopliteRestArt = null;
+                hopliteDigArt = null;
                 borderRiders = null;
                 lords = null;
                 lordArt = null;
@@ -183,6 +187,7 @@ namespace ByzantinePreview
             if (ReferenceEquals(renderer, null)) return;
             if (bindings.TryGetValue(renderer, out Binding binding) &&
                 (binding.PreviewingCelebrate || binding.PreviewingAlert || binding.PreviewingRest ||
+                 binding.PreviewingDig ||
                  binding.PreviewingLord || binding.PreviewingBorder))
             {
                 if (binding.PreviewingCelebrate) celebratePreviewActive = false;
@@ -519,6 +524,7 @@ namespace ByzantinePreview
                 previous.Transparency = transparency; previous.HasFrame = true;
                 previous.PreviewingCelebrate = false;
                 previous.PreviewingRest = false;
+                previous.PreviewingDig = false;
                 previous.PreviewingLord = false;
                 previous.PreviewingBorder = false;
                 if (file != 40 || art?.Unit.Name != "Hoplite")
@@ -573,6 +579,7 @@ namespace ByzantinePreview
                 bool previewCelebrate = false;
                 bool previewAlert = false;
                 bool previewRest = false;
+                bool previewDig = false;
                 bool selected = false;
                 if (!ghost && art.Unit.Name == "Hoplite" && celebratePreviewActive &&
                     slots.ArtSlot >= 192 && slots.ArtSlot <= 253 &&
@@ -624,6 +631,14 @@ namespace ByzantinePreview
                     FrameArt restFrame = hopliteRestArt.Normal[restSlot];
                     if (restFrame != null) { frame = restFrame; previewRest = true; }
                 }
+                if (!ghost && file == 40 && art.Unit.Name == "Hoplite" && hopliteDigArt != null &&
+                    bindings.TryGetValue(renderer, out Binding digBinding) &&
+                    HopliteDigSequence.TrySlot(slots.NativeSlot, digBinding.WasHoplite,
+                        alternateFrame, out int digSlot))
+                {
+                    FrameArt digFrame = hopliteDigArt.Normal[digSlot];
+                    if (digFrame != null) { frame = digFrame; previewDig = true; }
+                }
                 if (frame == null)
                 {
                     if (missingSlotLogs < MissingSlotLogLimit &&
@@ -666,6 +681,8 @@ namespace ByzantinePreview
                     alertPreviewBinding.PreviewingAlert = true;
                 if (previewRest && bindings.TryGetValue(renderer, out Binding restPreviewBinding))
                     restPreviewBinding.PreviewingRest = true;
+                if (previewDig && bindings.TryGetValue(renderer, out Binding digPreviewBinding))
+                    digPreviewBinding.PreviewingDig = true;
                 if (privateLord && bindings.TryGetValue(renderer, out Binding lordBinding))
                     lordBinding.PreviewingLord = true;
                 if (art.Unit.Name == "BorderRider" && bindings.TryGetValue(renderer, out Binding borderBinding))
@@ -690,7 +707,7 @@ namespace ByzantinePreview
             internal int BorderGlobal;
             internal bool WasBorder, PreviewingBorder;
             internal bool HasPreviewSelection, PreviewSelection;
-            internal bool PreviewingAlert, AlertStarted, PreviewingRest;
+            internal bool PreviewingAlert, AlertStarted, PreviewingRest, PreviewingDig;
             internal int AlertSlot;
             internal float AlertStartedAt;
         }

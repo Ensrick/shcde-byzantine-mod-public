@@ -1,9 +1,10 @@
-# Private Hoplite dig route (staged, not wired)
+# Private Hoplite dig route (source-only; not installed)
 
 The B4 shovel correction is a separate `body_pikeman_dig` atlas. It must not
 replace the stock Pikeman file or the installed Hoplite `body_pikeman` atlas.
-The existing B3 dig remains the fallback until this private atlas passes art
-QA and a separate exact-Hoplite runtime change is reviewed.
+The existing B3 dig remains the fallback whenever the private atlas is absent
+or fails validation. The private route compiles and passes offline checks, but
+has not been installed or tested in the game.
 
 ## Slot contract
 
@@ -26,37 +27,34 @@ can still paint ordinary walk slots 0–127, so state alone cannot select dig
 art. These facts come from [`CARRIER_PIKEMAN.md`](../../art/hoplite/CARRIER_PIKEMAN.md),
 which is a static carrier analysis, not an in-game trace.
 
-## Fail-closed runtime integration plan
+## Implemented fail-closed route
 
-1. Keep `body_pikeman_dig` as an optional private `CarrierFile` beside the
-   existing alert/rest files in `PreviewCatalog`; do not add it to
+1. `body_pikeman_dig` is an optional private `CarrierFile` beside the
+   existing alert/rest files in `PreviewCatalog`. It is not in
    `PreviewCatalog.Units[*].Files`, which maps global GM numbers.
-2. Preflight `frames.tsv`, colour/mask page dimensions, and exact complete
-   normal slots `0..119` before allocating Unity textures. Repeat the complete
-   table check in `PreviewArtLoader.Load`, as alert/rest do. Reject missing,
-   duplicate, alternate, or out-of-range entries. A missing/rejected atlas
-   leaves the B3 main frame active.
-3. Pass the loaded private `FileArt` to `SpriteSwap` only for Hoplite. In
-   `SetBodySpriteHook`, let the stock renderer paint first, then use the
-   existing binding/global-ID check to require an **exact tagged Hoplite**.
-   Ordinary Pikemen and pooled renderers must never receive private art.
-4. For GM 40 and native slot 482–601, select `digArt.Normal[nativeSlot-482]`.
-   Use `SpriteSlotSelection.NativeSlot`, not a remapped `ArtSlot`, and do not
-   change the alternate/walk, alert, rest, or editor-cursor paths. Apply the
-   existing stock-sprite reference check before setting `renderer.sprite`, so
-   another mod's changed frame is left alone. Apply the private frame's
-   `Unlit/TeamColour` mask material and the same foot-chop value as the main
-   Hoplite art.
-5. On tag loss, global-ID reuse, missing frame, or art-loading failure, fall
-   back to the current B3/main Hoplite frame (or stock when no Hoplite atlas
-   is available). Never patch native GM 40 globally or persist a private dig
-   sprite on a renderer later reused by an ordinary Pikeman.
+2. `PreviewArtLoader` checks `frames.tsv`, colour/mask page dimensions, and
+   complete normal slots `0..119` before allocating Unity textures. It
+   repeats the completeness check during loading. Missing, duplicate,
+   alternate, or out-of-range entries reject the entire track, leaving B3.
+3. `SpriteSwap` receives the private `FileArt` only when the exact-Hoplite
+   route is available. Its hook lets the stock renderer paint first, then
+   rechecks the binding's global ID and Hoplite tag. Ordinary Pikemen,
+   editor-cursor ghosts, and pooled renderers do not receive private dig art.
+4. For GM 40 and native slot 482–601, it selects
+   `digArt.Normal[nativeSlot-482]`. The selector rejects `x` alternates and
+   uses `SpriteSlotSelection.NativeSlot`, not a remapped `ArtSlot`. Walk,
+   alert, rest, and the editor cursor remain separate. The existing
+   stock-sprite reference check leaves another mod's changed frame alone.
+   The private frame supplies the normal team-mask and foot-chop materials.
+5. On tag loss, global-ID reuse, missing frame, or art-loading failure, the
+   next paint falls back to B3/main Hoplite art (or stock when the main atlas
+   is unavailable). Visual removal restores a renderer that held private dig
+   art before it is reused. No native GM 40 file is patched globally.
 
-There is no existing `PreviewingDig` state or live state trace. An extra
-AI-state gate may be useful, but the carrier's approach frames and possible
-boundary-frame lag make it unsafe to guess one now. Exact identity plus the
-measured native slot range is the source-only route. Before enabling the
-override, trace one tagged Hoplite digging and filling: log state, native
+No extra AI-state gate was added: the carrier's approach frames and possible
+boundary-frame lag make that unsafe to guess without a live trace. Exact
+identity plus the measured native slot range is the source-only route. In
+the first QA pass, trace one tagged Hoplite digging and filling: log state, native
 image/slot, facing, renderer binding, and whether the engine ever requests
 482–601 outside those actions. Confirm fill reverses the art as expected and
 that the shovel's carried soil/clods read correctly in both directions.
@@ -67,5 +65,9 @@ that the shovel's carried soil/clods read correctly in both directions.
 slots, hand/shovel clearance, soil visibility, back-shield transforms, camera
 pivot, 0.76 team mask, 0.90 sprite scale, packed page hashes, and pixel-exact
 crop round trips. It also produces a native-size all-facing review sheet.
-The pending private atlas lives under ignored `runtime/preview/out/`; no
-installer or game files are changed by this route document.
+The private atlas lives under ignored `runtime/preview/out/` and an exact
+copy was staged at `runtime/preview/out/units/Hoplite/body_pikeman_dig/` for
+offline asset checks. `install.ps1` excludes it by default. A separate,
+explicit author QA install would pass `-HopliteTracks Dig`; the script checks
+its 120-frame manifest, mask presence, and scale/strength match to the main
+Hoplite before copying. Neither that install nor any game launch was run here.

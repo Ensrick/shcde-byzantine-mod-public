@@ -219,6 +219,7 @@ namespace ByzantinePreview
                 }
                 FileArt alert = null;
                 FileArt rest = null;
+                FileArt dig = null;
                 if (hoplites != null)
                 {
                     PreviewUnit hoplite = loaded.Find(art => art.Unit.Name == "Hoplite").Unit;
@@ -262,8 +263,29 @@ namespace ByzantinePreview
                             logSource.LogError("Hoplite B4 rest atlas unavailable; the existing B3 rest stays: " + ex.Message);
                         }
                     }
+                    // Dig and fill share the native 482–601 slot block. This private file
+                    // is absent in the default install and is loaded only for an explicit
+                    // one-track QA package. Failure leaves the checked B3 dig in place.
+                    directory = Path.Combine(Path.Combine(unitsDirectory, "Hoplite"),
+                        PreviewCatalog.HopliteDigFile.Name);
+                    if (Directory.Exists(directory))
+                    {
+                        try
+                        {
+                            PreviewArtLoader.PreflightCompleteDig(directory,
+                                PreviewCatalog.HopliteDigFile.MaxSlot);
+                            dig = PreviewArtLoader.Load(directory, hoplite, PreviewCatalog.HopliteDigFile,
+                                shader, requireCompleteDig: true);
+                            logSource.LogInfo("Hoplite: complete 120-frame private dig atlas loaded; exact tags only.");
+                        }
+                        catch (Exception ex)
+                        {
+                            dig = null;
+                            logSource.LogError("Hoplite B4 dig atlas unavailable; the existing B3 dig stays: " + ex.Message);
+                        }
+                    }
                 }
-                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, lordRoute, lordArt, borderRiders);
+                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, lordRoute, lordArt, borderRiders);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
                 if (lordRoute != null)
                 {

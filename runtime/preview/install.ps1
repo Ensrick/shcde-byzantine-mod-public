@@ -25,8 +25,8 @@
     to Hoplite after their private atlases pass validation. The default remains Hoplite.
 
 .PARAMETER HopliteTracks
-    Optional exact-Hoplite visual tracks to install for separate QA: Alert and/or Rest.
-    The default omits both. Each selected track must match the main body's scale and
+    Optional exact-Hoplite visual tracks to install for separate QA: Alert, Rest, and/or Dig.
+    The default omits all three. Each selected track must match the main body's scale and
     team-mask strength; unselected tracks are never copied.
 
 .EXAMPLE
@@ -114,14 +114,20 @@ foreach ($unit in $Units) {
 }
 if ($Units -cnotcontains 'Hoplite') { throw 'Optional Lord/BorderRider packages currently require Hoplite in -Units.' }
 foreach ($track in @($HopliteTracks)) {
-    if ($track -cne 'Alert' -and $track -cne 'Rest') { throw "Unknown Hoplite track '$track'; choose Alert or Rest." }
+    if ($track -cne 'Alert' -and $track -cne 'Rest' -and $track -cne 'Dig') {
+        throw "Unknown Hoplite track '$track'; choose Alert, Rest, or Dig."
+    }
 }
 if ($HopliteTracks) {
     $hopliteMainManifestPath = Join-Path $unitsRoot 'Hoplite\body_pikeman\manifest.json'
     if (-not (Test-Path -LiteralPath $hopliteMainManifestPath)) { throw 'Hoplite main atlas is missing.' }
     $hopliteMainManifest = Get-Content -LiteralPath $hopliteMainManifestPath -Raw | ConvertFrom-Json
     foreach ($track in $HopliteTracks) {
-        $folderName = if ($track -ceq 'Alert') { 'body_pikeman_alert' } else { 'body_pikeman_rest' }
+        $folderName = switch -CaseSensitive ($track) {
+            'Alert' { 'body_pikeman_alert' }
+            'Rest' { 'body_pikeman_rest' }
+            'Dig' { 'body_pikeman_dig' }
+        }
         $trackManifestPath = Join-Path $unitsRoot "Hoplite\$folderName\manifest.json"
         if (-not (Test-Path -LiteralPath $trackManifestPath)) { throw "Hoplite $track atlas is missing." }
         $trackManifest = Get-Content -LiteralPath $trackManifestPath -Raw | ConvertFrom-Json
@@ -129,6 +135,11 @@ if ($HopliteTracks) {
             [double]$trackManifest.teamMaskStrength -ne [double]$hopliteMainManifest.teamMaskStrength -or
             [long]$trackManifest.teamMaskRedPixels -le 0) {
             throw "Hoplite $track atlas does not match the main body's scale and team colour."
+        }
+        if ($track -ceq 'Dig' -and
+            ($trackManifest.file -cne $folderName -or [int]$trackManifest.normal -ne 120 -or
+             [int]$trackManifest.alternate -ne 0 -or [int]$trackManifest.framesFrom.dig_private -ne 120)) {
+            throw 'Hoplite Dig must be the complete 120-frame private atlas.'
         }
     }
 }
@@ -169,7 +180,8 @@ foreach ($unit in $Units) {
         # Private Hoplite tracks are included only when explicitly selected for a separate QA pass.
         if ($unit -ceq 'Hoplite' -and $fileDir.Name -cne 'body_pikeman' -and
             -not (($fileDir.Name -ceq 'body_pikeman_alert' -and $HopliteTracks -ccontains 'Alert') -or
-                  ($fileDir.Name -ceq 'body_pikeman_rest' -and $HopliteTracks -ccontains 'Rest'))) { continue }
+                  ($fileDir.Name -ceq 'body_pikeman_rest' -and $HopliteTracks -ccontains 'Rest') -or
+                  ($fileDir.Name -ceq 'body_pikeman_dig' -and $HopliteTracks -ccontains 'Dig'))) { continue }
         if ($unit -ceq 'Lord' -and $fileDir.Name -cne 'body_lord') { continue }
         if ($unit -ceq 'BorderRider' -and $fileDir.Name -cne 'body_horse_archer' -and
             $fileDir.Name -cne 'body_horse_archer_top') { continue }

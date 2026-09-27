@@ -65,6 +65,12 @@ namespace ByzantinePreview
                 "Private rest atlas requires slots 0–31, each once, normal only.");
         }
 
+        internal static void PreflightCompleteDig(string directory, int maxSlot)
+        {
+            PreflightCompletePrivateAtlas(directory, maxSlot, HopliteDigSequence.IsCompleteAtlas,
+                "Private dig atlas requires slots 0–119, each once, normal only.");
+        }
+
         internal static void PreflightCompleteLord(string directory, int maxSlot)
         {
             PreflightCompletePrivateAtlas(directory, maxSlot, IsCompleteLordAtlas,
@@ -108,6 +114,7 @@ namespace ByzantinePreview
 
         internal static FileArt Load(string directory, PreviewUnit unit, CarrierFile file, Shader shader,
             bool requireCompleteAlert = false, bool requireCompleteRest = false,
+            bool requireCompleteDig = false,
             bool requireCompleteLord = false, bool requireCompleteBorderHorse = false,
             bool requireCompleteBorderRider = false)
         {
@@ -141,6 +148,8 @@ namespace ByzantinePreview
                     throw new InvalidDataException("Private alert atlas changed after preflight and is incomplete.");
                 if (requireCompleteRest && !HopliteRestSequence.IsCompleteAtlas(entries))
                     throw new InvalidDataException("Private rest atlas changed after preflight and is incomplete.");
+                if (requireCompleteDig && !HopliteDigSequence.IsCompleteAtlas(entries))
+                    throw new InvalidDataException("Private dig atlas changed after preflight and is incomplete.");
                 if (requireCompleteLord && !IsCompleteLordAtlas(entries))
                     throw new InvalidDataException("Private Lord atlas changed after preflight and is incomplete.");
                 if (requireCompleteBorderHorse && !BorderRiderSlots.IsCompleteHorseAtlas(entries))

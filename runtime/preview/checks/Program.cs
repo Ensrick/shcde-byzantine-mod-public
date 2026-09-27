@@ -42,6 +42,7 @@ internal static class Program
         CheckHopliteCelebrateSequence();
         CheckHopliteAlertSequence(preview);
         CheckHopliteRestSequence(preview);
+        CheckHopliteDigSequence(preview);
         CheckHopliteVoiceNames(preview);
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
@@ -338,6 +339,51 @@ internal static class Program
         Report(authored, "B4 shield-clearance rest has one authored phase for every native sit slot");
     }
 
+    private static void CheckHopliteDigSequence(string preview)
+    {
+        bool mapping = HopliteDigSequence.TotalSlots == 120 &&
+                       HopliteDigSequence.LastNativeSlot == 601;
+        for (int nativeSlot = 0; nativeSlot <= 700; nativeSlot++)
+        {
+            bool selected = HopliteDigSequence.TrySlot(nativeSlot, true, false, out int privateSlot);
+            mapping &= selected == (nativeSlot >= 482 && nativeSlot <= 601);
+            if (selected)
+            {
+                int phase = (nativeSlot - 482) / HopliteDigSequence.Facings + 1;
+                int facing = (nativeSlot - 482) % HopliteDigSequence.Facings;
+                mapping &= privateSlot == 8 * (phase - 1) + facing;
+            }
+            mapping &= !HopliteDigSequence.TrySlot(nativeSlot, false, false, out _) &&
+                       !HopliteDigSequence.TrySlot(nativeSlot, true, true, out _);
+        }
+        Report(mapping,
+            "Hoplite private dig maps only native 482–601 to 0–119 for exact tags, with no alternate frames");
+
+        var complete = Enumerable.Range(0, HopliteDigSequence.TotalSlots)
+            .Select(slot => new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64)).ToArray();
+        var duplicate = complete.ToArray();
+        duplicate[119] = new FrameEntry(118, false, 0, 0, 0, 1, 1, 0, 0, 64);
+        var alternate = complete.ToArray();
+        alternate[17] = new FrameEntry(17, true, 0, 0, 0, 1, 1, 0, 0, 64);
+        var outside = complete.ToArray();
+        outside[119] = new FrameEntry(120, false, 0, 0, 0, 1, 1, 0, 0, 64);
+        Report(HopliteDigSequence.IsCompleteAtlas(complete) &&
+               !HopliteDigSequence.IsCompleteAtlas(complete.Take(119).ToArray()) &&
+               !HopliteDigSequence.IsCompleteAtlas(duplicate) &&
+               !HopliteDigSequence.IsCompleteAtlas(alternate) &&
+               !HopliteDigSequence.IsCompleteAtlas(outside),
+            "Hoplite private dig atlas rejects missing, duplicate, alternate and out-of-range slots");
+
+        string artPath = Path.GetFullPath(Path.Combine(preview, "..", "..", "art", "hoplite",
+            "actions", "b4_dig", "dig.json"));
+        using JsonDocument art = JsonDocument.Parse(File.ReadAllText(artPath));
+        JsonElement phases = art.RootElement.GetProperty("actions")
+            .GetProperty("Hoplite_B4_Dig_Phases").GetProperty("frames");
+        bool authored = phases.GetArrayLength() == HopliteDigSequence.Phases &&
+                        phases[0].GetInt32() == 1 && phases[14].GetInt32() == 15;
+        Report(authored, "B4 dig has one authored phase for every native dig/fill phase");
+    }
+
     private static void CheckGameMembers(Md csharp)
     {
         ExpectMethod(csharp, "", "SpriteMapping", "SetBodySprite", true,
@@ -558,6 +604,9 @@ internal static class Program
                 bool privateRest = unit.Name == "Hoplite" &&
                     Path.GetFileName(fileDir) == PreviewCatalog.HopliteRestFile.Name;
                 if (privateRest) file = PreviewCatalog.HopliteRestFile;
+                bool privateDig = unit.Name == "Hoplite" &&
+                    Path.GetFileName(fileDir) == PreviewCatalog.HopliteDigFile.Name;
+                if (privateDig) file = PreviewCatalog.HopliteDigFile;
                 if (file == null) { Fail($"{unit.Name}: asset folder for a file the unit does not use: {fileDir}"); continue; }
                 folders++;
                 try
@@ -579,6 +628,9 @@ internal static class Program
                     if (privateRest)
                         Report(HopliteRestSequence.IsCompleteAtlas(frames),
                             "Hoplite private rest atlas has exactly 32 normal frames and no alternates");
+                    if (privateDig)
+                        Report(HopliteDigSequence.IsCompleteAtlas(frames),
+                            "Hoplite private dig atlas has exactly 120 normal frames and no alternates");
                     if (unit.Name == "Lord")
                         Report(LordAppearanceData.IsCompleteAtlas(
                             frames.Select(f => (f.Slot, f.Alternate))),
