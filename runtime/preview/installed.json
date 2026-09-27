@@ -3,19 +3,19 @@
   "installed": true,
   "name": "Byzantine animation preview",
   "version": "0.1.8",
-  "installedAt": "2026-09-27T02:15:02-05:00",
+  "installedAt": "2026-09-27T14:36:51-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "dcbcfdb3909d84513c830f5c2cb60ab596fdd97c",
+  "sourceCommit": "53ba4fbda0e82572185c4572ac04a6a8532c5455",
   "uncommittedSourceChanges": [
-    " M runtime/preview/tools/unit_cataphract.py"
+    "?? runtime/preview/tools/unit_cataphract_kenchoo.py"
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantinePreview",
   "files": [
     {
       "path": "ByzantinePreview.dll",
-      "sha256": "B38ED5C64690F904B8C488FE2AF92061125E65F7ADB36A2FDCA352C82D6D0B56",
-      "bytes": 132096
+      "sha256": "CF6D62EB8EA2B4E9DD1C00BB88F69F295EB5AAA5EFD95FE5437E051F97EED895",
+      "bytes": 133632
     },
     {
       "path": "info.json",
@@ -141,6 +141,41 @@
       "path": "units\\BorderRider\\button.png",
       "sha256": "611FA6641F2962A3C316A4B6A2FF577FF2E54C58B76E91113CA6DCBC25922157",
       "bytes": 5977
+    },
+    {
+      "path": "units\\Lord\\body_lord\\frames.tsv",
+      "sha256": "A340F5DAA301ED8D5BE3BC9022F6179E2A748991D6AAB44B2A911D907535E35B",
+      "bytes": 97679
+    },
+    {
+      "path": "units\\Lord\\body_lord\\manifest.json",
+      "sha256": "839CADD57BC19C40B1912F409C0DA51E8F7938FE149A721FE30C1E161D43F13F",
+      "bytes": 1460
+    },
+    {
+      "path": "units\\Lord\\body_lord\\page0_m.png",
+      "sha256": "0F2BDFF212981FD4553C621AB5352589953921C1F32CDE0A415268BC0B77A383",
+      "bytes": 3060561
+    },
+    {
+      "path": "units\\Lord\\body_lord\\page0.png",
+      "sha256": "A959C79EDC3308F61EAEFE8F4F133D6F6EDC012AF463F6F15AD144A2B0FC0C1C",
+      "bytes": 13144968
+    },
+    {
+      "path": "units\\Lord\\body_lord\\page1_m.png",
+      "sha256": "ABF6B3F6D59DBEF71C4C224C965AAFDD87D6285E5017927813876B6D526C5077",
+      "bytes": 19251
+    },
+    {
+      "path": "units\\Lord\\body_lord\\page1.png",
+      "sha256": "45E2F7ADBB44A51AD3441ECDC0F2C13CDBE684E0CF77843A8138D4F8AB20E3D2",
+      "bytes": 69852
+    },
+    {
+      "path": "units\\Lord\\portrait.png",
+      "sha256": "2A313D9C7261384C250532DCC03D624581D3AF581B698D19F05C3380F0634741",
+      "bytes": 4680
     },
     {
       "path": "units\\BorderRider\\coats\\Bay\\body_horse_archer\\page0.png",
@@ -560,15 +595,29 @@
         "shot": 256
       },
       "replacements": null
+    },
+    {
+      "unit": "Lord",
+      "file": "body_lord",
+      "frames": 1680,
+      "inBetweens": 256,
+      "pages": 2,
+      "source": {
+        "blend": "art/lord/Lord_Gilded_Lamellar_Candidate.blend",
+        "blendSha256": "2F232A035B8E2B9595227684FFEFE23146724848F4A540A2C2B758E3FB9F822A",
+        "rawManifestSha256": "43D26AB3DA9C224A4A21C5A46498896EF5177461CA4D557E9E123FB1B8C51775"
+      },
+      "framesFrom": null,
+      "replacements": null
     }
   ],
   "config": {
     "path": "BepInEx\\config\\ByzantinePreview.cfg",
     "createdByThisInstall": false,
     "existedBeforePreview": false,
-    "sha256": "15AD4EA346440536D26B758E77B2598EB24649D225B88F8F6AF4453053875252"
+    "sha256": "27B06714867B8C1235502018EBAFED69562CAE1657C202A06C1FBBEF7DC5BCEC"
   },
-  "backup": "runtime\\preview\\backups\\20260927-021501-install",
+  "backup": "runtime\\preview\\backups\\20260927-143649-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
