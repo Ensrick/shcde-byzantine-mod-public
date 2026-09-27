@@ -9,7 +9,7 @@ using System.Reflection;
 namespace ByzantineUnits
 {
     /// <summary>
-    /// One Map Editor tab next to the native troop tabs. It displays eight Byzantine unit types
+    /// One Map Editor tab next to the native troop tabs. It displays ten Byzantine unit choices
     /// inside the native 496 x 90 troop panel, while preserving stock tabs and callbacks.
     /// Exact external placement is supplied only by ByzantinePreview's registered callbacks.
     /// </summary>
@@ -17,7 +17,7 @@ namespace ByzantineUnits
     {
         private sealed class Tile
         {
-            internal string Key, Label, ArtKey;
+            internal string Key, Label, ArtKey, CaptionText;
             internal string ExternalIconPath;
             internal UnitVariant Variant;
             internal Button Button;
@@ -47,8 +47,7 @@ namespace ByzantineUnits
         private SolidColorBrush captionBrush, disabledBrush;
         private StackPanel tabs;
         private RadioButton byzantineTab, bedouinTab;
-        private Grid varangianChoices;
-        private bool stockHidden, choosingVarangian, failed;
+        private bool stockHidden, failed;
 
         internal EditorPanel(ManualLogSource logger, UnitPlacement unitPlacement, string unitsDirectory)
         {
@@ -83,12 +82,11 @@ namespace ByzantineUnits
                 ByzantineEditorMenuApi.SetActive(active);
                 SyncStockButtons(active);
                 placement.Sync(active);
-                if (!active) choosingVarangian = false;
                 foreach (Tile tile in tiles)
                 {
                     RefreshExternalIcon(tile);
                     bool available = Ready(tile);
-                    bool show = active && !choosingVarangian;
+                    bool show = active;
                     tile.Button.Visibility = show ? Visibility.Visible : Visibility.Hidden;
                     PropEx.SetButtonVisibility(tile.Button, show ? Visibility.Visible : Visibility.Hidden);
                     // BTN_Building fades IsEnabled=false controls out completely. Keep the art
@@ -99,8 +97,6 @@ namespace ByzantineUnits
                     tile.Caption.Visibility = show ? Visibility.Visible : Visibility.Hidden;
                     tile.Caption.Foreground = available ? captionBrush : disabledBrush;
                 }
-                if (varangianChoices != null)
-                    varangianChoices.Visibility = active && choosingVarangian ? Visibility.Visible : Visibility.Hidden;
             }
             catch (Exception ex)
             {
@@ -149,27 +145,33 @@ namespace ByzantineUnits
                 Internal("byzantine:vanguard", "Vanguard", "vanguard"),
                 External("byzantine:border_rider", "Border Rider", "border_rider"),
                 Internal("byzantine:cataphract", "Cataphract", "cataphract"),
-                Internal("byzantine:varangian", "Varangian", "varangian"),
+                Internal("byzantine:varangian", "Varangian (Danish axe)", "varangian_danish_axe",
+                    UnitCatalog.DanishAxe, "Varangian\nDanish axe"),
+                Internal("byzantine:varangian", "Varangian (sword and shield)", "varangian_sword_shield",
+                    UnitCatalog.SwordShield, "Varangian\nSword+shield"),
+                Internal("byzantine:varangian", "Varangian (one-hand axe)", "varangian_one_hand_axe",
+                    UnitCatalog.OneHandAxe, "Varangian\n1-hand axe"),
                 Internal("byzantine:icon_bearer", "Icon Bearer", "icon_bearer"),
                 Internal("byzantine:fire_siphoner", "Fire Siphoner", "fire_siphoner")
             };
             for (int i = 0; i < ordered.Length; i++) AddTile(ordered[i], i);
-            AddVarangianChoices();
             ByzantineEditorMenuApi.SetAvailable(true);
             if (loggedOnce.Add("attached"))
-                log.LogInfo("Place Byzantine Troops tab attached: eight unit types on the native troop panel. " +
+                log.LogInfo("Place Byzantine Troops tab attached: ten unit choices on the native troop panel. " +
                     "External tiles require exact placement callbacks.");
         }
 
         private static Tile External(string key, string label, string artKey) =>
             new Tile { Key = key, Label = label, ArtKey = artKey };
 
-        private static Tile Internal(string key, string label, string artKey)
+        private static Tile Internal(string key, string label, string artKey,
+            string loadout = null, string captionText = null)
         {
             foreach (UnitVariant candidate in UnitCatalog.Variants)
-                if (candidate.Key == key)
-                    return new Tile { Key = key, Label = label, ArtKey = artKey, Variant = candidate };
-            throw new InvalidOperationException("Missing catalog unit type: " + key);
+                if (candidate.Key == key && candidate.Loadout == loadout)
+                    return new Tile { Key = key, Label = label, ArtKey = artKey,
+                        CaptionText = captionText, Variant = candidate };
+            throw new InvalidOperationException("Missing catalog unit choice: " + key + "/" + loadout);
         }
 
         private void SetTabSprites()
@@ -182,11 +184,12 @@ namespace ByzantineUnits
 
         private void AddTile(Tile tile, int index)
         {
-            // Bedouin buttons are 55 high. Eight 50-pixel pictures at 53-pixel pitch fit in 496.
-            int x = 4 + 53 * index;
+            // The native HUD clip exposes only the first 474 pixels of this 496-pixel grid.
+            // Ten unframed, 44-pixel pictures at 47-pixel pitch end at x=468.
+            int x = 1 + 47 * index;
             Button button = new Button
             {
-                Width = 50, Height = 55, Margin = new Thickness(x, 2, 0, 0),
+                Width = 44, Height = 55, Margin = new Thickness(x, 2, 0, 0),
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
                 Style = stock[0].Style, Tag = tile.Label, ToolTip = tile.Label,
                 Visibility = Visibility.Hidden, IsEnabled = false
@@ -203,7 +206,8 @@ namespace ByzantineUnits
             AddOwned(button);
             TextBlock caption = new TextBlock
             {
-                Text = tile.Label.Replace(" ", "\n"), FontSize = 8, Width = 50, Height = 28,
+                Text = tile.CaptionText ?? tile.Label.Replace(" ", "\n"),
+                FontSize = 7, Width = 44, Height = 28,
                 Margin = new Thickness(x, 60, 0, 0), TextAlignment = TextAlignment.Center,
                 HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
                 Foreground = captionBrush,
@@ -212,52 +216,6 @@ namespace ByzantineUnits
             tile.Caption = caption;
             AddOwned(caption);
             tiles.Add(tile);
-        }
-
-        private void AddVarangianChoices()
-        {
-            varangianChoices = new Grid
-            {
-                Width = 380, Height = 78, Margin = new Thickness(34, 4, 0, 0),
-                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
-                Background = new SolidColorBrush(Color.FromArgb(248, 48, 38, 29)),
-                Visibility = Visibility.Hidden
-            };
-            varangianChoices.Children.Add(new TextBlock
-            {
-                Text = "Varangian loadout", FontSize = 11, Foreground = captionBrush,
-                Margin = new Thickness(10, 3, 0, 0), HorizontalAlignment = HorizontalAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Top
-            });
-            string[] labels = { "Danish axe", "Sword + shield", "One-hand axe" };
-            int option = 0;
-            foreach (UnitVariant variant in UnitCatalog.Variants)
-            {
-                if (variant.Key != "byzantine:varangian") continue;
-                int index = option++;
-                Button button = new Button
-                {
-                    Content = labels[index], Width = 105, Height = 35, FontSize = 10,
-                    Margin = new Thickness(10 + index * 111, 29, 0, 0),
-                    HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
-                    Background = new SolidColorBrush(Color.FromArgb(255, 88, 73, 50)),
-                    Foreground = captionBrush,
-                    IsEnabled = UnitSprites.Covers(variant)
-                };
-                UnitVariant selected = variant;
-                button.Click += delegate { Place(selected); choosingVarangian = false; Update(); };
-                varangianChoices.Children.Add(button);
-            }
-            if (option != 3) throw new InvalidOperationException("Expected three Varangian loadouts.");
-            Button back = new Button
-            {
-                Content = "X", Width = 25, Height = 23, FontSize = 13,
-                Margin = new Thickness(348, 2, 0, 0),
-                HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top
-            };
-            back.Click += delegate { choosingVarangian = false; Update(); };
-            varangianChoices.Children.Add(back);
-            AddOwned(varangianChoices);
         }
 
         private void AddOwned(UIElement element)
@@ -279,13 +237,11 @@ namespace ByzantineUnits
             // tab after setup; assigning IsChecked does not invoke either tab's Click handler.
             foreach (RadioButton stockTab in stockTabs) stockTab.IsChecked = false;
             byzantineTab.IsChecked = true;
-            choosingVarangian = false;
             Update();
         }
 
         private void OnStockTabClick(object sender, RoutedEventArgs args)
         {
-            choosingVarangian = false;
             if (byzantineTab != null) byzantineTab.IsChecked = false;
             ByzantineEditorMenuApi.SetActive(false);
             placement.Sync(false);
@@ -296,12 +252,6 @@ namespace ByzantineUnits
         private void OnTile(Tile tile)
         {
             if (!ByzantineEditorMenuApi.IsActive || !Ready(tile)) return;
-            if (tile.Key == "byzantine:varangian")
-            {
-                choosingVarangian = true;
-                Update();
-                return;
-            }
             if (tile.Variant != null) { Place(tile.Variant); return; }
             var action = ByzantineEditorMenuApi.GetExternal(tile.Key);
             if (!Ready(action, tile.Key)) return;
@@ -315,13 +265,7 @@ namespace ByzantineUnits
 
         private bool Ready(Tile tile)
         {
-            if (tile.Variant != null)
-            {
-                if (tile.Key != "byzantine:varangian") return UnitSprites.Covers(tile.Variant);
-                foreach (UnitVariant variant in UnitCatalog.Variants)
-                    if (variant.Key == tile.Key && UnitSprites.Covers(variant)) return true;
-                return false;
-            }
+            if (tile.Variant != null) return UnitSprites.Covers(tile.Variant);
             return Ready(ByzantineEditorMenuApi.GetExternal(tile.Key), tile.Key);
         }
 
@@ -331,8 +275,8 @@ namespace ByzantineUnits
             string path = ByzantineEditorMenuApi.GetExternal(tile.Key)?.IconPath;
             if (string.Equals(path, tile.ExternalIconPath, StringComparison.Ordinal)) return;
             tile.ExternalIconPath = path;
-            // A bridge may supply a final framed 50x55 icon. Source button.png portraits are
-            // 96x76; for those keep the committed, proportion-correct native-size crop.
+            // A bridge may supply a final 44x55 icon. Source button.png portraits are
+            // 96x76; for those keep the committed full-body idle picture.
             if (string.IsNullOrEmpty(path) || !File.Exists(path)) return;
             try
             {
@@ -341,7 +285,8 @@ namespace ByzantineUnits
                     byte[] header = new byte[24];
                     if (stream.Read(header, 0, header.Length) != header.Length ||
                         header[0] != 137 || header[1] != 80 || header[2] != 78 || header[3] != 71 ||
-                        header[19] != 50 || header[23] != 55) return;
+                        header[16] != 0 || header[17] != 0 || header[18] != 0 || header[19] != 44 ||
+                        header[20] != 0 || header[21] != 0 || header[22] != 0 || header[23] != 55) return;
                 }
                 ImageSource icon = ViewModel()?.LoadImageFile(File.ReadAllBytes(path));
                 if (icon != null)
@@ -420,7 +365,6 @@ namespace ByzantineUnits
                 PropEx.SetButtonVisibility(tile.Button, Visibility.Hidden);
                 tile.Caption.Visibility = Visibility.Hidden;
             }
-            if (varangianChoices != null) varangianChoices.Visibility = Visibility.Hidden;
         }
 
         private void Detach()
@@ -443,8 +387,6 @@ namespace ByzantineUnits
             captionBrush = disabledBrush = null;
             tabs = null;
             byzantineTab = bedouinTab = null;
-            varangianChoices = null;
-            choosingVarangian = false;
             stockHidden = false;
         }
 

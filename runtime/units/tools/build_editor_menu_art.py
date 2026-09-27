@@ -1,4 +1,4 @@
-"""Build the Byzantine Map Editor tab and eight buttons from real idle frames.
+"""Build the Byzantine Map Editor tab and ten unframed buttons from real idle frames.
 
 Run: py -3 runtime/units/tools/build_editor_menu_art.py
 The mounted Border Rider uses both atlas layers aligned by their saved pivots.
@@ -31,7 +31,9 @@ IDLES = (
     Idle("border_rider", 1202, ("units/BorderRider/body_horse_archer",
                                 "units/BorderRider/body_horse_archer_top")),
     Idle("cataphract", 386, ("identity_units/Cataphract/body_knight",)),
-    Idle("varangian", 131, ("identity_units/Varangian/danish_axe/body_swordsman",)),
+    Idle("varangian_danish_axe", 131, ("identity_units/Varangian/danish_axe/body_swordsman",)),
+    Idle("varangian_sword_shield", 131, ("identity_units/Varangian/sword_shield/body_swordsman",)),
+    Idle("varangian_one_hand_axe", 131, ("identity_units/Varangian/one_hand_axe/body_swordsman",)),
     Idle("icon_bearer", 643, ("identity_units/IconBearer/body_bedouin_healer",)),
     Idle("fire_siphoner", 643, ("units/FireSiphoner/body_arab_grenadier",)),
 )
@@ -71,14 +73,17 @@ def compose_idle(spec: Idle) -> Image.Image:
 
 def unit_button(spec: Idle) -> None:
     portrait = compose_idle(spec)
-    portrait.thumbnail((46, 48), Image.Resampling.LANCZOS)
-    button = Image.new("RGBA", (50, 55))
-    draw = ImageDraw.Draw(button)
-    draw.rounded_rectangle((0, 0, 49, 54), radius=2,
-                           fill=(56, 50, 41, 255), outline=(158, 135, 84, 255), width=2)
-    draw.rectangle((4, 5, 45, 49), fill=(93, 81, 61, 255))
-    draw.line((4, 50, 45, 50), fill=(34, 29, 24, 255), width=2)
-    button.alpha_composite(portrait, ((50 - portrait.width) // 2, 51 - portrait.height))
+    # Keep the complete idle silhouette. The transparent one-pixel perimeter avoids
+    # a visible frame around any unit, including all three Varangian loadouts.
+    portrait.thumbnail((42, 52), Image.Resampling.LANCZOS)
+    button = Image.new("RGBA", (44, 55))
+    button.alpha_composite(portrait, ((44 - portrait.width) // 2, 54 - portrait.height))
+    alpha = button.getchannel("A")
+    if alpha.getbbox() is None or any((alpha.crop((0, 0, 44, 1)).getbbox(),
+                                      alpha.crop((0, 54, 44, 55)).getbbox(),
+                                      alpha.crop((0, 0, 1, 55)).getbbox(),
+                                      alpha.crop((43, 0, 44, 55)).getbbox())):
+        raise ValueError(f"{spec.key}: expected a full-body icon with a transparent perimeter")
     button.save(OUT / f"menu_{spec.key}.png")
 
 

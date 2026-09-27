@@ -2,7 +2,7 @@
 
 A separate BepInEx plugin, GUID `ByzantineUnits`, for Claude's six units: Vanguard, Sentinel,
 Fire Siphoner, Varangian (three loadouts), Cataphract and Icon Bearer. It adds a native-size Map
-Editor troop tab with eight unit types, including external Hoplite and Border Rider callbacks. It
+Editor troop tab with ten unit choices, including external Hoplite and Border Rider callbacks. It
 places its six units on their stock carriers and draws our art only on the exact units placed
 that way. Units placed with the stock tiles keep stock art, even standing next to ours. The
 experimental Imperial Garrison can also buy these exact units through verified paid receipts when
@@ -26,7 +26,7 @@ reads that folder and never edits or builds anything in it. Both plugins can be 
 | Log source | `Byzantine animation preview` | `Byzantine units` |
 | Sprite and texture names | `ByzantinePreview_*` | `ByzantineUnits_*` |
 | Sprite files drawn over | GM 40 (and later 194, 199, 100) | GM 18, 42, 44, 196, 209, 212 |
-| Editor controls | Supplies exact Hoplite and Border Rider callbacks; the old development popup holds only Cheer | Owns one 30×35 native troop tab (60×70 source art) and eight 50×55 idle-frame pictures in `BuildMenuGrid` (496×90) |
+| Editor controls | Supplies exact Hoplite and Border Rider callbacks; the development popup holds only Cheer | Owns one 30×35 native troop tab (60×70 source art) and ten unframed 44×55 full-body idle pictures in `BuildMenuGrid` (496×90) |
 
 Every hook (StartMapperItem, PlaceMapperItem, SpriteMapping.SetBodySprite) calls the next one in
 the chain. Our arming reacts only to our own buttons. The sprite hook touches only renderers of
@@ -164,9 +164,10 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 
 1. Open the Map Editor and select the Byzantine troop tab beside the native Bedouin tab.
 2. The native troop panel shows Hoplite, Sentinel, Vanguard, Border Rider, Cataphract,
-   Varangian, Icon Bearer and Fire Siphoner. Each button uses one real idle atlas frame. A dimmed
-   tile has no working exact placement route or loaded art. The Varangian tile opens its three
-   loadout choices. The separate small development popup contains only Cheer.
+   Varangian Danish axe, Varangian sword and shield, Varangian one-hand axe, Icon Bearer and
+   Fire Siphoner. Each unframed button shows one complete idle atlas silhouette. A dimmed tile
+   has no working exact placement route or loaded art. The three Varangian buttons arm their
+   saved loadouts directly. The separate small development popup contains only Cheer.
 3. Click an available unit button; the cursor shows one exact idle frame of our unit. Click the map to
    place it. Shift, Ctrl and Alt place 5, 20 and 50.
 4. Next to it, place the same carrier with its stock tile. That unit must stay stock.

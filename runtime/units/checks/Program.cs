@@ -101,11 +101,14 @@ internal static class Program
             "Detaching the menu clears availability and active state");
 
         string assets = Path.Combine(units, "assets");
-        string[] names = { "hoplite", "vanguard", "sentinel", "varangian", "fire_siphoner",
-            "icon_bearer", "border_rider", "cataphract" };
+        string[] names = { "hoplite", "sentinel", "vanguard", "border_rider", "cataphract",
+            "varangian_danish_axe", "varangian_sword_shield", "varangian_one_hand_axe",
+            "icon_bearer", "fire_siphoner" };
+        Report(Directory.GetFiles(assets, "menu_*.png").Length == names.Length,
+            "Editor menu has exactly ten unit-choice icons");
         foreach (string name in names)
-            Report(PngSize(Path.Combine(assets, "menu_" + name + ".png"), 50, 55),
-                "Editor tile " + name + " is a 50x55 real-art PNG");
+            Report(PngSize(Path.Combine(assets, "menu_" + name + ".png"), 44, 55),
+                "Editor tile " + name + " is a 44x55 real-art PNG");
         foreach (string state in new[] { "normal", "hover", "active", "disabled" })
             Report(PngSize(Path.Combine(assets, "tab_" + state + ".png"), 60, 70),
                 "Editor tab " + state + " is a native-resolution 60x70 PNG displayed at 30x35");

@@ -15,11 +15,13 @@ ORDER = (
     ("Hoplite", "hoplite"),
     ("Sentinel", "sentinel"),
     ("Vanguard", "vanguard"),
-    ("Border Rider", "border_rider"),
+    ("Border\nRider", "border_rider"),
     ("Cataphract", "cataphract"),
-    ("Varangian", "varangian"),
-    ("Icon Bearer", "icon_bearer"),
-    ("Fire Siphoner", "fire_siphoner"),
+    ("Varangian\nDanish axe", "varangian_danish_axe"),
+    ("Varangian\nSword+shield", "varangian_sword_shield"),
+    ("Varangian\n1-hand axe", "varangian_one_hand_axe"),
+    ("Icon\nBearer", "icon_bearer"),
+    ("Fire\nSiphoner", "fire_siphoner"),
 )
 
 
@@ -33,14 +35,17 @@ def main():
     draw.rectangle((0, 0, 495, 89), fill=(48, 37, 28, 255),
                    outline=(147, 122, 76, 255), width=2)
     draw.rectangle((2, 2, 493, 87), outline=(77, 62, 42, 255))
+    assert len(ORDER) == 10
     for index, (label, key) in enumerate(ORDER):
-        x = 4 + 53 * index
+        x = 1 + 47 * index
+        assert x + 44 <= 474, f"{key} would be clipped by the native HUD"
         with Image.open(ASSETS / f"menu_{key}.png") as file:
-            canvas.alpha_composite(file.convert("RGBA"), (x, 3))
-        lines = label.split(" ") if len(label) > 11 else (label,)
+            assert file.size == (44, 55), f"{key} has the wrong UI size"
+            canvas.alpha_composite(file.convert("RGBA"), (x, 2))
+        lines = label.splitlines()
         for j, line in enumerate(lines):
-            draw.text((x + 25, 66 + j * 10), line, anchor="mm",
-                      font=font(8 if len(line) > 9 else 9), fill=(239, 221, 169, 255))
+            draw.text((x + 22, 66 + j * 10), line, anchor="mm",
+                      font=font(7), fill=(239, 221, 169, 255))
     # Schematic adjacent native troop-type tabs. Only the spear shield is our
     # real source art; other labels stand in for the game's protected UI images.
     draw.text((5, 105), "Troop tabs (Byzantine after Bedouin):", font=font(11),

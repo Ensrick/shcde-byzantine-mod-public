@@ -2,32 +2,34 @@
 
 The editor tab is owned by `ByzantineUnits` (`src/EditorPanel.cs`). It is inserted after the
 native Bedouin tab in `HUD_Main.BottomTabs1`, using the native `BTN_RADIO_Image` style. Its icons
-are derived only from the real unit `button.png` renders by `tools/build_editor_menu_art.py`.
-The 30×35 tab artwork and eight 50×55 unit icons are copied by `install.ps1` into the plugin's
+are derived from real idle atlas frames by `tools/build_editor_menu_art.py`.
+The 30×35 tab artwork and ten transparent 44×55 unit icons are copied by `install.ps1` into the plugin's
 `assets` folder. The static 496×90 strip proof is
 `review/editor_byzantine_tab_mock.png`; it is **not** an in-game screenshot.
 
-Clicking the new tab sets the game's native eight-slot Bedouin editor page (`SubMode=51`,
-`buildScreenID=20`). The eight native Bedouin buttons are temporarily hidden and our eight
-type buttons occupy their strip at x=4+53i, y=2. The plugin hides only their attached
+Clicking the new tab sets the game's native Bedouin editor page (`SubMode=51`,
+`buildScreenID=20`). The eight native Bedouin buttons are temporarily hidden and our ten
+unit-choice buttons occupy the panel at x=1+47i, y=2. Each picture shows the complete idle
+silhouette without a button border. The last picture ends at x=468, inside the native HUD clip.
+The plugin hides only the stock buttons' attached
 `PropEx.ButtonVisibility` while its tab is active and restores the value captured immediately
 before hiding them on exit or HUD detach. The game alone controls each native button's
 `Button.Visibility`, enabled state, and page transitions. Native callbacks and mapper commands
 are not replaced. The tab order is:
 
 1. Hoplite
-2. Vanguard
-3. Sentinel
-4. Varangian
-5. Fire Siphoner
-6. Icon Bearer
-7. Border Rider
-8. Cataphract
+2. Sentinel
+3. Vanguard
+4. Border Rider
+5. Cataphract
+6. Varangian — Danish axe
+7. Varangian — sword and shield
+8. Varangian — one-hand axe
+9. Icon Bearer
+10. Fire Siphoner
 
-The Varangian tile opens a small chooser for Danish axe, sword and shield, and one-hand axe.
-This keeps eight unit **types** in the primary row while retaining three distinct saved
-Varangian identities. A small Cheer button is separate from those eight slots. It exists for
-the Hoplite victory-animation QA requested by the author.
+Each Varangian button arms its own saved loadout identity directly. The separate developer
+Cheer control remains in `ByzantinePreview` for animation QA.
 
 ## Cross-plugin contract
 
@@ -49,14 +51,14 @@ a different owner cannot claim it. `ready` must return true **only** when its ex
 route and art are ready. `tryArm` must arm that route and report success. The tab never maps an
 external key to a stock placement fallback. An absent or false callback visibly dims its tile
 and disables hit testing. The Border Rider icon can still be displayed while placement is
-pending. `iconPath` overrides the committed menu picture only when it points to a final framed
-50×55 PNG. A raw 96×76 `button.png` leaves the committed crop in place; rerun the art script
+pending. `iconPath` overrides the committed menu picture only when it points to a final
+44×55 PNG. A raw 96×76 `button.png` leaves the committed full-body picture in place; rerun the art script
 when a source portrait changes.
 
 The old `ByzantinePreview.EditorButtons` overlay should be suppressed only after successful
 bridge registration **and** `IsAvailable=true`; registration alone can succeed when the Units
 plugin is off, has no art, or fails to attach its HUD. The fallback remains in those cases.
-The new Cheer button uses the registered auxiliary callback.
+The registered Cheer callback remains available to `ByzantinePreview`.
 
 ## Offline validation and remaining live check
 
@@ -64,5 +66,5 @@ Run `py -3 runtime/units/tools/build_editor_menu_art.py` after changing source p
 `py -3 runtime/units/tools/render_editor_menu_mock.py`. Build
 `runtime/units/ByzantineUnits.csproj` and run `runtime/units/install.ps1 -DryRun`; this does not
 install or launch the game. The real HUD still needs an author-supervised visual and click
-check: tab placement, stock-tab restoration, exactly one Hoplite/Border Rider tile, pending
-Border Rider disabled, Varangian chooser, Cheer, tagged placements, and no stock unit takeover.
+check: tab placement, stock-tab restoration, exactly ten unframed buttons, pending Border Rider
+disabled, three distinct Varangian placements, Cheer, tagged placements, and no stock unit takeover.
