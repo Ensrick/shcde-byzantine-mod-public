@@ -43,7 +43,11 @@ MAX_SLOT = 2427              # the file's highest slot (PreviewCatalog, spriteLo
 INPUTS = ("art/vanguard/Vanguard_Actions.blend", "art/vanguard/deaths_report.json", "art/vanguard/walk_report.json",
           "art/vanguard/run_report.json", "art/vanguard/idle_report.json", "art/vanguard/vanguard_report.json",
           "art/vanguard/gear/vanguard_gear.py", "art/vanguard/gear/kits.py", "art/vanguard/gear/sulitsa.py",
-          "art/vanguard/gear/magpie.py", "art/vanguard/gear/shield.py", "art/vanguard/gear/bundle_socket.json")
+          "art/vanguard/gear/magpie.py", "art/vanguard/gear/shield.py", "art/vanguard/gear/bundle_socket.json",
+          # look 2 (VANGUARD_LOOK=2): the javelin kit's idles, the war helmet, the outfit, the scabbard, the grip
+          "art/vanguard/gear/idles.py", "art/vanguard/gear/war_helmet.py", "art/vanguard/gear/war_helmet_fit.json",
+          "art/vanguard/gear/outfit_look.py", "art/vanguard/gear/scabbard.py", "art/vanguard/gear/scabbard_fit.json",
+          "art/vanguard/gear/grip_socket.json")
 # name prefixes left out of the ground shadow: the thin javelins (as the Hoplite's spear) and the flat blood pool
 SHADOW_EXCLUDE = ("Vanguard_Javelin", "Vanguard_Death_Javelin", "Vanguard_Death_Spare", "Vanguard_Death_Blood")
 FACINGS = range(8)
