@@ -7,7 +7,7 @@ This repository only holds the builds; the mod's source code is not published he
 confirmed to work in game yet.** Please test on disposable maps, and back up any map or save you
 care about first.
 
-## What is in this build
+{{CHANGES}}## What is in this build
 
 | Folder in the zip | Version | What it adds |
 |---|---|---|
@@ -95,8 +95,7 @@ their victory animation, so that art can be checked.
   report it.
 - The new tab's position and look have not been checked against the real game screen, at any
   resolution.
-- The Vanguard, Sentinel, Fire Siphoner, Cataphract, Icon Bearer and Varangian show no team
-  colour yet, so it is hard to tell whose they are. The Hoplite and Border Rider have team colour.
+- {{TEAM_COLOUR_NOTE}}
 - Only the Hoplite has its own voice; the other units still use their stock unit's voice. The
   Hoplite has no victory line, and its ladder lines are unverified.
 - Multiplayer is untested; please test in single player only. The Hoplite voices are switched off
@@ -130,8 +129,8 @@ Open an issue at {{ISSUES_URL}}. Please include:
 
 - Mod by Ensrick.
 - The base characters, animations and horse come from free CC0 packs by Quaternius
-  (quaternius.com). The full list is in `{{CREDITS_NAME}}` in the download, and in `CREDITS.md`
-  in this repository.
+  (quaternius.com){{MODEL_CREDIT}}. The full list, with licences and our changes, is in
+  `{{CREDITS_NAME}}` in the download, and in `CREDITS.md` in this repository.
 - The Hoplite voice lines were made with ElevenLabs.
 
 This is an unofficial fan mod. It contains no game files, and it is not made or endorsed by

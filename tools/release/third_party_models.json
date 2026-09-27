@@ -1,0 +1,84 @@
+{
+  "note": "Third-party models whose renders can appear in shipped sprites, keyed like the prepared gear files (art/<unit>/gear/_source/prepared/<key>.blend and its sidecar .json's key), which the identity renderer records per atlas in sources.json. build_release.ps1 fails when a packaged file (approved_art.json) contains a model that is missing here or not 'verified', when an atlas's recorded gear names a model its review did not list, or when the repo-root CREDITS.md shipped with the build lacks the model's credit: every string of each creditsRows entry must appear in one table row, and a model with a 'changes' heading needs that heading followed by at least one '- ' line. Record the evidence for a model's status in its note.",
+  "models": {
+    "quaternius": {
+      "title": "Quaternius CC0 packs (characters, animations, horse)",
+      "licence": "CC0 1.0",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [
+        ["Universal Animation Library |"],
+        ["Universal Animation Library 2 |"],
+        ["Ultimate Animated Animal Pack"],
+        ["Universal Base Characters |"],
+        ["Modular Character Outfits - Fantasy |"]
+      ],
+      "creditsText": ["CC0"],
+      "changes": null,
+      "note": "Licence texts vendored in art/shared_humanoid/assets and art/horse/assets. CC0 needs no credit or change notes; the rows are checked because the mod is built on these packs."
+    },
+    "hand_axe": {
+      "title": "\"axe\" by Cyril43 (Sketchfab)",
+      "licence": "CC BY 4.0",
+      "status": "verified",
+      "prepared": ["art/varangian/gear/_source/prepared/hand_axe.blend"],
+      "creditsRows": [["\"axe\"", "Cyril43", "CC BY 4.0"]],
+      "changes": "Our changes to Cyril43's axe:",
+      "note": "Varangian one-hand axe. Licence from the Sketchfab API, art/varangian/gear/NOTES.md."
+    },
+    "danish_axe": {
+      "title": "\"Axe\" by Taylor (Sketchfab)",
+      "licence": "CC BY 4.0",
+      "status": "verified",
+      "prepared": ["art/varangian/gear/_source/prepared/danish_axe.blend"],
+      "creditsRows": [["\"Axe\"", "Taylor", "CC BY 4.0"]],
+      "changes": "Our changes to Taylor's axe:",
+      "note": "Varangian Danish axe. Licence from the Sketchfab API, checked by the lead, art/varangian/gear/NOTES.md."
+    },
+    "round_shield": {
+      "title": "\"Viking Shield\" by IChikiBrikiI (CGTrader)",
+      "licence": "CGTrader Royalty Free License",
+      "status": "verified",
+      "prepared": ["art/varangian/gear/_source/prepared/round_shield.blend"],
+      "creditsRows": [["\"Viking Shield\"", "IChikiBrikiI", "CGTrader Royalty Free License"]],
+      "changes": "Our changes to the shield:",
+      "note": "Varangian round shield on all three loadouts, art/varangian/gear/NOTES.md."
+    },
+    "ornate_mace": {
+      "title": "\"Ornate Fantasy Mace - Game-Ready PBR Melee Weapon\" by neofigurelab (CGTrader)",
+      "licence": "CGTrader Royalty Free License",
+      "status": "verified",
+      "prepared": ["art/cataphract/gear/_source/prepared/ornate_mace.blend", "art/cataphract/gear/_source/prepared/ornate_mace_full.blend"],
+      "creditsRows": [["\"Ornate Fantasy Mace", "neofigurelab", "CGTrader Royalty Free License"]],
+      "changes": "Our changes to the mace:",
+      "note": "Cataphract mace riders (family A), art/cataphract/gear/NOTES.md."
+    },
+    "sulitsa": {
+      "title": "\"Javelin Medieval\" by diolator (CGTrader)",
+      "licence": "CGTrader Royalty Free License (No AI)",
+      "status": "verified",
+      "prepared": ["art/vanguard/gear/_source/prepared/sulitsa.blend"],
+      "creditsRows": [["\"Javelin Medieval\"", "diolator", "CGTrader Royalty Free License (No AI)"]],
+      "changes": "Our changes to the javelin:",
+      "note": "Vanguard javelins, art/vanguard/gear/NOTES.md."
+    },
+    "magpie": {
+      "title": "\"Magpie\" by Tom McGrath (Sketchfab)",
+      "licence": "Sketchfab Free Standard",
+      "status": "verified",
+      "prepared": ["art/vanguard/gear/_source/prepared/magpie.blend"],
+      "creditsRows": [["\"Magpie\"", "Tom McGrath"]],
+      "changes": "Our changes to the Magpie:",
+      "note": "Vanguard arming sword. Licence from its prepared sidecar (art/vanguard/gear/_source/prepared/magpie.json); listed by the lead among the canonical credits (2026-09-27). Its CREDITS.md row and changes list must exist before its renders ship; adjust 'changes' to the heading CREDITS.md uses."
+    },
+    "sword": {
+      "title": "\"High Quality Viking Sword\" (CGTrader item 650381)",
+      "licence": "not confirmed",
+      "status": "unverified",
+      "prepared": ["art/varangian/gear/_source/prepared/sword.blend"],
+      "creditsRows": [],
+      "changes": null,
+      "note": "Varangian sword-and-shield sword. Licence and designer not confirmed (art/varangian/gear/NOTES.md, sidecar 'UNVERIFIED'); the lead (2026-09-27): unverified, ship the dev.1 procedural loadout instead (pins.json)."
+    }
+  }
+}

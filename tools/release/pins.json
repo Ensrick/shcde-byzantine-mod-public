@@ -1,0 +1,38 @@
+{
+  "note": "Files a release takes from an earlier published release instead of from the build, byte for byte. A pin ending in '/' replaces the whole export folder (nothing of the live folder is copied); a file pin replaces one exported file. build_release.ps1 verifies the source zip's SHA-256 before extracting and runs each plugin's installer on the result, so the pinned atlas must still pass the offline checks. Remove a pin (and its reason) only when the reason is gone.",
+  "release": "v0.1.0-dev.1",
+  "zipUrl": "https://github.com/Ensrick/shcde-byzantine-mod-builds/releases/download/v0.1.0-dev.1/shcde-byzantine-mod-dev-v0.1.0-dev.1.zip",
+  "zipSha256": "A2F455486529B8319286716C3DF185D3A4F8735DB50900E79648B20563B888F6",
+  "pins": [
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/units/Varangian/sword_shield/",
+      "export": "runtime/preview/out/identity_units/Varangian/sword_shield/",
+      "reason": "The downloaded Viking sword's licence is unverified (third_party_models.json: sword); ship the dev.1 loadout with the procedural sword and shield."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/assets/menu_varangian_sword_shield.png",
+      "export": "runtime/units/assets/menu_varangian_sword_shield.png",
+      "reason": "Its editor icon is a crop of the same loadout; keep the dev.1 crop so no render of the Viking sword ships."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/assets/tab_normal.png",
+      "export": "runtime/units/assets/tab_normal.png",
+      "reason": "Keep the from-scratch spear-and-shield tab until the author clears the Gemini shield image (d366c8c)."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/assets/tab_hover.png",
+      "export": "runtime/units/assets/tab_hover.png",
+      "reason": "Keep the from-scratch spear-and-shield tab until the author clears the Gemini shield image (d366c8c)."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/assets/tab_active.png",
+      "export": "runtime/units/assets/tab_active.png",
+      "reason": "Keep the from-scratch spear-and-shield tab until the author clears the Gemini shield image (d366c8c)."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/assets/tab_disabled.png",
+      "export": "runtime/units/assets/tab_disabled.png",
+      "reason": "Keep the from-scratch spear-and-shield tab until the author clears the Gemini shield image (d366c8c)."
+    }
+  ]
+}
