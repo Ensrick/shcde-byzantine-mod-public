@@ -75,8 +75,9 @@ game. The existing Lord entry in PreviewCatalog remains disabled as a
 carrier-wide route.
 
 `install.ps1` defaults to Hoplite, with an optional `-Units Hoplite,Lord` path
-after the Lord atlas and portrait are built. No live install or game launch was
-used for this draft. Under `[Lord]`, the config entries are
+after the Lord atlas and portrait are built. The installer requires the complete
+`body_lord` atlas as well as the portrait before changing the installed plugin.
+No live install or game launch was used for this draft. Under `[Lord]`, the config entries are
 `PrivateAppearance=true` and `PlayerByzantineAppearance=false`; the
 Options tile controls the latter. An incomplete atlas or disabled private
 appearance suppresses the tile and never redirects stock Lords.
@@ -86,13 +87,35 @@ Build and validate the model and atlas as described in
 run with `dotnet run --project runtime/preview/lord-checks/LordChecks.csproj -c Release`.
 The shared preview checks validate page hashes and exact Lord slot completeness
 whenever the local output folder exists. The packed candidate passed the
-all-frame alpha, pivot and pixel audit, 85 Lord policy checks, and shared
+all-frame alpha, pivot and pixel audit, 95 Lord policy checks, and shared
 PreviewChecks. The death block's tighter 123 px maximum width versus the
 stock 153 px is a rough-art difference, not a missing frame.
 
-Before release, a local in-game QA pass still needs to check player switching
-from stock to Byzantine and back, save/reload, all four registered AI packages,
-recycled visuals, each native Lord GM file, and guard/melee/death animations.
+The Options route preserves stock portrait hover names while Byzantine is selected;
+leaving a stock portrait restores the Byzantine label. A successful stock choice
+clears the private choice only in single-player. Multiplayer keeps its stock Lord
+selection and does not erase the saved single-player Byzantine preference.
+
+Before release, a local in-game QA pass still needs to check:
+
+1. In single-player Options, the 60×60 ninth tile and selection styling; hover all
+   eight stock portraits and confirm their names appear, then the Byzantine name
+   returns on pointer leave. Clicking the locked Scribe tile should open its prompt
+   without clearing the Byzantine appearance.
+2. Switch between Byzantine and each native Lord type 0–7 while a stock AI Lord
+   is visible. Only the exact player Lord should change. Inspect movement, guard,
+   greeting, melee, and death at game size, including scale and ground pivot.
+3. Save with Byzantine selected, switch to native, and reload; then save with native
+   selected, switch to Byzantine, and reload. Each save must restore its own exact
+   appearance. Starting a fresh map must not inherit a prior Lord global ID.
+4. Register each of the four exact local AI keys above alongside an unrelated stock
+   AI and verify only the matching AI Lords draw private art through save/reload.
+   A different key must retain stock art. The current route does not infer workshop
+   prefixes.
+5. In multiplayer Options, the Byzantine tile must be absent and a native Lord
+   choice must not clear the stored single-player Byzantine preference.
+
+The Lord atlas and UI changes remain staged, not installed or live-approved.
 The [carrier analysis](../../art/hoplite/CARRIER_LORD.md) also lists game-mode
 observations to confirm with a read-only trace.
 
