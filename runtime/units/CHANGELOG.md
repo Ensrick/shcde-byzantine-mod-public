@@ -1,5 +1,15 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.14 (2026-09-27)
+
+- Varangian art rebuilt with the author's downloaded gear (carrier-measure's atlases from
+  varangian-gear's 3a1d5fc): polished steel helmet, toned-down lamellar, and the Danish axe
+  loadout's crossings fixed. All three loadouts keep 1,056 frames + 128 in-betweens with every
+  block complete, no team colour, and new editor buttons made from the new frames.
+- The sword and shield loadout's sword model is not licence-verified yet, so the tester release
+  keeps that loadout's earlier art; this local build uses the new art.
+- No code change.
+
 ## 0.1.13 (2026-09-27)
 
 - Border Rider editor button rebuilt by Sol from the shadowed horse atlas (ef0837a;
