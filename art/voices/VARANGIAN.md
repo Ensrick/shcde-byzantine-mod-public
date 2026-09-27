@@ -20,9 +20,11 @@ Carrier: Swordsman. All 19 Sword troop WAV names below are present in the instal
 | Varangian_ATKW3.wav | Sword_ATKW3.wav | Attack variant; meaning unverified | Give them no opening! | [Norse accent; fierce, controlled.] Μην τους αφήσετε κενό! |
 | Varangian_ATKW4.wav | Sword_ATKW4.wav | Attack variant; meaning unverified | Break their line! | [Norse accent; one strong breath.] Σπάστε τη γραμμή τους! |
 | Varangian_Disband1.wav | Sword_Disband1.wav | Dismissal; inferred | My watch ends here. | [Norse accent; reluctant, respectful.] Εδώ τελειώνει η βάρδια μου. |
-| Varangian_Moat1.wav | Sword_Moat1.wav | Moat work; inferred | I will take a spade. | [Norse accent; dry acceptance.] Θα πιάσω φτυάρι. |
-| Varangian_Moat2.wav | Sword_Moat2.wav | Moat work; inferred | To the earthworks. | [Norse accent; practical.] Στα χωματουργικά. |
-| Varangian_Moat3.wav | Sword_Moat3.wav | Moat work; inferred | The trench will be done. | [Norse accent; patient.] Η τάφρος θα γίνει. |
+| Varangian_Moat1.wav | Sword_Moat1.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | I am a guard, not a digger. | [Norse accent; flat refusal.] Είμαι φρουρός, όχι σκαφτιάς. |
+| Varangian_Moat2.wav | Sword_Moat2.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | Find another to dig. | [Norse accent; blunt.] Βρείτε άλλον να σκάψει. |
+| Varangian_Moat3.wav | Sword_Moat3.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | The emperor pays me to fight. | [Norse accent; proud, dry.] Ο βασιλέας με πληρώνει για να πολεμώ. |
 | Varangian_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | The guard is ready. | [Norse accent; solemn and firm.] Η φρουρά είναι έτοιμη. |
 
 No victory bark is proposed. The carrier's ATKW label is not evidence of an exact target-strength condition.
+
+The Varangian cannot dig or fill moats (author, 2026-09-26; DESIGN.md), and neither can the native Swordsman he runs on (`art/hoplite/CARRIER_SWORDSMAN.md`, "Ladders, moats, run, sit"). The three Moat lines are therefore refusals, in case a moat order ever reaches him.
