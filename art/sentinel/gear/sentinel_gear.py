@@ -31,6 +31,9 @@ import recurve_bow as rb  # noqa: E402
 
 GEAR = {"source": os.environ.get("SENTINEL_GEAR", "model"),     # "model" or "procedural"
         "quiver": os.environ.get("SENTINEL_QUIVER", "model")}    # the model's arrows in the quiver, or Sol's stubs
+# the look: "1" is the one the in-game atlas was rendered with, kept until the author's OK of look 2; "2" adds the
+# hip quiver on its strap (hip_quiver.py). SENTINEL_LOOK picks it for a run.
+LOOK = os.environ.get("SENTINEL_LOOK", "1")
 VARIANT = "foot"
 BOW_FRAME = Matrix.Translation((0.0, -0.10, 0.0)) @ Matrix.Rotation(math.pi, 4, "Z")   # bow space -> Sol's bow mesh
 ARROW_FRAME = Matrix.Translation((0.0, 0.0, -0.09))                                      # arrow space -> Sol's arrow mesh
@@ -458,6 +461,9 @@ def dress(bows=True, strings=True, arrows=True, quiver=None, axe=True, helmet=Tr
         done.append("Sentinel_Hand_Axe")
     if helmet and steel_helmet() is not None:
         done.append(HELMET)
+    if LOOK == "2":                                    # the hip quiver (hip_quiver.py), for the author's review
+        import hip_quiver
+        done += hip_quiver.install()
     if metal:                                          # last: the models' materials are in by now
         metal_look()
     return done
@@ -495,6 +501,8 @@ def undress():
     back, the model data gone."""
     unhold_bows()
     plain_look()
+    if "hip_quiver" in sys.modules:                    # (look 2)
+        sys.modules["hip_quiver"].uninstall()
     for name, index in _SLOTS:
         slot = bpy.data.objects[name].material_slots[index]
         slot.material = None

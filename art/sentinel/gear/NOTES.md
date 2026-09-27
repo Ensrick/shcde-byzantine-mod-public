@@ -212,6 +212,56 @@ review scripts, so the kit is hooked in there too (as varangian-gear's `wear_cor
   (`art/shared_gear/recurve_bow/_source/prepared/recurve_bow.blend`) and
   `art/sentinel/gear/_source/prepared/basic_medieval_axe.blend`, with their `.json` sidecars.
 
+## Look 2: the hip quiver (for the author's OK; not in the atlas)
+
+The author (2026-09-27): "I was hoping to have the Sentinel's quiver on the hip instead of the back if that's more
+historically accurate". Our sources (`art/GEAR_AND_OUTFITS.md`: LT 6.2, 6.22; ST 39.4; PM I.4) have foot archers
+carry the bow and quiver on a shoulder strap; which hip is [unverified] there, and the right hip here follows the
+right-hand draw.
+
+**The switch.** `sentinel_gear.LOOK` (`SENTINEL_LOOK`): "1", the default, is the look the in-game atlas was rendered
+with, unchanged (three atlas frames rendered again with it match the installed ones pixel for pixel); "2" adds
+`hip_quiver.install()` to `dress()`, and `undress()` takes it off. With the author's OK the default becomes "2" and
+every state is rendered again.
+
+**What reads as a back quiver now.** Sol's case is upright, 0.18 m across and 0.42 m tall, hung from the pelvis a
+little behind the right hip, its arrows up to his lower chest: from the side and back it sits against his back line.
+It also crosses his right arm and body in every frame of every state (`quiver_check.py`).
+
+**Look 2** (`hip_quiver.py`):
+- A slimmer case, 0.11 m across and 0.47 m long (Sol's case and rim scaled; the three model arrows moved in whole).
+- Hung outside his right thigh: the mouth at the belt, forward (rest pose, armature space (-0.26, -0.09, 1.05)), the
+  case leaning 35 deg forward and 10 deg in, so its foot hangs back and out and the fletchings show at his side.
+  `quiver_place.py` found it: of 5,880 placements, 1,155 clear his right arm, legs and coat over the walk, run, idle,
+  rest and celebrate by 8 mm or more; this one keeps 30 mm, close to his side with the mouth forward.
+- A pale leather strap, 35 mm wide, from the case's upper end across his front to the top of his left shoulder and
+  down his back to the case, laid on the outside of his coat and skinned to it. Named `Hip_Quiver_Strap` (not
+  `Sentinel_...`), so every state shows it as worn.
+- The shield stays on his back.
+
+**Checks** (`quiver_check.py`, triangle pairs):
+
+| State | Now (look 1) | Look 2 |
+|---|---|---|
+| walk, run | every frame, up to 815 | none |
+| idle, rest, celebrate | every frame, up to 345 | none |
+| melee | every frame, up to 477 | 5 of 12 frames, up to 659 (the axe arm drawn back, phase 3) |
+| deaths | every frame, up to 1,206 | 9-10 of 24 frames, up to 1,442 (the arrow death, falling) |
+| the shot | up to 131 | none |
+
+- The shot's draw hand goes to the quiver from its frame (`build_shot.right_point`), so it follows: at draw 1 the
+  fist closes among the fletchings (0 mm from its target, the arm reaching, wrist 6.3 deg; now 12.2), draw 2 lifts
+  the arrow clear and release 8 brings the hand back toward the quiver as before.
+- No place clears the melee as well: the only near one (6 mm; the mouth behind the hip's middle, leaning 45 deg)
+  lays the case back behind him with its mouth's pale lid facing forward, which reads worse.
+- The strap crosses the right sleeve's back under the shield in the walk, run, idle and rest (up to 102 pairs) and
+  the left shoulder as the celebrate lifts the bow (126), both out of sight; in the melee the drawn-back axe arm
+  crosses it too (304), and in the deaths up to 158.
+- Not yet in look 2: the dig, ladder and fall (`sm_common`'s stowed kit keeps its own quiver place); they follow after
+  the author's OK.
+- Review: `review/quiver_hip_look2.png` (`quiver_review.py` renders, as the atlas does, for each look;
+  `compose_quiver.py`).
+
 ## Look check, 2026-09-27 (level shot, fd99727)
 
 - `b3/review/shot_level_sheet.png` and `shot_level_game_timing_40fps.mp4` are the level shot with the recurve bow.
@@ -298,6 +348,11 @@ pwsh -File art/sentinel/gear/run_blender.ps1 -Script runtime/preview/tools/rende
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/axe_gate.py -Tag axe_gate
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/celebrate_lift.py -Tag celebrate_lift   # writes data/celebrate_lift.json
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/celebrate_check.py -Tag celebrate_check  # -ScriptArgs nolift: on Sol's arm
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/quiver_place.py -Tag quiver_place
+$env:SENTINEL_LOOK='2'   # (and again with '1'; Remove-Item Env:SENTINEL_LOOK after)
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/quiver_check.py -Tag quiver_check -ScriptArgs states   # and shot
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/quiver_review.py -Tag quiver_review
+py -3 art/sentinel/gear/compose_quiver.py
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/string_shoulder_check.py -Tag string_shoulder
 py -3 art/sentinel/b3/compose_string_shoulder.py
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/build_shot.py -Tag shot_level -ScriptArgs "level,still"
