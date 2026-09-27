@@ -23,6 +23,7 @@ namespace ByzantineUnits
     /// </summary>
     internal sealed class UnitPlacement : IDisposable
     {
+        // Keep the old key so HorseCoatState v1 payloads can migrate on load.
         private const string CoatSaveKey = "ByzantineUnits.CataphractHorseCoats";
         private delegate int StartMapper(int item);
         private delegate void PlaceMapper(int item, int x, int y, int size, int player,
@@ -30,7 +31,7 @@ namespace ByzantineUnits
 
         private readonly ManualLogSource log;
         private readonly UnitIdentities identities = new UnitIdentities();
-        private readonly HorseCoatState horseCoats = new HorseCoatState();
+        private readonly CataphractVariantState cataphractVariants = new CataphractVariantState();
         private readonly Dictionary<int, int> deleting = new Dictionary<int, int>();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly object engineLock;
@@ -55,7 +56,7 @@ namespace ByzantineUnits
         /// <summary>The exact-ID save route must be alive before a paid provider advertises readiness.</summary>
         internal bool IsReady => saveRegistered;
 
-        internal HorseCoat HorseCoatFor(int global) => horseCoats.GetOrBay(global);
+        internal CataphractAppearance CataphractAppearanceFor(int global) => cataphractVariants.GetOrDefault(global);
 
         /// <summary>The variant whose button armed the editor tool, while that exact tool is still active.</summary>
         internal UnitVariant ArmedVariant
@@ -151,7 +152,7 @@ namespace ByzantineUnits
                 }
                 if (added)
                 {
-                    if (variant.Key == "byzantine:cataphract") horseCoats.Assign(globalId, ownerPlayerId);
+                    if (variant.Key == "byzantine:cataphract") cataphractVariants.Assign(globalId, ownerPlayerId);
                     Interlocked.Increment(ref revision);
                 }
             }
@@ -194,21 +195,21 @@ namespace ByzantineUnits
                 })) throw new InvalidOperationException($"Save handler identifier {UnitCatalog.SaveKey} is already registered.");
             saveRegistered = true;
             if (!ModSaveDataAPI.Instance.RegisterModDataHandler(CoatSaveKey,
-                context => horseCoats.Save(),
+                context => cataphractVariants.Save(),
                 (bytes, context) =>
                 {
-                    try { horseCoats.Load(bytes); }
+                    try { cataphractVariants.Load(bytes); }
                     catch (Exception ex)
                     {
-                        horseCoats.Clear();
-                        log.LogWarning("Cataphract horse-coat data was rejected; unassigned horses render Bay. " + ex.Message);
+                        cataphractVariants.Clear();
+                        log.LogWarning("Cataphract appearance data was rejected; unassigned riders use Bay/steel/native-family art. " + ex.Message);
                     }
                     Interlocked.Increment(ref revision);
                 },
-                () => { horseCoats.Clear(); Interlocked.Increment(ref revision); }))
+                () => { cataphractVariants.Clear(); Interlocked.Increment(ref revision); }))
             {
                 Dispose();
-                throw new InvalidOperationException("Cataphract horse-coat save handler could not be registered.");
+                throw new InvalidOperationException("Cataphract appearance save handler could not be registered.");
             }
             coatSaveRegistered = true;
             try { InstallHooks(); }
@@ -238,7 +239,7 @@ namespace ByzantineUnits
                             if (variant.Key == "byzantine:cataphract")
                             {
                                 int owner = (int)unit->r_ControllableForPlayerId;
-                                horseCoats.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
+                                cataphractVariants.Assign(global, owner >= 1 && owner <= 8 ? owner : 1);
                             }
                             Interlocked.Increment(ref revision);
                         }
@@ -271,7 +272,7 @@ namespace ByzantineUnits
                          after->r_GlobalId != (uint)global || after->r_AliveState == 0) &&
                         identities.Remove(global))
                     {
-                        horseCoats.Remove(global);
+                        cataphractVariants.Remove(global);
                         Interlocked.Increment(ref revision);
                     }
                 }
@@ -306,7 +307,7 @@ namespace ByzantineUnits
             {
                 coatSaveRegistered = false;
                 try { ModSaveDataAPI.Instance.UnregisterModDataHandler(CoatSaveKey); }
-                catch (Exception ex) { log.LogWarning("Cataphract horse-coat save handler could not unwind: " + ex.Message); }
+                catch (Exception ex) { log.LogWarning("Cataphract appearance save handler could not unwind: " + ex.Message); }
             }
             if (saveRegistered)
             {

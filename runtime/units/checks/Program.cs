@@ -7,6 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using ByzantineUnits;
+using ByzantineHorse;
 
 /// <summary>
 /// Offline checks for the Byzantine units plugin, from assembly metadata, sources and art files. It
@@ -47,6 +48,7 @@ internal static class Program
         CheckEditorMenu(units);
         CheckIdentities();
         CheckSlotRemap();
+        CheckCataphractWeaponSlots();
         CheckEditorCheer();
         CheckSeparation(units);
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
@@ -228,6 +230,28 @@ internal static class Program
     /// 8 x phase + 377 / 1097 + facing, phases 13-24) and CARRIER_ARCHER.md (state 7,
     /// 639 + 4 x phase + facing pair, phases 1-12).
     /// </summary>
+    private static void CheckCataphractWeaponSlots()
+    {
+        Func<int, bool> all = _ => true, none = _ => false;
+        bool mapped = true;
+        foreach ((int first, int last) in new[] { (0, 255), (384, 719) })
+            for (int slot = first; slot <= last; slot++)
+                mapped &= CataphractWeaponSlots.ArtSlot(slot, CataphractWeapon.Lance, all) == slot + 720 &&
+                    CataphractWeaponSlots.ArtSlot(slot + 720, CataphractWeapon.Mace, all) == slot;
+        Report(mapped, "Cataphract weapon choice maps every authored movement, idle, celebrate and melee frame between parity banks");
+        bool safe = true;
+        for (int slot = 0; slot <= 1823; slot++)
+        {
+            if ((slot >= 256 && slot <= 383) || (slot >= 976 && slot <= 1103) || slot >= 1440)
+                safe &= CataphractWeaponSlots.ArtSlot(slot, CataphractWeapon.Mace, all) == slot &&
+                    CataphractWeaponSlots.ArtSlot(slot, CataphractWeapon.Lance, all) == slot;
+            safe &= CataphractWeaponSlots.ArtSlot(slot, CataphractWeapon.Native, all) == slot &&
+                CataphractWeaponSlots.ArtSlot(slot, CataphractWeapon.Mace, none) == slot &&
+                CataphractWeaponSlots.ArtSlot(slot, CataphractWeapon.Lance, none) == slot;
+        }
+        Report(safe, "Cataphract weapon choice leaves shared deaths and gaps alone and never remaps to missing art");
+    }
+
     private static void CheckSlotRemap()
     {
         Func<int, bool> all = _ => true, none = _ => false;

@@ -25,5 +25,8 @@
     <Compile Include="..\src\FrameTable.cs" Link="FrameTable.cs" />
     <Compile Include="..\src\AtlasManifest.cs" Link="AtlasManifest.cs" />
     <Compile Include="..\src\SlotRemap.cs" Link="SlotRemap.cs" />
+    <Compile Include="..\src\CataphractWeaponSlots.cs" Link="CataphractWeaponSlots.cs" />
+    <Compile Include="..\..\shared\HorseCoatState.cs" Link="HorseCoatState.cs" />
+    <Compile Include="..\..\shared\CataphractVariantState.cs" Link="CataphractVariantState.cs" />
   </ItemGroup>
 </Project>

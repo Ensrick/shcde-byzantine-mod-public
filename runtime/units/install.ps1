@@ -245,6 +245,32 @@ if ($cat -and $cover[$cat.Index].Status -eq 'art' -and $cat.Source -ne '-') {
             Add-ToPlan (Join-Path $atlas 'manifest.json') "units\Cataphract\coats\$coat\body_knight\manifest.json" $null
         }
     }
+    $goldRoot = Join-Path $catSource 'gold\coats'
+    if (Test-Path -LiteralPath $goldRoot) {
+        foreach ($coat in @('Bay','Black','IronGrey','Chestnut')) {
+            $atlas = Join-Path $goldRoot "$coat\body_knight"
+            if (-not (Test-Path -LiteralPath $atlas)) { throw "Cataphract gold set is incomplete: $coat is missing." }
+            $manifest = Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json
+            if ($manifest.unit -cne 'Cataphract' -or $manifest.file -cne 'body_knight' -or
+                $manifest.horseCoat.name -cne $coat -or
+                [int]$manifest.frames -ne [int]$baseManifest.frames -or
+                $manifest.framesSha256 -cne $baseManifest.framesSha256 -or
+                @($manifest.pages).Count -ne @($baseManifest.pages).Count) {
+                throw "Cataphract gold $coat differs from the exact base slot table."
+            }
+            for ($i = 0; $i -lt @($manifest.pages).Count; $i++) {
+                $page = $manifest.pages[$i]
+                $basePage = $baseManifest.pages[$i]
+                if ([int]$page.width -ne [int]$basePage.width -or [int]$page.height -ne [int]$basePage.height -or
+                    $page.maskSha256 -cne $basePage.maskSha256 -or $page.name -cne $basePage.name -or
+                    $page.mask -cne $basePage.mask) { throw "Cataphract gold $coat page $i changed geometry or team mask." }
+                Add-ToPlan (Join-Path $atlas $page.name) "units\Cataphract\gold\coats\$coat\body_knight\$($page.name)" $page.sha256
+                Add-ToPlan (Join-Path $atlas $page.mask) "units\Cataphract\gold\coats\$coat\body_knight\$($page.mask)" $page.maskSha256
+            }
+            Add-ToPlan (Join-Path $atlas 'frames.tsv') "units\Cataphract\gold\coats\$coat\body_knight\frames.tsv" $manifest.framesSha256
+            Add-ToPlan (Join-Path $atlas 'manifest.json') "units\Cataphract\gold\coats\$coat\body_knight\manifest.json" $null
+        }
+    }
 }
 # The Varangian voice pack is a git-ignored build output of art\varangian\audio\build_voice_pack.py and
 # is optional: without it Varangians keep the Swordsman voice. The checks above parsed it and compared it

@@ -53,9 +53,26 @@ from `spriteLoader.addGMFile` in the game's IL.
 | Varangian, one-hand axe | `byzantine:varangian` + `one_hand_axe` | Swordsman | 27 | 275 | 42 | 0-1087 | `Varangian/one_hand_axe/` |
 
 All six sprite files map an image to slot = image - 1 (`SpriteMapping.getBodyImage`). The Knight's
-two art families (even unit index mace, odd index lance) are already in the image index, so the
-Cataphract needs no family logic (`runtime/preview/INTEGRATION_CLAUDE_UNITS.md`). The Icon Bearer's
-native heal stays active, as on the carrier.
+native art family comes from unit-array index parity (even mace, odd lance). For tagged Cataphracts,
+`CataphractVariantState` now saves a separate, balanced appearance choice by exact global unit ID.
+The sprite route draws from the chosen mace or lance bank after the native celebrate correction;
+native Knight combat behavior and hit timing remain unchanged. The Icon Bearer's native heal stays
+active, as on the carrier.
+
+Each player's 56-card Cataphract cycle has four horse coats, two weapons and steel/gold lamellar.
+Every two recruits show one of each weapon, every four show all four coats, and every seven include
+one gold set. In a completed 56, eight are gold: two for each coat, one mace and one lance. Every
+coat/weapon combination has six steel riders. A successful paid receipt or editor placement consumes
+one card; duplicate receipts do not. The cycle, its cursor and each living unit's appearance are
+saved under the existing `ByzantineUnits.CataphractHorseCoats` key. Old horse-coat saves migrate:
+existing units keep their coat and native weapon family in steel, and new recruits begin a fresh
+56-card cycle. Gold atlases install under `units/Cataphract/gold/coats/<Coat>/body_knight`.
+
+The current shared Knight death frames show a mace even for a lance rider. A weapon-neutral death
+rerender is needed to remove that visible switch; the sprite route keeps shared death slots intact.
+The Imperial Garrison currently charges one mace and one metal armour for either visual weapon.
+Shield iconography can later be added as a separate field on `CataphractAppearance` with a new save
+version; it does not change this 56-card distribution.
 
 ### Celebrate corrections (src/SlotRemap.cs)
 

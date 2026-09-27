@@ -109,6 +109,7 @@ namespace ByzantineUnits
                     return;
                 }
                 VariantArt[] cataphractCoats = null;
+                VariantArt[] cataphractGoldCoats = null;
                 VariantArt cataphractBase = loaded.Find(a => a.Variant.Key == "byzantine:cataphract");
                 if (cataphractBase != null)
                 {
@@ -132,7 +133,7 @@ namespace ByzantineUnits
                                     throw new InvalidDataException("Cataphract " + names[i] + " art does not match the base atlas.");
                             }
                             cataphractCoats = candidate;
-                            logSource.LogInfo("Cataphract: four exact-ID horse coats loaded; saved four-card bags choose each once before reshuffling.");
+                            logSource.LogInfo("Cataphract: four exact-ID steel horse coats loaded.");
                         }
                         catch (Exception ex)
                         {
@@ -140,6 +141,34 @@ namespace ByzantineUnits
                         }
                     }
                     else logSource.LogInfo("Cataphract: four-coat art set is incomplete; original coat retained.");
+
+                    string goldRoot = Path.Combine(unitsDirectory, "Cataphract", "gold", "coats");
+                    bool goldPresent = true;
+                    foreach (string name in names)
+                        if (!Directory.Exists(Path.Combine(goldRoot, name, cataphractBase.Variant.File.Name))) goldPresent = false;
+                    if (goldPresent)
+                    {
+                        try
+                        {
+                            var candidate = new VariantArt[names.Length];
+                            for (int i = 0; i < names.Length; i++)
+                            {
+                                candidate[i] = UnitArtLoader.Load(Path.Combine(goldRoot, names[i], cataphractBase.Variant.File.Name),
+                                    cataphractBase.Variant, shader);
+                                if (candidate[i].NormalCount != cataphractBase.NormalCount ||
+                                    candidate[i].AlternateCount != cataphractBase.AlternateCount ||
+                                    candidate[i].TeamColour != cataphractBase.TeamColour)
+                                    throw new InvalidDataException("Cataphract gold " + names[i] + " art does not match the base atlas.");
+                            }
+                            cataphractGoldCoats = candidate;
+                            logSource.LogInfo("Cataphract: four gold lamellar atlases loaded; the saved 56-card cycle assigns one in seven.");
+                        }
+                        catch (Exception ex)
+                        {
+                            logSource.LogError("Cataphract gold atlases rejected; steel art retained. " + ex.Message);
+                        }
+                    }
+                    else logSource.LogInfo("Cataphract: gold lamellar art set is incomplete; steel art retained.");
                 }
                 try { placement = new UnitPlacement(logSource); placement.Install(); }
                 catch (Exception ex)
@@ -148,7 +177,7 @@ namespace ByzantineUnits
                     logSource.LogError("Byzantine editor identity route unavailable; every unit keeps stock art. " + ex);
                     return;
                 }
-                UnitSprites.Install(logSource, loaded, placement, cataphractCoats);
+                UnitSprites.Install(logSource, loaded, placement, cataphractCoats, cataphractGoldCoats);
                 logSource.LogInfo("Byzantine units ready: SetBodySprite hook installed after the stock drawing code; exact tags only.");
                 garrisonReceipts = new GarrisonReceiptBridge(logSource, placement);
                 TryAttachGarrisonReceipts();
