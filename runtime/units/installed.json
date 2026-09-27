@@ -2,13 +2,13 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.13",
-  "installedAt": "2026-09-27T02:35:32-05:00",
+  "version": "0.1.14",
+  "installedAt": "2026-09-27T04:35:59-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "9e7c74b4f7a4cc0d65ea155c961f0f6b094a49a5",
-  "builtFrom": "git archive 9e7c74b4f7a4cc0d65ea155c961f0f6b094a49a5 -- runtime/units runtime/shared runtime/preview/src",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\9e7c74b4f7-20260927-023518",
+  "sourceCommit": "6f35869681448e0cae025b45fa318506a36da932",
+  "builtFrom": "git archive 6f35869681448e0cae025b45fa318506a36da932 -- runtime/units runtime/shared runtime/preview/src",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\claude\\C--Users-danjo-source-repos\\c9065fca-9e3b-4958-b2c7-4ba588e2e9c4\\scratchpad\\units-install\\6f35869681-20260927-043549",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/shared/checks/bin/",
@@ -22,12 +22,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "EAAC504D1A3B3EB83B8E2CA0C5795AD8A6F7425BA6D4A05E42795FF00EA061F4",
+      "sha256": "12D29316F1CE230FA3BE0DC60B449192FD68D6ABA4F47E5491FBC0743167EAE1",
       "bytes": 108544
     },
     {
       "path": "info.json",
-      "sha256": "AD7B0B72D7F1BA8B6AE14FBA8FDA62981B4B7EB33F4AF148D92A4C1948F40C00",
+      "sha256": "9D0008302217A0C1A7DADFCCE8BAC1B9433FA9C96DCF1F73AEA6DDDEEC0A8903",
       "bytes": 360
     },
     {
@@ -257,78 +257,78 @@
     },
     {
       "path": "units\\Varangian\\danish_axe\\body_swordsman\\page0.png",
-      "sha256": "220CCAC6FCF6D0CA52B0A4CBD3F65D88A4557EFF78711AFBEB11C0E219E50CEB",
-      "bytes": 9062319
+      "sha256": "EFD0123B89C903A8FA250AC1ECDFF5FC130223F7A6FA2338A2A64FFCEEC06005",
+      "bytes": 9900519
     },
     {
       "path": "units\\Varangian\\danish_axe\\body_swordsman\\page0_m.png",
-      "sha256": "6CCCF54EC2C838EB3905FA417EE93E096F103E55E69A41A89ADF47216CE97E65",
-      "bytes": 2910807
+      "sha256": "9BD2C750160DBF6C47872EF84A7D336E2F2CBE5FB2D174DCA0E50DA40332B997",
+      "bytes": 2893488
     },
     {
       "path": "units\\Varangian\\danish_axe\\body_swordsman\\frames.tsv",
-      "sha256": "3B538BF78DB00B993620381F98C6EC1B43364AB6C11CF0054C4CF7FCC573E668",
-      "bytes": 59662
+      "sha256": "E4748F24D57CD1B9F8F04B5F7BF05D4D95FC0A85173417B4298F6B9B76E9685A",
+      "bytes": 59538
     },
     {
       "path": "units\\Varangian\\danish_axe\\body_swordsman\\manifest.json",
-      "sha256": "6581582DD6E7ECD6B61BA332D8BE88519282659FBBACF433EF9D84C12B5E6F80",
+      "sha256": "CC37504CF375D33F1894B6022E9E7F5864B480EEFB27A4372995774D86340701",
       "bytes": 5034
     },
     {
       "path": "units\\Varangian\\danish_axe\\button.png",
-      "sha256": "38519EE1398F5B0A53EDAD23C70424B8AC8FC1508F7B0AA8849CD8502DE87559",
-      "bytes": 6078
+      "sha256": "824288CFF4E176C72257C4D76138083EE0D3E2E8B9B5A9E95140FED483407402",
+      "bytes": 6212
     },
     {
       "path": "units\\Varangian\\sword_shield\\body_swordsman\\page0.png",
-      "sha256": "8FF23886118AEB90FDE460255FB870A5D07DCD1B47E2BC7484F43E87DCEF900C",
-      "bytes": 8525881
+      "sha256": "0BC74FD57AC9E441E3C9DEECD861C7DAF71BBD34E7F8F4E68E894EDA40CAAFF7",
+      "bytes": 9256837
     },
     {
       "path": "units\\Varangian\\sword_shield\\body_swordsman\\page0_m.png",
-      "sha256": "5BF4CD546E61B0366D4CF47A9AE0DC75EC6263C6CF6EC4FD519CC50C7448728C",
-      "bytes": 2760984
+      "sha256": "5C84B17FC9D4DDBC07CF2957C0CD894217AAAB51D3C219DD0D4B9BDEB5C33037",
+      "bytes": 2724071
     },
     {
       "path": "units\\Varangian\\sword_shield\\body_swordsman\\frames.tsv",
-      "sha256": "DF939D4163467CB71A9F9FFB84860A30FC6805B906F6A0D4F012BFC035913F80",
-      "bytes": 58956
+      "sha256": "3C4B3D33C4AF29176D6708CAB0A1BFED77B884B637741B05003651AE27D39FF2",
+      "bytes": 58973
     },
     {
       "path": "units\\Varangian\\sword_shield\\body_swordsman\\manifest.json",
-      "sha256": "F2D536CE826636F14AE85C2F348FCA8D5323DCE7D904AA26824881F0C0CCA4A5",
+      "sha256": "F1297F2DB101A141CB91F650C5803FD5F9B019C2CF671D63D930688A2D29DB4B",
       "bytes": 5071
     },
     {
       "path": "units\\Varangian\\sword_shield\\button.png",
-      "sha256": "C2269E01C479C610DB043E15FE420378359D6C25117B0F872DB22FE3E1EA3C82",
-      "bytes": 5376
+      "sha256": "917ABED4D285B3E3BA19EE6B0F906840A38C78E38B806348685AE374F9458C09",
+      "bytes": 5470
     },
     {
       "path": "units\\Varangian\\one_hand_axe\\body_swordsman\\page0.png",
-      "sha256": "6A7AB3AB78344643FC7E0B06BBE005D76866CE13E15544B45AEBD9C79988AB06",
-      "bytes": 8515044
+      "sha256": "5518613911BA04503F4F02A8C00C93C52F919BB38B181DEE7B5A34A49ADEC7ED",
+      "bytes": 9357369
     },
     {
       "path": "units\\Varangian\\one_hand_axe\\body_swordsman\\page0_m.png",
-      "sha256": "4F1C4CD28D2B0DD85BFDAAA38789F5B2591FD7767FE5F033A19000DB05EA239C",
-      "bytes": 2740961
+      "sha256": "92356523CCE578CFDCD30E55144A7A7E9F08EF232A63A30C75CEBEAF233F6396",
+      "bytes": 2746518
     },
     {
       "path": "units\\Varangian\\one_hand_axe\\body_swordsman\\frames.tsv",
-      "sha256": "113998A49A69C07664F6538FFC273C5272CD3982EF3EABAFD16F9CDEEC95EE3D",
-      "bytes": 58893
+      "sha256": "D15336DE53F96144A374B34ABC471EAB0F372299840F0CF9C9BF70E5C18F8E29",
+      "bytes": 59011
     },
     {
       "path": "units\\Varangian\\one_hand_axe\\body_swordsman\\manifest.json",
-      "sha256": "96E2FAB8BC2AA57CD797453B5C6316ECFF723B5925FE4B93B0E3AA8FFA99D14D",
+      "sha256": "B20386DD4E975055FEFACAC2E6137BEFF138BF1FC1A7012EF284849C876F16B6",
       "bytes": 5070
     },
     {
       "path": "units\\Varangian\\one_hand_axe\\button.png",
-      "sha256": "FC191B3E368D859DFD3A2E20A48B244DBFECF6233E490172BDFC0B8D20A7AED4",
-      "bytes": 5507
+      "sha256": "DF7DD5FE9BAA56B5D779676D920998887ED10FF529A16D05CBEE0944E79A1695",
+      "bytes": 5638
     },
     {
       "path": "units\\Cataphract\\coats\\Bay\\body_knight\\page0.png",
@@ -595,7 +595,7 @@
       "button": "runtime\\preview\\out\\identity_units\\Varangian\\danish_axe\\button.png",
       "unusedSources": [],
       "files": 5,
-      "megabytes": 11.5
+      "megabytes": 12.3
     },
     {
       "unit": "Varangian (sword_shield)",
@@ -611,7 +611,7 @@
       "button": "runtime\\preview\\out\\identity_units\\Varangian\\sword_shield\\button.png",
       "unusedSources": [],
       "files": 5,
-      "megabytes": 10.8
+      "megabytes": 11.5
     },
     {
       "unit": "Varangian (one_hand_axe)",
@@ -627,7 +627,7 @@
       "button": "runtime\\preview\\out\\identity_units\\Varangian\\one_hand_axe\\button.png",
       "unusedSources": [],
       "files": 5,
-      "megabytes": 10.8
+      "megabytes": 11.6
     }
   ],
   "config": {
@@ -635,7 +635,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-023527-install",
+  "backup": "runtime\\units\\backups\\20260927-043555-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
