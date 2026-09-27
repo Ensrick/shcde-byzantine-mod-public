@@ -704,6 +704,7 @@ internal static class Program
                     int have = normal.Count(s => s >= b.First && s <= b.Last), size = b.Last - b.First + 1;
                     return b.Name + " " + (have == size ? "full" : have == 0 ? "native" : $"partial {have}/{size}");
                 }));
+                blocks += "; " + TeamMaskChecks.Check(atlas, v.DisplayName, Report);
                 Console.WriteLine($"INFO {v.DisplayName}: team colour '{m.TeamColour ?? "not stated"}'; slots {ranges}");
                 Console.WriteLine($"INFO {v.DisplayName} blocks: {blocks}");
                 Console.WriteLine($"COVER\t{v.Index}\t{v.DisplayName}\tart\t{normal.Count}\t{alternate}\t{ranges}\t{blocks}");
