@@ -1,5 +1,18 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.15 (2026-09-27)
+
+- Cataphract art rebuilt with the author's downloaded gear (carrier-measure's atlas from cavalry's
+  88df4d4 and cataphract-helper's c816765): face-mask helmet with a plume, barding, a triangular
+  pennon and the ornate mace. 1,568 frames + 512 in-betweens, every block of both families and
+  both deaths complete.
+- First team colour in our atlases: the plume and the pennon take the owner's colour (mask packed
+  at strength 0.76; the checks decode 197,896 red mask pixels, matching the manifest). Everything
+  else stays untinted.
+- The four horse coats (Bay, Black, Iron Grey, Chestnut) are regenerated from the new base with
+  Sol's coat pass and pinned to its manifest; they carry the same team masks.
+- No code change.
+
 ## 0.1.14 (2026-09-27)
 
 - Varangian art rebuilt with the author's downloaded gear (carrier-measure's atlases from
