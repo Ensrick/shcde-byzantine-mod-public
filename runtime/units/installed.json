@@ -3,12 +3,12 @@
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.23",
-  "installedAt": "2026-09-27T17:20:43-05:00",
+  "installedAt": "2026-09-27T17:51:55-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
-  "sourceCommit": "d902e84bf2c43ed1820f7e1bae8d66d1ca99d2d8",
-  "builtFrom": "git archive d902e84bf2c43ed1820f7e1bae8d66d1ca99d2d8 -- runtime/units runtime/shared runtime/preview/src art/cataphract/lamellar/check_gold_atlases.py art/cataphract/lamellar/recolor_lamellar.py art/cataphract/lamellar/render_lamellar_masks.py art/cataphract/lamellar/material_mask.py",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\shcde-byzantine-units-install\\d902e84bf2-20260927-172020",
+  "sourceCommit": "a77b4e461a54e3641c3194f289676639f5955e40",
+  "builtFrom": "git archive a77b4e461a54e3641c3194f289676639f5955e40 -- runtime/units runtime/shared runtime/preview/src art/cataphract/lamellar/check_gold_atlases.py art/cataphract/lamellar/recolor_lamellar.py art/cataphract/lamellar/render_lamellar_masks.py art/cataphract/lamellar/material_mask.py",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\shcde-byzantine-units-install\\a77b4e461a-20260927-175125",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     "?? runtime/units/review/coat_icon_dryrun.log",
@@ -24,8 +24,8 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "82CE10C266004988DD559C573495E44287ABAAC1B90ABE31DA4FEDE110454D30",
-      "bytes": 133632
+      "sha256": "341B1AADE07441D39BE604CE3A40B9B5131F04034DF96A0B758B7EB50E6FD316",
+      "bytes": 142336
     },
     {
       "path": "info.json",
@@ -804,12 +804,12 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-172038-install",
+  "backup": "runtime\\units\\backups\\20260927-175149-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "257 passed on the source art, 255 passed on the installed folder, 0 failed",
-    "otherFilesCompared": 1316,
+    "offlineChecks": "260 passed on the source art, 258 passed on the installed folder, 0 failed",
+    "otherFilesCompared": 1317,
     "otherFilesChanged": []
   },
   "gameStarted": false
