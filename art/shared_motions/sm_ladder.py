@@ -31,7 +31,8 @@ backwards, arms flung up, blended from climb phase 1 into the Hoplite B3 backwar
 render rests phases 4-8 on the ground for its own outfit.
 
 Run from the repository root with the unit's outfit (the first run builds data/ladder.json, which every
-later run reuses; add "build" to rebuild it, "quick" for the checks only):
+later run reuses; add "build" to rebuild it, "quick" for the checks only; for the Vanguard, add javelin2,
+javelin1 or sword to render that javelin-count kit as ladder_vanguard_<kit>; his three is the default):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_vanguard.blend \
       --python art/shared_motions/sm_ladder.py -- vanguard
 then:  py -3 art/shared_motions/sm_sheet.py ladder_vanguard          (and the same for sentinel)
@@ -54,7 +55,11 @@ ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 UNIT = sm.unit_arg(ARGS)
 QUICK = "quick" in ARGS
 STATE = "ladder"
-NAME = f"ladder_{UNIT}"
+# the Vanguard's javelin-count kit ("-- vanguard javelin2"; none or javelin3: his three, as Sol's kit), each
+# other kit rendered as its own set, ladder_vanguard_<kit>
+KIT = sm.vanguard_kit(ARGS) if UNIT == "vanguard" else None
+JAVELINS = sm.vanguard_gear().KITS[KIT] if KIT else 3
+NAME = f"ladder_{UNIT}" + (f"_{KIT}" if KIT and JAVELINS != 3 else "")
 L = sm.LADDER
 PHASES = 12
 HAND_X, FOOT_X = 0.15, 0.11                 # m from the ladder's centre line to each grip and each foot
@@ -390,7 +395,7 @@ def main():
     fall, ground_mm = ground_fit(ctx, fall)
     print("## fall ground fit mm", ground_mm)
     b1.apply_pose(ctx, body.base)
-    kit = sm.stow_kit(ctx, UNIT, *STOW[UNIT])
+    kit = sm.stow_kit(ctx, UNIT, *STOW[UNIT], javelins=JAVELINS)
     names = list(kit)
     paired = ({"sword", "scabbard"}, {"bow", "bowstring"})             # by design: sheathed, strung
     kit_self = {f"{a}|{b}": n for i, a in enumerate(names) for b in names[i + 1:]
@@ -444,6 +449,12 @@ def main():
     ladder.hide_render = False
     gear.restore()
     info = UNITS_NOTE[UNIT]
+    if UNIT == "vanguard":
+        info = info.replace("the three javelins", {3: "his three javelins", 2: "two javelins", 1: "one javelin",
+                                                   0: "no javelin"}[JAVELINS])
+        if sm.vanguard_gear():
+            info += (" The author's models (art/vanguard/gear): the sulitsa, the Magpie in a scabbard cut to its "
+                     "blade, mypPi's kite shield in team colour raised to the old shield's height, the steel helmet.")
     notes = [f"{info} Built once on the shared body (data/ladder.json) and rendered in his kit. The guide ladder is "
              f"for review only: the game draws its own.",
              f"Climb: 12 phases x 8 updates per rung, one rung ({L['rung']:.2f} m) per cycle, 12 leading into 1 a rung "
@@ -458,7 +469,10 @@ def main():
              f"on the ground for this outfit ({min(ground_mm):+.0f} to {max(ground_mm):+.0f} mm).",
              "Three-quarter views from behind him. Movie: up three rungs, down three, then the fall (2 updates a "
              "phase, 8 held)."]
-    vc.write_manifest(NAME, "sheet", blocks, f"{UNITS_TITLE[UNIT]}: ladder climb and fall (shared motion)", notes)
+    title = f"{UNITS_TITLE[UNIT]}: ladder climb and fall (shared motion)"
+    if UNIT == "vanguard":
+        title += f", {JAVELINS} javelin{'' if JAVELINS == 1 else 's'}" + (" (the sword kit)" if not JAVELINS else "")
+    vc.write_manifest(NAME, "sheet", blocks, title, notes)
     print("## movie", movie)
 
 

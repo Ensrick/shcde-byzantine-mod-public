@@ -23,7 +23,28 @@ KEY = "kite_shield"
 # the shield on his arm, the sword attacks' own copy, the deaths' falling copy and the shared motions' one on
 # his back (art/shared_motions/sm_common.py)
 PROPS = ("Vanguard_Kite_Shield", "Vanguard_Kite_Shield_Melee", "Vanguard_Death_Shield", "SM_Vanguard_Kite_Back")
+# slung on his back its arm straps would lie flat under it; standing out 66 mm they sank into his back, hidden
+# under the board, so the stowed shield goes without them
+STOWED = ("SM_Vanguard_Kite_Back",)
+STRAPS = "Kite_Shield_Straps"
 _SAVED, _MESH, _STATE = {}, [], {"team": "sample"}
+
+
+def stowed_model():
+    """The model without its arm straps' faces (for STOWED), made once per process."""
+    if len(_MESH) < 2:
+        import bmesh
+        me = model().copy()
+        me.name = model().name + "_Stowed"
+        index = [m.name for m in me.materials].index(STRAPS)
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index == index], context="FACES")
+        bm.to_mesh(me)
+        bm.free()
+        me["gear_model"] = KEY
+        _MESH.append(me)
+    return _MESH[1]
 
 
 def model():
@@ -70,7 +91,7 @@ def install(team="sample"):
             continue
         if obj.data.get("gear_model") != KEY:
             _SAVED[name] = obj.data
-        obj.data = model()
+        obj.data = stowed_model() if name in STOWED else model()
         obj["team_colour"] = 1.0
         done.append(name)
     team_colour(team)

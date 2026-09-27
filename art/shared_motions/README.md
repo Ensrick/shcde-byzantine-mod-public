@@ -47,6 +47,11 @@ The same with `sentinel`, and with `sm_dig.py` / `dig_<unit>`. Add `build` to re
 - **Kit:** the Vanguard's kite shield on his back with the three javelins strapped over it and the
   sheathed sword over them, hilt at his left shoulder; for the climb the gear sits 62 mm closer to his
   back than standing, its top turned 2 deg in, since the climb leans his chest in and lifts his arms.
+  Since 2026-09-27 these are the author's models (`art/vanguard/gear/NOTES.md`: the sulitsa, the Magpie
+  in a scabbard cut to its blade, mypPi's kite shield in team colour without its arm straps, the steel
+  helmet; `VANGUARD_GEAR=procedural` renders Sol's props), and the ladder comes in his javelin-count
+  kits: `-- vanguard` (three javelins) renders `ladder_vanguard`, `-- vanguard javelin2`, `javelin1` and
+  `sword` render `ladder_vanguard_<kit>` with two (the outer ones), one (the middle) and none.
   The Sentinel's round shield rests on its grip boss (the steel cylinder on its back): 50 mm further out
   and 0.10 m to his left of Sol's place, top turned 6 deg out, with the bow flat across it; the quiver
   at his right hip, 50 mm back and 60 mm out from Sol's place, clear of the lifted thigh and the

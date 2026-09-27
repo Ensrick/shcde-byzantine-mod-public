@@ -6,7 +6,9 @@ Sol's props from the unit's actions file (art/vanguard/Vanguard_Actions.blend,
 art/sentinel/Sentinel_Actions.blend, read only) onto the same rig, stowed for climbing and digging:
   - Vanguard: the kite shield on his back (point down, face out), the three javelins strapped across
     its face with their heads over his right shoulder, the sword sheathed and strapped over them the
-    other way, hilt over his left shoulder;
+    other way, hilt over his left shoulder. They are the author's models (art/vanguard/gear/NOTES.md:
+    the sulitsa, the Magpie, mypPi's kite shield in team colour, the steel helmet) unless
+    VANGUARD_GEAR=procedural; stow_kit's `javelins` gives his javelin-count kits (3 to 0 on his back);
   - Sentinel: Sol's round shield on his back and quiver at his right hip (the quiver a little back and
     out from its own place), the bow flat across the shield; no hand axe (Sol's Sentinel shows it only
     in melee).
@@ -18,6 +20,7 @@ this module points their outputs here.
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -92,63 +95,96 @@ def frame(origin, z, y_hint):
     return Matrix.Translation(origin) @ Matrix((y.cross(z), y, z)).transposed().to_4x4()
 
 
-def build_scabbard(ctx, name="SM_Sword_Scabbard"):
-    """A plain leather scabbard for the Vanguard's sword (its blade, 0.15-0.80 m up the sword's +Z)."""
+def build_scabbard(ctx, name="SM_Sword_Scabbard", mouth=0.13, end=0.84, half=0.036):
+    """A plain leather scabbard for the Vanguard's sword: from `mouth` to `end` m up the sword's +Z, `half` m
+    either side at the mouth (Sol's sword: its blade 0.15-0.80 m; the author's Magpie: vanguard_gear.scabbard_fit)."""
     leather = vc.material("SM_Scabbard_Leather", (0.20, 0.12, 0.07, 1.0))
     iron = vc.material("SM_Scabbard_Chape", (0.45, 0.45, 0.46, 1.0), metallic=0.7)
     mb = vc.MeshBuilder()
-    outline = [(-0.036, 0.13), (0.036, 0.13), (0.028, 0.80), (0.0, 0.84), (-0.028, 0.80)]
+    outline = [(-half, mouth), (half, mouth), (0.78 * half, end - 0.04), (0.0, end), (-0.78 * half, end - 0.04)]
     mb.slab(outline, 0.016, 0)
-    mb.box(-0.018, 0.018, -0.03, 0.03, 0.78, 0.845, 1)
+    mb.box(-0.5 * half, 0.5 * half, -0.03, 0.03, end - 0.06, end + 0.005, 1)
     mb.v = [Vector((-v.y, v.x, v.z)) for v in mb.v]      # its width along the sword's X, like the blade
     obj = vc.mesh_object(ctx, name, mb.v, mb.f, [leather, iron], mb.m)
     obj.parent = None
     return obj
 
 
-def stow_kit(ctx, unit, toward=0.0, tilt=0.0, pivot=(-0.30, 0.76), lift=0.0, side=0.0, hip=(-0.05, 0.06)):
+def stow_kit(ctx, unit, toward=0.0, tilt=0.0, pivot=(-0.30, 0.76), lift=0.0, side=0.0, hip=(-0.05, 0.06), javelins=3):
     """Sol's props for `unit`, stowed for climbing and digging, bone-parented on the current (standing)
     pose. A motion that leans the chest in or lifts the arms changes the gap behind the gear on his back
     from the one it has standing: `toward` (m) moves that gear closer (- away), `lift` (m) up, `side` (m)
     to his right, `tilt` (deg) turns its top in (- out) about a cross axis through `pivot` (fwd, up m,
     standing). `hip` (fwd, right m) moves the Sentinel's quiver from Sol's place (the ladder's default: at
-    Sol's place the lifted thigh and the shield's rim met it). Returns {name: object}."""
-    out = _stow(ctx, unit, hip)
+    Sol's place the lifted thigh and the shield's rim met it). `javelins`: how many the Vanguard has on his
+    back (his javelin-count kits, 3 to 0; JAVELINS_ON_BACK). Returns {name: object}."""
+    out = _stow(ctx, unit, hip, javelins)
     if toward or tilt or lift or side:
         p = uvec(fwd=pivot[0], up=pivot[1])
         move = (Matrix.Translation(uvec(fwd=toward, right=side, up=lift) + p)
                 @ Matrix.Rotation(math.radians(tilt), 4, uvec(right=-1.0)) @ Matrix.Translation(-p))
         for k in BACK_GEAR[unit]:
-            out[k].matrix_world = move @ out[k].matrix_world
+            if k in out:
+                out[k].matrix_world = move @ out[k].matrix_world
         bpy.context.view_layer.update()
     return out
 
 
-def _stow(ctx, unit, hip):
+# which of the three strapped javelins (0 and 2 either side, 1 the middle) each javelin count keeps
+JAVELINS_ON_BACK = {3: (0, 1, 2), 2: (0, 2), 1: (1,), 0: ()}
+
+
+def vanguard_gear():
+    """art/vanguard/gear/vanguard_gear.py (the author's models for the Vanguard), or None with
+    VANGUARD_GEAR=procedural (Sol's props). Render-time only: nothing it does saves a .blend."""
+    if os.environ.get("VANGUARD_GEAR", "model") != "model":
+        return None
+    sys.path.insert(0, str(ART / "vanguard" / "gear"))
+    import vanguard_gear as gear
+    return gear
+
+
+def vanguard_kit(args):
+    """The Vanguard's javelin-count kit named in a script's arguments (javelin3, javelin2, javelin1, sword),
+    or None (his three javelins, as Sol's kit)."""
+    kits = vanguard_gear().KITS if vanguard_gear() else {}
+    return next((a for a in args if a in kits), None)
+
+
+def _stow(ctx, unit, hip, javelins=3):
     src = load_objects(UNITS[unit]["kit"], UNITS[unit]["props"])
     out = {}
     if unit == "vanguard":
+        # the author's models where the gear module is in use: the kite shield raised so it spans Sol's
+        # height on his back, the javelins and the sword brought closer to rest on its shallower boss
+        gear = vanguard_gear()
+        fit = gear.stow_fit() if gear else {"lift_m": 0.0, "boss_y_m": 0.115, "boss_z_m": -0.02}
         # kite shield on the back: board centre 0.32 m behind the stance centre, face out, point down, its
         # point clear of his heels as he steps up
-        board = frame(uvec(fwd=-0.325, right=0.0, up=1.12), uvec(up=1.0), uvec(fwd=-1.0))
+        board = frame(uvec(fwd=-0.325, right=0.0, up=1.12 + fit["lift_m"]), uvec(up=1.0), uvec(fwd=-1.0))
         out["shield"] = attach(ctx, src["Vanguard_Kite_Shield"], "spine_03", board, "SM_Vanguard_Kite_Back")
-        # three javelins strapped across the shield's face (resting on its boss, 0.115 m out), heads over his
-        # right shoulder, the middle one's head beyond the others' (the heads are 0.07 m wide)
+        # three javelins strapped across the shield's face (resting on its boss, 0.115 m out on Sol's), heads
+        # over his right shoulder, the middle one's head beyond the others' (the heads are 0.07 m wide)
         d = uvec(right=0.36, up=0.93).normalized()
         across = uvec(right=0.93, up=-0.36).normalized()
+        out_m = fit["boss_y_m"] + 0.020
+        cross = 1.12 + fit["lift_m"] + fit["boss_z_m"] + 0.02
         for j, (off, lift) in enumerate(((-0.052, 0.0), (0.0, 0.21), (0.052, 0.0))):
-            at = uvec(fwd=-0.325 - 0.135, right=0.0, up=1.12) + across * off + d * (lift - 0.10)
+            at = uvec(fwd=-0.325 - out_m, right=0.0, up=cross) + across * off + d * (lift - 0.10)
             out[f"javelin_{j}"] = attach(ctx, src["Vanguard_Javelin_Left_A"], "spine_03", frame(at, d, uvec(fwd=-1.0)),
                                          f"SM_Vanguard_Javelin_{j}")
+        drop(ctx, out, [f"javelin_{j}" for j in range(3) if j not in JAVELINS_ON_BACK[javelins]])
         # the sword sheathed and strapped across the shield the other way, hilt over his left shoulder
         blade = uvec(right=0.40, up=-0.92).normalized()
-        grip = uvec(fwd=-0.325 - 0.18, right=-0.20, up=1.46)
+        grip = uvec(fwd=-0.325 - out_m - 0.045, right=-0.20, up=1.46)
         hilt = frame(grip, blade, uvec(fwd=-1.0))
         out["sword"] = attach(ctx, src["Vanguard_Sword"], "spine_03", hilt, "SM_Vanguard_Sword_Sheathed")
-        scab = build_scabbard(ctx)
+        scab = build_scabbard(ctx, **(gear.scabbard_fit() if gear else {}))
         ctx.meshes.remove(scab)
         out["scabbard"] = attach(ctx, scab, "spine_03", hilt, "SM_Vanguard_Scabbard")
         bpy.data.objects.remove(scab)
+        if gear:
+            gear.dress_stowed(out)
     else:
         out["shield"] = attach(ctx, src["Sentinel_Shield_Back"], "spine_03", None, "SM_Sentinel_Shield_Back")
         out["quiver"] = attach(ctx, src["Sentinel_Hip_Quiver"], "pelvis", None, "SM_Sentinel_Quiver")

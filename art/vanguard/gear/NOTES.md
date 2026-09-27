@@ -244,7 +244,10 @@ only read.
   `Vanguard_Death_Shield` and `SM_Vanguard_Kite_Back`, and strips it before any save.
 - **On his back** (the shared motions, `sm_common._stow`): raised 0.17 m so it spans the old shield's
   height there, and the three javelins and the sheathed sword strapped over it brought 49 mm closer, to
-  rest on its shallower boss (`vanguard_gear.stow_fit`).
+  rest on its shallower boss (`vanguard_gear.stow_fit`). Its arm straps stand 66 mm out of its back and
+  sank into his back and coat in every ladder phase (hidden under the board; the board, rim and boss
+  cleared him), so the stowed copy goes without them (`shield.STOWED`), as straps would lie flat under a
+  slung shield; the dig then moves it out only 10 mm to clear him.
 
 # The helmet's steel
 
@@ -317,7 +320,8 @@ hand whenever he has one; with none left he holds the sword; in melee always the
 - **Dig, ladder, fall** (`art/shared_motions/`): the dig shows no javelins or sword (the shovel in his
   hands), so it is the same in every kit. The ladder climb and fall show the javelins strapped on his back:
   `sm_common.stow_kit(..., javelins=n)` keeps all three at 3, the outer two at 2, the middle one at 1 and
-  none at 0; `sm_ladder.py -- vanguard <kit>` renders `ladder_vanguard_<kit>`.
+  none at 0; `sm_ladder.py -- vanguard` renders the three as `ladder_vanguard`, and `-- vanguard <kit>`
+  the others as `ladder_vanguard_<kit>`.
 
 # Rendering with all of it, and the atlas
 
@@ -330,8 +334,8 @@ the steel helmet, in every kit (2026-09-27):
 | Throw | `review/throw_sheet.png`, `throw_game_timing_40fps.mp4` | 3, 2, 1 |
 | Sword thrust and swing | `review/sword_thrust_sheet.png`, `sword_swing_sheet.png` and their MP4s | sword |
 | Deaths | `review/deaths_sheet.png` (all twelve at facing 1), `deaths_<kit>_sheet.png`, `deaths_game_timing_40fps.mp4` | 3, 2, 1, sword |
-| Dig | `art/shared_motions/review/dig_vanguard_sheet.png` | one (no javelins shown) |
-| Ladder climb and fall | `art/shared_motions/review/ladder_vanguard_<kit>_sheet.png` | 3, 2, 1, sword |
+| Dig | `art/shared_motions/review/dig_vanguard_sheet.png` and its MP4 | one (no javelins shown) |
+| Ladder climb and fall | `art/shared_motions/review/ladder_vanguard_sheet.png` (3), `ladder_vanguard_<kit>_sheet.png` (the others), and their MP4s | 3, 2, 1, sword |
 | Helmet | `review/helmet_steel_closeup.png` | |
 
 ```powershell
