@@ -87,16 +87,25 @@
       "prepared": ["art/cataphract/b3/gear/_source/prepared/helmet.blend"],
       "creditsRows": [["\"Medieval mace, shield and helmet.\"", "sheffrator", "CC BY 4.0"]],
       "changes": "Our changes to sheffrator's helmet:",
-      "note": "Cataphract face-mask helmet (09dd8f5). Licence from its prepared sidecar (art/cataphract/b3/gear/_source/prepared/helmet.json); credited with its changes list in CREDITS.md (00a6e18)."
+      "note": "Cataphract face-mask helmet (09dd8f5), Sketchfab model c7edeed324fa46c6b9997bbec36e2b03. Licence CC BY 4.0 confirmed by the lead through the Sketchfab API (2026-09-27); credited with its changes list in CREDITS.md."
     },
     "kite_shield": {
       "title": "\"Kite Shield\" by mypPi (Sketchfab)",
-      "licence": "CC BY 4.0 (per its prepared sidecar)",
+      "licence": "CC BY 4.0",
       "status": "pending",
       "prepared": ["art/vanguard/gear/_source/prepared/kite_shield.blend"],
       "creditsRows": [["Kite Shield", "mypPi", "CC BY 4.0"]],
       "changes": null,
-      "note": "Vanguard kite shield. Not yet in CREDITS.md and not confirmed by the lead: set 'verified' and its changes heading once CREDITS.md has its row and 'Our changes to' list (CC BY requires both)."
+      "note": "Vanguard kite shield, Sketchfab model bbf1b93fed3549c99ec673cf07578f77. Licence CC BY 4.0 confirmed by the lead through the Sketchfab API (2026-09-27). Set 'verified' and its changes heading once hoplite-actions adds its CREDITS.md row and 'Our changes to' list (the lead's condition)."
+    },
+    "iedalton_axe": {
+      "title": "\"Basic Medieval Axe\" by iedalton (Sketchfab)",
+      "licence": "CC BY 4.0",
+      "status": "pending",
+      "prepared": [],
+      "creditsRows": [["Basic Medieval Axe", "iedalton", "CC BY 4.0"]],
+      "changes": null,
+      "note": "Sentinel hand axe, Sketchfab model 70cb38e6c10d492896218f0886dcd263. Licence CC BY 4.0 confirmed by the lead through the Sketchfab API (2026-09-27). Add its prepared path, then set 'verified' and its changes heading once sentinel-bow adds its CREDITS.md row and 'Our changes to' list (the lead's condition)."
     },
     "sword": {
       "title": "\"High Quality Viking Sword\" (CGTrader item 650381)",
@@ -105,7 +114,7 @@
       "prepared": ["art/varangian/gear/_source/prepared/sword.blend"],
       "creditsRows": [],
       "changes": null,
-      "note": "Varangian sword-and-shield sword. Licence and designer not confirmed (art/varangian/gear/NOTES.md, sidecar 'UNVERIFIED'); the lead (2026-09-27): unverified, ship the dev.1 procedural loadout instead (pins.json)."
+      "note": "Varangian sword-and-shield sword. Licence and designer not confirmed (art/varangian/gear/NOTES.md, sidecar 'UNVERIFIED'); the lead (2026-09-27, confirmed again the same night): unverified, ship the dev.1 procedural loadout instead (pins.json)."
     }
   }
 }
