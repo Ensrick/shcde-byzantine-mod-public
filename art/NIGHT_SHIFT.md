@@ -27,7 +27,8 @@ me for review."
 | icon-helper (Claude) | `art/icon_bearer/deaths/` | Icon Bearer deaths |
 | carrier-measure (Claude) | new files only: `runtime/preview/tools/unit_*.py`, `runtime/preview/INTEGRATION_CLAUDE_UNITS.md`, git-ignored `runtime/preview/out/identity_units/` | Preview atlases for the Varangian, Cataphract and Icon Bearer; Sol owns the existing `runtime/preview/` files |
 | units-runtime (Claude) | `runtime/units/` (new, separate plugin `ByzantineUnits`) | Exact-identity editor buttons and private art for Claude's six units; reads `runtime/preview/` only, never edits it |
-| voices (Claude) | `art/voices/` (7 troop sheets + README; not LORD.md) | Greek drafts of every voice line for the 7 non-Hoplite units; the author edits the English next, then the Greek is adapted |
+| voices (Claude) | `art/voices/` (7 troop sheets + README; not LORD.md), `art/varangian/audio/` | Greek drafts of every voice line for the 7 non-Hoplite units; staging the author's Varangian recordings as WAV masters |
+| release (Claude) | `tools/release/` (new); public builds-only repo `Ensrick/shcde-byzantine-mod-builds` | Tester dev build v0.1.0-dev.1 of all three plugins; the source repo stays private and local |
 | **Night, 2026-09-26 (finished)** | | |
 | hoplite-actions (Claude) | `art/hoplite/actions/` | Hoplite revisions |
 | cavalry (Claude) | `art/horse/`, `art/border_rider/`, `art/sentinel/b3/` | Horse for the Cataphract and Border Rider, then the Border Rider; then the Border Rider bow fixes; then the Sentinel's shot redone in `art/sentinel/b3/` (Sol's first pass stays) |
