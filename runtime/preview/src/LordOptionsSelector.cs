@@ -73,14 +73,14 @@ namespace ByzantinePreview
                 bool lordPage = options != null && options.IsVisible && nativeCrusaderTile.IsVisible;
                 bool multiplayer = GameNetworkAPI.IsMultiplayerGame() ||
                                    GameNetworkAPI.IsNetworkedEnvironment();
-                tile.Visibility = lordPage && !multiplayer ? Visibility.Visible : Visibility.Hidden;
+                tile.Visibility = lordPage && !multiplayer ? Visibility.Visible : Visibility.Collapsed;
                 if (lastSelected != route.PlayerSelected)
                 {
                     lastSelected = route.PlayerSelected;
                     if (!portraitLoaded) tile.Content = route.PlayerSelected ? "BYZ ✓" : "BYZ";
                     tile.Background = route.PlayerSelected ? selectedBrush : normalBrush;
                 }
-                if (lordPage && route.PlayerSelected)
+                if (lordPage && route.PlayerSelected && vm.Options_CurrentLord != "Byzantine")
                     vm.Options_CurrentLord = "Byzantine";
             }
             catch (Exception ex)
@@ -113,7 +113,7 @@ namespace ByzantinePreview
                 VerticalAlignment = VerticalAlignment.Top,
                 Background = normalBrush,
                 Foreground = new SolidColorBrush(Color.FromArgb(255, 248, 227, 172)),
-                Visibility = Visibility.Hidden
+                Visibility = Visibility.Collapsed
             };
             ImageSource icon = LoadPortrait();
             if (icon != null)
