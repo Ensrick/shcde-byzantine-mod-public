@@ -5,7 +5,7 @@
 - Gallop, the Knight's ordinary move: 128-255 / 848-975, 16 + 16 `x`. It shows the horse's canter
   (art/horse/README.md proposes it: the native art reads as a canter), at the same 0.8 s cycle.
 The rider sits the Border Rider's seat (the chest absorbing the bounce, the fists riding it), reins in the
-left fist over the pommel, the mace at the right hip or the lance upright with its butt ahead of the right
+left fist over the pommel, the mace at the right hip or the lance upright with its butt beside the right
 foot. Each fist's turn on what it holds, the weapon's slant and each elbow's swivel are one solve for all
 states (cat_common.calibrate).
 
@@ -59,13 +59,13 @@ def main():
 
         # checks per family (the skirt's against the horse's legs at every sample)
         legs = [o for o in st.body if o.name in ("Male_Peasant_Legs", "Male_Peasant_Feet")]
-        arms = [o for o in st.body if o.name == "Male_Peasant_Arms"]
         rest = [o for o in st.body if o not in legs]
         checks = {}
         for fam in "AB":
             fr = [f for f in frames if f["fam"] == fam]
             cross = {"legs_horse": 0, "legs_barding": 0, "legs_skirt": 0, "body_horse": 0, "weapon_horse": 0,
-                     "weapon_rider": 0, "weapon_helmet": 0, "hands_veil": 0, "plume_rider_weapon": 0}
+                     "weapon_rider": 0, "weapon_helmet": 0, "hands_helmet": 0, "head_helmet": 0, "helmet_torso": 0,
+                     "plume_rider_weapon": 0}
             skirt_legs, skirt_body = [], []
             for i, f in enumerate(frames):
                 if f["fam"] != fam:
@@ -76,11 +76,8 @@ def main():
                     skirt_legs.append(cc.crossings([st.skirt.obj], leg_t))
                     skirt_body.append(cc.crossings([st.skirt.obj], body_t))
                 weapon = st.mace if fam == "A" else st.lance
-                helmet_t = cc.tree_of([st.spike, st.veil])
-                cross["weapon_helmet"] = max(cross["weapon_helmet"], cc.crossings([weapon], helmet_t))
-                cross["hands_veil"] = max(cross["hands_veil"], cc.crossings(arms, cc.tree_of([st.veil])))
-                cross["plume_rider_weapon"] = max(cross["plume_rider_weapon"], cc.crossings(
-                    [st.plume.obj], cc.tree_of([o for o in st.body if o is not st.spike] + [weapon])))
+                for key, n in st.helmet_crossings(weapon).items():
+                    cross[key] = max(cross[key], n)
                 if f["k"] % 4:
                     continue
                 ht, bt, kt = cc.tree_of([sc.horse_mesh]), cc.tree_of([st.barding]), cc.tree_of([st.skirt.obj])
@@ -126,11 +123,10 @@ def main():
         notes = [
             f"Carrier: Knight {gait}{' (the ordinary move)' if gait == 'gallop' else ''}, slots {slots} (family A / B) + x, "
             f"16 phases + 16 x in 8 facings. Horse: art/horse {action}{' (the canter, as art/horse/README.md proposes)' if gait == 'gallop' else ''}.",
-            "Rider: Sol's Cataphract outfit (dark steel lamellar, the fitted helmet with its mail aventail, mail gorget), the helmet with a "
-            "spike and a horse-hair plume (here in the team colour of the game's palette 1) and a mail veil over the face (two narrow eye "
-            "slits). Reins in the left fist over the pommel; family A carries a flanged mace at the right hip, head up and forward; "
-            "family B a 3.3 m lance upright with a triangular pennon all in the team colour (0.20 x 0.37 m), its butt beside "
-            "the right foot.",
+            "Rider: Sol's Cataphract outfit (dark steel lamellar, mail gorget) under sheffrator's pointed helmet with a face mask "
+            "and a scale aventail, a horse-hair plume from its finial (here in the team colour of the game's palette 1). Reins in the "
+            "left fist over the pommel; family A carries the author's ornate mace at the right hip, head up and forward; family B a "
+            "3.3 m lance upright with a triangular pennon all in the team colour (0.20 x 0.37 m), its butt beside the right foot.",
             f"Horse: a lamellar caparison (rows of steel plates on dark lines). The shell moves with the horse; {len(st.skirt.panels)} "
             f"rigid panels hang from it on hinges along their top edges, over the flanks and the chest to {cc.SKIRT_HEM:.2f} m above the "
             f"ground (about the knees), parted at the back for the tail and hindquarters.",
@@ -142,10 +138,12 @@ def main():
             f"family B {b['wrist_deg_max']['l']} / {b['wrist_deg_max']['r']} deg. Arms short: {max(a['arms_short_mm_max'].values())} / "
             f"{max(b['arms_short_mm_max'].values())} mm; feet on the treads within {max(a['ball_off_stirrup_mm_max'], b['ball_off_stirrup_mm_max'])} mm.",
             f"Crossings (triangle pairs, A / B): weapon/horse and barding {ca['weapon_horse']} / {cb['weapon_horse']}, weapon/rider "
-            f"(fist left out) {ca['weapon_rider']} / {cb['weapon_rider']}, weapon/helmet props {ca['weapon_helmet']} / "
-            f"{cb['weapon_helmet']}, hands/veil {ca['hands_veil']} / {cb['hands_veil']}, plume/rider and weapon "
-            f"{ca['plume_rider_weapon']} / {cb['plume_rider_weapon']}; the rider's legs press the barrel, the shell and the skirt "
-            f"({ca['legs_horse']} / {ca['legs_barding']} / {ca['legs_skirt']}), as in the Border Rider's ride.",
+            f"(fist left out) {ca['weapon_rider']} / {cb['weapon_rider']}, weapon/helmet {ca['weapon_helmet']} / "
+            f"{cb['weapon_helmet']}, hands/helmet {ca['hands_helmet']} / {cb['hands_helmet']}, head through the helmet "
+            f"{ca['head_helmet']} / {cb['head_helmet']}, plume/rider, helmet and weapon {ca['plume_rider_weapon']} / "
+            f"{cb['plume_rider_weapon']}; the aventail presses the coat and the shoulders ({ca['helmet_torso']} / {cb['helmet_torso']}), "
+            f"the rider's legs the barrel, the shell and the skirt ({ca['legs_horse']} / {ca['legs_barding']} / {ca['legs_skirt']}), "
+            f"as in the Border Rider's ride.",
             "Movie timing: family A's cycle three times, then family B's; one frame per update at 40 per second (0.8 s cycle)."]
         hc.write_sheet_manifest(state, blocks, f"Cataphract {gait}: families A (mace) and B (lance), 16 phases + 16 x",
                                 notes, movie, per_row=16)

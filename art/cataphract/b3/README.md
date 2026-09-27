@@ -7,8 +7,8 @@ two families show the author both weapon options: **family A a mace, family B a 
 (the lance variant is still undecided). The files one folder up (`art/cataphract/*`, an earlier mounted
 candidate) belong to another agent; nothing here reads or writes them.
 
-**Look:** Sol's Cataphract outfit (`art/outfits/outfit_cataphract.blend`, only read): dark steel lamellar,
-the fitted helmet with its mail aventail, a mail gorget. The horse is the Quaternius horse of `art/horse/`
+**Look:** Sol's Cataphract outfit (`art/outfits/outfit_cataphract.blend`, only read): dark steel lamellar and
+a mail gorget; its fitted helmet is hidden under sheffrator's (see Helmet). The horse is the Quaternius horse of `art/horse/`
 under the Border Rider's saddle and tack. Family A's mace is the author's ornate mace (neofigurelab's,
 `CREDITS.md`), 0.792 m and a little shiny, prepared by cataphract-helper in `art/cataphract/gear/` and
 loaded by `build_mace` through `cat_gear.ornate_mace` (`CATAPHRACT_MACE=procedural` builds the old flanged
@@ -57,19 +57,31 @@ for the tail and behind"; "It will need basic physics, semi-rigid"). Lamellar in
   `props["skirt"]`. `Stage.barding_objects()` lists the shell and the skirt for crossing checks.
 
 **Helmet** (author, 2026-09-27: "give it a point with a team colored horse-hair plume with physics as well";
-"The cataphracts face should be covered by the chainmail skirt on the helmet"). Own props on the rider's
-Head bone; Sol's outfit is only read:
-- **The point** (`build_spike`): a 10 cm steel spike on the crown, along the head's axis, with the plume's
-  socket at its tip.
-- **The mail veil** (`build_veil`): a mail curtain round the front of the head, from the helmet's rim to
-  below the chin, overlapping the helmet's own mail at the sides, in the outfit's mail texture at its
-  density. Two narrow eye slits, 4.6 x 1.8 cm each. It rides the head and has no physics.
-- **The plume** (`Plume`): one tuft of horse-hair from the socket, spreading toward its end, in two lengths
+"The cataphracts face should be covered by the chainmail skirt on the helmet"; then his download: "I downloaded
+a thing called medieval mace, helmet and shield, I think these will be good for the Cataphract"). Own props on
+the rider's Head bone; Sol's outfit is only read:
+- **The helmet** (`build_helmet`, `gear/`): sheffrator's "Medieval mace, shield and helmet." (Sketchfab,
+  CC BY 4.0, `CREDITS.md`): a pointed bowl with a finial, a face mask on a brow hinge and a scale aventail.
+  It replaces Sol's helmet (hidden by `br.HIDE`, never edited) and the earlier procedural point and mail
+  veil. `gear/prepare_helmet.py` keeps its pieces, drops its sculpted horse-tail and bakes a steel colour
+  (Sol's helmet's times its occlusion map, it has no colour map); `gear/NOTES.md` has the source and the
+  licence handling. The model stays in the git-ignored `gear/_source/`: `strip_models()` before any `.blend`
+  save (these builders save none).
+- **The fit** (`HELMET`, in the rest pose): 1.05 times the model, tipped 12 deg forward, the mask's eye line
+  on the rider's eyes plus 5 cm forward and 3 cm up; the aventail lengthened round the back (to the coat's
+  collar, the nape covered) and flared toward its hem. The mask is 9 mm clear of the face at its closest,
+  the head 3 mm or more inside everywhere. The head under the helmet wears a dark padded coif (an
+  object-level material), so the mask's eye slits read dark.
+- **The plume** (`Plume`): one tuft of horse-hair from the finial, spreading toward its end, in two lengths
   (15 + 17 cm). Each length is the same pendulum (a ball joint, not hinged) hanging from the end of the one
   above. The upper length is sprung from the socket (2.2 Hz), the lower is loose (1.0 Hz), both damped at
   0.6 against spring and gravity together. Each length's hang is partly carried by the head, the rest
-  plumb. Points along each length stay outside the helmet: its shape is a solid of revolution measured
-  from the helmet's mesh, plus 3 cm. Loops as the barding's.
+  plumb. Points along each length stay outside the helmet: its shape is a solid of revolution about the
+  helmet's own (tipped) axis, measured from its mesh, plus 3 cm. Loops as the barding's.
+- **Checks** (`Stage.helmet_crossings`, every state): the helmet against the weapon, the hands and the head
+  under it; the plume against the rider, the helmet and the weapon (the finial's surface within 3 cm of the
+  plume's root left out); the aventail against the coat, the plates, the body, the arms and the gorget
+  (pressing, reported).
 - **Team colour:** see `runtime/preview/HOPLITE_TEAM_COLOUR.md`. The game's shader multiplies the sprite by
   (1 - m) + m x team, where m is the mask's red x 0.76.
   - The plume's material `Cataphract_Plume_Team` and the pennant's `Cataphract_Pennant_Team`, and both objects,
@@ -130,8 +142,10 @@ its tip leans 9 deg forward (was 3 deg), and the lance hand's wrist is straighte
 - Each has a movie at game timing, `review/cat_<gait>_game_timing_40fps.mp4`: family A's cycle three times,
   then family B's.
 - `review/cat_barding_compare.png`: the walk's phase 0 before (the short caparison) and after, side by side,
-  including the game camera from behind (facing 7).
-- `review/cat_helmet_look.png`: the helmet's point, plume and veil (family A) and the lance's pennon (family
+  including the game camera from behind (facing 7). It predates sheffrator's helmet.
+- `review/cat_helmet_compare.png`: the earlier helmet (Sol's, the point, the plume and the mail veil) against
+  sheffrator's face-mask helmet, family A, walk samples 0 and 16, close up and at game scale.
+- `review/cat_helmet_look.png`: sheffrator's helmet with the plume (family A) and the lance's pennon (family
   B), close up and at game scale.
 
 The walk is rendered with the panels, the helmet and the lance's new carry; so far that is the only state

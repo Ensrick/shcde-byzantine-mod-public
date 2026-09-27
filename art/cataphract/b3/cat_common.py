@@ -2,8 +2,8 @@
 the kit and the solves shared by this folder's builders.
 
 The rider is Sol's Cataphract outfit (art/outfits/outfit_cataphract.blend: the uniform-scale base in dark
-steel lamellar, the fitted helmet with its mail aventail, and a mail gorget). Each builder opens that file,
-which is only read. The horse, its gaits, the saddle, the seat and the two-bone limbs are the Border
+steel lamellar and a mail gorget; its fitted helmet is hidden). Each builder opens that file, which is only
+read. The horse, its gaits, the saddle, the seat and the two-bone limbs are the Border
 Rider's (art/border_rider/br_common.py and build_mounted.py, the calibrated seat in its data/mounted.json)
 and the horse folder's (art/horse/), imported read only. Added here:
 - barding: a lamellar caparison on the Quaternius horse in rows of steel plates on dark lines: a shell
@@ -11,8 +11,8 @@ and the horse folder's (art/horse/), imported read only. Added here:
   skirt of flat panels hung on hinges from it over the flanks and the chest to about the knees, parted at the
   back for the tail and hindquarters, semi-rigid (each panel a damped pendulum on its hinge, pushed out by the
   horse's skin; Skirt);
-- the helmet's point, its team-coloured horse-hair plume (two damped pendulums; Plume) and a mail veil over
-  the face with two eye slits;
+- the helmet: sheffrator's pointed helmet with a face mask and a scale aventail (b3/gear), fitted to the head,
+  and its team-coloured horse-hair plume from the finial (two damped pendulums; Plume);
 - the two families' weapons (the Knight draws even unit indices from family A, odd ones from family B):
   family A the author's ornate mace (art/cataphract/gear), family B a 3.3 m lance with a triangular pennon in
   the team colour;
@@ -39,15 +39,18 @@ import br_common as br  # noqa: E402
 import build_mounted as bm  # noqa: E402
 sys.path.insert(0, str(HERE.parent / "gear"))
 import cat_gear  # noqa: E402
+sys.path.insert(0, str(HERE / "gear"))
+import cat_helmet  # noqa: E402
 
 hc = br.hc
 hc.WORK, hc.REVIEW = HERE / "_work", HERE / "review"      # this process renders into art/cataphract/b3/
 DATA = HERE / "data"
 UP = Vector((0.0, 0.0, 1.0))
 NORENDER = os.environ.get("CAT_NORENDER") == "1"      # the builders' checks only: no renders, no data written
-# the outfit keeps its lamellar, helmet and mail; the Hoplite's shield and spear and the ground are hidden
-br.HIDE = ("Byzantine_Left_Forearm_Shield", "Shield_Band_lower_Rivet", "Shield_Band_upper_Rivet",
-           "Shield_Leather_Forearm_Band", "Byzantine_Right_Hand_Spear", "Ground")
+# the outfit keeps its lamellar and mail; its helmet (sheffrator's replaces it), the Hoplite's shield and spear and
+# the ground are hidden
+br.HIDE = ("Byzantine_Fitted_Helmet", "Byzantine_Left_Forearm_Shield", "Shield_Band_lower_Rivet",
+           "Shield_Band_upper_Rivet", "Shield_Leather_Forearm_Band", "Byzantine_Right_Hand_Spear", "Ground")
 
 MACE_GRIP = 0.12                            # the mace's grip, from its butt (the ornate mace, cat_gear)
 LANCE_LEN, LANCE_GRIP = 3.30, 1.05          # the lance: the Border Rider's spear stretched; the fist near its balance
@@ -104,8 +107,17 @@ SKIRT_FLARE_MAX = 30.0                      # deg: a panel over the skin at rest
 GRAVITY = Vector((0.0, 0.0, -9.81))
 
 # the helmet (author, 2026-09-27): "give it a point with a team colored horse-hair plume with physics as well";
-# "The cataphracts face should be covered by the chainmail skirt on the helmet"
-SPIKE_LEN, SPIKE_R, SOCKET = 0.10, 0.016, (0.009, 0.025)     # the point on the crown; the plume's socket on it
+# "The cataphracts face should be covered by the chainmail skirt on the helmet"; then the author's download,
+# sheffrator's "Medieval mace, shield and helmet." (Sketchfab, CC BY 4.0; b3/gear/NOTES.md): its pointed helmet with
+# a face mask and a scale aventail replaces Sol's (hidden, never edited). Fitted to the rider's head in its rest pose:
+# the model's point between the mask's eyes ("eye", the model's frame) goes to the rider's eyes ("at": the skull's
+# centre line, the eyes' front, their height) plus "offset", the helmet turned to the Head bone's axis, tipped
+# forward by "tilt" deg and scaled uniformly. The aventail is lengthened round the back ("stretch", fading to none
+# at the front) and flared toward its hem ("flare"; its radius about the model's "axis" x (1 + flare) at the hem),
+# so the head clears it by 3 mm and it reaches the coat's collar over the nape.
+HELMET = {"eye": (-0.005, -0.132, 0.152), "at": (-0.0034, -0.1064, 1.5333), "offset": (0.0, -0.05, 0.03),
+          "scale": 1.05, "tilt": 12.0, "axis": (-0.005, -0.01), "rim": 0.158, "hem": -0.018,
+          "stretch": 0.5, "flare": 0.2}
 PLUME_LINKS = (0.15, 0.17)                  # m: the horse-hair's two lengths, from the socket
 PLUME_REST = ((0.0, 0.75, -0.66), (0.0, 0.45, -0.89))       # their hang in the rest pose (the unit faces -y): sprung
                                             # back from the socket, then down the back of the helmet
@@ -113,12 +125,13 @@ PLUME_BODY = (0.6, 0.3)                     # each length's hang: this share car
 PLUME_HZ, PLUME_DAMPING = (2.2, 1.0), 0.6   # hair: sprung near the socket, loose below (gravity does most of the
                                             # hanging there), damped against spring and gravity so the loops settle
 PLUME_SPREAD = ((0.012, 0.012), (0.030, 0.025), (0.045, 0.035))  # the tuft's half width and depth: socket, joint, end
-# the helmet and its mail as a solid of revolution about the head's axis (rest pose: the axis through HEAD_AXIS),
-# its radius at each height from the helmet's mesh plus HEAD_CLEAR: the plume stays outside it
-HEAD_AXIS, HEAD_CLEAR = (0.0, -0.01), 0.03
-VEIL = {"centre": (0.0, -0.01), "radius": 0.15, "top": (1.56, 0.132), "bottom": 1.37, "span": 105.0,
-        "eyes": ((-0.019, 0.047), 0.046, (1.524, 1.542))}   # the mail over the face: two narrow eye slits
-MAIL_UV_PER_M = 1.76                        # the outfit's mail texture density (its helmet mail)
+# the helmet as a solid of revolution about a vertical axis through its bowl's centre (rest pose), its radius at
+# each height from the helmet's mesh plus HEAD_CLEAR: the plume stays outside it
+HEAD_CLEAR = 0.03
+HEAD_PARTS = ("CC0_Head_Only", "CC0_Eyes", "CC0_Eyebrows")                      # the head under the helmet
+COIF = (0.035, 0.030, 0.027)                                                     # its dark padded coif (linear)
+TORSO_PARTS = ("Sol_Lamellar_Coat", "Sol_Lamellar_Plates", "Male_Peasant_Body", "Male_Peasant_Arms",
+               "Byzantine_Mail_Gorget")                                        # what the aventail may press on
 # team colour (runtime/preview/HOPLITE_TEAM_COLOUR.md): the in-game shader multiplies the sprite by
 # (1 - m) + m x team, m = the mask's red x 0.76; the plume renders neutral for the atlas and in a sample colour
 # for the reviews
@@ -575,7 +588,7 @@ class Skirt:
         return tuple(BVHTree.FromPolygons(co.tolist(), tr[sel].tolist(), all_triangles=True) for sel in (is_leg, ~is_leg))
 
 
-# --------------------------------------------------------------------------- the helmet's point, plume and veil
+# --------------------------------------------------------------------------- the helmet and its plume
 
 def _srgb(c):
     return 1.055 * c ** (1 / 2.4) - 0.055 if c > 0.0031308 else 12.92 * c
@@ -591,65 +604,50 @@ def team_tint(team=TEAM_SAMPLE, base=TEAM_BASE, strength=TEAM_MASK_STRENGTH):
     return tuple(_linear(_srgb(base) * ((1.0 - strength) + strength * t)) for t in team)
 
 
-def build_spike(helmet, head_rest):
-    """The helmet's point: a steel spike on the crown along the head's axis, the plume's socket on its tip.
-    Returns the object (the caller parents it to the Head bone) and the socket's top (the rider's rest pose)."""
-    co, _tr = hc.ac.world_mesh(helmet)
-    crown = Vector(co[co[:, 2] > co[:, 2].max() - 0.01].mean(axis=0).tolist())
-    axis = head_rest.to_3x3().col[1].normalized()                   # the Head bone's own axis, up the head
-    base = crown - axis * 0.006
-    tip = base + axis * SPIKE_LEN
-    x = axis.orthogonal().normalized()
-    y = axis.cross(x)
-    bm_ = bmesh.new()
-    ring = [bm_.verts.new(base + (x * math.cos(2 * math.pi * k / 8) + y * math.sin(2 * math.pi * k / 8)) * SPIKE_R)
-            for k in range(8)]
-    apex = bm_.verts.new(tip)
-    for k in range(8):
-        bm_.faces.new((ring[k], ring[(k + 1) % 8], apex))
-    bm_.faces.new(list(reversed(ring)))
-    socket = [tip - axis * 0.012, tip - axis * 0.012 + axis * SOCKET[1]]
-    br.add_tube(bm_, socket, SOCKET[0], segments=8)
-    steel = bpy.data.materials.get("Sol_Cataphract_Helmet") or material("cat_steel", (0.35, 0.40, 0.45))
-    return br.mesh_object("Cataphract_Helmet_Spike", bm_, steel), socket[1]
+def build_helmet(head_rest):
+    """The helmet: sheffrator's (b3/gear/cat_helmet.py; no .blend holding it may be saved: strip_models()), fitted to
+    the rider's head in its rest pose by HELMET, its aventail lengthened round the back and flared. Returns the object
+    (the caller parents it to the Head bone), the plume's socket, the finial's top (the rider's rest pose), and the
+    matrix taking the rest pose to the helmet's own upright frame (for the plume's collider)."""
+    h = HELMET
+    me = cat_helmet.helmet_mesh().copy()                  # the loaded model stays in its own frame
+    me.name = "Cataphract_Helmet_Mesh"
+    co = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    piece = np.zeros(len(me.polygons), dtype=int)
+    me.attributes["piece"].data.foreach_get("value", piece)
+    aventail = np.zeros(len(me.vertices), dtype=bool)
+    k_av = cat_helmet.info()["mesh"]["pieces"].index("Aventail_Low")
+    for p in me.polygons:
+        if piece[p.index] == k_av:
+            aventail[list(p.vertices)] = True
+    axis = np.array(h["axis"])
+    rad = co[:, :2] - axis
+    uy = rad[:, 1] / np.maximum(np.linalg.norm(rad, axis=1), 1e-9)
+    t = np.clip((uy + 0.3) / 0.8, 0.0, 1.0)
+    back = t * t * (3.0 - 2.0 * t) * aventail                  # 0 at the front, 1 round the back
+    below = np.clip(h["rim"] - co[:, 2], 0.0, None)
+    co[:, 2] = np.where(co[:, 2] < h["rim"], h["rim"] - below * (1.0 + h["stretch"] * back), co[:, 2])
+    depth = np.clip((h["rim"] - co[:, 2]) / (h["rim"] - h["hem"]), 0.0, None) * aventail
+    co[:, :2] = axis + rad * (1.0 + h["flare"] * depth)[:, None]
+    me.vertices.foreach_set("co", co.reshape(-1))
+    me.update()
+    up = head_rest.to_3x3().col[1].normalized()                 # the Head bone's own axis, up the head
+    placed = (Matrix.Translation(Vector(h["at"]) + Vector(h["offset"])) @ Vector((0.0, 0.0, 1.0)).rotation_difference(up)
+              .to_matrix().to_4x4() @ Matrix.Rotation(math.radians(h["tilt"]), 4, "X"))
+    fit = placed @ Matrix.Scale(h["scale"], 4) @ Matrix.Translation(-Vector(h["eye"]))
+    me.transform(fit)
+    obj = bpy.data.objects.new("Cataphract_Helmet", me)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj, fit @ Vector(cat_helmet.socket()), placed.inverted()
 
 
-def build_veil():
-    """The mail over the face (author: "The cataphracts face should be covered by the chainmail skirt on the
-    helmet"): a curtain round the front of the head from the helmet's rim to below the chin, overlapping the
-    helmet's own mail at the sides, with two narrow eye slits; the outfit's mail, its texture at the same density.
-    Built in the rider's rest pose; the caller parents it to the Head bone."""
-    v = VEIL
-    cx, cy = v["centre"]
-    z_top, r_top = v["top"]
-    rows = np.linspace(v["bottom"], z_top, 20)
-    cols = np.radians(np.linspace(-v["span"], v["span"], 29))
-    (ex0, ex1), ew, (ez0, ez1) = v["eyes"]
-    bm_ = bmesh.new()
-    uv = bm_.loops.layers.uv.new("UVMap")
-    grid = []
-    for z in rows:
-        k = (z - v["bottom"]) / (z_top - v["bottom"])
-        r = v["radius"] + (r_top - v["radius"]) * max(0.0, (k - 0.8) / 0.2)       # tucked in under the rim at the top
-        grid.append([bm_.verts.new((cx + r * math.sin(a), cy - r * math.cos(a), z)) for a in cols])
-    for j in range(len(rows) - 1):
-        for i in range(len(cols) - 1):
-            quad = (grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i])
-            c = sum((q.co for q in quad), Vector()) / 4
-            if ez0 <= c.z <= ez1 and any(abs(c.x - ex) <= ew / 2 for ex in (ex0, ex1)):
-                continue                                                        # the eye slits
-            f = bm_.faces.new(quad)
-            mid = f.calc_center_median()
-            if f.normal.dot(Vector((mid.x - cx, mid.y - cy, 0.0))) < 0:
-                f.normal_flip()
-            for loop in f.loops:
-                a = math.atan2(loop.vert.co.x - cx, -(loop.vert.co.y - cy))
-                loop[uv].uv = (a * v["radius"] * MAIL_UV_PER_M, loop.vert.co.z * MAIL_UV_PER_M)
-    mail = bpy.data.materials.get("mail") or material("cat_mail", (0.126, 0.133, 0.147))
-    obj = br.mesh_object("Cataphract_Mail_Veil", bm_, mail)
-    solid = obj.modifiers.new("thickness", "SOLIDIFY")
-    solid.thickness, solid.offset = 0.004, 0.0
-    return obj
+def strip_models():
+    """Before saving any .blend (the builders here save none): the downloaded models leave bpy.data, the helmet
+    (cat_helmet) first, then the mace (cat_gear, which puts its old procedural mace back)."""
+    cat_helmet.strip_models()
+    cat_gear.strip_models()
 
 
 def _swing(pivot, target, L, hz, cycle_s, n, down, clear=None):
@@ -697,21 +695,29 @@ def _swing(pivot, target, L, hz, cycle_s, n, down, clear=None):
 
 
 class Plume:
-    """The horse-hair plume from the spike's socket, in the team colour: two lengths of hair, each a damped
+    """The horse-hair plume from the helmet's finial, in the team colour: two lengths of hair, each a damped
     spherical pendulum (br_common.simulate_spear's equation) hanging from the end of the one above, its hang partly
     carried by the head (PLUME_BODY), the rest plumb; looser than the barding's panels. One tuft, spreading out.
     `simulate` over a looping cycle of head poses; `show` builds the mesh for one frame (the rider's armature
     space: the object is parented to the review turntable, like the reins)."""
 
-    def __init__(self, sc, head_rest, socket, helmet):
+    def __init__(self, sc, head_rest, socket, helmet, upright=None):
+        """`upright` (4x4) takes the rest pose to a frame where the helmet stands upright (its axis along z); the
+        helmet's solid is a solid of revolution about that axis."""
         self.sc = sc
+        self.upright = np.array(upright if upright is not None else Matrix.Identity(4))
         co, _tr = hc.ac.world_mesh(helmet)                                     # the head's solid, from the helmet
-        radial = np.hypot(co[:, 0] - HEAD_AXIS[0], co[:, 1] - HEAD_AXIS[1])
+        co = co @ self.upright[:3, :3].T + self.upright[:3, 3]
+        top = float(self.upright[2, :3] @ np.array(socket) + self.upright[2, 3])
+        bowl = co[(co[:, 2] > top - 0.20) & (co[:, 2] < top - 0.05)]
+        self.axis = 0.5 * (bowl[:, :2].min(axis=0) + bowl[:, :2].max(axis=0))  # the bowl's centre (x, y), upright
+        radial = np.hypot(co[:, 0] - self.axis[0], co[:, 1] - self.axis[1])
         heights = np.arange(co[:, 2].min(), co[:, 2].max() + 0.01, 0.01)
         radii = [radial[np.abs(co[:, 2] - z) <= 0.01].max() if (np.abs(co[:, 2] - z) <= 0.01).any() else 0.0 for z in heights]
         self.profile = (heights, np.array(radii) + HEAD_CLEAR)
         inv = head_rest.inverted()
         self.root_local = inv @ socket
+        self.root = np.array(socket)                                           # show() keeps it up to date
         self.rest_local = [inv.to_3x3() @ Vector(d).normalized() for d in PLUME_REST]
         self.drop = [-Vector(d).normalized().z for d in PLUME_REST]            # each length's plumb share of its hang
         self.head_rest = head_rest.copy()
@@ -746,21 +752,22 @@ class Plume:
     def _out_of(self, p, end, motion):
         """The direction from p toward `end` turned so the length (points along it) stays out of the helmet's
         solid (carried by `motion`, 4x4), each inside point pushed out radially from the axis; None if clear."""
-        inv = np.linalg.inv(motion)
+        inv = self.upright @ np.linalg.inv(motion)                             # to the rest pose, the helmet upright
+        back = np.linalg.inv(inv)
         L = np.linalg.norm(end - p)
         u = (end - p) / L
         moved = False
         for _ in range(3):
             worst = None
             for f in (0.35, 0.7, 1.0):
-                e = inv[:3, :3] @ (p + u * L * f) + inv[:3, 3]                 # the point in the rest pose
+                e = inv[:3, :3] @ (p + u * L * f) + inv[:3, 3]
                 allowed = float(np.interp(e[2], *self.profile, left=0.0, right=0.0))
-                d = e[:2] - np.array(HEAD_AXIS)
+                d = e[:2] - self.axis
                 dist = float(np.linalg.norm(d))
                 if dist < allowed:
                     d = d / dist if dist > 1e-6 else np.array([0.0, 1.0])
-                    q = np.array([HEAD_AXIS[0] + d[0] * allowed, HEAD_AXIS[1] + d[1] * allowed, e[2]])
-                    cand = _unit(motion[:3, :3] @ q + motion[:3, 3] - p)
+                    q = np.array([self.axis[0] + d[0] * allowed, self.axis[1] + d[1] * allowed, e[2]])
+                    cand = _unit(back[:3, :3] @ q + back[:3, 3] - p)
                     if worst is None or cand @ u < worst @ u:
                         worst = cand
             if worst is None:
@@ -835,7 +842,12 @@ class Plume:
                 bm_.faces.new((ring[k], ring[(k + 1) % 10], c))
         bm_.normal_update()
         br.replace_mesh(self.obj, bm_)
+        self.root = root
         return u
+
+    def root_world(self):
+        """The plume's root in the finial, as show() last built it (world)."""
+        return np.array(self.obj.matrix_world @ Vector(self.root.tolist()))
 
 
 # --------------------------------------------------------------------------- the stage
@@ -863,15 +875,18 @@ class Stage:
         self.bit = {s: head_rest.inverted() @ (head_rest @ Vector((0.0, 0.85 * sc.horse.data.bones["Head"].length, 0.0))
                                                + Vector((s * 0.05, 0.0, -0.04))) for s in (1, -1)}
         self.calib = {}
-        # the helmet's point, plume and mail veil: own props on the rider's Head bone (Sol's outfit is only read)
+        # the helmet (sheffrator's; Sol's is hidden by br.HIDE) and its plume: own props on the rider's Head bone
         rider_head = sc.rig.matrix_world @ sc.rig.data.bones["Head"].matrix_local
-        self.spike, socket = build_spike(bpy.data.objects["Byzantine_Fitted_Helmet"], rider_head)
-        self.veil = build_veil()
-        for o in (self.spike, self.veil):
-            br.parent_keep(o, sc.rig, "Head")
-        self.plume = Plume(sc, rider_head, socket, bpy.data.objects["Byzantine_Fitted_Helmet"])
+        self.helmet, socket, upright = build_helmet(rider_head)
+        br.parent_keep(self.helmet, sc.rig, "Head")
+        coif = material("Cataphract_Coif", COIF)            # the head under the helmet, seen only through the mask's
+        for o in self.sc.body:                              # eye slits: a dark padded coif (an object-level material;
+            if o.name in HEAD_PARTS:                        # Sol's outfit is unchanged)
+                for slot in o.material_slots:
+                    slot.link, slot.material = "OBJECT", coif
+        self.plume = Plume(sc, rider_head, socket, self.helmet, upright)
         self.team_colour(TEAM_SAMPLE)                       # the reviews show the team cloth in the sample colour
-        self.body = list(sc.body) + [self.spike, self.veil]
+        self.body = list(sc.body) + [self.helmet]
         self._phys = {}
 
     # the targets, in the saddle frame S
@@ -1141,6 +1156,19 @@ class Stage:
     def barding_objects(self):
         """The barding: its shell and its skirt (for crossing checks)."""
         return [self.barding, self.skirt.obj]
+
+    def helmet_crossings(self, weapon=None):
+        """Triangle pairs, as the scene stands: the helmet with the weapon, the arms (the hands), the head under it
+        and the torso's armour (the aventail pressing on it); the plume with the rider, the helmet and the weapon
+        (the finial's surface within 3 cm of the plume's root, where it is seated, left out)."""
+        helmet_t = tree_of([self.helmet])
+        named = lambda names: [o for o in self.body if o.name in names]  # noqa: E731
+        others = self.body + ([weapon] if weapon is not None else [])
+        return {"weapon_helmet": crossings([weapon], helmet_t) if weapon is not None else 0,
+                "hands_helmet": crossings(named(("Male_Peasant_Arms",)), helmet_t),
+                "head_helmet": crossings(named(HEAD_PARTS), helmet_t),
+                "helmet_torso": crossings([self.helmet], tree_of(named(TORSO_PARTS))),
+                "plume_rider_weapon": crossings([self.plume.obj], bm.tree_away(others, self.plume.root_world(), 0.03))}
 
     def team_objects(self):
         """What the atlas's mask pass must mark as team colour (they and their materials carry team_colour = 1):

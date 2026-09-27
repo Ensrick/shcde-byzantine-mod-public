@@ -76,8 +76,10 @@ def main():
         for i in idx:
             show(i)
             f = frames[i]
-            ht, bt = cc.tree_of([sc.horse_mesh]), cc.tree_of([st.barding])
+            ht, bt = cc.tree_of([sc.horse_mesh]), cc.tree_of([st.barding, st.skirt.obj])
             weapon = st.mace if fam == "A" else st.lance
+            for key, n in st.helmet_crossings(weapon).items():
+                cross[key] = max(cross.get(key, 0), n)
             grip = (f["pose"].m["hand_r"] @ st.sock_r).translation
             cross["legs_horse"] = max(cross["legs_horse"], cc.crossings(legs, ht))
             cross["legs_barding"] = max(cross["legs_barding"], cc.crossings(legs, bt))
@@ -124,9 +126,15 @@ def main():
         f"Largest bone turn between phases, rider: {a['rider_step_deg']['neighbours'][1]} deg (12 to 1: "
         f"{a['rider_step_deg']['12_to_1']}); horse: {a['horse_step_deg']['neighbours'][1]} deg (12 to 1: "
         f"{a['horse_step_deg']['12_to_1']}).",
-        f"Crossings (triangle pairs, worst phase): weapon/horse {a['crossings_max']['weapon_horse']} / "
+        f"Crossings (triangle pairs, worst phase, A / B): weapon/horse and caparison {a['crossings_max']['weapon_horse']} / "
         f"{b['crossings_max']['weapon_horse']}, weapon/rider (fist left out) {a['crossings_max']['weapon_rider']} / "
-        f"{b['crossings_max']['weapon_rider']}; the legs press the barrel and the caparison as in the ride.",
+        f"{b['crossings_max']['weapon_rider']}, weapon/helmet {a['crossings_max']['weapon_helmet']} / "
+        f"{b['crossings_max']['weapon_helmet']}, hands/helmet {a['crossings_max']['hands_helmet']} / "
+        f"{b['crossings_max']['hands_helmet']}, head through the helmet {a['crossings_max']['head_helmet']} / "
+        f"{b['crossings_max']['head_helmet']}, plume/rider, helmet and weapon {a['crossings_max']['plume_rider_weapon']} / "
+        f"{b['crossings_max']['plume_rider_weapon']}; the aventail presses the coat and the shoulders "
+        f"({a['crossings_max']['helmet_torso']} / {b['crossings_max']['helmet_torso']}), the legs the barrel and the "
+        f"caparison as in the ride.",
         "Movie timing: family A's table once (101 entries, 15.2 s), then family B's loop four times (its own table, with "
         "phase 13, comes with the celebrate); one frame per update at 40 per second."]
     hc.write_sheet_manifest(state, blocks, "Cataphract idle: families A (mace) and B (lance), 12 phases", notes, movie,

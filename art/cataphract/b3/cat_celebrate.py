@@ -239,8 +239,10 @@ def main():
             f = frames[i]
             weapon = st.mace if fam == "A" else st.lance
             grip = (f["pose"].m["hand_r"] @ st.sock_r).translation
-            per["weapon_horse"].append(cc.crossings([weapon], cc.tree_of([sc.horse_mesh, st.barding])))
+            per["weapon_horse"].append(cc.crossings([weapon], cc.tree_of([sc.horse_mesh, st.barding, st.skirt.obj])))
             per["weapon_rider"].append(cc.crossings([weapon], bm.tree_away(st.body, grip, 0.12)))
+            for key, n in st.helmet_crossings(weapon).items():
+                per.setdefault(key, []).append(n)
         cross = {k: max(v) for k, v in per.items()}
         print("## crossings per phase 13-24", fam, per)
         reps = [frames[at(fam, p)]["rep"] for p in PHASES]
@@ -292,9 +294,14 @@ def main():
         f"{max(a['ball_off_stirrup_mm_max'], b['ball_off_stirrup_mm_max'])} mm.",
         f"Steps the table plays (12-13, 13-22, 16-23, 23-24, 24-13, 24 to idle 1; B also 13 to idle 1), largest bone turn: "
         f"rider {worst(a, 'rider')} / {worst(b, 'rider')} deg, horse {worst(a, 'horse')} / {worst(b, 'horse')} deg (A / B).",
-        f"Crossings (triangle pairs, worst phase): weapon/horse and caparison {a['crossings_max']['weapon_horse']} / "
+        f"Crossings (triangle pairs, worst phase, A / B): weapon/horse and caparison {a['crossings_max']['weapon_horse']} / "
         f"{b['crossings_max']['weapon_horse']}, weapon/rider (fist left out) {a['crossings_max']['weapon_rider']} / "
-        f"{b['crossings_max']['weapon_rider']}.",
+        f"{b['crossings_max']['weapon_rider']}, weapon/helmet {a['crossings_max']['weapon_helmet']} / "
+        f"{b['crossings_max']['weapon_helmet']}, hands/helmet {a['crossings_max']['hands_helmet']} / "
+        f"{b['crossings_max']['hands_helmet']}, head through the helmet {a['crossings_max']['head_helmet']} / "
+        f"{b['crossings_max']['head_helmet']}, plume/rider, helmet and weapon {a['crossings_max']['plume_rider_weapon']} / "
+        f"{b['crossings_max']['plume_rider_weapon']}; the aventail presses the coat and the shoulders "
+        f"({a['crossings_max']['helmet_torso']} / {b['crossings_max']['helmet_torso']}).",
         "Movie timing: family A: idle 9-12, the celebrate table once, idle 1-4; family B: its idle run 1-13 (13 is the "
         "celebrate's first frame) and 1-12, the celebrate table, idle 1-4. One frame per update at 40 per second."]
     hc.write_sheet_manifest(state, blocks, "Cataphract celebrate: families A (mace) and B (lance), phases 13-24", notes,
