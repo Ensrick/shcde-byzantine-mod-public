@@ -1,0 +1,894 @@
+{
+ "variants": [
+  "old",
+  "new"
+ ],
+ "checks": {
+  "pose": "cat_idle.idle_frames, family A, phase 1 (the mace carried at the right hip)",
+  "old_fist_gate": {
+   "pass": false,
+   "failed": [
+    "overlap"
+   ],
+   "palm_gap_mm": -0.98,
+   "palm_overlap_mm": 0.98,
+   "finger_overlap_mm": {
+    "index": 3.24,
+    "middle": 2.93,
+    "ring": 2.94,
+    "pinky": 3.81,
+    "thumb": 0.0
+   },
+   "coverage_deg": 280.0,
+   "knuckle_row_deg": 0.0,
+   "shaft_radius_mm_flat_vertex": [
+    17.39,
+    17.99
+   ],
+   "summary": [
+    "ENCLOSURE FAIL palm_contact=ok finger_wrap=ok wrap_coverage=ok thumb=ok knuckle_row=ok overlap=FAIL no_crossing=ok",
+    "palm gap -0.98 mm, palm overlap 0.98 mm",
+    "index: pad gaps P -3.24 mm M 6.22 mm D -3.20 mm; overlap 3.24 mm; sweep 148.3 deg",
+    "middle: pad gaps P -2.25 mm M 4.79 mm D -2.93 mm; overlap 2.93 mm; sweep 189.0 deg",
+    "ring: pad gaps P 0.83 mm M 6.93 mm D -2.94 mm; overlap 2.94 mm; sweep 182.2 deg",
+    "pinky: pad gaps P -3.65 mm M 5.68 mm D -3.81 mm; overlap 3.81 mm; sweep 135.2 deg",
+    "thumb: pad gaps P 13.00 mm M 12.22 mm D 13.70 mm; overlap 0.00 mm; sweep -84.1 deg",
+    "coverage 280 deg (open window 70), with thumb 280 deg; per finger index 146, middle 160, ring 154, pinky 166",
+    "thumb: shaft gap 12.22 mm, index/middle gap -1.00 mm, counter-sweep 84.1 deg",
+    "knuckle row 0.00 deg; wrist gap 46.59 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 16, middle-ring 0, ring-pinky 113, thumb-index 0, thumb-middle 20",
+    "shaft radius flat 17.39 mm vertex 17.99 mm; prop length 0.7920 m; tilt 32.63 deg"
+   ]
+  },
+  "old_crossings_per_idle_phase": [
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   }
+  ],
+  "old_crossings_max": {
+   "rider": 0,
+   "horse": 0
+  },
+  "new_fist_gate": {
+   "pass": true,
+   "failed": [],
+   "palm_gap_mm": 1.03,
+   "palm_overlap_mm": 0.0,
+   "finger_overlap_mm": {
+    "index": 0.92,
+    "middle": 0.94,
+    "ring": 0.92,
+    "pinky": 1.66,
+    "thumb": 0.0
+   },
+   "coverage_deg": 254.0,
+   "knuckle_row_deg": 0.0,
+   "shaft_radius_mm_flat_vertex": [
+    15.31,
+    15.5
+   ],
+   "summary": [
+    "ENCLOSURE PASS palm_contact=ok finger_wrap=ok wrap_coverage=ok thumb=ok knuckle_row=ok overlap=ok no_crossing=ok",
+    "palm gap 1.03 mm, palm overlap 0.00 mm",
+    "index: pad gaps P -0.92 mm M 8.92 mm D -0.70 mm; overlap 0.92 mm; sweep 148.3 deg",
+    "middle: pad gaps P -0.11 mm M 7.19 mm D -0.94 mm; overlap 0.94 mm; sweep 189.0 deg",
+    "ring: pad gaps P 2.80 mm M 8.92 mm D -0.92 mm; overlap 0.92 mm; sweep 182.2 deg",
+    "pinky: pad gaps P -1.66 mm M 8.13 mm D -1.54 mm; overlap 1.66 mm; sweep 135.2 deg",
+    "thumb: pad gaps P 14.96 mm M 14.71 mm D 15.95 mm; overlap 0.00 mm; sweep -84.1 deg",
+    "coverage 254 deg (open window 84), with thumb 254 deg; per finger index 122, middle 124, ring 84, pinky 152",
+    "thumb: shaft gap 14.71 mm, index/middle gap -1.00 mm, counter-sweep 84.1 deg",
+    "knuckle row 0.00 deg; wrist gap 48.98 mm; crossing edges 0/0; digit-through-palm tris 0; digit-digit tris (info) index-middle 16, middle-ring 0, ring-pinky 113, thumb-index 0, thumb-middle 20",
+    "shaft radius flat 15.31 mm vertex 15.50 mm; prop length 0.7919 m; tilt 32.63 deg"
+   ]
+  },
+  "new_crossings_per_idle_phase": [
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   },
+   {
+    "rider": 0,
+    "horse": 0
+   }
+  ],
+  "new_crossings_max": {
+   "rider": 0,
+   "horse": 0
+  },
+  "new_material": {
+   "metallic": 0.85,
+   "roughness": 0.3
+  },
+  "new_mesh": {
+   "vertices": 7766,
+   "triangles": 15528
+  }
+ },
+ "prepared": {
+  "source": {
+   "title": "Ornate Fantasy Mace - Game-Ready PBR Melee Weapon",
+   "author": "neofigurelab",
+   "licence": "CGTrader Royalty Free License",
+   "url": "https://www.cgtrader.com/free-3d-models/military/other/ornate-fantasy-mace-game-ready-pbr-melee-weapon",
+   "file": "ornate_spiked_mace_pbr_v1.zip"
+  },
+  "overall_length_m": 0.7919,
+  "scale": 0.0012099,
+  "grip_after": {
+   "z=0.060": {
+    "radius_mm_min_median_max": [
+     15.3,
+     15.48,
+     15.5
+    ],
+    "outline_points": 56
+   },
+   "z=0.075": {
+    "radius_mm_min_median_max": [
+     15.33,
+     15.48,
+     15.5
+    ],
+    "outline_points": 52
+   },
+   "z=0.120": {
+    "radius_mm_min_median_max": [
+     15.28,
+     15.48,
+     15.5
+    ],
+    "outline_points": 53
+   },
+   "z=0.165": {
+    "radius_mm_min_median_max": [
+     15.22,
+     15.47,
+     15.5
+    ],
+    "outline_points": 42
+   },
+   "z=0.180": {
+    "radius_mm_min_median_max": [
+     15.2,
+     15.48,
+     15.5
+    ],
+    "outline_points": 48
+   }
+  },
+  "grip_rounding_largest_move_mm": 2.9,
+  "prepared_mesh": {
+   "vertices": 7766,
+   "faces": 14948,
+   "triangles": 15528
+  },
+  "source_mesh": {
+   "vertices": 77642,
+   "faces": 77640,
+   "triangles": 155280
+  },
+  "head_radius_m": 0.0616,
+  "material": {
+   "metallic": 0.85,
+   "roughness": 0.3,
+   "textures_px": 1024,
+   "basecolor_source_px": [
+    8192,
+    8192
+   ],
+   "normal_source_px": [
+    4096,
+    4096
+   ],
+   "basecolor_mean_srgb": [
+    0.3243,
+    0.3055,
+    0.1731
+   ]
+  }
+ },
+ "render": {
+  "engine": "CYCLES",
+  "samples": 64,
+  "lighting": "hoplite-b",
+  "close_px_per_m": 450.0,
+  "game_px_per_m": 57.37
+ },
+ "melee_family_A_crossings": {
+  "per_phase": [
+   {
+    "p": 1,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 2,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 3,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 4,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 5,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 6,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 7,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 8,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 9,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 10,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 11,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 12,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 13,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 14,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 15,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 16,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 17,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   },
+   {
+    "p": 18,
+    "new": {
+     "rider": 0,
+     "horse": 0
+    },
+    "old": {
+     "rider": 0,
+     "horse": 0
+    }
+   }
+  ],
+  "new_max": {
+   "rider": 0,
+   "horse": 0
+  },
+  "old_max": {
+   "rider": 0,
+   "horse": 0
+  }
+ },
+ "deaths_crossings": {
+  "per_phase": {
+   "A": [
+    {
+     "p": 1,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.678
+    },
+    {
+     "p": 2,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.793
+    },
+    {
+     "p": 3,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.902
+    },
+    {
+     "p": 4,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.97
+    },
+    {
+     "p": 5,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.99
+    },
+    {
+     "p": 6,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.957
+    },
+    {
+     "p": 7,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.856
+    },
+    {
+     "p": 8,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.659
+    },
+    {
+     "p": 9,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.47
+    },
+    {
+     "p": 10,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.225
+    },
+    {
+     "p": 11,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.925
+    },
+    {
+     "p": 12,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.568
+    },
+    {
+     "p": 13,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.157
+    },
+    {
+     "p": 14,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": -0.002
+    },
+    {
+     "p": 15,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.007
+    },
+    {
+     "p": 16,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 17,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 18,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 19,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 20,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 21,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 22,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 23,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 24,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    }
+   ],
+   "B": [
+    {
+     "p": 1,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.678
+    },
+    {
+     "p": 2,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.708
+    },
+    {
+     "p": 3,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.707
+    },
+    {
+     "p": 4,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.65
+    },
+    {
+     "p": 5,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.537
+    },
+    {
+     "p": 6,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.369
+    },
+    {
+     "p": 7,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 1.146
+    },
+    {
+     "p": 8,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.868
+    },
+    {
+     "p": 9,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.536
+    },
+    {
+     "p": 10,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.15
+    },
+    {
+     "p": 11,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 12,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 13,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 14,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 15,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 16,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 17,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 18,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 19,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 20,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 21,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 22,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 23,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    },
+    {
+     "p": 24,
+     "new": {
+      "rider": 0,
+      "horse": 0
+     },
+     "lowest_above_ground_m": 0.009
+    }
+   ]
+  },
+  "new_max": {
+   "A": {
+    "rider": 0,
+    "horse": 0
+   },
+   "B": {
+    "rider": 0,
+    "horse": 0
+   }
+  },
+  "note": "the deaths' drop still rests the mace on the old mace's points; once cat_common.build_mace returns the ornate mace it uses the new one's"
+ }
+}
