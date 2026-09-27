@@ -3,7 +3,8 @@
 `build_release.ps1` builds the dev zip for volunteer testers. It is published as a GitHub release of
 the public, builds-only repo `Ensrick/shcde-byzantine-mod-builds`, which holds only the tester
 README and CREDITS.md. This repo's source never goes there. Published so far: v0.1.0-dev.1
-(commit 425c860).
+(commit 425c860) and v0.1.0-dev.2 (ByzantineUnits 0.1.20 at 01ccfd3, ByzantinePreview 0.1.8 at
+9bf4fc0, zip SHA-256 A28B7A66...).
 
 Run from the repository root; the game may stay installed but must be closed:
 
