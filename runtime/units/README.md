@@ -71,8 +71,13 @@ existing units keep their coat and native weapon family in steel, and new recrui
 The current shared Knight death frames show a mace even for a lance rider. A weapon-neutral death
 rerender is needed to remove that visible switch; the sprite route keeps shared death slots intact.
 The Imperial Garrison currently charges one mace and one metal armour for either visual weapon.
-Shield iconography can later be added as a separate field on `CataphractAppearance` with a new save
-version; it does not change this 56-card distribution.
+Future shield iconography (for example, distinct Chi-Rho and other custom emblems) belongs in a
+separate `ShieldStyle` field on `CataphractAppearance` and a new save version. Assign the shield
+*after* drawing the existing 56-card horse/weapon/lamellar permutation, without adding shield cards
+to or changing that deck. If there are `N` shield styles, balance them over `N` complete 56-card
+cycles for each horse/weapon/lamellar combination: a gold combination occurs once per cycle, so
+each style can receive it once over `N × 56` recruits. The exact current 4×2×7 counts still hold in
+every 56 recruits. Shield art, style count and icon choices remain to be decided.
 
 Gold atlases carry the SHA-256 of their steel coat manifest and of the three mask/compositor recipe
 scripts. The offline units check rejects missing or stale proof, and the installer runs
