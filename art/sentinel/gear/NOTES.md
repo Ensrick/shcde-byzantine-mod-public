@@ -25,7 +25,8 @@ render time; `Sentinel_Actions.blend` is never saved with it. The credits are in
   - the bows Sol's states held on the older B2 palm socket are turned onto the fist (below);
   - the arrow in hand and the death arrow become the model's arrow;
   - the quiver's three wooden stubs become the nock ends of three of the model's arrows;
-  - the hand axe becomes iedalton's, and the helmet's iron bowl becomes steel.
+  - the hand axe becomes iedalton's, the helmet's iron bowl becomes steel, and the metal gets its look
+    ("The metal" below).
   - It is safe to call twice (build_shot's `Sentinel` calls it too): the bows are held once.
 - **`dress_stowed(kit)`** does the same for the kit `art/shared_motions/sm_common.py` stows for the dig, the ladder
   and the fall (its copies of the bow, the string and the quiver, and the helmet).
@@ -55,9 +56,32 @@ The idle's carry, the shot and the deaths already held it there.
 | idle, shot, deaths | 0 | 0 |
 
 With Sol's placement the bow ran through the bow arm's padded sleeve in the celebrate (up to 2,069 triangle pairs,
-frames 5-12) and the rest (up to 1,956, frames 5-15); held, it crosses neither sleeve. Left: as the celebrate lifts
-the bow (frames 3-8) it passes through his body, at most 1,430 pairs in frame 5 (Sol's placement: 840 in frame 4);
-the rest's frames 5-7 cross the cuirass and body by at most 87 pairs. These are transitions of the arm's own motion.
+frames 5-12) and the rest (up to 1,956, frames 5-15); held, it crosses neither sleeve. The rest's frames 5-7 cross
+the cuirass and body by at most 87 pairs, a transition of the arm's own motion.
+
+### The celebrate's lift
+
+Held in the fist, the 1.20 m bow's line ran up and back across his body as the celebrate lifts it (phases 3-8):
+through his torso (1,451 triangle pairs at phase 5) and the shield on his back (1,786 at phase 6). A bow in a fist
+lies along the fist, so `lift_celebrate()` turns the bow hand at the wrist, the fist and the bow together, and moves
+it a little where that is not enough, the arm re-solved to reach it (`br_common.hinge_limb`), before the bows are
+held. The keys are `data/celebrate_lift.json`'s, from `celebrate_lift.py`: per phase every lean round the bow's axis
+(12 directions, up to 80 deg) and every move the arm reaches (up to 12 cm), kept where the bow clears his torso,
+legs, head, back gear and right arm on the rig posed with it, then the path with the least turning and moving and
+the smoothest change from phase to phase, eased in and out from Sol's phases 1 and 10.
+
+| Phase | Sol's arm, held (pairs) | Now | The hand |
+|---|---|---|---|
+| 3 | 54 | 0 | turned 10 deg |
+| 4 | 413 | 0 | turned 30 deg |
+| 5 | 1,451 | 0 | turned 40 deg |
+| 6 | 1,786 | 0 | turned 30 deg, 8 cm forward |
+| 7 | 1,048 | 0 | turned 10 deg, 4 cm out, forward and up |
+| 8 | 21 | 0 | turned 10 deg |
+
+The bow crosses nothing in any of the 12 phases (`celebrate_check.py`). The wrist bends at most 32 deg from the
+grip's straight wrist (Sol's 2-12 deg). The left arm's own shoulder sinks into the cuirass and the back shield in
+Sol's pose as well (up to 302 pairs), and no more so now.
 
 ### The quiver
 
@@ -85,7 +109,7 @@ release registry knows it as `iedalton_axe`, by its title and author). Neither i
   and so do the butt knob and the head.
 - **Head:** from 0.47 to 0.66 m above the grip point, the edge 0.29 m out from the haft's axis and 0.19 m long.
 - **Materials:** flat colours, the medians of the download's own albedo textures (wood, steel, leather); the steel
-  metallic 0.9, roughness 0.35. Its glint under the atlas's lights was not measured.
+  prepared at metallic 0.9, roughness 0.35, and rendered at roughness 0.5 (`METAL`, "The metal" below).
 
 **The fist on the grip (`axe_gate.py`):** the right fist passes the enclosure gate in all 12 phases of
 `Sentinel_Melee`: palm 0.93 mm off, fingers at most 1.8 mm in (the pinky), wrapped 256 degrees, knuckle row 0
@@ -95,12 +119,36 @@ joined by narrow steps facing along the haft. Where such a step is a palm vertex
 test takes the step's normal and calls a vertex 4.6 mm outside the grip 4.6 mm inside it: that is the "fail" the
 raw leather gives in 8 of the 12 phases (`axe_gate.py raw`).
 
-## The helmet's steel
+## The metal
 
-The author (2026-09-27): "All the troops helmets should look metallic ... that steel shien". `steel_helmet()` gives
-the helmet (`Byzantine_Fitted_Helmet`, the Hoplite's look) an object-level material override on its iron bowl's slot
-(`helmet_iron`) at render time; Sol's outfit files are not touched. `STEEL`: a flat blue-grey steel, linear base
-(0.26, 0.273, 0.291), **metallic 0.9, roughness 0.55**.
+The author (2026-09-27): "All the troops helmets should look metallic ... that steel shien". Everything here is set
+at render time; Sol's outfit files are not touched. Cycles, which renders the in-game atlas, reads a material's
+Principled node; Workbench, which renders the reviews, its viewport values (0 and 0.4 in Sol's files). Both are set.
+
+- **The helmet:** `steel_helmet()` gives the helmet (`Byzantine_Fitted_Helmet`, the Hoplite's look) an object-level
+  material override on its iron bowl's slot (`helmet_iron`). `STEEL`: a flat blue-grey steel, linear base
+  (0.26, 0.273, 0.291), **metallic 0.9, roughness 0.55** (below).
+- **The rest (`metal_look()`, `METAL`):**
+  - Sol's steel (`Sentinel_Steel`: the shields' rims and bosses, the quiver's rim): **metallic 0.8, roughness 0.5,
+    its colour at 0.35 times its own** in Cycles;
+  - the axe head: **metallic 0.9, roughness 0.5**;
+  - the arrowheads: metallic 0.9, roughness 0.3 (a pixel or less);
+  - the mail and the buckle keep their own node values, as the Vanguard's do on the same outfit;
+  - every other material's viewport values follow its node (0 and 0.8 where a texture drives them), so cloth and
+    skin stay matte in the reviews, as in the atlas.
+- **The reviews** turn Workbench's specular highlight on: Sol's render scripts here already did; `build_shot.py`
+  wraps `horse_common.setup_render` and `dress_stowed` wraps `b1_common.setup_render`, in their own processes only
+  (`review_specular`).
+- **Measured** (`metal_check.py`, Cycles under the atlas's lights, 57.37 px/m, 32 views: the idle's guard, walk
+  phase 4, melee phases 5 and 11, 8 facings each; pixels at 250 or more on each part's own mask):
+  - Sol's steel at its own 0.75 / 0.34: 143 blown pixels, a streak of up to 20 along the shields' rims. At the
+    standard 0.9 / 0.3 still 146 (clusters of 20), and rougher only spread the streak (0.55: 186, clusters of 34);
+    the colour's tone is what dims it. 0.8 / 0.5 at 0.35: none, brightest 227.
+  - The axe at its own 0.9 / 0.35: 7 blown (clusters of 5); at 0.5: none, brightest 205.
+  - The helmet, mail, buckle and arrowheads: none. In Workbench, after: none on any part.
+  - `review/metal_check.png`: the two worst views, before and after, and the Workbench review.
+
+### The helmet
 
 - **Roughness 0.55, not the 0.3 asked:** lit as the in-game atlas is (Cycles, `art/hoplite/sprites/sprite_config.json`,
   preset hoplite-b), every roughness below 0.5 blew the bowl's highlight out to pure white at 57.37 px/m
@@ -109,13 +157,14 @@ the helmet (`Byzantine_Fitted_Helmet`, the Hoplite's look) an object-level mater
   - Sol's iron (metallic 0.7, roughness 0.48, textured): brightest pixel 178, mean 68-77 of 255;
   - the steel: brightest 228, mean 79-97, and no pixel clipped in any facing.
 - `review/helmet_steel_check.png`: before and after, close up (600 px/m) and at game scale, facings 3 and 1.
-- The review sheets render in Workbench with its specular highlight on, where the steel shows a small bright glint;
-  the atlas renders in Cycles, as measured above.
-- varangian-gear's Varangian helmet (cd15251) kept roughness 0.3 and a 4-9 pixel glint that clips.
+- varangian-gear's Varangian helmet (cd15251) kept roughness 0.3 and a 4-9 pixel glint that clips; the lead kept
+  0.55 here (hoplite-actions chose it for the Vanguard too) and lists glint or no glint as a taste call.
 
 ## Every state, 2026-09-27
 
-Every Sentinel render script calls `dress()` after its own setup: `render_core.py` (walk, run), `render_idle.py`,
+Rendered again after the metal, the celebrate's lift and the atlas hook (and the braced string made from
+`string_path` through the brace point, within 0.02 mm of the prepared rest string). Every Sentinel render script
+calls `dress()` after its own setup: `render_core.py` (walk, run), `render_idle.py`,
 `render_standing_rest.py`, `render_celebrate.py`, `render_melee_b3.py` (both axe blows) and `render_deaths.py`, and
 `b3/build_shot.py` (the level, up and down shots) through its `Sentinel`. The dig, the ladder and the fall
 (`art/shared_motions/`) get it through `sm_common._stow`, which calls `dress_stowed`. All were rendered again with the
@@ -137,18 +186,31 @@ with the string flat red (`b3/review/shot_level_string_shoulder.png`). The 9 mm 
 reads as a faint light line; its pass through the shoulder does not read in any of the nine, so the draw pose is
 unchanged.
 
-## For the atlas (`runtime/preview/tools/`)
+## The atlas (`runtime/preview/tools/`)
 
-- `unit_sentinel.py` renders from `Sentinel_Actions.blend` without `dress()`: it needs `sentinel_gear.dress()` once
-  after the file opens, before any block, or the blocks before the first shot frame render Sol's props (the shot's
-  `bs.Sentinel()` dresses the file on its way).
-- Its `ShotSolve` repeats `build_shot.py`'s old solve and string: with the model it misses the arrow's rest (set in
-  `Sentinel.solve`) and strings the bow from Sol's `STRING_ENDS`. `Sentinel.solve(height, prm)` returns each height's
-  frames and `Sentinel.show(f)` puts one on the scene, the way `build_shot.py`'s `main()` does.
-- `render_identity_sprites.py`'s `Gear` index globs `art/*/gear/_source/prepared/*.blend`; the bow's prepared file
-  is at `art/shared_gear/recurve_bow/_source/prepared/recurve_bow.blend`.
-- The prepared files are git-ignored and on this machine only: the bow's (above) and
-  `art/sentinel/gear/_source/prepared/basic_medieval_axe.blend` with their `.json` sidecars.
+carrier-measure renders the in-game atlas through `unit_sentinel.py` and `unit_sentinel_motions.py`, not through the
+review scripts, so the kit is hooked in there too (as varangian-gear's `wear_core_kit()` is in `unit_varangian.py`):
+- `unit_sentinel.Posing` calls `sentinel_gear.dress()` when the file opens, before any block.
+- Its `ShotSolve` uses `Sentinel.solve(height, prm)` and `Sentinel.show(f)`, as `build_shot.py`'s `main()` does
+  (its old copy strung the model bow from Sol's `STRING_ENDS` and missed the arrow's rest). It sets the body's
+  turntable back to rest first: made after another block's frames, the turntable still stood at that block's last
+  facing, and the grip search chose another low hold (a 90 deg turn: 18 clear nocks and 40 clear lows, not 13
+  and 49).
+- `Posing.show` also hides the shot's string (`Sentinel_B3_String`, made when the shot is first solved) in the
+  other blocks, and `Posing.face` sets the shot's turntable back to rest for them.
+- `INPUTS` (and the Sentinel's in `unit_shared_motions.py`) list `sentinel_gear.py` and `recurve_bow.py`.
+- The dig, the ladder and the fall reach `dress_stowed` through `sm_common._stow`.
+- `render_identity_sprites.py`'s gear record also globs `art/shared_gear/*/_source/prepared/*.blend`, so the frames
+  record the recurve bow (key `recurve_bow`) as well as the axe (`basic_medieval_axe`, the registry's
+  `iedalton_axe`).
+- **Smoke test** through `render_identity_sprites.py`: walk, celebrate, idle, rest, melee, the arrow death, two shot
+  frames and a run frame after them in one process, then the ladder, the fall and the dig: every frame wears the
+  kit and the steel, each block records its prepared gear, and the shot's grip search matches `build_shot.py`'s.
+  At the atlas's 64 samples no steel pixel blows out; the shot's string at full draw is a white line (12 pixels at
+  255, its own material, not metal).
+- The prepared files are git-ignored and on this machine only: the bow's
+  (`art/shared_gear/recurve_bow/_source/prepared/recurve_bow.blend`) and
+  `art/sentinel/gear/_source/prepared/basic_medieval_axe.blend`, with their `.json` sidecars.
 
 ## Look check, 2026-09-27 (level shot, fd99727)
 
@@ -230,7 +292,12 @@ The checks:
 ```powershell
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/helmet_check.py -Tag helmet_check
 py -3 art/sentinel/gear/compose_helmet.py
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/metal_check.py -Tag metal_check   # -ScriptArgs sweep: the candidates
+py -3 art/sentinel/gear/compose_metal.py
+pwsh -File art/sentinel/gear/run_blender.ps1 -Script runtime/preview/tools/render_identity_sprites.py -Tag atlas_smoke "-ScriptArgs:--unit,sentinel,--out,<scratch folder>,--samples,8,--blocks,walk,shot,--keys,walk_p03_f1,shot_p08_f1"
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/axe_gate.py -Tag axe_gate
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/celebrate_lift.py -Tag celebrate_lift   # writes data/celebrate_lift.json
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/celebrate_check.py -Tag celebrate_check  # -ScriptArgs nolift: on Sol's arm
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/string_shoulder_check.py -Tag string_shoulder
 py -3 art/sentinel/b3/compose_string_shoulder.py
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/build_shot.py -Tag shot_level -ScriptArgs "level,still"

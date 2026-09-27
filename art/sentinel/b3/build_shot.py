@@ -82,6 +82,8 @@ QUIVER_TOP = 0.30                            # the fletchings above the quiver's
 # (the bow frame's -X, as a Mediterranean loose has it), on the top of the bow hand, its cock feather away from
 # the bow. Sol's arrow crosses the bow's centre line.
 MODEL = sg.GEAR["source"] == "model"
+if MODEL:                                    # the review sheets show the steel (sentinel_gear.metal_look)
+    sg.review_specular(hc)
 ARROW_SIDE = -1.0
 ARROW_ROLL = -90.0 if MODEL else 0.0         # deg about the nocked arrow from up: the cock feather to the left
 ARMS = "Male_Peasant_Arms"
@@ -246,6 +248,8 @@ class Sentinel:
         for obj in (self.bow, self.arrow):
             obj.parent, obj.parent_type, obj.parent_bone = None, "OBJECT", ""
         self.string = br.mesh_object("Sentinel_B3_String", bmesh.new(), br.material("sentinel_b3_string", "string"))
+        if MODEL:
+            sg.metal_look()                                # (the string's new material too: its viewport values)
         self.tt = hc.review_turntable([bpy.data.objects[br.HUMAN_TT], self.bow, self.arrow, self.string])
         self.body = [o for o in hc.humanoid_meshes() if not o.name.startswith("Sentinel_") and not o.hide_render]
         self.torso = [o for o in self.body if o.name not in ("Male_Peasant_Arms", "Byzantine_Padded_Sleeve_L",

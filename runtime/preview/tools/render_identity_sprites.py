@@ -15,7 +15,8 @@ atlas is then packed with build_preview_assets.py --preserve-team-colour --team-
 
 Per block, under --out/raw/<block>/: <key>.png, <key>_raw_m.png (team units), <key>.shadow.npz, frames.json. The
 frames.json also lists the prepared third-party gear files the frames show ("gear": each file under
-art/*/gear/_source/prepared/ with its SHA-256 and its sidecar's key and source), for the release gate.
+art/*/gear/_source/prepared/ or art/shared_gear/*/_source/prepared/ with its SHA-256 and its sidecar's key and
+source), for the release gate.
 
   blender --background -t 2 --factory-startup --python-exit-code 1 \
       --python runtime/preview/tools/render_identity_sprites.py -- --unit cataphract \
@@ -148,13 +149,16 @@ def base_name(name):
 
 
 class Gear:
-    """The prepared third-party gear files (art/*/gear/_source/prepared/, the gear agents' output) the rendered frames
-    show: a prepared .blend whose meshes a rendered object uses, an image file under a prepared folder that a rendered
-    material reads. Each with its path, SHA-256 and its sidecar .json's key and source, for the release gate."""
+    """The prepared third-party gear files (art/*/gear/_source/prepared/, the gear agents' output, and the gear units
+    share, art/shared_gear/*/_source/prepared/) the rendered frames show: a prepared .blend whose meshes a rendered
+    object uses, an image file under a prepared folder that a rendered material reads. Each with its path, SHA-256
+    and its sidecar .json's key and source, for the release gate."""
 
     def __init__(self):
         self.meshes = {}                          # mesh name -> prepared .blend
-        for blend in sorted((REPO / "art").glob("*/gear/_source/prepared/*.blend")):
+        blends = sorted((REPO / "art").glob("*/gear/_source/prepared/*.blend"))
+        blends += sorted((REPO / "art" / "shared_gear").glob("*/_source/prepared/*.blend"))
+        for blend in blends:
             with bpy.data.libraries.load(str(blend), link=False) as (src, _dst):
                 for name in src.meshes:           # only the names are read; nothing is appended
                     self.meshes.setdefault(name, blend)
@@ -172,7 +176,8 @@ class Gear:
                     img = getattr(n, "image", None)
                     if img is not None and img.filepath:
                         path = Path(bpy.path.abspath(img.filepath)).resolve()
-                        if path.is_file() and path.parent.name == "prepared" and "gear" in path.parts:
+                        if path.is_file() and path.parent.name == "prepared" and (
+                                "gear" in path.parts or "shared_gear" in path.parts):
                             self.used.setdefault(path, set()).add(img.name)
 
     @staticmethod

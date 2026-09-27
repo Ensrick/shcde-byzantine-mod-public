@@ -15,6 +15,7 @@ The licence forbids redistributing the model: strip_models() before any save put
 was saved with and removes the model's meshes and materials (recurve_bow.strip_models).
 """
 
+import json
 import math
 import os
 import sys
@@ -127,8 +128,9 @@ _SLOTS = []
 
 def rest_string_mesh(material):
     """The foot bow's braced string, lying on its recurves, in Sol's bow mesh frame (every Sentinel string object sits on
-    its bow's frame), as a 9 mm square tube like br_common.string_mesh's."""
-    pts = [BOW_FRAME @ p for p in rb.rest_string(VARIANT)]
+    its bow's frame), as a 9 mm square tube like br_common.string_mesh's: string_path through the brace point, the
+    shot's string at rest (within 0.02 mm of the prepared rest string)."""
+    pts = [BOW_FRAME @ p for p in string_path(Vector((0.0, -brace(), 0.0)))[0]]
     bm = bmesh.new()
     rings = []
     for i, p in enumerate(pts):
@@ -182,6 +184,81 @@ def steel_helmet():
     return mat
 
 
+# The rest of his metal (the lead, 2026-09-27; the metal standard, art/NIGHT_2026-09-27.md). Cycles, which renders
+# the in-game atlas, reads a material's Principled node; Workbench, which renders the reviews, its viewport values
+# (0 and 0.4 in Sol's files, whatever the node says). METAL sets both on the steel he carries, and every other
+# material's viewport values follow its node (a value a texture drives: matte, 0 and 0.8), so the reviews show what
+# the atlas will. The mail and the buckle keep their own node values, as the Vanguard's do on the same outfit.
+# (metallic, roughness, tone): the tone scales the node's base colour, for Cycles only (None: kept). Measured with
+# metal_check.py in Cycles under the atlas's lights, 32 views (gear/NOTES.md, "The metal"): Sol's steel at its own
+# 0.75 / 0.34 blew a streak of up to 20 pixels along the shields' rims, and at the standard 0.9 / 0.3 still 18;
+# roughness alone made it worse, a rougher rim spreading the streak. 0.8 / 0.5 with its colour at 0.35: none, the
+# brightest pixel 227. The axe at its own 0.9 / 0.35: 7 blown; at 0.5, none.
+METAL = {"Sentinel_Steel": (0.8, 0.5, 0.35),        # the shields' rim and boss, the quiver's rim (Sol's)
+         "sentinel_axe_steel": (0.9, 0.5, None),    # iedalton's axe head (prepare_axe.py)
+         "recurve_bow_arrow_metal": (0.9, 0.3, None)}   # the arrowheads (a pixel or less at 57.37 px/m)
+_OWN = {}         # material name -> its own (node metallic, roughness, base colour, viewport metallic, roughness)
+
+
+def _bsdf(mat):
+    if not mat.use_nodes or mat.node_tree is None:
+        return None
+    return next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+
+
+def metal_look():
+    """METAL on its materials' nodes and viewport values, and every other material's viewport values from its node,
+    once per material; plain_look() (undress) puts back their own. Returns what METAL's materials now have."""
+    out = {}
+    for mat in bpy.data.materials:
+        bsdf = _bsdf(mat)
+        if bsdf is None or mat.name in _OWN:
+            continue
+        metal, rough, base = bsdf.inputs["Metallic"], bsdf.inputs["Roughness"], bsdf.inputs["Base Color"]
+        _OWN[mat.name] = (metal.default_value, rough.default_value,
+                          None if base.is_linked else tuple(base.default_value), mat.metallic, mat.roughness)
+        if mat.name in METAL and not (metal.is_linked or rough.is_linked):
+            m, r, tone = METAL[mat.name]
+            metal.default_value, rough.default_value = m, r
+            if tone is not None and not base.is_linked:
+                b = _OWN[mat.name][2]
+                base.default_value = (b[0] * tone, b[1] * tone, b[2] * tone, b[3])
+            mat.metallic, mat.roughness = m, r
+            out[mat.name] = METAL[mat.name]
+        else:
+            mat.metallic = 0.0 if metal.is_linked else metal.default_value
+            mat.roughness = 0.8 if rough.is_linked else rough.default_value
+    return out
+
+
+def plain_look():
+    for name, (metal, rough, base, shown_metal, shown_rough) in _OWN.items():
+        mat = bpy.data.materials.get(name)
+        bsdf = _bsdf(mat) if mat is not None else None
+        if bsdf is None:
+            continue
+        bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value = metal, rough
+        if base is not None:
+            bsdf.inputs["Base Color"].default_value = base
+        mat.metallic, mat.roughness = shown_metal, shown_rough
+    _OWN.clear()
+
+
+def review_specular(module):
+    """Workbench's specular highlight on after `module`.setup_render (horse_common's, b1_common's), which turn it
+    off, in this process only: the review sheets show metal by it."""
+    plain = module.setup_render
+    if getattr(plain, "sentinel_specular", False):
+        return
+
+    def setup_render(*args, **kwargs):
+        plain(*args, **kwargs)
+        bpy.context.scene.display.shading.show_specular_highlight = True
+
+    setup_render.sentinel_specular = True
+    module.setup_render = setup_render
+
+
 # Where Sol's states held the bow on the older B2 palm socket (b2_common.palm_socket), the bow ran 34 deg across the
 # fist the fingers close (the B3 power grip, grip/power_grip_hand_local_b3.json, mirrored), and the low carry's bow
 # hung by its mesh origin, its grip 11 cm from the fist. With the recurve bow's black grip that shows, so at render
@@ -193,7 +270,39 @@ GRIP_CENTRE = Vector((0.0, -0.10, 0.0))          # the bow's grip centre in Sol'
 HOLDS = {"Sentinel_Bow_Low_Carry": None,
          "Sentinel_Bow_Celebrate": ("Sentinel_Celebrate", "Sentinel_Bow_Celebrate_Path"),
          "Sentinel_Bow_Standing_Rest": ("Sentinel_Standing_Rest", "Sentinel_Bow_Standing_Rest_Path")}
-_KEYS, _MOVED = [], []
+_KEYS, _MOVED, _HELD, _LIFTED = [], [], [], []
+# The celebrate's lift (phases 3-8): held in the fist, the 1.20 m bow's line ran up and back across his body, through
+# his torso (1,443 triangle pairs at phase 5) and the shield on his back (1,750 at phase 6). celebrate_lift.py found
+# the least turn of the hand at the wrist, with a move of up to 8 cm (the arm re-solved to reach it), that clears
+# his body, back gear and right arm in every phase; lift_celebrate() puts those left-arm keys on Sentinel_Celebrate
+# before the bows are held, so the bow follows the fist.
+LIFT_FILE = HERE / "data" / "celebrate_lift.json"
+LIFT_BONES = ("upperarm_l", "lowerarm_l", "hand_l")
+
+
+def lift_celebrate():
+    """celebrate_lift.json's left-arm rotation keys on Sentinel_Celebrate (put back by undress()). Returns the phases."""
+    act = bpy.data.actions.get("Sentinel_Celebrate")
+    if act is None or _LIFTED or not LIFT_FILE.exists():
+        return []
+    _LIFTED.append(True)
+    lift = json.loads(LIFT_FILE.read_text(encoding="utf-8"))["phases"]
+    for phase, spec in lift.items():
+        f = int(phase)
+        for bone in LIFT_BONES:
+            q = Matrix(spec["basis"][bone]).to_quaternion()
+            dp = f'pose.bones["{bone}"].rotation_quaternion'
+            curves = {fc.array_index: fc for fc in act.fcurves if fc.data_path == dp}
+            keys = {i: next(k for k in fc.keyframe_points if int(round(k.co.x)) == f) for i, fc in curves.items()}
+            own = Quaternion([keys[i].co.y for i in range(4)])
+            if own.dot(q) < 0:                           # the same turn, on the keys' side
+                q.negate()
+            for i, k in keys.items():
+                _KEYS.append((act.name, dp, i, f, k.co.y))
+                k.co.y = k.handle_left.y = k.handle_right.y = q[i]
+            for fc in curves.values():
+                fc.update()
+    return sorted(int(p) for p in lift)
 
 
 def fist_socket():
@@ -215,8 +324,9 @@ def on_fist(bow_world, fist_world):
 def hold_bows():
     """HOLDS: each bow onto the fist (see above). Returns the largest move of a grip centre, mm, and turn, deg."""
     rig = bpy.data.objects.get("Shared_Humanoid_CC0_Rig")
-    if rig is None or _MOVED or _KEYS:                 # (held already: a second dress() changes nothing)
+    if rig is None or _HELD:                           # (held already: a second dress() changes nothing)
         return None
+    _HELD.append(True)
     scene = bpy.context.scene
     sock = fist_socket()
     rig_action = rig.animation_data.action if rig.animation_data else None
@@ -292,6 +402,8 @@ def hold_bows():
 
 
 def unhold_bows():
+    _HELD.clear()
+    _LIFTED.clear()
     for name, basis in reversed(_MOVED):
         bpy.data.objects[name].matrix_basis = basis
     _MOVED.clear()
@@ -305,13 +417,13 @@ def unhold_bows():
     _KEYS.clear()
 
 
-def dress(bows=True, strings=True, arrows=True, quiver=None, axe=True, helmet=True, hold=True):
+def dress(bows=True, strings=True, arrows=True, quiver=None, axe=True, helmet=True, hold=True, metal=True, lift=True):
     """The whole Sentinel kit on Sentinel_Actions.blend's props, for a render (never for a save: undress() first):
     every bow the recurve bow ("foot"), every string its braced string over the recurves, the arrow in hand and the
     death arrow the model's arrow, the quiver's stubs three of its arrows (GEAR["quiver"]), the hand axe iedalton's,
-    the helmet's bowl steel. Does nothing when GEAR["source"] is "procedural". Safe to call again (build_shot's
-    Sentinel calls it too): the bows are held once, and undress() puts back what the first call changed. Returns what
-    it swapped."""
+    the helmet's bowl steel, and the metal's look (metal_look). Does nothing when GEAR["source"] is "procedural".
+    Safe to call again (build_shot's Sentinel calls it too): the bows are held once, and undress() puts back what the
+    first call changed. Returns what it swapped."""
     done = []
     if GEAR["source"] != "model":
         return done
@@ -326,6 +438,9 @@ def dress(bows=True, strings=True, arrows=True, quiver=None, axe=True, helmet=Tr
             rb.use_mesh(string, rest_string_mesh(saved.materials[0] if saved.materials else None))
             done.append(string.name)
     if bows and hold:
+        lifted = lift_celebrate() if lift else []      # first: the celebrate's bow is then held on the moved fist
+        if lifted:
+            print("## sentinel gear: the celebrate's lift re-pathed in phases", lifted)
         held = hold_bows()
         if held:
             print("## sentinel gear: held bows onto the fist", held)
@@ -343,16 +458,22 @@ def dress(bows=True, strings=True, arrows=True, quiver=None, axe=True, helmet=Tr
         done.append("Sentinel_Hand_Axe")
     if helmet and steel_helmet() is not None:
         done.append(HELMET)
+    if metal:                                          # last: the models' materials are in by now
+        metal_look()
     return done
 
 
 def dress_stowed(kit):
     """The kit art/shared_motions/sm_common.stow_kit makes for the dig, the ladder and the fall: its copies of Sol's
     bow ("bow", slung across the shield), string ("bowstring") and quiver get the recurve bow, its braced string and
-    the model's arrows, and the outfit's helmet its steel. Does nothing when GEAR["source"] is "procedural"."""
+    the model's arrows, the outfit's helmet its steel, and the metal its look; the review renders (b1_common's
+    Workbench) get their specular highlight. Does nothing when GEAR["source"] is "procedural"."""
     if GEAR["source"] != "model":
         return []
     done = []
+    b1 = sys.modules.get("b1_common")
+    if b1 is not None:
+        review_specular(b1)
     if "bow" in kit:
         use_bow(kit["bow"])
         done.append(kit["bow"].name)
@@ -365,12 +486,15 @@ def dress_stowed(kit):
         done.append(kit["quiver"].name)
     if steel_helmet() is not None:
         done.append(HELMET)
+    metal_look()
     return done
 
 
 def undress():
-    """Before any save: every prop back on its saved mesh, the helmet on its own material, the model data gone."""
+    """Before any save: every prop back on its saved mesh, the materials' own values and the helmet's own material
+    back, the model data gone."""
     unhold_bows()
+    plain_look()
     for name, index in _SLOTS:
         slot = bpy.data.objects[name].material_slots[index]
         slot.material = None

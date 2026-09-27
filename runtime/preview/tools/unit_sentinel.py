@@ -20,9 +20,15 @@ core_common.gear_core, render_core.py, render_idle.py, render_standing_rest.py, 
 render_melee_b3.py, render_deaths.py). Each block shows exactly its own props and hides every other
 Sentinel_* prop, so a prop the file keeps visible (the low bow carry) cannot leak into another state.
 
+The author's gear (art/sentinel/gear/NOTES.md) is put on when the file opens, before any block, in memory only:
+sentinel_gear.dress() gives every bow the recurve bow and its braced string, the arrows and the quiver the
+model's arrows, the hand axe iedalton's and the helmet its steel, and turns the bows Sol held on the older B2 palm
+socket onto the fist (SENTINEL_GEAR=procedural keeps Sol's props).
+
 The shot is cavalry's B3 redo (art/sentinel/b3/build_shot.py, 369ca61), which saves no poses: its solve
-runs again here, exactly as its main() does, and each frame is shown as its show() shows it (pose, bow,
-arrow, the string rebuilt through the nocking point). One block, "shot", holds all 41 frames per facing:
+runs again here, exactly as its main() does (Sentinel.solve for each height), and each frame is shown by its
+Sentinel.show (pose, bow, arrow, the string rebuilt through the nocking point: over the recurves while slack,
+straight to the tips once drawn). One block, "shot", holds all 41 frames per facing:
   draw 1-8                   8 x phase + 248 + facing (256-319), the level height's draw (the game has one)
   aim level 1                8 + 312 + facing (320-327)
   release level 1-8          8 x phase + 376 + facing (384-447)
@@ -36,6 +42,7 @@ follows the shared climb in the same kit.
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 try:
@@ -53,7 +60,8 @@ MAX_SLOT = 1751              # the file's highest slot (PreviewCatalog, spriteLo
 INPUTS = ("art/sentinel/Sentinel_Actions.blend", "art/sentinel/deaths_report.json", "art/sentinel/walk_report.json",
           "art/sentinel/run_report.json", "art/sentinel/idle_report.json", "art/sentinel/standing_rest_report.json",
           "art/sentinel/celebrate_report.json", "art/sentinel/melee_b3_report.json", "art/sentinel/b3/build_shot.py",
-          "art/border_rider/br_common.py", "art/horse/horse_common.py")
+          "art/border_rider/br_common.py", "art/horse/horse_common.py", "art/sentinel/gear/sentinel_gear.py",
+          "art/shared_gear/recurve_bow/recurve_bow.py")
 SHADOW_EXCLUDE = ("Sentinel_Death_Blood",)             # the flat blood pool casts nothing
 FACINGS = range(8)
 FRONT = 3
@@ -65,7 +73,8 @@ SHOT = ([("level", "draw", p, 248) for p in range(1, 9)] + [("level", "aim", 1, 
         [("level", "release", p, 376) for p in range(1, 9)] +
         [("up", "aim", p, 440) for p in range(1, 5)] + [("up", "release", p, 472) for p in range(1, 9)] +
         [("down", "aim", p, 536) for p in range(1, 5)] + [("down", "release", p, 568) for p in range(1, 9)])
-SHOT_SHOWS = ("Sentinel_Bow", "Sentinel_Arrow", "Sentinel_Shield_Back", "Sentinel_Hip_Quiver")
+SHOT_SHOWS = ("Sentinel_Bow", "Sentinel_Arrow", "Sentinel_Shield_Back", "Sentinel_Hip_Quiver",
+              "Sentinel_B3_String")          # (build_shot makes its string when the shot is first solved)
 
 # the props each state shows; every other Sentinel_* mesh is hidden
 LOW = ("Sentinel_Bow_Low_Carry", "Sentinel_Bowstring_Low_Carry", "Sentinel_Shield_Back", "Sentinel_Hip_Quiver")
@@ -117,40 +126,30 @@ def frames(block):
 
 
 class ShotSolve:
-    """build_shot.py's main() up to its renders: the grip search on the level shot, then each height's arm
-    solve and props; show() is its show()."""
+    """build_shot.py's main() up to its renders: the grip search on the level shot, then each height's frames
+    (Sentinel.solve: the body, both arms, the props and, with the author's bow, the arrow's rest on the fist);
+    show() is its Sentinel.show()."""
 
     def __init__(self):
-        import sys
         sys.path.insert(0, str(FOLDER / "b3"))
         import build_shot as bs
         self.bs = bs
+        # the solve starts from the file as saved, the body's turntable at rest, as build_shot.py's main() does: made
+        # after another block's frames, the turntable still stood at that block's last facing, and the grip search
+        # chose another low hold (a 90 deg turn gave 18 clear nocks and 40 clear lows instead of 13 and 49)
+        bpy.data.objects["Shared_Humanoid_Height"].rotation_euler.z = 0.0
+        bpy.context.view_layer.update()
         sen = self.sen = bs.Sentinel()
         base = bs.shot_phases("level")
         prm = sen.search_grip(base, [sen.body_pose(s, pt)[0] for _b, _p, s, pt in base])
         self.frames = {}
         for height in ("level", "up", "down"):
-            phases = bs.shot_phases(height)
-            poses = [sen.body_pose(spec, pitch)[0] for _b, _p, spec, pitch in phases]
-            bows, draw_pts, _reps = sen.solve_arms(phases, poses, prm)
-            out = {}
-            for (block, phase, spec, pitch), pose, bow, (point, _z) in zip(phases, poses, bows, draw_pts):
-                f = {"pose": pose}
-                f.update(sen.props(pose, spec, bow, point, prm, pitch))
-                out[(block, phase)] = f
-            self.frames[height] = out
+            frames, _rest = sen.solve(height, prm)
+            self.frames[height] = {(f["block"], f["phase"]): f for f in frames}
         self.tt = sen.tt
 
     def show(self, height, part, phase):
-        bs, sen, f = self.bs, self.sen, self.frames[height][(part, phase)]
-        sen.apply(f["pose"])
-        sen.bow.matrix_basis = sen.H @ f["bow"] @ bs.SOL_BOW
-        sen.arrow.hide_render = f["arrow"] is None
-        if f["arrow"] is not None:
-            sen.arrow.matrix_basis = sen.H @ f["arrow"] @ bs.SOL_ARROW
-        top, bottom = (sen.H @ f["bow"] @ e for e in bs.STRING_ENDS)
-        bs.br.replace_mesh(sen.string, bs.br.string_mesh(top, sen.H @ f["nock"], bottom))
-        bpy.context.view_layer.update()
+        self.sen.show(self.frames[height][(part, phase)])
 
 
 class Posing:
@@ -159,8 +158,14 @@ class Posing:
     def __init__(self):
         import anim_cookbook as ac
         self.ac = ac
+        # the author's gear on Sol's props, before any block (see above); in memory only, as the .blend is never
+        # saved. build_shot's Sentinel calls dress() again for the shot, which changes nothing more.
+        if str(FOLDER / "gear") not in sys.path:
+            sys.path.insert(0, str(FOLDER / "gear"))
+        import sentinel_gear
+        self.worn = sentinel_gear.dress()
+        print(f"## gear worn: {self.worn or 'none, the procedural props'}", flush=True)
         self.rig = bpy.data.objects["Shared_Humanoid_CC0_Rig"]
-        self.props = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("Sentinel_")]
         self.deaths = json.loads((FOLDER / "deaths_report.json").read_text(encoding="utf-8"))["kinds"]
         self.active = None
         self.shot = None                 # the B3 shot's solve, made when a shot frame is first posed
@@ -178,13 +183,21 @@ class Posing:
         return self.deaths[self.kind(block)]["action"]
 
     def face(self, block, facing):
-        """The shot turns build_shot's review turntable (body, bow, arrow and string); the others the body's."""
-        tt = self.shot.tt if block == "shot" else bpy.data.objects["Shared_Humanoid_Height"]
-        tt.rotation_euler.z = math.radians((3 - facing) * 45)
+        """The shot turns build_shot's review turntable (body, bow, arrow and string); the others the body's. Once
+        the shot is solved its turntable carries the body's, so a later block sets it back to rest."""
+        turn = math.radians((3 - facing) * 45)
+        if block == "shot":
+            self.shot.tt.rotation_euler.z = turn
+            return
+        if self.shot is not None:
+            self.shot.tt.rotation_euler.z = 0.0
+        bpy.data.objects["Shared_Humanoid_Height"].rotation_euler.z = turn
 
     def show(self, names):
-        for o in self.props:
-            o.hide_render = o.name not in names
+        """Only `names` of the Sentinel_* meshes render (those made later too, as the shot's string)."""
+        for o in bpy.data.objects:
+            if o.type == "MESH" and o.name.startswith("Sentinel_"):
+                o.hide_render = o.name not in names
 
     def restore(self):
         self.show(CARRY)
