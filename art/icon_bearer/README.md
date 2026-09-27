@@ -12,12 +12,19 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
   the belt buckle came through the coat and is hidden, and the mail slit liner's top came through the
   lowest rows and is cut. The builders open it read only and never save it. It replaced Sol's cloth and cap
   (`art/outfits/outfit_icon_bearer.blend`).
+- **Metal look** (the author, 2026-09-27: every helmet looks metallic, brass keeping its colour):
+  `ib_common.metal_look`, called by `setup()`, makes the brass helmet, the coat's plates and its shoulder
+  guards polished metal (metallic 0.9, roughness 0.3) at render time. The reviews render as the in-game
+  sprites do (`ib_common.setup_render`: Cycles with the sprite rig of `art/hoplite/sprites/`, in place of the
+  Hoplite kit's Workbench, which shows no metal as metal). Before and after: `review/helmet_look.png`
+  (`ib_helmet_look.py`, then `py -3 art/icon_bearer/ib_sheet.py helmet look`).
 - **Icon standard** (our own art, `ib_common.build_icon`): a 1.62 m wooden pole with an iron ferrule, a
   gold crossbar, a gold-framed panel 0.34 x 0.44 m painted on both faces (deep blue field, a gold halo
   round a face, a red robe) and a gold cross finial. It is held upright in the left hand, 0.30 m above
   the butt, in the Hoplite B3 power grip mirrored.
-- **Spathion** (`var_common.build_sword`, from `art/varangian/b3/`) sheathed in a leather scabbard at his
-  left hip, hilt low and forward, clear of the left elbow. The carrier has no melee, so it stays sheathed.
+- **Spathion** (`var_common.build_sword_procedural`, from `art/varangian/b3/`: the Varangian's
+  `build_sword` now gives his downloaded Viking sword) sheathed in a leather scabbard at his left hip, hilt
+  low and forward, clear of the left elbow. The carrier has no melee, so it stays sheathed.
 - **Hands:** left in the power grip; right relaxed (each digit 30 % of the way from rest to the grip).
 - **Tools:** the Hoplite B3 and Varangian B3 kits, imported read only (no bytecode written beside them,
   outputs pointed here).
@@ -28,6 +35,7 @@ A quality placeholder for the Icon Bearer on the Bedouin healer carrier
 | Run | 1472-1599 + x (16 phases + 16 x) | `ib_run.py` | `data/run.json` | `review/run_sheet.png`, `review/ib_run_game_timing_40fps.mp4` |
 | Idle | 640-895 (32 phases) | `ib_idle.py` | `data/idle.json` | `review/idle_sheet.png`, `review/ib_idle_game_timing_40fps.mp4` |
 | Blessing (heal, state 7) | 384-639 (32 phases) | `ib_bless.py` | `data/bless.json` | `review/bless_sheet.png`, `review/ib_bless_game_timing_40fps.mp4` |
+| Deaths (states 111, 113, 114-116) | 896-1471 (3 x 24 phases) | `deaths/ib_deaths.py` | `deaths/data/deaths.json` | `deaths/review/deaths_sheet.png`, `deaths/review/ib_deaths_game_timing_40fps.mp4` (see `deaths/README.md`) |
 
 Run from the repository root (Blender 4.4, headless), then compose the sheet:
 

@@ -19,6 +19,20 @@ sys.path.insert(0, str(HERE.parent / "hoplite" / "actions"))
 import b1_sheet as bs  # noqa: E402
 
 
+def wrap(text, width):
+    """A note's lines, broken between words so that each fits `width` px (a narrow sheet)."""
+    d = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    lines, line = [], ""
+    for word in text.split():
+        more = f"{line} {word}".strip()
+        if line and d.textlength(more, font=bs.F_BODY) > width:
+            lines.append(line)
+            line = word
+        else:
+            line = more
+    return lines + [line]
+
+
 def main():
     name = sys.argv[1]
     part = sys.argv[2] if len(sys.argv) > 2 else "sheet"
@@ -31,9 +45,9 @@ def main():
             stop = min(count, start + per_row)
             head = block.get("heading", block.get("tag", ""))
             parts.append(bs.block_image(block, start, stop, head if count <= per_row else f"{head}: {start + 1}-{stop}"))
-    notes = spec.get("notes", [])
-    head_h = 46 + 20 * len(notes) + 10
     width = max(p.width for p in parts)
+    notes = [line for note in spec.get("notes", []) for line in wrap(note, width - 2 * bs.PAD)]
+    head_h = 46 + 20 * len(notes) + 10
     sheet = Image.new("RGBA", (width, head_h + sum(p.height + 4 for p in parts)), (12, 12, 14, 255))
     d = ImageDraw.Draw(sheet)
     d.text((bs.PAD, 8), spec["title"], font=bs.F_TITLE, fill=bs.TEXT)

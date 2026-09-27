@@ -12,6 +12,10 @@ the body, his own hands; the author, 2026-09-26), which replaced Sol's cloth and
 (art/outfits/outfit_icon_bearer.blend); coat_checks() counts what still meets the coat. The pose tools are
 the Hoplite B3 and Varangian B3 kits (art/hoplite/actions/, art/varangian/b3/), used read only: no bytecode
 is written beside them and their outputs point here.
+
+The look (the author, 2026-09-27: every helmet metallic): setup() makes the brass helmet, plates and shoulder
+guards polished metal (metal_look), and every review renders as the in-game sprites do, Cycles with the sprite
+rig (setup_render, in b1's place), since b1's Workbench shows no metal as metal (review/helmet_look.png).
 """
 
 import json
@@ -131,10 +135,12 @@ SWORD_AT = {"grip": uvec(fwd=0.08, right=-0.22, up=0.88), "blade": uvec(fwd=-0.4
 
 def attach_sword(ctx):
     """The spathion sheathed at his left hip, hilt forward of the hip, blade down and back; bone-parented to
-    the pelvis on the current (standing) pose. Returns (sword, scabbard)."""
+    the pelvis on the current (standing) pose. The spathion is var_common's procedural sword, the one every
+    state was built with (var_common.build_sword now returns the Varangian's downloaded Viking sword).
+    Returns (sword, scabbard)."""
     frame = Matrix.Translation(SWORD_AT["grip"]) @ _frame_rot(SWORD_AT["blade"], uvec(fwd=1.0))
     out = []
-    for obj in (vc.build_sword(ctx, "IB_Spathion"), build_scabbard(ctx)):
+    for obj in (vc.build_sword_procedural(ctx, "IB_Spathion"), build_scabbard(ctx)):
         obj.parent, obj.parent_type, obj.parent_bone = ctx.rig, "BONE", "pelvis"
         obj.matrix_parent_inverse = Matrix()
         pb = ctx.rig.pose.bones["pelvis"]
@@ -149,6 +155,57 @@ def _frame_rot(z, y_hint):
     z = Vector(z).normalized()
     y = (Vector(y_hint) - z * Vector(y_hint).dot(z)).normalized()
     return Matrix((y.cross(z), y, z)).transposed().to_4x4()
+
+
+# --------------------------------------------------------------------------- look
+
+# the author (DESIGN.md, 2026-09-27): every troop's helmet looks metallic, a brass one keeping its brass colour.
+# His coat is the Fire Siphoner's gold/brass lamellar, so its plates and shoulder guards are polished metal too.
+METAL = {"metallic": 0.9, "roughness": 0.3}
+METAL_PARTS = {"Byzantine_Fitted_Helmet": ("IB_Brass_Helmet",),
+               "Sol_Lamellar_Plates": ("Sol_Lamellar_Light", "Sol_Lamellar_Dark"),
+               "Byzantine_Padded_Sleeve_L": ("IB_Brass_Shoulder_L",),
+               "Byzantine_Padded_Sleeve_R": ("IB_Brass_Shoulder_R",)}
+
+
+def metal_look():
+    """The brass helmet, plates and shoulder guards as polished metal (METAL), their brass colour kept, set at
+    render time on the outfit's materials (the .blend is never saved): the Principled BSDF's metallic and
+    roughness, which the sprites and the reviews render from (Cycles: setup_render), and the material's own
+    display values (for a Workbench render). setup() calls it. Returns {material: (metallic, roughness)
+    before}."""
+    before = {}
+    for obj_name, names in METAL_PARTS.items():
+        mats = {s.material.name: s.material for s in bpy.data.objects[obj_name].material_slots if s.material}
+        for name in names:
+            m = mats[name]
+            bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            before[name] = (round(bsdf.inputs["Metallic"].default_value, 3),
+                            round(bsdf.inputs["Roughness"].default_value, 3))
+            bsdf.inputs["Metallic"].default_value, bsdf.inputs["Roughness"].default_value =                 METAL["metallic"], METAL["roughness"]
+            m.metallic, m.roughness = METAL["metallic"], METAL["roughness"]
+            m.diffuse_color = bsdf.inputs["Base Color"].default_value
+    return before
+
+
+sys.path.insert(0, str(ART / "hoplite" / "sprites"))
+import render_sprites as rs  # noqa: E402
+
+SPRITE_CFG = json.loads((ART / "hoplite" / "sprites" / "sprite_config.json").read_text(encoding="utf-8"))
+_B1_SETUP_RENDER = b1.setup_render
+
+
+def setup_render(ctx, transparent=True):
+    """The reviews rendered as the in-game sprites are: Cycles with the sprite rig's key, fill and world
+    (art/hoplite/sprites/sprite_config.json: render_sprites.setup_render and setup_lights), in b1's place for
+    every Icon Bearer render. b1's Workbench reads no metal: it shows the brass as flat yellow, and with its
+    specular lighting on it turns the brass olive and the cloth glossy (review/helmet_look.png)."""
+    rs.setup_render(SPRITE_CFG, SPRITE_CFG["render"]["samples"])
+    rs.setup_lights(SPRITE_CFG, SPRITE_CFG["lighting"]["preset"])
+    ctx.scene.render.film_transparent = transparent
+
+
+b1.setup_render = setup_render
 
 
 # --------------------------------------------------------------------------- hands
@@ -336,7 +393,9 @@ def refresh_digits(ctx):
 
 
 def setup(ctx):
-    """The hands for every state: the left in the mirrored power grip, the right relaxed. Returns checks."""
+    """The hands for every state: the left in the mirrored power grip, the right relaxed; the metal look
+    (metal_look). Returns checks."""
+    metal_look()
     grip = vc.left_power_grip(ctx)
     relaxed_right(ctx)
     DIGITS_NOW.clear()

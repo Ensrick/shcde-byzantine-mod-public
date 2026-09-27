@@ -36,6 +36,7 @@ blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer
 py -3 art/icon_bearer/deaths/sheet.py deaths
 ```
 
-`-- quick` builds and checks without rendering. Review: `review/deaths_sheet.png` (key phases from the game
+`-- quick` builds and checks without rendering; `-- render` renders the saved data again without solving
+anything (when only the look changes). Review: `review/deaths_sheet.png` (key phases from the game
 camera at facings 1 and 3 plus a three-quarter view) and `review/ib_deaths_game_timing_40fps.mp4` (the
 three deaths back to back at game timing).

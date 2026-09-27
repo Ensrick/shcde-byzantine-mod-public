@@ -34,8 +34,10 @@ The native deaths grow a blood pool from about phase 19-20; here it spreads from
 
 Run from the repository root:
   blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
-      --python art/icon_bearer/deaths/ib_deaths.py [-- quick]
+      --python art/icon_bearer/deaths/ib_deaths.py [-- quick | render]
 then:  py -3 art/icon_bearer/deaths/sheet.py deaths
+("quick": solved and checked, nothing written; "render": the saved data rendered again, nothing solved, as when
+only the look changes.)
 """
 
 import json
@@ -56,6 +58,7 @@ import b3_death as d3  # noqa: E402  (the gravity topple and the prone arms; rea
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 QUICK = "quick" in ARGS
+RENDER_ONLY = "render" in ARGS          # the saved data (data/deaths.json) rendered again, nothing solved
 STATE = "deaths"
 PHASES, TIME_WEIGHT = 24, 0.3
 IDLE_JSON = Path(ib.__file__).resolve().parent / "data" / "idle.json"
@@ -1310,6 +1313,9 @@ def main():
            "idle_icon_world": mw @ Matrix(ia["props_armature_space"]["icon"][0]),
            "icon_verts": b2.local_verts(icon), "sword_mesh": prop_mesh((sword, scabbard))}
 
+    if RENDER_ONLY:
+        publish(ctx, kit, saved_results(ctx, kit), grip_check, save=False)
+        return
     results, bodies = {}, {}
     j_idle = b1.joints(ctx, idle_p1)
     for kind in ONLY:
@@ -1322,7 +1328,41 @@ def main():
         publish(ctx, kit, results, grip_check)
 
 
-def publish(ctx, kit, results, grip_check):
+def saved_results(ctx, kit):
+    """build()'s results for publish, read back from data/deaths.json (the poses, digits, props and blood pool
+    per phase, and the checks) instead of solved, with the arrow and the blood pools built again (their meshes
+    do not depend on the pose; every phase places them from the data)."""
+    d = json.loads((c.DATA / f"{STATE}.json").read_text(encoding="utf-8"))
+    results = {}
+    for kind in ONLY:
+        a = d["actions"][KINDS[kind]["action"]]
+        rot, loc = a["rotation_quaternion"], a["location"]
+        phases = [{n: (Quaternion(rot[n][k]), Vector(loc[n][k]) if n in loc else Vector()) for n in b1.BODY}
+                  for k in range(PHASES)]
+        dig = a["digit_pose_by_frame_wxyz"]
+        digits = [{n: Quaternion(dig[n][k]) for n in dig} for k in range(PHASES)]
+        props = {key: [Matrix(m) for m in seq] for key, seq in a["props_armature_space"].items()}
+        blood = make_blood(ctx, phases[-1])[0]
+        blood_m, blood_vis = [Matrix(m) for m in a["blood_armature_space"]], a["blood_visible"]
+        mats = {kit["icon"]: props["icon"], kit["sword"]: props["sword"], kit["scabbard"]: props["scabbard"],
+                blood: blood_m}
+        visible = {blood: blood_vis}
+        arrow = None
+        if "arrow" in props:
+            arrow = make_arrow(ctx, phases[0])[0]
+            arrow.hide_render = True
+            mats[arrow], visible[arrow] = props["arrow"], [True] * PHASES
+        results[kind] = {"phases": phases, "digits": digits, "mats": mats, "visible": visible, "arrow": arrow,
+                         "blood": blood, "checks": d["meta"]["checks"][kind],
+                         "source": d["meta"]["kinds"][kind]["source"], "icon_m": props["icon"],
+                         "sword_m": props["sword"], "arrow_m": props.get("arrow"), "blood_m": blood_m,
+                         "blood_vis": blood_vis, "n_held": len(a["icon_held_phases"])}
+    return results
+
+
+def publish(ctx, kit, results, grip_check, save=True):
+    """data/deaths.json (unless `save` is off: the data are unchanged), the sheet's renders and manifest, and
+    the movie."""
     icon, sword, scabbard = kit["icon"], kit["sword"], kit["scabbard"]
     actions = {}
     for kind, r in results.items():
@@ -1342,7 +1382,8 @@ def publish(ctx, kit, results, grip_check):
             "blood": d2.BLOOD, "left_grip_mirror": grip_check, "hand_flat_digits_wxyz": {
                 s: {n: [round(v, 6) for v in q] for n, q in c.FLAT[s].items()} for s in "lr"},
             "checks": {k: r["checks"] for k, r in results.items()}}
-    c.save(STATE, actions, meta)
+    if save:
+        c.save(STATE, actions, meta)
 
     blocks = []
     for kind, r in results.items():
