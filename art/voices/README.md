@@ -1,6 +1,6 @@
 # Byzantine voice review sheets
 
-These are **English-first drafts** for the author's line edits. Change the English wording in each unit sheet first; the Greek column is deliberately marked **pending** until the English is approved. A later translation pass should produce Modern Standard Greek with restrained medieval Byzantine vocabulary and preserve each approved meaning. Direction notes are for the actor or ElevenLabs, never spoken.
+These are **English-first drafts** for the author's line edits. Greek is now drafted for the seven troop units (Claude, 2026-09-26), in the Hoplite script's register: Modern Standard Greek with restrained Byzantine vocabulary. The author edits the English next, and the Greek is then adapted to those edits. Direction notes are for the actor or ElevenLabs, never spoken.
 
 This is a writing inventory, **not a runtime voice feature**. The game must route each future recording by an exact custom-unit identity. Replacing a native carrier's files would also change ordinary stock troops and is not acceptable. Filename families below are present in the installed English troop-audio folder; their association with a Byzantine unit follows the current PreviewCatalog carrier mapping. Individual native event semantics are often only inferred from names. The Hoplite's M5 long-move and ladder caveats have a separate native audit.
 
