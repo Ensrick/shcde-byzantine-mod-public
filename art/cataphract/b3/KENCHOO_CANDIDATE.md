@@ -89,3 +89,22 @@ walk/canter/gallop, while the Cataphract's death states still use the inherited
 CC0 `Death` action and need full native-size and in-game fit review. The
 Kenchoo rider seat, stirrups and moving lamellar skirt also require visual
 checks across all states before deployment.
+
+## Final private-test acceptance
+
+Once the base, four steel coats and four gold coats are present under the
+isolated `runtime/preview/out/cataphract_kenchoo/identity_units/Cataphract/`
+root, run the read-only acceptance from the repository root:
+
+```powershell
+py -3.13 -B art/cataphract/b3/check_kenchoo_candidate.py
+```
+
+It checks all 2,080 source-matched raw frames and direct coat passes, the base
+and four steel page/slot/mask/alpha checks, all gold material-ID masks and
+four gold pages, and each base-to-steel-to-gold manifest hash. Its negative
+checks must reject a stale steel source hash and a gold manifest paired with
+the wrong horse coat. The accepted candidate remains local and separate from
+`runtime/preview/out/identity_units/Cataphract/`. Preserve that canonical
+atlas in a verified workspace backup before any private-test promotion; the
+installer and game launch are separate operations.
