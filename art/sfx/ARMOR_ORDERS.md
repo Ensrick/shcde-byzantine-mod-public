@@ -18,7 +18,8 @@ only the DAT into `BepInEx/plugins/ByzantineUnits/ArmorOrders.dat`.
 The single-unit variations rotate; volume and clip length preserve the native
 one/two/many group distinction. Playback uses the game's `MyAudioManager`
 SFX channel and pans to the unit's screen position. A 120 ms same-unit guard
-keeps one order from stacking two accents.
+keeps one order from stacking two accents. If the ordered unit leaves the view
+before the queued clip plays, that order uses centered pan.
 
 The WAV names, timing and 48 kHz format, together with a browser visit to
 ElevenLabs Sound Effects immediately before the downloads, strongly indicate
@@ -51,6 +52,9 @@ same family, so mixed stock/custom selections retain native audio. All three
 Varangian loadouts share that key. Batch mode and multiplayer leave native
 audio untouched. A missing DAT, clip load error, changed native build, or
 another detour leaves the feature off or preserves the original cue.
+The main thread must also confirm loaded clips, an audio manager, camera, and
+map before any Varangian record is silenced. This is a best-effort preflight:
+the manager can still disappear between the native order and Unity playback.
 
 ```powershell
 py -3 -B art/sfx/build_armor_order_pack.py

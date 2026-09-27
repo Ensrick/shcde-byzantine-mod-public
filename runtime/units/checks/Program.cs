@@ -847,6 +847,19 @@ internal static class Program
     {
         string sprites = File.ReadAllText(Path.Combine(units, "src", "UnitSprites.cs"));
         string placement = File.ReadAllText(Path.Combine(units, "src", "UnitPlacement.cs"));
+        string armor = File.ReadAllText(Path.Combine(units, "src", "ArmorOrderAudioRuntime.cs"));
+        Report(Regex.IsMatch(armor,
+                @"if \(moveHook\.Trampoline == null \|\| targetHook\.Trampoline == null \|\|\s*!moveHook\.IsHooked\(\) \|\| !targetHook\.IsHooked\(\)\)") &&
+               armor.Contains("targetHook?.Dispose();") && armor.Contains("moveHook?.Dispose();"),
+            "Armor order native detours require both installed hooks and trampolines; partial install disposes both");
+        Report(Regex.IsMatch(armor,
+                @"private void Prepare\([^)]*\)\s*\{.*?if \(disposed \|\| silent \|\| !ready \|\| !playbackAvailable\) return;\s*try\s*\{\s*if \(GameNetworkAPI\.IsMultiplayerGame\(\)\) return;",
+                RegexOptions.Singleline) &&
+               armor.Contains("if (!context.Active || disposed || !playbackAvailable) return;") &&
+               armor.Contains("playbackAvailable = camera != null && GameMap.instance != null && audio != null;") &&
+               armor.Contains("if (!playbackAvailable) return;") &&
+               armor.Contains("audio.playSFX(clips[order.Clip], ArmorOrderRecord.Volume(order.Count), pan);"),
+            "Armor order detours catch multiplayer errors and silence native cues only after playback preflight");
         Report(Regex.IsMatch(sprites, @"SetBodySpriteHook\([^)]*\)\s*\{\s*original\(renderer, file, image, colour, alternateFrame, chopFeet, transparency\);"),
             "Sprite hook calls the chained original first");
         Report(sprites.Contains("GetGMSprite((GameGM)file, slot, alternateFrame)") && sprites.Contains("if (!ReferenceEquals(renderer.sprite, stock))"),

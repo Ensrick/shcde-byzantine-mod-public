@@ -43,7 +43,7 @@ namespace ByzantineUnits
         private AudioClip[] clips;
         private int singleVariation;
         private bool disposed, warned, clipsFailed;
-        private volatile bool ready;
+        private volatile bool ready, playbackAvailable;
 
         internal ArmorOrderAudioRuntime(ManualLogSource log, UnitPlacement placement, string packPath,
             IntPtr imageBase, ReadOnlySpan<byte> image)
@@ -68,8 +68,9 @@ namespace ByzantineUnits
                 ulong baseAddress = unchecked((ulong)imageBase.ToInt64());
                 moveHook = new X64ManagedFunctionDetour<MoveOrderDelegate>(baseAddress + MoveRva, moveCallback, true);
                 targetHook = new X64ManagedFunctionDetour<TargetOrderDelegate>(baseAddress + TargetRva, targetCallback, true);
-                if (moveHook.Trampoline == null || targetHook.Trampoline == null)
-                    throw new InvalidOperationException("Armor order trampoline unavailable.");
+                if (moveHook.Trampoline == null || targetHook.Trampoline == null ||
+                    !moveHook.IsHooked() || !targetHook.IsHooked())
+                    throw new InvalidOperationException("Armor order detours did not install.");
             }
             catch
             {
@@ -98,9 +99,10 @@ namespace ByzantineUnits
         {
             context = default;
             before = default;
-            if (disposed || silent || !ready || GameNetworkAPI.IsMultiplayerGame()) return;
+            if (disposed || silent || !ready || !playbackAvailable) return;
             try
             {
+                if (GameNetworkAPI.IsMultiplayerGame()) return;
                 if (!placement.TryArmorOrderGroup(unitId, out int global, out string key, out int count,
                     out int tileX, out int tileY)) return;
                 context = new Context(unitId, global, key, count, tileX, tileY);
@@ -111,7 +113,7 @@ namespace ByzantineUnits
 
         private void Finish(Context context, QueueSnapshot before)
         {
-            if (!context.Active || disposed) return;
+            if (!context.Active || disposed || !playbackAvailable) return;
             try
             {
                 lock (pendingLock)
@@ -167,9 +169,21 @@ namespace ByzantineUnits
         /// <summary>Called from UnitsDriver on Unity's main thread.</summary>
         internal void Tick()
         {
-            if (disposed || silent || GameNetworkAPI.IsMultiplayerGame()) return;
+            if (disposed || silent || GameNetworkAPI.IsMultiplayerGame())
+            {
+                playbackAvailable = false;
+                return;
+            }
             if (clips == null && !clipsFailed) BuildClips();
-            if (clips == null) return;
+            if (clips == null)
+            {
+                playbackAvailable = false;
+                return;
+            }
+            Camera camera = Camera.main;
+            MyAudioManager audio = MyAudioManager.Instance;
+            playbackAvailable = camera != null && GameMap.instance != null && audio != null;
+            if (!playbackAvailable) return;
             for (int n = 0; n < MaxPerFrame; n++)
             {
                 Pending order;
@@ -178,18 +192,20 @@ namespace ByzantineUnits
                     if (pending.Count == 0) break;
                     order = pending.Dequeue();
                 }
+                float pan = 0f;
                 try
                 {
-                    if (Camera.main == null || GameMap.instance == null || MyAudioManager.Instance == null ||
-                        placement.LiveLocalVariant(order.UnitId)?.Key != order.Key ||
-                        !placement.TryReadTag(order.UnitId, out int global, out _, out _, out _) ||
-                        global != order.Global || !GameUnitManagerAPI.Instance.IsRendered(order.UnitId)) continue;
-                    var world = GameUnitManagerAPI.Instance.GetCurrentUnityPosition(order.UnitId);
-                    var view = Camera.main.WorldToViewportPoint(new Vector3(world.X, world.Y, world.Z));
-                    if (view.z <= 0f) continue;
-                    float pan = Mathf.Clamp((view.x - 0.5f) * 2f, -1f, 1f);
-                    MyAudioManager.Instance.playSFX(clips[order.Clip], ArmorOrderRecord.Volume(order.Count), pan);
+                    if (placement.LiveLocalVariant(order.UnitId)?.Key == order.Key &&
+                        placement.TryReadTag(order.UnitId, out int global, out _, out _, out _) &&
+                        global == order.Global && GameUnitManagerAPI.Instance.IsRendered(order.UnitId))
+                    {
+                        var world = GameUnitManagerAPI.Instance.GetCurrentUnityPosition(order.UnitId);
+                        var view = camera.WorldToViewportPoint(new Vector3(world.X, world.Y, world.Z));
+                        if (view.z > 0f) pan = Mathf.Clamp((view.x - 0.5f) * 2f, -1f, 1f);
+                    }
                 }
+                catch (Exception ex) { Warn(ex); } // An unavailable position uses centered pan, not silence.
+                try { audio.playSFX(clips[order.Clip], ArmorOrderRecord.Volume(order.Count), pan); }
                 catch (Exception ex) { Warn(ex); }
             }
         }
@@ -252,6 +268,7 @@ namespace ByzantineUnits
             if (disposed) return;
             disposed = true;
             ready = false;
+            playbackAvailable = false;
             targetHook?.Dispose();
             moveHook?.Dispose();
             lock (pendingLock) { pending.Clear(); recent.Clear(); }
