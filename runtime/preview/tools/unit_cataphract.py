@@ -5,9 +5,11 @@ The Knight draws even unit indices from family A and odd ones from family B (art
 cavalry's B3 Cataphract (art/cataphract/b3/) gives family A the mace and family B the lance with its pennant.
 Every frame is made the way the builders make their review frames, with their own code imported read only: the
 scene is cat_common.Stage on Sol's Cataphract outfit (the Quaternius horse in its lamellar caparison, the Border
-Rider's seat and tack), the carry from the stored calibration (data/ride.json), and
-  walk, gallop   cat_ride.py's loop: the horse's Horse_Walk / Horse_Canter at 32 samples, the saddle's bounce,
-                 Stage.carry and Stage.props per sample; phase p is sample 2p, its in-between 2p + 1
+Rider's seat and tack, sheffrator's helmet, the author's mace), the carry from the stored calibration
+(data/ride.json), and
+  walk, gallop   cat_ride.py's loop: the horse's Horse_Walk / Horse_Canter at 32 samples, the barding's panels and
+                 the plume over the loop (Stage.gait_physics), the saddle's bounce, Stage.carry and Stage.props per
+                 sample; phase p is sample 2p, its in-between 2p + 1
   idle           cat_idle.idle_frames
   celebrate      cat_celebrate.celebrate_frames (after the idle frames, as its builder does)
   melee          cataphract-helper's melee/cat_melee.py: Melee.frames, Melee.solve_arms and props per family
@@ -18,6 +20,9 @@ first, and is bound to the Stage already built otherwise. The deaths' scene (cat
 the arrow and the blood pools, the horse lifted off the ground) cannot share a process with the other blocks.
 Blocks are named <state>_<family>, and deathA / deathB. Frames are computed once per group, in the builders'
 order, and cached.
+Team colour: the plume and family B's pennon (Stage.team_objects; their materials carry team_colour = 1) are neutral
+in the colour pass (Stage.team_colour(None): the Stage starts in the reviews' sample colour) and red in
+render_identity_sprites.py's mask pass; build the atlas with build_identity.ps1 -TeamColour.
 
 Slots (CARRIER_KNIGHT.md; family B adds 720; slot = image - 1):
   walk       8 x phase + facing, phases 0-15, with the in-betweens (x): 0-127 / 720-847
@@ -54,7 +59,7 @@ INPUTS = ("art/outfits/outfit_cataphract.blend", "art/cataphract/b3/cat_common.p
           "art/cataphract/b3/deaths/cat_deaths.py", "art/cataphract/b3/data/ride.json", "art/border_rider/br_common.py",
           "art/border_rider/build_mounted.py", "art/border_rider/data/mounted.json", "art/horse/horse_common.py",
           "art/horse/horse_gaits.py", "art/horse/Horse_Gaits.blend", "art/hoplite/actions/grip/power_grip_hand_local_b3.json",
-          "art/tools/gear_kit.py")
+          "art/tools/gear_kit.py", "art/cataphract/gear/cat_gear.py", "art/cataphract/b3/gear/cat_helmet.py")
 FAMILY_OFFSET = {"A": 0, "B": 720}
 GAITS = {"walk": ("Horse_Walk", 0), "gallop": ("Horse_Canter", 128)}     # cat_ride.GAITS: horse action, family A base
 STATES = ("walk", "gallop", "idle", "celebrate", "melee")
@@ -116,6 +121,7 @@ class Posing:
             else:
                 self.st = self.cc.Stage()
                 self.st.load_calibration()
+            self.neutral()
         if melee and self.me is None:
             import cat_melee as ccm
             me = ccm.Melee.__new__(ccm.Melee)    # Melee.__init__ on the Stage already built
@@ -125,19 +131,28 @@ class Posing:
             self.me = me
         return self.st
 
+    def neutral(self):
+        """The team-colour cloth neutral, as the atlas's colour pass needs it (Stage.team_colour(None)): the Stage
+        starts in the reviews' sample team colour. The mask pass (render_identity_sprites.py) marks it."""
+        if hasattr(self.st, "team_colour"):
+            self.st.team_colour(None)
+
     def _ride(self):
-        """cat_ride.main's frames, in its order: per gait, family A's 32 samples, then family B's."""
+        """cat_ride.main's frames, in its order: per gait, the barding's and the plume's physics over the loop, then
+        family A's 32 samples, then family B's."""
         st, br = self.stage(), self.cc.br
         sc = st.sc
         for gait, (action, _base) in GAITS.items():
+            phys = st.gait_physics(action)
             hps = [sc.horse_pose(action, k) for k in range(SAMPLES)]
             saddles = [br.saddle_frame(hp, st.s0, st.torso_rest) for hp in hps]
             absorb = br.absorb_pitch(saddles)
             for fam in "AB":
                 for k in range(SAMPLES):
                     pose, _rep, _w = st.carry(saddles[k], absorb[k], fam)
-                    self.made[(gait, fam, k // 2, bool(k % 2))] = (
-                        action, k, pose, st.props(pose, hps[k], saddles[k], fam, None))
+                    props = st.props(pose, hps[k], saddles[k], fam, None)
+                    props["skirt"], props["plume"] = phys["skirt"][k], phys["plume"][k]
+                    self.made[(gait, fam, k // 2, bool(k % 2))] = (action, k, pose, props)
         print(f"## ride frames made: {sum(1 for k in self.made if k[0] in GAITS)}", flush=True)
 
     def _idle_celebrate(self):
@@ -171,6 +186,7 @@ class Posing:
         import cat_deaths as cd
         self.dt = cd.Deaths()
         self.st, self.me = self.dt.st, self.dt.me
+        self.neutral()
         for which in "AB":
             for f in self.dt.build(which):
                 self.made[("death", which, f["p"], False)] = f

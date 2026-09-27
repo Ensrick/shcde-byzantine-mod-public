@@ -15,8 +15,8 @@ atlas is then packed with build_preview_assets.py --preserve-team-colour --team-
 
 Per block, under --out/raw/<block>/: <key>.png, <key>_raw_m.png (team units), <key>.shadow.npz, frames.json. The
 frames.json also lists the prepared third-party gear files the frames show ("gear": each file under
-art/*/gear/_source/prepared/ or art/shared_gear/*/_source/prepared/ with its SHA-256 and its sidecar's key and
-source), for the release gate.
+art/*/gear/_source/prepared/, art/*/*/gear/_source/prepared/ or art/shared_gear/*/_source/prepared/ with its SHA-256
+and its sidecar's key and source), for the release gate.
 
   blender --background -t 2 --factory-startup --python-exit-code 1 \
       --python runtime/preview/tools/render_identity_sprites.py -- --unit cataphract \
@@ -157,6 +157,7 @@ class Gear:
     def __init__(self):
         self.meshes = {}                          # mesh name -> prepared .blend
         blends = sorted((REPO / "art").glob("*/gear/_source/prepared/*.blend"))
+        blends += sorted((REPO / "art").glob("*/*/gear/_source/prepared/*.blend"))    # a unit's B3 gear: the helmet
         blends += sorted((REPO / "art" / "shared_gear").glob("*/_source/prepared/*.blend"))
         for blend in blends:
             with bpy.data.libraries.load(str(blend), link=False) as (src, _dst):
@@ -183,7 +184,8 @@ class Gear:
     @staticmethod
     def sidecar(path):
         """The prepared file's sidecar .json: a .blend's own; an image's, the sidecar in its folder that names it, or
-        else the one whose name begins the image's (ornate_mace.json for ornate_mace_basecolor_1024.png)."""
+        else the one whose name begins the image's (ornate_mace.json for ornate_mace_basecolor_1024.png), or else the
+        one whose key begins it (helmet.json, key sheffrator_helmet, for sheffrator_helmet_basecolor_1024.png)."""
         if path.suffix == ".blend":
             side = path.with_suffix(".json")
             return json.loads(side.read_text(encoding="utf-8")) if side.is_file() else {}
@@ -194,6 +196,10 @@ class Gear:
         for side in sorted(sides, key=lambda s: -len(s.stem)):
             if path.stem.startswith(side.stem + "_"):
                 return json.loads(side.read_text(encoding="utf-8"))
+        metas = [json.loads(side.read_text(encoding="utf-8")) for side in sides]
+        for meta in sorted(metas, key=lambda m: -len(str(m.get("key") or ""))):
+            if meta.get("key") and path.stem.startswith(f"{meta['key']}_"):
+                return meta
         return {}
 
     def report(self):

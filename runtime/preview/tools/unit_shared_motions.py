@@ -44,7 +44,10 @@ COMMON_INPUTS = ("art/shared_motions/sm_common.py", "art/shared_motions/sm_ladde
                  "art/shared_motions/data/ladder.json", "art/varangian/b3/var_common.py",
                  "art/hoplite/actions/b1_common.py", "art/hoplite/actions/b2_common.py", "art/hoplite/actions/b3_common.py",
                  "art/hoplite/actions/b3_dig.py", "art/hoplite/actions/b2_dig.py")
-UNIT_INPUTS = {"vanguard": ("art/vanguard/Vanguard_Actions.blend", "art/hoplite/actions/b3/dig.json"),
+UNIT_INPUTS = {"vanguard": ("art/vanguard/Vanguard_Actions.blend", "art/hoplite/actions/b3/dig.json",
+                            "art/vanguard/gear/vanguard_gear.py", "art/vanguard/gear/kits.py",
+                            "art/vanguard/gear/sulitsa.py", "art/vanguard/gear/magpie.py", "art/vanguard/gear/shield.py",
+                            "art/vanguard/gear/bundle_socket.json"),
                "sentinel": ("art/sentinel/Sentinel_Actions.blend", "art/shared_motions/data/dig_sentinel.json",
                             "art/sentinel/gear/sentinel_gear.py", "art/shared_gear/recurve_bow/recurve_bow.py")}
 
