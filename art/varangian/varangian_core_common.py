@@ -49,6 +49,7 @@ LOADOUTS = {
         "attack": "Varangian_B3_Hand_Axe_Chop", "weapon": "axe",
         "weapon_builder": vc.build_hand_axe, "shield_radius": 0.40,
         "shield_bone": "lowerarm_l", "title": "One-handed axe and round shield",
+        "weapon_model": "hand_axe",
     },
 }
 
@@ -129,10 +130,21 @@ def existing_kit(ctx, state):
                "shield": pb[cfg["shield_bone"]].matrix.inverted() @ prop_matrices["shield"]}
     objects = {weapon: bpy.data.objects[f"Varangian_Core_{state}_Weapon"],
                "shield": bpy.data.objects[f"Varangian_Core_{state}_Shield"]}
+    if vc.GEAR["source"] == "model":     # the blend keeps the procedural meshes; the downloads swap in
+        if cfg.get("weapon_model"):
+            vc.use_model(objects[weapon], cfg["weapon_model"])
+        vc.use_model(objects["shield"], "round_shield", cfg["shield_radius"])
     return {"state": state, "cfg": cfg, "guard": guard, "digits": digits,
             "objects": objects, "anchors": anchors,
             "bones": {weapon: "hand_r", "shield": cfg["shield_bone"]},
             "attack_data": str(HERE / "b3" / "data" / f"{state}.json")}
+
+
+def gear_note(kit):
+    """A review sheet's line naming the downloaded models the loadout shows (None with procedural gear)."""
+    names = [f'"{me["gear_title"]}" by {me["gear_author"]} ({me["gear_licence"]})'
+             for me in (obj.data for obj in kit["objects"].values()) if "gear_title" in me]
+    return "Gear: " + " and ".join(names) + "; see CREDITS.md." if names else None
 
 
 def activate(ctx, kit, all_kits):
@@ -196,5 +208,6 @@ def write_prop_action(obj, name, frames, mats):
 
 
 def save_core_blend(ctx):
+    vc.strip_models(ctx)                 # the downloaded models never go into the committed blend
     backup(BLEND)
     bpy.ops.wm.save_as_mainfile(filepath=str(BLEND), compress=True)

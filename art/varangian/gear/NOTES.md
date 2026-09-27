@@ -1,0 +1,153 @@
+# Varangian gear: the downloaded axe and shield
+
+The author (2026-09-27): "Let's try to shape up the Varangian Axe, I downloaded a one-handed axe model
+(check latest one), and a viking shield, they each may come with some kind of free license, so we'll need
+attribution with our mod." Minutes later: "I found a better one-handed axe, try the most recent one."
+(DESIGN.md, commit 9ca1585). The credits are in [`CREDITS.md`](../../../CREDITS.md) at the repository root.
+
+## Sources
+
+| | One-handed axe (in use) | Round shield (in use) | One-handed axe (first pick, superseded) |
+|---|---|---|---|
+| Model | "axe" by Cyril43 (Sketchfab) | "Viking Shield" by IChikiBrikiI (CGTrader) | "Viking Axe" by tim-1982 (CGTrader) |
+| Page | https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768 | https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20 | https://www.cgtrader.com/free-3d-models/military/melee/viking-axe-2455e2d0-1990-4638-8be8-be052017aab0 |
+| Licence | CC BY 4.0 (the Sketchfab API: "Author must be credited. Commercial use is allowed.") | CGTrader Royalty Free License | CGTrader Royalty Free License |
+| Downloaded file | `axe(1).zip`, 13,859,844 bytes, SHA-256 `80b2bcf078966e89754ecad594ba7e7dc500a3235c9c94e93d5c132188b36fac`: `source/axe.fbx` and 2048 px textures | `Blend.zip`, 32,380,214 bytes, SHA-256 `567cc9cacd46ad4289c199a94cbe33b53ed46332337729becbfa383a3ac355c2`, holding `Shield.blend` (Blender 4.4, SHA-256 `8fd7597c00014808b0e85ad27ff8326769235c81c87bbf515600d7fdc7919a6d`) | `Viking+Axe.blend` (Blender 2.79), 31,087,080 bytes, SHA-256 `4980f62690ed65d4653c3a8eb71ba60e99e960fee7c93593ac2d62e925a41aa0` |
+| What it holds | head (162 vertices), handle (146), and one mesh of leather wraps, bindings and a lanyard (9,724) | 8 low-poly parts, 1,073 vertices; one 4096 px texture set | head (2,533 vertices) and haft (204) with subdivision; PBR textures |
+
+`Axe.rar` in the author's Downloads was passed over. `axe.zip`, Sketchfab "Axe" by Taylor, is the Danish
+axe's model (DESIGN.md, b6daedc): not used here.
+
+### Licence handling
+
+- **CC BY 4.0** (the axe): we may share and adapt the model, even commercially, if we credit the author,
+  link the licence and the source, and say what we changed. `CREDITS.md` does all four.
+- **CGTrader Royalty Free License** (the shield): https://www.cgtrader.com/pages/terms-and-conditions.
+  - It lets us use the model inside an end product, such as rendered images or game sprites.
+  - It forbids passing the model on in the form it was downloaded. The page also offers its No AI
+    variant, which in addition forbids training AI models on it; our use fits both.
+  - It asks for no credit; we give it anyway.
+- The raw files and everything built from their meshes or textures stay out of git; only renders are
+  committed. Keeping the CC BY axe out as well keeps one rule for all downloads:
+  - `gear/_source/` (git-ignored) holds the copies taken from Downloads (the originals are untouched);
+  - `gear/_source/prepared/` holds the framed meshes and the downscaled textures.
+- `Varangian_Core.blend` keeps the procedural props. `var_common.strip_models()` runs before every save of
+  it (`varangian_core_common.save_core_blend`), so no model data can reach a committed `.blend`. A test
+  save (swap in, build new props, strip, save, reopen) found no model mesh, material or image left.
+
+## Preparing the models: `prepare_gear.py`
+
+Run once per model after a fresh download; each writes `<key>.blend` and `<key>.json` to
+`gear/_source/prepared/`. The FBX is first imported to a `.blend` beside it (`import_fbx.py`).
+
+### The axe (Cyril43)
+
+- **Native size:** the FBX has no real scale: 8.93 units from the butt's end grain to the head's top.
+- **Scale:** ×0.0873 to **0.78 m** overall, the old B3 hand axe's length, so the grip and the authored
+  poses keep their reach.
+- **Head:** the edge runs **0.175 m** from horn to beard (the old head's: 0.19 m); the head is 0.175 m
+  tall.
+- **Frame:** as `build_hand_axe`'s old one.
+  - The origin is on the haft's centreline, 0.11 m along it from the butt.
+  - +Z runs along the haft through the fist (fitted over ±4.5 cm).
+  - +Y points toward the edge, in the blade's plane.
+- **Curve:** the haft bends 3.7 degrees, which puts the head 4 cm in front of the fist's line. The edge
+  reaches 0.21 m in front of the line (the old axe: 0.17 m) and the poll 3 cm behind it. Over the fist's
+  width the haft is straightened onto the line.
+- **Lanyard:** left out (400 vertices). It is a rigid loop hanging past the butt, and could never swing.
+- **Grip:** the fist sits on the leather grip wrap, 46 mm thick after scaling. The B3 power grip passes
+  `art/tools/grip_enclosure.py`'s gate only on about 31 mm: on round shafts, a 15.25 mm radius fails its
+  finger wrap and 15.75 mm its 2 mm overlap limit.
+  - The wrap's strands are pressed into a leather sleeve 30.6-31.4 mm across, over the handle made round
+    and 30.2 mm across beneath it.
+  - The strands' 776 inner and side faces, hidden under their tops, are removed, and 406 faces are turned
+    outward. The gate reads inside and outside from the faces' normals; with the pressed two-sided strands
+    it reported hand points 20 to 100 mm "deep".
+  - The wood below the wrap is round, 31.4 mm across. Above the wrap the bare handle eases back to the
+    model's 28 × 40 mm by the upper wrap.
+- **Materials:** the model's base colour textures are kept, downscaled from 2048 to 1024 px: the head and
+  handle share one, the leather another. They are plain images on the UVs, which the Workbench sprite
+  renderer shows. The metal, roughness and normal maps are dropped.
+
+### The axe (tim-1982, first pick)
+
+`prepare_gear.py hand_axe viking_axe` still builds it into the same `hand_axe.blend`.
+- It was scaled ×0.7328 to 0.78 m, its edge 0.19 m from horn to beard.
+- Its oval haft was made round, 31 mm across, below the eye.
+- Its curve put the head 6.3 cm behind the fist's line.
+- It got flat colours sampled from the model's own render, since its materials are node graphs Workbench
+  cannot show.
+- It passed the same fist gate and had no crossings; its look check was never sent.
+
+### The shield
+
+- **Native size:** the rim is 1.121 m across.
+- **Scale:** ×0.7246, so the rim's outer edge is **0.812 m** across, where the procedural shield's is
+  (a 0.80 m board and its 6 mm rim band).
+- **Scaled parts:**
+  - the board is 0.755 m across and 21 mm thick;
+  - the rim is 37 mm thick;
+  - the boss and its plate are 0.216 m across and stand 75 mm proud of the board's mid-plane (the old boss
+    79 mm).
+- **Left out:** the hand-grip bar across the back, its two mounts and its winding. The Varangian's shield is
+  strapped on his forearm (the Hoplite's strap socket), and the bar would pass through the arm.
+- **Frame:** as `build_round_shield`'s: the origin at the board's centre, +Y out of the face (the boss
+  side), +Z the board's up.
+- **Material:** the model's painted base colour is kept, downscaled from 4096 to 1024 px: a white raven on
+  dark red, an iron rim and boss. Workbench shows it as the texture colour, and the raven reads at game
+  scale. The metal, roughness and normal maps are dropped.
+- **Other boards:** `var_common.model_mesh` scales the shield uniformly so its rim stays 6 mm outside the
+  requested board; the Danish axe loadout's 0.43 m board on the back gives ×1.074.
+
+## Using them
+
+- `build_hand_axe` and `build_round_shield` in `b3/var_common.py` build the models by default.
+  - `VARANGIAN_GEAR=procedural`, or `var_common.GEAR["source"] = "procedural"`, builds the old meshes
+    instead: `build_hand_axe_procedural`, `build_round_shield_procedural`.
+  - A missing prepared file stops the build with a message; it never falls back silently.
+- `varangian_core_common.existing_kit` swaps the models onto `Varangian_Core.blend`'s saved props; the
+  one-handed axe loadout also gets the axe (its `weapon_model`).
+- The review sheets name the models from the mesh (`varangian_core_common.gear_note`).
+- **Only the one-handed axe loadout's idle review shows the new gear so far.** The B3 attack data
+  (`b3/data/*.json`), the walks, celebrations, deaths and the other loadouts' reviews were made with the
+  procedural props. They are re-rendered only after the author approves this look check.
+
+## Look check, 2026-09-27
+
+- `review/one_hand_axe_gear_old_new_sheet.png` puts the old and the new gear side by side:
+  - the props alone at 300 px/m and at game scale, over a 1 m bar;
+  - the idle guard in the three-quarter view and game facings 1 and 3;
+  - the right fist close up;
+  - the strapped arm behind the shield.
+- `review/idle_one_hand_axe_sheet.png` and `review/idle_one_hand_axe_game_timing_40fps.mp4` are the idle
+  re-rendered with the new gear.
+- `gear_check.json` holds the numbers, over all 24 idle phases:
+  - **Right fist** on the grip, the enclosure gate: the new axe **passes**. Palm gap 1.27 mm; finger
+    overlap at most 0.98 mm (pinky); wrap 228 degrees; knuckle row 0.0 degrees. The old procedural haft
+    fails the same gate, its pinky 2.18 mm deep, over the 2 mm limit.
+  - **Crossings** (intersecting triangle pairs), new as old: **none**. That covers axe and body, axe and
+    arms other than the right hand, shield and body, shield and right arm, and axe and shield.
+  - **Strapped left arm:** the padded left sleeve dips into the back of the board where the forearm is
+    strapped, **exactly as it did with the old shield**: 20 mm past the board's mid-plane under the boss,
+    which covers it, and 5 mm outside the boss, inside the board (its face is at 11 mm). Nothing shows
+    through the front.
+  - The face stays at least 138 mm behind the board (the old: 141 mm).
+
+## Commands
+
+From the repository root, one Blender process at a time
+(`run_blender.ps1`: headless Blender 4.4, `-t 2`, `--factory-startup`, BelowNormal priority).
+
+```powershell
+pwsh -File art/varangian/gear/run_blender.ps1 -Script art/varangian/gear/import_fbx.py -Tag import_axe -ScriptArgs art/varangian/gear/_source/cyril43_axe/source/axe.fbx
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/cyril43_axe/source/axe.blend -Script art/varangian/gear/prepare_gear.py -Tag prepare_axe -ScriptArgs hand_axe
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/Shield.blend -Script art/varangian/gear/prepare_gear.py -Tag prepare_shield -ScriptArgs round_shield
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/gear_compare.py -Tag gear_compare
+py -3 art/varangian/varangian_core_sheet.py one_hand_axe_gear_old_new
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/varangian_idle.py -Tag idle_review -ScriptArgs "review_only,one_hand_axe"
+py -3 art/varangian/varangian_core_sheet.py idle_one_hand_axe
+```
+
+- `axe(1).zip` is unzipped to `gear/_source/cyril43_axe/`.
+- `inspect_source.py`, `inspect_nodes.py` and `preview_source.py` dump and render a source `.blend` read
+  only, into `art/varangian/_scratch/`.

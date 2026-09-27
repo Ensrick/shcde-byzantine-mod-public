@@ -2,3 +2,5 @@ _work/
 _scratch/
 *.bak.v*
 __pycache__/
+# Downloaded third-party models and everything built from them: only renders go into git (gear/NOTES.md)
+gear/_source/

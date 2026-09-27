@@ -1,0 +1,690 @@
+"""Varangian gear: frame the downloaded models (gear/NOTES.md) as the B3 hand axe and round shield, and save
+each as one mesh to art/varangian/gear/_source/prepared/<key>.blend, with its measurements in <key>.json
+beside it. Nothing written here is committed: only renders of the models go into git.
+
+Run from the repository root, one model per process (the source .blend is opened read only, never saved):
+  pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/cyril43_axe/source/axe.blend \
+       -Script art/varangian/gear/prepare_gear.py -Tag prepare_axe -ScriptArgs hand_axe
+  pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/Shield.blend \
+       -Script art/varangian/gear/prepare_gear.py -Tag prepare_shield -ScriptArgs round_shield
+(the axe's FBX goes to that .blend with import_fbx.py first). "-ScriptArgs hand_axe,viking_axe" on
+"art/varangian/gear/_source/Viking+Axe.blend" builds the author's first pick instead.
+
+hand_axe: Cyril43's "axe", in prepare_cyril43_axe below. Both axes are framed as var_common.build_hand_axe:
+scaled uniformly to 0.78 m overall (the B3 hand axe's length), the origin on the haft's centreline 0.11 m
+(along it) above the butt, +Z the haft's direction through the fist (straightened onto it over the fist's
+width; the curve above is kept), +Y toward the edge in the blade's plane. The grip is made about 31 mm
+across: the round size on which the B3 power grip passes art/tools/grip_enclosure.py's gate (15.25 mm
+radius fails the finger wrap, 15.75 mm the overlap).
+
+viking_axe: tim-1982's "Viking Axe". Its head and haft are subdivided once and twice. The haft below the eye
+is made round and fades back to the model's oval inside 5 cm under the eye. It gets flat materials in the
+model's colours.
+
+round_shield: the board, rim, boss and boss plate; the hand grip bar and its mounts on the back are left
+out, since the Varangian carries the shield strapped on his forearm and the bar would pass through it.
+Scaled uniformly so the rim's outer edge matches the procedural shield's (0.406 m radius for the 0.40 m
+board), framed as var_common.build_round_shield: origin at the board's centre, +Y out of the face (the boss
+side), +Z the board's up. It keeps its painted base colour texture (downscaled to 1024 px).
+"""
+
+import json
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+import numpy as np
+from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
+
+GEAR = Path(__file__).resolve().parent
+OUT = GEAR / "_source" / "prepared"
+KEY = (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [""])[0]
+
+# The procedural props these replace (art/varangian/b3/var_common.py) and the B3 grip.
+HAND_AXE = {"length": 0.78, "grip": 0.11, "haft_d": 0.031, "fade": 0.05, "fist_half": 0.045, "straight": 0.03}
+SHIELD = {"radius": 0.40, "rim": 0.006, "texture_px": 1024}
+SOURCES = {
+    "cyril43_axe": {"title": "axe", "author": "Cyril43", "file": "axe(1).zip (source/axe.fbx)", "licence": "CC BY 4.0",
+                    "url": "https://sketchfab.com/3d-models/axe-0787310e01c04d91966a11d82d304768"},
+    "viking_axe": {"title": "Viking Axe", "author": "tim-1982", "file": "Viking+Axe.blend",
+                   "licence": "CGTrader Royalty Free License",
+                   "url": "https://www.cgtrader.com/free-3d-models/military/melee/viking-axe-2455e2d0-1990-4638-8be8-be052017aab0"},
+    "round_shield": {"title": "Viking Shield", "author": "IChikiBrikiI", "file": "Blend.zip (Shield.blend)",
+                     "licence": "CGTrader Royalty Free License",
+                     "url": "https://www.cgtrader.com/free-3d-models/military/melee/viking-shield-0c23d849-d0c4-4bc5-b7c9-724ee3ef1c20"},
+}
+# The axe's apparent colours (sRGB): medians of preview_source.py's Cycles render of the model under its own
+# studio light (haft, blade, and the engraved collar round the eye). Workbench shows a flat material's
+# colour about as is, so these become its viewport colours.
+AXE_COLOURS = {"wood": (0.333, 0.243, 0.200), "steel": (0.616, 0.624, 0.608), "collar": (0.349, 0.349, 0.345)}
+
+
+def srgb_to_linear(c):
+    return tuple(v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c)
+
+
+def baked(name, levels=None):
+    """The object's evaluated mesh (subsurf at `levels`) in the source file's world space."""
+    obj = bpy.data.objects[name]
+    for m in obj.modifiers:
+        if m.type == "SUBSURF" and levels is not None:
+            m.levels = m.render_levels = levels
+    deps = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(obj.evaluated_get(deps), depsgraph=deps)
+    me.transform(obj.matrix_world)
+    if obj.matrix_world.determinant() < 0:
+        me.flip_normals()
+    return me
+
+
+def co(me):
+    a = np.empty(len(me.vertices) * 3)
+    me.vertices.foreach_get("co", a)
+    return a.reshape(-1, 3)
+
+
+def edges(me):
+    a = np.empty(len(me.edges) * 2, dtype=np.int64)
+    me.edges.foreach_get("vertices", a)
+    return a.reshape(-1, 2)
+
+
+def section(pts, edge_ix, axis, value):
+    """Where the mesh's edges cross the plane pts[:, axis] == value (the cross-section's outline points)."""
+    a, b = pts[edge_ix[:, 0]], pts[edge_ix[:, 1]]
+    da, db = a[:, axis] - value, b[:, axis] - value
+    cut = da * db < 0
+    t = (da[cut] / (da[cut] - db[cut]))[:, None]
+    return a[cut] + t * (b[cut] - a[cut])
+
+
+def set_co(me, pts):
+    me.vertices.foreach_set("co", np.asarray(pts, dtype=float).reshape(-1))
+    me.update()
+
+
+def join(meshes, name):
+    bm = bmesh.new()
+    for me in meshes:
+        bm.from_mesh(me)                      # repeated calls append
+    out = bpy.data.meshes.new(name)
+    bm.to_mesh(out)
+    bm.free()
+    return out
+
+
+def flat_material(name, srgb, key):
+    mat = bpy.data.materials.new(name)
+    lin = srgb_to_linear(srgb)
+    mat.diffuse_color = (*lin, 1.0)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (*lin, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.6
+    mat["gear_model"] = key
+    return mat
+
+
+def pca(pts):
+    """(centre, eigenvalues ascending, eigenvectors as columns)."""
+    c = pts.mean(axis=0)
+    w, v = np.linalg.eigh(np.cov((pts - c).T))
+    return c, w, v
+
+
+def ray_extent(tree, origin, direction, reach=0.2):
+    hit = tree.ray_cast(Vector(tuple(origin)), Vector(tuple(direction)), reach)
+    if hit[0] is None:
+        raise ValueError(f"no surface from {tuple(origin)} along {tuple(direction)}: the centreline is off the haft")
+    return hit[3]
+
+
+def across(tree, origin, direction):
+    """The mesh's width through `origin` along `direction` (both ways)."""
+    d = np.asarray(direction, dtype=float)
+    return ray_extent(tree, origin, d) + ray_extent(tree, origin, -d)
+
+
+def packed_image(img, px, name, key):
+    """A copy of `img` downscaled to px square, saved beside the prepared files and packed."""
+    img.scale(px, px)
+    pixels = np.empty(px * px * 4, dtype=np.float32)
+    img.pixels.foreach_get(pixels)                          # a byte sRGB image: the stored (display) values
+    small = bpy.data.images.new(name, px, px, alpha=True)
+    small.colorspace_settings.name = "sRGB"
+    small.pixels.foreach_set(pixels)
+    OUT.mkdir(parents=True, exist_ok=True)
+    png = OUT / f"{name}.png"
+    small.filepath_raw, small.file_format = str(png), "PNG"
+    small.save()
+    bpy.data.images.remove(small)
+    tex = bpy.data.images.load(str(png))
+    tex.name = name
+    tex.pack()
+    tex["gear_model"] = key
+    return tex, pixels.reshape(-1, 4)[:, :3].mean(axis=0)
+
+
+def texture_material(name, img, px, key):
+    """A material showing the model's base colour image (downscaled), its node active: Workbench's texture
+    colour shows the active image."""
+    tex, mean = packed_image(img, px, f"{name}_basecolor_{px}", key)
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    node = nodes.new("ShaderNodeTexImage")
+    node.image = tex
+    mat.node_tree.links.new(node.outputs["Color"], nodes.get("Principled BSDF").inputs["Base Color"])
+    nodes.active = node
+    mat.diffuse_color = (*srgb_to_linear(mean), 1.0)
+    mat["gear_model"] = key
+    return mat, tex, mean
+
+
+def base_colour(mat):
+    return next(n.image for n in mat.node_tree.nodes if n.type == "TEX_IMAGE" and n.image
+                and any(link.to_socket.name == "Base Color" for link in n.outputs["Color"].links))
+
+
+def outward_normals(me):
+    """Turn every face to point out of its loose part (the grip checks read inside and outside from the
+    normals). Returns how many faces turned."""
+    before = np.empty(len(me.polygons) * 3)
+    me.polygons.foreach_get("normal", before)
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    after = np.empty(len(me.polygons) * 3)
+    me.polygons.foreach_get("normal", after)
+    return int(((before.reshape(-1, 3) * after.reshape(-1, 3)).sum(axis=1) < 0).sum())
+
+
+def loose_parts(me):
+    """Vertex indices of each loose part of the mesh."""
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    seen, parts = set(), []
+    for v in bm.verts:
+        if v.index in seen:
+            continue
+        stack, comp = [v], []
+        seen.add(v.index)
+        while stack:
+            x = stack.pop()
+            comp.append(x.index)
+            for e in x.link_edges:
+                w = e.other_vert(x)
+                if w.index not in seen:
+                    seen.add(w.index)
+                    stack.append(w)
+        parts.append(np.array(comp))
+    bm.free()
+    return parts
+
+
+def delete_verts(me, idx):
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    bm.verts.ensure_lookup_table()
+    bmesh.ops.delete(bm, geom=[bm.verts[int(i)] for i in idx], context="VERTS")
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+
+
+def save(key, me, report, src):
+    OUT.mkdir(parents=True, exist_ok=True)
+    me["gear_model"] = key
+    me["gear_source"] = f"{src['title']} by {src['author']}, {src['url']}"
+    me["gear_title"], me["gear_author"], me["gear_licence"] = src["title"], src["author"], src["licence"]
+    path = OUT / f"{key}.blend"
+    if path.exists():
+        n = 1
+        while path.with_name(f"{path.name}.bak.v{n}").exists():
+            n += 1
+        path.rename(path.with_name(f"{path.name}.bak.v{n}"))
+    bpy.data.libraries.write(str(path), {me}, fake_user=True, compress=True)
+    report = {"key": key, "source": src, "mesh": me.name, "vertices": len(me.vertices),
+              "faces": len(me.polygons), "materials": [m.name for m in me.materials], **report}
+    (OUT / f"{key}.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
+    print("## wrote", path)
+    for k, v in report.items():
+        print(f"## {k}: {json.dumps(v)}")
+
+
+# --------------------------------------------------------------------------- the axes
+
+def centreline(H, E, yb, step, end, fit):
+    """The haft's centreline (source units; the model lies along +Y, its butt at yb): the middle of its
+    cross-section, its edges cut by the plane y = const, every `step`. Within `end` of either end the plane
+    cuts the rounded, tilted end face and its middle strays, so there it continues the line fitted between
+    `end` and `fit` from that end. Returns (points from the butt up, arc length, unit tangents)."""
+    rows = []
+    for y in np.arange(yb + 0.4 * step, H[:, 1].max() - 0.4 * step, step):
+        ring = section(H, E, 1, y)
+        if len(ring) >= 8:
+            rows.append(((ring[:, 0].min() + ring[:, 0].max()) / 2, y, (ring[:, 2].min() + ring[:, 2].max()) / 2))
+    cl = np.array(rows)
+    for lo, hi, ends in ((yb + end, yb + fit, cl[:, 1] < yb + end),
+                         (cl[-1, 1] - fit, cl[-1, 1] - end, cl[:, 1] > cl[-1, 1] - end)):
+        f_c, _w, f_v = pca(cl[(cl[:, 1] > lo) & (cl[:, 1] < hi)])
+        d = f_v[:, 2] / f_v[1, 2]
+        cl[ends] = f_c + np.outer(cl[ends][:, 1] - f_c[1], d)
+        if ends[0]:
+            butt = f_c + (yb - f_c[1]) * d
+    cl = np.vstack([butt, cl])
+    arc = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(cl, axis=0), axis=1))])
+    tangents = np.gradient(cl, arc, axis=0)
+    return cl, arc, tangents / np.linalg.norm(tangents, axis=1, keepdims=True)
+
+
+def prepare_viking_axe():
+    """tim-1982's Viking Axe, the author's first pick (see the module's docstring)."""
+    key, src = "hand_axe", SOURCES["viking_axe"]
+    head, haft = baked("axe", 1), baked("handle", 2)
+    H, A = co(haft), co(head)
+    # The model lies along source +Y (the butt at -Y, the edge toward -X); its upper haft is within a degree of it.
+    yb, yt = H[:, 1].min(), max(H[:, 1].max(), A[:, 1].max())
+    s = HAND_AXE["length"] / (yt - yb)
+    cl, arc, tangents = centreline(H, edges(haft), yb, 0.01, 0.03, 0.10)
+
+    def along(a, rows_=cl):
+        return np.array([np.interp(a, arc, rows_[:, k]) for k in range(3)])
+
+    def at_y(y, rows_):
+        return np.array([np.interp(y, cl[:, 1], rows_[:, k]) for k in range(3)])
+
+    # The blade's plane (least spread of the head's points well clear of the haft) and its side.
+    upper = cl[cl[:, 1] > cl[:, 1].max() - 0.25]
+    u_c, _w, u_v = pca(upper)
+    u_dir = u_v[:, 2] * np.sign(u_v[1, 2])                       # the upper haft, butt to head
+    off = A - u_c
+    radial = off - np.outer(off @ u_dir, u_dir)
+    blade = A[np.linalg.norm(radial, axis=1) > 0.06]
+    b_c, _w, b_v = pca(blade)
+    normal = b_v[:, 0]
+    # Haft cross-section (mid-haft, where the fist is): extents across the blade's plane and along it.
+    tree_h = BVHTree.FromPolygons(H.tolist(), [tuple(p.vertices) for p in haft.polygons])
+
+    def widths(a):
+        """The haft's extents at arc length a, square to it: toward the edge, and across the blade's plane."""
+        c, t = along(a), along(a, tangents)
+        t = t / np.linalg.norm(t)
+        e = np.cross(normal, t)
+        e /= np.linalg.norm(e)
+        return across(tree_h, c, e), across(tree_h, c, np.cross(t, e))
+
+    a_grip = HAND_AXE["grip"] / s
+    w_edge, w_side = widths(a_grip)
+    profile = [(round(float(a * s), 3), *[round(w * s * 1000, 1) for w in widths(a)])
+               for a in np.linspace(0.02 / s, arc[-1] - 0.02 / s, 9)]
+    # The eye: head points within 12 mm of the haft's surface round the upper haft.
+    near = A[np.linalg.norm(radial, axis=1) < max(w_edge, w_side) / 2 + 0.012]
+    eye_bottom = near[:, 1].min()
+    # The fist's line: origin on the centreline 0.11 m (scaled) along it from the butt, the centreline's
+    # direction over the fist's width.
+    grip = along(a_grip)
+    fist = cl[np.abs(arc - a_grip) <= HAND_AXE["fist_half"] / s]
+    _c, _w, f_v = pca(fist)
+    z = f_v[:, 2] * np.sign(f_v[1, 2])
+    # Round the haft below the eye to the B3 grip's size, on the fist's line through the fist: each point's
+    # distance from the centre scales by (target radius / the surface's radius in its direction), so the
+    # wall becomes a circle and the butt's end face keeps its shape; the eye keeps the model's oval.
+    r_src = HAND_AXE["haft_d"] / 2 / s
+    fade, span, ramp = HAND_AXE["fade"] / s, HAND_AXE["fist_half"] / s + 0.01 / s, HAND_AXE["straight"] / s
+    new = H.copy()
+    for i, v in enumerate(H):
+        wgt = float(np.clip((eye_bottom - v[1]) / fade, 0.0, 1.0))
+        if wgt == 0.0:
+            continue
+        on_line = float(np.clip(1.0 - (abs(v[1] - grip[1]) - span) / ramp, 0.0, 1.0))
+        c = at_y(v[1], cl)
+        c = c + ((grip + z * (v[1] - grip[1]) / z[1]) - c) * on_line
+        t = at_y(v[1], tangents)
+        t = t / np.linalg.norm(t)
+        t = t + (z - t) * on_line
+        t /= np.linalg.norm(t)
+        d = v - c
+        a = d @ t
+        dp = d - t * a
+        rho = np.linalg.norm(dp)
+        if rho < 1e-7:
+            continue
+        u = dp / rho
+        inside = at_y(max(v[1], yb + 0.01), cl)        # the wall's radius, measured clear of the butt's end face
+        rho_new = rho * r_src / ray_extent(tree_h, inside + (c - at_y(v[1], cl)), u)
+        new[i] = c + t * a + u * (rho + (rho_new - rho) * wgt)
+    shift = np.linalg.norm(new - H, axis=1) * s
+    moved = float(shift.max())
+    if moved >= 0.008:
+        for i in np.argsort(shift)[-6:]:
+            print("## rounding outlier", i, "moved mm", round(float(shift[i]) * 1000, 1), "from", H[i].round(4),
+                  "to", new[i].round(4), "arc from butt m", round(float((H[i][1] - yb) * s), 3))
+    assert moved < 0.008, f"the haft's rounding moved a point {moved * 1000:.1f} mm"
+    set_co(haft, new)
+    H = new
+    # The frame: +Y toward the edge, square to the fist's line.
+    y = np.cross(z, normal)
+    y /= np.linalg.norm(y)
+    y *= np.sign((blade.mean(axis=0) - grip) @ y)
+    x = np.cross(y, z)
+    R = np.column_stack([x, y, z])
+    to_local = Matrix.Scale(s, 4) @ Matrix(R.T.tolist()).to_4x4() @ Matrix.Translation(Vector(-grip))
+    # Materials: wood haft; steel head, its collar round the eye darker.
+    mats = [flat_material("varangian_axe_wood", AXE_COLOURS["wood"], key),
+            flat_material("varangian_axe_steel", AXE_COLOURS["steel"], key),
+            flat_material("varangian_axe_collar", AXE_COLOURS["collar"], key)]
+    for p in haft.polygons:
+        p.material_index = 0
+    collar_r = max(w_edge, w_side) / 2 + 0.008
+    for p in head.polygons:
+        c = np.array(p.center)
+        r = (c - u_c) - u_dir * ((c - u_c) @ u_dir)
+        p.material_index = 2 if np.linalg.norm(r) < collar_r else 1
+    me = join([haft, head], "Varangian_Gear_Hand_Axe_Mesh")
+    for m in mats:
+        me.materials.append(m)
+    while me.uv_layers:
+        me.uv_layers.remove(me.uv_layers[0])
+    me.transform(to_local)
+    # Measurements in the framed mesh (m).
+    P = co(me)
+    nh = len(H)
+    ph, pa = P[:nh], P[nh:]
+    t_up = np.array(R.T @ u_dir)
+    eye_local = np.array(to_local @ Vector(near.mean(axis=0)))
+    blade_l = pa[np.linalg.norm(pa[:, :2] - eye_local[:2], axis=1) > 0.045]
+    print("## frame in source units: grip", grip.round(4), "axis", z.round(4), "edge", y.round(4),
+          "haft arc", round(float(arc[-1]), 4), "eye bottom y", round(float(eye_bottom), 4))
+    grip_d = {}
+    for zz in (-0.045, 0.0, 0.045):
+        ring = section(ph, edges(me)[np.all(edges(me) < nh, axis=1)], 2, zz)
+        centre = (ring.min(axis=0) + ring.max(axis=0)) / 2
+        grip_d[f"z={zz:+.3f}"] = {"centre_xy_mm": [round(float(v) * 1000, 1) for v in centre[:2]],
+                                  "width_xy_mm": [round(float(v) * 1000, 1) for v in np.ptp(ring[:, :2], axis=0)]}
+    report = {
+        "scale": round(s, 5),
+        "source_size_m": {"overall_along_model_axis": round(yt - yb, 4),
+                          "haft_at_grip_toward_edge_and_across": [round(w_edge, 4), round(w_side, 4)]},
+        "centreline_slices": len(cl), "haft_arc_length_m": round(float(arc[-1] * s), 4),
+        "overall_length_m": round(HAND_AXE["length"], 3),
+        "butt_z_m": round(float(ph[:, 2].min()), 4), "top_z_m": round(float(P[:, 2].max()), 4),
+        "haft_profile_before_arc_m_edge_mm_across_mm": profile,
+        "haft_at_grip_mm_toward_edge_across_before": [round(w_edge * s * 1000, 1), round(w_side * s * 1000, 1)],
+        "haft_through_fist_mm_x_y_after": grip_d,
+        "haft_rounding_largest_move_mm": round(moved * 1000, 1),
+        "eye_bottom_above_butt_m": round((eye_bottom - yb) * s, 4),
+        "curve_upper_haft_vs_fist_axis_deg": round(float(np.degrees(np.arccos(np.clip(t_up @ [0, 0, 1], -1, 1)))), 2),
+        "eye_centre_xyz_m": [round(float(v), 4) for v in eye_local],
+        "head_z_range_m": [round(float(pa[:, 2].min()), 4), round(float(pa[:, 2].max()), 4)],
+        "head_height_m": round(float(np.ptp(pa[:, 2])), 4),
+        "edge_reach_y_m": round(float(pa[:, 1].max()), 4), "poll_y_m": round(float(pa[:, 1].min()), 4),
+        "blade_thickness_x_m": round(float(np.ptp(blade_l[:, 0])), 4),
+        "blade_mid_x_m": round(float(blade_l[:, 0].mean()), 4),
+        "edge_points": edge_points(pa),
+        "colours_srgb": AXE_COLOURS,
+    }
+    save(key, me, report, src)
+
+
+def edge_points(pa):
+    """Horn and beard tips: the highest and lowest head points on the edge side (y above 70 % of the reach),
+    and the edge's length between them."""
+    edge = pa[pa[:, 1] > 0.7 * pa[:, 1].max()]
+    horn, beard = edge[edge[:, 2].argmax()], edge[edge[:, 2].argmin()]
+    return {"horn_xyz_m": [round(float(v), 4) for v in horn], "beard_xyz_m": [round(float(v), 4) for v in beard],
+            "horn_to_beard_m": round(float(np.linalg.norm(horn - beard)), 4)}
+
+
+def prepare_cyril43_axe():
+    """Cyril43's Sketchfab "axe", the author's current pick (2026-09-27: "I found a better one-handed axe, try
+    the most recent one"): head, handle, and one mesh of leather wraps, bindings and a lanyard.
+
+    - Scaled uniformly to 0.78 m from the butt's end grain to the head's top; the model lies along +Y.
+    - The lanyard, a rigid loop hanging past the butt that could never swing, is left out.
+    - The fist sits on the leather grip wrap, 46 mm thick, and closes on about 31 mm (HAND_AXE). The wrap's
+      strands are pressed into a sleeve 30.6 to 31.4 mm across, over the handle made round, 30.2 mm across,
+      beneath it. The strands' inner and side faces, hidden under their tops, are removed: the enclosure
+      gate reads inside and outside from the faces' normals. The wood below the wrap is round and 31.4 mm
+      across; above it the bare handle eases back to the model's size by the upper wrap.
+    - Over the fist's width the haft is straightened onto the fist's line.
+    - Its textures are plain base colour images on the UVs, which Workbench shows: kept, downscaled."""
+    key, src = "hand_axe", SOURCES["cyril43_axe"]
+    images = [base_colour(bpy.data.objects[n].material_slots[0].material) for n in ("axe", "wrap")]
+    head, haft, wrap = baked("axe"), baked("handle"), baked("wrap")
+    H, A, W = co(haft), co(head), co(wrap)
+    yb, yt = H[:, 1].min(), A[:, 1].max()
+    s = HAND_AXE["length"] / (yt - yb)
+    m = 1.0 / s                                                   # source units per metre
+    lanyard = [p for p in loose_parts(wrap) if W[p, 1].min() < yb - 0.01 * m]
+    n_lanyard = int(sum(len(p) for p in lanyard))
+    delete_verts(wrap, np.concatenate(lanyard))
+    W = co(wrap)
+    mid = (yb + yt) / 2
+    parts = loose_parts(wrap)
+    g_idx = np.concatenate([p for p in parts if W[p, 1].max() < mid])         # the grip's leather wrap
+    g0, g1 = W[g_idx, 1].min(), W[g_idx, 1].max()
+    u0 = min(W[p, 1].min() for p in parts if W[p, 1].min() > mid)            # the upper wrap's lower end
+    cl, arc, tangents = centreline(H, edges(haft), yb, 0.01 * m, 0.03 * m, 0.10 * m)
+
+    def along(a, rows=cl):
+        return np.array([np.interp(a, arc, rows[:, k]) for k in range(3)])
+
+    def at_y(y, rows=cl):
+        return np.array([np.interp(y, cl[:, 1], rows[:, k]) for k in range(3)])
+
+    a_grip = HAND_AXE["grip"] * m
+    grip = along(a_grip)
+    _c, _w, f_v = pca(cl[np.abs(arc - a_grip) <= HAND_AXE["fist_half"] * m])
+    z = f_v[:, 2] * np.sign(f_v[1, 2])
+    u_c, _w, u_v = pca(cl[cl[:, 1] > cl[:, 1].max() - 0.18 * m])
+    u_dir = u_v[:, 2] * np.sign(u_v[1, 2])                        # the upper haft, butt to head
+    off = A - u_c
+    radial = np.linalg.norm(off - np.outer(off @ u_dir, u_dir), axis=1)
+    blade = A[radial > 0.045 * m]
+    _b, _w, b_v = pca(blade)
+    normal = b_v[:, 0]
+    span, ramp = (HAND_AXE["fist_half"] + 0.01) * m, HAND_AXE["straight"] * m
+
+    def line_at(y):
+        """The haft's centre and direction at height y, straightened onto the fist's line over the fist."""
+        on_line = float(np.clip(1.0 - (abs(y - grip[1]) - span) / ramp, 0.0, 1.0))
+        c = at_y(y)
+        c = c + ((grip + z * (y - grip[1]) / z[1]) - c) * on_line
+        t = at_y(y, tangents)
+        t = t / np.linalg.norm(t)
+        t = t + (z - t) * on_line
+        return c, t / np.linalg.norm(t)
+
+    def polar(v):
+        """(centre, direction, axial offset, radial unit vector, radius) of a point about the line at its height."""
+        c, t = line_at(v[1])
+        d = v - c
+        a = d @ t
+        dp = d - t * a
+        rho = float(np.linalg.norm(dp))
+        return c, t, a, dp / max(rho, 1e-9), rho
+
+    # The grip wrap's outer surface over the fist, before: its farthest point from the line per 10 deg sector.
+    e1 = np.cross(normal, z)
+    e1 /= np.linalg.norm(e1)
+    e2 = np.cross(z, e1)
+    sectors = {}
+    for v in W[g_idx][np.abs(W[g_idx, 1] - grip[1]) <= HAND_AXE["fist_half"] * m]:
+        _c, _t, _a, u, rho = polar(v)
+        k = int(np.degrees(np.arctan2(u @ e2, u @ e1)) // 10)
+        sectors[k] = max(sectors.get(k, 0.0), rho)
+    r_env = float(np.mean(list(sectors.values())))
+    # The strands' radii go into the sleeve's shell, the handle's surface onto circles (each point's radius
+    # scaled by the target over the surface's radius in its direction: the butt's end face keeps its shape).
+    r_out, r_in, r_core = (HAND_AXE["haft_d"] / 2 + 0.0002) * m, (HAND_AXE["haft_d"] / 2 - 0.0002) * m, \
+        (HAND_AXE["haft_d"] / 2 - 0.0004) * m
+    sel_w = np.isin(np.arange(len(W)), g_idx)
+    radii = np.array([polar(v)[4] for v in W[sel_w]])
+    lo, hi = np.percentile(radii, 1), np.percentile(radii, 99)
+    new = W.copy()
+    for i in np.flatnonzero(sel_w):
+        c, t, a, u, rho = polar(W[i])
+        new[i] = c + t * a + u * (r_in + (r_out - r_in) * float(np.clip((rho - lo) / (hi - lo), 0.0, 1.0)))
+    set_co(wrap, new)
+    tree_h = BVHTree.FromPolygons(H.tolist(), [tuple(p.vertices) for p in haft.polygons])
+    new = H.copy()
+    for i, v in enumerate(H):
+        if v[1] >= u0:
+            continue
+        c, t, a, u, rho = polar(v)
+        inside = at_y(float(np.clip(v[1], yb + 0.01 * m, u0)))       # the wall, clear of the butt's end face
+        surface = ray_extent(tree_h, inside + (c - at_y(v[1])), u, reach=1.0 * m)
+        target = r_core if g0 <= v[1] <= g1 else r_out
+        if v[1] > g1:                                                # ease back to the model's handle
+            w = float(np.clip((v[1] - g1) / (u0 - g1), 0.0, 1.0))
+            target = r_out + (surface - r_out) * w * w * (3.0 - 2.0 * w)
+        new[i] = c + t * a + u * rho * target / surface
+    set_co(haft, new)
+    H, W = co(haft), co(wrap)
+    # The frame: +Y toward the edge, square to the fist's line.
+    y = np.cross(z, normal)
+    y /= np.linalg.norm(y)
+    y *= np.sign((blade.mean(axis=0) - grip) @ y)
+    x = np.cross(y, z)
+    R = np.column_stack([x, y, z])
+    to_local = Matrix.Scale(s, 4) @ Matrix(R.T.tolist()).to_4x4() @ Matrix.Translation(Vector(-grip))
+    (mat_axe, tex_axe, mean_axe), (mat_wrap, tex_wrap, mean_wrap) = (
+        texture_material(name, img, 1024, key) for name, img in (("varangian_axe", images[0]),
+                                                                  ("varangian_axe_wrap", images[1])))
+    for mesh, mi in ((haft, 0), (wrap, 1), (head, 0)):
+        for p in mesh.polygons:
+            p.material_index = mi
+    me = join([haft, wrap, head], "Varangian_Gear_Hand_Axe_Mesh")
+    me.materials.append(mat_axe)
+    me.materials.append(mat_wrap)
+    me.transform(to_local)
+    flipped = outward_normals(me)
+    # The pressed strands' inner and side faces (turned less than 73 deg outward from the haft's line).
+    nh = len(H)
+    grip_v = np.zeros(len(me.vertices), bool)
+    grip_v[nh + g_idx] = True
+    bm = bmesh.new()
+    bm.from_mesh(me)
+    hidden = []
+    for fc in bm.faces:
+        if all(grip_v[v.index] for v in fc.verts):
+            c = fc.calc_center_median()
+            away = Vector((c.x, c.y, 0.0))
+            if away.length > 1e-6 and fc.normal.dot(away.normalized()) < 0.3:
+                hidden.append(fc)
+    bmesh.ops.delete(bm, geom=hidden, context="FACES_ONLY")
+    bm.to_mesh(me)
+    bm.free()
+    me.update()
+    # Measurements in the framed mesh (m).
+    P = co(me)
+    nh, nw = len(H), len(W)
+    ph, pw, pa = P[:nh], P[nh:nh + nw], P[nh + nw:]
+    fist_w = pw[np.isin(np.arange(nw), g_idx) & (np.abs(pw[:, 2]) <= HAND_AXE["fist_half"])]
+    r = np.linalg.norm(fist_w[:, :2], axis=1)
+    sec = np.degrees(np.arctan2(fist_w[:, 1], fist_w[:, 0])) // 10
+    outer = np.array([r[sec == k].max() for k in np.unique(sec)])
+    handle_e = edges(me)[np.all(edges(me) < nh, axis=1)]
+    handle = {}
+    for zz in (0.0, 0.20, 0.30, 0.40, 0.50):
+        ring = section(ph, handle_e, 2, zz)
+        handle[f"z={zz:.2f}"] = [round(float(v) * 1000, 1) for v in np.ptp(ring[:, :2], axis=0)]
+    t_up = np.array(R.T @ u_dir)
+    eye = to_local @ Vector(A[radial < 0.03 * m].mean(axis=0))
+    report = {
+        "scale": round(s, 5),
+        "source_size_m": {"overall_butt_to_head_top": round(yt - yb, 4),
+                          "grip_wrap_mean_outer_diameter_over_fist": round(2 * r_env, 4)},
+        "lanyard_left_out_vertices": n_lanyard,
+        "faces_turned_outward": flipped,
+        "hidden_strand_faces_removed": len(hidden),
+        "overall_length_m": round(HAND_AXE["length"], 3),
+        "butt_z_m": round(float(ph[:, 2].min()), 4), "top_z_m": round(float(P[:, 2].max()), 4),
+        "grip_wrap_z_m": [round(float(pw[np.isin(np.arange(nw), g_idx), 2].min()), 4),
+                          round(float(pw[np.isin(np.arange(nw), g_idx), 2].max()), 4)],
+        "grip_wrap_before_mm": round(2 * r_env * s * 1000, 1),
+        "grip_sleeve_mm": [round(2 * r_in * s * 1000, 1), round(2 * r_out * s * 1000, 1)],
+        "handle_under_grip_mm": round(2 * r_core * s * 1000, 1),
+        "grip_outer_diameter_over_fist_mm_mean_min_max": [round(float(2 * outer.mean()) * 1000, 1),
+                                                          round(float(2 * outer.min()) * 1000, 1),
+                                                          round(float(2 * outer.max()) * 1000, 1)],
+        "handle_width_xy_mm_by_height": handle,
+        "curve_upper_haft_vs_fist_axis_deg": round(float(np.degrees(np.arccos(np.clip(t_up @ [0, 0, 1], -1, 1)))), 2),
+        "eye_centre_xyz_m": [round(float(v), 4) for v in eye],
+        "head_z_range_m": [round(float(pa[:, 2].min()), 4), round(float(pa[:, 2].max()), 4)],
+        "head_height_m": round(float(np.ptp(pa[:, 2])), 4),
+        "edge_reach_y_m": round(float(pa[:, 1].max()), 4), "poll_y_m": round(float(pa[:, 1].min()), 4),
+        "blade_mid_x_m": round(float(pa[pa[:, 1] > 0.05, 0].mean()), 4),
+        "edge_points": edge_points(pa),
+        "textures": {tex_axe.name: [round(float(v), 3) for v in mean_axe],
+                     tex_wrap.name: [round(float(v), 3) for v in mean_wrap]},
+    }
+    print("## frame in source units: grip", grip.round(4), "axis", z.round(4), "edge", y.round(4),
+          "grip wrap y", round(float(g0), 3), round(float(g1), 3), "upper wrap from", round(float(u0), 3))
+    save(key, me, report, src)
+
+
+# --------------------------------------------------------------------------- the shield
+
+def prepare_round_shield():
+    key = "round_shield"
+    keep = ("shield_wooden_base_low", "shield_rim_low", "shield_center_base_low", "shield_center_low")
+    left_out = [o.name for o in bpy.data.objects if o.type == "MESH" and o.name not in keep]
+    parts = {n: baked(n) for n in keep}
+    board, rim = co(parts["shield_wooden_base_low"]), co(parts["shield_rim_low"])
+    boss = np.vstack([co(parts[n]) for n in ("shield_center_base_low", "shield_center_low")])
+    centre = np.array([(board[:, 0].min() + board[:, 0].max()) / 2, (board[:, 1].min() + board[:, 1].max()) / 2,
+                       (board[:, 2].min() + board[:, 2].max()) / 2])
+    rim_r = np.linalg.norm((rim - centre)[:, [0, 2]], axis=1).max()
+    board_r = np.linalg.norm((board - centre)[:, [0, 2]], axis=1).max()
+    front = -1.0 if (boss[:, 1].mean() - centre[1]) < 0 else 1.0            # the boss side
+    s = (SHIELD["radius"] + SHIELD["rim"]) / rim_r
+    turn = Matrix.Rotation(np.pi, 4, "Z") if front < 0 else Matrix.Identity(4)
+    to_local = Matrix.Scale(s, 4) @ turn @ Matrix.Translation(Vector(-centre))
+    me = join([parts[n] for n in keep], "Varangian_Gear_Round_Shield_Mesh")
+    me.transform(to_local)
+    # The model's material, kept to its base colour: the painted raven reads at sprite scale.
+    img = base_colour(bpy.data.materials["Shield"])
+    mat, tex, mean = texture_material("varangian_round_shield", img, SHIELD["texture_px"], key)
+    me.materials.clear()
+    me.materials.append(mat)
+    for p in me.polygons:
+        p.material_index = 0
+    me["gear_reference_radius"] = SHIELD["radius"]           # var_common.model_mesh rescales from this board
+    P = co(me)
+    rad = np.linalg.norm(P[:, [0, 2]], axis=1)
+    nb, nr = len(board), len(rim)
+    assert P[nb + nr:, 1].mean() > P[:nb, 1].mean(), "the boss must face +Y"
+    report = {
+        "scale": round(s, 5), "left_out": left_out,
+        "source_size_m": {"rim_diameter": round(2 * rim_r, 4), "board_diameter": round(2 * board_r, 4),
+                          "board_thickness": round(float(np.ptp(board[:, 1])), 4),
+                          "front_axis": "-Y" if front < 0 else "+Y"},
+        "rim_diameter_m": round(float(2 * rad.max()), 4),
+        "board_diameter_m": round(float(2 * rad[:nb].max()), 4),
+        "board_y_m": [round(float(P[:nb, 1].min()), 4), round(float(P[:nb, 1].max()), 4)],
+        "front_y_max_m": round(float(P[:, 1].max()), 4), "back_y_min_m": round(float(P[:, 1].min()), 4),
+        "rim_y_m": [round(float(P[nb:nb + nr, 1].min()), 4), round(float(P[nb:nb + nr, 1].max()), 4)],
+        "boss_diameter_m": round(float(2 * rad[nb + nr:].max()), 4),
+        "boss_front_y_m": round(float(P[nb + nr:, 1].max()), 4),
+        "texture": {"image": tex.name, "px": SHIELD["texture_px"], "mean_srgb": [round(float(v), 3) for v in mean]},
+    }
+    save(key, me, report, SOURCES[key])
+
+
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+if KEY == "hand_axe" and "viking_axe" in ARGS:
+    prepare_viking_axe()
+elif KEY == "hand_axe":
+    prepare_cyril43_axe()
+elif KEY == "round_shield":
+    prepare_round_shield()
+else:
+    raise SystemExit(f"prepare_gear.py: pass hand_axe [viking_axe] or round_shield after --, not {KEY!r}")

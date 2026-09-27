@@ -141,6 +141,8 @@ def render_review(ctx, kit, kits, poses, mats, checks):
     notes = ["Swordsman idle: 24 phases across four facing pairs, native table 0 at 40 Hz (14.4 s).",
              f"B3 guard and props; thorax shifts under 1 deg, pelvis lifts 3 mm; foot drift {checks['planted_ankle_drift_mm']:.2f} mm.",
              f"Right wrist {checks['right_wrist_deg_max']:.1f} deg; right grip miss {checks['right_grip_miss_mm_max']:.1f} mm."]
+    if core.gear_note(kit):
+        notes.append(core.gear_note(kit))
     manifest = {"state": state, "title": f"Varangian idle: {kit['cfg']['title']}",
                 "blocks": [block], "notes": notes, "movie": movie, "per_row": 8}
     path = core.WORK / state / "sheet.json"
@@ -149,7 +151,9 @@ def render_review(ctx, kit, kits, poses, mats, checks):
 
 
 def main():
-    review_only = "review_only" in sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else False
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    review_only = "review_only" in args
+    only = [a for a in args if a in core.LOADOUTS] or list(core.LOADOUTS)   # review_only: these loadouts' reviews
     ctx = b1.Ctx()
     assert ctx.uniform, "open art/varangian/Varangian_Core.blend"
     kits = {state: core.existing_kit(ctx, state) for state in core.LOADOUTS}
@@ -163,9 +167,10 @@ def main():
         print("## idle", state, {k: v for k, v in checks.items() if k not in ("review_table_0_one_half",)})
 
     if review_only:
-        for result in results.values():
+        for state in only:
+            result = results[state]
             render_review(ctx, result["kit"], kits, result["poses"], result["mats"], result["checks"])
-        print("## review-only: idle JSON, actions and blend left unchanged")
+        print("## review-only:", ", ".join(only), "- idle JSON, actions and blend left unchanged")
         return
 
     actions = {}

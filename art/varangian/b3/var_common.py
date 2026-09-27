@@ -13,10 +13,15 @@ their outputs at art/varangian/b3/ and adds, in this process:
   - the weapon-led two-hand solve: the weapon's frame is authored, each hand holds it at its own place
     on the haft;
   - props: the Danish axe and the round shield on the back (loadout 1).
+
+The one-handed axe and the round shield are downloaded models (art/varangian/gear/NOTES.md), framed by
+gear/prepare_gear.py like the procedural props here; GEAR["source"] "procedural" (or the environment's
+VARANGIAN_GEAR=procedural) builds the procedural ones instead.
 """
 
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -191,6 +196,10 @@ def mesh_object(ctx, name, verts, faces, mats, face_mats):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     bm.to_mesh(me)
     bm.free()
+    return link_mesh(ctx, name, me)
+
+
+def link_mesh(ctx, name, me):
     obj = bpy.data.objects.new(name, me)
     ctx.scene.collection.objects.link(obj)
     obj.parent = ctx.rig                       # under the rig: framed and rendered with the body
@@ -269,9 +278,19 @@ def build_danish_axe(ctx, name="Varangian_B3_Danish_Axe"):
 
 
 SHIELD_BACK = {"radius": 0.43, "thick": 0.022, "boss": 0.075}
+SHIELD_RIM = 0.006       # the procedural rim band stands this far outside the board
 
 
 def build_round_shield(ctx, name="Varangian_B3_Round_Shield", radius=None):
+    """Large round shield (0.86 m board unless `radius` is given): the downloaded Viking Shield, its rim's
+    outer edge where the procedural one's is, or with GEAR["source"] "procedural" the procedural shield.
+    Object space: origin at the board's centre, +Y out of the face (the boss side), +Z the board's up."""
+    if GEAR["source"] == "model":
+        return link_mesh(ctx, name, model_mesh("round_shield", radius or SHIELD_BACK["radius"]))
+    return build_round_shield_procedural(ctx, name, radius)
+
+
+def build_round_shield_procedural(ctx, name="Varangian_B3_Round_Shield", radius=None):
     """Large round shield (0.86 m across unless `radius` is given): board, iron rim and boss. Object
     space: origin at the board's centre, +Y out of the face (the boss side), +Z the board's up."""
     wood = material("shield_back_wood", (0.40, 0.26, 0.14, 1.0))
@@ -292,7 +311,7 @@ def build_round_shield(ctx, name="Varangian_B3_Round_Shield", radius=None):
         mb.m.append(1)
     # rim band, slightly proud of both faces
     a = len(mb.v)
-    ro, ri = r + 0.006, r - 0.022
+    ro, ri = r + SHIELD_RIM, r - 0.022
     for y in (t / 2 + 0.006, -t / 2 - 0.006):
         mb.v += ring_points(Vector((0.0, y, 0.0)), ro, n, ax, az) + ring_points(Vector((0.0, y, 0.0)), ri, n, ax, az)
     for i in range(n):
@@ -349,6 +368,16 @@ HAND_AXE = {"haft": 0.78, "radius": 0.016, "grip": 0.11, "head_z": 0.70}
 
 
 def build_hand_axe(ctx, name="Varangian_B3_Hand_Axe"):
+    """One-handed axe: the downloaded axe (Cyril43's), 0.78 m overall, its grip about 31 mm across where the
+    fist holds it, or with GEAR["source"] "procedural" the procedural bearded axe. Object space: origin at
+    the fist's grip socket, 0.11 m above the butt, +Z up the haft (through the fist), +Y the edge's
+    direction."""
+    if GEAR["source"] == "model":
+        return link_mesh(ctx, name, model_mesh("hand_axe"))
+    return build_hand_axe_procedural(ctx, name)
+
+
+def build_hand_axe_procedural(ctx, name="Varangian_B3_Hand_Axe"):
     """One-handed bearded axe: a 0.78 m haft and a bearded head (edge 0.19 m, horn to beard), slightly
     oversized for the sprite scale. Object space: origin at the fist's grip socket, 0.11 m above the butt,
     +Z up the haft, +Y the edge's direction."""
@@ -365,6 +394,77 @@ def build_hand_axe(ctx, name="Varangian_B3_Hand_Axe"):
                (0.098, zh - 0.098), (0.062, zh - 0.062), (0.035, zh - 0.042), (0.018, zh - 0.040)]
     mb.slab(outline, 0.006, 1)
     return mesh_object(ctx, name, mb.v, mb.f, [wood, iron], mb.m)
+
+
+# --------------------------------------------------------------------------- downloaded models
+
+# The downloaded models stay out of git (the shield's CGTrader licence forbids passing it on): their prepared
+# meshes live only in the git-ignored gear/_source/prepared/ and must never reach a committed .blend, so
+# strip_models() runs before any save.
+GEAR_DIR = HERE.parent / "gear"
+MODEL_FILES = {"hand_axe": GEAR_DIR / "_source" / "prepared" / "hand_axe.blend",
+               "round_shield": GEAR_DIR / "_source" / "prepared" / "round_shield.blend"}
+PROCEDURAL = {"hand_axe": build_hand_axe_procedural, "round_shield": build_round_shield_procedural}
+GEAR = {"source": os.environ.get("VARANGIAN_GEAR", "model")}     # "model" or "procedural"
+_MODELS, _SWAPPED = {}, {}
+
+
+def model_mesh(key, radius=None):
+    """The prepared model's mesh, appended once per process; the shield scaled from the board radius it was
+    prepared for (0.40 m) to `radius`, its rim's outer edge SHIELD_RIM outside the board as the procedural
+    shield's. Missing file: run art/varangian/gear/prepare_gear.py (gear/NOTES.md)."""
+    if key not in _MODELS:
+        path = MODEL_FILES[key]
+        if not path.exists():
+            raise FileNotFoundError(f"{path} is missing: run art/varangian/gear/prepare_gear.py, or set "
+                                    f"VARANGIAN_GEAR=procedural")
+        with bpy.data.libraries.load(str(path), link=False) as (src, dst):
+            dst.meshes = list(src.meshes)
+        me = dst.meshes[0]
+        me.use_fake_user = False
+        _MODELS[key] = me
+        print(f"## gear {key}: {me.name} from {path.name} ({me.get('gear_source')})")
+    me = _MODELS[key]
+    if key != "round_shield" or radius is None or abs(radius - me["gear_reference_radius"]) < 1e-6:
+        return me
+    if (key, radius) not in _MODELS:
+        scaled = me.copy()
+        scaled.name = f"{me.name}_r{radius:.3f}"
+        scaled.transform(Matrix.Scale((radius + SHIELD_RIM) / (me["gear_reference_radius"] + SHIELD_RIM), 4))
+        scaled["gear_radius"] = radius
+        _MODELS[(key, radius)] = scaled
+    return _MODELS[(key, radius)]
+
+
+def use_model(obj, key, radius=None):
+    """Give an existing prop (one saved with the procedural mesh, e.g. in Varangian_Core.blend) the model's
+    mesh; strip_models() puts the saved mesh back."""
+    if "gear_model" not in obj.data:
+        _SWAPPED[obj.name] = obj.data
+    obj.data = model_mesh(key, radius)
+    return obj
+
+
+def strip_models(ctx):
+    """Before saving a .blend: every prop on a model mesh goes back to its procedural mesh (the one it was
+    saved with, or a new one), then the models' meshes, materials and images leave bpy.data."""
+    for obj in list(bpy.data.objects):
+        if obj.type != "MESH" or "gear_model" not in obj.data:
+            continue
+        me = _SWAPPED.pop(obj.name, None)
+        if me is None:
+            key = obj.data["gear_model"]
+            args = {"radius": obj.data.get("gear_radius", obj.data["gear_reference_radius"])} if key == "round_shield" else {}
+            tmp = PROCEDURAL[key](ctx, obj.name + "_Procedural", **args)
+            me = tmp.data
+            ctx.meshes.remove(tmp)
+            bpy.data.objects.remove(tmp)
+            me.name = obj.name + "_Mesh"
+        obj.data = me
+    for blocks in (bpy.data.meshes, bpy.data.materials, bpy.data.images):
+        for block in [b for b in blocks if "gear_model" in b]:
+            blocks.remove(block)
+    _MODELS.clear()
 
 
 SHIELD_ON_ARM = 0.055    # m from the forearm strap's centre to the board's centre, along the board's face
