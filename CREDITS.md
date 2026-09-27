@@ -18,6 +18,7 @@ Each applies once renders of it ship with the mod.
 | "Magpie" | Tom McGrath (https://sketchfab.com/TomMcGrath) | https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859 | Sketchfab Free Standard | The Vanguard's sword, rendered into the unit's sprites |
 | "Kite Shield / Каплевидный Щит" | mypPi (https://sketchfab.com/mypPi) | https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Vanguard's kite shield, rendered into the unit's sprites |
 | "Medieval mace, shield and helmet." | sheffrator (https://sketchfab.com/sheffrator) | https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Cataphract's helmet with its face mask and scale aventail, rendered into the unit's sprites |
+| "Basic Medieval Axe" | iedalton (https://sketchfab.com/iedalton) | https://sketchfab.com/3d-models/basic-medieval-axe-70cb38e6c10d492896218f0886dcd263 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Sentinel's hand axe, rendered into the unit's sprites |
 
 Our changes to Cyril43's axe:
 - rescaled to 0.78 m;
@@ -73,6 +74,11 @@ Our changes to sheffrator's helmet:
 - its scale aventail lengthened at the back and flared toward its hem, so it clears the head and covers the
   nape;
 - a steel colour made from its ambient-occlusion map (it has no colour map), with its normal map kept.
+
+Our changes to iedalton's axe:
+- rescaled to 0.80 m;
+- its leather grip made round, 31 mm across, where the hand holds it;
+- its textures replaced by flat colours taken from them, with a steel sheen on the head.
 
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
