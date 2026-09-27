@@ -220,9 +220,10 @@ carry the bow and quiver on a shoulder strap; which hip is [unverified] there, a
 right-hand draw.
 
 **The switch.** `sentinel_gear.LOOK` (`SENTINEL_LOOK`): "1", the default, is the look the in-game atlas was rendered
-with, unchanged (three atlas frames rendered again with it match the installed ones pixel for pixel); "2" adds
-`hip_quiver.install()` to `dress()`, and `undress()` takes it off. With the author's OK the default becomes "2" and
-every state is rendered again.
+with, unchanged (three atlas frames, walk_p04_f1, walk_p04_f5 and melee_p03_f7, rendered again with it match the
+installed ones pixel for pixel, checked again after the helmet below); "2" adds `hip_quiver.install()` and
+`faolan_helmet.install()` (the helmet, below) to `dress()`, and `undress()` takes them off. With the author's OK the
+default becomes "2" and every state is rendered again.
 
 **What reads as a back quiver now.** Sol's case is upright, 0.18 m across and 0.42 m tall, hung from the pelvis a
 little behind the right hip, its arrows up to his lower chest: from the side and back it sits against his back line.
@@ -259,8 +260,102 @@ It also crosses his right arm and body in every frame of every state (`quiver_ch
   crosses it too (304), and in the deaths up to 158.
 - Not yet in look 2: the dig, ladder and fall (`sm_common`'s stowed kit keeps its own quiver place); they follow after
   the author's OK.
-- Review: `review/quiver_hip_look2.png` (`quiver_review.py` renders, as the atlas does, for each look;
-  `compose_quiver.py`).
+- Review: `review/sentinel_look2.png`, look 2's one sheet with the helmet below (`look2_review.py` renders, as the
+  atlas does, for each look; `compose_look2.py`; they were `quiver_review.py`, `compose_quiver.py` and
+  `quiver_hip_look2.png`).
+
+## Look 2: Faolan's helmet with a leather skirt (for the author's OK; not in the atlas)
+
+The author (2026-09-27): "I found a helmet, all it needs is a leather like skirt around the side, and it'll work
+perfectly". The model: "Helmet test" by Faolan (Sketchfab, CC BY 4.0,
+https://sketchfab.com/3d-models/helmet-test-eb13368bf9d242bfa869ba8828b5ac8f; the licence confirmed by the lead through
+the Sketchfab API), a conical nasal helmet of 770 faces: two shells, a riveted brow band and a nasal bar. It replaces
+his Hoplite helmet and its mail in look 2 (the outfit's `Byzantine_Fitted_Helmet` is hidden, not changed).
+
+**Prepared** (`prepare_helmet.py`, from `helmet-test.zip` extracted to the git-ignored `_source/helmet/`): one mesh,
+`Faolan_Helmet_Model`, in its own units, the inner rim's centre at the origin and the rim at z = 0, the nasal at -Y;
+its material rebuilt on the model's own five maps (albedo times AO, metallic, roughness, normal), the images packed,
+all of it tagged `gear_model` = `faolan_helmet`. `_source/prepared/faolan_helmet.blend` and `.json` (the source, the
+rim, band and nasal, the maps' means over the surface).
+
+**The fit** (`fit_helmet.py` writes `data/helmet_fit.json`; `faolan_helmet.deform` applies it):
+- On the head bone, in the head frame (the bone's frame turned to x his left, y back, z up; his head is turned 11 deg
+  to his left in the rig's rest, and the face frame from his eyes agrees with the bone's within 0.1 deg).
+- His head, eyes and eyebrows sampled every 2.5 mm over 39 frames of the walk, run, idle, rest, celebrate and melee
+  (263,372 samples: his jaw and neck move against the bone).
+- The rim is drawn to his head's outline all round: its scale at each 2 deg about the helmet's axis is the least
+  smooth curve that keeps every sample above the rim 3 mm inside the inner shell (both sides alike). Across, the
+  scale runs from 0.111 at his temples to 0.174 m per unit at his brow; the height scale is its mean, 0.130, so the
+  model keeps its proportions on average: 0.169 m wide, 0.221 m long, 0.176 m from the rim to the point.
+- Placed where the rim stands least off his head (888 placements: the rim's centre fore and aft, its front's height
+  0-10 mm over his eyebrows, its tilt): the rim's centre 14 mm behind the head bone, its front tilted up 4 deg and
+  2 mm above his eyebrows (his eyebrows 2.3 mm under the rim, his face open). The rim stands 5.4 mm off his head on
+  average, 13 mm at most (at the temples); the shell is at least 2.45 mm off his head in every sampled frame.
+- The nasal bar, 6.4 mm off his nose as modelled, is turned 8.5 deg about its top edge toward his face, to lie
+  3.2 mm over his nose. Its length is the model's: it ends 1.6 cm below the tip of his nose.
+- Nothing of his head comes through: helmet and head cross in no frame of any state or the shot (`skirt_check.py`).
+
+**The steel** (`faolan_helmet.STEEL`, set on the prepared material's three neutral nodes and its viewport values;
+`metal_look` keeps a material's own `viewport_metal`). The model's maps as they come are a polish (metallic 0.97,
+roughness 0.23 on average, a light grey albedo, 0.53 sRGB). `metal_check.py helmet2`, Cycles under the atlas's
+lights, the idle's guard and walk phase 4 at all eight facings (83-118 helmet pixels a view), pixels at 250 or more:
+
+| Metallic map times, roughness map laid over, colour tone | Blown | Largest cluster | Brightest |
+|---|---|---|---|
+| its own (1.0, 0-1, 1.0) | 85 | 7 | 255 |
+| 0.93, 0.30-0.80, 1.0 | 26 | 3 | 255 |
+| **0.93, 0.45-0.90, 1.0** (used; mean roughness 0.55, as his helmet now) | **0** | 0 | 226 |
+| 0.93, 0.45-0.90, 0.8 | 0 | 0 | 205 |
+| 0.93, 0.55-0.95, 1.0 | 0 | 0 | 195 |
+
+**The leather skirt** (`faolan_helmet.skirt`, `SKIRT`, `LAPPETS`):
+- Plain brown (sRGB 0.42, 0.28, 0.17; roughness 0.7), near his coat's leather (its texture's mean 0.44, 0.29, 0.18),
+  not team-coloured. 3 mm thick.
+- Hung from the outside of the brow band, its top edge 5 mm up over the band's lower edge, round his sides and back
+  from 62 deg on his left to 62 deg on his right (his face open), 0.165 m long at the front edges, 0.185 m at the
+  sides and 0.20 m at the back: to his neck and the tops of his shoulders.
+- Built in the walk's first frame (his head straight over his chest, his arms down), each of 72 columns hanging
+  from the band, leaning out 6 deg, pushed out to lie 9 mm off whatever is under it (his ears, jaw, neck, collar,
+  shoulders, the quiver strap, the shield's top; 2 mm near the band, where it is as rigid on his head as the
+  helmet), then smoothed across; bound to the rig's rest by undoing its skin.
+- Skinned so it is semi-rigid: the Head bone's at the band, and from a tenth of the way down to four tenths more and
+  more the weights of the skin under it (the nearest point of his head mesh's neck, his body, the coat and the
+  gorget, blended from its triangle, smoothed over the leather). So it follows his head at the top and lies on his
+  shoulders at the foot, and his head turns inside it: the idle, rest and celebrate turn his head 60 deg against his
+  chest, the shot 78, the melee 35 the other way.
+- Tried and left: weights from single nearest vertices (the idle crossed his body at the foot, up to 72 pairs); from
+  his torso alone (his neck, up to 329); 6 mm off (the idle, up to 9; 8 and 9 mm, none); built with his head turned
+  20 or 30 deg more (`DESIGN_TURN`: the shot's drawing and the celebrate crossed less, but the melee's foot touched
+  the quiver strap, up to 12 pairs).
+- Two cuts, `SENTINEL_SKIRT`: `lappets` (the default and our pick: nine strips side by side at the band, opening to
+  12 mm gaps at the foot, their ends round) or `curtain` (one piece). At game scale they read alike, the lappets'
+  gaps as faint lines down the leather; close up the lappets read as leather strips, the curtain as a hood.
+- Named `Look2_Helmet` and `Look2_Helmet_Skirt` (not `Sentinel_...`), so every state shows them as worn.
+
+**Checks** (`skirt_check.py`, triangle pairs with his body, the strap, the quiver and the shield; now: his helmet
+and the mail hanging from it):
+
+| State | Now (look 1) | Curtain | Lappets |
+|---|---|---|---|
+| walk, run, idle, rest, melee | every frame, up to 209 | none | none |
+| celebrate | every frame, up to 391 | 4 of 12 (phases 9-12), up to 663 | 4 of 12, up to 579 |
+| the shot | 17 of 17 phases, up to 734 | 14 of 17, up to 2,352 | 13 of 17, up to 2,158 |
+| deaths | every frame, up to 220 | 8 and 16 of 24, up to 693 | 7 and 16 of 24, up to 618 |
+
+- The celebrate's phases 9-12 raise the bow arm against his head (Sol's pose: his arm meets his own head, 14-21
+  pairs in phases 10-12); the leather between them is crossed.
+- The shot: at full draw (draw 5 to release 5) Sol's pose takes the draw forearm, hand and thumb into his own head
+  (up to 398 pairs with the arm, 836 with its sleeve, in look 1 as in look 2), so no leather at the side of his head
+  can clear it: the arm and sleeve make up 1,149-1,956 of the lappets' pairs there. Around it, with his head turned
+  toward the target (76 deg against his chest at draw 4, 78 at full draw), the leather meets his neck: draw 4 (and
+  draw 3 for the curtain) and release 6-7, 12-117 pairs.
+- The deaths: from frame 9 (the arrow and back deaths) or 17 (forward) to the end, most in the last four frames as
+  he lies (his body, his neck and the quiver strap).
+- The string, arrow and bow cross the leather in one phase (release 8, the arrow, 41-43 pairs; now 10 phases,
+  up to 20).
+- Not yet in look 2: the dig, ladder and fall (as for the quiver).
+- Review: `review/sentinel_look2.png` (now, the curtain, the lappets: the idle and walk at four facings, the shot's
+  draw 1, 2 and 6 and release 8, the helmet close up at 600 px/m from the front, three-quarter, side and back).
 
 ## Look check, 2026-09-27 (level shot, fd99727)
 
@@ -351,8 +446,12 @@ pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Action
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/quiver_place.py -Tag quiver_place
 $env:SENTINEL_LOOK='2'   # (and again with '1'; Remove-Item Env:SENTINEL_LOOK after)
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/quiver_check.py -Tag quiver_check -ScriptArgs states   # and shot
-pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/quiver_review.py -Tag quiver_review
-py -3 art/sentinel/gear/compose_quiver.py
+pwsh -File art/sentinel/gear/run_blender.ps1 -Script art/sentinel/gear/prepare_helmet.py -Tag prepare_helmet   # once, after extracting helmet-test.zip
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/fit_helmet.py -Tag fit_helmet   # writes data/helmet_fit.json
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/metal_check.py -Tag metal_helmet2 -ScriptArgs helmet2   # SENTINEL_LOOK=2
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/skirt_check.py -Tag skirt_check -ScriptArgs states,lappets   # and shot; curtain; SENTINEL_LOOK=1 for now's
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/look2_review.py -Tag look2_review   # look 1, and look 2 with SENTINEL_SKIRT=curtain and lappets
+py -3 art/sentinel/gear/compose_look2.py
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/string_shoulder_check.py -Tag string_shoulder
 py -3 art/sentinel/b3/compose_string_shoulder.py
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/build_shot.py -Tag shot_level -ScriptArgs "level,still"

@@ -1,15 +1,19 @@
-"""The hip quiver's review renders, lit and framed as the in-game atlas renders (Cycles, the sprite rig's camera at
-57.37 px/m, its lights and samples; art/hoplite/sprites/sprite_config.json), for the look the run has
-(SENTINEL_LOOK "1", Sol's place, or "2", the hip quiver; run it once for each):
+"""Look 2's review renders (the hip quiver, hip_quiver.py; Faolan's helmet with its leather skirt, faolan_helmet.py),
+lit and framed as the in-game atlas renders (Cycles, the sprite rig's camera at 57.37 px/m, its lights and samples;
+art/hoplite/sprites/sprite_config.json), for the look the run has (SENTINEL_LOOK "1", now, or "2", with
+SENTINEL_SKIRT "curtain" or "lappets"; run it once for each):
   - the idle's guard (phase 1) and walk phase 4 at facings 1, 3, 5 and 7;
-  - the level shot's draw 1 and 2 (an arrow from the quiver) and release 8 (the hand back to it), facings 1 and 3;
-  - the hip close up (200 px/m, the walk, from his front right).
-Read only: the .blend is never saved. Writes art/sentinel/_work/quiver_review/look<look>/; compose_quiver.py (system
-Python) makes the review sheet.
+  - the level shot's draw 1 and 2 (an arrow from the quiver), full draw (draw 6) and release 8 (the hand back to the
+    quiver), facings 1 and 3;
+  - the hip close up (200 px/m, the walk, from his front right);
+  - the helmet close up (600 px/m, walk phase 4, the sprite camera's own view and light): from the front (facing 3),
+    three-quarter (2), side (1) and back (7).
+Read only: the .blend is never saved. Writes art/sentinel/_work/look2_review/<look>/ (look1, look2_curtain,
+look2_lappets); compose_look2.py (system Python) makes the review sheet.
 
   set SENTINEL_LOOK=2
   pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend \
-       -Script art/sentinel/gear/quiver_review.py -Tag quiver_review
+       -Script art/sentinel/gear/look2_review.py -Tag look2_review
 """
 
 import json
@@ -18,6 +22,8 @@ import sys
 from pathlib import Path
 
 import bpy
+import numpy as np
+from mathutils import Vector
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parents[1]
@@ -25,16 +31,21 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ART / "hoplite" / "sprites"))
 sys.path.insert(0, str(ART / "tools"))
 import sentinel_gear as sg  # noqa: E402
+import faolan_helmet as fh  # noqa: E402
 import render_sprites as rs  # noqa: E402
 import anim_cookbook as ac  # noqa: E402
 import gear_kit as gk  # noqa: E402
 
-OUT = HERE.parent / "_work" / "quiver_review" / f"look{sg.LOOK}"
+LOOK = "look1" if sg.LOOK == "1" else f"look2_{fh.SKIRT_KIND}"
+OUT = HERE.parent / "_work" / "look2_review" / LOOK
 CFG = json.loads((ART / "hoplite" / "sprites" / "sprite_config.json").read_text(encoding="utf-8"))
 LOW = ("Sentinel_Bow_Low_Carry", "Sentinel_Bowstring_Low_Carry", "Sentinel_Shield_Back", "Sentinel_Hip_Quiver")
 CARRY = ("Sentinel_Bow_Carry", "Sentinel_Bowstring_Carry", "Sentinel_Shield_Back", "Sentinel_Hip_Quiver")
 FACINGS = (1, 3, 5, 7)
 CLOSE_PPM = 200.0
+HEAD_PPM = 600.0
+HEAD_VIEWS = (("front", 3), ("three_quarter", 2), ("side", 1), ("back", 7))
+SHOT = ("draw 1", "draw 2", "draw 6", "release 8")
 
 
 def render(path):
@@ -50,6 +61,19 @@ def game_view(cam, turntable, facing):
     cam.cam.data.ortho_scale = max(cam.W, cam.H) / cam.ppm
     cam.cam.location = cam.loc
     scene.render.resolution_x, scene.render.resolution_y = cam.W, cam.H
+
+
+def head_view(cam, turntable, facing, size=0.46):
+    """The sprite camera's direction and light, centred on his head, `size` m square at HEAD_PPM."""
+    scene = bpy.context.scene
+    rig = bpy.data.objects[fh.RIG]
+    turntable.rotation_euler.z = math.radians((3 - facing) * 45)
+    bpy.context.view_layer.update()
+    centre = fh.head_frame(rig) @ Vector((0.0, 0.01, 0.03))
+    scene.camera = cam.cam
+    cam.cam.data.ortho_scale = size
+    cam.cam.location = tuple(np.array(centre) - np.array(cam.d) * CFG["camera"]["distance_m"])
+    scene.render.resolution_x = scene.render.resolution_y = int(size * HEAD_PPM)
 
 
 def main():
@@ -73,8 +97,11 @@ def main():
         for facing in FACINGS:
             game_view(cam, root, facing)
             render(OUT / f"{label}_f{facing}.png")
-        if label == "walk":                              # the hip close up, from his front right
-            root.rotation_euler.z = 0.0
+        if label == "walk":
+            for name, facing in HEAD_VIEWS:                # the helmet close up
+                head_view(cam, root, facing)
+                render(OUT / f"head_{name}.png")
+            root.rotation_euler.z = 0.0                    # the hip close up, from his front right
             bpy.context.view_layer.update()
             close = gk.three_quarter_camera(name="Quiver_Review_Close")
             gk.aim_camera(close, (-0.18, -0.02, 1.02), (3.0, 2.2, -1.0), 0.9)
@@ -85,7 +112,6 @@ def main():
     # the shot, solved as build_shot.py solves it (its Sentinel: dressed again, which changes nothing more)
     sys.path.insert(0, str(HERE.parent / "b3"))
     import build_shot as bs
-    root.rotation_euler.z = 0.0
     bpy.context.view_layer.update()
     sen = bs.Sentinel()
     base = bs.shot_phases("level")
@@ -95,14 +121,14 @@ def main():
         if o.type == "MESH" and o.name.startswith("Sentinel_"):
             o.hide_render = o not in (sen.bow, sen.arrow, sen.quiver, sen.shield, sen.string)
     rs.setup_render(CFG, CFG["render"]["samples"])
-    for label in ("draw 1", "draw 2", "release 8"):
+    for label in SHOT:
         f = next(fr for fr in frames if f"{fr['block']} {fr['phase']}" == label)
         sen.show(f)
         for facing in (1, 3):
             game_view(cam, sen.tt, facing)
             render(OUT / f"shot_{label.replace(' ', '')}_f{facing}.png")
     sen.tt.rotation_euler.z = 0.0
-    print("## look", sg.LOOK, "renders in", OUT)
+    print("## look", LOOK, "renders in", OUT)
 
 
 main()

@@ -32,7 +32,8 @@ import recurve_bow as rb  # noqa: E402
 GEAR = {"source": os.environ.get("SENTINEL_GEAR", "model"),     # "model" or "procedural"
         "quiver": os.environ.get("SENTINEL_QUIVER", "model")}    # the model's arrows in the quiver, or Sol's stubs
 # the look: "1" is the one the in-game atlas was rendered with, kept until the author's OK of look 2; "2" adds the
-# hip quiver on its strap (hip_quiver.py). SENTINEL_LOOK picks it for a run.
+# hip quiver on its strap (hip_quiver.py) and Faolan's helmet with a leather skirt in place of his helmet
+# (faolan_helmet.py). SENTINEL_LOOK picks it for a run.
 LOOK = os.environ.get("SENTINEL_LOOK", "1")
 VARIANT = "foot"
 BOW_FRAME = Matrix.Translation((0.0, -0.10, 0.0)) @ Matrix.Rotation(math.pi, 4, "Z")   # bow space -> Sol's bow mesh
@@ -220,6 +221,9 @@ def metal_look():
         metal, rough, base = bsdf.inputs["Metallic"], bsdf.inputs["Roughness"], bsdf.inputs["Base Color"]
         _OWN[mat.name] = (metal.default_value, rough.default_value,
                           None if base.is_linked else tuple(base.default_value), mat.metallic, mat.roughness)
+        if "viewport_metal" in mat:                    # a model's steel on its own maps (look 2's helmet,
+            mat.metallic, mat.roughness = mat["viewport_metal"]     # faolan_helmet.steel): its own viewport values
+            continue
         if mat.name in METAL and not (metal.is_linked or rough.is_linked):
             m, r, tone = METAL[mat.name]
             metal.default_value, rough.default_value = m, r
@@ -461,9 +465,11 @@ def dress(bows=True, strings=True, arrows=True, quiver=None, axe=True, helmet=Tr
         done.append("Sentinel_Hand_Axe")
     if helmet and steel_helmet() is not None:
         done.append(HELMET)
-    if LOOK == "2":                                    # the hip quiver (hip_quiver.py), for the author's review
-        import hip_quiver
-        done += hip_quiver.install()
+    if LOOK == "2":                                    # for the author's review: the hip quiver (hip_quiver.py), and
+        import hip_quiver                              # Faolan's helmet with its leather skirt (faolan_helmet.py),
+        done += hip_quiver.install()                   # its skirt laid over the quiver's strap
+        import faolan_helmet
+        done += faolan_helmet.install()
     if metal:                                          # last: the models' materials are in by now
         metal_look()
     return done
@@ -501,7 +507,9 @@ def undress():
     back, the model data gone."""
     unhold_bows()
     plain_look()
-    if "hip_quiver" in sys.modules:                    # (look 2)
+    if "faolan_helmet" in sys.modules:                 # (look 2)
+        sys.modules["faolan_helmet"].uninstall()
+    if "hip_quiver" in sys.modules:
         sys.modules["hip_quiver"].uninstall()
     for name, index in _SLOTS:
         slot = bpy.data.objects[name].material_slots[index]

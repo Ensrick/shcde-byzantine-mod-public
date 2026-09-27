@@ -13,6 +13,11 @@ never saved.
 
   pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend \
        -Script art/sentinel/gear/metal_check.py -Tag metal_check [-ScriptArgs sweep]
+
+"helmet2" (with SENTINEL_LOOK=2) is look 2's helmet, Faolan's, its steel on its own maps (faolan_helmet.STEEL): it
+renders the idle's guard and walk phase 4 at all eight facings for each of HELMET2's candidates (the metallic map's
+factor, the roughness map's range, the colour's tone) and counts the helmet's blown pixels on its own mask; writes
+metal_helmet2.json.
 """
 
 import json
@@ -44,6 +49,7 @@ POSES = (("idle01", "Sentinel_Idle_Shared", 1, CARRY, None), ("walk04", "Sentine
          ("melee05", "Sentinel_Melee", 5, MELEE, ("Sentinel_Shield_Held_Melee", "Sentinel_Shield_Held_Melee_Path")),
          ("melee11", "Sentinel_Melee", 11, MELEE, ("Sentinel_Shield_Held_Melee", "Sentinel_Shield_Held_Melee_Path")))
 PARTS = {"helmet": ((1.0, 0.0, 0.0), ("Sentinel_Helmet_Steel",)),
+         "look 2 helmet": ((0.0, 1.0, 1.0), ("faolan_helmet_steel",)),     # (pure colours: the mask is sRGB)
          "shield and quiver steel": ((0.0, 1.0, 0.0), ("Sentinel_Steel",)),
          "axe": ((0.0, 0.0, 1.0), ("sentinel_axe_steel",)),
          "mail and buckle": ((1.0, 1.0, 1.0), ("mail", "mail.001", "Plain pewter buckle")),
@@ -59,6 +65,15 @@ SWEEP = [{"Sentinel_Steel": (0.6, 0.5, 0.4), "sentinel_axe_steel": (0.9, 0.5, No
          {"Sentinel_Steel": (0.8, 0.5, 0.35), "sentinel_axe_steel": (0.9, 0.5, None)},
          {"Sentinel_Steel": (0.9, 0.6, 0.35), "sentinel_axe_steel": (0.9, 0.5, None)},
          {"Sentinel_Steel": (0.7, 0.55, 0.3), "sentinel_axe_steel": (0.9, 0.5, None)}]
+
+
+# Faolan's helmet (look 2): candidates for faolan_helmet.STEEL. Its own maps as they come are a polish: metallic about
+# 0.97, roughness 0.23 on average, a light grey (0.53 sRGB).
+HELMET2 = [{"metal": 1.0, "rough": (0.0, 1.0), "tone": 1.0},        # its own maps, unchanged
+           {"metal": 0.93, "rough": (0.30, 0.80), "tone": 1.0},
+           {"metal": 0.93, "rough": (0.45, 0.90), "tone": 1.0},
+           {"metal": 0.93, "rough": (0.45, 0.90), "tone": 0.8},
+           {"metal": 0.93, "rough": (0.55, 0.95), "tone": 1.0}]
 
 
 def pixels(path):
@@ -191,6 +206,31 @@ def main():
         ground.hide_render = True
     sg.dress()                                         # the kit, the helmet's steel and METAL
     rs.setup_lights(CFG, CFG["lighting"]["preset"])
+    if "helmet2" in sys.argv:                          # look 2: Faolan's helmet's steel
+        import faolan_helmet as fh
+        assert sg.LOOK == "2", "helmet2 needs SENTINEL_LOOK=2"
+        mat = bpy.data.materials["faolan_helmet_steel"]
+        out, masks = [], {}
+        for k, cand in enumerate(HELMET2):
+            fh.STEEL.clear()
+            fh.STEEL.update(cand)
+            fh.steel(mat)
+            rows = []
+            for tag, label, _facing in views():
+                if label not in ("idle01", "walk04"):
+                    continue
+                if tag not in masks:
+                    masks[tag] = mask(WORK / f"parts2_{tag}.png")
+                rs.setup_render(CFG, CFG["render"]["samples"])
+                rows.append(measure(render(WORK / f"helmet2_{k}_{tag}.png"), masks[tag]))
+            h = summary(rows)["look 2 helmet"]
+            px = [r["look 2 helmet"]["pixels"] for r in rows if "look 2 helmet" in r]
+            out.append({"candidate": {n: (list(v) if isinstance(v, tuple) else v) for n, v in cand.items()},
+                        "helmet": h, "helmet_pixels_per_view": [min(px), max(px)] if px else None})
+            print(f"## helmet2 {k} {cand}: {h['blown_total']} blown over {h['views']} views, largest cluster "
+                  f"{h['largest_cluster']}, brightest {h['brightest']}", flush=True)
+        (WORK / "metal_helmet2.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+        return
     if "sweep" in sys.argv:
         out = []
         for k, candidate in enumerate(SWEEP):
