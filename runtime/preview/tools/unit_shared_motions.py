@@ -52,7 +52,8 @@ UNIT_INPUTS = {"vanguard": ("art/vanguard/Vanguard_Actions.blend", "art/hoplite/
                             "art/vanguard/gear/bundle_socket.json", "art/vanguard/gear/idles.py",
                             "art/vanguard/gear/war_helmet.py", "art/vanguard/gear/war_helmet_fit.json",
                             "art/vanguard/gear/outfit_look.py", "art/vanguard/gear/scabbard.py",
-                            "art/vanguard/gear/scabbard_fit.json", "art/vanguard/gear/grip_socket.json"),
+                            "art/vanguard/gear/scabbard_fit.json", "art/vanguard/gear/grip_socket.json",
+                            "art/vanguard/gear/right_hold.py"),
                "sentinel": ("art/sentinel/Sentinel_Actions.blend", "art/shared_motions/data/dig_sentinel.json",
                             "art/sentinel/gear/sentinel_gear.py", "art/shared_gear/recurve_bow/recurve_bow.py")}
 
