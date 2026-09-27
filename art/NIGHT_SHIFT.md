@@ -20,6 +20,14 @@ me for review."
 
 | Agent | Writes only in | Work |
 |---|---|---|
+| **Evening, 2026-09-26 (from 18:40)** | | |
+| cavalry (Claude) | `art/cataphract/b3/` (not `melee/`, `deaths/`) | Cataphract walk, gallop, idle, celebrate |
+| cataphract-helper (Claude) | `art/cataphract/b3/melee/`, `art/cataphract/b3/deaths/` | Cataphract melee (mace and lance families) and deaths A/B |
+| hoplite-actions (Claude) | `art/icon_bearer/` (not `deaths/`) | Icon Bearer walk, run, idle, blessing (done) |
+| icon-helper (Claude) | `art/icon_bearer/deaths/` | Icon Bearer deaths |
+| carrier-measure (Claude) | new files only: `runtime/preview/tools/unit_*.py`, `runtime/preview/INTEGRATION_CLAUDE_UNITS.md`, git-ignored `runtime/preview/out/identity_units/` | Preview atlases for the Varangian, Cataphract and Icon Bearer; Sol owns the existing `runtime/preview/` files |
+| units-runtime (Claude) | `runtime/units/` (new, separate plugin `ByzantineUnits`) | Exact-identity editor buttons and private art for Claude's six units; reads `runtime/preview/` only, never edits it |
+| **Night, 2026-09-26 (finished)** | | |
 | hoplite-actions (Claude) | `art/hoplite/actions/` | Hoplite revisions |
 | cavalry (Claude) | `art/horse/`, `art/border_rider/`, `art/sentinel/b3/` | Horse for the Cataphract and Border Rider, then the Border Rider; then the Border Rider bow fixes; then the Sentinel's shot redone in `art/sentinel/b3/` (Sol's first pass stays) |
 | carrier-measure (Claude) | `art/preview/`, `runtime/preview/` | In-game preview of the animations |
