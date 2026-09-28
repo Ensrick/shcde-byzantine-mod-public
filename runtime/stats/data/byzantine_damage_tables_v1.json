@@ -1,0 +1,3373 @@
+{
+  "schema": "byzantine.damage_tables/1",
+  "status": "source-only first QA proposal; not installed",
+  "matrixOrientation": "rows=defenders; columns=melee attackers, projectile types, or fire sources",
+  "source": {
+    "policyFile": "damage_policy_v1.json",
+    "policySha256": "589d2faac31e87670eedd2176ac5fec69da6cd9dc1683ef756ea399fdce0b83f",
+    "meleeFile": "CrusaderDETweaker_MeleeDamage.csv",
+    "meleeSha256": "10ece1bc0cc9c39f7fc3246c10e1e2b13152ea0a4ddaa6db456b2475ff8d110d",
+    "rangedFile": "CrusaderDETweaker_RangedDamage.csv",
+    "rangedSha256": "6bc0e5650d346449d6a02ed39daf94968d3870e6bae771a9d787a07c0a40c591",
+    "fireFile": "CrusaderDETweaker_UnitFireDamage.csv",
+    "fireSha256": "41fff8fb75305c8482588687798a72304dfa51b61ae424a0d1b3bb3f054083fb",
+    "defenderCount": 80,
+    "meleeAttackerCount": 36,
+    "projectileCount": 4,
+    "fireSourceCount": 1
+  },
+  "units": [
+    {
+      "identity": "byzantine:hoplite",
+      "carrier": "CHIMP_TYPE_PIKEMAN",
+      "status": "first_qa_proposal",
+      "stockBaseline": {
+        "carrier": "CHIMP_TYPE_PIKEMAN",
+        "meleeGiven": [
+          {
+            "defender": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BALLISTA",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 40
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 40
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARCHER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARMOURER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BAKER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BALLISTA",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BATTERING_RAM",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 30
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BREWER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_CAMEL",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_CATAPULT",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_CHICKEN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_COW",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_CROCODILE",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_CROW",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_DEER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_DOG",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_DRUNKARD",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ENGINEER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_APPLE",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_CATTLE",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_HOPS",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_WHEAT",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREEATER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_FLETCHER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_GOAT",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_HEALER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_HUNTER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_HYENA",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_INNKEEPER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_JESTER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_JUGGLER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_KNIGHT",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_LADDERMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LADY",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_LION",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_LORD",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_MACEMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_MANGONEL",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_MILLER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER1",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER2",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_MONK",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_PEASANT",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_PIKEMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_PITCHMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_POLETURNER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_PRIEST",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_OX",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_RABBIT",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_SEAGULL",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_SIEGE_TOWER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_SPEARMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_TANNER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER_HORSE",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_TREBUCHET",
+            "damage": 12
+          },
+          {
+            "defender": "CHIMP_TYPE_TUNNELER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_WAR_DOG",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_XBOWMAN",
+            "damage": 20
+          }
+        ],
+        "meleeTaken": [
+          {
+            "attacker": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARCHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_DOG",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HUNTER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_KNIGHT",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_LORD",
+            "damage": 150
+          },
+          {
+            "attacker": "CHIMP_TYPE_MACEMAN",
+            "damage": 75
+          },
+          {
+            "attacker": "CHIMP_TYPE_MONK",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_PIKEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SPEARMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_TUNNELER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_WAR_DOG",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_XBOWMAN",
+            "damage": 10
+          }
+        ],
+        "rangedGiven": null,
+        "rangedTaken": [
+          {
+            "projectile": "Arrow",
+            "damage": 1000
+          },
+          {
+            "projectile": "Bolt",
+            "damage": 3000
+          },
+          {
+            "projectile": "Slinger",
+            "damage": 500
+          },
+          {
+            "projectile": "Javelin",
+            "damage": 1500
+          }
+        ],
+        "fireTaken": [
+          {
+            "source": "Fire",
+            "damage": 100
+          }
+        ]
+      },
+      "proposal": {
+        "health": 20000,
+        "damageGiven": {
+          "kind": "melee",
+          "onlyWhenAttackerIdentityIs": "byzantine:hoplite",
+          "referenceAttackerColumn": "CHIMP_TYPE_SPEARMAN",
+          "perDefender": [
+            {
+              "defender": "CHIMP_TYPE_ARAB_ASSASIN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ARAB_BALLISTA",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ARAB_BOW",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ARAB_GRENADIER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ARAB_SLAVE",
+              "damage": 40
+            },
+            {
+              "defender": "CHIMP_TYPE_ARAB_SLINGER",
+              "damage": 30
+            },
+            {
+              "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ARCHER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ARMOURER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BAKER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BALLISTA",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BATTERING_RAM",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+              "damage": 30
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
+              "damage": 50
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BLACKSMITH",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_BREWER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_CAMEL",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_CATAPULT",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_CHICKEN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_COW",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_CROCODILE",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_CROW",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_DEER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_DOG",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_DRUNKARD",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_ENGINEER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_FARMER_APPLE",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_FARMER_CATTLE",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_FARMER_HOPS",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_FARMER_WHEAT",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_FIREEATER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_FIREMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_FLETCHER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_GOAT",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_HEALER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_HUNTER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_HYENA",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_INNKEEPER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_JESTER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_JUGGLER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_KNIGHT",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_LADDERMAN",
+              "damage": 100
+            },
+            {
+              "defender": "CHIMP_TYPE_LADY",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_LION",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_LORD",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_MACEMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_MANGONEL",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_MILLER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_MINER1",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_MINER2",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_MONK",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_PEASANT",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_PIKEMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_PITCHMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_POLETURNER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_PRIEST",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_QUARRY_GRUNT",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_QUARRY_MASON",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_QUARRY_OX",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_RABBIT",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_SEAGULL",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_SIEGE_TOWER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_SPEARMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_SWORDSMAN",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_TANNER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_TRADER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_TRADER_HORSE",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_TREBUCHET",
+              "damage": 6
+            },
+            {
+              "defender": "CHIMP_TYPE_TUNNELER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_WAR_DOG",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_WOODCUTTER",
+              "damage": 20
+            },
+            {
+              "defender": "CHIMP_TYPE_XBOWMAN",
+              "damage": 20
+            }
+          ]
+        },
+        "rangedDamageGiven": null,
+        "rangedCadenceTarget": null,
+        "damageTaken": {
+          "melee": {
+            "onlyWhenDefenderIdentityIs": "byzantine:hoplite",
+            "referenceDefenderRow": "CHIMP_TYPE_PIKEMAN",
+            "perAttacker": [
+              {
+                "attacker": "CHIMP_TYPE_ARAB_ASSASIN",
+                "damage": 80
+              },
+              {
+                "attacker": "CHIMP_TYPE_ARAB_BOW",
+                "damage": 15
+              },
+              {
+                "attacker": "CHIMP_TYPE_ARAB_GRENADIER",
+                "damage": 15
+              },
+              {
+                "attacker": "CHIMP_TYPE_ARAB_HORSEMAN",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_ARAB_SLAVE",
+                "damage": 10
+              },
+              {
+                "attacker": "CHIMP_TYPE_ARAB_SLINGER",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_ARAB_SWORDSMAN",
+                "damage": 100
+              },
+              {
+                "attacker": "CHIMP_TYPE_ARCHER",
+                "damage": 10
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+                "damage": 10
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+                "damage": 40
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+                "damage": 40
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+                "damage": 10
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_HEALER",
+                "damage": 10
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+                "damage": 40
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_SAPPER",
+                "damage": 25
+              },
+              {
+                "attacker": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+                "damage": 15
+              },
+              {
+                "attacker": "CHIMP_TYPE_BLACKSMITH",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_CAMEL",
+                "damage": 100
+              },
+              {
+                "attacker": "CHIMP_TYPE_CROCODILE",
+                "damage": 100
+              },
+              {
+                "attacker": "CHIMP_TYPE_DOG",
+                "damage": 10
+              },
+              {
+                "attacker": "CHIMP_TYPE_HUNTER",
+                "damage": 10
+              },
+              {
+                "attacker": "CHIMP_TYPE_HYENA",
+                "damage": 100
+              },
+              {
+                "attacker": "CHIMP_TYPE_KNIGHT",
+                "damage": 80
+              },
+              {
+                "attacker": "CHIMP_TYPE_LION",
+                "damage": 100
+              },
+              {
+                "attacker": "CHIMP_TYPE_LORD",
+                "damage": 150
+              },
+              {
+                "attacker": "CHIMP_TYPE_MACEMAN",
+                "damage": 75
+              },
+              {
+                "attacker": "CHIMP_TYPE_MONK",
+                "damage": 50
+              },
+              {
+                "attacker": "CHIMP_TYPE_PIKEMAN",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_QUARRY_GRUNT",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_QUARRY_MASON",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_SPEARMAN",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_SWORDSMAN",
+                "damage": 100
+              },
+              {
+                "attacker": "CHIMP_TYPE_TUNNELER",
+                "damage": 25
+              },
+              {
+                "attacker": "CHIMP_TYPE_WAR_DOG",
+                "damage": 50
+              },
+              {
+                "attacker": "CHIMP_TYPE_WOODCUTTER",
+                "damage": 20
+              },
+              {
+                "attacker": "CHIMP_TYPE_XBOWMAN",
+                "damage": 10
+              }
+            ]
+          },
+          "ranged": {
+            "onlyWhenDefenderIdentityIs": "byzantine:hoplite",
+            "referenceDefenderRow": "CHIMP_TYPE_PIKEMAN",
+            "perProjectile": [
+              {
+                "projectile": "Arrow",
+                "carrierDamage": 1000,
+                "proposedDamage": 1100
+              },
+              {
+                "projectile": "Bolt",
+                "carrierDamage": 3000,
+                "proposedDamage": 1450
+              },
+              {
+                "projectile": "Slinger",
+                "carrierDamage": 500,
+                "proposedDamage": 500
+              },
+              {
+                "projectile": "Javelin",
+                "carrierDamage": 1500,
+                "proposedDamage": 1500
+              }
+            ]
+          },
+          "fire": {
+            "onlyWhenDefenderIdentityIs": "byzantine:hoplite",
+            "referenceDefenderRow": "CHIMP_TYPE_PIKEMAN",
+            "status": "pending_balance",
+            "perSource": [
+              {
+                "source": "Fire",
+                "carrierDamage": 100,
+                "proposedDamage": null
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "identity": "byzantine:sentinel",
+      "carrier": "CHIMP_TYPE_ARCHER",
+      "status": "pending_balance",
+      "stockBaseline": {
+        "carrier": "CHIMP_TYPE_ARCHER",
+        "meleeGiven": [
+          {
+            "defender": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BALLISTA",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ARCHER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ARMOURER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BAKER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BALLISTA",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BATTERING_RAM",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 20
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_BREWER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_CAMEL",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_CATAPULT",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_CHICKEN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_COW",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_CROCODILE",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_CROW",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_DEER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_DOG",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_DRUNKARD",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_ENGINEER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_APPLE",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_CATTLE",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_HOPS",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_WHEAT",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREEATER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_FLETCHER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_GOAT",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_HEALER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_HUNTER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_HYENA",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_INNKEEPER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_JESTER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_JUGGLER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_KNIGHT",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_LADDERMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_LADY",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_LION",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_LORD",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_MACEMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_MANGONEL",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_MILLER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER1",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER2",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_MONK",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_PEASANT",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_PIKEMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_PITCHMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_POLETURNER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_PRIEST",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_OX",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_RABBIT",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_SEAGULL",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_SIEGE_TOWER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_SPEARMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_TANNER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER_HORSE",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_TREBUCHET",
+            "damage": 2
+          },
+          {
+            "defender": "CHIMP_TYPE_TUNNELER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_WAR_DOG",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 10
+          },
+          {
+            "defender": "CHIMP_TYPE_XBOWMAN",
+            "damage": 10
+          }
+        ],
+        "meleeTaken": [
+          {
+            "attacker": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARCHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_DOG",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HUNTER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_KNIGHT",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_LORD",
+            "damage": 150
+          },
+          {
+            "attacker": "CHIMP_TYPE_MACEMAN",
+            "damage": 75
+          },
+          {
+            "attacker": "CHIMP_TYPE_MONK",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_PIKEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SPEARMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_TUNNELER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_WAR_DOG",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_XBOWMAN",
+            "damage": 10
+          }
+        ],
+        "rangedGiven": [
+          {
+            "defender": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 1500
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BALLISTA",
+            "damage": 500
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 2000
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 1250
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 1250
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 7000
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 4000
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 300
+          },
+          {
+            "defender": "CHIMP_TYPE_ARCHER",
+            "damage": 2000
+          },
+          {
+            "defender": "CHIMP_TYPE_ARMOURER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_BAKER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_BALLISTA",
+            "damage": 2000
+          },
+          {
+            "defender": "CHIMP_TYPE_BATTERING_RAM",
+            "damage": 3000
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 1250
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 1250
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 1800
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 600
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 6000
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 250
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 1800
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 2500
+          },
+          {
+            "defender": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_BREWER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_CAMEL",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_CATAPULT",
+            "damage": 300
+          },
+          {
+            "defender": "CHIMP_TYPE_CHICKEN",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_COW",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_CROCODILE",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_CROW",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_DEER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_DOG",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_DRUNKARD",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_ENGINEER",
+            "damage": 2000
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_APPLE",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_CATTLE",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_HOPS",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_WHEAT",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREEATER",
+            "damage": 150000
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREMAN",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_FLETCHER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_GOAT",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_HEALER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_HUNTER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_HYENA",
+            "damage": 4000
+          },
+          {
+            "defender": "CHIMP_TYPE_INNKEEPER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_JESTER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_JUGGLER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_KNIGHT",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_LADDERMAN",
+            "damage": 1000
+          },
+          {
+            "defender": "CHIMP_TYPE_LADY",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_LION",
+            "damage": 4000
+          },
+          {
+            "defender": "CHIMP_TYPE_LORD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MACEMAN",
+            "damage": 1000
+          },
+          {
+            "defender": "CHIMP_TYPE_MANGONEL",
+            "damage": 1200
+          },
+          {
+            "defender": "CHIMP_TYPE_MILLER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER1",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER2",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_MONK",
+            "damage": 4000
+          },
+          {
+            "defender": "CHIMP_TYPE_PEASANT",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_PIKEMAN",
+            "damage": 1000
+          },
+          {
+            "defender": "CHIMP_TYPE_PITCHMAN",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_POLETURNER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_PRIEST",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_OX",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_RABBIT",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_SEAGULL",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_SIEGE_TOWER",
+            "damage": 3000
+          },
+          {
+            "defender": "CHIMP_TYPE_SPEARMAN",
+            "damage": 3500
+          },
+          {
+            "defender": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_TANNER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER_HORSE",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_TREBUCHET",
+            "damage": 200
+          },
+          {
+            "defender": "CHIMP_TYPE_TUNNELER",
+            "damage": 5000
+          },
+          {
+            "defender": "CHIMP_TYPE_WAR_DOG",
+            "damage": 4000
+          },
+          {
+            "defender": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 15000
+          },
+          {
+            "defender": "CHIMP_TYPE_XBOWMAN",
+            "damage": 1500
+          }
+        ],
+        "rangedTaken": [
+          {
+            "projectile": "Arrow",
+            "damage": 2000
+          },
+          {
+            "projectile": "Bolt",
+            "damage": 15000
+          },
+          {
+            "projectile": "Slinger",
+            "damage": 1000
+          },
+          {
+            "projectile": "Javelin",
+            "damage": 4000
+          }
+        ],
+        "fireTaken": [
+          {
+            "source": "Fire",
+            "damage": 100
+          }
+        ]
+      },
+      "proposal": null
+    },
+    {
+      "identity": "byzantine:varangian:danish_axe",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "pending_balance",
+      "stockBaseline": {
+        "carrier": "CHIMP_TYPE_SWORDSMAN",
+        "meleeGiven": [
+          {
+            "defender": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BALLISTA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 200
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARCHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARMOURER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BAKER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BALLISTA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BATTERING_RAM",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 200
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BREWER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CATAPULT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CHICKEN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_COW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CROW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DEER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DOG",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DRUNKARD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ENGINEER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_APPLE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_CATTLE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_HOPS",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_WHEAT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREEATER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FLETCHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_GOAT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HEALER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HUNTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_INNKEEPER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_JESTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_JUGGLER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_KNIGHT",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_LADDERMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LADY",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LORD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MACEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MANGONEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MILLER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER1",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER2",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MONK",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PEASANT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PIKEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PITCHMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_POLETURNER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PRIEST",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_OX",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_RABBIT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SEAGULL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SIEGE_TOWER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SPEARMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_TANNER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER_HORSE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TREBUCHET",
+            "damage": 40
+          },
+          {
+            "defender": "CHIMP_TYPE_TUNNELER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_WAR_DOG",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_XBOWMAN",
+            "damage": 100
+          }
+        ],
+        "meleeTaken": [
+          {
+            "attacker": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARCHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_DOG",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HUNTER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_KNIGHT",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_LORD",
+            "damage": 150
+          },
+          {
+            "attacker": "CHIMP_TYPE_MACEMAN",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_MONK",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_PIKEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SPEARMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_TUNNELER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_WAR_DOG",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_XBOWMAN",
+            "damage": 10
+          }
+        ],
+        "rangedGiven": null,
+        "rangedTaken": [
+          {
+            "projectile": "Arrow",
+            "damage": 150
+          },
+          {
+            "projectile": "Bolt",
+            "damage": 2200
+          },
+          {
+            "projectile": "Slinger",
+            "damage": 150
+          },
+          {
+            "projectile": "Javelin",
+            "damage": 200
+          }
+        ],
+        "fireTaken": [
+          {
+            "source": "Fire",
+            "damage": 100
+          }
+        ]
+      },
+      "proposal": null
+    },
+    {
+      "identity": "byzantine:varangian:sword_shield",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "pending_balance",
+      "stockBaseline": {
+        "carrier": "CHIMP_TYPE_SWORDSMAN",
+        "meleeGiven": [
+          {
+            "defender": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BALLISTA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 200
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARCHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARMOURER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BAKER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BALLISTA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BATTERING_RAM",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 200
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BREWER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CATAPULT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CHICKEN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_COW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CROW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DEER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DOG",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DRUNKARD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ENGINEER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_APPLE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_CATTLE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_HOPS",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_WHEAT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREEATER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FLETCHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_GOAT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HEALER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HUNTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_INNKEEPER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_JESTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_JUGGLER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_KNIGHT",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_LADDERMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LADY",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LORD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MACEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MANGONEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MILLER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER1",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER2",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MONK",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PEASANT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PIKEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PITCHMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_POLETURNER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PRIEST",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_OX",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_RABBIT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SEAGULL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SIEGE_TOWER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SPEARMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_TANNER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER_HORSE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TREBUCHET",
+            "damage": 40
+          },
+          {
+            "defender": "CHIMP_TYPE_TUNNELER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_WAR_DOG",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_XBOWMAN",
+            "damage": 100
+          }
+        ],
+        "meleeTaken": [
+          {
+            "attacker": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARCHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_DOG",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HUNTER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_KNIGHT",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_LORD",
+            "damage": 150
+          },
+          {
+            "attacker": "CHIMP_TYPE_MACEMAN",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_MONK",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_PIKEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SPEARMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_TUNNELER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_WAR_DOG",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_XBOWMAN",
+            "damage": 10
+          }
+        ],
+        "rangedGiven": null,
+        "rangedTaken": [
+          {
+            "projectile": "Arrow",
+            "damage": 150
+          },
+          {
+            "projectile": "Bolt",
+            "damage": 2200
+          },
+          {
+            "projectile": "Slinger",
+            "damage": 150
+          },
+          {
+            "projectile": "Javelin",
+            "damage": 200
+          }
+        ],
+        "fireTaken": [
+          {
+            "source": "Fire",
+            "damage": 100
+          }
+        ]
+      },
+      "proposal": null
+    },
+    {
+      "identity": "byzantine:varangian:one_hand_axe",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "pending_balance",
+      "stockBaseline": {
+        "carrier": "CHIMP_TYPE_SWORDSMAN",
+        "meleeGiven": [
+          {
+            "defender": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BALLISTA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 200
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARCHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ARMOURER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BAKER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BALLISTA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BATTERING_RAM",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 150
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 200
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_BREWER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CATAPULT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CHICKEN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_COW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_CROW",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DEER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DOG",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_DRUNKARD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_ENGINEER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_APPLE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_CATTLE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_HOPS",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FARMER_WHEAT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREEATER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FIREMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_FLETCHER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_GOAT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HEALER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HUNTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_INNKEEPER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_JESTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_JUGGLER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_KNIGHT",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_LADDERMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LADY",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_LORD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MACEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MANGONEL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MILLER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER1",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MINER2",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_MONK",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PEASANT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PIKEMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PITCHMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_POLETURNER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_PRIEST",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_QUARRY_OX",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_RABBIT",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SEAGULL",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SIEGE_TOWER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SPEARMAN",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "defender": "CHIMP_TYPE_TANNER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TRADER_HORSE",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_TREBUCHET",
+            "damage": 40
+          },
+          {
+            "defender": "CHIMP_TYPE_TUNNELER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_WAR_DOG",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 100
+          },
+          {
+            "defender": "CHIMP_TYPE_XBOWMAN",
+            "damage": 100
+          }
+        ],
+        "meleeTaken": [
+          {
+            "attacker": "CHIMP_TYPE_ARAB_ASSASIN",
+            "damage": 80
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_BOW",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_GRENADIER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_HORSEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLAVE",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SLINGER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARAB_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_ARCHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_EUNUCH",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEALER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
+            "damage": 40
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SAPPER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+            "damage": 15
+          },
+          {
+            "attacker": "CHIMP_TYPE_BLACKSMITH",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_CAMEL",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_CROCODILE",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_DOG",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HUNTER",
+            "damage": 10
+          },
+          {
+            "attacker": "CHIMP_TYPE_HYENA",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_KNIGHT",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_LION",
+            "damage": 100
+          },
+          {
+            "attacker": "CHIMP_TYPE_LORD",
+            "damage": 150
+          },
+          {
+            "attacker": "CHIMP_TYPE_MACEMAN",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_MONK",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_PIKEMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_GRUNT",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_QUARRY_MASON",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SPEARMAN",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_SWORDSMAN",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_TUNNELER",
+            "damage": 25
+          },
+          {
+            "attacker": "CHIMP_TYPE_WAR_DOG",
+            "damage": 50
+          },
+          {
+            "attacker": "CHIMP_TYPE_WOODCUTTER",
+            "damage": 20
+          },
+          {
+            "attacker": "CHIMP_TYPE_XBOWMAN",
+            "damage": 10
+          }
+        ],
+        "rangedGiven": null,
+        "rangedTaken": [
+          {
+            "projectile": "Arrow",
+            "damage": 150
+          },
+          {
+            "projectile": "Bolt",
+            "damage": 2200
+          },
+          {
+            "projectile": "Slinger",
+            "damage": 150
+          },
+          {
+            "projectile": "Javelin",
+            "damage": 200
+          }
+        ],
+        "fireTaken": [
+          {
+            "source": "Fire",
+            "damage": 100
+          }
+        ]
+      },
+      "proposal": null
+    }
+  ]
+}

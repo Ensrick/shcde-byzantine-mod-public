@@ -1,0 +1,85 @@
+{
+  "schema": "byzantine.damage_policy/1",
+  "status": "source-only; never apply to native carrier matrices",
+  "units": [
+    {
+      "identity": "byzantine:hoplite",
+      "carrier": "CHIMP_TYPE_PIKEMAN",
+      "status": "first_qa_proposal",
+      "health": 20000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_SPEARMAN",
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_PIKEMAN",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_PIKEMAN",
+      "rangedOverrides": {
+        "Arrow": 1100,
+        "Bolt": 1450
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_PIKEMAN",
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:sentinel",
+      "carrier": "CHIMP_TYPE_ARCHER",
+      "status": "pending_balance",
+      "stockRangedProjectile": "Arrow",
+      "health": null,
+      "meleeGivenReferenceAttacker": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": null,
+      "rangedTakenReferenceDefender": null,
+      "rangedOverrides": null,
+      "fireTakenReferenceDefender": null,
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:varangian:danish_axe",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "pending_balance",
+      "health": null,
+      "meleeGivenReferenceAttacker": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": null,
+      "rangedTakenReferenceDefender": null,
+      "rangedOverrides": null,
+      "fireTakenReferenceDefender": null,
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:varangian:sword_shield",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "pending_balance",
+      "health": null,
+      "meleeGivenReferenceAttacker": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": null,
+      "rangedTakenReferenceDefender": null,
+      "rangedOverrides": null,
+      "fireTakenReferenceDefender": null,
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:varangian:one_hand_axe",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "pending_balance",
+      "health": null,
+      "meleeGivenReferenceAttacker": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": null,
+      "rangedTakenReferenceDefender": null,
+      "rangedOverrides": null,
+      "fireTakenReferenceDefender": null,
+      "fireOverrides": null
+    }
+  ]
+}
