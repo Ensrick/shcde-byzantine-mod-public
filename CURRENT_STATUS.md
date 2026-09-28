@@ -41,6 +41,7 @@ The Preview receipt names source commit `a91ca7f` but also lists uncommitted Lor
 | Hoplite team color looked too bright and needed to be darker, closer to the vanilla Archer. | The approved darker art was restored at 18:51 after the 18:34 regression; it awaits a quick visual confirmation. |
 | The Border Rider had no shadow. | A shadowed atlas is installed; the author has not yet accepted its appearance in-game. |
 | The Varangian still played a Swordsman clank. | The old audio route had three native-matching bugs. A corrected DLL was installed at 17:51; the 17:53 startup log shows its clips loaded but contains no order-event result yet. |
+| Sentinel jog looks like repeated hopping. | Reported from the currently installed atlas. Foot-contact and vertical motion audit is underway; no jog correction is installed yet. |
 | Requested changes from yesterday and today are not appearing consistently. | Audit found a mix of installed but untested art, staged-only art, and stale handoff status. Do not mark a request done solely because its source file exists. |
 
 ## Current QA order

@@ -51,6 +51,7 @@ The 18:34 Preview reinstall installed a provisional new Border Rider horse but r
 | V-05 | Hold-fire command and cancel-javelin icon. | **Open** research/implementation. |
 | S-01 | Sentinel look 2: Faolan nasal helmet and leather skirt, chosen distinct shield, hip quiver, recurve bow, hand axe, steel sheen, and complete animation render. | **Staged/review**, not in installed atlas. |
 | S-02 | Sentinel ranged/melee projectile and action remaps, team color, combat stats, and voice. | **Open** gameplay and live QA. |
+| S-03 | Sentinel jog should read as a run, not repeated hops. | **Author-reported in-game; active.** Audit installed jog foot contact and vertical bounce, then correct only the relevant sprite sequence without changing travel speed or stock Archer art. |
 
 ## Cataphract and Varangian
 
