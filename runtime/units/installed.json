@@ -3,7 +3,7 @@
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.23",
-  "installedAt": "2026-09-27T17:51:55-05:00",
+  "installedAt": "2026-09-27T20:26:30-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
   "sourceCommit": "a77b4e461a54e3641c3194f289676639f5955e40",
@@ -136,26 +136,6 @@
       "path": "units\\Vanguard\\button.png",
       "sha256": "754143AD82E216A4857BE3E8DB59336F69EF3CA633151C7BA406F0EB17319D74",
       "bytes": 5493
-    },
-    {
-      "path": "units\\Sentinel\\body_archer\\page0.png",
-      "sha256": "FAB77A00295F48E0FC0165B4CC668B53AE50122C3FBEE406B39B3E9DC34E65BA",
-      "bytes": 13244923
-    },
-    {
-      "path": "units\\Sentinel\\body_archer\\page0_m.png",
-      "sha256": "60780AF208CA28C9D7DF68DFAB69AC4AC67283F6BA4D5F979F63BA73516C6253",
-      "bytes": 4465382
-    },
-    {
-      "path": "units\\Sentinel\\body_archer\\frames.tsv",
-      "sha256": "8D78E80D29F9DC0F38BC1921BAAE68FEBCE000A0EFDE29C6A66C19AF4DA29413",
-      "bytes": 93814
-    },
-    {
-      "path": "units\\Sentinel\\body_archer\\manifest.json",
-      "sha256": "3CB40960371573ACFF030300EBAA206B8A31F086ECAAFF4532ACADBA1D899737",
-      "bytes": 23651
     },
     {
       "path": "units\\Sentinel\\button.png",
@@ -661,6 +641,26 @@
       "path": "ArmorOrders.dat",
       "sha256": "A9810949B0B429620A0B6F332CB5DBE276F3D00DFDD1AF763AABB34D480A157B",
       "bytes": 2380892
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\frames.tsv",
+      "sha256": "369314EB2D4D0B1C8792164209787766DDE610A43DF2545017517FA8D9BBA912",
+      "bytes": 93718
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\manifest.json",
+      "sha256": "D1A609A849A871A7A9CD36090F9745A84D2E6B3E0D083C09252C67E16149692F",
+      "bytes": 1666
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\page0_m.png",
+      "sha256": "BE8B71C2B13DD3A2B2485895F4AA5AB6003ADD9B06A698DF10340C2ACDDB040D",
+      "bytes": 4357483
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\page0.png",
+      "sha256": "7BD84958523ED31FA669B2F7978B4C2F84C6F8A6C36C18339EF09E51DB4405D4",
+      "bytes": 12986839
     }
   ],
   "units": [
@@ -689,16 +689,16 @@
       "frames": 1623,
       "inBetweens": 256,
       "slots": "0-327, 384-718, 792-1751",
-      "blocks": "walk full; run full; draw full; aim, level full; release, level full; aim, up full; release, up full; aim, down full; release, down full; celebrate full; idle full; sit and rest full; melee full; climb full; fall from ladder full; dig/fill moat full; death, arrow full; death, forward full; death, backward full; team colour in 0 pixels",
-      "teamColour": "none (mask red zeroed)",
-      "from": "runtime\\preview\\out\\identity_units\\Sentinel\\body_archer",
+      "blocks": "Installed carrier coverage retained; only grounded jog slots 128-255 plus alternates changed",
+      "teamColour": "source mask red preserved",
+      "from": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\sentinel_grounded_candidate\\packed\\Sentinel\\body_archer",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Sentinel\\body_archer",
       "button": "runtime\\preview\\out\\identity_units\\Sentinel\\button.png",
       "unusedSources": [
         "runtime\\preview\\out\\units\\Sentinel\\body_archer"
       ],
-      "files": 5,
-      "megabytes": 17.0
+      "files": 4,
+      "megabytes": 16.6
     },
     {
       "unit": "FireSiphoner",
@@ -804,7 +804,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260927-175149-install",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260927-202629-unit-art",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
@@ -812,5 +812,19 @@
     "otherFilesCompared": 1317,
     "otherFilesChanged": []
   },
-  "gameStarted": false
+  "gameStarted": false,
+  "artUpdates": [
+    {
+      "at": "2026-09-27T20:26:30-05:00",
+      "unit": "Sentinel",
+      "loadout": "",
+      "atlas": "units\\Sentinel\\body_archer",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\sentinel_grounded_candidate\\packed\\Sentinel\\body_archer",
+      "sourceRecordSha256": null,
+      "candidateManifestSha256": "D1A609A849A871A7A9CD36090F9745A84D2E6B3E0D083C09252C67E16149692F",
+      "previousReceiptSha256": "7C4A77836560417ECF580855A62897CA8AF8319CDB4894C31C99364C7395F661",
+      "changedFiles": 4,
+      "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260927-202629-unit-art"
+    }
+  ]
 }

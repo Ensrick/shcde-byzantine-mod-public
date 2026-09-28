@@ -47,8 +47,10 @@ first, rebuild the jog from that look so the equipment does not pop on the run t
 pwsh -File runtime/units/install_unit_art.ps1 -Unit Sentinel -AtlasPath runtime/preview/out/sentinel_grounded_candidate/packed/Sentinel/body_archer -DryRun
 ```
 
-After the author has a chance to QA the separate jog change, run the same command without
-`-DryRun` only when the game is closed. Keep the Vanguard and Sentinel swaps separate.
+The Sentinel-only install completed at 20:26 on 2026-09-27 after a clean dry run. The
+installer verified all 128 plugin files, preserved 124 files outside the Sentinel atlas,
+and created backup `runtime/units/backups/20260927-202629-unit-art`. The new jog has not
+been loaded or accepted in game yet. Keep future Vanguard and Sentinel swaps separate.
 
 ## Varangian newer armor and helmet
 
