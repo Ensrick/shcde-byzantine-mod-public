@@ -1,15 +1,21 @@
-"""Varangian armour review (the author's stop gate before any re-render): nordwar's armour worn (gear/armour.py) on
-all three loadouts, rendered in Cycles with the sprite rig's lights and camera, as the in-game atlas renders them.
+"""Varangian armour review (the author's stop gate before any re-render): nordwar's armour without its helmet and
+mayconcorreia67's helmet worn (gear/armour.py) on all three loadouts, rendered in Cycles with the sprite rig's lights
+and camera, as the in-game atlas renders them.
 
   - each loadout's idle guard (phase 1) at game facings 3 (front), 1 (his right side) and 7 (back), 57.37 px/m,
     and the front as he looks now (his outfit, before the armour) beside it;
   - motion: the melee contact, the celebrate's peak and a death's end, one per loadout, 57.37 px/m;
   - a close-up of the sword-and-shield loadout's guard at 400 px/m, front and back;
-  - his face under the helmet: a close-up at FACE_PPM, front and three-quarter (game facing 2), and at game scale
-    (each loadout's guard, front and three-quarter), with its pixel place for the sheet's crop;
+  - his face under the helmet: a close-up at FACE_PPM, front and three-quarter (game facing 2), with the helmet's
+    mail aventail and without it, and at game scale (each loadout's guard, front and three-quarter), with its pixel
+    place for the sheet's crop;
   - his weapon hand and wrist at the vambrace's end, each loadout's guard from his right side, at HAND_PPM;
-  - for every game-scale frame a mask (the armour's helmet red, its torso green, its boots, splints and vambraces
-    blue, all else black; Workbench, flat colours, no antialiasing) for armour_review_sheet.py's blown-pixel count.
+  - the Danish axe's grips (b3/var_danish_grips.py's build in b3/_work/danish_grips, its axe with the longer round
+    grip): the idle guard now and new at facings 3, 1 and 7, both fists close at HAND_PPM, and the chop's and the
+    cut's key frames now and new (DANISH);
+  - for every armour frame at game scale a mask (the helmet's metal red, the armour's torso green, its boots,
+    splints and vambraces blue, all else black; Workbench, flat colours, no antialiasing) for
+    armour_review_sheet.py's blown-pixel count.
 Writes the renders and armour_review.json to art/varangian/_work/core/armour_review/; Varangian_Core.blend is
 opened read only, never saved.
 
@@ -49,8 +55,13 @@ MOTION = {"danish_axe": [("melee0", 7, 1), ("celebrate", 9, 3), ("deathA", 24, 3
 CLOSE = ("sword_shield_idle", 1, {"front": 3, "back": 7}, 400.0)
 FACE_PPM, FACE_VIEWS = 900.0, {"front": 3, "three-quarter": 2}
 HAND_PPM, HAND = 600.0, ("hand_r", 1)
-MASK_COLOURS = {"varangian_armour_helmet": (1.0, 0.0, 0.0, 1.0), "varangian_armour_torso": (0.0, 1.0, 0.0, 1.0),
-                "varangian_armour_bg": (0.0, 0.0, 1.0, 1.0)}
+MASK_COLOURS = {**{f"varangian_helmet_{p}": (1.0, 0.0, 0.0, 1.0) for p in ("steel", "silver", "gold", "mail")},
+                "varangian_armour_torso": (0.0, 1.0, 0.0, 1.0), "varangian_armour_bg": (0.0, 0.0, 1.0, 1.0)}
+# the Danish axe's new grips: the scratch build and its axe; the idle's facings; the chop's and the cut's keys
+DANISH = {"dir": REPO / "art" / "varangian" / "b3" / "_work" / "danish_grips", "facings": VIEWS,
+          "keys": [("melee0", 4, "chop loaded"), ("melee0", 7, "chop contact"), ("melee0", 9, "chop's end"),
+                   ("melee1", 4, "cut wound up"), ("melee1", 7, "cut contact"), ("melee1", 9, "cut's end")],
+          "key_facing": 1}
 CFG = json.loads((REPO / "art" / "hoplite" / "sprites" / "sprite_config.json").read_text(encoding="utf-8"))
 
 
@@ -108,6 +119,52 @@ def eye_centre():
     return p
 
 
+def danish_block(posing, scene, cam, sprite, rig, renders):
+    """The Danish axe's grips (DANISH), now and new: the idle guard (new: the B3 guard, which the idle takes as its
+    phase 1), both fists close from his right side, and the chop's and the cut's keys. The new ones pose from the
+    scratch build's B3 data and hold its axe (the round grip up to under the head)."""
+    new_b3 = json.loads((DANISH["dir"] / "data" / "danish_axe.json").read_text(encoding="utf-8"))
+    old_b3 = posing.b3["danish_axe"]
+    weapon = posing.kit["danish_axe"]["weapon"]
+    old_mesh = weapon.data
+    with bpy.data.libraries.load(str(DANISH["dir"] / "danish_axe.blend"), link=False) as (src, dst):
+        dst.meshes = list(src.meshes)
+    new_mesh = dst.meshes[0]
+
+    def shot(row, label, block, phase, facing, stem, target=None, ppm=None):
+        posing.pose(block, phase, False)
+        posing.face(block, facing)
+        bpy.context.view_layer.update()
+        if target is not None:
+            cam.cam.data.ortho_scale = max(cam.W, cam.H) / ppm
+            cam.cam.location = target() - cam.d * CFG["camera"]["distance_m"]
+            bpy.context.view_layer.update()
+        rs.setup_render(CFG, CFG["render"]["samples"])
+        scene.camera = cam.cam
+        renders.append({"row": row, "label": label, "block": block, "phase": phase, "facing": facing,
+                        "path": render(scene, OUT / f"{stem}.png"), "mask": None, "px_per_m": ppm or CFG["px_per_m"]})
+        cam.cam.location, cam.cam.data.ortho_scale = sprite["loc"], sprite["ortho"]
+
+    def fists():
+        pb, mw = rig.pose.bones, rig.matrix_world
+        return (mw @ pb["hand_l"].head + mw @ pb["hand_r"].head) / 2
+
+    try:
+        for which in ("now", "new"):
+            posing.b3["danish_axe"] = new_b3 if which == "new" else old_b3
+            weapon.data = new_mesh if which == "new" else old_mesh
+            guard = ("danish_axe_idle", 1) if which == "now" else ("danish_axe_melee0", 1)
+            for view, facing in DANISH["facings"].items():
+                shot("danish_guard", f"{which}, {view}", *guard, facing, f"danish_{which}_guard_f{facing}")
+            shot("danish_hands", which, *guard, 1, f"danish_{which}_fists_f1", fists, HAND_PPM)
+            for state, phase, name in DANISH["keys"]:
+                shot("danish_keys", f"{which}, {name}", f"danish_axe_{state}", phase, DANISH["key_facing"],
+                     f"danish_{which}_{state}_p{phase:02d}_f{DANISH['key_facing']}")
+    finally:
+        posing.b3["danish_axe"] = old_b3
+        weapon.data = old_mesh
+
+
 def main():
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -153,19 +210,25 @@ def main():
         renders.append(dict(s, path=render(scene, OUT / f"{stem}.png"), mask=mask, px_per_m=CFG["px_per_m"],
                             face_px=[round(float(v), 1) for v in face]))
         print(f"## {stem} ({time.time() - t0:.0f} s)", flush=True)
-    for view, facing in FACE_VIEWS.items():            # his face under the helmet, close
-        posing.pose("sword_shield_idle", 1, False)
-        posing.face("sword_shield_idle", facing)
-        bpy.context.view_layer.update()
-        e = eye_centre()
-        cam.cam.data.ortho_scale = max(cam.W, cam.H) / FACE_PPM
-        cam.cam.location = Vector((e[0], e[1], e[2] - 0.03)) - cam.d * CFG["camera"]["distance_m"]
-        bpy.context.view_layer.update()
-        rs.setup_render(CFG, CFG["render"]["samples"])
-        stem = f"face_sword_shield_idle_p01_f{facing}"
-        renders.append({"row": "face_close", "label": view, "block": "sword_shield_idle", "phase": 1,
-                        "facing": facing, "path": render(scene, OUT / f"{stem}.png"), "mask": None, "px_per_m": FACE_PPM})
-        cam.cam.location, cam.cam.data.ortho_scale = sprite["loc"], sprite["ortho"]
+    for aventail, tag in ((True, "with the mail aventail"), (False, "without the aventail")):
+        for obj in armour.aventail(objs):
+            obj.hide_render = not aventail
+        for view, facing in FACE_VIEWS.items():            # his face under the helmet, close
+            posing.pose("sword_shield_idle", 1, False)
+            posing.face("sword_shield_idle", facing)
+            bpy.context.view_layer.update()
+            e = eye_centre()
+            cam.cam.data.ortho_scale = max(cam.W, cam.H) / FACE_PPM
+            cam.cam.location = Vector((e[0], e[1], e[2] - 0.03)) - cam.d * CFG["camera"]["distance_m"]
+            bpy.context.view_layer.update()
+            rs.setup_render(CFG, CFG["render"]["samples"])
+            stem = f"face_sword_shield_idle_p01_f{facing}{'' if aventail else '_bare'}"
+            renders.append({"row": "face_close", "label": f"{view}, {tag}", "block": "sword_shield_idle", "phase": 1,
+                            "facing": facing, "path": render(scene, OUT / f"{stem}.png"), "mask": None,
+                            "px_per_m": FACE_PPM})
+            cam.cam.location, cam.cam.data.ortho_scale = sprite["loc"], sprite["ortho"]
+    for obj in armour.aventail(objs):
+        obj.hide_render = False
     rig = bpy.data.objects[armour.RIG]
     bone, facing = HAND
     for loadout in LOADOUTS:                            # his hand and wrist at the vambrace's end
@@ -181,6 +244,7 @@ def main():
                         "phase": 1, "facing": facing, "path": render(scene, OUT / f"{stem}.png"), "mask": None,
                         "px_per_m": HAND_PPM})
         cam.cam.location, cam.cam.data.ortho_scale = sprite["loc"], sprite["ortho"]
+    danish_block(posing, scene, cam, sprite, rig, renders)
     block, phase, facings, ppm = CLOSE
     for view, facing in facings.items():
         posing.pose(block, phase, False)
@@ -196,9 +260,13 @@ def main():
                         "path": render(scene, OUT / f"{stem}.png"), "mask": None, "px_per_m": ppm})
         cam.cam.location, cam.cam.data.ortho_scale = sprite["loc"], sprite["ortho"]
     info = json.loads((armour.PREPARED / f"{armour.KEY}.json").read_text(encoding="utf-8"))
+    helmet = json.loads((armour.PREPARED / f"{armour.HELMET}.json").read_text(encoding="utf-8"))
+    grips = json.loads((DANISH["dir"] / "data" / "danish_axe.json").read_text(encoding="utf-8"))["meta"]
     report = {"renders": renders, "sprite_lighting": lights, "samples": CFG["render"]["samples"],
-              "armour": {k: info[k] for k in ("source", "scale", "pieces")}, "body_shown": armour._WORN["shown"],
-              "throat": armour._WORN["throat_fit"]}
+              "armour": {k: info[k] for k in ("source", "scale", "pieces")},
+              "helmet": {k: helmet[k] for k in ("source", "fit", "aventail_blend", "parts")},
+              "danish_grips": {k: grips[k] for k in ("grips_by_key_m", "keys")},
+              "body_shown": armour._WORN["shown"], "throat": armour._WORN["throat_fit"]}
     (OUT / "armour_review.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     print("## wrote", OUT / "armour_review.json", f"({time.time() - t0:.0f} s)")
 

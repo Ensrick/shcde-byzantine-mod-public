@@ -19,7 +19,8 @@ Each applies once renders of it ship with the mod.
 | "Kite Shield / Каплевидный Щит" | mypPi (https://sketchfab.com/mypPi) | https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Vanguard's kite shield, rendered into the unit's sprites |
 | "Medieval mace, shield and helmet." | sheffrator (https://sketchfab.com/sheffrator) | https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Cataphract's helmet with its face mask and scale aventail, and his long teardrop shield, rendered into the unit's sprites |
 | "Basic Medieval Axe" | iedalton (https://sketchfab.com/iedalton) | https://sketchfab.com/3d-models/basic-medieval-axe-70cb38e6c10d492896218f0886dcd263 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Sentinel's hand axe, rendered into the unit's sprites |
-| "Viking lamellar armor" | nordwar (https://sketchfab.com/nordwar) | https://sketchfab.com/3d-models/viking-lamellar-armor-297c2536534c4045aa0be028d10d39d4 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's armour from head to toe on all three of his loadouts: helmet, lamellar coat, gambeson, trousers and boots, rendered into the unit's sprites |
+| "Viking lamellar armor" | nordwar (https://sketchfab.com/nordwar) | https://sketchfab.com/3d-models/viking-lamellar-armor-297c2536534c4045aa0be028d10d39d4 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's armour on all three of his loadouts, without its helmet: lamellar coat, gambeson, trousers and boots, rendered into the unit's sprites |
+| "Medieval Helmet" | mayconcorreia67 (https://www.cgtrader.com/designers/mayconcorreia67) | https://www.cgtrader.com/free-3d-models/military/armor/medieval-helmet-b68716a9-a16f-4c83-bc6f-3cd5588f147f | CGTrader Royalty Free License (No AI) | The Varangian's helmet on all three of his loadouts, rendered into the unit's sprites |
 
 Our changes to Cyril43's axe:
 - rescaled to 0.78 m;
@@ -89,18 +90,27 @@ Our changes to iedalton's axe:
 - its textures replaced by flat colours taken from them, with a steel sheen on the head.
 
 Our changes to nordwar's armour:
+- used without its helmet;
 - fitted to the Varangian limb by limb, each piece stretched or shortened along his bones to his proportions,
   and made to move with his skeleton in every animation;
 - its gloves left out: his own hands, in the gloves' leather colour, hold his weapons;
-- its helmet set on his own head, which shows inside it: made a little smaller and turned as his head is,
-  its eye holes on his eyes, its mail veil hanging to his collar;
-- its metal given our steel look: the helmet polished, the lamellar and the fittings softer;
+- its metal given our steel look: the lamellar and the fittings softer;
 - only its colour, metal, roughness and surface-detail textures kept, at a lower resolution.
+
+Our changes to mayconcorreia67's helmet:
+- made lighter for the sprites: its sculpted relief kept at a lower detail, and its 3,651 mail rings rebuilt
+  as simpler rings in the same places;
+- scaled to the Varangian's head and seated on it, its spectacle guard's eye holes on his eyes;
+- its mail aventail made to follow his head and settle on his shoulders, and eased outward where his chin
+  and neck met it;
+- its metal given our steel look: the bowl and the mail a lighter steel, the bands a softer silver, the guard
+  and its details a darker gold.
 
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
   rendered, and never used to train AI.
-- The javelin and the recurve bow are under the No AI variant. Our use fits it in the same way.
+- The javelin, the recurve bow and the Varangian's helmet are under the No AI variant. Our use fits it in
+  the same way.
 - The Magpie's Sketchfab Free Standard licence lets us use it in the game and in renders, and does not
   ask for credit.
 - The model files themselves are not part of this repository or of the mod. Only our renders of them

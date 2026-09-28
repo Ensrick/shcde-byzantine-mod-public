@@ -93,7 +93,7 @@ def body_through(objs):
     """His shown vertices that come out through the armour in the current pose, per body mesh and armour piece
     ("CC0_Head_Only/Helmet"); his whole body is evaluated, as the masks are off in the viewport, which the check
     uses."""
-    pieces = {o.name.replace("Varangian_Armour_", ""): tree_of([posed(o)]) for o in objs}
+    pieces = {o.name.replace("Varangian_Armour_", "").replace("Varangian_", ""): tree_of([posed(o)]) for o in objs}
     out = {}
     for name in armour._WORN["masked"]:
         if name in armour.EYES:
@@ -164,10 +164,14 @@ def main():
         keys = ("weapon_armour", "shield_armour", "shield_poke", "shield_poke_mm", "body_through")
         worst = {k: max(r[k] for r in rows) for k in keys}
         where = {k: [(r["phase"], r["alt"]) for r in rows if r[k]] for k in keys if k != "shield_poke_mm"}
+        face = [(r["phase"], r["alt"], sum(v for k, v in r["through_by"].items()
+                                          if k in ("CC0_Head_Only/Torso", "CC0_Head_Only/BG")))
+                for r in rows]
         report["blocks"][block] = {"frames": len(rows), "max": worst, "where": {k: v for k, v in where.items() if v},
                                    "poke_by": {k: v for r in rows for k, v in r["poke_by"].items()},
                                    "through_by": {k: max(r["through_by"].get(k, 0) for r in rows)
-                                                  for k in {k for r in rows for k in r["through_by"]}}}
+                                                  for k in {k for r in rows for k in r["through_by"]}},
+                                   "head_through_arm_armour_by_phase": [[p, alt, n] for p, alt, n in face if n]}
         print(f"## {block}: {worst} {report['blocks'][block]['where']} ({time.time() - t0:.0f} s)", flush=True)
     out = HERE / "armour_crossings.json"
     core.backup(out)

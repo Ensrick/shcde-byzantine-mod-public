@@ -28,7 +28,8 @@ roll kept on one side, TWIST_R); the right grips of L, F, W, S and T were found 
 (var_common.best_grip). In-betweens mix two keys with eased shares, the body a little ahead of the axe
 in the downswing and the cut; each is solved along the mixed haft line with both elbows held near
 where the two keys' arms, slerped, put them (POLE_HOLD), so no arm can flip. The axe is rigid in the
-right fist (its edge along the fist's front); the left fist holds it GRIP_GAP lower, near the butt.
+right fist (its edge along the fist's front); the left fist holds it lower: at the key's own grips on the
+haft if it has them, else at AXE's (GRIP_GAP lower, near the butt).
 
 Run from the repository root (add "lab" for the key poses only, "quick" for the checks only):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_varangian.blend \
@@ -60,6 +61,8 @@ GRIP_GAP = vc.AXE["grip_r"] - vc.AXE["grip_l"]
 # Key poses. body: var_common.Body.pose parameters. grip: the right fist's grip point from the right
 # shoulder joint (fwd, right, up; m). axis: the haft, butt to head; edge: where the blade faces (made
 # square to the haft); pole_r / pole_l: where each elbow prefers to point (all in the unit's own axes).
+# grips (optional): the left and right fists' places on the haft, m above the butt (else AXE's grip_l and
+# grip_r); an in-between slides them at the axe share.
 KEYS = {
     "G": {"body": {"pelvis": (0.0, 0.0, -0.03), "chest_yaw": 8.0, "chest_pitch": 3.0},
           "grip": (0.42, -0.06, -0.06), "axis": (0.45, 0.45, 0.77), "edge": (1.0, 0.0, 0.0),
@@ -119,11 +122,17 @@ vc.TWIST["weight"] = float(next((a.split("=")[1] for a in ARGS if a.startswith("
 
 # --------------------------------------------------------------------------- phase specs
 
+def grips_of(key):
+    """(left, right): the fists' places on the haft in a key pose, m above the butt."""
+    return tuple(KEYS[key].get("grips", (vc.AXE["grip_l"], vc.AXE["grip_r"])))
+
+
 def spec(entry):
     if len(entry) == 1:
         k = KEYS[entry[0]]
         return {"body": k["body"], "grip": uvec(*k["grip"]), "rot": vc.frame_q(k["axis"], k["edge"]),
-                "pole_r": uvec(*k["pole_r"]).normalized(), "pole_l": uvec(*k["pole_l"]).normalized()}
+                "pole_r": uvec(*k["pole_r"]).normalized(), "pole_l": uvec(*k["pole_l"]).normalized(),
+                "grips": grips_of(entry[0])}
     a, b, ta, tb = entry
     ka, kb = KEYS[a], KEYS[b]
     qa, qb = vc.frame_q(ka["axis"], ka["edge"]), vc.frame_q(kb["axis"], kb["edge"])
@@ -133,7 +142,7 @@ def spec(entry):
             "rot": qa.slerp(qb, ta),
             "pole_r": uvec(*ka["pole_r"]).normalized().lerp(uvec(*kb["pole_r"]).normalized(), ta).normalized(),
             "pole_l": uvec(*ka["pole_l"]).normalized().lerp(uvec(*kb["pole_l"]).normalized(), ta).normalized(),
-            **INBETWEEN}
+            "grips": tuple(x + (y - x) * ta for x, y in zip(grips_of(a), grips_of(b))), **INBETWEEN}
 
 
 # --------------------------------------------------------------------------- one phase
@@ -167,8 +176,9 @@ class Kit:
         return rig.matrix_world @ rig.pose.bones["spine_03"].matrix @ self.shield_local
 
     def build(self, s):
-        """Body, then the right arm on the haft line, then the left hand GRIP_GAP lower on it."""
+        """Body, then the right arm on the haft line, then the left hand lower on it (s["grips"])."""
         ctx = self.ctx
+        grip_l, grip_r = s["grips"]
         pose, leg_short = self.body.pose(s["body"])
         b1.apply_pose(ctx, pose)
         shoulder = ctx.rig.matrix_world @ ctx.rig.pose.bones["upperarm_r"].head
@@ -176,16 +186,16 @@ class Kit:
         rot = s["rot"].to_matrix()
         axis, edge = rot.col[2].normalized(), rot.col[1].normalized()
         pw = s.get("pole_weight", 0.15)
-        pose, rep_r, _axis = vc.hold_two_hand(ctx, pose, grip, axis, edge, s["pole_r"], s["pole_l"], GRIP_GAP,
-                                              reach=(-vc.AXE["grip_r"], vc.AXE["haft"] - vc.AXE["grip_r"]),
+        pose, rep_r, _axis = vc.hold_two_hand(ctx, pose, grip, axis, edge, s["pole_r"], s["pole_l"], grip_r - grip_l,
+                                              reach=(-grip_r, vc.AXE["haft"] - grip_r),
                                               window=s.get("window", 12.0), axis_weight=s.get("axis_weight", 0.6),
                                               pole_weight=pw, twist_r=TWIST_R)
         sock = vc.socket_world(ctx, "r")
         axis_got = sock.to_3x3().col[2].normalized()
         edge_got = vc.right_edge(ctx, axis_got)
-        butt = sock.translation - axis_got * vc.AXE["grip_r"]
+        butt = sock.translation - axis_got * grip_r
         axe = vc.haft_frame(butt, axis_got, edge_got)
-        left_at = butt + axis_got * vc.AXE["grip_l"]
+        left_at = butt + axis_got * grip_l
         rep_l = vc.hold_left(ctx, pose, left_at, axis_got, s["pole_l"], pole_weight=pw)
         pose = b1.capture(ctx.rig)
         sock_l = vc.socket_world(ctx, "l")
@@ -261,8 +271,9 @@ def search_keys(kit, names):
         b1.apply_pose(ctx, pose)
         shoulder = ctx.rig.matrix_world @ ctx.rig.pose.bones["upperarm_r"].head
         rot = s["rot"].to_matrix()
+        grip_l, grip_r = s["grips"]
         grip, cost, base = vc.best_grip(ctx, pose, shoulder + s["grip"], rot.col[2], rot.col[1], s["pole_r"], s["pole_l"],
-                                        GRIP_GAP, (-vc.AXE["grip_r"], vc.AXE["haft"] - vc.AXE["grip_r"]),
+                                        grip_r - grip_l, (-grip_r, vc.AXE["haft"] - grip_r),
                                         span=SPAN.get(k, 0.12), twist_r=TWIST_R)
         rel = tuple(round(v, 3) for v in vc.unit_of(grip - shoulder))
         print(f"## search {k}: grip {rel} cost {cost:.1f} (authored {base:.1f})")
@@ -377,7 +388,8 @@ def full(kit):
             print(f"## v{v} arms l", [(r["left"].get("swivel_deg"), r["left"].get("twist_deg")) for r in reps])
     if MODE == "quick":
         return
-    meta = {"base": vc.OUTFIT.name, "axe": vc.AXE, "grip_gap_m": GRIP_GAP, "shield": vc.SHIELD_BACK,
+    meta = {"base": vc.OUTFIT.name, "axe": vc.AXE, "grip_gap_m": GRIP_GAP,
+            "grips_by_key_m": {k: grips_of(k) for k in KEYS}, "shield": vc.SHIELD_BACK,
             "shield_centre_m": SHIELD_CENTRE, "shield_tilt_deg": SHIELD_TILT, "keys": KEYS,
             "phases": {str(v): [list(e) for e in PHASES[v]] for v in PHASES}, "names": NAMES,
             "carrier": {"state": 106, "variant_0": {"slots": SLOTS[0], "table": TABLES[0]},
@@ -410,8 +422,10 @@ def full(kit):
     notes = [f"Swordsman melee, 12 phases per variant, 3 updates per table entry (40 per second); the hit sound comes "
              f"at phase 7 in both. Variant 0 table {','.join(map(str, TABLES[0]))}; variant 1 "
              f"{','.join(map(str, TABLES[1]))}. The movie plays variant 0 then 1, twice, as a fight alternates them.",
-             f"Danish axe: haft {vc.AXE['haft']:.2f} m, crescent edge 0.30 m; left fist at the butt, right fist "
-             f"{GRIP_GAP:.2f} m above it. Both fists in the B3 power grip (the left mirrored): wrists at most "
+             f"Danish axe: haft {vc.AXE['haft']:.2f} m, crescent edge 0.30 m; the left and right fists "
+             f"{' / '.join(sorted({f'{l:.2f} and {r:.2f} m' for l, r in (grips_of(k) for k in KEYS)}))} above the "
+             f"butt (the guard: {grips_of('G')[0]:.2f} and {grips_of('G')[1]:.2f} m). Both fists in the B3 power grip "
+             f"(the left mirrored): wrists at most "
              f"{max(c0['wrist_deg_max'], c1['wrist_deg_max']):.1f} deg from straight (limit 8), knuckle rows "
              f"{max(c0['knuckle_deg_max'], c1['knuckle_deg_max']):.1f} deg off the haft. The blade's edge faces the "
              f"right fist's front, so it leads both blows.",
@@ -420,9 +434,9 @@ def full(kit):
     vc.write_manifest(STATE, "sheet", blocks, "Varangian B3, loadout 1: Danish axe two-handed, round shield on the back",
                    notes)
     vc.write_manifest(STATE, "hands", [hands], "Varangian B3, loadout 1: both fists on the Danish axe's haft",
-                   [f"Right fist {vc.AXE['grip_r']:.2f} m and left fist {vc.AXE['grip_l']:.2f} m above the butt "
-                    f"({GRIP_GAP:.2f} m apart), both the B3 power grip: pinky curled, knuckle row along the haft, "
-                    f"wrist straight."], per_row=5)
+                   [f"Right fist {grips_of('G')[1]:.2f} m and left fist {grips_of('G')[0]:.2f} m above the butt in "
+                    f"the guard ({grips_of('G')[1] - grips_of('G')[0]:.2f} m apart), both the B3 power grip: pinky "
+                    f"curled, knuckle row along the haft, wrist straight."], per_row=5)
     print("## movie", movie)
 
 

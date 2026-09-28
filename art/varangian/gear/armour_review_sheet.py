@@ -82,11 +82,29 @@ def main():
     hands = [r for r in renders if r["row"] == "hand_close"]
     rows.append({"label": ["his weapon hand", "and wrist", f"{hands[0]['px_per_m']:.0f} px/m"],
                  "paths": [r["path"] for r in hands], "labels": [r["label"] for r in hands], "scale": 1, "bg": "game"})
+    danish = []
+    for which in ("now", "new"):
+        guard = [r for r in renders if r["row"] == "danish_guard" and r["label"].startswith(which)]
+        danish.append({"label": ["Danish axe", f"guard, {which}", "57.37 px/m, 3x"], "paths": [crop(r) for r in guard],
+                       "labels": [r["label"] for r in guard], "scale": 3, "bg": "game"})
+    fists = [r for r in renders if r["row"] == "danish_hands"]
+    danish.append({"label": ["both fists", "from his right side", f"{fists[0]['px_per_m']:.0f} px/m"],
+                   "paths": [r["path"] for r in fists], "labels": [f"{r['label']}" for r in fists], "scale": 1,
+                   "bg": "game"})
+    for which in ("now", "new"):
+        keys = [r for r in renders if r["row"] == "danish_keys" and r["label"].startswith(which)]
+        danish.append({"label": ["chop and cut", f"key frames, {which}", "57.37 px/m, 3x"],
+                       "paths": [crop(r) for r in keys], "labels": [r["label"].split(", ", 1)[1] for r in keys],
+                       "scale": 3, "bg": "game"})
     src = rec["armour"]["source"]
     gloves = rec["armour"]["pieces"]["BG"]["gloves_left_out"]
-    fit = rec["armour"]["pieces"]["Helmet"]["fit"]
-    notes = [f"nordwar's \"{src['title']}\" ({src['licence']}, {src['url']}), fitted to the Varangian's rig on all "
-             f"three loadouts, rendered as the in-game atlas renders (Cycles, the sprite rig's lights and camera).",
+    helmet = rec["helmet"]
+    fit, hsrc = helmet["fit"], helmet["source"]
+    grips = rec["danish_grips"]["grips_by_key_m"]
+    notes = [f"nordwar's \"{src['title']}\" ({src['licence']}, {src['url']}), without its helmet, fitted to the "
+             f"Varangian's rig on all three loadouts.",
+             f"{hsrc['author']}'s \"{hsrc['title']}\" ({hsrc['licence']}, {hsrc['url']}), seated on his head.",
+             "Rendered as the in-game atlas renders them (Cycles, the sprite rig's lights and camera).",
              "Each armour piece follows his bones: its joints were matched to his, then it was skinned from his body.",
              "He wears it over his body: his own head, face, eyes and neck are inside the helmet and collar, and his "
              "body is hidden only where the armour covers it whole (torso, arms, legs), since it would come through "
@@ -94,20 +112,30 @@ def main():
              "Where the armour leaves a gap (his face, his neck and throat, his wrists) the camera sees him. His hands "
              f"stay, in the gloves' leather ({gloves['pieces']} glove pieces left out), so the grip on every haft is "
              "unchanged.",
-             f"The helmet is seated on his head: turned as his head is, its eye holes on his eyes, scaled "
-             f"{fit['scale']} of the armour's own and set {fit['guard_forward_m'] * 100:.1f} cm in front of his eye "
-             f"centres; {fit['head_points_through']} points of his head come through it. His model has no hair or "
-             "beard: a bald head with brows, all kept.",
-             "Metal from the armour's own metallic maps: helmet metallic 0.9, roughness 0.3; lamellar, splints and "
-             "boots' fittings metallic 0.6, roughness 0.45.",
-             "Blown pixels (a channel at 250 or more) at 57.37 px/m, all game-scale frames here: " + "; ".join(
+             f"The helmet is seated on his head: turned as his head is, its spectacle guard's eye holes on his eyes, "
+             f"set {fit['guard_forward_m'] * 100:.1f} cm in front of his eye centres; {fit['head_points_through']} "
+             "points of his head come through the bowl, bands or guard. Its mail aventail hangs from the brow band "
+             "over his mouth, chin and neck, as the model has it; the face rows show him with it and without it. His "
+             "model has no hair or beard: a bald head with brows, all kept.",
+             "Metal: the helmet (bowl, bands, gilt guard, mail) metallic 0.9, roughness 0.3, its colours toned until "
+             "only single pixels blow out; the armour's own metallic maps for the lamellar, splints and boots' "
+             "fittings, metallic 0.6, roughness 0.45.",
+             "Blown pixels (a channel at 250 or more) at 57.37 px/m, all armour frames at game scale here: " + "; ".join(
                  f"{p.replace('_', ' ')} {v['blown_px']} of {v['visible_px']} px (patches up to "
                  f"{v['largest_patch_px']} px)" for p, v in total.items()) + ".",
+             f"Danish axe, new grips (m above the butt, left and right fist): the guard {grips['G'][0]:.2f} and "
+             f"{grips['G'][1]:.2f}, held like a polearm, the upper fist close under the head; the chop and the cut "
+             f"{grips['C'][0]:.2f} and {grips['C'][1]:.2f} (now {0.045:.3f} and {0.275:.3f}: the left fist at the "
+             "butt). The hands slide along the haft between the guard and the blows. The haft is made round, 31 mm "
+             "across, up to 0.97 m, under the upper fist.",
              "The 'now' pictures show him as he looks in the current atlas, for comparison."]
-    sheet = {"title": "Varangian: nordwar's Viking lamellar armour, head to toe (review before any re-render)",
+    sheet = {"title": "Varangian: nordwar's lamellar armour and mayconcorreia67's helmet, and the Danish axe's grips "
+                      "(review before any re-render)",
              "notes": notes,
-             "blocks": [{"heading": "the armour on all three loadouts", "custom_rows": rows,
-                         "labels": max((r["labels"] for r in rows), key=len)}]}
+             "blocks": [{"heading": "the armour and helmet on all three loadouts", "custom_rows": rows,
+                         "labels": max((r["labels"] for r in rows), key=len)},
+                        {"heading": "the Danish axe's grips: now and new", "custom_rows": danish,
+                         "labels": max((r["labels"] for r in danish), key=len)}]}
     (WORK / "sheet.json").write_text(json.dumps(sheet, indent=1), encoding="utf-8")
     out = {"blown_threshold": BLOWN, "total": total, "measured": measured}
     (HERE / "armour_review.json").write_text(json.dumps(out, indent=1), encoding="utf-8")

@@ -1,13 +1,15 @@
 """The Varangian's armour: nordwar's "Viking lamellar armor" (Sketchfab, CC BY 4.0; gear/NOTES.md) prepared as his
-whole outfit, skinned to his rig, into the git-ignored gear/_source/prepared/varangian_armour.blend and its sidecar
-varangian_armour.json.
+outfit from the neck down, skinned to his rig, into the git-ignored gear/_source/prepared/varangian_armour.blend and
+its sidecar varangian_armour.json. Its helmet is left out (the author, 2026-09-27: "I only like the Nordwar Armor,
+not the helmet part anyway"); his helmet is its own gear model (prepare_helmet.py).
 
 The download is a static A-pose at 1/90 scale facing +Y: three meshes (Helmet, Torso, Gauntlets_Boots) with their
-albedo, metallic, roughness and normal maps. Run on art/varangian/Varangian_Core.blend (only read; never saved):
+albedo, metallic, roughness and normal maps; NAMES takes the Torso and Gauntlets_Boots. Run on
+art/varangian/Varangian_Core.blend (only read; never saved):
   1. The armour is scaled x90, turned to face -Y and set on his ground.
   2. Its joints (JOINTS_L, mirrored for the right; the spine, neck and head by height, HEIGHTS) give each of his
      bones a target frame: each bone turns onto the armour's limb and stretches along its own length only (the
-     head bone scales evenly, so the helmet keeps its shape). M_b maps the bone from his rest pose to the armour's.
+     head bone evenly). M_b maps the bone from his rest pose to the armour's.
   3. His body (rest pose) is skinned by those M_b into the armour's A-pose. Each armour vertex takes the weights of
      the nearest point of that posed body within its own limb (LIMBS: the limb of the nearest posed bone, so a
      vambrace hanging by the hip takes no weight from the hip), his hands left out; any hand or finger weight
@@ -18,19 +20,14 @@ albedo, metallic, roughness and normal maps. Run on art/varangian/Varangian_Core
   5. The gloves are left out (every Gauntlets_Boots piece centred past the wrist, along the forearm): their fingers
      are rigid and open, so they cannot take the B3 power grip. His own hands are shown instead, in the gloves'
      leather (gear/armour.py).
-  6. The helmet is seated on his own head (helmet_fit), which stays visible inside it: turned as his head is turned,
-     its spectacle guard's eye holes centred on his eyes, and scaled and moved (HELMET_SEARCH) until nothing of his
-     head, eyes or brows comes through the bowl, band or guard. The bowl, band and guard move rigidly with his head;
-     the mail veil hangs from them, blending down to the fit of the torso at its lower edge.
-Materials use the armour's own maps at MAP_PX: its metal (from its metallic map) is steel at the night's standard:
-the helmet METAL["Helmet"], the lamellar and splints METAL["Torso"] and METAL["BG"].
+Materials use the armour's own maps at MAP_PX: its metal (from its metallic map) is steel, the lamellar and splints
+at METAL["Torso"] and METAL["BG"].
 
   pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend \
        -Script art/varangian/gear/prepare_armour.py -Tag prepare_armour
 """
 
 import json
-import math
 import sys
 from pathlib import Path
 
@@ -74,20 +71,9 @@ BODY_ONLY_X = 0.17
 ARM_BONES = ("upperarm_", "lowerarm_")
 SMOOTH = (12, 0.5)                                           # weight smoothing: iterations, share
 MAP_PX = 1024
-# The helmet (armour frame, world z): its spectacle guard's eye-hole centres (from the guard's inner boundary loops),
-# the mail veil's pieces (the two big mail pieces: more vertices than this), and the heights the veil blends between
-# (rigid with the head above VEIL[0], the torso's fit at its lower edge VEIL[1])
-EYE_HOLES = ((-0.035, -0.127, 1.619), (0.035, -0.127, 1.619))
-MAIL_MIN = 150
-VEIL = (1.620, 1.453)
-HEAD_PARTS = ("CC0_Head_Only", "CC0_Eyes", "CC0_Eyebrows")
-# the helmet's seat, searched: even scale around the eyes' spacing; the guard's plane in front of his eye centres (m);
-# its height against his eyes (m)
-HELMET_SEARCH = {"scale": np.arange(0.90, 1.121, 0.01), "forward": np.arange(0.020, 0.0551, 0.005),
-                 "up": np.arange(-0.010, 0.0101, 0.005)}
 # (metallic where its metallic map is full, roughness there); elsewhere its own roughness map
-METAL = {"Helmet": (0.9, 0.3), "Torso": (0.6, 0.45), "BG": (0.6, 0.45)}
-NAMES = {"Helmet": "Helmet", "Torso": "Torso", "Gauntlets_Boots": "BG"}
+METAL = {"Torso": (0.6, 0.45), "BG": (0.6, 0.45)}
+NAMES = {"Torso": "Torso", "Gauntlets_Boots": "BG"}               # its Helmet mesh is left out
 
 
 def mirror(p, side):
@@ -299,86 +285,6 @@ def smooth(me, w, parts, pts):
     return w / np.maximum(w.sum(1, keepdims=True), 1e-9)
 
 
-def head_points(rig):
-    """His head, eyes and brows at rest (armature space), and his two eye centres."""
-    inv = np.array(rig.matrix_world.inverted())
-    out = {}
-    for name in HEAD_PARTS:
-        obj = bpy.data.objects[name]
-        co = mesh_co(obj.data)
-        m = inv @ np.array(obj.matrix_world)
-        out[name] = co @ m[:3, :3].T + m[:3, 3]
-    eyes = out["CC0_Eyes"]
-    mid = eyes[:, 0].mean()
-    return out, eyes[eyes[:, 0] > mid].mean(0), eyes[eyes[:, 0] <= mid].mean(0)
-
-
-def helmet_fit(rig, me, pts, parts, w, mats, names):
-    """The helmet seated on his head (step 6). pts: its vertices in the armour frame (world). Returns their rest
-    places (armature space), their weights and the fit."""
-    inv = np.array(rig.matrix_world.inverted())
-    pa = pts @ inv[:3, :3].T + inv[:3, 3]                                  # armature space
-    heads, eye_l, eye_r = head_points(rig)
-    eyes = (eye_l + eye_r) / 2
-    zax = rig.data.bones["Head"].matrix_local.to_3x3().col[2]              # his face's direction at rest
-    fwd = np.array([zax.x, zax.y, 0.0])
-    fwd /= np.linalg.norm(fwd)
-    yaw = math.atan2(fwd[0], -fwd[1])
-    turn = np.array(Matrix.Rotation(yaw, 3, "Z"))
-    up = np.array([0.0, 0.0, 1.0])
-    holes = np.array(EYE_HOLES).mean(0) @ inv[:3, :3].T + inv[:3, 3]
-    mail = [p for p in parts if len(p) > MAIL_MIN]
-    rigid = np.concatenate([p for p in parts if len(p) <= MAIL_MIN])
-    keep = np.zeros(len(pts), dtype=bool)
-    keep[rigid] = True
-    me.calc_loop_triangles()
-    tri = np.empty(len(me.loop_triangles) * 3, dtype=np.int64)
-    me.loop_triangles.foreach_get("vertices", tri)
-    tri = tri.reshape(-1, 3)
-    tri = tri[keep[tri].all(1)]
-    local = pa - holes                                                     # around the eye holes' midpoint
-    tree = BVHTree.FromPolygons(local.tolist(), tri.tolist(), all_triangles=True)
-    probe = np.vstack(list(heads.values()))
-    centre = heads["CC0_Head_Only"][heads["CC0_Head_Only"][:, 2] > eyes[2]].mean(0)
-
-    def pokes(s, d, h):
-        """His head's points that come out through the bowl, band or guard (rays from his skull's centre)."""
-        anchor = eyes + fwd * d + up * h
-        q = ((probe - anchor) @ turn) / s                                  # into the helmet's own frame
-        c = ((centre - anchor) @ turn) / s
-        n = 0
-        for p in q:
-            ray = p - c
-            dist = np.linalg.norm(ray)
-            hit = tree.ray_cast(Vector(c), Vector(ray / dist), dist)
-            if hit[0] is not None and hit[3] < dist - 0.001 / s:
-                n += 1
-        return n
-
-    s_eye = np.linalg.norm(eye_l - eye_r) / abs(EYE_HOLES[1][0] - EYE_HOLES[0][0])
-    trials = []
-    for s in HELMET_SEARCH["scale"]:
-        for d in HELMET_SEARCH["forward"]:
-            for h in HELMET_SEARCH["up"]:
-                trials.append((pokes(s, d, h), abs(s - s_eye), abs(d - 0.033), abs(h), float(s), float(d), float(h)))
-    trials.sort()
-    n, _ds, _dd, _dh, s, d, h = trials[0]
-    anchor = eyes + fwd * d + up * h
-    seat = anchor + (local * s) @ turn.T                                   # the rigid helmet, seated
-    rest = unskin(pts, w, mats)                                            # the torso's fit, for the veil's edge
-    t = np.clip((VEIL[0] - pts[:, 2]) / (VEIL[0] - VEIL[1]), 0.0, 1.0)
-    t[rigid] = 0.0
-    rest = (1 - t)[:, None] * seat + t[:, None] * rest
-    head = np.zeros(w.shape[1])
-    head[names.index("Head")] = 1.0
-    w = (1 - t)[:, None] * head + t[:, None] * w
-    fit = {"eye_centres": [np.round(eye_l, 4).tolist(), np.round(eye_r, 4).tolist()],
-           "face_yaw_deg": round(math.degrees(yaw), 2), "scale": round(s, 3), "scale_by_eye_spacing": round(s_eye, 3),
-           "guard_forward_m": round(d, 4), "up_m": round(h, 4), "head_points_through": n,
-           "mail_pieces": len(mail), "rigid_vertices": int(len(rigid))}
-    return rest, w / np.maximum(w.sum(1, keepdims=True), 1e-9), fit
-
-
 def packed(path, px, name, colour):
     img = bpy.data.images.load(str(path))
     img.colorspace_settings.name = colour
@@ -483,11 +389,7 @@ def main():
             info["gloves_left_out"] = {"pieces": len(gloves), "vertices": int(len(drop))}
         else:
             drop = np.array([], dtype=np.int64)
-        if part == "Helmet":                                   # seated on his own head (step 6)
-            rest, w, info["fit"] = helmet_fit(rig, me, pts, parts, w, mats, names)
-            print(f"## helmet fit {info['fit']}", flush=True)
-        else:
-            rest = unskin(pts, w, mats)
+        rest = unskin(pts, w, mats)
         me.vertices.foreach_set("co", rest.reshape(-1))
         me.update()
         obj = bpy.data.objects.new(f"Varangian_Armour_{part}", me)
@@ -509,9 +411,8 @@ def main():
         me["gear_title"], me["gear_author"], me["gear_licence"] = SOURCE["title"], SOURCE["author"], SOURCE["licence"]
         obj["gear_model"] = KEY
         info.update({"vertices": len(me.vertices), "faces": len(me.polygons), "look": look,
-                     "bones": sorted({names[b] for b in np.nonzero(w.sum(0) > 0)[0]})})
-        if part != "Helmet":                                   # the helmet has its own seat, not the round trip
-            info["round_trip_error_mm"] = round(float(np.abs(skin(rest, w, mats) - pts).max()) * 1000, 3)
+                     "bones": sorted({names[b] for b in np.nonzero(w.sum(0) > 0)[0]}),
+                     "round_trip_error_mm": round(float(np.abs(skin(rest, w, mats) - pts).max()) * 1000, 3)})
         report["pieces"][part] = info
         objs.append(obj)
         print(f"## {part}: {info}", flush=True)

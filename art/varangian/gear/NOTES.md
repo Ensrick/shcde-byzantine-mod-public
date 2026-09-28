@@ -358,7 +358,9 @@ The author: "All the troops helmets should look metallic, I see we haven't got t
 
 The author: "Well, I just downloaded something else actually that might work for the full body" / "I have a
 Viking lamellar armor" / "If we could use that, none if it's animated but it has all the equipment we'd need from
-head to tow" (DESIGN.md).
+head to tow" (DESIGN.md). Then, after the first sheet: "Ok, I'll find that Viking helmet if I can, because I only
+like the Nordwar Armor, not the helmet part anyway". Its helmet is left out; he wears mayconcorreia67's helmet
+(below).
 - **Source:** `viking-lamellar-armor.zip` (Downloads, 100.8 MB, SHA-256 `bed787be...4149`), unzipped to the
   git-ignored `_source/nordwar_armour/`.
   - Its `source/model.zip` holds `model/model.dae` (Collada) and the maps; `import_dae.py` saves it as a .blend.
@@ -369,14 +371,14 @@ head to tow" (DESIGN.md).
     in `tools/release/third_party_models.json`; credited in `CREDITS.md`.
 - **The model:** three meshes in a static A-pose at 1/90 scale, facing +Y: `Helmet` (1,898 faces), `Torso` (6,897)
   and `Gauntlets_Boots` (8,178), with albedo, metallic, roughness and normal maps each.
-  - The helmet: spiked, a spectacle guard and a mail veil. The torso: lamellar over a quilted gambeson,
-    pauldrons, baldric, belt and trousers. The rest: gloves, vambraces with splints, boots with greaves.
+  - The helmet (left out): spiked, a spectacle guard and a mail veil. The torso: lamellar over a quilted
+    gambeson, pauldrons, baldric, belt and trousers. The rest: gloves, vambraces with splints, boots with greaves.
 - **Fitting (`prepare_armour.py`, to `_source/prepared/varangian_armour.blend` and its `.json`):**
   - x90, turned to face -Y and set on his ground. At that size its arms and legs match his bones. Its torso and
     head are about 10 cm taller than his body's.
   - Its joints (`JOINTS_L`, from its pieces' axes; the spine, neck and head by height) give each of his bones a
     target. Each bone turns onto the armour's limb and stretches along its own length only: the spine
-    1.11-1.22, the arms 0.96-1.02, the legs 0.98-1.03, and the head evenly 1.11, so the helmet keeps its shape.
+    1.11-1.22, the arms 0.96-1.02, the legs 0.98-1.03, and the head evenly 1.11.
   - His body, skinned to those targets, takes the armour's A-pose. Each armour vertex takes the weights of the
     nearest point of that posed body within its own limb, his hands left out, so a vambrace hanging by the hip
     takes no hip weight.
@@ -388,26 +390,21 @@ head to tow" (DESIGN.md).
   - The gloves (37 pieces, 1,291 vertices, every piece centred past a wrist) are left out: their fingers are
     rigid and open and could not take the B3 power grip. His own hands stay, in the gloves' leather
     (`GLOVE` in `armour.py`: the BG map's mean colour).
-  - The helmet sits on his own head (`helmet_fit`). The author rejected the first sheet: "The Varangian Guard
-    has not face or head." / "You just replaced the body with the armor".
-    - It is turned 11.06 degrees as his head is at rest, and its spectacle guard's eye holes are centred on his
-      eyes.
-    - Scale, depth and height were searched until none of his head's, eyes' or brows' points come through its
-      bowl, band or guard: scale 0.97 (his eye spacing alone gives 0.965), the guard 3.5 cm in front of his
-      eye centres, 0 points through.
-    - The bowl, band and guard (1,019 vertices) move rigidly with his head. The mail veil hangs where the
-      model has it and blends down to the torso's fit at its lower edge.
-  - Maps at 1,024 px. The metal follows its own metallic maps: the helmet 0.9/0.3, the lamellar, splints
-    and fittings 0.6/0.45; elsewhere its own roughness.
-- **Wearing it (`armour.py`, render time only):** `wear_armour()` links the prepared pieces to his rig
-  (Armature modifiers) and hides the outfit's coat, plates, helmet, mail, sleeves and buckle. He wears it over
-  his own body. The author: "Keep his own head, face, eyes and neck visible inside the helmet" / "Anywhere the
-  armour leaves a gap (neck, collar, wrists, the face) must show him, not empty space."
+  - Its helmet is left out (`NAMES` takes the Torso and Gauntlets_Boots only).
+  - Maps at 1,024 px. The metal follows its own metallic maps: the lamellar, splints and fittings 0.6/0.45;
+    elsewhere its own roughness.
+- **Wearing it (`armour.py`, render time only):** `wear_armour(helmet=HELMET, with_aventail=True)` links the
+  prepared armour and helmet to his rig (Armature modifiers) and hides the outfit's coat, plates, helmet, mail,
+  sleeves and buckle. The helmet is its own gear model: any prepared helmet's key can take its place, or None,
+  without refitting the armour. He wears it all over his own body. The author rejected the first sheet ("The
+  Varangian Guard has not face or head." / "You just replaced the body with the armor"); the lead's brief: "Keep
+  his own head, face, eyes and neck visible inside the helmet" / "Anywhere the armour leaves a gap (neck, collar,
+  wrists, the face) must show him, not empty space."
   - A Mask modifier on each of his body meshes hides only what the armour covers whole: his torso, arms and
     legs, which would come through it.
   - His head mesh (head, face, ears and neck), his eyes and brows, and his hands always show. The only
     exception is a point that comes out through the armour: armour within 8 cm under it, before its own
-    mesh's far side, and none within 3.5 cm over it. At rest that is 29 of the head's 1,603 vertices.
+    mesh's far side, and none within 3.5 cm over it. At rest that is 32 of the head's 1,603 vertices.
   - His model has no hair or beard: a bald head with brows.
   - His wrists (the arms mesh within 8 cm of the hand bones) show wherever the game's camera sees them past
     the armour, face by face. The views are 30 degrees down, plus 15 and 45 for his motion, from 16 sides.
@@ -416,7 +413,7 @@ head to tow" (DESIGN.md).
     `throat()` closes it with his skin: 11 columns bridging the two meshes, weighted between them.
   - His body mesh stays hidden at the collar: it lies on the collar's own surface there, and when shown it
     flickered through it.
-  - Shown: the head 1,574 vertices, all eyes and brows, the arms 2,032 of 3,315 (hands and wrists); the body,
+  - Shown: the head 1,571 vertices, all eyes and brows, the arms 2,032 of 3,315 (hands and wrists); the body,
     legs and feet none.
   - `strip_armour()` undoes all of it before any save. None of the render inputs (`gear_models.py`,
     `unit_varangian.py`, the data) wear it yet.
@@ -428,31 +425,134 @@ head to tow" (DESIGN.md).
   - The Danish back shield clears the armour in every state except death C phase 11: 172 pairs as it falls.
     The drop was searched against the body, and the armour is bulkier. This is to redo with the armour in
     the full re-render.
-  - His shown head against the helmet (`body_through`, `CC0_Head_Only/Helmet`): at most 3 points through in
-    any living state, and 13 at the end of death C, lying down. So the helmet and veil do not clip into his
-    face.
-  - His head against his arms' armour (`CC0_Head_Only/Torso` and `/BG`): 11 points in the shield loadouts'
-    idle, and 66 in the Danish idle, at his mouth, where his forearm crosses in front of it.
-  - In some melee and celebrate phases his raised arm's sleeve and vambrace pass through his face: up to 457
-    points (Danish celebrate phase 13) and 388 (sword and shield melee 0 phase 3). They are thicker than his
-    bare arms.
-  - His hands and wrists against the armour (`Male_Peasant_Arms/Torso`, `/BG` and `/Helmet`). In the living
-    states: at most 49, 32 and 7 points. In the deaths: up to 428 against the torso (Danish deaths A and B,
-    where his hands lie on his body) and 59 against the vambraces.
-  - The poses are render inputs, so this waits for the full re-render.
-- **Metal at game scale (`armour_review.json`):** in all game-scale frames of the review, the helmet has 5
-  blown pixels of 2,977, each a single pixel. The lamellar and gambeson (22,361 px) and the boots, splints and
-  vambraces (9,905 px) have none.
+  - His shown head against mayconcorreia67's helmet (`body_through`, `CC0_Head_Only/Helmet_*`): 0 points at
+    rest. In motion his jaw and neck touch the aventail's coif (12-27 points) and mail (5-15), under the rings.
+    His face touches the guard in some melee and death phases, at most 14 points (death C, lying down).
+  - His head against the armour (`CC0_Head_Only/Torso` and `/BG`, `head_through_arm_armour_by_phase`): 1-4
+    points at the quietest in the shield loadouts. The Danish idle has 54 or more in every phase, where his
+    forearm crosses in front of his mouth, under the aventail.
+  - In some melee and celebrate phases his raised arm's sleeve and vambrace pass through his face. The phases
+    with 100 points or more:
+    - Danish: melee 0 phases 2, 3, 5 (257 at most), melee 1 phases 2, 3, 5 (259), celebrate phases 3-6 and
+      12-15 (635 at phase 13);
+    - sword: melee 0 phases 3, 5 (436), celebrate phases 6, 7, 11, 12 (408);
+    - one-handed axe: melee 0 phases 3, 5 (440), celebrate phases 5-7 and 11-13 (444).
+    The sleeves and vambraces are thicker than his bare arms. The Danish melees are counted on the current
+    poses (the new grips change them).
+  - Plan for the full re-render (the poses are render inputs): give the B3 arm search a head clearance (a
+    capsule round his neck and head, its radius his head's plus the sleeve's thickness, about 0.15 m, in
+    `var_common.body_clearance` and the arm cost), re-solve those keys and in-betweens with it, and turn his head
+    a few degrees away where the arm still cannot clear; the timing stays. Then armour_check again: no phase
+    over about 30 points.
+- **Metal at game scale (`armour_review.json`):** in all armour frames at game scale in the review, the helmet
+  has 10 blown pixels of 2,879, each a single pixel. The lamellar and gambeson (22,404 px) and the boots, splints
+  and vambraces (9,905 px) have none.
 - **Review (`review/armour_review_sheet.png`, `armour_review.py`, `armour_review_sheet.py`):** in Cycles with the
   sprite rig, as the atlas renders it:
   - each loadout's idle guard from the front, his right side and the back at 57.37 px/m, beside the front as he
     looks now;
   - a melee contact, a celebrate peak and a death's end per loadout;
   - a close-up at 400 px/m;
-  - his face under the helmet at 900 px/m, front and three-quarter;
+  - his face under the helmet at 900 px/m, front and three-quarter, with the helmet's mail aventail and without
+    it;
   - his face at game scale (6x), front and three-quarter per loadout;
-  - his weapon hand and wrist at 600 px/m per loadout.
+  - his weapon hand and wrist at 600 px/m per loadout;
+  - the Danish axe's grips, now and new (below).
   - The full re-render waits for the author's OK on this sheet.
+
+## The helmet: mayconcorreia67's "Medieval Helmet", 2026-09-27 (review, not yet in any re-render)
+
+The author: "I am downloading the blend file for the helmet, and I would like that helmet I downlaoded"
+(DESIGN.md).
+- **Source:** `helmet.blend` (Downloads, 663,531,533 bytes, SHA-256 `331c9e25...4ac728`, saved in Blender 4.2),
+  copied to the git-ignored `_source/mayconcorreia_helmet/`.
+  - Page https://www.cgtrader.com/free-3d-models/military/armor/medieval-helmet-b68716a9-a16f-4c83-bc6f-3cd5588f147f
+    by mayconcorreia67 (https://www.cgtrader.com/designers/mayconcorreia67); its Zone.Identifier HostUrl is
+    CGTrader's file store for item 5504959.
+  - Licence CGTrader Royalty Free License (No AI): the lead read the page from Firefox's cache (entry
+    E67567248236F37576DB2F96DB3828B8FDA4B0AE). Registered as `varangian_helmet`, verified, in
+    `tools/release/third_party_models.json`; credited in `CREDITS.md`.
+- **The model:** a Gjermundbu-style studio sculpt, 1.7 units across.
+  - A bowl, its interlace bands and brow band (multires relief), a gilt spectacle guard, two relief details and
+    123 rivets (collection instances).
+  - A leather coif draped under 3,651 modelled mail rings: three shared meshes of 3,072 faces, 11.2 million
+    faces.
+  - Its render settings have Freestyle on, which needs some 18 GB for this scene (left off here).
+  - The aventail wraps his mouth, chin and neck up to the guard. Worn as modelled, only his eyes and brows show.
+- **Reduced (`import_helmet.py`, to `_source/mayconcorreia_helmet/model.blend`):**
+  - The multires parts at level 2, which keeps the interlace, decimated to about 45,000 faces each.
+  - The rivets realised; everything joined by material into steel, silver, gold and coif parts.
+  - Each ring rebuilt as a 48-face torus in its own place and plane: 175,248 faces for all of them.
+  - 471,587 faces in all.
+- **Fitted (`prepare_helmet.py`, to `_source/prepared/varangian_helmet.blend` and its `.json`):**
+  - The guard's eye holes (found by rays through the guard) are centred on his eyes, and the helmet is turned
+    11.06 degrees as his head is at rest.
+  - It takes the snuggest scale at which none of his head's, eyes' or brows' points come through the bowl,
+    bands, guard or rivets: 0.1107, which is 1.13 times what his eye spacing alone gives. The guard sits 3.5 cm in
+    front of his eye centres.
+  - Where his chin and neck came through its coif at rest (108 points), the coif and the rings over it are
+    pushed out to 5 mm clear, by up to 3.7 cm.
+  - The bowl, bands, guard and rivets move rigidly with his head. So does the aventail down to his chin
+    (1.43 m); below that it blends to his upper spine (spine_03) at its lower edge (1.39 m). Each ring takes one
+    weight, so it stays a ring.
+  - Metal at 0.9/0.3, toned (`STEEL`, `SILVER`, `GOLD`) until only single pixels blow out in the review's 21
+    armour frames at game scale:
+    - the bowl and rivets steel (0.20, 0.21, 0.23 linear) and the mail (0.22, 0.24, 0.26);
+    - the bands silver at 0.25 over the model's ambient-occlusion ramp;
+    - the guard the model's gold at a quarter of its brightness.
+    - At the model's own iron (0.069) the bowl read black. With the bowl at 0.40, the bands at 0.55 and full
+      gold, 117 pixels blew out, in patches of up to 9 px.
+  - The coif keeps the model's leather.
+- **Wearing it:** `armour.wear_armour(helmet="varangian_helmet", with_aventail=True)`. His head against the
+  helmet in motion: see the checks above.
+
+## The Danish axe's grips raised, the guard like a polearm, 2026-09-27 (review, not yet in any re-render)
+
+The author: "a lot of the animations are very crude ... I think we can fix them. Let's start with the
+Two-Handed Axe Varangian, which is gripping the axe too close to the bottom. I want him to hold the axe a little
+more like a polearm in his default pose as well. One hand close to the upper haft of the axe, and one lower".
+- **Where the grips come from:** `var_common.AXE` puts the left fist 0.045 m and the right fist 0.275 m above
+  the butt, so the left fist sits flush with the butt.
+  - Every Danish state reuses them: the B3 blows (`var_danish_axe.py`), the idle (the chop's guard G plus
+    breathing), the walk (G's arms), the celebrate (the chop's phases 1-4, the left fist re-seated at grip_l)
+    and the deaths (G's arms).
+  - The "12 cm above" second grip in `build_varangian.py` is a leftover that nothing renders.
+- **The change (`b3/var_danish_grips.py`):** it is built into the git-ignored `b3/_work/danish_grips/` for the
+  review, and nothing committed is regenerated.
+  - `var_danish_axe.py` now takes per-key grips (`KEYS[k]["grips"]`), and the in-betweens slide the fists
+    along the haft. Without them it builds exactly as before.
+  - The guard G puts the fists at 0.50 and 0.92 m, 0.42 m apart, the upper one close under the head (the
+    blade's beard starts at 1.07 m).
+    - The haft runs across his front, the head up by his right shoulder, the butt down by his left hip, and
+      the blade's edge faces forward (9 degrees off).
+    - It was chosen from grids of haft lines, fist places, edges and grips: both fists reach the haft, the
+      wrists bend 7.3 and 0.2 degrees, the axe is clear of his body (its haft line and every triangle), and his
+      forearms and fists stay 0.16 m from his face.
+    - His head against the armour in the guard: 4 points, where the current Danish guard has 54 (his forearm
+      at his mouth). With the upper fist 8 cm further left, the sleeve went through his face (169). With it
+      lower or further right, the butt went into his left thigh.
+  - The chop and the cut put the fists at 0.14 and 0.37 m, the lower one 0.10 m clear of the butt.
+    - Moving the fists the full 0.095 m up the haft would keep the head's path exactly, but his arm reaches that
+      far in none of the keys.
+    - So C moves 0.063 m, F and S were searched from partial moves, and L, W and T keep their fist places.
+    - In every key the haft clears his body, the wrists bend at most 7.4 degrees, and the right fist lands
+      within 9.4 mm of its place.
+  - The axe's round 31 mm grip, the size the B3 fist closes on, is extended from 0.345 m to 0.97 m
+    (`prepare_gear.prepare_taylor_axe` with `DANISH_AXE["zone"]` 0.97, written to the scratch folder).
+  - In-betweens to fix before the full re-render:
+    - Chop phase 6: right wrist 10.1 degrees.
+    - Chop phase 8: the haft brushes his body (59 pairs).
+    - Cut phase 8: right wrist 12.4 degrees.
+    - Cut phase 11: the haft touches the outfit's lamellar plates (26 pairs), which the armour hides.
+    - His head against the armour in the new blows: 112 and 110 points in chop phases 2 and 5, and 128, 176 and
+      109 in cut phases 2, 5 and 6. That is lower than now (257 and 259 at phase 2) but still his raised arm's
+      sleeve at his face. It is part of the arm-through-face plan above.
+- **After the author's OK:**
+  - The values move into `var_danish_axe.KEYS` and `var_common.AXE` (the guard's grips).
+  - `prepare_gear.DANISH_AXE["zone"]` becomes 0.97, and the axe is re-prepared.
+  - The B3 file is rebuilt, then the walk, idle, celebrate and deaths. The celebrate re-seats its left fist per
+    phase.
+  - Then the full re-render.
 
 ## Commands
 
@@ -460,6 +560,10 @@ From the repository root, one Blender process at a time
 (`run_blender.ps1`: headless Blender 4.4, `-t 2`, `--factory-startup`, BelowNormal priority).
 
 ```powershell
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/mayconcorreia_helmet/helmet.blend -Script art/varangian/gear/import_helmet.py -Tag import_helmet
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend -Script art/varangian/gear/prepare_helmet.py -Tag prepare_helmet
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/taylor_axe/source/Axe_Mesh.blend -Script art/varangian/b3/var_danish_grips.py -Tag danish_grips_axe -ScriptArgs axe
+pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/outfits/outfit_varangian.blend -Script art/varangian/b3/var_danish_grips.py -Tag danish_grips -ScriptArgs build
 pwsh -File art/varangian/gear/run_blender.ps1 -Script art/varangian/gear/import_fbx.py -Tag import_axe -ScriptArgs art/varangian/gear/_source/cyril43_axe/source/axe.fbx
 pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/cyril43_axe/source/axe.blend -Script art/varangian/gear/prepare_gear.py -Tag prepare_axe -ScriptArgs hand_axe
 pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/gear/_source/Shield.blend -Script art/varangian/gear/prepare_gear.py -Tag prepare_shield -ScriptArgs round_shield

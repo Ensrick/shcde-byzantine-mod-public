@@ -1,5 +1,8 @@
-"""The Varangian's armour at render time: nordwar's "Viking lamellar armor" (gear/prepare_armour.py) worn over his
-body on his rig, in place of the outfit's coat, mail, sleeves and helmet.
+"""The Varangian's armour at render time: nordwar's "Viking lamellar armor" without its helmet
+(gear/prepare_armour.py) worn over his body on his rig, with mayconcorreia67's "Medieval Helmet"
+(gear/prepare_helmet.py, HELMET), in place of the outfit's coat, mail, sleeves and helmet. The helmet is a gear
+model of its own: wear_armour(helmet=...) takes any prepared helmet's key (or None), and aventail=False leaves its
+coif and mail rings off.
 
 He stays inside it: his head, face, eyes and brows under the helmet, his neck at the collar, and his hands and
 wrists, which stay in the gloves' leather so the B3 power grip on every haft is unchanged. Where the armour covers
@@ -7,7 +10,8 @@ him whole (the torso under the cuirass and gambeson, the arms under the sleeves 
 trousers and boots) his body is hidden, since in motion it would come through. The rest of him shows (shown_mask):
   - his head, face and neck (his head mesh) and his hands (OWN), but where they come out through the armour
     (THROUGH: the armour under them, before their own mesh's far side, and none over them); his eyes and brows always
-    (EYES): the helmet's bowl, band and guard move with his head, and its fit leaves none of their points through it;
+    (EYES): the helmet's bowl, bands and guard move with his head, and its fit leaves none of their points through
+    them;
   - his wrists at the vambraces' ends (GAPS) wherever the game's camera sees them past the armour (VIEWS), but where
     they come through;
   - his throat under his head mesh's neck, where his body mesh's neck opening dips in a notch that the outfit's mail
@@ -31,6 +35,7 @@ from mathutils.bvhtree import BVHTree
 PREPARED = Path(__file__).resolve().parent / "_source" / "prepared"
 FILE = PREPARED / "varangian_armour.blend"
 KEY = "varangian_armour"
+HELMET = "varangian_helmet"                    # PREPARED/<key>.blend; its aventail's objects are tagged helmet_part
 RIG = "Shared_Humanoid_CC0_Rig"
 # the outfit it replaces, hidden while it is worn
 HIDDEN = ("Sol_Lamellar_Coat", "Sol_Lamellar_Plates", "Byzantine_Fitted_Helmet", "Byzantine_Mail_Gorget",
@@ -255,19 +260,18 @@ def throat(rig, coll):
     return obj, {"columns": len(cols), "gap_m": round(float(max(hp[u, 2] - bp[low, 2] for u, low in cols)), 3)}
 
 
-def wear_armour():
-    """Link the prepared armour to the rig (Armature modifiers), hide the outfit it replaces, and hide of his body
-    only what the armour covers; what shows of his arms is in the gloves' leather. Returns the armour's objects."""
-    if _WORN:
-        return _WORN["objects"]
-    if not FILE.exists():
-        raise FileNotFoundError(f"{FILE} is missing: run art/varangian/gear/prepare_armour.py")
-    with bpy.data.libraries.load(str(FILE), link=False) as (src, dst):
+def _load(path, rig, coll, keep=lambda obj: True):
+    """A prepared gear file's objects, linked beside the rig and deformed by it (the ones keep() refuses are left
+    out)."""
+    if not path.exists():
+        raise FileNotFoundError(f"{path} is missing: run its art/varangian/gear/prepare_*.py")
+    with bpy.data.libraries.load(str(path), link=False) as (src, dst):
         dst.objects = list(src.objects)
-    rig = bpy.data.objects[RIG]
-    coll = rig.users_collection[0]
     objs = []
     for obj in dst.objects:
+        if not keep(obj):
+            bpy.data.objects.remove(obj)
+            continue
         coll.objects.link(obj)
         obj.parent = rig
         obj.matrix_parent_inverse = Matrix.Identity(4)
@@ -276,6 +280,26 @@ def wear_armour():
         mod.object = rig
         obj.hide_render = obj.hide_viewport = False
         objs.append(obj)
+    return objs
+
+
+def aventail(objs):
+    """The helmet's aventail (its coif and mail rings) among the worn objects."""
+    return [o for o in objs if o.get("helmet_part") == "aventail"]
+
+
+def wear_armour(helmet=HELMET, with_aventail=True):
+    """Link the prepared armour and helmet (helmet: its key, or None) to the rig (Armature modifiers), hide the
+    outfit they replace, and hide of his body only what they cover; what shows of his arms is in the gloves'
+    leather. Returns the worn objects."""
+    if _WORN:
+        return _WORN["objects"]
+    rig = bpy.data.objects[RIG]
+    coll = rig.users_collection[0]
+    objs = _load(FILE, rig, coll)
+    if helmet:
+        objs += _load(PREPARED / f"{helmet}.blend", rig, coll,
+                      lambda obj: with_aventail or obj.get("helmet_part") != "aventail")
     bpy.context.view_layer.update()
     hidden = {}
     for name in HIDDEN:
@@ -307,13 +331,13 @@ def wear_armour():
         slot.link = "OBJECT"
         slot.material = glove
     _WORN.update({"objects": objs, "hidden": hidden, "masked": masked, "slots": slots, "shown": shown, "kept": kept,
-                  "throat": neck, "throat_fit": neck_fit})
+                  "throat": neck, "throat_fit": neck_fit, "keys": [KEY] + ([helmet] if helmet else [])})
     return objs
 
 
 def strip_armour():
-    """Before any save: the armour's objects and his throat's patch, their meshes, materials and images out of
-    bpy.data; the outfit, his body's materials, vertex groups and modifiers as they were."""
+    """Before any save: the armour's and helmet's objects and his throat's patch, their meshes, materials and images
+    out of bpy.data; the outfit, his body's materials, vertex groups and modifiers as they were."""
     if not _WORN:
         return
     for name, was in _WORN["hidden"].items():
@@ -331,6 +355,6 @@ def strip_armour():
     for obj in _WORN["objects"] + [_WORN["throat"]]:
         bpy.data.objects.remove(obj, do_unlink=True)
     for blocks in (bpy.data.meshes, bpy.data.materials, bpy.data.images):
-        for block in [b for b in blocks if b.get("gear_model") == KEY]:
+        for block in [b for b in blocks if b.get("gear_model") in _WORN["keys"]]:
             blocks.remove(block)
     _WORN.clear()
