@@ -30,7 +30,17 @@ KEYS = (0, 2, 4, 6, 8, 10, 12, 15)
 # gives it four native frames, then eases down.  Phases 1 and 16 meet at guard.
 PATH = (0.0, 0.20, 0.56, 1.05, 1.58, 2.13, 2.64, 3.0,
         3.0, 3.0, 2.72, 2.19, 1.55, 0.98, 0.43, 0.0)
-assert len(PATH) == PHASES
+# The Danish chop's right forearm rolls over between its guard and its first lift frame (var_danish_axe: the elbow
+# goes out to his side, clear of his face in the armour), where a blend of the two would lose the haft: its cheer
+# steps from the guard to that frame as the chop does, then rises through the chop's own lift. It holds a little
+# short of the loaded key, where the arch would bring his face into his left forearm's vambrace.
+PATH_DANISH = (0.0, 1.0, 1.3, 1.65, 2.05, 2.45, 2.75, 2.9,
+               2.9, 2.9, 2.7, 2.3, 1.85, 1.4, 1.0, 0.0)
+assert len(PATH) == len(PATH_DANISH) == PHASES
+
+
+def path_of(state):
+    return PATH_DANISH if state == "danish_axe" else PATH
 
 
 def attack_poses(state):
@@ -107,7 +117,7 @@ def build_celebrate(ctx, kit):
     ankle = {s: mw @ ctx.rig.pose.bones[f"foot_{s}"].head for s in "lr"}
     foot_rot = {s: ctx.rig.pose.bones[f"foot_{s}"].matrix.to_quaternion() for s in "lr"}
     poses, held = [], []
-    for pos in PATH:
+    for pos in path_of(kit["state"]):
         held.append(hold_at(holds, pos))
         if pos == 0.0:
             poses.append({name: (q.copy(), loc.copy()) for name, (q, loc) in source[0].items()})
@@ -229,7 +239,7 @@ def validate(ctx, kit, poses, mats, holds):
         "right_elbow_path": {k: v for k, v in b3.elbow_path(ctx, poses, "r").items() if k != "step_mm"},
         "left_elbow_path": {k: v for k, v in b3.elbow_path(ctx, poses, "l").items() if k != "step_mm"},
         "body_step_deg_max": b1.max_step_deg(poses, cyclic=True),
-        "b3_chop_positions": PATH,
+        "b3_chop_positions": path_of(kit["state"]),
         "carrier": "Swordsman celebrate, slots 448-511, 16 phases x 4 facing pairs, phase-major",
         "slot_formula": "448 + 4 * (phase - 1) + pair; phase=1..16, pair=facing//2=0..3",
         "review_timing": "5 updates/phase at 40 Hz; 80 updates (2 s) per loop",

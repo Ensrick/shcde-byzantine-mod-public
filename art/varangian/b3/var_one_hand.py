@@ -8,10 +8,10 @@ holds the grip in the B3 power grip with the straightest wrist (var_common.hold_
 hand), the edge along the fist's front, the right forearm's roll kept on one side (twist_r). The
 shield's strap centre, facing and tilt are authored per key from the left shoulder (b2.place_shield).
 In-betweens mix two keys with eased shares and hold the right elbow near where the two keys' arms,
-slerped, put it. "head" also keeps both arms clear of his head and neck in the armour's sleeves
-(var_common.HEAD; not yet used for the committed data). "lab" renders the key poses; "lab search K1 K2" finds a
-feasible right grip near each
-named key (var_common.best_grip) for its KEYS entry; "quick" prints the checks only.
+slerped, put it. The loadout's head phases (Loadout.head) are solved keeping the arms clear of his head and
+neck in the armour's sleeves (var_common.HEAD; "head=off" leaves that out). "lab" renders the key poses;
+"lab search K1 K2" finds a feasible right grip near each named key (var_common.best_grip) for its KEYS entry;
+"quick" prints the checks only.
 """
 
 import json
@@ -33,6 +33,7 @@ TABLES = {0: [1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 9, 9, 10, 11, 12], 1: [1, 2, 3, 4, 5
 SLOTS = {0: "224-319", 1: "320-415"}
 UPDATES = 3                     # delay 2: each table entry lasts 3 updates at 40 per second
 FACE = "CC0_Head_Only"
+HEAD_ON = {"on": True}          # the head phases' clearance ("head=off": none, as before it)
 
 
 @dataclass
@@ -40,8 +41,11 @@ class Loadout:
     """One loadout. keys: {name: {body, grip, axis, edge, pole_r, shield}}: body as var_common.Body.pose;
     grip the right fist from the right shoulder joint (fwd, right, up; m); axis the weapon, grip to tip;
     edge where the leading edge faces; pole_r where the right elbow prefers to point; shield (strap centre
-    from the left shoulder joint (fwd, right, up; m), board turned to his left (deg), face tilted up (deg)).
-    phases: {variant: [(key,) or (key a, key b, weapon share, body share), ...]} (12 each)."""
+    from the left shoulder joint (fwd, right, up; m), board turned to his left (deg), face tilted up (deg));
+    optional pole_weight and twist_r (the right forearm's roll range, else the loadout's).
+    phases: {variant: [(key,) or (key a, key b, weapon share, body share), ...]} (12 each).
+    head: {variant: phases (1-based)} solved with his head and neck's clearance (var_common.HEAD), and the keys
+    among them."""
     state: str
     title: str
     weapon: str                                  # the prop's name in the data and the checks
@@ -60,6 +64,7 @@ class Loadout:
     step_lift: float = 0.06
     span: dict = field(default_factory=dict)
     meta: dict = field(default_factory=dict)
+    head: dict = field(default_factory=dict)
 
 
 # --------------------------------------------------------------------------- phase specs
@@ -228,6 +233,7 @@ def variant_checks(kit, v, poses, props, reps):
 def search_keys(kit, names):
     ctx, cfg = kit.ctx, kit.cfg
     for k in names:
+        vc.HEAD["on"] = HEAD_ON["on"] and k in head_keys(cfg)
         s = spec(cfg, (k,))
         pose, _short = kit.body.pose(s["body"])
         pose, _rep, _board = kit.place_shield(pose, s["shield"])
@@ -235,10 +241,11 @@ def search_keys(kit, names):
         shoulder = ctx.rig.matrix_world @ ctx.rig.pose.bones["upperarm_r"].head
         rot = s["rot"].to_matrix()
         grip, cost, base = vc.best_grip(ctx, pose, shoulder + s["grip"], rot.col[2], rot.col[1], s["pole_r"], None,
-                                        None, cfg.reach, span=cfg.span.get(k, 0.12), twist_r=cfg.twist_r)
+                                        None, cfg.reach, span=cfg.span.get(k, 0.12), twist_r=s["twist_r"])
         rel = tuple(round(v, 3) for v in vc.unit_of(grip - shoulder))
         print(f"## search {k}: grip {rel} cost {cost:.1f} (authored {base:.1f})")
         cfg.keys[k]["grip"] = rel
+    vc.HEAD["on"] = False
 
 
 def lab(kit, args):
@@ -248,10 +255,12 @@ def lab(kit, args):
     names = sorted(cfg.keys, key=list(cfg.keys).index)
     poses, props = [], []
     for k in names:
+        vc.HEAD["on"] = HEAD_ON["on"] and k in head_keys(cfg)
         pose, rep, pr = kit.build(spec(cfg, (k,)))
         poses.append(pose)
         props.append(pr)
         print(f"## key {k}", json.dumps(rep))
+    vc.HEAD["on"] = False
     ck = checks(kit, poses, props)
     for k, v in ck.items():
         print(f"## {k}", dict(zip(names, v)))
@@ -259,18 +268,29 @@ def lab(kit, args):
     vc.write_manifest(cfg.state, "lab", [block], f"{cfg.title}: key poses (lab)", [], per_row=len(names))
 
 
+def head_keys(cfg):
+    """The keys solved with his head and neck's clearance: those among cfg.head's phases."""
+    return {cfg.phases[v][p - 1][0] for v, ps in cfg.head.items() for p in ps if len(cfg.phases[v][p - 1]) == 1}
+
+
 def build_all(kit):
     cfg = kit.cfg
-    keys = {k: kit.build(spec(cfg, (k,))) for k in sorted({e[0] for v in cfg.phases for e in cfg.phases[v] if len(e) == 1})}
+    on = HEAD_ON["on"]
+    keys = {}
+    for k in sorted({e[0] for v in cfg.phases for e in cfg.phases[v] if len(e) == 1}):
+        vc.HEAD["on"] = on and k in head_keys(cfg)
+        keys[k] = kit.build(spec(cfg, (k,)))
     out = {}
     for v in (0, 1):
         poses, props, reps = [], [], []
-        for entry in cfg.phases[v]:
+        for p, entry in enumerate(cfg.phases[v], 1):
+            vc.HEAD["on"] = on and p in cfg.head.get(v, ())
             pose, rep, pr = keys[entry[0]] if len(entry) == 1 else kit.between(keys, entry)
             poses.append(pose)
             props.append(pr)
             reps.append(rep)
         out[v] = (poses, props, reps)
+    vc.HEAD["on"] = False
     return out
 
 
@@ -306,6 +326,8 @@ def full(kit, quick):
             "carrier": {"state": 106, "variant_0": {"slots": SLOTS[0], "table": TABLES[0]},
                         "variant_1": {"slots": SLOTS[1], "table": TABLES[1]}, "updates_per_entry": UPDATES,
                         "hit_beat": "phase 7 in both", "attack_building": "variant 0 slots, delay 3"},
+            "head_clearance": {"phases": {str(v): list(p) for v, p in cfg.head.items()}, "on": HEAD_ON["on"],
+                               **{k: vc.HEAD[k] for k in ("radius", "upper", "fore", "from", "samples", "weight")}},
             "checks": {f"variant_{v}": cks[v] for v in (0, 1)}}
     acts = {v: cfg.variants[v][0] for v in (0, 1)}
     vc.save(cfg.state, {acts[v]: (list(range(1, 13)), built[v][0]) for v in (0, 1)},
@@ -330,6 +352,9 @@ def full(kit, quick):
              f"least {face:.0f} mm behind the board.",
              f"Largest move in any table step (joints / {w}'s far end, game px): variant 0 {worst[0]}, "
              f"variant 1 {worst[1]}. Game views at {vc.PPM_GAME} px/m."]
+    if cfg.head and HEAD_ON["on"]:
+        notes.append("His arms kept clear of his head and neck in the armour's sleeves: "
+                     + "; ".join(f"variant {v} phases {', '.join(map(str, p))}" for v, p in cfg.head.items()) + ".")
     vc.write_manifest(cfg.state, "sheet", blocks, cfg.title, notes)
     print("## movie", movie)
 
@@ -339,7 +364,7 @@ def run(cfg):
     cfg.twist_r = tuple(float(v) for v in next((a.split("=")[1].split(",") for a in args if a.startswith("twist=")),
                                                cfg.twist_r))
     vc.TWIST["weight"] = float(next((a.split("=")[1] for a in args if a.startswith("twistw=")), cfg.twist_weight))
-    vc.HEAD["on"] = "head" in args                  # "head": his arms kept clear of his head and neck in the armour
+    HEAD_ON["on"] = "head=off" not in args
     kit = Kit(cfg)
     if "lab" in args:
         lab(kit, args)

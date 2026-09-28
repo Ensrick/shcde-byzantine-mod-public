@@ -366,7 +366,7 @@
     "shield_armour": 0,
     "shield_poke": 0,
     "shield_poke_mm": 0.0,
-    "body_through": 196
+    "body_through": 112
    },
    "where": {
     "body_through": [
@@ -422,13 +422,14 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 28,
+    "Male_Peasant_Arms/Torso": 55,
+    "CC0_Head_Only/BG": 10,
     "CC0_Head_Only/Helmet_Gold": 5,
-    "Male_Peasant_Arms/Torso": 42,
-    "CC0_Head_Only/Torso": 112,
     "CC0_Head_Only/Helmet_Coif": 18,
-    "CC0_Head_Only/BG": 21,
-    "CC0_Head_Only/Helmet_Mail": 9
+    "CC0_Head_Only/Torso": 11,
+    "Male_Peasant_Arms/BG": 32,
+    "CC0_Head_Only/Helmet_Mail": 9,
+    "Male_Peasant_Arms/Helmet_Gold": 1
    },
    "head_through_arm_armour_by_phase": [
     [
@@ -439,27 +440,27 @@
     [
      2,
      false,
-     112
+     3
     ],
     [
      3,
      false,
-     64
+     3
     ],
     [
      4,
      false,
-     39
+     14
     ],
     [
      5,
      false,
-     110
+     3
     ],
     [
      6,
      false,
-     16
+     5
     ],
     [
      7,
@@ -500,7 +501,7 @@
     "shield_armour": 0,
     "shield_poke": 0,
     "shield_poke_mm": 0.0,
-    "body_through": 246
+    "body_through": 108
    },
    "where": {
     "body_through": [
@@ -556,13 +557,12 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 27,
+    "Male_Peasant_Arms/Torso": 57,
+    "CC0_Head_Only/BG": 1,
     "CC0_Head_Only/Helmet_Gold": 6,
-    "Male_Peasant_Arms/Torso": 40,
-    "Male_Peasant_Arms/Helmet_Steel": 1,
-    "CC0_Head_Only/Torso": 128,
     "CC0_Head_Only/Helmet_Coif": 19,
-    "CC0_Head_Only/BG": 130,
+    "CC0_Head_Only/Torso": 14,
+    "Male_Peasant_Arms/BG": 27,
     "CC0_Head_Only/Helmet_Mail": 12
    },
    "head_through_arm_armour_by_phase": [
@@ -574,27 +574,27 @@
     [
      2,
      false,
-     128
+     2
     ],
     [
      3,
      false,
-     79
+     3
     ],
     [
      4,
      false,
-     12
+     6
     ],
     [
      5,
      false,
-     176
+     1
     ],
     [
      6,
      false,
-     109
+     4
     ],
     [
      7,
@@ -875,7 +875,7 @@
     "shield_armour": 0,
     "shield_poke": 0,
     "shield_poke_mm": 0.0,
-    "body_through": 310
+    "body_through": 106
    },
    "where": {
     "body_through": [
@@ -947,14 +947,12 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 36,
-    "Male_Peasant_Arms/Helmet_Silver": 1,
-    "Male_Peasant_Arms/Torso": 45,
-    "Male_Peasant_Arms/Helmet_Steel": 1,
-    "CC0_Head_Only/Torso": 218,
-    "CC0_Head_Only/Helmet_Coif": 18,
-    "CC0_Head_Only/BG": 30,
-    "CC0_Head_Only/Helmet_Mail": 8
+    "Male_Peasant_Arms/BG": 48,
+    "CC0_Head_Only/Torso": 4,
+    "CC0_Head_Only/BG": 1,
+    "CC0_Head_Only/Helmet_Mail": 8,
+    "CC0_Head_Only/Helmet_Coif": 19,
+    "Male_Peasant_Arms/Torso": 42
    },
    "head_through_arm_armour_by_phase": [
     [
@@ -965,72 +963,72 @@
     [
      2,
      false,
-     4
+     3
     ],
     [
      3,
      false,
-     22
+     3
     ],
     [
      4,
      false,
-     174
+     3
     ],
     [
      5,
      false,
-     193
+     3
     ],
     [
      6,
      false,
-     35
+     3
     ],
     [
      7,
      false,
-     53
+     4
     ],
     [
      8,
      false,
-     51
+     5
     ],
     [
      9,
      false,
-     51
+     5
     ],
     [
      10,
      false,
-     51
+     5
     ],
     [
      11,
      false,
-     72
+     4
     ],
     [
      12,
      false,
-     22
+     3
     ],
     [
      13,
      false,
-     218
+     3
     ],
     [
      14,
      false,
-     111
+     3
     ],
     [
      15,
      false,
-     4
+     3
     ],
     [
      16,
@@ -2341,7 +2339,7 @@
     "shield_armour": 531,
     "shield_poke": 0,
     "shield_poke_mm": 0.0,
-    "body_through": 512
+    "body_through": 103
    },
    "where": {
     "weapon_armour": [
@@ -2350,7 +2348,7 @@
       false
      ],
      [
-      2,
+      3,
       false
      ],
      [
@@ -2359,10 +2357,6 @@
      ],
      [
       5,
-      false
-     ],
-     [
-      6,
       false
      ],
      [
@@ -2485,12 +2479,11 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 15,
-    "CC0_Head_Only/Helmet_Gold": 4,
     "Male_Peasant_Arms/Torso": 46,
-    "CC0_Head_Only/Torso": 382,
+    "CC0_Head_Only/Helmet_Gold": 4,
     "CC0_Head_Only/Helmet_Coif": 18,
-    "CC0_Head_Only/BG": 191,
+    "CC0_Head_Only/Torso": 11,
+    "Male_Peasant_Arms/BG": 15,
     "CC0_Head_Only/Helmet_Mail": 10
    },
    "head_through_arm_armour_by_phase": [
@@ -2502,27 +2495,27 @@
     [
      2,
      false,
-     3
+     2
     ],
     [
      3,
      false,
-     436
+     1
     ],
     [
      4,
      false,
-     18
+     2
     ],
     [
      5,
      false,
-     378
+     3
     ],
     [
      6,
      false,
-     9
+     3
     ],
     [
      7,
@@ -2699,11 +2692,11 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 14,
-    "CC0_Head_Only/Helmet_Gold": 3,
     "Male_Peasant_Arms/Torso": 49,
-    "CC0_Head_Only/Torso": 10,
+    "CC0_Head_Only/Helmet_Gold": 3,
     "CC0_Head_Only/Helmet_Coif": 16,
+    "CC0_Head_Only/Torso": 10,
+    "Male_Peasant_Arms/BG": 14,
     "CC0_Head_Only/Helmet_Mail": 9
    },
    "head_through_arm_armour_by_phase": [
@@ -3203,11 +3196,11 @@
   "sword_shield_celebrate": {
    "frames": 16,
    "max": {
-    "weapon_armour": 20,
+    "weapon_armour": 18,
     "shield_armour": 527,
     "shield_poke": 0,
     "shield_poke_mm": 0.0,
-    "body_through": 488
+    "body_through": 84
    },
    "where": {
     "weapon_armour": [
@@ -3224,7 +3217,11 @@
       false
      ],
      [
-      4,
+      5,
+      false
+     ],
+     [
+      6,
       false
      ],
      [
@@ -3248,7 +3245,11 @@
       false
      ],
      [
-      14,
+      12,
+      false
+     ],
+     [
+      13,
       false
      ],
      [
@@ -3395,11 +3396,10 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 13,
     "Male_Peasant_Arms/Torso": 46,
-    "CC0_Head_Only/Torso": 289,
     "CC0_Head_Only/Helmet_Coif": 19,
-    "CC0_Head_Only/BG": 166,
+    "CC0_Head_Only/Torso": 4,
+    "Male_Peasant_Arms/BG": 14,
     "CC0_Head_Only/Helmet_Mail": 8
    },
    "head_through_arm_armour_by_phase": [
@@ -3426,52 +3426,52 @@
     [
      5,
      false,
-     50
+     3
     ],
     [
      6,
      false,
-     408
+     2
     ],
     [
      7,
      false,
-     224
+     2
     ],
     [
      8,
      false,
-     13
+     3
     ],
     [
      9,
      false,
-     13
+     3
     ],
     [
      10,
      false,
-     13
+     3
     ],
     [
      11,
      false,
-     152
+     2
     ],
     [
      12,
      false,
-     392
+     2
     ],
     [
      13,
      false,
-     23
+     3
     ],
     [
      14,
      false,
-     3
+     2
     ],
     [
      15,
@@ -4773,7 +4773,7 @@
     "shield_armour": 531,
     "shield_poke": 0,
     "shield_poke_mm": 0.0,
-    "body_through": 515
+    "body_through": 102
    },
    "where": {
     "shield_armour": [
@@ -4879,12 +4879,11 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 14,
-    "CC0_Head_Only/Helmet_Gold": 4,
     "Male_Peasant_Arms/Torso": 47,
-    "CC0_Head_Only/Torso": 375,
+    "CC0_Head_Only/Helmet_Gold": 4,
     "CC0_Head_Only/Helmet_Coif": 18,
-    "CC0_Head_Only/BG": 149,
+    "CC0_Head_Only/Torso": 12,
+    "Male_Peasant_Arms/BG": 14,
     "CC0_Head_Only/Helmet_Mail": 10
    },
    "head_through_arm_armour_by_phase": [
@@ -4896,27 +4895,27 @@
     [
      2,
      false,
-     2
+     3
     ],
     [
      3,
      false,
-     440
+     1
     ],
     [
      4,
      false,
-     28
+     2
     ],
     [
      5,
      false,
-     313
+     3
     ],
     [
      6,
      false,
-     7
+     4
     ],
     [
      7,
@@ -5063,11 +5062,11 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 14,
-    "CC0_Head_Only/Helmet_Gold": 4,
     "Male_Peasant_Arms/Torso": 46,
-    "CC0_Head_Only/Torso": 12,
+    "CC0_Head_Only/Helmet_Gold": 4,
     "CC0_Head_Only/Helmet_Coif": 19,
+    "CC0_Head_Only/Torso": 12,
+    "Male_Peasant_Arms/BG": 14,
     "CC0_Head_Only/Helmet_Mail": 10
    },
    "head_through_arm_armour_by_phase": [
@@ -5478,7 +5477,7 @@
     "shield_armour": 527,
     "shield_poke": 0,
     "shield_poke_mm": 0.0,
-    "body_through": 522
+    "body_through": 84
    },
    "where": {
     "shield_armour": [
@@ -5616,11 +5615,10 @@
    },
    "poke_by": {},
    "through_by": {
-    "Male_Peasant_Arms/BG": 13,
     "Male_Peasant_Arms/Torso": 46,
-    "CC0_Head_Only/Torso": 300,
     "CC0_Head_Only/Helmet_Coif": 19,
-    "CC0_Head_Only/BG": 189,
+    "CC0_Head_Only/Torso": 4,
+    "Male_Peasant_Arms/BG": 14,
     "CC0_Head_Only/Helmet_Mail": 8
    },
    "head_through_arm_armour_by_phase": [
@@ -5632,72 +5630,72 @@
     [
      2,
      false,
-     2
+     3
     ],
     [
      3,
      false,
-     2
+     3
     ],
     [
      4,
      false,
-     2
+     3
     ],
     [
      5,
      false,
-     182
+     3
     ],
     [
      6,
      false,
-     444
+     2
     ],
     [
      7,
      false,
-     223
+     2
     ],
     [
      8,
      false,
-     17
+     3
     ],
     [
      9,
      false,
-     17
+     3
     ],
     [
      10,
      false,
-     17
+     3
     ],
     [
      11,
      false,
-     159
+     2
     ],
     [
      12,
      false,
-     423
+     2
     ],
     [
      13,
      false,
-     161
+     3
     ],
     [
      14,
      false,
-     2
+     3
     ],
     [
      15,
      false,
-     2
+     3
     ],
     [
      16,
@@ -6482,5 +6480,5 @@
    ]
   }
  },
- "note": "the Danish deaths (danish_axe_deathA, deathC, deathB) re-checked after their drops were searched again against the armour (varangian_deaths.DANISH_DROP, DANISH_RELEASE); every other block from the full run on the same data"
+ "note": "the blows and cheers (melee0, melee1, celebrate) re-checked after the arm clearance fix; the Danish deaths after their drops were searched again against the armour; the walk, idle and the other deaths from the full run on the same data"
 }

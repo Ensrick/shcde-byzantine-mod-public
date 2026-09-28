@@ -18,7 +18,11 @@ for this block, a forehand sweep, was tried: with a straight wrist the axe could
 30-45 deg) and the arm crossed through the shield at the sweep's end.
 
 Method: var_one_hand.py (one-handed weapon, shield on the left forearm); the key grips were found by
-the lab's grip search.
+the lab's grip search. In the armour (art/varangian/gear/armour.py) the raise and the chop first passed his
+right elbow through his chin and neck, from in front of him in the guard to behind his neck when cocked: the
+cocked key L now has the elbow out to his side (the fist 10 cm further out, the haft 15 deg further back and
+turned 15 deg, the forearm rolled the other way; as the sword's), and the raise, L and the chop (variant 0 phases
+2-6) are solved keeping his arms clear of his head and neck (var_common.HEAD).
 
 Run from the repository root (add "lab" for the key poses only, "quick" for the checks only):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_varangian.blend \
@@ -40,8 +44,8 @@ KEYS = {
           "pole_r": (-0.2, 1.0, -1.0), "shield": ((0.26, -0.05, -0.14), 36.0, 4.0)},
     "L": {"body": {"pelvis": (-0.04, 0.0, -0.01), "hip_yaw": -8.0, "chest_yaw": -16.0, "chest_pitch": -4.0,
                    "gaze": 2.0, "shrug": {"r": 0.03}},
-          "grip": (0.08, -0.08, 0.52), "axis": (-0.60, 0.20, 0.75), "edge": (0.3, 0.0, 1.0),
-          "pole_r": (0.2, 1.0, 0.3), "shield": ((0.28, 0.0, -0.10), 30.0, 6.0)},
+          "grip": (0.08, 0.02, 0.52), "axis": (-0.819, 0.049, 0.572), "edge": (0.572, -0.016, 0.82),
+          "pole_r": (0.2, 1.0, 0.3), "shield": ((0.28, 0.0, -0.10), 30.0, 6.0), "twist_r": (30.0, 110.0)},
     "C": {"body": {"pelvis": (0.06, 0.0, -0.06), "hip_yaw": 10.0, "chest_yaw": 22.0, "chest_pitch": 10.0, "gaze": -2.0},
           "grip": (0.44, -0.10, -0.32), "axis": (0.90, -0.05, 0.42), "edge": (0.4, 0.0, -0.9),
           "pole_r": (0.2, 0.4, 1.0), "shield": ((0.16, -0.16, -0.14), 52.0, 2.0)},
@@ -86,7 +90,7 @@ LOADOUT = vo.Loadout(
     keys=KEYS, phases=PHASES, names=NAMES,
     variants={0: ("Varangian_B3_Hand_Axe_Chop", f"variant 0: overhead chop (slots {vo.SLOTS[0]}; also attacking buildings)"),
               1: ("Varangian_B3_Hand_Axe_Cut", f"variant 1: diagonal cut with a lunging step (slots {vo.SLOTS[1]})")},
-    weapon_note=weapon_note, shield_radius=0.40, meta={"hand_axe": vc.HAND_AXE})
+    weapon_note=weapon_note, shield_radius=0.40, meta={"hand_axe": vc.HAND_AXE}, head={0: (2, 3, 4, 5, 6)})
 
 if __name__ == "__main__":
     vo.run(LOADOUT)
