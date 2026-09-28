@@ -10,7 +10,10 @@ context and base stance, the hands, the spathion and scabbard attached to the pe
 the icon standard (ib_common.build_icon); the deaths add ib_deaths' arrow and blood pool. Every frame is posed
 from the JSON rows (body bones, root and pelvis locations, the digits) with the props at their armature-space
 matrices, as the builders' render hooks place them: in the deaths the icon, the spathion, the scabbard, the
-arrow and the pool (shown from its phase), and the digits per frame over the hands' base (the idle's).
+arrow and the pool (shown from its phase), and the digits per frame over the hands' base (the idle's). From
+icon-helper's fab89bd the standard carries a cloth banner (IB_Banner, a child of the standard), shaped per frame
+from the data's lattice nodes (ib_common.pose_banner); its field is team colour (material IB_Banner_Team), so the
+atlas is built with build_identity.ps1 -TeamColour.
 
 Slots (art/hoplite/CARRIER_BEDOUIN_HEALER.md; slot = image - 1):
   walk           8 x phase + facing, phases 0-15, with the in-betweens (x): 0-127
@@ -112,8 +115,9 @@ INPUTS = tuple(dict.fromkeys(
     + (("art/icon_bearer/deaths/ib_deaths.py", "art/icon_bearer/deaths/ibd_common.py")
        if any(s in DEATH_BASE for s in BLOCKS) else ())))
 # left out of the ground shadow: the 1.62 m icon pole, whose shadow would lie on the ground as a long line (the
-# Hoplite pipeline leaves out its spear for the same reason), and the flat blood pool
-SHADOW_EXCLUDE = ("IB_Icon_Standard", "IB_Blood")
+# Hoplite pipeline leaves out its spear for the same reason), the banner hung from its crossbar (its shadow would lie
+# apart from the pole's), and the flat blood pool
+SHADOW_EXCLUDE = ("IB_Icon_Standard", "IB_Banner", "IB_Blood")
 
 
 def frames(block):
@@ -187,6 +191,7 @@ class Posing:
 
     def __init__(self):
         ib = _ib_common()
+        self.ib = ib                            # its pose_banner and banner_row shape the banner per frame
         b1, vc = ib.b1, ib.vc
         ctx = b1.Ctx()
         assert ctx.uniform, f"{BLEND.name} is not the uniform-scale base"
@@ -258,6 +263,9 @@ class Posing:
         bpy.context.view_layer.update()
         mw, props = self.rig.matrix_world, a["props_armature_space"]
         self.icon.matrix_world = mw @ matrix(props["icon"][i])
+        # the cloth banner (icon-helper, fab89bd): its lattice nodes per frame from the data ("banner_nodes_icon_space"),
+        # at rest where a state has none
+        self.ib.pose_banner(self.icon, self.ib.banner_row(a, i))
         if death:                               # the spathion and scabbard leave the pelvis; the arrow, the pool
             kit = self.deaths_kit()
             sword, scabbard = self.sword
