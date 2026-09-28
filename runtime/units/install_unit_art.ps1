@@ -199,11 +199,13 @@ if ($Unit -ne 'Sentinel' -and -not $new.Coverage) { throw 'Candidate lacks a com
 $oldMissing = @($old.Slots | Where-Object { -not $new.Slots.Contains($_) })
 if ($oldMissing.Count -gt 0 -or
     ($Unit -in @('Varangian', 'Sentinel') -and $old.Slots.Count -ne $new.Slots.Count) -or
-    ($Unit -eq 'Vanguard' -and $new.Slots.Count -notin @($old.Slots.Count, 3672))) {
+    ($Unit -eq 'Vanguard' -and $new.Slots.Count -notin @($old.Slots.Count, 3544))) {
     throw "Carrier slot coverage changed unexpectedly ($($old.Slots.Count) -> $($new.Slots.Count))."
 }
-if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3672) {
-    foreach ($s in 2428..3195) {
+if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3544) {
+    # The 16-phase spin fills only half of its reserved 256-slot block.
+    # The two 32-phase sword clips fill their blocks completely.
+    foreach ($s in @(2428..2555) + @(2684..3195)) {
         if (-not $new.Slots.Contains("$s/0")) { throw "Missing Vanguard private idle slot $s" }
     }
     if ([version]$record.version -lt [version]'0.1.23') {
@@ -351,8 +353,8 @@ try {
         $summary[0].teamColour = [string]$new.Manifest.teamColour
         $summary[0].megabytes = [math]::Round((($newEntries | Measure-Object -Property bytes -Sum).Sum / 1MB), 1)
         if ($new.Coverage) {
-            $summary[0].slots = $(if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3672) {
-                'carrier coverage complete; private idle slots 2428-3195'
+            $summary[0].slots = $(if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3544) {
+                'carrier coverage complete; private idle clips in reserved slots 2428-3195'
             } else { 'carrier coverage complete' })
             $summary[0].blocks = (@($new.Coverage.covered) +
                 @($new.Coverage.clips | Where-Object { $_.status -ceq 'complete' } | ForEach-Object { $_.clip })) -join '; '

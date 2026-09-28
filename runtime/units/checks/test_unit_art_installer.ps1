@@ -59,11 +59,9 @@ try {
     [IO.File]::WriteAllText((Join-Path $sourceDir 'gear.bin'), 'synthetic-gear', $utf8)
     $manifestPath = Join-Path $candidate 'manifest.json'
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-    $report = [ordered]@{ schema = 'byzantine_identity_coverage/1'; unit = 'Vanguard'
-        file = 'body_skirmisher'; maxSlot = 2427; frames = [int]$manifest.frames
-        complete = $true; covered = @('synthetic full coverage'); partial = @(); missing = @()
-        framesSha256 = $manifest.framesSha256 }
-    Write-Json (Join-Path $candidate 'coverage.json') $report
+    # Exercise the candidate's real coverage, including private idle clips.
+    # A synthetic carrier-only report would falsely reject a complete atlas.
+    Copy-Item -LiteralPath (Join-Path $realAtlas 'coverage.json') -Destination (Join-Path $candidate 'coverage.json')
     $recordInputs = [ordered]@{ 'synthetic/input.bin' = [ordered]@{ sha256 = (Get-Sha (Join-Path $sourceDir 'input.bin')) } }
     $recordGear = @([ordered]@{ path = 'synthetic/gear.bin'; sha256 = (Get-Sha (Join-Path $sourceDir 'gear.bin')) })
     $sourceRecord = [ordered]@{ unit = 'Vanguard'; file = 'body_skirmisher'
