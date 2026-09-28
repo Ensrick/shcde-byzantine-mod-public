@@ -3,7 +3,7 @@
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.23",
-  "installedAt": "2026-09-28T00:15:12-05:00",
+  "installedAt": "2026-09-28T00:19:16-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
   "sourceCommit": "a77b4e461a54e3641c3194f289676639f5955e40",
@@ -181,26 +181,6 @@
       "path": "units\\Cataphract\\button.png",
       "sha256": "6E2FC92F12065825C74879211572DB1DBA42390BAEE7FEF60CC481C3ACD6D243",
       "bytes": 9077
-    },
-    {
-      "path": "units\\IconBearer\\body_bedouin_healer\\page0.png",
-      "sha256": "0305F90236D17816D0BEC0DAA79960795948167785DF2A31E9D7AC4ECB0090C6",
-      "bytes": 13593620
-    },
-    {
-      "path": "units\\IconBearer\\body_bedouin_healer\\page0_m.png",
-      "sha256": "CC2E122A508246769ED622863C2E05BBD6A53C9C33E0EF7B4B3E80DE39EF1063",
-      "bytes": 4107626
-    },
-    {
-      "path": "units\\IconBearer\\body_bedouin_healer\\frames.tsv",
-      "sha256": "29CACAE11B6E9511E9564FA3397ECE168B22AF10F2C0F35F644ACBEF95D6BB67",
-      "bytes": 80384
-    },
-    {
-      "path": "units\\IconBearer\\body_bedouin_healer\\manifest.json",
-      "sha256": "A7CA3819829C2807922EF47A2CA0DFE5AB7089C3F29C14312B5454F273077606",
-      "bytes": 4855
     },
     {
       "path": "units\\IconBearer\\button.png",
@@ -661,6 +641,26 @@
       "path": "units\\Vanguard\\body_skirmisher\\page1.png",
       "sha256": "E4680E6452D262FCF5623B123D96C7EBF75759515BCE7B6441996AE96623B501",
       "bytes": 12138636
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\frames.tsv",
+      "sha256": "126D06CDB09408DD9EB1B9F89319B2DB718D729813DDB469EB7A95C110583563",
+      "bytes": 80517
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\manifest.json",
+      "sha256": "5A1B22C3734B92BD6418460B6EF395ECF265A5DBEE002AB2C035E9910EC32E3D",
+      "bytes": 4865
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\page0_m.png",
+      "sha256": "329B91B07AAD5390B670B193BE61015B72505036DB0B305813D11F945738CAFF",
+      "bytes": 4650373
+    },
+    {
+      "path": "units\\IconBearer\\body_bedouin_healer\\page0.png",
+      "sha256": "E11F0BDB9C03E89B481DB9667ACE2EE320DD6A12F1B3A495FFAE3D4FD9421332",
+      "bytes": 13870314
     }
   ],
   "units": [
@@ -740,15 +740,15 @@
       "file": "body_bedouin_healer",
       "frames": 1344,
       "inBetweens": 256,
-      "slots": "0-127, 384-1599",
-      "blocks": "walk full; heal (blessing) full; idle full; death, arrow full; death, doubled over A full; death, doubled over B full; run full; team colour in 0 pixels",
-      "teamColour": "none (mask red zeroed)",
-      "from": "runtime\\preview\\out\\identity_units\\IconBearer\\body_bedouin_healer",
+      "slots": "carrier coverage complete",
+      "blocks": "walk; heal (the blessing); idle; death with arrow (111); death (114-116); death, doubled over (113); run",
+      "teamColour": "source mask red attenuated",
+      "from": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\identity_units\\IconBearer\\body_bedouin_healer",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\IconBearer\\body_bedouin_healer",
       "button": "runtime\\preview\\out\\identity_units\\IconBearer\\button.png",
       "unusedSources": [],
-      "files": 5,
-      "megabytes": 17.0
+      "files": 4,
+      "megabytes": 17.7
     },
     {
       "unit": "Varangian (danish_axe)",
@@ -804,7 +804,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001511-unit-art",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001915-unit-art",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
@@ -909,6 +909,18 @@
       "previousReceiptSha256": "8322BBCB31406A179E0DC3DCA585CF29D422E8ADF7306ABDA77CBE9689A3F442",
       "changedFiles": 6,
       "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001511-unit-art"
+    },
+    {
+      "at": "2026-09-28T00:19:16-05:00",
+      "unit": "IconBearer",
+      "loadout": "",
+      "atlas": "units\\IconBearer\\body_bedouin_healer",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\identity_units\\IconBearer\\body_bedouin_healer",
+      "sourceRecordSha256": "B3A6B5C1510BFD65E604834C46870757117627EB082032FC4252298638256E2F",
+      "candidateManifestSha256": "5A1B22C3734B92BD6418460B6EF395ECF265A5DBEE002AB2C035E9910EC32E3D",
+      "previousReceiptSha256": "0EC1F8FF6FC63001BAA33D3CD69896D116DDD0867C867CAF224AB613EA936DCA",
+      "changedFiles": 4,
+      "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001915-unit-art"
     }
   ]
 }
