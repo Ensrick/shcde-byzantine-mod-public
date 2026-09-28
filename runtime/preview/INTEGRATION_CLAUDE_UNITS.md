@@ -8,12 +8,12 @@ game. The atlases are private build output under the git-ignored `out/identity_u
 the Hoplite: an exact `r_GlobalId` tag decides, never the carrier type, and a missing or incomplete
 atlas keeps the native art.
 
-| Unit | Atlas state (2026-09-27, rebuilt with the downloaded gear and the metal standard) |
+| Unit | Atlas state (2026-09-28, each atlas's `sources.json` names its commits) |
 |---|---|
-| Varangian | Complete, all three loadouts (1,184 frames each), from varangian-gear's 3a1d5fc |
-| Cataphract | Complete: walk, gallop, idle, celebrate and melee for both families, and the shared deaths A and B (2,080 frames), from cavalry's 88df4d4 and cataphract-helper's c816765; the plume and the pennon in team colour; four horse coats |
-| Icon Bearer | Complete on the brass outfit: walk, run, idle, blessing and the three deaths (1,600 frames), from icon-helper's 31d946b |
-| Vanguard, Sentinel, Fire Siphoner | Complete (2,904, 1,879 and 1,384 frames); see the last section |
+| Varangian | Complete, all three loadouts (1,184 frames each), from varangian-gear's 9830db3: nordwar's armour, mayconcorreia67's helmet, the Danish axe's raised grips |
+| Cataphract | Complete, the Kenchoo horse (2,080 frames), from cataphract-helper's 642cbf3: the barding's room with the rider's legs outside it, the team cloak and teardrop shield; the cloak, plume, pennon and shield face in team colour; four horse coats and four gold sets |
+| Icon Bearer | Complete on the brass outfit (1,600 frames), from icon-helper's fab89bd: the cloth banner, its field in team colour |
+| Vanguard, Sentinel, Fire Siphoner | Complete (3,544 with the relaxed-idle clips, 1,879 and 1,384 frames); see the last section |
 
 ## The three units
 
@@ -43,9 +43,13 @@ Suggested stable keys, after the route doc's `byzantine:hoplite`: `byzantine:var
   frame counts and the table's SHA-256. A slot missing from `frames.tsv` must keep the native frame.
 - **Provenance:** `sources.json` in the loadout (or unit) folder records the build time, the
   blocks, the commit and SHA-256 of every input, and `gear`: every prepared third-party model file
-  the frames show (path, SHA-256, its key and the release registry's key; `[]` when none).
-- **Build options:** sprite scale 1.0. Team colour: the Cataphract (its plume and pennon) and the
-  Vanguard (the kite shield's leather and wood) pack the rendered team mask at strength 0.76
+  the frames show (path, SHA-256, its key and the release registry's key; `[]` when none). Also the
+  unit switches each block was rendered with (`renderEnvironment`: `VANGUARD_LOOK`,
+  `UNIT_ICON_BEARER_REV` and the like, `{}` for the defaults) and, where the record alone can't say
+  it, a `buildNote` (blocks carried over from an earlier render, a render pinned to a commit).
+- **Build options:** sprite scale 1.0. Team colour: the Cataphract (its cloak, plume, pennon and
+  shield face), the Vanguard (the kite shield's leather and wood, the coat's shoulders and skirt) and
+  the Icon Bearer (the banner's field) pack the rendered team mask at strength 0.76
   (`--preserve-team-colour --team-mask-strength 0.76`); every other atlas has its mask red zeroed
   (manifest `"teamColour": "none (mask red zeroed)"`). The Varangian's manifests name the unit
   `Varangian/<loadout>`.
@@ -131,13 +135,14 @@ Wiring:
 
 Atlas: `out/identity_units/Cataphract/body_knight/` (manifest unit `Cataphract`), from cavalry's
 `art/cataphract/b3/` (walk, gallop, idle, celebrate) and cataphract-helper's `b3/melee/` and
-`b3/deaths/` through `tools/unit_cataphract.py`; the deaths render in a Blender of their own (their
-scene adds the arrow and the pools and lifts the horse). The plume and family B's pennon are team
-colour: neutral in the colour pass, red in the mask. Button picture:
-`out/identity_units/Cataphract/button.png` (the rider and the horse's head from family A's walk,
-phase 0, facing 2). Horse coats: `out/identity_units/Cataphract/coats/{Bay,Black,IronGrey,Chestnut}/body_knight/`,
-Sol's recolourings of this atlas (`art/horse/COAT_VARIANTS.md`), each pinned to the SHA-256 of the
-base atlas's `manifest.json`: rebuild them whenever the base atlas is rebuilt (below).
+`b3/deaths/`, on the Kenchoo horse since 2026-09-28 (`tools/unit_cataphract_kenchoo.py` over
+`unit_cataphract.py`: the barding's room, the team cloak and teardrop shield, the cloth cached per group
+for every pass); the deaths render in a Blender of their own (their scene adds the arrow and the pools
+and lifts the horse). The cloak, the plume, family B's pennon and the shield's face are team colour:
+neutral in the colour pass, red in the mask. Button picture: `out/identity_units/Cataphract/button.png`
+(the rider and the horse's head from family A's walk, phase 0, facing 2). Beside the base:
+`coats/{Bay,Black,IronGrey,Chestnut}/body_knight/` and `gold/coats/{same}/body_knight/`, each pinned to
+the SHA-256 of the base atlas's `manifest.json`: rebuild them whenever the base atlas is rebuilt (below).
 
 ## Icon Bearer on the Bedouin healer
 
@@ -180,10 +185,10 @@ and refuses blocks rendered from another version of their `.blend`. Per unit, as
 | Module(s) | Blocks | Build |
 |---|---|---|
 | `varangian` | per loadout `<l>`: `<l>_walk`, `<l>_melee0`, `<l>_melee1`, `<l>_idle`, `<l>_celebrate`, `<l>_deathA`, `<l>_deathC`, `<l>_deathB` | `-AtlasUnit Varangian/<l> -FramesName frames_<l>` |
-| `cataphract` | `<state>_<A\|B>` for walk, gallop, idle, celebrate, melee; `deathA`, `deathB` in a Blender of their own | `-TeamColour` |
-| `vanguard` + `vanguard_motions` | walk, run and idle, each `_javelin` and `_sword`; `melee`, `throw`, `death_arrow`, `death_back`, `death_forward`; `dig`, `ladder_climb`, `ladder_fall` | `-AlsoUnits vanguard_motions -TeamColour`; render with `VANGUARD_TEAM=neutral` |
+| `cataphract_kenchoo` | `<state>_<A\|B>` for walk, gallop, idle, celebrate, melee; `deathA`, `deathB` in a Blender of their own; into `out/cataphract_kenchoo` | the Kenchoo pipeline below, not `build_identity.ps1` |
+| `vanguard` + `vanguard_motions` | walk, run and idle, each `_javelin` and `_sword`; `melee`, `throw`, `death_arrow`, `death_back`, `death_forward`; `dig`, `ladder_climb`, `ladder_fall`; the relaxed-idle clips `idle_clip_spin`, `idle_clip_glance`, `idle_clip_swing` (look 2) | `-AlsoUnits vanguard_motions -TeamColour -MaxSlot 3195`; render with `VANGUARD_TEAM=neutral` |
 | `sentinel` + `sentinel_motions` | `walk`, `run`, `celebrate`, `idle`, `rest`, `melee`, `death_arrow`, `death_forward`, `death_back`, `shot`; `dig`, `ladder_climb`, `ladder_fall` (not Sol's `fall`) | `-AlsoUnits sentinel_motions` |
-| `icon_bearer` | `walk`, `run`, `idle`, `bless`, `death_arrow`, `death_struck`, `death_doubled` | (reads the committed data at `UNIT_ICON_BEARER_REV`, default HEAD, for the render and the build) |
+| `icon_bearer` | `walk`, `run`, `idle`, `bless`, `death_arrow`, `death_struck`, `death_doubled` | `-TeamColour` (the banner); reads the committed data at `UNIT_ICON_BEARER_REV`, default HEAD, for the render and the build |
 | `fire_siphoner` | `walk`, `melee`, `aim`, `idle`, `death_arrow`, `death_back`, `death_forward` | |
 
 A motions module renders either the ladder's blocks or the dig's in one Blender, never both.
@@ -192,17 +197,24 @@ Button pictures, after the build: `py -3.13 -B runtime\preview\tools\unit_<unit>
 Varangian, the Cataphract and the Icon Bearer; `py -3.13 -B runtime\preview\tools\identity_button.py
 Vanguard Sentinel FireSiphoner` for the others (make_button_icons.py's portrait slot and crop).
 
-The Cataphract's horse coats, after its atlas (Sol's pass, `art/horse/COAT_VARIANTS.md`): the
-material-ID frames (`art/horse/run_coat_masks.ps1 -Unit Cat`, into `out/cataphract/coat_masks`), then
+The Kenchoo Cataphract builds in its own root, `out/cataphract_kenchoo/identity_units/Cataphract/`, by
+the candidate's recipes: `art/cataphract/b3/KENCHOO_CANDIDATE.md` ("Isolated atlas build": the raw
+blocks, `build_kenchoo_atlas.ps1`), `art/horse/kenchoo_coats/DIRECT_DELTA_ATLAS.md` (the four coats:
+`render_direct_delta_pass.py` per block group, deaths apart, then `compose_direct_delta_atlases.py`) and
+`art/cataphract/lamellar/README.md`'s Kenchoo block (the gold: `run_lamellar_masks.ps1 -UnitModule
+unit_cataphract_kenchoo`, `check_lamellar_masks.py`, `recolor_lamellar.py build`, `check_gold_atlases.py`,
+which hashes the recipe scripts at HEAD). The coat and gold passes of a block can start as soon as its
+raw block is sealed. Then `check_kenchoo_candidate.py` and TeamMaskChecks; promotion sets the live
+`identity_units/Cataphract` aside under `out/old/identity_units/Cataphract/live.bak.v<n>` and copies in
+`body_knight`, `coats`, `gold/coats` and `button.png`; `build_identity.ps1 -Unit cataphract_kenchoo
+-AtlasUnit Cataphract -TeamColour -SourcesOnly` then writes its `sources.json`. Every input stays frozen
+from the first render to the promotion: `cat_horse`'s guard stops a render when one changes. A rebuilt
+base atlas changes its `manifest.json` even when its pages do not, so the coats and gold are made again
+after every Cataphract build.
 
-```
-py -3.13 art\horse\recolor_coat.py build --unit cat --base runtime\preview\out\identity_units\Cataphract\body_knight
-     --mask-root runtime\preview\out\cataphract\coat_masks --out runtime\preview\out\identity_units\Cataphract\coats
-```
-
-and Sol's acceptance check (`art/horse/check_coat_atlases.py`). A rebuilt base atlas changes its
-`manifest.json` even when its pages do not (it lists each block's `frames.json` SHA-256), so the coats
-are made again after every Cataphract build.
+`build_identity.ps1 -SourcesOnly` writes `sources.json` again for an atlas already built from the same
+blocks, without finishing or packing (for a promoted atlas, or when an input's commit changes nothing
+the frames show); `-Note` adds its `buildNote`.
 
 When only the gear record's rules change, `render_identity_sprites.py --gear-only` makes each block's
 record again over the frames already rendered from the same `.blend` and unit module, without
@@ -215,7 +227,8 @@ loadouts' frames on the same slots.
 ## The Vanguard, the Sentinel and the Fire Siphoner
 
 Their identity atlases are built the same way, into `out/identity_units/Vanguard/body_skirmisher/`
-(2,904 frames), `out/identity_units/Sentinel/body_archer/` (1,879 frames) and
+(3,544 frames with the relaxed-idle clips at 2428-3195, `runtime/units/IDLE_CLIPS.md`, for
+ByzantineUnits 0.1.23 and later), `out/identity_units/Sentinel/body_archer/` (1,879 frames) and
 `out/identity_units/FireSiphoner/body_arab_grenadier/` (1,384 frames), every carrier block complete,
 with the button pictures one level up. The Vanguard's and the Sentinel's atlases each join two unit
 modules' blocks from one raw folder (`out/vanguard/raw`, `out/sentinel/raw`): Sol's states through
@@ -227,13 +240,18 @@ Sentinel's atlas takes the shared fall (984-1047) in place of Sol's, so the fall
 climb in the same kit.
 
 The gear, put on at render time by each unit's module (no `.blend` is edited):
-- Vanguard (hoplite-actions, 7851301): `vanguard_gear.install("neutral")`: the sulitsa, the Magpie and
-  mypPi's kite shield, whose leather and wood are team colour (neutral in the colour pass, red in the
-  mask; set `VANGUARD_TEAM=neutral` for the shared motions too), the metal standard, the throw from the
-  ready hold. The javelin blocks are the 3-javelin kit and the sword blocks the 0 kit; atlases for the
-  2- and 1-javelin kits, and runtime code that picks one by javelin count, are still open.
-- Sentinel (sentinel-bow, 5dcde32): `sentinel_gear.dress()`: the recurve bow, its arrows, iedalton's
-  axe (melee only) and the steel helmet; the shot solved by `build_shot.Sentinel`.
+- Vanguard (hoplite-actions; look 2 the default from 3246ac1, the melee and ladder from c7dfe46):
+  `vanguard_gear.install("neutral")`: the sulitsa, the Magpie and mypPi's kite shield, whose leather and
+  wood are team colour (neutral in the colour pass, red in the mask; set `VANGUARD_TEAM=neutral` for the
+  shared motions too), the metal standard; look 2 adds the war helmet, the lamellar to the belt, the
+  coat's team colour, the belt scabbard, the ready javelin at his right side, the aimed throw, the melee
+  rework and, through `idles.build()`, the relaxed loop B and the three clips. The javelin blocks are the
+  3-javelin kit and the sword blocks the 0 kit; atlases for the 2- and 1-javelin kits, and runtime code
+  that picks one by javelin count, are still open.
+- Sentinel (sentinel-bow; look 2 the default from 85baebf, its stowed kit from 184b445):
+  `sentinel_gear.dress()`: the recurve bow, its arrows, iedalton's axe (melee only), Faolan's helmet with
+  its lappets and the hip quiver; the shot solved by `build_shot.Sentinel`; the run from Sol's
+  cadence-matched grounded jog (its git-ignored actions file, pinned by `gear/data/look2_run.json`).
 - Fire Siphoner (icon-helper, ee02fc2): `fs_look.metal_look()` (polished brass helmet, softer brass
   coat) and `fs_look.b2_arrow()` (the Hoplite B2 arrow in the arrow death). The older preview atlas in
   `out/units/FireSiphoner/` (ByzantinePreview) is a separate build.
