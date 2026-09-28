@@ -13,7 +13,7 @@ donor's hand swing, the pole upright (or tipped forward by the spec); the fist's
 elbow swivel are fitted by a smooth loop and every sample solved again at them (ib_common.smooth_left). The
 spathion hangs sheathed at his left hip.
 
-Run from the repository root (add "quick" for the checks only):
+Run from the repository root (add "quick" for the checks only, "data" to save without the review renders):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_walk.py
 then:  py -3 art/icon_bearer/ib_sheet.py walk
@@ -29,10 +29,12 @@ from mathutils import Matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ib_common as ib  # noqa: E402
+import ib_banner as bn  # noqa: E402
 from ib_common import b1, b2, b3, vc, uvec  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 QUICK = "quick" in ARGS
+DATA_ONLY = "data" in ARGS                  # saved without the review renders (every Icon Bearer builder reads it)
 PHASES, SAMPLES, EASE = 16, 32, 3
 # the left fist on the pole, standing (world): the upper arm hanging, the forearm level and forward, so the
 # vertical pole leaves the fist with the wrist straight (searched standing: 0.2 deg); it rides the chest
@@ -40,7 +42,7 @@ GRIP = uvec(fwd=0.26, right=-0.18, up=1.18)
 WALK = {"name": "walk", "action": "Icon_Bearer_Walk", "donor": ("UAL1", "Walk_Loop"),
         "keep": {"core": 1.0, "legs": 1.0, "spine": 0.7, "neck": 0.5, "arm_r": 0.7, "arm_l": 0.2},
         "grip": GRIP, "swing_l": 0.12, "tilt_deg": 0.0, "lean_deg": None, "pelvis_up": 0.0, "mp4_ppm": 170.0,
-        "updates": (1, 1), "slots": "0-127 + x",
+        "updates": (1, 1), "cycle_s": 0.8, "slots": "0-127 + x",
         "title": "Icon Bearer walk: 16 phases + 16 x frames (Bedouin healer, slots 0-127 + x)",
         "carrier": "slots 0-127 (+x), 16 phases x 8 facings, x frames halfway between phases; about 2 updates a "
                    "phase (32 a cycle)",
@@ -109,11 +111,23 @@ def build(spec):
               for k, p in enumerate(locked)]
     poses, reps, first_pass = ib.smooth_left(ctx, locked, frames)
 
-    # the icon's place per sample, and the checks
+    # the standard's place per sample; the banner's cloth over the loop, in the air of his pace (ib_banner.WIND_SHARE)
     icon = ib.build_icon(ctx)
     inv = ctx.rig.matrix_world.inverted()
     mats = [inv @ f for f in frames]
-    hook = b2.PhaseObjects(ctx, {icon: mats})
+    place = b2.PhaseObjects(ctx, {icon: mats})
+
+    def pose_at(k):
+        b1.apply_pose(ctx, poses[k])
+        place(k)
+
+    cols = bn.body_colliders(ctx, SAMPLES, pose_at, gear=sword)
+    place.restore()
+    ground_mps = speed * SAMPLES / spec["cycle_s"]
+    nodes, banner = bn.simulate(frames, spec["cycle_s"] / SAMPLES, True, cols, wind=np.array(uvec(fwd=-ground_mps)))
+    banner["air_mps"] = round(ground_mps, 2)
+    print("## banner", banner)
+    hook = ib.BannerHook(b2.PhaseObjects(ctx, {icon: mats}), icon, nodes)
     arms, masks = vc.hand_masks(ctx)
     ck = []
     for k, p in enumerate(poses):
@@ -126,7 +140,8 @@ def build(spec):
         ck.append({"icon_body": touch, "sword_body": {f"{o.name}|{part}": n for o in sword
                                                        for part, n in ib.overlaps(ctx, o, skip=("IB_Spathion", "IB_Scabbard")).items()},
                    "icon_sword": sum(b2.overlap_count(icon, o) for o in sword), "coat": ib.coat_checks(ctx, (arms, masks)),
-                   "butt_mm": round((butt.translation.z - b1.GROUND_Z) * 1000), "lowest_mm": b1.lowest_mm(ctx, p)})
+                   "butt_mm": round((butt.translation.z - b1.GROUND_Z) * 1000), "lowest_mm": b1.lowest_mm(ctx, p),
+                   "banner": bn.checks(ctx, icon, sword)})
     hook.restore()
     elbow = b3.elbow_path(ctx, poses, side="l")
     steps = ib.joint_steps(ctx, poses)
@@ -142,30 +157,39 @@ def build(spec):
                             "first_swivels": [round(f["swivel_deg"]) for f in first_pass]},
               "left_elbow": {k: v for k, v in elbow.items() if k != "step_mm"}, "feet": lock,
               "stride_per_cycle_m": round(speed * SAMPLES, 3), "joint_step_px": steps, "per_sample": ck,
-              "ankle_height_max_m": round(max(heel), 3), "upright": upright, "left_grip_mirror": grip_check}
+              "ankle_height_max_m": round(max(heel), 3), "upright": upright, "left_grip_mirror": grip_check,
+              "banner": banner}
     for k in ("left_grip", "left_elbow", "stride_per_cycle_m", "joint_step_px", "ankle_height_max_m"):
         print(f"## {k}", checks[k])
     print("## feet", lock.get("planted_drift_mm"), "## per sample", ck)
     return {"ctx": ctx, "poses": poses, "mats": mats, "icon": icon, "hook": hook, "checks": checks, "times": times,
-            "frames": (first, last), "elbow": elbow, "steps": steps, "ck": ck, "lock": lock}
+            "frames": (first, last), "elbow": elbow, "steps": steps, "ck": ck, "lock": lock, "nodes": nodes}
 
 
 def publish(spec, r, extra_note=""):
     """Save the state, render the phases and x frames (three-quarter, facings 1 and 3), the movie and the
     sheet manifest."""
     ctx, poses, mats, icon, hook = r["ctx"], r["poses"], r["mats"], r["icon"], r["hook"]
-    checks, ck, elbow, steps, lock = r["checks"], r["ck"], r["elbow"], r["steps"], r["lock"]
+    checks, ck, elbow, steps, lock, nodes = r["checks"], r["ck"], r["elbow"], r["steps"], r["lock"], r["nodes"]
     name, act = spec["name"], spec["action"]
-    ib.save_state(name, {act: ([round(t, 4) for t in r["times"]], poses, {"icon": mats}),
-                         f"{act}_Phases": (list(range(PHASES)), poses[0::2], {"icon": mats[0::2]}),
-                         f"{act}_X": (list(range(PHASES)), poses[1::2], {"icon": mats[1::2]})},
+
+    def banner(rows_):
+        return {"banner_nodes_icon_space": bn.rows(rows_)}
+
+    ib.save_state(name, {act: ([round(t, 4) for t in r["times"]], poses, {"icon": mats}, banner(nodes)),
+                         f"{act}_Phases": (list(range(PHASES)), poses[0::2], {"icon": mats[0::2]}, banner(nodes[0::2])),
+                         f"{act}_X": (list(range(PHASES)), poses[1::2], {"icon": mats[1::2]}, banner(nodes[1::2]))},
                   {"donor": {"library": spec["donor"][0], "clip": spec["donor"][1], "frames": list(r["frames"])},
                    "keep": spec["keep"], "grip_standing_world": list(spec["grip"]), "swing_share": spec["swing_l"],
                    "pole_tilt_deg": spec["tilt_deg"], "lean_deg": spec["lean_deg"], "pelvis_up_m": spec["pelvis_up"],
-                   "icon": ib.ICON, "sword": {k: list(v) for k, v in ib.SWORD_AT.items()}, "checks": checks,
+                   "icon": ib.ICON, "banner": ib.BANNER, "cycle_s": spec["cycle_s"],
+                   "sword": {k: list(v) for k, v in ib.SWORD_AT.items()}, "checks": checks,
                    "carrier": spec["carrier"]})
-    hook_p = b2.PhaseObjects(ctx, {icon: mats[0::2]})
-    hook_x = b2.PhaseObjects(ctx, {icon: mats[1::2]})
+    if DATA_ONLY:
+        hook.restore()
+        return
+    hook_p = ib.BannerHook(b2.PhaseObjects(ctx, {icon: mats[0::2]}), icon, nodes[0::2])
+    hook_x = ib.BannerHook(b2.PhaseObjects(ctx, {icon: mats[1::2]}), icon, nodes[1::2])
     blocks = [vc.render_block(ctx, name, poses[0::2], [f"{p}" for p in range(PHASES)], "phase", "phases 0-15", hook_p),
               vc.render_block(ctx, name, poses[1::2], [f"{p}x" for p in range(PHASES)], "x",
                               "x frames (halfway to the next phase)", hook_x)]
@@ -178,6 +202,7 @@ def publish(spec, r, extra_note=""):
     lg = checks["left_grip"]
     icon_hits = sum(1 for c in ck if c["icon_body"])
     sword_hits = sum(1 for c in ck if c["sword_body"])
+    banner_hits = sum(1 for c in ck if c["banner"]["meets"])
     pole = "upright" if not spec["tilt_deg"] else f"tipped {spec['tilt_deg']:.0f} deg forward"
     notes = [f"Icon {pole} in the left hand (B3 power grip, mirrored): wrist at most {lg['wrist_deg_max']:.1f} deg from "
              f"straight (limit 8), knuckle row {lg['knuckle_deg_max']:.1f} deg off the pole, grip within "
@@ -190,6 +215,9 @@ def publish(spec, r, extra_note=""):
              f"per sample {max(steps)} game px.{extra_note}",
              f"Movie: each phase {up_p} update{'s' if up_p > 1 else ''}, each x frame {up_x} ({(up_p + up_x) * PHASES} "
              f"updates a cycle, 40 per second), four cycles.",
+             bn.note(checks["banner"], banner_hits, SAMPLES, "samples",
+                     f"sways with his stride, pushed back a little by the air of his pace "
+                     f"({checks['banner']['air_mps']} m/s)"),
              ib.coat_note(ck, spec["coat_where"])]
     vc.write_manifest(name, "sheet", blocks, spec["title"], notes, per_row=16)
     print("## movie", movie)

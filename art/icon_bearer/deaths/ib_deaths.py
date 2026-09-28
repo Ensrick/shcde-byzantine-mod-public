@@ -24,9 +24,10 @@ The native deaths grow a blood pool from about phase 19-20; here it spreads from
   along the surface wherever it would still sink in. The left fist keeps the icon in the B3 power grip
   (mirrored) until it lets go. Every pose is set exactly on the ground (floor_low: his lowest point, the arms
   and the tunic's skirt left out), so he neither floats nor sinks as he lands.
-  - Icon: let go early (as the knees buckle; as he doubles over) it drops onto its butt under gravity, drifting
-    clear of his feet, and topples over it like a rod (theta'' = g / l sin theta), in game time, away from the
-    body; it lands flat, a painted face up, with one small bounce.
+  - Standard: let go early (as the knees buckle; as he doubles over) it drops onto its butt under gravity,
+    drifting clear of his feet, and topples over it like a rod (theta'' = g / l sin theta), in game time, away
+    from the body; it lands with its back (+Y) up and the banner under it, with one small bounce, and lies on
+    its ferrule and the banner's pinned edge (icon_drop).
   - Spathion: the scabbard hangs from his belt by its mouth; it turns about that point as he goes down, only as
     far as it must to stay out of his legs, arms and the ground, and ends lying flat beside his left leg.
   - Outfit: the brass lamellar coat and helmet (outfit_icon_bearer_brass.blend, ib_common.OUTFIT), as the
@@ -34,10 +35,17 @@ The native deaths grow a blood pool from about phase 19-20; here it spreads from
 
 Run from the repository root:
   blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
-      --python art/icon_bearer/deaths/ib_deaths.py [-- quick | render]
+      --python art/icon_bearer/deaths/ib_deaths.py [-- quick | render | data]
 then:  py -3 art/icon_bearer/deaths/sheet.py deaths
 ("quick": solved and checked, nothing written; "render": the saved data rendered again, nothing solved, as when
-only the look changes.)
+only the look changes; "data": solved, checked and saved, no review renders. The banner's cloth is run and saved
+in every mode but "quick", from the idle's phase 1 in data/idle.json.)
+
+The banner (ib_banner.py; the author, 2026-09-27: the standard is the cross with four golden discs, the cloth in
+front of the pole): each death runs the cloth through its phases at its game time from the idle's phase 1, without
+the loops' shape spring, so it falls with him: it comes down first, as the standard falls toward its front, and lies
+on the ground under the lying standard, clear of his body, his gear, the arrow and the blood (banner_fall). The rigid
+standard (pole, crossbar, finial) is checked again with it, as it no longer has the painted panel.
 """
 
 import json
@@ -55,10 +63,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ibd_common as c  # noqa: E402
 from ibd_common import ib, b1, b2, vc, d2, uvec, FRONT, RIGHT, UP  # noqa: E402
 import b3_death as d3  # noqa: E402  (the gravity topple and the prone arms; read only)
+import ib_banner as bn  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 QUICK = "quick" in ARGS
 RENDER_ONLY = "render" in ARGS          # the saved data (data/deaths.json) rendered again, nothing solved
+DATA_ONLY = "data" in ARGS              # solved, checked and saved; no review renders
 STATE = "deaths"
 PHASES, TIME_WEIGHT = 24, 0.3
 IDLE_JSON = Path(ib.__file__).resolve().parent / "data" / "idle.json"
@@ -730,9 +740,11 @@ def icon_drop(m0, fall_dir, drift, spin_dps, dt, n, verts):
     """Armature-space icon matrices for the n phases after the release (game time dt s a phase). Let go, the
     standard falls under gravity turning about its centre of mass (ICON_COM up the pole from the butt): it
     leaves the hand tipping toward fall_dir at spin_dps deg/s, drifting `drift` m that way by the time its butt
-    lands; then it topples over its butt like a rod (theta'' = g / l sin theta) until it lies flat along
-    fall_dir, a painted face up; one small bounce; then it lies still. Its turn from the held orientation to the
-    lying one follows its tilt. Returns (matrices, report)."""
+    lands; then it topples over its butt like a rod (theta'' = g / l sin theta) until it lies along fall_dir, the
+    face that tips toward the fall down; one small bounce; then it lies still. Lying, it rests on its lowest points
+    at both ends (`verts`: the standard and the banner's pinned edge, which lies under it), its top end raised as
+    much as they differ. Its turn from the held orientation to the lying one follows its tilt. Returns (matrices,
+    report)."""
     g, lz = 9.81, ib.ICON["grip_z"]
     com_obj, butt_obj = Vector((0.0, 0.0, ICON_COM - lz)), Vector((0.0, 0.0, -lz))
     q0 = m0.to_quaternion()
@@ -740,6 +752,12 @@ def icon_drop(m0, fall_dir, drift, spin_dps, dt, n, verts):
     y0 = q0 @ Vector((0.0, 1.0, 0.0))
     y_land = UP if y0.dot(d) < 0.0 else -UP                    # the face that tips toward the fall lands down
     q_land = Matrix((y_land.cross(d), y_land, d)).transposed().to_quaternion()
+    down = -1.0 if y_land.dot(UP) > 0.0 else 1.0               # its own Y toward the ground, lying
+    depth, mid = down * verts[:, 1], 0.5 * (verts[:, 2].min() + verts[:, 2].max())
+    low_b = int(np.argmax(np.where(verts[:, 2] < mid, depth, -np.inf)))
+    low_t = int(np.argmax(np.where(verts[:, 2] >= mid, depth, -np.inf)))
+    lift = math.atan2(depth[low_t] - depth[low_b], verts[low_t, 2] - verts[low_b, 2])
+    q_land = q_land @ Quaternion((1.0, 0.0, 0.0), down * lift)
     if q0.dot(q_land) < 0.0:
         q_land = -q_land
     th_start = (q0 @ Vector((0.0, 0.0, 1.0))).angle(UP)
@@ -793,7 +811,8 @@ def icon_drop(m0, fall_dir, drift, spin_dps, dt, n, verts):
         stages.append(stage)
     return mats, {"butt_lands_s": round(t_hit, 3), "tilt_at_landing_deg": round(math.degrees(th_hit), 1),
                   "topple_s": round(t_topple, 3), "stages": stages,
-                  "lands_face_up": "back (+Y)" if y_land.z > 0 else "front (-Y)"}
+                  "lands_face_up": "back (+Y)" if y_land.z > 0 else "front (-Y)",
+                  "lying_top_raised_deg": round(math.degrees(lift), 2)}
 
 
 def prop_mesh(objs):
@@ -1308,13 +1327,17 @@ def main():
     line = (wr - sh).normalized()
     hang = Target.of(frames, "spine_03", wr, (mw @ pb["hand_r"].matrix).to_3x3().normalized(),
                      ((el - sh) - line * (el - sh).dot(line)).normalized(), RELAXED)
+    rest, _uv, pin, _faces = ib.banner_lattice()
     kit = {"icon": icon, "sword": sword, "scabbard": scabbard, "hang": hang, "idle_p1": idle_p1,
            "idle_chest": frames["spine_03"],
            "idle_icon_world": mw @ Matrix(ia["props_armature_space"]["icon"][0]),
-           "icon_verts": b2.local_verts(icon), "sword_mesh": prop_mesh((sword, scabbard))}
+           # the standard's rigid points: its own mesh and the banner's pinned edge, which it lies on when it falls
+           "icon_verts": np.vstack([b2.local_verts(icon), rest[pin]]), "sword_mesh": prop_mesh((sword, scabbard)),
+           "idle_banner": ib.banner_row(ia, 0)}
+    assert kit["idle_banner"] is not None, "data/idle.json has no banner: build the idle first"
 
-    if RENDER_ONLY:
-        publish(ctx, kit, saved_results(ctx, kit), grip_check, save=False)
+    if RENDER_ONLY:                          # the poses and props as saved; the banner run and the data saved again
+        publish(ctx, kit, saved_results(ctx, kit), grip_check)
         return
     results, bodies = {}, {}
     j_idle = b1.joints(ctx, idle_p1)
@@ -1360,10 +1383,51 @@ def saved_results(ctx, kit):
     return results
 
 
-def publish(ctx, kit, results, grip_check, save=True):
-    """data/deaths.json (unless `save` is off: the data are unchanged), the sheet's renders and manifest, and
-    the movie."""
+def banner_fall(ctx, kit, kind, r):
+    """The banner through a death (ib_banner.simulate): from the idle's phase 1, at the death's game time, the body, his
+    gear, the arrow and the blood pool as colliders at each phase. Then per phase what the banner and the rigid
+    standard meet (the standard's hand while it holds it left out). Returns (nodes per phase, report, per-phase
+    checks)."""
     icon, sword, scabbard = kit["icon"], kit["sword"], kit["scabbard"]
+    hook = c.Hook(ctx, r["mats"], r["visible"], r["digits"])
+    gear = [sword, scabbard] + [o for o in (r["arrow"], r["blood"]) if o is not None]
+
+    def pose_at(k):
+        b1.apply_pose(ctx, r["phases"][k])
+        hook(k)
+
+    cols = bn.body_colliders(ctx, PHASES, pose_at, gear=gear)
+    mw = ctx.rig.matrix_world
+    nodes, report = bn.simulate([mw @ m for m in r["icon_m"]], KINDS[kind]["updates"] / 40.0, False, cols,
+                                start=kit["idle_banner"])
+    arms, masks = vc.hand_masks(ctx)
+    placing = ib.BannerHook(hook, icon, nodes)
+    per = []
+    for k in range(PHASES):
+        b1.apply_pose(ctx, r["phases"][k])
+        placing(k)
+        row = bn.checks(ctx, icon, gear)
+        std = ib.overlaps(ctx, icon, skip=(arms.name,))
+        if n := b2.overlap_count(icon, arms, ~masks["hand_l"] if k < r["n_held"] else None):
+            std["arms"] = n
+        row["standard_body"] = std
+        row["standard_gear"] = sum(b2.overlap_count(icon, o) for o in gear if not o.hide_render)
+        row["standard_low_mm"] = round((b2.lowest(kit["icon_verts"], r["icon_m"][k]) - b1.GROUND_Z) * 1000, 1)
+        per.append(row)
+    placing.restore(hide=[o for o in (r["arrow"], r["blood"]) if o is not None])
+    print(f"## {kind} banner", report)
+    for k, row in enumerate(per):
+        print(f"## {kind} banner phase {k + 1}", row)
+    return nodes, report, per
+
+
+def publish(ctx, kit, results, grip_check, save=True):
+    """data/deaths.json (unless `save` is off), the sheet's renders and manifest, and the movie; the banner run
+    through each death first (banner_fall)."""
+    icon, sword, scabbard = kit["icon"], kit["sword"], kit["scabbard"]
+    for kind, r in results.items():
+        r["banner"], banner_report, per = banner_fall(ctx, kit, kind, r)
+        r["checks"] = dict(r["checks"], banner=banner_report, banner_per_phase=per)
     actions = {}
     for kind, r in results.items():
         spec = KINDS[kind]
@@ -1374,9 +1438,10 @@ def publish(ctx, kit, results, grip_check, save=True):
             "frames": list(range(1, PHASES + 1)), "poses": r["phases"], "props": props, "digits": r["digits"],
             "extra": {"carrier": f"{spec['carrier']}, slots {spec['slots']}, 24 phases x 8 facings; {spec['table']}",
                       "blood_armature_space": [c.rows(m) for m in r["blood_m"]], "blood_visible": r["blood_vis"],
-                      "icon_held_phases": list(range(1, r["n_held"] + 1))}}
+                      "icon_held_phases": list(range(1, r["n_held"] + 1)),
+                      "banner_nodes_icon_space": bn.rows(r["banner"])}}
     meta = {"kinds": {k: dict(KINDS[k], source=results[k]["source"]) for k in results}, "time_weight": TIME_WEIGHT,
-            "icon": ib.ICON, "icon_fall": {k: list(v) for k, v in ICON_FALL.items()},
+            "icon": ib.ICON, "banner": ib.BANNER, "icon_fall": {k: list(v) for k, v in ICON_FALL.items()},
             "sword": {k: list(v) for k, v in ib.SWORD_AT.items()}, "scabbard_pivot_m": SCABBARD_PIVOT,
             "arrow": dict({k: v for k, v in d2.ARROW.items() if k != "out_dir"}, out_fwd_right_up=list(ARROW_OUT)),
             "blood": d2.BLOOD, "left_grip_mirror": grip_check, "hand_flat_digits_wxyz": {
@@ -1384,12 +1449,15 @@ def publish(ctx, kit, results, grip_check, save=True):
             "checks": {k: r["checks"] for k, r in results.items()}}
     if save:
         c.save(STATE, actions, meta)
+    if DATA_ONLY:
+        return
 
     blocks = []
     for kind, r in results.items():
         spec = KINDS[kind]
         idx = [p - 1 for p in KEY_PHASES]
-        hook = c.Hook(ctx, r["mats"], r["visible"], r["digits"], index=lambda i, idx=idx: idx[i])
+        hook = ib.BannerHook(c.Hook(ctx, r["mats"], r["visible"], r["digits"], index=lambda i, idx=idx: idx[i]),
+                             icon, r["banner"], index=lambda i, idx=idx: idx[i])
         labels = [f"{p}" + (" held" if p <= r["n_held"] else "") for p in KEY_PHASES]
         block = vc.render_block(ctx, STATE, [r["phases"][k] for k in idx], labels, kind,
                                 f"{spec['title']} ({spec['carrier']}, slots {spec['slots']}): key phases", hook)
@@ -1408,7 +1476,8 @@ def publish(ctx, kit, results, grip_check, save=True):
     mats = {o: [results[k]["mats"][o][p] if o in results[k]["mats"] else None for k, p in index] for o in objs}
     visible = {o: [results[k]["visible"][o][p] if o in results[k]["visible"] else False for k, p in index]
                for o in objs if o not in (icon, sword, scabbard)}
-    hook = c.Hook(ctx, mats, visible, [results[k]["digits"][p] for k, p in index])
+    hook = ib.BannerHook(c.Hook(ctx, mats, visible, [results[k]["digits"][p] for k, p in index]), icon,
+                         [results[k]["banner"][p] for k, p in index])
     b1.PPM["mp4"] = 150.0
     movie = b1.render_mp4(ctx, STATE, poses, seq, loops=1, name=f"ib_{STATE}", hook=hook)
     hook.restore(hide=list(visible))
@@ -1416,15 +1485,21 @@ def publish(ctx, kit, results, grip_check, save=True):
     notes = []
     for kind, r in results.items():
         spec, ck = KINDS[kind], r["checks"]
-        per = ck["per_phase"]
-        icon_hits = [i + 1 for i, row in enumerate(per) if row["icon_body"]]
+        per, ban = ck["per_phase"], ck["banner_per_phase"]
+        icon_hits = [i + 1 for i, row in enumerate(ban) if row["standard_body"] or row["standard_gear"]]
         sunk = max((v for row in per for v in row["hand_depth_mm"].values() if v is not None), default=0.0)
-        touch = (f"it touches him only in phase{'s' if len(icon_hits) > 1 else ''} "
-                 f"{', '.join(map(str, icon_hits))} (the opening hand round the pole)" if icon_hits else
-                 "it touches nothing")
-        notes.append(f"{spec['title'].capitalize()} ({spec['carrier']}): {r['source']}. Icon let go after phase "
-                     f"{r['n_held']}, flat by the end; {touch}. Hands laid on the coat sink at most {sunk} mm into "
+        touch = (f"it touches him or his gear only in phase{'s' if len(icon_hits) > 1 else ''} "
+                 f"{', '.join(map(str, icon_hits))}" if icon_hits else "it touches nothing")
+        cloth = [i + 1 for i, row in enumerate(ban) if row["meets"]]
+        cloth_note = (f"the banner meets something in phase{'s' if len(cloth) > 1 else ''} {', '.join(map(str, cloth))}"
+                      if cloth else "the banner meets nothing")
+        notes.append(f"{spec['title'].capitalize()} ({spec['carrier']}): {r['source']}. The standard let go after "
+                     f"phase {r['n_held']}, flat by the end; {touch}; {cloth_note} and lies at least "
+                     f"{min(row['low_mm'] for row in ban)} mm up. Hands laid on the coat sink at most {sunk} mm into "
                      f"it; scabbard at least {min(row['sword_low_mm'] for row in per)} mm off the ground.")
+    notes.append(bn.note({}, sum(1 for r in results.values() for row in r["checks"]["banner_per_phase"]
+                             if row["meets"]), 3 * PHASES, "phases",
+                         "falls with him: it comes down first and lies on the ground under the standard"))
     notes.append(f"Arrow (state 111 only): the Hoplite B2 size, {2000 * d2.ARROW['radius']:.0f} mm thick, "
                  f"{d2.ARROW['length'] - d2.ARROW['embed']:.2f} m showing, standing out and up from his right breast. "
                  f"Blood spreads from phase 19, full in 24. Movie: the three deaths back to back at game timing (the "

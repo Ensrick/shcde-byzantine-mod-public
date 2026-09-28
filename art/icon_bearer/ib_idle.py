@@ -14,7 +14,7 @@ held 6, 27-32, and loops, so 32 flows into 1. State 2 (an enemy within 400) play
   - Icon: the walk's hold (ib_walk.GRIP riding the chest, the pole upright), the left arm solved as one
     smooth loop (ib_common.smooth_left).
 
-Run from the repository root (add "quick" for the checks only):
+Run from the repository root (add "quick" for the checks only, "data" to save without the review renders):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_idle.py
 then:  py -3 art/icon_bearer/ib_sheet.py idle
@@ -29,6 +29,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ib_common as ib  # noqa: E402
 from ib_common import b1, b2, b3, vc  # noqa: E402
+import ib_banner as bn  # noqa: E402
 import ib_walk as iw  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -89,7 +90,17 @@ def main():
     icon = ib.build_icon(ctx)
     inv = ctx.rig.matrix_world.inverted()
     mats = [inv @ f for f in frames]
-    hook = b2.PhaseObjects(ctx, {icon: mats})
+    place = b2.PhaseObjects(ctx, {icon: mats})
+
+    def pose_at(k):
+        b1.apply_pose(ctx, poses[k])
+        place(k)
+
+    cols = bn.body_colliders(ctx, PHASES, pose_at, gear=sword)      # the banner over the loop (3 updates a phase)
+    place.restore()
+    nodes, banner = bn.simulate(frames, 3 / 40.0, True, cols)
+    print("## banner", banner)
+    hook = ib.BannerHook(b2.PhaseObjects(ctx, {icon: mats}), icon, nodes)
     arms, masks = vc.hand_masks(ctx)
     ck, pitch = [], []
     for k, p in enumerate(poses):
@@ -102,25 +113,31 @@ def main():
         ck.append({"icon_body": touch, "sword_body": {f"{o.name}|{part}": n for o in sword
                                                        for part, n in ib.overlaps(ctx, o, skip=("IB_Spathion", "IB_Scabbard")).items()},
                    "icon_sword": sum(b2.overlap_count(icon, o) for o in sword), "coat": ib.coat_checks(ctx, (arms, masks)),
-                   "lowest_mm": b1.lowest_mm(ctx, p), "stance_mm": b1.stance_match(ctx, p, refs["canonical_ankles"])})
+                   "lowest_mm": b1.lowest_mm(ctx, p), "stance_mm": b1.stance_match(ctx, p, refs["canonical_ankles"]),
+                   "banner": bn.checks(ctx, icon, sword)})
     hook.restore()
     elbow = b3.elbow_path(ctx, poses, side="l")
     steps = ib.joint_steps(ctx, poses)
     lg = {"wrist_deg_max": max(r["wrist_deg"] for r in reps), "knuckle_deg_max": max(r["knuckle_deg"] for r in reps),
           "miss_mm_max": max(r["miss_mm"] for r in reps)}
     checks = {"left_grip": lg, "left_elbow": {k: v for k, v in elbow.items() if k != "step_mm"}, "gaze_pitch_deg": pitch,
-              "joint_step_px": steps, "per_phase": ck, "upright": upright, "left_grip_mirror": grip_check}
+              "joint_step_px": steps, "per_phase": ck, "upright": upright, "left_grip_mirror": grip_check,
+              "banner": banner}
     for k in ("left_grip", "left_elbow", "gaze_pitch_deg", "joint_step_px"):
         print(f"## {k}", checks[k])
     print("## per phase", ck)
     if QUICK:
         return
-    ib.save_state(NAME, {"Icon_Bearer_Idle_Phases": (list(range(1, PHASES + 1)), poses, {"icon": mats})},
+    ib.save_state(NAME, {"Icon_Bearer_Idle_Phases": (list(range(1, PHASES + 1)), poses, {"icon": mats},
+                                                     {"banner_nodes_icon_space": bn.rows(nodes)})},
                   {"donor": {"library": DONOR[0], "clip": DONOR[1], "frames": [first, last]}, "keep": KEEP,
                    "glance": {str(k): v for k, v in GLANCE.items()}, "look_deg": LOOK, "look_split": LOOK_SPLIT,
-                   "grip_standing_world": list(iw.GRIP), "icon": ib.ICON, "checks": checks,
+                   "grip_standing_world": list(iw.GRIP), "icon": ib.ICON, "banner": ib.BANNER, "checks": checks,
                    "carrier": "slots 640-895, 32 phases x 8 facings, 3 updates an entry; state 1 loops 1-32 with holds "
                               "at 1, 9 and 26, state 2 ping-pongs 1-9"})
+    if iw.DATA_ONLY:
+        hook.restore()
+        return
     labels = [f"{k + 1}" + (" look" if glance(k + 1) > 0.5 else "") for k in range(PHASES)]
     block = vc.render_block(ctx, NAME, poses, labels, "idle", "phases 1-32 (slots 640-895)", hook)
     hook.restore()
@@ -139,6 +156,8 @@ def main():
              f"{max(steps)} game px.",
              "Movie: state 1's table twice (1 held 9, 2-8, 9 held 6, 10-25, 26 held 6, 27-32), then state 2's twice "
              "(1-9, 9 held, 8-1, 1 held), 3 updates an entry, 40 per second.",
+             bn.note(banner, sum(1 for c in ck if c["banner"]["meets"]), PHASES, "phases",
+                     "hangs from the crossbar and stirs as he breathes and looks up"),
              ib.coat_note(ck, "the arms and the tunic's sleeves under the armpits and at the shoulders, where the "
                               "arms already meet the tunic, and the mail collar, the helmet's mail and the tunic's "
                               "neck at the collar")]

@@ -15,7 +15,7 @@ unreachable climb state.
   - Blessing: the right hand comes up in front of his right shoulder, palm out, and traces a cross in the
     air (up, down, across and back, 9-24), then goes down again.
 
-Run from the repository root (add "quick" for the checks only):
+Run from the repository root (add "quick" for the checks only, "data" to save without the review renders):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_bless.py
 then:  py -3 art/icon_bearer/ib_sheet.py bless
@@ -31,6 +31,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ib_common as ib  # noqa: E402
 from ib_common import b1, b2, b3, vc, uvec  # noqa: E402
+import ib_banner as bn  # noqa: E402
 import ib_walk as iw  # noqa: E402
 import ib_idle as ii  # noqa: E402
 import b3_dig as d3  # noqa: E402  (hermite_loop, read only)
@@ -178,7 +179,17 @@ def main():
     icon = ib.build_icon(ctx)
     inv = ctx.rig.matrix_world.inverted()
     mats = [inv @ f for f in frames]
-    hook = b2.PhaseObjects(ctx, {icon: mats})
+    place = b2.PhaseObjects(ctx, {icon: mats})
+
+    def pose_at(k):
+        b1.apply_pose(ctx, poses[k])
+        place(k)
+
+    cols = bn.body_colliders(ctx, PHASES, pose_at, gear=sword)      # the banner over the loop (3 updates a phase)
+    place.restore()
+    nodes, banner = bn.simulate(frames, 3 / 40.0, True, cols)
+    print("## banner", banner)
+    hook = ib.BannerHook(b2.PhaseObjects(ctx, {icon: mats}), icon, nodes)
     arms, masks = vc.hand_masks(ctx)
     ck = []
     for k, p in enumerate(poses):
@@ -194,7 +205,8 @@ def main():
                                                        for part, n in ib.overlaps(ctx, o, skip=("IB_Spathion", "IB_Scabbard")).items()},
                    "right_hand_body": hand_r, "icon_right_hand": b2.overlap_count(icon, arms, masks["hand_r"]),
                    "coat": ib.coat_checks(ctx, (arms, masks)), "lowest_mm": b1.lowest_mm(ctx, p),
-                   "stance_mm": b1.stance_match(ctx, p, refs["canonical_ankles"])})
+                   "stance_mm": b1.stance_match(ctx, p, refs["canonical_ankles"]),
+                   "banner": bn.checks(ctx, icon, sword)})
     hook.restore()
     elbow_l, elbow_r = b3.elbow_path(ctx, poses, side="l"), b3.elbow_path(ctx, poses, side="r")
     steps = ib.joint_steps(ctx, poses)
@@ -202,7 +214,8 @@ def main():
           "miss_mm_max": max(r["miss_mm"] for r in reps), "wrist_deg": [r["wrist_deg"] for r in reps]}
     checks = {"left_grip": lg, "left_elbow": {k: v for k, v in elbow_l.items() if k != "step_mm"},
               "right_elbow": {k: v for k, v in elbow_r.items() if k != "step_mm"}, "forearm_turn_r_deg": turns,
-              "joint_step_px": steps, "per_phase": ck, "upright": upright, "left_grip_mirror": grip_check}
+              "joint_step_px": steps, "per_phase": ck, "upright": upright, "left_grip_mirror": grip_check,
+              "banner": banner}
     for k in ("left_grip", "left_elbow", "right_elbow", "forearm_turn_r_deg", "joint_step_px"):
         print(f"## {k}", checks[k])
     print("## share", [round(v, 2) for v in share])
@@ -210,15 +223,20 @@ def main():
     print("## per phase", ck)
     if QUICK:
         return
-    ib.save_state(NAME, {"Icon_Bearer_Bless_Phases": (list(range(1, PHASES + 1)), poses, {"icon": mats})},
+    ib.save_state(NAME, {"Icon_Bearer_Bless_Phases": (list(range(1, PHASES + 1)), poses, {"icon": mats},
+                                                      {"banner_nodes_icon_space": bn.rows(nodes)})},
                   {"donor": {"library": ii.DONOR[0], "clip": ii.DONOR[1], "frames": [first, last]},
                    "keys": {str(k): v for k, v in KEYS.items()}, "raised_fist_world": list(RAISED),
                    "bless_wrist_world": list(BLESS), "wrist_extension_deg": WRIST_EXT, "icon": ib.ICON,
+                   "banner": ib.BANNER,
                    "checks": checks,
                    "carrier": "state 7 (heal), slots 384-639, 32 phases x 8 facings, 3 updates an entry, 1-32 in a "
                               "loop; frames 1-12 also stand in for the unreachable climb"},
                   finger_policy=f"left hand: the B3 power grip mirrored; right hand: {RIGHT_OPEN * 100:.0f} % of the way "
                                 f"to it (open, blessing)")
+    if iw.DATA_ONLY:
+        hook.restore()
+        return
     names = {1: "rest", 4: "raise", 8: "raised", 11: "cross up", 15: "cross down", 18: "cross left",
              21: "cross right", 24: "hold", 28: "lower"}
     labels = [f"{k + 1}" + (f" {names[k + 1]}" if k + 1 in names else "") for k in range(PHASES)]
@@ -239,6 +257,8 @@ def main():
              f"{sum(1 for c in ck if c['icon_body'])} and the sword in {sum(1 for c in ck if c['sword_body'])} of "
              f"{PHASES} phases. Largest joint move per phase {max(steps)} game px.",
              "Movie: 1-32 three times, 3 updates an entry (2.4 s a loop), 40 per second.",
+             bn.note(banner, sum(1 for c in ck if c["banner"]["meets"]), PHASES, "phases",
+                     "lifts with the raise, swings as he sways with it and settles as he lowers it"),
              ib.coat_note(ck, "the arms and the tunic's sleeves under the armpits and at the shoulders, where the "
                               "arms already meet the tunic (most as the right arm rises), and the mail collar and the "
                               "helmet's mail at the neck")]

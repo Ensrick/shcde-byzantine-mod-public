@@ -18,16 +18,21 @@ The Icon Bearer's three deaths on the Bedouin healer carrier (`art/hoplite/CARRI
   off him once he lies still and drop to the ground beside him.
 - **Doubled:** he doubles over with both hands on his belly, sinks to his knees (UAL1 Fixing_Kneeling) and
   topples forward onto his face (the Hoplite B3 gravity topple). His hands go out to the ground as he falls.
-- **Icon:** let go as the knees buckle, it drops onto its butt, drifting clear of his feet, and topples over
-  it like a rod under gravity (in game time). It lands flat, a painted face up, with one small bounce.
+- **Standard:** let go as the knees buckle, it drops onto its butt, drifting clear of his feet, and topples
+  over it like a rod under gravity (in game time), toward its front. It lands with one small bounce, its back
+  up, and lies on its ferrule and the banner's pinned edge.
+- **Banner** (`../ib_banner.py`, see `../README.md`, "The banner"): the cloth runs through each death's phases
+  at its game time from the idle's phase 1 (`banner_fall`). It is in front of the pole, so it comes down
+  first and lies on the ground under the standard, clear of him, his gear, the arrow and the blood.
 - **Spathion:** the scabbard hangs from his belt by its mouth and swings about it as he goes down. It ends
   lying flat beside his left leg. It stays on the belt; it does not come loose.
 - **Blood:** the Hoplite B2 pool, spreading from phase 19, full in 24.
 
 The arms are keyed goals, not the donor's (Death01 flings them overhead). A hand laid on him lies flat (this
 rig's rest hand is cupped) and rides the patch of coat under it rather than a bone, because the body bends
-under it. The digits are keyed per frame (`digit_pose_by_frame_wxyz`). The props (icon, sword and scabbard,
-arrow) and the blood pool are stored per phase in armature space.
+under it. The digits are keyed per frame (`digit_pose_by_frame_wxyz`). The props (standard, sword and
+scabbard, arrow) and the blood pool are stored per phase in armature space, and the banner's cloth per phase
+in the standard's own space (`banner_nodes_icon_space`).
 
 Run from the repository root (Blender 4.4, headless), then compose the sheet:
 
@@ -37,6 +42,9 @@ py -3 art/icon_bearer/deaths/sheet.py deaths
 ```
 
 `-- quick` builds and checks without rendering; `-- render` renders the saved data again without solving
-anything (when only the look changes). Review: `review/deaths_sheet.png` (key phases from the game
+the body or the props (when only the look changes); `-- data` solves, checks and saves without the review
+renders. The banner is run and saved in every mode but `quick`, from the idle's phase 1 in
+`../data/idle.json`, so rebuild the idle first when the banner changes. The review sheet and movie still show
+the painted panel. Review: `review/deaths_sheet.png` (key phases from the game
 camera at facings 1 and 3 plus a three-quarter view) and `review/ib_deaths_game_timing_40fps.mp4` (the
 three deaths back to back at game timing).

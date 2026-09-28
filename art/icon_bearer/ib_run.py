@@ -11,7 +11,7 @@ hip and chest motion, the hips PELVIS_UP higher than its crouch, the torso leani
 icon's pole is tipped TILT deg forward, the fist a little higher than the walk's; the right arm keeps the
 clip's swing.
 
-Run from the repository root (add "quick" for the checks only):
+Run from the repository root (add "quick" for the checks only, "data" to save without the review renders):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/icon_bearer/outfit_icon_bearer_brass.blend \
       --python art/icon_bearer/ib_run.py
 then:  py -3 art/icon_bearer/ib_sheet.py run
@@ -27,7 +27,7 @@ from ib_common import uvec  # noqa: E402
 KEEP = {"core": 0.5, "legs": 0.55, "spine": 0.35, "neck": 0.3, "arm_r": 0.7, "arm_l": 0.2}
 LEAN, TILT, PELVIS_UP = 8.0, 8.0, 0.06
 RUN = dict(iw.WALK, name="run", action="Icon_Bearer_Run", donor=("UAL1", "Jog_Fwd_Loop"), keep=KEEP,
-           grip=iw.GRIP + uvec(up=0.03), tilt_deg=TILT, lean_deg=LEAN, pelvis_up=PELVIS_UP, updates=(2, 1),
+           grip=iw.GRIP + uvec(up=0.03), tilt_deg=TILT, lean_deg=LEAN, pelvis_up=PELVIS_UP, updates=(2, 1), cycle_s=1.2,
            title="Icon Bearer run: 16 phases + 16 x frames (Bedouin healer, slots 1472-1599 + x)",
            carrier="slots 1472-1599 (+x), 16 phases x 8 facings, x frames halfway between phases; about 3 updates a "
                    "phase (48 a cycle), four tile moves a cycle",
