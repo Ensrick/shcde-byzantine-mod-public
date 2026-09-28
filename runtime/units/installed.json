@@ -3,7 +3,7 @@
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.23",
-  "installedAt": "2026-09-28T00:19:16-05:00",
+  "installedAt": "2026-09-28T00:24:52-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
   "sourceCommit": "a77b4e461a54e3641c3194f289676639f5955e40",
@@ -593,26 +593,6 @@
       "bytes": 9800902
     },
     {
-      "path": "units\\Sentinel\\body_archer\\frames.tsv",
-      "sha256": "ED132B59A191DE3548AABFFA55F66D70E6D4EAC53CB1C6BF9F1F4836F18421BF",
-      "bytes": 93673
-    },
-    {
-      "path": "units\\Sentinel\\body_archer\\manifest.json",
-      "sha256": "C3D95736D9F26EE39560EE016FA1B8D4B1CA70A457094471E2506212D7647CC5",
-      "bytes": 23651
-    },
-    {
-      "path": "units\\Sentinel\\body_archer\\page0_m.png",
-      "sha256": "DAFFCD734FE69A4718E96631C7D3FBCA526124857CA1D127B7E980AA265BA5FE",
-      "bytes": 4289788
-    },
-    {
-      "path": "units\\Sentinel\\body_archer\\page0.png",
-      "sha256": "7F6D551E1B11C7AD2DE62B5C8E98D9C293B3F6067C699A6EEE76DD1338834513",
-      "bytes": 12488793
-    },
-    {
       "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
       "sha256": "D3D10B812EE425A5BD25865CB4A04B248085C15B87189FD108075099D8818458",
       "bytes": 178930
@@ -661,6 +641,26 @@
       "path": "units\\IconBearer\\body_bedouin_healer\\page0.png",
       "sha256": "E11F0BDB9C03E89B481DB9667ACE2EE320DD6A12F1B3A495FFAE3D4FD9421332",
       "bytes": 13870314
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\frames.tsv",
+      "sha256": "B772B028AF467BD00C60C59061BF62020DFD08180008BD961E27CDD2E7AADFC8",
+      "bytes": 93659
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\manifest.json",
+      "sha256": "A45CD7AF7B995824511D7898C11AF40927A0D7298560A81BE1D763A41F115309",
+      "bytes": 23651
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\page0_m.png",
+      "sha256": "1A55E92E8A627970E1F8E0C3E0AD34E98DA33CB723187B7111B0C2B0008A4F4E",
+      "bytes": 4317312
+    },
+    {
+      "path": "units\\Sentinel\\body_archer\\page0.png",
+      "sha256": "51770296FACD602BDD6150B675A6FBC547043B777BCC93DE451C77F3353C6295",
+      "bytes": 12494694
     }
   ],
   "units": [
@@ -804,7 +804,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001915-unit-art",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-002451-unit-art",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
@@ -921,6 +921,18 @@
       "previousReceiptSha256": "0EC1F8FF6FC63001BAA33D3CD69896D116DDD0867C867CAF224AB613EA936DCA",
       "changedFiles": 4,
       "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001915-unit-art"
+    },
+    {
+      "at": "2026-09-28T00:24:52-05:00",
+      "unit": "Sentinel",
+      "loadout": "",
+      "atlas": "units\\Sentinel\\body_archer",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\identity_units\\Sentinel\\body_archer",
+      "sourceRecordSha256": "1B6CE230ACDF5CEAED2FE04BB337F1AAED62620179C6222B8A4D2D8AC8A42367",
+      "candidateManifestSha256": "A45CD7AF7B995824511D7898C11AF40927A0D7298560A81BE1D763A41F115309",
+      "previousReceiptSha256": "DDAA18D35748B525ED45A0B36FFFE64CE01DFC4187D0C8AC958929172B56F0F9",
+      "changedFiles": 4,
+      "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-002451-unit-art"
     }
   ]
 }
