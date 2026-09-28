@@ -838,8 +838,10 @@ the sleeve through the helmet in 7. The largest steps (the largest turn of any b
 to 10, 90 degrees; the swing 26 to 27, the forearm's turn) and the lunges' recoveries in the lead leg (72 and 81
 degrees; Sol's 65).
 
-The building attack (state 107) plays the thrust's frames at double speed with its hit sound at phase 8, the held
-pull-back, in Sol's thrust and this one alike.
+The building attack (state 107) plays the thrust's frames at double speed with its hit sound at the counter's 7, which
+drew phase 8, the held pull-back, in Sol's thrust and this one alike; from ByzantineUnits 0.1.26 (units-runtime,
+10833ab) a tagged Vanguard's 107 draws the thrust 4 phases later (13-16 wrapping to 1-4), so the sound comes with
+phase 12, the full reach.
 
 The review: `melee_review.py` renders every phase in Cycles on the sprite rig at facings 3, 1, 5 and 7, now (Sol's)
 and new; `compose_melee.py` writes `review/sword_attacks_now_new_sheet.png` (each attack's phases, now above new, at
