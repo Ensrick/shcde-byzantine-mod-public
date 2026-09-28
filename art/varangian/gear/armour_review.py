@@ -169,7 +169,7 @@ def main():
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     b1.Ctx()
-    posing = uv.Posing()                          # the downloaded weapons and shields, as the atlas wears them
+    posing = uv.Posing(wear=False)                # the downloaded weapons and shields; the armour after "now"
     scene = bpy.context.scene
     rs.setup_render(CFG, CFG["render"]["samples"])
     scene.render.use_motion_blur = scene.render.use_border = False

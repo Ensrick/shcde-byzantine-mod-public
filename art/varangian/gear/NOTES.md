@@ -443,7 +443,8 @@ like the Nordwar Armor, not the helmet part anyway". Its helmet is left out; he 
     capsule round his neck and head, its radius his head's plus the sleeve's thickness, about 0.15 m, in
     `var_common.body_clearance` and the arm cost), re-solve those keys and in-betweens with it, and turn his head
     a few degrees away where the arm still cannot clear; the timing stays. Then armour_check again: no phase
-    over about 30 points.
+    over about 30 points. Done for the re-render (below: "The re-render's inputs"); the clearance alone was not
+    enough, the loaded keys had to change.
 - **Metal at game scale (`armour_review.json`):** in all armour frames at game scale in the review, the helmet
   has 10 blown pixels of 2,879, each a single pixel. The lamellar and gambeson (22,404 px) and the boots, splints
   and vambraces (9,905 px) have none.
@@ -553,6 +554,83 @@ more like a polearm in his default pose as well. One hand close to the upper haf
   - The B3 file is rebuilt, then the walk, idle, celebrate and deaths. The celebrate re-seats its left fist per
     phase.
   - Then the full re-render.
+  - Done in the re-render's inputs (next section).
+
+## The re-render's inputs, 2026-09-27 (waiting for the author's pick of the helmet's variant)
+
+The lead: "Plan the full re-render so it can start the moment the author picks A or B. Put the arm-through-face
+pose fixes in that same re-render." Built on the branch `varangian-rerender` (its own worktree), so main's atlas
+inputs stay as they are until the pick.
+- **The armour on the atlas path:** `unit_varangian.Posing` wears the armour and the helmet (`armour.wear_armour`).
+  - `ARMOUR` holds the helmet and its aventail: A, the helmet as modelled with the mail over his lower face, the
+    author's pick and the default; B, without it, by the environment's `VARANGIAN_AVENTAIL=0`, which the identity
+    renderer records in each block's `frames.json`. `armour.py` is an atlas input.
+  - The helmet's bands, guard and mail rings (430,000 of its 471,000 faces) stay out of the ground shadow; its
+    bowl and coif cast it.
+  - The reviews that show him before the armour, and `check_states.py`, take `Posing(wear=False)`.
+  - The helmet costs render time: about 2.1 s a frame in the sprite rig, where the atlas took 1.3 s.
+- **The Danish grips** (the section above) live in the builders: `var_common.AXE` holds the guard's grips,
+  `var_danish_axe.KEYS` the blows'; `prepare_gear.DANISH_AXE["zone"]` is 0.97. Rebuilt with them, the B3 data
+  equalled the review build's exactly.
+- **The celebrate** hangs the weapon from the right hand as each chop phase holds it (`attack_holds`, `hold_at`):
+  the Danish fists slide down the haft from the guard to the loaded blow. Before, the raised phases would have kept
+  the guard's grip.
+- **The Danish deaths against the armour:** held up across his front, the axe met the falling armour (290
+  triangle pairs in deaths A and B, 123 in C), and death C's shield met it too (172). The drops were searched
+  again against the armour (`varangian_deaths.DANISH_RELEASE`, `DANISH_DROP`):
+  - the axe lets go at phase 4 instead of 5 and lands 0.20 m further in front of him (and in 5 phases);
+  - death C's shield lands 0.20 m further behind, in 5 phases;
+  - all three deaths now cross nothing.
+- **His arms clear of his face.** In the lift and the first downswing frames of the overhead blows, and in the
+  cheers that reuse them, his right elbow went through his chin and neck. It went from in front of him in the
+  guard to behind his neck in the loaded key, 7-11 cm from his head's centre (measured per phase with the armour
+  worn).
+  - `var_common.HEAD` gives the arm solve a clearance, off by default so no other unit changes. It keeps each
+    arm's centre line, sampled along the upper arm and forearm, clear of a capsule from his neck's base to b2's
+    head centre. The radius is the helmet's and aventail's reach from that line (0.145 m) plus the armour's: the
+    sleeve 0.10 m, the vambrace 0.085 m. Both are measured on the prepared armour at rest.
+  - The clearance alone could not do it. The solve either left the elbow in the neck or swung it round the
+    outside, rolling the arm over between two frames.
+  - So the loaded keys now hold the weapon with the elbow out to his side. They were found by scans of blade and
+    haft lines and fist places:
+    - the sword's and the hand axe's L: the fist 10 cm further out, the blade tipped 15 degrees further back and
+      turned 15 degrees, the forearm rolled the other way (`twist_r` 30 to 110 degrees);
+    - the Danish L: the right fist 16 cm lower and 6 cm further out, the axe over his right shoulder;
+    - the Danish W: the right fist 16 cm lower and 10 cm further out, the haft turned about 30 degrees and the left
+      fist 6 cm further down it. At the first try the left forearm went through his face.
+  - Keys can now carry their own forearm-roll range and pole weight. The in-betweens slide between their keys'
+    ranges.
+  - The phases 2-6 of the overhead blows (`Loadout.head`) and of both Danish blows (`HEAD_PHASES`), and their
+    keys, are solved with the clearance. Every other phase solves as before: the sword's and the hand axe's
+    second blows are unchanged.
+  - The Danish cheer steps from the guard to the chop's first lift frame, as the chop does, then rises through
+    the lift (`PATH_DANISH`). It holds a little short of the loaded key, where the arch put his face in his left
+    vambrace (45 points, now 5).
+  - His head points in the arm armour, the worst phase before and after:
+
+    | | overhead blow | second blow | cheer |
+    |---|---|---|---|
+    | sword | 436 -> 11 | 10 -> 10 | 408 -> 4 |
+    | one-handed axe | 440 -> 12 | 12 -> 12 | 444 -> 4 |
+    | Danish (with the new grips) | 112 -> 14 | 176 -> 14 | 218 -> 5 |
+
+    Before the new grips the Danish had 257, 259 and 635. Every state now has 30 or fewer; the deaths, lying down,
+    have 26-30 as before.
+  - What it costs in the Danish blows:
+    - the right forearm rolls over between the guard and the first lift frame, and again into the contact;
+    - the right wrist bends up to 21 degrees in the last downswing frame, where the clearance holds the elbow out
+      (12.5 and 19 in the cut).
+    - The sword's and the hand axe's wrists stay within 7.8 degrees.
+  - The walk, idle and deaths use the guard and are unchanged.
+  - Review: `review/arm_clearance_sheet.png` (`arm_review.py`, `arm_review_sheet.py`). Each changed phase is shown
+    before and after, at facings 1 and 3, close and at game scale, in Cycles with the armour, as the atlas renders
+    it.
+- **At the pick** (the author picked A, 2026-09-27: "Make the fixes, get them ready"):
+  1. Merge the branch (B: render with `VARANGIAN_AVENTAIL=0`).
+  2. In main, re-prepare the Danish axe (`prepare_gear.py danish_axe`, which sets the old file aside). The
+     prepared files' images keep absolute paths, so it must be prepared where it is rendered.
+  3. Render the 24 blocks (`render_identity_sprites.py --unit varangian`), then `build_identity.ps1` per loadout
+     (`-AtlasUnit Varangian/<loadout> -FramesName frames_<loadout>`).
 
 ## Commands
 

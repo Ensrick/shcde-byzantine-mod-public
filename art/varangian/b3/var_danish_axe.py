@@ -19,6 +19,16 @@ to his left, 10-12 the foot back and the guard again. The doc's first axe option
 flat sweep, was tried: with both wrists straight it put the left fist in the belly or bent the right
 wrist 40-80 deg; the hooking pull was not tried.
 
+The grips (the author, 2026-09-27: "a lot of the animations are very crude ... Let's start with the Two-Handed
+Axe Varangian, which is gripping the axe too close to the bottom. I want him to hold the axe a little more like a
+polearm in his default pose as well. One hand close to the upper haft of the axe, and one lower"): in the guard G
+the fists hold the haft 0.50 and 0.92 m above the butt (var_common.AXE), the axe in front of him head up by his
+right shoulder, butt down by his left hip, like a polearm (gear/NOTES.md: chosen from grids of haft lines, fist
+places, edges and grips); in every blow key 0.14 and 0.37 m, the left fist 0.10 m clear of the butt. Each blow
+key's right grip point moved up its haft line with the fists (C and S 0.063 m, F 0.032 m; L, W and T, whose arms
+reach no further, not at all), F and S then searched (var_common.best_grip). The in-betweens slide the fists along
+the haft.
+
 Method (var_common): the canonical staggered stance made upright to the approved guard idle's chest;
 per phase the pelvis travel and turn, chest turn and pitch, head kept on the enemy, feet planted (the
 lunge's lead foot stepping). Key poses (KEYS) are authored and solved whole: the haft line within 12 deg
@@ -29,7 +39,17 @@ roll kept on one side, TWIST_R); the right grips of L, F, W, S and T were found 
 in the downswing and the cut; each is solved along the mixed haft line with both elbows held near
 where the two keys' arms, slerped, put them (POLE_HOLD), so no arm can flip. The axe is rigid in the
 right fist (its edge along the fist's front); the left fist holds it lower: at the key's own grips on the
-haft if it has them, else at AXE's (GRIP_GAP lower, near the butt).
+haft if it has them, else at AXE's (the guard's).
+
+In the armour (art/varangian/gear/armour.py) both blows' wind-ups and first downswing frames passed his right
+elbow through his chin and neck, from in front of him in the guard to above or behind his shoulder when loaded:
+the loaded key L and the wound-up key W now hold the axe over his right shoulder with the elbow out to his side
+(L's right fist 16 cm lower and 6 cm further out; W's 16 cm lower and 10 cm further out, its haft turned 30 deg
+and its left fist 6 cm further down the haft, clear of his face; both forearms rolled the other way; found by
+scans of haft lines and fist places), and each blow's phases 2-6 (HEAD_PHASES) are solved keeping his arms clear
+of his head and neck (var_common.HEAD; "head=off" leaves that out). The price: the right forearm rolls over
+between the guard and the first lift frame and again into the contact, and the right wrist bends up to 21 deg in
+the last downswing frame, where the head clearance holds the elbow out.
 
 Run from the repository root (add "lab" for the key poses only, "quick" for the checks only):
   blender --background -t 2 --factory-startup --python-exit-code 1 art/outfits/outfit_varangian.blend \
@@ -62,34 +82,36 @@ GRIP_GAP = vc.AXE["grip_r"] - vc.AXE["grip_l"]
 # shoulder joint (fwd, right, up; m). axis: the haft, butt to head; edge: where the blade faces (made
 # square to the haft); pole_r / pole_l: where each elbow prefers to point (all in the unit's own axes).
 # grips (optional): the left and right fists' places on the haft, m above the butt (else AXE's grip_l and
-# grip_r); an in-between slides them at the axe share.
+# grip_r, the guard's); an in-between slides them at the axe share.
+BLOWS = (0.14, 0.37)            # the fists in every blow key, m above the butt
 KEYS = {
     "G": {"body": {"pelvis": (0.0, 0.0, -0.03), "chest_yaw": 8.0, "chest_pitch": 3.0},
-          "grip": (0.42, -0.06, -0.06), "axis": (0.45, 0.45, 0.77), "edge": (1.0, 0.0, 0.0),
+          "grip": (0.44, 0.08, 0.0), "axis": (0.30, 0.52, 0.80), "edge": (1.0, 0.6, 0.0),
           "pole_r": (-0.2, 1.0, -1.0), "pole_l": (-0.2, -1.0, -1.0)},
     "L": {"body": {"pelvis": (-0.05, 0.0, -0.01), "hip_yaw": -8.0, "chest_yaw": -14.0, "chest_pitch": -6.0,
                    "gaze": 3.0, "shrug": {"r": 0.03, "l": 0.03}},
-          "grip": (0.02, -0.02, 0.56), "axis": (-0.88, 0.15, 0.40), "edge": (0.0, 0.0, 1.0),
-          "pole_r": (0.2, 1.0, 0.3), "pole_l": (0.6, -1.0, 0.0)},
+          "grip": (0.02, 0.04, 0.40), "axis": (-0.88, 0.15, 0.40), "edge": (0.403, -0.069, 0.913),
+          "pole_r": (0.2, 1.0, 0.3), "pole_l": (0.6, -1.0, 0.0), "grips": BLOWS, "twist_r": (30.0, 110.0)},
     "C": {"body": {"pelvis": (0.05, 0.0, -0.06), "hip_yaw": 10.0, "chest_yaw": 18.0, "chest_pitch": 10.0, "gaze": -2.0},
-          "grip": (0.41, -0.10, -0.23), "axis": (0.766, -0.06, 0.643), "edge": (0.643, 0.0, -0.766),
-          "pole_r": (0.2, 0.4, 1.0), "pole_l": (0.0, -1.0, -0.3)},
+          "grip": (0.4582, -0.1038, -0.1896), "axis": (0.766, -0.06, 0.643), "edge": (0.643, 0.0, -0.766),
+          "pole_r": (0.2, 0.4, 1.0), "pole_l": (0.0, -1.0, -0.3), "grips": BLOWS},
     "F": {"body": {"pelvis": (0.0, -0.03, -0.12), "hip_yaw": 12.0, "chest_yaw": 28.0, "chest_pitch": 26.0,
                    "side": 2.0, "gaze": -12.0},
-          "grip": (0.26, -0.24, -0.44), "axis": (0.95, 0.22, -0.22), "edge": (0.2, 0.0, -1.0),
-          "pole_r": (0.3, 0.3, 1.0), "pole_l": (-0.2, -1.0, 0.4)},
+          "grip": (0.25, -0.273, -0.407), "axis": (0.95, 0.22, -0.22), "edge": (0.2, 0.0, -1.0),
+          "pole_r": (0.3, 0.3, 1.0), "pole_l": (-0.2, -1.0, 0.4), "grips": BLOWS},
     "W": {"body": {"pelvis": (-0.05, 0.02, -0.03), "hip_yaw": -16.0, "chest_yaw": -26.0, "chest_pitch": -2.0,
                    "feet": {"l": (0.0, 0.0, 0.02)}},
-          "grip": (0.0, 0.0, 0.54), "axis": (-0.685, 0.575, 0.40), "edge": (0.0, 0.0, 1.0),
-          "pole_r": (0.0, 1.0, 0.2), "pole_l": (0.5, -1.0, -0.3)},
+          "grip": (0.0, 0.10, 0.38), "axis": (-0.899, 0.159, 0.408), "edge": (0.402, -0.071, 0.913),
+          "pole_r": (0.0, 1.0, 0.2), "pole_l": (0.5, -1.0, -0.3), "grips": (0.08, BLOWS[1]),
+          "twist_r": (30.0, 110.0)},
     "S": {"body": {"pelvis": (0.12, -0.02, -0.10), "hip_yaw": 16.0, "chest_yaw": 24.0, "chest_pitch": 12.0, "gaze": -3.0,
                    "feet": {"l": (0.24, 0.03, 0.0)}},
-          "grip": (0.32, -0.34, -0.30), "axis": (0.68, -0.45, 0.58), "edge": (0.4, -0.3, -0.87),
-          "pole_r": (0.2, 0.6, 0.8), "pole_l": (-0.2, -1.0, -0.3)},
+          "grip": (0.363, -0.408, -0.143), "axis": (0.68, -0.45, 0.58), "edge": (0.4, -0.3, -0.87),
+          "pole_r": (0.2, 0.6, 0.8), "pole_l": (-0.2, -1.0, -0.3), "grips": BLOWS},
     "T": {"body": {"pelvis": (0.06, -0.04, -0.13), "hip_yaw": 20.0, "chest_yaw": 34.0, "chest_pitch": 24.0,
                    "side": 3.0, "gaze": -10.0, "feet": {"l": (0.24, 0.03, 0.0)}},
           "grip": (0.04, -0.46, -0.30), "axis": (0.80, -0.45, -0.30), "edge": (0.2, -0.3, -0.9),
-          "pole_r": (0.2, 0.5, 1.0), "pole_l": (-0.3, -1.0, 0.3)},
+          "pole_r": (0.2, 0.5, 1.0), "pole_l": (-0.3, -1.0, 0.3), "grips": BLOWS},
 }
 # phases per variant: (key,) or (key a, key b, axe share, body share)
 PHASES = {0: [("G",), ("G", "L", 0.28, 0.32), ("G", "L", 0.72, 0.75), ("L",), ("L", "C", 0.22, 0.42),
@@ -118,6 +140,14 @@ TWIST_R = tuple(float(v) for v in next((a.split("=")[1].split(",") for a in ARGS
                                        ("-90", "-30")))
 vc.EDGE["roll"] = float(next((a.split("=")[1] for a in ARGS if a.startswith("edge=")), "0"))
 vc.TWIST["weight"] = float(next((a.split("=")[1] for a in ARGS if a.startswith("twistw=")), "8"))
+# the phases (1-based, per variant) solved keeping his arms clear of his head and neck in the armour's sleeves
+# (var_common.HEAD), and the keys among them; "head=off" leaves that out
+HEAD_PHASES = {0: (2, 3, 4, 5, 6), 1: (2, 3, 4, 5, 6)}
+HEAD_ON = {"on": "head=off" not in ARGS}
+
+
+def head_keys():
+    return {PHASES[v][p - 1][0] for v, ps in HEAD_PHASES.items() for p in ps if len(PHASES[v][p - 1]) == 1}
 
 
 # --------------------------------------------------------------------------- phase specs
@@ -128,11 +158,14 @@ def grips_of(key):
 
 
 def spec(entry):
+    """A phase's solve: a key's own, or two keys mixed. A key may have its own pole_weight and twist_r (the right
+    forearm's roll range, else TWIST_R); an in-between slides between its keys' ranges at the axe share."""
     if len(entry) == 1:
         k = KEYS[entry[0]]
         return {"body": k["body"], "grip": uvec(*k["grip"]), "rot": vc.frame_q(k["axis"], k["edge"]),
                 "pole_r": uvec(*k["pole_r"]).normalized(), "pole_l": uvec(*k["pole_l"]).normalized(),
-                "grips": grips_of(entry[0])}
+                "grips": grips_of(entry[0]), "twist_r": tuple(k.get("twist_r", TWIST_R)),
+                **({"pole_weight": k["pole_weight"]} if "pole_weight" in k else {})}
     a, b, ta, tb = entry
     ka, kb = KEYS[a], KEYS[b]
     qa, qb = vc.frame_q(ka["axis"], ka["edge"]), vc.frame_q(kb["axis"], kb["edge"])
@@ -142,7 +175,9 @@ def spec(entry):
             "rot": qa.slerp(qb, ta),
             "pole_r": uvec(*ka["pole_r"]).normalized().lerp(uvec(*kb["pole_r"]).normalized(), ta).normalized(),
             "pole_l": uvec(*ka["pole_l"]).normalized().lerp(uvec(*kb["pole_l"]).normalized(), ta).normalized(),
-            "grips": tuple(x + (y - x) * ta for x, y in zip(grips_of(a), grips_of(b))), **INBETWEEN}
+            "grips": tuple(x + (y - x) * ta for x, y in zip(grips_of(a), grips_of(b))),
+            "twist_r": tuple(vc.lerp(x, y, ta) for x, y in zip(ka.get("twist_r", TWIST_R), kb.get("twist_r", TWIST_R))),
+            **INBETWEEN}
 
 
 # --------------------------------------------------------------------------- one phase
@@ -189,7 +224,7 @@ class Kit:
         pose, rep_r, _axis = vc.hold_two_hand(ctx, pose, grip, axis, edge, s["pole_r"], s["pole_l"], grip_r - grip_l,
                                               reach=(-grip_r, vc.AXE["haft"] - grip_r),
                                               window=s.get("window", 12.0), axis_weight=s.get("axis_weight", 0.6),
-                                              pole_weight=pw, twist_r=TWIST_R)
+                                              pole_weight=pw, twist_r=s.get("twist_r", TWIST_R))
         sock = vc.socket_world(ctx, "r")
         axis_got = sock.to_3x3().col[2].normalized()
         edge_got = vc.right_edge(ctx, axis_got)
@@ -266,6 +301,7 @@ def search_keys(kit, names):
     entry (from the right shoulder, the unit's axes) and uses it for this run."""
     ctx = kit.ctx
     for k in names:
+        vc.HEAD["on"] = HEAD_ON["on"] and k in head_keys()
         s = spec((k,))
         pose, _short = kit.body.pose(s["body"])
         b1.apply_pose(ctx, pose)
@@ -274,10 +310,11 @@ def search_keys(kit, names):
         grip_l, grip_r = s["grips"]
         grip, cost, base = vc.best_grip(ctx, pose, shoulder + s["grip"], rot.col[2], rot.col[1], s["pole_r"], s["pole_l"],
                                         grip_r - grip_l, (-grip_r, vc.AXE["haft"] - grip_r),
-                                        span=SPAN.get(k, 0.12), twist_r=TWIST_R)
+                                        span=SPAN.get(k, 0.12), twist_r=s["twist_r"])
         rel = tuple(round(v, 3) for v in vc.unit_of(grip - shoulder))
         print(f"## search {k}: grip {rel} cost {cost:.1f} (authored {base:.1f})")
         KEYS[k]["grip"] = rel
+    vc.HEAD["on"] = False
 
 
 def lab(kit):
@@ -285,11 +322,13 @@ def lab(kit):
         search_keys(kit, [a for a in ARGS if a in KEYS])
     poses, props, reps = [], [], {}
     for k in LAB_KEYS:
+        vc.HEAD["on"] = HEAD_ON["on"] and k in head_keys()
         pose, rep, pr = kit.build(spec((k,)))
         poses.append(pose)
         props.append(pr)
         reps[k] = rep
         print(f"## key {k}", json.dumps(rep))
+    vc.HEAD["on"] = False
     ck = checks(kit, poses, props)
     for k, v in ck.items():
         print(f"## {k}", dict(zip(LAB_KEYS, v)))
@@ -298,17 +337,23 @@ def lab(kit):
 
 
 def build_all(kit):
-    """Keys by the full two-hand solve; each in-between from its two keys (Kit.between)."""
-    keys = {k: kit.build(spec((k,))) for k in sorted({e[0] for v in PHASES for e in PHASES[v] if len(e) == 1})}
+    """Keys by the full two-hand solve; each in-between from its two keys (Kit.between); HEAD_PHASES and their
+    keys with his head and neck's clearance."""
+    keys = {}
+    for k in sorted({e[0] for v in PHASES for e in PHASES[v] if len(e) == 1}):
+        vc.HEAD["on"] = HEAD_ON["on"] and k in head_keys()
+        keys[k] = kit.build(spec((k,)))
     out = {}
     for v in (0, 1):
         poses, props, reps = [], [], []
-        for entry in PHASES[v]:
+        for p, entry in enumerate(PHASES[v], 1):
+            vc.HEAD["on"] = HEAD_ON["on"] and p in HEAD_PHASES.get(v, ())
             pose, rep, pr = keys[entry[0]] if len(entry) == 1 else kit.between(keys, entry)
             poses.append(pose)
             props.append(pr)
             reps.append(rep)
         out[v] = (poses, props, reps)
+    vc.HEAD["on"] = False
     return out
 
 
@@ -396,6 +441,8 @@ def full(kit):
                         "variant_1": {"slots": SLOTS[1], "table": TABLES[1]}, "updates_per_entry": UPDATES,
                         "hit_beat": "phase 7 in both", "attack_building": "variant 0 slots, delay 3"},
             "left_grip_mirror": kit.grip_check,
+            "head_clearance": {"phases": {str(v): list(p) for v, p in HEAD_PHASES.items()}, "on": HEAD_ON["on"],
+                               **{k: vc.HEAD[k] for k in ("radius", "upper", "fore", "from", "samples", "weight")}},
             "checks": {f"variant_{v}": {k: val for k, val in cks[v].items()} for v in (0, 1)}}
     vc.save(STATE, {"Varangian_B3_Danish_Axe_Chop": (list(range(1, 13)), built[0][0]),
                     "Varangian_B3_Danish_Axe_Cut": (list(range(1, 13)), built[1][0])},
@@ -431,6 +478,9 @@ def full(kit):
              f"right fist's front, so it leads both blows.",
              f"Largest move in any table step (joints / axe head, game px): variant 0 {worst[0]}, variant 1 {worst[1]}. "
              f"Round shield 0.86 m on the back, riding the chest. Game views at {vc.PPM_GAME} px/m."]
+    if HEAD_ON["on"]:
+        notes.append("His arms kept clear of his head and neck in the armour's sleeves: "
+                     + "; ".join(f"variant {v} phases {', '.join(map(str, p))}" for v, p in HEAD_PHASES.items()) + ".")
     vc.write_manifest(STATE, "sheet", blocks, "Varangian B3, loadout 1: Danish axe two-handed, round shield on the back",
                    notes)
     vc.write_manifest(STATE, "hands", [hands], "Varangian B3, loadout 1: both fists on the Danish axe's haft",

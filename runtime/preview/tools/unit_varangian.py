@@ -17,6 +17,11 @@ Sources, all read only (the .blend is opened and never saved):
                                  attacks were re-made with this gear in a903526 and cee0748. The helmet and the
                                  mail render as polished steel and Sol's lamellar toned down
                                  (gear_models.steel_look), in memory as well.
+  armour                         nordwar's lamellar armour without its helmet and mayconcorreia67's helmet, worn
+                                 over his body in memory by art/varangian/gear/armour.py (wear_armour) from the same
+                                 prepared folder, in place of the outfit's coat, plates, helmet and mail (ARMOUR: the
+                                 helmet with its mail aventail over his lower face, A, or without it, B:
+                                 VARANGIAN_AVENTAIL=1 or 0, A when unset)
 Every frame is posed from the JSON rows (body bones, root and pelvis locations, digits) and the props'
 armature-space matrices, the way Sol's builders pose them (varangian_core_common.py: place_props; the deaths'
 blood from phase 20 at its armature-space place, the arrow in death B). The keyed actions in the .blend are
@@ -41,6 +46,7 @@ writes <root>/Varangian/<loadout>/button.png from each loadout's walk phase 0, f
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -56,11 +62,16 @@ BLEND = FOLDER / "Varangian_Core.blend"
 UNIT = "Varangian"
 FILE = "body_swordsman"
 MAX_SLOT = 1087              # the file's highest slot (PreviewCatalog, spriteLoader.addGMFile)
-# INPUTS[0] is the .blend; the others are the data every frame is posed from, and the gear loader
+# INPUTS[0] is the .blend; the others are the data every frame is posed from, and the gear and armour loaders
 INPUTS = ("art/varangian/Varangian_Core.blend", "art/varangian/data/walk.json", "art/varangian/data/idle.json",
           "art/varangian/data/celebrate.json", "art/varangian/data/deaths.json",
           "art/varangian/b3/data/danish_axe.json", "art/varangian/b3/data/sword_shield.json",
-          "art/varangian/b3/data/one_hand_axe.json", "art/varangian/gear/gear_models.py")
+          "art/varangian/b3/data/one_hand_axe.json", "art/varangian/gear/gear_models.py",
+          "art/varangian/gear/armour.py")
+# the armour he wears (armour.wear_armour): the prepared helmet's key, and its mail aventail on (A, the author's pick:
+# the helmet as modelled, the mail over his lower face) or off (B: his face and neck bare under the helmet), by the
+# environment's VARANGIAN_AVENTAIL=1 or 0 (A when unset; the identity renderer records it in each block's frames.json)
+ARMOUR = {"helmet": "varangian_helmet", "aventail": os.environ.get("VARANGIAN_AVENTAIL", "1") != "0"}
 # loadout: (action suffix, weapon prop key, (variant 0 attack, variant 1 attack))
 LOADOUTS = {
     "danish_axe": ("DanishAxe", "axe", ("Varangian_B3_Danish_Axe_Chop", "Varangian_B3_Danish_Axe_Cut")),
@@ -70,9 +81,11 @@ LOADOUTS = {
 STATES = ("walk", "melee0", "melee1", "idle", "celebrate", "deathA", "deathC", "deathB")
 BLOCKS = [f"{loadout}_{state}" for loadout in LOADOUTS for state in STATES]
 # left out of the ground shadow: the flat blood pools, and the weapons, whose shadow would lie on the ground as a
-# long line in front of him (the Hoplite pipeline leaves out its spear for the same reason)
+# long line in front of him (the Hoplite pipeline leaves out its spear for the same reason); and the helmet's bands,
+# guard and mail rings (430,000 of its 471,000 faces), which lie on its bowl and coif, whose shadow covers theirs
 SHADOW_EXCLUDE = (tuple(f"Varangian_Core_Death_{loadout}_Blood" for loadout in LOADOUTS)
-                  + tuple(f"Varangian_Core_{loadout}_Weapon" for loadout in LOADOUTS))
+                  + tuple(f"Varangian_Core_{loadout}_Weapon" for loadout in LOADOUTS)
+                  + ("Varangian_Helmet_Silver", "Varangian_Helmet_Gold", "Varangian_Helmet_Mail"))
 FACINGS = range(8)
 DEATH_BASE = {"deathA": 504, "deathC": 696, "deathB": 888}
 BLOOD_FROM_PHASE = 20        # varangian_deaths.py: the pool shows from the 20th phase
@@ -108,9 +121,10 @@ def matrix(rows):
 
 
 class Posing:
-    """Poses one frame from the JSON data on Varangian_Core.blend; the .blend is never saved."""
+    """Poses one frame from the JSON data on Varangian_Core.blend; the .blend is never saved. wear=False leaves
+    the armour off (the reviews that show him before and after it)."""
 
-    def __init__(self):
+    def __init__(self, wear=True):
         # the downloaded gear: every loadout's weapon and shield get the prepared models' meshes (none with
         # VARANGIAN_GEAR=procedural); only in memory, as the .blend is never saved
         if str(FOLDER / "gear") not in sys.path:
@@ -121,6 +135,12 @@ class Posing:
         # the helmet and mail as polished steel (the author, 2026-09-27: every troop's helmet looks metallic)
         self.steel = gear_models.steel_look()
         print(f"## steel {gear_models.STEEL} on (their own values): {self.steel}", flush=True)
+        # the armour and helmet over his body, in place of the outfit's coat, plates, helmet and mail
+        self.armour = []
+        if wear:
+            import armour
+            self.armour = [o.name for o in armour.wear_armour(ARMOUR["helmet"], ARMOUR["aventail"])]
+            print(f"## armour worn {ARMOUR}: {self.armour}; his body shown {armour._WORN['shown']}", flush=True)
         obj = bpy.data.objects
         self.rig = obj["Shared_Humanoid_CC0_Rig"]
         self.turntable = obj["Shared_Humanoid_Height"]

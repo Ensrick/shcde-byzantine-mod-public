@@ -33,13 +33,23 @@ ORDER = ("A", "C", "B")
 # Where a released prop lands: offset from where it lets go (m; x toward his left, y behind him) and the phases it
 # takes to land. A weapon lands on his right; the shield rolls off to his left.
 DROP = {"weapon": {"offset": (-0.55, -0.25), "land_n": 6}, "shield": {"offset": (0.72, -0.18), "land_n": 6}}
-# The Danish shield starts behind the chest and falls later off that side. These drops, and the axe's in death C, keep
-# the falling shield and the dropped axe clear of the falling body and arms in every phase (searched 2026-09-27; the
-# earlier ones, offset (0.86, -0.18) for the shield and 6 phases, crossed the body at phases 9-12 and the arms at 6-7).
+# The Danish shield starts behind the chest and falls later off that side. These drops, and the axe's, keep the falling
+# shield and the dropped axe clear of the falling body and arms in every phase (searched 2026-09-27; the earlier ones,
+# offset (0.86, -0.18) for the shield and 6 phases, crossed the body at phases 9-12 and the arms at 6-7). Searched again
+# the same day against the armour (art/varangian/gear/armour.py), with the guard held like a polearm (var_common.AXE):
+# the axe, held up across his front, met the armour's skirt and sleeves as he fell unless it lets go a phase earlier
+# (DANISH_RELEASE) and lands further in front of him; death C's shield, bulkier armour under it, now lands in 5 phases
+# 0.20 m further behind.
 DANISH_DROP = {("A", "shield"): {"offset": (0.86, 0.40), "land_n": 5},
                ("B", "shield"): {"offset": (0.86, 0.40), "land_n": 5},
-               ("C", "shield"): {"offset": (0.86, 0.00), "land_n": 6},
-               ("C", "weapon"): {"offset": (-0.75, -0.25), "land_n": 4}}
+               ("C", "shield"): {"offset": (0.86, 0.20), "land_n": 5},
+               ("A", "weapon"): {"offset": (-0.55, -0.45), "land_n": 5},
+               ("B", "weapon"): {"offset": (-0.55, -0.45), "land_n": 5},
+               ("C", "weapon"): {"offset": (-0.75, -0.45), "land_n": 5}}
+
+
+# The Danish axe's release phase per death (else 5): see DANISH_DROP.
+DANISH_RELEASE = {"A": 4, "B": 4, "C": 4}
 
 
 def drop_for(state, kind, prop):
@@ -61,7 +71,7 @@ def load_source(kind):
 def body_poses(ctx, kit, kind):
     source = load_source(kind)
     guard = kit["guard"]
-    weapon_release = 5
+    weapon_release = DANISH_RELEASE.get(kind, 5) if kit["state"] == "danish_axe" else 5
     shield_release = 8 if kit["state"] == "danish_axe" else 3
     poses = []
     for i, src in enumerate(source):

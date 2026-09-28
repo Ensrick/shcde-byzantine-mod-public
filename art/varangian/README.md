@@ -61,6 +61,10 @@ and strip them before any save.
   helmet sits on his head, and his face, neck and hands show where they leave gaps. The Danish axe's grips are
   raised and its guard held like a polearm (`b3/var_danish_grips.py`, built in scratch). Both are shown in
   `review/armour_review_sheet.png`, which awaits the author's OK before any re-render wears them.
+- For that re-render (gear/NOTES.md, "The re-render's inputs"): the atlas renderer wears the armour and helmet
+  (`unit_varangian.ARMOUR`, the helmet's mail aventail on or off); the Danish grips live in the B3 builder; and the
+  overhead blows' loaded poses hold the weapon with his right elbow out to his side, so his arms stay clear of
+  his face in the armour's sleeves (`review/arm_clearance_sheet.png`, before and after).
 - The in-game atlas renderer (`runtime/preview/tools/unit_varangian.py`, `Posing`) puts them on with
   `gear/gear_models.py`'s `wear_core_kit()`, and each rendered block's `frames.json` lists the prepared files it shows.
 
