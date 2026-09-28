@@ -51,7 +51,7 @@ The 18:34 Preview reinstall installed a provisional new Border Rider horse but r
 | V-05 | Hold-fire command and cancel-javelin icon. | **Open** research/implementation. |
 | S-01 | Sentinel look 2: Faolan nasal helmet and leather skirt, chosen distinct shield, hip quiver, recurve bow, hand axe, steel sheen, and complete animation render. | **Staged/review**, not in installed atlas. |
 | S-02 | Sentinel ranged/melee projectile and action remaps, team color, combat stats, and voice. | **Open** gameplay and live QA. |
-| S-03 | Sentinel jog should read as a run, not repeated hops. | **Grounded 32-frame jog installed 2026-09-27 20:26, awaiting author QA.** It changes exactly 256 Sentinel run slots; all 1,623 non-run slots, stock Archer art, and travel speed remain unchanged. Judge stride against actual movement speed in-game. The newer Sentinel outfit remains a separate future atlas. |
+| S-03 | Sentinel jog should read as a run, not repeated hops. | **Double-cadence grounded jog installed 2026-09-27 20:56, awaiting author QA.** It makes two foot-contact strides per native run cycle to match the carrier's longer travel. Of 256 run slots, 248 differ from the prior test pass and eight opening poses are intentionally identical; all 1,623 non-run slots, stock Archer art, and travel speed remain unchanged. Judge foot sliding and cadence against actual movement speed in-game. The newer Sentinel outfit remains separate. |
 
 ## Cataphract and Varangian
 
