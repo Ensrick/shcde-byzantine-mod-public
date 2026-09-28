@@ -140,3 +140,12 @@ rewrite; rebuild the atlases after any of them.
   `colourize` gilds the helmet with the plates' tone. The plume stays exact
   under the team-mask rule. The recipe hashes change: render the ID pass again
   and rebuild the four gold atlases.
+- **The team cloak and the long teardrop shield on the Kenchoo build** (the
+  author's, reviewed on `art/cataphract/b3/cloak/review/cat_cloak_review.png`).
+  `unit_cataphract_kenchoo.py`: `CLOAK_AND_SHIELD = True` composes
+  `unit_cataphract_cloak.CloakShield` onto the Kenchoo posing (in Blender only;
+  the packer's system Python still reads just the plan), adds the cloak and
+  shield sources and the prepared shield to the frozen inputs, and caches each
+  group's cloth in `runtime/preview/out/cataphract_kenchoo/cloth_cache/`, so
+  the beauty, coat and gold-ID passes render the same cloak. In the ID pass
+  both are black occluders: the gold leaves them as they are.

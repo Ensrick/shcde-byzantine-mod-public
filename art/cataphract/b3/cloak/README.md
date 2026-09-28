@@ -114,9 +114,25 @@ deaths` (`_work/checks_all/`). Crossings are triangle pairs, worst frame:
   (phase 16), 86 with his body and 184 with the aventail pressing the cloak's top.
 - **The rein arm:** the wrist bends at most 26 deg (the melee), 13 deg in the ride and the idle.
 
-## After the author's OK (not done)
+## On the Kenchoo build (2026-09-27)
 
-- The cloak and the shield go into the atlas, either by rendering the Cataphract's blocks with `--unit
-  cataphract_cloak` or by moving them into `cat_common`.
+The Cataphract in the game rides the Kenchoo horse (`runtime/preview/tools/unit_cataphract_kenchoo.py`), so the
+cloak and the shield go in there: `CLOAK_AND_SHIELD = True` puts `unit_cataphract_cloak.CloakShield` on its posing
+(`Posing` here is the same mixin on `unit_cataphract`'s). Every pass of the Kenchoo atlas poses through it: the
+beauty and team mask (`render_identity_sprites.py --unit cataphract_kenchoo`), the four coats
+(`render_direct_delta_pass.py`) and the gold IDs (`render_lamellar_masks.py`), where both are black occluders. The
+cloth can differ by a hair between processes, so the first pass to simulate a group writes it to
+`runtime/preview/out/cataphract_kenchoo/cloth_cache/` (named by the inputs' hash) and every later pass reads it.
+The cloak's neckline and the rider's fields move with his neck (`ANCHOR`): the Kenchoo sits him 75 mm lower.
+
+Checked on the Kenchoo with its barding room (`art/cataphract/b3/kenchoo_barding.py`), every frame of both
+families' idle, walk, gallop, melee and celebrate and both deaths: the shield 0 crossings with everything; the
+cloak 0 with the horse, the barding, the saddle, the plume, the pennon, the weapon and the shield. With the rider
+the cloak meets his shoulder at the neckline in one melee frame each (52 and 22, as on the Quaternius) and his
+aventail as he lands in the deaths (157 and 44). The shield keeps its 1.30 m: on the Kenchoo it clears the skirt by
+12 cm in the gallop (1.35 m would fit too). In the deaths it is flung clear at 2.5 and 2.0 m/s.
+
+## Still open
+
 - The celebrate is checked (both families) but not on the sheet.
 - The DESIGN.md lines are the lead's.

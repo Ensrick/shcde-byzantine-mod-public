@@ -69,6 +69,8 @@ FIELDS = {"back": {"grid": ((-0.5, 0.5), (1.25, 2.30), 0.025), "axes": (0, 2, 1)
           "shoulders": {"grid": ((-0.40, 0.40), (-0.45, 0.05), 0.025), "axes": (0, 1, 2), "far": 3.0, "grow": 1,
                         "band": 0.04},
           "top": {"grid": ((-0.7, 0.7), (-0.45, 1.15), 0.025), "axes": (0, 1, 2), "far": 3.0, "grow": 2, "band": 0.08}}
+ANCHOR = (-0.3107, 2.1097)      # m: his neck (neck_01's head, y and z) seated on the Quaternius saddle, where the pins'
+                                # key points and the fields' grids were measured
 LEG_PARTS = ("Male_Peasant_Legs", "Male_Peasant_Feet")
 HEAD_PARTS = cc.HEAD_PARTS
 BROOCH = {"radius": 0.032, "depth": 0.012, "rgb": (0.83, 0.60, 0.22), "metallic": 0.9, "roughness": 0.3}
@@ -169,6 +171,17 @@ class Cloak:
         self.ref, _rep, _w = st.carry(st.s0, 0.0, "A")
         bm.apply_rider(sc, self.ref)
         bpy.context.view_layer.update()
+        # the neckline's key points and the rider's fields were measured with him on the Quaternius saddle (ANCHOR):
+        # on another horse (the Kenchoo sits him 75 mm lower) they move with his neck
+        neck = self.ref.head("neck_01")
+        self.shift = (neck.y - ANCHOR[0], neck.z - ANCHOR[1])
+        self.fields = dict(FIELDS)
+        for key, axis in (("back", 1), ("shoulders", 1)):
+            grid = list(FIELDS[key]["grid"])
+            lo, hi = grid[axis]
+            s = self.shift[1] if key == "back" else self.shift[0]
+            grid[axis] = (lo + s, hi + s)
+            self.fields[key] = dict(FIELDS[key], grid=tuple(grid))
         self._pins()
         self._layout()
         self._helmet_capsule()
@@ -208,12 +221,14 @@ class Cloak:
                  and o.name != "Cataphract_Helmet"]
         tree = _tree(torso)
 
+        dy, dz = self.shift
+
         def down(x, y):
-            hit, nrm, _i, _d = tree.ray_cast(Vector((x, y, 3.0)), Vector((0.0, 0.0, -1.0)))
+            hit, nrm, _i, _d = tree.ray_cast(Vector((x, y + dy, 3.0)), Vector((0.0, 0.0, -1.0)))
             return hit + nrm * NECK_OFF, nrm
 
         def back(x, z):
-            hit, nrm, _i, _d = tree.ray_cast(Vector((x, 1.5, z)), Vector((0.0, -1.0, 0.0)))
+            hit, nrm, _i, _d = tree.ray_cast(Vector((x, 1.5, z + dz)), Vector((0.0, -1.0, 0.0)))
             return hit + nrm * NECK_OFF, nrm
         keys = [down(-0.195, -0.25), back(-0.16, 2.07), back(-0.085, 2.04), back(0.0, 2.04), back(0.085, 2.04),
                 back(0.16, 2.07), down(0.195, -0.25)]
@@ -411,12 +426,11 @@ class Cloak:
                 "caps": np.array([[list(a), list(b), [r, 0.0, 0.0]] for a, b, r in caps]), "pose": pose,
                 "plate": rigid}
 
-    @staticmethod
-    def _field(tree, d, key):
-        """FIELDS[key]: ray cast along -axes[2] from `far` over the grid of axes[0], axes[1] in the reference space,
-        carried to the scene by d: the surface's height (reference space) at each grid point, NaN where nothing is
-        hit, then grown by its dilation."""
-        spec = FIELDS[key]
+    def _field(self, tree, d, key):
+        """FIELDS[key] (its grid moved with the seat: self.fields): ray cast along -axes[2] from `far` over the grid
+        of axes[0], axes[1] in the reference space, carried to the scene by d: the surface's height (reference space)
+        at each grid point, NaN where nothing is hit, then grown by its dilation."""
+        spec = self.fields[key]
         (a0, a1), (b0, b1), h = spec["grid"]
         ia, ib, ic = spec["axes"]
         far = spec["far"]

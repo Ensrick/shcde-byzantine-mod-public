@@ -20,10 +20,16 @@ order (cat_cloak.Cloak.simulate), from the scene as posed here (the shield one o
   deathA/deathB  phases 1-24 in order, 3 updates each (0.075 s), from a settled start
 The cloak and the shield's face render neutral (the atlas's colour pass) and their materials carry team_colour, so
 the mask pass marks them. With CLOAK_CHECKS=1 each group is checked over all its frames as posed here and written to
-CHECKS_DIR/<state>_<family>.json (_work/checks/; cloak_review.py's check runs, _work/checks_all/): the cloak's crossings with the horse, its barding, the saddle, the plume, the
-pennon, the weapon, the helmet, the rider and the shield, and its lowest point above the ground; the shield's
-crossings with all of those, the reins and the cloak (in a death the arrow and the blood too), its lowest point, and
-the rein arm's reach and wrist.
+CHECKS_DIR/<state>_<family>.json (_work/checks/; cloak_review.py's check runs, _work/checks_all/): the cloak's
+crossings with the horse, its barding, the saddle, the plume, the pennon, the weapon, the helmet, the rider and the
+shield, and its lowest point above the ground; the shield's crossings with all of those, the reins and the cloak (in
+a death the arrow and the blood too), its lowest point, and the rein arm's reach and wrist.
+
+CloakShield is the whole of it as a mixin on a Cataphract posing: Posing here puts it on unit_cataphract's, and
+unit_cataphract_kenchoo (CLOAK_AND_SHIELD) on the Kenchoo candidate's. With a cloth cache (cloth_cache: a folder,
+fingerprint: the inputs' hash) the first process to simulate a group writes its cloth there and every later one
+(the coat passes, the gold ID pass) reads it, so every pass renders the very same cloak (the simulation can differ
+by a hair between processes).
 """
 import json
 import math
@@ -87,8 +93,11 @@ def _shield_deaths(cd):
     return ShieldDeaths
 
 
-class Posing(base.Posing):
-    """unit_cataphract's posing with the shield's rein fist, then the shield and the cloak for that frame."""
+class CloakShield:
+    """A Cataphract posing (unit_cataphract's or unit_cataphract_kenchoo's) with the shield's rein fist, then the
+    shield and the cloak for that frame (a mixin: class Posing(CloakShield, <base posing>))."""
+    cloth_cache = None               # a folder for the cloth of each group, or None
+    fingerprint = None               # the inputs' hash the cached cloth belongs to
 
     def __init__(self):
         super().__init__()
@@ -239,19 +248,38 @@ class Posing(base.Posing):
     def weapon(self, state, fam):
         return self.st.mace if state == "death" or fam == "A" else self.st.lance
 
+    def cached(self, state, fam):
+        """The cache file of a group's cloth (cloth_cache/<fingerprint's start>_<state>_<family>.npz), or None."""
+        if self.cloth_cache is None or self.fingerprint is None:
+            return None
+        return Path(self.cloth_cache) / f"cloth_{self.fingerprint[:16]}_{state}_{fam}.npz"
+
     def simulate(self, state, fam):
-        """The cloth over the group, from its frames as posed here (turntable at facing 3)."""
+        """The cloth over the group, from its frames as posed here (turntable at facing 3); read from the cloth cache
+        when an earlier process simulated it from the same inputs, else simulated and written there."""
         keys, period, loop = group_keys(state, fam)
         cloak = self.cloak_on()
         tt = self.st.sc.tt
         spin = tt.rotation_euler.z
         tt.rotation_euler.z = 0.0
-        samples = []
-        for key in keys:
-            self.show_key(key)
-            samples.append(cloak.sample(self.pose_of(key), self.weapon(state, fam), helmet=state == "death",
-                                        plate=self.shield_m[key]))
-        X, report = cloak.simulate(samples, period, loop=loop, carry="rider" if state == "death" else "both")
+        path = self.cached(state, fam)
+        if path is not None and path.is_file():
+            data = np.load(path)
+            X = [data["X"][k] for k in range(len(keys))]
+            report = json.loads(str(data["report"]))
+            report["cache"] = path.name
+        else:
+            samples = []
+            for key in keys:
+                self.show_key(key)
+                samples.append(cloak.sample(self.pose_of(key), self.weapon(state, fam), helmet=state == "death",
+                                            plate=self.shield_m[key]))
+            X, report = cloak.simulate(samples, period, loop=loop, carry="rider" if state == "death" else "both")
+            if path is not None:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                part = path.with_name(path.stem + ".part.npz")
+                np.savez(part, X=np.array(X), report=json.dumps(report), fingerprint=self.fingerprint)
+                part.replace(path)
         self.cloth[(state, fam)] = dict(zip(keys, X))
         self.reports[(state, fam)] = report
         print(f"## cloak {state} {fam}: {report}", flush=True)
@@ -347,3 +375,7 @@ class Posing(base.Posing):
             o.hide_render = False
         self.cloak.show(self.cloth[(state, fam)][key], self.pose_of(key))
         bpy.context.view_layer.update()
+
+
+class Posing(CloakShield, base.Posing):
+    """unit_cataphract's posing with the shield's rein fist, then the shield and the cloak for that frame."""
