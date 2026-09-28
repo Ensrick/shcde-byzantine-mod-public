@@ -34,7 +34,7 @@ total = 0
 chosen = EXPECTED if args.stage == "all" else {args.stage: EXPECTED[args.stage]}
 for stage, (file_name, count, max_slot, alternates) in chosen.items():
     root = OUT / stage
-    darker = root / "darker"
+    darker = OUT / f"{stage}_darker"
     groups = list((root / "raw").glob("*/frames.json"))
     assert groups, f"{stage}: no raw groups"
     raw_count = 0
@@ -70,6 +70,15 @@ for stage, (file_name, count, max_slot, alternates) in chosen.items():
     for page in manifest["pages"]:
         assert page["sha256"] == sha(packed / page["name"])
         assert page["maskSha256"] == sha(packed / page["mask"])
+    if stage == "alert":
+        # The measured eight-facing proof was independently rendered before
+        # this long build with the same full-scene Cycles settings.
+        sample = HERE / "out/steel_42/frames/alert_private"
+        for facing in range(8):
+            stem = f"alert_private_p01_f{facing}"
+            for suffix in (".png", "_m.png"):
+                assert sha(root / "frames/alert_private" / (stem + suffix)) == sha(sample / (stem + suffix)), (
+                    "alert sample changed", stem, suffix)
     print("PASS", stage, count, "frames", len(manifest["pages"]), "page(s)")
     total += count
 if args.stage == "all":

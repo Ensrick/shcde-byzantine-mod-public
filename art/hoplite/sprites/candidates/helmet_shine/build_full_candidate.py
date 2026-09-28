@@ -4,7 +4,8 @@ Runs one hidden, below-normal Blender 4.4 process at a time with two render
 threads, matching the approved sprite config. Each stage is isolated below
 runtime/preview/out/hoplite_steel42_full.
 `--stage rest` etc. makes the long build restartable without rerendering the
-other tracks. No installed game or approved .blend file is written.
+other tracks. `--postprocess-only` resumes after a finished source atlas.
+No installed game or approved .blend file is written.
 """
 
 import argparse
@@ -70,28 +71,44 @@ def blender(stage, renderer, extra=(), label=None):
     run(name, common + args, root / f"{name}.log")
 
 
-def stage(name):
+def stage(name, postprocess_only=False):
     spec = STAGES[name]
+    if name == "rest" and not postprocess_only:
+        raise RuntimeError(
+            "rest full rerender is disabled: the eight-facing B4 stance was "
+            "rejected. Wait for the planted B5 rest action and route before "
+            "building coherent helmet art."
+        )
+    if name == "main" and not postprocess_only:
+        raise RuntimeError(
+            "main full rerender is disabled: the installed-look atlas has exactly "
+            "24 B4 reach frames and 1,246 B3 frames. Use the audited helmet "
+            "border/compositing route to preserve those non-helmet pixels."
+        )
     root = OUT / name
     root.mkdir(parents=True, exist_ok=True)
-    if name == "main":
-        blender(name, spec["renderer"], ("--blocks", *MAIN_CORE, "--resume"), "main_core")
-        blender(name, TOOLS / "render_hoplite_b4_melee.py",
-                ("--blocks", *MAIN_MELEE, "--resume"), "main_melee")
-        blender(name, ROOT / "art/hoplite/actions/b4_arrow/render_sprite_sample.py",
-                ("--blocks", "death_back_arrow", "--resume"), "main_arrow")
+    if not postprocess_only:
+        if name == "main":
+            blender(name, spec["renderer"], ("--blocks", *MAIN_CORE, "--resume"), "main_core")
+            blender(name, TOOLS / "render_hoplite_b4_melee.py",
+                    ("--blocks", *MAIN_MELEE, "--resume"), "main_melee")
+            blender(name, ROOT / "art/hoplite/actions/b4_arrow/render_sprite_sample.py",
+                    ("--blocks", "death_back_arrow", "--resume"), "main_arrow")
+        else:
+            extra = ("--all-facings",) if name == "rest" else ()
+            blender(name, spec["renderer"], (*extra, "--resume"))
+        run(f"finish_{name}", [sys.executable, str(FINISH), "--raw", str(root / "raw"),
+                               "--out", str(root / "frames"), "--groups", *spec["groups"]],
+            root / "finish.log")
+        pack = [sys.executable, str(PACK), "--unit", "Hoplite", "--replace", str(root / "frames"),
+                "--max-slot", str(spec["max_slot"]), "--preserve-team-colour",
+                "--team-mask-strength", "1.0", "--sprite-scale", "0.9",
+                "--out", str(root / "units")]
+        run(f"pack_{name}", pack, root / "pack.log")
     else:
-        extra = ("--all-facings",) if name == "rest" else ()
-        blender(name, spec["renderer"], (*extra, "--resume"))
-    run(f"finish_{name}", [sys.executable, str(FINISH), "--raw", str(root / "raw"),
-                           "--out", str(root / "frames"), "--groups", *spec["groups"]],
-        root / "finish.log")
-    pack = [sys.executable, str(PACK), "--unit", "Hoplite", "--replace", str(root / "frames"),
-            "--max-slot", str(spec["max_slot"]), "--preserve-team-colour",
-            "--team-mask-strength", "1.0", "--sprite-scale", "0.9",
-            "--out", str(root / "units")]
-    run(f"pack_{name}", pack, root / "pack.log")
-    darker = root / "darker"
+        assert (root / "units/Hoplite" / spec["file"] / "manifest.json").is_file(), (
+            name, "source atlas absent for postprocess-only recovery")
+    darker = OUT / f"{name}_darker"
     if darker.exists():
         raise RuntimeError(f"{darker} already exists; choose a fresh stage output before rebuilding")
     run(f"darker_{name}", [sys.executable, str(DARKEN), "--source", str(root),
@@ -117,9 +134,10 @@ def stage(name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", choices=(*STAGES, "all"), default="all")
+    parser.add_argument("--postprocess-only", action="store_true")
     args = parser.parse_args()
     assert BLENDER.is_file(), BLENDER
     assert CONFIG.is_file(), CONFIG
     chosen = STAGES if args.stage == "all" else (args.stage,)
     for name in chosen:
-        stage(name)
+        stage(name, args.postprocess_only)

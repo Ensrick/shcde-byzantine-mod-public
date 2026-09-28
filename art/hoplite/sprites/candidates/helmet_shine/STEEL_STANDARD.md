@@ -61,19 +61,24 @@ trial. Neither installs anything.
 The complete, **uninstalled** four-track build is:
 
 ```powershell
-py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py --stage rest
+# Rest must wait for the approved planted B5 motion.
 py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py --stage alert
 py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py --stage dig
-py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py --stage main
+# Main must use the exact-source compositing route described below.
 ```
 
 Each stage renders 64-sample Cycles sprites with two threads, finishes frames,
 packs at team-mask strength 1.0 and sprite scale 0.9, applies the approved
 0.90 multiplier **only to team-painted RGB**, then repacks. It writes below
-`runtime/preview/out/hoplite_steel42_full/{rest,alert,dig,main}/darker/units`.
-The main stage uses the approved B3 body actions, the B4 longer-reach melee
-poses and the reduced B4 arrow. Rest uses all **256** directional frames, not
-the old 32-frame front-only atlas. The expected complete inventory is 1,886
+`runtime/preview/out/hoplite_steel42_full/{rest,alert,dig,main}_darker/units`.
+The approved main atlas has **only 24** B4 longer-reach melee frames over the
+1,246 other B3 frames, including the reduced B4 arrow. Re-rendering all melee
+phases from the B4 wrapper would risk changing non-helmet art, so the builder
+refuses the main stage. Use an exact-source helmet compositing route and check
+every alpha/mask frame against the installed-look atlas before including main.
+Rest will use all **256** directional frames, not
+the old 32-frame front-only atlas, once the planted B5 stance is approved.
+The expected complete inventory is 1,886
 frames: main 1,270, alert 240, rest 256, dig 120.
 
 The builder never launches the game or writes installed files. A coherent
