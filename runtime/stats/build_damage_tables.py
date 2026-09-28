@@ -25,6 +25,39 @@ POLICY = THIS_DIR / "data" / "damage_policy_v1.json"
 OUTPUT = THIS_DIR / "data" / "byzantine_damage_tables_v1.json"
 
 
+def melee_plan(unit: dict, defender_names: list[str]) -> tuple[dict, dict | None, set[str], dict]:
+    """Keep target-specific proposals as ratios to the live donor column."""
+    default = unit.get("meleeGivenDefaultRatio") or {"numerator": 1, "denominator": 1}
+    armored = unit.get("meleeGivenArmoredRatio")
+    armored_defenders = unit.get("meleeGivenArmoredDefenders") or []
+    overrides = unit.get("meleeGivenOverrides") or {}
+    for name, ratio in (("default", default), ("armored", armored)):
+        if ratio is None:
+            continue
+        if not isinstance(ratio, dict) or set(ratio) != {"numerator", "denominator"} or \
+                any(type(ratio[key]) is not int or ratio[key] <= 0
+                    for key in ("numerator", "denominator")):
+            raise ValueError(f"Invalid melee {name} ratio for {unit['identity']}")
+    if armored is None and armored_defenders:
+        raise ValueError(f"Armored defenders lack a ratio for {unit['identity']}")
+    if len(armored_defenders) != len(set(armored_defenders)) or \
+            set(armored_defenders) - set(defender_names):
+        raise ValueError(f"Unknown/duplicate armored melee defender for {unit['identity']}")
+    if set(overrides) - set(defender_names) or \
+            any(type(value) is not int or value <= 0 for value in overrides.values()):
+        raise ValueError(f"Invalid melee override for {unit['identity']}")
+    return default, armored, set(armored_defenders), overrides
+
+
+def proposed_melee_damage(reference: int, defender: str, plan: tuple) -> int:
+    default, armored, armored_defenders, overrides = plan
+    if defender in overrides:
+        return overrides[defender]
+    ratio = armored if defender in armored_defenders else default
+    return max(1, (reference * ratio["numerator"] + ratio["denominator"] // 2)
+               // ratio["denominator"])
+
+
 def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
@@ -83,6 +116,8 @@ def read_policy(path: Path) -> tuple[dict, bytes]:
         if unit.get("status") == "pending_balance":
             if any(unit.get(key) is not None for key in (
                     "health", "meleeGivenReferenceAttacker", "rangedGivenReferenceProjectile",
+                    "meleeGivenDefaultRatio", "meleeGivenArmoredRatio",
+                    "meleeGivenArmoredDefenders", "meleeGivenOverrides",
                     "rangedGivenOverrides", "rangedCadenceTarget", "meleeTakenReferenceDefender",
                     "rangedTakenReferenceDefender", "rangedOverrides",
                     "fireTakenReferenceDefender", "fireOverrides")):
@@ -151,6 +186,7 @@ def build(melee_path: Path, ranged_path: Path, fire_path: Path,
         if attacker_ref not in melee["columns"] or \
                 any(ref not in melee["values"] for ref in (melee_ref, ranged_ref, fire_ref)):
             raise ValueError(f"Missing melee reference for {identity}")
+        melee_ratios = melee_plan(unit, defender_names)
         if ranged_ref not in ranged["values"] or fire_ref not in fire["values"]:
             raise ValueError(f"Missing ranged/fire reference for {identity}")
         ranged_overrides = unit["rangedOverrides"] or {}
@@ -194,8 +230,14 @@ def build(melee_path: Path, ranged_path: Path, fire_path: Path,
                     "kind": "melee",
                     "onlyWhenAttackerIdentityIs": identity,
                     "referenceAttackerColumn": attacker_ref,
+                    "defaultRatio": melee_ratios[0],
+                    "armoredRatio": melee_ratios[1],
+                    "armoredDefenders": sorted(melee_ratios[2]),
                     "perDefender": [
-                        {"defender": defender, "damage": melee["values"][defender][attacker_ref]}
+                        {"defender": defender,
+                         "damage": melee["values"][defender][attacker_ref],
+                         "proposedDamage": proposed_melee_damage(
+                             melee["values"][defender][attacker_ref], defender, melee_ratios)}
                         for defender in defender_names
                     ],
                 },
@@ -357,6 +399,11 @@ def validate(table: dict, policy: dict, melee: dict, ranged: dict, fire: dict) -
                 taken["ranged"].get("referenceDefenderRow") != rule["rangedTakenReferenceDefender"] or \
                 taken["fire"].get("referenceDefenderRow") != rule["fireTakenReferenceDefender"]:
             raise ValueError(f"Native reference row or column changed: {identity}")
+        melee_ratios = melee_plan(rule, list(melee["values"]))
+        if given.get("defaultRatio") != melee_ratios[0] or \
+                given.get("armoredRatio") != melee_ratios[1] or \
+                given.get("armoredDefenders") != sorted(melee_ratios[2]):
+            raise ValueError(f"Melee scaling plan changed: {identity}")
         outgoing = given["perDefender"]
         incoming = taken["melee"]["perAttacker"]
         projectiles = taken["ranged"]["perProjectile"]
@@ -375,7 +422,10 @@ def validate(table: dict, policy: dict, melee: dict, ranged: dict, fire: dict) -
             raise ValueError(f"Incoming fire lacks full source coverage: {identity}")
         for entry in outgoing:
             defender = entry["defender"]
-            if entry["damage"] != melee["values"][defender][rule["meleeGivenReferenceAttacker"]]:
+            reference = melee["values"][defender][rule["meleeGivenReferenceAttacker"]]
+            if entry["damage"] != reference or \
+                    entry.get("proposedDamage") != proposed_melee_damage(
+                        reference, defender, melee_ratios):
                 raise ValueError(f"Outgoing melee mismatch vs {defender}: {identity}")
         for entry in incoming:
             attacker = entry["attacker"]

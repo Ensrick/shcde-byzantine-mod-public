@@ -50,11 +50,11 @@ the table does not pretend that behavior is already available.
 | Editor order | Unit | Suggested gold **plus author-approved goods** | HP | Arrow / bolt taken | Melee light / heavy | Movement target | Reason for first test |
 | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
 | 1 | Hoplite | 16 + spear + leather armour | 20,000 | 1,100 / 1,450 | Full live Spearman melee column | 2.5 native updates per step on level ground, averaging alternate 3/2 intervals; faster than Crossbowman, slower than Maceman | 19 arrow hits versus Maceman's 15; 14 bolt hits versus Swordsman's 12. Retain Pikeman's 500 slinger / 1,500 javelin damage taken. |
-| 2 | Sentinel | 24 + bow | 18,000 | 900 / 4,500 | 25 / 15 | Tier 2 | About 20 arrow hits versus the Archer's 5; hand axe helps only when caught in melee. Bow damage and range initially stay at the live Archer values. |
-| 3 | Vanguard | 35 + sword | 22,000 | 700 / 4,000 | 80 / 30 | Tier 2 | Shield/lamellar makes a durable frontliner. The proposed sword hit sits near Maceman against light targets. Its three limited, anti-cavalry javelins need a separate, validated ammo/depot and projectile-owner route. |
-| 4 | Border Rider | 32 + spear + bow; no armour or stable horse | 12,000 | 1,250 / 7,000 | 45 / 25 | About 10–15% faster than Horse Archer, measured in tiles/second | About 10 arrow hits versus Horse Archer's 8; meaningful lance melee, but still light cavalry. Bow initially retains Horse Archer range/damage. |
-| 5 | Cataphract | 55 + mace + heavy armour + stable horse | 26,000 | 150 / 2,500 | 95 / 65 | Knight mounted speed | About 174 arrow hits versus Knight's 134; more damaging heavy cavalry that also ties up the expensive stable horse. |
-| 6 | Varangian | 95 gold only | 32,000 | By loadout (below) | By loadout (below) | Tier 3 | Faster than a Swordsman (tier 4), but each loadout is balanced around the absence of an armoury cost. Recruit loadout rotation remains a separate behavior. |
+| 2 | Sentinel | 24 + bow | 18,000 | 1,500 / 4,500 | 22 against Spearman/light / 15 against heavy (heavy pending) | Tier 2 | About 12 arrow hits versus Crossbowman's 10, and 4 bolt hits versus its 3. Bow fires more slowly than stock Archer; selected target bonuses below. |
+| 3 | Vanguard | 35 + sword; future lamellar cost under review | 19,200 | 350 / 8,500 | 90% of Arabian Swordsman's live melee column, except 100 against Arabian Swordsmen | Tier 2, same as Varangian | Slightly weaker than an Arabian Swordsman without javelins. Starts with zero; a Munitions Depot must supply three throws. Javelin damage starts at the live Skirmisher column with cavalry-specific bonuses. |
+| 4 | Border Rider | 32 + spear + bow; no armour or stable horse | 12,000 | 750 / 7,000 | 45 / 25 default, with target-specific melee below | Horse Archer mounted speed | Bow fires more slowly than Horse Archer; the lower incoming arrow damage is needed for a ranged duel with at least 25% HP left. Cannot mount walls. |
+| 5 | Cataphract | 55 + mace + heavy armour + stable horse | 16,000 | 150 / 2,500 | 80% of live Knight melee row, except armored-target bonuses below | Knight mounted speed | Spear and mace kits share combat numbers; their melee sounds differ. At 80% of Knight HP, they take about 107 arrow or 7 bolt hits to defeat. |
+| 6 | Varangian | 95 gold only, cost under review | 32,000 | By loadout (below) | By loadout (below) | Tier 2, same as Crossbowman | Faster than a Swordsman (tier 4). The shielded kits resist arrows better than the two-handed axe kit. Recruit loadout rotation remains a separate behavior. |
 | 7 | Icon Bearer | 65 + sword | 16,000 | 1,200 / 4,500 | 45 / 25 | Tier 2 | About 14 arrow hits versus native Healer's 3; should survive near the line, but the planned support aura needs its own exact-ID rule and should not be priced as active before it exists. |
 | 8 | Fire Siphoner | 120 + pitch | 12,000 | 1,300 / 5,000 | Native Fire Thrower 15 / 15 | Tier 3 | About 10 arrow hits versus native Fire Thrower's 6; this is the highest proposed gold price, with short-range fire still dangerous to deploy. Its line-of-sight and pitch payment need independent proof. |
 
@@ -62,9 +62,105 @@ Varangian's three visual/loadout identities need separate exact-ID profiles:
 
 | Loadout | Arrow / bolt taken | Melee light / heavy | Intended role |
 | --- | ---: | ---: | --- |
-| Danish axe, shield on back | 500 / 4,500 | 130 / 80 | Hardest hit, least projectile cover. |
-| Sword + shield | 250 / 3,500 | 100 / 50 | Defensive generalist; stock Swordsman damage. |
-| One-handed axe + shield | 325 / 4,000 | 110 / 60 | Middle ground. An attack-rate distinction would require another measured runtime route. |
+| Danish axe, shield on back | 420 / 3,150 | 175 / 110 | Strongest hit, least projectile cover; about 77 arrow or 11 bolt hits to defeat. |
+| Sword + shield | 320 / 2,700 | 130 / 70 | Best against lightly armoured targets; about 100 arrow or 12 bolt hits to defeat. |
+| One-handed axe + shield | 360 / 2,850 | 125 / 80 | Better against armoured targets than the sword kit; about 89 arrow or 12 bolt hits to defeat. |
+
+The local stock Swordsman deals 100 damage per ordinary/light melee hit and 50
+against Swordsmen or Knights. The shielded Varangians therefore exceed its
+damage on both classes, while the two-handed axe is roughly 1.75 times its
+light-target damage and more than double its armoured-target damage. This is a
+**per-hit** target, not a claim about attack cadence. The live Swordsman
+attacker column has other values too; a full implementation must derive each
+defender's value from that live column and classify armoured defenders, rather
+than replacing the whole matrix with 130/125/175. Against an equally timed
+stock Swordsman, simple hit arithmetic leaves 44%/51%/64% HP for the sword,
+one-handed axe and Danish axe kits respectively. A sweep of 22 ordinary
+roster matchups leaves more than half HP in this same simplified model. Special
+abilities and attack timing can change the real result, so live duels remain
+required.
+
+For ranged comparison, local stock Swordsmen require about 167 arrows or 12
+bolts to defeat and Arabian Swordsmen about 67 arrows or 3 bolts. The proposed
+Varangian arrow durability lies between them, including the Danish axe kit;
+the shielded kits take about the same number of bolts as stock Swordsmen and
+the Danish axe kit slightly fewer. The existing 95-gold-only Garrison price
+does not yet establish them as the *most expensive melee unit*: at least one
+stock melee hire costs 100 gold, and equipment plus a stable horse makes
+Knights much costlier in materials. Revisit price after a recruitment test.
+
+The requested Byzantine fire advantage is **pending an exact-identity fire
+damage hook**. The installed fire table is native-carrier-wide; changing its
+Swordsman row would also change stock Swordsmen. No fire resistance is active
+or included in the duel arithmetic above.
+
+## Ranged specialists and Cataphract
+
+The **Vanguard** has a first-test melee profile at 90% of the live Arabian
+Swordsman attacker column, except 100 damage against an Arabian Swordsman.
+With 19,200 HP and the Skirmisher carrier's 100 incoming damage from an
+Arabian Swordsman, equal-cadence per-hit arithmetic leaves the enemy on about
+800 HP when the Vanguard dies. Three ordinary Skirmisher-strength javelins
+deal 300 each to that target in the local matrix, turning that close loss into
+a narrow win **if all three hit before melee**. This is the intended weak/strong
+split, not a measured fight. The Vanguard starts with **zero** javelins; a
+Munitions Depot trip provides **three**. The native Skirmisher has a cooldown,
+not a finite ammo count, so an exact-ID saved three-shot state and a guarded
+throw decision are required. Proposed cavalry-specific javelin hits are 4,500
+against Arabian Horse Archers and Camel Lancers, 1,800 against Heavy Camels,
+and 1,200 against Knights and their Cataphract carrier. All other defenders
+keep the live Skirmisher javelin column. Projectile ownership, cavalry target
+priority, hold-fire UI, automatic wall/tower depot return, and AI resupply
+remain separate unimplemented routes. Lamellar is a new proposed economic
+good, not yet available to charge at recruitment.
+
+The **Sentinel** should use the live Archer arrow column against most targets,
+while firing more slowly than a stock Archer. Its first-test exceptions in the
+local baseline are Crossbowman 3,750 damage/arrow (4 hits), Arabian Horse Archer
+2,000 (5 hits), Maceman 1,400 (11 hits), Camel Lancer 1,600 (8 hits), and Heavy
+Camel 700 (16 hits). Those values are proposals for exact tagged Sentinel
+arrows only; a runtime must preserve the same ratios against the *live* Archer
+column if the player's damage CSV differs. With 18,000 HP, 1,500 incoming arrow
+damage and 4,500 incoming bolt damage, it survives about 12 arrows or 4 bolts,
+slightly ahead of Crossbowman's 10 or 3. A 22-damage melee hit into a Spearman
+leaves about 49% Sentinel HP in equal-cadence arithmetic. The Crossbowman duel
+cannot be called a win until the slower Sentinel and stock Crossbowman firing
+cadences are measured together.
+
+The **Border Rider** keeps Horse Archer mounted speed and ordinary bow
+damage, but aims for **80% of its bow firing rate**. In a same-range bow duel,
+the Horse Archer needs 8 hits to fall; if it returns as many as 12 arrows, the
+12,000-HP Border Rider at 750 damage/arrow retains 25% HP. Its default lance
+proposal is 45/25 against ordinary light/heavy targets, with exact-target
+values of 95 against Macemen, 90 against Camel Lancers, and 100 against Heavy
+Camels. Equal-cadence melee arithmetic leaves roughly 1% HP after a Maceman
+duel and 11% after a Camel Lancer duel, so both margins need live checks. A
+32-gold price is higher than Maceman's 20-gold *recruitment gold*, but its
+spear + bow costs less than mace + leather at this machine's market prices;
+the intended "slightly more expensive" total economy is not yet established.
+The rider must remain unable to mount walls.
+
+The **Cataphract** spear and mace kits share one exact-unit combat profile;
+only their melee sound set differs. It has 16,000 HP, exactly 80% of the local
+Knight's 20,000. Against each defender its default melee damage is 80% of the
+*live Knight attacker column*, rounded to an integer. The first-test exceptions
+are 85 against Swordsmen, 85 against Arabian Swordsmen, and 60 against Knights.
+At equal hit timing this beats the Swordsman with about 8% Cataphract HP and
+the Arabian Swordsman with 26%, but loses to a Knight that has about 4% HP
+left. Each proposed Varangian loadout also defeats it. Mounted charge and
+different attack timing can change these results, so they are not yet an
+in-game guarantee. Native Knight audio does not distinguish our saved spear
+and mace kits; variant-specific attack and kill sounds require an exact-ID
+audio route.
+
+The outgoing arrow exceptions and slower shooting need a projectile-owner
+record keyed by **projectile global ID and shooter global ID**. Unit slot IDs
+can be recycled while arrows are in flight. The installed Script Extender has
+mutable projectile-hit damage but no per-unit bow cadence setter. Slowing the
+Archer carrier's aim globally would change stock Archers, so Sentinel and
+Border Rider cadence remain unimplemented until a compatible exact-unit
+post-attack update route is proven. The fire route is documented separately in
+`stats/FIRE_RESISTANCE_ROUTE.md`.
 
 For the Hoplite, "Spearman damage" means the **entire current Spearman
 attacker column against the actual defender**, rather than a fixed 20-damage

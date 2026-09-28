@@ -1,0 +1,318 @@
+{
+  "schema": "byzantine.damage_policy/1",
+  "status": "source-only first-playtest candidates; never apply to native carrier matrices",
+  "units": [
+    {
+      "identity": "byzantine:hoplite",
+      "carrier": "CHIMP_TYPE_PIKEMAN",
+      "status": "first_qa_proposal",
+      "health": 20000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_SPEARMAN",
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_PIKEMAN",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_PIKEMAN",
+      "rangedOverrides": {
+        "Arrow": 1100,
+        "Bolt": 1450
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_PIKEMAN",
+      "fireOverrides": null,
+      "meleeGivenDefaultRatio": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "meleeGivenArmoredRatio": null,
+      "meleeGivenArmoredDefenders": null,
+      "meleeGivenOverrides": null
+    },
+    {
+      "identity": "byzantine:sentinel",
+      "carrier": "CHIMP_TYPE_ARCHER",
+      "status": "first_qa_proposal",
+      "health": 18000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_ARCHER",
+      "meleeGivenDefaultRatio": {
+        "numerator": 22,
+        "denominator": 10
+      },
+      "meleeGivenArmoredRatio": {
+        "numerator": 15,
+        "denominator": 10
+      },
+      "meleeGivenArmoredDefenders": [
+        "CHIMP_TYPE_SWORDSMAN",
+        "CHIMP_TYPE_ARAB_SWORDSMAN",
+        "CHIMP_TYPE_KNIGHT",
+        "CHIMP_TYPE_PIKEMAN",
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL"
+      ],
+      "meleeGivenOverrides": null,
+      "rangedGivenReferenceProjectile": "Arrow",
+      "rangedGivenOverrides": {
+        "CHIMP_TYPE_XBOWMAN": 3750,
+        "CHIMP_TYPE_ARAB_HORSEMAN": 2000,
+        "CHIMP_TYPE_MACEMAN": 1400,
+        "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER": 1600,
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL": 700
+      },
+      "rangedCadenceTarget": {
+        "mode": "interval_multiplier",
+        "relativeTo": "CHIMP_TYPE_ARCHER",
+        "value": 1.15
+      },
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_ARCHER",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_ARCHER",
+      "rangedOverrides": {
+        "Arrow": 1500,
+        "Bolt": 4500
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_ARCHER",
+      "fireOverrides": null,
+      "stockRangedProjectile": "Arrow"
+    },
+    {
+      "identity": "byzantine:vanguard",
+      "carrier": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+      "status": "first_qa_proposal",
+      "health": 19200,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_ARAB_SWORDSMAN",
+      "meleeGivenDefaultRatio": {
+        "numerator": 9,
+        "denominator": 10
+      },
+      "meleeGivenArmoredRatio": null,
+      "meleeGivenArmoredDefenders": null,
+      "meleeGivenOverrides": {
+        "CHIMP_TYPE_ARAB_SWORDSMAN": 100
+      },
+      "rangedGivenReferenceProjectile": "Javelin",
+      "rangedGivenOverrides": {
+        "CHIMP_TYPE_ARAB_HORSEMAN": 4500,
+        "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER": 4500,
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL": 1800,
+        "CHIMP_TYPE_KNIGHT": 1200
+      },
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+      "rangedOverrides": {
+        "Arrow": 350,
+        "Bolt": 8500
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
+      "fireOverrides": null,
+      "stockRangedProjectile": "Javelin"
+    },
+    {
+      "identity": "byzantine:border_rider",
+      "carrier": "CHIMP_TYPE_ARAB_HORSEMAN",
+      "status": "first_qa_proposal",
+      "health": 12000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_ARAB_HORSEMAN",
+      "meleeGivenDefaultRatio": {
+        "numerator": 45,
+        "denominator": 20
+      },
+      "meleeGivenArmoredRatio": {
+        "numerator": 25,
+        "denominator": 20
+      },
+      "meleeGivenArmoredDefenders": [
+        "CHIMP_TYPE_SWORDSMAN",
+        "CHIMP_TYPE_ARAB_SWORDSMAN",
+        "CHIMP_TYPE_KNIGHT",
+        "CHIMP_TYPE_PIKEMAN",
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL"
+      ],
+      "meleeGivenOverrides": {
+        "CHIMP_TYPE_MACEMAN": 95,
+        "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER": 90,
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL": 100
+      },
+      "rangedGivenReferenceProjectile": "Arrow",
+      "rangedGivenOverrides": {},
+      "rangedCadenceTarget": {
+        "mode": "interval_multiplier",
+        "relativeTo": "CHIMP_TYPE_ARAB_HORSEMAN",
+        "value": 1.25
+      },
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_ARAB_HORSEMAN",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_ARAB_HORSEMAN",
+      "rangedOverrides": {
+        "Arrow": 750,
+        "Bolt": 7000
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_ARAB_HORSEMAN",
+      "fireOverrides": null,
+      "stockRangedProjectile": "Arrow"
+    },
+    {
+      "identity": "byzantine:cataphract",
+      "carrier": "CHIMP_TYPE_KNIGHT",
+      "status": "first_qa_proposal",
+      "health": 16000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_KNIGHT",
+      "meleeGivenDefaultRatio": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "meleeGivenArmoredRatio": null,
+      "meleeGivenArmoredDefenders": null,
+      "meleeGivenOverrides": {
+        "CHIMP_TYPE_SWORDSMAN": 85,
+        "CHIMP_TYPE_ARAB_SWORDSMAN": 85,
+        "CHIMP_TYPE_KNIGHT": 60
+      },
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_KNIGHT",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_KNIGHT",
+      "rangedOverrides": {},
+      "fireTakenReferenceDefender": "CHIMP_TYPE_KNIGHT",
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:varangian:danish_axe",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "first_qa_proposal",
+      "health": 32000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_SWORDSMAN",
+      "meleeGivenDefaultRatio": {
+        "numerator": 175,
+        "denominator": 100
+      },
+      "meleeGivenArmoredRatio": {
+        "numerator": 110,
+        "denominator": 50
+      },
+      "meleeGivenArmoredDefenders": [
+        "CHIMP_TYPE_SWORDSMAN",
+        "CHIMP_TYPE_ARAB_SWORDSMAN",
+        "CHIMP_TYPE_KNIGHT",
+        "CHIMP_TYPE_PIKEMAN",
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL"
+      ],
+      "meleeGivenOverrides": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "rangedOverrides": {
+        "Arrow": 420,
+        "Bolt": 3150
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:varangian:sword_shield",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "first_qa_proposal",
+      "health": 32000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_SWORDSMAN",
+      "meleeGivenDefaultRatio": {
+        "numerator": 130,
+        "denominator": 100
+      },
+      "meleeGivenArmoredRatio": {
+        "numerator": 70,
+        "denominator": 50
+      },
+      "meleeGivenArmoredDefenders": [
+        "CHIMP_TYPE_SWORDSMAN",
+        "CHIMP_TYPE_ARAB_SWORDSMAN",
+        "CHIMP_TYPE_KNIGHT",
+        "CHIMP_TYPE_PIKEMAN",
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL"
+      ],
+      "meleeGivenOverrides": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "rangedOverrides": {
+        "Arrow": 320,
+        "Bolt": 2700
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:varangian:one_hand_axe",
+      "carrier": "CHIMP_TYPE_SWORDSMAN",
+      "status": "first_qa_proposal",
+      "health": 32000,
+      "meleeGivenReferenceAttacker": "CHIMP_TYPE_SWORDSMAN",
+      "meleeGivenDefaultRatio": {
+        "numerator": 125,
+        "denominator": 100
+      },
+      "meleeGivenArmoredRatio": {
+        "numerator": 80,
+        "denominator": 50
+      },
+      "meleeGivenArmoredDefenders": [
+        "CHIMP_TYPE_SWORDSMAN",
+        "CHIMP_TYPE_ARAB_SWORDSMAN",
+        "CHIMP_TYPE_KNIGHT",
+        "CHIMP_TYPE_PIKEMAN",
+        "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL"
+      ],
+      "meleeGivenOverrides": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "rangedTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "rangedOverrides": {
+        "Arrow": 360,
+        "Bolt": 2850
+      },
+      "fireTakenReferenceDefender": "CHIMP_TYPE_SWORDSMAN",
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:icon_bearer",
+      "carrier": "CHIMP_TYPE_BEDOUIN_HEALER",
+      "status": "pending_balance",
+      "health": null,
+      "meleeGivenReferenceAttacker": null,
+      "meleeGivenDefaultRatio": null,
+      "meleeGivenArmoredRatio": null,
+      "meleeGivenArmoredDefenders": null,
+      "meleeGivenOverrides": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": null,
+      "rangedTakenReferenceDefender": null,
+      "rangedOverrides": null,
+      "fireTakenReferenceDefender": null,
+      "fireOverrides": null
+    },
+    {
+      "identity": "byzantine:fire_siphoner",
+      "carrier": "CHIMP_TYPE_ARAB_GRENADIER",
+      "status": "pending_balance",
+      "health": null,
+      "meleeGivenReferenceAttacker": null,
+      "meleeGivenDefaultRatio": null,
+      "meleeGivenArmoredRatio": null,
+      "meleeGivenArmoredDefenders": null,
+      "meleeGivenOverrides": null,
+      "rangedGivenReferenceProjectile": null,
+      "rangedGivenOverrides": null,
+      "rangedCadenceTarget": null,
+      "meleeTakenReferenceDefender": null,
+      "rangedTakenReferenceDefender": null,
+      "rangedOverrides": null,
+      "fireTakenReferenceDefender": null,
+      "fireOverrides": null
+    }
+  ]
+}

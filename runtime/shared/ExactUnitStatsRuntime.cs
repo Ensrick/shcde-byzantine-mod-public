@@ -29,12 +29,14 @@ namespace ByzantineStats
         internal readonly int NativeSpeed, Speed;
         internal readonly eChimps? MeleeSource;
         internal readonly bool UseLiveProjectileRows;
+        internal readonly IReadOnlyDictionary<eChimps, (int Numerator, int Denominator)> MeleeOverrides;
 
         private StatProfile(string key, eChimps carrier, int nativeHp, int hp,
             int nativeArrow, int arrow, int nativeBolt, int bolt,
             int nativeLight, int light, int nativeHeavy, int heavy,
             int nativeSpeed, int speed, eChimps? meleeSource = null,
-            bool useLiveProjectileRows = false)
+            bool useLiveProjectileRows = true,
+            IReadOnlyDictionary<eChimps, (int Numerator, int Denominator)> meleeOverrides = null)
         {
             Key = key; Carrier = carrier; NativeHp = nativeHp; Hp = hp;
             NativeArrow = nativeArrow; Arrow = arrow; NativeBolt = nativeBolt; Bolt = bolt;
@@ -42,6 +44,7 @@ namespace ByzantineStats
             NativeSpeed = nativeSpeed; Speed = speed;
             MeleeSource = meleeSource;
             UseLiveProjectileRows = useLiveProjectileRows;
+            MeleeOverrides = meleeOverrides;
         }
 
         private static readonly Dictionary<string, StatProfile> Profiles = new[]
@@ -50,23 +53,36 @@ namespace ByzantineStats
                 50000, 20000, 1000, 1100, 3000, 1450, 20, 20, 20, 20, 2, 2,
                 eChimps.CHIMP_TYPE_SPEARMAN, useLiveProjectileRows: true),
             new StatProfile("byzantine:sentinel", eChimps.CHIMP_TYPE_ARCHER,
-                10000, 18000, 2000, 900, 15000, 4500, 10, 25, 10, 15, 1, 2),
+                10000, 18000, 2000, 1500, 15000, 4500, 10, 22, 10, 15, 1, 2),
             new StatProfile("byzantine:vanguard", eChimps.CHIMP_TYPE_BEDOUIN_SKIRMISHER,
-                15000, 22000, 2500, 700, 12000, 4000, 15, 80, 15, 30, 1, 2),
+                15000, 19200, 2500, 350, 12000, 8500, 100, 90, 50, 45, 1, 2,
+                eChimps.CHIMP_TYPE_ARAB_SWORDSMAN,
+                meleeOverrides: new Dictionary<eChimps, (int, int)>
+                {
+                    [eChimps.CHIMP_TYPE_ARAB_SWORDSMAN] = (100, 100),
+                }),
             new StatProfile("byzantine:border_rider", eChimps.CHIMP_TYPE_ARAB_HORSEMAN,
-                10000, 12000, 1250, 1250, 8000, 7000, 20, 45, 20, 25, 1, 1),
+                10000, 12000, 1250, 750, 8000, 7000, 20, 45, 20, 25, 1, 1,
+                meleeOverrides: new Dictionary<eChimps, (int, int)>
+                {
+                    [eChimps.CHIMP_TYPE_MACEMAN] = (95, 20),
+                    [eChimps.CHIMP_TYPE_BEDOUIN_CAMEL_LANCER] = (90, 20),
+                    [eChimps.CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL] = (100, 20),
+                }),
             new StatProfile("byzantine:cataphract", eChimps.CHIMP_TYPE_KNIGHT,
-                20000, 26000, 150, 150, 2500, 2500, 80, 95, 50, 65, 1, 1),
+                20000, 16000, 150, 150, 2500, 2500, 80, 64, 50, 40, 1, 1,
+                meleeOverrides: new Dictionary<eChimps, (int, int)>
+                {
+                    [eChimps.CHIMP_TYPE_SWORDSMAN] = (85, 50),
+                    [eChimps.CHIMP_TYPE_ARAB_SWORDSMAN] = (85, 80),
+                    [eChimps.CHIMP_TYPE_KNIGHT] = (60, 50),
+                }),
             new StatProfile("byzantine:varangian:danish_axe", eChimps.CHIMP_TYPE_SWORDSMAN,
-                25000, 32000, 150, 500, 2200, 4500, 100, 130, 50, 80, 4, 3),
+                25000, 32000, 150, 420, 2200, 3150, 100, 175, 50, 110, 4, 2),
             new StatProfile("byzantine:varangian:sword_shield", eChimps.CHIMP_TYPE_SWORDSMAN,
-                25000, 32000, 150, 250, 2200, 3500, 100, 100, 50, 50, 4, 3),
+                25000, 32000, 150, 320, 2200, 2700, 100, 130, 50, 70, 4, 2),
             new StatProfile("byzantine:varangian:one_hand_axe", eChimps.CHIMP_TYPE_SWORDSMAN,
-                25000, 32000, 150, 325, 2200, 4000, 100, 110, 50, 60, 4, 3),
-            new StatProfile("byzantine:icon_bearer", eChimps.CHIMP_TYPE_BEDOUIN_HEALER,
-                14000, 16000, 6000, 1200, 6000, 4500, 10, 45, 10, 25, 1, 2),
-            new StatProfile("byzantine:fire_siphoner", eChimps.CHIMP_TYPE_ARAB_GRENADIER,
-                7000, 12000, 1250, 1300, 8000, 5000, 15, 15, 15, 15, 2, 3),
+                25000, 32000, 150, 360, 2200, 2850, 100, 125, 50, 80, 4, 2),
         }.ToDictionary(p => p.Key, StringComparer.Ordinal);
 
         internal static bool TryGet(string key, out StatProfile profile)
@@ -122,6 +138,8 @@ namespace ByzantineStats
             this.resolveExact = resolveExact ?? throw new ArgumentNullException(nameof(resolveExact));
             this.canMutate = canMutate ?? throw new ArgumentNullException(nameof(canMutate));
             this.saveKey = saveKey ?? throw new ArgumentNullException(nameof(saveKey));
+            if (speed && !hp)
+                throw new ArgumentException("Movement currently requires the HP identity record; enable HP or leave movement disabled.");
             this.hp = hp; this.speed = speed; this.melee = melee; this.arrowsAndBolts = arrowsAndBolts;
             engineLock = typeof(global::EngineInterface).GetField("threadLock",
                 BindingFlags.Static | BindingFlags.NonPublic)?.GetValue(null)
@@ -283,6 +301,12 @@ namespace ByzantineStats
                     bool heavy = StatProfile.IsHeavy(victim->r_UnitChimp);
                     int numerator = heavy ? profile.Heavy : profile.Light;
                     int denominator = heavy ? profile.NativeHeavy : profile.NativeLight;
+                    if (profile.MeleeOverrides != null &&
+                        profile.MeleeOverrides.TryGetValue(victim->r_UnitChimp, out var special))
+                    {
+                        numerator = special.Numerator;
+                        denominator = special.Denominator;
+                    }
                     if (!DefaultMeleeRow.TrySelect(args.Damage, liveRow, sourceRow,
                         numerator, denominator, out int selected)) return;
                     args.Damage = selected;

@@ -1,0 +1,77 @@
+# Lamellar as a Byzantine good (architecture, not installed)
+
+The author wants Armorers to choose **Heavy Armour** or **Lamellar**, like a
+bow/crossbow production choice. One iron ingot and one current Heavy Armour
+production cycle should yield two Lamellar. The preferred later variant
+delivers one Lamellar each half-cycle while consuming only one iron for both.
+Lamellar must have its own armory stock/icon, buy/sell trade entry, AI purchase
+behavior, Vanguard recruitment cost, and a carried Armorer sprite in every
+facing. Ordinary Heavy Armour production must stay unchanged.
+
+The current Script Extender `eGoods`/`eGoods32` ends at native `Count` after
+`STORED_METAL_ARMOUR` (`shcde-script-extender/src/SHCDESE.BepInEx/Interop/Enums.cs`).
+The game and extender index stockpile, trade, AI and production arrays by
+those native goods. Adding an enum member alone does **not** expand those
+arrays, UI slots, save data or network protocol. Do not pass a fabricated
+Lamellar `eGoods` into native array APIs or re-label Metal Armour globally.
+
+The extender already exposes `UnitR3EventHooks.OnArmourerPickUpIron`,
+`OnArmourerDropOffIron`, `OnArmourerProduce`, `OnArmourerStoreProduce`,
+`OnArmourerPickUpProduce`, and `OnArmourerDropOffProduce`. The last event is
+attached to the worker's native drop-off instruction, so it supplies the
+**Armourer unit ID** that the generic `OnGoodsyardAddGood` event lacks. These
+are useful exact-worker trace points for one-iron/one-cycle accounting. In
+the current extender they are pre-instruction *context observations*;
+`BulkUnitDetours` raises them without honoring `SkipOriginalFunction` or
+offering a mutable output. They do not by themselves safely replace the
+native Heavy Armour deposit. `BuildingR3EventHooks.OnSwitchProductionGood`
+observes native production selection, but its `eGoods` parameter cannot be
+set to a nonexistent Lamellar slot.
+
+## First safe implementation route
+
+1. Create a versioned, per-player **virtual Lamellar ledger** and a saved
+   Heavy/Lamellar production mode keyed by each Armorer building's global ID.
+   Keep this singleplayer until there is an explicit synchronization route.
+2. For a Lamellar-mode Armorer, trace the exact worker's production and
+   drop-off callbacks, then intercept the verified completed native Heavy
+   Armour deposit at its transaction boundary. Let the engine consume its
+   normal one iron and take its normal time, but replace that worker's one
+   Heavy Armour with two virtual Lamellar atomically. The present observation
+   callbacks cannot cancel or replace the deposit; this needs a narrowly
+   extended detour that carries worker global ID, source building global ID,
+   destination and result. Polling stockpile totals can steal another
+   Armorer's Heavy Armour or duplicate goods and is not acceptable.
+3. Add a selected-Armorer production toggle, an armory Lamellar row/icon/count
+   and a trade buy/sell control backed by the virtual ledger. Each trade
+   transaction must check funds/stock and debit and credit exactly once.
+4. Extend the Imperial Garrison's provider/payment contract with a virtual
+   Lamellar reservation **before** native recruitment. Its current
+   `GoodsPaid : Dictionary<eGoods,int>` cannot express Lamellar. If any
+   peasant, gold, sword or virtual armor check fails, spend nothing and create
+   no unit. Confirm the intended Vanguard Lamellar quantity with the author
+   when that purchase UI is built; the existing provisional cost is 35 gold
+   plus one sword, with Lamellar still pending.
+5. Render a Lamellar-carrying Armorer in all native worker facings, keyed to
+   the exact producing building/mode rather than replacing every Armorer.
+   Add the inventory icon by matching native armory slot size and style.
+6. Native AI purchase queues take `eGoods`, so a virtual good needs its own
+   AI demand/purchase transaction. The AI must decide when it needs Lamellar,
+   choose production or trade, and preserve enough for planned Vanguards.
+
+The one-at-each-half-cycle variant requires a persisted `ironReserved` and
+`halfDelivered` state per building. Iron is charged once when a new pair
+begins; after the first Lamellar is delivered, destruction, mode change or
+save/load must neither refund it incorrectly nor grant the second item for
+free. Implement this only after the two-at-completion transaction works and
+is reproducible.
+
+## Proof and acceptance
+
+First trace the existing Armorer events and add a cancellable, exact-worker
+deposit transaction in the extender or a shared compatibility layer. Locate
+the native UI/worker carry hooks. Then test simultaneous Armorers in both modes,
+full armories, missing iron, interrupted work, building deletion, mode
+changes mid-cycle, save/load at both halves, trade limits, paid Garrison
+recruitment, AI purchases, and stock Heavy Armour controls. No Lamellar or
+Armorer changes are active today.

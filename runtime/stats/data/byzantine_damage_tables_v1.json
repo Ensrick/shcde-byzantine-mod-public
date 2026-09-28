@@ -523,326 +523,412 @@
           "kind": "melee",
           "onlyWhenAttackerIdentityIs": "byzantine:hoplite",
           "referenceAttackerColumn": "CHIMP_TYPE_SPEARMAN",
+          "defaultRatio": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "armoredRatio": null,
+          "armoredDefenders": [],
           "perDefender": [
             {
               "defender": "CHIMP_TYPE_ARAB_ASSASIN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ARAB_BALLISTA",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ARAB_BOW",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ARAB_GRENADIER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ARAB_HORSEMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ARAB_SLAVE",
-              "damage": 40
+              "damage": 40,
+              "proposedDamage": 40
             },
             {
               "defender": "CHIMP_TYPE_ARAB_SLINGER",
-              "damage": 30
+              "damage": 30,
+              "proposedDamage": 30
             },
             {
               "defender": "CHIMP_TYPE_ARAB_SWORDSMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ARCHER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ARMOURER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BAKER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BALLISTA",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BATTERING_RAM",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_AMBUSHER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_CAMEL_LANCER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_DEMOLISHER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_EUNUCH",
-              "damage": 30
+              "damage": 30,
+              "proposedDamage": 30
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_HEALER",
-              "damage": 50
+              "damage": 50,
+              "proposedDamage": 50
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_HEAVY_CAMEL",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_SAPPER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BEDOUIN_SKIRMISHER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BLACKSMITH",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_BREWER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_CAMEL",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_CATAPULT",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_CHICKEN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_COW",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_CROCODILE",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_CROW",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_DEER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_DOG",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_DRUNKARD",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_ENGINEER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_FARMER_APPLE",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_FARMER_CATTLE",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_FARMER_HOPS",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_FARMER_WHEAT",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_FIREEATER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_FIREMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_FLETCHER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_GOAT",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_HEALER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_HUNTER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_HYENA",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_INNKEEPER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_JESTER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_JUGGLER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_KNIGHT",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_LADDERMAN",
-              "damage": 100
+              "damage": 100,
+              "proposedDamage": 100
             },
             {
               "defender": "CHIMP_TYPE_LADY",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_LION",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_LORD",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_MACEMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_MANGONEL",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_MILLER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_MINER1",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_MINER2",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_MONK",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_PEASANT",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_PIKEMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_PITCHMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_POLETURNER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_PORTABLE_SHIELD",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_PRIEST",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_QUARRY_GRUNT",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_QUARRY_MASON",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_QUARRY_OX",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_RABBIT",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_SEAGULL",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_SIEGE_TOWER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_SPEARMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_SWORDSMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_TANNER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_TRADER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_TRADER_HORSE",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_TREBUCHET",
-              "damage": 6
+              "damage": 6,
+              "proposedDamage": 6
             },
             {
               "defender": "CHIMP_TYPE_TUNNELER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_WAR_DOG",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_WOODCUTTER",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             },
             {
               "defender": "CHIMP_TYPE_XBOWMAN",
-              "damage": 20
+              "damage": 20,
+              "proposedDamage": 20
             }
           ]
         },

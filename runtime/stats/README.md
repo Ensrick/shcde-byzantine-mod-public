@@ -40,15 +40,26 @@ observer and turns zero into positive damage can suppress the Hoplite's exact
 Spearman-row substitution. Hook order and the native melee AI-state predicate
 still need live evidence before melee is enabled.
 
-The Hoplite's source-only playtest profile is now **20,000 HP, 1,100 damage
-per arrow, and 1,450 per bolt**; the other proposed profiles are unchanged.
-For an exact tagged Hoplite, the projectile Pre hook divides the already
-computed positive damage by the **live Pikeman arrow or bolt row**, then
-multiplies by that Hoplite target. Thus a configured carrier-row change does
-not silently change the Hoplite's requested target, while a global ranged
-multiplier composes on either side of the observer, within integer rounding.
-Other profiles retain their baseline denominators. Only Archer Arrow and
-Crossbow Bolt hits are handled; a zero native row fails closed.
+The Hoplite's source-only playtest profile is **20,000 HP, 1,100 damage per
+arrow, and 1,450 per bolt**. Varangian, Sentinel, Border Rider and Cataphract
+profiles also reflect the first-test numbers in
+`runtime/BYZANTINE_BALANCE_CANDIDATE.md`. For every exact tagged defender, the
+projectile Pre hook divides the already computed positive damage by its
+**live carrier arrow or bolt row**, then multiplies by the proposed target.
+Thus a configured carrier-row change does not silently alter that target,
+while a global ranged multiplier composes on either side of the observer,
+within integer rounding. Only Archer Arrow and Crossbow Bolt hits are
+handled; a zero native row fails closed.
+
+The source-only melee selector can multiply a **live** donor row. Hoplite uses
+the full Spearman row at 1:1; Varangian loadouts scale the Swordsman column;
+Cataphract scales the Knight column to 80% with three defender exceptions;
+Border Rider has three defender exceptions. The current runtime still has no
+exact-attacker arrow bonuses or per-unit bow rate; Sentinel and Border Rider
+cannot meet their full ranged brief yet. The saved Cataphract spear/mace kits
+share one stat identity and need a separate weapon-specific audio route. Speed
+is dependent on the saved HP identity record in this candidate, and movement
+remains disabled until the trace and save/load checks pass.
 
 ## Activation after the editor/Garrison baseline is approved
 

@@ -183,6 +183,28 @@ class DamageTableTests(unittest.TestCase):
         self.assertEqual(1.25, sentinel["rangedCadenceTarget"]["value"])
         self.assertIsNone(table["units"][2]["proposal"])
 
+    def test_melee_ratios_and_target_override_preserve_reference_rows(self) -> None:
+        policy, _ = tables.read_policy(tables.POLICY)
+        hoplite = policy["units"][0]
+        hoplite["meleeGivenDefaultRatio"] = {"numerator": 3, "denominator": 2}
+        hoplite["meleeGivenArmoredRatio"] = {"numerator": 2, "denominator": 1}
+        hoplite["meleeGivenArmoredDefenders"] = ["CHIMP_TYPE_SWORDSMAN"]
+        hoplite["meleeGivenOverrides"] = {"CHIMP_TYPE_MACEMAN": 99}
+        policy_file = Path(self.temp.name) / "ratios.json"
+        policy_file.write_text(json.dumps(policy), encoding="utf-8")
+        table = tables.build(self.melee, self.ranged, self.fire, policy_file)
+        entries = {e["defender"]: e for e in table["units"][0]["proposal"]["damageGiven"]["perDefender"]}
+        self.assertEqual((20, 30), (entries[tables.SPEARMAN]["damage"],
+                                    entries[tables.SPEARMAN]["proposedDamage"]))
+        self.assertEqual((26, 99), (entries["CHIMP_TYPE_MACEMAN"]["damage"],
+                                    entries["CHIMP_TYPE_MACEMAN"]["proposedDamage"]))
+        self.assertEqual((20, 40), (entries["CHIMP_TYPE_SWORDSMAN"]["damage"],
+                                    entries["CHIMP_TYPE_SWORDSMAN"]["proposedDamage"]))
+        entries["CHIMP_TYPE_SWORDSMAN"]["proposedDamage"] = 41
+        with self.assertRaisesRegex(ValueError, "Outgoing melee mismatch"):
+            tables.validate(table, policy, tables.read_matrix(self.melee)[0],
+                            tables.read_matrix(self.ranged)[0], tables.read_matrix(self.fire)[0])
+
     def test_policy_hash_is_stable_across_windows_line_endings(self) -> None:
         source = tables.POLICY.read_bytes().replace(b"\r\n", b"\n")
         alternate = Path(self.temp.name) / "policy-crlf.json"

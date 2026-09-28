@@ -15,18 +15,11 @@ namespace ByzantineStats
             selected = 0;
             if (preDamage != 0 || nativeRow <= 0) return false;
 
-            if (sourceRow.HasValue)
-            {
-                // Zero would make the native game fall back to its carrier row.
-                if (sourceRow.Value <= 0) return false;
-                selected = sourceRow.Value;
-            }
-            else
-            {
-                if (numerator <= 0 || denominator <= 0) return false;
-                selected = (int)Math.Max(1, Math.Min(int.MaxValue,
-                    ((long)nativeRow * numerator + denominator / 2) / denominator));
-            }
+            int reference = sourceRow ?? nativeRow;
+            // Zero would make the native game fall back to its carrier row.
+            if (reference <= 0 || numerator <= 0 || denominator <= 0) return false;
+            selected = (int)Math.Max(1, Math.Min(int.MaxValue,
+                ((long)reference * numerator + denominator / 2) / denominator));
 
             return selected != nativeRow;
         }

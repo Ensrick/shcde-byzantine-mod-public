@@ -1,11 +1,13 @@
 # Exact-identity damage table proposal
 
-**Source-only, not installed.** `data/damage_policy_v1.json` is the editable
-policy. `data/byzantine_damage_tables_v1.json` is a reproducible, read-only
-snapshot of that policy combined with this machine's Tweaker matrices. Neither
-file is consumed by the current game plugins. `build_damage_tables.py` reads
-the three Tweaker CSVs and writes only inside `runtime/stats`; it does not edit
-their values, install a plugin, or start the game.
+**Source-only, not installed.** `data/damage_policy_v1.json` retains the
+original Hoplite-only QA policy and `data/damage_policy_playtest_v1.json` is the
+editable first-playtest proposal for the wider Byzantine roster. Their matching
+`byzantine_damage_tables_*.json` files are reproducible, read-only snapshots
+combined with this machine's Tweaker matrices. None is consumed by the current
+game plugins. `build_damage_tables.py` reads the three Tweaker CSVs and writes
+only inside `runtime/stats`; it does not edit their values, install a plugin,
+or start the game.
 
 The Tweaker format is **rows = defender `eChimps`; columns = melee attacker
 `eChimps`, projectile, or `Fire`**. The generated JSON keeps each direction
@@ -40,15 +42,24 @@ live Pikeman row. Arrow and bolt damage received are provisionally 1,100 and
 1,500 in this local snapshot). Fire has a captured Pikeman baseline (100)
 and `proposedDamage: null`: its resistance is pending, not zero damage.
 
-The three Varangian loadouts have distinct stable identity keys and
-`proposal: null`. Sentinel also has `proposal: null`, with a read-only Archer
-baseline including its bow's per-defender damage. The editable policy supports
-future exact-attacker `rangedGivenReferenceProjectile`,
-`rangedGivenOverrides` keyed by defender `eChimps`, and
-`rangedCadenceTarget` as a positive interval multiplier relative to a native
-attacker. It also supports per-identity `fireOverrides`. None of these
-pending values are implemented by this table alone. Projectile-owner
-verification and a safe fire-damage hook must be proven separately.
+The playtest policy covers Hoplite, Sentinel, Vanguard, Border Rider,
+Cataphract, three Varangian loadouts, Icon Bearer, and Fire Siphoner. The last
+two remain deliberately unproposed. Its melee policy can scale each *live*
+donor attacker cell with `meleeGivenDefaultRatio`, use a separate
+`meleeGivenArmoredRatio` for listed defenders, and set exact target cells with
+`meleeGivenOverrides`. Each output cell records both the live donor `damage`
+and `proposedDamage`; a ratio or override is an exact-attacker proposal, never
+a write to the shared carrier matrix. The Cataphract's spear and mace kits
+share one stat identity, while the three Varangian loadouts have separate keys.
+
+`rangedGivenOverrides` proposes exact-shooter target cells and
+`rangedCadenceTarget` is a positive attack-interval multiplier relative to a
+native attacker. A value of 1.15 means 15% more time between attacks, not 15%
+more shots. These outgoing projectile and cadence values still require a
+verified runtime route. Incoming fire resistance remains `proposedDamage:
+null` for every unit: the local Tweaker fire column does not establish an
+exact-defender hook. Null means pending, never immunity. Vanguard ammunition,
+the Munitions Depot, and Lamellar are separate implementation work.
 
 ## Reproduce and verify
 
@@ -63,13 +74,15 @@ $argsForTables = @(
   '--fire', (Join-Path $matrixDir 'CrusaderDETweaker_UnitFireDamage.csv')
 )
 py -3 @argsForTables --check
+py -3 @argsForTables --policy runtime/stats/data/damage_policy_playtest_v1.json --out runtime/stats/data/byzantine_damage_tables_playtest_v1.json --check
 py -3 -m unittest discover -s runtime/stats/tests -v
 ```
 
-Remove `--check` to regenerate the versioned output after an intentional
-policy or Tweaker CSV change. The generator rejects duplicate headers, missing
-cells, mismatched defender sets, incomplete targets, non-positive overrides,
-carrier-wide selectors, and output paths outside `runtime/stats`. The tests
+Remove `--check` from the relevant command to regenerate its versioned output
+after an intentional policy or Tweaker CSV change. The generator rejects
+duplicate headers, missing cells, mismatched defender sets, incomplete targets,
+non-positive overrides, carrier-wide selectors, and output paths outside
+`runtime/stats`. The tests
 also check that all three CSV byte streams remain unchanged. Commit only the
 policy and generated JSON after reviewing the diff.
 
