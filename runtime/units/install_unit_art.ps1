@@ -17,7 +17,7 @@
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)] [ValidateSet('Vanguard', 'Varangian')] [string]$Unit,
+    [Parameter(Mandatory)] [ValidateSet('Vanguard', 'Varangian', 'Sentinel')] [string]$Unit,
     [ValidateSet('danish_axe', 'sword_shield', 'one_hand_axe')] [string]$Loadout,
     [Parameter(Mandatory)] [string]$AtlasPath,
     [string]$GamePath,
@@ -27,9 +27,9 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
 if ($Unit -eq 'Varangian' -and -not $Loadout) { throw 'Varangian requires -Loadout.' }
-if ($Unit -eq 'Vanguard' -and $Loadout) { throw 'Vanguard does not use -Loadout.' }
-$atlasName = if ($Unit -eq 'Vanguard') { 'body_skirmisher' } else { 'body_swordsman' }
-$unitFolder = if ($Loadout) { "Varangian\$Loadout" } else { 'Vanguard' }
+if ($Unit -ne 'Varangian' -and $Loadout) { throw "$Unit does not use -Loadout." }
+$atlasName = switch ($Unit) { Vanguard { 'body_skirmisher' } Varangian { 'body_swordsman' } Sentinel { 'body_archer' } }
+$unitFolder = if ($Loadout) { "Varangian\$Loadout" } else { $Unit }
 $atlasRelative = "units\$unitFolder\$atlasName"
 $AtlasPath = [IO.Path]::GetFullPath($AtlasPath).TrimEnd('\')
 $paths = Get-UnitsPaths $GamePath
@@ -72,7 +72,7 @@ function Read-Atlas([string]$folder) {
     $mp = Join-Path $folder 'manifest.json'
     $tp = Join-Path $folder 'frames.tsv'
     $m = Get-Content -LiteralPath $mp -Raw | ConvertFrom-Json
-    $expectedUnit = if ($Loadout) { "Varangian/$Loadout" } else { 'Vanguard' }
+    $expectedUnit = if ($Loadout) { "Varangian/$Loadout" } else { $Unit }
     if ($m.schema -cne 'byzantine_preview_assets/1' -or $m.unit -cne $expectedUnit -or
         $m.file -cne $atlasName -or @($m.pages).Count -lt 1 -or
         [int]$m.frames -ne ([int]$m.normal + [int]$m.alternate) -or
@@ -139,7 +139,8 @@ function Read-Atlas([string]$folder) {
             $v += $parsed
         }
         $slot, $alt, $page, $x, $y, $w, $h = $v
-        if ($slot -lt 0 -or $slot -gt $(if ($Unit -eq 'Vanguard') { 3195 } else { 1087 }) -or
+        $maxSlot = switch ($Unit) { Vanguard { 3195 } Varangian { 1087 } Sentinel { 1751 } }
+        if ($slot -lt 0 -or $slot -gt $maxSlot -or
             $alt -notin @(0, 1) -or $page -lt 0 -or $page -ge @($m.pages).Count -or
             $x -lt 0 -or $y -lt 0 -or $w -lt 1 -or $h -lt 1 -or
             $x + $w -gt [int]$m.pages[$page].width -or
@@ -194,10 +195,10 @@ if ($actual.Count -ne $known.Count -or
 }
 $old = Read-Atlas $target
 $new = Read-Atlas $AtlasPath
-if (-not $new.Coverage) { throw 'Candidate lacks a complete coverage.json report.' }
+if ($Unit -ne 'Sentinel' -and -not $new.Coverage) { throw 'Candidate lacks a complete coverage.json report.' }
 $oldMissing = @($old.Slots | Where-Object { -not $new.Slots.Contains($_) })
 if ($oldMissing.Count -gt 0 -or
-    ($Unit -eq 'Varangian' -and $old.Slots.Count -ne $new.Slots.Count) -or
+    ($Unit -in @('Varangian', 'Sentinel') -and $old.Slots.Count -ne $new.Slots.Count) -or
     ($Unit -eq 'Vanguard' -and $new.Slots.Count -notin @($old.Slots.Count, 3672))) {
     throw "Carrier slot coverage changed unexpectedly ($($old.Slots.Count) -> $($new.Slots.Count))."
 }
@@ -213,40 +214,71 @@ if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3672) {
         throw 'Vanguard private idle clips lack complete coverage reports.'
     }
 }
-# The build pipeline writes sources.json next to the atlas. Check all recorded local
-# inputs and prepared third-party models, so a source edit after rendering fails preflight.
-$sourceRecordPath = Join-Path (Split-Path $AtlasPath -Parent) 'sources.json'
-if (-not (Test-Path -LiteralPath $sourceRecordPath -PathType Leaf)) {
-    throw "Missing candidate source record: $sourceRecordPath"
-}
-$sourceRecordSha = Get-Sha $sourceRecordPath
-$sourceRecord = Get-Content -LiteralPath $sourceRecordPath -Raw | ConvertFrom-Json
-if ($sourceRecord.unit -cne $(if ($Loadout) { "Varangian/$Loadout" } else { 'Vanguard' }) -or
-    $sourceRecord.file -cne $atlasName) {
-    throw 'Candidate source record is for another atlas.'
-}
-$sourceBlocks = @($sourceRecord.blocks | Sort-Object)
-$atlasBlocks = @($new.Manifest.framesFrom.PSObject.Properties.Name | Sort-Object)
-if (($sourceBlocks -join '|') -cne ($atlasBlocks -join '|')) {
-    throw 'Candidate source record and atlas block list differ.'
-}
-if (@($sourceRecord.inputs.PSObject.Properties).Count -lt 1 -or @($sourceRecord.gear).Count -lt 1) {
-    throw 'Candidate source record must name its input files and prepared gear.'
-}
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
-foreach ($property in $sourceRecord.inputs.PSObject.Properties) {
-    $rel = $property.Name.Replace('/', '\')
-    if ([IO.Path]::IsPathRooted($rel) -or $rel -match '(^|[\\/])\.\.([\\/]|$)') {
-        throw "Invalid source input path: $rel"
+$sourceRecordPath = $null
+$sourceRecordSha = $null
+if ($Unit -eq 'Sentinel') {
+    # This is a surgical jog-only atlas assembled from the exact installed
+    # Sentinel. Prove every non-jog crop, mask, pivot and PPU is unchanged.
+    $sources = @($new.Manifest.replacements)
+    if ($sources.Count -ne 1 -or $sources[0].group -cne 'run' -or
+        [int]$sources[0].frames -ne 256 -or @($sources[0].sources).Count -ne 1 -or
+        [int]$new.Manifest.framesFrom.atlas -ne 1623 -or [int]$new.Manifest.framesFrom.run -ne 256) {
+        throw 'Sentinel candidate is not a 256-slot jog-only repack.'
     }
-    Assert-Hash (Join-Path $repo $rel) $property.Value.sha256
-}
-foreach ($gear in @($sourceRecord.gear)) {
-    $rel = [string]$gear.path
-    if ([IO.Path]::IsPathRooted($rel) -or $rel -match '(^|[\\/])\.\.([\\/]|$)') {
-        throw "Invalid prepared gear path: $rel"
+    $blend = $sources[0].sources[0]
+    if ($blend.source -cne 'art/sentinel/jog_candidate/Sentinel_Actions_Grounded.blend') {
+        throw 'Sentinel jog source is not the reviewed grounded action.'
     }
-    Assert-Hash (Join-Path $repo $rel) $gear.sha256
+    Assert-Hash (Join-Path $repo ($blend.source -replace '/', '\')) $blend.sha256
+    $index = [string]$new.Manifest.source.index
+    if (-not [string]::Equals([IO.Path]::GetFullPath($index),
+            (Join-Path $repo 'art\sentinel\jog_candidate\installed_base_index.json'),
+            [StringComparison]::OrdinalIgnoreCase)) {
+        throw 'Sentinel candidate names an unexpected base index.'
+    }
+    Assert-Hash $index $new.Manifest.source.indexSha256
+    $validator = Join-Path $PSScriptRoot 'checks\verify_sentinel_run_only.py'
+    $proof = Invoke-Native 'py' @('-3.13', '-B', $validator, $target, $AtlasPath)
+    if ($proof.ExitCode -ne 0 -or $proof.Output -notmatch '"non_run_identical": 1623') {
+        throw "Sentinel run-only proof failed:`n$($proof.Output)"
+    }
+    Write-Host "Sentinel run-only proof: $($proof.Output.Trim())"
+} else {
+    # Full identity builds write sources.json beside the atlas. Check all inputs
+    # and prepared gear, so a source edit after rendering fails preflight.
+    $sourceRecordPath = Join-Path (Split-Path $AtlasPath -Parent) 'sources.json'
+    if (-not (Test-Path -LiteralPath $sourceRecordPath -PathType Leaf)) {
+        throw "Missing candidate source record: $sourceRecordPath"
+    }
+    $sourceRecordSha = Get-Sha $sourceRecordPath
+    $sourceRecord = Get-Content -LiteralPath $sourceRecordPath -Raw | ConvertFrom-Json
+    if ($sourceRecord.unit -cne $(if ($Loadout) { "Varangian/$Loadout" } else { 'Vanguard' }) -or
+        $sourceRecord.file -cne $atlasName) {
+        throw 'Candidate source record is for another atlas.'
+    }
+    $sourceBlocks = @($sourceRecord.blocks | Sort-Object)
+    $atlasBlocks = @($new.Manifest.framesFrom.PSObject.Properties.Name | Sort-Object)
+    if (($sourceBlocks -join '|') -cne ($atlasBlocks -join '|')) {
+        throw 'Candidate source record and atlas block list differ.'
+    }
+    if (@($sourceRecord.inputs.PSObject.Properties).Count -lt 1 -or @($sourceRecord.gear).Count -lt 1) {
+        throw 'Candidate source record must name its input files and prepared gear.'
+    }
+    foreach ($property in $sourceRecord.inputs.PSObject.Properties) {
+        $rel = $property.Name.Replace('/', '\')
+        if ([IO.Path]::IsPathRooted($rel) -or $rel -match '(^|[\\/])\.\.([\\/]|$)') {
+            throw "Invalid source input path: $rel"
+        }
+        Assert-Hash (Join-Path $repo $rel) $property.Value.sha256
+    }
+    foreach ($gear in @($sourceRecord.gear)) {
+        $rel = [string]$gear.path
+        if ([IO.Path]::IsPathRooted($rel) -or $rel -match '(^|[\\/])\.\.([\\/]|$)') {
+            throw "Invalid prepared gear path: $rel"
+        }
+        Assert-Hash (Join-Path $repo $rel) $gear.sha256
+    }
 }
 $prefix = $atlasRelative + '\'
 $oldEntries = @($record.files | Where-Object { $_.path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })
@@ -260,13 +292,15 @@ $different = @($newEntries | Where-Object {
 }).Count
 Write-Host "$Unit$(if ($Loadout) { " / $Loadout" }) atlas: $($old.Slots.Count) -> $($new.Slots.Count) slots, $different changed files."
 Write-Host "Candidate: $AtlasPath"
-Write-Host "Source record: $sourceRecordPath"
+if ($sourceRecordPath) { Write-Host "Source record: $sourceRecordPath" }
 Write-Host "Preserved: $($known.Count - $oldEntries.Count) other plugin files, config, other plugins."
 if ($DryRun) { Write-Host 'DRY RUN: no game, backup or receipt files changed.'; return }
 if ($different -eq 0) { throw 'The candidate is byte-identical to the installed atlas.' }
 Assert-GameClosed
 if ((Get-Sha $RecordPath) -ne $receiptSha) { throw 'Install receipt changed during preflight.' }
-if ((Get-Sha $sourceRecordPath) -ne $sourceRecordSha) { throw 'Candidate source record changed during preflight.' }
+if ($sourceRecordPath -and (Get-Sha $sourceRecordPath) -ne $sourceRecordSha) {
+    throw 'Candidate source record changed during preflight.'
+}
 $otherBefore = Get-OthersFingerprint $paths
 $configSha = if (Test-Path -LiteralPath $paths.ConfigFile -PathType Leaf) { Get-Sha $paths.ConfigFile } else { $null }
 $backup = New-BackupFolder 'unit-art'
@@ -304,9 +338,10 @@ try {
     } else { @() }
     $update = [pscustomobject][ordered]@{ at = $record.installedAt; unit = $Unit; loadout = $Loadout
         atlas = $atlasRelative; source = $AtlasPath; sourceRecordSha256 = $sourceRecordSha
+        candidateManifestSha256 = Get-Sha (Join-Path $AtlasPath 'manifest.json')
         previousReceiptSha256 = $receiptSha; changedFiles = $different; backup = $backup }
     $record | Add-Member -NotePropertyName artUpdates -NotePropertyValue @($history + $update) -Force
-    $summaryName = if ($Loadout) { "Varangian ($Loadout)" } else { 'Vanguard' }
+    $summaryName = if ($Loadout) { "Varangian ($Loadout)" } else { $Unit }
     $summary = @($record.units | Where-Object { $_.unit -ceq $summaryName -and $_.file -ceq $atlasName })
     if ($summary.Count -eq 1) {
         $summary[0].frames = [int]$new.Manifest.normal
@@ -321,6 +356,8 @@ try {
             } else { 'carrier coverage complete' })
             $summary[0].blocks = (@($new.Coverage.covered) +
                 @($new.Coverage.clips | Where-Object { $_.status -ceq 'complete' } | ForEach-Object { $_.clip })) -join '; '
+        } elseif ($Unit -eq 'Sentinel') {
+            $summary[0].blocks = 'Installed carrier coverage retained; only grounded jog slots 128-255 plus alternates changed'
         }
     } else {
         throw "Expected one installed unit summary for $summaryName, found $($summary.Count)."

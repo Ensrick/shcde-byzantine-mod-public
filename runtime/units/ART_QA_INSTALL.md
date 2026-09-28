@@ -33,6 +33,23 @@ If the full render, native-size review and dry run pass, install that one atlas 
 command without `-DryRun` when the game is closed. Record the exact install time, receipt hash
 and in-game QA result in `CURRENT_STATUS.md`; do not call it visible before the next game load.
 
+## Sentinel grounded jog, separate QA install
+
+`runtime/preview/out/sentinel_grounded_candidate/packed/Sentinel/body_archer` is a surgical
+candidate that changes only the 256 jog slots. The installer independently compares every
+crop, mask, pivot and PPU against the *currently installed* Sentinel, requiring all 1,623
+non-jog slots to match and at least 200 jog slots to differ. It also verifies the grounded
+source Blend and base index hashes. Its validated render changed all 256 jog slots. This
+candidate still uses the old Sentinel equipment; if a newer look-2 equipment atlas is packed
+first, rebuild the jog from that look so the equipment does not pop on the run transition.
+
+```powershell
+pwsh -File runtime/units/install_unit_art.ps1 -Unit Sentinel -AtlasPath runtime/preview/out/sentinel_grounded_candidate/packed/Sentinel/body_archer -DryRun
+```
+
+After the author has a chance to QA the separate jog change, run the same command without
+`-DryRun` only when the game is closed. Keep the Vanguard and Sentinel swaps separate.
+
 ## Varangian newer armor and helmet
 
 All three loadouts currently installed still use the prior art. The Nordwar lamellar and
