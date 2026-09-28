@@ -1,8 +1,10 @@
 """Workbench material IDs for the Cataphract's metal lamellar plates.
 
 Red is the rider's light plates, green the rider's dark plates, and blue the
-horse barding plates. Every other visible surface occludes them in black. The
-source outfit and meshes are only read; no Blender file is saved.
+horse barding plates. With HELMET_GOLD the helmet's metal (its steel and its
+scale aventail) is red too, so the gold finish gilds it with the plates. Every
+other visible surface occludes them in black. The source outfit and meshes are
+only read; no Blender file is saved.
 """
 
 from collections import Counter
@@ -10,10 +12,20 @@ from collections import Counter
 import bpy
 
 
+# the author, 2026-09-27: "The helmets on the gold lamellar cataphracts are not
+# gold". The helmet's steel (bowl, face mask, finial) and its aventail take the
+# light plates' ID; its team plume stays exact (recolor_lamellar's team mask).
+# Must match recolor_lamellar.HELMET_GOLD (check_lamellar_masks compares IDS).
+HELMET_GOLD = True
+HELMET = {
+    "Cataphract_Helmet_Steel": (1.0, 0.0, 0.0, 1.0),
+    "Cataphract_Helmet_Scales": (1.0, 0.0, 0.0, 1.0),
+}
 IDS = {
     "Sol_Lamellar_Light": (1.0, 0.0, 0.0, 1.0),
     "Sol_Lamellar_Dark": (0.0, 1.0, 0.0, 1.0),
     "cat_barding_1": (0.0, 0.0, 1.0, 1.0),
+    **(HELMET if HELMET_GOLD else {}),
 }
 PREFIX = "Cataphract_Lamellar_ID_"
 

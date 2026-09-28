@@ -1,9 +1,10 @@
 # Cataphract gold lamellar
 
-The rare gold finish changes the rider's light and dark Sol lamellar plates and
-the plates in the horse's barding and skirt. The plate-row lines and leather
-hem stay dark. Mail, helmet, horse coat, weapon, lance pennant, team-colour
-plume, shadow, and any future shield remain untouched. The finish is independent
+The rare gold finish changes the rider's light and dark Sol lamellar plates,
+the plates in the horse's barding and skirt, and (since 2026-09-27,
+`HELMET_GOLD`) the helmet's metal: its steel and its scale aventail. The
+plate-row lines and leather hem stay dark. Mail, horse coat, weapon, lance
+pennant, team-colour plume, shadow, and any shield remain untouched. The finish is independent
 of the four horse coats and the mace/lance families. It is art only; the unit
 selector decides which Cataphract receives gold.
 
@@ -128,3 +129,14 @@ rewrite; rebuild the atlases after any of them.
   outside it and its panels swing clear of the legs. `cat_common`, the pinned
   source and the production Quaternius Cataphract are unchanged. The shell's
   mask pass is unaffected: it keeps its `cat_barding_1` plates.
+- **Gold helmets on the gold variants** (the author: "The helmets on the gold
+  lamellar cataphracts are not gold"). The rule was `material_mask.IDS`: only
+  the two rider lamellar materials and `cat_barding_1` had IDs, and
+  `blacken_late_materials()` blacked out everything else, the helmet's
+  `Cataphract_Helmet_Steel` and `Cataphract_Helmet_Scales` among it.
+  `HELMET_GOLD = True` in `material_mask.py` gives both helmet materials the
+  light plates' red ID, and `recolor_lamellar.IDS` (its own `HELMET_GOLD`,
+  which must match; `check_lamellar_masks.py` compares them) lists them, so
+  `colourize` gilds the helmet with the plates' tone. The plume stays exact
+  under the team-mask rule. The recipe hashes change: render the ID pass again
+  and rebuild the four gold atlases.

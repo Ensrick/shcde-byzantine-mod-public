@@ -1,8 +1,10 @@
 """Build gold lamellar Cataphract atlases from steel atlases and exact material IDs.
 
-The ID pass isolates only the rider's lamellar plates and the horse barding
-plates. Horse coat, shield, helmet, mail, leather, weapon, team-colour cloth,
-ground shadow, sprite alpha, and team masks are copied unchanged.
+The ID pass isolates only the rider's lamellar plates, the horse barding
+plates and, with HELMET_GOLD, the helmet's metal (its steel and its aventail).
+Horse coat, shield, mail, leather, weapon, team-colour cloth (the helmet's
+plume among it), ground shadow, sprite alpha, and team masks are copied
+unchanged.
 """
 
 import argparse
@@ -17,7 +19,10 @@ from PIL import Image, ImageDraw
 
 REPO = Path(__file__).resolve().parents[3]
 COATS = ("Bay", "Black", "IronGrey", "Chestnut")
-IDS = ("Sol_Lamellar_Light", "Sol_Lamellar_Dark", "cat_barding_1")
+# the helmet gilded with the lamellar (material_mask.HELMET_GOLD, which this must match)
+HELMET_GOLD = True
+IDS = ("Sol_Lamellar_Light", "Sol_Lamellar_Dark", "cat_barding_1") + (
+    ("Cataphract_Helmet_Steel", "Cataphract_Helmet_Scales") if HELMET_GOLD else ())
 GOLD = np.array((1.34, 1.06, 0.54), dtype=np.float32)
 MATERIAL_ID_PASS = "art/cataphract/lamellar/material_mask.py"
 MASK_RENDERER = "art/cataphract/lamellar/render_lamellar_masks.py"
