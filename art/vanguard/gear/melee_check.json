@@ -1,0 +1,519 @@
+{
+ "side": "new",
+ "fist_mm": 90.0,
+ "attacks": {
+  "thrust": {
+   "phases": [
+    1,
+    16
+   ],
+   "least_sword_clearance_mm": 29.6,
+   "nearest": "Male_Peasant_Arms",
+   "shield_crossing_phases": [],
+   "sleeve_helmet_phases": [],
+   "wrist_deg_most": 6.1,
+   "seam_deg": 0.0,
+   "phases_detail": {
+    "1": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": 13.9
+    },
+    "2": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 116,
+      "Sol_Lamellar_Coat": 160,
+      "Sol_Lamellar_Plates": 75
+     },
+     "wrist_deg": 1.5,
+     "step_to_next_deg": 20.5
+    },
+    "3": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 304,
+      "Sol_Lamellar_Coat": 156,
+      "Sol_Lamellar_Plates": 94
+     },
+     "wrist_deg": 1.4,
+     "step_to_next_deg": 20.2
+    },
+    "4": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 244,
+      "Sol_Lamellar_Coat": 177,
+      "Sol_Lamellar_Plates": 95
+     },
+     "wrist_deg": 4.6,
+     "step_to_next_deg": 13.2
+    },
+    "5": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 114,
+      "Sol_Lamellar_Coat": 192,
+      "Sol_Lamellar_Plates": 92
+     },
+     "wrist_deg": 1.3,
+     "step_to_next_deg": 5.3
+    },
+    "6": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 99,
+      "Sol_Lamellar_Coat": 225,
+      "Sol_Lamellar_Plates": 90
+     },
+     "wrist_deg": 0.4,
+     "step_to_next_deg": 7.8
+    },
+    "7": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 79,
+      "Sol_Lamellar_Coat": 55,
+      "Sol_Lamellar_Plates": 14
+     },
+     "wrist_deg": 0.5,
+     "step_to_next_deg": 5.1
+    },
+    "8": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 75,
+      "Sol_Lamellar_Coat": 46,
+      "Sol_Lamellar_Plates": 5
+     },
+     "wrist_deg": 0.8,
+     "step_to_next_deg": 5.3
+    },
+    "9": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 74,
+      "Sol_Lamellar_Coat": 44,
+      "Sol_Lamellar_Plates": 6
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": 89.5
+    },
+    "10": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 248,
+      "Sol_Lamellar_Coat": 240,
+      "Sol_Lamellar_Plates": 136
+     },
+     "wrist_deg": 4.8,
+     "step_to_next_deg": 47.3
+    },
+    "11": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 42,
+      "Sol_Lamellar_Coat": 102,
+      "Sol_Lamellar_Plates": 75
+     },
+     "wrist_deg": 4.4,
+     "step_to_next_deg": 25.4
+    },
+    "12": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 4.4,
+     "step_to_next_deg": 5.3
+    },
+    "13": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 3.7,
+     "step_to_next_deg": 69.4
+    },
+    "14": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 118,
+      "Sol_Lamellar_Coat": 144,
+      "Sol_Lamellar_Plates": 84
+     },
+     "wrist_deg": 5.9,
+     "step_to_next_deg": 71.7
+    },
+    "15": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 92,
+      "Sol_Lamellar_Coat": 140,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 6.1,
+     "step_to_next_deg": 20.8
+    },
+    "16": {
+     "sword_clearance_mm": 36.1,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": null
+    }
+   },
+   "keys": {
+    "key P": {
+     "wrist_bend_deg": 0.43,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.0,
+     "shaft_elevation_deg": 21.2,
+     "pitch_off_deg": 0.0,
+     "roll_deg": -162.0,
+     "swivel_deg": 1.0,
+     "forearm_twist_deg": -46.6,
+     "elbow_bend_deg": 113.9,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key P2": {
+     "wrist_bend_deg": 0.9,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 0.0,
+     "shaft_elevation_deg": 19.3,
+     "pitch_off_deg": -0.0,
+     "roll_deg": -166.0,
+     "swivel_deg": -8.0,
+     "forearm_twist_deg": -38.8,
+     "elbow_bend_deg": 120.3,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key E": {
+     "wrist_bend_deg": 4.36,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 7.65,
+     "shaft_elevation_deg": 26.2,
+     "pitch_off_deg": 1.3,
+     "roll_deg": -60.0,
+     "swivel_deg": 3.0,
+     "forearm_twist_deg": -90.0,
+     "elbow_bend_deg": 65.6,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key E2": {
+     "wrist_bend_deg": 3.65,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 10.5,
+     "shaft_elevation_deg": 24.4,
+     "pitch_off_deg": -0.4,
+     "roll_deg": -56.0,
+     "swivel_deg": 18.0,
+     "forearm_twist_deg": -90.0,
+     "elbow_bend_deg": 62.0,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    }
+   }
+  },
+  "swing": {
+   "phases": [
+    17,
+    32
+   ],
+   "least_sword_clearance_mm": 27.3,
+   "nearest": "Male_Peasant_Arms",
+   "shield_crossing_phases": [],
+   "sleeve_helmet_phases": [],
+   "wrist_deg_most": 6.9,
+   "seam_deg": 0.0,
+   "phases_detail": {
+    "17": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": 14.4
+    },
+    "18": {
+     "sword_clearance_mm": 27.3,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Sol_Lamellar_Coat": 42,
+      "Sol_Lamellar_Plates": 48
+     },
+     "wrist_deg": 0.7,
+     "step_to_next_deg": 31.3
+    },
+    "19": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 0.4,
+     "step_to_next_deg": 36.1
+    },
+    "20": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 0.7,
+     "step_to_next_deg": 26.5
+    },
+    "21": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 1.1,
+     "step_to_next_deg": 12.0
+    },
+    "22": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 1.3,
+     "step_to_next_deg": 3.6
+    },
+    "23": {
+     "sword_clearance_mm": 27.3,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 1.5,
+     "step_to_next_deg": 2.5
+    },
+    "24": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 2.1,
+     "step_to_next_deg": 1.3
+    },
+    "25": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 2.5,
+     "step_to_next_deg": 31.3
+    },
+    "26": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 6.9,
+     "step_to_next_deg": 180.0
+    },
+    "27": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 6.9,
+     "step_to_next_deg": 25.7
+    },
+    "28": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 1.5,
+     "step_to_next_deg": 55.8
+    },
+    "29": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 0.6,
+     "step_to_next_deg": 4.5
+    },
+    "30": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 1.7,
+     "step_to_next_deg": 81.3
+    },
+    "31": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 10,
+      "Sol_Lamellar_Coat": 62,
+      "Sol_Lamellar_Plates": 46
+     },
+     "wrist_deg": 0.6,
+     "step_to_next_deg": 43.3
+    },
+    "32": {
+     "sword_clearance_mm": 27.3,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": null
+    }
+   },
+   "keys": {
+    "key W": {
+     "wrist_bend_deg": 1.33,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 10.92,
+     "shaft_elevation_deg": 40.7,
+     "pitch_off_deg": 2.2,
+     "roll_deg": 94.0,
+     "swivel_deg": 50.0,
+     "forearm_twist_deg": 90.0,
+     "elbow_bend_deg": 56.7,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key W2": {
+     "wrist_bend_deg": 2.46,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 11.41,
+     "shaft_elevation_deg": 35.2,
+     "pitch_off_deg": 3.9,
+     "roll_deg": 94.0,
+     "swivel_deg": 50.0,
+     "forearm_twist_deg": 90.0,
+     "elbow_bend_deg": 63.9,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key M1": {
+     "wrist_bend_deg": 6.91,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 11.7,
+     "shaft_elevation_deg": 52.9,
+     "pitch_off_deg": -9.7,
+     "roll_deg": 80.0,
+     "swivel_deg": 37.0,
+     "forearm_twist_deg": 90.0,
+     "elbow_bend_deg": 32.6,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key M2": {
+     "wrist_bend_deg": 6.88,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 5.03,
+     "shaft_elevation_deg": 63.8,
+     "pitch_off_deg": 4.4,
+     "roll_deg": -62.0,
+     "swivel_deg": 0.0,
+     "forearm_twist_deg": -90.0,
+     "elbow_bend_deg": 38.5,
+     "body_pen": 0.083,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key C": {
+     "wrist_bend_deg": 1.46,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 8.38,
+     "shaft_elevation_deg": 38.7,
+     "pitch_off_deg": 7.4,
+     "roll_deg": -80.0,
+     "swivel_deg": -1.0,
+     "forearm_twist_deg": -90.0,
+     "elbow_bend_deg": 61.2,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key F": {
+     "wrist_bend_deg": 0.57,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 14.25,
+     "shaft_elevation_deg": -13.0,
+     "pitch_off_deg": 14.2,
+     "roll_deg": -110.0,
+     "swivel_deg": -6.0,
+     "forearm_twist_deg": -90.0,
+     "elbow_bend_deg": 52.9,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    },
+    "key F2": {
+     "wrist_bend_deg": 1.73,
+     "knuckle_deg": 0.0,
+     "axis_off_deg": 13.58,
+     "shaft_elevation_deg": -11.9,
+     "pitch_off_deg": 13.5,
+     "roll_deg": -112.0,
+     "swivel_deg": -5.0,
+     "forearm_twist_deg": -90.0,
+     "elbow_bend_deg": 57.4,
+     "body_pen": 0.0,
+     "grip_miss_mm": 0.0,
+     "arm_short_mm": 0.0
+    }
+   }
+  }
+ }
+}

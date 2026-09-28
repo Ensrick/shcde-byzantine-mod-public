@@ -16,7 +16,9 @@ The sheathed sword shows whenever the sword in his hand (Vanguard_Sword) and the
 hidden: a render_pre handler sets it before every render (the javelin kits hide the hand's sword, the sword kit
 shows it, core_common.gear). Where the pelvis would carry the scabbard's end into the ground (lying in the
 deaths), it turns about its mouth just enough to rest on the ground beside him (lifted(); a frame_change_post
-handler, so every render script's frames get it without knowing of it).
+handler, so every render script's frames get it without knowing of it). The shared motions (the ladder, the fall;
+art/shared_motions/sm_common.py) carry them in look 2 in place of the sword on his back; their renders pose him
+without changing frames, so they call follow() themselves.
 
   import scabbard           # vanguard_gear.install does this in look 2
   scabbard.install()
@@ -179,12 +181,19 @@ def install(fit, sword_mesh, rig):
 
 
 def sync():
-    """The sheathed sword shown only while no other copy of the sword is."""
+    """The sheathed sword shown only while no other copy of the sword in the scene is (the shared motions load
+    Sol's sword into the outfit file for its mesh only, not into the scene)."""
     sheathed = bpy.data.objects.get(SHEATHED)
     if sheathed is None:
         return
-    drawn = any(bpy.data.objects.get(n) is not None and not bpy.data.objects[n].hide_render for n in SWORDS)
-    sheathed.hide_render = drawn
+    scene = bpy.context.scene
+    sheathed.hide_render = any(n in scene.objects and not scene.objects[n].hide_render for n in SWORDS)
+
+
+def objects():
+    """The scabbard and the sheathed sword, where they are in (for the shared motions' kit)."""
+    return {key: bpy.data.objects[name] for key, name in (("belt_scabbard", SCABBARD), ("belt_sword", SHEATHED))
+            if name in bpy.data.objects}
 
 
 def lifted(world):
@@ -215,8 +224,18 @@ def lifted(world):
     return Matrix.Translation(pivot) @ turn @ Matrix.Translation(-pivot) @ world
 
 
-def follow():
-    """The scabbard and the sheathed sword on the pelvis as installed, lifted() where the ground is in the way."""
+def turned(world, out_deg, back_deg):
+    """The scabbard's world frame `world` turned about its mouth: its end away from his body by out_deg (about its
+    own +Y, toward his front) and toward his back by back_deg (about its own +X, out from his hip)."""
+    pivot = world @ Vector((0.0, 0.0, _STATE["fit"]["mouth"]))
+    turn = (Matrix.Rotation(math.radians(out_deg), 4, world.to_3x3().col[1].normalized())
+            @ Matrix.Rotation(math.radians(back_deg), 4, world.to_3x3().col[0].normalized()))
+    return Matrix.Translation(pivot) @ turn @ Matrix.Translation(-pivot) @ world
+
+
+def follow(turn=None):
+    """The scabbard and the sheathed sword on the pelvis as installed, lifted() where the ground is in the way, and
+    turned() further by `turn` (deg out, back) where a render asks (the shared motions' fall, off his coat and arm)."""
     rig = bpy.data.objects.get(_STATE.get("rig", ""))
     if not _STATE["on"] or rig is None:
         return
@@ -227,11 +246,13 @@ def follow():
         return
     rigid = parent @ _STATE["basis"][SCABBARD]
     world = lifted(rigid)
-    turn = world @ rigid.inverted()
+    if turn:
+        world = lifted(turned(world, *turn))      # and still off the ground
+    change = world @ rigid.inverted()
     for name in (SCABBARD, SHEATHED):
         obj = bpy.data.objects.get(name)
         if obj is not None:
-            obj.matrix_basis = parent.inverted() @ turn @ parent @ _STATE["basis"][name]
+            obj.matrix_basis = parent.inverted() @ change @ parent @ _STATE["basis"][name]
 
 
 def strip():

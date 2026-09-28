@@ -1,0 +1,456 @@
+{
+ "side": "now",
+ "fist_mm": 90.0,
+ "attacks": {
+  "thrust": {
+   "phases": [
+    1,
+    16
+   ],
+   "least_sword_clearance_mm": 29.6,
+   "nearest": "Male_Peasant_Arms",
+   "shield_crossing_phases": [
+    11,
+    12,
+    14,
+    15
+   ],
+   "sleeve_helmet_phases": [],
+   "wrist_deg_most": 5.9,
+   "seam_deg": 0.0,
+   "phases_detail": {
+    "1": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": 10.2
+    },
+    "2": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 100,
+      "Sol_Lamellar_Coat": 156,
+      "Sol_Lamellar_Plates": 63
+     },
+     "wrist_deg": 1.4,
+     "step_to_next_deg": 14.9
+    },
+    "3": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 236,
+      "Sol_Lamellar_Coat": 164,
+      "Sol_Lamellar_Plates": 67
+     },
+     "wrist_deg": 1.4,
+     "step_to_next_deg": 12.5
+    },
+    "4": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 326,
+      "Sol_Lamellar_Coat": 158,
+      "Sol_Lamellar_Plates": 90
+     },
+     "wrist_deg": 3.2,
+     "step_to_next_deg": 12.4
+    },
+    "5": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 342,
+      "Sol_Lamellar_Coat": 165,
+      "Sol_Lamellar_Plates": 75
+     },
+     "wrist_deg": 5.6,
+     "step_to_next_deg": 7.9
+    },
+    "6": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 246,
+      "Sol_Lamellar_Coat": 171,
+      "Sol_Lamellar_Plates": 89
+     },
+     "wrist_deg": 2.9,
+     "step_to_next_deg": 4.1
+    },
+    "7": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 134,
+      "Sol_Lamellar_Coat": 196,
+      "Sol_Lamellar_Plates": 100
+     },
+     "wrist_deg": 2.2,
+     "step_to_next_deg": 2.5
+    },
+    "8": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 128,
+      "Sol_Lamellar_Coat": 190,
+      "Sol_Lamellar_Plates": 94
+     },
+     "wrist_deg": 1.0,
+     "step_to_next_deg": 22.0
+    },
+    "9": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 422,
+      "Sol_Lamellar_Coat": 208,
+      "Sol_Lamellar_Plates": 89
+     },
+     "wrist_deg": 1.2,
+     "step_to_next_deg": 66.5
+    },
+    "10": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 179,
+      "Sol_Lamellar_Coat": 220,
+      "Sol_Lamellar_Plates": 115
+     },
+     "wrist_deg": 4.3,
+     "step_to_next_deg": 33.9
+    },
+    "11": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 48,
+      "Male_Peasant_Feet": 418,
+      "Male_Peasant_Legs": 211
+     },
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 38,
+      "Sol_Lamellar_Coat": 76,
+      "Sol_Lamellar_Plates": 41
+     },
+     "wrist_deg": 3.0,
+     "step_to_next_deg": 25.8
+    },
+    "12": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 84,
+      "Male_Peasant_Feet": 10,
+      "Male_Peasant_Legs": 282
+     },
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 1.0,
+     "step_to_next_deg": 53.3
+    },
+    "13": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Sol_Lamellar_Coat": 52,
+      "Sol_Lamellar_Plates": 44
+     },
+     "wrist_deg": 1.3,
+     "step_to_next_deg": 28.9
+    },
+    "14": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Feet": 43,
+      "Male_Peasant_Legs": 143
+     },
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 42,
+      "Sol_Lamellar_Coat": 90,
+      "Sol_Lamellar_Plates": 70
+     },
+     "wrist_deg": 5.7,
+     "step_to_next_deg": 65.3
+    },
+    "15": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 12,
+      "Male_Peasant_Feet": 267,
+      "Male_Peasant_Legs": 240
+     },
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 64,
+      "Sol_Lamellar_Coat": 106,
+      "Sol_Lamellar_Plates": 70
+     },
+     "wrist_deg": 5.9,
+     "step_to_next_deg": 19.3
+    },
+    "16": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": null
+    }
+   },
+   "keys": {}
+  },
+  "swing": {
+   "phases": [
+    17,
+    32
+   ],
+   "least_sword_clearance_mm": 7.3,
+   "nearest": "Vanguard_War_Helmet",
+   "shield_crossing_phases": [
+    21,
+    22,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ],
+   "sleeve_helmet_phases": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "wrist_deg_most": 6.1,
+   "seam_deg": 0.0,
+   "phases_detail": {
+    "17": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": 18.5
+    },
+    "18": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 54,
+      "Sol_Lamellar_Coat": 96,
+      "Sol_Lamellar_Plates": 71
+     },
+     "wrist_deg": 1.0,
+     "step_to_next_deg": 29.0
+    },
+    "19": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 74,
+      "Sol_Lamellar_Coat": 100,
+      "Sol_Lamellar_Plates": 52
+     },
+     "wrist_deg": 2.5,
+     "step_to_next_deg": 42.3
+    },
+    "20": {
+     "sword_clearance_mm": 36.1,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 90,
+      "Sol_Lamellar_Coat": 68,
+      "Sol_Lamellar_Plates": 35,
+      "Vanguard_War_Helmet": 278
+     },
+     "wrist_deg": 4.8,
+     "step_to_next_deg": 42.2
+    },
+    "21": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 13
+     },
+     "sword_sleeve_crosses": {
+      "Vanguard_War_Helmet": 1466
+     },
+     "wrist_deg": 6.1,
+     "step_to_next_deg": 28.0
+    },
+    "22": {
+     "sword_clearance_mm": 7.3,
+     "nearest": "Vanguard_War_Helmet",
+     "shield_crosses": {
+      "Male_Peasant_Body": 48
+     },
+     "sword_sleeve_crosses": {
+      "Vanguard_War_Helmet": 1290
+     },
+     "wrist_deg": 4.2,
+     "step_to_next_deg": 3.2
+    },
+    "23": {
+     "sword_clearance_mm": 7.9,
+     "nearest": "Vanguard_War_Helmet",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Vanguard_War_Helmet": 1236
+     },
+     "wrist_deg": 4.1,
+     "step_to_next_deg": 12.1
+    },
+    "24": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Vanguard_War_Helmet": 1311
+     },
+     "wrist_deg": 4.7,
+     "step_to_next_deg": 19.3
+    },
+    "25": {
+     "sword_clearance_mm": 27.3,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Vanguard_War_Helmet": 2129
+     },
+     "wrist_deg": 5.1,
+     "step_to_next_deg": 50.1
+    },
+    "26": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 89,
+      "Male_Peasant_Feet": 305,
+      "Male_Peasant_Legs": 329
+     },
+     "sword_sleeve_crosses": {
+      "Vanguard_War_Helmet": 704
+     },
+     "wrist_deg": 5.2,
+     "step_to_next_deg": 29.2
+    },
+    "27": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 167,
+      "Male_Peasant_Feet": 274,
+      "Male_Peasant_Legs": 271
+     },
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 3.6,
+     "step_to_next_deg": 29.2
+    },
+    "28": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 95,
+      "Male_Peasant_Legs": 372
+     },
+     "sword_sleeve_crosses": {},
+     "wrist_deg": 1.2,
+     "step_to_next_deg": 24.9
+    },
+    "29": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 86,
+      "Male_Peasant_Legs": 226
+     },
+     "sword_sleeve_crosses": {
+      "Sol_Lamellar_Plates": 20
+     },
+     "wrist_deg": 2.4,
+     "step_to_next_deg": 20.4
+    },
+    "30": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 93,
+      "Male_Peasant_Feet": 300,
+      "Male_Peasant_Legs": 217
+     },
+     "sword_sleeve_crosses": {
+      "Sol_Lamellar_Coat": 30,
+      "Sol_Lamellar_Plates": 30
+     },
+     "wrist_deg": 4.9,
+     "step_to_next_deg": 65.3
+    },
+    "31": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {
+      "Male_Peasant_Body": 75,
+      "Male_Peasant_Feet": 275,
+      "Male_Peasant_Legs": 238
+     },
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 78,
+      "Sol_Lamellar_Coat": 128,
+      "Sol_Lamellar_Plates": 70
+     },
+     "wrist_deg": 2.5,
+     "step_to_next_deg": 34.4
+    },
+    "32": {
+     "sword_clearance_mm": 29.6,
+     "nearest": "Male_Peasant_Arms",
+     "shield_crosses": {},
+     "sword_sleeve_crosses": {
+      "Male_Peasant_Body": 68,
+      "Sol_Lamellar_Coat": 110,
+      "Sol_Lamellar_Plates": 77
+     },
+     "wrist_deg": 0.9,
+     "step_to_next_deg": null
+    }
+   },
+   "keys": {}
+  }
+ }
+}

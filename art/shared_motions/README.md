@@ -54,6 +54,13 @@ The same with `sentinel`, and with `sm_dig.py` / `dig_<unit>`. Add `build` to re
   `sword` render `ladder_vanguard_<kit>` with two (the outer ones), one (the middle) and none. His reviews
   render with Workbench's specular highlight on (`sm_common.review_specular`), which is what shows the
   metal there, as the Varangian's do.
+  In his look 2 (`vanguard_gear.LOOK`, the default; the lead, 2026-09-27) he wears the war helmet and look
+  2's colours, and the sword hangs sheathed from his belt at his left hip (`scabbard.py`, as in his own
+  states), not over the gear on his back. In the fall it stays on him: `scabbard.follow` rests it on the
+  ground as he lies, and `sm_ladder.BELT_TURN` turns it about its mouth off his coat as he folds (3-7),
+  where the hilt met the coat, while `BELT_ARM` lifts his left arm a little off it (3-6), where it came
+  down over hilt and scabbard at the landing. The atlas renderer poses these through `sm_ladder.ground_fit`
+  and `land_gear` (runtime/preview/tools/unit_shared_motions.py), so it gets them too.
   The Sentinel's round shield rests on its grip boss (the steel cylinder on its back): 50 mm further out
   and 0.10 m to his left of Sol's place, top turned 6 deg out, with the bow flat across it; the quiver
   at his right hip, 50 mm back and 60 mm out from Sol's place, clear of the lifted thigh and the

@@ -41,10 +41,11 @@ import sulitsa  # noqa: E402
 # the javelin-count kits (DESIGN.md, the author 2026-09-26: sprites for 3, 2, 1 and 0 javelins; kits.py)
 KITS = {"javelin3": 3, "javelin2": 2, "javelin1": 1, "sword": 0}
 # the look (NOTES.md, "Look 2"): "2", the default since the author's OK (2026-09-27), adds the war helmet, the spares
-# in the shield hand's fist angled across the shield, the belt scabbard with the sword in it in the javelin kits,
-# the lamellar ending at the belt, the new colours, the ready javelin carried at his right side in the javelin
-# kit's idle (idles.install_guard), the throw aimed along his forward and the right arm held weapon-led (kits.py,
-# right_hold.py); "1" is the look the atlas had before it. VANGUARD_LOOK picks it for a run.
+# in the shield hand's fist angled across the shield, the belt scabbard with the sword in it in the javelin kits
+# (and in the shared motions, in place of the sword on his back), the lamellar ending at the belt, the new colours,
+# the ready javelin carried at his right side in the javelin kit's idle (idles.install_guard), the throw aimed along
+# his forward and the right arm held weapon-led (kits.py, right_hold.py), and the sword attacks reworked (melee.py);
+# "1" is the look the atlas had before it. VANGUARD_LOOK picks it for a run.
 LOOK = os.environ.get("VANGUARD_LOOK", "2")
 # (metallic, roughness, tone): the tone scales the node's base colour, for Cycles only (None: kept). Measured in
 # Cycles with the sprite rig's lights at 57.37 px/m by metal_check.py (pixels at 250 or more over the eight
@@ -153,8 +154,13 @@ def scabbard_fit():
 def dress_stowed(kit):
     """The kit sm_common.stow_kit makes for the dig, the ladder and the fall: its copies of Sol's shield,
     javelins and sword on the models (the scabbard is built to scabbard_fit), the metal's look, the shield's
-    team colour (team())."""
-    return install(team())
+    team colour (team()); in look 2 the belt scabbard with the sheathed sword, which join the kit (belt_scabbard,
+    belt_sword) in place of the sword on his back (sm_common leaves that out in look 2)."""
+    out = install(team())
+    if LOOK == "2":
+        import scabbard
+        kit.update(scabbard.objects())
+    return out
 
 
 def install(team="sample"):
@@ -169,7 +175,7 @@ def install(team="sample"):
         out["helmet"] = war_helmet.install().name
         out["outfit"] = outfit_look.install(team)
         rig = bpy.data.objects.get("Shared_Humanoid_CC0_Rig")
-        if actions and rig is not None:            # the shared motions keep the sword stowed on his back
+        if rig is not None:                       # the actions file and the shared motions' outfit alike
             out["scabbard"] = [o.name for o in scabbard.install(scabbard_fit(), magpie.model(), rig)]
     out["metal"] = metal_look(True)
     if actions:
@@ -178,6 +184,10 @@ def install(team="sample"):
             import idles                          # throw is rebuilt from the guard's first pose
             out["guard"] = idles.install_guard()
         out["kits"] = kits.install()
+        if LOOK == "2":                           # the sword attacks reworked
+            import melee
+            melee.install()
+            out["melee"] = [name for name, _first in melee.ACTIONS.values()]
     for handlers, fn in ((bpy.app.handlers.save_pre, _before_save), (bpy.app.handlers.save_post, _after_save)):
         if fn not in handlers:
             handlers.append(fn)

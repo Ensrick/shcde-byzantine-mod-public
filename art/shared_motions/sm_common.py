@@ -8,7 +8,9 @@ art/sentinel/Sentinel_Actions.blend, read only) onto the same rig, stowed for cl
     its face with their heads over his right shoulder, the sword sheathed and strapped over them the
     other way, hilt over his left shoulder. They are the author's models (art/vanguard/gear/NOTES.md:
     the sulitsa, the Magpie, mypPi's kite shield in team colour, the steel helmet) unless
-    VANGUARD_GEAR=procedural; stow_kit's `javelins` gives his javelin-count kits (3 to 0 on his back);
+    VANGUARD_GEAR=procedural; in his look 2 (vanguard_gear.LOOK, the default) the sword hangs sheathed
+    from his belt at his left hip instead, with the war helmet and look 2's colours; stow_kit's
+    `javelins` gives his javelin-count kits (3 to 0 on his back);
   - Sentinel: Sol's round shield on his back and quiver at his right hip (the quiver a little back and
     out from its own place), the bow flat across the shield; no hand axe (Sol's Sentinel shows it only
     in melee).
@@ -190,15 +192,17 @@ def _stow(ctx, unit, hip, javelins=3):
             out[f"javelin_{j}"] = attach(ctx, src["Vanguard_Javelin_Left_A"], "spine_03", frame(at, d, uvec(fwd=-1.0)),
                                          f"SM_Vanguard_Javelin_{j}")
         drop(ctx, out, [f"javelin_{j}" for j in range(3) if j not in JAVELINS_ON_BACK[javelins]])
-        # the sword sheathed and strapped across the shield the other way, hilt over his left shoulder
-        blade = uvec(right=0.40, up=-0.92).normalized()
-        grip = uvec(fwd=-0.325 - out_m - 0.045, right=-0.20, up=1.46)
-        hilt = frame(grip, blade, uvec(fwd=-1.0))
-        out["sword"] = attach(ctx, src["Vanguard_Sword"], "spine_03", hilt, "SM_Vanguard_Sword_Sheathed")
-        scab = build_scabbard(ctx, **(gear.scabbard_fit() if gear else {}))
-        ctx.meshes.remove(scab)
-        out["scabbard"] = attach(ctx, scab, "spine_03", hilt, "SM_Vanguard_Scabbard")
-        bpy.data.objects.remove(scab)
+        # the sword sheathed and strapped across the shield the other way, hilt over his left shoulder; in look 2 it
+        # hangs sheathed from his belt instead (vanguard_gear.dress_stowed adds the belt scabbard to the kit)
+        if not (gear and gear.LOOK == "2"):
+            blade = uvec(right=0.40, up=-0.92).normalized()
+            grip = uvec(fwd=-0.325 - out_m - 0.045, right=-0.20, up=1.46)
+            hilt = frame(grip, blade, uvec(fwd=-1.0))
+            out["sword"] = attach(ctx, src["Vanguard_Sword"], "spine_03", hilt, "SM_Vanguard_Sword_Sheathed")
+            scab = build_scabbard(ctx, **(gear.scabbard_fit() if gear else {}))
+            ctx.meshes.remove(scab)
+            out["scabbard"] = attach(ctx, scab, "spine_03", hilt, "SM_Vanguard_Scabbard")
+            bpy.data.objects.remove(scab)
         if gear:
             gear.dress_stowed(out)
             review_specular()
@@ -242,7 +246,23 @@ def drop(ctx, kit, names):
 
 
 FALL_GROUP = {"vanguard": BACK_GEAR["vanguard"],               # what comes off in a fall: lying on his back he
-              "sentinel": ("shield", "bow", "bowstring", "quiver")}   # would be on it (the quiver sits behind his hip)
+              "sentinel": ("shield", "bow", "bowstring", "quiver")}   # would be on it (the quiver sits behind his hip);
+#                                                                 look 2's belt scabbard stays on him
+
+
+def belt_follow(kit):
+    """For a kit with look 2's belt scabbard (the Vanguard's): a function of a turn (deg out, back; None for none)
+    that sets the scabbard on him as its render handler would (scabbard.follow: lifted where the ground is in the
+    way), since the shared motions pose him without changing frames. Otherwise None."""
+    if "belt_scabbard" not in kit:
+        return None
+    import scabbard                                     # art/vanguard/gear, on the path through vanguard_gear()
+    scabbard.sync()
+
+    def follow(turn=None):
+        scabbard.follow(turn)
+        bpy.context.view_layer.update()
+    return follow
 
 
 class FallGear:

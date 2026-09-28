@@ -3,7 +3,9 @@ and rendered for the Vanguard (Skirmisher carrier) and the Sentinel (Archer carr
 
 The lead (2026-09-26): hand-over-hand on the rungs, feet on the rungs, weight close to the ladder; weapons
 slung (the Vanguard's javelins and sword stowed, his kite shield on his back; the Sentinel's bow over his
-shoulder, shield on his back); build it once on the base body, then render it for each unit in its kit.
+shoulder, shield on his back); build it once on the base body, then render it for each unit in its kit. The
+Vanguard's look 2 (the lead, 2026-09-27): the war helmet, look 2's colours and the sword sheathed on his belt,
+not on his back (BELT_TURN, BELT_ARM keep the belt scabbard off his coat and arm in the fall).
 
 Carrier (art/hoplite/CARRIER_SKIRMISHER.md and CARRIER_ARCHER.md): climbing (state 104, drawn by the ladder
 code) uses slots 888-983 in both, 12 phases x 8 facings, each phase shown 8 updates, one 12-phase cycle
@@ -88,6 +90,13 @@ NAMES = ["set", "reach", "reach", "grip", "push", "push", "reach", "reach", "gri
 FALL_NAMES = ["off", "falling", "falling", "landing", "lying", "lying", "lying", "lying"]
 RELEASE = [0.0, 0.25, 0.65, 1.0, 1.0, 1.0, 1.0, 1.0]   # the back gear's way to the ground in the fall
 BACK_3Q = (2.7, -5.0, -0.85)                # the three-quarter camera from behind him (he faces the ladder)
+# the Vanguard in look 2 wears the sword sheathed on his belt at his left hip (sm_common.belt_follow). As he folds in
+# the fall the hilt met his coat (phases 3-5), and at the landing his left arm came down over hilt and scabbard (4):
+# per fall phase, the scabbard's turn about its mouth (deg: its end away from his body, toward his back) and his
+# left arm's lift off it (deg: out from his side, forward)
+BELT = UNIT == "vanguard" and sm.vanguard_gear() is not None and sm.vanguard_gear().LOOK == "2"
+BELT_TURN = {3: (5.0, 10.0), 4: (10.0, 25.0), 5: (35.0, 20.0), 6: (15.0, 10.0), 7: (5.0, 5.0)}
+BELT_ARM = {3: (8.0, 2.0), 4: (20.0, 5.0), 5: (12.0, 3.0), 6: (5.0, 1.0)}
 
 
 # --------------------------------------------------------------------------- the climb
@@ -293,9 +302,48 @@ def build_fall(ctx, climb1):
                  "landing_pelvis_fwd_right_up_m": [round(c, 3) for c in land_at]}
 
 
+def belt_arm(ctx, fall):
+    """The fall with the Vanguard's left arm lifted off his belt scabbard (BELT_ARM), in look 2."""
+    if not BELT:
+        return fall
+    rig, out = ctx.rig, []
+    for k, pose in enumerate(fall, 1):
+        if k not in BELT_ARM:
+            out.append(pose)
+            continue
+        b1.apply_pose(ctx, pose)
+        pb = rig.pose.bones
+        left = (pb["upperarm_l"].head - pb["upperarm_r"].head).normalized()
+        front = left.cross((pb["neck_01"].head - pb["pelvis"].head).normalized()).normalized()
+        away, forward = BELT_ARM[k]
+        b1.rotate_local(rig, "upperarm_l", front, math.radians(away))
+        b1.rotate_local(rig, "upperarm_l", -left, math.radians(forward))
+        out.append(b1.capture(rig))
+    return out
+
+
+class BeltGear:
+    """The fall's gear hook with, in look 2, the belt scabbard set on him at each phase (BELT_TURN) and back as it
+    hangs on restore() (the climb); everything else is the sm.FallGear's."""
+
+    def __init__(self, gear, belt):
+        self.gear, self.belt = gear, belt
+
+    def __call__(self, i):
+        self.gear(i)
+        self.belt(BELT_TURN.get(i + 1))
+
+    def restore(self):
+        self.gear.restore()
+        self.belt()
+
+    def __getattr__(self, name):
+        return getattr(self.gear, name)
+
+
 def land_gear(ctx, kit, fall):
     """The fall's gear hook (sm.FallGear), landing at the nearest spot where its path stays clear of him in
-    every phase."""
+    every phase; with look 2's belt scabbard in the kit, a BeltGear round it."""
     gear = sm.FallGear(ctx, kit, UNIT, fall[-1], fall[0], RELEASE)
     for spot, shift in [(s, t) for s in np.arange(0.5, 1.31, 0.1) for t in (0.0, -0.3, 0.3)]:
         gear.place(spot, shift)
@@ -309,6 +357,9 @@ def land_gear(ctx, kit, fall):
         if "why" in ARGS:
             print("##   tried", gear.spot, hits)
     print(f"## fall, the gear lands at (out, along) m {gear.spot}, hits per phase {hits}")
+    belt = sm.belt_follow(kit)
+    if belt:
+        gear = BeltGear(gear, belt)
     gear.restore()
     return gear
 
@@ -322,10 +373,11 @@ def lift(ctx, pose, dz):
 
 
 def ground_fit(ctx, fall):
-    """The fall with each phase from the landing on (4-8) moved up or down so the lowest solid point of this
-    outfit rests on the review ground. Returns (poses, mm moved per phase)."""
+    """The fall (the Vanguard's in look 2 with his left arm off his belt scabbard, belt_arm) with each phase from
+    the landing on (4-8) moved up or down so the lowest solid point of this outfit rests on the review ground.
+    Returns (poses, mm moved per phase)."""
     out, moved = [], []
-    for i, p in enumerate(fall):
+    for i, p in enumerate(belt_arm(ctx, fall)):
         dz = 0.0 if i < 3 else -b1.lowest_mm(ctx, p) / 1000.0
         out.append(lift(ctx, p, dz) if dz else p)
         moved.append(round(dz * 1000, 1))
@@ -397,7 +449,7 @@ def main():
     b1.apply_pose(ctx, body.base)
     kit = sm.stow_kit(ctx, UNIT, *STOW[UNIT], javelins=JAVELINS)
     names = list(kit)
-    paired = ({"sword", "scabbard"}, {"bow", "bowstring"})             # by design: sheathed, strung
+    paired = ({"sword", "scabbard"}, {"belt_sword", "belt_scabbard"}, {"bow", "bowstring"})   # sheathed, strung
     kit_self = {f"{a}|{b}": n for i, a in enumerate(names) for b in names[i + 1:]
                 if {a, b} not in paired and (n := b2.overlap_count(kit[a], kit[b]))}
     print("## kit pieces through each other", kit_self)
@@ -425,7 +477,7 @@ def main():
     b1.THREE_Q_DIR = BACK_3Q
     labels = [f"{k} {NAMES[k - 1]}" for k in range(1, PHASES + 1)]
     blocks = [vc.render_block(ctx, NAME, climb, labels, "climb", "climb, one rung per cycle (slots 888-983; played "
-                                                                   "12 to 1 to climb down)", None)]
+                                                                   "12 to 1 to climb down)", lambda i: gear.restore())]
     ladder.hide_render = True
     blocks.append(vc.render_block(ctx, NAME, fall, [f"{k} {FALL_NAMES[k - 1]}" for k in range(1, 9)], "fall",
                                   f"fall off a ladder ({'2364-2427' if UNIT == 'vanguard' else '984-1047'}; shown "
@@ -452,9 +504,16 @@ def main():
     if UNIT == "vanguard":
         info = info.replace("the three javelins", {3: "his three javelins", 2: "two javelins", 1: "one javelin",
                                                    0: "no javelin"}[JAVELINS])
+        if BELT:
+            info = info.replace("and the sheathed sword over them", "and the sword sheathed on his belt at his left "
+                                "hip (look 2)")
         if sm.vanguard_gear():
             info += (" The author's models (art/vanguard/gear): the sulitsa, the Magpie in a scabbard cut to its "
-                     "blade, mypPi's kite shield in team colour raised to the old shield's height, the steel helmet.")
+                     "blade, mypPi's kite shield in team colour raised to the old shield's height, "
+                     + ("the war helmet and look 2's colours." if BELT else "the steel helmet."))
+        if BELT:
+            info += (" In the fall the belt scabbard stays on him, turned about its mouth off his coat at 3-7 and "
+                     "resting on the ground as he lies; his left arm lifts a little off it at 3-6.")
     notes = [f"{info} Built once on the shared body (data/ladder.json) and rendered in his kit. The guide ladder is "
              f"for review only: the game draws its own.",
              f"Climb: 12 phases x 8 updates per rung, one rung ({L['rung']:.2f} m) per cycle, 12 leading into 1 a rung "

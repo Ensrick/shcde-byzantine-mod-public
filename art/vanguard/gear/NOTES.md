@@ -661,7 +661,14 @@ no look-2 data), with look 2 back on after the save.
   shields and the spares. In the deaths the pelvis would carry its end through the floor (by 0.34-0.36 m in the
   arrow and back deaths); it turns about its mouth, just enough, to rest on the ground beside him
   (`scabbard.lifted`, a frame_change_post handler, so every render script's frames get it): its lowest point stays
-  28-38 mm above the ground. The shared motions (the dig, the ladder) still carry the sword stowed on his back.
+  28-38 mm above the ground. The shared motions' ladder climb and fall carry it too, in place of the sword on his
+  back (the lead, 2026-09-27; `art/shared_motions/README.md`): clear of him, the ladder and the back gear in every
+  phase, and in the fall turned off his coat and resting on the ground as he lies.
+  **Known issue** (the lead, 2026-09-27: not now; the kite shield hides it): belt hilt inside the left forearm in the
+  javelin kits; fix with an arms-aware scabbard refit at the next full Vanguard re-render (for example the 2, 1 and
+  0 javelin-count atlases). The sheathed Magpie's pommel sits 4-8 cm inside his left forearm's sleeve in every phase
+  of the idle (both loops), walk and run (220-270 crossing triangle pairs a phase), and the deaths add the hilt in
+  his coat and the scabbard under his left arm as he falls; `fit_scabbard.py`'s checks left his arms out.
 - **The lamellar to the belt** (`outfit_look.lamellar_to_belt`). His belt is the tunic's band at the buckle
   (rest z 0.93-1.00). The plates hang in rows 4.6 cm tall: the three at and under the belt (their lowest rest z
   0.849, 0.907, 0.967) are hidden, and the coat's backing cloth under the plates is kept down to its row at
@@ -781,3 +788,72 @@ For the atlas, after the author's OK: loop B's frames in both kits (slots 1112-1
 (2428-2555, 2684-2939, 2940-3195), from these actions at all 8 facings, primary frames only, the clips into a
 separate folder until the lead says a ByzantineUnits 0.1.21 or later ships with them (IDLE_CLIPS.md, "Rules for the
 atlas").
+
+# The sword attacks, reworked (look 2)
+
+The author (2026-09-27): "The sword swings on the Vanguard are a bit weak looking. He swings slow, and doesn't follow
+through, the stab he doesn't telegraph enough and pull back enough before the thrust". The lead: the swing with a
+clear wind-up (the sword back, the torso coiled), a fast strike (the big change in one or two phases about the
+contact) and a strong follow-through (the blade well past the contact line, the torso still turning, the weight onto
+the front foot), then the recovery; the stab with a visible pull-back (the sword arm drawn back, the shoulder turned
+away, the weight sunk onto the back foot, held a beat), then a fast thrust to full reach, the shoulder driving and
+the front foot lunging, a brief hold there, and the recovery; the wrists natural, the shield arm guarding and moving
+with him, nothing crossing the shield, the helmet or his body.
+
+`melee.py` writes both attacks and the melee shield's path at render time in place of Sol's (his renamed
+`<name>_Sol` until any save; `vanguard_gear.install` does it in look 2). The carrier's timing is kept
+(CARRIER_SKIRMISHER.md, state 106: the thrust is variant A, phases 1-16, the swing variant B, 17-32, 0.1 s a phase,
+the hit sound at 12 and 28), and both start and end on the guard exactly (the seams 0.0 degrees). Each is Sol's
+retimed (`PLAN["time"]`: slow into the anticipation, held there, few phases for the strike) with layers on top: the
+torso coiled and leaned (`coil`, `lean`, shared over the pelvis and spine, the head turned back so his eyes stay on
+the target), the pelvis moved (`shift`) with both feet held where Sol's are, the lead foot stepping further (`step`).
+
+- **The thrust.** 2-6 he draws the sword back to his right hip, the grip 0.24-0.29 m behind him (Sol's went to
+  0.13), the blade near level on the target, the torso turned 10 degrees further away and the pelvis 5 cm back and
+  down onto the back foot; he holds that, sinking a little, to 9; 10-12 the thrust, to full reach at 12 (the grip
+  0.70 m out, Sol's 0.61), the lead foot 8 cm further in the lunge and the right shoulder driving 8 degrees further
+  round; 13 held at full reach; 14-16 the recovery. The arm keeps Sol's way of moving (the forearm turned over into
+  the thrust as his is): at the keys (drawn back, held, full reach) it is held weapon-led near Sol's own arm there,
+  and between them Sol's arm carries the keys' changes, eased.
+- **The swing.** 2-6 he winds the sword back over his right shoulder, the elbow out to his side, and holds it there,
+  cocking a little further, to 9; 10-12 it comes over on his right, the forearm turning over into the hit at 12
+  (26 to 27 it turns from palm-up to palm-down in one phase); 13 the follow-through, the blade from 39 degrees up at
+  the hit to 13 below level and the grip 0.33 m lower (Sol's went from 37 up to 7 up, the grip 0.14 lower), the torso
+  turned 16 degrees further and leaning 15 forward, the weight forward; 14 settled; 15-16 the recovery. Sol's swing
+  wound up with the elbow up beside his head; the look-2 war helmet is wider than his head, and that arm's sleeve
+  went into the helmet at phases 20-26 (`melee_check_now.json`). So the swing is keyed through its wind-up, strike
+  and follow-through, its keys' own arms eased into each other between them.
+- **The shield** is held on the left forearm as at the guard. Sol's swing moved it on its own path, up to 9 cm off
+  the arm (phases 24-30), and the left sleeve came through its face at 28-30; it crossed his body in the thrust at
+  11-12 and 14-15 and the swing at 21-22 and 26-31, mostly the lead leg coming up into its lower edge in the lunge.
+  With it held on the arm, the shield arm
+  rises 3-8 degrees forward and out where the lunge needs it (`guard`), and it crosses nothing.
+
+**The checks** (`melee_check.py`; with `-- now`, Sol's attacks in look 2): in every phase the sword's clearance from
+everything else he shows (its axis every centimetre, less the blade's 20 mm, the fist's 9 cm either side left out),
+the shield against his body, the sword arm's sleeve against the helmet, the wrist and the steps. New: the sword
+clears everything by 29.6 mm (thrust) and 27.3 mm (swing) at least; the shield and the sleeve cross nothing; the wrist
+within 6.1 and 6.9 degrees. Sol's in look 2: 27.3 and 7.3 mm (the helmet), the shield through his legs in 12 phases,
+the sleeve through the helmet in 7. The largest steps (the largest turn of any bone) are the strikes' (the thrust 9
+to 10, 90 degrees; the swing 26 to 27, the forearm's turn) and the lunges' recoveries in the lead leg (72 and 81
+degrees; Sol's 65).
+
+The building attack (state 107) plays the thrust's frames at double speed with its hit sound at phase 8, the held
+pull-back, in Sol's thrust and this one alike.
+
+The review: `melee_review.py` renders every phase in Cycles on the sprite rig at facings 3, 1, 5 and 7, now (Sol's)
+and new; `compose_melee.py` writes `review/sword_attacks_now_new_sheet.png` (each attack's phases, now above new, at
+game scale shown 2x, the hit boxed) and `review/sword_attacks_now_new_game_timing_40fps.mp4` (the four facings, now
+above new, at 0.1 s a phase, in the game's order: A, B, B, twice round).
+
+```powershell
+# the review renders, now and new, then the sheet and the movie
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/melee_review.py -- now
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/melee_review.py -- new
+py -3 art/vanguard/gear/compose_melee.py
+# the checks (melee_check.json; -- now: melee_check_now.json)
+blender --background -t 2 --factory-startup --python-exit-code 1 art/vanguard/Vanguard_Actions.blend --python art/vanguard/gear/melee_check.py
+```
+
+For the atlas: the melee's slots 512-767 (both attacks at all 8 facings; the building attack, state 107, plays the
+thrust's 512-639), from these actions as `vanguard_gear.install` leaves them in look 2.
