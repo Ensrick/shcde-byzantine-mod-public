@@ -15,6 +15,8 @@
     deliberately narrow exception for the 32-to-256 directional rest upgrade or a later
     DLL-only refresh using a byte-identical installed 256-frame atlas. It replaces only
     body_pikeman_rest and ByzantinePreview.dll, retaining every other installed file.
+    -OnlyRestArt -RestAtlasPath <folder> updates just the complete 256-frame rest atlas;
+    the installed DLL, main/alert/dig art and every other file remain byte-identical.
 
 .PARAMETER AtlasPath
     Complete Hoplite body_pikeman candidate folder; defaults to out\units\Hoplite\body_pikeman.
@@ -32,6 +34,10 @@
 .PARAMETER OnlyRest
     Select only the Hoplite rest atlas. Requires -RestAtlasPath, -RuntimeDllPath and
     -AllowRestExpansion; forbids main, alert and dig candidates.
+
+.PARAMETER OnlyRestArt
+    Update only a complete 256-frame rest atlas. Requires -RestAtlasPath; forbids DLL
+    changes, expansion and all other atlas candidates.
 
 .PARAMETER RuntimeDllPath
     Release-built ByzantinePreview.dll compiled for the 256-frame directional rest route.
@@ -54,6 +60,7 @@ param(
     [string]$RestAtlasPath,
     [string]$DigAtlasPath,
     [switch]$OnlyRest,
+    [switch]$OnlyRestArt,
     [string]$RuntimeDllPath,
     [switch]$AllowRestExpansion,
     [switch]$DryRun
@@ -61,7 +68,13 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
-if ($OnlyRest) {
+if ($OnlyRest -and $OnlyRestArt) { throw 'OnlyRest and OnlyRestArt are mutually exclusive.' }
+if ($OnlyRestArt) {
+    if ($AtlasPath -or $AlertAtlasPath -or $DigAtlasPath -or -not $RestAtlasPath -or
+        $RuntimeDllPath -or $AllowRestExpansion) {
+        throw 'OnlyRestArt requires RestAtlasPath and forbids a DLL, expansion, or other atlas paths.'
+    }
+} elseif ($OnlyRest) {
     if ($AtlasPath -or $AlertAtlasPath -or $DigAtlasPath -or -not $RestAtlasPath -or
         -not $RuntimeDllPath -or -not $AllowRestExpansion) {
         throw 'OnlyRest requires RestAtlasPath, RuntimeDllPath and AllowRestExpansion, and forbids other atlas paths.'
@@ -69,7 +82,9 @@ if ($OnlyRest) {
 } elseif ($RuntimeDllPath -or $AllowRestExpansion) {
     throw 'RuntimeDllPath and AllowRestExpansion are valid only with OnlyRest.'
 }
-if (-not $OnlyRest -and -not $AtlasPath) { $AtlasPath = Join-Path $PSScriptRoot 'out\units\Hoplite\body_pikeman' }
+if (-not $OnlyRest -and -not $OnlyRestArt -and -not $AtlasPath) {
+    $AtlasPath = Join-Path $PSScriptRoot 'out\units\Hoplite\body_pikeman'
+}
 if ($AtlasPath) { $AtlasPath = [IO.Path]::GetFullPath($AtlasPath).TrimEnd('\') }
 if ($AlertAtlasPath) { $AlertAtlasPath = [IO.Path]::GetFullPath($AlertAtlasPath).TrimEnd('\') }
 if ($RestAtlasPath) { $RestAtlasPath = [IO.Path]::GetFullPath($RestAtlasPath).TrimEnd('\') }
@@ -300,7 +315,7 @@ if ($actual.Count -ne $oldFiles.Count -or
     throw 'The installed plugin contains unrecorded files or is missing recorded files.'
 }
 $candidates = @()
-if (-not $OnlyRest) {
+if (-not $OnlyRest -and -not $OnlyRestArt) {
     $candidates += [pscustomobject]@{ Track = 'body_pikeman'; Folder = $AtlasPath }
 }
 if ($AlertAtlasPath) {
@@ -326,7 +341,18 @@ foreach ($candidate in $candidates) {
         throw "Installed Hoplite $track folder and receipt summary disagree."
     }
     if ($null -ne $oldAtlas) {
-        if ($OnlyRest -and $track -ceq 'body_pikeman_rest') {
+        if ($OnlyRestArt -and $track -ceq 'body_pikeman_rest') {
+            if ([int]$oldAtlas.Manifest.normal -ne 256 -or [int]$oldAtlas.Manifest.alternate -ne 0 -or
+                $oldAtlas.Slots.Count -ne 256 -or [int]$newAtlas.Manifest.normal -ne 256 -or
+                [int]$newAtlas.Manifest.alternate -ne 0 -or $newAtlas.Slots.Count -ne 256) {
+                throw 'OnlyRestArt requires complete installed and candidate 256-frame rest atlases.'
+            }
+            for ($slot = 0; $slot -lt 256; $slot++) {
+                if (-not $oldAtlas.Slots.Contains("$slot/0") -or -not $newAtlas.Slots.Contains("$slot/0")) {
+                    throw "OnlyRestArt requires the same normal rest slot $slot/0."
+                }
+            }
+        } elseif ($OnlyRest -and $track -ceq 'body_pikeman_rest') {
             if ([int]$newAtlas.Manifest.normal -ne 256 -or [int]$newAtlas.Manifest.alternate -ne 0 -or
                 $newAtlas.Slots.Count -ne 256) {
                 throw 'OnlyRest requires a complete 256-frame candidate atlas.'
@@ -382,7 +408,7 @@ foreach ($candidate in $candidates) {
         Old = $oldAtlas; New = $newAtlas; Summary = $(if ($summaries.Count) { $summaries[0] } else { $null })
     }
 }
-$mainManifest = if ($OnlyRest) {
+$mainManifest = if ($OnlyRest -or $OnlyRestArt) {
     $installedMain = Join-Path $paths.Target 'units\Hoplite\body_pikeman\manifest.json'
     if (-not (Test-Path -LiteralPath $installedMain -PathType Leaf)) { throw 'Installed Hoplite main atlas is missing.' }
     Get-Content -LiteralPath $installedMain -Raw | ConvertFrom-Json
@@ -410,7 +436,7 @@ if (-not $previous.config -or $previous.config.path -cne 'BepInEx\config\Byzanti
 $configRewrite = [pscustomobject]@{ Accepted = $false; Sections = @() }
 if (-not [string]::Equals($configHash, [string]$previous.config.sha256,
     [StringComparison]::OrdinalIgnoreCase)) {
-    if ($OnlyRest) {
+    if ($OnlyRest -or $OnlyRestArt) {
         $configRewrite = Test-KnownGeneratedConfigRewrite $paths.ConfigFile ([string]$previous.config.sha256)
     }
     if (-not $configRewrite.Accepted) {
@@ -477,7 +503,9 @@ foreach ($file in $newArtFiles) { Assert-EqualHash $file.source $file.sha256 }
 if ($OnlyRest) { Assert-EqualHash $newDll.source $newDll.sha256 }
 foreach ($entry in $oldFiles) { Assert-EqualHash (Join-Path $paths.Target $entry.path) $entry.sha256 }
 $before = Get-OthersFingerprint $paths
-$backup = New-BackupFolder $(if ($OnlyRest) { 'hoplite-rest-runtime' } else { 'hoplite-art' })
+$backup = New-BackupFolder $(if ($OnlyRest) { 'hoplite-rest-runtime' } elseif ($OnlyRestArt) {
+    'hoplite-rest-art'
+} else { 'hoplite-art' })
 $moved = Join-Path $backup 'plugins\ByzantinePreview'
 $oldReceiptBackup = Join-Path $backup 'installed.json'
 $receiptTmp = Join-Path $PSScriptRoot 'installed.json.art.tmp'
@@ -519,7 +547,9 @@ try {
     if ($otherChanges.Count -ne 0) { throw 'Other BepInEx plugins/configs changed during the art-only swap.' }
     $now = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
     Write-Json (Join-Path $backup 'backup.json') ([ordered]@{
-        kind = $(if ($OnlyRest) { 'hoplite-rest-runtime' } else { 'hoplite-art' });
+        kind = $(if ($OnlyRest) { 'hoplite-rest-runtime' } elseif ($OnlyRestArt) {
+            'hoplite-rest-art'
+        } else { 'hoplite-art' });
         at = $now; holds = 'The complete verified previous preview install and installed.json';
         replacedRecord = $previous; artOnly = (-not $OnlyRest)
     })
@@ -571,6 +601,10 @@ try {
         $updated | Add-Member -NotePropertyName runtimeArtCorrection -NotePropertyValue $scope -Force
         $updated | Add-Member -NotePropertyName runtimeDllSource -NotePropertyValue $RuntimeDllPath -Force
         $updated | Add-Member -NotePropertyName runtimeDllSha256 -NotePropertyValue $newDll.sha256 -Force
+    } elseif ($OnlyRestArt) {
+        [void]$updated.PSObject.Properties.Remove('runtimeArtCorrection')
+        $updated | Add-Member -NotePropertyName assetOnlyCorrection -NotePropertyValue (
+            'Hoplite 256-frame rest atlas only; DLL, main/alert/dig and all other files retained byte-for-byte.') -Force
     } else {
         $updated | Add-Member -NotePropertyName assetOnlyCorrection -NotePropertyValue (
             'Hoplite {0} atlas only; all other files retained from verified previous install.' -f
@@ -591,6 +625,8 @@ try {
     if ($OnlyRest) {
         $label = if ($changes.Count -eq 0 -and $removals.Count -eq 0) { 'runtime DLL only' } else { 'Hoplite directional rest and runtime DLL' }
         Write-Host "Installed $label; prior complete install and receipt backed up at $backup. The game was not started."
+    } elseif ($OnlyRestArt) {
+        Write-Host "Installed Hoplite rest art only; runtime DLL and all other files retained. Prior complete install and receipt backed up at $backup. The game was not started."
     } else {
         Write-Host "Installed Hoplite art only; prior complete install and receipt backed up at $backup. The game was not started."
     }

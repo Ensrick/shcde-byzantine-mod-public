@@ -47,6 +47,8 @@ function New-Fixture([string]$name, [bool]$injectFailure) {
     $receipt.files = @($receipt.files | Where-Object {
         $_.path -ceq 'ByzantinePreview.dll' -or
         $_.path -ceq 'units\Hoplite\body_pikeman\manifest.json' -or
+        $_.path -ceq 'units\Hoplite\body_pikeman_alert\manifest.json' -or
+        $_.path -ceq 'units\Hoplite\body_pikeman_dig\manifest.json' -or
         $_.path -ceq 'units\BorderRider\button.png' -or
         $_.path -ceq 'units\Lord\portrait.png' -or
         $_.path.StartsWith('units\Hoplite\body_pikeman_rest\', [StringComparison]::OrdinalIgnoreCase)
@@ -54,7 +56,7 @@ function New-Fixture([string]$name, [bool]$injectFailure) {
     $receipt.units = @($receipt.units | Where-Object {
         $_.unit -ceq 'Hoplite' -and $_.file -cin @('body_pikeman', 'body_pikeman_rest')
     })
-    if ($receipt.files.Count -lt 8 -or $receipt.units.Count -ne 2) { throw 'The real install lacks the Hoplite/Border Rider/Lord fixture inputs.' }
+    if ($receipt.files.Count -lt 10 -or $receipt.units.Count -ne 2) { throw 'The real install lacks the Hoplite/Border Rider/Lord fixture inputs.' }
     foreach ($entry in $receipt.files) {
         $dest = Join-Path $fakeTarget $entry.path
         New-Item -ItemType Directory -Path (Split-Path $dest -Parent) -Force | Out-Null
@@ -127,6 +129,15 @@ function Invoke-Swap($fixture, [bool]$dryRun) {
         (Join-Path $fixture.Preview 'install_hoplite_art.ps1'), '-GamePath', $fixture.Game,
         '-OnlyRest', '-RestAtlasPath', $fixture.Candidate, '-RuntimeDllPath', $fixture.Dll,
         '-AllowRestExpansion')
+    if ($dryRun) { $invokeArgs += '-DryRun' }
+    & pwsh @invokeArgs | Out-Host
+    $LASTEXITCODE
+}
+
+function Invoke-ArtSwap($fixture, [bool]$dryRun) {
+    $invokeArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File',
+        (Join-Path $fixture.Preview 'install_hoplite_art.ps1'), '-GamePath', $fixture.Game,
+        '-OnlyRestArt', '-RestAtlasPath', $fixture.Candidate)
     if ($dryRun) { $invokeArgs += '-DryRun' }
     & pwsh @invokeArgs | Out-Host
     $LASTEXITCODE
@@ -212,6 +223,58 @@ try {
         throw 'Rejected changed art altered fixture install.'
     }
     Write-Host 'Changed 256-frame rest metadata was rejected before any fixture install write.'
+
+    $art = New-Fixture 'rest-art-only' $false
+    $b5 = Join-Path $preview 'out\hoplite_rest_b5_lateral_candidate\units\Hoplite\body_pikeman_rest'
+    if (-not (Test-Path -LiteralPath $b5 -PathType Container)) { throw "B5 rest candidate is missing: $b5" }
+    foreach ($file in (Get-ChildItem -LiteralPath $b5 -File)) {
+        Copy-Item -LiteralPath $file.FullName -Destination $art.Candidate -Force
+    }
+    $artBefore = Snapshot-Fixture $art
+    if ((Invoke-ArtSwap $art $true) -ne 0) { throw 'Private B5 rest-art-only dry-run failed.' }
+    $artDry = Snapshot-Fixture $art
+    if ($artBefore.Receipt -cne $artDry.Receipt -or $artBefore.Config -cne $artDry.Config -or
+        (Compare-Object $artBefore.Files $artDry.Files)) { throw 'Rest-art-only dry-run wrote fixture files.' }
+    if ((Invoke-ArtSwap $art $false) -ne 0) { throw 'Private B5 rest-art-only swap failed.' }
+    $artAfter = Snapshot-Fixture $art
+    $otherBefore = @($artBefore.Files | Where-Object {
+        -not $_.StartsWith('units\Hoplite\body_pikeman_rest\')
+    })
+    $otherAfter = @($artAfter.Files | Where-Object {
+        -not $_.StartsWith('units\Hoplite\body_pikeman_rest\')
+    })
+    if (Compare-Object $otherBefore $otherAfter) {
+        throw 'Rest-art-only swap changed DLL or another unit file.'
+    }
+    foreach ($file in (Get-ChildItem -LiteralPath $b5 -File)) {
+        if ((Get-Sha (Join-Path $art.Plugin ("units\Hoplite\body_pikeman_rest\" + $file.Name))) -cne
+            (Get-Sha $file.FullName)) { throw "Installed B5 fixture file differs: $($file.Name)" }
+    }
+    $artReceipt = Get-Content -LiteralPath $art.Receipt -Raw | ConvertFrom-Json
+    if ($artReceipt.assetOnlyCorrection -notmatch 'rest atlas only' -or
+        $artReceipt.config.sha256 -cne (Get-Sha $art.Config)) {
+        throw 'Rest-art-only receipt lacks scope or config verification.'
+    }
+    Write-Host 'Private B5 rest-art-only swap passed; DLL, main/alert/dig, Border Rider, Lord and config stayed byte-identical.'
+
+    $artFault = New-Fixture 'rest-art-rollback' $true
+    foreach ($file in (Get-ChildItem -LiteralPath $b5 -File)) {
+        Copy-Item -LiteralPath $file.FullName -Destination $artFault.Candidate -Force
+    }
+    $artFaultBefore = Snapshot-Fixture $artFault
+    if ((Invoke-ArtSwap $artFault $false) -eq 0) { throw 'Fault-injected rest-art swap unexpectedly passed.' }
+    $artFaultAfter = Snapshot-Fixture $artFault
+    if ($artFaultBefore.Receipt -cne $artFaultAfter.Receipt -or
+        $artFaultBefore.Config -cne $artFaultAfter.Config -or
+        (Compare-Object $artFaultBefore.Files $artFaultAfter.Files)) {
+        throw 'Rest-art fault rollback failed to restore the fixture.'
+    }
+    Write-Host 'Private rest-art post-move fault restored the previous plugin and receipt.'
+
+    $oldArt = New-Fixture 'old-rest-art-only' $false
+    Downgrade-Fixture-Rest $oldArt
+    if ((Invoke-ArtSwap $oldArt $true) -eq 0) { throw '32-frame installed rest wrongly passed 256-to-256 art-only route.' }
+    Write-Host 'Rest-art-only route correctly rejects a 32-frame installed baseline.'
 
     $valid = New-Fixture 'success' $false
     $before = Snapshot-Fixture $valid

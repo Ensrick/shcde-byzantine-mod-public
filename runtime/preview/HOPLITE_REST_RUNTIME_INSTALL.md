@@ -47,6 +47,28 @@ checks the game process again immediately before moving files. It never launches
 the game. The receipt stores the new DLL and atlas hashes, source paths and
 backup location. Use `runtime\preview\rollback.ps1` if in-game QA fails.
 
+## Replace only the 256-frame rest art
+
+Once the directional runtime and complete 256-frame rest are installed, a visual
+revision can be deployed without changing the DLL or any other unit. Use the
+reviewed B5 atlas as the candidate. This mode refuses a 32-frame installed rest,
+any missing or alternate slot, and changes to other tracks:
+
+```powershell
+pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\install_hoplite_art.ps1 `
+  -OnlyRestArt `
+  -RestAtlasPath runtime\preview\out\hoplite_rest_b5_lateral_candidate\units\Hoplite\body_pikeman_rest `
+  -DryRun
+```
+
+When the game is closed and the preview is approved, omit `-DryRun` to install.
+The script validates the whole current receipt, records a backup of the full
+prior preview folder and receipt, and verifies that the DLL, Hoplite main/alert/dig,
+Border Rider, Lord and all other installed files keep their prior hashes. A
+failed swap restores the original plugin and receipt. It never modifies the
+game's config; any exact generated default addition is recorded in the new
+receipt after verifying the prior config hash can be reconstructed.
+
 Test the installer without changing the real game:
 
 ```powershell
@@ -55,6 +77,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\checks\test_rest_r
 
 That fixture tests rejected incomplete or changed art, exact BepInEx default
 additions versus an unexpected value edit, a dry-run with zero writes, a 256-frame
-DLL-only refresh retaining Hoplite/Border Rider/Lord files, the original 32-to-256
-upgrade, and fault-injected post-move rollback. Its fake 32-frame old atlas is
-only a packaging fixture and is deleted after the test.
+DLL-only refresh, the original 32-to-256 upgrade, and the B5 art-only swap. It
+verifies retention of Hoplite main/alert/dig, Border Rider, Lord, DLL and config
+hashes, and fault-injected rollback for both runtime and art-only swaps. Its fake
+32-frame old atlas is only a packaging fixture and is deleted after the test.
