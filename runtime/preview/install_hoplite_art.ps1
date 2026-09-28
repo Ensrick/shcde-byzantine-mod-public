@@ -12,8 +12,9 @@
     Never starts the game.
     -DryRun performs all read-only preflight checks without making a backup or writing any file.
     -OnlyRest -RestAtlasPath <folder> -RuntimeDllPath <dll> -AllowRestExpansion is a
-    deliberately narrow exception for the 32-to-256 directional rest upgrade. It replaces
-    only body_pikeman_rest and ByzantinePreview.dll, retaining every other installed file.
+    deliberately narrow exception for the 32-to-256 directional rest upgrade or a later
+    DLL-only refresh using a byte-identical installed 256-frame atlas. It replaces only
+    body_pikeman_rest and ByzantinePreview.dll, retaining every other installed file.
 
 .PARAMETER AtlasPath
     Complete Hoplite body_pikeman candidate folder; defaults to out\units\Hoplite\body_pikeman.
@@ -36,7 +37,8 @@
     Release-built ByzantinePreview.dll compiled for the 256-frame directional rest route.
 
 .PARAMETER AllowRestExpansion
-    Explicitly permit the private rest atlas to expand from 32 to 256 slots with its DLL.
+    Explicitly permit a private rest 32-to-256 upgrade, or a DLL refresh with byte-identical
+    256-frame rest art. This never permits changing already-installed 256-frame art.
 
 .EXAMPLE
     pwsh -NoProfile -File runtime\preview\install_hoplite_art.ps1 -AlertAtlasPath C:\candidate\body_pikeman_alert -DryRun
@@ -81,6 +83,53 @@ function Assert-EqualHash([string]$path, [string]$expected) {
         -not [string]::Equals((Get-Sha $path), $expected, [StringComparison]::OrdinalIgnoreCase)) {
         throw "Missing file or SHA-256 mismatch: $path"
     }
+}
+
+function Test-KnownGeneratedConfigRewrite([string]$path, [string]$recordedHash) {
+    # BepInEx appends newly bound default sections on the next game launch. Accept only
+    # these exact generated blocks and only when removing them reconstructs the prior
+    # recorded file byte-for-byte. Never normalize a user's value or arbitrary edit.
+    $bytes = [IO.File]::ReadAllBytes($path)
+    if ($bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191) {
+        return [pscustomobject]@{ Accepted = $false; Sections = @() }
+    }
+    $utf8 = [Text.UTF8Encoding]::new($false, $true)
+    $raw = $utf8.GetString($bytes)
+    $expected = @{
+        Hoplite = (@(
+            '[Hoplite]', '',
+            '## Read-only 180-second TSV trace of exact Hoplites and stock Pikemen, Archers and Crossbowmen. No jog or speed change. Off by default.',
+            '# Setting type: Boolean', '# Default value: false', 'MovementTrace = false', '',
+            "## Off (default), Trace (native callbacks forward unchanged), or Enabled (experimental single-player exact-Hoplite ladder climb; requires the complete private climb atlas). Takes effect next game start.",
+            '# Setting type: String', '# Default value: Off', 'LadderMode = Off', '', ''
+        ) -join "`n")
+        Editor = (@(
+            '[Editor]', '',
+            "## Enable the native Byzantine menu's additional stock/Byzantine Cheer callback. Off preserves that menu's Hoplite/Pikeman-only action; the existing small developer Cheer button is unchanged. Takes effect next game start.",
+            '# Setting type: Boolean', '# Default value: false', 'BroadCheer = false', '', ''
+        ) -join "`n")
+    }
+    foreach ($names in @(@('Hoplite'), @('Editor'), @('Hoplite', 'Editor'))) {
+        $prior = $raw
+        $valid = $true
+        foreach ($name in $names) {
+            $matches = [regex]::Matches($prior, "(?ms)^\[$name\]\r?\n.*?(?=^\[[^\]]+\]|\z)")
+            if ($matches.Count -ne 1 -or
+                $matches[0].Value.Replace("`r`n", "`n") -cne $expected[$name]) {
+                $valid = $false
+                break
+            }
+            $prior = $prior.Remove($matches[0].Index, $matches[0].Length)
+        }
+        if (-not $valid) { continue }
+        $sha = [Security.Cryptography.SHA256]::Create()
+        try { $reconstructed = [BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes($prior))).Replace('-', '') }
+        finally { $sha.Dispose() }
+        if ([string]::Equals($reconstructed, $recordedHash, [StringComparison]::OrdinalIgnoreCase)) {
+            return [pscustomobject]@{ Accepted = $true; Sections = $names }
+        }
+    }
+    [pscustomobject]@{ Accepted = $false; Sections = @() }
 }
 
 function Get-PngDimensions([string]$path) {
@@ -278,17 +327,38 @@ foreach ($candidate in $candidates) {
     }
     if ($null -ne $oldAtlas) {
         if ($OnlyRest -and $track -ceq 'body_pikeman_rest') {
-            if ([int]$oldAtlas.Manifest.normal -ne 32 -or [int]$oldAtlas.Manifest.alternate -ne 0 -or
-                $oldAtlas.Slots.Count -ne 32 -or
-                [int]$newAtlas.Manifest.normal -ne 256 -or [int]$newAtlas.Manifest.alternate -ne 0 -or
+            if ([int]$newAtlas.Manifest.normal -ne 256 -or [int]$newAtlas.Manifest.alternate -ne 0 -or
                 $newAtlas.Slots.Count -ne 256) {
-                throw 'OnlyRest requires a complete installed 32-frame rest and complete 256-frame replacement.'
-            }
-            for ($slot = 0; $slot -lt 32; $slot++) {
-                if (-not $oldAtlas.Slots.Contains("$slot/0")) { throw "Installed rest lacks slot $slot/0." }
+                throw 'OnlyRest requires a complete 256-frame candidate atlas.'
             }
             for ($slot = 0; $slot -lt 256; $slot++) {
                 if (-not $newAtlas.Slots.Contains("$slot/0")) { throw "Directional rest lacks slot $slot/0." }
+            }
+            if ([int]$oldAtlas.Manifest.normal -eq 32 -and [int]$oldAtlas.Manifest.alternate -eq 0 -and
+                $oldAtlas.Slots.Count -eq 32) {
+                for ($slot = 0; $slot -lt 32; $slot++) {
+                    if (-not $oldAtlas.Slots.Contains("$slot/0")) { throw "Installed rest lacks slot $slot/0." }
+                }
+            } elseif ([int]$oldAtlas.Manifest.normal -eq 256 -and [int]$oldAtlas.Manifest.alternate -eq 0 -and
+                $oldAtlas.Slots.Count -eq 256) {
+                for ($slot = 0; $slot -lt 256; $slot++) {
+                    if (-not $oldAtlas.Slots.Contains("$slot/0")) { throw "Installed rest lacks slot $slot/0." }
+                }
+                # A later runtime fix may retain the approved art, but it may not silently
+                # replace any of the already-installed 256-frame sprites or metadata.
+                if ($oldAtlas.Files.Count -ne $newAtlas.Files.Count) {
+                    throw 'DLL-only refresh requires byte-identical installed rest art.'
+                }
+                foreach ($oldFile in $oldAtlas.Files) {
+                    if (@($newAtlas.Files | Where-Object {
+                        $_.path -ceq $oldFile.path -and $_.sha256 -ceq $oldFile.sha256 -and
+                        [long]$_.bytes -eq [long]$oldFile.bytes
+                    }).Count -ne 1) {
+                        throw "DLL-only refresh changes installed rest art: $($oldFile.path)"
+                    }
+                }
+            } else {
+                throw 'OnlyRest requires an installed complete 32- or 256-frame rest atlas.'
             }
         } elseif ($oldAtlas.Slots.Count -ne $newAtlas.Slots.Count -or
             @($oldAtlas.Slots | Where-Object { -not $newAtlas.Slots.Contains($_) }).Count -gt 0) {
@@ -334,10 +404,20 @@ foreach ($track in @('body_pikeman_alert', 'body_pikeman_rest', 'body_pikeman_di
 }
 if (-not (Test-Path -LiteralPath $paths.ConfigFile -PathType Leaf)) { throw 'The installed preview config is missing.' }
 $configHash = Get-Sha $paths.ConfigFile
-if (-not $previous.config -or $previous.config.path -cne 'BepInEx\config\ByzantinePreview.cfg' -or
-    -not [string]::Equals($configHash, [string]$previous.config.sha256,
-        [StringComparison]::OrdinalIgnoreCase)) {
+if (-not $previous.config -or $previous.config.path -cne 'BepInEx\config\ByzantinePreview.cfg') {
+    throw 'The installed preview config receipt is missing or has an unexpected path.'
+}
+$configRewrite = [pscustomobject]@{ Accepted = $false; Sections = @() }
+if (-not [string]::Equals($configHash, [string]$previous.config.sha256,
+    [StringComparison]::OrdinalIgnoreCase)) {
+    if ($OnlyRest) {
+        $configRewrite = Test-KnownGeneratedConfigRewrite $paths.ConfigFile ([string]$previous.config.sha256)
+    }
+    if (-not $configRewrite.Accepted) {
     throw 'The installed preview config does not match installed.json.'
+    }
+    Write-Host ("  verified BepInEx default config addition: {0}; existing values reconstruct the prior receipt exactly." -f
+        ($configRewrite.Sections -join ', '))
 }
 $oldDll = @($oldFiles | Where-Object { $_.path -ceq 'ByzantinePreview.dll' })
 if ($oldDll.Count -ne 1) { throw 'The current install has no unique recorded DLL.' }
@@ -449,6 +529,11 @@ try {
     $updated.replacedEarlierInstall = $true
     $updated.files = $newFiles
     $updated.config.sha256 = $configHash
+    if ($configRewrite.Accepted) {
+        $updated | Add-Member -NotePropertyName configDefaultAddition -NotePropertyValue (
+            'BepInEx added only these default sections after last launch: {0}; pre-addition bytes match prior receipt SHA-256.' -f
+            ($configRewrite.Sections -join ', ')) -Force
+    }
     foreach ($artPlan in $artPlans) {
         $summary = $artPlan.Summary
         if ($null -eq $summary) {
@@ -478,8 +563,12 @@ try {
         # The previous receipt may describe an earlier art-only correction. It no longer
         # describes this install once the DLL has changed.
         [void]$updated.PSObject.Properties.Remove('assetOnlyCorrection')
-        $updated | Add-Member -NotePropertyName runtimeArtCorrection -NotePropertyValue (
-            'Hoplite directional rest atlas plus ByzantinePreview.dll only; all other files retained byte-for-byte.') -Force
+        $scope = if ($changes.Count -eq 0 -and $removals.Count -eq 0) {
+            'ByzantinePreview.dll only; approved 256-frame Hoplite rest and all other files retained byte-for-byte.'
+        } else {
+            'Hoplite directional rest atlas plus ByzantinePreview.dll only; all other files retained byte-for-byte.'
+        }
+        $updated | Add-Member -NotePropertyName runtimeArtCorrection -NotePropertyValue $scope -Force
         $updated | Add-Member -NotePropertyName runtimeDllSource -NotePropertyValue $RuntimeDllPath -Force
         $updated | Add-Member -NotePropertyName runtimeDllSha256 -NotePropertyValue $newDll.sha256 -Force
     } else {
@@ -500,7 +589,8 @@ try {
     Write-Json $receiptTmp $updated
     Move-Item -LiteralPath $receiptTmp -Destination $RecordPath -Force
     if ($OnlyRest) {
-        Write-Host "Installed only Hoplite directional rest and runtime DLL; prior complete install and receipt backed up at $backup. The game was not started."
+        $label = if ($changes.Count -eq 0 -and $removals.Count -eq 0) { 'runtime DLL only' } else { 'Hoplite directional rest and runtime DLL' }
+        Write-Host "Installed $label; prior complete install and receipt backed up at $backup. The game was not started."
     } else {
         Write-Host "Installed Hoplite art only; prior complete install and receipt backed up at $backup. The game was not started."
     }

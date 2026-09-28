@@ -1,8 +1,11 @@
 # Directional Hoplite relaxed-idle install
 
-The approved installed Hoplite rest uses 32 front-facing frames. The directional version
-requires a matching runtime DLL and 256 normal atlas slots (32 phases × eight facings).
-Never install the new atlas alone: the old DLL has a 31-slot maximum and rejects it.
+The original Hoplite rest used 32 front-facing frames. The directional version requires
+a matching runtime DLL and 256 normal atlas slots (32 phases × eight facings). Never
+install the new atlas alone: the old DLL has a 31-slot maximum and rejects it. After
+the 256-frame version is installed, the same route can update **only the DLL** when
+the supplied rest atlas is byte-identical to the installed one. Any changed rest art
+is rejected in this mode.
 
 The selective route in `install_hoplite_art.ps1` replaces exactly
 `ByzantinePreview.dll` and `units\Hoplite\body_pikeman_rest\*`. It verifies every
@@ -19,6 +22,15 @@ source. Run `dotnet build runtime\preview\ByzantinePreview.csproj -c Release` an
 the repository root. The installer checks the assembly identity and new hash but
 does **not** itself prove the source or tests are approved; record the build/check
 result before running it.
+
+For a DLL-only refresh, review the built source and verify the rest candidate is
+exactly the installed atlas. The dry-run reports `0 changed/new` atlas files when
+that is true. The game may append generated config defaults at the next launch.
+The installer accepts only the exact default `[Hoplite]` (`MovementTrace=false`,
+`LadderMode=Off`) or `[Editor]` (`BroadCheer=false`) blocks, and only when removing
+those blocks in memory reproduces the prior receipt SHA-256. It never rewrites
+the config; the new receipt records the current hash. Any other config edit stops
+deployment.
 
 The preflight is read-only and may run while the game is open:
 
@@ -41,8 +53,8 @@ Test the installer without changing the real game:
 pwsh -NoProfile -ExecutionPolicy Bypass -File runtime\preview\checks\test_rest_runtime_install.ps1
 ```
 
-That fixture tests a rejected incomplete atlas, a dry-run with zero writes, a
-successful selective swap retaining representative Hoplite/Border Rider/Lord
-files, and fault-injected post-move rollback. Its fake 256-frame atlas repeats
-the old pose to test packaging only; it is deleted after the test and must not
-be used as production art.
+That fixture tests rejected incomplete or changed art, exact BepInEx default
+additions versus an unexpected value edit, a dry-run with zero writes, a 256-frame
+DLL-only refresh retaining Hoplite/Border Rider/Lord files, the original 32-to-256
+upgrade, and fault-injected post-move rollback. Its fake 32-frame old atlas is
+only a packaging fixture and is deleted after the test.

@@ -1,7 +1,7 @@
 <#
-Private fixture for the Hoplite 32-to-256 rest+DLL selective swap. No real game file is
-written. The fake atlas repeats the old front pose eight times solely to exercise slot
-coverage; it must never be used as production art.
+Private fixture for the Hoplite 32-to-256 rest+DLL upgrade and 256-to-256 DLL-only
+refresh. No real game file is written. The optional fake 32-slot old rest points to
+the existing front-facing sprites solely to exercise packaging.
 #>
 [CmdletBinding()]
 param()
@@ -66,27 +66,8 @@ function New-Fixture([string]$name, [bool]$injectFailure) {
     foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $real.Target 'units\Hoplite\body_pikeman_rest') -File)) {
         Copy-Item -LiteralPath $file.FullName -Destination $candidate
     }
-    $oldTable = @(Import-Csv -LiteralPath (Join-Path $candidate 'frames.tsv') -Delimiter "`t")
-    if ($oldTable.Count -ne 32) { throw 'Fixture needs the installed 32-slot rest atlas.' }
-    $table = [Collections.Generic.List[string]]::new()
-    $table.Add("slot`talt`tpage`tx`ty`tw`th`tpivot_x`tpivot_y`tppu")
-    for ($phase = 0; $phase -lt 32; $phase++) {
-        $row = @($oldTable | Where-Object { [int]$_.slot -eq $phase })
-        if ($row.Count -ne 1) { throw "Missing installed rest phase $phase." }
-        for ($face = 0; $face -lt 8; $face++) {
-            $r = $row[0]
-            $table.Add(("{0}`t0`t{1}`t{2}`t{3}`t{4}`t{5}`t{6}`t{7}`t{8}" -f
-                ($phase * 8 + $face), $r.page, $r.x, $r.y, $r.w, $r.h,
-                $r.pivot_x, $r.pivot_y, $r.ppu))
-        }
-    }
-    $tablePath = Join-Path $candidate 'frames.tsv'
-    [IO.File]::WriteAllText($tablePath, (($table -join "`n") + "`n"), $utf8)
-    $manifestPath = Join-Path $candidate 'manifest.json'
-    $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-    $manifest.frames = 256; $manifest.normal = 256; $manifest.alternate = 0
-    $manifest.framesSha256 = Get-Sha $tablePath
-    [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 20), $utf8)
+    $candidateRows = @(Import-Csv -LiteralPath (Join-Path $candidate 'frames.tsv') -Delimiter "`t")
+    if ($candidateRows.Count -ne 256) { throw 'Fixture needs the installed 256-slot rest atlas.' }
     $builtDll = Join-Path $preview 'bin\Release\net481\ByzantinePreview.dll'
     $dll = Join-Path $base 'candidate\ByzantinePreview.dll'
     Copy-Item -LiteralPath $builtDll -Destination $dll
@@ -97,6 +78,41 @@ function New-Fixture([string]$name, [bool]$injectFailure) {
         Game = $fakeGame; Preview = $fakePreview; Plugin = $fakeTarget; Receipt = $fakeReceipt
         Config = $fakeConfig; Candidate = $candidate; Dll = $dll
     }
+}
+
+function Downgrade-Fixture-Rest($fixture) {
+    $restPath = Join-Path $fixture.Plugin 'units\Hoplite\body_pikeman_rest'
+    $rows = @(Import-Csv -LiteralPath (Join-Path $restPath 'frames.tsv') -Delimiter "`t")
+    if ($rows.Count -ne 256) { throw 'Upgrade fixture needs a 256-slot starting atlas.' }
+    $table = [Collections.Generic.List[string]]::new()
+    $table.Add("slot`talt`tpage`tx`ty`tw`th`tpivot_x`tpivot_y`tppu")
+    for ($phase = 0; $phase -lt 32; $phase++) {
+        $sourceSlot = $phase * 8
+        $r = @($rows | Where-Object { [int]$_.slot -eq $sourceSlot })
+        if ($r.Count -ne 1) { throw "Missing phase $phase facing zero." }
+        $f = $r[0]
+        $table.Add(("{0}`t0`t{1}`t{2}`t{3}`t{4}`t{5}`t{6}`t{7}`t{8}" -f
+            $phase, $f.page, $f.x, $f.y, $f.w, $f.h, $f.pivot_x, $f.pivot_y, $f.ppu))
+    }
+    $tablePath = Join-Path $restPath 'frames.tsv'
+    [IO.File]::WriteAllText($tablePath, (($table -join "`n") + "`n"), $utf8)
+    $manifestPath = Join-Path $restPath 'manifest.json'
+    $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
+    $manifest.frames = 32; $manifest.normal = 32; $manifest.alternate = 0
+    $manifest.framesSha256 = Get-Sha $tablePath
+    [IO.File]::WriteAllText($manifestPath, ($manifest | ConvertTo-Json -Depth 20), $utf8)
+    $receipt = Get-Content -LiteralPath $fixture.Receipt -Raw | ConvertFrom-Json
+    foreach ($file in @($receipt.files | Where-Object {
+        $_.path -ceq 'units\Hoplite\body_pikeman_rest\frames.tsv' -or
+        $_.path -ceq 'units\Hoplite\body_pikeman_rest\manifest.json'
+    })) {
+        $path = Join-Path $fixture.Plugin $file.path
+        $file.sha256 = Get-Sha $path
+        $file.bytes = (Get-Item -LiteralPath $path).Length
+    }
+    $summary = @($receipt.units | Where-Object { $_.unit -ceq 'Hoplite' -and $_.file -ceq 'body_pikeman_rest' })[0]
+    $summary.frames = 32
+    [IO.File]::WriteAllText($fixture.Receipt, ($receipt | ConvertTo-Json -Depth 20), $utf8)
 }
 
 function Snapshot-Fixture($fixture) {
@@ -116,7 +132,59 @@ function Invoke-Swap($fixture, [bool]$dryRun) {
     $LASTEXITCODE
 }
 
+function Set-ReceiptConfigHash($fixture, [string]$hash) {
+    $receipt = Get-Content -LiteralPath $fixture.Receipt -Raw | ConvertFrom-Json
+    $receipt.config.sha256 = $hash
+    [IO.File]::WriteAllText($fixture.Receipt, ($receipt | ConvertTo-Json -Depth 20), $utf8)
+}
+
+function Get-Utf8Sha([string]$content) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { [BitConverter]::ToString($sha.ComputeHash($utf8.GetBytes($content))).Replace('-', '') }
+    finally { $sha.Dispose() }
+}
+
 try {
+    $rewrite = New-Fixture 'config-default-addition' $false
+    $currentConfig = [IO.File]::ReadAllText($rewrite.Config)
+    $hopliteSection = [regex]::Match($currentConfig, '(?ms)^\[Hoplite\]\r?\n.*?(?=^\[Lord\])')
+    if (-not $hopliteSection.Success) { throw 'Expected generated Hoplite config section is missing.' }
+    Set-ReceiptConfigHash $rewrite (Get-Utf8Sha ($currentConfig.Remove($hopliteSection.Index, $hopliteSection.Length)))
+    $rewriteBefore = Snapshot-Fixture $rewrite
+    if ((Invoke-Swap $rewrite $true) -ne 0) { throw 'Exact generated config addition was not recognized.' }
+    $rewriteAfter = Snapshot-Fixture $rewrite
+    if ($rewriteBefore.Receipt -cne $rewriteAfter.Receipt -or
+        (Compare-Object $rewriteBefore.Files $rewriteAfter.Files)) {
+        throw 'Config-rewrite dry-run changed fixture files.'
+    }
+    if ((Invoke-Swap $rewrite $false) -ne 0) { throw 'Exact generated config addition could not be receipted.' }
+    $rebaselined = Get-Content -LiteralPath $rewrite.Receipt -Raw | ConvertFrom-Json
+    if ($rebaselined.config.sha256 -cne (Get-Sha $rewrite.Config) -or
+        (Get-Sha $rewrite.Config) -cne $rewriteBefore.Config -or
+        $rebaselined.configDefaultAddition -notmatch 'Hoplite') {
+        throw 'Config default addition was not recorded without changing user config bytes.'
+    }
+    Write-Host 'Exact BepInEx Hoplite default addition is receipted without writing the config.'
+
+    $userEdit = New-Fixture 'config-user-edit' $false
+    Set-ReceiptConfigHash $userEdit (Get-Utf8Sha ($currentConfig.Remove($hopliteSection.Index, $hopliteSection.Length)))
+    $edited = [IO.File]::ReadAllText($userEdit.Config).Replace('Hoplite = true', 'Hoplite = false')
+    [IO.File]::WriteAllText($userEdit.Config, $edited, $utf8)
+    if ((Invoke-Swap $userEdit $true) -eq 0) { throw 'Unrecorded user config edit was wrongly accepted.' }
+    Write-Host 'Unrecorded user config value change was rejected.'
+
+    $editor = New-Fixture 'config-editor-default' $false
+    $editorBlock = @(
+        '[Editor]', '',
+        "## Enable the native Byzantine menu's additional stock/Byzantine Cheer callback. Off preserves that menu's Hoplite/Pikeman-only action; the existing small developer Cheer button is unchanged. Takes effect next game start.",
+        '# Setting type: Boolean', '# Default value: false', 'BroadCheer = false', '', ''
+    ) -join "`r`n"
+    $editorText = [IO.File]::ReadAllText($editor.Config)
+    $editorText = $editorText.Replace("[General]`r`n", $editorBlock + "[General]`r`n")
+    [IO.File]::WriteAllText($editor.Config, $editorText, $utf8)
+    if ((Invoke-Swap $editor $true) -ne 0) { throw 'Future exact Editor default addition was not recognized.' }
+    Write-Host 'Future exact BepInEx Editor BroadCheer=false default addition is recognized.'
+
     $invalid = New-Fixture 'invalid' $false
     $invalidBefore = Snapshot-Fixture $invalid
     $badManifestPath = Join-Path $invalid.Candidate 'manifest.json'
@@ -131,6 +199,20 @@ try {
     }
     Write-Host 'Incomplete directional rest was rejected before any fixture install write.'
 
+    $changed = New-Fixture 'changed-art' $false
+    $changedBefore = Snapshot-Fixture $changed
+    $changedManifestPath = Join-Path $changed.Candidate 'manifest.json'
+    $changedManifest = Get-Content -LiteralPath $changedManifestPath -Raw | ConvertFrom-Json
+    $changedManifest.source = 'private-fixture-intentionally-changed'
+    [IO.File]::WriteAllText($changedManifestPath, ($changedManifest | ConvertTo-Json -Depth 20), $utf8)
+    if ((Invoke-Swap $changed $true) -eq 0) { throw '256-to-256 art change unexpectedly passed as a DLL-only refresh.' }
+    $changedAfter = Snapshot-Fixture $changed
+    if ($changedBefore.Receipt -cne $changedAfter.Receipt -or
+        (Compare-Object $changedBefore.Files $changedAfter.Files)) {
+        throw 'Rejected changed art altered fixture install.'
+    }
+    Write-Host 'Changed 256-frame rest metadata was rejected before any fixture install write.'
+
     $valid = New-Fixture 'success' $false
     $before = Snapshot-Fixture $valid
     if ((Invoke-Swap $valid $true) -ne 0) { throw 'Private dry-run failed.' }
@@ -138,6 +220,10 @@ try {
     if ($before.Receipt -cne $afterDry.Receipt -or $before.Config -cne $afterDry.Config -or
         (Compare-Object $before.Files $afterDry.Files)) { throw 'Dry-run wrote fixture files.' }
     if ((Invoke-Swap $valid $false) -ne 0) { throw 'Private rest+DLL swap failed.' }
+    $afterSwap = Snapshot-Fixture $valid
+    $oldRest = @($before.Files | Where-Object { $_.StartsWith('units\Hoplite\body_pikeman_rest\') })
+    $newRest = @($afterSwap.Files | Where-Object { $_.StartsWith('units\Hoplite\body_pikeman_rest\') })
+    if (Compare-Object $oldRest $newRest) { throw 'DLL-only refresh changed approved rest art.' }
     $updated = Get-Content -LiteralPath $valid.Receipt -Raw | ConvertFrom-Json
     $rest = @($updated.units | Where-Object { $_.unit -ceq 'Hoplite' -and $_.file -ceq 'body_pikeman_rest' })
     if ($rest.Count -ne 1 -or [int]$rest[0].frames -ne 256 -or
@@ -154,7 +240,19 @@ try {
             throw "Selective swap receipt mismatch: $($entry.path)"
         }
     }
-    Write-Host 'Private selective rest+DLL swap passed; main Hoplite, Border Rider, Lord and config stayed byte-identical.'
+    Write-Host 'Private DLL-only refresh passed; 256-frame rest, main Hoplite, Border Rider, Lord and config stayed byte-identical.'
+
+    $upgrade = New-Fixture 'upgrade' $false
+    Downgrade-Fixture-Rest $upgrade
+    if ((Invoke-Swap $upgrade $true) -ne 0 -or (Invoke-Swap $upgrade $false) -ne 0) {
+        throw 'Private 32-to-256 upgrade regression failed.'
+    }
+    $upgraded = Get-Content -LiteralPath $upgrade.Receipt -Raw | ConvertFrom-Json
+    $upgradedRest = @($upgraded.units | Where-Object { $_.unit -ceq 'Hoplite' -and $_.file -ceq 'body_pikeman_rest' })
+    if ($upgradedRest.Count -ne 1 -or [int]$upgradedRest[0].frames -ne 256) {
+        throw 'Upgrade fixture did not record 256 rest frames.'
+    }
+    Write-Host 'Private 32-to-256 rest+DLL upgrade still passes.'
 
     $failed = New-Fixture 'rollback' $true
     $beforeFault = Snapshot-Fixture $failed
