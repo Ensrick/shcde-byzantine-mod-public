@@ -17,6 +17,10 @@
 > [`ANIMATION_NOTES.md`](hoplite/shared_spearman/ANIMATION_NOTES.md) remains its handoff log. This
 > playbook is the method used across all units. Where a unit's own file is more specific, that
 > file wins for that unit until the author says otherwise.
+>
+> **Process (2026-09-28):** [`ART_PROCESS.md`](ART_PROCESS.md) sets the order of work and the
+> review gates: review every change in 3D clips before any sprite render. Where it differs from
+> [3.5](#35-review-rounds) or [5.8](#58-review-renders), ART_PROCESS.md wins.
 
 ## 1. The rule that fixes "robotic"
 

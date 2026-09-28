@@ -1,0 +1,198 @@
+# Model and animation process for LLM agents
+
+This guide is for every agent, Claude or Sol, that builds or changes a model, outfit, prop or
+animation for this mod, and for the lead who manages them. Written 2026-09-28 from the lessons of
+2026-09-25 to 2026-09-28.
+
+This file sets the order of work, the review gates and the rules that kept going wrong. For how to
+build motion and gear, see the other guides:
+- [ANIMATION_PLAYBOOK.md](ANIMATION_PLAYBOOK.md) (briefs, edit words, retargeting, checks);
+- [GEAR_AND_OUTFITS.md](GEAR_AND_OUTFITS.md) (sockets, loadouts, grips);
+- [varangian/gear/NOTES.md](varangian/gear/NOTES.md) (preparing downloaded models).
+
+## 1. The rule
+
+**Make changes in 3D, where a round of changes costs minutes. Render sprites once, after the
+author has approved the 3D clips.**
+
+The author, 2026-09-28: "Since it takes so long for sprites to process, I need to go back to
+reviewing changes in 3D form from clips and GIFs of animation. I was attempting to make the process
+easier by allowing mistakes that I can't see in-game when the sprites are so small, so I wouldn't
+get caught up on tiny details, however, that takes a lot longer."
+
+This replaces "installed beats reviewed" (2026-09-27). Skipping the 3D review to get art into the
+game sooner cost more time, because every correction needed another sprite render. It also needed
+another game launch and another search for the unit.
+
+What one pass through the sprite pipeline cost on the night of 2026-09-27, from the render logs and
+install receipts:
+
+| Step | About |
+|---|---|
+| Re-render 3 actions of the Sentinel (dig, ladder climb, ladder fall) and rebuild its atlas | 15 min |
+| Re-render all 7 actions of the Icon Bearer and build its atlas | 35 min |
+| Re-render 3 Vanguard actions, then the atlas finishing pass (one CPU core, about 3,500 frames) | 55 min, 35 of them finishing |
+| The whole Cataphract: rider, horse, 4 coats and 4 gold sets | 1 h 35 min |
+| Art-only install (game closed) | 1-3 min |
+| Full install (game closed) | 6 min |
+
+## 2. The loop
+
+1. **Brief.** The lead repeats the author's request back as a numbered list with the author's words
+   quoted. Each confirmed decision goes into DESIGN.md in the same turn. Each unit has one owner
+   agent.
+2. **Build in 3D.** The owner changes the model, outfit or motion in Blender. A new look goes
+   behind a flag (as VANGUARD_LOOK=2 did), so the installed look keeps rendering unchanged until the
+   author approves the new one.
+3. **Run the automatic checks** before the author sees anything (section 8 and playbook 5.7).
+   Report numbers, not just pass or fail.
+4. **Send the review package** (section 3). The lead opens every image and clip before sending it
+   with SendUserFile.
+5. **The author's verdict**, item by item: approve, change (with edit words), or defer. Whether to
+   fix a small flaw or live with it is decided here, in 3D, never after a sprite render.
+6. **Repeat steps 2 to 5** until the author approves. Each round is one batch of edits.
+7. **FINAL.** The owner commits, then sends the atlas agent "FINAL, inputs frozen (<commit>)"
+   (section 5).
+8. **Sprite render and atlas build.** The atlas agent does these, from the FINAL commit only.
+9. **Install.** The install agent does this with the game closed. It is art-only when only atlases
+   changed. Every install gets a receipt commit, the log line to look for, and a rollback path.
+10. **In-game check** by the author. At this stage expect only problems that show at game scale:
+    readability, colour under the game's lighting, and timing against the game's logic. If a shape
+    or pose problem turns up here, the 3D review missed it; write down why in the unit's notes.
+
+## 3. The review package
+
+Send only what changed in this round, in files small enough to open on a phone.
+
+- **Animation clips.** Send each changed action as a looping GIF (under about 5 MB) or an MP4, at
+  game speed.
+  - View 1: the game's own camera angle, the one the sprites use, so the clip reads like the game.
+  - View 2: a closer three-quarter view where the change is easy to see.
+  - Deaths and falls: hold on the lying pose for a second.
+- **Turnaround** for any model or outfit change: front, side, back and three-quarter stills, or a
+  slow turning GIF.
+- **Before and after**, side by side, with the same camera and frames.
+- **Options A and B**, one line each on the difference, whenever the request can be read more than
+  one way (section 4).
+- **Proof frame:** one still that answers the specific complaint. For example, a front view shows
+  which way a banner faces.
+- **Game-scale strip**, only when colour, shine or silhouette is the question: the sprite at 1x and
+  4x.
+- **Team colour**, when a team-coloured part changed: the red and blue tint sheet.
+- **Renderer.** Motion-only clips can use the fast viewport renderer (Workbench). Material, metal
+  and shine must be reviewed in the game's renderer (Cycles, through the atlas path), because
+  Workbench ignores node metallic.
+- **changes.md**, 5 lines at most: what changed, the check numbers, and what is deferred.
+- Save the files under `art/<unit>/review/`, named `<unit>_<change>_r<round>.gif`.
+- If a later change makes a review file wrong, re-render it or say so in the unit's notes. After the
+  banner went in, the Icon Bearer's review sheets still showed the old painted panel.
+
+## 4. Asking and answering precisely
+
+- **Do the smallest change that meets the author's words.** Asked to remove the war helmet's
+  flange and wire, an agent removed the whole visor. When a request is unclear, show options A and
+  B instead of guessing.
+- **Hide only what the new gear covers.** Fitting nordwar's armour hid the whole body, so the
+  helmet showed empty. Keep the unit's own head and face.
+- **Check which way things face early.** "The icon Bearer holds the banner backwards" came after a
+  full render. A single front-view proof frame would have caught it in minutes.
+- **Show a visible change every round.** The author: "It's very difficult to direct if nothing has
+  changed on my end." If a round has nothing visible to show, say so plainly and say why.
+- **Never describe how something looks from data values** such as RGB or mesh names. Show it.
+- **DESIGN.md holds confirmed decisions only.** Open questions stay in the tracker.
+
+## 5. Handoffs and freezes
+
+- **A FINAL message contains:**
+  - the commit;
+  - what changed;
+  - how to render: the actions, the slots, the number of processes and any flags;
+  - the input files to record;
+  - the check results;
+  - what is deferred.
+- **Inputs stay frozen from FINAL until the install agent reports the unit INSTALLED**, not at the
+  handoff. Three times this cost real time:
+  - An edit made seconds after a handoff blocked the Sentinel's install.
+  - Commits to a render input made the Varangian's render stale three times.
+  - An edit in the shared working tree aborted a render of about 6 hours.
+- **Work on the next change in a separate git worktree** (`git -c core.longpaths=true worktree add
+  ...`), or hold the edit. The installer checks every recorded input against the main working tree,
+  so an uncommitted edit makes the finished atlas look stale.
+- **Shared recipes invalidate every atlas built from them.** For example, the Cataphract gold
+  recipe change blocked the full install until the Cataphract was rebuilt. Land recipe changes
+  before a render starts, never during one.
+- **A new look folds in fixes other agents have already installed**, such as Sol's Sentinel jog. It
+  never reverts them.
+
+## 6. Messages between agents
+
+- **A message to a busy agent arrives only when that agent goes idle.** That can be hours later.
+  On 2026-09-27, two FINALs sent from one agent to the busy atlas agent had not reached it when the
+  lead checked.
+- **The lead confirms delivery of every FINAL** by searching the recipient's transcript for the
+  commit hash.
+- **When a correction changes what a busy agent is building**, the lead stops that agent
+  (TaskStop) and then sends the message, which becomes its next prompt.
+  - Stop an agent only while its current command is just waiting.
+  - A stop ends that command's shell, and any render started in the same command ends with it.
+- **Decisions go into the shared tracker in the same step as the message.** On 2026-09-28 the
+  install agent acted on an approval it read in the tracker before the message itself arrived.
+- **Every stage gets a one-line report to the lead:** FINAL sent, render started, handed over,
+  installed.
+
+## 7. Working alongside Sol
+
+- Sol (Codex) works in the same repository and the same game install at the same time.
+- Never edit Sol's files: runtime/preview/, ISSUES.md, CURRENT_STATUS.md and Sol's units.
+- Sol's builds can move shared output folders. One of Sol's Vanguard builds renamed the atlas agent's
+  output folder, so verify outputs before using them.
+- Read runtime/units/installed.json before assuming what is installed, because version numbers
+  have been reused.
+
+## 8. Lessons from the gear and motion so far
+
+- **Metal:**
+  - Steel helmets use metallic 0.9 with roughness 0.3 (a few glints) or 0.55 (no clipped
+    pixels).
+  - Lamellar is toned down (about 0.6 and 0.45) so it does not blow out to white blocks at game
+    scale.
+  - Count blown-out pixels at game scale.
+- **Team colour:** team-coloured parts use a team_colour material. Pass the mask check with the red
+  and blue tint sheet. Tab pictures are stills, so team parts show there as untinted grey.
+- **Held weapons:**
+  - Solve the hand from the weapon, not the other way round. Setting the hand straight onto the
+    hold bent the Vanguard's wrists 84-110 degrees, and nobody noticed at first.
+  - Check the wrist bend (grip standard 8 degrees) and the weapon's clearance before any review.
+- **Grips:** the fist passes the grip check only on round grips of about 31 mm. Remove the hidden
+  inner faces of layered grips such as leather wraps.
+- **Cloth** (banners, cloaks, barding):
+  - Check the walk and the run for cloth the wind wraps the wrong way.
+  - Add a collider to keep the cloth on its side.
+  - Use a mesh fine enough that it cannot cut through a pole.
+- **Deaths and lying frames:** check gear against the body on the ground. Skirts, straps and
+  quivers are the usual offenders.
+- **Scale:** scale models uniformly. A height-only scale stretched rigid props, turning a 2.86 m
+  spear into 3.17 m.
+
+## 9. Licences
+
+- Register every downloaded model before its renders ship: in tools/release/third_party_models.json
+  (source, licence, author) and in CREDITS.md.
+- Downloaded model files are never committed. Only renders ship.
+- A model with an unverified or restrictive licence stays in the author's game only. Examples:
+  - the Viking sword, whose licence line is unconfirmed;
+  - the Kenchoo horse, which is CC BY-NC-SA.
+- A share-alike licence can conflict with Royalty Free gear shown in the same frames.
+
+## 10. Owner's checklist for each round
+
+- [ ] The request is repeated back as a numbered list, and confirmed decisions are in DESIGN.md.
+- [ ] The change is behind a look flag, and the installed look still renders unchanged.
+- [ ] The checks are run and their numbers recorded: crossings, wrist bend, grip, ground, loop seam,
+      and team mask and blown pixels where relevant.
+- [ ] The review package has clips from the game camera and a close view, a before-and-after, a
+      proof frame for the complaint, and changes.md.
+- [ ] The lead has opened every file before it goes to the author.
+- [ ] The author has approved it in 3D before any FINAL.
+- [ ] The FINAL message is complete and its inputs are frozen until the unit is INSTALLED.
+- [ ] Follow-up work happens in a worktree, and stale review files are re-rendered or noted.
