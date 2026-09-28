@@ -3,9 +3,12 @@
 **Status, 2026-09-27:** a first-playtest proposal. The separate Imperial Garrison
 now has the eight proposed gold prices (16/24/35/32/55/95/65/120) in the author's
 requested editor/Barracks order. Its existing goods rules remain as documented in
-`DESIGN.md`. The HP, movement, projectile and melee targets below are **not active**
-in the current unit plugins; they still need exact-ID runtime integration and live
-QA. The prices remain provisional until recruitment is tested in Skirmish.
+`DESIGN.md`. The separate `ByzantineVanguardBalance` 0.1.0 plugin now supplies
+the Vanguard's HP, movement, arrow/bolt resistance and melee candidate to
+exact tagged instances only; a headless startup check passed, but no live unit
+or duel QA has run. Its finite ammunition, outgoing javelin bonuses and every
+other unit's balance below remain **not active**. The prices remain provisional
+until recruitment is tested in Skirmish.
 
 The comparison data came from the installed game's generated
 `BepInEx/config/CrusaderDETweaker/CrusaderDETweaker_Units.toml` and the two
