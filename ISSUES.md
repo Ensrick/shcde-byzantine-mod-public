@@ -23,11 +23,11 @@ The 18:34 Preview reinstall installed a provisional new Border Rider horse but r
 | --- | --- | --- |
 | H-01 | Verify 0.90 size, smaller chest arrow, all-facing alert, Greek voice, spear impact, shield/team color and current idle timing against stock Pikeman and Archer. | **Installed; author said this baseline looked good at last check.** Recheck only for regression. |
 | H-02 | Darker, Archer-like team color for both main and alert art. | **Author approved; restored 18:51.** Confirm after next launch. |
-| H-03 | Relaxed idle: clear shield/hand clipping. | **Installed 18:51; QA needed.** Complete 32-frame private atlas passed geometry and pixel checks. |
-| H-04 | Dig/fill: correct hand position, dirt throughout the shovel carry, and shield alignment on the back. | **Installed 18:51; QA needed.** Complete 120-frame atlas passed offline checks; fill and ordinary Pikeman isolation need live observation. |
+| H-03 | Relaxed idle: clear shield/hand clipping and render every facing. | **Clip appears fixed in author QA; directional idle open.** Installed 32-frame private atlas has only front-facing art by design. Build and test an eight-facing private rest atlas and exact-ID facing route before installation. |
+| H-04 | Dig/fill: correct hand position, dirt throughout the shovel carry, and shield alignment on the back. | **Digging accepted by author in-game.** Complete 120-frame atlas was installed 18:51; reverse-played filling and ordinary Pikeman isolation still need live observation. |
 | H-05 | Medium jog between Archer and Crossbowman speed, with walking when grouped with slower troops. | **Open.** Jog art is staged and a read-only movement trace is committed but not installed; gait/speed remain disabled pending solo/group evidence. |
-| H-06 | Ladder climb/fall with the shield on the back. | **Open.** Ninety-six-frame art exists, but Pikeman lacks ladder permission/state; an exact-ID runtime route is required. |
-| H-07 | Smoother, longer, less jerky spear thrusts and metal helmet sheen. | **Partly installed 18:57.** Twenty-four attack frames extend reach about 54 mm; timing/smoothing and helmet sheen remain open. |
+| H-06 | Hoplites can climb walls via ladders, with an ascent animation and shield on the back; ordinary Pikemen remain unchanged. | **Open and active.** Ninety-six-frame art exists, but Pikeman lacks ladder permission/state; an exact-ID runtime route and live test are required. |
+| H-07 | Smoother, longer, less jerky spear thrusts and metal helmet sheen. | **Partly installed 18:57.** Twenty-four attack frames extend reach about 54 mm; author reports directional attacks work. Timing/smoothing and helmet sheen remain open; finish the helmet consistently in main, alert, rest and dig tracks. |
 | H-08 | Victory/cheer trigger and final action timing. | **Partly fixed in source.** Native-menu Cheer now calls the broader audition, but this DLL is not installed; unmapped stock victory frames and live timing remain. |
 
 ## Border Rider
