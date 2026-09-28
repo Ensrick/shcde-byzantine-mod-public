@@ -20,7 +20,8 @@ Sources, all read only (the .blend is opened and never saved):
   armour                         nordwar's lamellar armour without its helmet and mayconcorreia67's helmet, worn
                                  over his body in memory by art/varangian/gear/armour.py (wear_armour) from the same
                                  prepared folder, in place of the outfit's coat, plates, helmet and mail (ARMOUR: the
-                                 helmet with its mail aventail over his lower face, or without it)
+                                 helmet with its mail aventail over his lower face, A, or without it, B:
+                                 VARANGIAN_AVENTAIL=1 or 0, A when unset)
 Every frame is posed from the JSON rows (body bones, root and pelvis locations, digits) and the props'
 armature-space matrices, the way Sol's builders pose them (varangian_core_common.py: place_props; the deaths'
 blood from phase 20 at its armature-space place, the arrow in death B). The keyed actions in the .blend are
@@ -45,6 +46,7 @@ writes <root>/Varangian/<loadout>/button.png from each loadout's walk phase 0, f
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -66,9 +68,10 @@ INPUTS = ("art/varangian/Varangian_Core.blend", "art/varangian/data/walk.json", 
           "art/varangian/b3/data/danish_axe.json", "art/varangian/b3/data/sword_shield.json",
           "art/varangian/b3/data/one_hand_axe.json", "art/varangian/gear/gear_models.py",
           "art/varangian/gear/armour.py")
-# the armour he wears (armour.wear_armour): the prepared helmet's key, and its mail aventail on (the author's A: the
-# mail over his lower face) or off (B: his face and neck bare under the helmet)
-ARMOUR = {"helmet": "varangian_helmet", "aventail": True}
+# the armour he wears (armour.wear_armour): the prepared helmet's key, and its mail aventail on (A, the author's pick:
+# the helmet as modelled, the mail over his lower face) or off (B: his face and neck bare under the helmet), by the
+# environment's VARANGIAN_AVENTAIL=1 or 0 (A when unset; the identity renderer records it in each block's frames.json)
+ARMOUR = {"helmet": "varangian_helmet", "aventail": os.environ.get("VARANGIAN_AVENTAIL", "1") != "0"}
 # loadout: (action suffix, weapon prop key, (variant 0 attack, variant 1 attack))
 LOADOUTS = {
     "danish_axe": ("DanishAxe", "axe", ("Varangian_B3_Danish_Axe_Chop", "Varangian_B3_Danish_Axe_Cut")),

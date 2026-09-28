@@ -562,8 +562,9 @@ The lead: "Plan the full re-render so it can start the moment the author picks A
 pose fixes in that same re-render." Built on the branch `varangian-rerender` (its own worktree), so main's atlas
 inputs stay as they are until the pick.
 - **The armour on the atlas path:** `unit_varangian.Posing` wears the armour and the helmet (`armour.wear_armour`).
-  - `ARMOUR = {"helmet": "varangian_helmet", "aventail": True}` is A, the mail over his lower face; B is
-    `"aventail": False`. `armour.py` is an atlas input.
+  - `ARMOUR` holds the helmet and its aventail: A, the helmet as modelled with the mail over his lower face, the
+    author's pick and the default; B, without it, by the environment's `VARANGIAN_AVENTAIL=0`, which the identity
+    renderer records in each block's `frames.json`. `armour.py` is an atlas input.
   - The helmet's bands, guard and mail rings (430,000 of its 471,000 faces) stay out of the ground shadow; its
     bowl and coif cast it.
   - The reviews that show him before the armour, and `check_states.py`, take `Posing(wear=False)`.
@@ -624,8 +625,8 @@ inputs stay as they are until the pick.
   - Review: `review/arm_clearance_sheet.png` (`arm_review.py`, `arm_review_sheet.py`). Each changed phase is shown
     before and after, at facings 1 and 3, close and at game scale, in Cycles with the armour, as the atlas renders
     it.
-- **At the pick:**
-  1. Set `ARMOUR["aventail"]` (A True, B False) and merge the branch.
+- **At the pick** (the author picked A, 2026-09-27: "Make the fixes, get them ready"):
+  1. Merge the branch (B: render with `VARANGIAN_AVENTAIL=0`).
   2. In main, re-prepare the Danish axe (`prepare_gear.py danish_axe`, which sets the old file aside). The
      prepared files' images keep absolute paths, so it must be prepared where it is rendered.
   3. Render the 24 blocks (`render_identity_sprites.py --unit varangian`), then `build_identity.ps1` per loadout
