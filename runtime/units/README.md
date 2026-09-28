@@ -11,7 +11,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-28): version 0.1.27 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-28): version 0.1.28 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -161,8 +161,8 @@ How the clips are scheduled:
 
 The clips live in slots 2428-3195 of the Vanguard atlas, above the carrier's 2427. The loader
 accepts those slots for the Vanguard only. [IDLE_CLIPS.md](IDLE_CLIPS.md) has the slot layout,
-the splice rule for the animation and the rules for the atlas build. No clip frames exist yet, so
-the relaxed idle plays loop B as before.
+the splice rule for the animation and the rules for the atlas build. The installed look-2 Vanguard
+atlas carries all three clips; an atlas without them plays loop B as before.
 
 ### Vanguards do not dig or fill moats (src/VanguardMoatGuard.cs, src/MoatRule.cs)
 
@@ -195,6 +195,68 @@ simulation. Log lines:
 - the first time an order is withheld, `Vanguard: a dig moat order left N tagged Vanguard(s) of
   tribe T standing`;
 - if the sweep ever acts, `Vanguard: stopped moat work that bypassed the order check`.
+
+### The Icon Bearer's aura (src/IconBearerAura.cs, src/AuraRule.cs, src/FireDamageHook.cs, src/AuraRing.cs)
+
+The author: "Let's make the Icon Bearer's Aura make troops more resistant to Fire and Arrows, and
+give them a fairly large radious. If you could, have it show up like a circle when selected"
+(DESIGN.md at 92fcf88). The numbers are the lead's, each one named constant in `AuraRule`.
+
+- **Who.** Every unit of a tagged Icon Bearer's owner within 11 tiles of him, the Icon Bearers
+  included. In range of several Icon Bearers a unit still gets the bonus once. Singleplayer only;
+  his healing is unchanged.
+- **Radius: 11 tiles**, the Fire Thrower's own attack range: `gProjectileAttackRangeTiles[0x22]`
+  (RVA `0x2DA978`), which FUN_18019b630 tests as a circle (DEC:233931-233947). The stock Healer
+  heals within 4 tiles (FUN_18018de10, DEC:225243). The test uses fine positions (8 per tile,
+  `r_CurrentWorldPositionX/Y`): dx² + dy² <= 88², height ignored, as the native check.
+- **Arrows: 30% less.** Projectile types 1 (ArcherArrow) and 0x18 (the same bows shooting at a
+  spot): Archers, in towers too, Arabian Bows, Horse Archers, Heavy Camels and Hunters. Lit arrows
+  are these types. Crossbow bolts (7 and 0x19) are unchanged; `AuraRule.CrossbowBolts` adds them.
+- **Fire: 30% less**, in two parts:
+  - direct hits of fire weapons, through the projectile event: the fire ballista's bolt (type 0x14
+    with the word at +0xE4 = 1, DEC:228136-228138), and the Engineer's oil, embers and fire pots if
+    their hits reach the event [unverified];
+  - burns from standing in fire, through the plugin's own hook (below, config `AuraLowersBurns`).
+
+**Projectile hits.** The Script Extender detours the native projectile damage function FUN_180192750:
+`OnUnitTakeProjectileDamage` Pre, then the function, inside which `OnUnitTakeProjectileDamageEx`
+carries the final damage and writes its `Damage` back before the HP subtraction, then Post
+(BulkUnitDetours.cs:98-112, 1532-1554). The Ex event reads its unit and projectile IDs from stack
+slots that hold registers of the Script Extender's own entry detour [unverified], so the aura takes
+the IDs from the plain Pre event, the values the native function received, and counts how often Ex
+names others. It scales the current damage, so it multiplies with the Vanguard balance plugin's
+scaling in either order. Icon Bearer positions are read once per game tick (`GameTimeManagerAPI
+.OnTick`), not per hit; the tick and both events run on the engine thread.
+
+**Burns.** Every burn goes through one native routine, FUN_180192400 (the fire object's tick
+FUN_180099420 calls FUN_18009e030, which calls it for each unit on the burning tile). The Script
+Extender's hook there sets the amount per unit type and raises no event. `FireDamageHook` is a
+RedBird context hook of our own at RVA `0x1924DC`, the HP subtraction, where ECX is the final burn
+and RBX locates the unit (unit manager + 0x490 x ID). It lowers ECX for a unit in an aura. It does
+not overlap the Script Extender's patch at `0x1924B0`. It installs only when the fire routine's
+first 256 bytes hash as in CrusaderDE.dll FBCB9319 and the 17 bytes at the site are unpatched, and
+each burn's unit must resolve through `TryGetUnitById` to exactly the hooked record; otherwise
+burns stay stock.
+
+**The circle.** While an Icon Bearer is selected (`GameData.Instance.lastGameState`), a thin ring
+of his team colour at 35% opacity traces 11 tiles around his feet, one ring per selected Icon
+Bearer, following him. On the isometric grid it is an ellipse about 15.6 x 7.8 world units. The game
+draws the world row by row (ground at sortingOrder -20000 + 49 x row, units at + 8;
+TilemapManager.cs:209, GameMap.cs:1863), so the ring is cut at every tile edge and each piece
+drawn in its row at + 1: over the ground, under every unit. Pieces follow the tile heights and skip
+building tiles. Any failure turns only the circle off, with one log line.
+
+Config (`[IconBearer]` in `BepInEx\config\ByzantineUnits.cfg`): `Aura`, `AuraLowersBurns` and
+`AuraCircle`, all on by default. `AuraLowersBurns = false` leaves the fire hook out, so only direct
+fire-weapon hits are lowered.
+Log lines:
+- at startup, `Icon Bearer aura ready: radius 11 tiles (88 fine units, the Fire Thrower's attack
+  range); arrows 30% less, crossbow bolts unchanged; fire 30% less from fire-weapon hits; burns ...;
+  circle ...`;
+- the first time the ring is drawn, `Icon Bearer aura circle drawn for N selected Icon Bearer(s)`;
+- every 30 seconds while the counts change, `Icon Bearer aura so far: A arrow hits, F fire-weapon
+  hits and B burns lowered; N tagged Icon Bearer(s) on the map. Projectile hits seen: H; the SE's Ex
+  event named other IDs on M, U had no Pre frame.`
 
 ## How the identity route works
 
@@ -328,12 +390,19 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.27 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.28 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`
 with each clip's phases or `not in the atlas`, and `first relaxed idle clip '<clip>' drawn` the
 first time each clip plays.
+
+The Icon Bearer's aura, a short test: place two equal groups of your own troops (say ten Spearmen
+each) and an enemy group of archers that can shoot both. Put an Icon Bearer beside one group, more
+than 11 tiles from the other. Select him: a faint ring of his colour should circle the first group.
+Under the same arrows, that group should lose health visibly slower. For fire, light a pitch ditch
+under both groups. The log's `Icon Bearer aura so far:` line counts the lowered arrow hits and
+burns.
 
 ## Not verified yet
 
@@ -344,6 +413,8 @@ Expansion mod's tests showed surviving an editor save and reload; whether a game
 map keeps them is unknown. If it renumbers them, other units of the same carrier type could show
 our art, so check that only the units placed with our buttons do. The Varangian voice has not been
 heard in game: which moments speak, the volume, and that ordinary Swordsmen stay native. The Vanguard's
-relaxed-idle clips have no frames yet; their schedule is proved only in the offline simulation. The offline
+relaxed-idle clips have not been seen in game; their schedule is proved only in the offline simulation. The Icon
+Bearer's aura has not run in game: the damage it lowers, the fire hook, and whether the ring shows, where and
+under what. The offline
 checks prove only the catalog, the save format, the game and Script Extender members, the built DLL's
 references, the atlases and the voice route's tables and pack.

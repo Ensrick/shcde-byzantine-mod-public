@@ -1,5 +1,48 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.28 (2026-09-28)
+
+- **The Icon Bearer's aura** (the author: "make the Icon Bearer's Aura make troops more resistant to
+  Fire and Arrows, and give them a fairly large radious"; DESIGN.md 92fcf88; the lead's values, each
+  one constant in `src/AuraRule.cs`).
+  - Every unit of a tagged Icon Bearer's owner within **11 tiles** of him, the Icon Bearers included,
+    takes **30% less damage from arrows** and **30% less from fire**, once however many Icon Bearers
+    are in range. Singleplayer only; his healing is unchanged.
+  - 11 tiles is the Fire Thrower's attack range (`gProjectileAttackRangeTiles[0x22]`, RVA 0x2DA978;
+    a circle in FUN_18019b630, DEC:233931-233947). The stock Healer heals within 4 (FUN_18018de10,
+    DEC:225243). The test is a circle on fine positions, 88 units, height ignored.
+  - Arrows: projectile types 1 and 0x18, all bow shooters. Crossbow bolts stay unchanged.
+  - Fire-weapon hits (the fire ballista's bolt, type 0x14 with +0xE4 = 1; oil, embers and pots if
+    they reach the event) go through the Script Extender's projectile damage event
+    (`src/IconBearerAura.cs`). It takes the victim and projectile IDs from the plain Pre event, the
+    values the native function received, because the Ex event reads them from stack slots
+    [unverified], and it logs how often the two disagree.
+  - Burns from standing in fire go through one native routine that no event reaches. A RedBird context
+    hook of our own at RVA 0x1924DC, the HP subtraction in FUN_180192400, lowers ECX, the burn
+    (`src/FireDamageHook.cs`; config `AuraLowersBurns`, on by default: the lead's approval, tracker
+    655ec78). It installs only when the routine's bytes hash as in CrusaderDE.dll FBCB9319 and the
+    site is unpatched. Each burn's unit must resolve through `TryGetUnitById` to the hooked record.
+    Otherwise burns stay stock.
+  - Icon Bearer positions are read once per game tick. Every 30 s while they change, the log counts
+    the arrow hits, fire-weapon hits and burns lowered.
+- **The aura circle** (`src/AuraRing.cs`, `src/RingGeometry.cs`): while an Icon Bearer is selected, a
+  thin ring of his team colour at 35% opacity traces the 11 tiles around him and follows him.
+  - It is cut at every tile edge and each piece drawn in its tile row just above the ground
+    (sortingOrder -20000 + 49 x row + 1): over the ground, under the units.
+  - It follows the tile heights and skips building tiles.
+  - `UnitsDriver` gained a LateUpdate so it draws after the game moves the units.
+  - Config `AuraCircle`.
+- `UnitPlacement.CollectIconBearers`: the tick's list of live exact-tagged Icon Bearers.
+- New references: RedBird 1.5.0 (Abstractions, Core, X64, Backends.NativeX64), Iced and
+  Microsoft.Extensions.Logging.Abstractions, all from the Script Extender's folder.
+- Checks: the aura's numbers, circle test, rounding, hit types, owner and no-stacking rules; the
+  circle's grid mapping, its cuts at tile edges and its 15.6 x 7.8 ellipse; the fire site's hash,
+  bytes and uniqueness in the installed CrusaderDE.dll, clear of the Script Extender's own patch; and
+  every Script Extender and game member the aura uses.
+- README: the aura section and test; the Vanguard idle-clip note now says the installed atlas has
+  the clips.
+- Also since 0.1.27 in the exported sources: 5f0c3f1, the record of the 0.1.27 install.
+
 ## 0.1.27 (2026-09-28)
 
 - **The full install after tonight's art.** The game has run "0.1.23" (a77b4e4) since 17:51, with

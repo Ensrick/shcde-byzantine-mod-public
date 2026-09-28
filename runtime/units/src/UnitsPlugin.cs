@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.27";
+        public const string Version = "0.1.28";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -39,6 +39,10 @@ namespace ByzantineUnits
         private static UnitPlacement placement;
         private static ArmorOrderAudioRuntime armorOrders;
         private static VanguardMoatGuard moatGuard;
+        private static IconBearerAura aura;
+        private static FireDamageHook fireHook;
+        private static AuraRing auraRing;
+        private static bool auraEnabled, auraBurns, auraCircle;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
         private static int garrisonRetryTicks;
@@ -58,6 +62,15 @@ namespace ByzantineUnits
                     "are affected; takes effect at the next game start.");
                 if (entry.Value) enabledUnits.Add(variant.Unit);
             }
+            auraEnabled = Config.Bind("IconBearer", "Aura", true,
+                $"Units of an Icon Bearer's owner within {AuraRule.RadiusTiles} tiles of him take {100 - AuraRule.ArrowDamagePercent}% less " +
+                $"damage from arrows and {100 - AuraRule.FireDamagePercent}% less from fire. Singleplayer only. Takes effect at the next game start.").Value;
+            auraBurns = Config.Bind("IconBearer", "AuraLowersBurns", FireBurnsDefault,
+                "The aura also lowers burns from standing in fire (pitch, burning ground, flames of Fire Throwers and Fire Siphoners), " +
+                "through this plugin's own hook in the native fire routine (RVA 0x1924DC). false = only direct hits of fire weapons " +
+                "are lowered. Takes effect at the next game start.").Value;
+            auraCircle = Config.Bind("IconBearer", "AuraCircle", true,
+                "Draw a faint ring on the ground around each selected Icon Bearer, the size of his aura. Takes effect at the next game start.").Value;
             if (!master.Value)
             {
                 log.LogInfo("Byzantine units switched off in the config; no buttons, every unit keeps its stock sprites.");
@@ -186,6 +199,9 @@ namespace ByzantineUnits
                 // The Vanguard does not dig or fill moats (MoatRule); a gameplay rule, so art or no art.
                 try { moatGuard = new VanguardMoatGuard(logSource, placement); }
                 catch (Exception ex) { logSource.LogWarning("Vanguard moat rule unavailable; tagged Vanguards can dig. " + ex); }
+                // The Icon Bearer's aura (AuraRule); a gameplay rule, so art or no art.
+                if (auraEnabled) StartAura(logSource, libraryHandle, originalImage);
+                else logSource.LogInfo("Icon Bearer aura switched off in the config; units take stock damage.");
                 // Last, so a failed start never leaves it registered. Only while a Varangian atlas is
                 // live, never in batch mode; ByzantinePreview's speech route plays it.
                 if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:varangian"))
@@ -211,6 +227,7 @@ namespace ByzantineUnits
                 armorOrders = null;
                 moatGuard?.Dispose();
                 moatGuard = null;
+                StopAura();
                 placement?.Dispose();
                 placement = null;
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
@@ -232,7 +249,7 @@ namespace ByzantineUnits
                         garrisonRetryTicks = 0;
                         TryAttachGarrisonReceipts();
                     }
-                });
+                }, () => auraRing?.LateTick());
             }
             catch (Exception ex)
             {
@@ -240,6 +257,59 @@ namespace ByzantineUnits
                 armorOrders = null;
                 logSource.LogError("Byzantine editor buttons could not start; tagged units keep their art. " + ex);
             }
+        }
+
+        /// <summary>
+        /// The default of AuraLowersBurns: the aura's own native hook in the fire routine
+        /// (FireDamageHook) is on for a new config file (the lead's approval, tracker 655ec78).
+        /// </summary>
+        private const bool FireBurnsDefault = true;
+
+        private static void StartAura(ManualLogSource logSource, IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
+        {
+            try
+            {
+                aura = new IconBearerAura(logSource, placement);
+                string burns = "off in the config, so fire-weapon hits only";
+                if (auraBurns)
+                {
+                    try
+                    {
+                        fireHook = new FireDamageHook(logSource, aura, libraryHandle, originalImage);
+                        burns = $"lowered too, through the plugin's hook at 0x{FireDamageHook.SiteRva:X}";
+                    }
+                    catch (Exception ex) { burns = "stock, the fire hook is unavailable (" + ex.Message + ")"; }
+                }
+                string circle = "off in the config";
+                if (auraCircle && !Application.isBatchMode)
+                {
+                    try
+                    {
+                        auraRing = new AuraRing(logSource, placement);
+                        circle = "available, drawn while an Icon Bearer is selected";
+                    }
+                    catch (Exception ex) { circle = "unavailable (" + ex.Message + ")"; }
+                }
+                logSource.LogInfo($"Icon Bearer aura ready: radius {AuraRule.RadiusTiles} tiles ({AuraRule.RadiusFine} fine units, " +
+                    $"the Fire Thrower's attack range); arrows {100 - AuraRule.ArrowDamagePercent}% less" +
+                    (AuraRule.CrossbowBolts ? ", crossbow bolts too" : ", crossbow bolts unchanged") +
+                    $"; fire {100 - AuraRule.FireDamagePercent}% less from fire-weapon hits; burns {burns}; circle {circle}. " +
+                    "Singleplayer only; his healing is unchanged.");
+            }
+            catch (Exception ex)
+            {
+                StopAura();
+                logSource.LogWarning("Icon Bearer aura unavailable; units take stock damage. " + ex);
+            }
+        }
+
+        private static void StopAura()
+        {
+            fireHook?.Dispose();
+            fireHook = null;
+            aura?.Dispose();
+            aura = null;
+            auraRing = null; // Unity objects are made on first draw; none exist before the driver runs.
         }
 
         private static void TryAttachGarrisonReceipts()

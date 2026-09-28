@@ -10,12 +10,13 @@ namespace ByzantineUnits
     /// </summary>
     public sealed class UnitsDriver : MonoBehaviour
     {
-        private static Action tick;
+        private static Action tick, lateTick;
         private static GameObject host;
 
-        internal static void Run(Action perFrame)
+        internal static void Run(Action perFrame, Action perLateFrame = null)
         {
             tick = perFrame;
+            lateTick = perLateFrame;
             if (host != null) return;
             host = new GameObject("ByzantineUnits.Driver") { hideFlags = HideFlags.HideAndDontSave };
             DontDestroyOnLoad(host);
@@ -23,5 +24,8 @@ namespace ByzantineUnits
         }
 
         private void Update() => tick?.Invoke();
+
+        // After every Update, so the game has moved its units for this frame (the aura circle).
+        private void LateUpdate() => lateTick?.Invoke();
     }
 }

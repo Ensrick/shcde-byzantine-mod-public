@@ -50,6 +50,10 @@ internal static class Program
         CheckSlotRemap();
         CheckRelaxedIdle();
         CheckMoatRule(units);
+        CheckAuraRule();
+        CheckRingGeometry();
+        CheckAuraSources(units);
+        CheckFireSite(game, units);
         CheckCataphractWeaponSlots();
         CheckEditorCheer();
         CheckSeparation(units);
@@ -635,6 +639,195 @@ internal static class Program
             "Vanguard moat rule: installed with the identity route, swept each frame, removed on a failed start");
     }
 
+    // The Icon Bearer's aura (AuraRule, IconBearerAura, FireDamageHook, AuraRing).
+    private static void CheckAuraRule()
+    {
+        Report(AuraRule.RadiusTiles == 11 && AuraRule.FinePerTile == 8 && AuraRule.RadiusFine == 88 &&
+               AuraRule.ArrowDamagePercent == 70 && AuraRule.FireDamagePercent == 70 && !AuraRule.CrossbowBolts,
+            "Icon Bearer aura: 11 tiles (88 fine units, the Fire Thrower's attack range), arrows and fire 30% less, bolts unchanged");
+        Report(AuraRule.InRange(88, 0) && AuraRule.InRange(0, -88) && !AuraRule.InRange(89, 0) &&
+               AuraRule.InRange(62, 62) && !AuraRule.InRange(63, 63) && AuraRule.InRange(-52, 70) && !AuraRule.InRange(-53, 71),
+            "Icon Bearer aura: a circle on fine positions (88 in, 89 out; 62,62 in, 63,63 out), as the native range check");
+        Report(AuraRule.Scale(100, 70) == 70 && AuraRule.Scale(10, 70) == 7 && AuraRule.Scale(3, 70) == 2 &&
+               AuraRule.Scale(1, 70) == 1 && AuraRule.Scale(0, 70) == 0 && AuraRule.Scale(-5, 70) == -5 &&
+               AuraRule.Scale(int.MaxValue, 70) == (int)(((long)int.MaxValue * 70 + 50) / 100) &&
+               AuraRule.Scale(50, 100) == 50,
+            "Icon Bearer aura: a hit is rounded to nearest, never below 1, never above itself; 0 and negative hits stay");
+        var expected = new Dictionary<int, AuraHit>
+        {
+            [0x01] = AuraHit.Arrow, [0x18] = AuraHit.Arrow, [0x07] = AuraHit.Bolt, [0x19] = AuraHit.Bolt,
+            [0x08] = AuraHit.Fire, [0x09] = AuraHit.Fire, [0x20] = AuraHit.Fire, [0x24] = AuraHit.Fire, [0x25] = AuraHit.Fire,
+        };
+        bool classes = AuraRule.Classify(0x14, 1) == AuraHit.Fire && AuraRule.Classify(0x14, 0) == AuraHit.None;
+        for (int type = 0; type <= 0x40; type++)
+            if (type != 0x14)
+                classes &= AuraRule.Classify(type, 0) == (expected.TryGetValue(type, out AuraHit hit) ? hit : AuraHit.None) &&
+                           AuraRule.Classify(type, 1) == AuraRule.Classify(type, 0);
+        Report(classes, "Icon Bearer aura: arrows are types 1 and 0x18, bolts 7 and 0x19, fire the fire ballista (0x14 with " +
+            "+0xE4 = 1), oil, fire objects, embers and pots; a plain ballista, stones, rocks and lances are unchanged");
+        Report(AuraRule.PercentFor(AuraHit.Arrow) == 70 && AuraRule.PercentFor(AuraHit.Fire) == 70 &&
+               AuraRule.PercentFor(AuraHit.Bolt) == 100 && AuraRule.PercentFor(AuraHit.None) == 100,
+            "Icon Bearer aura: arrows and fire take 70% of the hit, bolts and everything else 100%");
+        var sources = new[] { new AuraSource(1, 1000, 1000), new AuraSource(1, 1060, 1000), new AuraSource(2, 2000, 2000) };
+        Report(AuraRule.Covers(sources, 1, 1000 + 88, 1000) && AuraRule.Covers(sources, 1, 1060 + 88, 1000) &&
+               !AuraRule.Covers(sources, 1, 1060 + 89, 1000) && !AuraRule.Covers(sources, 2, 1000, 1000) &&
+               AuraRule.Covers(sources, 2, 2000, 2088) && !AuraRule.Covers(sources, 3, 2000, 2000) &&
+               !AuraRule.Covers(null, 1, 1000, 1000) && !AuraRule.Covers(new AuraSource[0], 1, 1000, 1000),
+            "Icon Bearer aura: only the Icon Bearer's own player's units, within any of his Icon Bearers, the bearer included");
+        int twice = AuraRule.Covers(sources, 1, 1030, 1000) ? AuraRule.Scale(100, AuraRule.ArrowDamagePercent) : 100;
+        Report(twice == 70, "Icon Bearer aura: in range of two Icon Bearers a unit still takes 70%, not 49% (no stacking)");
+    }
+
+    private static void CheckRingGeometry()
+    {
+        bool mapping = true;
+        for (int x = -3; x <= 3; x++)
+            for (int y = -3; y <= 3; y++)
+            {
+                // A cell centre is Grid.CellToWorld(x, y) + (0, 0.25) (MainControls.getCellCentre).
+                mapping &= Near(RingGeometry.WorldX(x + 0.5, y + 0.5), (x - y) / 2.0) &&
+                           Near(RingGeometry.WorldY(x + 0.5, y + 0.5), (x + y) / 4.0 + 0.25);
+                RingGeometry.ToCell(RingGeometry.WorldX(x + 0.3, y + 0.8), RingGeometry.WorldY(x + 0.3, y + 0.8), out double u, out double v);
+                mapping &= Near(u, x + 0.3) && Near(v, y + 0.8);
+            }
+        mapping &= Near(RingGeometry.WorldX(1, 0), 0.5) && Near(RingGeometry.WorldY(1, 0), 0.25) &&
+                   Near(RingGeometry.WorldX(0, 1), -0.5) && Near(RingGeometry.WorldY(0, 1), 0.25);
+        Report(mapping, "Aura circle: cell to world is ((u - v) / 2, (u + v) / 4), a cell centre is the game's cell centre, and back");
+
+        var pieces = new List<RingGeometry.Piece>();
+        double u0 = 150.37, v0 = 221.81, r = AuraRule.RadiusTiles;
+        RingGeometry.Build(u0, v0, r, 256, pieces);
+        bool inCells = pieces.Count > 256, joined = true, onCircle = true;
+        double minX = double.MaxValue, maxX = double.MinValue, minY = double.MaxValue, maxY = double.MinValue;
+        var cells = new HashSet<(int, int)>();
+        for (int i = 0; i < pieces.Count; i++)
+        {
+            RingGeometry.Piece p = pieces[i];
+            const double e = 1e-9;
+            inCells &= p.U0 >= p.CellX - e && p.U0 <= p.CellX + 1 + e && p.U1 >= p.CellX - e && p.U1 <= p.CellX + 1 + e &&
+                       p.V0 >= p.CellY - e && p.V0 <= p.CellY + 1 + e && p.V1 >= p.CellY - e && p.V1 <= p.CellY + 1 + e;
+            RingGeometry.Piece next = pieces[(i + 1) % pieces.Count];
+            joined &= Near(p.U1, next.U0) && Near(p.V1, next.V0);
+            double d = Math.Sqrt((p.U0 - u0) * (p.U0 - u0) + (p.V0 - v0) * (p.V0 - v0));
+            onCircle &= d <= r + 1e-9 && d >= r * Math.Cos(Math.PI / 256) - 1e-9;
+            double x = RingGeometry.WorldX(p.U0, p.V0) - RingGeometry.WorldX(u0, v0);
+            double y = RingGeometry.WorldY(p.U0, p.V0) - RingGeometry.WorldY(u0, v0);
+            minX = Math.Min(minX, x); maxX = Math.Max(maxX, x); minY = Math.Min(minY, y); maxY = Math.Max(maxY, y);
+            cells.Add((p.CellX, p.CellY));
+        }
+        Report(inCells && joined && onCircle,
+            $"Aura circle: {pieces.Count} pieces, each inside one cell (cut at every tile edge), end to end, on the {r}-tile circle");
+        double half = r * Math.Sqrt(2) / 2;
+        Report(Math.Abs(maxX - half) < 0.01 && Math.Abs(minX + half) < 0.01 && Math.Abs(maxY - half / 2) < 0.01 && Math.Abs(minY + half / 2) < 0.01,
+            $"Aura circle: on screen an ellipse {2 * half:0.00} x {half:0.00} world units for {r} tiles (x {minX:0.00}..{maxX:0.00}, y {minY:0.00}..{maxY:0.00})");
+        Report(cells.Count >= 4 * (int)r && cells.Count <= 8 * ((int)r + 1),
+            $"Aura circle: crosses {cells.Count} cells, the tiles along an {r}-tile circle");
+    }
+
+    private static bool Near(double a, double b) => Math.Abs(a - b) < 1e-9;
+
+    private static void CheckAuraSources(string units)
+    {
+        string aura = File.ReadAllText(Path.Combine(units, "src", "IconBearerAura.cs"));
+        string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
+        string ring = File.ReadAllText(Path.Combine(units, "src", "AuraRing.cs"));
+        string placement = File.ReadAllText(Path.Combine(units, "src", "UnitPlacement.cs"));
+        string plugin = File.ReadAllText(Path.Combine(units, "src", "UnitsPlugin.cs"));
+        string driver = File.ReadAllText(Path.Combine(units, "src", "UnitsDriver.cs"));
+        Report(aura.Contains("UnitR3EventHooks.OnUnitTakeProjectileDamage.Observable.Subscribe(OnHitFrame)") &&
+               aura.Contains("UnitR3EventHooks.OnUnitTakeProjectileDamageEx.Observable.Subscribe(OnHitDamage)") &&
+               aura.Contains("frame = args.Phase == EventHookPhase.Pre ? args : null;") &&
+               aura.Contains("int victim = current.AttackedUnitId, projectileId = current.ProjectileId;") &&
+               aura.Contains("if (args.AttackedUnitId != victim || args.ProjectileId != projectileId) idMismatches++;") &&
+               aura.Contains("args.Damage = AuraRule.Scale(args.Damage, percent);"),
+            "Icon Bearer aura: a projectile hit is judged by the IDs the native function received (the plain Pre event), " +
+            "and only the Ex event's Damage is scaled; disagreeing Ex IDs are counted");
+        Report(aura.Contains("return !GameNetworkAPI.IsMultiplayerGame();") &&
+               Regex.Matches(aura, @"!Enabled").Count >= 2 && aura.Contains("if (disposed || !placement.IsReady) return false;"),
+            "Icon Bearer aura: off in multiplayer and until the exact-ID save route is ready");
+        Report(Regex.Matches(aura, @"catch \(Exception ex\)").Count >= 3 &&
+               aura.Contains("GameTimeManagerAPI.Instance.OnTick += tickHandler;") &&
+               aura.Contains("GameTimeManagerAPI.Instance.OnTick -= tickHandler;"),
+            "Icon Bearer aura: no exception reaches the native damage or tick code; the tick handler is removed on dispose");
+        Report(placement.Contains("internal unsafe void CollectIconBearers(List<AuraSource> into)") &&
+               placement.Contains("!identities.TryGet((int)unit.r_GlobalId, out UnitVariant variant) ||") &&
+               placement.Contains("!ReferenceEquals(variant, IconBearer)) continue;") &&
+               placement.Contains("(int)unit.r_UnitChimp != IconBearer.Chimp || unit.r_AliveState != AliveState.IsAlive ||"),
+            "Icon Bearer aura: sources are live units whose exact global ID is tagged as an Icon Bearer and that are still his carrier");
+        Report(hook.Contains("if (hash != FunctionSha256)") && hook.Contains("if (!live.SequenceEqual(SiteBytes))") &&
+               hook.Contains("(ulong)unit != record + UnitArrayOffset) { rejected++; return; }") &&
+               hook.Contains("FailureMode = TransactionFailureMode.RollbackAndThrow,") &&
+               hook.Contains("Registers = X64SmartCPUContextRegs.Volatile | X64SmartCPUContextRegs.RBX,") &&
+               hook.Contains("HookTarget.FromRva(SiteRva)") && hook.Contains("registers->RCX = (uint)scaled;"),
+            "Aura fire hook: the fire routine's bytes and the unpatched site are checked first, each burn's unit must resolve " +
+            "through TryGetUnitById to the hooked record, and only ECX, this burn, is changed");
+        Report(ring.Contains("RowBase + RowStride * tile.row + GroundSlot") && ring.Contains("RowBase = -20000, RowStride = 49, GroundSlot = 1") &&
+               ring.Contains("tile == null || tile.buildingHeight > 0f") && ring.Contains("failed = true;"),
+            "Aura circle: each piece in its tile row's ground slot (-20000 + 49 x row + 1, under that row's units), never on buildings; " +
+            "any failure turns only the circle off");
+        Report(plugin.Contains("if (auraEnabled) StartAura(logSource, libraryHandle, originalImage);") &&
+               plugin.Contains("fireHook = new FireDamageHook(logSource, aura, libraryHandle, originalImage);") &&
+               Regex.Matches(plugin, @"StopAura\(\);").Count == 2 && plugin.Contains("}, () => auraRing?.LateTick());") &&
+               driver.Contains("private void LateUpdate() => lateTick?.Invoke();"),
+            "Icon Bearer aura: started with the identity route, removed on a failed start, the circle drawn after the game's Update");
+    }
+
+    /// <summary>The fire hook's guard values against the installed CrusaderDE.dll (FireDamageHook).</summary>
+    private static void CheckFireSite(string game, string units)
+    {
+        string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
+        Match hash = Regex.Match(hook, "FunctionSha256 = \"([0-9a-f]{64})\"");
+        Match rvas = Regex.Match(hook, @"FunctionRva = 0x([0-9A-F]+), SiteRva = 0x([0-9A-F]+), UnitManagerRva = 0x([0-9A-F]+);");
+        Match bytes = Regex.Match(hook, @"SiteBytes =\s*\{(.*?)\};", RegexOptions.Singleline);
+        string dll = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll");
+        if (!hash.Success || !rvas.Success || !bytes.Success || !File.Exists(dll))
+        {
+            Fail("Aura fire hook: guard values or CrusaderDE.dll not found");
+            return;
+        }
+        byte[] site = Regex.Matches(Regex.Replace(bytes.Groups[1].Value, @"//[^\n]*", ""), @"0x([0-9A-F]{2})")
+            .Select(m => Convert.ToByte(m.Groups[1].Value, 16)).ToArray();
+        int functionRva = Convert.ToInt32(rvas.Groups[1].Value, 16), siteRva = Convert.ToInt32(rvas.Groups[2].Value, 16);
+        byte[] file = File.ReadAllBytes(dll);
+        string dllHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(file));
+        Console.WriteLine($"INFO CrusaderDE.dll SHA-256 {dllHash}");
+        int pe = BitConverter.ToInt32(file, 0x3C);
+        int sections = BitConverter.ToUInt16(file, pe + 6), optional = BitConverter.ToUInt16(file, pe + 20);
+        int text = -1, textVa = 0, textRaw = 0, textSize = 0;
+        for (int i = 0; i < sections; i++)
+        {
+            int at = pe + 24 + optional + 40 * i;
+            if (Encoding.ASCII.GetString(file, at, 8).TrimEnd('\0') != ".text") continue;
+            text = i;
+            textVa = BitConverter.ToInt32(file, at + 12);
+            textSize = BitConverter.ToInt32(file, at + 16);
+            textRaw = BitConverter.ToInt32(file, at + 20);
+        }
+        if (text < 0) { Fail("Aura fire hook: no .text section in CrusaderDE.dll"); return; }
+        byte[] function = file.Skip(textRaw + functionRva - textVa).Take(256).ToArray();
+        string functionHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(function)).ToLowerInvariant();
+        byte[] live = file.Skip(textRaw + siteRva - textVa).Take(site.Length).ToArray();
+        byte[] body = file.Skip(textRaw).Take(textSize).ToArray();
+        int Count(byte[] needle)
+        {
+            int n = 0;
+            for (int i = 0; i + needle.Length <= body.Length; i++)
+                if (body.AsSpan(i, needle.Length).SequenceEqual(needle)) n++;
+            return n;
+        }
+        byte[] seSite = { 0x41, 0x8B, 0xC8, 0xD1, 0xE9 };
+        int seRva = -1;
+        for (int i = 0; i + seSite.Length <= body.Length; i++)
+            if (body.AsSpan(i, seSite.Length).SequenceEqual(seSite)) { seRva = textVa + i; break; }
+        Report(functionHash == hash.Groups[1].Value,
+            $"Aura fire hook: the fire routine's first 256 bytes at RVA 0x{functionRva:X} hash as the hook expects ({functionHash[..12]}...)");
+        Report(site.Length == 17 && live.SequenceEqual(site) && Count(site) == 1,
+            $"Aura fire hook: RVA 0x{siteRva:X} holds the HP subtraction ({BitConverter.ToString(site)}), once in .text");
+        Report(Count(seSite) == 1 && seRva >= functionRva && seRva + 14 <= siteRva,
+            $"Aura fire hook: the Script Extender's fire hook pattern (41 8B C8 D1 E9) is at RVA 0x{seRva:X}, once, and its 14-byte " +
+            "patch ends before our site");
+    }
+
     private static bool Rejects(byte[] data)
     {
         try { new UnitIdentities().Load(data); return false; }
@@ -758,6 +951,45 @@ internal static class Program
                orders.TryGetValue("MoveHerePosition", out long move) && move == MoatRule.NoMoatCommand,
             $"SHCDESE: TribeAICommand.DigMoatTileId = {MoatRule.DigCommand} and MoveHerePosition = {MoatRule.NoMoatCommand}");
 
+        // The Icon Bearer's aura (IconBearerAura, FireDamageHook).
+        foreach (string name in new[] { "OnUnitTakeProjectileDamage", "OnUnitTakeProjectileDamageEx" })
+            Report(se.HasField(hooks, name, true), $"SHCDESE: UnitR3EventHooks.{name}");
+        Report(Members(se, se.FindType("SHCDESE.EventAPI.Units", "UnitTakeDamageByProjectileEventArgs"))
+                   .IsSupersetOf(new[] { "AttackedUnitId", "ProjectileId", "Phase" }) &&
+               Members(se, se.FindType("SHCDESE.EventAPI.Units", "UnitTakeDamageByProjectileExEventArgs"))
+                   .IsSupersetOf(new[] { "AttackedUnitId", "ProjectileId", "Damage", "Phase" }),
+            "SHCDESE: the projectile damage args (AttackedUnitId, ProjectileId; Ex also Damage)");
+        TypeDefinition loader = se.FindType("SHCDESE.EventAPI", "MapLoaderR3EventHooks");
+        Report(new[] { "OnUnloadMap", "OnLoadMap", "OnLoadSave", "OnStartMap" }.All(n => se.HasField(loader, n, true)),
+            "SHCDESE: MapLoaderR3EventHooks.OnUnloadMap, OnLoadMap, OnLoadSave and OnStartMap");
+        Report(Members(se, se.FindType("SHCDESE.API", "GameTimeManagerAPI")).Contains("OnTick"),
+            "SHCDESE: GameTimeManagerAPI.OnTick");
+        Report(Members(se, se.FindType("SHCDESE.API", "GameProjectileManagerAPI")).IsSupersetOf(new[] { "TryGetProjectileById", "IsValidId" }),
+            "SHCDESE: GameProjectileManagerAPI.TryGetProjectileById and IsValidId");
+        TypeDefinition projectile = se.FindType("SHCDESE.Interop", "GameProjectile");
+        Report(se.HasField(projectile, "r_ProjectileType", false) && se.HasField(projectile, "N0000545F", false),
+            "SHCDESE: GameProjectile.r_ProjectileType and N0000545F (+0xE4, the fire ballista's word)");
+        TypeDefinition unitType = se.FindType("SHCDESE.Interop", "GameUnit");
+        Report(new[] { "r_CurrentWorldPositionX", "r_CurrentWorldPositionY", "r_ControllableForPlayerId", "N00000569", "r_AliveState" }
+                .All(n => se.HasField(unitType, n, false)),
+            "SHCDESE: GameUnit fine position, owner bytes and alive state");
+        Dictionary<string, long> slots = se.EnumValues("SHCDESE.Interop", "GameUnitManager");
+        Report(slots.TryGetValue("FirstLiveUnitId", out long firstId) && firstId == 1 &&
+               slots.TryGetValue("LastLiveUnitId", out long lastId) && lastId == 9999 &&
+               slots.TryGetValue("UnitRecordByteSize", out long record) && record == 0x490,
+            "SHCDESE: GameUnitManager unit IDs 1-9999, records of 0x490 bytes (the fire hook's unit arithmetic)");
+        Dictionary<string, long> types = se.EnumValues("SHCDESE.Interop.Enums", "ProjectileType");
+        var named = new Dictionary<string, int>
+        {
+            ["ArcherArrow"] = AuraRule.ArcherArrow, ["UnkMissile24"] = AuraRule.BowMissile,
+            ["CrossbowBolt"] = AuraRule.CrossbowBolt, ["Brazier2"] = AuraRule.BoltMissile,
+            ["BallistaBolt"] = AuraRule.BallistaBolt, ["EngineerLava"] = AuraRule.EngineerLava,
+            ["StaticFire"] = AuraRule.StaticFire, ["RockChipsFire1"] = AuraRule.RockChipsFire,
+            ["GrenadierGrenade"] = AuraRule.GrenadierGrenade, ["ArabBallistaBolt"] = AuraRule.ArabBallistaBolt,
+        };
+        Report(named.All(p => types.TryGetValue(p.Key, out long v) && v == p.Value),
+            "SHCDESE: ProjectileType values the aura sorts (" + string.Join(", ", named.Select(p => $"{p.Key} {p.Value:X2}")) + ")");
+
         Dictionary<string, long> gm = se.EnumValues("SHCDESE.Interop", "GM");
         Dictionary<string, long> chimps = se.EnumValues("SHCDESE.Interop", "eChimps");
         foreach (UnitVariant v in UnitCatalog.Variants.Where(x => x.Loadout == null || x.Loadout == UnitCatalog.DanishAxe))
@@ -787,6 +1019,27 @@ internal static class Program
         Report(csharp.HasField(map, "mouseCursorGO", false) && csharp.HasField(map, "mouseCursorGO2", false),
             "Assembly-CSharp: GameMap.mouseCursorGO and mouseCursorGO2 (editor cursor renderers, read by reflection)");
 
+        // The aura circle (AuraRing).
+        Report(csharp.HasField(map, "chimps", false) && csharp.HasField(map, "instance", true) &&
+               Members(csharp, map).IsSupersetOf(new[] { "getMapTile", "getPivotOffset" }),
+            "Assembly-CSharp: GameMap.instance, chimps (read by reflection), getMapTile and getPivotOffset (read by reflection)");
+        ExpectMethod(csharp, "", "GameMap", "getMapTile", false, "GameMapTile(int,int)");
+        TypeDefinition tile = csharp.FindType("", "GameMapTile");
+        Report(new[] { "row", "height", "buildingHeight" }.All(n => csharp.HasField(tile, n, false)),
+            "Assembly-CSharp: GameMapTile.row, height and buildingHeight");
+        Report(csharp.HasField(csharp.FindType("", "Chimp"), "position", false) &&
+               csharp.HasField(csharp.FindType("", "Chimp"), "yOffset1", false) &&
+               new[] { "sprRenderer", "mapX", "mapY" }.All(n => csharp.HasField(csharp.FindType("", "GameSprite"), n, false)),
+            "Assembly-CSharp: Chimp.position and yOffset1, GameSprite.sprRenderer, mapX and mapY");
+        TypeDefinition play = csharp.FindType("", "EngineInterface/PlayState");
+        Report(new[] { "numSelectedChimps", "selectedChimps", "selectedChimpTypes" }.All(n => csharp.HasField(play, n, false)) &&
+               Members(csharp, csharp.FindType("", "GameData")).IsSupersetOf(new[] { "Instance", "lastGameState" }),
+            "Assembly-CSharp: GameData.Instance.lastGameState and the PlayState selection arrays");
+        TypeDefinition zoom = csharp.FindType("", "PerfectPixelWithZoom");
+        Report(csharp.HasField(zoom, "instance", true) && Members(csharp, zoom).Contains("getZoom") &&
+               csharp.HasField(csharp.FindType("", "spriteLoader"), "plainMaterials", false),
+            "Assembly-CSharp: PerfectPixelWithZoom.instance.getZoom and spriteLoader.plainMaterials");
+
         Dictionary<string, long> mappers = csharp.EnumValues("", "Enums/eMappers");
         Dictionary<string, long> chimps = csharp.EnumValues("", "Enums/eChimps");
         Dictionary<string, long> gm = csharp.EnumValues("", "Enums/GM");
@@ -805,6 +1058,21 @@ internal static class Program
             Report(matches, $"Assembly-CSharp: addGMFile({v.File.MaxSlot}, \"{v.File.Name}\", {v.File.Gm}) registers slots 0-{v.File.MaxSlot}" +
                 (matches || call == null ? "" : " (found: " + string.Join(", ", call) + ")"));
         }
+    }
+
+    /// <summary>The names of a type's fields, properties, methods and events.</summary>
+    private static HashSet<string> Members(Md md, TypeDefinition type)
+    {
+        MetadataReader r = md.Reader;
+        var names = new HashSet<string>(StringComparer.Ordinal);
+        foreach (FieldDefinitionHandle h in type.GetFields()) names.Add(r.GetString(r.GetFieldDefinition(h).Name));
+        foreach (PropertyDefinitionHandle h in type.GetProperties()) names.Add(r.GetString(r.GetPropertyDefinition(h).Name));
+        foreach (MethodDefinitionHandle h in type.GetMethods()) names.Add(r.GetString(r.GetMethodDefinition(h).Name));
+        foreach (EventDefinitionHandle h in type.GetEvents()) names.Add(r.GetString(r.GetEventDefinition(h).Name));
+        // Inherited members (EventHookBase.Phase) come from the base type in the same assembly.
+        if (type.BaseType.Kind == HandleKind.TypeDefinition)
+            names.UnionWith(Members(md, r.GetTypeDefinition((TypeDefinitionHandle)type.BaseType)));
+        return names;
     }
 
     private static void ExpectMethod(Md md, string ns, string type, string name, bool isStatic, string signature)

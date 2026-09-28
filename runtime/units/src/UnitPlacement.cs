@@ -171,6 +171,33 @@ namespace ByzantineUnits
             return changed;
         }
 
+        /// <summary>
+        /// Every live tagged Icon Bearer on the map, as the aura's sources (IconBearerAura): his owner
+        /// (the native WORD, as LiveLocalVariant reads it) and his fine world position. Engine-locked
+        /// scan of the unit table; nothing to scan while no unit is tagged.
+        /// </summary>
+        internal unsafe void CollectIconBearers(List<AuraSource> into)
+        {
+            into.Clear();
+            if (IconBearer == null || identities.Count == 0) return;
+            lock (engineLock)
+            {
+                Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
+                for (int i = 0; i < units.Length; i++)
+                {
+                    ref GameUnit unit = ref units[i];
+                    if ((int)unit.r_UnitChimp != IconBearer.Chimp || unit.r_AliveState != AliveState.IsAlive ||
+                        unit.r_GlobalId == 0 || unit.r_GlobalId > int.MaxValue ||
+                        !identities.TryGet((int)unit.r_GlobalId, out UnitVariant variant) ||
+                        !ReferenceEquals(variant, IconBearer)) continue;
+                    into.Add(new AuraSource(unit.r_ControllableForPlayerId | (unit.N00000569 << 8),
+                        unit.r_CurrentWorldPositionX, unit.r_CurrentWorldPositionY));
+                }
+            }
+        }
+
+        internal static readonly UnitVariant IconBearer = Array.Find(UnitCatalog.Variants, v => v.Key == "byzantine:icon_bearer");
+
         private static readonly UnitVariant Vanguard = Array.Find(UnitCatalog.Variants, v => v.Key == "byzantine:vanguard");
 
         /// <summary>An exact tagged Vanguard: alive, with its tagged global ID, still the Vanguard's carrier.</summary>
