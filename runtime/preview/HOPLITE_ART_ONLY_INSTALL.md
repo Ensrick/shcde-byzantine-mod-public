@@ -2,9 +2,11 @@
 
 Use `install_hoplite_art.ps1` for a colour, lighting, or sprite-page revision
 when the currently installed exact-identity plugin code must stay fixed. It
-replaces **only** `units/Hoplite/body_pikeman/{manifest.json,frames.tsv,pageN.png,pageN_m.png}`.
-Pass `-AlertAtlasPath` to replace `body_pikeman_alert` in the **same** verified
-swap. Both candidate folders must be outside the installed plugin.
+replaces **only** selected atlases under `units/Hoplite/`. Pass `-AlertAtlasPath`,
+`-RestAtlasPath`, and/or `-DigAtlasPath` to replace those private tracks in the
+**same** verified swap. A rest or dig track may be added when absent, but must
+contain exactly 32 or 120 complete normal slots respectively. All candidates
+must be outside the installed plugin.
 The DLL, `info.json`, Greek audio, editor button, other unit art, and any
 recorded `BepInEx/config/ByzantinePreview.cfg` remain byte-identical.
 There is no build, game launch, or desktop automation in this command.
@@ -30,7 +32,8 @@ an edited/missing/unrecorded installed file causes a refusal. It also checks
 every staged page and mask against the manifest hashes and dimensions,
 decodes the PNGs, validates every `frames.tsv` row, and requires precisely
 the same `(slot, alternate)` set as the corresponding currently installed Hoplite
-atlas. Both candidates must match one another and any untouched Hoplite tracks
+atlas. Newly added rest/dig tracks must cover every required private slot.
+All candidates must match one another and any untouched Hoplite tracks
 in sprite scale and team-mask strength; each needs nonempty team-mask coverage.
 It does not create a backup or write any file.
 
@@ -39,7 +42,7 @@ After reviewing the art and closing the game, run the same command without
 to `runtime/preview/backups/<timestamp>-hoplite-art/plugins/ByzantinePreview/`,
 copies the previous `installed.json` beside it, and verifies SHA-256 and byte
 size on every file in the new folder before updating `installed.json`. The
-record reflects both new atlases' hashes and frame summaries, the
+record reflects every selected atlas's hashes and frame summary, the
 unchanged DLL and other files, the current config hash, and the backup path.
 If the swap fails, it moves the previous folder and receipt back. The
 normal `rollback.ps1` still removes the entire preview if that is wanted.

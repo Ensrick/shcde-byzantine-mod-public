@@ -1,19 +1,19 @@
 # Byzantine mod issue ledger
 
-Last reconciled 2026-09-27 after the 18:34 ByzantinePreview install. This is the full Byzantine backlog; [CURRENT_STATUS.md](CURRENT_STATUS.md) records exact installed versions, receipts, and the immediate live-QA queue. An issue is not complete until the author accepts it in game. `QA` means installed but not accepted; `staged` means built outside the game; `open` means implementation remains; `later` means intentionally deferred. The earlier Crusader Expansion mod is a separate project.
+Last reconciled 2026-09-27 after the 18:57 ByzantinePreview art install. This is the full Byzantine backlog; [CURRENT_STATUS.md](CURRENT_STATUS.md) records exact installed versions, receipts, and the immediate live-QA queue. An issue is not complete until the author accepts it in game. `QA` means installed but not accepted; `staged` means built outside the game; `open` means implementation remains; `later` means intentionally deferred. The earlier Crusader Expansion mod is a separate project.
 
-The 18:34 Preview reinstall restored the earlier, brighter Hoplite pages and installed a provisional new Border Rider horse. The darker Hoplite candidate remains in the 18:34 backup. Do not describe that color as currently installed. Some atlas pixels in the installed Preview are from uncommitted Lord and Border Rider outputs, so its `sourceCommit` alone is insufficient to reproduce the package.
+The 18:34 Preview reinstall installed a provisional new Border Rider horse but restored earlier, brighter Hoplite pages. A selective 18:51 install restored the author's approved darker color and added rest/dig; the 18:57 update added longer spear reach. The full installer now refuses accidental Hoplite art replacement. Some installed Lord and Border Rider pixels are from uncommitted outputs, so the receipt's `sourceCommit` alone cannot reproduce the package.
 
 ## Deployment, editor, and recruitment
 
 | ID | Issue | State and acceptance |
 | --- | --- | --- |
-| D-01 | Make every install receipt accurately identify all inputs, and prevent full Preview reinstalls from overwriting a separately approved Hoplite art correction. | **Open.** The 18:34 install reverted the 18:18 darker pages. Reapply the isolated two-atlas color candidate only after the current horse install is judged. |
+| D-01 | Make every install receipt accurately identify all inputs, and prevent full Preview reinstalls from overwriting a separately approved Hoplite art correction. | **Partly fixed.** The darker art is restored and the full installer now refuses silent Hoplite art changes. Installed Lord/Border Rider output reproducibility remains. |
 | D-02 | Prove all eight Byzantine identities coexist with stock units without changing their carrier art, voices, stats, or placement. | **QA.** Exact-ID paths are present; test mixed groups, stock carriers, and save/load. |
 | D-03 | Package a reproducible tester release after approved art and code are committed. | **Open.** Current Preview receipt lists uncommitted atlas inputs; version 0.1.8 was reused. |
 | D-04 | Give every troop helmet a readable polished-metal sheen at sprite scale, while keeping brass helmets brass. | **Review/QA.** Several current art passes have it; newer gear still needs consistent final renders and in-game comparison. |
 | E-01 | Native-style Byzantine editor tab with the spear-shield icon, hover/selection states, page sound, ten full-body choices for eight troop types, correct order, and Byzantine placement preview. | **QA.** Confirm every button, preview, and stock-tab restoration. |
-| E-02 | Cheer button for comparing our troops with all stock troops. | **Open.** Current audition does not reach every native unit. |
+| E-02 | Cheer button for comparing our troops with all stock troops. | **Partly fixed.** The small button covers troops with known victory art; a native-menu callback fix is committed but not installed. Unmapped stock victory frames remain open. |
 | G-01 | Imperial Garrison as a separate native building with eight recruits in the agreed order, Bedouin panel placeholder, equipment/gold payments, native Barracks coexistence, and save/load. | **QA of experimental 0.4.5.** Place on a disposable map and test each slot, resources, footprint, selection, and persistence. Prices are provisional. |
 | G-02 | Bespoke Byzantine recruitment panel. | **Later.** Native Bedouin panel remains the approved placeholder. |
 
@@ -21,14 +21,14 @@ The 18:34 Preview reinstall restored the earlier, brighter Hoplite pages and ins
 
 | ID | Issue | State and acceptance |
 | --- | --- | --- |
-| H-01 | Verify 0.90 size, smaller chest arrow, all-facing alert, Greek voice, spear impact, shield/team color and current idle timing against stock Pikeman and Archer. | **QA.** Files installed, but the 18:34 package has not been seen in game. |
-| H-02 | Darker, Archer-like team color for both main and alert art. | **Staged / deployment regression.** Verified 10% darker pages were installed at 18:18 and overwritten at 18:34; backup and isolated candidate survive. |
-| H-03 | Relaxed idle: clear shield/hand clipping. | **Staged**, not installed. |
-| H-04 | Dig/fill: correct hand position, dirt throughout the shovel carry, and shield alignment on the back. | **Staged** art; live dig/fill route still needs a trace. |
-| H-05 | Medium jog between Archer and Crossbowman speed, with walking when grouped with slower troops. | **Staged** jog art; runtime movement gate remains open. |
-| H-06 | Ladder climb/fall with the shield on the back. | **Open** art/runtime route. |
-| H-07 | Smoother, longer, less jerky spear thrusts and metal helmet sheen. | **Open** refinement and native-size QA. |
-| H-08 | Victory/cheer trigger and final action timing. | **Open** live check; shared Cheer coverage is E-02. |
+| H-01 | Verify 0.90 size, smaller chest arrow, all-facing alert, Greek voice, spear impact, shield/team color and current idle timing against stock Pikeman and Archer. | **Installed; author said this baseline looked good at last check.** Recheck only for regression. |
+| H-02 | Darker, Archer-like team color for both main and alert art. | **Author approved; restored 18:51.** Confirm after next launch. |
+| H-03 | Relaxed idle: clear shield/hand clipping. | **Installed 18:51; QA needed.** Complete 32-frame private atlas passed geometry and pixel checks. |
+| H-04 | Dig/fill: correct hand position, dirt throughout the shovel carry, and shield alignment on the back. | **Installed 18:51; QA needed.** Complete 120-frame atlas passed offline checks; fill and ordinary Pikeman isolation need live observation. |
+| H-05 | Medium jog between Archer and Crossbowman speed, with walking when grouped with slower troops. | **Open.** Jog art is staged and a read-only movement trace is committed but not installed; gait/speed remain disabled pending solo/group evidence. |
+| H-06 | Ladder climb/fall with the shield on the back. | **Open.** Ninety-six-frame art exists, but Pikeman lacks ladder permission/state; an exact-ID runtime route is required. |
+| H-07 | Smoother, longer, less jerky spear thrusts and metal helmet sheen. | **Partly installed 18:57.** Twenty-four attack frames extend reach about 54 mm; timing/smoothing and helmet sheen remain open. |
+| H-08 | Victory/cheer trigger and final action timing. | **Partly fixed in source.** Native-menu Cheer now calls the broader audition, but this DLL is not installed; unmapped stock victory frames and live timing remain. |
 
 ## Border Rider
 
