@@ -41,20 +41,45 @@ def rgba(path):
     return np.asarray(Image.open(path).convert("RGBA"), dtype=np.uint8)
 
 
-def check_action():
-    action, b3 = read(ACTION), read(B3)
-    require(action["actions"]["Hoplite_B4_Rest_Shield_Phases"] ==
-            b3["actions"]["Hoplite_B3_Rest_Phases"], "B4 body differs from approved B3")
-    check = action["meta"]["checks"]["candidate"]
+def check_action(action_path, action_name):
+    action = read(action_path)
+    if action_name == "Hoplite_B4_Rest_Shield_Phases":
+        b3 = read(B3)
+        require(action["actions"][action_name] ==
+                b3["actions"]["Hoplite_B3_Rest_Phases"], "B4 body differs from approved B3")
+        check = action["meta"]["checks"]["candidate"]
+    elif action_name == "Hoplite_B5_Rest_Lateral_Phases":
+        prior = read(REPO / "art/hoplite/actions/b5_rest_planted/rest.json")
+        source = prior["actions"]["Hoplite_B5_Rest_Planted_Phases"]
+        candidate = action["actions"][action_name]
+        legs = {f"{part}_{side}" for part in ("thigh", "calf", "foot") for side in "lr"}
+        for key in ("rotation_quaternion", "location"):
+            for bone, rows in source[key].items():
+                require(candidate[key][bone][0] == rows[0], f"B5 phase1 differs: {bone}")
+                if bone not in legs:
+                    require(candidate[key][bone] == rows, f"B5 non-leg bone changed: {bone}")
+        report = action["meta"]["lateral_ease"]["report"]
+        require(len(report) == 32 and
+                max(abs(report[i][f"{s}_y"] - report[0][f"{s}_y"])
+                    for i in range(32) for s in "lr") <= 0.0001 and
+                all(abs(r[f"{s}_sole_mm"] - 1.0) <= 0.25 for r in report for s in "lr"),
+                "B5 lateral settle lifts/advances a foot")
+        verified = read(action_path.parent / "geometry_validation.json")
+        require(verified["action_sha256"] == sha(action_path), "B5 geometry check is stale")
+        check = verified["checks"]
+        require(max(check["shield_body_triangle_pairs"][1:]) == 0,
+                "B5 shield intersects body after entry")
+    else:
+        raise ValueError(f"unsupported rest action {action_name}")
     require(len(check["hand_shield_triangle_pairs"]) == PHASES and
             max(check["hand_shield_triangle_pairs"]) == 0,
-            "B4 hand intersects shield")
+            "rest hand intersects shield")
     require(min(check["nearest_hand_shield_mm"][7:]) >= 3.0,
-            "B4 hand clearance below 3 mm")
-    print("PASS B4 action: approved B3 body, zero hand/shield crossings in 32 phases")
+            "rest hand clearance below 3 mm")
+    print(f"PASS {action_name}: source and zero hand/shield crossings in 32 phases")
 
 
-def check_raw_and_finished(root):
+def check_raw_and_finished(root, action_path, action_name):
     raw_dir, finished_dir = root / "raw" / GROUP, root / "frames" / GROUP
     raw, finished = read(raw_dir / "frames.json"), read(finished_dir / "frames.json")
     require(len(raw["frames"]) == len(finished["frames"]) == COUNT,
@@ -80,9 +105,9 @@ def check_raw_and_finished(root):
         require(rec["turntable_deg"] == (3 - facing) * 45,
                 f"wrong render direction at {rec['key']}")
         source = rec["source"]
-        require(source["source"] == "b4_rest_shield/rest.json" and
-                source["action"] == "Hoplite_B4_Rest_Shield_Phases" and
-                source["sha256"].upper() == sha(ACTION),
+        require(source["source"] == action_path.relative_to(REPO / "art/hoplite/actions").as_posix() and
+                source["action"] == action_name and
+                source["sha256"].upper() == sha(action_path),
                 f"wrong art source at {rec['key']}")
         colour, mask = rgba(finished_dir / rec["image"]), rgba(finished_dir / rec["mask"])
         require(colour.shape == mask.shape == (CANVAS[1], CANVAS[0], 4) and
@@ -176,13 +201,24 @@ def check_front_reference(reference, finished_dir):
     print("PASS front reference: all 32 front-facing colour/mask frames are byte-identical in pixels")
 
 
-def make_review(root, finished_dir):
+def check_phase1_reference(reference, finished_dir):
+    source = reference / "frames" / GROUP
+    for facing in range(FACINGS):
+        stem = f"{GROUP}_p01_f{facing}"
+        for suffix in (".png", "_m.png"):
+            require(np.array_equal(rgba(source / (stem + suffix)),
+                                   rgba(finished_dir / (stem + suffix))),
+                    f"phase1 transition pixels differ at {stem}{suffix}")
+    print("PASS phase1 reference: all eight facings pixel-identical to approved alert entry")
+
+
+def make_review(root, finished_dir, label="B4"):
     """One output sprite pixel per native render pixel; red shader preview only."""
     phases = (1, 7, 8, 9, 10, 12, 22, 32)
     width, height = 136, 206
     sheet = Image.new("RGB", (32 + len(phases) * width, 50 + FACINGS * height), "#303033")
     pen = ImageDraw.Draw(sheet)
-    pen.text((8, 8), "HOPLITE B4 REST - 8 FACINGS, GAME-SIZE SPRITES (RED TEAM PREVIEW)", fill="white")
+    pen.text((8, 8), f"HOPLITE {label} REST - 8 FACINGS, GAME-SIZE SPRITES (RED TEAM PREVIEW)", fill="white")
     for col, phase in enumerate(phases):
         pen.text((32 + col * width + 4, 30), f"phase {phase:02d}", fill="#f4d592")
     for facing in range(FACINGS):
@@ -211,15 +247,22 @@ def main():
     ap.add_argument("--root", required=True, type=Path)
     ap.add_argument("--front-reference", type=Path,
                     help="32-frame darker B4 rest source; require identical front-facing pixels")
+    ap.add_argument("--phase1-reference", type=Path,
+                    help="require all phase-1 facings to match an earlier 256-frame candidate")
+    ap.add_argument("--action-source", type=Path, default=ACTION)
+    ap.add_argument("--action-name", default="Hoplite_B4_Rest_Shield_Phases")
     ap.add_argument("--review", action="store_true", help="write a native-size, eight-facing red-team review")
     args = ap.parse_args()
-    check_action()
-    finished_dir, by_slot, red_pixels = check_raw_and_finished(args.root.resolve())
+    action_path = args.action_source.resolve()
+    check_action(action_path, args.action_name)
+    finished_dir, by_slot, red_pixels = check_raw_and_finished(args.root.resolve(), action_path, args.action_name)
     check_packed(args.root.resolve(), finished_dir, by_slot, red_pixels)
     if args.front_reference:
         check_front_reference(args.front_reference.resolve(), finished_dir)
+    if args.phase1_reference:
+        check_phase1_reference(args.phase1_reference.resolve(), finished_dir)
     if args.review:
-        make_review(args.root.resolve(), finished_dir)
+        make_review(args.root.resolve(), finished_dir, "B5" if args.action_name.startswith("Hoplite_B5") else "B4")
 
 
 if __name__ == "__main__":

@@ -30,14 +30,18 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--base-config", type=Path, help="base sprite config; defaults to the approved sprite_config.json")
     parser.add_argument("--all-facings", action="store_true", help="render 8 directions for each native sit phase")
+    parser.add_argument("--action-source", default="b4_rest_shield/rest.json",
+                        help="action path relative to art/hoplite/actions; B4 remains the default")
+    parser.add_argument("--action-name", default="Hoplite_B4_Rest_Shield_Phases",
+                        help="action name within the source JSON; B4 remains the default")
     args, passthrough = parser.parse_known_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
 
     config = json.loads((args.base_config or SPRITES / "sprite_config.json").read_text(encoding="utf-8"))
     config["blocks"] = {
-        BLOCK: {"source": "b4_rest_shield/rest.json",
-                "action": "Hoplite_B4_Rest_Shield_Phases", "extras": "props"}
+        BLOCK: {"source": args.action_source,
+                "action": args.action_name, "extras": "props"}
     }
     config_path = out / "sprite_config_rest.json"
     config_path.write_text(json.dumps(config, indent=1), encoding="utf-8")
