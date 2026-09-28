@@ -125,12 +125,13 @@ cloth can differ by a hair between processes, so the first pass to simulate a gr
 `runtime/preview/out/cataphract_kenchoo/cloth_cache/` (named by the inputs' hash) and every later pass reads it.
 The cloak's neckline and the rider's fields move with his neck (`ANCHOR`): the Kenchoo sits him 75 mm lower.
 
-Checked on the Kenchoo with its barding room (`art/cataphract/b3/kenchoo_barding.py`), every frame of both
-families' idle, walk, gallop, melee and celebrate and both deaths: the shield 0 crossings with everything; the
-cloak 0 with the horse, the barding, the saddle, the plume, the pennon, the weapon and the shield. With the rider
-the cloak meets his shoulder at the neckline in one melee frame each (52 and 22, as on the Quaternius) and his
-aventail as he lands in the deaths (157 and 44). The shield keeps its 1.30 m: on the Kenchoo it clears the skirt by
-12 cm in the gallop (1.35 m would fit too). In the deaths it is flung clear at 2.5 and 2.0 m/s.
+Checked on the Kenchoo with its barding room and his legs riding outside it (`art/cataphract/b3/kenchoo_barding.py`),
+every frame of both families' idle, walk, gallop, melee and celebrate and both deaths: the shield 0 crossings with
+everything; the cloak 0 with the horse, the barding, the saddle, the plume, the pennon, the weapon and the shield.
+With the rider the cloak meets his shoulder at the neckline in one melee frame each (52 and 22, as on the
+Quaternius) and, as he lands in the deaths, his aventail (108 and 57) and his body (8 and 120). The shield keeps its
+1.30 m; its face turns up a little more (`CARRY` normal 0.16, from 0.10) so its lower half clears his wider left leg
+in melee A's wind-up, 16 cm off the skirt in the gallop. In the deaths it is flung clear at 2.5 m/s.
 
 ## Still open
 

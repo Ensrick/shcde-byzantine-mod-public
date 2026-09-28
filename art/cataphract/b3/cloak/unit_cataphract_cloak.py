@@ -35,6 +35,7 @@ import json
 import math
 import os
 import sys
+import time
 from pathlib import Path
 
 import bpy
@@ -264,9 +265,9 @@ class CloakShield:
         tt.rotation_euler.z = 0.0
         path = self.cached(state, fam)
         if path is not None and path.is_file():
-            data = np.load(path)
-            X = [data["X"][k] for k in range(len(keys))]
-            report = json.loads(str(data["report"]))
+            with np.load(path) as data:                 # (closed at once: another process may move a part in)
+                X = [data["X"][k] for k in range(len(keys))]
+                report = json.loads(str(data["report"]))
             report["cache"] = path.name
         else:
             samples = []
@@ -275,11 +276,16 @@ class CloakShield:
                 samples.append(cloak.sample(self.pose_of(key), self.weapon(state, fam), helmet=state == "death",
                                             plate=self.shield_m[key]))
             X, report = cloak.simulate(samples, period, loop=loop, carry="rider" if state == "death" else "both")
-            if path is not None:
+            if path is not None:                        # each process its own part, moved in whole
                 path.parent.mkdir(parents=True, exist_ok=True)
-                part = path.with_name(path.stem + ".part.npz")
+                part = path.with_name(f"{path.stem}.{os.getpid()}.part.npz")
                 np.savez(part, X=np.array(X), report=json.dumps(report), fingerprint=self.fingerprint)
-                part.replace(path)
+                for _try in range(40):
+                    try:
+                        part.replace(path)
+                        break
+                    except PermissionError:
+                        time.sleep(0.25)
         self.cloth[(state, fam)] = dict(zip(keys, X))
         self.reports[(state, fam)] = report
         print(f"## cloak {state} {fam}: {report}", flush=True)

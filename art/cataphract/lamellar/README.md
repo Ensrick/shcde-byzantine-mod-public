@@ -128,7 +128,15 @@ rewrite; rebuild the atlases after any of them.
   skin, 2 cm off it, kept clear of the posed body; the skirt's top line sits
   outside it and its panels swing clear of the legs. `cat_common`, the pinned
   source and the production Quaternius Cataphract are unchanged. The shell's
-  mask pass is unaffected: it keeps its `cat_barding_1` plates.
+  mask pass is unaffected: it keeps its `cat_barding_1` plates. The same
+  option has his legs ride outside the barding (stirrups 10 cm wider, knees
+  further out, the weapons recalibrated for them in
+  `art/cataphract/b3/_work/kenchoo_room_calibration.json`), and where a leg
+  or the horse still presses through it (the melee's standing blows, the
+  deaths) the barding's faces there are left out for that frame.
+- **The gold helmet's tone**: checked for clipping to yellow. On a walk frame
+  6.9 % of the gilded helmet's pixels clip in red (the plates: 36.6 %), so the
+  helmet shares the plates' tone and needs no fourth ID.
 - **Gold helmets on the gold variants** (the author: "The helmets on the gold
   lamellar cataphracts are not gold"). The rule was `material_mask.IDS`: only
   the two rider lamellar materials and `cat_barding_1` had IDs, and

@@ -23,15 +23,26 @@ production Quaternius Cataphract and cat_horse's pinned source are unchanged. Th
 The skirt (cat_horse.KenchooSkirt): its top line SKIRT_OFF off the skin, outside the shell, raised over the stifles
 (SKIRT_TOP); each panel swings as far as the legs and the shell need (every point in its reach, up to SKIRT_CAP),
 leaving out only what is at its hinge, which a swing cannot clear; shown at least that far out in every frame.
-Where the body still goes through the barding (only in the deaths: the legs folded against it, the down side
-pressed to the ground), the barding gives way in that frame (resolve): the shell's faces the body crosses are
-left out, and a skirt panel the body or the shell crosses folds away to its hinge.
-Checked over every frame of family A's walk, gallop, idle, melee and celebrate (106) and both deaths (48): no
-crossing of the horse with the shell or the skirt, or of the shell with the skirt; in the states nothing gives
-way, in the deaths up to 44 shell vertices and 3 panels in the frames lying down.
+The rider's legs ride outside the barding (the lead): his stirrups 10 cm wider and his knees aimed further out
+(LEG_STIRRUP, LEG_KNEE_POLE; the tack's stirrups follow), and the weapons' and reins' calibration made again for
+them (the lance's upright carry chosen clear of his wider right leg), cached in _work/kenchoo_room_calibration.json.
+Where the horse or his legs still go through the barding, it gives way in that frame (resolve): the shell's faces
+and the skirt's (a Mask before its thickness) they cross are left out, so a panel parts round a calf pressed into
+the flank. That happens in the melee's blows, where he stands in the stirrups and his calves press into the barrel
+(hidden by his legs), and in the deaths (the horse's legs folded against it, the down side pressed to the ground,
+his legs as he is thrown).
+Checked over every frame of both families' walk, gallop, idle, melee and celebrate and both deaths: no crossing of
+the horse or his legs with the shell or the skirt, or of the shell with the skirt, or of his weapon with his legs.
+Nothing gives way in the walk, gallop, idle and celebrate; in the melee up to 97 shell and 14 skirt vertices (2
+panels, under his calves) in the frames he stands; in the deaths up to 44 and 28 (3 panels) lying down.
 """
 
+import hashlib
+import json
 import math
+import os
+import time
+from pathlib import Path
 
 import bmesh
 import bpy
@@ -56,6 +67,13 @@ LOW_CUT = (((-9.0, 9.0), 0.95), ((-0.10, 0.12), 1.08), ((0.12, 0.31), 1.18), ((-
 # rear panels' hinges and in their reach
 SKIRT_TOP = ((-0.55, 1.08), (-0.40, 1.03), (0.00, 1.06), (0.12, 1.16), (0.30, 1.24), (0.62, 1.26))
 SKIRT_OFF = 0.06                # m: the skirt's top line off the skin (cat_common: 0.035), outside the shell
+# the rider's legs ride outside the barding (the lead, 2026-09-27): the ball of his foot on the stirrup tread 10 cm
+# further out than br_common.STIRRUP (0.30, -0.10, -0.56) and his knee aimed further out than br_common.KNEE_POLE
+# (0.35, -1.0, 0.0), so his thighs, calves and boots lie over the shell and the skirt, not through them (the tack's
+# stirrups are built where his feet are)
+LEG_STIRRUP = (0.40, -0.10, -0.56)
+LEG_KNEE_POLE = (0.8, -1.0, 0.0)
+LEG_PARTS = ("Male_Peasant_Legs", "Male_Peasant_Feet")
 SKIRT_CAP = math.radians(80.0)  # the most a panel swings out for the legs
 HINGE_SKIP = 0.02               # m: skin this close under a panel's top edge is left to the top line's offset
 
@@ -68,28 +86,87 @@ def install(cc):
     cc.build_barding = lambda sc, back_z, *a, **k: build_shell(cc, sc, back_z, *a, **k)
     cc.SKIRT_OFF = SKIRT_OFF
     cc.SKIRT_TOP = SKIRT_TOP
+    cc.br.STIRRUP = Vector(LEG_STIRRUP)                  # (before the Stage builds the rider and the tack)
+    cc.br.KNEE_POLE = Vector(LEG_KNEE_POLE)
     cc.Skirt.need = skirt_need
+    built = cc.Skirt.__init__
+
+    def skirt_init(self, sc, hr):
+        """The skirt as built, with the vertex group its Mask leaves out (resolve), before its thickness."""
+        built(self, sc, hr)
+        self.obj.vertex_groups.new(name=HIDE)
+        mask = self.obj.modifiers.new("Kenchoo_Room_Resolve", "MASK")
+        mask.mode, mask.vertex_group, mask.invert_vertex_group, mask.threshold = "VERTEX_GROUP", HIDE, True, 0.5
+        self.obj.modifiers.move(len(self.obj.modifiers) - 1, 0)
+
+    cc.Skirt.__init__ = skirt_init
     shown = cc.Skirt.show
 
     def show(self, hp, theta=None, ground_z=None):
         """Skirt.show with every panel at least as far out as the legs and the shell need in this very frame (the
         simulated swing lags its push by a step, and it knows only the skin); then the barding cleared of the body
         where no swing or push can (resolve)."""
+        _reset(self)
         if theta is not None:
             mw = self.sc.horse.matrix_world
             down = (mw.to_3x3().inverted() @ Vector((0.0, 0.0, -1.0))).normalized()
             fr = self.pose(hp, tuple(down))
             theta = np.maximum(np.array(theta, dtype=float), self.need(fr, _skin_and_shell(self)))
         out = shown(self, hp, theta, ground_z)
-        resolve(self)
+        if not _DEFER[0]:
+            resolve(self)
         return out
 
     cc.Skirt.show = show
+    # a death poses the horse and hangs the skirt before it poses him: resolve once he is in place
+    import cat_deaths
+    shown_death = cat_deaths.Deaths.show
+
+    def death_show(self, f):
+        _DEFER[0] = True
+        try:
+            shown_death(self, f)
+        finally:
+            _DEFER[0] = False
+        resolve(self.st.skirt)
+
+    cat_deaths.Deaths.show = death_show
+    # the weapons' and the reins' calibration (cat_horse keeps it keyed to its own source): again for this barding
+    # and this leg fit (the lance's hold chosen clear of his wider legs), cached beside it
+    cc.Stage.load_calibration = _load_calibration
     cc._kenchoo_barding_room = True
 
 
-HIDE = "Kenchoo_Room_Hide"           # the shell's vertex group the Mask modifier leaves out, frame by frame
-LAST = {"shell_hidden": 0, "panels_folded": []}     # what resolve did in the frame shown last
+_DEFER = [False]
+CALIBRATION = Path(__file__).resolve().parent / "_work" / "kenchoo_room_calibration.json"
+
+
+def _load_calibration(stage):
+    import cat_horse
+    key = hashlib.sha256(cat_horse.PROOF.read_bytes() + Path(cat_horse.__file__).read_bytes()
+                         + cat_horse.PINNED_COMMIT.encode() + Path(__file__).read_bytes()).hexdigest()
+    if CALIBRATION.is_file():
+        saved = json.loads(CALIBRATION.read_text(encoding="utf-8"))
+        if saved.get("key") == key:
+            stage.calib = saved["calibration"]
+            return stage.calib
+    stage.calibrate(stage.gait_probes(["Horse_Walk", "Horse_Canter"]))
+    CALIBRATION.parent.mkdir(parents=True, exist_ok=True)
+    # the states' and the deaths' render processes start together and may both calibrate: each writes its own part
+    # and moves it in, waiting while the other's move holds the file
+    part = CALIBRATION.with_name(f"{CALIBRATION.stem}.{os.getpid()}.part.json")
+    part.write_text(json.dumps({"key": key, "calibration": stage.calib}, indent=2), encoding="utf-8")
+    for _try in range(40):
+        try:
+            part.replace(CALIBRATION)
+            break
+        except PermissionError:
+            time.sleep(0.25)
+    return stage.calib
+
+
+HIDE = "Kenchoo_Room_Hide"           # the vertex group the shell's and the skirt's Mask leave out, frame by frame
+LAST = {"shell_hidden": 0, "skirt_hidden": 0, "panels": []}     # what resolve did in the frame shown last
 
 
 def _evaluated(obj):
@@ -106,20 +183,35 @@ def _evaluated(obj):
     return co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3], tr.reshape(-1, 3)
 
 
+def _reset(skirt):
+    """Nothing left out of the shell or the skirt (before a frame is set)."""
+    for obj in (bpy.data.objects.get("Cataphract_Barding"), skirt.obj):
+        group = obj.vertex_groups.get(HIDE) if obj is not None else None
+        if group is not None:
+            group.remove(list(range(len(obj.data.vertices))))
+
+
 def resolve(skirt):
-    """Where the horse still goes through the barding (a death: the legs folded against it, the down side pressed
-    to the ground), the barding gives way: the shell's faces the body crosses are left out (the Mask), and a skirt
-    panel the body or the shell crosses folds away to its hinge. In the gaits, the idle, the melee and the
-    celebrate nothing crosses and nothing gives way (LAST, the checks)."""
+    """Where the horse or the rider's legs still go through the barding, the barding gives way under them: the
+    shell's faces they cross are left out (its Mask), then the skirt's faces they or the shell cross (its Mask,
+    before its thickness), so a panel parts round a calf pressed into the flank. In the walk, the gallop, the idle
+    and the celebrate nothing crosses; in the melee's blows, standing in the stirrups, his calves press into the
+    barrel and the barding parts under them (hidden by his legs); in a death the horse's legs folded against it, the
+    down side pressed to the ground and his legs as he is thrown (LAST, the checks)."""
     shell = bpy.data.objects.get("Cataphract_Barding")
     group = shell.vertex_groups.get(HIDE) if shell is not None else None
-    LAST["shell_hidden"], LAST["panels_folded"] = 0, []
-    if group is None:
+    kgroup = skirt.obj.vertex_groups.get(HIDE)
+    LAST["shell_hidden"], LAST["skirt_hidden"], LAST["panels"] = 0, 0, []
+    if group is None or kgroup is None:
         return
-    group.remove(list(range(len(shell.data.vertices))))
+    _reset(skirt)
     bpy.context.view_layer.update()
     hco, htr = _evaluated(skirt.sc.horse_mesh)
-    H = BVHTree.FromPolygons(hco.tolist(), htr.tolist(), all_triangles=True)
+    parts = [(hco, htr)] + [_evaluated(o) for o in (bpy.data.objects.get(n) for n in LEG_PARTS)
+                            if o is not None and not o.hide_render]
+    co = np.vstack([c for c, _t in parts])
+    tr = np.vstack([t + sum(len(c) for c, _t in parts[:k]) for k, (_c, t) in enumerate(parts)])
+    H = BVHTree.FromPolygons(co.tolist(), tr.tolist(), all_triangles=True)
     sco, s_tr = _evaluated(shell)
     S = BVHTree.FromPolygons(sco.tolist(), s_tr.tolist(), all_triangles=True)
     hide = sorted({int(v) for s, _h in S.overlap(H) for v in s_tr[s]})
@@ -130,27 +222,17 @@ def resolve(skirt):
         sco, s_tr = _evaluated(shell)
         S = BVHTree.FromPolygons(sco.tolist(), s_tr.tolist(), all_triangles=True)
     kco, ktr = _evaluated(skirt.obj)
-    n = len(skirt.rest)
-    folded = []
-    for i, p in enumerate(skirt.panels):
-        a, b = p["block"]
-        sel = np.where(((ktr % n) >= a).all(axis=1) & ((ktr % n) < b).all(axis=1))[0]
-        if not len(sel):
-            continue
-        P = BVHTree.FromPolygons(kco.tolist(), ktr[sel].tolist(), all_triangles=True)
-        if P.overlap(H) or P.overlap(S):
-            folded.append(i)
-    if folded:
-        co = np.empty(len(skirt.obj.data.vertices) * 3)
-        skirt.obj.data.vertices.foreach_get("co", co)
-        co = co.reshape(-1, 3)
-        for i in folded:
-            a, b = skirt.panels[i]["block"]
-            co[a:b] = co[a:b].mean(axis=0)
-        skirt.obj.data.vertices.foreach_set("co", co.ravel())
-        skirt.obj.data.update()
+    K = BVHTree.FromPolygons(kco.tolist(), ktr.tolist(), all_triangles=True)
+    n = len(skirt.rest)                                  # (the thickness doubles the skirt's vertices)
+    khide = sorted({int(v) % n for k, _o in K.overlap(H) + K.overlap(S) for v in ktr[k]})
+    if khide:
+        kgroup.add(khide, 1.0, "REPLACE")
         bpy.context.view_layer.update()
-        LAST["panels_folded"] = folded
+        LAST["skirt_hidden"] = len(khide)
+        panel = np.zeros(n, dtype=int)
+        for i, p in enumerate(skirt.panels):
+            panel[p["block"][0]:p["block"][1]] = i
+        LAST["panels"] = sorted({int(panel[v]) for v in khide})
 
 
 def _skin_and_shell(skirt):

@@ -32,10 +32,13 @@ MODEL_LENGTH = 1.0046                   # m: the model's board from the point to
 # and the shield's length (the model's 1.00 m scaled). The face turns out to his left and a little forward and up,
 # so the board leans in at the top and its point hangs out over the barding. `out` keeps the board's back off his
 # rein fist where the melee's wind-ups turn it (at 0.10 his knuckles touch it in melee A). The length is the longest
-# that fits in 5 cm steps: at 1.35 m the point touches the barding's skirt at the gallop's sample 13 (family A); at
-# 1.30 m it clears the skirt by 6 mm. Every state frame of both families (walk, gallop, idle, celebrate, melee):
-# no crossing with the horse, the barding, the saddle, the reins, the helmet or any part of him.
-CARRY = {"along": 0.75, "out": 0.12, "normal": (1.0, -0.3, 0.10), "up": (0.0, -0.02, 1.0), "length": 1.30}
+# that fits in 5 cm steps on the Quaternius horse: at 1.35 m the point touches the barding's skirt at the gallop's
+# sample 13 (family A); at 1.30 m it clears the skirt by 6 mm. On the Kenchoo horse, with his legs riding outside
+# its barding (art/cataphract/b3/kenchoo_barding.py), the face turns up a little more (0.16, from 0.10) so the
+# board's lower half clears his wider left leg and its stirrup leather in melee A's wind-up; every state frame of
+# both families (walk, gallop, idle, celebrate, melee): no crossing with the horse, the barding, the saddle, the
+# reins, the helmet or any part of him, the point 16 cm off the skirt in the gallop.
+CARRY = {"along": 0.75, "out": 0.12, "normal": (1.0, -0.3, 0.16), "up": (0.0, -0.02, 1.0), "length": 1.30}
 # the rein fist that carries the shield: moved out to his left and a little down (the saddle frame: x left, y back,
 # z up) so the forearm runs outside his thigh through the shield's straps; the elbow at the ride's calibrated rein
 # swivel (data/ride.json) in every frame
