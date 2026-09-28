@@ -28,6 +28,16 @@ native Heavy Armour deposit. `BuildingR3EventHooks.OnSwitchProductionGood`
 observes native production selection, but its `eGoods` parameter cannot be
 set to a nonexistent Lamellar slot.
 
+The [installed-binary deposit audit](DEPOSIT_HOOK_AUDIT.md) narrows this further:
+the Armourer calls `AddGood` at RVA `0x13DA12`, while the worker-aware
+`OnArmourerDropOffProduce` observation comes at `0x13DA1E`, after the addition.
+The generic `OnGoodsyardAddGood` can pass `Add=false` to probe capacity and
+skip its stock write, but it does not identify the worker or report the native
+result in Post. The Armourer then consumes its carried item regardless of
+that result. These two public events cannot be combined into an atomic,
+exact-worker conversion. Changing `AddAmount` to two can also lose an item
+when the armoury has one free slot, because the caller checked room for one.
+
 `GameUnit` exposes `r_LinkedProductionBuildingId` and
 `r_LinkedProductionBuildingGlobalId`. A trace can pair the callback's worker
 ID with the exact living Armorer workshop and its saved production mode;
