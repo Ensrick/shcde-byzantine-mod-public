@@ -1,0 +1,43 @@
+{
+ "note": "look2_shot.ANCHOR: the draw fist's grip socket at full draw, in the head frame (faolan_helmet.HF: x his left, y back, z up, m); made by draw_anchor.py",
+ "anchor_hf_m": [
+  -0.08867,
+  -0.04523,
+  -0.04952
+ ],
+ "sol_anchor_hf_m": [
+  -0.11892,
+  -0.01243,
+  0.05251
+ ],
+ "moved_from_sol_m": 0.1114,
+ "off_skin_m": 0.06,
+ "full_draw": {
+  "roll": 105.0,
+  "swivel": -135.0,
+  "wrist_deg": 13.2,
+  "cost": 39.0
+ },
+ "verified": {
+  "arm_face_pairs": 0,
+  "arm_helmet_skirt_pairs": 0,
+  "hand_to_face_mm": 1.2
+ },
+ "clear_and_touching": true,
+ "tried": {
+  "skin_points": 33,
+  "spacings_m": [
+   0.03,
+   0.035,
+   0.04,
+   0.045,
+   0.05,
+   0.055,
+   0.06
+  ],
+  "solved": 231,
+  "verified": 60,
+  "clear": 18,
+  "clear_and_touching": 8
+ }
+}

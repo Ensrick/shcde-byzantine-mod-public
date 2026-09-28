@@ -7,7 +7,10 @@ SENTINEL_SKIRT "curtain" or "lappets"; run it once for each):
     quiver), facings 1 and 3;
   - the hip close up (200 px/m, the walk, from his front right);
   - the helmet close up (600 px/m, walk phase 4, the sprite camera's own view and light): from the front (facing 3),
-    three-quarter (2), side (1) and back (7).
+    three-quarter (2), side (1) and back (7);
+  - full draw (draw 8) close up (500 px/m, the sprite camera's view and light), his body turned so it is seen from
+    his front and from his left;
+  - the celebrate's phases 9-12 (the raised bow arm), facings 1 and 3.
 Read only: the .blend is never saved. Writes art/sentinel/_work/look2_review/<look>/ (look1, look2_curtain,
 look2_lappets); compose_look2.py (system Python) makes the review sheet.
 
@@ -46,6 +49,8 @@ CLOSE_PPM = 200.0
 HEAD_PPM = 600.0
 HEAD_VIEWS = (("front", 3), ("three_quarter", 2), ("side", 1), ("back", 7))
 SHOT = ("draw 1", "draw 2", "draw 6", "release 8")
+DRAW_PPM = 500.0
+CELEBRATE = ("Sentinel_Bow_Celebrate", "Sentinel_Bowstring_Celebrate", "Sentinel_Shield_Back", "Sentinel_Hip_Quiver")
 
 
 def render(path):
@@ -74,6 +79,26 @@ def head_view(cam, turntable, facing, size=0.46):
     cam.cam.data.ortho_scale = size
     cam.cam.location = tuple(np.array(centre) - np.array(cam.d) * CFG["camera"]["distance_m"])
     scene.render.resolution_x = scene.render.resolution_y = int(size * HEAD_PPM)
+
+
+def turned_view(cam, turntable, rig, toward, centre, size):
+    """The sprite camera's direction and light on `centre` (armature space), the turntable turned so that the
+    horizontal direction `toward` (armature space, as posed now with the turntable at rest) faces the camera."""
+    scene = bpy.context.scene
+    turntable.rotation_euler.z = 0.0
+    bpy.context.view_layer.update()
+    W = rig.matrix_world
+    v = W.to_3x3() @ Vector(toward)
+    v.z = 0.0
+    c = -Vector(cam.d)
+    c.z = 0.0
+    turntable.rotation_euler.z = math.atan2(v.x * c.y - v.y * c.x, v.x * c.x + v.y * c.y)
+    bpy.context.view_layer.update()
+    world = rig.matrix_world @ Vector(centre)
+    scene.camera = cam.cam
+    cam.cam.data.ortho_scale = size
+    cam.cam.location = tuple(np.array(world) - np.array(cam.d) * CFG["camera"]["distance_m"])
+    scene.render.resolution_x = scene.render.resolution_y = int(size * DRAW_PPM)
 
 
 def main():
@@ -109,6 +134,18 @@ def main():
             scene.render.resolution_x = scene.render.resolution_y = int(0.9 * CLOSE_PPM)
             render(OUT / "hip_close.png")
     root.rotation_euler.z = 0.0
+    # the celebrate's raised bow arm
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name.startswith("Sentinel_"):
+            o.hide_render = o.name not in CELEBRATE
+    ac.play(rig, bpy.data.actions["Sentinel_Celebrate"])
+    ac.play(bpy.data.objects["Sentinel_Bow_Celebrate"], bpy.data.actions["Sentinel_Bow_Celebrate_Path"])
+    for phase in (9, 10, 11, 12):
+        scene.frame_set(phase)
+        for facing in (1, 3):
+            game_view(cam, root, facing)
+            render(OUT / f"celebrate_p{phase:02d}_f{facing}.png")
+    root.rotation_euler.z = 0.0
     # the shot, solved as build_shot.py solves it (its Sentinel: dressed again, which changes nothing more)
     sys.path.insert(0, str(HERE.parent / "b3"))
     import build_shot as bs
@@ -127,6 +164,14 @@ def main():
         for facing in (1, 3):
             game_view(cam, sen.tt, facing)
             render(OUT / f"shot_{label.replace(' ', '')}_f{facing}.png")
+    # full draw close up: his body turned to show him from his front (the chest's) and from his left (the target's)
+    f = next(fr for fr in frames if (fr["block"], fr["phase"]) == ("draw", 8))
+    sen.show(f)
+    chest = f["pose"].m["spine_03"].to_3x3() @ f["pose"].rest["spine_03"].to_3x3().inverted()
+    centre = (f["pose"].head("Head") + (f["pose"].m["hand_r"] @ sen.sock_r).translation) * 0.5
+    for name, toward in (("front", chest @ Vector((0.0, -1.0, 0.0))), ("left", chest @ Vector((1.0, 0.0, 0.0)))):
+        turned_view(cam, sen.tt, rig, toward, centre, 0.62)
+        render(OUT / f"draw8_{name}.png")
     sen.tt.rotation_euler.z = 0.0
     print("## look", LOOK, "renders in", OUT)
 

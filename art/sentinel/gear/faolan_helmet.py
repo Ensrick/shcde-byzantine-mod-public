@@ -194,8 +194,10 @@ def steel(mat):
 # columns are then smoothed into each other. Near the band, where the leather is as rigid on his head as the helmet,
 # it keeps only CLEAR_TOP. Skinned (_weights): at the band the Head bone's; further down more and more the weights of
 # the skin under it, so it follows his head at the top and lies on his shoulders at the foot. CLEAR is what keeps his
-# neck out of it as his head turns: at 6 mm the idle crossed (up to 9 pairs), at 8 and 9 mm none.
-SKIRT = {"front_deg": 62.0, "top": 0.005, "off_band": 0.0015, "thick": 0.003, "clear": 0.009, "clear_top": 0.002,
+# neck out of it as his head turns: at 6 mm the idle crossed (up to 9 pairs), at 8 mm none; the shot turns it 78 deg,
+# and at 9 and 12 mm his neck still came through there (up to 117 and 40 pairs), at 16 none. FRONT_DEG 75 (62 first)
+# leaves his jaw open for the draw hand (look2_shot.py).
+SKIRT = {"front_deg": 75.0, "top": 0.005, "off_band": 0.0015, "thick": 0.003, "clear": 0.016, "clear_top": 0.002,
          "flare_deg": 6.0, "length_m": (0.165, 0.185, 0.200),     # at the front edges, the sides and the back
          "step": 0.005, "cols": 72, "smooth_cols": 2.0,
          "colour": (0.42, 0.28, 0.17), "roughness": 0.7}         # sRGB: a plain brown by his coat's (0.44, 0.29, 0.18)

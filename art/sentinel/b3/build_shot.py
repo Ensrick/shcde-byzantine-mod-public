@@ -321,6 +321,10 @@ class Sentinel:
     def anchor(self, pose):
         return pose.m["Head"] @ self.pose0.m["Head"].inverted() @ ANCHOR_REST
 
+    def arm_cost(self, side, body_pose, pose, hand):
+        """What an arm pays beyond this script's own costs: nothing (look 2's draw: gear/look2_shot.py)."""
+        return 0.0
+
     def full_bow(self, pose, d, cant):
         """Full draw: the arrow along `d` from the anchor over the bow hand (ARROW_PASS above the grip); the
         grip where the bow arm reaches (REACH). Returns the bow's frame and the draw length."""
@@ -493,6 +497,7 @@ class Sentinel:
                         if side == "l" and clear:
                             v = pc.head("lowerarm_l") - line_p
                             bend += ELBOW_CLEAR[1] * 100.0 * max(ELBOW_CLEAR[0] - (v - line_d * v.dot(line_d)).length, 0.0)
+                        bend += self.arm_cost(side, pose, pc, hand)
                         row.append((roll, sw, hand, bend + 60.0 * (r["short_mm"] > 1.0),
                                     pc.head(f"lowerarm_{side}") - sh, pc.head(f"hand_{side}") - sh))
                 nodes[side].append(row)
@@ -631,6 +636,11 @@ class Sentinel:
             gap = np.linalg.norm(v - np.outer(v @ d, d), axis=1) - r
             out[key] = round(float(gap.min()) * 1000, 1) if len(near) else None
         return out
+
+
+if sg.LOOK == "2":            # look 2, for the author's review: the full draw anchored at his jaw, clear of his head,
+    import look2_shot         # helmet and skirt (art/sentinel/gear/look2_shot.py); look 1 is the shot as above
+    look2_shot.patch(Sentinel)
 
 
 def string_bm(points, k, across):

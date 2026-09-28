@@ -80,12 +80,17 @@ def notes():
             parts.append("none" if not r["skirt_frames"] else
                          f"{r['skirt_frames']}/{r['frames']} frames, at most {r['skirt_max']:,}")
         return " | ".join(parts)
-    calm = ("walk", "run", "idle", "rest", "melee")
+    calm = ("walk", "run", "idle", "rest", "melee", "celebrate")
     now_calm = max(sk["look1"][s]["skirt_max"] for s in calm)
     own, chosen = steel[0]["helmet"], next(r for r in steel if r["candidate"]["rough"] == [0.45, 0.9]
                                           and r["candidate"]["tone"] == 1.0)["helmet"]
-    shot = " | ".join(f"{ss[k]['skirt_frames']}/{ss[k]['frames']} phases, at most {ss[k]['skirt_max']:,}"
+    shot = " | ".join("none" if not ss[k]["skirt_frames"] else
+                      f"{ss[k]['skirt_frames']}/{ss[k]['frames']} phases, at most {ss[k]['skirt_max']:,}"
                       for k in ("look1", "curtain", "lappets"))
+    anchor = json.loads((HERE / "data" / "draw_anchor.json").read_text(encoding="utf-8"))
+    arms = {"shot": (ss["look1"]["arms_head_frames"], ss["look1"]["arms_head_max"], ss["lappets"]["arms_head_frames"]),
+            "celebrate": (sk["look1"]["celebrate"]["arms_head_frames"], sk["look1"]["celebrate"]["arms_head_max"],
+                          sk["lappets"]["celebrate"]["arms_head_frames"])}
     return [
         "Now (look 1, the installed atlas): Sol's upright quiver case hangs a little behind the right hip with its arrows "
         "up to his lower chest, crossing his right arm and sleeve in every frame of every state; his helmet is the "
@@ -106,12 +111,21 @@ def notes():
         f"game scale, the brightest {chosen['brightest']} (its maps as they come, a polish: {own['blown_total']} "
         f"blown, clusters of {own['largest_cluster']}).",
         "The leather skirt: plain brown, near his coat's leather, hung from the brow band round his sides and back to "
-        "his neck and the tops of his shoulders, his face open. At the band it moves with the helmet; further down it "
-        "moves with the skin under it, so it lies on his shoulders and his head turns inside it. Crossing his body, "
-        "the strap, the quiver or the shield (triangle pairs), now (his mail) | curtain | lappets: walk, run, idle, rest "
-        f"and melee every frame, up to {now_calm} | none | none; celebrate " + skirt("celebrate")
-        + " (phases 9-12, the bow arm raised against his head); the shot " + shot + " (full draw, where Sol's pose "
-        "already takes the draw forearm and hand into his own head); the arrow death " + skirt("death_arrow") + ".",
+        "his neck and the tops of his shoulders, his face and jaw open. At the band it moves with the helmet; further "
+        "down it moves with the skin under it, so it lies on his shoulders and his head turns inside it. Crossing his "
+        "body, the strap, the quiver or the shield (triangle pairs), now (his mail) | curtain | lappets: walk, run, idle, "
+        f"rest, melee and celebrate every frame, up to {now_calm} | none | none; the shot " + shot + "; the arrow death "
+        + skirt("death_arrow") + " (most in its last five frames, as he lies).",
+        f"The draw: Sol's full draw closes the fist 4.5 cm off his cheek at nose height with the elbow up, and his "
+        f"forearm, hand and thumb go into his own head (arms into his head or helmet: now {arms['shot'][0]} of 17 phases, "
+        f"up to {arms['shot'][1]:,} pairs; new none). New: the hand anchors under the right of his jaw, touching it "
+        f"({anchor['verified']['hand_to_face_mm']} mm) and not in it, thumb and fingers outside his face, the forearm "
+        f"down and back to the elbow at shoulder height, clear of his head, helmet and skirt; the bow and arrow come down "
+        f"with it so the arrow stays level; the loose's hand goes out past the skirt. Sol's phases and timing kept: the "
+        f"arrow still leaves on release 6.",
+        f"The celebrate: phases 9-12 raise the bow arm against his head (now {arms['celebrate'][0]} frames, up to "
+        f"{arms['celebrate'][1]} pairs into his head or helmet). New: the elbow swung out 45-60 deg about the line from "
+        f"shoulder to wrist, the fist and bow where they were: none into his head, helmet or skirt.",
         "Curtain or lappets: at game scale they read alike, the lappets' gaps as faint lines down the leather; close up "
         "the lappets read as leather strips, the curtain as a hood. Our pick: the lappets.",
     ]
@@ -120,8 +134,12 @@ def notes():
 def main():
     rows = [("Idle (the guard), facings 1, 3, 5, 7", [f"idle_f{f}.png" for f in (1, 3, 5, 7)], True, SCALE),
             ("Walk phase 4, facings 1, 3, 5, 7", [f"walk_f{f}.png" for f in (1, 3, 5, 7)], True, SCALE),
-            ("Shot: draw 1, draw 2, full draw (draw 6), release 8 (facings 1 and 3)",
+            ("Shot: draw 1, draw 2, draw 6, release 8 (facings 1 and 3)",
              [f"shot_{p}_f{f}.png" for p in ("draw1", "draw2", "draw6", "release8") for f in (1, 3)], True, SCALE),
+            ("Shot, full draw (draw 8) close up (500 px/m, the atlas's camera and light): from his front, from his left",
+             ["draw8_front.png", "draw8_left.png"], False, 1),
+            ("Celebrate phases 9-12, the bow arm raised (facings 1 and 3)",
+             [f"celebrate_p{p:02d}_f{f}.png" for p in (9, 10, 11, 12) for f in (1, 3)], True, SCALE),
             ("Helmet close up (600 px/m, walk phase 4, the atlas's camera and light): front, three-quarter, side, back",
              [f"head_{v}.png" for v in ("front", "three_quarter", "side", "back")], False, 1)]
     tiles = {look: [[tile(SRC / look / n, scale, crop) for n in names] for _l, names, crop, scale in rows]

@@ -312,10 +312,11 @@ lights, the idle's guard and walk phase 4 at all eight facings (83-118 helmet pi
 - Plain brown (sRGB 0.42, 0.28, 0.17; roughness 0.7), near his coat's leather (its texture's mean 0.44, 0.29, 0.18),
   not team-coloured. 3 mm thick.
 - Hung from the outside of the brow band, its top edge 5 mm up over the band's lower edge, round his sides and back
-  from 62 deg on his left to 62 deg on his right (his face open), 0.165 m long at the front edges, 0.185 m at the
-  sides and 0.20 m at the back: to his neck and the tops of his shoulders.
+  from 75 deg on his left to 75 deg on his right (his face and jaw open; the front edges just ahead of his ears),
+  0.165 m long at the front edges, 0.185 m at the sides and 0.20 m at the back: to his neck and the tops of his
+  shoulders.
 - Built in the walk's first frame (his head straight over his chest, his arms down), each of 72 columns hanging
-  from the band, leaning out 6 deg, pushed out to lie 9 mm off whatever is under it (his ears, jaw, neck, collar,
+  from the band, leaning out 6 deg, pushed out to lie 16 mm off whatever is under it (his ears, jaw, neck, collar,
   shoulders, the quiver strap, the shield's top; 2 mm near the band, where it is as rigid on his head as the
   helmet), then smoothed across; bound to the rig's rest by undoing its skin.
 - Skinned so it is semi-rigid: the Head bone's at the band, and from a tenth of the way down to four tenths more and
@@ -324,38 +325,81 @@ lights, the idle's guard and walk phase 4 at all eight facings (83-118 helmet pi
   shoulders at the foot, and his head turns inside it: the idle, rest and celebrate turn his head 60 deg against his
   chest, the shot 78, the melee 35 the other way.
 - Tried and left: weights from single nearest vertices (the idle crossed his body at the foot, up to 72 pairs); from
-  his torso alone (his neck, up to 329); 6 mm off (the idle, up to 9; 8 and 9 mm, none); built with his head turned
-  20 or 30 deg more (`DESIGN_TURN`: the shot's drawing and the celebrate crossed less, but the melee's foot touched
-  the quiver strap, up to 12 pairs).
+  his torso alone (his neck, up to 329); 6 mm off (the idle, up to 9); 9 and 12 mm off (none in the idle, but his
+  neck through it in the shot, where his head turns 78 deg: up to 117 and 40 pairs; 16 mm, none); the front edges
+  at 62 deg (they left no room at his jaw for the draw hand: see the draw below); built with his head turned 20 or
+  30 deg more (`DESIGN_TURN`: the shot's drawing and the celebrate crossed less, but the melee's foot touched the
+  quiver strap, up to 12 pairs).
 - Two cuts, `SENTINEL_SKIRT`: `lappets` (the default and our pick: nine strips side by side at the band, opening to
   12 mm gaps at the foot, their ends round) or `curtain` (one piece). At game scale they read alike, the lappets'
   gaps as faint lines down the leather; close up the lappets read as leather strips, the curtain as a hood.
 - Named `Look2_Helmet` and `Look2_Helmet_Skirt` (not `Sentinel_...`), so every state shows them as worn.
 
 **Checks** (`skirt_check.py`, triangle pairs with his body, the strap, the quiver and the shield; now: his helmet
-and the mail hanging from it):
+and the mail hanging from it; and his arms and sleeves into his face or helmet), with the draw and the celebrate's
+raised arm below:
 
-| State | Now (look 1) | Curtain | Lappets |
-|---|---|---|---|
-| walk, run, idle, rest, melee | every frame, up to 209 | none | none |
-| celebrate | every frame, up to 391 | 4 of 12 (phases 9-12), up to 663 | 4 of 12, up to 579 |
-| the shot | 17 of 17 phases, up to 734 | 14 of 17, up to 2,352 | 13 of 17, up to 2,158 |
-| deaths | every frame, up to 220 | 8 and 16 of 24, up to 693 | 7 and 16 of 24, up to 618 |
+| State | Now (look 1): helmet and mail | arms into head | Curtain | Lappets | arms into head (both) |
+|---|---|---|---|---|---|
+| walk, run, idle, rest, melee | every frame, up to 209 | none | none | none | none |
+| celebrate | every frame, up to 391 | 4 frames, up to 180 | none | none | none |
+| the shot | 17 of 17 phases, up to 734 | 12 of 17, up to 1,846 | none | none | none |
+| deaths | every frame, up to 220 | 2-4 frames, up to 10 | 8 and 2 of 24, up to 386 | 9 and 2 of 24, up to 377 | none |
 
-- The celebrate's phases 9-12 raise the bow arm against his head (Sol's pose: his arm meets his own head, 14-21
-  pairs in phases 10-12); the leather between them is crossed.
-- The shot: at full draw (draw 5 to release 5) Sol's pose takes the draw forearm, hand and thumb into his own head
-  (up to 398 pairs with the arm, 836 with its sleeve, in look 1 as in look 2), so no leather at the side of his head
-  can clear it: the arm and sleeve make up 1,149-1,956 of the lappets' pairs there. Around it, with his head turned
-  toward the target (76 deg against his chest at draw 4, 78 at full draw), the leather meets his neck: draw 4 (and
-  draw 3 for the curtain) and release 6-7, 12-117 pairs.
-- The deaths: from frame 9 (the arrow and back deaths) or 17 (forward) to the end, most in the last four frames as
-  he lies (his body, his neck and the quiver strap).
-- The string, arrow and bow cross the leather in one phase (release 8, the arrow, 41-43 pairs; now 10 phases,
-  up to 20).
+- The deaths: the arrow and back deaths in frames 12-15 (up to 35 pairs) and most in the last five as he lies (his
+  body, his neck and the quiver strap, up to 377-386); the forward death in its last two (8).
+- The string, arrow and bow cross the leather in no phase (now 10 phases, up to 20).
 - Not yet in look 2: the dig, ladder and fall (as for the quiver).
 - Review: `review/sentinel_look2.png` (now, the curtain, the lappets: the idle and walk at four facings, the shot's
-  draw 1, 2 and 6 and release 8, the helmet close up at 600 px/m from the front, three-quarter, side and back).
+  draw 1, 2 and 6 and release 8, full draw close up from his front and his left, the celebrate's phases 9-12, the
+  helmet close up at 600 px/m from the front, three-quarter, side and back).
+
+## Look 2: the full draw and the celebrate's raised arm (for the author's OK; not in the atlas)
+
+The lead (2026-09-27): "fix the full-draw pose under look 2. A draw hand buried in his own head is exactly the crude
+animation the author wants gone ("a lot of the animations are very crude ... I think we can fix them")" / "at full
+draw the string hand anchors at the jaw or cheek, touching and not inside, with the forearm clear of the head and the
+leather skirt. The thumb and fingers stay outside the face. Keep Sol's timing, and the draw and release phases, so
+the arrow spawn lines up." / "The celebrate: its raised bow arm (frames 9-12) must clear his head and the skirt too."
+
+**What was wrong** (look 1 and look 2 alike, `skirt_check.py`): Sol's full draw closes the fist on ANCHOR_REST, 4.5 cm
+off his right cheek at the height of his nose, with the elbow raised to it: the forearm runs across the back of his
+head and the hand and thumb into his face, 12 of the shot's 17 phases (up to 398 pairs with the arm, 836 with its
+sleeve; with his helmet and mail, up to 1,846). In the celebrate's phases 9-12 the raised bow arm lies against his
+head (up to 180 pairs with his helmet and mail).
+
+**The shot** (`look2_shot.py`; `b3/build_shot.py` applies it when SENTINEL_LOOK=2 through its `arm_cost` hook, which
+is 0 in look 1: look 1's shot frames are unchanged, pixel for pixel):
+- The anchor (`data/draw_anchor.json`, `draw_anchor.py`): under the right of his jaw, the fist's grip socket 6 cm
+  off his skin; the hand touches his jaw (1.2 mm) and is not in it, thumb and fingers outside his face. 11 cm from
+  Sol's anchor (lower and a little forward). The search: 33 points of his skin from the cheek to under the jaw, seven
+  spacings each, every fist turn and elbow swivel the solve knows, at the solve's own costs and `arm_cost` (below),
+  paid at full draw and again at release 5's creep; the 60 cheapest measured on the rig: 18 clear, 8 clear and
+  touching. Up the cheek, anchors clear only with the fist by his eye and the forearm at his helmet's band (8 mm off
+  his face), so the jaw.
+- The bow comes down with the anchor (build_shot's full draw lays the arrow from the anchor over the bow hand), so the
+  arrow stays level and the bow arm reaches it at shoulder height; its cant at full draw is kept at Sol's 20 deg
+  (`FULL_CANTS`): upright, as the grip search would stand it for the lower bow, the fist only clears his jaw with the
+  wrist bent 50-70 deg.
+- The draw arm: build_shot's solve over the whole sequence, the draw arm also paying `arm_cost`: its skin (the arms
+  mesh's right arm, its sleeve and the body's right shoulder, skinned in the script as Blender skins them: every
+  point of the hand, 220 of the rest) 6 mm off his face (the hand 1 mm), 5 mm off the helmet and skirt, 20 per mm
+  short. His face, helmet and skirt per phase come from a first solve without it (the skirt's foot moves with his
+  shoulder). At full draw the elbow is at shoulder height (1.25 m, his shoulder 1.27; Sol's 1.49), behind and out.
+  The draw hand's wrist is 9 deg from straight at full draw (Sol's 5) and at most 34, at draw 6, mid-draw (Sol's at
+  most 9): the price there of keeping clear.
+- The loose (release 6) and follow-through (7): the hand from the anchor 6 and 10 cm back along the arrow and 10 and
+  14 cm out (`RELEASE`), past the skirt; build_shot's went back along his neck into it.
+- Kept: the phases, their tables and timing; the arrow leaves on release 6 as before, and is as level (0.7 deg up).
+  At full draw it is 10 cm lower than Sol's (the nock at 1.36 m, his at 1.47; the bow's grip at 1.32, his at 1.42),
+  its tip 3 cm further forward.
+
+**The celebrate** (`celebrate_raise.py` writes `data/celebrate_raise.json`; `sentinel_gear.lift_celebrate` applies it in
+look 2, in place of the lift's phase 9): phases 9-12's left arm re-solved with the wrist where Sol has it and the hand
+turned with the forearm (so the fist and the bow stay as they were), the elbow swung out about the line from shoulder
+to wrist, 45 deg in phase 9 and 60 in 10-12: of 540 moves and swivels tried per phase, cheapest first, the first clear
+on the rig (the arm and sleeve off his face, helmet and skirt, the bow on the fist crossing nothing, his shoulder's
+skin off the skirt), then the path with the least change of elbow from phase to phase.
 
 ## Look check, 2026-09-27 (level shot, fd99727)
 
@@ -449,6 +493,8 @@ pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Action
 pwsh -File art/sentinel/gear/run_blender.ps1 -Script art/sentinel/gear/prepare_helmet.py -Tag prepare_helmet   # once, after extracting helmet-test.zip
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/fit_helmet.py -Tag fit_helmet   # writes data/helmet_fit.json
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/metal_check.py -Tag metal_helmet2 -ScriptArgs helmet2   # SENTINEL_LOOK=2
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/draw_anchor.py -Tag draw_anchor   # writes data/draw_anchor.json (-ScriptArgs refine: round it)
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/celebrate_raise.py -Tag celebrate_raise   # writes data/celebrate_raise.json
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/skirt_check.py -Tag skirt_check -ScriptArgs states,lappets   # and shot; curtain; SENTINEL_LOOK=1 for now's
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/look2_review.py -Tag look2_review   # look 1, and look 2 with SENTINEL_SKIRT=curtain and lappets
 py -3 art/sentinel/gear/compose_look2.py

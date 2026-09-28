@@ -2,9 +2,10 @@
 
   states  every frame of the walk, run, idle, rest, celebrate, melee and the three deaths: the skirt's crossings
           (triangle pairs) with his body, the quiver's strap, the quiver and the shield on his back, where down the
-          leather they are (its "skirt_t", 0 at the band, 1 at the foot), and the helmet's with his head
-  shot    the level shot solved as build_shot.py solves it, every phase: the same, and the skirt against the string,
-          the arrow and the bow
+          leather they are (its "skirt_t", 0 at the band, 1 at the foot), the helmet's with his head, and his arms
+          and sleeves into his face (head, eyes, eyebrows) or helmet
+  shot    the level shot solved as build_shot.py solves it (look 2: look2_shot's draw), every phase: the same, and
+          the skirt against the string, the arrow and the bow
 With SENTINEL_LOOK=1 the same for his helmet now (the outfit's Byzantine_Fitted_Helmet: its bowl and the mail that
 hangs from it), for the comparison.
 
@@ -84,6 +85,15 @@ def helmet_head():
     return len(tree(h)[0].overlap(tree(bpy.data.objects["CC0_Head_Only"])[0]))
 
 
+def arms_head():
+    """His arms and their sleeves crossing his face (head, eyes, eyebrows) or his helmet (triangle pairs)."""
+    arms = [bpy.data.objects[n] for n in ("Male_Peasant_Arms", "Byzantine_Padded_Sleeve_L", "Byzantine_Padded_Sleeve_R")]
+    helmet = bpy.data.objects.get(fh.NAME if sg.LOOK == "2" else sg.HELMET)
+    head = [bpy.data.objects[n] for n in ("CC0_Head_Only", "CC0_Eyes", "CC0_Eyebrows")] + ([helmet] if helmet else [])
+    heads = [tree(o)[0] for o in head]
+    return sum(len(tree(a)[0].overlap(h)) for a in arms for h in heads)
+
+
 def summary(rows):
     worst = max(rows, key=lambda r: sum(r["skirt"].values()))
     where = [w for r in rows for w in r["where"]]
@@ -92,7 +102,9 @@ def summary(rows):
             "skirt_t_range": [round(min(where), 2), round(max(where), 2)] if where else None,
             "skirt_t_median": round(float(np.median(where)), 2) if where else None,
             "helmet_head_max": max(r["helmet_head"] for r in rows),
-            "per_frame": [[r["frame"], r["skirt"]] for r in rows if r["skirt"]]}
+            "arms_head_frames": sum(1 for r in rows if r["arms_head"]),
+            "arms_head_max": max(r["arms_head"] for r in rows),
+            "per_frame": [[r["frame"], r["skirt"], r["arms_head"]] for r in rows if r["skirt"] or r["arms_head"]]}
 
 
 def states():
@@ -111,12 +123,13 @@ def states():
             scene.frame_set(f)
             bpy.context.view_layer.update()
             s, where = crossings(skirt, t_vert, BODY + KIT)
-            rows.append({"frame": f, "skirt": s, "where": where, "helmet_head": helmet_head()})
+            rows.append({"frame": f, "skirt": s, "where": where, "helmet_head": helmet_head(), "arms_head": arms_head()})
         report[label] = summary(rows)
         r = report[label]
         print(f"## {label}: skirt crosses in {r['skirt_frames']} of {r['frames']} frames, at most {r['skirt_max']} "
               f"(frame {r['worst']['frame']}: {r['worst']['pairs']}), down the leather {r['skirt_t_range']} "
-              f"(median {r['skirt_t_median']}); helmet/head at most {r['helmet_head_max']}", flush=True)
+              f"(median {r['skirt_t_median']}); helmet/head at most {r['helmet_head_max']}; arms into his head or "
+              f"helmet in {r['arms_head_frames']} frames, at most {r['arms_head_max']}", flush=True)
     return report
 
 
@@ -134,17 +147,19 @@ def shot():
         sen.show(f)
         s, where = crossings(skirt, t_vert, BODY + KIT)
         k, _w = crossings(skirt, t_vert, [o.name for o in (sen.string, sen.arrow, sen.bow) if o is not None])
+        ah = arms_head()
         rows.append({"frame": f"{f['block']} {f['phase']}", "skirt": s, "where": where, "kit": k,
-                     "helmet_head": helmet_head()})
-        if s or k:
-            print(f"## {f['block']} {f['phase']}: skirt {s} kit {k}", flush=True)
+                     "helmet_head": helmet_head(), "arms_head": ah})
+        if s or k or ah:
+            print(f"## {f['block']} {f['phase']}: skirt {s} kit {k} arms into his head or helmet {ah}", flush=True)
     report = summary(rows)
     report["kit_frames"] = sum(1 for r in rows if r["kit"])
     report["kit_max"] = max((sum(r["kit"].values()) for r in rows), default=0)
     report["kit_worst"] = max(rows, key=lambda r: sum(r["kit"].values()))["kit"]
     print(f"## shot: skirt crosses in {report['skirt_frames']} of {report['frames']} phases, at most {report['skirt_max']} "
           f"({report['worst']}); string/arrow/bow in {report['kit_frames']} (at most {report['kit_max']}); helmet/head "
-          f"at most {report['helmet_head_max']}", flush=True)
+          f"at most {report['helmet_head_max']}; arms into his head or helmet in {report['arms_head_frames']} phases, "
+          f"at most {report['arms_head_max']}", flush=True)
     return report
 
 

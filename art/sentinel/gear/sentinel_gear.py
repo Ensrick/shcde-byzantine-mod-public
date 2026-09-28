@@ -285,15 +285,22 @@ _KEYS, _MOVED, _HELD, _LIFTED = [], [], [], []
 # before the bows are held, so the bow follows the fist.
 LIFT_FILE = HERE / "data" / "celebrate_lift.json"
 LIFT_BONES = ("upperarm_l", "lowerarm_l", "hand_l")
+# look 2: phases 9-12's raised bow arm moved clear of his head, helmet and skirt (celebrate_raise.py), in place of
+# the lift's phase 9; RAISE off for celebrate_raise.py's own search
+RAISE_FILE = HERE / "data" / "celebrate_raise.json"
+RAISE = {"on": True}
 
 
 def lift_celebrate():
-    """celebrate_lift.json's left-arm rotation keys on Sentinel_Celebrate (put back by undress()). Returns the phases."""
+    """celebrate_lift.json's left-arm rotation keys on Sentinel_Celebrate, and in look 2 celebrate_raise.json's (put
+    back by undress()). Returns the phases."""
     act = bpy.data.actions.get("Sentinel_Celebrate")
     if act is None or _LIFTED or not LIFT_FILE.exists():
         return []
     _LIFTED.append(True)
     lift = json.loads(LIFT_FILE.read_text(encoding="utf-8"))["phases"]
+    if LOOK == "2" and RAISE["on"] and RAISE_FILE.exists():
+        lift.update(json.loads(RAISE_FILE.read_text(encoding="utf-8"))["phases"])
     for phase, spec in lift.items():
         f = int(phase)
         for bone in LIFT_BONES:
