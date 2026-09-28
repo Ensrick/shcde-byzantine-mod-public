@@ -123,14 +123,16 @@ moves the cloth.
   `ib_common.BANNER`.
 - **Checks:** per sample or phase, the banner's triangle pairs with every body mesh, his gear and the rigid
   standard, and its lowest point. It meets nothing in the walk (0 of 32 samples), the run (0 of 32), the
-  idle (0 of 32 phases), the blessing (0 of 32) or the deaths (DEATHS_RESULT).
+  idle (0 of 32 phases), the blessing (0 of 32) or the deaths (0 of 72 phases), and stays at least 4 mm
+  above the ground.
 - **Team colour:** the field's material, `IB_Banner_Team`, carries `team_colour` over a neutral albedo of
   0.67, so the atlas's mask pass marks it red; the gold emblem (`IB_Banner_Gold`) is not team colour. The
   reviews show the field in palette 1 (red) as the game tints it (`ib_common.setup_render`, `REVIEW_TEAM`);
   the atlas renders it neutral. `banner/team_colour_test.ps1` renders 13 frames across the states with the
   banner posed, packs them into a test atlas (`--preserve-team-colour --team-mask-strength 0.76`), runs
   TeamMaskChecks on it (`banner/teammask/`) and writes `review/ib_banner_team_colour.png` (palettes 1 and
-  2 by the game's shader equation, neutral and the mask).
+  2 by the game's shader equation, neutral and the mask). At fab89bd: PASS, team mask red in 3441 pixels
+  over the 13 frames, the manifest agreeing.
 - **The atlas** (carrier-measure's `runtime/preview/tools/unit_icon_bearer.py`): `ib.build_icon` builds the
   banner at rest; each frame needs `ib.pose_banner(icon, ib.banner_row(action, i))` once the standard's
   matrix is set, and `IB_Banner` belongs in `SHADOW_EXCLUDE` with the pole (its shadow alone would lie on
