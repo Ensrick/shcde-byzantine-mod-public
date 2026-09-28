@@ -116,6 +116,15 @@
       "changes": "Our changes to PolyNex's helmet:",
       "note": "The Vanguard's helmet in look 2 (War_Helmet_Model; War_Helmet_Model_Round is review-only), https://www.cgtrader.com/free-3d-models/military/other/war-helmet-b73c121d-1831-4347-81ea-12df9e6a1b84. Approved by the author; landed on the lead's order (2026-09-27) so the gear record resolves. Licence evidence (the lead's): the item page as Firefox cached it at the download (cache entry 8F876E21302FA96B8C5341616B72DFBB3D95E902), and helmet.obj.rar (1,130,065 bytes, SHA-256 01bc21e7584d5589042062922cd15e37bbdeee92606b0270222982e7b3b754f2, rechecked by the release agent) whose Zone.Identifier HostUrl is secure-files.cgtrader.com/uploads/files/2558312/helmet.obj.rar. Its renders ship only once CREDITS.md has its row and changes list (varangian-gear) and its atlas passes review."
     },
+    "faolan_helmet": {
+      "title": "\"Helmet test\" by Faolan (Sketchfab)",
+      "licence": "CC BY 4.0",
+      "status": "verified",
+      "prepared": ["art/sentinel/gear/_source/prepared/faolan_helmet.blend"],
+      "creditsRows": [["\"Helmet test\"", "Faolan", "CC BY 4.0"]],
+      "changes": "Our changes to Faolan's helmet:",
+      "note": "The Sentinel's helmet in look 2 (SENTINEL_LOOK=2, the default since sentinel-bow's FINAL 85baebf), worn with a leather skirt of our own (sidecar key faolan_helmet; its five maps are packed in the prepared .blend; prepare_helmet.py, fit_helmet.py, faolan_helmet.py; commit 26e959d). Sketchfab model eb13368bf9d242bfa869ba8828b5ac8f. Licence CC BY 4.0 confirmed by the lead through the Sketchfab API (2026-09-27). Landed with the FINAL on the lead's order; its renders ship only once CREDITS.md has its row and changes list and the Sentinel's new atlas passes review."
+    },
     "iedalton_axe": {
       "title": "\"Basic Medieval Axe\" by iedalton (Sketchfab)",
       "licence": "CC BY 4.0",
