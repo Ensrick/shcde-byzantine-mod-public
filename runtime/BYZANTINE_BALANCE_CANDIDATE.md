@@ -108,8 +108,11 @@ Munitions Depot trip provides **three**. The native Skirmisher has a cooldown,
 not a finite ammo count, so an exact-ID saved three-shot state and a guarded
 throw decision are required. Proposed cavalry-specific javelin hits are 4,500
 against Arabian Horse Archers and Camel Lancers, 1,800 against Heavy Camels,
-and 1,200 against Knights and their Cataphract carrier. All other defenders
-keep the live Skirmisher javelin column. Projectile ownership, cavalry target
+and 1,200 against Knights and their Cataphract carrier. In the local Tweaker
+matrix the matching Skirmisher cells are 3,000, 3,000, 300 and 200, so these
+are 1.5×/1.5×/6×/6× bonuses. Civilian Camels and Trader Horses are not combat
+cavalry targets. All other defenders keep the live Skirmisher javelin column.
+Projectile ownership, cavalry target
 priority, hold-fire UI, automatic wall/tower depot return, and AI resupply
 remain separate unimplemented routes. Lamellar is a new proposed economic
 good, not yet available to charge at recruitment.

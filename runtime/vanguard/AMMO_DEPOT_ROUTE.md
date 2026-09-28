@@ -25,6 +25,15 @@ paid Garrison Vanguard begins at zero. Refill is a single transaction when
 the exact unit reaches a verified, same-owner Depot: set ammo to three and
 update the held-weapon art. Death or identity mismatch removes the record.
 
+The authored source art already defines four equipment presentations in
+`art/vanguard/gear/kits.py`: one held javelin plus two spares at 3, one spare
+at 2, just the held javelin at 1, and sword only at 0. It defines the throw
+release at phase 20. These Blender poses are not automatically four runtime
+atlases: each count needs a complete matching private sprite family, and the
+exact Vanguard draw route must switch families from the saved count without
+touching ordinary Skirmishers. A last-shot throw should finish its animation
+before the visible kit changes to sword.
+
 Use the native cooldown to control whether the **exact** Vanguard can enter a
 throw, but trace the post-Skirmisher-update ordering before writing it. With
 zero ammo or hold fire, keep the cooldown positive so the native AI chooses
