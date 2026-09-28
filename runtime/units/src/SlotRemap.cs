@@ -20,6 +20,13 @@ namespace ByzantineUnits
         public const int SkirmisherAlertState = 8, SkirmisherRelaxedState = 11;
         /// <summary>Loop A and loop B of each Skirmisher idle kit are 16 phases (128 slots) apart.</summary>
         public const int SkirmisherLoopOffset = 128;
+        /// <summary>CARRIER_SKIRMISHER.md, "Attack a building (state 107)": the thrust's slots 512-639.</summary>
+        public const int SkirmisherBuildingAttackState = 107, SkirmisherThrustFirst = 512, SkirmisherThrustLast = 639;
+        /// <summary>
+        /// The building attack sounds its hit on phase 8, the Vanguard's thrust meets the target on
+        /// phase 12, so state 107 draws each phase 4 later.
+        /// </summary>
+        public const int SkirmisherBuildingHitShift = 4;
         public const int KnightGm = 44, ArcherGm = 18, SkirmisherGm = 212;
 
         /// <summary>
@@ -87,8 +94,29 @@ namespace ByzantineUnits
             if (gm == SkirmisherGm && aiState == SkirmisherRelaxedState && RelaxedIdle.IsEndOfPass(nativeSlot, out _) &&
                 hasFrame(nativeSlot + SkirmisherLoopOffset))
                 return nativeSlot + SkirmisherLoopOffset;
+            // The building attack (state 107) plays the thrust's slots 512-639: slot = 8 x phase +
+            // 504 + facing, phases 1-16 (table 0x320FF8), 2 updates each. At the end of a pass it
+            // draws phase 1's slot again (DEC:213254-213256). Its hit sound comes when the counter
+            // reaches 7, on phase 8 (DEC:213262-213273), which is the Vanguard's held pull-back; his
+            // blade meets the target on phase 12. So in state 107 each request draws the phase 4
+            // later, wrapping 13-16 to 1-4. The loop keeps its order, and the sound comes on phase 12.
+            if (gm == SkirmisherGm && aiState == SkirmisherBuildingAttackState &&
+                nativeSlot >= SkirmisherThrustFirst && nativeSlot <= SkirmisherThrustLast)
+            {
+                int phase = (nativeSlot - (SkirmisherThrustFirst - 8)) >> 3; // 1-16; 504 is a multiple of 8
+                int shifted = (phase - 1 + SkirmisherBuildingHitShift) % 16 + 1;
+                int slot = 8 * shifted + (SkirmisherThrustFirst - 8) + (nativeSlot & 7);
+                if (hasFrame(slot)) return slot;
+            }
             return nativeSlot;
         }
+
+        /// <summary>The name of the correction a remapped request came from, for the sprite route's log.</summary>
+        public static string Describe(int gm, int aiState) =>
+            gm != SkirmisherGm ? "celebrate" :
+            aiState == SkirmisherAlertState ? "alert idle" :
+            aiState == SkirmisherRelaxedState ? "relaxed idle end-of-pass" :
+            aiState == SkirmisherBuildingAttackState ? "building attack" : "remapped";
 
         /// <summary>
         /// The state that owns the image on show. State 0 is where both carriers decide their next
@@ -111,6 +139,7 @@ namespace ByzantineUnits
         public static bool MayRemap(int gm, int nativeSlot) =>
             (gm == KnightGm && ((nativeSlot >= 481 && nativeSlot <= 576) || (nativeSlot >= 1201 && nativeSlot <= 1296))) ||
             (gm == ArcherGm && ((nativeSlot >= 640 && nativeSlot <= 643) || (nativeSlot >= 688 && nativeSlot <= 690))) ||
-            (gm == SkirmisherGm && (RelaxedIdle.IsLoopB(nativeSlot, out _, out _) || RelaxedIdle.IsEndOfPass(nativeSlot, out _)));
+            (gm == SkirmisherGm && (RelaxedIdle.IsLoopB(nativeSlot, out _, out _) || RelaxedIdle.IsEndOfPass(nativeSlot, out _) ||
+                (nativeSlot >= SkirmisherThrustFirst && nativeSlot <= SkirmisherThrustLast)));
     }
 }

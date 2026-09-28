@@ -1,5 +1,27 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.26 (2026-09-27)
+
+- **Tagged Vanguards: the building attack's hit now lands on the full-length thrust**
+  (`src/SlotRemap.cs`; the lead's request via hoplite-actions).
+  - State 107 plays the thrust's slots 512-639 (table 0x320FF8, phases 1-16, 2 updates each).
+  - It sounds the hit when its counter reaches 7, on phase 8 (DEC:213262-213273). That is the held
+    pull-back, while the blade meets the target on phase 12.
+  - Each request in state 107 now draws the phase 4 later, wrapping 13-16 to 1-4. The sound comes
+    on phase 12 and the loop keeps its order. The end-of-pass frame, which is phase 1's slot, shows
+    phase 5.
+  - Melee (106) uses the same slots and stays native. The per-frame re-check covers those slots, so
+    a switch between 106 and 107 on the same image repaints at once.
+- The remap log names each correction ("building attack", "alert idle", "relaxed idle
+  end-of-pass", "celebrate") through `SlotRemap.Describe`.
+- The checks cover every Skirmisher request in every state, and one full pass of the building attack.
+- Not installed. The next full install carries it.
+- Also since 0.1.25, from other agents, none compiled into this plugin's DLL:
+  - 4c84ede: the art installer takes the Icon Bearer and full Sentinel builds.
+  - 45edea2: the record of the cadence-matched Sentinel jog install.
+  - 5f81a7e and 8c32e8d: runtime/shared stats drafts (ExactUnitStatsRuntime, DefaultMeleeRow,
+    ProjectileDamageRatio). ByzantineUnits.csproj does not compile them.
+
 ## 0.1.25 (2026-09-27)
 
 - **Vanguard art: look 2 with the relaxed idles** (carrier-measure's atlas from hoplite-actions'

@@ -11,7 +11,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-27): version 0.1.25 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-27): version 0.1.26 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -89,8 +89,8 @@ masquerade as gold.
 
 ### Celebrate corrections (src/SlotRemap.cs)
 
-Two carriers ask for celebrate frames that miss our authored layout, and the Vanguard's idles
-need two corrections of their own. Each correction applies only
+Two carriers ask for celebrate frames that miss our authored layout, and the Vanguard needs three
+corrections of its own: two in its idles and one in its building attack. Each correction applies only
 to a tagged unit, and where the slots involved are also real slots of other animations, only while
 the unit is in its celebrate state. The conflict guard still compares the native slot.
 
@@ -125,6 +125,13 @@ the unit is in its celebrate state. The conflict guard still compares the native
   first frame (984-991, or 1240-1247 without the javelin). Between two relaxed passes it would flash
   the on-guard pose, so in state 11 it draws loop B's first pose, 128 slots later. A playing idle
   clip keeps its own phase there instead.
+- **Vanguard (Skirmisher, state 107), attacking a building.**
+  - The handler plays the thrust's slots 512-639: table `0x320FF8`, phases 1-16, 2 updates each.
+  - It sounds the hit when its counter reaches 7 (DEC:213262-213273). That is phase 8, the
+    Vanguard's held pull-back; his blade meets the target on phase 12.
+  - So in state 107 each request draws the phase 4 later, wrapping 13-16 to 1-4. The sound comes on
+    the full-length thrust and the loop keeps its order.
+  - Melee (106), which asks for the same slots, stays native.
 
 The game does not repaint while the image number stays the same (GameMap.addUpdateChimp, noted in
 the Expansion mod's HOBILAR_RUNTIME_ROUTE.md), for example when the Knight's last celebrate
@@ -321,7 +328,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.25 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.26 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`

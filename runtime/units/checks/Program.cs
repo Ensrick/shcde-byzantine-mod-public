@@ -347,9 +347,12 @@ internal static class Program
             {
                 bool loopB = (slot >= 1112 && slot <= 1239) || (slot >= 1368 && slot <= 1495);
                 bool endOfPass = (slot >= 984 && slot <= 991) || (slot >= 1240 && slot <= 1247);
-                int expect = state == 8 && loopB ? slot - 128 : state == 11 && endOfPass ? slot + 128 : slot;
+                bool thrust = slot >= 512 && slot <= 639;
+                int phase = (slot - 504) / 8, later = (phase + 4 - 1) % 16 + 1; // used only for 512-639
+                int expect = state == 8 && loopB ? slot - 128 : state == 11 && endOfPass ? slot + 128 :
+                    state == 107 && thrust ? 8 * later + 504 + (slot & 7) : slot;
                 idles &= SlotRemap.ArtSlot(212, slot, state, slot & 7, all) == expect &&
-                         SlotRemap.MayRemap(212, slot) == (loopB || endOfPass);
+                         SlotRemap.MayRemap(212, slot) == (loopB || endOfPass || thrust);
             }
         Report(idles && SlotRemap.ArtSlot(212, 1112, 8, 0, all) == 984 && SlotRemap.ArtSlot(212, 1495, 8, 7, all) == 1367 &&
                SlotRemap.ArtSlot(212, 1239, SlotRemap.EffectiveState(0, 8), 7, all) == 1111 &&
@@ -362,6 +365,20 @@ internal static class Program
                SlotRemap.ArtSlot(212, 984, 11, 0, none) == 984,
             "Vanguard relaxed idle (state 11): the one-update end-of-pass frame, loop A's first frame (984-991, 1240-1247), " +
             "draws loop B's first pose 128 slots later, also through state 0; alert and celebrate keep loop A's first frame");
+        // Every request of one building-attack pass, then the end-of-pass frame: the hit sound's
+        // phase 8 must show 12, and the drawn phases must still run in order round the loop.
+        var drawnPass = Enumerable.Range(1, 16).Select(p => (SlotRemap.ArtSlot(212, 8 * p + 504 + 3, 107, 3, all) - 504 - 3) / 8).ToList();
+        int endFrame = (SlotRemap.ArtSlot(212, 512 + 3, 107, 3, all) - 504 - 3) / 8;
+        bool looped = drawnPass.Select((p, i) => i == 0 || p == drawnPass[i - 1] % 16 + 1).All(b => b);
+        Report(idles && drawnPass[7] == 12 && drawnPass[0] == 5 && drawnPass[15] == 4 && endFrame == 5 && looped &&
+               SlotRemap.ArtSlot(212, 568, 106, 0, all) == 568 && SlotRemap.ArtSlot(212, 568, 107, 0, none) == 568 &&
+               SlotRemap.ArtSlot(212, 640, 107, 0, all) == 640 &&
+               SlotRemap.ArtSlot(212, 568, SlotRemap.EffectiveState(0, 107), 0, all) == 600 &&
+               SlotRemap.Describe(212, 107) == "building attack" && SlotRemap.Describe(212, 8) == "alert idle" &&
+               SlotRemap.Describe(212, 11) == "relaxed idle end-of-pass" && SlotRemap.Describe(44, 3) == "celebrate",
+            "Vanguard building attack (state 107): each thrust request (512-639) draws the phase 4 later round the 16, " +
+            "so the hit sound's phase 8 shows the blade at full length (12), the loop keeps its order and the " +
+            "end-of-pass frame shows 5; melee (106) and variant B stay native");
         bool otherFiles = true;
         foreach (int gm in UnitCatalog.CoveredGms().Where(g => g != 44 && g != 18 && g != 212))
             for (int state = 0; state <= 130; state++)
