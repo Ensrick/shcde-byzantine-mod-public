@@ -11,7 +11,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-28): version 0.1.28 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-28): version 0.1.29 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -233,10 +233,16 @@ FUN_180099420 calls FUN_18009e030, which calls it for each unit on the burning t
 Extender's hook there sets the amount per unit type and raises no event. `FireDamageHook` is a
 RedBird context hook of our own at RVA `0x1924DC`, the HP subtraction, where ECX is the final burn
 and RBX locates the unit (unit manager + 0x490 x ID). It lowers ECX for a unit in an aura. It does
-not overlap the Script Extender's patch at `0x1924B0`. It installs only when the fire routine's
-first 256 bytes hash as in CrusaderDE.dll FBCB9319 and the 17 bytes at the site are unpatched, and
-each burn's unit must resolve through `TryGetUnitById` to exactly the hooked record; otherwise
-burns stay stock.
+not overlap the Script Extender's patch at `0x1924B0`. It installs only when the loaded
+CrusaderDE.dll file's SHA-256 is FBCB9319..., the fire routine's first 256 bytes hash as in that
+build and the 17 bytes at the site are unpatched. Each burn's unit must resolve through
+`TryGetUnitById` to exactly the hooked record; otherwise that burn stays stock. The callback
+catches everything, so no exception reaches the native routine, and with no tagged Icon Bearer on
+the map a burn costs one check. The startup line says whether the hook installed, or why not.
+
+Upstream: [SE_REQUEST_DRAFT.md](SE_REQUEST_DRAFT.md) drafts the Script Extender requests: a fire
+damage event, the Healer event's `HealerUnitId` (always 0) and a power's area damage that bypasses
+every event. It is a draft and has not been posted.
 
 **The circle.** While an Icon Bearer is selected (`GameData.Instance.lastGameState`), a thin ring
 of his team colour at 35% opacity traces 11 tiles around his feet, one ring per selected Icon
@@ -255,8 +261,9 @@ Log lines:
   circle ...`;
 - the first time the ring is drawn, `Icon Bearer aura circle drawn for N selected Icon Bearer(s)`;
 - every 30 seconds while the counts change, `Icon Bearer aura so far: A arrow hits, F fire-weapon
-  hits and B burns lowered; N tagged Icon Bearer(s) on the map. Projectile hits seen: H; the SE's Ex
-  event named other IDs on M, U had no Pre frame.`
+  hits and B burns lowered; N tagged Icon Bearer(s) on the map. Burns checked while an Icon Bearer
+  was on the map: C (R failed the unit check). Projectile hits seen: H; the SE's Ex event named
+  other IDs on M, U had no Pre frame.`
 
 ## How the identity route works
 
@@ -390,7 +397,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.28 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.29 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`

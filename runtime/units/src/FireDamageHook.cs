@@ -10,9 +10,11 @@ using RedBird.X64.Hooks.Transaction;
 using SHCDESE.API;
 using SHCDESE.Interop;
 using System;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using System.Text;
 
 namespace ByzantineUnits
 {
@@ -32,15 +34,21 @@ namespace ByzantineUnits
     /// an aura. It does not overlap the Script Extender's patch (0x1924B0-0x1924BE) and uses the same
     /// public RedBird API the Script Extender uses for its own context hooks (DetourManager.cs:35-66).
     ///
-    /// Guards, each failing closed so every burn stays stock: the original function's first 256
-    /// bytes must hash as in CrusaderDE.dll FBCB9319... (the build this was read from), the 17 live
-    /// bytes at the site must still be the unpatched instructions, and each call's unit must resolve
-    /// through the Script Extender's own TryGetUnitById to exactly RBX + 0x65C.
+    /// Guards, each failing closed so every burn stays stock: the loaded CrusaderDE.dll file must
+    /// have the SHA-256 of the build this was read from (FBCB9319...), the fire routine's first 256
+    /// bytes in the load-time image must hash as in that build (no base relocation falls in them, so
+    /// the hash does not depend on where the DLL loads), the 17 live bytes at the site must still be
+    /// the unpatched instructions, and each call's unit must resolve through the Script Extender's
+    /// own TryGetUnitById to exactly RBX + 0x65C.
+    ///
+    /// The callback never throws into native code: it catches everything and then returns with ECX
+    /// unchanged. While no tagged Icon Bearer is on the map it returns after one check.
     /// </summary>
     internal sealed unsafe class FireDamageHook : IDisposable
     {
         internal const int FunctionRva = 0x192400, SiteRva = 0x1924DC, UnitManagerRva = 0x67E8400;
         internal const int UnitRecordSize = 0x490, UnitArrayOffset = 0x65C;
+        internal const string DllSha256 = "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2";
         internal const string FunctionSha256 = "e954995195301443ba16065da1cf36b207851e2b49ed8497c3cb0cd48fb24b1e";
         internal static readonly byte[] SiteBytes =
         {
@@ -56,8 +64,10 @@ namespace ByzantineUnits
         private readonly HookHandle<X64InlineHook> handle = new HookHandle<X64InlineHook>();
         private readonly ScanRegion region;
         private readonly HookTransaction transaction;
-        private long calls, lowered, rejected;
         private bool warned, disposed;
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern uint GetModuleFileNameW(IntPtr module, StringBuilder path, uint size);
 
         internal FireDamageHook(ManualLogSource log, IconBearerAura aura, IntPtr imageBase, ReadOnlySpan<byte> image)
         {
@@ -65,6 +75,10 @@ namespace ByzantineUnits
             this.aura = aura ?? throw new ArgumentNullException(nameof(aura));
             if (imageBase == IntPtr.Zero) throw new InvalidOperationException("CrusaderDE.dll is unavailable.");
             if (image.Length < FunctionRva + 256) throw new InvalidOperationException("Incomplete CrusaderDE.dll image.");
+            string dllHash = FileSha256(ModulePath(imageBase));
+            if (!string.Equals(dllHash, DllSha256, StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException($"CrusaderDE.dll is another build (SHA-256 {dllHash.Substring(0, 12)}..., " +
+                    $"the hook was made for {DllSha256.Substring(0, 12)}...).");
             string hash;
             using (var sha = SHA256.Create())
                 hash = BitConverter.ToString(sha.ComputeHash(image.Slice(FunctionRva, 256).ToArray())).Replace("-", "").ToLowerInvariant();
@@ -102,36 +116,53 @@ namespace ByzantineUnits
             }
         }
 
-        internal long Calls => calls;
-        internal long Lowered => lowered;
-        internal long Rejected => rejected;
+        private static string ModulePath(IntPtr module)
+        {
+            var path = new StringBuilder(1024);
+            uint length = GetModuleFileNameW(module, path, (uint)path.Capacity);
+            if (length == 0 || length >= path.Capacity) throw new InvalidOperationException("The CrusaderDE.dll path is unavailable.");
+            return path.ToString();
+        }
 
-        /// <summary>Engine thread, inside FUN_180192400, just before the HP subtraction.</summary>
+        private static string FileSha256(string path)
+        {
+            using (var sha = SHA256.Create())
+            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
+        }
+
+        /// <summary>
+        /// Engine thread, inside FUN_180192400, just before the HP subtraction. Returns with ECX
+        /// unchanged unless every check passes; nothing it does can throw into the native routine.
+        /// </summary>
         private void OnBurn(NativePointer<X64SmartCPUContext> context)
         {
             try
             {
                 X64SmartCPUContext* registers = context.Pointer;
-                if (registers == null) return;
-                calls++;
+                if (registers == null || !aura.HasSources) return; // the cached bearer list first
                 int amount = (int)(uint)registers->RCX;
                 if (amount <= 0) return;
+                aura.CountBurnChecked();
                 ulong record = registers->RBX;
-                if (record < manager || (record - manager) % UnitRecordSize != 0) { rejected++; return; }
+                if (record < manager || (record - manager) % UnitRecordSize != 0) { aura.CountBurnRejected(); return; }
                 ulong id = (record - manager) / UnitRecordSize;
                 if (id < GameUnitManager.FirstLiveUnitId || id > GameUnitManager.LastLiveUnitId ||
                     !GameUnitManagerAPI.Instance.TryGetUnitById((int)id, out GameUnit* unit) ||
-                    (ulong)unit != record + UnitArrayOffset) { rejected++; return; }
+                    (ulong)unit != record + UnitArrayOffset) { aura.CountBurnRejected(); return; }
                 int scaled = amount;
                 if (!aura.TryScaleBurn((int)id, ref scaled) || scaled == amount) return;
                 registers->RCX = (uint)scaled;
-                lowered++;
             }
             catch (Exception ex)
             {
-                if (warned) return;
-                warned = true;
-                log.LogWarning("Icon Bearer aura: a burn could not be checked; burns keep their damage when this happens. " + ex);
+                try
+                {
+                    if (warned) return;
+                    warned = true;
+                    log.LogWarning("Icon Bearer aura: a burn could not be checked; that burn keeps its damage. " + ex);
+                }
+                catch { /* Nothing may reach the native routine. */ }
             }
         }
 

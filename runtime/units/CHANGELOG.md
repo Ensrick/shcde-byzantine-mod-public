@@ -1,5 +1,28 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.29 (2026-09-28)
+
+- **The aura's fire hook, to the lead's conditions** (the lead's go for option A, arriving after
+  0.1.28 was installed; `src/FireDamageHook.cs`).
+  - It now also requires the loaded CrusaderDE.dll file's SHA-256 to be FBCB9319... (the module's
+    path from GetModuleFileNameW, hashed once at startup), besides the fire routine's hash and the
+    unpatched site bytes.
+  - The 256 hashed bytes hold no base relocation, so that hash does not depend on the load address.
+  - With no tagged Icon Bearer on the map, a burn now costs one check (`IconBearerAura.HasSources`),
+    before the unit check.
+  - Nothing thrown in the callback reaches the native routine, not even from logging. ECX changes
+    only after every check passes.
+  - The 30-second count line adds the burns checked and those whose unit failed the check.
+- **Upstream draft** `SE_REQUEST_DRAFT.md`, not posted (the lead asks the author first). It asks for:
+  - a fire damage event from the Script Extender's existing fire hook;
+  - the Healer event's `HealerUnitId`, which is always 0 (UnitHealByBedouinHealerEventArgs.cs:16
+    assigns it to itself);
+  - an event for the player-power area damage (FUN_1800cd630 into FUN_1800dd6c0, DEC:118751,
+    118801, 128308), which subtracts HP past every damage event.
+- Checks: the DLL pin against the installed CrusaderDE.dll, the one-check early return and the
+  catch-all in the callback.
+- Also since 0.1.28 in the exported sources: 3f9773f, the record of the 0.1.28 install.
+
 ## 0.1.28 (2026-09-28)
 
 - **The Icon Bearer's aura** (the author: "make the Icon Bearer's Aura make troops more resistant to

@@ -754,13 +754,20 @@ internal static class Program
                placement.Contains("!ReferenceEquals(variant, IconBearer)) continue;") &&
                placement.Contains("(int)unit.r_UnitChimp != IconBearer.Chimp || unit.r_AliveState != AliveState.IsAlive ||"),
             "Icon Bearer aura: sources are live units whose exact global ID is tagged as an Icon Bearer and that are still his carrier");
-        Report(hook.Contains("if (hash != FunctionSha256)") && hook.Contains("if (!live.SequenceEqual(SiteBytes))") &&
-               hook.Contains("(ulong)unit != record + UnitArrayOffset) { rejected++; return; }") &&
+        Report(hook.Contains("if (!string.Equals(dllHash, DllSha256, StringComparison.OrdinalIgnoreCase))") &&
+               hook.Contains("if (hash != FunctionSha256)") && hook.Contains("if (!live.SequenceEqual(SiteBytes))") &&
+               hook.Contains("(ulong)unit != record + UnitArrayOffset) { aura.CountBurnRejected(); return; }") &&
                hook.Contains("FailureMode = TransactionFailureMode.RollbackAndThrow,") &&
                hook.Contains("Registers = X64SmartCPUContextRegs.Volatile | X64SmartCPUContextRegs.RBX,") &&
                hook.Contains("HookTarget.FromRva(SiteRva)") && hook.Contains("registers->RCX = (uint)scaled;"),
-            "Aura fire hook: the fire routine's bytes and the unpatched site are checked first, each burn's unit must resolve " +
-            "through TryGetUnitById to the hooked record, and only ECX, this burn, is changed");
+            "Aura fire hook: the DLL's SHA-256, the fire routine's bytes and the unpatched site are checked first, each burn's " +
+            "unit must resolve through TryGetUnitById to the hooked record, and only ECX, this burn, is changed");
+        Report(hook.Contains("if (registers == null || !aura.HasSources) return; // the cached bearer list first") &&
+               Regex.IsMatch(hook, @"catch \(Exception ex\)\s*\{\s*try\s*\{.*?\}\s*catch \{ /\* Nothing may reach the native routine\. \*/ \}",
+                   RegexOptions.Singleline) &&
+               aura.Contains("try { log.LogWarning(message + \" \" + ex); }"),
+            "Aura fire hook: a burn with no Icon Bearer on the map costs one check, and no exception, not even from logging, " +
+            "reaches the native routine; ECX stays as it was");
         Report(ring.Contains("RowBase + RowStride * tile.row + GroundSlot") && ring.Contains("RowBase = -20000, RowStride = 49, GroundSlot = 1") &&
                ring.Contains("tile == null || tile.buildingHeight > 0f") && ring.Contains("failed = true;"),
             "Aura circle: each piece in its tile row's ground slot (-20000 + 49 x row + 1, under that row's units), never on buildings; " +
@@ -777,10 +784,11 @@ internal static class Program
     {
         string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
         Match hash = Regex.Match(hook, "FunctionSha256 = \"([0-9a-f]{64})\"");
+        Match dllPin = Regex.Match(hook, "DllSha256 = \"([0-9A-F]{64})\"");
         Match rvas = Regex.Match(hook, @"FunctionRva = 0x([0-9A-F]+), SiteRva = 0x([0-9A-F]+), UnitManagerRva = 0x([0-9A-F]+);");
         Match bytes = Regex.Match(hook, @"SiteBytes =\s*\{(.*?)\};", RegexOptions.Singleline);
         string dll = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll");
-        if (!hash.Success || !rvas.Success || !bytes.Success || !File.Exists(dll))
+        if (!hash.Success || !dllPin.Success || !rvas.Success || !bytes.Success || !File.Exists(dll))
         {
             Fail("Aura fire hook: guard values or CrusaderDE.dll not found");
             return;
@@ -791,6 +799,8 @@ internal static class Program
         byte[] file = File.ReadAllBytes(dll);
         string dllHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(file));
         Console.WriteLine($"INFO CrusaderDE.dll SHA-256 {dllHash}");
+        Report(dllHash == dllPin.Groups[1].Value,
+            $"Aura fire hook: the installed CrusaderDE.dll is the build the hook is pinned to ({dllPin.Groups[1].Value[..12]}...)");
         int pe = BitConverter.ToInt32(file, 0x3C);
         int sections = BitConverter.ToUInt16(file, pe + 6), optional = BitConverter.ToUInt16(file, pe + 20);
         int text = -1, textVa = 0, textRaw = 0, textSize = 0;

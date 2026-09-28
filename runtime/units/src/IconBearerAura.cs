@@ -45,6 +45,7 @@ namespace ByzantineUnits
         private volatile AuraSource[] sources = Array.Empty<AuraSource>();
         private volatile UnitTakeDamageByProjectileEventArgs frame; // the plain Pre args of the hit in progress
         private long arrowHits, boltHits, fireHits, burnHits, hitEvents, idMismatches, unframedHits;
+        private long burnsChecked, burnsRejected;
         private long lastLogMs;
         private string lastCounts = "";
         private bool disposed, warnedTick, warnedHit, warnedBurn;
@@ -69,6 +70,16 @@ namespace ByzantineUnits
 
         /// <summary>Tagged Icon Bearers on the map at the last tick.</summary>
         internal int Bearers => sources.Length;
+
+        /// <summary>Whether any tagged Icon Bearer was on the map at the last tick: the one check a
+        /// burn costs while there is none.</summary>
+        internal bool HasSources => sources.Length != 0;
+
+        /// <summary>FireDamageHook: a burn reached the unit check (engine thread).</summary>
+        internal void CountBurnChecked() => burnsChecked++;
+
+        /// <summary>FireDamageHook: a burn whose unit did not resolve to the hooked record.</summary>
+        internal void CountBurnRejected() => burnsRejected++;
 
         private bool Enabled
         {
@@ -98,9 +109,7 @@ namespace ByzantineUnits
             catch (Exception ex)
             {
                 sources = Array.Empty<AuraSource>();
-                if (warnedTick) return;
-                warnedTick = true;
-                log.LogWarning("Icon Bearer aura: the tick scan failed; the aura rests until the next tick. " + ex);
+                WarnOnce(ref warnedTick, "Icon Bearer aura: the tick scan failed; the aura rests until the next tick.", ex);
             }
         }
 
@@ -135,9 +144,7 @@ namespace ByzantineUnits
             }
             catch (Exception ex)
             {
-                if (warnedHit) return;
-                warnedHit = true;
-                log.LogWarning("Icon Bearer aura: a projectile hit could not be checked; that hit keeps its damage. " + ex);
+                WarnOnce(ref warnedHit, "Icon Bearer aura: a projectile hit could not be checked; that hit keeps its damage.", ex);
             }
         }
 
@@ -157,13 +164,18 @@ namespace ByzantineUnits
             }
             catch (Exception ex)
             {
-                if (!warnedBurn)
-                {
-                    warnedBurn = true;
-                    log.LogWarning("Icon Bearer aura: a burn could not be checked; that burn keeps its damage. " + ex);
-                }
+                WarnOnce(ref warnedBurn, "Icon Bearer aura: a burn could not be checked; that burn keeps its damage.", ex);
                 return false;
             }
+        }
+
+        /// <summary>Logs a failure once; the logging itself can never throw back into native code.</summary>
+        private void WarnOnce(ref bool warned, string message, Exception ex)
+        {
+            if (warned) return;
+            warned = true;
+            try { log.LogWarning(message + " " + ex); }
+            catch { /* Nothing may reach the native caller. */ }
         }
 
         /// <summary>A live unit of an Icon Bearer's owner within the radius of one of his Icon Bearers.</summary>
@@ -181,11 +193,12 @@ namespace ByzantineUnits
             long now = clock.ElapsedMilliseconds;
             if (now - lastLogMs < LogEveryMs) return;
             lastLogMs = now;
-            string counts = $"{arrowHits}/{boltHits}/{fireHits}/{burnHits}/{idMismatches}/{unframedHits}";
+            string counts = $"{arrowHits}/{boltHits}/{fireHits}/{burnHits}/{idMismatches}/{unframedHits}/{burnsChecked}/{burnsRejected}";
             if (counts == lastCounts) return;
             lastCounts = counts;
             log.LogInfo($"Icon Bearer aura so far: {arrowHits} arrow hits, {fireHits} fire-weapon hits and {burnHits} burns " +
                 $"lowered{(AuraRule.CrossbowBolts ? $", {boltHits} crossbow bolts" : "")}; {sources.Length} tagged Icon Bearer(s) on the map. " +
+                $"Burns checked while an Icon Bearer was on the map: {burnsChecked} ({burnsRejected} failed the unit check). " +
                 $"Projectile hits seen: {hitEvents}; the SE's Ex event named other IDs on {idMismatches}, {unframedHits} had no Pre frame.");
         }
 
