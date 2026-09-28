@@ -1,6 +1,6 @@
 # Byzantine unit balance candidate (not active)
 
-**Status, 2026-09-26:** a first-playtest proposal. The separate Imperial Garrison
+**Status, 2026-09-27:** a first-playtest proposal. The separate Imperial Garrison
 now has the eight proposed gold prices (16/24/35/32/55/95/65/120) in the author's
 requested editor/Barracks order. Its existing goods rules remain as documented in
 `DESIGN.md`. The HP, movement, projectile and melee targets below are **not active**
@@ -49,7 +49,7 @@ the table does not pretend that behavior is already available.
 
 | Editor order | Unit | Suggested gold **plus author-approved goods** | HP | Arrow / bolt taken | Melee light / heavy | Movement target | Reason for first test |
 | ---: | --- | --- | ---: | ---: | ---: | --- | --- |
-| 1 | Hoplite | 16 + spear + leather armour | 28,000 | 800 / 3,500 | 25 / 20 | Halfway between Archer and Crossbowman travel time; tier 2 until a fractional exact-ID scheduler is proven | About 35 stock-arrow hits; substantial line holder, less durable than the 50-hit Pikeman, better than the 15-hit Maceman. |
+| 1 | Hoplite | 16 + spear + leather armour | 20,000 | 1,100 / 1,450 | Full live Spearman melee column | 2.5 native updates per step on level ground, averaging alternate 3/2 intervals; faster than Crossbowman, slower than Maceman | 19 arrow hits versus Maceman's 15; 14 bolt hits versus Swordsman's 12. Retain Pikeman's 500 slinger / 1,500 javelin damage taken. |
 | 2 | Sentinel | 24 + bow | 18,000 | 900 / 4,500 | 25 / 15 | Tier 2 | About 20 arrow hits versus the Archer's 5; hand axe helps only when caught in melee. Bow damage and range initially stay at the live Archer values. |
 | 3 | Vanguard | 35 + sword | 22,000 | 700 / 4,000 | 80 / 30 | Tier 2 | Shield/lamellar makes a durable frontliner. The proposed sword hit sits near Maceman against light targets. Its three limited, anti-cavalry javelins need a separate, validated ammo/depot and projectile-owner route. |
 | 4 | Border Rider | 32 + spear + bow; no armour or stable horse | 12,000 | 1,250 / 7,000 | 45 / 25 | About 10–15% faster than Horse Archer, measured in tiles/second | About 10 arrow hits versus Horse Archer's 8; meaningful lance melee, but still light cavalry. Bow initially retains Horse Archer range/damage. |
@@ -65,6 +65,39 @@ Varangian's three visual/loadout identities need separate exact-ID profiles:
 | Danish axe, shield on back | 500 / 4,500 | 130 / 80 | Hardest hit, least projectile cover. |
 | Sword + shield | 250 / 3,500 | 100 / 50 | Defensive generalist; stock Swordsman damage. |
 | One-handed axe + shield | 325 / 4,000 | 110 / 60 | Middle ground. An attack-rate distinction would require another measured runtime route. |
+
+For the Hoplite, "Spearman damage" means the **entire current Spearman
+attacker column against the actual defender**, rather than a fixed 20-damage
+hit or a change to the shared Pikeman column. In this machine's melee CSV,
+74 of 80 defender rows are 20. The exceptions are Arab Slave 40, Arab
+Slinger 30, Bedouin Eunuch 30, Bedouin Healer 50, Ladderman 100, and
+Trebuchet 6. Read the live row at the hit so a configured Spearman matrix
+remains authoritative.
+
+| Nominal one-hit comparison | Damage per hit | HP | Hits to kill (`ceil(HP / damage)`) |
+| --- | ---: | ---: | ---: |
+| Arrow into Maceman | 1,000 | 15,000 | 15 |
+| Arrow into Hoplite | 1,100 | 20,000 | 19 |
+| Bolt into Swordsman | 2,200 | 25,000 | 12 |
+| Bolt into Hoplite | 1,450 | 20,000 | 14 |
+| Maceman melee into Hoplite | 75 | 20,000 | 267 |
+| Hoplite melee into Maceman | 20 | 15,000 | 750 |
+
+The bolt hit does about 32% more raw damage than the arrow hit to a Hoplite.
+The Maceman has a strong per-hit duel advantage despite the Hoplite's higher
+HP. These counts are **not** measured time to kill: attack cadence, projectile
+timing, armour or player modifiers, terrain, and other scripted effects need
+live testing. Fourteen bolt hits also makes this candidate slightly *more*
+resistant to bolts than the twelve-hit Swordsman in the local snapshot; tune
+after the author compares them in game.
+
+The stock Skirmisher has speed tier 1, the same as the Maceman; it is not a
+speed setting between Maceman (1) and Crossbowman (2). The Hoplite's 2.5-update
+target is the nominal level-ground average from alternating native 3- and
+2-update step intervals under an exact-ID scheduler, as described in
+`preview/HOPLITE_JOG_SPEED_ROUTE.md`. It is an unproven runtime target, not a
+static speed tier or a claim about group movement or rough terrain. The
+Hoplite's jog sprite timing must be validated separately from actual travel.
 
 **Cost arithmetic:** the equipment goods are a production bottleneck as well
 as gold; a 32-gold Border Rider requiring both spear and bow is not equivalent
