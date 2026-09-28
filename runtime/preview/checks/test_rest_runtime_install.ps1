@@ -19,7 +19,7 @@ if (-not $root.StartsWith($out + '\', [StringComparison]::OrdinalIgnoreCase) -or
 if (Test-Path -LiteralPath $root) { throw "Fixture already exists: $root" }
 $utf8 = [Text.UTF8Encoding]::new($false)
 
-function New-Fixture([string]$name, [bool]$injectFailure) {
+function New-Fixture([string]$name, [bool]$injectFailure, [bool]$fullMain = $false) {
     $base = Join-Path $root $name
     $fakePreview = Join-Path $base 'runtime\preview'
     $fakeGame = Join-Path $base 'game'
@@ -47,6 +47,7 @@ function New-Fixture([string]$name, [bool]$injectFailure) {
     $receipt.files = @($receipt.files | Where-Object {
         $_.path -ceq 'ByzantinePreview.dll' -or
         $_.path -ceq 'units\Hoplite\body_pikeman\manifest.json' -or
+        ($fullMain -and $_.path.StartsWith('units\Hoplite\body_pikeman\', [StringComparison]::OrdinalIgnoreCase)) -or
         $_.path -ceq 'units\Hoplite\body_pikeman_alert\manifest.json' -or
         $_.path -ceq 'units\Hoplite\body_pikeman_dig\manifest.json' -or
         $_.path -ceq 'units\BorderRider\button.png' -or
@@ -74,7 +75,15 @@ function New-Fixture([string]$name, [bool]$injectFailure) {
     $dll = Join-Path $base 'candidate\ByzantinePreview.dll'
     Copy-Item -LiteralPath $builtDll -Destination $dll
     if ((Get-Sha $dll) -ceq @($receipt.files | Where-Object { $_.path -ceq 'ByzantinePreview.dll' })[0].sha256) {
-        throw 'Fixture needs a new built DLL hash; rebuild the directional runtime first.'
+        # A private packaging test still needs two different hashes after the real DLL
+        # catches up. A trailing PE overlay byte changes this fixture's hash without
+        # changing the assembly identity; this fake DLL is never a deploy candidate.
+        $stream = [IO.File]::OpenWrite($dll)
+        try { [void]$stream.Seek(0, [IO.SeekOrigin]::End); $stream.WriteByte(0xA5) }
+        finally { $stream.Dispose() }
+        if ([Reflection.AssemblyName]::GetAssemblyName($dll).Name -cne 'ByzantinePreview') {
+            throw 'Could not make a private alternate-hash DLL fixture.'
+        }
     }
     [pscustomobject]@{
         Game = $fakeGame; Preview = $fakePreview; Plugin = $fakeTarget; Receipt = $fakeReceipt
@@ -143,6 +152,13 @@ function Invoke-ArtSwap($fixture, [bool]$dryRun) {
     $LASTEXITCODE
 }
 
+function Invoke-FullArtDryRun($fixture) {
+    $main = Join-Path $preview 'out\hoplite_b4_reach_darker_candidate\units\Hoplite\body_pikeman'
+    & pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $fixture.Preview 'install_hoplite_art.ps1') `
+        -GamePath $fixture.Game -AtlasPath $main -DryRun | Out-Host
+    $LASTEXITCODE
+}
+
 function Set-ReceiptConfigHash($fixture, [string]$hash) {
     $receipt = Get-Content -LiteralPath $fixture.Receipt -Raw | ConvertFrom-Json
     $receipt.config.sha256 = $hash
@@ -183,6 +199,28 @@ try {
     [IO.File]::WriteAllText($userEdit.Config, $edited, $utf8)
     if ((Invoke-Swap $userEdit $true) -eq 0) { throw 'Unrecorded user config edit was wrongly accepted.' }
     Write-Host 'Unrecorded user config value change was rejected.'
+
+    $fullArt = New-Fixture 'config-full-art' $false $true
+    Set-ReceiptConfigHash $fullArt (Get-Utf8Sha ($currentConfig.Remove($hopliteSection.Index, $hopliteSection.Length)))
+    $fullBefore = Snapshot-Fixture $fullArt
+    if ((Invoke-FullArtDryRun $fullArt) -ne 0) {
+        throw 'Full Hoplite art dry-run rejected the exact generated default config block.'
+    }
+    $fullAfter = Snapshot-Fixture $fullArt
+    if ($fullBefore.Receipt -cne $fullAfter.Receipt -or $fullBefore.Config -cne $fullAfter.Config -or
+        (Compare-Object $fullBefore.Files $fullAfter.Files)) {
+        throw 'Full Hoplite art dry-run changed fixture files.'
+    }
+    Write-Host 'Full Hoplite art mode accepts only the exact generated config addition, with zero writes.'
+
+    $fullEdited = New-Fixture 'config-full-art-user-edit' $false $true
+    Set-ReceiptConfigHash $fullEdited (Get-Utf8Sha ($currentConfig.Remove($hopliteSection.Index, $hopliteSection.Length)))
+    $fullEditedText = [IO.File]::ReadAllText($fullEdited.Config).Replace('Hoplite = true', 'Hoplite = false')
+    [IO.File]::WriteAllText($fullEdited.Config, $fullEditedText, $utf8)
+    if ((Invoke-FullArtDryRun $fullEdited) -eq 0) {
+        throw 'Full Hoplite art mode accepted an unrecorded config value edit.'
+    }
+    Write-Host 'Full Hoplite art mode still rejects an unrecorded config value edit.'
 
     $editor = New-Fixture 'config-editor-default' $false
     $editorBlock = @(

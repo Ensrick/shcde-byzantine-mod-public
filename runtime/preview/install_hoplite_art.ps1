@@ -436,9 +436,7 @@ if (-not $previous.config -or $previous.config.path -cne 'BepInEx\config\Byzanti
 $configRewrite = [pscustomobject]@{ Accepted = $false; Sections = @() }
 if (-not [string]::Equals($configHash, [string]$previous.config.sha256,
     [StringComparison]::OrdinalIgnoreCase)) {
-    if ($OnlyRest -or $OnlyRestArt) {
-        $configRewrite = Test-KnownGeneratedConfigRewrite $paths.ConfigFile ([string]$previous.config.sha256)
-    }
+    $configRewrite = Test-KnownGeneratedConfigRewrite $paths.ConfigFile ([string]$previous.config.sha256)
     if (-not $configRewrite.Accepted) {
     throw 'The installed preview config does not match installed.json.'
     }
