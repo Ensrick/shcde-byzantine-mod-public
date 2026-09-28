@@ -17,6 +17,7 @@ Each applies once renders of it ship with the mod.
 | "Recurve Bow" | formidabelt (https://www.cgtrader.com/designers/formidabelt) | https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc | CGTrader Royalty Free License (No AI) | The Sentinel's bow and arrows: the bow in his hand, the arrow he draws and the arrows in his quiver, rendered into the unit's sprites |
 | "Magpie" | Tom McGrath (https://sketchfab.com/TomMcGrath) | https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859 | Sketchfab Free Standard | The Vanguard's sword, rendered into the unit's sprites |
 | "Kite Shield / Каплевидный Щит" | mypPi (https://sketchfab.com/mypPi) | https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Vanguard's kite shield, rendered into the unit's sprites |
+| "War helmet" | PolyNex (https://www.cgtrader.com/designers/polynex) | https://www.cgtrader.com/free-3d-models/military/other/war-helmet-b73c121d-1831-4347-81ea-12df9e6a1b84 | CGTrader Royalty Free License (No AI) | The Vanguard's helmet, rendered into the unit's sprites |
 | "Medieval mace, shield and helmet." | sheffrator (https://sketchfab.com/sheffrator) | https://sketchfab.com/3d-models/medieval-mace-shield-and-helmet-c7edeed324fa46c6b9997bbec36e2b03 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Cataphract's helmet with its face mask and scale aventail, and his long teardrop shield, rendered into the unit's sprites |
 | "Basic Medieval Axe" | iedalton (https://sketchfab.com/iedalton) | https://sketchfab.com/3d-models/basic-medieval-axe-70cb38e6c10d492896218f0886dcd263 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Sentinel's hand axe, rendered into the unit's sprites |
 | "Viking lamellar armor" | nordwar (https://sketchfab.com/nordwar) | https://sketchfab.com/3d-models/viking-lamellar-armor-297c2536534c4045aa0be028d10d39d4 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's armour on all three of his loadouts, without its helmet: lamellar coat, gambeson, trousers and boots, rendered into the unit's sprites |
@@ -69,6 +70,15 @@ Our changes to mypPi's kite shield:
 - only its colour textures kept, at a lower resolution;
 - slung on the unit's back, shown without its arm straps.
 
+Our changes to PolyNex's helmet:
+- the thin wire on the crown removed;
+- the barbed flange under the visor's point removed, the plate's own pointed V kept as its lower edge;
+- scaled (1.88x its centimetres) and fitted to the Vanguard's head;
+- the crown drawn up into a point ending in a small rounded knob (3.3 cm higher on him), the bowl's sides
+  unchanged;
+- given two steels (the model has no textures): the shells bright, the fittings dark, metallic 0.9 and
+  roughness 0.65.
+
 Our changes to sheffrator's helmet:
 - the set's helmet and shield used (the shield's own list is below), not its mace;
 - its sculpted horse-tail removed: our own team-coloured horse-hair plume hangs from its finial instead;
@@ -109,8 +119,8 @@ Our changes to mayconcorreia67's helmet:
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
   rendered, and never used to train AI.
-- The javelin, the recurve bow and the Varangian's helmet are under the No AI variant. Our use fits it in
-  the same way.
+- The javelin, the recurve bow, the Varangian's helmet and the Vanguard's helmet are under the No AI
+  variant. Our use fits it in the same way.
 - The Magpie's Sketchfab Free Standard licence lets us use it in the game and in renders, and does not
   ask for credit.
 - The model files themselves are not part of this repository or of the mod. Only our renders of them
