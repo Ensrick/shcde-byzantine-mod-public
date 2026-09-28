@@ -22,6 +22,7 @@ Each applies once renders of it ship with the mod.
 | "Basic Medieval Axe" | iedalton (https://sketchfab.com/iedalton) | https://sketchfab.com/3d-models/basic-medieval-axe-70cb38e6c10d492896218f0886dcd263 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Sentinel's hand axe, rendered into the unit's sprites |
 | "Viking lamellar armor" | nordwar (https://sketchfab.com/nordwar) | https://sketchfab.com/3d-models/viking-lamellar-armor-297c2536534c4045aa0be028d10d39d4 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Varangian's armour on all three of his loadouts, without its helmet: lamellar coat, gambeson, trousers and boots, rendered into the unit's sprites |
 | "Medieval Helmet" | mayconcorreia67 (https://www.cgtrader.com/designers/mayconcorreia67) | https://www.cgtrader.com/free-3d-models/military/armor/medieval-helmet-b68716a9-a16f-4c83-bc6f-3cd5588f147f | CGTrader Royalty Free License (No AI) | The Varangian's helmet on all three of his loadouts, rendered into the unit's sprites |
+| "Helmet test" | Faolan (https://sketchfab.com/Faolan) | https://sketchfab.com/3d-models/helmet-test-eb13368bf9d242bfa869ba8828b5ac8f | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Sentinel's helmet, worn with a leather skirt of our own, rendered into the unit's sprites |
 
 Our changes to Cyril43's axe:
 - rescaled to 0.78 m;
@@ -115,6 +116,13 @@ Our changes to mayconcorreia67's helmet:
   and neck met it;
 - its metal given our steel look: the bowl and the mail a lighter steel, the bands a softer silver, the guard
   and its details a darker gold.
+
+Our changes to Faolan's helmet:
+- fitted to the Sentinel's head: its rim drawn to his head's outline and scaled to it (0.17 m wide, 0.22 m
+  long, 0.18 m from the rim to the point), and its nasal bar bent onto his nose;
+- a leather skirt of our own hung from its brow band round the sides and back;
+- its steel made less polished (its roughness raised and its metallic lowered a little), its own textures
+  kept.
 
 - The CGTrader licence does not ask for credit. We give it because we are glad to.
 - The shield's page also offers the licence's No AI variant. Our use fits it as well: the model is only
