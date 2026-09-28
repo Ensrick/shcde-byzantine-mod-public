@@ -67,7 +67,7 @@ py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py 
 py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py --stage main
 ```
 
-Each stage renders 64-sample Cycles sprites with one thread, finishes frames,
+Each stage renders 64-sample Cycles sprites with two threads, finishes frames,
 packs at team-mask strength 1.0 and sprite scale 0.9, applies the approved
 0.90 multiplier **only to team-painted RGB**, then repacks. It writes below
 `runtime/preview/out/hoplite_steel42_full/{rest,alert,dig,main}/darker/units`.

@@ -1,7 +1,8 @@
 """Build a coherent four-track, uninstalled Hoplite helmet-steel candidate.
 
-Runs one hidden, below-normal Blender 4.4 process at a time with one render
-thread. Each stage is isolated below runtime/preview/out/hoplite_steel42_full.
+Runs one hidden, below-normal Blender 4.4 process at a time with two render
+threads, matching the approved sprite config. Each stage is isolated below
+runtime/preview/out/hoplite_steel42_full.
 `--stage rest` etc. makes the long build restartable without rerendering the
 other tracks. No installed game or approved .blend file is written.
 """
@@ -60,7 +61,7 @@ def blender(stage, renderer, extra=(), label=None):
     root = OUT / stage
     root.mkdir(parents=True, exist_ok=True)
     name = label or stage
-    common = [str(BLENDER), "--background", "-t", "1", "--factory-startup",
+    common = [str(BLENDER), "--background", "-t", "2", "--factory-startup",
               "--python-exit-code", "1", "--python", str(renderer), "--"]
     if renderer.name == "render_sprite_sample.py":
         args = ["--base-config", str(CONFIG), "--out", str(root / "raw"), *extra]
