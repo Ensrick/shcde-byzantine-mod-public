@@ -11,10 +11,13 @@ from unit_cataphract import INPUTS as BASE_INPUTS, Posing as BasePosing, frames 
 
 
 UNIT = "CataphractKenchoo"
+# options (cataphract-helper, 2026-09-27; art/cataphract/lamellar/README.md, "Changes"): the barding kept outside the
+# Kenchoo body (art/cataphract/b3/kenchoo_barding.py)
+KENCHOO_BARDING_ROOM = True
 INPUTS = BASE_INPUTS + (
     "art/cataphract/b3/cat_horse.py",
     "art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend",
-)
+) + (("art/cataphract/b3/kenchoo_barding.py",) if KENCHOO_BARDING_ROOM else ())
 _frozen_inputs = None
 
 
@@ -42,6 +45,9 @@ class Posing(BasePosing):
         _frozen_inputs = cat_horse.freeze_inputs(INPUTS)
         cc = cat_horse.frozen_common()
         cat_horse.install(cc)
+        if KENCHOO_BARDING_ROOM:
+            import kenchoo_barding
+            kenchoo_barding.install(cc)
         for name in ("cat_idle", "cat_celebrate", "cat_melee", "cat_deaths"):
             importlib.import_module(name)
         super().__init__()

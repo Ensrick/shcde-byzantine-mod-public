@@ -107,3 +107,24 @@ horse coats. The generated atlases
 and the in-between material IDs are ignored by Git. The current source has
 shared mace death animations, including for the lance family; separate lance
 death art is a separate animation task.
+
+## Changes (cataphract-helper, 2026-09-27)
+
+Our side took over the Cataphract's fixes on the installed Kenchoo build (the
+author: "Make the fixes, get them ready"). Each is a small option, not a
+rewrite; rebuild the atlases after any of them.
+
+- **The barding's room on the Kenchoo horse** (the author: "the armor on the
+  backside, seems to clip with the new horse model, we may need to give the
+  armor more space"). `runtime/preview/tools/unit_cataphract_kenchoo.py`:
+  `KENCHOO_BARDING_ROOM = True` installs
+  `art/cataphract/b3/kenchoo_barding.py` after `cat_horse.install`, and adds
+  it to the frozen inputs. On the Kenchoo body the B3 shell hid inside the
+  horse over the haunches and the croup (its outer skin is weighted to bones
+  `build_barding` leaves out, the body is 24 overlapping pieces, and its
+  normals point inward in patches), and in the gallop the thighs swung through
+  the shell and the rear skirt panels. The Kenchoo shell now covers the outer
+  skin, 2 cm off it, kept clear of the posed body; the skirt's top line sits
+  outside it and its panels swing clear of the legs. `cat_common`, the pinned
+  source and the production Quaternius Cataphract are unchanged. The shell's
+  mask pass is unaffected: it keeps its `cat_barding_1` plates.
