@@ -61,7 +61,8 @@ try {
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
     $report = [ordered]@{ schema = 'byzantine_identity_coverage/1'; unit = 'Vanguard'
         file = 'body_skirmisher'; maxSlot = 2427; frames = [int]$manifest.frames
-        complete = $true; covered = @('synthetic full coverage'); partial = @(); missing = @() }
+        complete = $true; covered = @('synthetic full coverage'); partial = @(); missing = @()
+        framesSha256 = $manifest.framesSha256 }
     Write-Json (Join-Path $candidate 'coverage.json') $report
     $recordInputs = [ordered]@{ 'synthetic/input.bin' = [ordered]@{ sha256 = (Get-Sha (Join-Path $sourceDir 'input.bin')) } }
     $recordGear = @([ordered]@{ path = 'synthetic/gear.bin'; sha256 = (Get-Sha (Join-Path $sourceDir 'gear.bin')) })

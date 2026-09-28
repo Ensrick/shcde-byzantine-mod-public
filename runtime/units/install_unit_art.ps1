@@ -109,7 +109,9 @@ function Read-Atlas([string]$folder) {
         $coverage = Get-Content -LiteralPath $coveragePath -Raw | ConvertFrom-Json
         if ($coverage.schema -cne 'byzantine_identity_coverage/1' -or
             $coverage.unit -cne $expectedUnit -or -not $coverage.complete -or
-            [int]$coverage.frames -ne [int]$m.frames) {
+            [int]$coverage.frames -ne [int]$m.frames -or
+            @($coverage.partial).Count -gt 0 -or @($coverage.missing).Count -gt 0 -or
+            $coverage.framesSha256 -cne $m.framesSha256) {
             throw "Candidate coverage report is incomplete: $coveragePath"
         }
     }
@@ -205,6 +207,10 @@ if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3672) {
     }
     if ([version]$record.version -lt [version]'0.1.23') {
         throw 'Vanguard private idle clips require ByzantineUnits 0.1.23 or newer.'
+    }
+    if (@($new.Coverage.clips | Where-Object { $_.status -cne 'complete' }).Count -ne 0 -or
+        @($new.Coverage.clips).Count -ne 3) {
+        throw 'Vanguard private idle clips lack complete coverage reports.'
     }
 }
 # The build pipeline writes sources.json next to the atlas. Check all recorded local
@@ -310,8 +316,11 @@ try {
         $summary[0].teamColour = [string]$new.Manifest.teamColour
         $summary[0].megabytes = [math]::Round((($newEntries | Measure-Object -Property bytes -Sum).Sum / 1MB), 1)
         if ($new.Coverage) {
-            $summary[0].slots = "0-$($new.Coverage.maxSlot), coverage report complete"
-            $summary[0].blocks = @($new.Coverage.covered) -join '; '
+            $summary[0].slots = $(if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3672) {
+                'carrier coverage complete; private idle slots 2428-3195'
+            } else { 'carrier coverage complete' })
+            $summary[0].blocks = (@($new.Coverage.covered) +
+                @($new.Coverage.clips | Where-Object { $_.status -ceq 'complete' } | ForEach-Object { $_.clip })) -join '; '
         }
     } else {
         throw "Expected one installed unit summary for $summaryName, found $($summary.Count)."
