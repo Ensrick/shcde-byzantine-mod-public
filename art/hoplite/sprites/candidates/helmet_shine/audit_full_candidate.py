@@ -33,8 +33,10 @@ base_sha = sha(BASE)
 total = 0
 chosen = EXPECTED if args.stage == "all" else {args.stage: EXPECTED[args.stage]}
 for stage, (file_name, count, max_slot, alternates) in chosen.items():
-    root = OUT / stage
-    darker = OUT / f"{stage}_darker"
+    # B5 C relaxed motion remains a separate author-review candidate; the
+    # older rest/ path contains the rejected B4 stance and must be preserved.
+    root = OUT / ("rest_c" if stage == "rest" else stage)
+    darker = OUT / ("rest_c_darker" if stage == "rest" else f"{stage}_darker")
     groups = list((root / "raw").glob("*/frames.json"))
     assert groups, f"{stage}: no raw groups"
     raw_count = 0

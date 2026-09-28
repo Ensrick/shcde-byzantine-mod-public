@@ -58,34 +58,36 @@ BelowNormal Blender process at a time; do not overlap it with a large asset
 render. The older `run_candidate.py` remains as the historical 0.82/0.36
 trial. Neither installs anything.
 
-The complete, **uninstalled** four-track build is:
+The current complete, **uninstalled** four-track candidate is indexed in
+`CANDIDATE_INDEX.md`. The guarded exact-source border renderer and its
+commands are in `../helmet_fast_path/README.md`. It changes only a projected
+helmet neighbourhood of each full-scene 64-sample Cycles beauty, while
+requiring exact baseline alpha, mask, shadow geometry, and seam continuity.
+The audit allows a few tightly bounded one-sample antialias repairs on
+non-helmet edges; those pixels retain their approved baseline RGBA.
 
-```powershell
-# Rest must wait for the approved planted B5 motion.
-py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py --stage alert
-py -3.13 -B art/hoplite/sprites/candidates/helmet_shine/build_full_candidate.py --stage dig
-# Main must use the exact-source compositing route described below.
-```
+The resulting raw frames go through the established `finish_sprites.py`
+shadow/mask pass and the track's actual approved colour order. **Main, alert,
+and B5 C rest require `archer_colour/recolour_frames.py` before the 0.90
+darker-team pass**. Dig uses its approved full-mask finish directly before
+the 0.90 darker-team pass. All four pack at team-mask strength 1.0 and sprite
+scale 0.9. Skipping the Archer shield finish makes the shield conspicuously
+too bright even when the helmet itself is correct.
 
-Each stage renders 64-sample Cycles sprites with two threads, finishes frames,
-packs at team-mask strength 1.0 and sprite scale 0.9, applies the approved
-0.90 multiplier **only to team-painted RGB**, then repacks. It writes below
-`runtime/preview/out/hoplite_steel42_full/{rest,alert,dig,main}_darker/units`.
-The approved main atlas has **only 24** B4 longer-reach melee frames over the
-1,246 other B3 frames, including the reduced B4 arrow. Re-rendering all melee
-phases from the B4 wrapper would risk changing non-helmet art, so the builder
-refuses the main stage. Use an exact-source helmet compositing route and check
-every alpha/mask frame against the installed-look atlas before including main.
-Rest will use all **256** directional frames, not
-the old 32-frame front-only atlas, once the planted B5 stance is approved.
-The expected complete inventory is 1,886
-frames: main 1,270, alert 240, rest 256, dig 120.
+The approved main atlas has **only 24** B4 longer-reach melee frames among
+the 1,270 frames, plus the reduced B4 arrow. `stage_fast_main.py` merges
+exactly those 24 frames onto B3 main art after full per-frame compositor
+audits. The old direct full builder deliberately refuses a naive main build.
+The relaxed B5 C candidate has 256 directional frames in its separate
+`rest_c_darker` root; the old `rest/` output contains a rejected B4 stance
+and must not be promoted. The complete inventory is 1,886 frames.
 
-The builder never launches the game or writes installed files. A coherent
-install must use all four completed atlases, after their frame inventories,
-round-trip page hashes, alpha/mask alignment and live-player identity routing
-are checked. A partial helmet install would make the helmet change abruptly
-when the Hoplite switches action tracks.
+These scripts never launch the game or write installed files. The four
+completed atlases should be passed together to
+`runtime/preview/install_hoplite_art.ps1` with `-DryRun` first. The complete
+selective-art dry-run passed against committed installer guard `cfee168`,
+with no backup, install, or receipt written. The author still needs to
+judge the B5 C stance in-game before treating its motion as approved.
 
 After the four stages finish, run:
 
