@@ -97,7 +97,7 @@ author's delegation (2026-09-24: "just pick the closest relative"). Stats and ex
 | Border Rider | Horse Archer | Mounted archer with melee; stealth added by our code |
 | Varangian | Swordsman | Slow, heavy, high-damage elite infantry |
 | Fire Siphoner | Fire Thrower | Short-range fire attack; spray behaviour and pitch cost ours |
-| Icon Bearer | Healer | Support unit that accompanies the army; the armour aura is our code |
+| Icon Bearer | Healer | Support unit that accompanies the army. His aura (our code) makes nearby troops more resistant to fire and arrows over a fairly large radius. While he is selected, a subtle ground circle shows its area in game (author, 2026-09-28) |
 
 ## Buildings
 
