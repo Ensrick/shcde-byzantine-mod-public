@@ -17,6 +17,14 @@ private ladder fall, if made, therefore needs **192 private slots, 0–191**, wi
 in state 112. Replacing slots 602–793 in the ordinary Pikeman atlas would
 alter every Pikeman death and ordinary Hoplite melee death.
 
+The installed DLL's 83-entry table at RVA `0x32D670` is exactly phases 1–23
+then phase 24 repeated 60 times. The Pikeman state-112 branch computes its
+sprite slot but has **no per-frame ladder-height drop**. A private atlas alone
+may therefore show the corpse at the height where the ladder broke. The
+runtime must prove that common ladder cleanup supplies a height change or
+provide an exact-Hoplite fall-height route. Archer/Skirmisher state-112
+height behavior cannot be assumed for Pikemen.
+
 `art/shared_motions/data/ladder.json` contains `Shared_Ladder_Fall` with **eight
 poses**, authored for Archer/Skirmisher state 112: the first three leave the
 ladder, then five settle onto the ground. `art/shared_motions/README.md` says
