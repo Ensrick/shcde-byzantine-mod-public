@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Compile-only library; no plugin bootstrap and no game installation. -->
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>ByzantineVanguardAmmoCandidate</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="VanguardAmmoLedger.cs" />
+  </ItemGroup>
+</Project>
