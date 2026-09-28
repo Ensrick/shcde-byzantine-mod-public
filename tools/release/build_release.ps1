@@ -56,8 +56,12 @@
     Where run folders are made. Default: %TEMP%\shcde-byzantine-release.
 
 .PARAMETER PinZip
-    A local copy of the release zip pins.json names; without it the zip is downloaded into the
+    A local copy of the release zip the pins name; without it the zip is downloaded into the
     run folder. Either way its SHA-256 must match.
+
+.PARAMETER PinsFile
+    The pins to apply. Default: pins.json beside this script. Another file tries a different set
+    of pins without touching the committed one.
 
 .PARAMETER HopliteTracks
     Optional Hoplite tracks passed to ByzantinePreview's installer (Alert, Rest, Dig). The
@@ -80,6 +84,7 @@ param(
     [string]$GamePath = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
     [string]$WorkRoot = (Join-Path ([IO.Path]::GetTempPath()) 'shcde-byzantine-release'),
     [string]$PinZip,
+    [string]$PinsFile = (Join-Path $PSScriptRoot 'pins.json'),
     [ValidateSet('Alert', 'Rest', 'Dig')][string[]]$HopliteTracks = @('Alert'),
     [string]$ReadmeName = 'Byzantine-mod-README.md',
     [string]$CreditsName = 'Byzantine-mod-CREDITS.md'
@@ -210,17 +215,24 @@ if ($previewHash -ne $commitHash) { Write-Host "ByzantinePreview from $previewHa
 
 # 1. Exports: each commit's files, the git-ignored art from this working tree, the pins -----------
 $exportPaths = @('runtime', 'CREDITS.md', 'art/hoplite/audio', 'art/hoplite/actions/b4/alert.json',
-    'art/hoplite/actions/b4_rest_shield/rest.json', 'art/hoplite/actions/b4_dig/dig.json',
-    'art/cataphract/lamellar/check_gold_atlases.py',
+    'art/hoplite/actions/b4_rest_shield/rest.json', 'art/hoplite/actions/b4_dig/dig.json')
+# ByzantineUnits' installer checks the Cataphract's gold atlases with these scripts. Each joins an
+# export only where its commit has it, so older commits (and ByzantinePreview's) still export.
+$helperPaths = @('art/cataphract/lamellar/check_gold_atlases.py',
     'art/cataphract/lamellar/recolor_lamellar.py',
     'art/cataphract/lamellar/render_lamellar_masks.py',
     'art/cataphract/lamellar/material_mask.py')
 $outRel = 'runtime\preview\out'
 $liveOut = Join-Path $repo $outRel
-$pinSet = Read-Json (Join-Path $PSScriptRoot 'pins.json')
+$pinSet = Read-Json $PinsFile
 $pins = @($pinSet.pins)
 # A folder pin replaces the whole folder, so nothing of the live one is copied.
 $skipLive = @($pins | Where-Object { $_.export.EndsWith('/') } | ForEach-Object { Join-Path $repo ($_.export -replace '/', '\') })
+# Hoplite tracks this build does not install stay out of both exports too: the offline checks read
+# every unit folder, and an unused track may already be rebuilt for a newer ByzantinePreview.
+$hopliteTrackFolders = @{ Alert = 'body_pikeman_alert'; Rest = 'body_pikeman_rest'; Dig = 'body_pikeman_dig' }
+$skipLive += @($hopliteTrackFolders.Keys | Where-Object { $HopliteTracks -cnotcontains $_ } |
+    ForEach-Object { Join-Path $liveOut "units\Hoplite\$($hopliteTrackFolders[$_])\" })
 $snapshotSources = @((Join-Path $liveOut 'identity_units')) + @(Get-ChildItem -LiteralPath (Join-Path $liveOut 'units') -Directory |
     Where-Object { $_.Name -cnotin @('BorderRider', 'Lord') } | ForEach-Object { $_.FullName })
 if ($pins.Count -gt 0) {
@@ -243,6 +255,8 @@ function Copy-LiveFile([string]$root, [string]$name) {
 
 function New-Export([string]$commit, [string]$root, [string[]]$paths) {
     New-Item -ItemType Directory -Path $root -Force | Out-Null
+    $present = @(Invoke-Git (@('ls-tree', '--name-only', $commit, '--') + $helperPaths))
+    $paths = @($paths) + @($helperPaths | Where-Object { $present -ccontains $_ })
     $tar = Join-Path $run ('export-' + $commit.Substring(0, 10) + '.tar')
     Invoke-Git (@('archive', '--format=tar', '-o', $tar, $commit, '--') + $paths) | Out-Null
     & tar.exe -xf $tar -C $root

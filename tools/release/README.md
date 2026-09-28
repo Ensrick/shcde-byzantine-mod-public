@@ -9,7 +9,7 @@ README and CREDITS.md. This repo's source never goes there. Published so far: v0
 Run from the repository root; the game may stay installed but must be closed:
 
 ```
-pwsh -NoProfile -ExecutionPolicy Bypass -File tools\release\build_release.ps1 -Version 0.1.0-dev.2 [-Commit HEAD] [-PreviewCommit <commit>] [-PinZip <dev.1 zip>]
+pwsh -NoProfile -ExecutionPolicy Bypass -File tools\release\build_release.ps1 -Version 0.1.0-dev.2 [-Commit HEAD] [-PreviewCommit <commit>] [-PinZip <release zip>] [-PinsFile <pins file>]
 ```
 
 `-PreviewCommit` builds ByzantinePreview from its own export of another commit, for example to keep
@@ -22,12 +22,15 @@ would ship without the bridge in the packaged ByzantinePreview.dll.
 It builds from a commit, not the working tree, and changes nothing in the repo or the game:
 
 - `git archive` exports `runtime\`, the repo-root `CREDITS.md` and the few art files the installers
-  and checks read. The unit atlases, the Hoplite voice pack and the Border Rider's editor picture
-  are git-ignored build outputs, so they are copied from `runtime\preview\out`.
+  and checks read (the Cataphract gold checker's lamellar scripts only where the commit has them).
+  The unit atlases, the Hoplite voice pack and the Border Rider's editor picture are git-ignored
+  build outputs, so they are copied from `runtime\preview\out`. Hoplite tracks the build does not
+  install (only Alert by default) stay out, because ByzantinePreview's checks read every unit
+  folder and a newer track may already be in the working tree.
 - `pins.json` then replaces files with their copies from an earlier published release, byte for
   byte (the release zip's SHA-256 is checked; `-PinZip` passes a local copy, otherwise it is
   downloaded). Each pin's `notes` line goes into the release notes. Every atlas must then match
-  its manifest's SHA-256.
+  its manifest's SHA-256. `-PinsFile` tries another pins file without changing `pins.json`.
 - A `Directory.Build.props` added to the export only sets `PathMap` and no debug information, so
   the DLLs carry no local paths and no PDB is made.
 - Each plugin's own `install.ps1` runs against a staging game root that holds copies of the game's
