@@ -183,6 +183,15 @@ class DamageTableTests(unittest.TestCase):
         self.assertEqual(1.25, sentinel["rangedCadenceTarget"]["value"])
         self.assertIsNone(table["units"][2]["proposal"])
 
+    def test_policy_hash_is_stable_across_windows_line_endings(self) -> None:
+        source = tables.POLICY.read_bytes().replace(b"\r\n", b"\n")
+        alternate = Path(self.temp.name) / "policy-crlf.json"
+        alternate.write_bytes(source.replace(b"\n", b"\r\n"))
+        ordinary = tables.build(self.melee, self.ranged, self.fire)
+        windows = tables.build(self.melee, self.ranged, self.fire, alternate)
+        self.assertEqual(ordinary["source"]["policySha256"],
+                         windows["source"]["policySha256"])
+
 
 if __name__ == "__main__":
     unittest.main()

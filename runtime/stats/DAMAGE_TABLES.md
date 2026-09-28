@@ -26,7 +26,9 @@ The table covers all 80 locally listed defender rows, 36 melee attacker
 columns, four projectile columns, and one fire column. Tweaker filters
 non-combatant melee attacker columns, so “complete attacker coverage” refers to
 the columns actually present in its generated melee matrix. The snapshot
-records SHA-256 hashes for all inputs. If the player changes a Tweaker CSV,
+records byte SHA-256 hashes for Tweaker CSVs and a normalized-JSON SHA-256 for
+the editable policy, so Git's Windows line endings do not make a fresh
+checkout look stale. If the player changes a Tweaker CSV,
 regenerate the snapshot before comparing values; these numbers are **not** a
 portable vanilla guarantee.
 

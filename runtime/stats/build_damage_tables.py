@@ -29,6 +29,13 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def policy_sha256(policy: dict) -> str:
+    """Hash policy meaning, independent of Git's Windows newline conversion."""
+    normalized = json.dumps(policy, sort_keys=True, separators=(",", ":"),
+                            ensure_ascii=False).encode("utf-8")
+    return sha256(normalized)
+
+
 def read_matrix(path: Path) -> tuple[dict, bytes]:
     raw = path.read_bytes()
     decoded = raw.decode("utf-8-sig")
@@ -93,7 +100,7 @@ def build(melee_path: Path, ranged_path: Path, fire_path: Path,
     melee, melee_bytes = read_matrix(melee_path)
     ranged, ranged_bytes = read_matrix(ranged_path)
     fire, fire_bytes = read_matrix(fire_path)
-    policy, policy_bytes = read_policy(policy_path)
+    policy, _ = read_policy(policy_path)
     defender_names = list(melee["values"])
     if set(defender_names) != set(ranged["values"]) or \
             set(defender_names) != set(fire["values"]):
@@ -244,7 +251,7 @@ def build(melee_path: Path, ranged_path: Path, fire_path: Path,
         "matrixOrientation": "rows=defenders; columns=melee attackers, projectile types, or fire sources",
         "source": {
             "policyFile": policy_path.name,
-            "policySha256": sha256(policy_bytes),
+            "policySha256": policy_sha256(policy),
             "meleeFile": melee_path.name,
             "meleeSha256": sha256(melee_bytes),
             "rangedFile": ranged_path.name,
@@ -265,7 +272,7 @@ def build(melee_path: Path, ranged_path: Path, fire_path: Path,
         raise ValueError("Ranged source changed during extraction")
     if sha256(fire_path.read_bytes()) != table["source"]["fireSha256"]:
         raise ValueError("Unit-fire source changed during extraction")
-    if sha256(policy_path.read_bytes()) != table["source"]["policySha256"]:
+    if policy_sha256(read_policy(policy_path)[0]) != table["source"]["policySha256"]:
         raise ValueError("Policy changed during extraction")
     return table
 
@@ -415,7 +422,11 @@ def main() -> None:
     table = build(args.melee, args.ranged, args.fire, args.policy)
     output = render(table)
     if args.check:
-        if not destination.is_file() or destination.read_bytes() != output:
+        try:
+            current = json.loads(destination.read_text(encoding="utf-8-sig"))
+        except (FileNotFoundError, UnicodeError, json.JSONDecodeError):
+            current = None
+        if current != table:
             raise SystemExit(f"stale or missing table: {destination}")
         print(f"Verified {destination}: {table['source']['defenderCount']} defenders, "
               f"{table['source']['meleeAttackerCount']} melee attackers, "
