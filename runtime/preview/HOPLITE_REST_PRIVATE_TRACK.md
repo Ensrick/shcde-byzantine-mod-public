@@ -70,6 +70,15 @@ pieces first. The author should then place a Hoplite facing all eight
 directions and verify that the relaxed shield motion remains aligned with the
 body and the team colour does not flash between alert and rest.
 
+On 2026-09-27 the verified candidate was repacked into the default staging
+folder `runtime/preview/out/units/Hoplite/body_pikeman_rest/`. Its four files
+are SHA-256-identical to the candidate above. The prior 32-frame staging
+folder was preserved at `runtime/preview/out/old/Hoplite/body_pikeman_rest.bak.v1/`.
+The full offline `PreviewChecks` suite then passed, including the 256-slot
+rest inventory and exact native phase/facing mapping. Staging is ignored by
+Git; the scripts and source-action recipe are committed and the candidate is
+kept locally for the selective installer.
+
 ## Legacy 32-frame shield-clearance candidate
 
 The approved B3 relaxed body motion sometimes put the left hand through the
