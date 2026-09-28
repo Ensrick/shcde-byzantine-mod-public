@@ -121,12 +121,17 @@ static class Checks
             "loaded state allowed actions before exact-tag reconciliation");
         Must(!restored.ReconcileLoaded(new[] { Unit(28, 1001, owner: 3) }),
             "mismatched owner passed load reconciliation");
+        Must(!restored.ReconcileLoaded(new[] { Unit(28, 1001), Unit(28, 2002) }),
+            "two exact units claimed one recycled slot during load");
         Must(restored.AwaitingReconciliation &&
-            restored.ReconcileLoaded(new[] { Unit(28, 1001) }),
+            restored.ReconcileLoaded(new[] { Unit(28, 1001), Unit(29, 2002) }),
             "verified global identity could not rebind to a new unit slot");
         UnitWitness rebound = Unit(28, 1001);
         Must(restored.TryRead(rebound, out AmmoView view) && view.Count == 2 && view.HoldFire,
             "save/load lost count or hold state");
+        Must(restored.TryRead(Unit(29, 2002), out AmmoView newborn) &&
+            newborn.Count == 0 && !newborn.HoldFire,
+            "newly tagged exact Vanguard inherited saved ammunition");
         Must(!restored.TryRead(original, out _), "old pre-load unit slot remained valid");
         Must(restored.TryResolveProjectile(Javelin(8, 5001), out ProjectileAttribution attribution) &&
             attribution.SourceGlobal == 1001,
@@ -162,6 +167,50 @@ static class Checks
             "map reset left ammo or projectile receipts behind");
     }
 
+    private static void ProjectileDeletionAndLongMatch()
+    {
+        var ammo = new VanguardAmmoLedger();
+        UnitWitness v = Unit(17, 1001);
+        Must(ammo.RegisterSpawn(v) && ammo.TryRefill(v, Depot()), "deletion setup failed");
+        ProjectileWitness first = Javelin(8, 5001), second = Javelin(9, 5002);
+        Must(ammo.AccountPostSpawn(v, 1001, first) == AccountResult.Accepted &&
+            ammo.AccountPostSpawn(v, 1001, second) == AccountResult.Accepted,
+            "two active projectiles not accounted");
+        Must(ammo.AccountPostSpawn(v, 1001, second) == AccountResult.Duplicate,
+            "active projectile duplicate spent a round");
+        Must(!ammo.RemoveProjectile(first, deletionCompleted: false),
+            "cancelled native deletion pruned a live receipt");
+        Must(!ammo.RemoveProjectile(Javelin(8, 5002), deletionCompleted: true) &&
+            !ammo.RemoveProjectile(Javelin(8, 5001, owner: 3), deletionCompleted: true),
+            "reused projectile slot or wrong owner pruned a different receipt");
+        Must(ammo.RemoveProjectile(first, deletionCompleted: true) &&
+            !ammo.RemoveProjectile(first, deletionCompleted: true),
+            "confirmed deletion was not unique");
+        Must(ammo.TryResolveProjectile(second, out _) &&
+            !ammo.TryResolveProjectile(first, out _),
+            "confirmed deletion affected another projectile or left the old one active");
+        ProjectileWitness reusedSlot = Javelin(8, 5003);
+        Must(ammo.AccountPostSpawn(v, 1001, reusedSlot) == AccountResult.Accepted &&
+            !ammo.RemoveProjectile(first, deletionCompleted: true) &&
+            ammo.TryResolveProjectile(reusedSlot, out _),
+            "old global ID deleted a new projectile in the same array slot");
+        Must(ammo.RemoveProjectile(second, deletionCompleted: true) &&
+            ammo.RemoveProjectile(reusedSlot, deletionCompleted: true) && ammo.ReceiptCount == 0,
+            "active receipts were not fully pruned");
+
+        // This exceeds MaxReceipts by many throws; deletion keeps only live projectiles.
+        for (uint i = 0; i < 100100; i++)
+        {
+            Must(ammo.TryRead(v, out AmmoView view), "long-match source identity was lost");
+            if (view.Count == 0) Must(ammo.TryRefill(v, Depot()), "long-match refill failed");
+            ProjectileWitness current = Javelin((int)(i % 7), 10000 + i);
+            Must(ammo.AccountPostSpawn(v, 1001, current) == AccountResult.Accepted,
+                "long-match throw could not be accounted");
+            Must(ammo.RemoveProjectile(current, deletionCompleted: true) && ammo.ReceiptCount == 0,
+                "long-match deletion leaked a projectile receipt");
+        }
+    }
+
     private static bool Rejects(VanguardAmmoLedger ledger, byte[] bytes)
     {
         try { ledger.Load(bytes); return false; }
@@ -180,6 +229,7 @@ static class Checks
         ZeroHoldAndDepot();
         UniqueAndValidatedProjectiles();
         SaveLoadAndAtomicFailure();
+        ProjectileDeletionAndLongMatch();
         Console.WriteLine("PASS: " + count + " Vanguard ammunition assertions (source only; game untouched)");
     }
 }

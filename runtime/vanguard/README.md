@@ -6,8 +6,12 @@ the Script Extender, or installed. Every exact Vanguard starts with zero
 javelins, can receive up to three at a verified same-owner Munitions Depot,
 and can hold fire without losing rounds. One confirmed javelin projectile
 global ID spends one round, even if that projectile misses. Duplicate spawn
-callbacks cannot spend another round. Saved receipts preserve the original
-shooter global ID when a unit-array slot is recycled while a projectile flies.
+callbacks cannot spend another round while that projectile is active. Saved
+receipts preserve the original shooter global ID when a unit-array slot is
+recycled while a projectile flies. A verified `OnProjectileDelete(Pre)` witness
+may be passed to `RemoveProjectile` only from `OnProjectileDelete(Post)` after
+native deletion completes. This prunes old receipts in long matches; Post by
+itself supplies only a slot ID and cannot prove which projectile was deleted.
 
 The adapter must read a live unit and projectile under `EngineInterface.threadLock`.
 It must verify the Vanguard's saved exact-global-ID tag, current global ID,
@@ -26,7 +30,9 @@ same-owner arrival; a boolean supplied without those engine checks is not
 proof. After loading, ammo methods fail closed until the owning plugin has
 restored its exact unit tags and passes the complete live Vanguard inventory
 to `ReconcileLoaded`. That step prunes dead records and rebinds surviving
-global identities to current unit slots. A map unload calls `Clear`.
+global identities to current unit slots. A newly tagged exact Vanguard not in
+the saved ledger starts with zero ammunition during reconciliation. A map
+unload calls `Clear`.
 
 This class does not control the Skirmisher's native 400-tick cooldown, cancel
 no-ammo Pre spawns, choose the 0/1/2/3-javelin art kit, implement the Depot

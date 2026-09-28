@@ -197,6 +197,23 @@ namespace ByzantineVanguard
             return true;
         }
 
+        /// <summary>
+        /// Prune a spent projectile only after OnProjectileDelete(Post) confirms the native
+        /// deletion. The adapter must capture this witness from the live projectile in Pre;
+        /// Post supplies only a slot ID, which may already be empty or recycled. A reused
+        /// projectile slot, wrong global ID or changed source cannot remove another receipt.
+        /// </summary>
+        internal bool RemoveProjectile(ProjectileWitness verifiedBeforeDelete, bool deletionCompleted)
+        {
+            if (awaitingReconciliation || !deletionCompleted || !verifiedBeforeDelete.Trusted ||
+                !receipts.TryGetValue(verifiedBeforeDelete.Global, out ProjectileReceipt receipt) ||
+                receipt.ProjectileSlot != verifiedBeforeDelete.Slot ||
+                receipt.SourceSlot != verifiedBeforeDelete.SourceSlot ||
+                receipt.SourceOwner != verifiedBeforeDelete.SourceOwner) return false;
+            receipts.Remove(verifiedBeforeDelete.Global);
+            return true;
+        }
+
         internal bool Remove(UnitWitness live)
         {
             // The native death notification may already report IsAlive=false.
@@ -308,8 +325,9 @@ namespace ByzantineVanguard
 
         /// <summary>
         /// After the plugin restores exact tags, rebind each surviving saved global identity to
-        /// its current live slot. Omitted/dead units are pruned. Invalid or duplicate witnesses
-        /// reject the whole reconciliation without enabling the loaded state.
+        /// its current live slot. Omitted/dead units are pruned. Newly tagged exact Vanguards
+        /// not present in the save start with zero ammunition; they cannot inherit another
+        /// unit's slot state. Invalid or duplicate witnesses reject the whole reconciliation.
         /// </summary>
         internal bool ReconcileLoaded(IEnumerable<UnitWitness> exactLiveUnits)
         {
@@ -318,11 +336,18 @@ namespace ByzantineVanguard
             var slots = new Dictionary<int, uint>();
             foreach (UnitWitness live in exactLiveUnits)
             {
-                if (!live.Trusted || !units.TryGetValue(live.Global, out UnitState saved) ||
-                    saved.Owner != live.Owner || rebound.ContainsKey(live.Global) || slots.ContainsKey(live.Slot))
+                if (!live.Trusted || rebound.Count >= MaxUnits ||
+                    rebound.ContainsKey(live.Global) || slots.ContainsKey(live.Slot))
                     return false;
-                rebound.Add(live.Global, new UnitState(live.Slot, live.Global, live.Owner,
-                    saved.Ammo, saved.HoldFire));
+                byte ammo = 0;
+                bool holdFire = false;
+                if (units.TryGetValue(live.Global, out UnitState saved))
+                {
+                    if (saved.Owner != live.Owner) return false;
+                    ammo = saved.Ammo;
+                    holdFire = saved.HoldFire;
+                }
+                rebound.Add(live.Global, new UnitState(live.Slot, live.Global, live.Owner, ammo, holdFire));
                 slots.Add(live.Slot, live.Global);
             }
             units = rebound; slotToGlobal = slots; awaitingReconciliation = false;
