@@ -150,19 +150,24 @@ namespace ByzantinePreview
 
         /// <summary>
         /// The native sit block can begin while AI state is still 0, then runs in state 1.
-        /// Read its live identity and state together before using any private rest frame.
+        /// Read its live identity, state and direction together before using any
+        /// private rest frame. A pooled renderer must never borrow another unit's
+        /// direction or art. The direction uses the same 0..7 convention as alert.
         /// </summary>
-        internal unsafe bool TryReadRestPreview(int unitId, int expectedGlobal)
+        internal unsafe bool TryReadRestPreviewFacing(int unitId, int expectedGlobal, out int facing)
         {
+            facing = 0;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
             lock (engineLock)
             {
-                return GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) &&
-                    unit != null && unit->r_GlobalId == (uint)expectedGlobal &&
-                    unit->r_UnitChimp == eChimps.CHIMP_TYPE_PIKEMAN &&
-                    unit->r_AliveState == AliveState.IsAlive &&
-                    (unit->r_AIState == 0 || unit->r_AIState == 1) &&
-                    identities.Contains(expectedGlobal);
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
+                    unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
+                    unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                    unit->r_AliveState != AliveState.IsAlive ||
+                    (unit->r_AIState != 0 && unit->r_AIState != 1) ||
+                    !identities.Contains(expectedGlobal)) return false;
+                facing = (int)unit->r_Direction & 7;
+                return true;
             }
         }
 

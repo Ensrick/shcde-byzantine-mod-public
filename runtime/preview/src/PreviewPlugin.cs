@@ -290,7 +290,7 @@ namespace ByzantinePreview
                                 PreviewCatalog.HopliteRestFile.MaxSlot);
                             rest = PreviewArtLoader.Load(directory, hoplite, PreviewCatalog.HopliteRestFile,
                                 shader, requireCompleteRest: true);
-                            logSource.LogInfo("Hoplite: complete 32-frame private rest atlas loaded; exact tags only.");
+                            logSource.LogInfo("Hoplite: complete 256-frame eight-facing private rest atlas loaded; exact tags only.");
                         }
                         catch (Exception ex)
                         {

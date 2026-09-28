@@ -329,27 +329,34 @@ internal static class Program
 
     private static void CheckHopliteRestSequence(string preview)
     {
-        bool mapping = HopliteRestSequence.TotalSlots == 32 &&
+        bool mapping = HopliteRestSequence.Phases == 32 &&
+                       HopliteRestSequence.Facings == 8 &&
+                       HopliteRestSequence.TotalSlots == 256 &&
                        HopliteRestSequence.LastNativeSlot == 253;
         for (int nativeSlot = 0; nativeSlot <= 300; nativeSlot++)
         {
-            bool selected = HopliteRestSequence.TrySlot(nativeSlot, true, false, out int privateSlot);
-            mapping &= selected == (nativeSlot >= 222 && nativeSlot <= 253);
-            if (selected) mapping &= privateSlot == nativeSlot - 222;
-            mapping &= !HopliteRestSequence.TrySlot(nativeSlot, false, false, out _) &&
-                       !HopliteRestSequence.TrySlot(nativeSlot, true, true, out _);
+            for (int facing = 0; facing < 8; facing++)
+            {
+                bool selected = HopliteRestSequence.TrySlot(nativeSlot, facing, true, false, out int privateSlot);
+                mapping &= selected == (nativeSlot >= 222 && nativeSlot <= 253);
+                if (selected) mapping &= privateSlot == 8 * (nativeSlot - 222) + facing;
+                mapping &= !HopliteRestSequence.TrySlot(nativeSlot, facing, false, false, out _) &&
+                           !HopliteRestSequence.TrySlot(nativeSlot, facing, true, true, out _);
+            }
         }
+        mapping &= !HopliteRestSequence.TrySlot(222, -1, true, false, out _) &&
+                   !HopliteRestSequence.TrySlot(253, 8, true, false, out _);
         Report(mapping,
-            "Hoplite private rest maps only native sit slots 222–253 and yields to Cheer or failed eligibility");
+            "Hoplite private rest maps 32 native sit phases to eight live directions and yields to Cheer or failed eligibility");
 
         var complete = Enumerable.Range(0, HopliteRestSequence.TotalSlots)
             .Select(slot => new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64)).ToArray();
         var duplicate = complete.ToArray();
-        duplicate[31] = new FrameEntry(30, false, 0, 0, 0, 1, 1, 0, 0, 64);
+        duplicate[255] = new FrameEntry(254, false, 0, 0, 0, 1, 1, 0, 0, 64);
         var alternate = complete.ToArray();
-        alternate[17] = new FrameEntry(17, true, 0, 0, 0, 1, 1, 0, 0, 64);
+        alternate[177] = new FrameEntry(177, true, 0, 0, 0, 1, 1, 0, 0, 64);
         Report(HopliteRestSequence.IsCompleteAtlas(complete) &&
-               !HopliteRestSequence.IsCompleteAtlas(complete.Take(31).ToArray()) &&
+               !HopliteRestSequence.IsCompleteAtlas(complete.Take(255).ToArray()) &&
                !HopliteRestSequence.IsCompleteAtlas(duplicate) &&
                !HopliteRestSequence.IsCompleteAtlas(alternate),
             "Hoplite private rest atlas rejects missing, duplicate and alternate slots before loading");
@@ -359,7 +366,7 @@ internal static class Program
         using JsonDocument art = JsonDocument.Parse(File.ReadAllText(artPath));
         JsonElement phases = art.RootElement.GetProperty("actions")
             .GetProperty("Hoplite_B4_Rest_Shield_Phases").GetProperty("frames");
-        bool authored = phases.GetArrayLength() == HopliteRestSequence.TotalSlots &&
+        bool authored = phases.GetArrayLength() == HopliteRestSequence.Phases &&
                         phases[0].GetInt32() == 1 && phases[31].GetInt32() == 32;
         Report(authored, "B4 shield-clearance rest has one authored phase for every native sit slot");
     }
@@ -661,7 +668,7 @@ internal static class Program
                             "Hoplite private alert atlas has exactly 240 normal frames and no alternates");
                     if (privateRest)
                         Report(HopliteRestSequence.IsCompleteAtlas(frames),
-                            "Hoplite private rest atlas has exactly 32 normal frames and no alternates");
+                            "Hoplite private rest atlas has exactly 256 normal frames and no alternates");
                     if (privateDig)
                         Report(HopliteDigSequence.IsCompleteAtlas(frames),
                             "Hoplite private dig atlas has exactly 120 normal frames and no alternates");

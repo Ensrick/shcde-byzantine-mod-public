@@ -248,6 +248,8 @@ namespace ByzantinePreview
             catch (Exception ex) { FailCelebratePreview(ex); }
             try { RefreshAlertTrack(); }
             catch (Exception ex) { FailAlertTrack(ex); }
+            try { RefreshRestTrack(); }
+            catch (Exception ex) { FailRestTrack(ex); }
             int revision = hoplites.Revision;
             if (revision == lastRefreshRevision) return;
             staleBindings.Clear();
@@ -490,6 +492,59 @@ namespace ByzantinePreview
             }
         }
 
+        /// <summary>
+        /// Native Pikeman rest art has no direction variants. Repaint a tagged
+        /// Hoplite when its live direction changes even if the native sit phase
+        /// did not advance; retain the native phase and all game timing.
+        /// </summary>
+        private static void RefreshRestTrack()
+        {
+            if (hopliteRestArt == null || hoplites == null) return;
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                SpriteRenderer renderer = pair.Key;
+                Binding binding = pair.Value;
+                if (renderer == null) { staleBindings.Add(renderer); continue; }
+                if (!binding.HasFrame || binding.File != 40) continue;
+                int facing = 0;
+                int slot = -1;
+                bool eligible = binding.WasHoplite && !binding.PreviewingCelebrate &&
+                    hoplites.TryReadRestPreviewFacing(binding.UnitId, binding.Global, out facing) &&
+                    HopliteRestSequence.TrySlot(binding.Image - 1, facing, true, false, out slot);
+                if (!eligible)
+                {
+                    if (binding.PreviewingRest) pendingRefresh.Add(new RefreshRequest(renderer, binding));
+                    continue;
+                }
+                if (!binding.PreviewingRest || binding.RestSlot != slot)
+                    pendingRefresh.Add(new RefreshRequest(renderer, binding));
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest request in pendingRefresh)
+                SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image, request.Colour,
+                    request.Alternate, request.ChopFeet, request.Transparency);
+            pendingRefresh.Clear();
+            staleBindings.Clear();
+        }
+
+        private static void FailRestTrack(Exception ex)
+        {
+            hopliteRestArt = null;
+            LogFailure("private rest track", ex);
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                Binding binding = pair.Value;
+                if (!binding.PreviewingRest) continue;
+                binding.PreviewingRest = false;
+                if (pair.Key == null || original == null) continue;
+                try { original(pair.Key, binding.File, binding.Image, binding.Colour,
+                    binding.Alternate, binding.ChopFeet, binding.Transparency); }
+                catch (Exception restore) { LogFailure("rest native restore", restore); }
+            }
+        }
+
         private static bool IsEditorCursor(SpriteRenderer renderer)
         {
             GameMap map = GameMap.instance;
@@ -705,13 +760,15 @@ namespace ByzantinePreview
                 }
                 if (!ghost && art.Unit.Name == "Hoplite" && hopliteRestArt != null &&
                     bindings.TryGetValue(renderer, out Binding restBinding) &&
-                    HopliteRestSequence.TrySlot(slots.NativeSlot,
-                        restBinding.WasHoplite &&
-                        hoplites.TryReadRestPreview(restBinding.UnitId, restBinding.Global),
-                        previewCelebrate, out int restSlot))
+                    restBinding.WasHoplite &&
+                    hoplites.TryReadRestPreviewFacing(restBinding.UnitId, restBinding.Global,
+                        out int restFacing) &&
+                    HopliteRestSequence.TrySlot(slots.NativeSlot, restFacing,
+                        true, previewCelebrate, out int restSlot))
                 {
                     FrameArt restFrame = hopliteRestArt.Normal[restSlot];
-                    if (restFrame != null) { frame = restFrame; previewRest = true; }
+                    if (restFrame != null)
+                    { frame = restFrame; previewRest = true; restBinding.RestSlot = restSlot; }
                 }
                 if (!ghost && file == 40 && art.Unit.Name == "Hoplite" && hopliteDigArt != null &&
                     bindings.TryGetValue(renderer, out Binding digBinding) &&
@@ -801,7 +858,7 @@ namespace ByzantinePreview
             internal bool WasBorder, PreviewingBorder;
             internal bool HasPreviewSelection, PreviewSelection;
             internal bool PreviewingAlert, AlertStarted, PreviewingRest, PreviewingDig;
-            internal int AlertSlot;
+            internal int AlertSlot, RestSlot;
             internal float AlertStartedAt;
         }
 

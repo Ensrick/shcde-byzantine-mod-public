@@ -3,25 +3,29 @@ using System.Collections.Generic;
 namespace ByzantinePreview
 {
     /// <summary>
-    /// B4's shield-clearance rest follows the Pikeman's 32 native sit frames exactly.
-    /// The private atlas is phase-only because the carrier's sit block has one facing.
+    /// B4's shield-clearance rest follows the Pikeman's 32 native sit phases.
+    /// The carrier has front-only art, so the private atlas supplies eight facings
+    /// for each phase without changing any native slot or animation counter.
     /// </summary>
     internal static class HopliteRestSequence
     {
         internal const int FirstNativeSlot = 222;
-        internal const int TotalSlots = 32;
-        internal const int LastNativeSlot = FirstNativeSlot + TotalSlots - 1;
+        internal const int Phases = 32;
+        internal const int Facings = 8;
+        internal const int TotalSlots = Phases * Facings;
+        internal const int LastNativeSlot = FirstNativeSlot + Phases - 1;
 
-        internal static bool TrySlot(int nativeSlot, bool eligible, bool previewCelebrate, out int slot)
+        internal static bool TrySlot(int nativeSlot, int facing, bool eligible, bool previewCelebrate, out int slot)
         {
             slot = -1;
-            if (!eligible || previewCelebrate || nativeSlot < FirstNativeSlot || nativeSlot > LastNativeSlot)
+            if (!eligible || previewCelebrate || facing < 0 || facing >= Facings ||
+                nativeSlot < FirstNativeSlot || nativeSlot > LastNativeSlot)
                 return false;
-            slot = nativeSlot - FirstNativeSlot;
+            slot = (nativeSlot - FirstNativeSlot) * Facings + facing;
             return true;
         }
 
-        /// <summary>Every private slot 0..31 must exist exactly once as a normal frame.</summary>
+        /// <summary>Every private slot 0..255 must exist exactly once as a normal frame.</summary>
         internal static bool IsCompleteAtlas(IReadOnlyList<FrameEntry> frames)
         {
             if (frames == null || frames.Count != TotalSlots) return false;

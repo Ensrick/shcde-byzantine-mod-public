@@ -62,7 +62,7 @@ namespace ByzantinePreview
         internal static void PreflightCompleteRest(string directory, int maxSlot)
         {
             PreflightCompletePrivateAtlas(directory, maxSlot, HopliteRestSequence.IsCompleteAtlas,
-                "Private rest atlas requires slots 0–31, each once, normal only.");
+                "Private rest atlas requires slots 0–255, each once, normal only.");
         }
 
         internal static void PreflightCompleteDig(string directory, int maxSlot)

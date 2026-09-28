@@ -1,8 +1,10 @@
-"""Render B4 rest shield-clearance art into 32 isolated, front-facing sit slots.
+"""Render B4 rest shield-clearance art into a private sit atlas.
 
-The native sit animation uses phases 1..32 at facing 3. This wrapper gives the
-shared renderer a private block and names its frames body_pikeman_rest-0..31.
-It reads B4's shield-only object track without changing native sit slots.
+The native sit animation uses phases 1..32 at facing 3. By default, this
+wrapper retains the original 32-frame front-facing candidate. With
+--all-facings it renders 32 phases at each of eight facings, phase-major,
+as body_pikeman_rest-0..255. Both read B4's shield-only object track
+without changing native sit slots.
 
   blender --background -t 2 --factory-startup --python-exit-code 1 \
       --python runtime/preview/tools/render_hoplite_rest.py -- \
@@ -27,6 +29,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--base-config", type=Path, help="base sprite config; defaults to the approved sprite_config.json")
+    parser.add_argument("--all-facings", action="store_true", help="render 8 directions for each native sit phase")
     args, passthrough = parser.parse_known_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -48,8 +51,11 @@ def main():
     import carrier  # noqa: E402
     import render_sprites  # noqa: E402
 
-    carrier.BLOCKS[BLOCK] = dict(first=0, last=31, base=-1,
-                                 phases=range(1, 33), facings=(carrier.FRONT,), alt=False)
+    carrier.BLOCKS[BLOCK] = (dict(first=0, last=255, base=-8,
+                                  phases=range(1, 33), facings=range(8), alt=False)
+                             if args.all_facings else
+                             dict(first=0, last=31, base=-1,
+                                  phases=range(1, 33), facings=(carrier.FRONT,), alt=False))
     original_slot_name = carrier.slot_name
 
     def private_slot_name(block, phase, facing):
