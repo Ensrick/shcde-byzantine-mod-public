@@ -3,7 +3,7 @@
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.23",
-  "installedAt": "2026-09-28T00:04:37-05:00",
+  "installedAt": "2026-09-28T00:15:12-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
   "sourceCommit": "a77b4e461a54e3641c3194f289676639f5955e40",
@@ -553,36 +553,6 @@
       "bytes": 2380892
     },
     {
-      "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
-      "sha256": "AA3C0FBCE49C077659455101FDF558AC86A1776A31F087C2150C5D99340D073A",
-      "bytes": 178898
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\manifest.json",
-      "sha256": "DAE682949DD9098F75167CFFE66B8305A539400D329394C16B074039E254562D",
-      "bytes": 20896
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page0_m.png",
-      "sha256": "C6A70F840161C35C5A9BC8CDD454A99079A1236168A09200B03685C586CF7450",
-      "bytes": 6901529
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page0.png",
-      "sha256": "A8933F75737F3ECF501D0ECA3158293E7E06AE66835B6AADD57351FC6CB40669",
-      "bytes": 15875690
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page1_m.png",
-      "sha256": "AE9A571CB30FA4B43C481CE16DCCD4373E78982CF8B78C2DD60304C8E0561765",
-      "bytes": 5312513
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page1.png",
-      "sha256": "2C0134AE70D229D356F5BEB345CE0BA81FFF792743598D98FF9EB21A8EE11DDB",
-      "bytes": 12004074
-    },
-    {
       "path": "units\\Varangian\\danish_axe\\body_swordsman\\frames.tsv",
       "sha256": "99DBCE6CD2C74E7E3200B34A885B2ACE7A57E80AF90907678FBD088B88D3E8A4",
       "bytes": 59219
@@ -661,6 +631,36 @@
       "path": "units\\Sentinel\\body_archer\\page0.png",
       "sha256": "7F6D551E1B11C7AD2DE62B5C8E98D9C293B3F6067C699A6EEE76DD1338834513",
       "bytes": 12488793
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
+      "sha256": "D3D10B812EE425A5BD25865CB4A04B248085C15B87189FD108075099D8818458",
+      "bytes": 178930
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\manifest.json",
+      "sha256": "2767BBB5F0F3632EAFF172967576B77B1DAF6323022A4520AFAA15B9BBED2CDF",
+      "bytes": 20896
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page0_m.png",
+      "sha256": "293E43843F8FE90EC0192C54451014CCE61C3C56A103806D574105854F9990C6",
+      "bytes": 6876990
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page0.png",
+      "sha256": "E0AC91701E00B831C0C83E6EFC53BC2CC26A4CA313AD233E7474568B7812FCF7",
+      "bytes": 15821429
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page1_m.png",
+      "sha256": "5065BA8BFF748FF477392A2F5EB5850EF002AAD9208227D375D7E2DD9877AB14",
+      "bytes": 5375317
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page1.png",
+      "sha256": "E4680E6452D262FCF5623B123D96C7EBF75759515BCE7B6441996AE96623B501",
+      "bytes": 12138636
     }
   ],
   "units": [
@@ -680,7 +680,7 @@
         "runtime\\preview\\out\\units\\Vanguard\\body_skirmisher"
       ],
       "files": 6,
-      "megabytes": 38.4
+      "megabytes": 38.5
     },
     {
       "unit": "Sentinel",
@@ -804,7 +804,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-000436-unit-art",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001511-unit-art",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
@@ -897,6 +897,18 @@
       "previousReceiptSha256": "121BB801669F9ED8C468042C68FA6A8FE133929EDAD859567A81A76F8444D14F",
       "changedFiles": 4,
       "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-000436-unit-art"
+    },
+    {
+      "at": "2026-09-28T00:15:12-05:00",
+      "unit": "Vanguard",
+      "loadout": "",
+      "atlas": "units\\Vanguard\\body_skirmisher",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\identity_units\\Vanguard\\body_skirmisher",
+      "sourceRecordSha256": "A00054ADF2B1742558AB1300A7F3AA9F3DD6316B150965226D8E648ED13B9C87",
+      "candidateManifestSha256": "2767BBB5F0F3632EAFF172967576B77B1DAF6323022A4520AFAA15B9BBED2CDF",
+      "previousReceiptSha256": "8322BBCB31406A179E0DC3DCA585CF29D422E8ADF7306ABDA77CBE9689A3F442",
+      "changedFiles": 6,
+      "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260928-001511-unit-art"
     }
   ]
 }
