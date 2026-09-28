@@ -2,13 +2,13 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.27",
-  "installedAt": "2026-09-28T02:07:10-05:00",
+  "version": "0.1.28",
+  "installedAt": "2026-09-28T03:11:22-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.12.0",
-  "sourceCommit": "e499bdca8f3d482feee38bce68d11ae3c9565307",
-  "builtFrom": "git archive e499bdca8f3d482feee38bce68d11ae3c9565307 -- runtime/units runtime/shared runtime/preview/src art/cataphract/lamellar/check_gold_atlases.py art/cataphract/lamellar/recolor_lamellar.py art/cataphract/lamellar/render_lamellar_masks.py art/cataphract/lamellar/material_mask.py",
-  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\shcde-byzantine-units-install\\e499bdca8f-20260928-020647",
+  "sourceCommit": "8358f68d00ffee5f8e543c12077079a3d00a76de",
+  "builtFrom": "git archive 8358f68d00ffee5f8e543c12077079a3d00a76de -- runtime/units runtime/shared runtime/preview/src art/cataphract/lamellar/check_gold_atlases.py art/cataphract/lamellar/recolor_lamellar.py art/cataphract/lamellar/render_lamellar_masks.py art/cataphract/lamellar/material_mask.py",
+  "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\shcde-byzantine-units-install\\8358f68d00-20260928-031100",
   "uncommittedSourceChanges": [],
   "workingTreeChangesLeftOut": [
     " M runtime/preview/src/LordAppearanceRoute.cs",
@@ -27,12 +27,12 @@
   "files": [
     {
       "path": "ByzantineUnits.dll",
-      "sha256": "84BD5F6B6B9C3D425EB31CFDAC779452398177F5B291937A6AEF568BFB5F4C0A",
-      "bytes": 146432
+      "sha256": "AED620229DB778D2E8A6061DEA4BA70F25D0996AD300725AD52AF28B87DC9E7F",
+      "bytes": 170496
     },
     {
       "path": "info.json",
-      "sha256": "A696A3E8F207A71D55107FF9DC3635DDF27FC0C24FA2E796F5774A4EC8CFDD97",
+      "sha256": "1AE3377D8898F40A09976827C50A5D89C6AE34FFF92C51E8009D34468C436254",
       "bytes": 360
     },
     {
@@ -807,11 +807,11 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "runtime\\units\\backups\\20260928-020705-install",
+  "backup": "runtime\\units\\backups\\20260928-031118-install",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
-    "offlineChecks": "273 passed on the source art, 271 passed on the installed folder, 0 failed",
+    "offlineChecks": "315 passed on the source art, 313 passed on the installed folder, 0 failed",
     "otherFilesCompared": 1336,
     "otherFilesChanged": []
   },
