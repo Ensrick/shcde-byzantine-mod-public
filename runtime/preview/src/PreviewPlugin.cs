@@ -64,7 +64,7 @@ namespace ByzantinePreview
             hopliteLadderMode = Config.Bind("Hoplite", "LadderMode", "Off",
                 "Off (default), Trace (native callbacks forward unchanged), or Enabled (experimental single-player exact-Hoplite ladder climb; requires the complete private climb atlas). Takes effect next game start.");
             broadEditorCheerEnabled = Config.Bind("Editor", "BroadCheer", false,
-                "Experimental developer Cheer audition for documented stock and Byzantine victory sprites. Off keeps Cheer to Hoplites and ordinary Pikemen. Takes effect next game start.");
+                "Enable the native Byzantine menu's additional stock/Byzantine Cheer callback. Off preserves that menu's Hoplite/Pikeman-only action; the existing small developer Cheer button is unchanged. Takes effect next game start.");
             foreach (PreviewUnit unit in PreviewCatalog.Units)
             {
                 bool exactHoplite = unit.Name == "Hoplite";
@@ -480,7 +480,7 @@ namespace ByzantinePreview
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
                 bool broadCheer = broadEditorCheerEnabled?.Value == true;
-                EditorButtons buttons = new EditorButtons(logSource, entries, hoplites, broadCheer);
+                EditorButtons buttons = new EditorButtons(logSource, entries, hoplites);
                 var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory, broadCheer);
                 PreviewDriver.Run(() =>
                 {
