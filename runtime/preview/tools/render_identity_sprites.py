@@ -30,6 +30,7 @@ import hashlib
 import importlib
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -45,6 +46,8 @@ SPRITES = REPO / "art" / "hoplite" / "sprites"
 ACTIONS = REPO / "art" / "hoplite" / "actions"
 TURNTABLE = "Shared_Humanoid_Height"
 TEAM = (1.0, 0.0, 0.0, 1.0)
+# the units' own switches (VANGUARD_LOOK, SENTINEL_LOOK, UNIT_ICON_BEARER_REV, ...), recorded in frames.json
+UNIT_ENV = ("VANGUARD_", "SENTINEL_", "UNIT_", "CAT_", "ICON_BEARER_", "FIRE_SIPHONER_", "VARANGIAN_")
 
 
 def sha256(path):
@@ -436,6 +439,7 @@ def main():
                                         "black", "samples": samples} if team else
                                {"mask": "none", "note": "no team-colour material rendered: alpha_masks.py writes the mask"}),
                "gear": gear.report(),
+               "environment": {k: v for k, v in sorted(os.environ.items()) if k.startswith(UNIT_ENV)},
                "fingerprint": fingerprint, "blender": bpy.app.version_string, "frames": records,
                "written": time.strftime("%Y-%m-%d %H:%M:%S")}
         man_path.write_text(json.dumps(man, indent=1), encoding="utf-8")

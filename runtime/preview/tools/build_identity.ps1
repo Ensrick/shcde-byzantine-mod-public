@@ -27,13 +27,19 @@
 .PARAMETER MaxSlot
     The atlas's highest slot, where it holds slots above the carrier file's (the Vanguard's relaxed-idle clips,
     2428-3195: runtime/units/IDLE_CLIPS.md); otherwise the module's MAX_SLOT.
+.PARAMETER SourcesOnly
+    Write sources.json again for the atlas already built from these blocks (it must hold exactly their frames), without
+    finishing or packing: after an input's commit changes nothing the frames show, or to add a -Note.
+.PARAMETER Note
+    A line for sources.json ("buildNote"): how the frames were rendered, where the record alone can't say it.
 
 .EXAMPLE
     pwsh -NoProfile -File runtime\preview\tools\build_identity.ps1 -Unit cataphract -TeamColour `
         -Blocks walk_A,walk_B,gallop_A,gallop_B,idle_A,idle_B,celebrate_A,celebrate_B,melee_A,melee_B,deathA,deathB
 #>
 param([Parameter(Mandatory)] [string]$Unit, [Parameter(Mandatory)] [string[]]$Blocks, [string[]]$AlsoUnits = @(),
-      [string]$AtlasUnit, [string]$FramesName = 'frames', [switch]$TeamColour, [int]$MaxSlot = 0)
+      [string]$AtlasUnit, [string]$FramesName = 'frames', [switch]$TeamColour, [int]$MaxSlot = 0,
+      [switch]$SourcesOnly, [string]$Note)
 $ErrorActionPreference = 'Stop'
 $tools = $PSScriptRoot
 $repo = (Resolve-Path (Join-Path $tools '..\..\..')).Path
@@ -57,10 +63,14 @@ function Set-Aside([string]$path) {
 $shas = @{}
 $alphaOnly = @()
 $teamBlocks = @()
+$counts = @{}
+$environments = [ordered]@{}
 foreach ($block in $Blocks) {
     $manifest = Join-Path (Join-Path $raw $block) 'frames.json'
     if (-not (Test-Path -LiteralPath $manifest)) { throw "$block has not been rendered ($manifest)." }
     $m = Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json
+    $counts[$block] = @($m.frames).Count
+    if ($m.environment) { $environments[$block] = $m.environment }
     $source = $m.frames[0].source
     if (-not $shas.ContainsKey($source.source)) {
         $shas[$source.source] = (Get-FileHash -LiteralPath (Join-Path $repo $source.source) -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -78,33 +88,42 @@ foreach ($block in $Blocks) {
 }
 if ($TeamColour -and -not $teamBlocks.Count) { throw '-TeamColour, but no block has a rendered team mask.' }
 if ($teamBlocks.Count -and -not $TeamColour) { throw "Blocks $($teamBlocks -join ', ') have team masks: build with -TeamColour." }
-if ($alphaOnly.Count) {
-    & py -3.13 -B (Join-Path $tools 'alpha_masks.py') --raw $raw --groups @alphaOnly
-    if ($LASTEXITCODE -ne 0) { throw "alpha_masks.py failed ($LASTEXITCODE)" }
-}
-$frames = Join-Path $work $FramesName
-Set-Aside $frames
-& py -3.13 -B (Join-Path $repo 'art\hoplite\sprites\finish_sprites.py') --raw $raw --out $frames --groups @Blocks
-if ($LASTEXITCODE -ne 0) { throw "finish_sprites.py failed ($LASTEXITCODE)" }
-# the earlier atlas goes to out/old/identity_units/<unit>/ first: the packer's own set-aside would put a deeper atlas's
-# (Varangian/<loadout>) under identity_units/old/, where it would read as a unit folder
-$existing = Join-Path (Join-Path $identity $atlasUnit) $spec.file
-if (Test-Path -LiteralPath $existing) {
-    $oldRoot = Join-Path $repo "runtime\preview\out\old\identity_units\$atlasUnit"
-    New-Item -ItemType Directory -Force -Path $oldRoot | Out-Null
-    $n = 1
-    while (Test-Path -LiteralPath (Join-Path $oldRoot "$($spec.file).bak.v$n")) { $n++ }
-    Move-Item -LiteralPath $existing -Destination (Join-Path $oldRoot "$($spec.file).bak.v$n")
-    Write-Host "set aside the earlier atlas as out\old\identity_units\$atlasUnit\$($spec.file).bak.v$n"
-}
-$top = if ($MaxSlot -gt 0) { $MaxSlot } else { $spec.maxSlot }
-$pack = @('--unit', $atlasUnit, '--replace', $frames, '--max-slot', "$top", '--out', $identity)
-if ($TeamColour) { $pack += @('--preserve-team-colour', '--team-mask-strength', '0.76') }
-& py -3.13 -B (Join-Path $tools 'build_preview_assets.py') @pack
-if ($LASTEXITCODE -ne 0) { throw "build_preview_assets.py failed ($LASTEXITCODE)" }
 $atlas = Join-Path (Join-Path $identity $atlasUnit) $spec.file
-& py -3.13 -B (Join-Path $tools 'identity_coverage.py') $atlas
-if ($LASTEXITCODE -ne 0) { throw "identity_coverage.py failed ($LASTEXITCODE)" }
+if ($SourcesOnly) {
+    # the atlas already built must hold exactly these blocks' frames (its manifest's framesFrom)
+    $built = (Get-Content -LiteralPath (Join-Path $atlas 'manifest.json') -Raw | ConvertFrom-Json).framesFrom
+    $have = @{}
+    $built.PSObject.Properties | ForEach-Object { $have[$_.Name] = [int]$_.Value }
+    $differ = @($Blocks | Where-Object { $have[$_] -ne $counts[$_] }) + @($have.Keys | Where-Object { $_ -notin $Blocks })
+    if ($differ.Count) { throw "-SourcesOnly: the atlas at $atlas was not built from these blocks ($($differ -join ', '))." }
+    Write-Host "sources only: the atlas holds the $($Blocks.Count) blocks' frames"
+} else {
+    if ($alphaOnly.Count) {
+        & py -3.13 -B (Join-Path $tools 'alpha_masks.py') --raw $raw --groups @alphaOnly
+        if ($LASTEXITCODE -ne 0) { throw "alpha_masks.py failed ($LASTEXITCODE)" }
+    }
+    $frames = Join-Path $work $FramesName
+    Set-Aside $frames
+    & py -3.13 -B (Join-Path $repo 'art\hoplite\sprites\finish_sprites.py') --raw $raw --out $frames --groups @Blocks
+    if ($LASTEXITCODE -ne 0) { throw "finish_sprites.py failed ($LASTEXITCODE)" }
+    # the earlier atlas goes to out/old/identity_units/<unit>/ first: the packer's own set-aside would put a deeper
+    # atlas's (Varangian/<loadout>) under identity_units/old/, where it would read as a unit folder
+    if (Test-Path -LiteralPath $atlas) {
+        $oldRoot = Join-Path $repo "runtime\preview\out\old\identity_units\$atlasUnit"
+        New-Item -ItemType Directory -Force -Path $oldRoot | Out-Null
+        $n = 1
+        while (Test-Path -LiteralPath (Join-Path $oldRoot "$($spec.file).bak.v$n")) { $n++ }
+        Move-Item -LiteralPath $atlas -Destination (Join-Path $oldRoot "$($spec.file).bak.v$n")
+        Write-Host "set aside the earlier atlas as out\old\identity_units\$atlasUnit\$($spec.file).bak.v$n"
+    }
+    $top = if ($MaxSlot -gt 0) { $MaxSlot } else { $spec.maxSlot }
+    $pack = @('--unit', $atlasUnit, '--replace', $frames, '--max-slot', "$top", '--out', $identity)
+    if ($TeamColour) { $pack += @('--preserve-team-colour', '--team-mask-strength', '0.76') }
+    & py -3.13 -B (Join-Path $tools 'build_preview_assets.py') @pack
+    if ($LASTEXITCODE -ne 0) { throw "build_preview_assets.py failed ($LASTEXITCODE)" }
+    & py -3.13 -B (Join-Path $tools 'identity_coverage.py') $atlas
+    if ($LASTEXITCODE -ne 0) { throw "identity_coverage.py failed ($LASTEXITCODE)" }
+}
 
 $inputs = [ordered]@{}
 $modules = @($Unit) + $AlsoUnits
@@ -130,7 +149,7 @@ foreach ($g in $gear) {
 }
 $src = Join-Path (Join-Path $identity $atlasUnit) 'sources.json'
 Set-Aside $src
-[ordered]@{
+$record = [ordered]@{
     builtAt = (Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz'); unit = $atlasUnit; file = $spec.file; blocks = $Blocks
     modules = $modules; inputs = $inputs; gear = $gear; samples = 'config (64)'
     head = (& git -C $repo rev-parse --short HEAD)
@@ -138,5 +157,10 @@ Set-Aside $src
     note = ('localChanges: the working copy differed from its commit when the atlas was built; a unit module that ' +
         'reads committed data (git HEAD) is unaffected. gear: every prepared third-party gear file the frames show ' +
         '(path, sha256, key, registry: the key in tools/release/third_party_models.json); [] when none')
-} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $src -Encoding utf8NoBOM
+}
+# the unit switches the renderer saw (each block's frames.json "environment", from render_identity_sprites.py)
+if ($environments.Count) { $record['renderEnvironment'] = $environments }
+if ($Note) { $record['buildNote'] = $Note }
+if ($SourcesOnly) { $record['sourcesOnly'] = 'written again for the atlas already built; its pages were not rebuilt' }
+$record | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $src -Encoding utf8NoBOM
 Write-Host "Done: $atlasUnit/$($spec.file)"
