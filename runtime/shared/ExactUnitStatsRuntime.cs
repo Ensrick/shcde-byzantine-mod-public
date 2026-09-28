@@ -27,22 +27,28 @@ namespace ByzantineStats
         internal readonly int NativeArrow, Arrow, NativeBolt, Bolt;
         internal readonly int NativeLight, Light, NativeHeavy, Heavy;
         internal readonly int NativeSpeed, Speed;
+        internal readonly eChimps? MeleeSource;
+        internal readonly bool UseLiveProjectileRows;
 
         private StatProfile(string key, eChimps carrier, int nativeHp, int hp,
             int nativeArrow, int arrow, int nativeBolt, int bolt,
             int nativeLight, int light, int nativeHeavy, int heavy,
-            int nativeSpeed, int speed)
+            int nativeSpeed, int speed, eChimps? meleeSource = null,
+            bool useLiveProjectileRows = false)
         {
             Key = key; Carrier = carrier; NativeHp = nativeHp; Hp = hp;
             NativeArrow = nativeArrow; Arrow = arrow; NativeBolt = nativeBolt; Bolt = bolt;
             NativeLight = nativeLight; Light = light; NativeHeavy = nativeHeavy; Heavy = heavy;
             NativeSpeed = nativeSpeed; Speed = speed;
+            MeleeSource = meleeSource;
+            UseLiveProjectileRows = useLiveProjectileRows;
         }
 
         private static readonly Dictionary<string, StatProfile> Profiles = new[]
         {
             new StatProfile("byzantine:hoplite", eChimps.CHIMP_TYPE_PIKEMAN,
-                50000, 28000, 1000, 800, 3000, 3500, 20, 25, 20, 20, 2, 2),
+                50000, 20000, 1000, 1100, 3000, 1450, 20, 20, 20, 20, 2, 2,
+                eChimps.CHIMP_TYPE_SPEARMAN, useLiveProjectileRows: true),
             new StatProfile("byzantine:sentinel", eChimps.CHIMP_TYPE_ARCHER,
                 10000, 18000, 2000, 900, 15000, 4500, 10, 25, 10, 15, 1, 2),
             new StatProfile("byzantine:vanguard", eChimps.CHIMP_TYPE_BEDOUIN_SKIRMISHER,
@@ -271,12 +277,15 @@ namespace ByzantineStats
                         !api.TryGetUnitById(args.DamagedUnitId, out GameUnit* victim) || victim == null ||
                         victim->r_AliveState != AliveState.IsAlive) return;
                     int liveRow = api.GetMeleeDamageFromTo(attacker->r_UnitChimp, victim->r_UnitChimp);
-                    if (liveRow <= 0) return; // Never feed 0 through a native default fallback.
+                    int? sourceRow = profile.MeleeSource.HasValue
+                        ? api.GetMeleeDamageFromTo(profile.MeleeSource.Value, victim->r_UnitChimp)
+                        : (int?)null;
                     bool heavy = StatProfile.IsHeavy(victim->r_UnitChimp);
                     int numerator = heavy ? profile.Heavy : profile.Light;
                     int denominator = heavy ? profile.NativeHeavy : profile.NativeLight;
-                    if (numerator == denominator) return;
-                    args.Damage = Scale(liveRow, numerator, denominator);
+                    if (!DefaultMeleeRow.TrySelect(args.Damage, liveRow, sourceRow,
+                        numerator, denominator, out int selected)) return;
+                    args.Damage = selected;
                     DefaultMeleeAdjustments++;
                 }
             }
@@ -302,12 +311,20 @@ namespace ByzantineStats
                             out GameProjectile* projectile) || projectile == null) return;
                     if (projectile->r_ProjectileType == ProjectileType.ArcherArrow)
                     {
-                        args.Damage = Scale(args.Damage, profile.Arrow, profile.NativeArrow);
+                        int carrierRow = profile.UseLiveProjectileRows
+                            ? GameUnitManagerAPI.Instance.GetRangedArrowDamageTo(profile.Carrier)
+                            : profile.NativeArrow;
+                        if (carrierRow <= 0) return;
+                        args.Damage = ProjectileDamageRatio.Scale(args.Damage, profile.Arrow, carrierRow);
                         ArrowResistanceHits++;
                     }
                     else if (projectile->r_ProjectileType == ProjectileType.CrossbowBolt)
                     {
-                        args.Damage = Scale(args.Damage, profile.Bolt, profile.NativeBolt);
+                        int carrierRow = profile.UseLiveProjectileRows
+                            ? GameUnitManagerAPI.Instance.GetRangedBoltDamageTo(profile.Carrier)
+                            : profile.NativeBolt;
+                        if (carrierRow <= 0) return;
+                        args.Damage = ProjectileDamageRatio.Scale(args.Damage, profile.Bolt, carrierRow);
                         BoltResistanceHits++;
                     }
                 }
@@ -318,13 +335,6 @@ namespace ByzantineStats
                 warnedProjectile = true;
                 log.LogError("Exact Byzantine projectile resistance failed; native damage kept: " + ex);
             }
-        }
-
-        private static int Scale(int value, int numerator, int denominator)
-        {
-            if (value <= 0 || numerator <= 0 || denominator <= 0) return value;
-            return (int)Math.Max(1, Math.Min(int.MaxValue,
-                ((long)value * numerator + denominator / 2) / denominator));
         }
 
         private byte[] Save()

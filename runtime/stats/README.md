@@ -28,17 +28,27 @@ states, preserving the live carrier speed and terrain contribution. This is an
 integer-tier prototype, not a proven fractional speed adjustment.
 
 For melee, the candidate changes only a verified active melee hit whose Pre
-argument is zero (the native/default matrix path). It resolves the live carrier
-row against the actual defender and scales that row by the profile's light or
-heavy ratio. A positive explicit argument is left alone. This avoids a second
-managed pre-dispatch detour that could bypass the Ranger's existing incoming
-melee handling. It also means a Tweaker global multiplier that runs *before*
-this observer and turns zero into positive damage can suppress this exact-unit
-melee adjustment. Hook order and the native melee AI-state predicate still need
-live evidence before this feature is enabled. The projectile Pre hook handles
-only native Archer Arrow and Crossbow Bolt hits on exact tagged victims; it
-scales the already computed positive damage, so Tweaker's global multiplication
-composes regardless of subscriber order (up to integer rounding).
+argument is zero (the native/default matrix path). The Hoplite resolves the
+**live Spearman attacker row against the actual defender**, rather than using
+the Pikeman carrier row or a light/heavy approximation. This matters against
+Arab Slingers (30 versus the Pikeman's 40) and Trebuchets (6 versus 12) in the
+current local matrix. Other profiles retain their proposed carrier-row ratios.
+A positive explicit argument is left alone. This avoids a second managed
+pre-dispatch detour that could bypass the Ranger's existing incoming melee
+handling. It also means a Tweaker global multiplier that runs *before* this
+observer and turns zero into positive damage can suppress the Hoplite's exact
+Spearman-row substitution. Hook order and the native melee AI-state predicate
+still need live evidence before melee is enabled.
+
+The Hoplite's source-only playtest profile is now **20,000 HP, 1,100 damage
+per arrow, and 1,450 per bolt**; the other proposed profiles are unchanged.
+For an exact tagged Hoplite, the projectile Pre hook divides the already
+computed positive damage by the **live Pikeman arrow or bolt row**, then
+multiplies by that Hoplite target. Thus a configured carrier-row change does
+not silently change the Hoplite's requested target, while a global ranged
+multiplier composes on either side of the observer, within integer rounding.
+Other profiles retain their baseline denominators. Only Archer Arrow and
+Crossbow Bolt hits are handled; a zero native row fails closed.
 
 ## Activation after the editor/Garrison baseline is approved
 
@@ -91,8 +101,15 @@ requested in-between/faster speeds still need measured timing work.
 
 Run `dotnet build runtime/stats/ExactStatsCandidate.csproj -c Release`. This
 compiles the exact source against this machine's installed game and Script
-Extender without installing or launching anything. The candidate was compiled
-successfully on 2026-09-26 with zero warnings/errors.
+Extender without installing or launching anything. For the 80-row installed
+MeleeDamage CSV check and projectile-ratio cases, run:
+
+```powershell
+dotnet run --project runtime/stats/checks/ExactStatsChecks.csproj -c Release -- `
+  'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition\BepInEx\config\CrusaderDETweaker\DamageMatrices\CrusaderDETweaker_MeleeDamage.csv'
+```
+
+Both checks passed on 2026-09-27 without installing or launching the game.
 
 Before activating, test ordinary carrier controls beside all eight exact units
 and three Varangian loadouts; wounded save/load and map switches; new editor
