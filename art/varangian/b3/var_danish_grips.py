@@ -2,6 +2,9 @@
 b3/_work/danish_grips/ (nothing committed is written: the B3 data, the prepared axe and the core states stay as they
 are until the author's OK; then these values move into var_danish_axe.KEYS and var_common.AXE).
 
+Superseded: the values now live in var_danish_axe.KEYS, var_common.AXE and prepare_gear.DANISH_AXE (gear/NOTES.md,
+"The re-render's inputs"), and applied again they would shift the keys twice, so the review build refuses to run.
+
 The author (2026-09-27): "a lot of the animations are very crude ... I think we can fix them. Let's start with the
 Two-Handed Axe Varangian, which is gripping the axe too close to the bottom. I want him to hold the axe a little more
 like a polearm in his default pose as well. One hand close to the upper haft of the axe, and one lower".
@@ -75,6 +78,8 @@ def setup():
                 setattr(mod, name, OUT / sub)
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     gear_models.FILES["danish_axe"] = OUT / "danish_axe.blend"
+    if (vc.AXE["grip_l"], vc.AXE["grip_r"]) == GRIPS["guard"]:
+        raise SystemExit("the grips are in var_common.AXE and var_danish_axe.KEYS already (superseded, see above)")
     vc.AXE.update(grip_l=GRIPS["guard"][0], grip_r=GRIPS["guard"][1])
     import var_danish_axe as vd
     for k, key in vd.KEYS.items():
