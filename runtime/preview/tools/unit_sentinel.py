@@ -61,7 +61,16 @@ INPUTS = ("art/sentinel/Sentinel_Actions.blend", "art/sentinel/deaths_report.jso
           "art/sentinel/run_report.json", "art/sentinel/idle_report.json", "art/sentinel/standing_rest_report.json",
           "art/sentinel/celebrate_report.json", "art/sentinel/melee_b3_report.json", "art/sentinel/b3/build_shot.py",
           "art/border_rider/br_common.py", "art/horse/horse_common.py", "art/sentinel/gear/sentinel_gear.py",
-          "art/shared_gear/recurve_bow/recurve_bow.py")
+          "art/shared_gear/recurve_bow/recurve_bow.py",
+          # look 2 (the default from 85baebf; sentinel-bow): the hip quiver, Faolan's helmet with its lappets, the shot
+          # anchored at the jaw, the celebrate's raised arm, and Sol's cadence-matched grounded jog for the run (its
+          # git-ignored actions file, pinned by gear/data/look2_run.json)
+          "art/sentinel/gear/look2_run.py", "art/sentinel/gear/hip_quiver.py", "art/sentinel/gear/faolan_helmet.py",
+          "art/sentinel/gear/look2_shot.py", "art/sentinel/gear/data/look2_run.json",
+          "art/sentinel/gear/data/helmet_fit.json", "art/sentinel/gear/data/draw_anchor.json",
+          "art/sentinel/gear/data/celebrate_raise.json", "art/sentinel/gear/data/celebrate_lift.json",
+          "art/sentinel/jog_candidate/Sentinel_Actions_Double_Cadence.blend",
+          "art/sentinel/jog_candidate/build_double_cadence.py")
 SHADOW_EXCLUDE = ("Sentinel_Death_Blood",)             # the flat blood pool casts nothing
 FACINGS = range(8)
 FRONT = 3

@@ -55,7 +55,8 @@ INPUTS = ("art/vanguard/Vanguard_Actions.blend", "art/vanguard/deaths_report.jso
           # look 2 (VANGUARD_LOOK=2): the javelin kit's idles, the war helmet, the outfit, the scabbard, the grip
           "art/vanguard/gear/idles.py", "art/vanguard/gear/war_helmet.py", "art/vanguard/gear/war_helmet_fit.json",
           "art/vanguard/gear/outfit_look.py", "art/vanguard/gear/scabbard.py", "art/vanguard/gear/scabbard_fit.json",
-          "art/vanguard/gear/grip_socket.json")
+          "art/vanguard/gear/grip_socket.json",
+          "art/vanguard/gear/melee.py")                  # look 2's sword attacks, rewritten at render time (c7dfe46)
 # name prefixes left out of the ground shadow: the thin javelins (as the Hoplite's spear) and the flat blood pool
 SHADOW_EXCLUDE = ("Vanguard_Javelin", "Vanguard_Death_Javelin", "Vanguard_Death_Spare", "Vanguard_Death_Blood")
 FACINGS = range(8)
