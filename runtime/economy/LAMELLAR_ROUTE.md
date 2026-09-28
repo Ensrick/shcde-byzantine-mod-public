@@ -28,6 +28,12 @@ native Heavy Armour deposit. `BuildingR3EventHooks.OnSwitchProductionGood`
 observes native production selection, but its `eGoods` parameter cannot be
 set to a nonexistent Lamellar slot.
 
+`GameUnit` exposes `r_LinkedProductionBuildingId` and
+`r_LinkedProductionBuildingGlobalId`. A trace can pair the callback's worker
+ID with the exact living Armorer workshop and its saved production mode;
+checking only the reusable building-array slot would be unsafe. The carried
+sprite route can use the same worker-to-building check in each facing.
+
 ## First safe implementation route
 
 1. Create a versioned, per-player **virtual Lamellar ledger** and a saved
@@ -45,6 +51,11 @@ set to a nonexistent Lamellar slot.
 3. Add a selected-Armorer production toggle, an armory Lamellar row/icon/count
    and a trade buy/sell control backed by the virtual ledger. Each trade
    transaction must check funds/stock and debit and credit exactly once.
+   A provisional price policy can follow the live configured Heavy Armour
+   market: Lamellar buy = `ceil(heavyBuy / 2)`, sell =
+   `floor(heavySell / 2)`. The local Tweaker defaults are 290/150, giving
+   145/75 per Lamellar. Verify buy remains above sell under custom prices
+   and let the author balance the final values after in-game economy tests.
 4. Extend the Imperial Garrison's provider/payment contract with a virtual
    Lamellar reservation **before** native recruitment. Its current
    `GoodsPaid : Dictionary<eGoods,int>` cannot express Lamellar. If any
@@ -65,6 +76,19 @@ begins; after the first Lamellar is delivered, destruction, mode change or
 save/load must neither refund it incorrectly nor grant the second item for
 free. Implement this only after the two-at-completion transaction works and
 is reproducible.
+
+## Minimum shared extender contract
+
+The missing callback should wrap the *actual* Armourer-to-armoury deposit,
+not simply announce that its code path was reached. It needs exact worker,
+workshop and destination **global IDs**, owner, native good and amount, plus
+a result that says whether the native Heavy Armour addition occurred. A mod
+must be able to claim that one deposit as a virtual-good transaction and let
+the worker finish its carry/reset action without also adding Heavy Armour.
+On failure, the callback should leave the native action intact or retry it;
+it must never consume the finished piece while crediting nothing. One shared
+hook with multiple subscribers is preferable to several independent native
+detours, especially when other equipment mods are installed.
 
 ## Proof and acceptance
 

@@ -45,6 +45,14 @@ prefer in-range cavalry, especially Horse Archers, over otherwise equal
 targets; a manual player target retains priority. The native no-moat rule for
 Vanguards is a separate exact-ID order restriction.
 
+The installed extender exposes projectile spawn and hit events, unit move and
+AI-state events, but no general ranged **target-selection** event. Its Hunter
+query event applies to Hunters, not Vanguards. Cavalry preference therefore
+needs a verified Skirmisher acquisition hook or a narrow shared detour; it
+must not retarget an explicit player attack order. Likewise, the native AI
+events cover some build/economy decisions, but do not constitute a ready-made
+custom Depot construction or Vanguard rearm planner.
+
 ## Depot and commands
 
 The Depot is a distinct, castle-zone building, with unlimited javelin supply
