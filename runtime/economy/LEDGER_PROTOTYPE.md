@@ -18,13 +18,31 @@ registrations after loading a game or changing maps.
 
 One future, cancellable native transaction hook must establish that a
 specific worker, linked to that exact building, finished a one-iron Heavy
-Armour cycle and attempted a successful deposit. It must **suppress that
-specific native Heavy Armour addition** before calling `TryConvertDeposit`
-with the same stable deposit ID and the cycle-start mode token. The ledger
-then credits exactly two virtual Lamellar. A retry returns `Duplicate` and
-credits nothing; an interrupted cycle, full destination, unsuppressed native
-deposit, wrong worker, wrong owner, stale mode, or mismatched receipt returns
-`Rejected`. The current Script Extender Armorer callbacks only observe
+Armour cycle and can deposit to the exact destination. **Do not suppress
+native Heavy Armour before calling the ledger.** Pass the cycle-start mode
+token and a stable deposit ID to `TryReplaceDeposit` with a native
+`trySuppressNative` callback. Under the ledger lock, it:
+
+1. Rejects invalid worker/building/mode, incomplete work, full destination,
+   duplicate or conflicting ID, and virtual stock overflow **before** calling
+   native suppression.
+2. Claims that deposit ID and stock headroom, then calls native suppression
+   exactly once. The callback returns `true` only if the native Heavy Armour
+   addition is suppressed. A `false` result (or exception before native
+   mutation) leaves the normal native deposit path intact and permanently
+   marks that ID declined.
+3. On `true`, credits exactly two virtual Lamellar. This final step has no
+   further rejection path. A retry returns `Duplicate` and cannot credit
+   again. Its receipt says `NativeDepositMustRemainSuppressed=true`; the
+   adapter must skip the replayed native addition too. A `Rejected` result
+   returns no such receipt and keeps the ordinary native deposit path.
+
+The game adapter must hold the engine lock across the whole call, and the
+callback must be fail-before-mutate, report its result truthfully, and never
+re-enter the ledger. If native suppression can fail ambiguously or throw
+*after* mutating native stock, no pure ledger can guarantee atomicity; that
+native hook must be fixed before integration. The current Script Extender
+Armorer callbacks only observe
 pre-instruction context, so they cannot truthfully produce this proof yet.
 The callback's unit ID plus the unit's linked-production-building global ID
 are promising identity inputs, but a cancellable deposit result is still
@@ -41,7 +59,9 @@ stock headroom; sell requires unreserved stock and wallet credit capacity.
 The provisional per-piece Lamellar price helper takes **live** Heavy Armour
 buy/sell quotes, dividing by two with buy rounded up and sell rounded down.
 The current local 290/150 Heavy Armour prices yield 145/75 Lamellar; these
-are not fixed prices imposed on players with different Tweaker configs.
+are not fixed prices imposed on players with different Tweaker configs. It
+rejects custom quotes whose rounded Lamellar buy price would be less than or
+equal to its sell price, preventing a buy/sell arbitrage loop.
 
 `TryReserve` holds Lamellar before the Garrison attempts a native recruit.
 `CommitVerifiedRecruit` deducts it only after a verified paid recruit with
@@ -55,9 +75,11 @@ only accounts for native `eGoods`; it needs a virtual Lamellar extension.
 
 ## Persistence and check
 
-`Save` writes version 1 with all per-player stock, exact building sessions,
-completed conversion/trade IDs, and active/committed/released reservations.
-`Load` bounds and validates every record, refuses unknown versions and
+`Save` writes version 2 with all per-player stock, exact building sessions,
+converted **and declined** deposit IDs, trade IDs, and
+active/committed/released reservations. `Load` accepts version 1 completed
+conversion records and re-saves them as version 2. It bounds and validates
+every record, refuses unknown versions and
 trailing/truncated data, and swaps state only after complete validation.
 Persisted receipt IDs prevent credit/debit duplication after save/load.
 There is intentionally no half-cycle credit state: one iron yields two
@@ -71,7 +93,8 @@ dotnet run --project runtime/economy/checks/LamellarLedgerChecks.csproj -c Relea
 ```
 
 The checks exercise mixed Armorer modes, player and worker isolation,
-interruption, a full destination, missing iron, duplicate deposits, mode
-flip, worker rebind, recycled building ID, trade debit/credit and overflow,
-reservation commit/release, and versioned save/load. A passing offline check
+interruption, a full destination, missing iron, preflight before suppression,
+failed and concurrent duplicate native callbacks, mode flip, worker rebind,
+recycled building ID, trade debit/credit and overflow, custom-price
+arbitrage rejection, reservation commit/release, and versioned save/load. A passing offline check
 is **not** evidence that a native deposit hook or live trade UI works.

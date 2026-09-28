@@ -216,7 +216,8 @@ namespace ByzantineStats
                     // remains authoritative; a new occupant cannot acquire this shot.
                     if (units.IsValidId(shot.SourceSlot) &&
                         units.TryGetUnitById(shot.SourceSlot, out GameUnit* source) &&
-                        source != null && source->r_GlobalId == shot.SourceGlobal &&
+                        source != null && source->r_AliveState == AliveState.IsAlive &&
+                        source->r_GlobalId == shot.SourceGlobal &&
                         (!TryKind(resolveExact(shot.SourceSlot, shot.SourceGlobal),
                             source->r_UnitChimp, projectile->r_ProjectileType,
                             out ExactShotKind liveKind) || liveKind != shot.Kind)) return;

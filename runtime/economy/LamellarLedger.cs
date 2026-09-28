@@ -11,6 +11,7 @@ namespace ByzantineEconomy
     internal enum LedgerOutcome : byte { Rejected = 0, Applied = 1, Duplicate = 2 }
     internal enum TradeSide : byte { Buy = 1, Sell = 2 }
     internal enum ReservationState : byte { Active = 1, Committed = 2, Released = 3 }
+    internal enum DepositState : byte { Claimed = 1, Declined = 2, Converted = 3 }
 
     internal readonly struct ArmorerTicket
     {
@@ -28,28 +29,28 @@ namespace ByzantineEconomy
     }
 
     /// <summary>
-    /// Proof supplied only after a future exact-worker detour has replaced one completed
-    /// native Heavy Armour deposit. The ledger cannot create or verify this native proof.
+    /// Candidate supplied at a future cancellable exact-worker native deposit boundary,
+    /// before native Heavy Armour is suppressed. The caller verifies identity, iron,
+    /// completed cycle and destination capacity. The ledger cannot inspect native state.
     /// DepositId must be stable for retries of the *same* native transaction.
     /// </summary>
-    internal readonly struct VerifiedArmourDeposit
+    internal readonly struct ArmourDepositCandidate
     {
         internal readonly Guid DepositId, ModeToken;
         internal readonly uint BuildingGlobal, WorkerGlobal, DestinationGlobal;
         internal readonly byte Player;
         internal readonly int HeavyArmourReplaced, IronConsumed;
-        internal readonly bool CompletedCycle, NativeDepositSuppressed, DestinationAccepted;
+        internal readonly bool CompletedCycle, DestinationCanAccept;
 
-        internal VerifiedArmourDeposit(Guid depositId, ArmorerTicket cycleStart,
+        internal ArmourDepositCandidate(Guid depositId, ArmorerTicket cycleStart,
             uint destinationGlobal, int heavyArmourReplaced, int ironConsumed,
-            bool completedCycle, bool nativeDepositSuppressed, bool destinationAccepted)
+            bool completedCycle, bool destinationCanAccept)
         {
             DepositId = depositId; ModeToken = cycleStart.ModeToken;
             BuildingGlobal = cycleStart.BuildingGlobal; WorkerGlobal = cycleStart.WorkerGlobal;
             DestinationGlobal = destinationGlobal; Player = cycleStart.Player;
             HeavyArmourReplaced = heavyArmourReplaced; IronConsumed = ironConsumed;
-            CompletedCycle = completedCycle; NativeDepositSuppressed = nativeDepositSuppressed;
-            DestinationAccepted = destinationAccepted;
+            CompletedCycle = completedCycle; DestinationCanAccept = destinationCanAccept;
         }
     }
 
@@ -58,10 +59,12 @@ namespace ByzantineEconomy
         internal readonly Guid DepositId;
         internal readonly byte Player;
         internal readonly int LamellarCredited;
+        internal readonly bool NativeDepositMustRemainSuppressed;
 
         internal ConversionReceipt(Guid depositId, byte player)
         {
             DepositId = depositId; Player = player; LamellarCredited = 2;
+            NativeDepositMustRemainSuppressed = true;
         }
     }
 
@@ -87,8 +90,11 @@ namespace ByzantineEconomy
         {
             lamellarBuy = lamellarSell = 0;
             if (heavyBuy <= 0 || heavySell < 2) return false;
-            lamellarBuy = (int)(((long)heavyBuy + 1) / 2);
-            lamellarSell = heavySell / 2;
+            int buy = (int)(((long)heavyBuy + 1) / 2);
+            int sell = heavySell / 2;
+            if (buy <= sell) return false; // No buy/sell arbitrage under custom quotes.
+            lamellarBuy = buy;
+            lamellarSell = sell;
             return true;
         }
     }
@@ -96,7 +102,7 @@ namespace ByzantineEconomy
     internal sealed class LamellarLedger
     {
         private const int Magic = 0x4C4D414C; // LAML
-        private const int Version = 1;
+        private const int Version = 2;
         private const int MaxRecords = 100000;
         private const int Players = 8;
         private readonly object gate = new object();
@@ -105,6 +111,7 @@ namespace ByzantineEconomy
         private Dictionary<Guid, DepositRecord> deposits = new Dictionary<Guid, DepositRecord>();
         private Dictionary<Guid, TradeRecord> trades = new Dictionary<Guid, TradeRecord>();
         private Dictionary<Guid, ReservationRecord> reservations = new Dictionary<Guid, ReservationRecord>();
+        private bool replacementActive;
 
         private static bool ValidPlayer(int player) => player >= 1 && player <= Players;
 
@@ -132,6 +139,7 @@ namespace ByzantineEconomy
             if (buildingGlobal == 0 || workerGlobal == 0 || !ValidPlayer(player)) return false;
             lock (gate)
             {
+                if (replacementActive) return false;
                 if (armorers.TryGetValue(buildingGlobal, out ArmorerRecord existing))
                 {
                     if (existing.Player != player || existing.WorkerGlobal != workerGlobal) return false;
@@ -155,6 +163,7 @@ namespace ByzantineEconomy
                 (mode != ArmorerMode.HeavyArmour && mode != ArmorerMode.Lamellar)) return false;
             lock (gate)
             {
+                if (replacementActive) return false;
                 if (!armorers.TryGetValue(buildingGlobal, out ArmorerRecord record) ||
                     record.Player != player || record.ModeToken != expectedModeToken) return false;
                 if (record.Mode != mode)
@@ -176,6 +185,7 @@ namespace ByzantineEconomy
                 return false;
             lock (gate)
             {
+                if (replacementActive) return false;
                 if (!armorers.TryGetValue(buildingGlobal, out ArmorerRecord record) ||
                     record.Player != player || record.ModeToken != expectedModeToken) return false;
                 if (record.WorkerGlobal != newWorkerGlobal)
@@ -193,6 +203,7 @@ namespace ByzantineEconomy
             if (!ValidPlayer(player) || expectedModeToken == Guid.Empty) return false;
             lock (gate)
             {
+                if (replacementActive) return false;
                 if (!armorers.TryGetValue(buildingGlobal, out ArmorerRecord record) ||
                     record.Player != player || record.ModeToken != expectedModeToken) return false;
                 armorers.Remove(buildingGlobal);
@@ -200,33 +211,72 @@ namespace ByzantineEconomy
             }
         }
 
-        internal LedgerOutcome TryConvertDeposit(VerifiedArmourDeposit proof,
-            out ConversionReceipt receipt)
+        /// <summary>
+        /// Claim + native replacement + virtual credit are one guarded operation.
+        /// After all exact-identity and capacity checks, a pending claim is recorded
+        /// before invoking trySuppressNative exactly once. That callback must atomically
+        /// return true only when this native deposit will NOT add Heavy Armour; false
+        /// leaves the native Heavy Armour path intact. A Duplicate result supplies a
+        /// receipt that also tells the adapter to suppress the replayed native call.
+        /// The callback must be exception-safe and
+        /// fail-before-mutate. The game adapter holds the engine lock outside this call.
+        /// </summary>
+        internal LedgerOutcome TryReplaceDeposit(ArmourDepositCandidate candidate,
+            Func<bool> trySuppressNative, out ConversionReceipt receipt)
         {
             receipt = default(ConversionReceipt);
-            if (proof.DepositId == Guid.Empty || proof.ModeToken == Guid.Empty ||
-                proof.BuildingGlobal == 0 || proof.WorkerGlobal == 0 ||
-                proof.DestinationGlobal == 0 || !ValidPlayer(proof.Player) ||
-                proof.HeavyArmourReplaced != 1 || proof.IronConsumed != 1 ||
-                !proof.CompletedCycle || !proof.NativeDepositSuppressed ||
-                !proof.DestinationAccepted) return LedgerOutcome.Rejected;
+            if (candidate.DepositId == Guid.Empty || candidate.ModeToken == Guid.Empty ||
+                candidate.BuildingGlobal == 0 || candidate.WorkerGlobal == 0 ||
+                candidate.DestinationGlobal == 0 || !ValidPlayer(candidate.Player) ||
+                candidate.HeavyArmourReplaced != 1 || candidate.IronConsumed != 1 ||
+                !candidate.CompletedCycle || !candidate.DestinationCanAccept ||
+                trySuppressNative == null) return LedgerOutcome.Rejected;
             lock (gate)
             {
-                if (deposits.TryGetValue(proof.DepositId, out DepositRecord previous))
+                if (replacementActive) return LedgerOutcome.Rejected;
+                if (deposits.TryGetValue(candidate.DepositId, out DepositRecord previous))
                 {
-                    if (!previous.Matches(proof)) return LedgerOutcome.Rejected;
-                    receipt = new ConversionReceipt(proof.DepositId, previous.Player);
+                    if (!previous.Matches(candidate) || previous.State != DepositState.Converted)
+                        return LedgerOutcome.Rejected;
+                    receipt = new ConversionReceipt(candidate.DepositId, previous.Player);
                     return LedgerOutcome.Duplicate;
                 }
-                if (!armorers.TryGetValue(proof.BuildingGlobal, out ArmorerRecord armorer) ||
-                    armorer.Player != proof.Player || armorer.WorkerGlobal != proof.WorkerGlobal ||
-                    armorer.Mode != ArmorerMode.Lamellar || armorer.ModeToken != proof.ModeToken ||
-                    stock[proof.Player] > int.MaxValue - 2 || deposits.Count >= MaxRecords)
+                if (!armorers.TryGetValue(candidate.BuildingGlobal, out ArmorerRecord armorer) ||
+                    armorer.Player != candidate.Player ||
+                    armorer.WorkerGlobal != candidate.WorkerGlobal ||
+                    armorer.Mode != ArmorerMode.Lamellar ||
+                    armorer.ModeToken != candidate.ModeToken ||
+                    stock[candidate.Player] > int.MaxValue - 2 || deposits.Count >= MaxRecords)
                     return LedgerOutcome.Rejected;
-                deposits.Add(proof.DepositId, new DepositRecord(proof));
-                stock[proof.Player] += 2;
-                receipt = new ConversionReceipt(proof.DepositId, proof.Player);
-                return LedgerOutcome.Applied;
+                // Claim before suppression: there is now room and a durable in-memory
+                // receipt slot. No other ledger operation can interleave under this lock.
+                var claim = new DepositRecord(candidate, DepositState.Claimed);
+                deposits.Add(candidate.DepositId, claim);
+                replacementActive = true;
+                try
+                {
+                    bool suppressed;
+                    try { suppressed = trySuppressNative(); }
+                    catch
+                    {
+                        claim.State = DepositState.Declined;
+                        // The callback contract requires no native side effect on throw;
+                        // rejecting here lets the detour continue its ordinary deposit.
+                        return LedgerOutcome.Rejected;
+                    }
+                    if (!suppressed)
+                    {
+                        claim.State = DepositState.Declined;
+                        return LedgerOutcome.Rejected;
+                    }
+                    // These final steps cannot reject: capacity and receipt slot were claimed
+                    // before suppression, and stock arithmetic was bounded above.
+                    stock[candidate.Player] += 2;
+                    claim.State = DepositState.Converted;
+                    receipt = new ConversionReceipt(candidate.DepositId, candidate.Player);
+                    return LedgerOutcome.Applied;
+                }
+                finally { replacementActive = false; }
             }
         }
 
@@ -237,6 +287,7 @@ namespace ByzantineEconomy
                 return LedgerOutcome.Rejected;
             lock (gate)
             {
+                if (replacementActive) return LedgerOutcome.Rejected;
                 if (reservations.TryGetValue(reservationId, out ReservationRecord previous))
                     return previous.Player == player && previous.Quantity == quantity &&
                            previous.State == ReservationState.Active
@@ -257,6 +308,7 @@ namespace ByzantineEconomy
                 return LedgerOutcome.Rejected;
             lock (gate)
             {
+                if (replacementActive) return LedgerOutcome.Rejected;
                 if (!reservations.TryGetValue(reservationId, out ReservationRecord record) ||
                     record.Player != player) return LedgerOutcome.Rejected;
                 if (record.State == ReservationState.Committed)
@@ -278,6 +330,7 @@ namespace ByzantineEconomy
             if (reservationId == Guid.Empty || !ValidPlayer(player)) return LedgerOutcome.Rejected;
             lock (gate)
             {
+                if (replacementActive) return LedgerOutcome.Rejected;
                 if (!reservations.TryGetValue(reservationId, out ReservationRecord record) ||
                     record.Player != player || record.State == ReservationState.Committed)
                     return LedgerOutcome.Rejected;
@@ -301,6 +354,7 @@ namespace ByzantineEconomy
             if (total > int.MaxValue) return LedgerOutcome.Rejected;
             lock (gate)
             {
+                if (replacementActive) return LedgerOutcome.Rejected;
                 if (trades.TryGetValue(tradeId, out TradeRecord previous))
                     return previous.Matches(player, side, quantity, unitPrice)
                         ? LedgerOutcome.Duplicate : LedgerOutcome.Rejected;
@@ -326,6 +380,7 @@ namespace ByzantineEconomy
         {
             lock (gate)
             {
+                if (replacementActive) throw new InvalidOperationException("Cannot clear during a native deposit replacement.");
                 stock = new int[Players + 1];
                 armorers.Clear(); deposits.Clear(); trades.Clear(); reservations.Clear();
             }
@@ -337,6 +392,7 @@ namespace ByzantineEconomy
             using (var stream = new MemoryStream())
             using (var writer = new BinaryWriter(stream))
             {
+                if (replacementActive) throw new InvalidOperationException("Cannot save an uncommitted native deposit claim.");
                 writer.Write(Magic); writer.Write(Version);
                 for (int player = 1; player <= Players; player++) writer.Write(stock[player]);
                 writer.Write(armorers.Count);
@@ -354,6 +410,7 @@ namespace ByzantineEconomy
                     writer.Write(value.BuildingGlobal); writer.Write(value.WorkerGlobal);
                     writer.Write(value.DestinationGlobal); writer.Write(value.Player);
                     WriteGuid(writer, value.ModeToken);
+                    writer.Write((byte)value.State);
                 }
                 writer.Write(trades.Count);
                 foreach (var item in trades.OrderBy(x => x.Key))
@@ -390,7 +447,8 @@ namespace ByzantineEconomy
                 using (var stream = new MemoryStream(bytes, false))
                 using (var reader = new BinaryReader(stream))
                 {
-                    if (reader.ReadInt32() != Magic || reader.ReadInt32() != Version)
+                    int magic = reader.ReadInt32(), version = reader.ReadInt32();
+                    if (magic != Magic || (version != 1 && version != Version))
                         throw new InvalidDataException("Unsupported Lamellar ledger save version.");
                     for (int player = 1; player <= Players; player++)
                     {
@@ -416,10 +474,15 @@ namespace ByzantineEconomy
                         uint building = reader.ReadUInt32(), worker = reader.ReadUInt32(),
                             destination = reader.ReadUInt32();
                         byte player = reader.ReadByte(); Guid token = ReadGuid(reader);
+                        DepositState state = version == 1 ? DepositState.Converted :
+                            (DepositState)reader.ReadByte();
                         if (id == Guid.Empty || building == 0 || worker == 0 || destination == 0 ||
-                            !ValidPlayer(player) || token == Guid.Empty || nextDeposits.ContainsKey(id))
+                            !ValidPlayer(player) || token == Guid.Empty ||
+                            (state != DepositState.Converted && state != DepositState.Declined) ||
+                            nextDeposits.ContainsKey(id))
                             throw new InvalidDataException("Invalid conversion receipt.");
-                        nextDeposits.Add(id, new DepositRecord(building, worker, destination, player, token));
+                        nextDeposits.Add(id, new DepositRecord(building, worker, destination,
+                            player, token, state));
                     }
                     count = ReadCount(reader);
                     for (int i = 0; i < count; i++)
@@ -466,6 +529,7 @@ namespace ByzantineEconomy
             }
             lock (gate)
             {
+                if (replacementActive) throw new InvalidOperationException("Cannot load during a native deposit replacement.");
                 stock = nextStock; armorers = nextArmorers; deposits = nextDeposits;
                 trades = nextTrades; reservations = nextReservations;
             }
@@ -506,19 +570,22 @@ namespace ByzantineEconomy
             internal readonly uint BuildingGlobal, WorkerGlobal, DestinationGlobal;
             internal readonly byte Player;
             internal readonly Guid ModeToken;
+            internal DepositState State;
 
-            internal DepositRecord(VerifiedArmourDeposit proof) : this(proof.BuildingGlobal,
-                proof.WorkerGlobal, proof.DestinationGlobal, proof.Player, proof.ModeToken) { }
+            internal DepositRecord(ArmourDepositCandidate candidate, DepositState state) :
+                this(candidate.BuildingGlobal, candidate.WorkerGlobal,
+                    candidate.DestinationGlobal, candidate.Player, candidate.ModeToken, state) { }
 
             internal DepositRecord(uint building, uint worker, uint destination,
-                byte player, Guid token)
+                byte player, Guid token, DepositState state)
             { BuildingGlobal = building; WorkerGlobal = worker; DestinationGlobal = destination;
-              Player = player; ModeToken = token; }
+              Player = player; ModeToken = token; State = state; }
 
-            internal bool Matches(VerifiedArmourDeposit proof) =>
-                BuildingGlobal == proof.BuildingGlobal && WorkerGlobal == proof.WorkerGlobal &&
-                DestinationGlobal == proof.DestinationGlobal && Player == proof.Player &&
-                ModeToken == proof.ModeToken;
+            internal bool Matches(ArmourDepositCandidate candidate) =>
+                BuildingGlobal == candidate.BuildingGlobal &&
+                WorkerGlobal == candidate.WorkerGlobal &&
+                DestinationGlobal == candidate.DestinationGlobal &&
+                Player == candidate.Player && ModeToken == candidate.ModeToken;
         }
 
         private sealed class TradeRecord
