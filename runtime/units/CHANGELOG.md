@@ -1,5 +1,28 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.25 (2026-09-27)
+
+- **Vanguard art: look 2 with the relaxed idles** (carrier-measure's atlas from hoplite-actions'
+  FINAL e4655ce, tools c859136, sources head 4602c74):
+  - the look-2 gear (kite shield, Magpie sword, sulitsa javelins and the war helmet) and the aimed
+    throw;
+  - loop B of each idle kit is now a relaxed stance: the javelin upright at his side, or the sword
+    pointed down;
+  - the three occasional idle clips in slots 2428-3195: the javelin spin (16 phases), the glance
+    at the sword (32) and the practice swing (32).
+  - 3,032 frames + 512 in-betweens, every block complete. Team colour in 3,652,515 pixels: the
+    shield's leather and wood, the coat's shoulders and the skirt. A new editor button from the
+    look-2 guard.
+- This is the first build with clip frames to reach the game. Relative to the installed "0.1.23"
+  (a77b4e4), it also brings the moat rule (0.1.24).
+- No plugin code change. The other commits since 0.1.24 in the exported sources change tooling
+  and ByzantinePreview, not this plugin's DLL:
+  - 69989fb, cbdddb4 and b142244: `install_unit_art.ps1`, `rollback_unit_art.ps1` and their
+    checks, for one-unit art QA installs.
+  - 9176da5: the record of the Sentinel grounded-jog QA install.
+  - a3f0330, 58ca4c5, 81da48b, 15408b0, 5ecc4c0 and 53e2523: ByzantinePreview sources (the
+    Hoplite movement trace, ladder and rest routes, and the Cheer menu). The checks scan them.
+
 ## 0.1.24 (2026-09-27)
 
 - **Tagged Vanguards no longer dig or fill moats** (the author: "These guys also won't be able to
