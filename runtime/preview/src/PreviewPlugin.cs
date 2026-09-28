@@ -46,6 +46,7 @@ namespace ByzantinePreview
         private static ConfigEntry<bool> playerLordChoice;
         private static ConfigEntry<bool> hopliteMovementTraceEnabled;
         private static ConfigEntry<string> hopliteLadderMode;
+        private static ConfigEntry<bool> broadEditorCheerEnabled;
         private static bool subscribed;
 
         private void Awake()
@@ -62,6 +63,8 @@ namespace ByzantinePreview
                 "Read-only 180-second TSV trace of exact Hoplites and stock Pikemen, Archers and Crossbowmen. No jog or speed change. Off by default.");
             hopliteLadderMode = Config.Bind("Hoplite", "LadderMode", "Off",
                 "Off (default), Trace (native callbacks forward unchanged), or Enabled (experimental single-player exact-Hoplite ladder climb; requires the complete private climb atlas). Takes effect next game start.");
+            broadEditorCheerEnabled = Config.Bind("Editor", "BroadCheer", false,
+                "Experimental developer Cheer audition for documented stock and Byzantine victory sprites. Off keeps Cheer to Hoplites and ordinary Pikemen. Takes effect next game start.");
             foreach (PreviewUnit unit in PreviewCatalog.Units)
             {
                 bool exactHoplite = unit.Name == "Hoplite";
@@ -476,8 +479,9 @@ namespace ByzantinePreview
                     entries.Add(new EditorButtons.Entry(unit.Name, unit.Carrier, mapper,
                         Path.Combine(Path.Combine(unitsDirectory, unit.Name), "button.png")));
                 }
-                EditorButtons buttons = new EditorButtons(logSource, entries, hoplites);
-                var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory);
+                bool broadCheer = broadEditorCheerEnabled?.Value == true;
+                EditorButtons buttons = new EditorButtons(logSource, entries, hoplites, broadCheer);
+                var menu = new EditorMenuBridge(logSource, hoplites, borderRiders, unitsDirectory, broadCheer);
                 PreviewDriver.Run(() =>
                 {
                     menu.TryRegister();

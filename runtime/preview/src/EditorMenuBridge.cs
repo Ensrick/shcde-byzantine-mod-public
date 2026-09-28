@@ -22,17 +22,19 @@ namespace ByzantinePreview
         private readonly PreviewUnit hopliteUnit;
         private readonly PreviewUnit borderUnit;
         private readonly string unitsDirectory;
+        private readonly bool broadCheerEnabled;
         private PropertyInfo activeProperty;
         private PropertyInfo availableProperty;
         private bool loggedFailure;
 
         internal EditorMenuBridge(ManualLogSource log, HoplitePlacement hoplites,
-            BorderRiderPlacement borderRiders, string unitsDirectory)
+            BorderRiderPlacement borderRiders, string unitsDirectory, bool broadCheerEnabled)
         {
             this.log = log;
             this.hoplites = hoplites;
             this.borderRiders = borderRiders;
             this.unitsDirectory = unitsDirectory;
+            this.broadCheerEnabled = broadCheerEnabled;
             hopliteUnit = Array.Find(PreviewCatalog.Units, u => u.Name == "Hoplite");
             borderUnit = Array.Find(PreviewCatalog.Units, u => u.Name == "BorderRider");
         }
@@ -155,6 +157,7 @@ namespace ByzantinePreview
         {
             if (!HopliteReady() || !InEditor() || !IsActive) return false;
             SpriteSwap.PreviewHopliteCelebrate();
+            if (!broadCheerEnabled) return true;
             // The native menu's auxiliary action must start the same stock/Byzantine
             // audition as the small developer button. Keep the optional Units bridge
             // reflective so Preview still works by itself.

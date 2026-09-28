@@ -35,16 +35,19 @@ namespace ByzantinePreview
             typeof(MainViewModel).GetField("instance", BindingFlags.Static | BindingFlags.NonPublic);
         private readonly ManualLogSource log;
         private readonly HoplitePlacement hoplites;
+        private readonly bool broadCheerEnabled;
         private readonly HashSet<string> loggedOnce = new HashSet<string>(StringComparer.Ordinal);
         private HUD_Main attached;
         private Grid root, panel;
         private bool failed, previewPanelWasVisible;
 
-        internal EditorButtons(ManualLogSource log, List<Entry> entries, HoplitePlacement hoplites)
+        internal EditorButtons(ManualLogSource log, List<Entry> entries, HoplitePlacement hoplites,
+            bool broadCheerEnabled)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
             if (entries == null) throw new ArgumentNullException(nameof(entries));
             this.hoplites = hoplites;
+            this.broadCheerEnabled = broadCheerEnabled;
         }
 
         /// <summary>Each frame: attach to the current editor HUD, show the panel on the troop tabs.</summary>
@@ -140,7 +143,7 @@ namespace ByzantinePreview
                 if (vm == null || !vm.IsMapEditorMode || !vm.Show_HUD_Main || vm.MEMode != 1 ||
                     !IsTroopTab(vm.SubMode, vm.buildScreenID)) return;
                 SpriteSwap.PreviewHopliteCelebrate();
-                InvokeUnitsCheer("Start");
+                if (broadCheerEnabled) InvokeUnitsCheer("Start");
             }
             catch (Exception ex)
             {
@@ -153,7 +156,7 @@ namespace ByzantinePreview
         private void StopCheer()
         {
             SpriteSwap.CancelHopliteCelebratePreview();
-            InvokeUnitsCheer("Stop");
+            if (broadCheerEnabled) InvokeUnitsCheer("Stop");
         }
 
         private void InvokeUnitsCheer(string method)
