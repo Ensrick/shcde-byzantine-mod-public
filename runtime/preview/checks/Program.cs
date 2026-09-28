@@ -44,6 +44,7 @@ internal static class Program
         CheckHopliteAlertSequence(preview);
         CheckHopliteRestSequence(preview);
         CheckHopliteDigSequence(preview);
+        CheckHopliteLadderSequence(preview);
         CheckHopliteVoiceNames(preview);
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
@@ -416,6 +417,50 @@ internal static class Program
         Report(authored, "B4 dig has one authored phase for every native dig/fill phase");
     }
 
+    private static void CheckHopliteLadderSequence(string preview)
+    {
+        bool mapping = HopliteLadderSequence.Phases == 12 &&
+                       HopliteLadderSequence.Facings == 8 &&
+                       HopliteLadderSequence.TotalSlots == 96 &&
+                       HopliteLadderSequence.LastNativeSlot == 983;
+        for (int nativeSlot = 0; nativeSlot <= 1177; nativeSlot++)
+        {
+            bool selected = HopliteLadderSequence.TrySlot(nativeSlot, true, false, out int privateSlot);
+            mapping &= selected == (nativeSlot >= 888 && nativeSlot <= 983);
+            if (selected)
+            {
+                int phase = (nativeSlot - 888) / 8 + 1;
+                int facing = (nativeSlot - 888) % 8;
+                mapping &= privateSlot == 8 * (phase - 1) + facing;
+            }
+            mapping &= !HopliteLadderSequence.TrySlot(nativeSlot, false, false, out _) &&
+                       !HopliteLadderSequence.TrySlot(nativeSlot, true, true, out _);
+        }
+        Report(mapping,
+            "Hoplite private ladder maps only native 888–983 to 0–95 for exact state-104 tags; arrow death stays native");
+
+        var complete = Enumerable.Range(0, HopliteLadderSequence.TotalSlots)
+            .Select(slot => new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64)).ToArray();
+        var duplicate = complete.ToArray();
+        duplicate[95] = new FrameEntry(94, false, 0, 0, 0, 1, 1, 0, 0, 64);
+        var alternate = complete.ToArray();
+        alternate[19] = new FrameEntry(19, true, 0, 0, 0, 1, 1, 0, 0, 64);
+        Report(HopliteLadderSequence.IsCompleteAtlas(complete) &&
+               !HopliteLadderSequence.IsCompleteAtlas(complete.Take(95).ToArray()) &&
+               !HopliteLadderSequence.IsCompleteAtlas(duplicate) &&
+               !HopliteLadderSequence.IsCompleteAtlas(alternate),
+            "Hoplite private climb atlas rejects missing, duplicate and alternate slots");
+
+        string artPath = Path.GetFullPath(Path.Combine(preview, "..", "..", "art",
+            "shared_motions", "data", "ladder.json"));
+        using JsonDocument art = JsonDocument.Parse(File.ReadAllText(artPath));
+        JsonElement phases = art.RootElement.GetProperty("actions")
+            .GetProperty("Shared_Ladder_Climb").GetProperty("frames");
+        Report(phases.GetArrayLength() == HopliteLadderSequence.Phases &&
+               phases[0].GetInt32() == 1 && phases[11].GetInt32() == 12,
+            "Shared climb motion has exactly 12 authored phases for the native ladder table");
+    }
+
     private static void CheckGameMembers(Md csharp)
     {
         ExpectMethod(csharp, "", "SpriteMapping", "SetBodySprite", true,
@@ -644,6 +689,9 @@ internal static class Program
                 bool privateDig = unit.Name == "Hoplite" &&
                     Path.GetFileName(fileDir) == PreviewCatalog.HopliteDigFile.Name;
                 if (privateDig) file = PreviewCatalog.HopliteDigFile;
+                bool privateLadder = unit.Name == "Hoplite" &&
+                    Path.GetFileName(fileDir) == PreviewCatalog.HopliteLadderFile.Name;
+                if (privateLadder) file = PreviewCatalog.HopliteLadderFile;
                 if (file == null) { Fail($"{unit.Name}: asset folder for a file the unit does not use: {fileDir}"); continue; }
                 folders++;
                 try
@@ -658,7 +706,7 @@ internal static class Program
                         sizes.Add((w, h));
                     }
                     List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(fileDir, "frames.tsv")), sizes, file.MaxSlot);
-                    if (!privateAlert && !privateRest && !privateDig &&
+                    if (!privateAlert && !privateRest && !privateDig && !privateLadder &&
                         EditorGhostFrame.TryIdleSlot(unit.Name, file.Gm, out int ghostSlot))
                         Report(frames.Any(f => f.Slot == ghostSlot && !f.Alternate),
                             $"{unit.Name}/{file.Name}: editor ghost idle slot {ghostSlot} exists in private art");
@@ -672,6 +720,9 @@ internal static class Program
                     if (privateDig)
                         Report(HopliteDigSequence.IsCompleteAtlas(frames),
                             "Hoplite private dig atlas has exactly 120 normal frames and no alternates");
+                    if (privateLadder)
+                        Report(HopliteLadderSequence.IsCompleteAtlas(frames),
+                            "Hoplite private ladder atlas has exactly 96 normal frames and no alternates");
                     if (unit.Name == "Lord")
                         Report(LordAppearanceData.IsCompleteAtlas(
                             frames.Select(f => (f.Slot, f.Alternate))),

@@ -1,8 +1,10 @@
-# Hoplite ladder-climb route (static design, not implemented)
+# Hoplite ladder-climb route (source candidate; not installed)
 
-The installed Hoplite preview has **no working ladder-climb route**. This note identifies the
-smallest plausible extension without replacing ordinary Pikemen. It does not change B3 art,
-native code, the installed game, or the `ByzantinePreview` plugin.
+The installed Hoplite preview has **no working ladder-climb route**. The optional
+`HopliteLadderRoute` source candidate now implements this narrow route, but
+`[Hoplite] LadderMode` defaults to `Off`; the candidate has not been installed
+or tested on a live ladder. It never changes the native permission table or
+ordinary Pikemen.
 
 ## Evidence for the current game build
 
@@ -76,6 +78,37 @@ ladder/state 112, reaching the wall top, interruption by an order/death, eight c
 save/load, pooled renderers, and config-off rollback. Test a null/unknown identity and a changed
 DLL hash as fail-closed cases. None of this has been run; the implementation remains a design
 candidate until these checks and the author's in-game visual review pass.
+
+## Current candidate and activation gate
+
+The art candidate lives at
+`art/hoplite/sprites/candidates/ladder/out/units/Hoplite/body_pikeman_ladder`.
+Its reproducible headless runner and 96-frame review sheet are described in
+`art/hoplite/sprites/candidates/ladder/README.md`. The renderer hook loads it
+as a **private** file and selects slot `nativeSlot - 888` only for an
+exact-tagged, live Hoplite in state 104 with a current ladder connection.
+Pikeman arrow-death slots 888–983 are left intact.
+
+The source route checks the complete game DLL SHA-256, the permission and
+shared-update entry hashes, Script Extender unit/manager field offsets, an
+unmodified live hook prologue, manager-pointer/slot equality, native Pikeman
+type and the saved Hoplite global ID. `Trace` forwards the original native
+result and update unchanged. `Enabled` may only arm if the 96-frame private
+atlas passes the loader's complete coverage check. Both hooks are removed or
+left in forwarding mode if setup fails. The shared update sets the ladder
+sprite base and mode for the exact Hoplite while it is climbing and restores
+the previous base/mode if the native update exits state 104.
+
+Run `py -3.13 -B runtime/preview/tools/check_hoplite_ladder_binary.py`,
+`dotnet build runtime/preview/ByzantinePreview.csproj -c Release`, and
+`dotnet run -c Release --project runtime/preview/checks/PreviewChecks.csproj`
+before staging. The offline checks do not prove route selection or in-game
+visual alignment. First use `LadderMode=Trace` during a user-launched game
+to compare a tagged Hoplite, stock Pikeman and a native climber. Then test
+`Enabled` only in a reversible local build with one unit, including ascent,
+descent, wall-top exit, ladder destruction/state 112, interruption, save/load,
+all eight facings and config-off rollback. A live crash or routing mismatch
+means return to `Off` and remove the candidate package.
 
 The source facts above come from `art/hoplite/CARRIER_PIKEMAN.md`,
 `art/hoplite/CARRIER_ARCHER.md`, `art/hoplite/CARRIER_SKIRMISHER.md`, the installed DLL named

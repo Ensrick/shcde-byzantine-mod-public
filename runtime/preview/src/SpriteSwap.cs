@@ -44,6 +44,8 @@ namespace ByzantinePreview
         private static FileArt hopliteAlertArt;
         private static FileArt hopliteRestArt;
         private static FileArt hopliteDigArt;
+        private static FileArt hopliteLadderArt;
+        private static HopliteLadderRoute hopliteLadderRoute;
         private static BorderRiderPlacement borderRiders;
         private static FileArt[] borderHorseCoats;
         private static LordAppearanceRoute lords;
@@ -68,7 +70,8 @@ namespace ByzantinePreview
         }
 
         internal static void Install(ManualLogSource logSource, IEnumerable<FileArt> files, HoplitePlacement placement,
-            FileArt alertArt, FileArt restArt, FileArt digArt,
+            FileArt alertArt, FileArt restArt, FileArt digArt, FileArt ladderArt,
+            HopliteLadderRoute ladderRoute,
             LordAppearanceRoute lordRoute, FileArt privateLordArt,
             BorderRiderPlacement borderRoute = null, FileArt[] horseCoats = null)
         {
@@ -80,6 +83,8 @@ namespace ByzantinePreview
             hopliteAlertArt = placement == null ? null : alertArt;
             hopliteRestArt = placement == null ? null : restArt;
             hopliteDigArt = placement == null ? null : digArt;
+            hopliteLadderArt = placement == null ? null : ladderArt;
+            hopliteLadderRoute = placement == null ? null : ladderRoute;
             borderRiders = borderRoute;
             if (horseCoats != null && (horseCoats.Length != 4 || Array.Exists(horseCoats,
                 a => a == null || a.File.Gm != 199 || a.Unit.Name != "BorderRider")))
@@ -122,7 +127,10 @@ namespace ByzantinePreview
                             if (chimp.file1 == 40 && hoplites != null)
                             {
                                 hoplites.ReadIdentity(binding.UnitId, out int global, out bool tagged);
-                                if (binding.Global != global || binding.WasHoplite != tagged || !binding.HasFrame)
+                                bool ladder = tagged && hopliteLadderArt != null && hopliteLadderRoute != null &&
+                                    hopliteLadderRoute.TryPrivateSlot(binding.UnitId, global, chimp.image1, out _);
+                                if (binding.Global != global || binding.WasHoplite != tagged || !binding.HasFrame ||
+                                    binding.PreviewingLadder != ladder)
                                     SpriteMapping.SetBodySprite(chimp.sprRenderer, chimp.file1, chimp.image1, chimp.colour1,
                                         chimp.altFrame1Set, chimp.chopFeet, chimp.transparency);
                             }
@@ -174,6 +182,8 @@ namespace ByzantinePreview
                 hopliteAlertArt = null;
                 hopliteRestArt = null;
                 hopliteDigArt = null;
+                hopliteLadderArt = null;
+                hopliteLadderRoute = null;
                 borderRiders = null;
                 borderHorseCoats = null;
                 lords = null;
@@ -613,6 +623,7 @@ namespace ByzantinePreview
                 previous.PreviewingCelebrate = false;
                 previous.PreviewingRest = false;
                 previous.PreviewingDig = false;
+                previous.PreviewingLadder = false;
                 previous.PreviewingLord = false;
                 previous.PreviewingBorder = false;
                 if (file != 40 || art?.Unit.Name != "Hoplite")
@@ -717,6 +728,7 @@ namespace ByzantinePreview
                 bool previewAlert = false;
                 bool previewRest = false;
                 bool previewDig = false;
+                bool previewLadder = false;
                 bool selected = false;
                 if (!ghost && art.Unit.Name == "Hoplite" && celebratePreviewActive &&
                     slots.ArtSlot >= 192 && slots.ArtSlot <= 253 &&
@@ -778,6 +790,17 @@ namespace ByzantinePreview
                     FrameArt digFrame = hopliteDigArt.Normal[digSlot];
                     if (digFrame != null) { frame = digFrame; previewDig = true; }
                 }
+                if (!ghost && file == 40 && art.Unit.Name == "Hoplite" &&
+                    hopliteLadderArt != null && hopliteLadderRoute != null &&
+                    bindings.TryGetValue(renderer, out Binding ladderBinding) &&
+                    ladderBinding.WasHoplite && !alternateFrame &&
+                    hopliteLadderRoute.TryPrivateSlot(ladderBinding.UnitId, ladderBinding.Global,
+                        image, out int ladderSlot))
+                {
+                    FrameArt ladderFrame = hopliteLadderArt.Normal[ladderSlot];
+                    if (ladderFrame != null)
+                    { frame = ladderFrame; previewLadder = true; }
+                }
                 if (frame == null)
                 {
                     if (missingSlotLogs < MissingSlotLogLimit &&
@@ -827,6 +850,8 @@ namespace ByzantinePreview
                     restPreviewBinding.PreviewingRest = true;
                 if (previewDig && bindings.TryGetValue(renderer, out Binding digPreviewBinding))
                     digPreviewBinding.PreviewingDig = true;
+                if (previewLadder && bindings.TryGetValue(renderer, out Binding ladderPreviewBinding))
+                    ladderPreviewBinding.PreviewingLadder = true;
                 if (privateLord && bindings.TryGetValue(renderer, out Binding lordBinding))
                     lordBinding.PreviewingLord = true;
                 if (art.Unit.Name == "BorderRider" && bindings.TryGetValue(renderer, out Binding borderBinding))
@@ -857,7 +882,7 @@ namespace ByzantinePreview
             internal HorseCoat BorderCoat;
             internal bool WasBorder, PreviewingBorder;
             internal bool HasPreviewSelection, PreviewSelection;
-            internal bool PreviewingAlert, AlertStarted, PreviewingRest, PreviewingDig;
+            internal bool PreviewingAlert, AlertStarted, PreviewingRest, PreviewingDig, PreviewingLadder;
             internal int AlertSlot, RestSlot;
             internal float AlertStartedAt;
         }

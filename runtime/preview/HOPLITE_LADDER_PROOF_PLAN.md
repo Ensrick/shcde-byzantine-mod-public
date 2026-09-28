@@ -1,10 +1,10 @@
 # Hoplite ladder route: static audit and proof gates
 
-This note supplements `HOPLITE_LADDER_ROUTE.md`. It records read-only evidence
-from the installed game and the B4 art candidate. It is **not an implementation**:
-no native detour, preview atlas, renderer change, installation, or game test was
-made. The ordinary Pikeman must retain its native permission and arrow-death
-sprites throughout any later experiment.
+This note supplements `HOPLITE_LADDER_ROUTE.md`. It records static evidence
+from the installed game and the B4 art candidate. A source-only native detour,
+private 96-slot atlas, and renderer guard now exist. They are **off by default,
+not installed, and not game-tested**. The ordinary Pikeman must retain its
+native permission and arrow-death sprites throughout any experiment.
 
 ## Verified against the installed binary
 
@@ -26,11 +26,10 @@ The connection selector calls the permission lookup at `0xDF7BE` and
 of selected units before a command. Its exact user-visible effect on a tagged
 Pikeman has not been proven.
 Returning permission for every class-1 query on a tagged unit may affect more
-than route selection. Inspect and trace this caller before any permission
-detour. All hook entry bytes, targets, calling conventions, and field offsets
-must be checked against the running DLL and Script Extender build. A hash
-mismatch must disable the ladder extension without affecting the rest of the
-preview.
+than route selection. Inspect and trace this caller before enabling the
+candidate permission detour. The source candidate checks hook entry bytes,
+targets, calling conventions, and field offsets against the running DLL and
+Script Extender build. A hash mismatch disables only the ladder extension.
 
 ## Art boundary
 
@@ -41,8 +40,10 @@ shield/body or shield/ladder triangle intersection and a maximum 4-degree
 shield tilt. The sheet is from Blender Workbench, with the ladder hidden; it
 does not prove game lighting, on-ladder alignment, ascent/descent ordering,
 the sprite pivot, or top-of-wall appearance. There is no private lit runtime
-atlas for these frames. Pikeman slots 888-983 hold arrow-death images, so
-placing the climb there would overwrite a valid death state.
+atlas for these frames. A separate lit runtime atlas has since been rendered,
+with all 96 private slots and eight facings, but its ladder alignment has not
+been seen in game. Pikeman slots 888-983 hold arrow-death images, so the new
+atlas is loaded privately and never placed in the stock Pikeman file.
 
 ## Next proof sequence
 
@@ -83,7 +84,6 @@ placing the climb there would overwrite a valid death state.
    the tagged unit at each transition. Have the author review the visual
    result before treating the art or route as complete.
 
-Until these gates pass, an exact-tagged source-only native hook would still be
-unsafe: it could grant movement without a valid climb visual, affect the
-additional class-1 caller, or leave a recycled unit or renderer in a changed
-state. The B4 art remains an offline candidate.
+Until the live trace and QA gates pass, leave `[Hoplite] LadderMode=Off`. The
+source route and B4 atlas are reviewable offline candidates, not a proven
+in-game feature. State 112 ladder fall still needs separate visual review.

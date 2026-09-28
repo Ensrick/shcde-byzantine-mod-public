@@ -38,12 +38,14 @@ namespace ByzantinePreview
         private static GarrisonReceiptBridge garrisonReceipts;
         private static HopliteAudioRuntime voices;
         private static HopliteMovementTrace movementTrace;
+        private static HopliteLadderRoute ladderRoute;
         private static SpearImpactAudioRuntime spearAudio;
         private static LordAppearanceRoute lordRoute;
         private static LordOptionsSelector lordOptions;
         private static ConfigEntry<bool> lordPrivateEnabled;
         private static ConfigEntry<bool> playerLordChoice;
         private static ConfigEntry<bool> hopliteMovementTraceEnabled;
+        private static ConfigEntry<string> hopliteLadderMode;
         private static bool subscribed;
 
         private void Awake()
@@ -58,6 +60,8 @@ namespace ByzantinePreview
                 "The player's ninth Lord appearance choice. Native LordType remains 0-7; multiplayer player choice remains stock.");
             hopliteMovementTraceEnabled = Config.Bind("Hoplite", "MovementTrace", false,
                 "Read-only 180-second TSV trace of exact Hoplites and stock Pikemen, Archers and Crossbowmen. No jog or speed change. Off by default.");
+            hopliteLadderMode = Config.Bind("Hoplite", "LadderMode", "Off",
+                "Off (default), Trace (native callbacks forward unchanged), or Enabled (experimental single-player exact-Hoplite ladder climb; requires the complete private climb atlas). Takes effect next game start.");
             foreach (PreviewUnit unit in PreviewCatalog.Units)
             {
                 bool exactHoplite = unit.Name == "Hoplite";
@@ -255,6 +259,7 @@ namespace ByzantinePreview
                 FileArt alert = null;
                 FileArt rest = null;
                 FileArt dig = null;
+                FileArt ladder = null;
                 if (hoplites != null)
                 {
                     PreviewUnit hoplite = loaded.Find(art => art.Unit.Name == "Hoplite").Unit;
@@ -319,10 +324,47 @@ namespace ByzantinePreview
                             logSource.LogError("Hoplite B4 dig atlas unavailable; the existing B3 dig stays: " + ex.Message);
                         }
                     }
+                    directory = Path.Combine(Path.Combine(unitsDirectory, "Hoplite"),
+                        PreviewCatalog.HopliteLadderFile.Name);
+                    if (Directory.Exists(directory))
+                    {
+                        try
+                        {
+                            PreviewArtLoader.PreflightCompleteLadder(directory,
+                                PreviewCatalog.HopliteLadderFile.MaxSlot);
+                            ladder = PreviewArtLoader.Load(directory, hoplite,
+                                PreviewCatalog.HopliteLadderFile, shader, requireCompleteLadder: true);
+                            logSource.LogInfo("Hoplite: complete 96-frame private ladder atlas loaded; exact tags only.");
+                        }
+                        catch (Exception ex)
+                        {
+                            ladder = null;
+                            logSource.LogError("Hoplite B4 ladder atlas unavailable; native Pikeman routing stays: " + ex.Message);
+                        }
+                    }
+                    ladderRoute = new HopliteLadderRoute(logSource, hoplites);
                 }
-                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, lordRoute, lordArt,
+                SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, ladder, ladderRoute, lordRoute, lordArt,
                     borderRiders, borderHorseCoats);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
+                if (ladderRoute != null)
+                {
+                    if (!Enum.TryParse(hopliteLadderMode.Value, true, out HopliteLadderRoute.RouteMode mode) ||
+                        !Enum.IsDefined(typeof(HopliteLadderRoute.RouteMode), mode))
+                    {
+                        logSource.LogWarning("Hoplite LadderMode is not Off, Trace or Enabled; ladder route stays off.");
+                        mode = HopliteLadderRoute.RouteMode.Off;
+                    }
+                    if (mode != HopliteLadderRoute.RouteMode.Off)
+                    {
+                        try { ladderRoute.Install(libraryHandle, originalImage, mode, ladder != null); }
+                        catch (Exception ex)
+                        {
+                            ladderRoute.Dispose();
+                            logSource.LogError("Hoplite ladder candidate unavailable; ordinary Pikeman behavior kept. " + ex);
+                        }
+                    }
+                }
                 if (lordRoute != null)
                 {
                     try
@@ -383,6 +425,8 @@ namespace ByzantinePreview
             {
                 // If the sprite hook failed after the identity route started, remove its save
                 // handler and editor detours too. A failed startup must not leave partial hooks.
+                ladderRoute?.Dispose();
+                ladderRoute = null;
                 hoplites?.Dispose();
                 hoplites = null;
                 borderRiders?.Dispose();
