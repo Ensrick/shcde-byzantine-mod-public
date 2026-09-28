@@ -127,6 +127,15 @@ static class Checks
             restored.ReconcileLoaded(new[] { Unit(28, 1001), Unit(29, 2002) }),
             "verified global identity could not rebind to a new unit slot");
         UnitWitness rebound = Unit(28, 1001);
+        Must(restored.AwaitingReconciliation && !restored.TryRead(rebound, out _) &&
+            !restored.TryResolveProjectile(Javelin(8, 5001), out _) &&
+            restored.AccountPostSpawn(rebound, 1001, Javelin(9, 5002, sourceSlot: 28)) ==
+                AccountResult.AwaitingReconciliation &&
+            !restored.RegisterSpawn(Unit(30, 3003)),
+            "unit reconciliation prematurely enabled ammo before projectile reconciliation");
+        Must(restored.ReconcileLoadedProjectiles(new[] { Javelin(8, 5001) }) &&
+            !restored.AwaitingReconciliation,
+            "matching live in-flight projectile was not reconciled");
         Must(restored.TryRead(rebound, out AmmoView view) && view.Count == 2 && view.HoldFire,
             "save/load lost count or hold state");
         Must(restored.TryRead(Unit(29, 2002), out AmmoView newborn) &&
@@ -144,6 +153,39 @@ static class Checks
             "saved projectile ID was counted again or rebound source could not spend");
         Must(restored.TryRead(rebound, out view) && view.Count == 1,
             "post-load throw changed count incorrectly");
+
+        var missingProjectile = new VanguardAmmoLedger();
+        missingProjectile.Load(saved);
+        Must(missingProjectile.ReconcileLoaded(new[] { original }) &&
+            missingProjectile.ReconcileLoadedProjectiles(Array.Empty<ProjectileWitness>()) &&
+            missingProjectile.ReceiptCount == 0 &&
+            !missingProjectile.TryResolveProjectile(Javelin(8, 5001), out _),
+            "projectile absent after load left a stale receipt");
+        var deadSource = new VanguardAmmoLedger();
+        deadSource.Load(saved);
+        Must(deadSource.ReconcileLoaded(Array.Empty<UnitWitness>()) &&
+            deadSource.ReconcileLoadedProjectiles(new[] { Javelin(8, 5001) }) &&
+            deadSource.UnitCount == 0 &&
+            deadSource.TryResolveProjectile(Javelin(8, 5001), out ProjectileAttribution oldSource) &&
+            oldSource.SourceGlobal == 1001,
+            "in-flight shot lost attribution when source no longer existed at load");
+        var reusedProjectileSlot = new VanguardAmmoLedger();
+        reusedProjectileSlot.Load(saved);
+        Must(reusedProjectileSlot.ReconcileLoaded(new[] { original }) &&
+            !reusedProjectileSlot.ReconcileLoadedProjectiles(new[] {
+                Javelin(8, 6001), Javelin(8, 6002) }) &&
+            reusedProjectileSlot.AwaitingReconciliation,
+            "duplicate live projectile slots passed reconciliation");
+        Must(reusedProjectileSlot.ReconcileLoadedProjectiles(new[] { Javelin(8, 6001) }) &&
+            reusedProjectileSlot.ReceiptCount == 0 &&
+            !reusedProjectileSlot.TryResolveProjectile(Javelin(8, 5001), out _),
+            "reused projectile slot preserved the old receipt");
+        var movedProjectileSlot = new VanguardAmmoLedger();
+        movedProjectileSlot.Load(saved);
+        Must(movedProjectileSlot.ReconcileLoaded(new[] { original }) &&
+            movedProjectileSlot.ReconcileLoadedProjectiles(new[] { Javelin(9, 5001) }) &&
+            movedProjectileSlot.ReceiptCount == 0,
+            "saved projectile global ID at a new slot preserved a stale receipt");
 
         byte[] beforeBad = restored.Save();
         byte[] badAmmo = (byte[])saved.Clone();

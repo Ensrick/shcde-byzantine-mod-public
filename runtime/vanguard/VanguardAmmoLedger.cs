@@ -115,16 +115,18 @@ namespace ByzantineVanguard
         private Dictionary<uint, UnitState> units = new Dictionary<uint, UnitState>();
         private Dictionary<int, uint> slotToGlobal = new Dictionary<int, uint>();
         private Dictionary<uint, ProjectileReceipt> receipts = new Dictionary<uint, ProjectileReceipt>();
-        private bool awaitingReconciliation;
+        private bool awaitingUnitReconciliation;
+        private bool awaitingProjectileReconciliation;
 
         internal int UnitCount => units.Count;
         internal int ReceiptCount => receipts.Count;
-        internal bool AwaitingReconciliation => awaitingReconciliation;
+        internal bool AwaitingReconciliation =>
+            awaitingUnitReconciliation || awaitingProjectileReconciliation;
 
         /// <summary>Only a newly tagged exact Vanguard can start at zero; duplicates never refill.</summary>
         internal bool RegisterSpawn(UnitWitness unit)
         {
-            if (awaitingReconciliation || !unit.Trusted || units.ContainsKey(unit.Global) ||
+            if (AwaitingReconciliation || !unit.Trusted || units.ContainsKey(unit.Global) ||
                 units.Count >= MaxUnits) return false;
             if (slotToGlobal.TryGetValue(unit.Slot, out uint oldGlobal))
                 units.Remove(oldGlobal); // a dead unit's slot was recycled
@@ -165,7 +167,7 @@ namespace ByzantineVanguard
         internal AccountResult AccountPostSpawn(UnitWitness liveSource, uint preSpawnSourceGlobal,
             ProjectileWitness projectile)
         {
-            if (awaitingReconciliation) return AccountResult.AwaitingReconciliation;
+            if (AwaitingReconciliation) return AccountResult.AwaitingReconciliation;
             if (!liveSource.Trusted) return AccountResult.UntrustedSource;
             if (!projectile.Trusted) return AccountResult.UntrustedProjectile;
             if (preSpawnSourceGlobal != liveSource.Global ||
@@ -188,7 +190,7 @@ namespace ByzantineVanguard
         internal bool TryResolveProjectile(ProjectileWitness projectile, out ProjectileAttribution attribution)
         {
             attribution = default(ProjectileAttribution);
-            if (awaitingReconciliation || !projectile.Trusted ||
+            if (AwaitingReconciliation || !projectile.Trusted ||
                 !receipts.TryGetValue(projectile.Global, out ProjectileReceipt receipt) ||
                 receipt.ProjectileSlot != projectile.Slot ||
                 receipt.SourceSlot != projectile.SourceSlot ||
@@ -205,7 +207,7 @@ namespace ByzantineVanguard
         /// </summary>
         internal bool RemoveProjectile(ProjectileWitness verifiedBeforeDelete, bool deletionCompleted)
         {
-            if (awaitingReconciliation || !deletionCompleted || !verifiedBeforeDelete.Trusted ||
+            if (AwaitingReconciliation || !deletionCompleted || !verifiedBeforeDelete.Trusted ||
                 !receipts.TryGetValue(verifiedBeforeDelete.Global, out ProjectileReceipt receipt) ||
                 receipt.ProjectileSlot != verifiedBeforeDelete.Slot ||
                 receipt.SourceSlot != verifiedBeforeDelete.SourceSlot ||
@@ -226,7 +228,8 @@ namespace ByzantineVanguard
 
         internal void Clear()
         {
-            units.Clear(); slotToGlobal.Clear(); receipts.Clear(); awaitingReconciliation = false;
+            units.Clear(); slotToGlobal.Clear(); receipts.Clear();
+            awaitingUnitReconciliation = false; awaitingProjectileReconciliation = false;
         }
 
         private bool TryState(UnitWitness live, out UnitState state)
@@ -235,7 +238,7 @@ namespace ByzantineVanguard
         private bool MatchesState(UnitWitness live, bool requireAlive, out UnitState state)
         {
             state = null;
-            return !awaitingReconciliation && live.Slot > 0 && live.Global > 0 &&
+            return !AwaitingReconciliation && live.Slot > 0 && live.Global > 0 &&
                 live.Owner >= 1 && live.Owner <= 8 && live.ExactTag &&
                 (!requireAlive || live.Alive) &&
                 units.TryGetValue(live.Global, out state) && state.Slot == live.Slot &&
@@ -246,7 +249,8 @@ namespace ByzantineVanguard
         /// <summary>Deterministic, bounded save payload; can never save unreconciled state.</summary>
         internal byte[] Save()
         {
-            if (awaitingReconciliation) throw new InvalidOperationException("Reconcile live identities before saving ammo.");
+            if (AwaitingReconciliation)
+                throw new InvalidOperationException("Reconcile live units and projectiles before saving ammo.");
             using (var stream = new MemoryStream())
             using (var writer = new BinaryWriter(stream))
             {
@@ -269,8 +273,9 @@ namespace ByzantineVanguard
         }
 
         /// <summary>
-        /// Parse fully before replacing state. Until ReconcileLoaded completes, all gameplay
-        /// operations fail closed; load order may not yet have restored exact unit tags.
+        /// Parse fully before replacing state. Until both unit and projectile reconciliation
+        /// complete, all gameplay operations fail closed; load order may not yet have restored
+        /// exact tags or the projectile table.
         /// </summary>
         internal void Load(byte[] bytes)
         {
@@ -320,7 +325,8 @@ namespace ByzantineVanguard
                 }
             }
             units = loadedUnits; slotToGlobal = loadedSlots; receipts = loadedReceipts;
-            awaitingReconciliation = true;
+            awaitingUnitReconciliation = true;
+            awaitingProjectileReconciliation = true;
         }
 
         /// <summary>
@@ -331,7 +337,7 @@ namespace ByzantineVanguard
         /// </summary>
         internal bool ReconcileLoaded(IEnumerable<UnitWitness> exactLiveUnits)
         {
-            if (!awaitingReconciliation || exactLiveUnits == null) return false;
+            if (!awaitingUnitReconciliation || exactLiveUnits == null) return false;
             var rebound = new Dictionary<uint, UnitState>();
             var slots = new Dictionary<int, uint>();
             foreach (UnitWitness live in exactLiveUnits)
@@ -350,7 +356,34 @@ namespace ByzantineVanguard
                 rebound.Add(live.Global, new UnitState(live.Slot, live.Global, live.Owner, ammo, holdFire));
                 slots.Add(live.Slot, live.Global);
             }
-            units = rebound; slotToGlobal = slots; awaitingReconciliation = false;
+            units = rebound; slotToGlobal = slots; awaitingUnitReconciliation = false;
+            return true;
+        }
+
+        /// <summary>
+        /// After the projectile table is restored, keep a saved in-flight receipt only if a
+        /// verified live projectile still has the same global ID, array slot, source slot and
+        /// source owner. Missing projectiles and reused slots are pruned. This second gate must
+        /// finish after ReconcileLoaded before any ammo or attribution operation is enabled.
+        /// </summary>
+        internal bool ReconcileLoadedProjectiles(IEnumerable<ProjectileWitness> verifiedLiveProjectiles)
+        {
+            if (awaitingUnitReconciliation || !awaitingProjectileReconciliation ||
+                verifiedLiveProjectiles == null) return false;
+            var surviving = new Dictionary<uint, ProjectileReceipt>();
+            var seenGlobals = new HashSet<uint>();
+            var seenSlots = new HashSet<int>();
+            foreach (ProjectileWitness live in verifiedLiveProjectiles)
+            {
+                if (!live.Trusted || !seenGlobals.Add(live.Global) || !seenSlots.Add(live.Slot))
+                    return false;
+                if (!receipts.TryGetValue(live.Global, out ProjectileReceipt saved) ||
+                    saved.ProjectileSlot != live.Slot || saved.SourceSlot != live.SourceSlot ||
+                    saved.SourceOwner != live.SourceOwner) continue;
+                surviving.Add(live.Global, saved);
+            }
+            receipts = surviving;
+            awaitingProjectileReconciliation = false;
             return true;
         }
 
