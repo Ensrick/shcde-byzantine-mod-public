@@ -229,17 +229,33 @@ if ($Unit -eq 'Sentinel') {
         throw 'Sentinel candidate is not a 256-slot jog-only repack.'
     }
     $blend = $sources[0].sources[0]
-    if ($blend.source -cne 'art/sentinel/jog_candidate/Sentinel_Actions_Grounded.blend') {
-        throw 'Sentinel jog source is not the reviewed grounded action.'
+    $reviewedSource = switch ($blend.source) {
+        'art/sentinel/jog_candidate/Sentinel_Actions_Grounded.blend' { 'grounded' }
+        'art/sentinel/jog_candidate/Sentinel_Actions_Double_Cadence.blend' { 'double_cadence' }
+        default { throw 'Sentinel jog source is not a reviewed action.' }
     }
     Assert-Hash (Join-Path $repo ($blend.source -replace '/', '\')) $blend.sha256
     $index = [string]$new.Manifest.source.index
+    $expectedIndex = if ($reviewedSource -eq 'double_cadence') {
+        Join-Path $repo 'runtime\preview\out\sentinel_double_candidate\installed_base_index.json'
+    } else {
+        Join-Path $repo 'art\sentinel\jog_candidate\installed_base_index.json'
+    }
     if (-not [string]::Equals([IO.Path]::GetFullPath($index),
-            (Join-Path $repo 'art\sentinel\jog_candidate\installed_base_index.json'),
+            $expectedIndex,
             [StringComparison]::OrdinalIgnoreCase)) {
         throw 'Sentinel candidate names an unexpected base index.'
     }
     Assert-Hash $index $new.Manifest.source.indexSha256
+    if ($reviewedSource -eq 'double_cadence') {
+        $baseIndex = Get-Content -LiteralPath $index -Raw | ConvertFrom-Json
+        if (-not [string]::Equals([IO.Path]::GetFullPath([string]$baseIndex.base), $target,
+                [StringComparison]::OrdinalIgnoreCase) -or
+            -not [string]::Equals([string]$baseIndex.receiptSha256, $receiptSha,
+                [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Sentinel double-cadence candidate was not based on this installed receipt and atlas.'
+        }
+    }
     $validator = Join-Path $PSScriptRoot 'checks\verify_sentinel_run_only.py'
     $proof = Invoke-Native 'py' @('-3.13', '-B', $validator, $target, $AtlasPath)
     if ($proof.ExitCode -ne 0 -or $proof.Output -notmatch '"non_run_identical": 1623') {
