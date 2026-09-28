@@ -1,0 +1,163 @@
+{
+  "source": "Sentinel_Run original legs/arms with contact-height pelvis correction and stance-leg IK",
+  "frames": 32,
+  "near_ground_frames_10mm": 32,
+  "sole_clearance_mm": [
+    {
+      "l": 1.0,
+      "r": 128.7
+    },
+    {
+      "l": 1.0,
+      "r": 135.3
+    },
+    {
+      "l": 1.0,
+      "r": 139.4
+    },
+    {
+      "l": 1.0,
+      "r": 147.0
+    },
+    {
+      "l": 1.0,
+      "r": 148.7
+    },
+    {
+      "l": 1.0,
+      "r": 136.9
+    },
+    {
+      "l": 1.0,
+      "r": 117.8
+    },
+    {
+      "l": 1.0,
+      "r": 99.5
+    },
+    {
+      "l": 1.0,
+      "r": 93.4
+    },
+    {
+      "l": 1.0,
+      "r": 94.1
+    },
+    {
+      "l": 1.0,
+      "r": 98.2
+    },
+    {
+      "l": 1.0,
+      "r": 92.3
+    },
+    {
+      "l": 1.0,
+      "r": 73.4
+    },
+    {
+      "l": 1.0,
+      "r": 51.4
+    },
+    {
+      "l": 1.0,
+      "r": 34.2
+    },
+    {
+      "l": 70.9,
+      "r": 1.0
+    },
+    {
+      "l": 104.4,
+      "r": 1.0
+    },
+    {
+      "l": 118.0,
+      "r": 1.0
+    },
+    {
+      "l": 106.3,
+      "r": 1.0
+    },
+    {
+      "l": 92.9,
+      "r": 1.0
+    },
+    {
+      "l": 87.2,
+      "r": 1.0
+    },
+    {
+      "l": 89.2,
+      "r": 1.0
+    },
+    {
+      "l": 95.7,
+      "r": 1.0
+    },
+    {
+      "l": 95.1,
+      "r": 1.0
+    },
+    {
+      "l": 83.0,
+      "r": 1.0
+    },
+    {
+      "l": 68.3,
+      "r": 1.0
+    },
+    {
+      "l": 58.5,
+      "r": 1.0
+    },
+    {
+      "l": 47.0,
+      "r": 1.0
+    },
+    {
+      "l": 36.5,
+      "r": 1.0
+    },
+    {
+      "l": 1.0,
+      "r": 34.2
+    },
+    {
+      "l": 1.0,
+      "r": 73.9
+    },
+    {
+      "l": 1.0,
+      "r": 110.0
+    }
+  ],
+  "pelvis_vertical_range_mm": 95.0,
+  "pelvis_max_step_mm": 29.3,
+  "feet": {
+    "sole_min_mm": 1.0,
+    "planted_drift_mm": 0.0
+  },
+  "body": {
+    "samples": 32,
+    "active_body_bones": 18,
+    "max_step_deg": 21.93,
+    "loop_seam_deg": 2.51,
+    "left_elbow": {
+      "step_mm_max": 5.9,
+      "kink_mm_max": 1.2,
+      "seam_step_mm": 5.5
+    },
+    "right_elbow": {
+      "step_mm_max": 1.0,
+      "kink_mm_max": 0.4,
+      "seam_step_mm": 0.1
+    },
+    "feet": {
+      "sole_min_mm": 1.0,
+      "planted_drift_mm": 0.0
+    }
+  },
+  "previous_run_extrapolated_stride_m": 1.704,
+  "note": "1.704m came from only 3-4 planted samples per foot; not a measured full-cycle travel distance."
+}

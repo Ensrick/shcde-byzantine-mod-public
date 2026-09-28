@@ -1,4 +1,5 @@
 """Prove a repacked jog candidate leaves all other installed frames intact."""
+import argparse
 import csv
 import hashlib
 import json
@@ -7,9 +8,13 @@ from PIL import Image, ImageChops
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument('--candidate', type=Path,
+                    default=REPO / 'runtime/preview/out/sentinel_grounded_candidate/packed/Sentinel/body_archer')
+args = parser.parse_args()
 receipt = json.loads((REPO / 'runtime/units/installed.json').read_text('utf-8'))
 base = Path(receipt['game']) / 'BepInEx/plugins/ByzantineUnits/units/Sentinel/body_archer'
-candidate = REPO / 'runtime/preview/out/sentinel_grounded_candidate/packed/Sentinel/body_archer'
+candidate = args.candidate
 
 def rows(folder):
     with (folder / 'frames.tsv').open(newline='', encoding='utf-8') as stream:
@@ -39,13 +44,20 @@ changed = []
 for key in sorted(old):
     a, b = old[key], new[key]
     assert all(a[k] == b[k] for k in ('w', 'h', 'pivot_x', 'pivot_y', 'ppu')) if key not in run else True
-    same_colour = ImageChops.difference(crop(old_pages, a), crop(new_pages, b)).getbbox() is None
-    same_mask = ImageChops.difference(crop(old_masks, a), crop(new_masks, b)).getbbox() is None
+    old_colour, new_colour = crop(old_pages, a), crop(new_pages, b)
+    old_mask, new_mask = crop(old_masks, a), crop(new_masks, b)
+    same_colour = ImageChops.difference(old_colour, new_colour).getbbox() is None
+    same_mask = ImageChops.difference(old_mask, new_mask).getbbox() is None
+    assert ImageChops.difference(new_colour.getchannel('A'), new_mask.getchannel('A')).getbbox() is None, key
     if key not in run:
         assert same_colour and same_mask, key
     elif not (same_colour and same_mask):
         changed.append(key)
-assert len(changed) >= 200, len(changed)
+unchanged_run = run - set(changed)
+phase_zero = {(128 + facing, 0) for facing in range(8)}
+assert unchanged_run <= phase_zero, sorted(unchanged_run)
+assert len(changed) >= 248, (len(changed), sorted(unchanged_run))
 print(json.dumps({'base': str(base), 'candidate': str(candidate), 'total': len(old),
-                  'run_slots': len(run), 'run_changed': len(changed),
+                  'run_slots_replaced': len(run), 'run_changed': len(changed),
+                  'run_identical_phase_zero': sorted(unchanged_run),
                   'non_run_byte_identical': len(old) - len(run), 'pages': len(new_pages)}, indent=2))

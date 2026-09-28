@@ -3,6 +3,7 @@
 The generated index lets build_preview_assets replace only jog slots while
 carrying every other installed crop and pivot forward unchanged.
 """
+import argparse
 import csv
 import hashlib
 import json
@@ -10,6 +11,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+parser = argparse.ArgumentParser()
+parser.add_argument('--raw-manifest', type=Path,
+                    default=REPO / 'runtime/preview/out/sentinel_grounded_candidate/raw/run/frames.json')
+parser.add_argument('--out', type=Path, default=HERE / 'installed_base_index.json')
+args = parser.parse_args()
 receipt = json.loads((REPO / 'runtime/units/installed.json').read_text('utf-8'))
 game = Path(receipt['game'])
 relative = Path('units/Sentinel/body_archer')
@@ -23,8 +29,7 @@ for rel, entry in listed.items():
     assert hashlib.sha256(source.read_bytes()).hexdigest().upper() == entry['sha256'], source
 manifest = json.loads((installed / 'manifest.json').read_text('utf-8'))
 assert manifest['frames'] == 1879 and len(manifest['pages']) == 1
-raw = REPO / 'runtime/preview/out/sentinel_grounded_candidate/raw/run/frames.json'
-camera = json.loads(raw.read_text('utf-8'))['camera']
+camera = json.loads(args.raw_manifest.read_text('utf-8'))['camera']
 rows = list(csv.DictReader((installed / 'frames.tsv').open(newline='', encoding='utf-8'), delimiter='\t'))
 assert len(rows) == manifest['frames']
 frames = []
@@ -39,6 +44,6 @@ for row in rows:
 index = {'schema': 'sentinel_installed_index/1', 'camera': camera, 'pixelsPerUnit': 64,
          'frames': frames, 'base': str(installed),
          'receiptSha256': hashlib.sha256((REPO / 'runtime/units/installed.json').read_bytes()).hexdigest().upper()}
-out = HERE / 'installed_base_index.json'
+out = args.out
 out.write_text(json.dumps(index, indent=1), encoding='utf-8')
 print(out, len(frames), installed)
