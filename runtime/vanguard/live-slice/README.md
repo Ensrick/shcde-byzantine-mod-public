@@ -1,7 +1,7 @@
-# Vanguard live-slice probe (source only)
+# Vanguard live-slice probe
 
 `VanguardLiveSliceProbe.cs` is a compile-checked, opt-in **read-only** BepInEx
-diagnostic. It is not installed and it does not enforce ammunition. Its config
+diagnostic. It does not enforce ammunition. Its config
 switch defaults to `false`. When deliberately built and enabled in a matching
 single-player game, it logs only units that the owning ByzantineUnits plugin
 identifies as saved exact `byzantine:vanguard` tags. It records Skirmisher AI
@@ -10,10 +10,17 @@ source global ID, native return slot, projectile global ID, owner and type. It
 never writes a unit, projectile, event argument, save entry or native detour.
 Stock Skirmishers and mixed groups keep their ordinary behavior.
 
-The next manual test, when the user chooses to run it, is to copy the built
-`ByzantineVanguardLiveSliceProbe.dll` into the root of `BepInEx/plugins`,
-start once to create its config, set `[Diagnostic] Enabled = true`, and restart.
-Place one Vanguard through the Byzantine editor button and one ordinary
+The 0.1.0 DLL is currently installed in the game plugin root with the trace
+enabled for the author's next Vanguard test. A windowless startup check on
+2026-09-27 confirmed its guarded Skirmisher body/vtable check and read-only
+subscriptions initialized. No unit was placed in that check, so the
+projectile/cooldown ordering still needs a normal playtest.
+
+`install_probe.ps1 -EnableTrace` builds the DLL, copies it to the root of
+`BepInEx/plugins`, enables `[Diagnostic] Enabled = true` and preserves an
+older DLL/config if present. It never launches the game. The next manual test
+is to launch normally and place one Vanguard through the Byzantine editor
+button and one ordinary
 Skirmisher through the stock tile; then let both acquire a target and throw.
 Only the tagged Vanguard should produce `Vanguard create`, `Vanguard state`,
 and `Vanguard spawn Pre/Post` log lines. A paid Garrison Vanguard may instead

@@ -1,6 +1,7 @@
 param(
     [string]$GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition',
-    [int]$TimeoutSeconds = 150
+    [int]$TimeoutSeconds = 150,
+    [switch]$RequireVanguardProbe
 )
 
 $ErrorActionPreference = 'Stop'
@@ -52,12 +53,18 @@ try {
         if ($owned -and (Test-Path -LiteralPath $priorBep) -and
             (Get-Item -LiteralPath $priorBep).LastWriteTime -ge $launchedAt) {
             $text = Get-Content -LiteralPath $priorBep -Raw
-            if ($text -and $text.Contains('Vanguard first-test balance installed for exact ByzantineUnits tags only.')) {
-                Write-Output 'PASS: exact Vanguard balance plugin initialized in headless SHCDE.'
+            if ($text -and $text.Contains('Vanguard first-test balance installed for exact ByzantineUnits tags only.') -and
+                (-not $RequireVanguardProbe -or $text.Contains('Vanguard read-only trace armed:'))) {
+                Write-Output ('PASS: exact Vanguard balance initialized in headless SHCDE' +
+                    $(if ($RequireVanguardProbe) { ' with read-only trace.' } else { '.' }))
                 exit 0
             }
             if ($text -and $text.Contains('Vanguard balance disabled:')) {
                 throw 'Balance plugin failed its startup checks; see copied BepInEx log.'
+            }
+            if ($RequireVanguardProbe -and $text -and
+                $text.Contains('Vanguard diagnostic unavailable;')) {
+                throw 'Vanguard read-only trace failed its startup checks; see copied BepInEx log.'
             }
         }
         Start-Sleep -Milliseconds 500
