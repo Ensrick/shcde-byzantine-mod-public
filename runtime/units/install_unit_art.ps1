@@ -14,10 +14,18 @@
 
 .EXAMPLE
     pwsh -File runtime/units/install_unit_art.ps1 -Unit Varangian -Loadout danish_axe -AtlasPath C:\candidate\body_swordsman
+
+.EXAMPLE
+    pwsh -File runtime/units/install_unit_art.ps1 -Unit IconBearer -AtlasPath runtime/preview/out/identity_units/IconBearer/body_bedouin_healer -DryRun
+
+.NOTES
+    A Sentinel candidate is either a surgical jog-only repack of the installed atlas (framesFrom
+    names "atlas") or a full identity build, which is checked like the other units against its
+    sources.json. The Icon Bearer shows no third-party gear, so its source record may list none.
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)] [ValidateSet('Vanguard', 'Varangian', 'Sentinel')] [string]$Unit,
+    [Parameter(Mandatory)] [ValidateSet('Vanguard', 'Varangian', 'Sentinel', 'IconBearer')] [string]$Unit,
     [ValidateSet('danish_axe', 'sword_shield', 'one_hand_axe')] [string]$Loadout,
     [Parameter(Mandatory)] [string]$AtlasPath,
     [string]$GamePath,
@@ -28,7 +36,9 @@ $ErrorActionPreference = 'Stop'
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
 if ($Unit -eq 'Varangian' -and -not $Loadout) { throw 'Varangian requires -Loadout.' }
 if ($Unit -ne 'Varangian' -and $Loadout) { throw "$Unit does not use -Loadout." }
-$atlasName = switch ($Unit) { Vanguard { 'body_skirmisher' } Varangian { 'body_swordsman' } Sentinel { 'body_archer' } }
+$atlasName = switch ($Unit) {
+    Vanguard { 'body_skirmisher' } Varangian { 'body_swordsman' } Sentinel { 'body_archer' } IconBearer { 'body_bedouin_healer' }
+}
 $unitFolder = if ($Loadout) { "Varangian\$Loadout" } else { $Unit }
 $atlasRelative = "units\$unitFolder\$atlasName"
 $AtlasPath = [IO.Path]::GetFullPath($AtlasPath).TrimEnd('\')
@@ -139,7 +149,7 @@ function Read-Atlas([string]$folder) {
             $v += $parsed
         }
         $slot, $alt, $page, $x, $y, $w, $h = $v
-        $maxSlot = switch ($Unit) { Vanguard { 3195 } Varangian { 1087 } Sentinel { 1751 } }
+        $maxSlot = switch ($Unit) { Vanguard { 3195 } Varangian { 1087 } Sentinel { 1751 } IconBearer { 1599 } }
         if ($slot -lt 0 -or $slot -gt $maxSlot -or
             $alt -notin @(0, 1) -or $page -lt 0 -or $page -ge @($m.pages).Count -or
             $x -lt 0 -or $y -lt 0 -or $w -lt 1 -or $h -lt 1 -or
@@ -195,10 +205,13 @@ if ($actual.Count -ne $known.Count -or
 }
 $old = Read-Atlas $target
 $new = Read-Atlas $AtlasPath
-if ($Unit -ne 'Sentinel' -and -not $new.Coverage) { throw 'Candidate lacks a complete coverage.json report.' }
+# A jog-only Sentinel repack takes its other frames from the installed atlas; a full build does not.
+$sentinelJogOnly = $Unit -eq 'Sentinel' -and $null -ne $new.Manifest.framesFrom -and
+    $null -ne $new.Manifest.framesFrom.PSObject.Properties['atlas']
+if (-not $sentinelJogOnly -and -not $new.Coverage) { throw 'Candidate lacks a complete coverage.json report.' }
 $oldMissing = @($old.Slots | Where-Object { -not $new.Slots.Contains($_) })
 if ($oldMissing.Count -gt 0 -or
-    ($Unit -in @('Varangian', 'Sentinel') -and $old.Slots.Count -ne $new.Slots.Count) -or
+    ($Unit -in @('Varangian', 'Sentinel', 'IconBearer') -and $old.Slots.Count -ne $new.Slots.Count) -or
     ($Unit -eq 'Vanguard' -and $new.Slots.Count -notin @($old.Slots.Count, 3544))) {
     throw "Carrier slot coverage changed unexpectedly ($($old.Slots.Count) -> $($new.Slots.Count))."
 }
@@ -219,7 +232,7 @@ if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3544) {
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $sourceRecordPath = $null
 $sourceRecordSha = $null
-if ($Unit -eq 'Sentinel') {
+if ($sentinelJogOnly) {
     # This is a surgical jog-only atlas assembled from the exact installed
     # Sentinel. Prove every non-jog crop, mask, pivot and PPU is unchanged.
     $sources = @($new.Manifest.replacements)
@@ -271,7 +284,7 @@ if ($Unit -eq 'Sentinel') {
     }
     $sourceRecordSha = Get-Sha $sourceRecordPath
     $sourceRecord = Get-Content -LiteralPath $sourceRecordPath -Raw | ConvertFrom-Json
-    if ($sourceRecord.unit -cne $(if ($Loadout) { "Varangian/$Loadout" } else { 'Vanguard' }) -or
+    if ($sourceRecord.unit -cne $(if ($Loadout) { "Varangian/$Loadout" } else { $Unit }) -or
         $sourceRecord.file -cne $atlasName) {
         throw 'Candidate source record is for another atlas.'
     }
@@ -280,7 +293,8 @@ if ($Unit -eq 'Sentinel') {
     if (($sourceBlocks -join '|') -cne ($atlasBlocks -join '|')) {
         throw 'Candidate source record and atlas block list differ.'
     }
-    if (@($sourceRecord.inputs.PSObject.Properties).Count -lt 1 -or @($sourceRecord.gear).Count -lt 1) {
+    if (@($sourceRecord.inputs.PSObject.Properties).Count -lt 1 -or
+        ($Unit -ne 'IconBearer' -and @($sourceRecord.gear).Count -lt 1)) {
         throw 'Candidate source record must name its input files and prepared gear.'
     }
     foreach ($property in $sourceRecord.inputs.PSObject.Properties) {
@@ -374,7 +388,7 @@ try {
             } else { 'carrier coverage complete' })
             $summary[0].blocks = (@($new.Coverage.covered) +
                 @($new.Coverage.clips | Where-Object { $_.status -ceq 'complete' } | ForEach-Object { $_.clip })) -join '; '
-        } elseif ($Unit -eq 'Sentinel') {
+        } elseif ($sentinelJogOnly) {
             $summary[0].blocks = 'Installed carrier coverage retained; only grounded jog slots 128-255 plus alternates changed'
         }
     } else {

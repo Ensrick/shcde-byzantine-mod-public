@@ -13,6 +13,14 @@ Vanguard and Varangian atlases under `runtime/preview/out/identity_units` match 
 game files. Their source files have since changed, so their old `sources.json` hashes fail the
 new deploy preflight. A source commit or a review PNG alone is not an installed change.
 
+The units are the Vanguard, the Varangian (with `-Loadout`), the Sentinel and the Icon Bearer.
+- **Sentinel:** a candidate is either a jog-only repack of the installed atlas (its manifest's
+  `framesFrom` names `atlas`) or a full identity build. A full build is checked like the other
+  units: its complete coverage report, and every input and prepared-gear hash in its `sources.json`.
+- **Icon Bearer:** it shows no third-party gear, so its `sources.json` may list none.
+- These art-only swaps leave the editor buttons and the Byzantine tab pictures as they were. The
+  next full install brings those.
+
 ## Vanguard look 2
 
 The author approved look 2. Its new pointed steel helmet, shorter lamellar, subdued team-color
