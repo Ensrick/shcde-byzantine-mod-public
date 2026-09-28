@@ -15,8 +15,8 @@ care about first.
 | `BepInEx\plugins\ByzantinePreview` | {{PREVIEW_VERSION}} | The art for the Hoplite and the Border Rider, and the Hoplite's voice lines |
 
 Each Byzantine unit runs on a stock unit. It moves, fights and costs exactly what that stock unit
-does, but looks different. Only units placed with the Byzantine buttons change; every other unit
-keeps its normal look.
+does, but looks different. The one exception so far: Vanguards do not dig or fill moats. Only units
+placed with the Byzantine buttons change; every other unit keeps its normal look.
 
 | Byzantine unit | Runs on the stock |
 |---|---|
@@ -76,7 +76,8 @@ The zip also places this file, `{{README_NAME}}`, and `{{CREDITS_NAME}}` in the 
 6. Save the map, load it again, and check that every unit kept its look.
 7. Play the map and give the Byzantine units orders: walk, run, fight, use ladders and dig moats
    where the stock unit can, and let some die. Check that every animation shows the Byzantine art,
-   faces the right way, and has no flicker or stock frames mixed in.
+   faces the right way, and has no flicker or stock frames mixed in. Vanguards ordered to dig or
+   fill a moat should instead walk with the group and stand, as Swordsmen do.
 {{VOICE_TEST}}
 {{EXTRA_TEST_STEPS}}
 A small separate panel on the troop tabs has a **Cheer** button. It is a development tool: for a
@@ -86,8 +87,8 @@ their victory animation, so that art can be checked.
 ## Known issues and untested areas
 
 - Nothing has been tested in game yet. Every step above is something we need checked.
-- Unit stats, costs and behaviour are still those of the stock unit. Balance changes are not
-  active.
+- Unit stats and costs are still those of the stock unit, and so is behaviour, apart from the
+  Vanguard's moat rule. Balance changes are not active.
 - Units can only be placed in the Map Editor; there is no recruitment in a normal game yet.
 - It is unknown whether the Byzantine look survives starting a game from an editor map. If other
   units of the same stock type suddenly look Byzantine, or Byzantine units turn stock, please
@@ -97,8 +98,8 @@ their victory animation, so that art can be checked.
 - {{TEAM_COLOUR_NOTE}}
 - {{VOICE_NOTE}}
 - Multiplayer is untested; please test in single player only. {{VOICE_MULTIPLAYER}}
-- These log lines are expected in this build: `Optional spear impacts unavailable; native combat
-  sounds remain` and `Imperial Garrison add-on is absent`.
+- These log lines are expected in this build; they are not faults:
+{{EXPECTED_LOG_LINES}}
 - Maps and saves made with this build should still open without it, with the placed units shown
   as their stock units. This is untested.
 

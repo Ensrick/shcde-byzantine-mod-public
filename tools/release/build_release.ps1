@@ -541,6 +541,22 @@ elseif ($catCoats -or $riderCoats) {
         "   $who a player gets use each colour once, in a shuffled order."
 }
 if ($alertTrack) { $extraSteps += "$(9 + $extraSteps.Count). Idle Hoplites should look to the right and then to the left (their alert idle)." }
+# Log lines that read like faults but are expected: each when its plugin's DLL has the message (a
+# UTF-16 string literal) and the optional file it reports is not in the package.
+$bytesAsText = [Text.Encoding]::GetEncoding(28591)
+$dllText = @{}
+foreach ($name in 'ByzantineUnits', 'ByzantinePreview') {
+    $dllText[$name] = $bytesAsText.GetString([IO.File]::ReadAllBytes((Join-Path $pluginsRoot "$name\$name.dll")))
+}
+$expectedLog = @(foreach ($entry in @(
+        @('ByzantinePreview', 'Optional spear impacts unavailable; native combat sounds remain', 'ByzantinePreview\SpearAudio\SpearImpacts.dat'),
+        @('ByzantinePreview', 'Imperial Garrison add-on is absent', 'StrongholdStaticPreview'),
+        @('ByzantineUnits', 'Armor order pack is not installed; native order sounds remain', 'ByzantineUnits\ArmorOrders.dat'),
+        @('ByzantineUnits', 'Cataphract: gold lamellar art set is incomplete; steel art retained', 'ByzantineUnits\units\Cataphract\gold'))) {
+    $plugin, $line, $optional = $entry
+    if ($dllText[$plugin].Contains($bytesAsText.GetString([Text.Encoding]::Unicode.GetBytes($line))) -and
+        -not (Test-Path -LiteralPath (Join-Path $pluginsRoot $optional))) { "  - ``$line``" }
+})
 $changesFile = Join-Path $PSScriptRoot "changes\$tag.md"
 $values = [ordered]@{
     RELEASE = $tag; ZIP = $zipName; README_NAME = $ReadmeName; CREDITS_NAME = $CreditsName
@@ -555,6 +571,7 @@ $values = [ordered]@{
     VOICE_NOTE = $(if ($varangianVoices) { "Only the Hoplite and the Varangian have their own voices; the other units still use their stock`n  unit's voice. Neither has a victory line yet, and the Hoplite's ladder lines are unverified." }
         else { "Only the Hoplite has its own voice; the other units still use their stock unit's voice. The`n  Hoplite has no victory line, and its ladder lines are unverified." })
     VOICE_MULTIPLAYER = $(if ($varangianVoices) { 'The Hoplite and Varangian voices are switched off in multiplayer.' } else { 'The Hoplite voices are switched off in multiplayer.' })
+    EXPECTED_LOG_LINES = $(if ($expectedLog) { $expectedLog -join "`n" } else { '  - none' })
     MODEL_CREDIT = $(if ($thirdParty) { ', and some weapons and shields from models by other artists' } else { '' })
     CHANGES = $(if (Test-Path -LiteralPath $changesFile) { "## Changes in $tag`n`n" + ((Get-Content -LiteralPath $changesFile -Raw) -replace "`r`n", "`n").Trim() + "`n`n" } else { '' })
 }

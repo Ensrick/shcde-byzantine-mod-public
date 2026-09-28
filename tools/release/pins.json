@@ -1,8 +1,8 @@
 {
-  "note": "Files a release takes from an earlier published release instead of from the build, byte for byte. A pin ending in '/' replaces the whole export folder (nothing of the live folder is copied); a file pin replaces one exported file. build_release.ps1 verifies the source zip's SHA-256 before extracting and runs each plugin's installer on the result, so the pinned atlas must still pass the offline checks. Remove a pin (and its reason) only when the reason is gone. Each pin's \"notes\" is the tester-facing line for the release notes.",
-  "release": "v0.1.0-dev.1",
-  "zipUrl": "https://github.com/Ensrick/shcde-byzantine-mod-builds/releases/download/v0.1.0-dev.1/shcde-byzantine-mod-dev-v0.1.0-dev.1.zip",
-  "zipSha256": "A2F455486529B8319286716C3DF185D3A4F8735DB50900E79648B20563B888F6",
+  "note": "Files a release takes from an earlier published release instead of from the build, byte for byte. A pin ending in '/' replaces the whole export folder (nothing of the live folder is copied); a file pin replaces one exported file. build_release.ps1 verifies the source zip's SHA-256 before extracting and runs each plugin's installer on the result, so the pinned atlas must still pass the offline checks. Remove a pin (and its reason) only when the reason is gone. Each pin's \"notes\" is the tester-facing line for the release notes. The v0.1.0-dev.2 zip carries the dev.1 sword-and-shield Varangian and tab pictures byte for byte, so those pins read it too.",
+  "release": "v0.1.0-dev.2",
+  "zipUrl": "https://github.com/Ensrick/shcde-byzantine-mod-builds/releases/download/v0.1.0-dev.2/shcde-byzantine-mod-dev-v0.1.0-dev.2.zip",
+  "zipSha256": "A28B7A66FBFE52D067DDE407FD262503F26061918256A9CEDE453B64F23086A2",
   "pins": [
     {
       "zip": "BepInEx/plugins/ByzantineUnits/units/Varangian/sword_shield/",
@@ -15,6 +15,24 @@
       "export": "runtime/units/assets/menu_varangian_sword_shield.png",
       "reason": "Its editor icon is a crop of the same loadout; keep the dev.1 crop so no render of the Viking sword ships.",
       "notes": "The sword-and-shield Varangian keeps his v0.1.0-dev.1 sprites, button and icon, with the earlier sword and shield, until the new sword's licence is confirmed."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/units/Cataphract/",
+      "export": "runtime/preview/out/identity_units/Cataphract/",
+      "reason": "The new Cataphract rides Kenchoo's horse (CC BY-NC-SA, over Sid Ahearne's CC BY basemesh; art/cataphract/b3/KENCHOO_CANDIDATE.md), which is not in third_party_models.json; ship dev.2's Cataphract on the Quaternius horse with its four coats, and no gold set.",
+      "notes": "The Cataphract keeps his v0.1.0-dev.2 sprites, horse coats, button and icon until the new horse's licence is cleared."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantineUnits/assets/menu_cataphract.png",
+      "export": "runtime/units/assets/menu_cataphract.png",
+      "reason": "Its editor icon is a crop of the new Cataphract; keep dev.2's crop so no render of the Kenchoo horse ships.",
+      "notes": "The Cataphract keeps his v0.1.0-dev.2 sprites, horse coats, button and icon until the new horse's licence is cleared."
+    },
+    {
+      "zip": "BepInEx/plugins/ByzantinePreview/units/BorderRider/coats/",
+      "export": "runtime/preview/out/units/BorderRider/coats/",
+      "reason": "The working tree's Border Rider coats were remade from a newer, uncommitted horse atlas, so they no longer match ByzantinePreview 0.1.8's base at 9bf4fc0; take dev.2's coats, made from that base.",
+      "notes": "The Border Rider's four horse coats are the v0.1.0-dev.2 ones."
     },
     {
       "zip": "BepInEx/plugins/ByzantineUnits/assets/tab_normal.png",
