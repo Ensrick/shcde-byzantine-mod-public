@@ -1,4 +1,4 @@
-"""Look 2 (SENTINEL_LOOK=2, for the author's review; the in-game atlas keeps look 1 until the author's OK): the Sentinel's
+"""Look 2 (SENTINEL_LOOK=2, the atlas's look since the author's OK on 2026-09-27): the Sentinel's
 quiver as a hip quiver.
 
 The author (2026-09-27): "I was hoping to have the Sentinel's quiver on the hip instead of the back if that's more

@@ -212,18 +212,19 @@ review scripts, so the kit is hooked in there too (as varangian-gear's `wear_cor
   (`art/shared_gear/recurve_bow/_source/prepared/recurve_bow.blend`) and
   `art/sentinel/gear/_source/prepared/basic_medieval_axe.blend`, with their `.json` sidecars.
 
-## Look 2: the hip quiver (for the author's OK; not in the atlas)
+## Look 2: the hip quiver (the atlas's look since 2026-09-27)
 
 The author (2026-09-27): "I was hoping to have the Sentinel's quiver on the hip instead of the back if that's more
 historically accurate". Our sources (`art/GEAR_AND_OUTFITS.md`: LT 6.2, 6.22; ST 39.4; PM I.4) have foot archers
 carry the bow and quiver on a shoulder strap; which hip is [unverified] there, and the right hip here follows the
 right-hand draw.
 
-**The switch.** `sentinel_gear.LOOK` (`SENTINEL_LOOK`): "1", the default, is the look the in-game atlas was rendered
-with, unchanged (three atlas frames, walk_p04_f1, walk_p04_f5 and melee_p03_f7, rendered again with it match the
-installed ones pixel for pixel, checked again after the helmet below); "2" adds `hip_quiver.install()` and
-`faolan_helmet.install()` (the helmet, below) to `dress()`, and `undress()` takes them off. With the author's OK the
-default becomes "2" and every state is rendered again.
+**The switch.** `sentinel_gear.LOOK` (`SENTINEL_LOOK`): "2", the default since the author's OK (the lead's GO,
+2026-09-27: "Take look 2 as approved: the hip quiver, and Faolan's helmet with the lappet skirt"), adds
+`look2_run.install()` (Sol's grounded jog, below), `hip_quiver.install()` and `faolan_helmet.install()` (the helmet,
+below) to `dress()`, and `undress()` takes them off; "1" is the look the atlas had before, unchanged (three atlas
+frames, walk_p04_f1, walk_p04_f5 and melee_p03_f7, rendered again with it matched the installed ones pixel for pixel,
+checked again after the helmet below).
 
 **What reads as a back quiver now.** Sol's case is upright, 0.18 m across and 0.42 m tall, hung from the pelvis a
 little behind the right hip, its arrows up to his lower chest: from the side and back it sits against his back line.
@@ -258,13 +259,13 @@ It also crosses his right arm and body in every frame of every state (`quiver_ch
 - The strap crosses the right sleeve's back under the shield in the walk, run, idle and rest (up to 102 pairs) and
   the left shoulder as the celebrate lifts the bow (126), both out of sight; in the melee the drawn-back axe arm
   crosses it too (304), and in the deaths up to 158.
-- Not yet in look 2: the dig, ladder and fall (`sm_common`'s stowed kit keeps its own quiver place); they follow after
-  the author's OK.
+- Not in look 2 yet: the dig, ladder and fall (`sm_common`'s stowed kit on `outfit_sentinel.blend` keeps its own
+  quiver place and look 1's helmet); a follow-up.
 - Review: `review/sentinel_look2.png`, look 2's one sheet with the helmet below (`look2_review.py` renders, as the
   atlas does, for each look; `compose_look2.py`; they were `quiver_review.py`, `compose_quiver.py` and
   `quiver_hip_look2.png`).
 
-## Look 2: Faolan's helmet with a leather skirt (for the author's OK; not in the atlas)
+## Look 2: Faolan's helmet with a leather skirt (the atlas's look since 2026-09-27)
 
 The author (2026-09-27): "I found a helmet, all it needs is a leather like skirt around the side, and it'll work
 perfectly". The model: "Helmet test" by Faolan (Sketchfab, CC BY 4.0,
@@ -349,12 +350,12 @@ raised arm below:
 - The deaths: the arrow and back deaths in frames 12-15 (up to 35 pairs) and most in the last five as he lies (his
   body, his neck and the quiver strap, up to 377-386); the forward death in its last two (8).
 - The string, arrow and bow cross the leather in no phase (now 10 phases, up to 20).
-- Not yet in look 2: the dig, ladder and fall (as for the quiver).
+- Not in look 2 yet: the dig, ladder and fall (as for the quiver).
 - Review: `review/sentinel_look2.png` (now, the curtain, the lappets: the idle and walk at four facings, the shot's
   draw 1, 2 and 6 and release 8, full draw close up from his front and his left, the celebrate's phases 9-12, the
   helmet close up at 600 px/m from the front, three-quarter, side and back).
 
-## Look 2: the full draw and the celebrate's raised arm (for the author's OK; not in the atlas)
+## Look 2: the full draw and the celebrate's raised arm (the atlas's look since 2026-09-27)
 
 The lead (2026-09-27): "fix the full-draw pose under look 2. A draw hand buried in his own head is exactly the crude
 animation the author wants gone ("a lot of the animations are very crude ... I think we can fix them")" / "at full
@@ -400,6 +401,33 @@ turned with the forearm (so the fist and the bow stay as they were), the elbow s
 to wrist, 45 deg in phase 9 and 60 in 10-12: of 540 moves and swivels tried per phase, cheapest first, the first clear
 on the rig (the arm and sleeve off his face, helmet and skirt, the bow on the fist crossing nothing, his shoulder's
 skin off the skirt), then the path with the least change of elbow from phase to phase.
+
+## Look 2: the run, Sol's grounded jog (the atlas's look since 2026-09-27)
+
+The lead (2026-09-27): "Your look-2 atlas must not bring back the old bouncy jog. Build look 2's run states from Sol's
+grounded jog, reading and importing Sol's files without editing them" / "Build look 2's run from THAT one [8f032ca,
+recorded in 45edea2], the version now in the game, so the installed motion isn't reverted."
+
+- The jog (ISSUES.md S-03): Sol's `art/sentinel/jog_candidate/build_double_cadence.py` (8f032ca) makes the git-ignored
+  `Sentinel_Actions_Double_Cadence.blend` from `Sentinel_Actions.blend`, two grounded walk strides per native run
+  cycle. Its run is the one in the game since 20:56 (45edea2, `runtime/units/ART_QA_INSTALL.md`).
+- `look2_run.py` appends that file's `Sentinel_Run`, read only, and renames the file's own airborne jog to
+  `Sentinel_Run_Original` while it is in, so `unit_sentinel.py`'s run block plays Sol's jog under look 2's gear.
+  `data/look2_run.json` pins it: the file (SHA-256 `43e50a39...`, as Sol's atlas frames record it) and a digest of
+  every key of its action. Another jog stops the render with a message (`run_check.py pin` records one once it is
+  approved), and so does a missing file, with Sol's command to rebuild it.
+- Checked (`run_check.py`): posed as the atlas render poses it, after the walk block, each of the 32 run frames
+  matches Sol's render of it, every bone to 0.0003 mm and the low-carry bow, its string and the shield to 0.0006 mm.
+  Only the outfit differs: the hip quiver and its strap, and the helmet and its skirt. The skirt crosses nothing in
+  the run (0 of 32 frames) and no arm reaches his head or helmet; the quiver crosses nothing (0 of 32), and the strap
+  meets the right sleeve's back under the shield (up to 100 pairs, as in the walk's 78 and the idle's 80).
+- `review/sentinel_look2_run.png`: eight run frames, one per facing, as installed (Sol's) and in look 2, and the
+  pixels that differ: the helmet and skirt, the quiver and strap. The legs, arms and bow match.
+- The atlas's inputs in look 2, beyond `unit_sentinel.py`'s `INPUTS`: `gear/look2_run.py`, `gear/hip_quiver.py`,
+  `gear/faolan_helmet.py`, `gear/look2_shot.py`, `gear/data/look2_run.json`, `helmet_fit.json`, `draw_anchor.json`,
+  `celebrate_raise.json` and `celebrate_lift.json`, the prepared helmet (`gear/_source/prepared/faolan_helmet.blend`,
+  in the frames' gear record), and Sol's jog: `art/sentinel/jog_candidate/Sentinel_Actions_Double_Cadence.blend`
+  (made by `build_double_cadence.py`).
 
 ## Look check, 2026-09-27 (level shot, fd99727)
 
@@ -495,7 +523,9 @@ pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Action
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/metal_check.py -Tag metal_helmet2 -ScriptArgs helmet2   # SENTINEL_LOOK=2
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/draw_anchor.py -Tag draw_anchor   # writes data/draw_anchor.json (-ScriptArgs refine: round it)
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/celebrate_raise.py -Tag celebrate_raise   # writes data/celebrate_raise.json
-pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/skirt_check.py -Tag skirt_check -ScriptArgs states,lappets   # and shot; curtain; SENTINEL_LOOK=1 for now's
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/skirt_check.py -Tag skirt_check -ScriptArgs states,lappets   # and shot; curtain; SENTINEL_LOOK=1 for look 1's
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/jog_candidate/Sentinel_Actions_Double_Cadence.blend -Script art/sentinel/gear/run_check.py -Tag run_check_pin -ScriptArgs pin   # writes data/look2_run.json
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/run_check.py -Tag run_check_compare -ScriptArgs compare
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/look2_review.py -Tag look2_review   # look 1, and look 2 with SENTINEL_SKIRT=curtain and lappets
 py -3 art/sentinel/gear/compose_look2.py
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/string_shoulder_check.py -Tag string_shoulder

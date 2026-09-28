@@ -1,4 +1,4 @@
-"""Look 2 (SENTINEL_LOOK=2, for the author's review; the in-game atlas keeps look 1 until the author's OK): the Sentinel's
+"""Look 2 (SENTINEL_LOOK=2, the atlas's look since the author's OK on 2026-09-27): the Sentinel's
 helmet, "Helmet test" by Faolan (Sketchfab, CC BY 4.0), with a leather skirt.
 
 The author (2026-09-27): "I found a helmet, all it needs is a leather like skirt around the side, and it'll work

@@ -1,4 +1,4 @@
-"""Look 2 (SENTINEL_LOOK=2, for the author's review; the in-game atlas keeps look 1 until the author's OK): the shot's
+"""Look 2 (SENTINEL_LOOK=2, the atlas's look since the author's OK on 2026-09-27): the shot's
 full draw anchored at his jaw, the draw hand touching it and not inside it, the arm clear of his head, his helmet and
 its leather skirt.
 
