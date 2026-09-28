@@ -335,9 +335,9 @@ try {
     $record.gameStarted = $false
     $record.backup = $backup
     $record.replacedEarlierInstall = $true
-    $history = if ($record.PSObject.Properties['artUpdates']) {
-        @($record.artUpdates | Where-Object { $_ })
-    } else { @() }
+    # @() around the whole if: with exactly one earlier update, the if would unroll it to a single
+    # object, and "$history + $update" below would then fail (PSObject has no op_Addition).
+    $history = @(if ($record.PSObject.Properties['artUpdates']) { $record.artUpdates | Where-Object { $_ } })
     $update = [pscustomobject][ordered]@{ at = $record.installedAt; unit = $Unit; loadout = $Loadout
         atlas = $atlasRelative; source = $AtlasPath; sourceRecordSha256 = $sourceRecordSha
         candidateManifestSha256 = Get-Sha (Join-Path $AtlasPath 'manifest.json')

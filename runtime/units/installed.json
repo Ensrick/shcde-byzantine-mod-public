@@ -3,7 +3,7 @@
   "installed": true,
   "name": "Byzantine units",
   "version": "0.1.23",
-  "installedAt": "2026-09-27T20:26:30-05:00",
+  "installedAt": "2026-09-27T20:48:22-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.10.4",
   "sourceCommit": "a77b4e461a54e3641c3194f289676639f5955e40",
@@ -101,36 +101,6 @@
       "path": "assets\\tab_normal.png",
       "sha256": "92DD1E960560007A959349DB14FC1217BA00D776D94AEA60F9BAA676D30863EC",
       "bytes": 7710
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page0.png",
-      "sha256": "D6FDF5621379F5D3B5CE9CDCD4772AD3F1FF985C2C7785F2ED1564C97CCCE1E1",
-      "bytes": 15802612
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page0_m.png",
-      "sha256": "E14221A2CB932B38E5C287FCBACC0DE8AFD271DC3E2ACA891BEEE05C85635C7D",
-      "bytes": 5915141
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page1.png",
-      "sha256": "8968C2A4DF98BBCFDEA0FFB3CA98326D73AD320985308B55E60197E8129EE7D2",
-      "bytes": 7102252
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\page1_m.png",
-      "sha256": "C00CEF76513C8F3D784A77712F17D1F6461336A9CA7C0D983DE84B23FBEAEC9D",
-      "bytes": 2683833
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
-      "sha256": "42E8D932D3549864B11F7AE272B4872F95181A017E9C53D6F551353F5D4DB926",
-      "bytes": 144883
-    },
-    {
-      "path": "units\\Vanguard\\body_skirmisher\\manifest.json",
-      "sha256": "C367F59C9B1D3BCCDAF181CD2598ABABC76C30374BEDD29F52B745B636904C72",
-      "bytes": 15578
     },
     {
       "path": "units\\Vanguard\\button.png",
@@ -661,6 +631,36 @@
       "path": "units\\Sentinel\\body_archer\\page0.png",
       "sha256": "7BD84958523ED31FA669B2F7978B4C2F84C6F8A6C36C18339EF09E51DB4405D4",
       "bytes": 12986839
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\frames.tsv",
+      "sha256": "AA3C0FBCE49C077659455101FDF558AC86A1776A31F087C2150C5D99340D073A",
+      "bytes": 178898
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\manifest.json",
+      "sha256": "DAE682949DD9098F75167CFFE66B8305A539400D329394C16B074039E254562D",
+      "bytes": 20896
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page0_m.png",
+      "sha256": "C6A70F840161C35C5A9BC8CDD454A99079A1236168A09200B03685C586CF7450",
+      "bytes": 6901529
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page0.png",
+      "sha256": "A8933F75737F3ECF501D0ECA3158293E7E06AE66835B6AADD57351FC6CB40669",
+      "bytes": 15875690
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page1_m.png",
+      "sha256": "AE9A571CB30FA4B43C481CE16DCCD4373E78982CF8B78C2DD60304C8E0561765",
+      "bytes": 5312513
+    },
+    {
+      "path": "units\\Vanguard\\body_skirmisher\\page1.png",
+      "sha256": "2C0134AE70D229D356F5BEB345CE0BA81FFF792743598D98FF9EB21A8EE11DDB",
+      "bytes": 12004074
     }
   ],
   "units": [
@@ -668,19 +668,19 @@
       "unit": "Vanguard",
       "installed": true,
       "file": "body_skirmisher",
-      "frames": 2392,
+      "frames": 3032,
       "inBetweens": 512,
-      "slots": "0-2135, 2172-2427",
-      "blocks": "walk, javelin full; walk, no javelin full; run, javelin full; run, no javelin full; melee full; dig/fill moat full; climb full; idle, javelin full; idle, no javelin full; throw full; death 111 full; death 114-116 full; death 113 full; fall from ladder full; team colour in 1722883 pixels; idle clip javelin spin absent; idle clip glance at the sword absent; idle clip practice swing absent",
+      "slots": "carrier coverage complete; private idle clips in reserved slots 2428-3195",
+      "blocks": "walk, javelin in hand; walk, no javelin; run, javelin in hand; run, no javelin; melee (also a building); dig and fill a moat; climb a ladder; idle, javelin in hand (and celebrate); idle, no javelin (and celebrate); javelin throw; death, arrow (111); death (114-116); death, forward (113); fall from a ladder; relaxed idle clip: javelin spin; relaxed idle clip: glance at the sword; relaxed idle clip: practice swing",
       "teamColour": "source mask red attenuated",
-      "from": "runtime\\preview\\out\\identity_units\\Vanguard\\body_skirmisher",
+      "from": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\identity_units\\Vanguard\\body_skirmisher",
       "to": "BepInEx\\plugins\\ByzantineUnits\\units\\Vanguard\\body_skirmisher",
       "button": "runtime\\preview\\out\\identity_units\\Vanguard\\button.png",
       "unusedSources": [
         "runtime\\preview\\out\\units\\Vanguard\\body_skirmisher"
       ],
-      "files": 7,
-      "megabytes": 30.2
+      "files": 6,
+      "megabytes": 38.4
     },
     {
       "unit": "Sentinel",
@@ -804,7 +804,7 @@
     "existedAtInstall": true,
     "existedBeforeFirstInstall": false
   },
-  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260927-202629-unit-art",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260927-204820-unit-art",
   "replacedEarlierInstall": true,
   "validation": {
     "build": "0 warnings, 0 errors (--no-incremental)",
@@ -825,6 +825,18 @@
       "previousReceiptSha256": "7C4A77836560417ECF580855A62897CA8AF8319CDB4894C31C99364C7395F661",
       "changedFiles": 4,
       "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260927-202629-unit-art"
+    },
+    {
+      "at": "2026-09-27T20:48:22-05:00",
+      "unit": "Vanguard",
+      "loadout": "",
+      "atlas": "units\\Vanguard\\body_skirmisher",
+      "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\out\\identity_units\\Vanguard\\body_skirmisher",
+      "sourceRecordSha256": "A1C8C68E4F3619C9984FABC8459DC079559707FE2463708B0C4C8FAA42FD1C98",
+      "candidateManifestSha256": "DAE682949DD9098F75167CFFE66B8305A539400D329394C16B074039E254562D",
+      "previousReceiptSha256": "CCB5FA3489AB6DFE077703D84FBA1C02EE953C597A39E9673C44208B57DDF394",
+      "changedFiles": 6,
+      "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20260927-204820-unit-art"
     }
   ]
 }
