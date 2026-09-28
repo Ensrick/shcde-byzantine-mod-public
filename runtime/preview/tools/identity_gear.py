@@ -3,8 +3,9 @@
 render_identity_sprites.py lists in each block's frames.json ("gear") every prepared file under
 art/*/gear/_source/prepared/ the block's frames show, with its SHA-256 and its sidecar's key and source. This merges
 the atlas's blocks (one entry per file, the blocks that show it; a file seen in two versions is an error) and adds the
-release registry's key (tools/release/third_party_models.json, the canonical keys: matched by the model's title and
-author, by "gear key <key>" in the registry's note, or by the gear key itself being a registry key). Prints the JSON list sources.json's "gear" holds, in the
+release registry's key (tools/release/third_party_models.json, the canonical keys: the gear key itself where it is a
+registry key, else the one entry naming the model's title and author, else "gear key <key>" in the registry's note).
+Prints the JSON list sources.json's "gear" holds, in the
 release gate's format: [{"path", "sha256", "key", "registry", "source", "uses", "blocks"}], [] when the frames show
 no prepared gear (so an empty record differs from an older atlas without one).
 
@@ -19,17 +20,22 @@ REGISTRY = REPO / "tools" / "release" / "third_party_models.json"
 
 
 def registry_key(entry, registry):
+    """The gear key itself where the registry has it (one downloaded model can give two registry entries: sheffrator's
+    helmet and shield); else the one entry whose title names the model's title and author; else the entry whose note
+    names the gear key."""
+    if entry["key"] in registry:
+        return entry["key"]
     src = entry.get("source") or {}
     title, author = (src.get("title") or "").lower(), (src.get("author") or "").lower()
     if title and author:
-        for key, model in registry.items():
-            text = (model.get("title") or "").lower()
-            if title in text and author in text:
-                return key
+        found = [key for key, model in registry.items()
+                 if title in (model.get("title") or "").lower() and author in (model.get("title") or "").lower()]
+        if len(found) == 1:
+            return found[0]
     for key, model in registry.items():
         if f"gear key {entry['key']}" in (model.get("note") or ""):
             return key
-    return entry["key"] if entry["key"] in registry else None     # the registry keyed by the gear key itself
+    return None
 
 
 def merge(raw, blocks):
