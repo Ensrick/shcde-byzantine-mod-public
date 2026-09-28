@@ -290,6 +290,57 @@ def remap_render_materials(specs):
     return report
 
 
+def helmet_material_override(spec):
+    """Tune only the iron material on the unsaved render-copy helmet.
+
+    This is an opt-in art candidate. Object-level slot binding matters: the
+    original mesh/material is left intact, including the separate mail slot.
+    Every state renderer consumes the same base config, so a promoted finish
+    cannot change appearance only for one action track.
+    """
+    if not spec:
+        return None
+    helmet = bpy.data.objects[spec["object"]]
+    slot = helmet.material_slots[spec["slot"]]
+    original = slot.material
+    assert helmet.type == "MESH" and slot.link == "DATA"
+    assert original.name == spec["source_material"], (original.name, spec)
+    bsdf = original.node_tree.nodes.get("Principled BSDF")
+    assert bsdf and not bsdf.inputs["Metallic"].is_linked
+    assert not bsdf.inputs["Roughness"].is_linked
+    assert len(helmet.material_slots) > 1
+    mail_name = helmet.material_slots[1].material.name
+    assert mail_name.startswith("mail"), mail_name
+    before = {key: float(bsdf.inputs[key].default_value) for key in ("Metallic", "Roughness")}
+    replacement = original.copy()
+    replacement.name = "Candidate_Hoplite_Helmet_Iron"
+    new_bsdf = replacement.node_tree.nodes.get("Principled BSDF")
+    metallic, roughness = float(spec["metallic"]), float(spec["roughness"])
+    assert 0.0 <= metallic <= 1.0 and 0.0 < roughness <= 1.0
+    new_bsdf.inputs["Metallic"].default_value = metallic
+    new_bsdf.inputs["Roughness"].default_value = roughness
+    albedo_gain = float(spec.get("albedo_gain", 1.0))
+    assert 1.0 <= albedo_gain <= 6.0, albedo_gain
+    base_socket = new_bsdf.inputs["Base Color"]
+    if albedo_gain != 1.0:
+        assert base_socket.is_linked, "helmet albedo gain expects the approved iron texture"
+        source = base_socket.links[0].from_socket
+        lift = replacement.node_tree.nodes.new("ShaderNodeVectorMath")
+        lift.operation = "MULTIPLY"
+        lift.inputs[1].default_value = (albedo_gain,) * 3
+        replacement.node_tree.links.new(source, lift.inputs[0])
+        replacement.node_tree.links.new(lift.outputs[0], base_socket)
+    slot.link = "OBJECT"
+    slot.material = replacement
+    assert helmet.data.materials[spec["slot"]] is original
+    assert helmet.material_slots[1].material.name == mail_name
+    return {"kind": "helmet_material_only", "object": helmet.name,
+            "slot": spec["slot"], "before": before,
+            "after": {"metallic": metallic, "roughness": roughness,
+                      "albedo_gain": albedo_gain},
+            "source_material_unchanged": original.name}
+
+
 def neutralize_team(material, albedo):
     """Beauty pass: on faces with sprite_team = 1 the base colour becomes a bright neutral grey that keeps
     the texture's own light/dark variation (the game multiplies it by the player colour)."""
@@ -659,6 +710,9 @@ def main():
     cam = Camera(cfg)
     touched, regions = mark_team_region(ctx, cfg["team_colour"])
     material_overrides = remap_render_materials(cfg.get("render_material_overrides", []))
+    helmet_override = helmet_material_override(cfg["render"].get("helmet_material_candidate"))
+    if helmet_override:
+        material_overrides.append(helmet_override)
     albedo_by_material = cfg["team_colour"].get("neutral_albedo_by_material", {})
     neutral = [neutralize_team(bpy.data.materials[m], albedo_by_material.get(m, cfg["team_colour"]["neutral_albedo"]))
                for m in touched]
