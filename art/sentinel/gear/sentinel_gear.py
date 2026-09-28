@@ -489,7 +489,8 @@ def dress_stowed(kit):
     """The kit art/shared_motions/sm_common.stow_kit makes for the dig, the ladder and the fall: its copies of Sol's
     bow ("bow", slung across the shield), string ("bowstring") and quiver get the recurve bow, its braced string and
     the model's arrows, the outfit's helmet its steel, and the metal its look; the review renders (b1_common's
-    Workbench) get their specular highlight. Does nothing when GEAR["source"] is "procedural"."""
+    Workbench) get their specular highlight; in look 2, Faolan's helmet with its skirt and the hip quiver on its strap
+    (look2_stowed.py). Does nothing when GEAR["source"] is "procedural"."""
     if GEAR["source"] != "model":
         return []
     done = []
@@ -508,7 +509,10 @@ def dress_stowed(kit):
         done.append(kit["quiver"].name)
     if steel_helmet() is not None:
         done.append(HELMET)
-    metal_look()
+    if LOOK == "2":                                    # the helmet, skirt and hip quiver every other state wears, the
+        import look2_stowed                            # quiver at the motion's own place
+        done += look2_stowed.install(kit)
+    metal_look()                                       # last: the models' materials are in by now
     return done
 
 

@@ -29,7 +29,8 @@ render time; `Sentinel_Actions.blend` is never saved with it. The credits are in
     ("The metal" below).
   - It is safe to call twice (build_shot's `Sentinel` calls it too): the bows are held once.
 - **`dress_stowed(kit)`** does the same for the kit `art/shared_motions/sm_common.py` stows for the dig, the ladder
-  and the fall (its copies of the bow, the string and the quiver, and the helmet).
+  and the fall (its copies of the bow, the string and the quiver, and the helmet); in look 2 it then puts look 2 on
+  them (`look2_stowed.py`, "Look 2 in the shared motions" below).
 - **`undress()`** comes before any save: every prop goes back on its saved mesh, the held bows' keys and matrices
   and the helmet's slot go back as they were, and the models' meshes and materials leave `bpy.data`
   (`recurve_bow.strip_models`, then `check_stripped`). A missing prepared file stops the build with a message; it
@@ -259,8 +260,7 @@ It also crosses his right arm and body in every frame of every state (`quiver_ch
 - The strap crosses the right sleeve's back under the shield in the walk, run, idle and rest (up to 102 pairs) and
   the left shoulder as the celebrate lifts the bow (126), both out of sight; in the melee the drawn-back axe arm
   crosses it too (304), and in the deaths up to 158.
-- Not in look 2 yet: the dig, ladder and fall (`sm_common`'s stowed kit on `outfit_sentinel.blend` keeps its own
-  quiver place and look 1's helmet); a follow-up.
+- The dig, ladder and fall: below ("Look 2 in the shared motions"), the quiver at a place of their own.
 - Review: `review/sentinel_look2.png`, look 2's one sheet with the helmet below (`look2_review.py` renders, as the
   atlas does, for each look; `compose_look2.py`; they were `quiver_review.py`, `compose_quiver.py` and
   `quiver_hip_look2.png`).
@@ -350,7 +350,7 @@ raised arm below:
 - The deaths: the arrow and back deaths in frames 12-15 (up to 35 pairs) and most in the last five as he lies (his
   body, his neck and the quiver strap, up to 377-386); the forward death in its last two (8).
 - The string, arrow and bow cross the leather in no phase (now 10 phases, up to 20).
-- Not in look 2 yet: the dig, ladder and fall (as for the quiver).
+- The dig, ladder and fall: below ("Look 2 in the shared motions").
 - Review: `review/sentinel_look2.png` (now, the curtain, the lappets: the idle and walk at four facings, the shot's
   draw 1, 2 and 6 and release 8, full draw close up from his front and his left, the celebrate's phases 9-12, the
   helmet close up at 600 px/m from the front, three-quarter, side and back).
@@ -428,6 +428,46 @@ recorded in 45edea2], the version now in the game, so the installed motion isn't
   `celebrate_raise.json` and `celebrate_lift.json`, the prepared helmet (`gear/_source/prepared/faolan_helmet.blend`,
   in the frames' gear record), and Sol's jog: `art/sentinel/jog_candidate/Sentinel_Actions_Double_Cadence.blend`
   (made by `build_double_cadence.py`).
+
+## Look 2 in the shared motions: the dig, the ladder climb and the fall
+
+The lead (2026-09-27): "bring the dig, ladder climb and ladder fall into look 2: Faolan's helmet with lappets, the hip
+quiver, and the bow stowed as look 2 carries it. A helmet that switches mid-game would be the first thing the author
+notices."
+
+These render on his outfit (`art/outfits/outfit_sentinel.blend`, `unit_sentinel_motions.py`) with `sm_common`'s
+stowed kit, which `dress_stowed` dresses; in look 2 it then calls `look2_stowed.install(kit)`. Sol's and
+hoplite-actions' files are not touched.
+- **The helmet and skirt** are `faolan_helmet.install`'s, the skirt built in the same design pose (the walk's first
+  frame, its action appended read only from `Sentinel_Actions.blend`) on the same body, the drape feeling the kit's
+  copy of Sol's shield, still at Sol's place then: the same as in every other state (`stowed_check.py`: every vertex
+  within 0.001 mm, the skin's weights within 0.00003).
+- His own helmet stays out of the render but not out of the viewport: the builders' fits count it as his head
+  (`var_common.visible_body`), and hidden from the viewport it stayed where it was hidden, so the dig's `fit_out` had
+  pushed the back gear its full 0.15 m out (now 0.01 m, as in look 1).
+- **The quiver** is the slim case, its strap laid from it as `hip_quiver` lays it, at a place per motion
+  (`data/stowed_place.json`). At the hip quiver's own place his right arm crosses it on the ladder in 11 of the 13
+  phases on it (the climb's 12, the fall's first; up to 364 pairs, the hand at the lower rungs), and the dig's bend
+  brings his coat's hem into it (6 of 16 phases, up to 77). `stowed_place.py` tried 4,860 places (the mouth up to
+  16 cm back, 6 cm out, 9 cm down or 3 cm up; the lean 50 to -10 deg forward and 0-20 deg in; the case 6 mm fatter
+  for a margin) and took the least move with at least 5 of its grid neighbours clear too: on the ladder 10 cm back,
+  6 cm out and 3 cm down; in the dig 3 cm out and 3 cm down; the lean as the hip quiver's.
+- **The fall:** the quiver comes off with the shield and bow as in look 1 (`sm_common.FALL_GROUP`; lying on his back
+  he would lie on it) and lands with them, 0.6 m out from his right hip and 0.3 m toward his feet (look 1: 0.8 m out);
+  the strap stays on him. In the dig it joins the kit as `hip_quiver`, so `sm_dig.fit_swing` leaves it at its place.
+- The bow stays slung across the shield, as in look 1 (the native Archer frames show it so).
+
+**Checks** (`stowed_check.py`, triangle pairs):
+- The climb: nothing crosses (the skirt, the helmet, the quiver, the strap, his arms into his head).
+- The fall: the skirt meets his head in phase 4 (14 pairs); lying (6-8) it meets his body, head and the strap as in
+  the deaths' lying frames (up to 359, 209 and 347). The strap's two ends, left at his hip, go up to 135 mm below the
+  ground under him (phase 5), under his body in the renders.
+- The dig: the helmet and quiver cross nothing. As he bends deepest (phases 5-9) the skirt meets his body (up to 122)
+  and arms (32); the strap crosses his right arm and sleeve on his front in phases 1-10 (up to 353), the arm at his side
+  holding the shovel, and on his back under the shield in phase 15 (118). His arm into his own head (phases 5-9, up
+  to 59) is the dig's pose (his helmet: 0).
+- Review: `review/sentinel_look2_stowed.png` (`compose_stowed.py`): 9 ladder and 6 dig frames as installed and in
+  look 2.
 
 ## Look check, 2026-09-27 (level shot, fd99727)
 
@@ -526,6 +566,11 @@ pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Action
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/skirt_check.py -Tag skirt_check -ScriptArgs states,lappets   # and shot; curtain; SENTINEL_LOOK=1 for look 1's
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/jog_candidate/Sentinel_Actions_Double_Cadence.blend -Script art/sentinel/gear/run_check.py -Tag run_check_pin -ScriptArgs pin   # writes data/look2_run.json
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/run_check.py -Tag run_check_compare -ScriptArgs compare
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/outfits/outfit_sentinel.blend -Script art/sentinel/gear/stowed_place.py -Tag stowed_place_ladder -ScriptArgs ladder   # and dig
+pwsh -File art/sentinel/gear/run_blender.ps1 -Script art/sentinel/gear/stowed_place.py -Tag stowed_place_pick -ScriptArgs pick   # writes data/stowed_place.json
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/stowed_check.py -Tag stowed_pin -ScriptArgs pin
+pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/outfits/outfit_sentinel.blend -Script art/sentinel/gear/stowed_check.py -Tag stowed_ladder -ScriptArgs ladder   # and dig
+py -3.13 art/sentinel/gear/compose_stowed.py <look 2 render folder>
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/gear/look2_review.py -Tag look2_review   # look 1, and look 2 with SENTINEL_SKIRT=curtain and lappets
 py -3 art/sentinel/gear/compose_look2.py
 pwsh -File art/sentinel/gear/run_blender.ps1 -Blend art/sentinel/Sentinel_Actions.blend -Script art/sentinel/b3/string_shoulder_check.py -Tag string_shoulder
