@@ -1,5 +1,42 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.27 (2026-09-28)
+
+- **The full install after tonight's art.** The game has run "0.1.23" (a77b4e4) since 17:51, with
+  newer atlases swapped in art-only. This build brings the plugin code from 0.1.24 and 0.1.26:
+  - tagged Vanguards do not dig or fill moats (0.1.24);
+  - the building attack's hit lands on the full thrust (0.1.26, state 107).
+- **Cataphract: cataphract-helper's FINAL 642cbf3 on the Kenchoo horse**, built by carrier-measure
+  (sources head f38a000, 30 inputs):
+  - room in the barding, with the rider's legs outside; gold helmets; the team cloak and the
+    teardrop shield;
+  - 1,568 frames + 512 in-betweens, every block complete. Team colour in 3,903,636 pixels: the
+    cloak, the plume, the pennon and the shield's face;
+  - the four steel coats and the four gold coats rebuilt from this base with the current gold
+    recipe (d857718), so the gold provenance check passes again;
+  - gear: sheffrator's helmet and shield, and the ornate mace (f38a000 fixed the gear record, which
+    had named the helmet for the shield);
+  - a new button.
+- **Tab pictures regenerated** with `tools/build_editor_menu_art.py` for the seven units whose art
+  changed since 0.1.20: the Vanguard, the Cataphract, the three Varangians, the Sentinel and the Icon
+  Bearer. Team-coloured parts show untinted in these stills, as before.
+  - The Hoplite and Fire Siphoner pictures rebuild byte for byte.
+  - The Border Rider's picture stays as it was: its atlas has uncommitted changes in the working
+    tree (another agent's work in progress).
+- **Carried in full, installed art-only since 0.1.23:** the Vanguard's look 2 and its follow-up
+  c7dfe46, the three Varangian loadouts, the Sentinel's look 2 (85baebf) with its dig and ladder
+  follow-up 184b445, and the Icon Bearer's banner (fab89bd, hook 4b70b50). Their buttons, which the
+  art-only installs left alone, come in with this install.
+- Also since 0.1.26 in the exported sources: the records of those art-only installs (dad9d2f,
+  f005ea9, 16776ab, 73793e3, 47b484b). The 0.1.26 entry missed two from its own window: d0bab7e (the
+  Vanguard's art-only record and the installer's one-update history fix) and 00d536c (the Sentinel
+  double-cadence preflight).
+- The separate ByzantineVanguardBalance plugin (6bee277) and the live-slice probe (6bd47f7) bind
+  four private members of this plugin by name. 0.1.27 keeps all four unchanged:
+  `UnitsPlugin.placement`, `UnitPlacement.IsReady`,
+  `UnitPlacement.TryReadTag(int, out int, out UnitVariant, out int, out int)` and
+  `UnitVariant.Key`.
+
 ## 0.1.26 (2026-09-27)
 
 - **Tagged Vanguards: the building attack's hit now lands on the full-length thrust**
