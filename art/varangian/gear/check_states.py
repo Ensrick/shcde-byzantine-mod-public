@@ -33,7 +33,7 @@ def main():
     t0 = time.time()
     ctx = b1.Ctx()
     assert ctx.uniform, "open art/varangian/Varangian_Core.blend"
-    posing = uv.Posing()
+    posing = uv.Posing(wear=False)        # his body under the outfit's shapes; armour_check.py checks the armour
     arms, masks = vc.hand_masks(ctx)
     sleeves = {s: bpy.data.objects[n] for s, n in b2.SLEEVE.items() if n in bpy.data.objects}
     skip = (b2.ARMS_MESH, *b2.SLEEVE.values())

@@ -8,7 +8,8 @@ nordwar's armour worn (gear/armour.py), checked for the gear crossing it:
   - body_through: the vertices of his body that armour.py shows (his head, neck and hands) that come out through
     the armour in the pose (armour.through, on the posed meshes), per body mesh and armour piece; summed over the
     pieces per frame.
-Writes art/varangian/gear/armour_crossings.json; Varangian_Core.blend is opened read only, never saved.
+Writes art/varangian/gear/armour_crossings.json; Varangian_Core.blend is opened read only, never saved. Given blocks
+(-ScriptArgs danish_axe_deathA,danish_axe_deathC), it checks only those, into armour_crossings_partial.json.
 
   pwsh -File art/varangian/gear/run_blender.ps1 -Blend art/varangian/Varangian_Core.blend \
        -Script art/varangian/gear/armour_check.py -Tag armour_check
@@ -36,6 +37,8 @@ import armour  # noqa: E402
 
 b1, b2 = core.b1, core.b2
 BOARD = {"radius": 0.3776, "front": 0.0107}      # the prepared shield's board at its 0.40 m size (round_shield.json)
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+BLOCKS = [b for b in ARGS if b in uv.BLOCKS] or uv.BLOCKS
 
 
 def world_points(obj):
@@ -140,7 +143,7 @@ def main():
         bpy.data.objects[name].modifiers[armour.MASK].show_viewport = False
     report = {"worn": posing.worn, "armour": [o.name for o in objs], "body_shown": armour._WORN["shown"],
               "blocks": {}}
-    for block in uv.BLOCKS:
+    for block in BLOCKS:
         loadout, _state = uv.split(block)
         kit = posing.kit[loadout]
         weapon, shield = kit["weapon"], kit["shield"]
@@ -173,7 +176,7 @@ def main():
                                                   for k in {k for r in rows for k in r["through_by"]}},
                                    "head_through_arm_armour_by_phase": [[p, alt, n] for p, alt, n in face if n]}
         print(f"## {block}: {worst} {report['blocks'][block]['where']} ({time.time() - t0:.0f} s)", flush=True)
-    out = HERE / "armour_crossings.json"
+    out = HERE / ("armour_crossings.json" if BLOCKS == uv.BLOCKS else "armour_crossings_partial.json")
     core.backup(out)
     out.write_text(json.dumps(report, indent=1), encoding="utf-8")
     print("## wrote", out)

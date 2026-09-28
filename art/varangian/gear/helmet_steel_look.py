@@ -109,7 +109,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     ctx = b1.Ctx()
     assert ctx.uniform, "open art/varangian/Varangian_Core.blend"
-    posing = uv.Posing()                         # the gear, and the steel (taken off below for "before")
+    posing = uv.Posing(wear=False)               # the gear, and the steel (taken off below for "before")
     own = posing.steel
     gear_models.plain_look()
     scene = bpy.context.scene

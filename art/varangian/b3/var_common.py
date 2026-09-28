@@ -126,6 +126,66 @@ def arm_cost(c, pole_weight=0.15, limit=None, wrist_weight=1.0, over_weight=60.0
 
 b2.arm_cost = arm_cost
 
+# His head and neck in the armour (art/varangian/gear/armour.py): its sleeves and vambraces are far thicker than his
+# arms (0.10 and 0.085 m round the bones) and the helmet's bowl and aventail reach 0.145 m from his neck and head,
+# where b2's head sphere (0.15 m round its centre) keeps only the arm's centre line out, at four points. With
+# HEAD["on"] (the Varangian's own builders only), the arm solve also keeps each arm's centre line, sampled along
+# the upper arm from `from` of its length (next to the shoulder the pauldron meets the aventail by design) and the
+# forearm, radius + its armour clear of a capsule from the neck's base (neck_01) to b2's head centre. The cost is
+# b2's body term's (300 per unit of depth share, summed over the samples) times weight.
+HEAD = {"on": False, "radius": 0.145, "upper": 0.10, "fore": 0.085, "from": 0.35, "samples": 5, "weight": 1.0}
+_ARM_CANDIDATES = b2.arm_candidates
+
+
+def elbows(rest, shoulder, wrist, pole, swivels):
+    """b2.arm_candidates' elbow and wrist ("reach") places for N wrists and M swivels: arrays (N, M, 3)."""
+    a, b = rest["a"], rest["b"]
+    shoulder = np.asarray(shoulder, dtype=float)
+    dv = wrist - shoulder
+    dl = np.linalg.norm(dv, axis=1)
+    d = np.clip(dl, abs(a - b) + 1e-4, a + b - 1e-4)
+    u = dv / dl[:, None]
+    along = (a * a - b * b + d * d) / (2.0 * d)
+    r = np.sqrt(np.maximum(0.0, a * a - along * along))
+    p = np.asarray(pole, dtype=float)
+    n1 = p[None, :] - u * (u @ p)[:, None]
+    small = np.linalg.norm(n1, axis=1) < 1e-6
+    if small.any():
+        n1[small] = np.cross(u[small], np.array([1.0, 0.0, 0.0]))
+    n1 /= np.linalg.norm(n1, axis=1, keepdims=True)
+    n2 = np.cross(u, n1)
+    s = np.radians(np.asarray(swivels, dtype=float))
+    e = n1[:, None, :] * np.cos(s)[None, :, None] + n2[:, None, :] * np.sin(s)[None, :, None]
+    elbow = shoulder + u[:, None, :] * along[:, None, None] + e * r[:, None, None]
+    return elbow, np.broadcast_to((shoulder + u * d[:, None])[:, None, :], elbow.shape)
+
+
+def head_clearance(shoulder, elbow, reach, torso):
+    """How deep the arm's samples (HEAD) sit in the head capsule, as a share of their clearance, summed: (N, M)."""
+    neck, top = np.array(torso["top"]), np.array(torso["head"])
+    axis = top - neck
+    shoulder = np.asarray(shoulder, dtype=float)
+    pen = 0.0
+    for t0, radius, a, b in ((HEAD["from"], HEAD["upper"], shoulder, elbow), (0.0, HEAD["fore"], elbow, reach)):
+        for t in np.linspace(t0, 1.0, HEAD["samples"]):
+            x = a + (b - a) * t
+            s = np.clip(((x - neck) @ axis) / float(axis @ axis), 0.0, 1.0)
+            d = np.linalg.norm(x - (neck + s[..., None] * axis), axis=-1)
+            pen = pen + np.maximum(0.0, 1.0 - d / (HEAD["radius"] + radius))
+    return pen
+
+
+def arm_candidates(rest, shoulder, wrist, hand_rot, pole, torso, swivels, twist_max=100.0, mats=False):
+    out = _ARM_CANDIDATES(rest, shoulder, wrist, hand_rot, pole, torso, swivels, twist_max, mats)
+    if HEAD["on"]:
+        elbow, reach = elbows(rest, shoulder, wrist, pole, swivels)
+        out["head"] = head_clearance(shoulder, elbow, reach, torso)
+        out["pen"] = out["pen"] + HEAD["weight"] * out["head"]
+    return out
+
+
+b2.arm_candidates = arm_candidates
+
 
 def left_power_grip(ctx):
     """Give the left hand the right hand's power-grip digits, mirrored hand-relative, for every later
@@ -257,8 +317,9 @@ class MeshBuilder:
             self.m.append(mat)
 
 
-# Danish axe: haft length, grip places (m above the butt), blade outline (y toward the edge, z along the haft)
-AXE = {"haft": 1.38, "radius": 0.0175, "grip_l": 0.045, "grip_r": 0.275,
+# Danish axe: haft length, the guard's grip places (m above the butt: held like a polearm, the right fist close
+# under the head; var_danish_axe.KEYS gives the blows' own), blade outline (y toward the edge, z along the haft)
+AXE = {"haft": 1.38, "radius": 0.0175, "grip_l": 0.50, "grip_r": 0.92,
        "eye": (-0.052, 0.042), "head_z": 1.33}
 
 

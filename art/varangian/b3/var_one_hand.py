@@ -8,7 +8,9 @@ holds the grip in the B3 power grip with the straightest wrist (var_common.hold_
 hand), the edge along the fist's front, the right forearm's roll kept on one side (twist_r). The
 shield's strap centre, facing and tilt are authored per key from the left shoulder (b2.place_shield).
 In-betweens mix two keys with eased shares and hold the right elbow near where the two keys' arms,
-slerped, put it. "lab" renders the key poses; "lab search K1 K2" finds a feasible right grip near each
+slerped, put it. "head" also keeps both arms clear of his head and neck in the armour's sleeves
+(var_common.HEAD; not yet used for the committed data). "lab" renders the key poses; "lab search K1 K2" finds a
+feasible right grip near each
 named key (var_common.best_grip) for its KEYS entry; "quick" prints the checks only.
 """
 
@@ -68,10 +70,14 @@ def shield_spec(k):
 
 
 def spec(cfg, entry):
+    """A phase's solve: a key's own, or two keys mixed. A key may have its own pole_weight and twist_r (the right
+    forearm's roll range, else the loadout's); an in-between slides between its keys' ranges at the weapon share."""
     if len(entry) == 1:
         k = cfg.keys[entry[0]]
         return {"body": k["body"], "grip": uvec(*k["grip"]), "rot": vc.frame_q(k["axis"], k["edge"]),
-                "pole_r": uvec(*k["pole_r"]).normalized(), "shield": shield_spec(k)}
+                "pole_r": uvec(*k["pole_r"]).normalized(), "shield": shield_spec(k),
+                "twist_r": tuple(k.get("twist_r", cfg.twist_r)),
+                **({"pole_weight": k["pole_weight"]} if "pole_weight" in k else {})}
     a, b, ta, tb = entry
     ka, kb = cfg.keys[a], cfg.keys[b]
     qa, qb = vc.frame_q(ka["axis"], ka["edge"]), vc.frame_q(kb["axis"], kb["edge"])
@@ -83,6 +89,8 @@ def spec(cfg, entry):
             "pole_r": uvec(*ka["pole_r"]).normalized().lerp(uvec(*kb["pole_r"]).normalized(), ta).normalized(),
             "shield": {"offset": sa["offset"].lerp(sb["offset"], tb), "turn": vc.lerp(sa["turn"], sb["turn"], tb),
                        "tilt": vc.lerp(sa["tilt"], sb["tilt"], tb)},
+            "twist_r": tuple(vc.lerp(x, y, ta) for x, y in zip(ka.get("twist_r", cfg.twist_r),
+                                                                kb.get("twist_r", cfg.twist_r))),
             **cfg.inbetween}
 
 
@@ -124,7 +132,8 @@ class Kit:
         axis, edge = rot.col[2].normalized(), rot.col[1].normalized()
         pose, rep_r, _axis = vc.hold_two_hand(ctx, pose, grip, axis, edge, s["pole_r"], None, None, reach=cfg.reach,
                                               window=s.get("window", 12.0), axis_weight=s.get("axis_weight", 0.6),
-                                              pole_weight=s.get("pole_weight", 0.15), twist_r=cfg.twist_r)
+                                              pole_weight=s.get("pole_weight", 0.15),
+                                              twist_r=s.get("twist_r", cfg.twist_r))
         sock = vc.socket_world(ctx, "r")
         axis_got = sock.to_3x3().col[2].normalized()
         weapon = vc.haft_frame(sock.translation, axis_got, vc.right_edge(ctx, axis_got))
@@ -330,6 +339,7 @@ def run(cfg):
     cfg.twist_r = tuple(float(v) for v in next((a.split("=")[1].split(",") for a in args if a.startswith("twist=")),
                                                cfg.twist_r))
     vc.TWIST["weight"] = float(next((a.split("=")[1] for a in args if a.startswith("twistw=")), cfg.twist_weight))
+    vc.HEAD["on"] = "head" in args                  # "head": his arms kept clear of his head and neck in the armour
     kit = Kit(cfg)
     if "lab" in args:
         lab(kit, args)

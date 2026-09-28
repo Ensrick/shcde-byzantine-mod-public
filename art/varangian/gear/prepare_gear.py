@@ -45,7 +45,7 @@ KEY = (sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [""])[0]
 # The procedural props these replace (art/varangian/b3/var_common.py) and the B3 grip.
 HAND_AXE = {"length": 0.78, "grip": 0.11, "haft_d": 0.031, "fade": 0.05, "fist_half": 0.045, "straight": 0.03}
 SHIELD = {"radius": 0.40, "rim": 0.006, "texture_px": 1024}
-DANISH_AXE = {"length": 1.38, "grip_l": 0.045, "grip_r": 0.275, "zone": 0.345, "neck": 0.15, "top_d": 0.036}
+DANISH_AXE = {"length": 1.38, "grip_l": 0.50, "grip_r": 0.92, "zone": 0.97, "neck": 0.15, "top_d": 0.036}
 SWORD = {"blade": 0.84, "socket_below_guard": 0.045}          # var_common.SWORD: blade 0.84 m, grip socket 4.5 cm below
 # The sword's FBX came without its textures: flat colours (sRGB) near the procedural sword's steel, a darker
 # iron for the guard and pommel, and a brown leather grip.
@@ -648,12 +648,13 @@ def prepare_taylor_axe():
     - Scaled uniformly to 1.38 m from the butt to the head's top, the procedural Danish axe's length; its edge
       then runs about 0.31 m from horn to beard, the procedural one's 0.30 m.
     - Framed as var_common.build_danish_axe: origin at the butt's centre, +Z up the haft (fitted over the grip
-      zone and straightened onto that line there), +Y toward the edge in the blade's plane. The fists hold it
-      0.045 m (left) and 0.275 m (right) above the butt.
+      zone and straightened onto that line there), +Y toward the edge in the blade's plane. In the guard the
+      fists hold it 0.50 m (left) and 0.92 m (right) above the butt, in the blows 0.14 and 0.37 m
+      (var_common.AXE, var_danish_axe.KEYS).
     - The model's haft is a deep oval plank, 26 x 63 mm at the butt and 81 mm deep under the head; a real Dane
       axe's is about 35 mm round, and the fists close on about 31 mm (HAND_AXE). So the haft is made round:
-      - over the grip zone, the butt to 0.345 m: bare wood 31 mm across, 30.2 mm under the straps and bands
-        there, each ring's vertices spread evenly round it;
+      - over the grip zone, the butt to 0.97 m, every place the fists hold: bare wood 31 mm across, 30.2 mm under
+        the straps and bands there, each ring's vertices spread evenly round it;
       - above, easing to 36 mm across 0.15 m below the head's eye, then back into the model's shape where
         the haft enters the eye.
       Every strap and band is pressed into a thin shell on the new haft (30.6 to 31.4 mm across over the zone),
