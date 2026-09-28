@@ -55,7 +55,11 @@ UNIT_INPUTS = {"vanguard": ("art/vanguard/Vanguard_Actions.blend", "art/hoplite/
                             "art/vanguard/gear/scabbard_fit.json", "art/vanguard/gear/grip_socket.json",
                             "art/vanguard/gear/right_hold.py"),
                "sentinel": ("art/sentinel/Sentinel_Actions.blend", "art/shared_motions/data/dig_sentinel.json",
-                            "art/sentinel/gear/sentinel_gear.py", "art/shared_gear/recurve_bow/recurve_bow.py")}
+                            "art/sentinel/gear/sentinel_gear.py", "art/shared_gear/recurve_bow/recurve_bow.py",
+                            # look 2's stowed kit (sentinel-bow, 184b445): Faolan's helmet, the hip quiver per motion
+                            "art/sentinel/gear/look2_stowed.py", "art/sentinel/gear/faolan_helmet.py",
+                            "art/sentinel/gear/hip_quiver.py", "art/sentinel/gear/data/stowed_place.json",
+                            "art/sentinel/gear/data/helmet_fit.json")}
 
 
 def frames(unit, block):
