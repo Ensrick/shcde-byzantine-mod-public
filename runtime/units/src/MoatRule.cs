@@ -1,10 +1,11 @@
 namespace ByzantineUnits
 {
     /// <summary>
-    /// The Vanguard does not dig or fill moats (the author, 2026-09-27: "These guys also won't be able
-    /// to dig moats"), although its Skirmisher carrier can (CARRIER_SKIRMISHER.md, "Dig and fill
-    /// moat"). These are the numbers VanguardMoatGuard acts on. No Unity or Script Extender types, so
-    /// the offline checks run the same code.
+    /// The native dig and fill numbers. From 0.1.24 to 0.1.29 tagged Vanguards were kept out of moat
+    /// work with these (VanguardMoatGuard, retired as VanguardMoatGuard.cs.bak.v0.1.29). Since 0.1.30
+    /// Vanguards dig and fill as their Skirmisher carrier does (the author, 2026-09-29: "I've changed
+    /// my mind, they will dig"), and nothing in this plugin acts on moat work. The offline checks
+    /// keep these numbers matched to the Script Extender. No Unity or Script Extender types.
     /// </summary>
     public static class MoatRule
     {

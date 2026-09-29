@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.29";
+        public const string Version = "0.1.30";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -38,7 +38,6 @@ namespace ByzantineUnits
         private static readonly HashSet<string> enabledUnits = new HashSet<string>(StringComparer.Ordinal);
         private static UnitPlacement placement;
         private static ArmorOrderAudioRuntime armorOrders;
-        private static VanguardMoatGuard moatGuard;
         private static IconBearerAura aura;
         private static FireDamageHook fireHook;
         private static AuraRing auraRing;
@@ -196,9 +195,9 @@ namespace ByzantineUnits
                 logSource.LogInfo("Byzantine units ready: SetBodySprite hook installed after the stock drawing code; exact tags only.");
                 garrisonReceipts = new GarrisonReceiptBridge(logSource, placement);
                 TryAttachGarrisonReceipts();
-                // The Vanguard does not dig or fill moats (MoatRule); a gameplay rule, so art or no art.
-                try { moatGuard = new VanguardMoatGuard(logSource, placement); }
-                catch (Exception ex) { logSource.LogWarning("Vanguard moat rule unavailable; tagged Vanguards can dig. " + ex); }
+                // Vanguards dig and fill moats as their Skirmisher carrier does (the author, 2026-09-29,
+                // reversing 0.1.24's rule); Varangians refuse natively, since the tribe order gives dig
+                // and fill only to its listed types and the Swordsman is not one (DEC:166441-166451).
                 // The Icon Bearer's aura (AuraRule); a gameplay rule, so art or no art.
                 if (auraEnabled) StartAura(logSource, libraryHandle, originalImage);
                 else logSource.LogInfo("Icon Bearer aura switched off in the config; units take stock damage.");
@@ -225,8 +224,6 @@ namespace ByzantineUnits
                 garrisonReceipts = null;
                 armorOrders?.Dispose();
                 armorOrders = null;
-                moatGuard?.Dispose();
-                moatGuard = null;
                 StopAura();
                 placement?.Dispose();
                 placement = null;
@@ -241,7 +238,6 @@ namespace ByzantineUnits
                     panel?.Update();
                     UnitSprites.Refresh();
                     armorOrders?.Tick();
-                    moatGuard?.Tick();
                     // The separate structure add-on is optional and may finish loading after us.
                     // Retry while it is absent; a changed/malformed ABI fails closed for this run.
                     if (garrisonReceipts != null && !garrisonReceipts.IsInstalled && ++garrisonRetryTicks >= 120)

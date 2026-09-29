@@ -71,7 +71,11 @@ internal static class Program
             Report(info.RootElement.GetProperty("GUID").GetString() == "ByzantineUnits", "info.json GUID is ByzantineUnits");
         }
         catch (Exception ex) { Fail("info.json unreadable: " + ex.Message); }
-        if (File.Exists(built)) CheckBuiltAssembly(built, new[] { managed, extender, core }, version);
+        if (File.Exists(built))
+        {
+            CheckBuiltAssembly(built, new[] { managed, extender, core }, version);
+            CheckBalanceAbi(built);
+        }
         else Fail("built plugin not found: " + built);
         CheckSourceGuards(units);
         CheckArt(artRoot, layout, units);
@@ -602,41 +606,81 @@ internal static class Program
             "Relaxed idle: the startup log line gives each clip's phases, or says it is off or not in the atlas");
     }
 
-    // The Vanguard does not dig or fill moats (MoatRule, VanguardMoatGuard).
+    // Vanguards dig and fill moats again (the author, 2026-09-29); 0.1.24-0.1.29 withheld it.
     private static void CheckMoatRule(string units)
     {
         bool numbers = MoatRule.DigCommand == 6 && MoatRule.FillCommand == 7 && MoatRule.NoMoatCommand == 3;
         for (int value = -1; value <= 200; value++)
             numbers &= MoatRule.IsMoatCommand(value) == (value == 6 || value == 7) &&
                        MoatRule.IsMoatState(value) == (value == 124 || value == 125 || value == 12 || value == 13);
-        Report(numbers, "Vanguard moat rule: dig and fill are commands 6 and 7, states 124 and 125 (aliases 12 and 13); " +
-            "a withheld order leaves command 3, move here, as the tribe move and state 0 themselves do");
+        Report(numbers, "Moat numbers: dig and fill are commands 6 and 7, states 124 and 125 (aliases 12 and 13), move here is 3");
 
-        string guard = File.ReadAllText(Path.Combine(units, "src", "VanguardMoatGuard.cs"));
-        string placement = File.ReadAllText(Path.Combine(units, "src", "UnitPlacement.cs"));
-        string plugin = File.ReadAllText(Path.Combine(units, "src", "UnitsPlugin.cs"));
-        Report(guard.Contains("TribeR3EventHooks.OnTribeIssueOrderWithTarget.Observable.Subscribe(OnTribeOrder)") &&
-               guard.Contains("args.Phase != EventHookPhase.Post || !MoatRule.IsMoatCommand((int)args.AICommand) ||") &&
-               guard.Contains("GameTribeManagerAPI.Instance.GetUnits(args.TribeId, members)") &&
-               guard.Contains("placement.WithholdMoatOrders(members)") &&
-               guard.Contains("catch (Exception ex) { Warn(\"moat order\", ex); }"),
-            "Vanguard moat rule: only after a dig or fill order (the Post phase), only that tribe's units, and never " +
-            "an exception back into the native order");
-        Report(Regex.Matches(guard, @"GameNetworkAPI\.IsMultiplayerGame\(\)").Count == 2,
-            "Vanguard moat rule: both the order check and the sweep stay off in multiplayer");
-        Report(placement.Contains("identities.TryGet((int)unit.r_GlobalId, out UnitVariant variant) && ReferenceEquals(variant, Vanguard) &&") &&
-               placement.Contains("(int)unit.r_UnitChimp == variant.Chimp;") &&
-               Regex.Matches(placement, @"!IsTaggedVanguard\(in ").Count == 2 &&
-               placement.Contains("unit->r_AI_LastIssuedTribeCommand = MoatRule.NoMoatCommand;"),
-            "Vanguard moat rule: a unit is written only when its exact global ID is tagged as a Vanguard and it is " +
-            "still the Vanguard's carrier; stock Skirmishers are never touched");
-        Report(placement.Contains("if (moatState && unit.r_MovementSubstep != 8) continue;") &&
-               placement.Contains("unit.r_AnimationTimer = 0;") && placement.Contains("unit.r_AIState = 0;"),
-            "Vanguard moat rule: the fallback sweep leaves a dig or fill state only at the end of a tile step, " +
-            "with the dig handler's own exit (counter 0, state 0)");
-        Report(plugin.Contains("moatGuard = new VanguardMoatGuard(logSource, placement);") &&
-               plugin.Contains("moatGuard?.Tick();") && plugin.Contains("moatGuard?.Dispose();"),
-            "Vanguard moat rule: installed with the identity route, swept each frame, removed on a failed start");
+        string src = Path.Combine(units, "src");
+        var sources = Directory.GetFiles(src, "*.cs").Select(File.ReadAllText).ToList();
+        Report(!File.Exists(Path.Combine(src, "VanguardMoatGuard.cs")) &&
+               File.Exists(Path.Combine(src, "VanguardMoatGuard.cs.bak.v0.1.29")) &&
+               sources.All(s => !s.Contains("VanguardMoatGuard") || s.Contains("retired as VanguardMoatGuard.cs.bak.v0.1.29")) &&
+               sources.All(s => !s.Contains("r_AI_LastIssuedTribeCommand") && !s.Contains("WithholdMoatOrders") &&
+                                !s.Contains("StopVanguardMoatWork")),
+            "Vanguards dig: the moat guard is out of the build (VanguardMoatGuard.cs.bak.v0.1.29) and no source reads or " +
+            "writes a unit's tribe command, so tagged Vanguards take dig and fill orders as their Skirmisher carrier does");
+    }
+
+    /// <summary>
+    /// The separate ByzantineVanguardBalance plugin (and the live-slice probe) bind four private members
+    /// of this plugin by name and signature; a change there turns their exact-ID work off.
+    /// </summary>
+    private static void CheckBalanceAbi(string built)
+    {
+        using var md = new Md(built);
+        MetadataReader r = md.Reader;
+        TypeDefinition plugin = md.FindType("ByzantineUnits", "UnitsPlugin");
+        TypeDefinition placement = md.FindType("ByzantineUnits", "UnitPlacement");
+        TypeDefinition variant = md.FindType("ByzantineUnits", "UnitVariant");
+        bool field = plugin.GetFields().Select(h => r.GetFieldDefinition(h)).Any(f =>
+            r.GetString(f.Name) == "placement" && (f.Attributes & System.Reflection.FieldAttributes.Static) != 0 &&
+            f.DecodeSignature(new SignatureNames(md), null) == "ByzantineUnits.UnitPlacement");
+        bool ready = placement.GetProperties().Select(h => r.GetPropertyDefinition(h)).Any(p =>
+            r.GetString(p.Name) == "IsReady" && p.DecodeSignature(new SignatureNames(md), null).ReturnType == "bool");
+        var readTags = placement.GetMethods().Select(h => r.GetMethodDefinition(h))
+            .Where(m => r.GetString(m.Name) == "TryReadTag").ToList();
+        bool readTag = readTags.Count == 1 && (readTags[0].Attributes & System.Reflection.MethodAttributes.Static) == 0 &&
+            md.Signature(readTags[0]) == "bool(int,int&,ByzantineUnits.UnitVariant&,int&,int&)";
+        bool key = variant.GetProperties().Select(h => r.GetPropertyDefinition(h)).Any(p =>
+            r.GetString(p.Name) == "Key" && p.DecodeSignature(new SignatureNames(md), null).ReturnType == "string");
+        Report(field && ready && readTag && key,
+            "ByzantineVanguardBalance ABI kept: static UnitsPlugin.placement, UnitPlacement.IsReady, one " +
+            "TryReadTag(int, out int, out UnitVariant, out int, out int) and UnitVariant.Key" +
+            (readTags.Count == 1 ? "" : $" (TryReadTag overloads: {readTags.Count})") +
+            (readTags.Count == 1 && !readTag ? " (found: " + md.Signature(readTags[0]) + ")" : ""));
+    }
+
+    /// <summary>Type names for field and property signatures, as Md's own provider gives them.</summary>
+    private sealed class SignatureNames : ISignatureTypeProvider<string, object>
+    {
+        private readonly Md md;
+        public SignatureNames(Md md) => this.md = md;
+        public string GetPrimitiveType(PrimitiveTypeCode code) => code switch
+        {
+            PrimitiveTypeCode.Boolean => "bool", PrimitiveTypeCode.Int32 => "int", PrimitiveTypeCode.String => "string",
+            PrimitiveTypeCode.Void => "void", _ => code.ToString(),
+        };
+        public string GetTypeFromDefinition(MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind) =>
+            md.FullName(reader.GetTypeDefinition(handle));
+        public string GetTypeFromReference(MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) =>
+            md.TypeReferenceName(handle);
+        public string GetTypeFromSpecification(MetadataReader reader, object context, TypeSpecificationHandle handle, byte rawTypeKind) => "spec";
+        public string GetSZArrayType(string element) => element + "[]";
+        public string GetArrayType(string element, ArrayShape shape) => element + "[]";
+        public string GetByReferenceType(string element) => element + "&";
+        public string GetPointerType(string element) => element + "*";
+        public string GetPinnedType(string element) => element;
+        public string GetModifiedType(string modifier, string unmodified, bool isRequired) => unmodified;
+        public string GetGenericInstantiation(string generic, System.Collections.Immutable.ImmutableArray<string> arguments) =>
+            generic + "<" + string.Join(",", arguments) + ">";
+        public string GetGenericTypeParameter(object context, int index) => "!" + index;
+        public string GetGenericMethodParameter(object context, int index) => "!!" + index;
+        public string GetFunctionPointerType(MethodSignature<string> signature) => "fnptr";
     }
 
     // The Icon Bearer's aura (AuraRule, IconBearerAura, FireDamageHook, AuraRing).
@@ -950,12 +994,7 @@ internal static class Program
         TypeDefinition manager = se.FindType("SHCDESE.API", "GameUnitManagerAPI");
         Report(manager.GetMethods().Any(h => se.Reader.GetString(se.Reader.GetMethodDefinition(h).Name) == "TryGetUnitById"),
             "SHCDESE: GameUnitManagerAPI.TryGetUnitById");
-        // The Vanguard moat rule (VanguardMoatGuard).
-        Report(se.HasField(se.FindType("SHCDESE.EventAPI", "TribeR3EventHooks"), "OnTribeIssueOrderWithTarget", true),
-            "SHCDESE: TribeR3EventHooks.OnTribeIssueOrderWithTarget");
-        Report(se.FindType("SHCDESE.API", "GameTribeManagerAPI").GetMethods()
-                .Any(h => se.Reader.GetString(se.Reader.GetMethodDefinition(h).Name) == "GetUnits"),
-            "SHCDESE: GameTribeManagerAPI.GetUnits");
+        // The moat numbers (MoatRule), kept matched to the Script Extender's order codes.
         Dictionary<string, long> orders = se.EnumValues("SHCDESE.Interop.Enums", "TribeAICommand");
         Report(orders.TryGetValue("DigMoatTileId", out long dig) && dig == MoatRule.DigCommand &&
                orders.TryGetValue("MoveHerePosition", out long move) && move == MoatRule.NoMoatCommand,

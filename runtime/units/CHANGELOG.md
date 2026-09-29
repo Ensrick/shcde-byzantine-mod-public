@@ -1,5 +1,29 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.30 (2026-09-29)
+
+- **Vanguards dig and fill moats again** (the author, 2026-09-29: "I've changed my mind, they will
+  dig"; DESIGN.md e81837e, reversing 0.1.24).
+  - The moat guard no longer runs:
+    - no Post-phase withholding of dig and fill orders;
+    - no sweep;
+    - `UnitPlacement.WithholdMoatOrders`, `StopVanguardMoatWork` and `IsTaggedVanguard` are gone.
+  - `src/VanguardMoatGuard.cs` is renamed out of the build to `VanguardMoatGuard.cs.bak.v0.1.29`.
+    It saved nothing, so saves need no change.
+  - Tagged Vanguards now take dig and fill orders as their Skirmisher carrier does.
+- **Varangians still do not dig, with no code.** The native tribe order gives dig and fill only to
+  the types in its switch (DEC:166441-166451), and the Swordsman (0x1B), the Varangian's carrier, is
+  not one of them.
+- `MoatRule` keeps the native numbers, still checked against the Script Extender's TribeAICommand. Its
+  comment now says nothing acts on them.
+- Checks:
+  - the moat guard is out of the build and no source touches a unit's tribe command;
+  - the four members the separate ByzantineVanguardBalance plugin binds are kept, read from the built
+    DLL: the static `UnitsPlugin.placement`, `UnitPlacement.IsReady`, the single
+    `TryReadTag(int, out int, out UnitVariant, out int, out int)` and `UnitVariant.Key`.
+  - The member checks for the order event and GetUnits, which only the guard used, are gone.
+- Also since 0.1.29 in the exported sources: 928891a, the record of the 0.1.29 install.
+
 ## 0.1.29 (2026-09-28)
 
 - **The aura's fire hook, to the lead's conditions** (the lead's go for option A, arriving after
