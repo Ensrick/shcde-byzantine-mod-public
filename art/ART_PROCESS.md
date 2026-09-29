@@ -176,6 +176,11 @@ Send only what changed in this round, in files small enough to open on a phone.
 
 ## 9. Licences
 
+- **No material goes into a unit until its licence is recorded and verified** (the author,
+  2026-09-29: "You never should've included dubious materials in the project, if there was an
+  issue, you get the goddamn license. I'm only using free materials"). Verify from the source
+  page, the site's API or the licence file in the download, and record it in CREDITS.md before
+  the first fitting. If the licence can't be verified, the model is not used.
 - Register every downloaded model before its renders ship: in tools/release/third_party_models.json
   (source, licence, author) and in CREDITS.md.
 - Downloaded model files are never committed. Only renders ship.
