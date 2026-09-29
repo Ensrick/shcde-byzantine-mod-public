@@ -41,8 +41,13 @@ import gear_kit as gk  # noqa: E402
 VERSIONS = {
     "C": (ACTIONS / "b5_rest_planted" / "lateral" / "rest.json", "Hoplite_B5_Rest_Lateral_Phases"),
     "A": (ACTIONS / "b6_rest_relaxed" / "A" / "rest.json", "Hoplite_B6_Rest_Relaxed_A_Phases"),
-    "B": (ACTIONS / "b6_rest_relaxed" / "B" / "rest.json", "Hoplite_B6_Rest_Relaxed_B_Phases"),
+    # the approved dig (in the game since 2026-09-27): the same rig's skinning under a big left-arm move, as a
+    # reference for the arm's deformation; rendered only in the shield-hidden figure and arm views, at its
+    # own phases (it has 15 and carries the shield on the back, so no shield matrices apply)
+    "DIG": (ACTIONS / "b4_dig" / "dig.json", "Hoplite_B4_Dig_Phases"),
 }
+REFERENCE = {"DIG": {"views": ("figx_front", "figx_side", "figx_3q", "figx_back", "armx_front", "armx_side", "armx_3q"),
+                     "phases": (4, 8, 12)}}
 NATIVE_PPM = 57.37                  # the sprite renders' scale (b4_rest_shield README, Sol's review sheets)
 ALL = tuple(range(1, 33))
 STRIP_PHASES = (1, 6, 8, 12, 22, 32)
@@ -62,9 +67,10 @@ for f in range(8):
 # the left hand on the rim, close: the thumb, the knuckle row and the palm side must be plain to see
 for name, direction in (("front", (0.0, 1.0, 0.0)), ("side", (-1.0, 0.0, 0.0)), ("3q", (-1.0, 1.0, -0.35))):
     VIEWS[f"hand_{name}"] = dict(direction=direction, ppm=900.0, phases=(22,), ground=False, shield=True, fit="hand")
-# the whole figure, level and three-quarter, for the pose as a whole
+# the whole figure, level and three-quarter, for the pose as a whole; once with the shield, once without
 for name, direction in (("front", (0.0, 1.0, 0.0)), ("side", (-1.0, 0.0, 0.0)), ("3q", (-2.7, 5.0, -0.85)), ("back", (0.0, -1.0, 0.0))):
-    VIEWS[f"fig_{name}"] = dict(direction=direction, ppm=150.0, phases=(12, 22), ground=True, shield=True, fit="body")
+    VIEWS[f"fig_{name}"] = dict(direction=direction, ppm=220.0, phases=(12, 22), ground=True, shield=True, fit="body")
+    VIEWS[f"figx_{name}"] = dict(direction=direction, ppm=220.0, phases=(22,), ground=True, shield=False, fit="body")
 
 
 def load(version):
@@ -73,9 +79,29 @@ def load(version):
     act = json.loads(raw.decode("utf-8"))
     action = act["actions"][name]
     rq, loc = action["rotation_quaternion"], action["location"]
-    poses = [{b: (Quaternion(rq[b][i]), Vector(loc[b][i]) if b in loc else Vector()) for b in b1.BODY} for i in range(32)]
-    mats = [Matrix([flat[j:j + 4] for j in range(0, 16, 4)]) for flat in act["meta"]["objects_armature_space_4x4_row_major"][b2.SHIELD]]
-    return poses, mats, {"file": path.relative_to(REPO).as_posix(), "action": name, "sha256": hashlib.sha256(raw).hexdigest().upper()}
+    n = len(action["frames"])
+    poses = [{b: (Quaternion(rq[b][i]), Vector(loc[b][i]) if b in loc else Vector()) for b in b1.BODY} for i in range(n)]
+    rows = act["meta"].get("objects_armature_space_4x4_row_major", {}).get(b2.SHIELD)
+    mats = [Matrix([flat[j:j + 4] for j in range(0, 16, 4)]) for flat in rows] if rows else None
+    return poses, mats, {"file": path.relative_to(REPO).as_posix(), "action": name, "sha256": hashlib.sha256(raw).hexdigest().upper(), "phases": n}
+
+
+def phases_for(version, view, spec):
+    """The phases a version renders in a view: a reference action only its own views and phases."""
+    ref = REFERENCE.get(version)
+    if ref is None:
+        return list(spec["phases"])
+    return list(ref["phases"]) if view in ref["views"] else []
+
+
+class NoShield:
+    """Stands in for PhaseObjects when an action carries no shield matrices."""
+
+    def __call__(self, i):
+        pass
+
+    def restore(self):
+        pass
 
 
 def r3(v):
@@ -139,8 +165,12 @@ def main():
 
     # the armature-space numbers, once per version and phase (turntable at 0)
     ctx.turntable.rotation_euler.z = 0.0
+
+    def hook_for(mats):
+        return b2.PhaseObjects(ctx, {shield: mats}) if mats else NoShield()
+
     for version, (poses, mats, _src) in loaded.items():
-        hook = b2.PhaseObjects(ctx, {shield: mats})
+        hook = hook_for(mats)
         rows = []
         for i, pose in enumerate(poses):
             b1.apply_pose(ctx, pose)
@@ -158,15 +188,16 @@ def main():
         ctx.turntable.rotation_euler.z = turn
         if ctx.ground:
             ctx.ground.hide_render = not spec["ground"]
-        shield.hide_render = not spec["shield"]
+        for obj in (shield, *shield.children_recursive):        # the strap band is the shield's child: it hides with it
+            obj.hide_render = not spec["shield"]
         gk.aim_camera(cam, (0.0, 0.0, 1.0), direction, 3.0)
         bpy.context.view_layer.update()
         right, up = b1._axes(cam)
         # fit one canvas over every version and phase of this view
         b = [math.inf, -math.inf, math.inf, -math.inf]
         for version, (poses, mats, _src) in loaded.items():
-            hook = b2.PhaseObjects(ctx, {shield: mats})
-            for k in spec["phases"]:
+            hook = hook_for(mats)
+            for k in phases_for(version, view, spec):
                 b1.apply_pose(ctx, poses[k - 1])
                 hook(k - 1)
                 if spec["fit"] == "arm":
@@ -202,9 +233,9 @@ def main():
 
         for version, (poses, mats, _src) in loaded.items():
             (out / version).mkdir(exist_ok=True)
-            hook = b2.PhaseObjects(ctx, {shield: mats})
+            hook = hook_for(mats)
             marks = {}
-            for k in spec["phases"]:
+            for k in phases_for(version, view, spec):
                 b1.apply_pose(ctx, poses[k - 1])
                 hook(k - 1)
                 m = report["versions"][version]["phases"][k - 1]
@@ -216,7 +247,8 @@ def main():
             report["versions"][version]["screen"][view] = marks
         print(f"## view {view} {w}x{h} done", flush=True)
 
-    shield.hide_render = False
+    for obj in (shield, *shield.children_recursive):
+        obj.hide_render = False
     ctx.turntable.rotation_euler.z = 0.0
     if ctx.ground:
         ctx.ground.hide_render = False

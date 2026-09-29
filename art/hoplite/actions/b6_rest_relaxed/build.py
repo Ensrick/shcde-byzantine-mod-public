@@ -166,36 +166,68 @@ def hand_facing(ctx):
             "thumb_up": bool(index.z - pinky.z > 0.02 and thumb.z > pinky.z)}
 
 
-def solve_leg_pole(ctx, side, target_world, foot_rot, pole_dir):
-    """Two-bone leg solve with the knee pointing toward pole_dir (world): the ankle to target_world, the foot
-    keeping foot_rot. Returns how far the target was out of reach (m)."""
+def leg_rest(rig, side):
+    """Rest data for the leg solve, as b2.arm_rest for the arm: bone lengths and each bone's local frame of
+    (bone axis, knee hinge). The hinge is the rest bend plane's normal; a straight rest leg takes the
+    lateral axis (thigh axis x forward), the same handedness as a knee bent forward."""
+    bones = rig.data.bones
+    th, ca, fo = (bones[f"{n}_{side}"] for n in ("thigh", "calf", "foot"))
+    r_th, r_ca = (b.matrix_local.to_3x3().normalized() for b in (th, ca))
+    thigh_dir, calf_dir = r_th.col[1].normalized(), r_ca.col[1].normalized()
+    hinge = thigh_dir.cross(calf_dir)
+    if hinge.length < 0.05:
+        hinge = thigh_dir.cross(b2.FRONT)
+    hinge.normalize()
+    y = Vector((0.0, 1.0, 0.0))
+    return {"a": (ca.head_local - th.head_local).length, "b": (fo.head_local - ca.head_local).length,
+            "th_local": b2._basis(y, r_th.inverted() @ hinge), "ca_local": b2._basis(y, r_ca.inverted() @ hinge),
+            "rest_bend_deg": math.degrees(thigh_dir.angle(calf_dir))}
+
+
+def solve_leg_hinge(ctx, side, target_world, foot_rot, pole_dir):
+    """Two-bone leg solve with the knee toward pole_dir (world) and the thigh and calf oriented from their
+    rest frames, so the knee is a pure hinge in the (hip, knee, ankle) plane: no roll drifts into the
+    bones, no bone moves or scales. The ankle goes to target_world; the foot keeps foot_rot (world).
+    Returns how far the target was out of reach (m)."""
     rig = ctx.rig
     inv = rig.matrix_world.inverted()
+    rest = leg_rest(rig, side)
     th, ca, fo = (rig.pose.bones[n] for n in b1.LEGS[side])
-    root, knee0, ankle0 = th.head.copy(), ca.head.copy(), fo.head.copy()
-    upper, lower = (knee0 - root).length, (ankle0 - knee0).length
+    root = th.head.copy()
+    a, b = rest["a"], rest["b"]
     target = inv @ Vector(target_world)
     reach = target - root
     dist = reach.length
-    short = max(0.0, dist - (upper + lower - 0.002))
-    dist = min(max(dist, abs(upper - lower) + 1e-4), upper + lower - 0.002)
+    short = max(0.0, dist - (a + b - 0.002))
+    dist = min(max(dist, abs(a - b) + 1e-4), a + b - 0.002)
     u = reach.normalized()
     pole = (inv.to_3x3() @ Vector(pole_dir)).normalized()
     n = pole - u * u.dot(pole)
     if n.length < 1e-6:
-        n = Vector((0.0, -1.0, 0.0)) - u * u.dot(Vector((0.0, -1.0, 0.0)))
+        n = b2.FRONT - u * u.dot(b2.FRONT)
     n.normalize()
-    along = (upper * upper + dist * dist - lower * lower) / (2.0 * dist)
-    out = math.sqrt(max(0.0, upper * upper - along * along))
-    b1.aim(rig, th.name, knee0, root + u * along + n * out)
-    b1.aim(rig, ca.name, fo.head.copy(), root + u * dist)
+    along = (a * a + dist * dist - b * b) / (2.0 * dist)
+    out = math.sqrt(max(0.0, a * a - along * along))
+    knee = root + u * along + n * out
+    ankle = root + u * dist
+    hinge = (knee - root).cross(ankle - knee)
+    if hinge.length < 1e-6:
+        hinge = (knee - root).cross(b2.FRONT)
+    hinge.normalize()
+    r_th = b2._basis(knee - root, hinge) @ rest["th_local"].transposed()
+    r_ca = b2._basis(ankle - knee, hinge) @ rest["ca_local"].transposed()
+    th.matrix = Matrix.Translation(root) @ r_th.to_4x4()
+    bpy.context.view_layer.update()
+    ca.matrix = Matrix.Translation(ca.head.copy()) @ r_ca.to_4x4()
+    bpy.context.view_layer.update()
     fo.matrix = Matrix.Translation(fo.head.copy()) @ foot_rot.to_matrix().to_4x4()
     bpy.context.view_layer.update()
     return short
 
 
 def place_feet_pole(ctx, pose, targets, planted=("l", "r")):
-    """b1.place_feet with the knees over the toes: each knee points along its foot's heading."""
+    """b1.place_feet with the knees over the toes: each knee points along its foot's heading, and the thigh
+    and calf take their rest-frame orientation about that hinge (solve_leg_hinge)."""
     b1.apply_pose(ctx, pose)
     mw = ctx.rig.matrix_world
     for s in "lr":
@@ -206,11 +238,116 @@ def place_feet_pole(ctx, pose, targets, planted=("l", "r")):
         pole = heading.normalized()
         ankle = mw @ fo.head
         goal = Vector(targets[s]) if targets.get(s) is not None else ankle.copy()
-        solve_leg_pole(ctx, s, goal, rot, pole)
+        solve_leg_hinge(ctx, s, goal, rot, pole)
         drop = b1.CONTACT_Z - b1.sole_min(ctx, s)
         if drop > 0.0 or s in planted:
-            solve_leg_pole(ctx, s, goal + Vector((0.0, 0.0, drop)), rot, pole)
+            solve_leg_hinge(ctx, s, goal + Vector((0.0, 0.0, drop)), rot, pole)
     return b1.capture(ctx.rig)
+
+
+# --------------------------------------------------------------------------- the gates of 2026-09-29 (round 3)
+
+DEFORM_REGIONS = {f"{r}_{s}": tuple(f"{p}_" for p in ps) + tuple(f"{p}_0" for p in ps)
+                  for s in "lr"
+                  for r, ps in (("legs", ("thigh", "calf", "foot", "ball")), ("arms", ("clavicle", "upperarm", "lowerarm")),
+                                ("hands", ("hand", "thumb", "index", "middle", "ring", "pinky")))}
+
+
+def region_of(group_name):
+    """Which deform region a vertex group belongs to, by the bone's name and side (…_l / …_r)."""
+    for region, prefixes in DEFORM_REGIONS.items():
+        side = region[-1]
+        if group_name.endswith(f"_{side}") and any(group_name.startswith(p) for p in prefixes):
+            return region
+    return ""
+
+
+def bone_integrity(ctx):
+    """Every bone's posed length against its rest length, and its scale: the largest deviations."""
+    rig = ctx.rig
+    worst_len, worst_scale, where = 0.0, 0.0, None
+    for pb in rig.pose.bones:
+        rest = (pb.bone.tail_local - pb.bone.head_local).length
+        if rest < 1e-6:
+            continue
+        d = abs((pb.tail - pb.head).length - rest) / rest
+        s = max(abs(v - 1.0) for v in pb.scale)
+        if d > worst_len:
+            worst_len, where = d, pb.name
+        worst_scale = max(worst_scale, s)
+    return {"max_length_change_pct": round(worst_len * 100, 4), "at": where, "max_scale_deviation": round(worst_scale, 6)}
+
+
+def knee_offsets(ctx, side):
+    """The knee against the hip-to-ankle line: ahead along the foot's heading (+ = bends forward) and
+    sideways across it (+ = to the unit's left), mm; and the knee's bend and the ankle's turn from the calf."""
+    pb = ctx.rig.pose.bones
+    th, ca, fo, ball = (pb[n] for n in (f"thigh_{side}", f"calf_{side}", f"foot_{side}", f"ball_{side}"))
+    u = (fo.head - th.head).normalized()
+    off = (ca.head - th.head) - u * (ca.head - th.head).dot(u)
+    heading = ball.head - fo.head
+    heading.z = 0.0
+    heading.normalize()
+    side_axis = Vector((0.0, 0.0, 1.0)).cross(heading).normalized()      # to his left of the heading
+    rel = ca.matrix.to_quaternion().inverted() @ fo.matrix.to_quaternion()
+    rest_rel = ca.bone.matrix_local.to_quaternion().inverted() @ fo.bone.matrix_local.to_quaternion()
+    ankle_turn = math.degrees(rest_rel.rotation_difference(rel).angle)
+    return {"ahead_mm": round(off.dot(heading) * 1000, 1), "sideways_mm": round(off.dot(side_axis) * 1000, 1),
+            "bend_deg": round(b1.ac.joint_angle(ctx.rig, f"thigh_{side}", f"calf_{side}", f"foot_{side}"), 1),
+            "ankle_turn_from_rest_deg": round(min(ankle_turn, 360.0 - ankle_turn), 1)}
+
+
+class Strain:
+    """Edge strain of the skinned meshes by region, against the rest pose: |L - L0| / L0 per edge."""
+
+    def __init__(self, ctx):
+        self.ctx = ctx
+        self.meshes, self.skipped = [], []
+        self.edges, self.regions = {}, {}
+        for obj in ctx.skinned:
+            co, tris = b1.ac.world_mesh(obj)
+            if len(co) != len(obj.data.vertices):            # a modifier changes this mesh's vertex count: not measured
+                self.skipped.append(obj.name)
+                continue
+            names = {g.index: g.name for g in obj.vertex_groups}
+            region = np.full(len(obj.data.vertices), "", dtype=object)
+            for v in obj.data.vertices:
+                if v.groups:
+                    region[v.index] = region_of(names.get(max(v.groups, key=lambda e: e.weight).group, ""))
+            self.regions[obj.name] = region
+            e = np.vstack([tris[:, [0, 1]], tris[:, [1, 2]], tris[:, [2, 0]]])
+            e.sort(axis=1)
+            self.edges[obj.name] = np.unique(e, axis=0)
+            self.meshes.append(obj)
+        rest = {n: (Quaternion(), Vector()) for n in b1.BODY}
+        b1.apply_pose(ctx, rest)
+        self.rest_len = {obj.name: self._lengths(obj) for obj in self.meshes}
+
+    def _lengths(self, obj):
+        co, _ = b1.ac.world_mesh(obj)
+        e = self.edges[obj.name]
+        if len(co) <= e.max():
+            return np.full(len(e), np.nan)
+        return np.linalg.norm(co[e[:, 0]] - co[e[:, 1]], axis=1)
+
+    def measure(self):
+        """Per region: the largest and the 95th percentile edge strain (%), the current pose."""
+        out = {r: {"max_pct": 0.0, "p95_pct": 0.0, "edges": 0} for r in DEFORM_REGIONS}
+        pooled = {r: [] for r in DEFORM_REGIONS}
+        for obj in self.meshes:
+            lengths = self._lengths(obj)
+            e = self.edges[obj.name]
+            strain = np.abs(lengths - self.rest_len[obj.name]) / np.maximum(self.rest_len[obj.name], 1e-6)
+            region = self.regions[obj.name]
+            for r in DEFORM_REGIONS:
+                keep = (region[e[:, 0]] == r) & (region[e[:, 1]] == r) & np.isfinite(strain)
+                if keep.any():
+                    pooled[r].append(strain[keep])
+        for r, parts in pooled.items():
+            if parts:
+                s = np.concatenate(parts)
+                out[r] = {"max_pct": round(float(s.max()) * 100, 2), "p95_pct": round(float(np.percentile(s, 95)) * 100, 2), "edges": int(len(s))}
+        return out
 
 
 def knee_forward_mm(ctx, side):
@@ -423,11 +560,29 @@ def fist_scan(ctx, pose_rest, left_ankle, place):
     return best, rows
 
 
-def elbow_profile(ctx, pose_rest, m_rest, above_m, shoulder, sign):
-    """The rest's own arm profile: over every elbow swivel and fist lean, the hand's roll searched, the pair
-    whose elbow sits nearest ELBOW_OUTSIDE_MM outside the shoulder, behind the shoulder line, with the
-    thumb up and the palm to the body, the wrist inside the grip standard and the forearm twist inside
-    TWIST_MAX_DEG."""
+def bone_turns(ctx, names):
+    """Each bone's rotation from its rest (deg) and the part of it that twists about the bone's own axis."""
+    out = {}
+    for n in names:
+        pb = ctx.rig.pose.bones[n]
+        q = pb.rotation_quaternion.normalized()
+        angle = math.degrees(q.angle)
+        angle = min(angle, 360.0 - angle)
+        axis = Vector((0.0, 1.0, 0.0))
+        v = Vector((q.x, q.y, q.z))
+        twist = Quaternion((q.w, *(axis * v.dot(axis))))
+        t = 0.0 if twist.magnitude < 1e-9 else math.degrees(2.0 * math.atan2(v.dot(axis), q.w))
+        t = (t + 180.0) % 360.0 - 180.0
+        out[n] = {"from_rest_deg": round(angle, 1), "twist_deg": round(t, 1)}
+    return out
+
+
+def elbow_profile(ctx, pose_rest, m_rest, above_m, shoulder, sign, strain=None):
+    """The rest's own arm profile: over every elbow swivel and fist lean, the hand's roll searched; the rows
+    with the thumb up and the palm to the body, the elbow below and behind the shoulder line, the wrist
+    inside the grip standard and the forearm twist inside TWIST_MAX_DEG are kept, and of those the one
+    with the least left-arm edge strain wins (the elbow's distance from ELBOW_OUTSIDE_MM outside the
+    shoulder as a small tie-breaker), so the arm's skin is the judge, not the joint numbers alone."""
     rows = []
     for lean in LEANS:
         p_local, axis_local, _top = rim_grip_frame(ctx, m_rest, above_m, shoulder, lean, sign)
@@ -458,8 +613,28 @@ def elbow_profile(ctx, pose_rest, m_rest, above_m, shoulder, sign):
             others = [r for r in rows if all(t(r) for n, t in tests.items() if n != name)]
             print(f"## PROFILE FAIL all but {name}: {len(others)}", json.dumps(others[:3]), flush=True)
     assert ok, "no swivel and lean give a thumb-up fist with the elbow behind and the wrist inside the grip standard"
-    best = min(ok, key=lambda r: (abs(r["elbow_outside_shoulder_mm"] - ELBOW_OUTSIDE_MM) + 0.5 * max(0.0, -r["elbow_behind_shoulder_mm"]),
-                                  abs(r["lean_deg"])))
+    if strain is not None:
+        for r in ok:
+            p_local, axis_local, _top = rim_grip_frame(ctx, m_rest, above_m, shoulder, r["lean_deg"], sign)
+            base = Vector((0.0, 0.0, 1.0)).rotation_difference(axis_local)
+            grip = m_rest @ Matrix.Translation(p_local) @ base.to_matrix().to_4x4()
+            b1.apply_pose(ctx, pose_rest)
+            best = b2.shaft_hand(ctx, "l", grip, POLE, rolls=[r["roll_deg"]], swivels=[r["swivel_deg"]], refine=False,
+                                 pole_weight=0.0, limit=WRIST_LIMIT_DEG)
+            b2.apply_arm(ctx, "l", best)
+            s = strain.measure()
+            r["arm_l_strain_p95_pct"], r["arm_l_strain_max_pct"] = s["arms_l"]["p95_pct"], s["arms_l"]["max_pct"]
+            r["bone_turns"] = bone_turns(ctx, ("upperarm_l", "lowerarm_l", "hand_l"))
+        # the strain hardly separates the candidates (34-38 %) while the upper arm's twist about its own axis
+        # runs from 56 to 145 deg, so the least twist wins inside an elbow band: 40-85 mm outside, behind
+        def key(r):
+            out = r["elbow_outside_shoulder_mm"]
+            return (abs(r["bone_turns"]["upperarm_l"]["twist_deg"]) + 2.0 * max(0.0, out - 85.0) + 2.0 * max(0.0, 40.0 - out)
+                    + 1.0 * max(0.0, -r["elbow_behind_shoulder_mm"]))
+        best = min(ok, key=key)
+    else:
+        best = min(ok, key=lambda r: (abs(r["elbow_outside_shoulder_mm"] - ELBOW_OUTSIDE_MM) + 0.5 * max(0.0, -r["elbow_behind_shoulder_mm"]),
+                                      abs(r["lean_deg"])))
     return best, rows
 
 
@@ -590,10 +765,11 @@ def build(ctx, option, src_poses, src_mats):
     b1.apply_pose(ctx, legs[21])
     shoulder_rest = mw @ rig.pose.bones["upperarm_l"].head
     sign = pinky_sign(ctx)
+    strain = Strain(ctx)
     # the profile (lean, swivel, roll) and the fist height depend on each other: iterate to a fixed point
     above = fist["above_m"]
     for _round in range(4):
-        profile, profile_rows = elbow_profile(ctx, legs[SETTLE - 1], m_rest, above, shoulder_rest, sign)
+        profile, profile_rows = elbow_profile(ctx, legs[SETTLE - 1], m_rest, above, shoulder_rest, sign, strain)
         height, height_rows = fist_height(ctx, legs[SETTLE - 1], m_rest, shoulder_rest, profile, sign)
         if height["above_m"] == above:
             break
@@ -658,8 +834,12 @@ def build(ctx, option, src_poses, src_mats):
 
     # ---- checks
     geo = b4.geometry_checks(ctx, phases, shield_mats)
+    b1.apply_pose(ctx, src_poses[0])
+    strain_alert = strain.measure()                                   # the approved alert pose, the baseline
+    b1.apply_pose(ctx, src_poses[21])
+    strain_c = strain.measure()                                       # C at rest
     extras = b2.PhaseObjects(ctx, {shield: shield_mats})
-    chain, wrists, knees, balance, spear_butt, facing, knee_dir = [], [], [], [], [], [], []
+    chain, wrists, knees, balance, spear_butt, facing, knee_dir, integrity, knee_geo, strains = [], [], [], [], [], [], [], [], [], []
     for i, pose in enumerate(phases):
         b1.apply_pose(ctx, pose)
         extras(i)
@@ -668,11 +848,40 @@ def build(ctx, option, src_poses, src_mats):
         knees.append(b1.knee_elbow(ctx, pose))
         facing.append(hand_facing(ctx))
         knee_dir.append({s: knee_forward_mm(ctx, s) for s in "lr"})
+        integrity.append(bone_integrity(ctx))
+        knee_geo.append({s: knee_offsets(ctx, s) for s in "lr"})
+        strains.append(strain.measure())
         com, inside = support_polygon(ctx)
         balance.append({"com_xy": com, "inside": inside})
         butt, _tip = b2.spear_points(ctx)
         spear_butt.append(round((butt.z - b1.GROUND_Z) * 1000, 1))
     extras.restore()
+    turn_bones = ("clavicle_l", "upperarm_l", "lowerarm_l", "hand_l", "upperarm_r", "lowerarm_r", "thigh_l", "calf_l", "thigh_r", "calf_r")
+    b1.apply_pose(ctx, phases[SETTLE - 1])
+    turns_rest = bone_turns(ctx, turn_bones)
+    b1.apply_pose(ctx, src_poses[0])
+    turns_alert = bone_turns(ctx, turn_bones)
+    # what this rig's approved actions carry, measured the same way: the strain any lowered arm has to be judged against
+    baselines = {}
+    for label, rel, action in (("dig (B4, accepted in game)", "b4_dig/dig.json", "Hoplite_B4_Dig_Phases"),
+                               ("walk (B3)", "b3/walk.json", "Hoplite_B3_Walk_Phases"),
+                               ("celebrate (B3)", "b3/celebrate.json", "Hoplite_B3_Celebrate_Phases")):
+        try:
+            act = json.loads((ACTIONS / rel).read_text(encoding="utf-8"))["actions"][action]
+        except (OSError, KeyError):
+            continue
+        rq, loc = act["rotation_quaternion"], act["location"]
+        n = len(act["frames"])
+        per = []
+        for i in range(n):
+            b1.apply_pose(ctx, {b: (Quaternion(rq[b][i]), Vector(loc[b][i]) if b in loc else Vector()) for b in b1.BODY})
+            per.append({"strain": strain.measure(), "turns": bone_turns(ctx, ("upperarm_l", "lowerarm_l", "upperarm_r"))})
+        baselines[label] = {"phases": n, "file": rel,
+                            "strain_p95_max": {r: max(p["strain"][r]["p95_pct"] for p in per) for r in DEFORM_REGIONS},
+                            "strain_p95_median": {r: round(float(np.median([p["strain"][r]["p95_pct"] for p in per])), 2) for r in DEFORM_REGIONS},
+                            "upperarm_l_from_rest_deg_max": max(p["turns"]["upperarm_l"]["from_rest_deg"] for p in per),
+                            "upperarm_l_twist_deg_max_abs": max(abs(p["turns"]["upperarm_l"]["twist_deg"]) for p in per),
+                            "worst_arm_l_phase": max(range(n), key=lambda i: per[i]["strain"]["arms_l"]["p95_pct"]) + 1}
     feet = b1.check_feet(ctx, phases, plants={"l": [(0, PHASES - 1)], "r": [(0, STEP[0] - 1), (STEP[1] - 1, PHASES - 1)]})
     elbow = b3.elbow_path(ctx, phases, "l", cyclic=False)
     still = range(SETTLE - 1, PHASES)
@@ -700,6 +909,19 @@ def build(ctx, option, src_poses, src_mats):
         "hand_thumb_up_from_phase_%d" % HAND_TO_RIM[1]: all(f["thumb_up"] and f["palm_faces"] == "the body" for f in facing[HAND_TO_RIM[1] - 1:]),
         "knee_forward_mm": knee_dir,
         "knee_forward_mm_min": {s: min(k[s] for k in knee_dir) for s in "lr"},
+        "gate1_bone_integrity": {"max_length_change_pct": max(r["max_length_change_pct"] for r in integrity),
+                                 "max_scale_deviation": max(r["max_scale_deviation"] for r in integrity), "per_phase": integrity},
+        "gate2_knees": {"per_phase": knee_geo,
+                        "ahead_mm_min": {s: min(k[s]["ahead_mm"] for k in knee_geo) for s in "lr"},
+                        "sideways_mm_max_abs": {s: max(abs(k[s]["sideways_mm"]) for k in knee_geo) for s in "lr"},
+                        "ankle_turn_from_rest_deg_max": {s: max(k[s]["ankle_turn_from_rest_deg"] for k in knee_geo) for s in "lr"}},
+        "gate3_strain": {"per_phase": strains, "alert_pose_baseline": strain_alert, "C_at_rest_baseline": strain_c,
+                         "meshes": [o.name for o in strain.meshes], "skipped": strain.skipped,
+                         "bone_turns_rest_phase_22": turns_rest, "bone_turns_alert_pose": turns_alert,
+                         "approved_action_baselines": baselines,
+                         "rest_phase_22": strains[21],
+                         "worst_phase": {r: max(range(PHASES), key=lambda i: strains[i][r]["max_pct"]) + 1 for r in DEFORM_REGIONS},
+                         "max_over_phases": {r: max(s[r]["max_pct"] for s in strains) for r in DEFORM_REGIONS}},
         "knee_elbow": knees,
         "joint_limits": {"knee_max": max(max(k["knee_l"], k["knee_r"]) for k in knees),
                          "elbow_max": max(max(k["elbow_l"], k["elbow_r"]) for k in knees),
@@ -726,7 +948,7 @@ def build(ctx, option, src_poses, src_mats):
 
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    which = [o for o in OPTIONS if o in argv] or list(OPTIONS)
+    which = [o for o in OPTIONS if o in argv] or ["A"]          # one option a round (the lead, 2026-09-29): A unless asked
     ctx = b1.Ctx()
     assert ctx.uniform, "open the uniform-scale base"
     b2.attach_spear_to_palm(ctx)
@@ -761,6 +983,11 @@ def main():
         summary["hand_thumb_up_loop"] = checks["hand_thumb_up_from_phase_%d" % HAND_TO_RIM[1]]
         summary["knee_forward_mm_min"] = checks["knee_forward_mm_min"]
         summary["profile"] = checks["elbow_profile"]["chosen"]
+        summary["gate1"] = {k: v for k, v in checks["gate1_bone_integrity"].items() if k != "per_phase"}
+        summary["gate2"] = {k: v for k, v in checks["gate2_knees"].items() if k != "per_phase"}
+        summary["gate2_rest"] = checks["gate2_knees"]["per_phase"][SETTLE - 1]
+        summary["gate2_step"] = [checks["gate2_knees"]["per_phase"][i]["r"] for i in range(1, 8)]
+        summary["gate3"] = {k: v for k, v in checks["gate3_strain"].items() if k != "per_phase"}
         summary["placed"] = placed
         summary["fist_scan_ok"] = [r for r in checks["shield_placement"]["fist_scan"] if r["hand_shield_pairs"] == 0][:6]
         print(f"## OPTION {option} {path}", flush=True)

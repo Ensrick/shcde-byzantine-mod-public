@@ -16,6 +16,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
+VERSIONS = ("C", "A")                  # one option this round (the lead, 2026-09-29)
 LABELS = {"C": "C (Sol, packed, not installed)", "A": "D option A", "B": "D option B"}
 SHORT = {"C": "C", "A": "D-A", "B": "D-B"}
 TINT = {"C": (215, 215, 215), "A": (245, 190, 105), "B": (150, 210, 255)}
@@ -128,11 +129,11 @@ def loops(fr):
     for facing, view in ((2, "g2"), (5, "g5")):
         frames = []
         for p, sub in seq:
-            row = row_of([fr.image(v, view, p) for v in ("C", "A", "B")], [(LABELS[v], TINT[v]) for v in ("C", "A", "B")])
+            row = row_of([fr.image(v, view, p) for v in VERSIONS], [(LABELS[v], TINT[v]) for v in VERSIONS])
             frames.append(with_bands(row, f"C | D-A | D-B   game camera, facing {facing} {FACING_NAMES[facing]}   game timing, "
                                           f"{scale_of(fr, view):.0f}x native", f"phase {p}  {sub}"))
         save_gif_fitting(HERE / f"hoplite_rest_C_vs_D_f{facing}.gif", frames, durations(len(seq)))
-    for v in ("A", "B", "C"):
+    for v in VERSIONS:
         frames = [with_bands(fr.image(v, "3q", p), f"{LABELS[v]}  |  3/4 view from his front-left  |  75 ms a phase, phase 32 held",
                              f"phase {p}") for p in range(1, 33)]
         save_gif_fitting(HERE / f"hoplite_rest_{SHORT[v].replace('-', '_')}_3q.gif", frames, durations(32, hold_last_ms=900))
@@ -162,16 +163,16 @@ def sheet(title, subtitle, rows, row_labels, col_labels, path, cell_gap=8):
 
 def arm_sheets(fr):
     views = ["arm_front", "arm_side", "arm_3q", "armx_front", "armx_side", "armx_3q"]
-    rows = [[fr.image(v, view, PROOF_PHASE) for view in views] for v in ("C", "A", "B")]
+    rows = [[fr.image(v, view, PROOF_PHASE) for view in views] for v in VERSIONS]
     sheet(f"The left arm chain at phase {PROOF_PHASE}: C above D-A above D-B",
           "Level cameras: front, true side from his left, three-quarter front-left; then the same three with the shield hidden (diagnostic). Workbench, motion only.",
-          rows, [(LABELS[v], TINT[v]) for v in ("C", "A", "B")],
+          rows, [(LABELS[v], TINT[v]) for v in VERSIONS],
           ["front", "true side (left)", "3/4 front-left", "front, no shield", "side, no shield", "3/4, no shield"],
           HERE / "hoplite_rest_arm_chain.png")
-    rows = [[fr.image(v, "arm_3q", p) for p in TRANSFER_PHASES] for v in ("C", "A", "B")]
+    rows = [[fr.image(v, "arm_3q", p) for p in TRANSFER_PHASES] for v in VERSIONS]
     sheet("The hand's transfer to the rim, phases 5 to 12: C above D-A above D-B",
           "Three-quarter front-left, consecutive phases (75 ms apart in the game). C's elbow jumps between 7 and 8.",
-          rows, [(LABELS[v], TINT[v]) for v in ("C", "A", "B")], [f"phase {p}" for p in TRANSFER_PHASES],
+          rows, [(LABELS[v], TINT[v]) for v in VERSIONS], [f"phase {p}" for p in TRANSFER_PHASES],
           HERE / "hoplite_rest_transfer.png")
 
 
@@ -182,7 +183,7 @@ def hand_proof(fr):
     """Close crops of the left fist on the rim, front and true side, the thumb, index and pinky knuckles ringed."""
     ph = PROOF_PHASE
     tiles, texts = [], []
-    for v in ("A", "B"):
+    for v in [v for v in VERSIONS if v != "C"]:
         for view, where in (("hand_front", "from the front"), ("hand_side", "from his left side"), ("hand_3q", "three-quarter")):
             im = fr.image(v, view, ph)
             d = ImageDraw.Draw(im)
@@ -210,20 +211,40 @@ def hand_proof(fr):
 def figure_sheet(fr):
     views = ["fig_front", "fig_side", "fig_3q", "fig_back"]
     for ph in (12, 22):
-        rows = [[fr.image(v, view, ph) for view in views] for v in ("C", "A", "B")]
-        sheet(f"The whole figure at phase {ph}: C above D-A above D-B",
+        rows = [[fr.image(v, view, ph) for view in views] for v in VERSIONS]
+        sheet(f"The whole figure at phase {ph}: C above D-A",
               "Level cameras: front, true side from his left, three-quarter front-left, back. Workbench, motion only.",
-              rows, [(LABELS[v], TINT[v]) for v in ("C", "A", "B")], ["front", "true side (left)", "3/4 front-left", "back"],
+              rows, [(LABELS[v], TINT[v]) for v in VERSIONS], ["front", "true side (left)", "3/4 front-left", "back"],
               HERE / f"hoplite_rest_figure_p{ph}.png")
+    views = ["figx_front", "figx_side", "figx_3q", "figx_back"]
+    rows = [[fr.image(v, view, 22) for view in views] for v in VERSIONS]
+    sheet("The whole figure at phase 22 with the shield hidden: C above D-A",
+          "The same four cameras, the shield hidden only for this render, so the legs and the left arm are unobstructed. Workbench, motion only.",
+          rows, [(LABELS[v], TINT[v]) for v in VERSIONS], ["front", "true side (left)", "3/4 front-left", "back"],
+          HERE / "hoplite_rest_figure_p22_no_shield.png")
+    # the same rig's approved dig beside D: what its skinning does under a big left-arm move
+    if (fr.root / "DIG").exists():
+        rows = [[fr.image("A", view, 22) for view in views]] + [[fr.image("DIG", view, p) for view in views] for p in (4, 8, 12)]
+        labels = [("D option A, phase 22", TINT["A"])] + [(f"dig (approved, in the game), phase {p}", (200, 200, 200)) for p in (4, 8, 12)]
+        sheet("Skinning reference: D-A's rest against the approved dig, shield hidden",
+              "The same rig, the same skinning, the same cameras. The dig is in the game since 2026-09-27 and the author accepted it; "
+              "its left arm turns as far from the rig's rest as D's does.",
+              rows, labels, ["front", "true side (left)", "3/4 front-left", "back"], HERE / "hoplite_rest_skinning_reference.png")
+        aviews = ["armx_front", "armx_side", "armx_3q"]
+        rows = [[fr.image("A", view, 22) for view in aviews]] + [[fr.image("DIG", view, p) for view in aviews] for p in (4, 8, 12)]
+        sheet("Skinning reference, the left arm close: D-A's rest against the approved dig, shield hidden",
+              "Level cameras on the left arm: front, true side from his left, three-quarter front-left.",
+              rows, labels, ["front, no shield", "side, no shield", "3/4, no shield"], HERE / "hoplite_rest_skinning_reference_arm.png")
 
 
 def step_sheet(fr):
     """The right foot's step, phases 1-9, from the game camera at facing 2 and from the three-quarter."""
-    rows = [[fr.image(v, view, p) for p in STEP_PHASES] for view in ("g2", "3q") for v in ("A", "B")]
-    labels = [(f"{LABELS[v]}, {name}", TINT[v]) for name in ("game camera, facing 2", "three-quarter") for v in ("A", "B")]
+    ds = [v for v in VERSIONS if v != "C"]
+    rows = [[fr.image(v, view, p) for p in STEP_PHASES] for view in ("g2", "3q") for v in ds]
+    labels = [(f"{LABELS[v]}, {name}", TINT[v]) for name in ("game camera, facing 2", "three-quarter") for v in ds]
     sheet("The step into the stance, phases 1 to 9, consecutive (75 ms apart in the game)",
-          "The right (rear) foot: heel off at 3, swings 4-6, heel strike at 7, flat at 8; the left foot stays planted. D-A above D-B, "
-          "the game camera at facing 2 then the three-quarter view.",
+          "The right (rear) foot: heel off at 3, swings 4-6, heel strike at 7, flat at 8; the left foot stays planted. "
+          "The game camera at facing 2, then the three-quarter view.",
           rows, labels, [f"phase {p}" for p in STEP_PHASES], HERE / "hoplite_rest_step.png")
 
 
@@ -237,7 +258,7 @@ def dashed_v(d, x, y0, y1, fill, dash=8):
 def side_proof(fr):
     ph = PROOF_PHASE
     tiles, texts = [], []
-    for v in ("C", "A", "B"):
+    for v in VERSIONS:
         im = fr.image(v, "arm_side", ph)
         d = ImageDraw.Draw(im)
         s = fr.marks(v, "arm_side", ph)
@@ -261,7 +282,7 @@ def side_proof(fr):
 def heels_proof(fr):
     ph = HEEL_PHASE
     tiles, texts = [], []
-    for v in ("C", "A", "B"):
+    for v in VERSIONS:
         im = fr.image(v, "g2", ph)
         d = ImageDraw.Draw(im)
         s = fr.marks(v, "g2", ph)
@@ -309,7 +330,7 @@ def strips(fr):
         title_h, head_h = 28 + 8 * scale, 18 + 6 * scale
         big, small = font(14 + 4 * scale), font(10 + 3 * scale)
         block_w = label_w + len(STRIP_PHASES) * (cw + pad)
-        rows = max(3 * len(b) for b in blocks)
+        rows = max(len(VERSIONS) * len(b) for b in blocks)
         title = (f"Hoplite rest, all eight facings: C above D-A above D-B, the game camera at native scale, {scale}x nearest "
                  f"neighbour, phases {', '.join(str(p) for p in STRIP_PHASES)} (Workbench renders, not sprites)")
         width = max(len(blocks) * block_w + (len(blocks) - 1) * 10 * scale, int(big.getlength(title)) + 16)
@@ -322,7 +343,7 @@ def strips(fr):
                 d.text((x0 + label_w + ci * (cw + pad) + 4, title_h + 2), f"phase {p}", font=small, fill=(240, 194, 100))
             for ri, facing in enumerate(facings):
                 for vi, v in enumerate(("C", "A", "B")):
-                    y = title_h + head_h + (3 * ri + vi) * (ch + pad)
+                    y = title_h + head_h + (len(VERSIONS) * ri + vi) * (ch + pad)
                     d.text((x0 + 6, y + 6), f"facing {facing} {FACING_NAMES[facing]}", font=small, fill=(235, 235, 235))
                     d.text((x0 + 6, y + 10 + 12 + 3 * scale), SHORT[v], font=small, fill=TINT[v])
                     for ci, p in enumerate(STRIP_PHASES):
