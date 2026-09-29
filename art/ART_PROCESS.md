@@ -175,7 +175,11 @@ Send only what changed in this round, in files small enough to open on a phone.
   or elbow where it was and deforms the mesh (the Hoplite rest, round 2, 2026-09-29: "It's like the
   foot moved, but the Knee is still hanging out where it was"). Pose legs and arms through the
   chain with the pole following, rotations only. Before any review: every deform bone keeps its rest
-  length and scale, knees and elbows bend the right way, and limb mesh strain stays under 2%.
+  length and scale, knees and elbows bend the right way, hand mesh strain stays under 2%, and leg
+  and arm strain is no worse than the rig's approved actions (the Hoplite's dig runs to 30% on
+  the arm because its rest pose is the shield carry), shown beside an approved action for the
+  visual call. Solve limbs from the rest bones with the joint as a pure hinge: minimal rotations
+  from another pose leave the bone roll uncontrolled and twist the skin at the knee (round 3).
 - **The lead checks the whole figure**, front and true side at the held pose, not only the proof
   crops. The round-2 crops passed while the legs were wrong.
 - **Scale:** scale models uniformly. A height-only scale stretched rigid props, turning a 2.86 m
