@@ -130,7 +130,7 @@ def loops(fr):
         frames = []
         for p, sub in seq:
             row = row_of([fr.image(v, view, p) for v in VERSIONS], [(LABELS[v], TINT[v]) for v in VERSIONS])
-            frames.append(with_bands(row, f"C | D-A | D-B   game camera, facing {facing} {FACING_NAMES[facing]}   game timing, "
+            frames.append(with_bands(row, f"C | D-A   game camera, facing {facing} {FACING_NAMES[facing]}   game timing, "
                                           f"{scale_of(fr, view):.0f}x native", f"phase {p}  {sub}"))
         save_gif_fitting(HERE / f"hoplite_rest_C_vs_D_f{facing}.gif", frames, durations(len(seq)))
     for v in VERSIONS:
@@ -164,14 +164,14 @@ def sheet(title, subtitle, rows, row_labels, col_labels, path, cell_gap=8):
 def arm_sheets(fr):
     views = ["arm_front", "arm_side", "arm_3q", "armx_front", "armx_side", "armx_3q"]
     rows = [[fr.image(v, view, PROOF_PHASE) for view in views] for v in VERSIONS]
-    sheet(f"The left arm chain at phase {PROOF_PHASE}: C above D-A above D-B",
+    sheet(f"The left arm chain at phase {PROOF_PHASE}: C above D-A",
           "Level cameras: front, true side from his left, three-quarter front-left; then the same three with the shield hidden (diagnostic). Workbench, motion only.",
           rows, [(LABELS[v], TINT[v]) for v in VERSIONS],
           ["front", "true side (left)", "3/4 front-left", "front, no shield", "side, no shield", "3/4, no shield"],
           HERE / "hoplite_rest_arm_chain.png")
     rows = [[fr.image(v, "arm_3q", p) for p in TRANSFER_PHASES] for v in VERSIONS]
-    sheet("The hand's transfer to the rim, phases 5 to 12: C above D-A above D-B",
-          "Three-quarter front-left, consecutive phases (75 ms apart in the game). C's elbow jumps between 7 and 8.",
+    sheet("The hand's move onto the rim, phases 5 to 12: C above D-A",
+          "Three-quarter front-left, consecutive phases (75 ms apart in the game). C's elbow jumps between 7 and 8; D's hand rises over the rim and comes down onto it.",
           rows, [(LABELS[v], TINT[v]) for v in VERSIONS], [f"phase {p}" for p in TRANSFER_PHASES],
           HERE / "hoplite_rest_transfer.png")
 
@@ -331,7 +331,7 @@ def strips(fr):
         big, small = font(14 + 4 * scale), font(10 + 3 * scale)
         block_w = label_w + len(STRIP_PHASES) * (cw + pad)
         rows = max(len(VERSIONS) * len(b) for b in blocks)
-        title = (f"Hoplite rest, all eight facings: C above D-A above D-B, the game camera at native scale, {scale}x nearest "
+        title = (f"Hoplite rest, all eight facings: C above D-A, the game camera at native scale, {scale}x nearest "
                  f"neighbour, phases {', '.join(str(p) for p in STRIP_PHASES)} (Workbench renders, not sprites)")
         width = max(len(blocks) * block_w + (len(blocks) - 1) * 10 * scale, int(big.getlength(title)) + 16)
         out = Image.new("RGB", (width, title_h + head_h + rows * (ch + pad) + pad), (24, 25, 27))
