@@ -171,6 +171,13 @@ Send only what changed in this round, in files small enough to open on a phone.
   - Use a mesh fine enough that it cannot cut through a pole.
 - **Deaths and lying frames:** check gear against the body on the ground. Skirts, straps and
   quivers are the usual offenders.
+- **Move a chain, not a bone.** Moving a foot or a hand without solving its chain leaves the knee
+  or elbow where it was and deforms the mesh (the Hoplite rest, round 2, 2026-09-29: "It's like the
+  foot moved, but the Knee is still hanging out where it was"). Pose legs and arms through the
+  chain with the pole following, rotations only. Before any review: every deform bone keeps its rest
+  length and scale, knees and elbows bend the right way, and limb mesh strain stays under 2%.
+- **The lead checks the whole figure**, front and true side at the held pose, not only the proof
+  crops. The round-2 crops passed while the legs were wrong.
 - **Scale:** scale models uniformly. A height-only scale stretched rigid props, turning a 2.86 m
   spear into 3.17 m.
 
