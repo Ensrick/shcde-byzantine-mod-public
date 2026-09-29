@@ -1,0 +1,298 @@
+"""Assemble the round-2 Hoplite rest review package: Sol's candidate C against candidate D (options A and B).
+
+  py -3 make_package.py --frames DIR      DIR holds render_review.py's frames and metrics.json
+
+Outputs beside this script: the game-camera loops (facings 2 and 5, C | A | B, game timing), the
+three-quarter clips, the arm-chain sheet (with the shield-hidden diagnostic views), the hand-transfer
+strip, the true-side proof (wrist and elbow), the facing-2 proof (heels), and the 1x/4x strips.
+Every input is read only.
+"""
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+LABELS = {"C": "C (Sol, packed, not installed)", "A": "D option A", "B": "D option B"}
+SHORT = {"C": "C", "A": "D-A", "B": "D-B"}
+TINT = {"C": (215, 215, 215), "A": (245, 190, 105), "B": (150, 210, 255)}
+FACING_NAMES = ("right-back", "right", "right-front", "front", "left-front", "left", "left-back", "back")
+STRIP_PHASES = (1, 6, 8, 12, 22, 32)
+TRANSFER_PHASES = (5, 6, 7, 8, 9, 10, 11, 12)
+PROOF_PHASE = 22
+HEEL_PHASE = 12
+BG = (58, 60, 63)
+GIF_LIMIT = 4.5e6
+
+
+def font(size):
+    try:
+        return ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", size)
+    except OSError:
+        return ImageFont.load_default()
+
+
+def game_sequence():
+    """(phase, sub-state) per 75 ms entry, CARRIER_PIKEMAN.md 'Sit down and rest': sit down from entry 2
+    (phase 3), rest A, rest B, stand up 12..1; phases 1-2 appear only at the end of stand up."""
+    sit = list(range(3, 16)) + [14, 13, 12]
+    rest_a = list(range(12, 18)) + [17, 17] + list(range(18, 28)) + [27] * 3 + list(range(28, 33)) + [32] * 34
+    rest_b = (list(range(12, 23)) + [22] * 6 + list(range(23, 27)) + list(range(28, 33))
+              + list(range(12, 18)) + [17] * 5 + list(range(18, 27)) + list(range(28, 33)) + [32]
+              + [12, 12, 12] + list(range(13, 28)) + [27] * 3 + list(range(28, 33)))
+    stand = list(range(12, 0, -1))
+    assert (len(sit), len(rest_a), len(rest_b), len(stand)) == (16, 60, 78, 12)
+    return ([(p, "sit down") for p in sit] + [(p, "rest A") for p in rest_a]
+            + [(p, "rest B") for p in rest_b] + [(p, "stand up") for p in stand])
+
+
+def durations(n, hold_last_ms=None):
+    out = [80 if i % 2 == 0 else 70 for i in range(n)]      # 75 ms an entry; GIF delays are whole centiseconds
+    if hold_last_ms:
+        out[-1] = hold_last_ms
+    return out
+
+
+def with_bands(image, header, footer, footer_h=26):
+    f16 = font(16)
+    lines = [header] if f16.getlength(header) + 12 <= image.width else [s.strip() for s in header.split("|")]
+    header_h = 10 + 20 * len(lines)
+    width = max(image.width, max(int(f16.getlength(line)) for line in lines) + 12)
+    out = Image.new("RGB", (width, image.height + header_h + footer_h), BG)
+    out.paste(image.convert("RGB"), ((width - image.width) // 2, header_h))
+    d = ImageDraw.Draw(out)
+    for i, line in enumerate(lines):
+        d.text((6, 6 + 20 * i), line, font=f16, fill=(255, 255, 255))
+    d.text((6, image.height + header_h + 4), footer, font=font(15), fill=(200, 200, 200))
+    return out
+
+
+def save_gif(path, frames_rgb, delays):
+    picks = frames_rgb[:: max(1, len(frames_rgb) // 8)][:8]
+    montage = Image.new("RGB", (picks[0].width * len(picks), picks[0].height))
+    for i, f in enumerate(picks):
+        montage.paste(f, (i * f.width, 0))
+    palette = montage.quantize(colors=255, method=Image.Quantize.MEDIANCUT)
+    pal = [f.quantize(palette=palette, dither=Image.Dither.NONE) for f in frames_rgb]
+    pal[0].save(path, save_all=True, append_images=pal[1:], duration=list(delays), loop=0, optimize=False)
+    size = path.stat().st_size
+    print(f"{path.name}: {len(pal)} frames, {pal[0].width}x{pal[0].height}, {size / 1e6:.2f} MB")
+    return size
+
+
+def save_gif_fitting(path, frames_rgb, delays):
+    size = save_gif(path, frames_rgb, delays)
+    while size > GIF_LIMIT:
+        w, h = frames_rgb[0].size
+        frames_rgb = [f.resize((int(w * 0.8), int(h * 0.8)), Image.Resampling.LANCZOS) for f in frames_rgb]
+        size = save_gif(path, frames_rgb, delays)
+
+
+class Frames:
+    def __init__(self, root):
+        self.root = root
+        self.metrics = json.loads((root / "metrics.json").read_text(encoding="utf-8"))
+
+    def image(self, version, view, phase):
+        return Image.open(self.root / version / f"{view}_{phase:02d}.png").convert("RGB")
+
+    def marks(self, version, view, phase):
+        return self.metrics["versions"][version]["screen"][view][str(phase)]
+
+    def numbers(self, version, phase):
+        return self.metrics["versions"][version]["phases"][phase - 1]
+
+
+def row_of(images, labels, gap=10, label_h=22):
+    w = sum(im.width for im in images) + gap * (len(images) - 1)
+    h = max(im.height for im in images) + label_h
+    out = Image.new("RGB", (w, h), BG)
+    d = ImageDraw.Draw(out)
+    x = 0
+    for im, (text, fill) in zip(images, labels):
+        out.paste(im, (x, label_h))
+        d.text((x + 4, 3), text, font=font(15), fill=fill)
+        x += im.width + gap
+    return out
+
+
+def scale_of(fr, view):
+    return fr.metrics["views"][view]["ppm"] / fr.metrics["native_ppm"]
+
+
+def loops(fr):
+    seq = game_sequence()
+    for facing, view in ((2, "g2"), (5, "g5")):
+        frames = []
+        for p, sub in seq:
+            row = row_of([fr.image(v, view, p) for v in ("C", "A", "B")], [(LABELS[v], TINT[v]) for v in ("C", "A", "B")])
+            frames.append(with_bands(row, f"C | D-A | D-B   game camera, facing {facing} {FACING_NAMES[facing]}   game timing, "
+                                          f"{scale_of(fr, view):.0f}x native", f"phase {p}  {sub}"))
+        save_gif_fitting(HERE / f"hoplite_rest_C_vs_D_f{facing}.gif", frames, durations(len(seq)))
+    for v in ("A", "B", "C"):
+        frames = [with_bands(fr.image(v, "3q", p), f"{LABELS[v]}  |  3/4 view from his front-left  |  75 ms a phase, phase 32 held",
+                             f"phase {p}") for p in range(1, 33)]
+        save_gif_fitting(HERE / f"hoplite_rest_{SHORT[v].replace('-', '_')}_3q.gif", frames, durations(32, hold_last_ms=900))
+
+
+def sheet(title, subtitle, rows, row_labels, col_labels, path, cell_gap=8):
+    """rows: list of lists of RGB images (equal count per row); labels drawn left and above."""
+    cw = max(im.width for r in rows for im in r)
+    ch = max(im.height for r in rows for im in r)
+    label_w, top = 150, 78
+    W = label_w + len(rows[0]) * (cw + cell_gap) + 8
+    H = top + len(rows) * (ch + cell_gap) + 8
+    out = Image.new("RGB", (W, H), (24, 25, 27))
+    d = ImageDraw.Draw(out)
+    d.text((8, 6), title, font=font(20), fill=(255, 255, 255))
+    d.text((8, 34), subtitle, font=font(14), fill=(200, 200, 200))
+    for ci, text in enumerate(col_labels):
+        d.text((label_w + ci * (cw + cell_gap) + 4, top - 22), text, font=font(14), fill=(240, 194, 100))
+    for ri, (row, (label, fill)) in enumerate(zip(rows, row_labels)):
+        y = top + ri * (ch + cell_gap)
+        d.text((8, y + 6), label, font=font(15), fill=fill)
+        for ci, im in enumerate(row):
+            out.paste(im, (label_w + ci * (cw + cell_gap) + (cw - im.width) // 2, y + (ch - im.height) // 2))
+    out.save(path)
+    print(f"{path.name}: {out.width}x{out.height}, {path.stat().st_size / 1e6:.2f} MB")
+
+
+def arm_sheets(fr):
+    views = ["arm_front", "arm_side", "arm_3q", "armx_front", "armx_side", "armx_3q"]
+    rows = [[fr.image(v, view, PROOF_PHASE) for view in views] for v in ("C", "A", "B")]
+    sheet(f"The left arm chain at phase {PROOF_PHASE}: C above D-A above D-B",
+          "Level cameras: front, true side from his left, three-quarter front-left; then the same three with the shield hidden (diagnostic). Workbench, motion only.",
+          rows, [(LABELS[v], TINT[v]) for v in ("C", "A", "B")],
+          ["front", "true side (left)", "3/4 front-left", "front, no shield", "side, no shield", "3/4, no shield"],
+          HERE / "hoplite_rest_arm_chain.png")
+    rows = [[fr.image(v, "arm_3q", p) for p in TRANSFER_PHASES] for v in ("C", "A", "B")]
+    sheet("The hand's transfer to the rim, phases 5 to 12: C above D-A above D-B",
+          "Three-quarter front-left, consecutive phases (75 ms apart in the game). C's elbow jumps between 7 and 8.",
+          rows, [(LABELS[v], TINT[v]) for v in ("C", "A", "B")], [f"phase {p}" for p in TRANSFER_PHASES],
+          HERE / "hoplite_rest_transfer.png")
+
+
+def dashed_v(d, x, y0, y1, fill, dash=8):
+    y = y0
+    while y < y1:
+        d.line([(x, y), (x, min(y + dash, y1))], fill=fill, width=2)
+        y += 2 * dash
+
+
+def side_proof(fr):
+    ph = PROOF_PHASE
+    tiles, texts = [], []
+    for v in ("C", "A", "B"):
+        im = fr.image(v, "arm_side", ph)
+        d = ImageDraw.Draw(im)
+        s = fr.marks(v, "arm_side", ph)
+        for key, col in (("shoulder", (255, 255, 255)), ("elbow", (255, 150, 60)), ("wrist", (120, 220, 255))):
+            x, y = s[key]
+            d.ellipse([x - 6, y - 6, x + 6, y + 6], outline=col, width=3)
+        d.line([tuple(s["shoulder"]), tuple(s["elbow"]), tuple(s["wrist"])], fill=(255, 255, 255), width=1)
+        d.line([(0, s["shoulder"][1]), (im.width, s["shoulder"][1])], fill=(140, 140, 140), width=1)
+        n = fr.numbers(v, ph)
+        tiles.append(im)
+        texts.append([(LABELS[v], TINT[v]),
+                      (f"elbow {n['elbow_below_shoulder_mm']:.0f} mm below the shoulder line", (255, 255, 255)),
+                      (f"elbow {n['elbow_outside_shoulder_mm']:.0f} mm outside the shoulder", (255, 255, 255)),
+                      (f"wrist bend {n['wrist_bend_l_deg']:.1f} deg (grip standard 8)", (255, 255, 255)),
+                      (f"elbow bend {n['elbow_bend_l_deg']:.0f} deg", (255, 255, 255))])
+    compose_proof(tiles, texts, f"Proof frame, true side at phase {ph}: the wrist and the elbow",
+                  "White ring: shoulder. Orange: elbow. Blue: wrist. Grey line: the shoulder's height. Workbench, motion only.",
+                  HERE / "hoplite_rest_side_proof.png")
+
+
+def heels_proof(fr):
+    ph = HEEL_PHASE
+    tiles, texts = [], []
+    for v in ("C", "A", "B"):
+        im = fr.image(v, "g2", ph)
+        d = ImageDraw.Draw(im)
+        s = fr.marks(v, "g2", ph)
+        for key, col in (("heel_l", (255, 255, 255)), ("heel_r", (255, 150, 60)), ("ball_l", (255, 255, 255)), ("ball_r", (255, 150, 60))):
+            x, y = s[key]
+            d.ellipse([x - 5, y - 5, x + 5, y + 5], outline=col, width=2)
+        d.line([tuple(s["heel_l"]), tuple(s["ball_l"])], fill=(255, 255, 255), width=1)
+        d.line([tuple(s["heel_r"]), tuple(s["ball_r"])], fill=(255, 150, 60), width=1)
+        n = fr.numbers(v, ph)
+        hl, hr = n["heel_l"], n["heel_r"]
+        tiles.append(im)
+        texts.append([(LABELS[v], TINT[v]),
+                      (f"heels {abs(hl[0] - hr[0]) * 100:.0f} cm apart sideways", (255, 255, 255)),
+                      (f"left heel {(hr[1] - hl[1]) * 100:.0f} cm ahead of the right", (255, 255, 255)),
+                      (f"heel to heel {math.hypot(hl[0] - hr[0], hl[1] - hr[1]) * 100:.0f} cm", (255, 255, 255))])
+    compose_proof(tiles, texts, f"Proof frame, the game camera at facing 2 (the one the author looked at), phase {ph}: the heels",
+                  f"White: left foot (heel to ball). Orange: right foot. {scale_of(fr, 'g2'):.0f}x the native scale.",
+                  HERE / "hoplite_rest_heels_proof.png")
+
+
+def compose_proof(tiles, texts, title, subtitle, path):
+    col_w = max(max(t.width for t in tiles) + 16, 330)
+    th = max(t.height for t in tiles)
+    lines = max(len(t) for t in texts)
+    text_h = lines * 19 + 14
+    top = 62
+    out = Image.new("RGB", (len(tiles) * (col_w + 8) + 8, top + th + text_h + 8), (24, 25, 27))
+    d = ImageDraw.Draw(out)
+    d.text((8, 6), title, font=font(20), fill=(255, 255, 255))
+    d.text((8, 34), subtitle, font=font(14), fill=(200, 200, 200))
+    for i, (tile, text) in enumerate(zip(tiles, texts)):
+        x = 8 + i * (col_w + 8)
+        out.paste(tile, (x + (col_w - tile.width) // 2, top))
+        for li, (line, fill) in enumerate(text):
+            d.text((x + 4, top + th + 8 + li * 19), line, font=font(14), fill=fill)
+    out.save(path)
+    print(f"{path.name}: {out.width}x{out.height}, {path.stat().st_size / 1e6:.2f} MB")
+
+
+def strips(fr):
+    size = fr.metrics["views"]["n_g0"]["size"]
+    for scale, blocks, name in ((1, [range(8)], "hoplite_rest_strip_1x.png"), (4, [range(0, 4), range(4, 8)], "hoplite_rest_strip_4x.png")):
+        cw, ch = size[0] * scale + 2, size[1] * scale + 2
+        pad, label_w = 3 * scale, 100 + 60 * scale
+        title_h, head_h = 28 + 8 * scale, 18 + 6 * scale
+        big, small = font(14 + 4 * scale), font(10 + 3 * scale)
+        block_w = label_w + len(STRIP_PHASES) * (cw + pad)
+        rows = max(3 * len(b) for b in blocks)
+        title = (f"Hoplite rest, all eight facings: C above D-A above D-B, the game camera at native scale, {scale}x nearest "
+                 f"neighbour, phases {', '.join(str(p) for p in STRIP_PHASES)} (Workbench renders, not sprites)")
+        width = max(len(blocks) * block_w + (len(blocks) - 1) * 10 * scale, int(big.getlength(title)) + 16)
+        out = Image.new("RGB", (width, title_h + head_h + rows * (ch + pad) + pad), (24, 25, 27))
+        d = ImageDraw.Draw(out)
+        d.text((8, 6), title, font=big, fill=(255, 255, 255))
+        for bi, facings in enumerate(blocks):
+            x0 = bi * (block_w + 10 * scale)
+            for ci, p in enumerate(STRIP_PHASES):
+                d.text((x0 + label_w + ci * (cw + pad) + 4, title_h + 2), f"phase {p}", font=small, fill=(240, 194, 100))
+            for ri, facing in enumerate(facings):
+                for vi, v in enumerate(("C", "A", "B")):
+                    y = title_h + head_h + (3 * ri + vi) * (ch + pad)
+                    d.text((x0 + 6, y + 6), f"facing {facing} {FACING_NAMES[facing]}", font=small, fill=(235, 235, 235))
+                    d.text((x0 + 6, y + 10 + 12 + 3 * scale), SHORT[v], font=small, fill=TINT[v])
+                    for ci, p in enumerate(STRIP_PHASES):
+                        im = fr.image(v, f"n_g{facing}", p)
+                        if scale != 1:
+                            im = im.resize((im.width * scale, im.height * scale), Image.Resampling.NEAREST)
+                        out.paste(im, (x0 + label_w + ci * (cw + pad) + 1, y + 1))
+        out.save(HERE / name)
+        print(f"{name}: {out.width}x{out.height}, {(HERE / name).stat().st_size / 1e6:.2f} MB")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--frames", type=Path, required=True)
+    parser.add_argument("--only", nargs="*", default=None)
+    args = parser.parse_args()
+    fr = Frames(args.frames.resolve())
+    steps = {"loops": loops, "arm": arm_sheets, "side": side_proof, "heels": heels_proof, "strips": strips}
+    for name, fn in steps.items():
+        if not args.only or name in args.only:
+            fn(fr)
+
+
+if __name__ == "__main__":
+    main()
