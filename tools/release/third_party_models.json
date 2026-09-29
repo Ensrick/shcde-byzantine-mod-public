@@ -152,6 +152,51 @@
       "changes": "Our changes to mayconcorreia67's helmet:",
       "note": "The Varangian's helmet on all three loadouts, worn with nordwar's armour (sidecar key varangian_helmet; import_helmet.py and prepare_helmet.py). The author (2026-09-27): 'I am downloading the blend file for the helmet, and I would like that helmet I downlaoded'. File helmet.blend (663,531,533 bytes, SHA-256 331c9e25...4ac728), Zone.Identifier HostUrl secure-files.cgtrader.com/uploads/files/5504959/helmet.blend. Licence verified by the lead from the page in Firefox's cache (2026-09-27 13:15, entry E67567248236F37576DB2F96DB3828B8FDA4B0AE): 'Medieval Helmet Free 3D model Royalty Free License (no AI) Created by mayconcorreia67', its JSON 'license' https://www.cgtrader.com/pages/terms-and-conditions#royalty-free-license, and the designer link /designers/mayconcorreia67. Credited with its changes list in CREDITS.md. Its renders ship only after the author's OK on review/armour_review_sheet.png and the full re-render."
     },
+    "naminoff_horse": {
+      "title": "\"Armored Horse\" by naminoff (Sketchfab)",
+      "licence": "CC Attribution (CC BY)",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [["\"Armored Horse\"", "naminoff", "CC Attribution (CC BY)"]],
+      "changes": "Our changes to naminoff's horse:",
+      "note": "The Border Rider's horse body for Sol's in-progress Border Rider (art/horse/candidates/armored_horse_binding). Sketchfab model 98c3f1c40a6b422dba76bf5403e0a3d8: the public API (read by release, 2026-09-29) gives 'Armored Horse' by naminoff, license 'CC Attribution' (slug by). In no tester build: dev.2 and dev.3 ship 9bf4fc0's Border Rider, which predates the binding (fbb49a3). Its renders ship only after their review in approved_art.json."
+    },
+    "monsoon_helmet_mask": {
+      "title": "\"Helmet Mask\" by Monsoon Guy (Sketchfab)",
+      "licence": "Sketchfab Free Standard",
+      "status": "verified",
+      "prepared": [],
+      "creditsRows": [["\"Helmet Mask\"", "Monsoon Guy", "Sketchfab Free Standard"]],
+      "changes": "Our changes to Monsoon Guy's helmet:",
+      "note": "The Byzantine Lord's gold helmet and face mask (art/lord; its download sits in art/lord/out/helmet_mask_source, and pack_atlas.py records it as helmetModel). Sketchfab model df1a0f98d4424202b609f3b96c6e4edd: the public API (read by release, 2026-09-29) gives 'Helmet Mask' by jawad.abedin, display name Monsoon Guy, license 'Free Standard' (slug free-st). The Lord is in no tester build. Its renders ship only after their review in approved_art.json."
+    },
+    "kenchoo_horse": {
+      "title": "\"Horse\" by kenchoo (Sketchfab)",
+      "licence": "CC BY-NC-SA",
+      "status": "unapproved",
+      "prepared": ["art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend"],
+      "creditsRows": [["\"Horse\"", "kenchoo", "CC BY-NC-SA"]],
+      "changes": "Our changes to kenchoo's horse:",
+      "note": "The horse of ByzantineUnits 0.1.27's Cataphract (art/cataphract/b3/KENCHOO_CANDIDATE.md; cat_horse.py loads its body from the ignored proof blend above). Sketchfab model 86d47bdcd5ab41238ba44547e4d21f9c: the public API (read by release, 2026-09-29) gives 'Horse' by kenchoo, license 'CC Attribution-NonCommercial-ShareAlike' (slug by-nc-sa). Unapproved until the author clears its NonCommercial and ShareAlike terms (the lead, 2026-09-28); ShareAlike would cover frames that also show the CGTrader Royalty Free ornate mace. The Cataphract atlases' sources.json do not record it as gear, so their review must list it. Tester builds pin dev.2's Cataphract instead (pins.json)."
+    },
+    "sid_ahearne_basemesh": {
+      "title": "\"Horse basemesh\" by Sid Ahearne (Sketchfab)",
+      "licence": "CC BY",
+      "status": "unapproved",
+      "prepared": [],
+      "creditsRows": [["\"Horse basemesh\"", "Sid Ahearne", "CC BY"]],
+      "changes": null,
+      "note": "Credited because kenchoo's model page names this basemesh under its horse; never downloaded or used by us directly (art/horse/candidates/kenchoo_body/README.md). Sketchfab model 0ef074acfc834c769a6ec37d6a4be1b9: the public API (read by release, 2026-09-29) gives 'Horse basemesh' by SidAhearne, display name Sid Ahearne, license 'CC Attribution' (slug by). Unapproved with kenchoo_horse: it ships only if that does."
+    },
+    "den4ikk669_warrior": {
+      "title": "\"Warrior medieval knight holding shield and sword\" by den4ikk669 (CGTrader, item 3724786)",
+      "licence": "CGTrader Royalty Free License (No AI)",
+      "status": "unverified",
+      "prepared": ["art/border_rider_warrior/_source/prepared/warrior.blend"],
+      "creditsRows": [["\"Warrior medieval knight holding shield and sword\"", "den4ikk669", "CGTrader Royalty Free License (No AI)"]],
+      "changes": "Our changes to den4ikk669's Warrior:",
+      "note": "The Border Rider's Warrior outfit without its spear and shield (art/border_rider_warrior, sidecar key den4ikk669_warrior), for now a render-time preview override for Sol. The licence is as CREDITS.md records it; release has not read the item page (CGTrader answers scripted reads with a bot check), so it stays unverified until page or download evidence is recorded here."
+    },
     "sword": {
       "title": "\"High Quality Viking Sword\" (CGTrader item 650381)",
       "licence": "not confirmed",
