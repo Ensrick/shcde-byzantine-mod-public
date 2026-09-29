@@ -175,6 +175,58 @@ def arm_sheets(fr):
           HERE / "hoplite_rest_transfer.png")
 
 
+STEP_PHASES = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+
+
+def hand_proof(fr):
+    """Close crops of the left fist on the rim, front and true side, the thumb, index and pinky knuckles ringed."""
+    ph = PROOF_PHASE
+    tiles, texts = [], []
+    for v in ("A", "B"):
+        for view, where in (("hand_front", "from the front"), ("hand_side", "from his left side"), ("hand_3q", "three-quarter")):
+            im = fr.image(v, view, ph)
+            d = ImageDraw.Draw(im)
+            s = fr.marks(v, view, ph)
+            for key, col, label, rad in (("thumb", (255, 230, 60), "thumb base", 8), ("thumb_tip", (255, 230, 60), "thumb tip", 5),
+                                         ("index", (255, 255, 255), "index knuckle", 7), ("pinky", (255, 150, 60), "pinky knuckle", 7),
+                                         ("wrist", (120, 220, 255), "wrist", 7)):
+                x, y = s[key]
+                d.ellipse([x - rad, y - rad, x + rad, y + rad], outline=col, width=3)
+                d.text((x + rad + 3, y - 8), label, font=font(14), fill=col)
+            n = fr.numbers(v, ph)
+            tiles.append(im)
+            texts.append([(f"{LABELS[v]}, {where}", TINT[v]),
+                          (f"thumb base {n['thumb_base_above_pinky_mm']:.0f} mm above the pinky knuckle", (255, 255, 255)),
+                          (f"index knuckle {n['index_above_pinky_mm']:.0f} mm above the pinky's", (255, 255, 255)),
+                          (f"palm faces {n['palm_faces']} ({n['palm_toward_body']:+.2f} toward it)", (255, 255, 255)),
+                          ("the back of the hand faces outward" if n["palm_faces"] == "the body" else "the back of the hand faces the body",
+                           (255, 255, 255)),
+                          (f"wrist bend {n['wrist_bend_l_deg']:.1f} deg", (255, 255, 255))])
+    compose_proof(tiles, texts, f"Proof frame, the left hand on the rim at phase {ph}: thumb on top, palm to the body",
+                  "Yellow: the thumb's base (large) and tip (small; in this fist the thumb folds down over the fingers). White: index knuckle. "
+                  "Orange: pinky knuckle. Blue: wrist. Workbench, motion only.", HERE / "hoplite_rest_hand_proof.png")
+
+
+def figure_sheet(fr):
+    views = ["fig_front", "fig_side", "fig_3q", "fig_back"]
+    for ph in (12, 22):
+        rows = [[fr.image(v, view, ph) for view in views] for v in ("C", "A", "B")]
+        sheet(f"The whole figure at phase {ph}: C above D-A above D-B",
+              "Level cameras: front, true side from his left, three-quarter front-left, back. Workbench, motion only.",
+              rows, [(LABELS[v], TINT[v]) for v in ("C", "A", "B")], ["front", "true side (left)", "3/4 front-left", "back"],
+              HERE / f"hoplite_rest_figure_p{ph}.png")
+
+
+def step_sheet(fr):
+    """The right foot's step, phases 1-9, from the game camera at facing 2 and from the three-quarter."""
+    rows = [[fr.image(v, view, p) for p in STEP_PHASES] for view in ("g2", "3q") for v in ("A", "B")]
+    labels = [(f"{LABELS[v]}, {name}", TINT[v]) for name in ("game camera, facing 2", "three-quarter") for v in ("A", "B")]
+    sheet("The step into the stance, phases 1 to 9, consecutive (75 ms apart in the game)",
+          "The right (rear) foot: heel off at 3, swings 4-6, heel strike at 7, flat at 8; the left foot stays planted. D-A above D-B, "
+          "the game camera at facing 2 then the three-quarter view.",
+          rows, labels, [f"phase {p}" for p in STEP_PHASES], HERE / "hoplite_rest_step.png")
+
+
 def dashed_v(d, x, y0, y1, fill, dash=8):
     y = y0
     while y < y1:
@@ -288,7 +340,8 @@ def main():
     parser.add_argument("--only", nargs="*", default=None)
     args = parser.parse_args()
     fr = Frames(args.frames.resolve())
-    steps = {"loops": loops, "arm": arm_sheets, "side": side_proof, "heels": heels_proof, "strips": strips}
+    steps = {"loops": loops, "arm": arm_sheets, "hand": hand_proof, "figure": figure_sheet, "step": step_sheet,
+             "side": side_proof, "heels": heels_proof, "strips": strips}
     for name, fn in steps.items():
         if not args.only or name in args.only:
             fn(fr)

@@ -59,6 +59,12 @@ for name, direction in (("front", (0.0, 1.0, 0.0)), ("side", (-1.0, 0.0, 0.0)), 
     VIEWS[f"armx_{name}"] = dict(direction=direction, ppm=320.0, phases=ARM_PHASES, ground=True, shield=False, fit="arm")
 for f in range(8):
     VIEWS[f"n_g{f}"] = dict(facing=f, ppm=NATIVE_PPM, phases=STRIP_PHASES, ground=False, shield=True, fit="body")
+# the left hand on the rim, close: the thumb, the knuckle row and the palm side must be plain to see
+for name, direction in (("front", (0.0, 1.0, 0.0)), ("side", (-1.0, 0.0, 0.0)), ("3q", (-1.0, 1.0, -0.35))):
+    VIEWS[f"hand_{name}"] = dict(direction=direction, ppm=900.0, phases=(22,), ground=False, shield=True, fit="hand")
+# the whole figure, level and three-quarter, for the pose as a whole
+for name, direction in (("front", (0.0, 1.0, 0.0)), ("side", (-1.0, 0.0, 0.0)), ("3q", (-2.7, 5.0, -0.85)), ("back", (0.0, -1.0, 0.0))):
+    VIEWS[f"fig_{name}"] = dict(direction=direction, ppm=150.0, phases=(12, 22), ground=True, shield=True, fit="body")
 
 
 def load(version):
@@ -88,6 +94,21 @@ def measure(ctx):
         d = (ball - ankle).normalized()
         heel = Vector((ankle.x - d.x * 0.06, ankle.y - d.y * 0.06, b1.GROUND_Z))
         out[f"ankle_{s}"], out[f"ball_{s}"], out[f"heel_{s}"] = r3(ankle), r3(ball), r3(heel)
+        knee = pb[f"calf_{s}"].head
+        u = (ankle - pb[f"thigh_{s}"].head).normalized()
+        off = (knee - pb[f"thigh_{s}"].head) - u * (knee - pb[f"thigh_{s}"].head).dot(u)
+        h = Vector((d.x, d.y, 0.0)).normalized()
+        out[f"knee_{s}"], out[f"knee_forward_{s}_mm"] = r3(knee), round(off.dot(h) * 1000, 1)
+    thumb, thumb_tip, index, pinky = pb["thumb_01_l"].head, pb["thumb_03_l"].tail, pb["index_01_l"].head, pb["pinky_01_l"].head
+    # in a closed fist the first finger bone folds 90 deg at the knuckle, so it points the way the palm faces
+    palm_normal = (pb["middle_01_l"].tail - pb["middle_01_l"].head).normalized()
+    to_body = pb["spine_03"].head - pb["middle_01_l"].head
+    to_body.z = 0.0
+    out["thumb"], out["thumb_tip"], out["index"], out["pinky"] = r3(thumb), r3(thumb_tip), r3(index), r3(pinky)
+    out["thumb_base_above_pinky_mm"] = round((thumb.z - pinky.z) * 1000, 1)
+    out["index_above_pinky_mm"] = round((index.z - pinky.z) * 1000, 1)
+    out["palm_toward_body"] = round(float(palm_normal.dot(to_body.normalized())), 3)
+    out["palm_faces"] = "the body" if out["palm_toward_body"] > 0.0 else "away from the body"
     co, _ = b1.ac.world_mesh(ctx.props[b2.SHIELD])
     inv = np.array(ctx.rig.matrix_world.inverted(), dtype=float)
     arm = (np.c_[co, np.ones(len(co))] @ inv.T)[:, :3]
@@ -156,12 +177,17 @@ def main():
                     if spec["shield"]:
                         co, _ = b1.ac.world_mesh(shield)
                         pts = np.vstack([pts, co[co[:, 2] > 0.85]])
+                elif spec["fit"] == "hand":
+                    pb = ctx.rig.pose.bones
+                    mw = ctx.rig.matrix_world
+                    pts = np.array([list(mw @ p) for p in (pb["hand_l"].head, pb["hand_l"].tail, pb["thumb_03_l"].tail, pb["index_01_l"].head,
+                                                            pb["pinky_01_l"].head, pb["middle_03_l"].tail, pb["lowerarm_l"].head)])
                 else:
                     pts = b1._body_points(ctx)
                 u, w_ = pts @ right, pts @ up
                 b = [min(b[0], u.min()), max(b[1], u.max()), min(b[2], w_.min()), max(b[3], w_.max())]
             hook.restore()
-        margin = MARGIN if spec["fit"] == "body" else 0.12
+        margin = {"body": MARGIN, "arm": 0.12, "hand": 0.05}[spec["fit"]]
         w = int(math.ceil((b[1] - b[0] + 2 * margin) * spec["ppm"] / 2) * 2)
         h = int(math.ceil((b[3] - b[2] + 2 * margin) * spec["ppm"] / 2) * 2)
         target = Vector(right * 0.5 * (b[0] + b[1]) + up * 0.5 * (b[2] + b[3]))
@@ -182,7 +208,8 @@ def main():
                 b1.apply_pose(ctx, poses[k - 1])
                 hook(k - 1)
                 m = report["versions"][version]["phases"][k - 1]
-                marks[str(k)] = {key: px(m[key]) for key in ("shoulder", "elbow", "wrist", "ankle_l", "ankle_r", "heel_l", "heel_r", "ball_l", "ball_r", "shield_top", "shield_low")}
+                marks[str(k)] = {key: px(m[key]) for key in ("shoulder", "elbow", "wrist", "ankle_l", "ankle_r", "heel_l", "heel_r", "ball_l", "ball_r",
+                                                             "knee_l", "knee_r", "shield_top", "shield_low", "thumb", "thumb_tip", "index", "pinky", "hand_tail")}
                 marks[str(k)]["ground"] = px((0.0, 0.0, b1.GROUND_Z))
                 gk.render_png(cam, out / version / f"{view}_{k:02d}.png", (w, h))
             hook.restore()

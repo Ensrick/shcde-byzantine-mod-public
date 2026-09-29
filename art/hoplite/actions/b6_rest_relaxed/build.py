@@ -54,23 +54,33 @@ import b4_rest_shield as b4  # noqa: E402  (geometry_checks and the hand mask, r
 SOURCE = ACTIONS / "b5_rest_planted" / "lateral" / "rest.json"
 SOURCE_ACTION = "Hoplite_B5_Rest_Lateral_Phases"
 PHASES, SETTLE = 32, 12
-STEP = (2, 7)                    # the right foot leaves the ground after phase 2 and is planted from 7
-STEP_LIFT_M = 0.05
-SWAY_M = 0.03                    # the pelvis toward the planted left foot while the right foot is in the air
-HAND_TO_RIM = (2, 11)            # the left hand slides from its carry grip to the rim over these phases
-SLIDE_CLEAR_M = 0.10             # the sliding hand stands this far off the board's arm side at mid-slide
-SLIDE_LIFT_M = 0.09              # and this far above its straight path, so it comes down onto the rim
-LEANS = (-30.0, -20.0, -10.0, 0.0, 10.0, 20.0, 30.0)   # the fist's lean about the forearm line, scanned for the profile
-TWIST_MAX_DEG = 95.0             # forearm pronation/supination the profile may use
+# the right foot's step, phase: (travel share, ankle lift m, foot pitch deg (+ toes down), on the ground). The
+# heel lifts first with the toes still down (3), the foot swings (4-6), the heel strikes with the toes up (7)
+# and the sole flattens in place (8): one foot lifting and setting down, not a slide (the author, 2026-09-29:
+# "So he'll have to take a step")
+STEP_PLAN = {3: (0.05, 0.03, 20.0, False), 4: (0.30, 0.07, 12.0, False), 5: (0.60, 0.09, 0.0, False),
+             6: (0.85, 0.06, -8.0, False), 7: (1.0, 0.02, -12.0, True), 8: (1.0, 0.0, 0.0, True)}
+STEP = (2, 7)                    # planted through phase 2 and again from phase 7 (the heel strike) on
+SWAY_M = 0.035                   # the pelvis toward the planted left foot while the right foot is in the air
+HAND_TO_RIM = (2, 10)            # the left hand travels from its carry grip to a point above the rim over these phases
+SET_DOWN = (10, 12)              # then lowers onto the rim over these
+HOVER_M = 0.05                   # how far above its rest the fist arrives before it is set down
+SLIDE_CLEAR_M = 0.10             # the travelling hand stands this far off the board's arm side at mid-travel
+SLIDE_LIFT_M = 0.04              # and this far above its straight path
+TRANSFER_SWIVEL_WINDOW = 0.0     # the elbow follows its schedule exactly during the transfer (a free window made it hop)
+LEANS = (-20.0, -10.0, 0.0, 10.0, 20.0)   # the fist's lean about the forearm line, scanned for the profile
+TWIST_MAX_DEG = 90.0             # forearm rotation from the rest pose the profile may use (thumb up needs about 70-80 here)
+ELBOW_BEHIND_MIN_MM = -40.0      # the elbow bends backward: at most 4 cm ahead of the shoulder line at rest, further back preferred
 PATH_BULGE_M = 0.09              # the lowering shield swings this far out and forward at mid-path
 ROTATE_FROM = 3                  # the shield turns toward its rest only from this phase (it first moves away from the tunic)
 TILT_BACK_DEG = 6.0
-SEARCH = {"turn_left_deg": (45.0, 55.0, 65.0, 75.0), "left_m": (0.16, 0.20, 0.24), "fwd_m": (0.04, 0.08, 0.12, 0.16)}
-COMFORT = Vector((0.13, -0.17, -0.21))                    # the rim top wanted here, from the left shoulder (left, fwd, down)
+SEARCH = {"turn_left_deg": (55.0, 65.0, 75.0, 85.0), "left_m": (0.16, 0.20, 0.24), "fwd_m": (-0.06, -0.02, 0.02, 0.06, 0.10)}
+COMFORT = Vector((0.12, -0.10, -0.20))                    # the rim top wanted here, from the left shoulder (left, fwd, down)
 # the hammer fist: the base's fist stands on the rim's top point, its grip channel vertical (thumb up), this far above
-FIST_SCAN = {"above_m": (0.01, 0.015, 0.02, 0.025, 0.03, 0.04), "pitch_deg": (0.0,), "yaw_deg": 0.0}
+FIST_SCAN = {"above_m": (0.02, 0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09), "pitch_deg": (0.0,), "yaw_deg": 0.0}
+FIST_HEIGHTS = (0.03, 0.035, 0.04, 0.045, 0.05, 0.055, 0.06, 0.07, 0.08, 0.09, 0.10)
 FIST_CLEAR_MM = 1.0              # the fist may touch the rim, never enter it
-POLE = Vector((0.35, 0.15, -1.0)).normalized()           # where the left elbow points: down, a little out and back
+POLE = Vector((0.35, 0.75, -0.6)).normalized()           # where the left elbow points: behind, a little out, down
 POLE_WEIGHT, WRIST_LIMIT_DEG = 0.4, 8.0
 ELBOW_OUTSIDE_MM = 45.0          # the rest profile: the elbow a little outside the shoulder (JOINT_LIMITS.md, the Varangian rest)
 ROLL_WINDOW, SWIVEL_WINDOW = 40.0, 30.0                   # per-phase freedom of the hand's roll and the elbow swivel
@@ -117,6 +127,101 @@ def turn_foot(ctx, side, delta_deg):
     q = Quaternion(b1.UP, math.radians(delta_deg))
     fo.matrix = Matrix.Translation(head) @ q.to_matrix().to_4x4() @ Matrix.Translation(-head) @ fo.matrix
     bpy.context.view_layer.update()
+
+
+def pitch_foot(ctx, side, delta_deg):
+    """Pitch the foot bone about the horizontal axis across its heading, through the ankle: + toes down."""
+    pb = ctx.rig.pose.bones
+    fo = pb[f"foot_{side}"]
+    head = fo.head.copy()
+    d = pb[f"ball_{side}"].head - head
+    d.z = 0.0
+    axis = b1.UP.cross(d.normalized()).normalized()
+    before = pb[f"ball_{side}"].head.z
+    q = Quaternion(axis, math.radians(delta_deg))
+    fo.matrix = Matrix.Translation(head) @ q.to_matrix().to_4x4() @ Matrix.Translation(-head) @ fo.matrix
+    bpy.context.view_layer.update()
+    if delta_deg and pb[f"ball_{side}"].head.z > before:            # the axis pointed the other way: turn back twice
+        q = Quaternion(axis, math.radians(-2.0 * delta_deg))
+        fo.matrix = Matrix.Translation(head) @ q.to_matrix().to_4x4() @ Matrix.Translation(-head) @ fo.matrix
+        bpy.context.view_layer.update()
+
+
+def hand_facing(ctx):
+    """How the left fist sits: the thumb's height over the wrist, the knuckle row's tilt (index over pinky =
+    thumb up) and which way the palm faces (the curled fingers point into the palm)."""
+    pb = ctx.rig.pose.bones
+    wrist = pb["hand_l"].head
+    thumb = pb["thumb_01_l"].head                    # the thumb's base: its tip curls down over the fingers in this fist
+    index, pinky = pb["index_01_l"].head, pb["pinky_01_l"].head
+    # in a closed fist the first finger bone folds 90 deg at the knuckle, so it points the way the palm faces
+    palm_normal = (pb["middle_01_l"].tail - pb["middle_01_l"].head).normalized()
+    to_body = (pb["spine_03"].head - pb["middle_01_l"].head)
+    to_body.z = 0.0
+    toward = palm_normal.dot(to_body.normalized())
+    return {"thumb_base_above_pinky_mm": round((thumb.z - pinky.z) * 1000, 1),
+            "index_above_pinky_mm": round((index.z - pinky.z) * 1000, 1),
+            "palm_toward_body": round(float(toward), 3),
+            "palm_faces": "the body" if toward > 0.0 else "away from the body",
+            "thumb_up": bool(index.z - pinky.z > 0.02 and thumb.z > pinky.z)}
+
+
+def solve_leg_pole(ctx, side, target_world, foot_rot, pole_dir):
+    """Two-bone leg solve with the knee pointing toward pole_dir (world): the ankle to target_world, the foot
+    keeping foot_rot. Returns how far the target was out of reach (m)."""
+    rig = ctx.rig
+    inv = rig.matrix_world.inverted()
+    th, ca, fo = (rig.pose.bones[n] for n in b1.LEGS[side])
+    root, knee0, ankle0 = th.head.copy(), ca.head.copy(), fo.head.copy()
+    upper, lower = (knee0 - root).length, (ankle0 - knee0).length
+    target = inv @ Vector(target_world)
+    reach = target - root
+    dist = reach.length
+    short = max(0.0, dist - (upper + lower - 0.002))
+    dist = min(max(dist, abs(upper - lower) + 1e-4), upper + lower - 0.002)
+    u = reach.normalized()
+    pole = (inv.to_3x3() @ Vector(pole_dir)).normalized()
+    n = pole - u * u.dot(pole)
+    if n.length < 1e-6:
+        n = Vector((0.0, -1.0, 0.0)) - u * u.dot(Vector((0.0, -1.0, 0.0)))
+    n.normalize()
+    along = (upper * upper + dist * dist - lower * lower) / (2.0 * dist)
+    out = math.sqrt(max(0.0, upper * upper - along * along))
+    b1.aim(rig, th.name, knee0, root + u * along + n * out)
+    b1.aim(rig, ca.name, fo.head.copy(), root + u * dist)
+    fo.matrix = Matrix.Translation(fo.head.copy()) @ foot_rot.to_matrix().to_4x4()
+    bpy.context.view_layer.update()
+    return short
+
+
+def place_feet_pole(ctx, pose, targets, planted=("l", "r")):
+    """b1.place_feet with the knees over the toes: each knee points along its foot's heading."""
+    b1.apply_pose(ctx, pose)
+    mw = ctx.rig.matrix_world
+    for s in "lr":
+        fo, ball = ctx.rig.pose.bones[f"foot_{s}"], ctx.rig.pose.bones[f"ball_{s}"]
+        rot = fo.matrix.to_quaternion()
+        heading = mw.to_3x3() @ (ball.head - fo.head)
+        heading.z = 0.0
+        pole = heading.normalized()
+        ankle = mw @ fo.head
+        goal = Vector(targets[s]) if targets.get(s) is not None else ankle.copy()
+        solve_leg_pole(ctx, s, goal, rot, pole)
+        drop = b1.CONTACT_Z - b1.sole_min(ctx, s)
+        if drop > 0.0 or s in planted:
+            solve_leg_pole(ctx, s, goal + Vector((0.0, 0.0, drop)), rot, pole)
+    return b1.capture(ctx.rig)
+
+
+def knee_forward_mm(ctx, side):
+    """How far the knee stands ahead of the hip-to-ankle line along the foot's heading (+ = bends the right way)."""
+    pb = ctx.rig.pose.bones
+    th, ca, fo, ball = (pb[n] for n in (f"thigh_{side}", f"calf_{side}", f"foot_{side}", f"ball_{side}"))
+    u = (fo.head - th.head).normalized()
+    off = (ca.head - th.head) - u * (ca.head - th.head).dot(u)
+    heading = ball.head - fo.head
+    heading.z = 0.0
+    return round(off.dot(heading.normalized()) * 1000, 1)
 
 
 def pelvis_offset(ctx, pose, d_world):
@@ -235,16 +340,24 @@ def solve_hand(ctx, pose, grip_frame, roll=None, swivel=None, near=None):
 HANG = Vector((0.03, 0.02, -0.235))      # where a hanging elbow sits from the shoulder (left, back, down), m
 
 
-def rim_grip_frame(ctx, m_rest, above_m, shoulder, lean_deg=0.0):
+def pinky_sign(ctx):
+    """+1 when the palm socket's grip axis runs from the index side to the pinky side, else -1: with it, an
+    axis pointing down puts the pinky down and the thumb up."""
+    pb = ctx.rig.pose.bones
+    z = (pb["hand_l"].matrix @ b2.palm_socket("l")).to_3x3().col[2].normalized()
+    return 1.0 if (pb["pinky_01_l"].head - pb["index_01_l"].head).dot(z) > 0.0 else -1.0
+
+
+def rim_grip_frame(ctx, m_rest, above_m, shoulder, lean_deg=0.0, sign=1.0):
     """(socket point in the shield's frame, the grip axis in the shield's frame, the rim's top point) for the
-    hammer fist: the palm socket above_m above the rim's top, its grip channel pointing down and square to
-    the forearm's line from a hanging elbow (thumb up), leaned lean_deg about that line, so the pinky side
-    of the fist rests on the edge and the board passes below the fist."""
+    fist on the rim: the palm socket above_m above the rim's top, its grip channel running down (index side
+    up, pinky side on the edge, thumb on top) and square to the forearm's line from a hanging elbow, leaned
+    lean_deg about that line, so the board passes below the fist."""
     top = rim_top(ctx, m_rest)
     socket = top + Vector((0.0, 0.0, above_m))
     forearm = (socket - (Vector(shoulder) + HANG)).normalized()
     down = Vector((0.0, 0.0, -1.0))
-    axis = (down - forearm * down.dot(forearm)).normalized()
+    axis = (down - forearm * down.dot(forearm)).normalized() * sign
     axis = Quaternion(forearm, math.radians(lean_deg)) @ axis
     p_local = m_rest.inverted() @ socket
     axis_local = (m_rest.to_3x3().inverted() @ axis).normalized()
@@ -281,12 +394,13 @@ def fist_scan(ctx, pose_rest, left_ankle, place):
     rows = []
     b1.apply_pose(ctx, pose_rest)
     shoulder = ctx.rig.matrix_world @ ctx.rig.pose.bones["upperarm_l"].head
+    sign = pinky_sign(ctx)
     try:
         for pitch in FIST_SCAN["pitch_deg"]:
             yaw = FIST_SCAN["yaw_deg"] if pitch else 0.0
             m = shield_rest_matrix(ctx, left_ankle, place["turn_left_deg"], place["left_m"], place["fwd_m"], pitch, yaw)
             for above in FIST_SCAN["above_m"]:
-                p_local, axis_local, _top = rim_grip_frame(ctx, m, above, shoulder)
+                p_local, axis_local, _top = rim_grip_frame(ctx, m, above, shoulder, 0.0, sign)
                 base = Vector((0.0, 0.0, 1.0)).rotation_difference(axis_local)
                 grip = m @ Matrix.Translation(p_local) @ base.to_matrix().to_4x4()
                 _pose, rep = solve_hand(ctx, pose_rest, grip)
@@ -309,13 +423,14 @@ def fist_scan(ctx, pose_rest, left_ankle, place):
     return best, rows
 
 
-def elbow_profile(ctx, pose_rest, m_rest, above_m, shoulder):
+def elbow_profile(ctx, pose_rest, m_rest, above_m, shoulder, sign):
     """The rest's own arm profile: over every elbow swivel and fist lean, the hand's roll searched, the pair
-    whose elbow sits nearest ELBOW_OUTSIDE_MM outside the shoulder with the wrist inside the grip standard
-    and the forearm twist inside TWIST_MAX_DEG."""
+    whose elbow sits nearest ELBOW_OUTSIDE_MM outside the shoulder, behind the shoulder line, with the
+    thumb up and the palm to the body, the wrist inside the grip standard and the forearm twist inside
+    TWIST_MAX_DEG."""
     rows = []
     for lean in LEANS:
-        p_local, axis_local, _top = rim_grip_frame(ctx, m_rest, above_m, shoulder, lean)
+        p_local, axis_local, _top = rim_grip_frame(ctx, m_rest, above_m, shoulder, lean, sign)
         base = Vector((0.0, 0.0, 1.0)).rotation_difference(axis_local)
         grip = m_rest @ Matrix.Translation(p_local) @ base.to_matrix().to_4x4()
         for s in range(-90, 91, 5):
@@ -328,15 +443,27 @@ def elbow_profile(ctx, pose_rest, m_rest, above_m, shoulder):
                          "wrist_bend_deg": round(b2.wrist_bend(ctx, "l"), 2), "forearm_twist_deg": round(float(best["twist"]), 1),
                          "elbow_bend_deg": round(float(best["bend"]), 1),
                          "elbow_outside_shoulder_mm": c["elbow_outside_shoulder_mm"], "elbow_below_shoulder_mm": c["elbow_below_shoulder_mm"],
-                         "body_pen": round(float(best["pen"]), 3)})
-    ok = [r for r in rows if r["wrist_bend_deg"] <= WRIST_LIMIT_DEG and abs(r["forearm_twist_deg"]) <= TWIST_MAX_DEG
-          and r["body_pen"] == 0.0 and r["elbow_below_shoulder_mm"] > 0]
-    assert ok, "no swivel and lean keep the wrist inside the grip standard"
-    best = min(ok, key=lambda r: (abs(r["elbow_outside_shoulder_mm"] - ELBOW_OUTSIDE_MM), abs(r["lean_deg"])))
+                         "elbow_behind_shoulder_mm": c["elbow_behind_shoulder_mm"],
+                         "body_pen": round(float(best["pen"]), 3), **hand_facing(ctx)})
+    tests = {"wrist": lambda r: r["wrist_bend_deg"] <= WRIST_LIMIT_DEG, "twist": lambda r: abs(r["forearm_twist_deg"]) <= TWIST_MAX_DEG,
+             "body": lambda r: r["body_pen"] == 0.0, "below": lambda r: r["elbow_below_shoulder_mm"] > 0,
+             "behind": lambda r: r["elbow_behind_shoulder_mm"] >= ELBOW_BEHIND_MIN_MM, "thumb_up": lambda r: r["thumb_up"],
+             "palm": lambda r: r["palm_faces"] == "the body"}
+    ok = [r for r in rows if all(t(r) for t in tests.values())]
+    if not ok:
+        (HERE / "profile_debug.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+        counts = {name: sum(1 for r in rows if t(r)) for name, t in tests.items()}
+        print("## PROFILE FAIL counts", json.dumps(counts), "of", len(rows), flush=True)
+        for name in tests:
+            others = [r for r in rows if all(t(r) for n, t in tests.items() if n != name)]
+            print(f"## PROFILE FAIL all but {name}: {len(others)}", json.dumps(others[:3]), flush=True)
+    assert ok, "no swivel and lean give a thumb-up fist with the elbow behind and the wrist inside the grip standard"
+    best = min(ok, key=lambda r: (abs(r["elbow_outside_shoulder_mm"] - ELBOW_OUTSIDE_MM) + 0.5 * max(0.0, -r["elbow_behind_shoulder_mm"]),
+                                  abs(r["lean_deg"])))
     return best, rows
 
 
-def fist_height(ctx, pose_rest, m_rest, shoulder, profile):
+def fist_height(ctx, pose_rest, m_rest, shoulder, profile, sign):
     """With the profile's lean, roll and swivel held, the least fist height that keeps the fist clear of the board."""
     shield = ctx.props[b2.SHIELD]
     arms = next(o for o in ctx.skinned if o.name == b2.ARMS_MESH)
@@ -344,8 +471,8 @@ def fist_height(ctx, pose_rest, m_rest, shoulder, profile):
     basis = shield.matrix_basis.copy()
     rows = []
     try:
-        for above in (0.02, 0.025, 0.03, 0.035, 0.04, 0.045, 0.05, 0.06, 0.07):
-            p_local, axis_local, _top = rim_grip_frame(ctx, m_rest, above, shoulder, profile["lean_deg"])
+        for above in FIST_HEIGHTS:
+            p_local, axis_local, _top = rim_grip_frame(ctx, m_rest, above, shoulder, profile["lean_deg"], sign)
             base = Vector((0.0, 0.0, 1.0)).rotation_difference(axis_local)
             grip = m_rest @ Matrix.Translation(p_local) @ base.to_matrix().to_4x4()
             _pose, rep = solve_hand(ctx, pose_rest, grip, profile["roll_deg"], profile["swivel_deg"])
@@ -431,10 +558,9 @@ def build(ctx, option, src_poses, src_mats):
             feet_report.append({"phase": k, "r_ankle": r3(mw @ rig.pose.bones["foot_r"].head),
                                 "r_heading_deg": round(heading_deg(ctx, "r"), 1), "planted": True, "pelvis_offset_m": [0.0, 0.0]})
             continue
-        t = ease((k - STEP[0]) / (STEP[1] - STEP[0]))
-        in_air = STEP[0] < k < STEP[1]
-        u = min(max((k - STEP[0]) / (STEP[1] - STEP[0]), 0.0), 1.0)
-        sway = SWAY_M * math.sin(math.pi * u)
+        travel, lift, pitch, on_ground = STEP_PLAN.get(k, (0.0, 0.0, 0.0, True) if k < min(STEP_PLAN) else (1.0, 0.0, 0.0, True))
+        t = ease(travel)
+        sway = SWAY_M * math.sin(math.pi * travel)
         shift = Vector((opt["pelvis_shift"][0] * t + sway, opt["pelvis_shift"][1] * t, 0.0))
         d = pelvis_offset(ctx, pose, shift)
         pose["pelvis"] = (pose["pelvis"][0], pose["pelvis"][1] + d)
@@ -443,14 +569,17 @@ def build(ctx, option, src_poses, src_mats):
             pose[n] = (start[n][0].copy(), start[n][1].copy())
         b1.apply_pose(ctx, pose)
         turn_foot(ctx, "r", turn_total * t)
+        pitch_foot(ctx, "r", pitch)
         pose = b1.capture(rig)
         target = right_start.lerp(right_end, t)
-        target.z = right_start.z + (STEP_LIFT_M * math.sin(math.pi * t) if in_air else 0.0)
-        pose = b1.place_feet(ctx, pose, {"l": left_ankle, "r": target}, planted=("l",) if in_air else ("l", "r"))
+        target.z = right_start.z + lift
+        pose = place_feet_pole(ctx, pose, {"l": left_ankle, "r": target}, planted=("l", "r") if on_ground else ("l",))
         legs.append(pose)
         b1.apply_pose(ctx, pose)
         feet_report.append({"phase": k, "r_ankle": r3(mw @ rig.pose.bones["foot_r"].head),
-                            "r_heading_deg": round(heading_deg(ctx, "r"), 1), "planted": not in_air,
+                            "r_ball": r3(mw @ rig.pose.bones["ball_r"].head), "r_sole_mm": round((b1.sole_min(ctx, "r") - b1.GROUND_Z) * 1000, 1),
+                            "r_heading_deg": round(heading_deg(ctx, "r"), 1), "r_pitch_deg": pitch, "on_ground": on_ground,
+                            "knee_forward_mm": {s: knee_forward_mm(ctx, s) for s in "lr"},
                             "pelvis_offset_m": [round(shift.x, 4), round(shift.y, 4)]})
 
     # ---- the shield's rest: searched clear of the body, then the fist height and contact pivot
@@ -460,16 +589,17 @@ def build(ctx, option, src_poses, src_mats):
                                 fist["pitch_deg"], fist["yaw_deg"])
     b1.apply_pose(ctx, legs[21])
     shoulder_rest = mw @ rig.pose.bones["upperarm_l"].head
+    sign = pinky_sign(ctx)
     # the profile (lean, swivel, roll) and the fist height depend on each other: iterate to a fixed point
     above = fist["above_m"]
     for _round in range(4):
-        profile, profile_rows = elbow_profile(ctx, legs[SETTLE - 1], m_rest, above, shoulder_rest)
-        height, height_rows = fist_height(ctx, legs[SETTLE - 1], m_rest, shoulder_rest, profile)
+        profile, profile_rows = elbow_profile(ctx, legs[SETTLE - 1], m_rest, above, shoulder_rest, sign)
+        height, height_rows = fist_height(ctx, legs[SETTLE - 1], m_rest, shoulder_rest, profile, sign)
         if height["above_m"] == above:
             break
         above = height["above_m"]
     fist = dict(fist, above_m=height["above_m"], nearest_mm=height["nearest_mm"], wrist_bend_deg=height["wrist_bend_deg"], leaned=True)
-    rim_local, rim_axis_local, top = rim_grip_frame(ctx, m_rest, fist["above_m"], shoulder_rest, profile["lean_deg"])
+    rim_local, rim_axis_local, top = rim_grip_frame(ctx, m_rest, fist["above_m"], shoulder_rest, profile["lean_deg"], sign)
     m_shield0 = mw @ src_mats[0]
     b1.apply_pose(ctx, start)                      # the carry grip is read on the alert pose, not the last solve
     hand_socket0 = m_shield0.inverted() @ (mw @ rig.pose.bones["hand_l"].matrix @ b2.palm_socket("l"))
@@ -485,28 +615,37 @@ def build(ctx, option, src_poses, src_mats):
     # ---- the left arm from the shield: near the previous phase, then smoothed into the rest profile and held
     slide_side = 1.0 if hand_socket0.translation.y >= 0.0 else -1.0       # the board's arm side, in its own frame
 
+    # the hand's move from the carry grip to the rim, in the shield's own frame: from where the fist holds the
+    # grip at phase 1 to a point above its rest (off the board's arm side on the way), then down onto the rim
+    # (SET_DOWN). Its orientation turns the shortest way from the carry grip's to the rest profile's, both
+    # written in the shield's frame, so the roll keeps one reference through the move. The elbow swivel runs
+    # on a schedule from the alert arm's own value into the profile's; the roll is searched a little either way.
+    up_local = (m_rest.to_3x3().inverted() @ Vector((0.0, 0.0, 1.0))).normalized()
+    rest_rot_local = (Vector((0.0, 0.0, 1.0)).rotation_difference(rim_axis_local).to_matrix()
+                      @ Matrix.Rotation(math.radians(profile["roll_deg"]), 3, "Z"))
+    q0, q1 = hand_socket0.to_quaternion(), rest_rot_local.to_quaternion()
+    if q0.dot(q1) < 0.0:
+        q1 = -q1
+
     def grip_frame(k):
         h = ease((k - HAND_TO_RIM[0]) / (HAND_TO_RIM[1] - HAND_TO_RIM[0]))
-        p_local = (hand_socket0.translation.lerp(rim_local, h)
+        hover = up_local * (HOVER_M * (1.0 - ease((k - SET_DOWN[0]) / (SET_DOWN[1] - SET_DOWN[0]))))
+        p_local = (hand_socket0.translation.lerp(rim_local, h) + hover
                    + Vector((0.0, slide_side * SLIDE_CLEAR_M * math.sin(math.pi * h), SLIDE_LIFT_M * math.sin(math.pi * h))))
-        z_local = hand_socket0.to_3x3().col[2].normalized().slerp(rim_axis_local, h).normalized()
-        base = Vector((0.0, 0.0, 1.0)).rotation_difference(z_local)
-        return (mw @ shield_mats[k - 1]) @ Matrix.Translation(p_local) @ base.to_matrix().to_4x4()
+        return (mw @ shield_mats[k - 1]) @ Matrix.Translation(p_local) @ q0.slerp(q1, h).to_matrix().to_4x4()
 
-    # the elbow swivel runs on a schedule from the alert arm's own value into the profile's; the roll is
-    # searched near its own schedule, so the wrist can stay small; then both are smoothed and held
-    roll0, swivel0 = arm_params(ctx, legs[0], grip_frame(2))
-    roll1, swivel1 = profile["roll_deg"], profile["swivel_deg"]
-    roll1 = roll0 + wrap(roll1 - roll0)                       # the shorter way round
+    _roll0, swivel0 = arm_params(ctx, legs[0], grip_frame(2))
+    swivel1 = profile["swivel_deg"]
     first = [None]
     for k in range(2, SETTLE + 1):
         h = ease((k - HAND_TO_RIM[0]) / (HAND_TO_RIM[1] - HAND_TO_RIM[0]))
-        r_s, s_s = roll0 + (roll1 - roll0) * h, swivel0 + (swivel1 - swivel0) * h
+        s_s = swivel0 + (swivel1 - swivel0) * h
         b1.apply_pose(ctx, legs[k - 1])
-        best = b2.shaft_hand(ctx, "l", grip_frame(k), POLE, rolls=wrap(np.arange(r_s - 25.0, r_s + 25.1, 5.0)), swivels=[s_s],
+        swivels = [s_s] if not TRANSFER_SWIVEL_WINDOW else wrap(np.arange(s_s - TRANSFER_SWIVEL_WINDOW, s_s + TRANSFER_SWIVEL_WINDOW + 0.1, 5.0))
+        best = b2.shaft_hand(ctx, "l", grip_frame(k), POLE, rolls=np.arange(-ROLL_WINDOW, ROLL_WINDOW + 0.1, 5.0), swivels=swivels,
                              refine=False, pole_weight=POLE_WEIGHT, limit=WRIST_LIMIT_DEG)
-        first.append({"roll_deg": float(best["roll"]), "swivel_deg": float(s_s), "wrist_bend_deg": round(float(best["wrist_deg"]), 2)})
-    first[-1] = dict(first[-1], roll_deg=roll1, swivel_deg=swivel1)       # the transfer ends in the profile
+        first.append({"roll_deg": float(best["roll"]), "swivel_deg": float(best["swivel"]), "wrist_bend_deg": round(float(best["wrist_deg"]), 2)})
+    first[-1] = dict(first[-1], roll_deg=0.0, swivel_deg=swivel1)         # the transfer ends in the profile (roll 0 against its frame)
     rolls = smooth_series([r["roll_deg"] for r in first[1:]])
     swivels = smooth_series([r["swivel_deg"] for r in first[1:]])
     phases, hand_reps = [legs[0]], [None]
@@ -520,13 +659,15 @@ def build(ctx, option, src_poses, src_mats):
     # ---- checks
     geo = b4.geometry_checks(ctx, phases, shield_mats)
     extras = b2.PhaseObjects(ctx, {shield: shield_mats})
-    chain, wrists, knees, balance, spear_butt = [], [], [], [], []
+    chain, wrists, knees, balance, spear_butt, facing, knee_dir = [], [], [], [], [], [], []
     for i, pose in enumerate(phases):
         b1.apply_pose(ctx, pose)
         extras(i)
         chain.append(arm_chain(ctx))
         wrists.append(round(b2.wrist_bend(ctx, "l"), 2))
         knees.append(b1.knee_elbow(ctx, pose))
+        facing.append(hand_facing(ctx))
+        knee_dir.append({s: knee_forward_mm(ctx, s) for s in "lr"})
         com, inside = support_polygon(ctx)
         balance.append({"com_xy": com, "inside": inside})
         butt, _tip = b2.spear_points(ctx)
@@ -555,6 +696,10 @@ def build(ctx, option, src_poses, src_mats):
         "elbow_outside_shoulder_mm": [c["elbow_outside_shoulder_mm"] for c in chain],
         "left_elbow_path": {k: v for k, v in elbow.items() if k != "step_mm"},
         "left_elbow_step_mm": elbow["step_mm"],
+        "hand_facing": facing,
+        "hand_thumb_up_from_phase_%d" % HAND_TO_RIM[1]: all(f["thumb_up"] and f["palm_faces"] == "the body" for f in facing[HAND_TO_RIM[1] - 1:]),
+        "knee_forward_mm": knee_dir,
+        "knee_forward_mm_min": {s: min(k[s] for k in knee_dir) for s in "lr"},
         "knee_elbow": knees,
         "joint_limits": {"knee_max": max(max(k["knee_l"], k["knee_r"]) for k in knees),
                          "elbow_max": max(max(k["elbow_l"], k["elbow_r"]) for k in knees),
@@ -595,7 +740,7 @@ def main():
         name = f"Hoplite_B6_Rest_Relaxed_{option}_Phases"
         meta = {**{k: v for k, v in data["meta"].items() if k not in ("checks", "objects_armature_space_4x4_row_major", "lateral_ease", "shield_rest")},
                 "source": {"file": SOURCE.relative_to(b1.ART.parent).as_posix(), "action": SOURCE_ACTION, "sha256": src_sha},
-                "option": {option: OPTIONS[option]}, "step": STEP, "step_lift_m": STEP_LIFT_M, "sway_m": SWAY_M,
+                "option": {option: OPTIONS[option]}, "step": STEP, "step_plan": {str(k): v for k, v in STEP_PLAN.items()}, "sway_m": SWAY_M,
                 "hand_to_rim": HAND_TO_RIM, "path_bulge_m": PATH_BULGE_M, "tilt_back_deg": TILT_BACK_DEG,
                 "comfort_from_shoulder_m": r3(COMFORT), "pole": r3(POLE), "pole_weight": POLE_WEIGHT,
                 "wrist_limit_deg": WRIST_LIMIT_DEG, "roll_window_deg": ROLL_WINDOW, "swivel_window_deg": SWIVEL_WINDOW,
@@ -612,6 +757,10 @@ def main():
         summary["hand_rim_roll_swivel"] = [(r["roll_deg"], r["swivel_deg"]) if r else None for r in checks["hand_on_rim"]]
         summary["elbow_bend_deg"] = [r["elbow_bend_deg"] if r else None for r in checks["hand_on_rim"]]
         summary["balance_com"] = [b["com_xy"] for b in checks["balance"][SETTLE - 1:SETTLE]]
+        summary["hand_facing_rest"] = checks["hand_facing"][SETTLE - 1]
+        summary["hand_thumb_up_loop"] = checks["hand_thumb_up_from_phase_%d" % HAND_TO_RIM[1]]
+        summary["knee_forward_mm_min"] = checks["knee_forward_mm_min"]
+        summary["profile"] = checks["elbow_profile"]["chosen"]
         summary["placed"] = placed
         summary["fist_scan_ok"] = [r for r in checks["shield_placement"]["fist_scan"] if r["hand_shield_pairs"] == 0][:6]
         print(f"## OPTION {option} {path}", flush=True)
