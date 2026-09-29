@@ -1,5 +1,52 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.31 (2026-09-29)
+
+- **Vanguards scoop up enemy pitch as the Demolisher does** (the author, 2026-09-29: "they'll also
+  automatically scoop up pitch like Demolisher's"; DESIGN.md e81837e; the lead's go for route (c),
+  tracker 812a58b). Built at parity with the Demolisher's handler FUN_18017CF50, state 0x82
+  (`src/VanguardPitchScoop.cs`, `src/PitchScoopRule.cs`).
+  - **Trigger:** automatic.
+    - Enemy pitch, dormant (1) or part-scooped (10), with no other unit scooping the tile.
+    - On the tile he stands on: idle states 0, 8 and 11, not during dig or fill work.
+    - On the tile he walks onto: state 101, not on the first step of a path longer than 2 unless the
+      move has ended.
+    - There is no search radius.
+  - **Scoop:** state 0x82, inert in the Skirmisher's handler (DEC:212545-212547), driven each game
+    tick with the Demolisher's writes (DEC:215738-215766).
+    - Delay 3, so the unit loop steps the counter every 4 updates.
+    - The dig and fill frames, slots 768-887, played 15 down to 1: the installed atlas, so no art step.
+    - FX_MOAT_DIG once a pass.
+    - Pass 2 sets the pitch to 10 and pass 5 to -1 for the pitch manager, each with the tile redraw
+      FUN_1800E3B90: about 7.5 s a tile.
+  - **Then:** the next enemy pitch tile among the 8 neighbours, straight ahead first (the order at RVA
+    0x3124D0), so a ditch is cleared tile by tile. Then on to where he was walking, or idle.
+    - A chained walk that ends without a scoop also resumes (DEC:215286-215293).
+    - One difference from the Demolisher: a chain begun standing ends standing, where his code would
+      walk back to the first chained tile [inferred].
+  - **Never stranded:** every tick, any Skirmisher-type unit in state 0x82 without a live scoop goes to
+    state 0, idle, with one log line. That covers a loaded game, the switch off, a lost tag, an error
+    and multiplayer's absence of the driver.
+    - The scoop is singleplayer only, and nothing is written in multiplayer.
+    - An order during a scoop wins.
+  - **Native calls:** the positional sound FUN_180002960 and the tile redraw FUN_1800E3B90 run only on
+    the pinned CrusaderDE.dll with their first 48 and 64 bytes checked. The pitch, tile, team and move
+    order go through the Script Extender's APIs.
+  - Config `[Vanguard] ScoopPitch = true`. Every 30 s while they change, the log counts tiles
+    scooped, chain steps, resets, scoops started, walks resumed and interruptions.
+- `NativeGuard` holds the CrusaderDE.dll pin and the byte checks that the fire hook and the scoop
+  share. The fire hook's checks are unchanged.
+- `UnitPlacement.IsTagged(global, variant)`; `UnitPlacement.Vanguard` is internal again.
+- Checks:
+  - the scoop's numbers, states, frames (all in 768-887), pass steps, a simulated tile (removed after
+    about 300 updates, 5 dig sounds);
+  - the fill table and neighbour order against the DLL, and the two native calls' bytes;
+  - 30 GameUnit fields at their native offsets, computed from the Script Extender's metadata, and the
+    pitch record's layout;
+  - FX_MOAT_DIG = 0x45, and the stranded-unit, multiplayer and config source guards.
+  - The 0.1.30 check now forbids writing a unit's tribe command; the scoop only reads it.
+- Also since 0.1.30 in the exported sources: 55effc3, the record of the 0.1.30 install.
+
 ## 0.1.30 (2026-09-29)
 
 - **Vanguards dig and fill moats again** (the author, 2026-09-29: "I've changed my mind, they will

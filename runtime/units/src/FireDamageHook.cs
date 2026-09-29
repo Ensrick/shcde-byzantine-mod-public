@@ -10,11 +10,8 @@ using RedBird.X64.Hooks.Transaction;
 using SHCDESE.API;
 using SHCDESE.Interop;
 using System;
-using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Security.Cryptography;
-using System.Text;
 
 namespace ByzantineUnits
 {
@@ -48,7 +45,6 @@ namespace ByzantineUnits
     {
         internal const int FunctionRva = 0x192400, SiteRva = 0x1924DC, UnitManagerRva = 0x67E8400;
         internal const int UnitRecordSize = 0x490, UnitArrayOffset = 0x65C;
-        internal const string DllSha256 = "FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2";
         internal const string FunctionSha256 = "e954995195301443ba16065da1cf36b207851e2b49ed8497c3cb0cd48fb24b1e";
         internal static readonly byte[] SiteBytes =
         {
@@ -66,24 +62,12 @@ namespace ByzantineUnits
         private readonly HookTransaction transaction;
         private bool warned, disposed;
 
-        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-        private static extern uint GetModuleFileNameW(IntPtr module, StringBuilder path, uint size);
-
         internal FireDamageHook(ManualLogSource log, IconBearerAura aura, IntPtr imageBase, ReadOnlySpan<byte> image)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
             this.aura = aura ?? throw new ArgumentNullException(nameof(aura));
-            if (imageBase == IntPtr.Zero) throw new InvalidOperationException("CrusaderDE.dll is unavailable.");
-            if (image.Length < FunctionRva + 256) throw new InvalidOperationException("Incomplete CrusaderDE.dll image.");
-            string dllHash = FileSha256(ModulePath(imageBase));
-            if (!string.Equals(dllHash, DllSha256, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException($"CrusaderDE.dll is another build (SHA-256 {dllHash.Substring(0, 12)}..., " +
-                    $"the hook was made for {DllSha256.Substring(0, 12)}...).");
-            string hash;
-            using (var sha = SHA256.Create())
-                hash = BitConverter.ToString(sha.ComputeHash(image.Slice(FunctionRva, 256).ToArray())).Replace("-", "").ToLowerInvariant();
-            if (hash != FunctionSha256)
-                throw new InvalidOperationException("Unknown CrusaderDE.dll build at the fire routine (0x192400).");
+            NativeGuard.RequirePinnedDll(imageBase);
+            NativeGuard.RequireImageBytes(image, FunctionRva, 256, FunctionSha256, "the fire routine");
             var live = new byte[SiteBytes.Length];
             Marshal.Copy(IntPtr.Add(imageBase, SiteRva), live, 0, live.Length);
             if (!live.SequenceEqual(SiteBytes))
@@ -114,21 +98,6 @@ namespace ByzantineUnits
                 Dispose();
                 throw;
             }
-        }
-
-        private static string ModulePath(IntPtr module)
-        {
-            var path = new StringBuilder(1024);
-            uint length = GetModuleFileNameW(module, path, (uint)path.Capacity);
-            if (length == 0 || length >= path.Capacity) throw new InvalidOperationException("The CrusaderDE.dll path is unavailable.");
-            return path.ToString();
-        }
-
-        private static string FileSha256(string path)
-        {
-            using (var sha = SHA256.Create())
-            using (var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
-                return BitConverter.ToString(sha.ComputeHash(stream)).Replace("-", "");
         }
 
         /// <summary>

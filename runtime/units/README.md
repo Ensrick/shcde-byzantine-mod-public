@@ -11,7 +11,7 @@ experimental Imperial Garrison can also buy these exact units through verified p
 the separate structure add-on and their complete art are installed. Gameplay and combat stats are
 still the native carrier's; the balance proposal is not active.
 
-**Status (2026-09-29): version 0.1.30 is built and offline-checked; live QA is still pending.** Nothing has
+**Status (2026-09-29): version 0.1.31 is built and offline-checked; live QA is still pending.** Nothing has
 been tested in game. Only the author can confirm that it works. Deploys happen only when the author
 gives the go (relayed by the lead), because the game install is shared with other mods under test.
 
@@ -177,6 +177,46 @@ Varangians still do not dig, and that needs no code. The native tribe order FUN_
 Spearman, 0x19 Pikeman, 0x1A Maceman, 0x1E, 0x47 Arab Slave, 0x50 Eunuch, 0x52 Skirmisher, 0x54
 Sapper and 0x55 Demolisher. The Varangian's carrier, the Swordsman (0x1B), is not among them.
 `MoatRule` keeps the native numbers, checked against the Script Extender.
+
+### Vanguards scoop up enemy pitch (src/VanguardPitchScoop.cs, src/PitchScoopRule.cs)
+
+The author, 2026-09-29: "they'll also automatically scoop up pitch like Demolisher's" (DESIGN.md
+e81837e). The Skirmisher carrier has no scoop, so the plugin rebuilds the Demolisher's at parity from
+his handler FUN_18017CF50 (unit table entry 85), state 0x82 (DEC:215737-215892).
+
+- **When.** Automatically, with no order. A tagged Vanguard scoops enemy pitch that is dormant or
+  part-scooped, on the tile he stands on (idle states 0, 8 or 11, not during dig or fill work) or walks
+  onto (state 101, not on the first step of a path longer than 2 unless the move has ended), when no
+  other unit is scooping that tile. There is no search radius; own, allied and burning pitch is left
+  alone. The in-game help says the same of the Demolisher: "dig up any enemy pitch ditches they
+  encounter".
+- **How.** State 0x82, which the Skirmisher's handler ignores (it returns for any state above 125,
+  DEC:212545-212547), driven by the plugin once a game tick with the Demolisher's own writes:
+  - delay 3, so the unit loop steps the animation every 4 updates;
+  - the dig and fill frames, slots 768-887, played 15 down to 1, which the installed Vanguard
+    atlas has;
+  - FX_MOAT_DIG once a pass, and no speech.
+  - Pass 2 turns the pitch part-scooped and pass 5 marks it for the game's pitch manager to remove,
+    each with the Demolisher's tile redraw: about 7.5 seconds a tile.
+- **After a tile.** He takes the next enemy pitch tile among the 8 neighbours, straight ahead first,
+  fanning out, behind last (the order at RVA `0x3124D0`). So a connected ditch is cleared tile by
+  tile. Then he walks on to where he was going, or stays if he was standing. A chained walk that ends
+  without a scoop also goes on to where he was going.
+- **Safety.** Singleplayer only; exact tagged Vanguards only.
+  - Every game tick, any Skirmisher-type unit found in state 0x82 without a live scoop goes back to
+    state 0, idle. That covers a loaded game, the switch off, a lost tag and an error, and it comes
+    with one log line each.
+  - An order during a scoop wins, and the tile keeps its passes.
+  - The two native calls, the positional sound (FUN_180002960) and the tile redraw (FUN_1800E3B90),
+    are made only on the pinned CrusaderDE.dll (FBCB9319) with their first bytes checked.
+  - The offline checks match every unit field the scoop writes to the native offsets.
+
+Config: `[Vanguard] ScoopPitch = true` in `BepInEx\config\ByzantineUnits.cfg`. `false` stops the
+scoop at the next game start, and the idle sweep still runs. Log lines:
+- at startup, `Vanguard pitch scooping ready: ...`, `... off in the config ...` or `... unavailable
+  (<reason>) ...`;
+- every 30 seconds while they change, `Vanguard pitch scooping so far: T tiles scooped, C chain
+  steps, R resets (S scoops started, W walks resumed, I interrupted by an order or the game).`
 
 ### The Icon Bearer's aura (src/IconBearerAura.cs, src/AuraRule.cs, src/FireDamageHook.cs, src/AuraRing.cs)
 
@@ -379,7 +419,7 @@ dotnet runtime\units\checks\bin\Release\net9.0\UnitsChecks.dll "<game>" runtime\
 5. Save the map, reload it, and check that both units keep their art; then play the map and order
    the units around to watch the animations.
 
-`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.30 waiting for the Script
+`BepInEx\LogOutput.log` lines to look for: `Byzantine units 0.1.31 waiting for the Script
 Extender`, one `frames ... loaded` line per unit, `Place Byzantine Troops tab attached`,
 `<unit> placed in the editor: unit N, global G`, `first frame drawn over the <carrier>`, and after a
 reload `Loaded N Byzantine unit identities`. The Vanguard also logs `Vanguard relaxed idle clips:`
@@ -393,6 +433,14 @@ Under the same arrows, that group should lose health visibly slower. For fire, l
 under both groups. The log's `Icon Bearer aura so far:` line counts the lowered arrow hits and
 burns.
 
+Pitch scooping, a short test: in the Map Editor, lay an enemy player's pitch ditch across open
+ground, a line of a few tiles. [unverified: the editor's pitch tool and how it picks the player.]
+Place tagged Vanguards on one side for your own player, then play the map. Order them to a spot
+beyond the ditch. The first to step onto it should stop there and dig with the moat animation and
+sound, then move along the ditch one tile at a time, about 7.5 seconds each. Then he should walk on
+to the spot. Stock Skirmishers walk over it. The log's `Vanguard pitch scooping so far:` line counts
+the tiles.
+
 ## Not verified yet
 
 Everything in game: the button position against the real HUD at the author's resolution, arming,
@@ -404,6 +452,7 @@ our art, so check that only the units placed with our buttons do. The Varangian 
 heard in game: which moments speak, the volume, and that ordinary Swordsmen stay native. The Vanguard's
 relaxed-idle clips have not been seen in game; their schedule is proved only in the offline simulation. The Icon
 Bearer's aura has not run in game: the damage it lowers, the fire hook, and whether the ring shows, where and
-under what. The offline
+under what. The Vanguard's pitch scoop has not run in game: the frames at game speed, the dig sound, the ditch
+chaining, and whether an enemy ditch shows from its second pass. The offline
 checks prove only the catalog, the save format, the game and Script Extender members, the built DLL's
 references, the atlases and the voice route's tables and pack.

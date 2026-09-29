@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.30";
+        public const string Version = "0.1.31";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -41,7 +41,8 @@ namespace ByzantineUnits
         private static IconBearerAura aura;
         private static FireDamageHook fireHook;
         private static AuraRing auraRing;
-        private static bool auraEnabled, auraBurns, auraCircle;
+        private static VanguardPitchScoop pitchScoop;
+        private static bool auraEnabled, auraBurns, auraCircle, scoopPitch;
         private static EditorPanel panel;
         private static GarrisonReceiptBridge garrisonReceipts;
         private static int garrisonRetryTicks;
@@ -70,6 +71,10 @@ namespace ByzantineUnits
                 "are lowered. Takes effect at the next game start.").Value;
             auraCircle = Config.Bind("IconBearer", "AuraCircle", true,
                 "Draw a faint ring on the ground around each selected Icon Bearer, the size of his aura. Takes effect at the next game start.").Value;
+            scoopPitch = Config.Bind("Vanguard", "ScoopPitch", true,
+                "Vanguards scoop up enemy pitch on the tile they stand on or walk onto, as the Demolisher does, then the next " +
+                "ditch tile ahead. Singleplayer only. false = they walk over it; a Vanguard a save left mid-scoop still goes " +
+                "back to idle. Takes effect at the next game start.").Value;
             if (!master.Value)
             {
                 log.LogInfo("Byzantine units switched off in the config; no buttons, every unit keeps its stock sprites.");
@@ -201,6 +206,9 @@ namespace ByzantineUnits
                 // The Icon Bearer's aura (AuraRule); a gameplay rule, so art or no art.
                 if (auraEnabled) StartAura(logSource, libraryHandle, originalImage);
                 else logSource.LogInfo("Icon Bearer aura switched off in the config; units take stock damage.");
+                // Vanguards scoop up enemy pitch as the Demolisher does (PitchScoopRule). Always
+                // installed: with the switch off it only returns a Vanguard a save left mid-scoop to idle.
+                StartPitchScoop(logSource, libraryHandle, originalImage);
                 // Last, so a failed start never leaves it registered. Only while a Varangian atlas is
                 // live, never in batch mode; ByzantinePreview's speech route plays it.
                 if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:varangian"))
@@ -225,6 +233,8 @@ namespace ByzantineUnits
                 armorOrders?.Dispose();
                 armorOrders = null;
                 StopAura();
+                pitchScoop?.Dispose();
+                pitchScoop = null;
                 placement?.Dispose();
                 placement = null;
                 logSource.LogError("Byzantine units start-up failed; every unit keeps its stock sprites. " + ex);
@@ -296,6 +306,34 @@ namespace ByzantineUnits
             {
                 StopAura();
                 logSource.LogWarning("Icon Bearer aura unavailable; units take stock damage. " + ex);
+            }
+        }
+
+        private static void StartPitchScoop(ManualLogSource logSource, IntPtr libraryHandle, ReadOnlySpan<byte> originalImage)
+        {
+            const string sweepOnly = "a Vanguard a save left mid-scoop is returned to idle";
+            try
+            {
+                pitchScoop = new VanguardPitchScoop(logSource, placement, scoopPitch, libraryHandle, originalImage);
+                logSource.LogInfo(scoopPitch
+                    ? "Vanguard pitch scooping ready: a tagged Vanguard scoops enemy pitch on the tile he stands on or walks " +
+                      "onto, as the Demolisher does: 5 passes of his dig animation (about 7.5 s a tile), then the next ditch " +
+                      "tile ahead, then on to where he was going; the dig sound once a pass. Singleplayer only."
+                    : "Vanguard pitch scooping off in the config; " + sweepOnly + ".");
+            }
+            catch (Exception ex)
+            {
+                pitchScoop = null;
+                try
+                {
+                    pitchScoop = new VanguardPitchScoop(logSource, placement, false, libraryHandle, originalImage);
+                    logSource.LogWarning("Vanguard pitch scooping unavailable (" + ex.Message + "); Vanguards walk over pitch; " +
+                        sweepOnly + ".");
+                }
+                catch (Exception inner)
+                {
+                    logSource.LogError("Vanguard pitch scooping unavailable, and so is its idle sweep. " + ex.Message + " / " + inner);
+                }
             }
         }
 

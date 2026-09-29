@@ -54,6 +54,8 @@ internal static class Program
         CheckRingGeometry();
         CheckAuraSources(units);
         CheckFireSite(game, units);
+        CheckPitchScoopRule(game);
+        CheckPitchScoopSources(units);
         CheckCataphractWeaponSlots();
         CheckEditorCheer();
         CheckSeparation(units);
@@ -620,10 +622,10 @@ internal static class Program
         Report(!File.Exists(Path.Combine(src, "VanguardMoatGuard.cs")) &&
                File.Exists(Path.Combine(src, "VanguardMoatGuard.cs.bak.v0.1.29")) &&
                sources.All(s => !s.Contains("VanguardMoatGuard") || s.Contains("retired as VanguardMoatGuard.cs.bak.v0.1.29")) &&
-               sources.All(s => !s.Contains("r_AI_LastIssuedTribeCommand") && !s.Contains("WithholdMoatOrders") &&
+               sources.All(s => !Regex.IsMatch(s, @"r_AI_LastIssuedTribeCommand\s*=[^=]") && !s.Contains("WithholdMoatOrders") &&
                                 !s.Contains("StopVanguardMoatWork")),
-            "Vanguards dig: the moat guard is out of the build (VanguardMoatGuard.cs.bak.v0.1.29) and no source reads or " +
-            "writes a unit's tribe command, so tagged Vanguards take dig and fill orders as their Skirmisher carrier does");
+            "Vanguards dig: the moat guard is out of the build (VanguardMoatGuard.cs.bak.v0.1.29) and no source writes a " +
+            "unit's tribe command, so tagged Vanguards take dig and fill orders as their Skirmisher carrier does");
     }
 
     /// <summary>
@@ -798,8 +800,9 @@ internal static class Program
                placement.Contains("!ReferenceEquals(variant, IconBearer)) continue;") &&
                placement.Contains("(int)unit.r_UnitChimp != IconBearer.Chimp || unit.r_AliveState != AliveState.IsAlive ||"),
             "Icon Bearer aura: sources are live units whose exact global ID is tagged as an Icon Bearer and that are still his carrier");
-        Report(hook.Contains("if (!string.Equals(dllHash, DllSha256, StringComparison.OrdinalIgnoreCase))") &&
-               hook.Contains("if (hash != FunctionSha256)") && hook.Contains("if (!live.SequenceEqual(SiteBytes))") &&
+        Report(hook.Contains("NativeGuard.RequirePinnedDll(imageBase);") &&
+               hook.Contains("NativeGuard.RequireImageBytes(image, FunctionRva, 256, FunctionSha256,") &&
+               hook.Contains("if (!live.SequenceEqual(SiteBytes))") &&
                hook.Contains("(ulong)unit != record + UnitArrayOffset) { aura.CountBurnRejected(); return; }") &&
                hook.Contains("FailureMode = TransactionFailureMode.RollbackAndThrow,") &&
                hook.Contains("Registers = X64SmartCPUContextRegs.Volatile | X64SmartCPUContextRegs.RBX,") &&
@@ -823,18 +826,23 @@ internal static class Program
             "Icon Bearer aura: started with the identity route, removed on a failed start, the circle drawn after the game's Update");
     }
 
-    /// <summary>The fire hook's guard values against the installed CrusaderDE.dll (FireDamageHook).</summary>
+    /// <summary>The native guard values against the installed CrusaderDE.dll (NativeGuard, FireDamageHook, VanguardPitchScoop).</summary>
     private static void CheckFireSite(string game, string units)
     {
         string hook = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
+        string scoop = File.ReadAllText(Path.Combine(units, "src", "VanguardPitchScoop.cs"));
         Match hash = Regex.Match(hook, "FunctionSha256 = \"([0-9a-f]{64})\"");
-        Match dllPin = Regex.Match(hook, "DllSha256 = \"([0-9A-F]{64})\"");
+        Match dllPin = Regex.Match(File.ReadAllText(Path.Combine(units, "src", "NativeGuard.cs")), "CrusaderDllSha256 = \"([0-9A-F]{64})\"");
+        Match soundHash = Regex.Match(scoop, "SoundSha256 = \"([0-9a-f]{64})\"");
+        Match redrawHash = Regex.Match(scoop, "RedrawSha256 = \"([0-9a-f]{64})\"");
+        Match scoopRvas = Regex.Match(scoop, @"SoundRva = 0x([0-9A-F]+), RedrawRva = 0x([0-9A-F]+), RedrawContextRva = 0x([0-9A-F]+);");
         Match rvas = Regex.Match(hook, @"FunctionRva = 0x([0-9A-F]+), SiteRva = 0x([0-9A-F]+), UnitManagerRva = 0x([0-9A-F]+);");
         Match bytes = Regex.Match(hook, @"SiteBytes =\s*\{(.*?)\};", RegexOptions.Singleline);
         string dll = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll");
-        if (!hash.Success || !dllPin.Success || !rvas.Success || !bytes.Success || !File.Exists(dll))
+        if (!hash.Success || !dllPin.Success || !rvas.Success || !bytes.Success || !soundHash.Success || !redrawHash.Success ||
+            !scoopRvas.Success || !File.Exists(dll))
         {
-            Fail("Aura fire hook: guard values or CrusaderDE.dll not found");
+            Fail("Native guards: guard values or CrusaderDE.dll not found");
             return;
         }
         byte[] site = Regex.Matches(Regex.Replace(bytes.Groups[1].Value, @"//[^\n]*", ""), @"0x([0-9A-F]{2})")
@@ -880,6 +888,197 @@ internal static class Program
         Report(Count(seSite) == 1 && seRva >= functionRva && seRva + 14 <= siteRva,
             $"Aura fire hook: the Script Extender's fire hook pattern (41 8B C8 D1 E9) is at RVA 0x{seRva:X}, once, and its 14-byte " +
             "patch ends before our site");
+        string HashAt(int rva, int length) => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(
+            file.Skip(textRaw + rva - textVa).Take(length).ToArray())).ToLowerInvariant();
+        int soundRva = Convert.ToInt32(scoopRvas.Groups[1].Value, 16), redrawRva = Convert.ToInt32(scoopRvas.Groups[2].Value, 16);
+        Report(soundRva == 0x2960 && redrawRva == 0xE3B90 && Convert.ToInt32(scoopRvas.Groups[3].Value, 16) == 0x60AD660 &&
+               HashAt(soundRva, 48) == soundHash.Groups[1].Value && HashAt(redrawRva, 64) == redrawHash.Groups[1].Value,
+            "Pitch scoop: the sound call FUN_180002960 (sound manager 0x1864C4490 ignored, DEC:1486-1490) and the tile redraw " +
+            "FUN_1800E3B90 (context 0x1860AD660, DEC:215794) hash as the scoop expects");
+    }
+
+    // Vanguards scoop up enemy pitch as the Demolisher does (PitchScoopRule, VanguardPitchScoop).
+    private static void CheckPitchScoopRule(string game)
+    {
+        Report(PitchScoopRule.ScoopState == 0x82 && PitchScoopRule.WalkState == 101 && PitchScoopRule.Delay == 3 &&
+               PitchScoopRule.Dormant == 1 && PitchScoopRule.PartScooped == 10 && PitchScoopRule.Removed == -1 &&
+               PitchScoopRule.HalfPass == 2 && PitchScoopRule.LastPass == 5 && PitchScoopRule.SoundCounter == 5 &&
+               PitchScoopRule.Demolisher == 0x55 && PitchScoopRule.Skirmisher == 0x52,
+            "Pitch scoop: state 0x82, delay 3, pitch 1 -> 10 at pass 2 and -> -1 at pass 5, the sound at counter 5, the " +
+            "Demolisher's numbers (FUN_18017CF50)");
+        bool idle = true;
+        for (int state = -1; state <= 300; state++)
+            idle &= PitchScoopRule.IsIdle(state) == (state == 0 || state == 8 || state == 11) &&
+                    PitchScoopRule.IsScoopable(state) == (state == 1 || state == 10) &&
+                    PitchScoopRule.IsMoatCommand(state) == (state == 6 || state == 7);
+        Report(idle, "Pitch scoop: he starts from idle 0, 8 or 11 (not during moat work) or walking, on dormant or part-scooped pitch");
+
+        bool slots = true, endFrames = true;
+        for (int facing = 0; facing < 8; facing++)
+            for (int counter = 0; counter < 16; counter++)
+            {
+                int slot = PitchScoopRule.Image(facing, counter, out int phase, out bool end) - 1;
+                slots &= slot >= 768 && slot <= 887 && slot % 8 == facing;
+                endFrames &= end == (counter == 15) && (end ? slot == 768 + facing : phase == 15 - counter);
+            }
+        Report(slots && endFrames, "Pitch scoop: every frame is in the Vanguard's installed dig and fill block, slots 768-887, " +
+            "played 15 down to 1 as the fill table, with phase 1's frame at the end of a pass");
+
+        bool passes = true;
+        foreach (int state in new[] { 0, 1, 2, 3, 10, -1 })
+            for (int pass = 1; pass <= 6; pass++)
+            {
+                bool keep = PitchScoopRule.AfterPass(pass, true, state, out int next, out bool changed);
+                bool expectKeep = pass < 5;
+                int expectNext = pass == 2 && state == 1 ? 10 : pass >= 5 && state == 10 ? -1 : state;
+                passes &= keep == expectKeep && next == expectNext && changed == (expectNext != state);
+                passes &= PitchScoopRule.AfterPass(pass, false, state, out _, out bool none) == (pass < 5 && pass != 2) && !none;
+            }
+        Report(passes, "Pitch scoop: pass 2 turns dormant pitch part-scooped, pass 5 removes part-scooped pitch and ends " +
+            "the scoop, other passes change nothing, and a vanished pitch ends it at the next check");
+
+        // One tile at the unit loop's pace: the counter steps every Delay + 1 updates.
+        int pitch = 1, updates = 0, sounds = 0, partAt = -1, goneAt = -1, counter2 = 0, passNo = 0, wait = 0;
+        bool sounded = false, scooping = true;
+        while (scooping && updates < 1000)
+        {
+            updates++;
+            if (counter2 == PitchScoopRule.SoundCounter) { if (!sounded) { sounded = true; sounds++; } } else sounded = false;
+            PitchScoopRule.Image(0, counter2, out _, out bool end);
+            if (end)
+            {
+                counter2 = 0;
+                passNo++;
+                scooping = PitchScoopRule.AfterPass(passNo, true, pitch, out int next, out bool changed);
+                if (changed && next == 10) partAt = updates;
+                if (changed && next == -1) goneAt = updates;
+                if (changed) pitch = next;
+                continue;
+            }
+            if (++wait > PitchScoopRule.Delay) { wait = 0; counter2++; }
+        }
+        Report(pitch == -1 && sounds == 5 && partAt > 100 && partAt < 140 && goneAt > 280 && goneAt < 320,
+            $"Pitch scoop: at the loop's pace a tile turns part-scooped after {partAt} updates and is removed after {goneAt} " +
+            $"(about 7.5 s at 40 a second), with {sounds} dig sounds, one a pass");
+
+        string dll = Path.Combine(game, "Stronghold Crusader Definitive Edition_Data", "Plugins", "x86_64", "CrusaderDE.dll");
+        if (!File.Exists(dll)) { Fail("Pitch scoop: CrusaderDE.dll not found"); return; }
+        byte[] file = File.ReadAllBytes(dll);
+        int pe = BitConverter.ToInt32(file, 0x3C);
+        int count = BitConverter.ToUInt16(file, pe + 6), optional = BitConverter.ToUInt16(file, pe + 20);
+        byte[] At(int rva, int length)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                int header = pe + 24 + optional + 40 * i;
+                int va = BitConverter.ToInt32(file, header + 12), raw = BitConverter.ToInt32(file, header + 20);
+                int size = BitConverter.ToInt32(file, header + 16);
+                if (rva >= va && rva + length <= va + size) return file.Skip(raw + rva - va).Take(length).ToArray();
+            }
+            return null;
+        }
+        byte[] fill = At(0x32E360, 16), order = At(0x3124D0, 256);
+        bool tables = fill != null && order != null && Enumerable.Range(0, 16).All(i => (sbyte)fill[i] == PitchScoopRule.Fill[i]);
+        for (int direction = 0; tables && direction < 8; direction++)
+            for (int k = 0; k < 8; k++)
+                tables &= BitConverter.ToInt32(order, (direction * 8 + k) * 4) == PitchScoopRule.NeighbourDirection(direction, k);
+        Report(tables, "Pitch scoop: the fill table (RVA 0x32E360) and the neighbour order (RVA 0x3124D0: ahead, then " +
+            "fanning out, behind last) match the installed CrusaderDE.dll");
+    }
+
+    private static void CheckPitchScoopSources(string units)
+    {
+        string scoop = File.ReadAllText(Path.Combine(units, "src", "VanguardPitchScoop.cs"));
+        string guard = File.ReadAllText(Path.Combine(units, "src", "NativeGuard.cs"));
+        string fire = File.ReadAllText(Path.Combine(units, "src", "FireDamageHook.cs"));
+        Report(guard.Contains("CrusaderDllSha256 = \"FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2\"") &&
+               fire.Contains("NativeGuard.RequirePinnedDll(imageBase);") &&
+               fire.Contains("NativeGuard.RequireImageBytes(image, FunctionRva, 256, FunctionSha256, \"the fire routine\");"),
+            "Native guard: the aura's fire hook and the pitch scoop share one CrusaderDE.dll pin (FBCB9319...)");
+        string plugin = File.ReadAllText(Path.Combine(units, "src", "UnitsPlugin.cs"));
+        Report(scoop.Contains("if (!drive || !tagged || scoop == null || !scoop.Scooping)") &&
+               scoop.Contains("Reset(id, unit, \"stranded\",") &&
+               scoop.Contains("catch (Exception ex) { Recover(id, unit, \"step\", ex); }") &&
+               scoop.Contains("unit->r_AIState = PitchScoopRule.DecideState;") &&
+               scoop.Contains("subscriptions.Add(MapLoaderR3EventHooks.OnLoadSave.Observable.Subscribe(_ => clearRequested = true));"),
+            "Pitch scoop: a unit in state 0x82 without a live scoop (a loaded game, the switch off, a lost tag, an error) " +
+            "goes back to idle, state 0, with one log line");
+        Report(scoop.Contains("if (GameNetworkAPI.IsMultiplayerGame())") && scoop.Contains("bool drive = enabled && placement.IsReady;") &&
+               scoop.Contains("(int)units[index].r_UnitChimp != PitchScoopRule.Skirmisher") &&
+               scoop.Contains("placement.IsTagged(unit->r_GlobalId, UnitPlacement.Vanguard)"),
+            "Pitch scoop: singleplayer only, exact tagged Vanguards only, and nothing written in multiplayer");
+        Report(scoop.Contains("NativeGuard.RequirePinnedDll(imageBase);") &&
+               scoop.Contains("NativeGuard.RequireImageBytes(image, SoundRva, 48, SoundSha256,") &&
+               scoop.Contains("NativeGuard.RequireImageBytes(image, RedrawRva, 64, RedrawSha256,"),
+            "Pitch scoop: the native sound and redraw calls are made only on the pinned CrusaderDE.dll with their bytes checked");
+        Report(plugin.Contains("scoopPitch = Config.Bind(\"Vanguard\", \"ScoopPitch\", true,") &&
+               plugin.Contains("StartPitchScoop(logSource, libraryHandle, originalImage);") &&
+               plugin.Contains("pitchScoop = new VanguardPitchScoop(logSource, placement, false, libraryHandle, originalImage);") &&
+               plugin.Contains("pitchScoop?.Dispose();"),
+            "Pitch scoop: config [Vanguard] ScoopPitch; with it off or the native calls unavailable, only the idle sweep runs");
+    }
+
+    /// <summary>
+    /// The byte offset of each field of a Pack=1 sequential struct in the Script Extender, from its
+    /// metadata: primitive sizes, enum underlying types and fixed buffers' declared sizes.
+    /// </summary>
+    private static Dictionary<string, int> StructOffsets(Md md, string ns, string name)
+    {
+        MetadataReader r = md.Reader;
+        TypeDefinition type = md.FindType(ns, name);
+        var offsets = new Dictionary<string, int>(StringComparer.Ordinal);
+        int offset = 0;
+        foreach (FieldDefinitionHandle h in type.GetFields())
+        {
+            FieldDefinition field = r.GetFieldDefinition(h);
+            if ((field.Attributes & System.Reflection.FieldAttributes.Static) != 0) continue;
+            offsets[r.GetString(field.Name)] = offset;
+            offset += field.DecodeSignature(new SizeProvider(md), null);
+        }
+        offsets["<size>"] = offset;
+        return offsets;
+    }
+
+    private sealed class SizeProvider : ISignatureTypeProvider<int, object>
+    {
+        private readonly Md md;
+        public SizeProvider(Md md) => this.md = md;
+        public int GetPrimitiveType(PrimitiveTypeCode code) => code switch
+        {
+            PrimitiveTypeCode.Boolean or PrimitiveTypeCode.Byte or PrimitiveTypeCode.SByte => 1,
+            PrimitiveTypeCode.Char or PrimitiveTypeCode.Int16 or PrimitiveTypeCode.UInt16 => 2,
+            PrimitiveTypeCode.Int32 or PrimitiveTypeCode.UInt32 or PrimitiveTypeCode.Single => 4,
+            PrimitiveTypeCode.Int64 or PrimitiveTypeCode.UInt64 or PrimitiveTypeCode.Double or
+                PrimitiveTypeCode.IntPtr or PrimitiveTypeCode.UIntPtr => 8,
+            _ => throw new InvalidDataException("unsized field type " + code),
+        };
+        public int GetTypeFromDefinition(MetadataReader reader, TypeDefinitionHandle handle, byte rawTypeKind)
+        {
+            TypeDefinition type = reader.GetTypeDefinition(handle);
+            TypeLayout layout = type.GetLayout();
+            if (!layout.IsDefault && layout.Size > 0) return layout.Size; // a fixed buffer
+            foreach (FieldDefinitionHandle h in type.GetFields())
+            {
+                FieldDefinition field = reader.GetFieldDefinition(h);
+                if (reader.GetString(field.Name) == "value__") return field.DecodeSignature(this, null); // an enum
+            }
+            throw new InvalidDataException("unsized value type " + md.FullName(type));
+        }
+        public int GetTypeFromReference(MetadataReader reader, TypeReferenceHandle handle, byte rawTypeKind) =>
+            throw new InvalidDataException("field of another assembly's type: " + md.TypeReferenceName(handle));
+        public int GetTypeFromSpecification(MetadataReader reader, object context, TypeSpecificationHandle handle, byte rawTypeKind) =>
+            throw new InvalidDataException("generic field type");
+        public int GetSZArrayType(int element) => 8;
+        public int GetArrayType(int element, ArrayShape shape) => 8;
+        public int GetByReferenceType(int element) => 8;
+        public int GetPointerType(int element) => 8;
+        public int GetPinnedType(int element) => element;
+        public int GetModifiedType(int modifier, int unmodified, bool isRequired) => unmodified;
+        public int GetGenericInstantiation(int generic, System.Collections.Immutable.ImmutableArray<int> arguments) =>
+            throw new InvalidDataException("generic field type");
+        public int GetGenericTypeParameter(object context, int index) => throw new InvalidDataException("generic field type");
+        public int GetGenericMethodParameter(object context, int index) => throw new InvalidDataException("generic field type");
+        public int GetFunctionPointerType(MethodSignature<int> signature) => 8;
     }
 
     private static bool Rejects(byte[] data)
@@ -1039,6 +1238,40 @@ internal static class Program
         Report(named.All(p => types.TryGetValue(p.Key, out long v) && v == p.Value),
             "SHCDESE: ProjectileType values the aura sorts (" + string.Join(", ", named.Select(p => $"{p.Key} {p.Value:X2}")) + ")");
 
+        // The pitch scoop (VanguardPitchScoop) writes these fields as the Demolisher's handler does; each
+        // must sit at the native offset the decompile shows (unit record base 0x1867E8A5C, 0x490 bytes).
+        Dictionary<string, int> unitAt = StructOffsets(se, "SHCDESE.Interop", "GameUnit");
+        var nativeOffsets = new Dictionary<string, int>
+        {
+            ["r_AnimationFrame"] = 0x00, ["r_SpriteAnimationGroup"] = 0x04, ["N000000FE"] = 0x2C, ["N0000005B"] = 0x40,
+            ["r_CurrentSpriteAnimationFrame"] = 0x44, ["r_Direction"] = 0x50, ["r_AliveState"] = 0x88, ["r_UnitChimp"] = 0x8A,
+            ["r_ControllableForPlayerId"] = 0x92, ["N00000569"] = 0x93, ["r_GlobalId"] = 0x94,
+            ["r_CurrentWorldPositionX"] = 0xB2, ["r_CurrentWorldPositionY"] = 0xB4, ["r_CurrentTilePositionX"] = 0xC0,
+            ["r_CurrentTilePositionY"] = 0xC2, ["r_CurrentPositionTileId"] = 0xD0, ["r_TargetTilePositionX2"] = 0xE8,
+            ["r_TargetTilePositionY2"] = 0xEA, ["r_PathPlanStateBitFlags"] = 0xF2, ["r_CurrentPathPlanIndex"] = 0xF6,
+            ["r_PathPlanLength"] = 0xF8, ["r_SelectedConnectionRecordId"] = 0x290, ["N0000019A"] = 0x29C,
+            ["r_AnimationTimer"] = 0x2AC, ["r_MovementDirection"] = 0x2B0, ["r_SpeedBonus"] = 0x2BA, ["r_AIState"] = 0x2BC,
+            ["N000000AB"] = 0x2C0, ["r_TimeSinceDeathTicker"] = 0x2C4, ["r_AI_LastIssuedTribeCommand"] = 0x398,
+            ["<size>"] = 0x490,
+        };
+        var misplaced = nativeOffsets.Where(p => !unitAt.TryGetValue(p.Key, out int o) || o != p.Value)
+            .Select(p => $"{p.Key} at 0x{(unitAt.TryGetValue(p.Key, out int o) ? o : -1):X}, not 0x{p.Value:X}").ToList();
+        Report(misplaced.Count == 0, $"SHCDESE: {nativeOffsets.Count - 1} GameUnit fields the scoop and the aura use sit at the " +
+            "native offsets, in a 0x490-byte record" + (misplaced.Count == 0 ? "" : ": " + string.Join("; ", misplaced)));
+        Dictionary<string, int> pitchAt = StructOffsets(se, "SHCDESE.Interop", "GamePitchDescriptor");
+        Report(pitchAt.TryGetValue("OwnerId", out int ownerAt) && ownerAt == 4 && pitchAt["TileX"] == 6 && pitchAt["TileY"] == 8 &&
+               pitchAt["State"] == 0xC && pitchAt["<size>"] == 20,
+            "SHCDESE: GamePitchDescriptor owner +4, tile +6/+8, state +0xC, 20 bytes: the native record's +8, +0xA/+0xC and " +
+            "+0x10 (DEC:215317, 215791, 215793), the Script Extender's view starting 4 bytes in");
+        Report(Members(se, se.FindType("SHCDESE.API", "GameTileManagerAPI")).IsSupersetOf(new[] { "GetTileUnitId",
+                   "GetPackedNeighborTileDeltas", "GetTileVectorFromId", "GetTileId", "IsValidTileId", "HasTilePropertyFlag" }) &&
+               Members(se, se.FindType("SHCDESE.API", "GamePitchManagerAPI")).IsSupersetOf(new[] { "GetPitchArrayAsSpan", "TryGetPitchById" }) &&
+               Members(se, se.FindType("SHCDESE.API", "GamePlayerManagerAPI")).Contains("IsPlayerAlliedTo") &&
+               Members(se, se.FindType("SHCDESE.API", "GameUnitManagerAPI")).Contains("MoveToTile") &&
+               se.EnumValues("SHCDESE.Interop.Enums", "TilePropertyFlag").TryGetValue("PitchTrap", out long trap) && trap == 8,
+            "SHCDESE: the tile, pitch, team and move-order members the scoop uses, and TilePropertyFlag.PitchTrap = 8 " +
+            "(the native tests logic flag 8, DEC:215300)");
+
         Dictionary<string, long> gm = se.EnumValues("SHCDESE.Interop", "GM");
         Dictionary<string, long> chimps = se.EnumValues("SHCDESE.Interop", "eChimps");
         foreach (UnitVariant v in UnitCatalog.Variants.Where(x => x.Loadout == null || x.Loadout == UnitCatalog.DanishAxe))
@@ -1084,6 +1317,8 @@ internal static class Program
         Report(new[] { "numSelectedChimps", "selectedChimps", "selectedChimpTypes" }.All(n => csharp.HasField(play, n, false)) &&
                Members(csharp, csharp.FindType("", "GameData")).IsSupersetOf(new[] { "Instance", "lastGameState" }),
             "Assembly-CSharp: GameData.Instance.lastGameState and the PlayState selection arrays");
+        Report(csharp.EnumValues("", "Enums/eSFX").TryGetValue("FX_MOAT_DIG", out long dig) && dig == PitchScoopRule.DigSound,
+            $"Assembly-CSharp: Enums.eSFX.FX_MOAT_DIG = 0x{PitchScoopRule.DigSound:X}, the sound the scoop plays once a pass");
         TypeDefinition zoom = csharp.FindType("", "PerfectPixelWithZoom");
         Report(csharp.HasField(zoom, "instance", true) && Members(csharp, zoom).Contains("getZoom") &&
                csharp.HasField(csharp.FindType("", "spriteLoader"), "plainMaterials", false),

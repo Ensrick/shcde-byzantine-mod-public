@@ -141,6 +141,16 @@ namespace ByzantineUnits
 
         internal static readonly UnitVariant IconBearer = Array.Find(UnitCatalog.Variants, v => v.Key == "byzantine:icon_bearer");
 
+        internal static readonly UnitVariant Vanguard = Array.Find(UnitCatalog.Variants, v => v.Key == "byzantine:vanguard");
+
+        /// <summary>
+        /// Whether this global ID is tagged as this variant: the identity table only. The caller has
+        /// the live unit and checks it is alive and still the variant's carrier (VanguardPitchScoop).
+        /// </summary>
+        internal bool IsTagged(uint global, UnitVariant variant) =>
+            variant != null && global != 0 && global <= int.MaxValue &&
+            identities.TryGet((int)global, out UnitVariant tagged) && ReferenceEquals(tagged, variant);
+
         /// <summary>
         /// The native order sound represents the whole selected group. Replace it only when every
         /// selected local unit is an exact Vanguard or Varangian of the anchor's family. A mixed
