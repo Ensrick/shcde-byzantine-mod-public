@@ -15,8 +15,8 @@ Carrier: Bedouin Skirmisher. The 23 Bedouin troop WAV names below exist in the i
 | Vanguard_M3.wav | Bedouin_M3.wav | Move; inferred; changed 2026-09-27 | Yes, sir. On the march. | [Loud, brisk.] Μάλιστα. Σε πορεία. |
 | Vanguard_M4.wav | Bedouin_M4.wav | Move branch; exact meaning unverified | Form up at the destination. | [Loud command to comrades.] Παραταχθείτε στο σημείο. |
 | Vanguard_M5.wav | Bedouin_M5.wav | Likely long move; verify; changed 2026-09-27 | A long march. It will be done. | [Loud, resolute.] Μακρά πορεία. Θα γίνει. |
-| Vanguard_ATKS1.wav | Bedouin_ATKS1.wav | Attack variant; exact meaning unverified; changed 2026-09-27 (pass 2) | Show them the Roman sword! | [Shouted, fierce.] Δείξτε τους το σπαθί των Ρωμαίων! |
-| Vanguard_ATKS2.wav | Bedouin_ATKS2.wav | Attack variant; exact meaning unverified; changed 2026-09-27 (pass 2) | Cut them down! | [Shouted, savage.] Κατακόψτε τους! |
+| Vanguard_ATKS1.wav | Bedouin_ATKS1.wav | Attack variant; exact meaning unverified; changed 2026-09-27 (pass 2); reworded by Claude 2026-09-29 on the author's request | Show them how Romans fight! | [Shouted, fierce.] Δείξτε τους πώς πολεμούν οι Ρωμαίοι! |
+| Vanguard_ATKS2.wav | Bedouin_ATKS2.wav | Attack variant; exact meaning unverified; changed 2026-09-27 (pass 2); reworded by Claude 2026-09-29 on the author's request | Strike them down! | [Shouted, savage.] Χτυπήστε τους, να πέσουν! |
 | Vanguard_ATKS3.wav | Bedouin_ATKS3.wav | Attack variant; exact meaning unverified; changed 2026-09-27 (pass 2) | Forward, Romans! | [Shouted, rallying.] Εμπρός, Ρωμαίοι! |
 | Vanguard_ATKS4.wav | Bedouin_ATKS4.wav | Attack variant; exact meaning unverified; author edit 2026-09-29 | Destroy the heathens! | [Shouted, furious.] Αφανίστε τους άπιστους! |
 | Vanguard_Disband1.wav | Bedouin_Disband1.wav | Dismissal; inferred | I stand down, as ordered. | [Loud, grudging.] Αποσύρομαι, όπως διατάξατε. |
