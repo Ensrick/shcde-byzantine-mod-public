@@ -15,6 +15,9 @@ Each applies once renders of it ship with the mod.
 | "Ornate Fantasy Mace - Game-Ready PBR Melee Weapon" | neofigurelab | https://www.cgtrader.com/free-3d-models/military/other/ornate-fantasy-mace-game-ready-pbr-melee-weapon | CGTrader Royalty Free License | The Cataphract mace riders' mace, rendered into the unit's sprites |
 | "Javelin Medieval" | diolator (https://www.cgtrader.com/designers/diolator) | https://www.cgtrader.com/free-3d-models/military/other/throwing-weapon-medieval | CGTrader Royalty Free License (No AI) | The Vanguard's javelins (the sulitsa): the one in his throwing hand, the spares in his shield hand and the one he throws, rendered into the unit's sprites |
 | "Recurve Bow" | formidabelt (https://www.cgtrader.com/designers/formidabelt) | https://www.cgtrader.com/free-3d-models/sports/equipment/recurve-bow-d66eac16-4ffd-4aca-99a7-6038b553f9bc | CGTrader Royalty Free License (No AI) | The Sentinel's bow and arrows: the bow in his hand, the arrow he draws and the arrows in his quiver, rendered into the unit's sprites |
+| "Horse" | kenchoo | https://sketchfab.com/3d-models/horse-86d47bdcd5ab41238ba44547e4d21f9c | CC BY-NC-SA | The Cataphract's horse body, rendered into the unit's sprites |
+| "Horse basemesh" | Sid Ahearne | https://sketchfab.com/3d-models/horse-basemesh-0ef074acfc834c769a6ec37d6a4be1b9 | CC BY | Credited because kenchoo's page names it as the basemesh under the horse above; not downloaded or used by us directly |
+| "Warrior medieval knight holding shield and sword" | den4ikk669 (CGTrader item 3724786) | https://www.cgtrader.com/free-3d-models/character/fantasy-character/warrior-47fafdce-d6b2-40c2-8349-c961ccb165ce | CGTrader Royalty Free License (No AI) | The Border Rider's Warrior outfit, without its spear and shield, rendered into the unit's sprites |
 | "Magpie" | Tom McGrath (https://sketchfab.com/TomMcGrath) | https://sketchfab.com/3d-models/magpie-bff50e86e527454bb9c6894b3c12c859 | Sketchfab Free Standard | The Vanguard's sword, rendered into the unit's sprites |
 | "Kite Shield / Каплевидный Щит" | mypPi (https://sketchfab.com/mypPi) | https://sketchfab.com/3d-models/kite-shield-bbf1b93fed3549c99ec673cf07578f77 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The Vanguard's kite shield, rendered into the unit's sprites |
 | "War helmet" | PolyNex (https://www.cgtrader.com/designers/polynex) | https://www.cgtrader.com/free-3d-models/military/other/war-helmet-b73c121d-1831-4347-81ea-12df9e6a1b84 | CGTrader Royalty Free License (No AI) | The Vanguard's helmet, rendered into the unit's sprites |
@@ -58,6 +61,27 @@ Our changes to the recurve bow and its arrow:
 - its bowstring replaced by our own, strung over the recurves;
 - its materials replaced by flat colours taken from its own look;
 - in the quiver, only the arrows' fletched ends.
+
+Our changes to kenchoo's horse:
+- its 38 source weight groups remapped onto the mod's 50-bone gait rig, so it takes the project's own
+  walk, canter and gallop;
+- fitted as the Cataphract's mount, with the rider's legs outside the barding and a gold helmet and
+  team cloak on the rider;
+- only rendered sprites are packaged, not the downloaded model.
+
+Our changes to den4ikk669's Warrior:
+- fitted to the shared rig limb by limb, its joints given targets on the Border Rider's body, as
+  nordwar's armour is;
+- worn without its own spear and shield;
+- its own head, beard, moustache and hood kept on the rider's Head bone (his own head, eyes and brows
+  hidden instead), and its hands left out so his own hands keep the grips;
+- the mail and tunic split and slit open from the belt down the middle, so each half falls either side
+  of the saddle;
+- the tunic under the mail's torso removed, since it pushed through him when mounted;
+- given flat colours sampled from the model's own preview render, since its textures are not yet in;
+  the beard and moustache made black;
+- the tunic (its skirt, hem, sleeves and collar) made one team-coloured material, neutral in the
+  atlas's colour pass so the game tints it.
 
 Our changes to the Magpie sword:
 - its grip made round, 31 mm across, from the pommel to the guard, and the ring round the grip removed;
@@ -133,6 +157,25 @@ Our changes to Faolan's helmet:
   ask for credit.
 - The model files themselves are not part of this repository or of the mod. Only our renders of them
   are.
+- Kenchoo's horse licence, CC BY-NC-SA, is as displayed on its Sketchfab model page (recorded in
+  `art/cataphract/b3/KENCHOO_CANDIDATE.md`); its own page in turn credits Sid Ahearne's basemesh under
+  CC BY (recorded in `art/horse/candidates/kenchoo_body/README.md`). Both credits are kept together, as
+  the non-commercial, share-alike terms ask.
+- The Warrior model's licence, CGTrader Royalty Free License (No AI), was read by the lead from
+  Firefox's cache of its item page (recorded in `art/border_rider_warrior/NOTES.md`). Using it for the
+  Border Rider is the author's decision (`DESIGN.md`); the outfit is currently a render-time preview
+  override in `art/border_rider_warrior/`, not yet part of the installed Byzantine Units plugin.
+
+## Downloaded but unverified (kept out of releases)
+
+The Varangian's sword-and-shield loadout calls for CGTrader's ["High Quality Viking
+Sword"](https://www.cgtrader.com/free-3d-models/military/melee/high-quality-viking-sword) (item
+650381). Its licence and designer are **UNVERIFIED**: CGTrader's bot check returns an HTTP 202
+challenge to a scripted read of the item page, and the downloaded FBX names no author in its own
+fields, only the maker's machine user "Yaron S" and its Maya source file `Viking_Sword-AR.mb` in its
+embedded metadata. Until the page is read directly and the designer confirmed, it has no row above and
+ships no render: the sword-and-shield loadout uses the procedural sword instead
+(`art/varangian/gear/NOTES.md`, `tools/release/pins.json`).
 
 ## Public domain (CC0 1.0) models and animations by Quaternius
 

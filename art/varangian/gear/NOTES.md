@@ -25,6 +25,12 @@ attribution with our mod." Minutes later: "I found a better one-handed axe, try 
   - **The licence and designer are not yet confirmed:** CGTrader's bot check blocked the lead, and the FBX
     names no author. Until they are, it is treated as Royalty Free (never redistributed), and `CREDITS.md`
     has no line for it.
+  - **The FBX's own metadata:** its embedded fields name no licence, only the maker's machine user
+    "Yaron S" and its Maya source file `Viking_Sword-AR.mb`. The CGTrader designer page is still not
+    confirmed.
+  - A CC BY alternative was downloaded but is unused: Sketchfab ["Viking
+    Sword" by Kirhl](https://sketchfab.com/3d-models/viking-sword-44099cd4da344239af199f246fef680d), CC BY
+    4.0, confirmed through Sketchfab's API.
 - The author's first one-handed pick, CGTrader "Viking Axe" by tim-1982 (`Viking+Axe.blend`, Blender 2.79,
   31,087,080 bytes, SHA-256 `4980f62690ed65d4653c3a8eb71ba60e99e960fee7c93593ac2d62e925a41aa0`), is kept
   unused in `_source/`.
