@@ -29,7 +29,7 @@ without a confirmed individual greenlight is backward death.
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
 | 12 | Celebrate / cheer | Awaiting review |
-| 13 | Jog | Awaiting review; game integration remains open |
+| 13 | Jog | B3 draft exists; **not installed or approved**, no confirmed author viewing; needs current-look first preview and runtime integration |
 | 14 | Ladder climb | Awaiting review; game integration remains open |
 
 The ladder-destruction fall is missing and cannot be reviewed yet. The requested
