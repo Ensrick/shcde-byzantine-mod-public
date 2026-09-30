@@ -39,6 +39,8 @@ HERE = Path(__file__).resolve().parent
 ACTIONS = HERE.parent / "actions"
 sys.path.insert(0, str(ACTIONS))
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "gear"))
+import sleeve_colour  # noqa: E402
 import b1_common as b1  # noqa: E402
 import b2_common as b2  # noqa: E402
 import carrier  # noqa: E402
@@ -680,11 +682,15 @@ class DigExtras:
 # --------------------------------------------------------------------------- main
 
 def fingerprint(cfg, preset, samples, block_meta, extra):
-    body = json.dumps({"render": cfg["render"], "camera": cfg["camera"], "canvas": cfg["canvas"],
+    data = {"render": cfg["render"], "camera": cfg["camera"], "canvas": cfg["canvas"],
                        "px_per_m": cfg["px_per_m"], "ground_z": cfg["ground_z"], "shadow": cfg["shadow"],
                        "team": cfg["team_colour"], "render_material_overrides": cfg.get("render_material_overrides", []),
                        "lighting": cfg["lighting"]["presets"][preset], "preset": preset,
-                       "samples": samples, "block": block_meta, "extra": extra}, sort_keys=True)
+                       "samples": samples, "block": block_meta, "extra": extra}
+    if cfg.get("sleeve_colour_candidate"):
+        data["sleeve_colour_candidate"] = cfg["sleeve_colour_candidate"]
+        data["sleeve_colour_recipe_sha256"] = sha256(sleeve_colour.__file__)
+    body = json.dumps(data, sort_keys=True)
     return hashlib.sha256(body.encode()).hexdigest()
 
 
@@ -708,6 +714,7 @@ def main():
         ctx.ground.hide_render = True
     setup_render(cfg, samples)
     cam = Camera(cfg)
+    sleeve_override = sleeve_colour.apply(cfg.get("sleeve_colour_candidate"))
     touched, regions = mark_team_region(ctx, cfg["team_colour"])
     material_overrides = remap_render_materials(cfg.get("render_material_overrides", []))
     helmet_override = helmet_material_override(cfg["render"].get("helmet_material_candidate"))
@@ -749,6 +756,7 @@ def main():
               "render": dict(cfg["render"], samples=samples), "shadow": cfg["shadow"], "mask": cfg["mask"],
               "team_colour": {"status": cfg["team_colour"]["status"], "regions": regions, "neutral": neutral},
               "render_material_overrides": material_overrides,
+              "sleeve_colour_override": sleeve_override,
               "atlas_pixels_per_unit": cfg["atlas"]["pixels_per_unit"], "blender": bpy.app.version_string,
               # the builders whose constructors rebuild per-state objects (arrow, blood, shovel, soil)
               "b2_death_sha256": sha256(ACTIONS / "b2_death.py"), "b2_dig_sha256": sha256(ACTIONS / "b2_dig.py")}

@@ -1,0 +1,124 @@
+{
+  "schema": "hoplite_sleeve_colour_review/1",
+  "checks": {
+    "native": {
+      "base_sha256": "7DA826F551E5E2859BBEDEC744CAA57F51461210426A79D30A64E22B63FD8C54",
+      "source": {
+        "source": "b4/alert.json",
+        "action": "Hoplite_B4_Alert_Phases",
+        "sha256": "39b09eb90c9f4b54369d684a5879bef4b83c82d210b1b96d462ea5bf2190895c",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "sleeve_colour_override": {
+        "kind": "match_trousers",
+        "trouser_object": "Male_Peasant_Legs",
+        "trouser_texture": "T_Peasant_BaseColor",
+        "trouser_samples": 1112,
+        "trouser_median_linear_rgb": [
+          0.014443845021450906,
+          0.006512091155769694,
+          0.0027317429774501374
+        ],
+        "quilt_mean_linear_luminance": 0.08906249978836205,
+        "changed": [
+          {
+            "object": "Byzantine_Padded_Sleeve_L",
+            "faces": 128,
+            "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+          },
+          {
+            "object": "Byzantine_Padded_Sleeve_R",
+            "faces": 128,
+            "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+          }
+        ],
+        "geometry_and_source_material_unchanged": true
+      },
+      "mask_checks": [
+        {
+          "key": "p08_f0",
+          "removed_team_mask_pixels": 145
+        },
+        {
+          "key": "p08_f1",
+          "removed_team_mask_pixels": 183
+        },
+        {
+          "key": "p08_f2",
+          "removed_team_mask_pixels": 78
+        },
+        {
+          "key": "p08_f3",
+          "removed_team_mask_pixels": 39
+        },
+        {
+          "key": "p08_f4",
+          "removed_team_mask_pixels": 1
+        },
+        {
+          "key": "p08_f5",
+          "removed_team_mask_pixels": 0
+        },
+        {
+          "key": "p08_f6",
+          "removed_team_mask_pixels": 24
+        },
+        {
+          "key": "p08_f7",
+          "removed_team_mask_pixels": 69
+        }
+      ]
+    },
+    "close": {
+      "base_sha256": "7DA826F551E5E2859BBEDEC744CAA57F51461210426A79D30A64E22B63FD8C54",
+      "source": {
+        "source": "b4/alert.json",
+        "action": "Hoplite_B4_Alert_Phases",
+        "sha256": "39b09eb90c9f4b54369d684a5879bef4b83c82d210b1b96d462ea5bf2190895c",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "sleeve_colour_override": {
+        "kind": "match_trousers",
+        "trouser_object": "Male_Peasant_Legs",
+        "trouser_texture": "T_Peasant_BaseColor",
+        "trouser_samples": 1112,
+        "trouser_median_linear_rgb": [
+          0.014443845021450906,
+          0.006512091155769694,
+          0.0027317429774501374
+        ],
+        "quilt_mean_linear_luminance": 0.08906249978836205,
+        "changed": [
+          {
+            "object": "Byzantine_Padded_Sleeve_L",
+            "faces": 128,
+            "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+          },
+          {
+            "object": "Byzantine_Padded_Sleeve_R",
+            "faces": 128,
+            "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+          }
+        ],
+        "geometry_and_source_material_unchanged": true
+      },
+      "mask_checks": [
+        {
+          "key": "p08_f2",
+          "removed_team_mask_pixels": 586
+        }
+      ]
+    }
+  },
+  "media": {
+    "sleeves_before_after.png": "04cb6565f2516fa8183f0800196e0d3babea3f4dc2839094373a046629e9f024",
+    "sleeves_facings_1x.png": "01ea17019d5c6a3339eec99d1697fd02c556037d208fe1161980d291a8273ed3",
+    "sleeves_facings_4x.png": "2f26da69934392bc172064fd3f4bb3572a08aeea85b7f08cee32eea56d8a2b3c"
+  }
+}

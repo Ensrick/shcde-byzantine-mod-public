@@ -2,7 +2,7 @@
 
 Exactly render_sprites.py's own set-up: its Cycles settings, sprite camera, the config's lights, team regions,
 material overrides, shaft readability and mask pass, from the sprite config the installed art uses (the team-colour
-candidate config by default), plus the unit's material flags (HOPLITE_HELMET=metal -> art/hoplite/gear/helmet_metal
+candidate config with sleeves matching trousers by default), plus the unit's material flags (HOPLITE_HELMET=metal -> art/hoplite/gear/helmet_metal
 apply_from_env). Per-phase props come from the action's meta as the renderer's extras do (the shield alone, as
 render_hoplite_rest.py's ShieldExtras; or spear and shield, as render_sprites.PropExtras without the deaths'
 arrow and blood), and the left hand's per-phase finger pose when the action carries one. Writes <out>/<key>.png,
@@ -38,9 +38,10 @@ import b1_common as b1  # noqa: E402
 import b2_common as b2  # noqa: E402
 import b3_common  # noqa: F401,E402  (the renderer's own import order: B4 retains B3's power grip)
 import helmet_metal  # noqa: E402
+import sleeve_colour  # noqa: E402
 import render_sprites as rs  # noqa: E402
 
-DEFAULT_CONFIG = SPRITES / "candidates" / "team_colour" / "sprite_config.candidate.json"
+DEFAULT_CONFIG = SPRITES / "candidates" / "sleeve_match" / "sprite_config.candidate.json"
 FINGERS_L = sorted(n for n in b1.FINGERS if n.endswith("_l"))
 
 
@@ -61,6 +62,7 @@ def main():
     p.add_argument("--zoom", type=int, default=1, help="render at this multiple of the sprite's resolution (the same view, finer pixels)")
     p.add_argument("--key-suffix", default="", help="appended to the phase in the frame keys (the walk's x alternates: 'x')")
     args = p.parse_args(argv)
+    args.config = args.config.resolve()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
@@ -79,6 +81,7 @@ def main():
         ctx.ground.hide_render = True
     rs.setup_render(cfg, args.samples)
     cam = rs.Camera(cfg)
+    sleeve_override = sleeve_colour.apply(cfg.get("sleeve_colour_candidate"))
     touched, regions = rs.mark_team_region(ctx, cfg["team_colour"])
     material_overrides = rs.remap_render_materials(cfg.get("render_material_overrides", []))
     helmet_override = rs.helmet_material_override(cfg["render"].get("helmet_material_candidate"))
@@ -123,6 +126,7 @@ def main():
                 "render": dict(cfg["render"], samples=args.samples), "lighting": light_info, "camera": cam.info(),
                 "team_colour": {"status": cfg["team_colour"]["status"], "regions": regions, "neutral": neutral},
                 "render_material_overrides": material_overrides, "helmet_material_override": helmet_override,
+                "sleeve_colour_override": sleeve_override,
                 "helmet_flag": {"env": f"{helmet_metal.ENV_FLAG}={os.environ.get(helmet_metal.ENV_FLAG, '')}", "applied": helmet_flag},
                 "readability": {"shaft_scale": shaft_scale, "shafts": json.loads(json.dumps(shafts.report))},
                 "spear_moved_to_palm_mm": moved, "source": bmeta, "props_per_phase": [o.name for o in mats],

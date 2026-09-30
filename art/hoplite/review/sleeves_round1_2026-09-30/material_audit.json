@@ -1,0 +1,57 @@
+{
+  "kind": "match_trousers",
+  "trouser_object": "Male_Peasant_Legs",
+  "trouser_texture": "T_Peasant_BaseColor",
+  "trouser_samples": 1112,
+  "trouser_median_linear_rgb": [
+    0.014443845021450906,
+    0.006512091155769694,
+    0.0027317429774501374
+  ],
+  "quilt_mean_linear_luminance": 0.08906249978836205,
+  "changed": [
+    {
+      "object": "Byzantine_Padded_Sleeve_L",
+      "faces": 128,
+      "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+    },
+    {
+      "object": "Byzantine_Padded_Sleeve_R",
+      "faces": 128,
+      "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+    }
+  ],
+  "geometry_pose_sha256_before": "b0017cd6d74bca779a8f0109fb00b36efd5571ba3e41c5529ebc0b256bed77fc",
+  "geometry_pose_sha256_after": "b0017cd6d74bca779a8f0109fb00b36efd5571ba3e41c5529ebc0b256bed77fc",
+  "geometry_and_source_material_unchanged": true,
+  "remaining_team_regions": [
+    {
+      "object": "Byzantine_Left_Forearm_Shield",
+      "material": "team_colour",
+      "faces": 384,
+      "of": 1301
+    },
+    {
+      "object": "Male_Peasant_Body",
+      "material": "MI_Peasant",
+      "polygon_vertex_count": 4,
+      "expected_faces": 52,
+      "faces": 52,
+      "of": 3796
+    },
+    {
+      "object": "Male_Peasant_Arms",
+      "material": "MI_Peasant",
+      "faces": 1408,
+      "of": 5338
+    },
+    {
+      "object": "Male_Peasant_Body",
+      "material": "Byzantine_Brown_Padded_Linen",
+      "faces": 2167,
+      "of": 3796
+    }
+  ],
+  "source_base_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+  "new_sleeve_team_faces": 0
+}
