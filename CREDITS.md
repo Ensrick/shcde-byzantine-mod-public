@@ -189,6 +189,17 @@ ships no render: the sword-and-shield loadout uses the procedural sword instead
 
 CC0 needs no credit either. We list these packs because the mod is built on them.
 
+## Public domain (CC0 1.0) textures
+
+| Texture set | Author / site | Page | Licence | What we use it for |
+|---|---|---|---|---|
+| "Metal 009" (asset `Metal009`, 1K PNG maps) | ambientCG (https://ambientcg.com) | https://ambientcg.com/a/Metal009 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | The Hoplite's helmet: its brushed-steel colour, roughness and surface-detail maps, rendered into the unit's sprites |
+
+The licence is stated on the asset page ("All assets are released under the Creative Commons CC0 license")
+and on https://ambientcg.com/license ("Creative Commons CC0 1.0 Universal License"), read 2026-09-29; the
+site's API record (`full_json?id=Metal009`) carries no licence field of its own. The texture files are not
+part of this repository (`art/hoplite/gear/_source/`, ignored). Only our renders of them are.
+
 ## Voices
 
 The unit voice lines are made by the author with ElevenLabs (https://elevenlabs.io).
