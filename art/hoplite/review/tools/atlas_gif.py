@@ -91,6 +91,8 @@ def main():
     p.add_argument("--sequence", choices=("sit", "loop", "walk"), default="loop",
                    help="walk: each phase for two 25 ms updates, then its x alternate (from --x-frames) for one")
     p.add_argument("--x-frames", type=Path, default=None, help="atlas_clip frames of the walk's x alternates (keys p00x_f2 ...)")
+    p.add_argument("--sequence-file", type=Path, default=None,
+                   help="JSON [[phase, ms, label], ...] played in that order instead of --sequence (the game's own tables)")
     p.add_argument("--facing-sheet", type=int, default=None, help="also a sheet of every rendered facing at this phase, 1x and 4x")
     p.add_argument("--scale", type=int, default=2)
     p.add_argument("--team", choices=tuple(TEAMS), default="red")
@@ -126,7 +128,10 @@ def main():
         if args.scale != 1:
             crop = {ph: im.resize((im.width * args.scale, im.height * args.scale), Image.Resampling.NEAREST) for ph, im in crop.items()}
         facing_tiles[facing] = (tiles, (x0, y0, x1, y1))
-        if args.sequence == "sit":
+        if args.sequence_file:
+            rows = json.loads(args.sequence_file.read_text(encoding="utf-8"))
+            seq, delays = [(r[0], r[2] if len(r) > 2 else "") for r in rows], [int(r[1]) for r in rows]
+        elif args.sequence == "sit":
             seq, delays = sit_sequence(), None
         elif args.sequence == "walk":
             seq = [item for ph in phases for item in ((ph, "two updates"), (f"{ph}x", "the x alternate, one update"))]

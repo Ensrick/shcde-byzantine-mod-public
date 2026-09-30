@@ -1,0 +1,2243 @@
+{
+  "schema": "hoplite_atlas_clip/1",
+  "config": "art/hoplite/sprites/candidates/team_colour/sprite_config.candidate.json",
+  "config_sha256": "7ECC5CB6DA978C69D0CA5EE3AF8BCDD291E1CD65DCADD223B1C9C038DB3C928A",
+  "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+  "base_sha256": "7DA826F551E5E2859BBEDEC744CAA57F51461210426A79D30A64E22B63FD8C54",
+  "rig": "Shared_Humanoid_CC0_Rig",
+  "blender": "4.4.0",
+  "render": {
+    "engine": "CYCLES",
+    "device": "CPU",
+    "samples": 32,
+    "adaptive_sampling": false,
+    "denoise": false,
+    "filter_width": 0.75,
+    "view_transform": "Standard",
+    "look": "None",
+    "mask_view_transform": "Raw",
+    "threads": 2,
+    "seed": 0,
+    "persistent_data": true
+  },
+  "lighting": {
+    "key": {
+      "location_m": [
+        -4.6,
+        -2.6,
+        5.8
+      ],
+      "energy_w": 380.0,
+      "size_m": 1.600000023841858,
+      "aimed_at_target": true,
+      "rotation_euler": [
+        0.833352,
+        0.0,
+        -1.056345
+      ]
+    },
+    "fill": {
+      "location_m": [
+        -0.4,
+        -5.0,
+        2.4
+      ],
+      "energy_w": 220.0,
+      "size_m": 4.0,
+      "aimed_at_target": true,
+      "rotation_euler": [
+        1.298615,
+        -0.0,
+        -0.07983
+      ]
+    },
+    "world": {
+      "color": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "strength": 0.4
+    },
+    "preset": "hoplite-b"
+  },
+  "camera": {
+    "type": "ORTHO",
+    "elevation_deg": 30.0,
+    "looks_from": "-Y",
+    "px_per_m": 57.37,
+    "ortho_scale_m": 6.693393707,
+    "canvas": [
+      384,
+      384
+    ],
+    "pivot_px_bottom_left": [
+      192,
+      144
+    ],
+    "pivot_px_top_left": [
+      192,
+      240
+    ],
+    "pivot_projected_check": [
+      192.0,
+      144.000172
+    ],
+    "location_m": [
+      0.0,
+      -25.562426,
+      15.720581
+    ],
+    "view_dir": [
+      0.0,
+      0.866025,
+      -0.5
+    ],
+    "ground_point_m": [
+      0.0,
+      0.0,
+      -0.004000000189989805
+    ]
+  },
+  "team_colour": {
+    "status": "CANDIDATE: shield face, longer underskirt, and both padded sleeves; not installed",
+    "regions": [
+      {
+        "object": "Byzantine_Left_Forearm_Shield",
+        "material": "team_colour",
+        "faces": 384,
+        "of": 1301
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "material": "MI_Peasant",
+        "polygon_vertex_count": 4,
+        "expected_faces": 52,
+        "faces": 52,
+        "of": 3796
+      },
+      {
+        "object": "Male_Peasant_Arms",
+        "material": "MI_Peasant",
+        "faces": 1408,
+        "of": 5338
+      },
+      {
+        "object": "Male_Peasant_Body",
+        "material": "Byzantine_Brown_Padded_Linen",
+        "faces": 2167,
+        "of": 3796
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_L",
+        "material": "Byzantine dark quilted padding",
+        "faces": 128,
+        "of": 128
+      },
+      {
+        "object": "Byzantine_Padded_Sleeve_R",
+        "material": "Byzantine dark quilted padding",
+        "faces": 128,
+        "of": 128
+      }
+    ],
+    "neutral": [
+      {
+        "material": "team_colour",
+        "texture_mean_linear_luminance": 0.05757,
+        "gain": 10.5956,
+        "neutral_albedo": 0.61
+      },
+      {
+        "material": "MI_Peasant",
+        "texture_mean_linear_luminance": 0.8,
+        "gain": 0.8375,
+        "neutral_albedo": 0.67
+      },
+      {
+        "material": "Byzantine_Brown_Padded_Linen",
+        "texture_mean_linear_luminance": 0.08906,
+        "gain": 7.5228,
+        "neutral_albedo": 0.67
+      },
+      {
+        "material": "Byzantine dark quilted padding",
+        "texture_mean_linear_luminance": 0.8,
+        "gain": 0.8375,
+        "neutral_albedo": 0.67
+      }
+    ]
+  },
+  "render_material_overrides": [
+    {
+      "object": "Male_Peasant_Body",
+      "material": "MI_Peasant",
+      "polygon_vertex_count": 3,
+      "expected_faces": 1577,
+      "to_material": "Byzantine_Brown_Padded_Linen",
+      "faces": 1577,
+      "of": 3796
+    }
+  ],
+  "helmet_material_override": null,
+  "helmet_flag": {
+    "env": "HOPLITE_HELMET=metal",
+    "applied": {
+      "kind": "helmet_metal",
+      "object": "Byzantine_Fitted_Helmet",
+      "slot": 0,
+      "before": {
+        "slot_material": "helmet_iron",
+        "Metallic": 0.7,
+        "Roughness": 0.48
+      },
+      "after": {
+        "material": "Hoplite_Helmet_Metal",
+        "set": "Metal009",
+        "folder": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\_source\\metal\\Metal009_1K-PNG",
+        "mapping": "box",
+        "tiles_per_m": 4.0,
+        "uv_scale": null,
+        "metallic": 0.9,
+        "roughness_map_mean": 0.4694,
+        "roughness_target_mean": 0.3,
+        "roughness_keep_variation": 1.0,
+        "roughness_clamp": [
+          0.15,
+          0.6
+        ],
+        "color_gain": 1.0,
+        "surface_detail": {
+          "kind": "bump_from_displacement",
+          "strength": 0.3,
+          "distance_m": 0.0005
+        },
+        "maps": {
+          "color": "Metal009_1K-PNG_Color.png",
+          "roughness": "Metal009_1K-PNG_Roughness.png",
+          "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+          "displacement": "Metal009_1K-PNG_Displacement.png"
+        }
+      },
+      "untouched_slots": [
+        "mail.001"
+      ],
+      "preset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\helmet_metal.json"
+    }
+  },
+  "readability": {
+    "shaft_scale": 1.4,
+    "shafts": {
+      "Byzantine_Right_Hand_Spear": {
+        "unchanged_fittings_radius_m": [
+          0.012,
+          0.0145,
+          0.017,
+          0.018,
+          0.019
+        ],
+        "material": "spear_wood",
+        "factor": 1.4,
+        "radius_m_before": [
+          0.015,
+          0.0165
+        ],
+        "radius_m_after": [
+          0.021,
+          0.0231
+        ],
+        "width_px_before": [
+          1.72,
+          1.89
+        ],
+        "width_px_after": [
+          2.41,
+          2.65
+        ],
+        "shaft_z_m": [
+          0.08,
+          2.44
+        ]
+      }
+    }
+  },
+  "spear_moved_to_palm_mm": 591.9,
+  "source": {
+    "source": "b4/alert.json",
+    "action": "Hoplite_B4_Alert_Phases",
+    "sha256": "39b09eb90c9f4b54369d684a5879bef4b83c82d210b1b96d462ea5bf2190895c",
+    "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+    "px_per_m_builder": 57.37,
+    "grip_height_m": 1.1549,
+    "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+  },
+  "props_per_phase": [],
+  "left_fingers": "the base's fist",
+  "phases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "facings": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "zoom": 1,
+  "key_suffix": "",
+  "frames": [
+    {
+      "key": "p01_f0",
+      "phase": 1,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p02_f0",
+      "phase": 2,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p03_f0",
+      "phase": 3,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p04_f0",
+      "phase": 4,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p05_f0",
+      "phase": 5,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p06_f0",
+      "phase": 6,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p07_f0",
+      "phase": 7,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p08_f0",
+      "phase": 8,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p09_f0",
+      "phase": 9,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p10_f0",
+      "phase": 10,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p11_f0",
+      "phase": 11,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p12_f0",
+      "phase": 12,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p13_f0",
+      "phase": 13,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p14_f0",
+      "phase": 14,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p15_f0",
+      "phase": 15,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p16_f0",
+      "phase": 16,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p17_f0",
+      "phase": 17,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p18_f0",
+      "phase": 18,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p19_f0",
+      "phase": 19,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p20_f0",
+      "phase": 20,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p21_f0",
+      "phase": 21,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p22_f0",
+      "phase": 22,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p23_f0",
+      "phase": 23,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p24_f0",
+      "phase": 24,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p25_f0",
+      "phase": 25,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p26_f0",
+      "phase": 26,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p27_f0",
+      "phase": 27,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p28_f0",
+      "phase": 28,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p29_f0",
+      "phase": 29,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p30_f0",
+      "phase": 30,
+      "facing": 0,
+      "turntable_deg": 135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p01_f1",
+      "phase": 1,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p02_f1",
+      "phase": 2,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p03_f1",
+      "phase": 3,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p04_f1",
+      "phase": 4,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p05_f1",
+      "phase": 5,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p06_f1",
+      "phase": 6,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p07_f1",
+      "phase": 7,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p08_f1",
+      "phase": 8,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p09_f1",
+      "phase": 9,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p10_f1",
+      "phase": 10,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p11_f1",
+      "phase": 11,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p12_f1",
+      "phase": 12,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p13_f1",
+      "phase": 13,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p14_f1",
+      "phase": 14,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p15_f1",
+      "phase": 15,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p16_f1",
+      "phase": 16,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p17_f1",
+      "phase": 17,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p18_f1",
+      "phase": 18,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p19_f1",
+      "phase": 19,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p20_f1",
+      "phase": 20,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p21_f1",
+      "phase": 21,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p22_f1",
+      "phase": 22,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p23_f1",
+      "phase": 23,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p24_f1",
+      "phase": 24,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p25_f1",
+      "phase": 25,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p26_f1",
+      "phase": 26,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p27_f1",
+      "phase": 27,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p28_f1",
+      "phase": 28,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p29_f1",
+      "phase": 29,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p30_f1",
+      "phase": 30,
+      "facing": 1,
+      "turntable_deg": 90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p01_f2",
+      "phase": 1,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p02_f2",
+      "phase": 2,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p03_f2",
+      "phase": 3,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.7
+    },
+    {
+      "key": "p04_f2",
+      "phase": 4,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p05_f2",
+      "phase": 5,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p06_f2",
+      "phase": 6,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p07_f2",
+      "phase": 7,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p08_f2",
+      "phase": 8,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p09_f2",
+      "phase": 9,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p10_f2",
+      "phase": 10,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p11_f2",
+      "phase": 11,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p12_f2",
+      "phase": 12,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p13_f2",
+      "phase": 13,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p14_f2",
+      "phase": 14,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p15_f2",
+      "phase": 15,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p16_f2",
+      "phase": 16,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p17_f2",
+      "phase": 17,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p18_f2",
+      "phase": 18,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p19_f2",
+      "phase": 19,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p20_f2",
+      "phase": 20,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p21_f2",
+      "phase": 21,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p22_f2",
+      "phase": 22,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p23_f2",
+      "phase": 23,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p24_f2",
+      "phase": 24,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p25_f2",
+      "phase": 25,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p26_f2",
+      "phase": 26,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p27_f2",
+      "phase": 27,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p28_f2",
+      "phase": 28,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p29_f2",
+      "phase": 29,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p30_f2",
+      "phase": 30,
+      "facing": 2,
+      "turntable_deg": 45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p01_f3",
+      "phase": 1,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p02_f3",
+      "phase": 2,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p03_f3",
+      "phase": 3,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p04_f3",
+      "phase": 4,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p05_f3",
+      "phase": 5,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p06_f3",
+      "phase": 6,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p07_f3",
+      "phase": 7,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p08_f3",
+      "phase": 8,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p09_f3",
+      "phase": 9,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p10_f3",
+      "phase": 10,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p11_f3",
+      "phase": 11,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p12_f3",
+      "phase": 12,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p13_f3",
+      "phase": 13,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p14_f3",
+      "phase": 14,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p15_f3",
+      "phase": 15,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p16_f3",
+      "phase": 16,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p17_f3",
+      "phase": 17,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p18_f3",
+      "phase": 18,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p19_f3",
+      "phase": 19,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p20_f3",
+      "phase": 20,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p21_f3",
+      "phase": 21,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p22_f3",
+      "phase": 22,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p23_f3",
+      "phase": 23,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p24_f3",
+      "phase": 24,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p25_f3",
+      "phase": 25,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p26_f3",
+      "phase": 26,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p27_f3",
+      "phase": 27,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p28_f3",
+      "phase": 28,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p29_f3",
+      "phase": 29,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p30_f3",
+      "phase": 30,
+      "facing": 3,
+      "turntable_deg": 0.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p01_f4",
+      "phase": 1,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p02_f4",
+      "phase": 2,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p03_f4",
+      "phase": 3,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p04_f4",
+      "phase": 4,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p05_f4",
+      "phase": 5,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p06_f4",
+      "phase": 6,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p07_f4",
+      "phase": 7,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p08_f4",
+      "phase": 8,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p09_f4",
+      "phase": 9,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p10_f4",
+      "phase": 10,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p11_f4",
+      "phase": 11,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p12_f4",
+      "phase": 12,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p13_f4",
+      "phase": 13,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p14_f4",
+      "phase": 14,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p15_f4",
+      "phase": 15,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p16_f4",
+      "phase": 16,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p17_f4",
+      "phase": 17,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p18_f4",
+      "phase": 18,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p19_f4",
+      "phase": 19,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p20_f4",
+      "phase": 20,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p21_f4",
+      "phase": 21,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p22_f4",
+      "phase": 22,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p23_f4",
+      "phase": 23,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p24_f4",
+      "phase": 24,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p25_f4",
+      "phase": 25,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p26_f4",
+      "phase": 26,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p27_f4",
+      "phase": 27,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p28_f4",
+      "phase": 28,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p29_f4",
+      "phase": 29,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p30_f4",
+      "phase": 30,
+      "facing": 4,
+      "turntable_deg": -45.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p01_f5",
+      "phase": 1,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p02_f5",
+      "phase": 2,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p03_f5",
+      "phase": 3,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p04_f5",
+      "phase": 4,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p05_f5",
+      "phase": 5,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p06_f5",
+      "phase": 6,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p07_f5",
+      "phase": 7,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p08_f5",
+      "phase": 8,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p09_f5",
+      "phase": 9,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p10_f5",
+      "phase": 10,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p11_f5",
+      "phase": 11,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p12_f5",
+      "phase": 12,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p13_f5",
+      "phase": 13,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p14_f5",
+      "phase": 14,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p15_f5",
+      "phase": 15,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p16_f5",
+      "phase": 16,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p17_f5",
+      "phase": 17,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p18_f5",
+      "phase": 18,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p19_f5",
+      "phase": 19,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p20_f5",
+      "phase": 20,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p21_f5",
+      "phase": 21,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p22_f5",
+      "phase": 22,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p23_f5",
+      "phase": 23,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p24_f5",
+      "phase": 24,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p25_f5",
+      "phase": 25,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p26_f5",
+      "phase": 26,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p27_f5",
+      "phase": 27,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p28_f5",
+      "phase": 28,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p29_f5",
+      "phase": 29,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p30_f5",
+      "phase": 30,
+      "facing": 5,
+      "turntable_deg": -90.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p01_f6",
+      "phase": 1,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p02_f6",
+      "phase": 2,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p03_f6",
+      "phase": 3,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p04_f6",
+      "phase": 4,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p05_f6",
+      "phase": 5,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p06_f6",
+      "phase": 6,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p07_f6",
+      "phase": 7,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p08_f6",
+      "phase": 8,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p09_f6",
+      "phase": 9,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p10_f6",
+      "phase": 10,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p11_f6",
+      "phase": 11,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p12_f6",
+      "phase": 12,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p13_f6",
+      "phase": 13,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p14_f6",
+      "phase": 14,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p15_f6",
+      "phase": 15,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p16_f6",
+      "phase": 16,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p17_f6",
+      "phase": 17,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p18_f6",
+      "phase": 18,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p19_f6",
+      "phase": 19,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p20_f6",
+      "phase": 20,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p21_f6",
+      "phase": 21,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p22_f6",
+      "phase": 22,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p23_f6",
+      "phase": 23,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p24_f6",
+      "phase": 24,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p25_f6",
+      "phase": 25,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p26_f6",
+      "phase": 26,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p27_f6",
+      "phase": 27,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p28_f6",
+      "phase": 28,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p29_f6",
+      "phase": 29,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p30_f6",
+      "phase": 30,
+      "facing": 6,
+      "turntable_deg": -135.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p01_f7",
+      "phase": 1,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p02_f7",
+      "phase": 2,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p03_f7",
+      "phase": 3,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p04_f7",
+      "phase": 4,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p05_f7",
+      "phase": 5,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p06_f7",
+      "phase": 6,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p07_f7",
+      "phase": 7,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p08_f7",
+      "phase": 8,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p09_f7",
+      "phase": 9,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p10_f7",
+      "phase": 10,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p11_f7",
+      "phase": 11,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p12_f7",
+      "phase": 12,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p13_f7",
+      "phase": 13,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p14_f7",
+      "phase": 14,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p15_f7",
+      "phase": 15,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p16_f7",
+      "phase": 16,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p17_f7",
+      "phase": 17,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p18_f7",
+      "phase": 18,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p19_f7",
+      "phase": 19,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p20_f7",
+      "phase": 20,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p21_f7",
+      "phase": 21,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p22_f7",
+      "phase": 22,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.5,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p23_f7",
+      "phase": 23,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p24_f7",
+      "phase": 24,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p25_f7",
+      "phase": 25,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p26_f7",
+      "phase": 26,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p27_f7",
+      "phase": 27,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.5
+    },
+    {
+      "key": "p28_f7",
+      "phase": 28,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p29_f7",
+      "phase": 29,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.7,
+      "mask_seconds": 0.6
+    },
+    {
+      "key": "p30_f7",
+      "phase": 30,
+      "facing": 7,
+      "turntable_deg": -180.0,
+      "beauty_seconds": 0.6,
+      "mask_seconds": 0.6
+    }
+  ],
+  "seconds": 280.4
+}
