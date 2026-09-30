@@ -1,0 +1,1343 @@
+{
+ "source": {
+  "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+  "base_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+  "config": "art\\hoplite\\sprites\\candidates\\team_colour\\sprite_config.candidate.json",
+  "config_sha256": "7ecc5cb6da978c69d0ca5ee3af8bcdd291e1cd65dcadd223b1c9c038db3c928a",
+  "block": "idle",
+  "phase": 1,
+  "lighting": {
+   "key": {
+    "location_m": [
+     -4.6,
+     -2.6,
+     5.8
+    ],
+    "energy_w": 380.0,
+    "size_m": 1.600000023841858,
+    "aimed_at_target": true,
+    "rotation_euler": [
+     0.833352,
+     0.0,
+     -1.056345
+    ]
+   },
+   "fill": {
+    "location_m": [
+     -0.4,
+     -5.0,
+     2.4
+    ],
+    "energy_w": 220.0,
+    "size_m": 4.0,
+    "aimed_at_target": true,
+    "rotation_euler": [
+     1.298615,
+     -0.0,
+     -0.07983
+    ]
+   },
+   "world": {
+    "color": [
+     0.3,
+     0.3,
+     0.3
+    ],
+    "strength": 0.4
+   },
+   "preset": "hoplite-b"
+  },
+  "render": {
+   "engine": "CYCLES",
+   "device": "CPU",
+   "samples": 64,
+   "adaptive_sampling": false,
+   "denoise": false,
+   "filter_width": 0.75,
+   "view_transform": "Standard",
+   "look": "None",
+   "mask_view_transform": "Raw",
+   "threads": 2,
+   "seed": 0,
+   "persistent_data": true
+  },
+  "helmet": {
+   "object": "Byzantine_Fitted_Helmet",
+   "mesh": "Helmet",
+   "vertices": 806,
+   "polygons": 736,
+   "vertex_sha256": "b5a515a02f1fbddce7d0cc499a2a4d068455d2dc11269d085c58c3203e15aa36",
+   "slots": [
+    "helmet_iron",
+    "mail.001"
+   ],
+   "mail_before": {
+    "Metallic": 0.45,
+    "Roughness": 0.7
+   },
+   "mail_after": {
+    "Metallic": 0.45,
+    "Roughness": 0.7
+   },
+   "vertex_sha256_after": "b5a515a02f1fbddce7d0cc499a2a4d068455d2dc11269d085c58c3203e15aa36"
+  }
+ },
+ "rule": "blown = alpha > 0 and any channel >= 250; helmet-iron region = the mask render (alpha >= 128); luma = 0.2126 R + 0.7152 G + 0.0722 B on the 8-bit sRGB values",
+ "variants": {
+  "current": {
+   "material": null,
+   "frames": {
+    "0": {
+     "blown": 17,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 11,
+     "largest_cluster_box": [
+      188,
+      177,
+      191,
+      182
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 110,
+     "luma_median": 70.4,
+     "luma_p90": 104.2,
+     "changed_rgb_outside_helmet": 0
+    },
+    "1": {
+     "blown": 8,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      182,
+      179,
+      183,
+      183
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 109,
+     "luma_median": 75.1,
+     "luma_p90": 113.8,
+     "changed_rgb_outside_helmet": 0
+    },
+    "2": {
+     "blown": 0,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 0,
+     "largest_cluster_box": null,
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 100,
+     "luma_median": 73.4,
+     "luma_p90": 103.5,
+     "changed_rgb_outside_helmet": 0
+    },
+    "3": {
+     "blown": 9,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      184,
+      174,
+      187,
+      176
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 98,
+     "luma_median": 68.6,
+     "luma_p90": 102.8,
+     "changed_rgb_outside_helmet": 0
+    },
+    "4": {
+     "blown": 198,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 198,
+     "largest_cluster_box": [
+      176,
+      171,
+      192,
+      193
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 106,
+     "luma_median": 66.0,
+     "luma_p90": 104.7,
+     "changed_rgb_outside_helmet": 0
+    },
+    "5": {
+     "blown": 218,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 202,
+     "largest_cluster_box": [
+      174,
+      168,
+      189,
+      190
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 111,
+     "luma_median": 72.4,
+     "luma_p90": 110.2,
+     "changed_rgb_outside_helmet": 0
+    },
+    "6": {
+     "blown": 37,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 31,
+     "largest_cluster_box": [
+      181,
+      176,
+      190,
+      184
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 104,
+     "luma_median": 75.3,
+     "luma_p90": 113.7,
+     "changed_rgb_outside_helmet": 0
+    },
+    "7": {
+     "blown": 39,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 14,
+     "largest_cluster_box": [
+      179,
+      177,
+      184,
+      180
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 105,
+     "luma_median": 70.4,
+     "luma_p90": 105.8,
+     "changed_rgb_outside_helmet": 0
+    }
+   },
+   "blown_total": 526,
+   "blown_in_helmet_iron_total": 0,
+   "largest_cluster": 202,
+   "largest_cluster_in_helmet_iron": 0,
+   "luma_median_all": 70.6,
+   "luma_p90_all": 107.2,
+   "changed_rgb_outside_helmet_total": 0,
+   "alpha_identical_to_current": true,
+   "render_seconds": 77.2
+  },
+  "sol_h07": {
+   "material": {
+    "kind": "helmet_material_only",
+    "object": "Byzantine_Fitted_Helmet",
+    "slot": 0,
+    "before": {
+     "Metallic": 0.699999988079071,
+     "Roughness": 0.47999998927116394
+    },
+    "after": {
+     "metallic": 0.9,
+     "roughness": 0.3,
+     "albedo_gain": 4.2
+    },
+    "source_material_unchanged": "helmet_iron"
+   },
+   "frames": {
+    "0": {
+     "blown": 23,
+     "blown_in_helmet_iron": 6,
+     "largest_cluster": 11,
+     "largest_cluster_box": [
+      188,
+      177,
+      191,
+      182
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      186,
+      162,
+      187,
+      162
+     ],
+     "helmet_iron_px": 110,
+     "luma_median": 96.1,
+     "luma_p90": 163.0,
+     "changed_rgb_outside_helmet": 0
+    },
+    "1": {
+     "blown": 13,
+     "blown_in_helmet_iron": 5,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      182,
+      179,
+      183,
+      183
+     ],
+     "largest_cluster_in_helmet_iron": 3,
+     "largest_cluster_in_helmet_iron_box": [
+      185,
+      160,
+      186,
+      161
+     ],
+     "helmet_iron_px": 109,
+     "luma_median": 99.2,
+     "luma_p90": 188.6,
+     "changed_rgb_outside_helmet": 1
+    },
+    "2": {
+     "blown": 4,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 4,
+     "largest_cluster_box": [
+      186,
+      159,
+      188,
+      160
+     ],
+     "largest_cluster_in_helmet_iron": 4,
+     "largest_cluster_in_helmet_iron_box": [
+      186,
+      159,
+      188,
+      160
+     ],
+     "helmet_iron_px": 100,
+     "luma_median": 98.1,
+     "luma_p90": 175.9,
+     "changed_rgb_outside_helmet": 1
+    },
+    "3": {
+     "blown": 12,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      184,
+      174,
+      187,
+      176
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      189,
+      159,
+      189,
+      159
+     ],
+     "helmet_iron_px": 98,
+     "luma_median": 91.8,
+     "luma_p90": 149.5,
+     "changed_rgb_outside_helmet": 4
+    },
+    "4": {
+     "blown": 202,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 198,
+     "largest_cluster_box": [
+      176,
+      171,
+      192,
+      193
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      192,
+      163,
+      193,
+      163
+     ],
+     "helmet_iron_px": 106,
+     "luma_median": 91.7,
+     "luma_p90": 161.2,
+     "changed_rgb_outside_helmet": 5
+    },
+    "5": {
+     "blown": 226,
+     "blown_in_helmet_iron": 8,
+     "largest_cluster": 202,
+     "largest_cluster_box": [
+      174,
+      168,
+      189,
+      190
+     ],
+     "largest_cluster_in_helmet_iron": 3,
+     "largest_cluster_in_helmet_iron_box": [
+      194,
+      161,
+      195,
+      162
+     ],
+     "helmet_iron_px": 111,
+     "luma_median": 94.4,
+     "luma_p90": 178.6,
+     "changed_rgb_outside_helmet": 6
+    },
+    "6": {
+     "blown": 45,
+     "blown_in_helmet_iron": 7,
+     "largest_cluster": 31,
+     "largest_cluster_box": [
+      181,
+      176,
+      190,
+      184
+     ],
+     "largest_cluster_in_helmet_iron": 4,
+     "largest_cluster_in_helmet_iron_box": [
+      191,
+      161,
+      192,
+      162
+     ],
+     "helmet_iron_px": 104,
+     "luma_median": 99.3,
+     "luma_p90": 191.1,
+     "changed_rgb_outside_helmet": 3
+    },
+    "7": {
+     "blown": 43,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 14,
+     "largest_cluster_box": [
+      179,
+      177,
+      184,
+      180
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      189,
+      163,
+      190,
+      163
+     ],
+     "helmet_iron_px": 105,
+     "luma_median": 94.2,
+     "luma_p90": 158.7,
+     "changed_rgb_outside_helmet": 0
+    }
+   },
+   "blown_total": 568,
+   "blown_in_helmet_iron_total": 41,
+   "largest_cluster": 202,
+   "largest_cluster_in_helmet_iron": 4,
+   "luma_median_all": 95.2,
+   "luma_p90_all": 173.1,
+   "changed_rgb_outside_helmet_total": 20,
+   "alpha_identical_to_current": true,
+   "render_seconds": 78.5
+  },
+  "metal": {
+   "material": {
+    "kind": "helmet_metal",
+    "object": "Byzantine_Fitted_Helmet",
+    "slot": 0,
+    "before": {
+     "slot_material": "helmet_iron",
+     "Metallic": 0.7,
+     "Roughness": 0.48
+    },
+    "after": {
+     "material": "Hoplite_Helmet_Metal",
+     "set": "Metal009",
+     "folder": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\_source\\metal\\Metal009_1K-PNG",
+     "mapping": "box",
+     "tiles_per_m": 4.0,
+     "uv_scale": null,
+     "metallic": 0.9,
+     "roughness_map_mean": 0.4694,
+     "roughness_target_mean": 0.3,
+     "roughness_keep_variation": 1.0,
+     "roughness_clamp": [
+      0.15,
+      0.6
+     ],
+     "color_gain": 1.0,
+     "surface_detail": {
+      "kind": "bump_from_displacement",
+      "strength": 0.3,
+      "distance_m": 0.0005
+     },
+     "maps": {
+      "color": "Metal009_1K-PNG_Color.png",
+      "roughness": "Metal009_1K-PNG_Roughness.png",
+      "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+      "displacement": "Metal009_1K-PNG_Displacement.png"
+     }
+    },
+    "untouched_slots": [
+     "mail.001"
+    ],
+    "preset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\helmet_metal.json"
+   },
+   "frames": {
+    "0": {
+     "blown": 20,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 11,
+     "largest_cluster_box": [
+      188,
+      177,
+      191,
+      182
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      186,
+      162,
+      186,
+      162
+     ],
+     "helmet_iron_px": 110,
+     "luma_median": 77.8,
+     "luma_p90": 123.6,
+     "changed_rgb_outside_helmet": 0
+    },
+    "1": {
+     "blown": 11,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      182,
+      179,
+      183,
+      183
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      185,
+      161,
+      186,
+      161
+     ],
+     "helmet_iron_px": 109,
+     "luma_median": 80.9,
+     "luma_p90": 163.5,
+     "changed_rgb_outside_helmet": 0
+    },
+    "2": {
+     "blown": 1,
+     "blown_in_helmet_iron": 1,
+     "largest_cluster": 1,
+     "largest_cluster_box": [
+      187,
+      159,
+      187,
+      159
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      187,
+      159,
+      187,
+      159
+     ],
+     "helmet_iron_px": 100,
+     "luma_median": 80.3,
+     "luma_p90": 143.7,
+     "changed_rgb_outside_helmet": 1
+    },
+    "3": {
+     "blown": 11,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      184,
+      174,
+      187,
+      176
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      189,
+      159,
+      189,
+      159
+     ],
+     "helmet_iron_px": 98,
+     "luma_median": 77.4,
+     "luma_p90": 122.2,
+     "changed_rgb_outside_helmet": 2
+    },
+    "4": {
+     "blown": 198,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 198,
+     "largest_cluster_box": [
+      176,
+      171,
+      192,
+      193
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 106,
+     "luma_median": 75.9,
+     "luma_p90": 128.2,
+     "changed_rgb_outside_helmet": 1
+    },
+    "5": {
+     "blown": 221,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 202,
+     "largest_cluster_box": [
+      174,
+      168,
+      189,
+      190
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      191,
+      160,
+      192,
+      160
+     ],
+     "helmet_iron_px": 111,
+     "luma_median": 77.1,
+     "luma_p90": 151.5,
+     "changed_rgb_outside_helmet": 2
+    },
+    "6": {
+     "blown": 41,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 31,
+     "largest_cluster_box": [
+      181,
+      176,
+      190,
+      184
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      194,
+      163,
+      195,
+      163
+     ],
+     "helmet_iron_px": 104,
+     "luma_median": 81.6,
+     "luma_p90": 154.8,
+     "changed_rgb_outside_helmet": 1
+    },
+    "7": {
+     "blown": 40,
+     "blown_in_helmet_iron": 1,
+     "largest_cluster": 14,
+     "largest_cluster_box": [
+      179,
+      177,
+      184,
+      180
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      190,
+      163,
+      190,
+      163
+     ],
+     "helmet_iron_px": 105,
+     "luma_median": 76.9,
+     "luma_p90": 127.0,
+     "changed_rgb_outside_helmet": 0
+    }
+   },
+   "blown_total": 543,
+   "blown_in_helmet_iron_total": 17,
+   "largest_cluster": 202,
+   "largest_cluster_in_helmet_iron": 2,
+   "luma_median_all": 77.9,
+   "luma_p90_all": 143.2,
+   "changed_rgb_outside_helmet_total": 7,
+   "alpha_identical_to_current": true,
+   "render_seconds": 84.8
+  },
+  "metal_m10": {
+   "material": {
+    "kind": "helmet_metal",
+    "object": "Byzantine_Fitted_Helmet",
+    "slot": 0,
+    "before": {
+     "slot_material": "helmet_iron",
+     "Metallic": 0.7,
+     "Roughness": 0.48
+    },
+    "after": {
+     "material": "Hoplite_Helmet_Metal",
+     "set": "Metal009",
+     "folder": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\_source\\metal\\Metal009_1K-PNG",
+     "mapping": "box",
+     "tiles_per_m": 4.0,
+     "uv_scale": null,
+     "metallic": 1.0,
+     "roughness_map_mean": 0.4694,
+     "roughness_target_mean": 0.3,
+     "roughness_keep_variation": 1.0,
+     "roughness_clamp": [
+      0.15,
+      0.6
+     ],
+     "color_gain": 1.0,
+     "surface_detail": {
+      "kind": "bump_from_displacement",
+      "strength": 0.3,
+      "distance_m": 0.0005
+     },
+     "maps": {
+      "color": "Metal009_1K-PNG_Color.png",
+      "roughness": "Metal009_1K-PNG_Roughness.png",
+      "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+      "displacement": "Metal009_1K-PNG_Displacement.png"
+     }
+    },
+    "untouched_slots": [
+     "mail.001"
+    ],
+    "preset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\helmet_metal.json"
+   },
+   "frames": {
+    "0": {
+     "blown": 21,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 11,
+     "largest_cluster_box": [
+      188,
+      177,
+      191,
+      182
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      188,
+      166,
+      189,
+      166
+     ],
+     "helmet_iron_px": 110,
+     "luma_median": 64.9,
+     "luma_p90": 121.3,
+     "changed_rgb_outside_helmet": 0
+    },
+    "1": {
+     "blown": 11,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      182,
+      179,
+      183,
+      183
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      185,
+      161,
+      186,
+      161
+     ],
+     "helmet_iron_px": 109,
+     "luma_median": 65.9,
+     "luma_p90": 164.0,
+     "changed_rgb_outside_helmet": 0
+    },
+    "2": {
+     "blown": 1,
+     "blown_in_helmet_iron": 1,
+     "largest_cluster": 1,
+     "largest_cluster_box": [
+      187,
+      159,
+      187,
+      159
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      187,
+      159,
+      187,
+      159
+     ],
+     "helmet_iron_px": 100,
+     "luma_median": 66.9,
+     "luma_p90": 146.7,
+     "changed_rgb_outside_helmet": 1
+    },
+    "3": {
+     "blown": 11,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      184,
+      174,
+      187,
+      176
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      189,
+      159,
+      189,
+      159
+     ],
+     "helmet_iron_px": 98,
+     "luma_median": 62.9,
+     "luma_p90": 117.3,
+     "changed_rgb_outside_helmet": 2
+    },
+    "4": {
+     "blown": 198,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 198,
+     "largest_cluster_box": [
+      176,
+      171,
+      192,
+      193
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 106,
+     "luma_median": 60.9,
+     "luma_p90": 124.7,
+     "changed_rgb_outside_helmet": 1
+    },
+    "5": {
+     "blown": 221,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 202,
+     "largest_cluster_box": [
+      174,
+      168,
+      189,
+      190
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      191,
+      160,
+      192,
+      160
+     ],
+     "helmet_iron_px": 111,
+     "luma_median": 63.1,
+     "luma_p90": 147.8,
+     "changed_rgb_outside_helmet": 1
+    },
+    "6": {
+     "blown": 41,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 31,
+     "largest_cluster_box": [
+      181,
+      176,
+      190,
+      184
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      194,
+      163,
+      195,
+      163
+     ],
+     "helmet_iron_px": 104,
+     "luma_median": 67.4,
+     "luma_p90": 152.6,
+     "changed_rgb_outside_helmet": 1
+    },
+    "7": {
+     "blown": 40,
+     "blown_in_helmet_iron": 1,
+     "largest_cluster": 14,
+     "largest_cluster_box": [
+      179,
+      177,
+      184,
+      180
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      190,
+      163,
+      190,
+      163
+     ],
+     "helmet_iron_px": 105,
+     "luma_median": 63.2,
+     "luma_p90": 125.7,
+     "changed_rgb_outside_helmet": 0
+    }
+   },
+   "blown_total": 544,
+   "blown_in_helmet_iron_total": 18,
+   "largest_cluster": 202,
+   "largest_cluster_in_helmet_iron": 2,
+   "luma_median_all": 64.1,
+   "luma_p90_all": 139.6,
+   "changed_rgb_outside_helmet_total": 6,
+   "alpha_identical_to_current": true,
+   "render_seconds": 82.7
+  },
+  "metal_r35": {
+   "material": {
+    "kind": "helmet_metal",
+    "object": "Byzantine_Fitted_Helmet",
+    "slot": 0,
+    "before": {
+     "slot_material": "helmet_iron",
+     "Metallic": 0.7,
+     "Roughness": 0.48
+    },
+    "after": {
+     "material": "Hoplite_Helmet_Metal",
+     "set": "Metal009",
+     "folder": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\_source\\metal\\Metal009_1K-PNG",
+     "mapping": "box",
+     "tiles_per_m": 4.0,
+     "uv_scale": null,
+     "metallic": 0.9,
+     "roughness_map_mean": 0.4694,
+     "roughness_target_mean": 0.35,
+     "roughness_keep_variation": 1.0,
+     "roughness_clamp": [
+      0.15,
+      0.6
+     ],
+     "color_gain": 1.0,
+     "surface_detail": {
+      "kind": "bump_from_displacement",
+      "strength": 0.3,
+      "distance_m": 0.0005
+     },
+     "maps": {
+      "color": "Metal009_1K-PNG_Color.png",
+      "roughness": "Metal009_1K-PNG_Roughness.png",
+      "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+      "displacement": "Metal009_1K-PNG_Displacement.png"
+     }
+    },
+    "untouched_slots": [
+     "mail.001"
+    ],
+    "preset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\helmet_metal.json"
+   },
+   "frames": {
+    "0": {
+     "blown": 19,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 11,
+     "largest_cluster_box": [
+      188,
+      177,
+      191,
+      182
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      186,
+      162,
+      187,
+      162
+     ],
+     "helmet_iron_px": 110,
+     "luma_median": 80.4,
+     "luma_p90": 137.5,
+     "changed_rgb_outside_helmet": 0
+    },
+    "1": {
+     "blown": 11,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      182,
+      179,
+      183,
+      183
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      185,
+      161,
+      186,
+      161
+     ],
+     "helmet_iron_px": 109,
+     "luma_median": 85.6,
+     "luma_p90": 168.9,
+     "changed_rgb_outside_helmet": 0
+    },
+    "2": {
+     "blown": 1,
+     "blown_in_helmet_iron": 1,
+     "largest_cluster": 1,
+     "largest_cluster_box": [
+      187,
+      159,
+      187,
+      159
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      187,
+      159,
+      187,
+      159
+     ],
+     "helmet_iron_px": 100,
+     "luma_median": 85.2,
+     "luma_p90": 142.8,
+     "changed_rgb_outside_helmet": 1
+    },
+    "3": {
+     "blown": 11,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      184,
+      174,
+      187,
+      176
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      189,
+      159,
+      189,
+      159
+     ],
+     "helmet_iron_px": 98,
+     "luma_median": 79.4,
+     "luma_p90": 128.8,
+     "changed_rgb_outside_helmet": 2
+    },
+    "4": {
+     "blown": 198,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 198,
+     "largest_cluster_box": [
+      176,
+      171,
+      192,
+      193
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 106,
+     "luma_median": 77.8,
+     "luma_p90": 141.1,
+     "changed_rgb_outside_helmet": 1
+    },
+    "5": {
+     "blown": 220,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 202,
+     "largest_cluster_box": [
+      174,
+      168,
+      189,
+      190
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      191,
+      160,
+      192,
+      160
+     ],
+     "helmet_iron_px": 111,
+     "luma_median": 80.1,
+     "luma_p90": 163.8,
+     "changed_rgb_outside_helmet": 2
+    },
+    "6": {
+     "blown": 40,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 31,
+     "largest_cluster_box": [
+      181,
+      176,
+      190,
+      184
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      191,
+      161,
+      191,
+      161
+     ],
+     "helmet_iron_px": 104,
+     "luma_median": 84.9,
+     "luma_p90": 165.7,
+     "changed_rgb_outside_helmet": 1
+    },
+    "7": {
+     "blown": 40,
+     "blown_in_helmet_iron": 1,
+     "largest_cluster": 14,
+     "largest_cluster_box": [
+      179,
+      177,
+      184,
+      180
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      190,
+      163,
+      190,
+      163
+     ],
+     "helmet_iron_px": 105,
+     "luma_median": 80.1,
+     "luma_p90": 134.9,
+     "changed_rgb_outside_helmet": 0
+    }
+   },
+   "blown_total": 540,
+   "blown_in_helmet_iron_total": 14,
+   "largest_cluster": 202,
+   "largest_cluster_in_helmet_iron": 2,
+   "luma_median_all": 80.9,
+   "luma_p90_all": 149.3,
+   "changed_rgb_outside_helmet_total": 7,
+   "alpha_identical_to_current": true,
+   "render_seconds": 84.8
+  },
+  "metal_uv": {
+   "material": {
+    "kind": "helmet_metal",
+    "object": "Byzantine_Fitted_Helmet",
+    "slot": 0,
+    "before": {
+     "slot_material": "helmet_iron",
+     "Metallic": 0.7,
+     "Roughness": 0.48
+    },
+    "after": {
+     "material": "Hoplite_Helmet_Metal",
+     "set": "Metal009",
+     "folder": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\_source\\metal\\Metal009_1K-PNG",
+     "mapping": "uv",
+     "tiles_per_m": null,
+     "uv_scale": [
+      3.4,
+      1.2
+     ],
+     "metallic": 0.9,
+     "roughness_map_mean": 0.4694,
+     "roughness_target_mean": 0.3,
+     "roughness_keep_variation": 1.0,
+     "roughness_clamp": [
+      0.15,
+      0.6
+     ],
+     "color_gain": 1.0,
+     "surface_detail": {
+      "kind": "normal_map_tangent",
+      "strength": 0.6
+     },
+     "maps": {
+      "color": "Metal009_1K-PNG_Color.png",
+      "roughness": "Metal009_1K-PNG_Roughness.png",
+      "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+      "displacement": "Metal009_1K-PNG_Displacement.png"
+     }
+    },
+    "untouched_slots": [
+     "mail.001"
+    ],
+    "preset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\helmet_metal.json"
+   },
+   "frames": {
+    "0": {
+     "blown": 21,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 11,
+     "largest_cluster_box": [
+      188,
+      177,
+      191,
+      182
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      188,
+      163,
+      189,
+      163
+     ],
+     "helmet_iron_px": 110,
+     "luma_median": 77.9,
+     "luma_p90": 134.5,
+     "changed_rgb_outside_helmet": 0
+    },
+    "1": {
+     "blown": 11,
+     "blown_in_helmet_iron": 3,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      182,
+      179,
+      183,
+      183
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      185,
+      161,
+      186,
+      161
+     ],
+     "helmet_iron_px": 109,
+     "luma_median": 80.9,
+     "luma_p90": 156.1,
+     "changed_rgb_outside_helmet": 0
+    },
+    "2": {
+     "blown": 2,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 2,
+     "largest_cluster_box": [
+      187,
+      159,
+      187,
+      160
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      187,
+      159,
+      187,
+      160
+     ],
+     "helmet_iron_px": 100,
+     "luma_median": 80.8,
+     "luma_p90": 128.0,
+     "changed_rgb_outside_helmet": 1
+    },
+    "3": {
+     "blown": 11,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 7,
+     "largest_cluster_box": [
+      184,
+      174,
+      187,
+      176
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      189,
+      159,
+      189,
+      159
+     ],
+     "helmet_iron_px": 98,
+     "luma_median": 76.8,
+     "luma_p90": 121.3,
+     "changed_rgb_outside_helmet": 2
+    },
+    "4": {
+     "blown": 198,
+     "blown_in_helmet_iron": 0,
+     "largest_cluster": 198,
+     "largest_cluster_box": [
+      176,
+      171,
+      192,
+      193
+     ],
+     "largest_cluster_in_helmet_iron": 0,
+     "largest_cluster_in_helmet_iron_box": null,
+     "helmet_iron_px": 106,
+     "luma_median": 75.0,
+     "luma_p90": 133.6,
+     "changed_rgb_outside_helmet": 1
+    },
+    "5": {
+     "blown": 220,
+     "blown_in_helmet_iron": 2,
+     "largest_cluster": 202,
+     "largest_cluster_box": [
+      174,
+      168,
+      189,
+      190
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      191,
+      160,
+      192,
+      160
+     ],
+     "helmet_iron_px": 111,
+     "luma_median": 77.6,
+     "luma_p90": 138.8,
+     "changed_rgb_outside_helmet": 2
+    },
+    "6": {
+     "blown": 41,
+     "blown_in_helmet_iron": 4,
+     "largest_cluster": 31,
+     "largest_cluster_box": [
+      181,
+      176,
+      190,
+      184
+     ],
+     "largest_cluster_in_helmet_iron": 2,
+     "largest_cluster_in_helmet_iron_box": [
+      194,
+      163,
+      195,
+      163
+     ],
+     "helmet_iron_px": 104,
+     "luma_median": 80.3,
+     "luma_p90": 148.2,
+     "changed_rgb_outside_helmet": 1
+    },
+    "7": {
+     "blown": 40,
+     "blown_in_helmet_iron": 1,
+     "largest_cluster": 14,
+     "largest_cluster_box": [
+      179,
+      177,
+      184,
+      180
+     ],
+     "largest_cluster_in_helmet_iron": 1,
+     "largest_cluster_in_helmet_iron_box": [
+      190,
+      163,
+      190,
+      163
+     ],
+     "helmet_iron_px": 105,
+     "luma_median": 76.9,
+     "luma_p90": 123.9,
+     "changed_rgb_outside_helmet": 0
+    }
+   },
+   "blown_total": 544,
+   "blown_in_helmet_iron_total": 18,
+   "largest_cluster": 202,
+   "largest_cluster_in_helmet_iron": 2,
+   "luma_median_all": 77.9,
+   "luma_p90_all": 139.5,
+   "changed_rgb_outside_helmet_total": 7,
+   "alpha_identical_to_current": true,
+   "render_seconds": 82.7
+  }
+ }
+}

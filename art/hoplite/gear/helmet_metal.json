@@ -1,0 +1,45 @@
+{
+ "schema": "hoplite_helmet_metal/1",
+ "purpose": "The Hoplite's steel helmet as brushed steel from a CC0 PBR set, applied at render time only (the base blend is never saved). helmet_metal.apply() reads this file.",
+ "object": "Byzantine_Fitted_Helmet",
+ "slot": 0,
+ "source_material": "helmet_iron",
+ "untouched_slot_prefix": "mail",
+ "material_name": "Hoplite_Helmet_Metal",
+ "set": {
+  "id": "Metal009",
+  "title": "Metal 009",
+  "site": "ambientCG",
+  "page": "https://ambientcg.com/a/Metal009",
+  "licence": "CC0 1.0 (https://ambientcg.com/license)",
+  "credits": "CREDITS.md, 'Public domain (CC0 1.0) textures'",
+  "download": "Metal009_1K-PNG.zip, SHA-256 ec44086a3bee042418ac2b38a74c8cedfa8313d942bf08c1c91be4ef63c8a97f",
+  "folder": "_source/metal/Metal009_1K-PNG"
+ },
+ "maps": {
+  "color": "Metal009_1K-PNG_Color.png",
+  "roughness": "Metal009_1K-PNG_Roughness.png",
+  "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+  "displacement": "Metal009_1K-PNG_Displacement.png"
+ },
+ "mapping": {
+  "mode": "box",
+  "mode_note": "box: the maps projected from the helmet's own object axes (Texture Coordinate 'Object', Image Texture projection BOX), so the bowl's UV pinch at its tip is not used; uv: the mesh's loft UVs with uv_scale.",
+  "tiles_per_m": 4.0,
+  "box_blend": 0.25,
+  "uv_scale": [3.4, 1.2]
+ },
+ "metallic": 0.9,
+ "roughness": {
+  "from_map": true,
+  "target_mean": 0.30,
+  "keep_variation": 1.0,
+  "clamp": [0.15, 0.60],
+  "note": "the map's own variation (scratches and brushing) shifted so its mean is target_mean: roughness = clamp(target_mean + (map - map_mean) * keep_variation)"
+ },
+ "color_gain": 1.0,
+ "surface_detail": {
+  "box": {"kind": "bump_from_displacement", "strength": 0.3, "distance_m": 0.0005},
+  "uv": {"kind": "normal_map_tangent", "strength": 0.6}
+ }
+}

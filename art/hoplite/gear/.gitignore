@@ -1,0 +1,6 @@
+# Downloaded texture sets (ambientCG etc.) are never committed; only our renders ship. See CREDITS.md.
+_source/
+# Scratch blends, raw renders and logs of the review scripts.
+_work/
+__pycache__/
+*.blend1
