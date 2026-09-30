@@ -1,5 +1,7 @@
 # Animation tracker
 
+> **Hoplite approvals:** [authoritative ledger](hoplite/APPROVALS.md). Prior motion greenlights survive appearance refreshes.
+
 > **Animation production snapshot.** Some `In-game preview` cells below predate later installs. See [CURRENT_STATUS.md](../CURRENT_STATUS.md) for the receipt-checked deployed status and live QA queue.
 
 One place to see which animations every Byzantine unit needs, which exist, and which are missing.
@@ -41,17 +43,17 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Carrier | Pikeman | Skirmisher | Archer | Knight | Horse Archer | Bedouin healer | Swordsman | Fire Thrower | Lord |
 | Carrier measured | yes | yes | yes | yes (doc untracked) | yes | yes | yes | yes | yes |
 | Placeholder outfit | current look | REVIEW (steel lamellar) | REVIEW (Hoplite look) | REVIEW (dark steel lamellar) | REVIEW (light cloth, no shield) | REVIEW (brass lamellar and helmet, own hands) | REVIEW (steel lamellar, mail-skirt helmet) | REVIEW (brass lamellar, big brown gloves) | TODO |
-| Walk | REVIEW (92d25a8) | REVIEW, 2 kits (40f48b3) | REVIEW (59bd678, bow low 153a561) | REVIEW, mace + lance (15a875a) | REVIEW (df7b382, 3b9ed54) | REVIEW, brass (df66a72) | REVIEW, 3 loadouts (e7e2dc0) | REVIEW (e3b3254) | TODO |
+| Walk | DONE, B3/current look (042b40a; author 2026-09-30) | REVIEW, 2 kits (40f48b3) | REVIEW (59bd678, bow low 153a561) | REVIEW, mace + lance (15a875a) | REVIEW (df7b382, 3b9ed54) | REVIEW, brass (df66a72) | REVIEW, 3 loadouts (e7e2dc0) | REVIEW (e3b3254) | TODO |
 | Run | jog REVIEW (67e3eef), needs our code | REVIEW, 2 kits (2bb3433) | REVIEW (d6f8afe, 153a561) | REVIEW, gallop, mace + lance (15a875a) | N/A (the ride moves at run speed) | REVIEW, brass (3beee42) | N/A | N/A | N/A |
-| Idle | REVIEW, alert glance (e82b8b7) | REVIEW, 2 kits (673d2b1) | REVIEW, alert + rest (023fcea) | REVIEW, mace + lance (200d258) | REVIEW (40f6de1) | REVIEW, brass (02aff87) | REVIEW, 3 loadouts (6d32283) | REVIEW, alert (d66d2ba) + rest (0487a3a) | N/A |
-| Sit / rest | REVIEW, standing rest (d19b0e2) | N/A | REVIEW, standing rest (18cc8da) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Idle | DONE, B4 alert (86eaf7d); look refresh pending | REVIEW, 2 kits (673d2b1) | REVIEW, alert + rest (023fcea) | REVIEW, mace + lance (200d258) | REVIEW (40f6de1) | REVIEW, brass (02aff87) | REVIEW, 3 loadouts (6d32283) | REVIEW, alert (d66d2ba) + rest (0487a3a) | N/A |
+| Sit / rest | DONE, D3 (229513c); look refresh pending | N/A | REVIEW, standing rest (18cc8da) | N/A | N/A | N/A | N/A | N/A | N/A |
 | Celebrate | REVIEW (dd74eec) | N/A (replays idle) | REVIEW (d0d004b; the carrier's cheer reads 3 idle slots, needs a runtime mapping) | REVIEW, mace + lance (a1a295c) | N/A | N/A | REVIEW, 3 loadouts (d31b680) | N/A | N/A |
-| Main attack | REVIEW, 3 heights (8c8ef8e) | REVIEW, javelin throw (8b35de5) | REVIEW, shot level/up/down (369ca61) | REVIEW, 2 mace blows + 2 lance thrusts (d603fb7) | REVIEW, shot (2c2eb5d, b727858) | N/A | REVIEW, 3 loadouts (9ad1050, e36c8cd, 14a0e7b) | REVIEW, aim (0487a3a, levelled 17e1342) | TODO |
+| Main attack | REVIEW current reach/timing; B3 base historically approved | REVIEW, javelin throw (8b35de5) | REVIEW, shot level/up/down (369ca61) | REVIEW, 2 mace blows + 2 lance thrusts (d603fb7) | REVIEW, shot (2c2eb5d, b727858) | N/A | REVIEW, 3 loadouts (9ad1050, e36c8cd, 14a0e7b) | REVIEW, aim (0487a3a, levelled 17e1342) | TODO |
 | Second attack / melee | (in main) | REVIEW, sword thrust + swing, whole-body rebuild (e4f62b8) | REVIEW, axe stab + swing, whole-body rebuild (67e997b) | (in main) | REVIEW, spear (2c2eb5d, b18963a) | N/A | (in main: second block) | REVIEW, siphon club (bcd47b6) | (in main) |
 | Special | (building attack uses melee) | N/A | | TODO | REVIEW, shot while riding (2c2eb5d) | REVIEW, blessing, brass (5203f6d) | | N/A (spray is our code) | TODO (greet, inspect) |
-| Dig / fill moat | REVIEW (e135024) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Climb ladder | N/A | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Deaths | PART, 3 (6882cd1); chest arrow too large | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | REVIEW, 2, shared by both families (4f4eda0) | REVIEW, 2 (40f6de1) | REVIEW, 3, brass (3378421) | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
+| Dig / fill moat | Dig DONE in game (H-04); fill REVIEW | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Climb ladder | REVIEW, private climb; destruction fall TODO | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Deaths | REVIEW, 3; smaller chest arrow already accepted | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | REVIEW, 2, shared by both families (4f4eda0) | REVIEW, 2 (40f6de1) | REVIEW, 3, brass (3378421) | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
 | Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
 | In-game preview | exact-identity ByzantinePreview 0.1.5 installed (09f3794, Sol) | ready, all blocks: ByzantineUnits 0.1.9 (d1bf14a), not installed | ready, all blocks: 0.1.9, not installed | ready, all blocks: 0.1.9, not installed | TODO | ready, all blocks: 0.1.9, not installed | ready, all blocks, 3 loadouts: 0.1.9, not installed | ready, all blocks: 0.1.9, not installed | TODO |

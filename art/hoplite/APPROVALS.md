@@ -1,0 +1,41 @@
+# Hoplite approval ledger
+
+This is the current authority for the author's Hoplite greenlights. Preserve
+earlier approvals when refreshing the costume or render process. A new-look
+preview checks appearance; it does not erase an accepted motion. Reopen a
+motion only after a motion edit, a visible regression or the author's request.
+Keep gameplay integration and missing actions separate from art approval.
+
+## Accepted work
+
+| Item | Accepted version and evidence | Current-look review | Separate remaining work |
+|---|---|---|---|
+| Walk, including halfway poses | B3 `actions/b3/walk.json`. Earlier direction, 2026-09-26: keep the current walk as the slower gait (recorded in [round 1 notes](review/walk_round1_2026-09-30/changes.md)). Reaffirmed here, 2026-09-30: **"Walk is excellent"**; author recalls it already being fine. | **Approved**, [round 2](review/walk_round2_2026-09-30/changes.md), render/package commit `042b40a`; all 32 poses. Source/model/config hashes are in the package receipt. | None for this reviewed walk. |
+| Idle / alert | Unchanged B4 private alert with separately labeled B3 native fallback. Delivered in `86eaf7d`; author, 2026-09-30: "Good, I think we've got all his animations complete then". Accepted for that delivered action, not blanket approval of unseen actions. | Refresh pending; **motion approval retained**. | New-look appearance check only unless a regression is found. |
+| Relaxed rest | D3 `actions/b6_rest_relaxed/D3/rest.json`, build `229513c`; author, 2026-09-30: **"That's excellent, I like it"**. Atlas-path package `d82dbcb`. | Refresh pending; **motion approval retained**. | Final renderer must apply per-phase left fingers; details in [rest notes](actions/b6_rest_relaxed/README.md). |
+| Dig | B4 digging accepted by author in game; recorded in [ISSUES H-04](../../ISSUES.md) and [installed-status notes](../../CURRENT_STATUS.md). | Refresh pending; **digging approval retained**. | Reverse-played fill has its own pending observation. |
+| Sleeve colour | Sleeves match trousers; shoulder coat stays team-coloured. Comparison `3b54c1e`; author, 2026-09-30: **"Oh, that's much better"**; approval recorded in `4f74105`. | **Approved** and used in walk round 2. | Apply the approved recipe to subsequent review packages and the eventual final build. |
+| Darker team colour | Author-approved Archer-like darker colour, recorded in [ISSUES H-02](../../ISSUES.md). | Carried forward in the new-look walk. | Preserve it in final art. |
+
+Historical baseline acceptance also covers the installed size, smaller chest
+arrow and alert facing ([CURRENT_STATUS](../../CURRENT_STATUS.md), Hoplite
+baseline row). It is not evidence of an individual verdict on every death
+animation. B4 melee notes describe B3 as an approved base, but do not establish
+approval of the later reach or smoother/slower candidate.
+
+## Reviews and gaps still open
+
+| Item | Status |
+|---|---|
+| Melee level / up / down | Historical B3 base approval is referenced in [B4 notes](actions/b4_melee/README.md); current reach and timing need review. Smoother/slower B5 work remains unfinished. |
+| Fill | Separate from accepted digging; reverse playback still needs review. |
+| Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
+| Celebrate | Current action review pending. |
+| Jog | Current action review pending; runtime integration separate. |
+| Ladder climb | Current action review pending; runtime integration separate. |
+| Ladder-destruction fall | Missing; must be authored before review. |
+
+The [review queue](review/REVIEW_QUEUE_2026-09-30.md) schedules one action at a
+time. Update this ledger immediately when the author gives a verdict, including
+the exact version/package and any conditions. Pending refreshed media must
+never be reported as loss of a prior greenlight.

@@ -7,14 +7,17 @@ and brushed-steel helmet for every package. Render equipped 3D through the atlas
 path. Present one action, wait for its verdict, make any directed corrections,
 then proceed. No full sprite build or game install during this review.
 
+The [approval ledger](../APPROVALS.md) is authoritative. Keep motion greenlights
+when refreshing the look; pending appearance media does not reset them.
+
 | Order | Action | Current review status |
 |---|---|---|
-| 1 | Walk, with halfway poses | Ready in `walk_round2_2026-09-30/`; awaiting verdict; no motion edits |
+| 1 | Walk, with halfway poses | **APPROVED**, current look and B3 motion: "Walk is excellent", 2026-09-30; `walk_round2_2026-09-30/` |
 | 2 | Idle / alert | Awaiting refreshed current-look package; motion previously accepted |
 | 3 | Relaxed rest D3 | Awaiting refreshed current-look package; motion previously accepted |
-| 4 | Melee level | Awaiting review |
-| 5 | Melee upward | Awaiting review |
-| 6 | Melee downward | Awaiting review |
+| 4 | Melee level | Current reach/timing review pending; historical B3 base described as approved |
+| 5 | Melee upward | Current reach/timing review pending; historical B3 base described as approved |
+| 6 | Melee downward | Current reach/timing review pending; historical B3 base described as approved |
 | 7 | Dig | Awaiting review; previously accepted in game |
 | 8 | Fill (reverse dig) | Awaiting review |
 | 9 | Backward death | Awaiting review |

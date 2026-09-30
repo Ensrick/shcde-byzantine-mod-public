@@ -6,13 +6,17 @@ unit gets one FINAL and one render once every animation has an approved first lo
 
 ## Per-action approval list
 
+The current authority is [the Hoplite approval ledger](../../APPROVALS.md).
+This detailed rest/build record preserves earlier approvals; a refreshed
+costume review does not reset accepted motion.
+
 | Action (carrier slots) | Approved build | Commit | Date | Package | Deferred items |
 |---|---|---|---|---|---|
 | Rest (sit and rest, 222-253) | `b6_rest_relaxed/D3/rest.json`, `Hoplite_B6_Rest_Relaxed_D3_Phases` | 229513c | 2026-09-30, the author: "That's excellent, I like it" | `art/hoplite/review/rest_round5_2026-09-30/` | the elbow folds to 129 deg and swings 10 cm in the move (phases 6-8); the board stands 26 mm ahead of the toe and rests on the skirt at the knee, not the shin (a grounded board under 22 deg of lean cannot reach it); the wrist bends 19 deg down to lay the palm on the rim (the rim is 18 cm below the shoulder); the sprite renderer (`render_hoplite_rest.py`) does not yet key the left fingers per phase (`left_digit_pose_wxyz_per_phase`), `review/tools/atlas_clip.py` does |
-| Walk (0-127, x) | under review: the installed `b3/walk.json` as it is (the author 2026-09-26: keep it as the slower gait) | | Awaiting verdict | `art/hoplite/review/walk_round2_2026-09-30/`, refreshed approved look with all halfway poses | |
+| Walk (0-127, x) | **APPROVED**: unchanged `b3/walk.json`; earlier direction retained it as the slower gait | 042b40a (review package) | 2026-09-30, the author: "Walk is excellent"; recalls it already being fine | `art/hoplite/review/walk_round2_2026-09-30/`, approved current look with all halfway poses | |
 | Idle / alert (192-221; private all-facing alert track) | unchanged `b4/alert.json`, with `b3/alert.json` native fallback tables separately labeled | 86eaf7d (review package) | 2026-09-30, the author: "Good, I think we've got all his animations complete then" | `art/hoplite/review/alert_round1_2026-09-30/` | this accepts the delivered idle/alert; remaining unseen actions are not retroactively marked approved |
-| Melee up / level / down (290-481) | not yet reviewed (installed: `b3/melee*.json` with `b4_melee/` reach at phase 4) | | | | |
-| Dig and fill (482-601) | not yet reviewed under this cadence (installed: `b4_dig/dig.json`; accepted in game, ISSUES H-04) | | | | |
+| Melee up / level / down (290-481) | B3 base historically described as approved; current reach/timing review pending (installed: `b3/melee*.json` with `b4_melee/` reach at phase 4) | | | | |
+| Dig and fill (482-601) | **Dig approved in game**, `b4_dig/dig.json`, ISSUES H-04; current-look refresh pending. Fill separately awaits review | | | | |
 | Deaths back / back arrow / forward (602-1177) | not yet reviewed (installed: `b3/death_*.json`, `b4_arrow/` smaller arrow) | | | | |
 | Celebrate (128-191) | not yet reviewed (installed: `b3/celebrate.json`; the cheer trigger is source-only, H-08) | | | | |
 | Jog (private track, no Pikeman slots) | not yet reviewed (staged: `b3/jog.json`; not installed, H-05) | | | | |
