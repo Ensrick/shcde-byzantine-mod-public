@@ -85,9 +85,12 @@ Send only what changed in this round, in files small enough to open on a phone.
 - **Game-scale strip**, only when colour, shine or silhouette is the question: the sprite at 1x and
   4x.
 - **Team colour**, when a team-coloured part changed: the red and blue tint sheet.
-- **Renderer.** Motion-only clips can use the fast viewport renderer (Workbench). Material, metal
-  and shine must be reviewed in the game's renderer (Cycles, through the atlas path), because
-  Workbench ignores node metallic.
+- **Renderer.** Everything the author sees, clips included, is rendered through the atlas path
+  (Cycles, the sprite config's lighting, the team tint applied, the unit's material flags on)
+  at reduced samples if time demands. Workbench is for the agent's own checks only. The author,
+  2026-09-30, on Workbench clips: "it is slightly alarming I don't see the proper color applied
+  that I thought we already fixed and the shine on the helmet". Workbench ignores node metallic
+  and shows no team colour, so it misleads.
 - **changes.md**, 5 lines at most: what changed, the check numbers, and what is deferred.
 - Save the files under `art/<unit>/review/`, named `<unit>_<change>_r<round>.gif`.
 - If a later change makes a review file wrong, re-render it or say so in the unit's notes. After the
