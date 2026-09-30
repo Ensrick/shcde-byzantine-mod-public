@@ -321,7 +321,7 @@ def rest_arm_profile(ctx, pose_rest, m_rest, hand_above, hand_back):
         face = -face
     W_target = top + up_b * hand_above - face * hand_back
     rows = []
-    for s in range(-90, 91, 10):
+    for s in range(-90, 91, 15):
         _pose, rep = pose_rest_arm(ctx, pose_rest, W_target, up_b, float(s))
         rows.append(rep)
     ok = [r for r in rows if ELBOW_BAND_MM[0] <= r["elbow_outside_shoulder_mm"] <= ELBOW_BAND_MM[1]
