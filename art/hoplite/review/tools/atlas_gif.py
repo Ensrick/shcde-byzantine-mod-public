@@ -88,7 +88,10 @@ def main():
     p.add_argument("--frames", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--facings", nargs="*", type=int, default=None)
-    p.add_argument("--sequence", choices=("sit", "loop"), default="loop")
+    p.add_argument("--sequence", choices=("sit", "loop", "walk"), default="loop",
+                   help="walk: each phase for two 25 ms updates, then its x alternate (from --x-frames) for one")
+    p.add_argument("--x-frames", type=Path, default=None, help="atlas_clip frames of the walk's x alternates (keys p00x_f2 ...)")
+    p.add_argument("--facing-sheet", type=int, default=None, help="also a sheet of every rendered facing at this phase, 1x and 4x")
     p.add_argument("--scale", type=int, default=2)
     p.add_argument("--team", choices=tuple(TEAMS), default="red")
     p.add_argument("--title", default="")
@@ -103,33 +106,71 @@ def main():
     team = TEAMS[args.team]
     look = (f"atlas path: Cycles {clip['render']['samples']} samples, lighting {clip['lighting']['preset']}, {args.team} team tint, "
             f"helmet {'metal (HOPLITE_HELMET=metal)' if clip.get('helmet_flag', {}).get('applied') else 'the model file as it is'}")
+    zoom = clip.get("zoom", 1)
+    suffix = clip.get("key_suffix", "")
+    facing_tiles = {}
     for facing in facings:
         tiles = {}
         for ph in phases:
-            key = f"p{ph:02d}_f{facing}"
+            key = f"p{ph:02d}{suffix}_f{facing}"
             tiles[ph] = (Image.open(root / f"{key}.png"), Image.open(root / f"{key}_raw_m.png"))
+        if args.sequence == "walk":
+            xroot = args.x_frames.resolve()
+            for ph in phases:
+                key = f"p{ph:02d}x_f{facing}"
+                tiles[f"{ph}x"] = (Image.open(xroot / f"{key}.png"), Image.open(xroot / f"{key}_raw_m.png"))
         boxes = [b.convert("RGBA").getbbox() for b, _m in tiles.values()]
-        x0, y0 = max(0, min(b[0] for b in boxes) - 6), max(0, min(b[1] for b in boxes) - 6)
-        x1, y1 = max(b[2] for b in boxes) + 6, max(b[3] for b in boxes) + 6
+        x0, y0 = max(0, min(b[0] for b in boxes) - 6 * zoom), max(0, min(b[1] for b in boxes) - 6 * zoom)
+        x1, y1 = max(b[2] for b in boxes) + 6 * zoom, max(b[3] for b in boxes) + 6 * zoom
         crop = {ph: tinted(b, m, team).crop((x0, y0, x1, y1)) for ph, (b, m) in tiles.items()}
         if args.scale != 1:
             crop = {ph: im.resize((im.width * args.scale, im.height * args.scale), Image.Resampling.NEAREST) for ph, im in crop.items()}
-        seq = sit_sequence() if args.sequence == "sit" else [(ph, "") for ph in phases]
-        header = f"{args.title}  |  game camera, facing {facing} {FACING_NAMES[facing]}, {args.scale}x the sprite  |  {look}"
+        facing_tiles[facing] = (tiles, (x0, y0, x1, y1))
+        if args.sequence == "sit":
+            seq, delays = sit_sequence(), None
+        elif args.sequence == "walk":
+            seq = [item for ph in phases for item in ((ph, "two updates"), (f"{ph}x", "the x alternate, one update"))]
+            delays = [50 if i % 2 == 0 else 30 for i in range(len(seq))]       # 2 + 1 updates of 25 ms (GIF delays are whole centiseconds)
+        else:
+            seq, delays = [(ph, "") for ph in phases], None
+        scale_note = f"{args.scale}x the sprite" if zoom == 1 else f"rendered at {zoom}x the sprite's resolution, shown {args.scale * zoom}x"
+        header = f"{args.title}  |  game camera, facing {facing} {FACING_NAMES[facing]}, {scale_note}  |  {look}"
         frames = [with_bands(crop[ph], header, f"phase {ph}  {sub}".rstrip()) for ph, sub in seq if ph in crop]
-        delays = durations(len(frames), hold_last_ms=900 if args.sequence == "loop" else None)
+        if delays is None:
+            delays = durations(len(frames), hold_last_ms=900 if args.sequence == "loop" else None)
         path = out / f"{args.name}_f{facing}.gif"
         size = save_gif(path, frames, delays)
         while size > GIF_LIMIT:
             w, h = frames[0].size
             frames = [f.resize((int(w * 0.8), int(h * 0.8)), Image.Resampling.LANCZOS) for f in frames]
             size = save_gif(path, frames, delays)
-        still = args.still_phase or phases[-1]
+        still = args.still_phase if args.still_phase is not None else phases[-1]
         for s in (1, 4):
             im = tinted(*tiles[still], team).crop((x0, y0, x1, y1))
             if s != 1:
                 im = im.resize((im.width * s, im.height * s), Image.Resampling.NEAREST)
             with_bands(im, f"{args.title}  |  phase {still}, facing {facing} {FACING_NAMES[facing]}, {s}x", look).save(out / f"{args.name}_p{still:02d}_f{facing}_{s}x.png")
+    if args.facing_sheet is not None:
+        ph = args.facing_sheet
+        for s in (1, 4):
+            ims = []
+            for facing in facings:
+                tiles, box = facing_tiles[facing]
+                im = tinted(*tiles[ph], team).crop(box)
+                if s != 1:
+                    im = im.resize((im.width * s, im.height * s), Image.Resampling.NEAREST)
+                ims.append((facing, im))
+            gap, label_h = 8 * s, 18 + 4 * s
+            w = sum(im.width for _f, im in ims) + gap * (len(ims) - 1)
+            h = max(im.height for _f, im in ims) + label_h
+            sheet = Image.new("RGB", (w, h), BAND)
+            d = ImageDraw.Draw(sheet)
+            x = 0
+            for facing, im in ims:
+                sheet.paste(im, (x, label_h))
+                d.text((x + 3, 2), f"facing {facing} {FACING_NAMES[facing]}", font=font(12 + 2 * s), fill=(240, 194, 100))
+                x += im.width + gap
+            with_bands(sheet, f"{args.title}  |  phase {ph}, every facing, {s}x", look).save(out / f"{args.name}_p{ph:02d}_facings_{s}x.png")
 
 
 if __name__ == "__main__":

@@ -58,11 +58,17 @@ def main():
     p.add_argument("--phases", nargs="*", type=int, default=None, help="default: every phase of the action")
     p.add_argument("--facings", nargs="*", type=int, default=[2])
     p.add_argument("--samples", type=int, default=32)
+    p.add_argument("--zoom", type=int, default=1, help="render at this multiple of the sprite's resolution (the same view, finer pixels)")
+    p.add_argument("--key-suffix", default="", help="appended to the phase in the frame keys (the walk's x alternates: 'x')")
     args = p.parse_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     cfg = json.loads(args.config.read_text(encoding="utf-8"))
     cfg["blocks"] = {"clip": {"source": args.source, "action": args.action}}
+    if args.zoom != 1:
+        cfg["px_per_m"] *= args.zoom
+        cfg["canvas"] = dict(cfg["canvas"], width=cfg["canvas"]["width"] * args.zoom, height=cfg["canvas"]["height"] * args.zoom,
+                             pivot_px=[v * args.zoom for v in cfg["canvas"]["pivot_px"]])
 
     assert abs(cfg["ground_z"] - b1.GROUND_Z) < 1e-12
     bpy.ops.wm.open_mainfile(filepath=str(b2.BASE))
@@ -120,12 +126,13 @@ def main():
                 "helmet_flag": {"env": f"{helmet_metal.ENV_FLAG}={os.environ.get(helmet_metal.ENV_FLAG, '')}", "applied": helmet_flag},
                 "readability": {"shaft_scale": shaft_scale, "shafts": json.loads(json.dumps(shafts.report))},
                 "spear_moved_to_palm_mm": moved, "source": bmeta, "props_per_phase": [o.name for o in mats],
-                "left_fingers": "keyed per phase" if digits else "the base's fist", "phases": phases, "facings": args.facings, "frames": []}
+                "left_fingers": "keyed per phase" if digits else "the base's fist", "phases": phases, "facings": args.facings,
+                "zoom": args.zoom, "key_suffix": args.key_suffix, "frames": []}
     vl = bpy.context.view_layer
     t_all = time.time()
     for facing in args.facings:
         for phase in phases:
-            key = f"p{phase:02d}_f{facing}"
+            key = f"p{phase:02d}{args.key_suffix}_f{facing}"
             for n in FINGERS_L:
                 ctx.finger_pose[n] = Quaternion(digits[n][order.index(phase)]) if digits else base_fingers[n].copy()
             ctx.turntable.rotation_euler.z = b1.facing_turn(facing)
