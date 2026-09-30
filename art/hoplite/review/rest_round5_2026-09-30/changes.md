@@ -72,3 +72,11 @@ installed rest atlas (see round 4's changes.md). Workbench everywhere else: moti
 How made: `art/hoplite/actions/b6_rest_relaxed/build_d3.py` (imports build_d2's board, hand and lane pieces; writes
 `D3/rest.json` with the shield's per-phase matrices and the left hand's per-phase finger pose, and `D3/checks.json`);
 `render_review.py`, `render_cycles_proof.py`, `make_package.py` here. Sol's files and the model file untouched.
+
+## Addendum 2026-09-30: the approved D3 through the atlas path, in motion
+
+`atlas_clip/`: the whole sit-and-rest sequence (166 entries at the game's 75 ms) at facings 2 and 5, rendered by
+`art/hoplite/review/tools/atlas_clip.py` (render_sprites.py's own set-up, the team-colour candidate config, hoplite-b,
+32 samples, the red team tint, HOPLITE_HELMET=metal via helmet_metal.apply_from_env: Metal009 brushed steel, metallic
+0.9, roughness mean 0.30) and assembled by `tools/atlas_gif.py` at 2x the sprite; stills of phase 22 at 1x and 4x;
+`clip.json` records the set-up. Workbench clips are for my own checks from here on (ART_PROCESS.md section 3, cbec9dc).

@@ -1,0 +1,35 @@
+# Hoplite B6 relaxed rest, and the Hoplite's per-action approval list
+
+The cadence since 2026-09-30 (ART_PROCESS.md section 2): each animation is approved on its 3D review package
+(several angles, the atlas-path renders with the team tint and the helmet flag), no sprites per change; the whole
+unit gets one FINAL and one render once every animation has an approved first look. This list is that record.
+
+## Per-action approval list
+
+| Action (carrier slots) | Approved build | Commit | Date | Package | Deferred items |
+|---|---|---|---|---|---|
+| Rest (sit and rest, 222-253) | `b6_rest_relaxed/D3/rest.json`, `Hoplite_B6_Rest_Relaxed_D3_Phases` | 229513c | 2026-09-30, the author: "That's excellent, I like it" | `art/hoplite/review/rest_round5_2026-09-30/` | the elbow folds to 129 deg and swings 10 cm in the move (phases 6-8); the board stands 26 mm ahead of the toe and rests on the skirt at the knee, not the shin (a grounded board under 22 deg of lean cannot reach it); the wrist bends 19 deg down to lay the palm on the rim (the rim is 18 cm below the shoulder); the sprite renderer (`render_hoplite_rest.py`) does not yet key the left fingers per phase (`left_digit_pose_wxyz_per_phase`), `review/tools/atlas_clip.py` does |
+| Walk (0-127, x) | not yet reviewed under this cadence (installed: `b3/walk.json`; the author 2026-09-26: keep it as the slower gait) | | | | |
+| Idle / alert (192-221; private all-facing alert track) | not yet reviewed (installed: `b3/alert.json` in the idle slots, `b4/alert.json` in the private track) | | | | |
+| Melee up / level / down (290-481) | not yet reviewed (installed: `b3/melee*.json` with `b4_melee/` reach at phase 4) | | | | |
+| Dig and fill (482-601) | not yet reviewed under this cadence (installed: `b4_dig/dig.json`; accepted in game, ISSUES H-04) | | | | |
+| Deaths back / back arrow / forward (602-1177) | not yet reviewed (installed: `b3/death_*.json`, `b4_arrow/` smaller arrow) | | | | |
+| Celebrate (128-191) | not yet reviewed (installed: `b3/celebrate.json`; the cheer trigger is source-only, H-08) | | | | |
+| Jog (private track, no Pikeman slots) | not yet reviewed (staged: `b3/jog.json`; not installed, H-05) | | | | |
+| Ladder climb (private track) | not yet reviewed (staged: `b4_ladder_climb/`; off by default, H-06) | | | | |
+
+## The rest's history in this folder
+
+- `build.py`: round 3 (options A / B: the shield beside the left boot, the fist on the rim, one lifted step); rejected.
+- `build_d2.py`: round 4 (D2: the shield in front of the leg, the open hand over the rim, the step); rejected
+  (the step unbalances him; the board's angle; the hand hovered over the rim).
+- `build_d3.py`: round 5 (D3: C's stance, the board nearly upright in front of the leg, the palm on the rim);
+  APPROVED. Imports build_d2's board, hand and lane pieces.
+
+Every builder writes `<option>/rest.json` (the shield's per-phase matrices and the left hand's per-phase finger
+pose in meta) and `<option>/checks.json` (the gates: bone lengths, knees, strain per region, crossings, feet,
+balance, the move's numbers). Blender 4.4 headless, on the uniform-scale base:
+
+    blender --background -t 2 --factory-startup --python-exit-code 1 \
+        art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend \
+        --python art/hoplite/actions/b6_rest_relaxed/build_d3.py
