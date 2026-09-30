@@ -14,20 +14,21 @@ Keep gameplay integration and missing actions separate from art approval.
 | Idle / alert | Unchanged B4 private alert with separately labeled B3 native fallback. Delivered in `86eaf7d`; author, 2026-09-30: "Good, I think we've got all his animations complete then". Accepted for that delivered action, not blanket approval of unseen actions. | Refresh pending; **motion approval retained**. | New-look appearance check only unless a regression is found. |
 | Relaxed rest | D3 `actions/b6_rest_relaxed/D3/rest.json`, build `229513c`; author, 2026-09-30: **"That's excellent, I like it"**. Atlas-path package `d82dbcb`. | Refresh pending; **motion approval retained**. | Final renderer must apply per-phase left fingers; details in [rest notes](actions/b6_rest_relaxed/README.md). |
 | Dig | B4 digging accepted by author in game; recorded in [ISSUES H-04](../../ISSUES.md) and [installed-status notes](../../CURRENT_STATUS.md). | Refresh pending; **digging approval retained**. | Reverse-played fill has its own pending observation. |
+| Melee level / high / low | Current installed attacks: B3 `actions/b3/melee*.json` with B4 reach at phase 4. Author reaffirmed in-game approval, 2026-09-30: **"Last I checked, it was great in game for all melee, high low, level all"**. | **All three motions approved in game**; no repeat approval required for the sleeve-only change. | The separate smoother/slower B5 candidate remains unfinished and unapproved; it does not invalidate the accepted attacks. |
 | Sleeve colour | Sleeves match trousers; shoulder coat stays team-coloured. Comparison `3b54c1e`; author, 2026-09-30: **"Oh, that's much better"**; approval recorded in `4f74105`. | **Approved** and used in walk round 2. | Apply the approved recipe to subsequent review packages and the eventual final build. |
 | Darker team colour | Author-approved Archer-like darker colour, recorded in [ISSUES H-02](../../ISSUES.md). | Carried forward in the new-look walk. | Preserve it in final art. |
 
 Historical baseline acceptance also covers the installed size, smaller chest
 arrow and alert facing ([CURRENT_STATUS](../../CURRENT_STATUS.md), Hoplite
 baseline row). It is not evidence of an individual verdict on every death
-animation. B4 melee notes describe B3 as an approved base, but do not establish
-approval of the later reach or smoother/slower candidate.
+animation. The author's 2026-09-30 clarification establishes acceptance of all
+installed melee heights. The separate smoother/slower candidate is not covered.
 
 ## Reviews and gaps still open
 
 | Item | Status |
 |---|---|
-| Melee level / up / down | Historical B3 base approval is referenced in [B4 notes](actions/b4_melee/README.md); current reach and timing need review. Smoother/slower B5 work remains unfinished. |
+| Smoother/slower melee candidate | B5 work remains unfinished; the existing installed attacks are approved. |
 | Fill | Separate from accepted digging; reverse playback still needs review. |
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
@@ -35,7 +36,24 @@ approval of the later reach or smoother/slower candidate.
 | Ladder climb | Current action review pending; runtime integration separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 
+## Existing spear-combat audio
+
+Author, 2026-09-30: "I also downloaded/created custom sound effects for spear
+combat". Preserve those supplied assets and the existing integration. Six
+`wooden_spears_in_com_*.wav` sources remain in Downloads; the existing pack uses
+four distinct sources, cropped to four 0.4-second impact cues. See
+[sound recipe and route](../sfx/README.md) and
+[exact source/crop manifest](../../runtime/preview/out/audio/SpearImpacts.json).
+
+The local pack and installed `ByzantinePreview/SpearAudio/SpearImpacts.dat`
+were hash-matched on 2026-09-30:
+`E691A71563A79D782E7EDB95D24F3141B6D499551F7F68CEB93439886B790FFD`.
+The runtime queues Hoplite/Pikeman impacts at the native melee contact counter
+3, alongside the original pain/death audio. This verifies existing files and
+source wiring, not a new listening verdict. No audio replacement is requested.
+
 The [review queue](review/REVIEW_QUEUE_2026-09-30.md) schedules one action at a
 time. Update this ledger immediately when the author gives a verdict, including
 the exact version/package and any conditions. Pending refreshed media must
-never be reported as loss of a prior greenlight.
+never be reported as loss of a prior greenlight. Latest steering: skip already
+approved actions and proceed to the next unapproved one, currently fill.

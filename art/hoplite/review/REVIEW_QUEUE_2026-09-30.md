@@ -10,16 +10,20 @@ then proceed. No full sprite build or game install during this review.
 The [approval ledger](../APPROVALS.md) is authoritative. Keep motion greenlights
 when refreshing the look; pending appearance media does not reset them.
 
+Latest author steering, 2026-09-30: proceed to unapproved actions. Skip accepted
+motions rather than presenting them for another approval. All installed melee
+heights were reaffirmed as great in game. The next unapproved action is fill.
+
 | Order | Action | Current review status |
 |---|---|---|
 | 1 | Walk, with halfway poses | **APPROVED**, current look and B3 motion: "Walk is excellent", 2026-09-30; `walk_round2_2026-09-30/` |
-| 2 | Idle / alert | Awaiting refreshed current-look package; motion previously accepted |
-| 3 | Relaxed rest D3 | Awaiting refreshed current-look package; motion previously accepted |
-| 4 | Melee level | Current reach/timing review pending; historical B3 base described as approved |
-| 5 | Melee upward | Current reach/timing review pending; historical B3 base described as approved |
-| 6 | Melee downward | Current reach/timing review pending; historical B3 base described as approved |
-| 7 | Dig | Awaiting review; previously accepted in game |
-| 8 | Fill (reverse dig) | Awaiting review |
+| 2 | Idle / alert | **APPROVED** motion; skip repeat review |
+| 3 | Relaxed rest D3 | **APPROVED** motion; skip repeat review |
+| 4 | Melee level | **APPROVED in game**, author reaffirmed 2026-09-30; skip repeat review |
+| 5 | Melee upward | **APPROVED in game**, same verdict; skip repeat review |
+| 6 | Melee downward | **APPROVED in game**, same verdict; skip repeat review |
+| 7 | Dig | **APPROVED in game**; skip repeat review |
+| 8 | Fill (reverse dig) | **NEXT** unapproved action; awaiting review |
 | 9 | Backward death | Awaiting review |
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
