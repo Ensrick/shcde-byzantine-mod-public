@@ -99,6 +99,7 @@ def main():
     p.add_argument("--title", default="")
     p.add_argument("--name", required=True)
     p.add_argument("--still-phase", type=int, default=None)
+    p.add_argument("--stills-only", action="store_true", help="write proof stills and facing sheets without a motion clip")
     args = p.parse_args()
     root, out = args.frames.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -143,12 +144,13 @@ def main():
         frames = [with_bands(crop[ph], header, f"phase {ph}  {sub}".rstrip()) for ph, sub in seq if ph in crop]
         if delays is None:
             delays = durations(len(frames), hold_last_ms=900 if args.sequence == "loop" else None)
-        path = out / f"{args.name}_f{facing}.gif"
-        size = save_gif(path, frames, delays)
-        while size > GIF_LIMIT:
-            w, h = frames[0].size
-            frames = [f.resize((int(w * 0.8), int(h * 0.8)), Image.Resampling.LANCZOS) for f in frames]
+        if not args.stills_only:
+            path = out / f"{args.name}_f{facing}.gif"
             size = save_gif(path, frames, delays)
+            while size > GIF_LIMIT:
+                w, h = frames[0].size
+                frames = [f.resize((int(w * 0.8), int(h * 0.8)), Image.Resampling.LANCZOS) for f in frames]
+                size = save_gif(path, frames, delays)
         still = args.still_phase if args.still_phase is not None else phases[-1]
         for s in (1, 4):
             im = tinted(*tiles[still], team).crop((x0, y0, x1, y1))
