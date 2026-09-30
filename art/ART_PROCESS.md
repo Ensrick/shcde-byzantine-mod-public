@@ -50,10 +50,16 @@ install receipts:
    with SendUserFile.
 5. **The author's verdict**, item by item: approve, change (with edit words), or defer. Whether to
    fix a small flaw or live with it is decided here, in 3D, never after a sprite render.
-6. **Repeat steps 2 to 5** until the author approves. Each round is one batch of edits.
-7. **FINAL.** The owner commits, then sends the atlas agent "FINAL, inputs frozen (<commit>)"
-   (section 5).
-8. **Sprite render and atlas build.** The atlas agent does these, from the FINAL commit only.
+6. **Repeat steps 2 to 5** until the author approves. Each round is one batch of edits. Approval
+   is given on the 3D seen from several angles in the game's renderer (author, 2026-09-29: "The
+   new process is approval after seeing the 3D from multiple angles").
+7. **Move on to the unit's next animation.** No sprites yet: "I don't need you to compile game
+   sprites every time, that can take awhile ... we'll get it in-game once we complete a first good
+   look at all animations" (author, 2026-09-29). Keep a per-unit approval list in the unit's
+   notes: every action, its approved commit, and what is deferred.
+8. **FINAL and one sprite render per unit.** When every animation of the unit has an approved
+   first look, the owner commits and sends the atlas agent "FINAL, inputs frozen (<commit>)"
+   (section 5). The atlas agent renders the whole unit once, from the FINAL commit only.
 9. **Install.** The install agent does this with the game closed. It is art-only when only atlases
    changed. Every install gets a receipt commit, the log line to look for, and a rollback path.
 10. **In-game check** by the author. At this stage expect only problems that show at game scale:
