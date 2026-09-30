@@ -2,6 +2,8 @@
 
 Author, 2026-09-30: "His sleeve color should match his pants (not the coat that covers the shoulders)".
 
+Colour correction approved by the author on 2026-09-30: "Oh, that's much better".
+
 `sprite_config.candidate.json` removes only the two padded sleeve objects from
 team-colour coverage. `gear/sleeve_colour.py` samples the unchanged trousers'
 albedo through their own UVs and applies that brown to the sleeves, retaining
