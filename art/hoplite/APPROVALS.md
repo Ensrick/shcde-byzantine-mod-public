@@ -13,7 +13,7 @@ Keep gameplay integration and missing actions separate from art approval.
 | Walk, including halfway poses | B3 `actions/b3/walk.json`. Earlier direction, 2026-09-26: keep the current walk as the slower gait (recorded in [round 1 notes](review/walk_round1_2026-09-30/changes.md)). Reaffirmed here, 2026-09-30: **"Walk is excellent"**; author recalls it already being fine. | **Approved**, [round 2](review/walk_round2_2026-09-30/changes.md), render/package commit `042b40a`; all 32 poses. Source/model/config hashes are in the package receipt. | None for this reviewed walk. |
 | Idle / alert | Unchanged B4 private alert with separately labeled B3 native fallback. Delivered in `86eaf7d`; author, 2026-09-30: "Good, I think we've got all his animations complete then". Accepted for that delivered action, not blanket approval of unseen actions. | Refresh pending; **motion approval retained**. | New-look appearance check only unless a regression is found. |
 | Relaxed rest | D3 `actions/b6_rest_relaxed/D3/rest.json`, build `229513c`; author, 2026-09-30: **"That's excellent, I like it"**. Atlas-path package `d82dbcb`. | Refresh pending; **motion approval retained**. | Final renderer must apply per-phase left fingers; details in [rest notes](actions/b6_rest_relaxed/README.md). |
-| Dig | B4 digging accepted by author in game; recorded in [ISSUES H-04](../../ISSUES.md) and [installed-status notes](../../CURRENT_STATUS.md). | Refresh pending; **digging approval retained**. | Reverse-played fill has its own pending observation. |
+| Dig and fill | Installed B4 `actions/b4_dig/dig.json`, including reverse-played filling. Earlier digging acceptance is recorded in [ISSUES H-04](../../ISSUES.md). Author reaffirmed both, 2026-09-30: **"Last I checked moat filling/digging was good"**. | **Both approved in game**; skip repeat approval for the sleeve-only change. | Preserve the accepted motions. |
 | Melee level / high / low | Current installed attacks: B3 `actions/b3/melee*.json` with B4 reach at phase 4. Author reaffirmed in-game approval, 2026-09-30: **"Last I checked, it was great in game for all melee, high low, level all"**. | **All three motions approved in game**; no repeat approval required for the sleeve-only change. | The separate smoother/slower B5 candidate remains unfinished and unapproved; it does not invalidate the accepted attacks. |
 | Sleeve colour | Sleeves match trousers; shoulder coat stays team-coloured. Comparison `3b54c1e`; author, 2026-09-30: **"Oh, that's much better"**; approval recorded in `4f74105`. | **Approved** and used in walk round 2. | Apply the approved recipe to subsequent review packages and the eventual final build. |
 | Darker team colour | Author-approved Archer-like darker colour, recorded in [ISSUES H-02](../../ISSUES.md). | Carried forward in the new-look walk. | Preserve it in final art. |
@@ -29,7 +29,6 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Item | Status |
 |---|---|
 | Smoother/slower melee candidate | B5 work remains unfinished; the existing installed attacks are approved. |
-| Fill | Separate from accepted digging; reverse playback still needs review. |
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
 | Jog | Current action review pending; runtime integration separate. |
@@ -56,4 +55,5 @@ The [review queue](review/REVIEW_QUEUE_2026-09-30.md) schedules one action at a
 time. Update this ledger immediately when the author gives a verdict, including
 the exact version/package and any conditions. Pending refreshed media must
 never be reported as loss of a prior greenlight. Latest steering: skip already
-approved actions and proceed to the next unapproved one, currently fill.
+approved actions and proceed to the next action without a confirmed individual
+greenlight, currently backward death. Digging and filling are both accepted.

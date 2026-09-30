@@ -12,7 +12,8 @@ when refreshing the look; pending appearance media does not reset them.
 
 Latest author steering, 2026-09-30: proceed to unapproved actions. Skip accepted
 motions rather than presenting them for another approval. All installed melee
-heights were reaffirmed as great in game. The next unapproved action is fill.
+heights and both moat actions were reaffirmed as good in game. The next action
+without a confirmed individual greenlight is backward death.
 
 | Order | Action | Current review status |
 |---|---|---|
@@ -23,8 +24,8 @@ heights were reaffirmed as great in game. The next unapproved action is fill.
 | 5 | Melee upward | **APPROVED in game**, same verdict; skip repeat review |
 | 6 | Melee downward | **APPROVED in game**, same verdict; skip repeat review |
 | 7 | Dig | **APPROVED in game**; skip repeat review |
-| 8 | Fill (reverse dig) | **NEXT** unapproved action; awaiting review |
-| 9 | Backward death | Awaiting review |
+| 8 | Fill (reverse dig) | **APPROVED in game**, author reaffirmed 2026-09-30; skip repeat review |
+| 9 | Backward death | **NEXT** action without a confirmed greenlight; awaiting review |
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
 | 12 | Celebrate / cheer | Awaiting review |
