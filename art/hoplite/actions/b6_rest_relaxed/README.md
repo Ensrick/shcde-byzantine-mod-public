@@ -10,7 +10,7 @@ unit gets one FINAL and one render once every animation has an approved first lo
 |---|---|---|---|---|---|
 | Rest (sit and rest, 222-253) | `b6_rest_relaxed/D3/rest.json`, `Hoplite_B6_Rest_Relaxed_D3_Phases` | 229513c | 2026-09-30, the author: "That's excellent, I like it" | `art/hoplite/review/rest_round5_2026-09-30/` | the elbow folds to 129 deg and swings 10 cm in the move (phases 6-8); the board stands 26 mm ahead of the toe and rests on the skirt at the knee, not the shin (a grounded board under 22 deg of lean cannot reach it); the wrist bends 19 deg down to lay the palm on the rim (the rim is 18 cm below the shoulder); the sprite renderer (`render_hoplite_rest.py`) does not yet key the left fingers per phase (`left_digit_pose_wxyz_per_phase`), `review/tools/atlas_clip.py` does |
 | Walk (0-127, x) | under review: the installed `b3/walk.json` as it is, package `art/hoplite/review/walk_round1_2026-09-30/` (the author 2026-09-26: keep it as the slower gait) | | | | |
-| Idle / alert (192-221; private all-facing alert track) | under review: unchanged `b4/alert.json`, eight-facing atlas-path package `art/hoplite/review/alert_round1_2026-09-30/`, with `b3/alert.json` native fallback tables separately labeled | | | | |
+| Idle / alert (192-221; private all-facing alert track) | unchanged `b4/alert.json`, with `b3/alert.json` native fallback tables separately labeled | 86eaf7d (review package) | 2026-09-30, the author: "Good, I think we've got all his animations complete then" | `art/hoplite/review/alert_round1_2026-09-30/` | this accepts the delivered idle/alert; remaining unseen actions are not retroactively marked approved |
 | Melee up / level / down (290-481) | not yet reviewed (installed: `b3/melee*.json` with `b4_melee/` reach at phase 4) | | | | |
 | Dig and fill (482-601) | not yet reviewed under this cadence (installed: `b4_dig/dig.json`; accepted in game, ISSUES H-04) | | | | |
 | Deaths back / back arrow / forward (602-1177) | not yet reviewed (installed: `b3/death_*.json`, `b4_arrow/` smaller arrow) | | | | |
@@ -19,6 +19,13 @@ unit gets one FINAL and one render once every animation has an approved first lo
 | Ladder climb (private track) | not yet reviewed (staged: `b4_ladder_climb/`; off by default, H-06) | | | | |
 
 ## The rest's history in this folder
+
+Completion audit, 2026-09-30: every baseline action in the table exists, but
+the requested smoother melee remains a data/table candidate in
+`b5_melee_smooth/`, and the Hoplite-specific ladder-destruction fall is not
+authored (`sprites/candidates/ladder/FALL_FEASIBILITY.md`). Jog and ladder
+gameplay integration remain separate open runtime work. The full unit is
+not yet FINAL for one sprite build.
 
 - `build.py`: round 3 (options A / B: the shield beside the left boot, the fist on the rim, one lifted step); rejected.
 - `build_d2.py`: round 4 (D2: the shield in front of the leg, the open hand over the rim, the step); rejected
