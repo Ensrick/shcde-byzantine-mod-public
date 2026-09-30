@@ -51,7 +51,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Main attack | DONE, all 3 heights in game (author reaffirmed 2026-09-30); B5 smoothing separate | REVIEW, javelin throw (8b35de5) | REVIEW, shot level/up/down (369ca61) | REVIEW, 2 mace blows + 2 lance thrusts (d603fb7) | REVIEW, shot (2c2eb5d, b727858) | N/A | REVIEW, 3 loadouts (9ad1050, e36c8cd, 14a0e7b) | REVIEW, aim (0487a3a, levelled 17e1342) | TODO |
 | Second attack / melee | (in main) | REVIEW, sword thrust + swing, whole-body rebuild (e4f62b8) | REVIEW, axe stab + swing, whole-body rebuild (67e997b) | (in main) | REVIEW, spear (2c2eb5d, b18963a) | N/A | (in main: second block) | REVIEW, siphon club (bcd47b6) | (in main) |
 | Special | (building attack uses melee) | N/A | | TODO | REVIEW, shot while riding (2c2eb5d) | REVIEW, blessing, brass (5203f6d) | | N/A (spray is our code) | TODO (greet, inspect) |
-| Dig / fill moat | DONE, both in game (author reaffirmed 2026-09-30) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Dig / fill moat | DONE motions in game; shovel/dirt brightness polish open (2026-09-30) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
 | Climb ladder | REVIEW, private climb; destruction fall TODO | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
 | Deaths | REVIEW, 3; smaller chest arrow already accepted | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | REVIEW, 2, shared by both families (4f4eda0) | REVIEW, 2 (40f6de1) | REVIEW, 3, brass (3378421) | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |

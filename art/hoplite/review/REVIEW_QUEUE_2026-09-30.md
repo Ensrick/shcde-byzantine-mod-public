@@ -23,8 +23,8 @@ without a confirmed individual greenlight is backward death.
 | 4 | Melee level | **APPROVED in game**, author reaffirmed 2026-09-30; skip repeat review |
 | 5 | Melee upward | **APPROVED in game**, same verdict; skip repeat review |
 | 6 | Melee downward | **APPROVED in game**, same verdict; skip repeat review |
-| 7 | Dig | **APPROVED in game**; skip repeat review |
-| 8 | Fill (reverse dig) | **APPROVED in game**, author reaffirmed 2026-09-30; skip repeat review |
+| 7 | Dig | **APPROVED motion in game**; shovel/dirt brightness polish open |
+| 8 | Fill (reverse dig) | **APPROVED motion in game**, author reaffirmed 2026-09-30; same prop brightness polish |
 | 9 | Backward death | **NEXT** action without a confirmed greenlight; awaiting review |
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
@@ -35,6 +35,8 @@ without a confirmed individual greenlight is backward death.
 The ladder-destruction fall is missing and cannot be reviewed yet. The requested
 smoother/slower melee is an unfinished improvement to existing attacks. Keep
 those gaps visible; do not silently label them finished after this review.
+The shovel and carried dirt were too bright (author, 2026-09-30); track their
+material/render correction separately from the accepted dig/fill motions.
 
 The walk's 1.2-second cycle is the inferred Pikeman movement cadence, not a new
 live speed measurement. Clips include both its native and halfway poses.
