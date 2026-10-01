@@ -1,0 +1,4765 @@
+{
+  "operation": "Reset R21 shoulder change to R20; open internal elbow angle by 12 degrees at fixed elbow; wrist carries bow into 24 degree inward lean; source fist unchanged.",
+  "source_sha256": {
+    "art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art\\cataphract\\b3\\cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art\\border_rider\\br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art\\border_rider\\build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art\\border_rider\\build_idle_death.py": "93dbee5005e84c5fe5b75712ea80a3c99907ede9a2bf96240d895966ca15fd55",
+    "art\\border_rider_warrior\\render_review.py": "67832a376928bef64f897d40a7fcbe2644236f8a96dec053829e12dcbe2e5650",
+    "art\\border_rider_warrior\\warrior.py": "71ad652a2db59bcb98dfe8d7da5c5508b41e60e26dd40ea42f9035df7c78f2d5",
+    "art\\border_rider_warrior\\chi_rho_shield.py": "4e9e384dd3e87375640e80ca0361790940d72ffe9816b3c1a5f7f683a0eae5cc",
+    "art\\border_rider_warrior\\_source\\prepared\\warrior.blend": "90dc928a3df4ad4ee806d057ec406ea5067e4b70508a54601bfd5b6a93ece4c7",
+    "art\\border_rider\\data\\mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art\\border_rider\\candidates\\shared_mount\\review.py": "1bc6471fdd5cc5fd96b061aaabb994f1ed1eeb4c8b73730eac2bfb03fed97915",
+    "art\\border_rider\\candidates\\shared_mount\\idle_padded_r6.py": "e6cc44840c30f62fad6c50894a0c89ff753a5bbfdf3a51aea0541c905e62ecc4",
+    "art\\border_rider\\candidates\\shared_mount\\left_elbow_r7.py": "5547f0cb765f701d06f5bc59517612e60c609ab6bd10d5f6c2d4cdadd25a71a4",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_fit_r5.py": "bbc07f079f56ee8d6902745be997a08b76eb422de2ea11c8ad0789836c015503",
+    "art\\border_rider\\candidates\\shared_mount\\warrior_textures_r4.py": "cbe81eb6c121a3e6efaea095eb37b7c891eb31f3d4b3f3ad081c3ed1e0b1c6e8",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\horse\\horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_r8.py": "d5bf111c191368dfde4a76f420cc1d7b149ff9478b6aa7fc6ca0b881589736ab",
+    "art\\border_rider\\candidates\\shared_mount\\forearms_r9.py": "8dae9d7d24437e282044fb1df5d1becd5bf6686da30516eae4487b0925184ca3",
+    "art\\border_rider\\candidates\\shared_mount\\remove_left_case_r10.py": "5af5c75cc5a61210eb27c56d18128f048b2b3aa453ebb8ef8d8b7f33e7e18f24",
+    "art\\border_rider\\candidates\\shared_mount\\saddle_r11.py": "d4f2e388f223ff79aac61c0e07574f80ca84220252d1401f849af711bfa636e5",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_r12.py": "f094aaed92b69b510b91393dfe217fcd5ddf239bac1332731dc3062afcd7e4e1",
+    "art\\border_rider\\candidates\\shared_mount\\rest_all_angles_r13.py": "949620c398bba34ab1f0154f5056b1643deb0594e4fbf9b654352930f7f1f1b4",
+    "art\\horse\\horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art\\border_rider\\build_actions.py": "92486345edbcd0ad47d673fd89f413a9bd68bda47799e11c1fec1842df9c0b22",
+    "art\\border_rider\\render_private_frames.py": "b5715866a1a2c921d46311830763ed9566416ebf180972f4d37d83977549d3de",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\tools\\attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\sprites\\carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15",
+    "art\\border_rider\\candidates\\shared_mount\\bow_inward_r14.py": "814f5d99e6ece8cbd4c6fcacee65e42761e55a108b82cd6b66f3db6fc472780d",
+    "art\\border_rider\\candidates\\shared_mount\\elbow_open_r22.py": "a40c53488ffceeb58a28a68c0ae328bfc70e2bdfcc69eaed65421a6b74fc43fe",
+    "art\\border_rider\\candidates\\shared_mount\\arm_lower_r21.py": "9b68fcc733751bf8fb1973af2a738391dfe88c35adfb4805b9bd3a1119987b09",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_inward_r20.py": "1a559052248e91f297ff3398e9941989ade160e4ad5d74cc4613ad5afea3d156",
+    "art\\border_rider\\candidates\\shared_mount\\source_fist_r19.py": "58f44a1774eb9fa29f00f9e0675c04566215b9a52a10e2b330960deac3973f0a",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_inward_r20_receipt.json": "d17e48633c159a272ba0d5e3f0935e34c5459ec1e6f5b13c2a4e12279c5cd060"
+  },
+  "reference_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+  "protected_meshes": {
+    "BR_Bow": "aa0c842ee77fbdb3af680adb0694eb3380803103bf63070430d04623257603e1",
+    "Warrior_Bow_String": "4a21f69abb950cab529f3291d89423133eaf24725903a7787f07315dde046a00",
+    "BR_Quiver": "a5f3c13a741c2e3f4299bc132905aa8bcbf5b1f3810746043c34006e3a35498f",
+    "BR_Tack": "d832082fd2f9d19ec947c6b1e0584f650658abecbe5afbe1adef9be90333af7f",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "be8bfcffc5a76c1bb13bb3252d776bcbc7949cf29f1f236c935726b0e6f28c62",
+    "Warrior_Outfit": "cff5ac35e9a03fba8a4759ef97d6240304d9082a56a0b99c5a2dae1526e66a93",
+    "Male_Peasant_Arms": "eadf0493750f993744665646fd067c2a3d7bafc78a24997673fb8e2f46781ba5"
+  },
+  "checks": [
+    {
+      "phase": 1,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2912907600402832,
+            1.963191032409668
+          ],
+          "elbow": [
+            0.2993323802947998,
+            -0.32046937942504883,
+            1.7459734678268433
+          ],
+          "wrist": [
+            0.3352355659008026,
+            -0.5428919196128845,
+            1.8293893337249756
+          ],
+          "upper_segment_m": 0.2415618294074903,
+          "forearm_segment_m": 0.24024785835528337,
+          "elbow_internal_deg": 82.09399205952954,
+          "metacarpal_forearm_deg": 5.824669637857807,
+          "upper_tail_elbow_gap_m": 5.724839184373184e-07,
+          "lower_tail_wrist_gap_m": 7.935480449017494e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999956992452,
+              0.9999998038231399,
+              0.9999996024062616
+            ],
+            "lowerarm_l": [
+              1.0000001293905851,
+              0.9999996953463386,
+              0.999999538522128
+            ],
+            "hand_l": [
+              1.0000001206769182,
+              1.0000000743507156,
+              0.9999998496506062
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2912907600402832,
+            1.963191032409668
+          ],
+          "elbow": [
+            0.2993323802947998,
+            -0.32046937942504883,
+            1.7459734678268433
+          ],
+          "wrist": [
+            0.35669273138046265,
+            -0.550544798374176,
+            1.7846274375915527
+          ],
+          "upper_segment_m": 0.2415618294074903,
+          "forearm_segment_m": 0.24024786804655138,
+          "elbow_internal_deg": 94.0940060538383,
+          "metacarpal_forearm_deg": 28.886813188802794,
+          "upper_tail_elbow_gap_m": 5.724839184373184e-07,
+          "lower_tail_wrist_gap_m": 7.562981570034933e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999956992452,
+              0.9999998038231399,
+              0.9999996024062616
+            ],
+            "lowerarm_l": [
+              1.0000001024414227,
+              0.9999996980082135,
+              0.9999995375568062
+            ],
+            "hand_l": [
+              1.0000001422625695,
+              1.0000000651493095,
+              0.9999998022254559
+            ]
+          }
+        },
+        "wrist_down_mm": 44.76189613342285,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.850404781949432
+      },
+      "source_fist_error_m": 5.364418029785156e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26966032385826
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.22171348333359
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775837659835815,
+            -0.29365187883377075,
+            1.9631160497665405
+          ],
+          "elbow": [
+            0.29882144927978516,
+            -0.32050764560699463,
+            1.7453616857528687
+          ],
+          "wrist": [
+            0.33523619174957275,
+            -0.5426644086837769,
+            1.829262614250183
+          ],
+          "upper_segment_m": 0.2415614615759407,
+          "forearm_segment_m": 0.24024784066871818,
+          "elbow_internal_deg": 81.4547205041622,
+          "metacarpal_forearm_deg": 5.824501444449496,
+          "upper_tail_elbow_gap_m": 3.674277068954096e-07,
+          "lower_tail_wrist_gap_m": 2.980232238769531e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999998968071154,
+              0.9999996940784176,
+              0.9999996069202839
+            ],
+            "lowerarm_l": [
+              1.0000001080156096,
+              0.9999997744654594,
+              0.9999997336964086
+            ],
+            "hand_l": [
+              1.0000000930830162,
+              1.0000000506312905,
+              0.9999998191478182
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775837659835815,
+            -0.29365187883377075,
+            1.9631160497665405
+          ],
+          "elbow": [
+            0.29882144927978516,
+            -0.32050764560699463,
+            1.7453616857528687
+          ],
+          "wrist": [
+            0.3567105829715729,
+            -0.5503656268119812,
+            1.7845172882080078
+          ],
+          "upper_segment_m": 0.2415614615759407,
+          "forearm_segment_m": 0.24024780166135754,
+          "elbow_internal_deg": 93.45473449847097,
+          "metacarpal_forearm_deg": 28.77308370893291,
+          "upper_tail_elbow_gap_m": 3.674277068954096e-07,
+          "lower_tail_wrist_gap_m": 2.6151431761360534e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999998968071154,
+              0.9999996940784176,
+              0.9999996069202839
+            ],
+            "lowerarm_l": [
+              1.0000001290168503,
+              0.9999998052639104,
+              0.9999997431545532
+            ],
+            "hand_l": [
+              1.0000000959159825,
+              1.0000000606312098,
+              0.999999862280997
+            ]
+          }
+        },
+        "wrist_down_mm": 44.74532604217529,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.74827808593211
+      },
+      "source_fist_error_m": 6.631016731262207e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.28490048646927
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.271297097206116
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 149,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 149,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      }
+    },
+    {
+      "phase": 3,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2947540283203125,
+            1.9626275300979614
+          ],
+          "elbow": [
+            0.29846814274787903,
+            -0.32006075978279114,
+            1.7445241212844849
+          ],
+          "wrist": [
+            0.33523592352867126,
+            -0.5419840812683105,
+            1.8288869857788086
+          ],
+          "upper_segment_m": 0.24156150976877305,
+          "forearm_segment_m": 0.24024763206406366,
+          "elbow_internal_deg": 80.99780816944502,
+          "metacarpal_forearm_deg": 5.824232078864103,
+          "upper_tail_elbow_gap_m": 3.95372484964776e-07,
+          "lower_tail_wrist_gap_m": 3.816559456248789e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000001032620973,
+              0.9999998040099312,
+              0.9999997204246346
+            ],
+            "lowerarm_l": [
+              1.0000001874504905,
+              0.9999998427203437,
+              0.9999997126697483
+            ],
+            "hand_l": [
+              1.000000011047303,
+              0.999999905646278,
+              0.99999987891236
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2947540283203125,
+            1.9626275300979614
+          ],
+          "elbow": [
+            0.29846814274787903,
+            -0.32006075978279114,
+            1.7445241212844849
+          ],
+          "wrist": [
+            0.3567280173301697,
+            -0.5497425198554993,
+            1.7841601371765137
+          ],
+          "upper_segment_m": 0.24156150976877305,
+          "forearm_segment_m": 0.24024765556541008,
+          "elbow_internal_deg": 92.99780850337545,
+          "metacarpal_forearm_deg": 28.66444271999469,
+          "upper_tail_elbow_gap_m": 3.95372484964776e-07,
+          "lower_tail_wrist_gap_m": 4.5000519962732493e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000001032620973,
+              0.9999998040099312,
+              0.9999997204246346
+            ],
+            "lowerarm_l": [
+              1.0000001487954437,
+              0.9999998206798939,
+              0.9999997395265141
+            ],
+            "hand_l": [
+              1.0000000610547997,
+              0.9999999233869944,
+              0.9999998487567372
+            ]
+          }
+        },
+        "wrist_down_mm": 44.72684860229492,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.651168163860163
+      },
+      "source_fist_error_m": 7.748603820800781e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.29528659582138
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.314726531505585
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 4,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.294093519449234,
+            1.9617712497711182
+          ],
+          "elbow": [
+            0.29840320348739624,
+            -0.31912195682525635,
+            1.7436057329177856
+          ],
+          "wrist": [
+            0.3352366089820862,
+            -0.5409112572669983,
+            1.8282926082611084
+          ],
+          "upper_segment_m": 0.24156155037122684,
+          "forearm_segment_m": 0.24024791747201227,
+          "elbow_internal_deg": 80.86102680112636,
+          "metacarpal_forearm_deg": 5.823861967988453,
+          "upper_tail_elbow_gap_m": 3.332000937312528e-07,
+          "lower_tail_wrist_gap_m": 3.998401124775034e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000743808244,
+              0.9999997875123058,
+              0.999999673931509
+            ],
+            "lowerarm_l": [
+              1.0000001725620378,
+              0.9999999120228267,
+              0.9999996763516312
+            ],
+            "hand_l": [
+              1.0000000612133388,
+              1.0000000411991268,
+              0.9999999324228834
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.294093519449234,
+            1.9617712497711182
+          ],
+          "elbow": [
+            0.29840320348739624,
+            -0.31912195682525635,
+            1.7436057329177856
+          ],
+          "wrist": [
+            0.3567426800727844,
+            -0.5487247705459595,
+            1.7835819721221924
+          ],
+          "upper_segment_m": 0.24156155037122684,
+          "forearm_segment_m": 0.24024788306801606,
+          "elbow_internal_deg": 92.86103396524594,
+          "metacarpal_forearm_deg": 28.58657002572008,
+          "upper_tail_elbow_gap_m": 3.332000937312528e-07,
+          "lower_tail_wrist_gap_m": 3.5762786865234375e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000743808244,
+              0.9999997875123058,
+              0.999999673931509
+            ],
+            "lowerarm_l": [
+              1.0000001861480037,
+              0.9999999256306366,
+              0.9999996612161303
+            ],
+            "hand_l": [
+              1.0000000098130752,
+              0.999999969240657,
+              0.9999999084615063
+            ]
+          }
+        },
+        "wrist_down_mm": 44.710636138916016,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.58209275323653
+      },
+      "source_fist_error_m": 7.413327693939209e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.298572301864624
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.34256562590599
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 5,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.2916979491710663,
+            1.9606693983078003
+          ],
+          "elbow": [
+            0.29865574836730957,
+            -0.3178151249885559,
+            1.7427481412887573
+          ],
+          "wrist": [
+            0.33523640036582947,
+            -0.5395961403846741,
+            1.8275648355484009
+          ],
+          "upper_segment_m": 0.24156167844361057,
+          "forearm_segment_m": 0.24024744356864514,
+          "elbow_internal_deg": 81.07839074127284,
+          "metacarpal_forearm_deg": 5.822683760356626,
+          "upper_tail_elbow_gap_m": 4.182955279236495e-07,
+          "lower_tail_wrist_gap_m": 7.372687385590661e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999452450468,
+              0.9999995729095937,
+              0.999999513256478
+            ],
+            "lowerarm_l": [
+              0.9999999689102711,
+              0.9999995641602437,
+              0.9999994853935119
+            ],
+            "hand_l": [
+              1.0000001196404595,
+              1.000000011652789,
+              0.9999998615237734
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.2916979491710663,
+            1.9606693983078003
+          ],
+          "elbow": [
+            0.29865574836730957,
+            -0.3178151249885559,
+            1.7427481412887573
+          ],
+          "wrist": [
+            0.3567500710487366,
+            -0.5474549531936646,
+            1.7828658819198608
+          ],
+          "upper_segment_m": 0.24156167844361057,
+          "forearm_segment_m": 0.24024744090354175,
+          "elbow_internal_deg": 93.07839790539244,
+          "metacarpal_forearm_deg": 28.552400296849797,
+          "upper_tail_elbow_gap_m": 4.182955279236495e-07,
+          "lower_tail_wrist_gap_m": 6.529361695112778e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999452450468,
+              0.9999995729095937,
+              0.999999513256478
+            ],
+            "lowerarm_l": [
+              0.9999999677755669,
+              0.9999995269137607,
+              0.9999994864462785
+            ],
+            "hand_l": [
+              1.0000001199823643,
+              1.0000000172093033,
+              0.9999998362431414
+            ]
+          }
+        },
+        "wrist_down_mm": 44.69895362854004,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.55357159080985
+      },
+      "source_fist_error_m": 5.662441253662109e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.29173266887665
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.348127484321594
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 6,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.2881473898887634,
+            1.9595037698745728
+          ],
+          "elbow": [
+            0.2991367280483246,
+            -0.3163914680480957,
+            1.7420717477798462
+          ],
+          "wrist": [
+            0.3352360427379608,
+            -0.5382746458053589,
+            1.8268280029296875
+          ],
+          "upper_segment_m": 0.2415615419374833,
+          "forearm_segment_m": 0.24024763690970227,
+          "elbow_internal_deg": 81.57576511663316,
+          "metacarpal_forearm_deg": 5.821640022074083,
+          "upper_tail_elbow_gap_m": 4.3187668163148874e-07,
+          "lower_tail_wrist_gap_m": 4.6648013122375395e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999798905154,
+              0.9999996906402242,
+              0.9999995818264661
+            ],
+            "lowerarm_l": [
+              1.0000001233100113,
+              0.9999996827405923,
+              0.9999995225761518
+            ],
+            "hand_l": [
+              0.9999999169186483,
+              0.999999850460383,
+              0.9999997550134663
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.2881473898887634,
+            1.9595037698745728
+          ],
+          "elbow": [
+            0.2991367280483246,
+            -0.3163914680480957,
+            1.7420717477798462
+          ],
+          "wrist": [
+            0.35675048828125,
+            -0.5461621284484863,
+            1.7821345329284668
+          ],
+          "upper_segment_m": 0.2415615419374833,
+          "forearm_segment_m": 0.24024764151305888,
+          "elbow_internal_deg": 93.57575862037442,
+          "metacarpal_forearm_deg": 28.562473118328274,
+          "upper_tail_elbow_gap_m": 4.3187668163148874e-07,
+          "lower_tail_wrist_gap_m": 4.777675730550706e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999798905154,
+              0.9999996906402242,
+              0.9999995818264661
+            ],
+            "lowerarm_l": [
+              1.0000001257311197,
+              0.9999996737139628,
+              0.9999995549310534
+            ],
+            "hand_l": [
+              0.9999998974562608,
+              0.9999998269132953,
+              0.9999997404428882
+            ]
+          }
+        },
+        "wrist_down_mm": 44.6934700012207,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.564810667089105
+      },
+      "source_fist_error_m": 5.848705768585205e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.27930137515068
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.33505171537399
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Shoulder / Warrior_Harness": 34,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      }
+    },
+    {
+      "phase": 7,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2854568064212799,
+            1.95937180519104
+          ],
+          "elbow": [
+            0.2996634840965271,
+            -0.31613689661026,
+            1.7425169944763184
+          ],
+          "wrist": [
+            0.33523663878440857,
+            -0.5382747650146484,
+            1.826828122138977
+          ],
+          "upper_segment_m": 0.2415613913348703,
+          "forearm_segment_m": 0.24024788864049465,
+          "elbow_internal_deg": 82.2331025223552,
+          "metacarpal_forearm_deg": 5.822111305126814,
+          "upper_tail_elbow_gap_m": 3.885747435809761e-07,
+          "lower_tail_wrist_gap_m": 2.682209014892578e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000339179647,
+              0.9999998137497774,
+              0.9999996976213948
+            ],
+            "lowerarm_l": [
+              1.0000001730817263,
+              0.9999998019897242,
+              0.9999997463479993
+            ],
+            "hand_l": [
+              1.000000216021028,
+              1.0000001233792808,
+              0.9999999639799323
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2854568064212799,
+            1.95937180519104
+          ],
+          "elbow": [
+            0.2996634840965271,
+            -0.31613689661026,
+            1.7425169944763184
+          ],
+          "wrist": [
+            0.3567352294921875,
+            -0.5461227297782898,
+            1.7821199893951416
+          ],
+          "upper_segment_m": 0.2415613913348703,
+          "forearm_segment_m": 0.24024792062167366,
+          "elbow_internal_deg": 94.23309602609645,
+          "metacarpal_forearm_deg": 28.667297739067752,
+          "upper_tail_elbow_gap_m": 3.885747435809761e-07,
+          "lower_tail_wrist_gap_m": 2.980232238769531e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000339179647,
+              0.9999998137497774,
+              0.9999996976213948
+            ],
+            "lowerarm_l": [
+              1.0000001759880093,
+              0.999999823890497,
+              0.999999748779907
+            ],
+            "hand_l": [
+              1.000000228454871,
+              1.000000121685226,
+              1.0000000069566728
+            ]
+          }
+        },
+        "wrist_down_mm": 44.70813274383545,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.6581520322865
+      },
+      "source_fist_error_m": 8.344650268554688e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26391592621803
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.28848558664322
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 17,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 17,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 8,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775842130184174,
+            -0.2844805121421814,
+            1.960320234298706
+          ],
+          "elbow": [
+            0.3000676929950714,
+            -0.31713417172431946,
+            1.7439444065093994
+          ],
+          "wrist": [
+            0.33523622155189514,
+            -0.5395971536636353,
+            1.8275651931762695
+          ],
+          "upper_segment_m": 0.24156147760005853,
+          "forearm_segment_m": 0.24024786974252324,
+          "elbow_internal_deg": 82.84223928310445,
+          "metacarpal_forearm_deg": 5.823525154285007,
+          "upper_tail_elbow_gap_m": 4.786961795153919e-07,
+          "lower_tail_wrist_gap_m": 9.161487906539081e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000725401887,
+              0.999999770079842,
+              0.9999997292790818
+            ],
+            "lowerarm_l": [
+              1.0000002199555014,
+              0.9999997512876417,
+              0.9999995622577411
+            ],
+            "hand_l": [
+              1.0000002413696654,
+              1.0000001547266313,
+              0.9999999164545836
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775842130184174,
+            -0.2844805121421814,
+            1.960320234298706
+          ],
+          "elbow": [
+            0.3000676929950714,
+            -0.31713417172431946,
+            1.7439444065093994
+          ],
+          "wrist": [
+            0.35670775175094604,
+            -0.5473494529724121,
+            1.782827377319336
+          ],
+          "upper_segment_m": 0.24156147760005853,
+          "forearm_segment_m": 0.2402479080230279,
+          "elbow_internal_deg": 94.8422327868457,
+          "metacarpal_forearm_deg": 28.833486486857918,
+          "upper_tail_elbow_gap_m": 4.786961795153919e-07,
+          "lower_tail_wrist_gap_m": 8.940696716308594e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000725401887,
+              0.999999770079842,
+              0.9999997292790818
+            ],
+            "lowerarm_l": [
+              1.000000243514238,
+              0.9999997653365748,
+              0.9999995743950314
+            ],
+            "hand_l": [
+              1.0000003037119929,
+              1.0000001745596474,
+              0.9999999056595459
+            ]
+          }
+        },
+        "wrist_down_mm": 44.737815856933594,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.804867910752957
+      },
+      "source_fist_error_m": 6.780028343200684e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.252140283584595
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.224310010671616
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 9,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.2846410572528839,
+            1.961320161819458
+          ],
+          "elbow": [
+            0.3002500534057617,
+            -0.31823045015335083,
+            1.7451738119125366
+          ],
+          "wrist": [
+            0.3352360129356384,
+            -0.5409096479415894,
+            1.828293800354004
+          ],
+          "upper_segment_m": 0.24156163157611396,
+          "forearm_segment_m": 0.2402477350338635,
+          "elbow_internal_deg": 83.17104458974886,
+          "metacarpal_forearm_deg": 5.824938576556376,
+          "upper_tail_elbow_gap_m": 3.674277068954096e-07,
+          "lower_tail_wrist_gap_m": 7.402743308767212e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000047740856,
+              0.9999997789296384,
+              0.999999689327739
+            ],
+            "lowerarm_l": [
+              1.0000001512360868,
+              0.9999997966465054,
+              0.9999996161337672
+            ],
+            "hand_l": [
+              1.0000002271818205,
+              1.0000000622077811,
+              0.9999998915869781
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.2846410572528839,
+            1.961320161819458
+          ],
+          "elbow": [
+            0.3002500534057617,
+            -0.31823045015335083,
+            1.7451738119125366
+          ],
+          "wrist": [
+            0.35668736696243286,
+            -0.5485832095146179,
+            1.7835326194763184
+          ],
+          "upper_segment_m": 0.24156163157611396,
+          "forearm_segment_m": 0.24024771153252483,
+          "elbow_internal_deg": 95.17107224443596,
+          "metacarpal_forearm_deg": 28.954776986139006,
+          "upper_tail_elbow_gap_m": 3.674277068954096e-07,
+          "lower_tail_wrist_gap_m": 6.848052318737541e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000047740856,
+              0.9999997789296384,
+              0.999999689327739
+            ],
+            "lowerarm_l": [
+              1.0000001734000505,
+              0.9999998210265943,
+              0.9999996276714544
+            ],
+            "hand_l": [
+              1.0000002338959095,
+              1.0000000658464263,
+              0.9999999513043002
+            ]
+          }
+        },
+        "wrist_down_mm": 44.76118087768555,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.911314701420316
+      },
+      "source_fist_error_m": 8.493661880493164e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.245963752269745
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.17966985702515
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      }
+    },
+    {
+      "phase": 10,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.28606724739074707,
+            1.962217092514038
+          ],
+          "elbow": [
+            0.3001633882522583,
+            -0.31924402713775635,
+            1.7459661960601807
+          ],
+          "wrist": [
+            0.3352363109588623,
+            -0.5419837236404419,
+            1.8288871049880981
+          ],
+          "upper_segment_m": 0.2415614501301416,
+          "forearm_segment_m": 0.24024770571776027,
+          "elbow_internal_deg": 83.121675982428,
+          "metacarpal_forearm_deg": 5.825712522366703,
+          "upper_tail_elbow_gap_m": 1.9082797281243946e-07,
+          "lower_tail_wrist_gap_m": 2.8115454709698567e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999946618667,
+              0.999999673451367,
+              0.9999995999707474
+            ],
+            "lowerarm_l": [
+              1.0000001397826876,
+              0.9999997681125312,
+              0.9999996278205111
+            ],
+            "hand_l": [
+              1.0000000211932079,
+              0.9999999712412398,
+              0.9999997898524684
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.28606724739074707,
+            1.962217092514038
+          ],
+          "elbow": [
+            0.3001633882522583,
+            -0.31924402713775635,
+            1.7459661960601807
+          ],
+          "wrist": [
+            0.35667839646339417,
+            -0.5496127605438232,
+            1.7841140031814575
+          ],
+          "upper_segment_m": 0.2415614501301416,
+          "forearm_segment_m": 0.24024769093856638,
+          "elbow_internal_deg": 95.12167631635842,
+          "metacarpal_forearm_deg": 29.00353429152914,
+          "upper_tail_elbow_gap_m": 1.9082797281243946e-07,
+          "lower_tail_wrist_gap_m": 3.03925246810483e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999946618667,
+              0.999999673451367,
+              0.9999995999707474
+            ],
+            "lowerarm_l": [
+              1.0000001672307604,
+              0.9999998056988654,
+              0.9999996159380241
+            ],
+            "hand_l": [
+              1.0000000150582642,
+              0.9999999332002791,
+              0.9999997584692889
+            ]
+          }
+        },
+        "wrist_down_mm": 44.773101806640625,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.954112666759617
+      },
+      "source_fist_error_m": 1.080334186553955e-06,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.24740171432495
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.164489299058914
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      }
+    },
+    {
+      "phase": 11,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.2884887456893921,
+            1.962873935699463
+          ],
+          "elbow": [
+            0.29982849955558777,
+            -0.3200232982635498,
+            1.7462191581726074
+          ],
+          "wrist": [
+            0.335235595703125,
+            -0.542664110660553,
+            1.8292629718780518
+          ],
+          "upper_segment_m": 0.24156164049178241,
+          "forearm_segment_m": 0.2402475184338098,
+          "elbow_internal_deg": 82.71710338732063,
+          "metacarpal_forearm_deg": 5.825309114318849,
+          "upper_tail_elbow_gap_m": 3.674277068954096e-07,
+          "lower_tail_wrist_gap_m": 5.101335873789695e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999136959716,
+              0.9999998083833148,
+              0.9999995404853259
+            ],
+            "lowerarm_l": [
+              1.0000000851558508,
+              0.9999997126760577,
+              0.9999996366672803
+            ],
+            "hand_l": [
+              0.9999999451747565,
+              0.9999999232309466,
+              0.9999997749657096
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.2884887456893921,
+            1.962873935699463
+          ],
+          "elbow": [
+            0.29982849955558777,
+            -0.3200232982635498,
+            1.7462191581726074
+          ],
+          "wrist": [
+            0.3566804826259613,
+            -0.5502884387969971,
+            1.7844904661178589
+          ],
+          "upper_segment_m": 0.24156164049178241,
+          "forearm_segment_m": 0.24024752957878376,
+          "elbow_internal_deg": 94.71710372125106,
+          "metacarpal_forearm_deg": 28.974642591339986,
+          "upper_tail_elbow_gap_m": 3.674277068954096e-07,
+          "lower_tail_wrist_gap_m": 4.915124923727108e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999136959716,
+              0.9999998083833148,
+              0.9999995404853259
+            ],
+            "lowerarm_l": [
+              1.0000000801622555,
+              0.9999997515495047,
+              0.9999996593729483
+            ],
+            "hand_l": [
+              0.9999999999374788,
+              0.9999999321289451,
+              0.9999997633305869
+            ]
+          }
+        },
+        "wrist_down_mm": 44.77250576019287,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.928490919635603
+      },
+      "source_fist_error_m": 8.288770914077759e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.256014585494995
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1677,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.18152877688408
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 12,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2912907600402832,
+            1.963191032409668
+          ],
+          "elbow": [
+            0.2993323802947998,
+            -0.32046937942504883,
+            1.7459734678268433
+          ],
+          "wrist": [
+            0.3352355659008026,
+            -0.5428919196128845,
+            1.8293893337249756
+          ],
+          "upper_segment_m": 0.2415618294074903,
+          "forearm_segment_m": 0.24024785835528337,
+          "elbow_internal_deg": 82.09399205952954,
+          "metacarpal_forearm_deg": 5.824669637857807,
+          "upper_tail_elbow_gap_m": 5.724839184373184e-07,
+          "lower_tail_wrist_gap_m": 7.935480449017494e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999956992452,
+              0.9999998038231399,
+              0.9999996024062616
+            ],
+            "lowerarm_l": [
+              1.0000001293905851,
+              0.9999996953463386,
+              0.999999538522128
+            ],
+            "hand_l": [
+              1.0000001206769182,
+              1.0000000743507156,
+              0.9999998496506062
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2912907600402832,
+            1.963191032409668
+          ],
+          "elbow": [
+            0.2993323802947998,
+            -0.32046937942504883,
+            1.7459734678268433
+          ],
+          "wrist": [
+            0.35669273138046265,
+            -0.550544798374176,
+            1.7846274375915527
+          ],
+          "upper_segment_m": 0.2415618294074903,
+          "forearm_segment_m": 0.24024786804655138,
+          "elbow_internal_deg": 94.0940060538383,
+          "metacarpal_forearm_deg": 28.886813188802794,
+          "upper_tail_elbow_gap_m": 5.724839184373184e-07,
+          "lower_tail_wrist_gap_m": 7.562981570034933e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999956992452,
+              0.9999998038231399,
+              0.9999996024062616
+            ],
+            "lowerarm_l": [
+              1.0000001024414227,
+              0.9999996980082135,
+              0.9999995375568062
+            ],
+            "hand_l": [
+              1.0000001422625695,
+              1.0000000651493095,
+              0.9999998022254559
+            ]
+          }
+        },
+        "wrist_down_mm": 44.76189613342285,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.850404781949432
+      },
+      "source_fist_error_m": 5.364418029785156e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26966032385826
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.22171348333359
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 13,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977585107088089,
+            -0.27675962448120117,
+            1.9618834257125854
+          ],
+          "elbow": [
+            0.2992558181285858,
+            -0.305583655834198,
+            1.744583010673523
+          ],
+          "wrist": [
+            0.335236132144928,
+            -0.5279695987701416,
+            1.8280631303787231
+          ],
+          "upper_segment_m": 0.24156158326282387,
+          "forearm_segment_m": 0.2402478343693933,
+          "elbow_internal_deg": 81.9985674866353,
+          "metacarpal_forearm_deg": 5.824737085975861,
+          "upper_tail_elbow_gap_m": 3.0683368864616754e-07,
+          "lower_tail_wrist_gap_m": 5.204751848153168e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000701439373,
+              0.9999997564217856,
+              0.9999997250778572
+            ],
+            "lowerarm_l": [
+              1.0000001710446855,
+              0.9999999119954561,
+              0.9999997376332505
+            ],
+            "hand_l": [
+              1.0000002054326997,
+              1.0000001487975327,
+              0.999999980362026
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977585107088089,
+            -0.27675962448120117,
+            1.9618834257125854
+          ],
+          "elbow": [
+            0.2992558181285858,
+            -0.305583655834198,
+            1.744583010673523
+          ],
+          "wrist": [
+            0.3566954731941223,
+            -0.535628080368042,
+            1.7833032608032227
+          ],
+          "upper_segment_m": 0.24156158326282387,
+          "forearm_segment_m": 0.24024780989893732,
+          "elbow_internal_deg": 93.99857465075489,
+          "metacarpal_forearm_deg": 28.871745791493744,
+          "upper_tail_elbow_gap_m": 3.0683368864616754e-07,
+          "lower_tail_wrist_gap_m": 4.6932744228910274e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000701439373,
+              0.9999997564217856,
+              0.9999997250778572
+            ],
+            "lowerarm_l": [
+              1.0000002046016843,
+              0.999999934501958,
+              0.9999997609887066
+            ],
+            "hand_l": [
+              1.0000002449413596,
+              1.0000001616227767,
+              1.0000000227701153
+            ]
+          }
+        },
+        "wrist_down_mm": 44.75986957550049,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.836720497947315
+      },
+      "source_fist_error_m": 6.705522537231445e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.27186942100525
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.228307247161865
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 14,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.23700971901416779,
+            1.958303451538086
+          ],
+          "elbow": [
+            0.2990415692329407,
+            -0.26485395431518555,
+            1.7407755851745605
+          ],
+          "wrist": [
+            0.3352358937263489,
+            -0.4871370792388916,
+            1.8244359493255615
+          ],
+          "upper_segment_m": 0.24156145266026566,
+          "forearm_segment_m": 0.24024752570227112,
+          "elbow_internal_deg": 81.73428014689082,
+          "metacarpal_forearm_deg": 5.824770383148064,
+          "upper_tail_elbow_gap_m": 2.6151431761360534e-07,
+          "lower_tail_wrist_gap_m": 5.101335873789695e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999699823374,
+              0.9999998640976622,
+              0.9999997851868311
+            ],
+            "lowerarm_l": [
+              1.0000000502355288,
+              0.9999997649832264,
+              0.9999997198140534
+            ],
+            "hand_l": [
+              1.0000002784594608,
+              1.00000017306585,
+              0.999999985957038
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.23700971901416779,
+            1.958303451538086
+          ],
+          "elbow": [
+            0.2990415692329407,
+            -0.26485395431518555,
+            1.7407755851745605
+          ],
+          "wrist": [
+            0.35670140385627747,
+            -0.49481165409088135,
+            1.7796818017959595
+          ],
+          "upper_segment_m": 0.24156145266026566,
+          "forearm_segment_m": 0.2402475690707526,
+          "elbow_internal_deg": 93.73430097138875,
+          "metacarpal_forearm_deg": 28.82957961865267,
+          "upper_tail_elbow_gap_m": 2.6151431761360534e-07,
+          "lower_tail_wrist_gap_m": 5.101335873789695e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999699823374,
+              0.9999998640976622,
+              0.9999997851868311
+            ],
+            "lowerarm_l": [
+              1.0000000124379218,
+              0.9999997536238227,
+              0.9999996989405817
+            ],
+            "hand_l": [
+              1.0000002767391636,
+              1.000000149035226,
+              1.000000022795711
+            ]
+          }
+        },
+        "wrist_down_mm": 44.75414752960205,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.798778797107893
+      },
+      "source_fist_error_m": 1.1175870895385742e-06,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.2780385017395
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1677,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.24728015065193
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      }
+    },
+    {
+      "phase": 15,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977585107088089,
+            -0.19111917912960052,
+            1.954144835472107
+          ],
+          "elbow": [
+            0.29871055483818054,
+            -0.21748492121696472,
+            1.7362792491912842
+          ],
+          "wrist": [
+            0.33523622155189514,
+            -0.4396107792854309,
+            1.8202136754989624
+          ],
+          "upper_segment_m": 0.2415613401299605,
+          "forearm_segment_m": 0.24024780965665557,
+          "elbow_internal_deg": 81.33574543900974,
+          "metacarpal_forearm_deg": 5.824905279384172,
+          "upper_tail_elbow_gap_m": 1.8189185285171422e-07,
+          "lower_tail_wrist_gap_m": 3.0538293021796936e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999554135169,
+              0.9999997125466175,
+              0.9999996047942593
+            ],
+            "lowerarm_l": [
+              0.9999999603436972,
+              0.9999997009280134,
+              0.9999996473869454
+            ],
+            "hand_l": [
+              1.000000131293262,
+              1.0000000995944747,
+              1.0000000357248562
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977585107088089,
+            -0.19111917912960052,
+            1.954144835472107
+          ],
+          "elbow": [
+            0.29871055483818054,
+            -0.21748492121696472,
+            1.7362792491912842
+          ],
+          "wrist": [
+            0.35671117901802063,
+            -0.44730907678604126,
+            1.775468111038208
+          ],
+          "upper_segment_m": 0.2415613401299605,
+          "forearm_segment_m": 0.2402477539318455,
+          "elbow_internal_deg": 93.33575943331851,
+          "metacarpal_forearm_deg": 28.76613399145242,
+          "upper_tail_elbow_gap_m": 1.8189185285171422e-07,
+          "lower_tail_wrist_gap_m": 3.2098083538618706e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999554135169,
+              0.9999997125466175,
+              0.9999996047942593
+            ],
+            "lowerarm_l": [
+              0.9999999015918147,
+              0.999999661247575,
+              0.9999996267445345
+            ],
+            "hand_l": [
+              1.0000001117625301,
+              1.0000000721448008,
+              0.9999999738718435
+            ]
+          }
+        },
+        "wrist_down_mm": 44.745564460754395,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.74156400997799
+      },
+      "source_fist_error_m": 8.530914783477783e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.28756034374237
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.275607258081436
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      }
+    },
+    {
+      "phase": 16,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775834679603577,
+            -0.16400808095932007,
+            1.9516208171844482
+          ],
+          "elbow": [
+            0.2982832193374634,
+            -0.18852350115776062,
+            1.7333418130874634
+          ],
+          "wrist": [
+            0.33523550629615784,
+            -0.41044697165489197,
+            1.8176233768463135
+          ],
+          "upper_segment_m": 0.24156154808206792,
+          "forearm_segment_m": 0.24024753684724476,
+          "elbow_internal_deg": 80.8369162333562,
+          "metacarpal_forearm_deg": 5.825241666200795,
+          "upper_tail_elbow_gap_m": 2.6362845320931273e-07,
+          "lower_tail_wrist_gap_m": 7.251217997429632e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000874269934,
+              0.9999998508954261,
+              0.9999997670447149
+            ],
+            "lowerarm_l": [
+              1.0000002410211069,
+              0.9999999789799351,
+              0.9999998359716925
+            ],
+            "hand_l": [
+              1.000000308960103,
+              1.0000003070792072,
+              1.0000000524472135
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775834679603577,
+            -0.16400808095932007,
+            1.9516208171844482
+          ],
+          "elbow": [
+            0.2982832193374634,
+            -0.18852350115776062,
+            1.7333418130874634
+          ],
+          "wrist": [
+            0.35672253370285034,
+            -0.4181748926639557,
+            1.7728887796401978
+          ],
+          "upper_segment_m": 0.24156154808206792,
+          "forearm_segment_m": 0.24024753418214242,
+          "elbow_internal_deg": 92.8369233974758,
+          "metacarpal_forearm_deg": 28.686299325338727,
+          "upper_tail_elbow_gap_m": 2.6362845320931273e-07,
+          "lower_tail_wrist_gap_m": 7.56885117244738e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000874269934,
+              0.9999998508954261,
+              0.9999997670447149
+            ],
+            "lowerarm_l": [
+              1.0000002719820353,
+              0.9999999706442746,
+              0.9999998535123884
+            ],
+            "hand_l": [
+              1.0000003609157915,
+              1.0000003163198286,
+              0.9999999991551445
+            ]
+          }
+        },
+        "wrist_down_mm": 44.73459720611572,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.6690393538235
+      },
+      "source_fist_error_m": 8.745118975639343e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1677,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.30005496740341
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.31141474843025
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 30
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 30
+        }
+      }
+    },
+    {
+      "phase": 17,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.16260793805122375,
+            1.95134699344635
+          ],
+          "elbow": [
+            0.2977812886238098,
+            -0.18502886593341827,
+            1.7326126098632812
+          ],
+          "wrist": [
+            0.33523616194725037,
+            -0.4067164957523346,
+            1.817292332649231
+          ],
+          "upper_segment_m": 0.24156156121461098,
+          "forearm_segment_m": 0.24024763690970227,
+          "elbow_internal_deg": 80.27258551356225,
+          "metacarpal_forearm_deg": 5.8256792251944995,
+          "upper_tail_elbow_gap_m": 2.1490760299348766e-07,
+          "lower_tail_wrist_gap_m": 4.933162140025749e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000001010814847,
+              0.9999998388069534,
+              0.9999997037607956
+            ],
+            "lowerarm_l": [
+              1.0000001771535518,
+              0.9999998228659875,
+              0.9999997148399509
+            ],
+            "hand_l": [
+              1.0000000337185784,
+              0.9999999797515667,
+              0.9999999289444227
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.16260793805122375,
+            1.95134699344635
+          ],
+          "elbow": [
+            0.2977812886238098,
+            -0.18502886593341827,
+            1.7326126098632812
+          ],
+          "wrist": [
+            0.3567371368408203,
+            -0.4144771993160248,
+            1.772570013999939
+          ],
+          "upper_segment_m": 0.24156156121461098,
+          "forearm_segment_m": 0.24024762746070688,
+          "elbow_internal_deg": 92.27261316824935,
+          "metacarpal_forearm_deg": 28.59581980940357,
+          "upper_tail_elbow_gap_m": 2.1490760299348766e-07,
+          "lower_tail_wrist_gap_m": 4.6648013122375395e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000001010814847,
+              0.9999998388069534,
+              0.9999997037607956
+            ],
+            "lowerarm_l": [
+              1.0000001212428855,
+              0.9999998098435415,
+              0.9999996797533711
+            ],
+            "hand_l": [
+              1.000000038485371,
+              0.9999999315362171,
+              0.9999998966253686
+            ]
+          }
+        },
+        "wrist_down_mm": 44.72231864929199,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.586534083744333
+      },
+      "source_fist_error_m": 5.587935447692871e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.31491142511368
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.352582931518555
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      }
+    },
+    {
+      "phase": 18,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775843620300293,
+            -0.1650778353214264,
+            1.9513872861862183
+          ],
+          "elbow": [
+            0.29722917079925537,
+            -0.1852862685918808,
+            1.7321863174438477
+          ],
+          "wrist": [
+            0.33523598313331604,
+            -0.406716525554657,
+            1.817292332649231
+          ],
+          "upper_segment_m": 0.24156132537089625,
+          "forearm_segment_m": 0.24024760129425607,
+          "elbow_internal_deg": 79.67662418772196,
+          "metacarpal_forearm_deg": 5.826822854993654,
+          "upper_tail_elbow_gap_m": 2.950279395762582e-07,
+          "lower_tail_wrist_gap_m": 5.63098300328588e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000800798412,
+              0.9999997791637915,
+              0.999999676182026
+            ],
+            "lowerarm_l": [
+              1.0000001430989836,
+              0.9999997910476364,
+              0.9999997623283958
+            ],
+            "hand_l": [
+              0.999999950970059,
+              0.9999998354556097,
+              0.9999997515305526
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775843620300293,
+            -0.1650778353214264,
+            1.9513872861862183
+          ],
+          "elbow": [
+            0.29722917079925537,
+            -0.1852862685918808,
+            1.7321863174438477
+          ],
+          "wrist": [
+            0.3567518889904022,
+            -0.414511114358902,
+            1.772583246231079
+          ],
+          "upper_segment_m": 0.24156132537089625,
+          "forearm_segment_m": 0.24024757440095645,
+          "elbow_internal_deg": 91.67662452165237,
+          "metacarpal_forearm_deg": 28.500132274226274,
+          "upper_tail_elbow_gap_m": 2.950279395762582e-07,
+          "lower_tail_wrist_gap_m": 5.607273495860928e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000800798412,
+              0.9999997791637915,
+              0.999999676182026
+            ],
+            "lowerarm_l": [
+              1.0000001363783946,
+              0.9999998140442371,
+              0.9999997414208899
+            ],
+            "hand_l": [
+              0.9999999475947485,
+              0.9999998582862785,
+              0.9999996924936818
+            ]
+          }
+        },
+        "wrist_down_mm": 44.709086418151855,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.498414398167412
+      },
+      "source_fist_error_m": 7.282942533493042e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.33188384771347
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.39667546749115
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 19,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775840640068054,
+            -0.16754919290542603,
+            1.9514063596725464
+          ],
+          "elbow": [
+            0.29665622115135193,
+            -0.18555206060409546,
+            1.731754183769226
+          ],
+          "wrist": [
+            0.335236132144928,
+            -0.4067164957523346,
+            1.8172924518585205
+          ],
+          "upper_segment_m": 0.2415614982627352,
+          "forearm_segment_m": 0.2402476032325118,
+          "elbow_internal_deg": 79.08237723936332,
+          "metacarpal_forearm_deg": 5.828807024947542,
+          "upper_tail_elbow_gap_m": 2.9950963321688443e-07,
+          "lower_tail_wrist_gap_m": 4.460403188197543e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000001420854698,
+              0.9999998637825354,
+              0.999999757442416
+            ],
+            "lowerarm_l": [
+              1.000000303812871,
+              0.999999957792776,
+              0.9999998482536073
+            ],
+            "hand_l": [
+              1.0000001380982402,
+              1.0000000277313148,
+              0.9999998888371237
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775840640068054,
+            -0.16754919290542603,
+            1.9514063596725464
+          ],
+          "elbow": [
+            0.29665622115135193,
+            -0.18555206060409546,
+            1.731754183769226
+          ],
+          "wrist": [
+            0.3567673861980438,
+            -0.41454434394836426,
+            1.7725964784622192
+          ],
+          "upper_segment_m": 0.2415614982627352,
+          "forearm_segment_m": 0.24024760299022982,
+          "elbow_internal_deg": 91.0823912336721,
+          "metacarpal_forearm_deg": 28.40483235228438,
+          "upper_tail_elbow_gap_m": 2.9950963321688443e-07,
+          "lower_tail_wrist_gap_m": 4.308471767545033e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000001420854698,
+              0.9999998637825354,
+              0.999999757442416
+            ],
+            "lowerarm_l": [
+              1.0000003101656743,
+              0.9999999775686066,
+              0.9999998670550508
+            ],
+            "hand_l": [
+              1.0000001212126377,
+              1.000000038525751,
+              0.9999998947292181
+            ]
+          }
+        },
+        "wrist_down_mm": 44.69597339630127,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.409155778546392
+      },
+      "source_fist_error_m": 8.139759302139282e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.349798768758774
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.440917015075684
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 141,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 38,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 141,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 38,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 20,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.16988268494606018,
+            1.9514050483703613
+          ],
+          "elbow": [
+            0.296095609664917,
+            -0.1858108788728714,
+            1.7313412427902222
+          ],
+          "wrist": [
+            0.33523616194725037,
+            -0.40671679377555847,
+            1.8172918558120728
+          ],
+          "upper_segment_m": 0.24156154838327304,
+          "forearm_segment_m": 0.24024760589761338,
+          "elbow_internal_deg": 78.52339455768949,
+          "metacarpal_forearm_deg": 5.830757470842404,
+          "upper_tail_elbow_gap_m": 3.6863436927953305e-07,
+          "lower_tail_wrist_gap_m": 4.626564591008432e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.999999981612028,
+              0.9999997289082078,
+              0.9999996072981734
+            ],
+            "lowerarm_l": [
+              1.0000001463163237,
+              0.9999997117092593,
+              0.9999996314027336
+            ],
+            "hand_l": [
+              1.0000003312425783,
+              1.0000002781556472,
+              1.000000081457465
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775845110416412,
+            -0.16988268494606018,
+            1.9514050483703613
+          ],
+          "elbow": [
+            0.296095609664917,
+            -0.1858108788728714,
+            1.7313412427902222
+          ],
+          "wrist": [
+            0.35678210854530334,
+            -0.41457512974739075,
+            1.7726083993911743
+          ],
+          "upper_segment_m": 0.24156154838327304,
+          "forearm_segment_m": 0.24024760613989532,
+          "elbow_internal_deg": 90.52338806143074,
+          "metacarpal_forearm_deg": 28.314984628847448,
+          "upper_tail_elbow_gap_m": 3.6863436927953305e-07,
+          "lower_tail_wrist_gap_m": 4.712160915387242e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.999999981612028,
+              0.9999997289082078,
+              0.9999996072981734
+            ],
+            "lowerarm_l": [
+              1.0000000975940153,
+              0.9999996850616089,
+              0.999999588900277
+            ],
+            "hand_l": [
+              1.0000002916984116,
+              1.000000199316356,
+              1.0000000608299777
+            ]
+          }
+        },
+        "wrist_down_mm": 44.68345642089844,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.324666338513335
+      },
+      "source_fist_error_m": 5.681067705154419e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.36819797754288
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.48360511660576
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 135,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 18
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 135,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 18
+        }
+      }
+    },
+    {
+      "phase": 21,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775842130184174,
+            -0.1719397008419037,
+            1.951387882232666
+          ],
+          "elbow": [
+            0.2955850660800934,
+            -0.18604597449302673,
+            1.7309727668762207
+          ],
+          "wrist": [
+            0.3352363705635071,
+            -0.4067171514034271,
+            1.817291498184204
+          ],
+          "upper_segment_m": 0.24156130049132876,
+          "forearm_segment_m": 0.24024761898083888,
+          "elbow_internal_deg": 78.03220150352801,
+          "metacarpal_forearm_deg": 5.832975574775365,
+          "upper_tail_elbow_gap_m": 4.042583693936627e-07,
+          "lower_tail_wrist_gap_m": 3.793216365980463e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000119519855,
+              0.9999998133362604,
+              0.9999997583759579
+            ],
+            "lowerarm_l": [
+              1.000000120429047,
+              0.9999998863319918,
+              0.9999997836124066
+            ],
+            "hand_l": [
+              1.0000001218325503,
+              1.0000000476789037,
+              1.0000000117787682
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775842130184174,
+            -0.1719397008419037,
+            1.951387882232666
+          ],
+          "elbow": [
+            0.2955850660800934,
+            -0.18604597449302673,
+            1.7309727668762207
+          ],
+          "wrist": [
+            0.3567955195903778,
+            -0.41460180282592773,
+            1.7726191282272339
+          ],
+          "upper_segment_m": 0.24156130049132876,
+          "forearm_segment_m": 0.24024759451036096,
+          "elbow_internal_deg": 90.03218134689094,
+          "metacarpal_forearm_deg": 28.23595080241394,
+          "upper_tail_elbow_gap_m": 4.042583693936627e-07,
+          "lower_tail_wrist_gap_m": 2.5463115409962923e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000119519855,
+              0.9999998133362604,
+              0.9999997583759579
+            ],
+            "lowerarm_l": [
+              1.000000111283504,
+              0.9999999164242922,
+              0.9999997735488145
+            ],
+            "hand_l": [
+              1.000000119202225,
+              1.000000023804085,
+              0.9999999701815198
+            ]
+          }
+        },
+        "wrist_down_mm": 44.672369956970215,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.2494642482042
+      },
+      "source_fist_error_m": 9.350478649139404e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.384723365306854
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.521394461393356
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 22,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775846600532532,
+            -0.17358103394508362,
+            1.9513639211654663
+          ],
+          "elbow": [
+            0.2951667308807373,
+            -0.18623769283294678,
+            1.7306755781173706
+          ],
+          "wrist": [
+            0.33523619174957275,
+            -0.40671655535697937,
+            1.817292332649231
+          ],
+          "upper_segment_m": 0.24156139528065998,
+          "forearm_segment_m": 0.24024769166541202,
+          "elbow_internal_deg": 77.64081800370795,
+          "metacarpal_forearm_deg": 5.834588353193134,
+          "upper_tail_elbow_gap_m": 3.40125328615705e-07,
+          "lower_tail_wrist_gap_m": 4.308471767545033e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000616269933,
+              0.9999998924240924,
+              0.9999998033804416
+            ],
+            "lowerarm_l": [
+              1.0000001360170518,
+              0.9999999416336193,
+              0.9999998999593982
+            ],
+            "hand_l": [
+              1.0000001016624054,
+              0.9999999934262457,
+              0.9999999398148967
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775846600532532,
+            -0.17358103394508362,
+            1.9513639211654663
+          ],
+          "elbow": [
+            0.2951667308807373,
+            -0.18623769283294678,
+            1.7306755781173706
+          ],
+          "wrist": [
+            0.35680606961250305,
+            -0.41462215781211853,
+            1.7726287841796875
+          ],
+          "upper_segment_m": 0.24156139528065998,
+          "forearm_segment_m": 0.2402476671949415,
+          "elbow_internal_deg": 89.6408115074492,
+          "metacarpal_forearm_deg": 28.17236174124112,
+          "upper_tail_elbow_gap_m": 3.40125328615705e-07,
+          "lower_tail_wrist_gap_m": 4.308471767545033e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000616269933,
+              0.9999998924240924,
+              0.9999998033804416
+            ],
+            "lowerarm_l": [
+              1.0000001848498,
+              0.9999999382807123,
+              0.9999999067507297
+            ],
+            "hand_l": [
+              1.0000001228090432,
+              0.9999999976485863,
+              0.9999999388120558
+            ]
+          }
+        },
+        "wrist_down_mm": 44.66354846954346,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.189049517448147
+      },
+      "source_fist_error_m": 1.1175870895385742e-06,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.39837655425072
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.55175557732582
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 139,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 139,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      }
+    },
+    {
+      "phase": 23,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775837659835815,
+            -0.17466773092746735,
+            1.9513427019119263
+          ],
+          "elbow": [
+            0.2948843240737915,
+            -0.1863672435283661,
+            1.7304770946502686
+          ],
+          "wrist": [
+            0.3352363407611847,
+            -0.40671655535697937,
+            1.8172919750213623
+          ],
+          "upper_segment_m": 0.24156146750968369,
+          "forearm_segment_m": 0.24024764175534083,
+          "elbow_internal_deg": 77.38243194740637,
+          "metacarpal_forearm_deg": 5.836133256606027,
+          "upper_tail_elbow_gap_m": 2.2500259981366246e-07,
+          "lower_tail_wrist_gap_m": 3.384893146634265e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999993322541,
+              0.9999997829316326,
+              0.9999996988138672
+            ],
+            "lowerarm_l": [
+              1.0000001875923208,
+              0.9999998568254689,
+              0.9999997076124975
+            ],
+            "hand_l": [
+              1.000000208023659,
+              1.0000001057849868,
+              0.9999999642219543
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775837659835815,
+            -0.17466773092746735,
+            1.9513427019119263
+          ],
+          "elbow": [
+            0.2948843240737915,
+            -0.18636725842952728,
+            1.7304770946502686
+          ],
+          "wrist": [
+            0.3568134307861328,
+            -0.41463568806648254,
+            1.7726341485977173
+          ],
+          "upper_segment_m": 0.24156146823257624,
+          "forearm_segment_m": 0.24024759887143643,
+          "elbow_internal_deg": 89.38246643228264,
+          "metacarpal_forearm_deg": 28.13067538918924,
+          "upper_tail_elbow_gap_m": 2.1542358837725164e-07,
+          "lower_tail_wrist_gap_m": 2.1696418193818683e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999993322541,
+              0.9999997829316326,
+              0.9999996988138672
+            ],
+            "lowerarm_l": [
+              1.0000001554200517,
+              0.999999820943415,
+              0.9999996618655498
+            ],
+            "hand_l": [
+              1.0000001757115207,
+              1.0000000573393637,
+              1.0000000029661955
+            ]
+          }
+        },
+        "wrist_down_mm": 44.65782642364502,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.14864041077106
+      },
+      "source_fist_error_m": 5.811452865600586e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.40805113315582
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.5724011361599
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      }
+    },
+    {
+      "phase": 24,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.17506076395511627,
+            1.9513342380523682
+          ],
+          "elbow": [
+            0.2947813868522644,
+            -0.18641453981399536,
+            1.7304050922393799
+          ],
+          "wrist": [
+            0.33523571491241455,
+            -0.4067164957523346,
+            1.817292332649231
+          ],
+          "upper_segment_m": 0.24156166585324285,
+          "forearm_segment_m": 0.24024757391639248,
+          "elbow_internal_deg": 77.28888567653388,
+          "metacarpal_forearm_deg": 5.836536664653881,
+          "upper_tail_elbow_gap_m": 3.516800320507868e-07,
+          "lower_tail_wrist_gap_m": 8.34997041590327e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000118051076,
+              0.9999998586789123,
+              0.9999997227115734
+            ],
+            "lowerarm_l": [
+              1.0000001983676314,
+              0.9999998202130528,
+              0.9999996764066952
+            ],
+            "hand_l": [
+              1.0000002115355124,
+              1.0000001891605639,
+              1.0000000712288977
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.17506076395511627,
+            1.9513342380523682
+          ],
+          "elbow": [
+            0.2947813868522644,
+            -0.18641453981399536,
+            1.7304050922393799
+          ],
+          "wrist": [
+            0.3568153977394104,
+            -0.4146406352519989,
+            1.7726367712020874
+          ],
+          "upper_segment_m": 0.24156166585324285,
+          "forearm_segment_m": 0.2402475470230898,
+          "elbow_internal_deg": 89.2888860104643,
+          "metacarpal_forearm_deg": 28.115351859786315,
+          "upper_tail_elbow_gap_m": 3.516800320507868e-07,
+          "lower_tail_wrist_gap_m": 8.0023536575422e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000118051076,
+              0.9999998586789123,
+              0.9999997227115734
+            ],
+            "lowerarm_l": [
+              1.0000001919362804,
+              0.9999998160073105,
+              0.999999646409414
+            ],
+            "hand_l": [
+              1.0000001687832156,
+              1.000000107147791,
+              1.0000000036802763
+            ]
+          }
+        },
+        "wrist_down_mm": 44.655561447143555,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.134110890859148
+      },
+      "source_fist_error_m": 9.834766387939453e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.41145232319832
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.57956859469414
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      }
+    },
+    {
+      "phase": 25,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.17420229315757751,
+            1.9513522386550903
+          ],
+          "elbow": [
+            0.29500582814216614,
+            -0.18631131947040558,
+            1.7305619716644287
+          ],
+          "wrist": [
+            0.33523622155189514,
+            -0.4067161977291107,
+            1.8172922134399414
+          ],
+          "upper_segment_m": 0.24156161190742534,
+          "forearm_segment_m": 0.2402476436935962,
+          "elbow_internal_deg": 77.49290342704215,
+          "metacarpal_forearm_deg": 5.835562508923508,
+          "upper_tail_elbow_gap_m": 3.47551816394645e-07,
+          "lower_tail_wrist_gap_m": 4.3392836387637365e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000061017422,
+              0.9999999358419218,
+              0.9999997703701431
+            ],
+            "lowerarm_l": [
+              1.0000002851934913,
+              0.9999999892379327,
+              0.9999997763716234
+            ],
+            "hand_l": [
+              0.9999999986649938,
+              0.9999997209714927,
+              0.9999996853838697
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.17420229315757751,
+            1.9513522386550903
+          ],
+          "elbow": [
+            0.29500582814216614,
+            -0.18631131947040558,
+            1.7305619716644287
+          ],
+          "wrist": [
+            0.35681018233299255,
+            -0.41462960839271545,
+            1.7726320028305054
+          ],
+          "upper_segment_m": 0.24156161190742534,
+          "forearm_segment_m": 0.24024759766002657,
+          "elbow_internal_deg": 89.4928969307834,
+          "metacarpal_forearm_deg": 28.148510720659434,
+          "upper_tail_elbow_gap_m": 3.47551816394645e-07,
+          "lower_tail_wrist_gap_m": 4.308471767545033e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000061017422,
+              0.9999999358419218,
+              0.9999997703701431
+            ],
+            "lowerarm_l": [
+              1.0000003205585486,
+              1.0000000090264412,
+              0.9999997812279342
+            ],
+            "hand_l": [
+              1.0000000083748741,
+              0.999999696727079,
+              0.999999653145604
+            ]
+          }
+        },
+        "wrist_down_mm": 44.660210609436035,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.165859317668662
+      },
+      "source_fist_error_m": 6.183981895446777e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.40395703911781
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.56356102228165
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      }
+    },
+    {
+      "phase": 26,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775842130184174,
+            -0.1719397008419037,
+            1.951387882232666
+          ],
+          "elbow": [
+            0.2955850660800934,
+            -0.18604597449302673,
+            1.7309727668762207
+          ],
+          "wrist": [
+            0.3352363705635071,
+            -0.4067171514034271,
+            1.817291498184204
+          ],
+          "upper_segment_m": 0.24156130049132876,
+          "forearm_segment_m": 0.24024761898083888,
+          "elbow_internal_deg": 78.03220150352801,
+          "metacarpal_forearm_deg": 5.832975574775365,
+          "upper_tail_elbow_gap_m": 4.042583693936627e-07,
+          "lower_tail_wrist_gap_m": 3.793216365980463e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000119519855,
+              0.9999998133362604,
+              0.9999997583759579
+            ],
+            "lowerarm_l": [
+              1.000000120429047,
+              0.9999998863319918,
+              0.9999997836124066
+            ],
+            "hand_l": [
+              1.0000001218325503,
+              1.0000000476789037,
+              1.0000000117787682
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775842130184174,
+            -0.1719397008419037,
+            1.951387882232666
+          ],
+          "elbow": [
+            0.2955850660800934,
+            -0.18604597449302673,
+            1.7309727668762207
+          ],
+          "wrist": [
+            0.3567955195903778,
+            -0.41460180282592773,
+            1.7726191282272339
+          ],
+          "upper_segment_m": 0.24156130049132876,
+          "forearm_segment_m": 0.24024759451036096,
+          "elbow_internal_deg": 90.03218134689094,
+          "metacarpal_forearm_deg": 28.23595080241394,
+          "upper_tail_elbow_gap_m": 4.042583693936627e-07,
+          "lower_tail_wrist_gap_m": 2.5463115409962923e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.000000119519855,
+              0.9999998133362604,
+              0.9999997583759579
+            ],
+            "lowerarm_l": [
+              1.000000111283504,
+              0.9999999164242922,
+              0.9999997735488145
+            ],
+            "hand_l": [
+              1.000000119202225,
+              1.000000023804085,
+              0.9999999701815198
+            ]
+          }
+        },
+        "wrist_down_mm": 44.672369956970215,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.2494642482042
+      },
+      "source_fist_error_m": 9.350478649139404e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.384723365306854
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.521394461393356
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 27,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.16874179244041443,
+            1.9514080286026
+          ],
+          "elbow": [
+            0.29637208580970764,
+            -0.18568351864814758,
+            1.731543779373169
+          ],
+          "wrist": [
+            0.3352360725402832,
+            -0.40671679377555847,
+            1.8172922134399414
+          ],
+          "upper_segment_m": 0.24156148169644936,
+          "forearm_segment_m": 0.24024760274794787,
+          "elbow_internal_deg": 78.79647235089577,
+          "metacarpal_forearm_deg": 5.8296479919891,
+          "upper_tail_elbow_gap_m": 2.862419592186592e-07,
+          "lower_tail_wrist_gap_m": 4.924151790695877e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999978670263,
+              0.999999820268204,
+              0.9999997036147417
+            ],
+            "lowerarm_l": [
+              1.0000001908228517,
+              0.9999997902970185,
+              0.9999996983492618
+            ],
+            "hand_l": [
+              1.0000002612523229,
+              1.0000001843934485,
+              0.9999999679669602
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584958076477,
+            -0.16874179244041443,
+            1.9514080286026
+          ],
+          "elbow": [
+            0.29637208580970764,
+            -0.18568351864814758,
+            1.731543779373169
+          ],
+          "wrist": [
+            0.3567747473716736,
+            -0.41456031799316406,
+            1.7726026773452759
+          ],
+          "upper_segment_m": 0.24156148169644936,
+          "forearm_segment_m": 0.24024758796874765,
+          "elbow_internal_deg": 90.79646585463702,
+          "metacarpal_forearm_deg": 28.358988122575255,
+          "upper_tail_elbow_gap_m": 2.862419592186592e-07,
+          "lower_tail_wrist_gap_m": 5.204751848153168e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999978670263,
+              0.999999820268204,
+              0.9999997036147417
+            ],
+            "lowerarm_l": [
+              1.0000001960455804,
+              0.9999997933337392,
+              0.9999996949805725
+            ],
+            "hand_l": [
+              1.0000003107031306,
+              1.0000001753492067,
+              0.9999999532697699
+            ]
+          }
+        },
+        "wrist_down_mm": 44.68953609466553,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.36619901130889
+      },
+      "source_fist_error_m": 8.903443813323975e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.35908219218254
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.462665259838104
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 21
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 21
+        }
+      }
+    },
+    {
+      "phase": 28,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775843620300293,
+            -0.1650778353214264,
+            1.9513872861862183
+          ],
+          "elbow": [
+            0.29722917079925537,
+            -0.1852862685918808,
+            1.7321863174438477
+          ],
+          "wrist": [
+            0.33523598313331604,
+            -0.406716525554657,
+            1.817292332649231
+          ],
+          "upper_segment_m": 0.24156132537089625,
+          "forearm_segment_m": 0.24024760129425607,
+          "elbow_internal_deg": 79.67662418772196,
+          "metacarpal_forearm_deg": 5.826822854993654,
+          "upper_tail_elbow_gap_m": 2.950279395762582e-07,
+          "lower_tail_wrist_gap_m": 5.63098300328588e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000800798412,
+              0.9999997791637915,
+              0.999999676182026
+            ],
+            "lowerarm_l": [
+              1.0000001430989836,
+              0.9999997910476364,
+              0.9999997623283958
+            ],
+            "hand_l": [
+              0.999999950970059,
+              0.9999998354556097,
+              0.9999997515305526
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775843620300293,
+            -0.1650778353214264,
+            1.9513872861862183
+          ],
+          "elbow": [
+            0.29722917079925537,
+            -0.1852862685918808,
+            1.7321863174438477
+          ],
+          "wrist": [
+            0.3567518889904022,
+            -0.414511114358902,
+            1.772583246231079
+          ],
+          "upper_segment_m": 0.24156132537089625,
+          "forearm_segment_m": 0.24024757440095645,
+          "elbow_internal_deg": 91.67662452165237,
+          "metacarpal_forearm_deg": 28.500132274226274,
+          "upper_tail_elbow_gap_m": 2.950279395762582e-07,
+          "lower_tail_wrist_gap_m": 5.607273495860928e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000800798412,
+              0.9999997791637915,
+              0.999999676182026
+            ],
+            "lowerarm_l": [
+              1.0000001363783946,
+              0.9999998140442371,
+              0.9999997414208899
+            ],
+            "hand_l": [
+              0.9999999475947485,
+              0.9999998582862785,
+              0.9999996924936818
+            ]
+          }
+        },
+        "wrist_down_mm": 44.709086418151855,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.498414398167412
+      },
+      "source_fist_error_m": 7.282942533493042e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.33188384771347
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.39667546749115
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 29,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977585256099701,
+            -0.16160359978675842,
+            1.9513366222381592
+          ],
+          "elbow": [
+            0.29804033041000366,
+            -0.18509462475776672,
+            1.7328332662582397
+          ],
+          "wrist": [
+            0.3352356255054474,
+            -0.40690362453460693,
+            1.817308783531189
+          ],
+          "upper_segment_m": 0.24156155386520622,
+          "forearm_segment_m": 0.24024744308408089,
+          "elbow_internal_deg": 80.56086730786097,
+          "metacarpal_forearm_deg": 5.825342411491053,
+          "upper_tail_elbow_gap_m": 2.425733297482089e-07,
+          "lower_tail_wrist_gap_m": 6.286806794920262e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.999999938075418,
+              0.9999996010235063,
+              0.9999995606139804
+            ],
+            "lowerarm_l": [
+              1.0000000708962575,
+              0.9999997030206047,
+              0.9999995442683196
+            ],
+            "hand_l": [
+              1.0000002764594125,
+              1.000000175003794,
+              0.9999999045716869
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977585256099701,
+            -0.16160359978675842,
+            1.9513366222381592
+          ],
+          "elbow": [
+            0.29804033041000366,
+            -0.18509463965892792,
+            1.7328332662582397
+          ],
+          "wrist": [
+            0.3567294180393219,
+            -0.4146476984024048,
+            1.7725802659988403
+          ],
+          "upper_segment_m": 0.2415615553109908,
+          "forearm_segment_m": 0.24024745689416158,
+          "elbow_internal_deg": 92.56088130216973,
+          "metacarpal_forearm_deg": 28.64187919007155,
+          "upper_tail_elbow_gap_m": 2.4027400458748785e-07,
+          "lower_tail_wrist_gap_m": 6.258487701416016e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.999999938075418,
+              0.9999996010235063,
+              0.9999995606139804
+            ],
+            "lowerarm_l": [
+              1.00000004184464,
+              0.9999997003760928,
+              0.9999995376048499
+            ],
+            "hand_l": [
+              1.0000003062582,
+              1.0000001316542437,
+              0.9999998859782568
+            ]
+          }
+        },
+        "wrist_down_mm": 44.72851753234863,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.62881978489588
+      },
+      "source_fist_error_m": 7.897615432739258e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.30743104219437
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.33156856894493
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      }
+    },
+    {
+      "phase": 30,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.19430024921894073,
+            1.9544273614883423
+          ],
+          "elbow": [
+            0.2987106144428253,
+            -0.22066611051559448,
+            1.736561894416809
+          ],
+          "wrist": [
+            0.3352358937263489,
+            -0.44279173016548157,
+            1.8204962015151978
+          ],
+          "upper_segment_m": 0.24156132037088654,
+          "forearm_segment_m": 0.24024748427203851,
+          "elbow_internal_deg": 81.33575226919892,
+          "metacarpal_forearm_deg": 5.825039748733457,
+          "upper_tail_elbow_gap_m": 4.3622497225715063e-07,
+          "lower_tail_wrist_gap_m": 6.474721724510321e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000560542506,
+              0.9999998336190526,
+              0.9999997048614635
+            ],
+            "lowerarm_l": [
+              1.0000001388208264,
+              0.999999824346093,
+              0.9999997138221988
+            ],
+            "hand_l": [
+              1.0000001279521036,
+              0.9999999834407709,
+              0.9999998028197999
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775839149951935,
+            -0.19430024921894073,
+            1.9544273614883423
+          ],
+          "elbow": [
+            0.2987106144428253,
+            -0.22066612541675568,
+            1.736561894416809
+          ],
+          "wrist": [
+            0.35671088099479675,
+            -0.4504900574684143,
+            1.775750756263733
+          ],
+          "upper_segment_m": 0.24156132193715465,
+          "forearm_segment_m": 0.24024745059482663,
+          "elbow_internal_deg": 93.33576626350768,
+          "metacarpal_forearm_deg": 28.765973482006927,
+          "upper_tail_elbow_gap_m": 4.3392836387637365e-07,
+          "lower_tail_wrist_gap_m": 6.697238997889826e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000560542506,
+              0.9999998336190526,
+              0.9999997048614635
+            ],
+            "lowerarm_l": [
+              1.0000001230845903,
+              0.9999998177845408,
+              0.9999997015163565
+            ],
+            "hand_l": [
+              1.0000001002498469,
+              0.9999999317405336,
+              0.9999998146840102
+            ]
+          }
+        },
+        "wrist_down_mm": 44.745445251464844,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.741348859019133
+      },
+      "source_fist_error_m": 6.034970283508301e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.28732192516327
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.27561470866203
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      }
+    },
+    {
+      "phase": 31,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.19775837659835815,
+            -0.2608010768890381,
+            1.9604454040527344
+          ],
+          "elbow": [
+            0.299164354801178,
+            -0.2892053723335266,
+            1.7430472373962402
+          ],
+          "wrist": [
+            0.3352368175983429,
+            -0.5115474462509155,
+            1.8266044855117798
+          ],
+          "upper_segment_m": 0.24156146350365418,
+          "forearm_segment_m": 0.2402478629586357,
+          "elbow_internal_deg": 81.8854322332232,
+          "metacarpal_forearm_deg": 5.824837831266119,
+          "upper_tail_elbow_gap_m": 2.682209014892578e-07,
+          "lower_tail_wrist_gap_m": 5.960464477539062e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000131743574,
+              0.9999998459191116,
+              0.9999997796573825
+            ],
+            "lowerarm_l": [
+              1.0000000846499506,
+              0.999999697524425,
+              0.9999996076460731
+            ],
+            "hand_l": [
+              1.0000000238414102,
+              0.9999998886027442,
+              0.9999998000142063
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.19775837659835815,
+            -0.2608010768890381,
+            1.9604454040527344
+          ],
+          "elbow": [
+            0.299164354801178,
+            -0.2892053723335266,
+            1.7430472373962402
+          ],
+          "wrist": [
+            0.3566988408565521,
+            -0.5192127823829651,
+            1.7818470001220703
+          ],
+          "upper_segment_m": 0.24156146350365418,
+          "forearm_segment_m": 0.2402478900941847,
+          "elbow_internal_deg": 93.88545305772114,
+          "metacarpal_forearm_deg": 28.85371409208491,
+          "upper_tail_elbow_gap_m": 2.682209014892578e-07,
+          "lower_tail_wrist_gap_m": 4.995779578161303e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              1.0000000131743574,
+              0.9999998459191116,
+              0.9999997796573825
+            ],
+            "lowerarm_l": [
+              1.0000001031846617,
+              0.9999996500072199,
+              0.9999996033899402
+            ],
+            "hand_l": [
+              1.0000000367738986,
+              0.999999901446885,
+              0.9999997866012506
+            ]
+          }
+        },
+        "wrist_down_mm": 44.75748538970947,
+        "bow_inward_deg": 23.999995545218965,
+        "wrist_correction_deg": 25.82046294017539
+      },
+      "source_fist_error_m": 5.997717380523682e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.27473044395447
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.23651406168938
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 32,
+      "joint_check": {
+        "before": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2912907600402832,
+            1.963191032409668
+          ],
+          "elbow": [
+            0.2993323802947998,
+            -0.32046937942504883,
+            1.7459734678268433
+          ],
+          "wrist": [
+            0.3352355659008026,
+            -0.5428919196128845,
+            1.8293893337249756
+          ],
+          "upper_segment_m": 0.2415618294074903,
+          "forearm_segment_m": 0.24024785835528337,
+          "elbow_internal_deg": 82.09399205952954,
+          "metacarpal_forearm_deg": 5.824669637857807,
+          "upper_tail_elbow_gap_m": 5.724839184373184e-07,
+          "lower_tail_wrist_gap_m": 7.935480449017494e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999956992452,
+              0.9999998038231399,
+              0.9999996024062616
+            ],
+            "lowerarm_l": [
+              1.0000001293905851,
+              0.9999996953463386,
+              0.999999538522128
+            ],
+            "hand_l": [
+              1.0000001206769182,
+              1.0000000743507156,
+              0.9999998496506062
+            ]
+          }
+        },
+        "after": {
+          "shoulder": [
+            0.1977584809064865,
+            -0.2912907600402832,
+            1.963191032409668
+          ],
+          "elbow": [
+            0.2993323802947998,
+            -0.32046937942504883,
+            1.7459734678268433
+          ],
+          "wrist": [
+            0.35669273138046265,
+            -0.550544798374176,
+            1.7846274375915527
+          ],
+          "upper_segment_m": 0.2415618294074903,
+          "forearm_segment_m": 0.24024786804655138,
+          "elbow_internal_deg": 94.0940060538383,
+          "metacarpal_forearm_deg": 28.886813188802794,
+          "upper_tail_elbow_gap_m": 5.724839184373184e-07,
+          "lower_tail_wrist_gap_m": 7.562981570034933e-07,
+          "bone_axis_lengths": {
+            "upperarm_l": [
+              0.9999999956992452,
+              0.9999998038231399,
+              0.9999996024062616
+            ],
+            "lowerarm_l": [
+              1.0000001024414227,
+              0.9999996980082135,
+              0.9999995375568062
+            ],
+            "hand_l": [
+              1.0000001422625695,
+              1.0000000651493095,
+              0.9999998022254559
+            ]
+          }
+        },
+        "wrist_down_mm": 44.76189613342285,
+        "bow_inward_deg": 24.000004082955428,
+        "wrist_correction_deg": 25.850404781949432
+      },
+      "source_fist_error_m": 5.364418029785156e-07,
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26966032385826
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 40.22171348333359
+      },
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    }
+  ],
+  "status": "Author-review candidate, no install; old bow-mount fit still pending.",
+  "coverage": "32 idle joint lengths/connection gaps/scale and source fist checks; sampled equipment/body contacts, three actual static Cycles views. Skin cuff/joint visual quality requires review; no shooting/gait clearance claim."
+}

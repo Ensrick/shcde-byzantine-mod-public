@@ -1,5 +1,9 @@
 # R21: lower the bow arm, increase the inward tilt
 
+**Rejected by the author:** forearm looks stretched/detached, elbow should open
+instead, and bow/wrist needs more tilt. See [R22](ELBOW_OPEN_R22.md). Preserved
+bone matrices and contact checks did not establish the requested visible result.
+
 Author correction: "tilt it a bit more and bring his arm down a bit".
 Baseline: R20's 8-degree wrist tilt with the accepted R19 source fist. This is
 one pose correction; no new action, outfit change, finger pose or bow reshaping.

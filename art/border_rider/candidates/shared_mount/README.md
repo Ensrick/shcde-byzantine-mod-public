@@ -190,3 +190,9 @@ flexion, then turns the wrist so the bow leans 14 degrees inward, versus R20's
 8 degrees. The restored fist,
 existing bow mount, kit geometry and other body poses remain protected. Three
 matched static views precede further animation work or installation.
+
+R21 was rejected for its apparent forearm stretching/detachment and insufficient
+tilt. [R22](ELBOW_OPEN_R22.md) returns the shoulder to R20, opens the elbow angle
+12 degrees at its fixed hinge, and gives the wrist/bow a stronger inward lean.
+It adds explicit segment-length, tail/head connection and scale checks alongside
+the source fist check. Actual sleeve/cuff appearance still requires visual review.
