@@ -1,0 +1,78 @@
+# Shared cavalry mount review
+
+Author direction, 2026-09-30: Border Rider and Cataphract use the same horse
+model, using the current Cataphract's nicer mount. Start with Border Rider
+animations and review one item at a time.
+
+## Contract for round 1
+
+- Baseline horse: `art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend`,
+  loaded through the existing `art/cataphract/b3/cat_horse.py::append_horse`.
+- Preserve the Border Rider's current warrior outfit, cavalry bow, Chi-Rho
+  shield, original hand geometry, spear sling, light saddle and reins.
+- Change the horse body only; the Cataphract keeps its own armor and rider.
+  Do not put heavy barding on the Border Rider.
+- First action: existing mounted idle, all 32 phases. Do not simultaneously
+  change the head-lowering timing, gestures, weapon grips or other actions.
+- Use Cycles with the sprite lighting, actual team tint, multiple cameras.
+  Report measured fit and any faults; numerical coverage is not author approval.
+- No production source replacement, sprite export or game installation.
+
+## Review checklist
+
+| Border Rider action | Status on shared horse |
+| --- | --- |
+| Mounted idle / standing-shot horse loop | R2 elbow-side shield review pending; R1 retained |
+| Ride / slower movement | Not reviewed |
+| Standing bow shot | Not reviewed |
+| Moving bow shot and independent horse/rider facings | Not reviewed |
+| Spear melee / building attack | Not reviewed |
+| Bow-to-spear entry and return | Not reviewed |
+| Ordinary mounted death and held corpse | Not reviewed |
+| Arrow death and held corpse | Not reviewed |
+| Four horse coats, team tint, shadow, scale | Final checks after action review |
+
+The Horse Archer carrier has no separate native dig, ladder or cheer block;
+see `../../ANIMATION_COMPLETION_AUDIT.md`. These are not missing native slots.
+Cataphract review follows separately, using this same body but its own kit.
+
+`review.py` writes only ignored `_work/` outputs here. It reads source files
+without saving them. It uses the existing light tack; the horse proof's heavy
+gear is not appended. `proof` checks every idle phase and renders four views;
+`loop` produces the full 32-phase two-view review. `compose.py` assembles the
+native 71-entry idle table at 150 ms per entry (40 updates/s, six updates/entry).
+This is carrier-table playback; it is not a new live-game trace.
+
+## Round 1 result
+
+32/32 phases checked and rendered from two cameras, plus four turnaround views.
+Zero bow/horse triangle crossings; zero shield triangle crossings with the
+horse, tack, quiver, case, bow, spear or visible rider. Foot-to-stirrup target
+error below 0.001 mm. Left wrist maximum 2.86 degrees, resting right wrist
+13.84 degrees under the existing grip diagnostic. Horse geometry reaches
+13.1 mm below ground: retained and flagged, not a ground-contact pass.
+Source file hashes match before and after the render. No eight-facing full-loop,
+continuous collision or independent sprite-layer review yet. No author approval.
+
+```powershell
+pwsh -NoProfile -File art/varangian/gear/run_blender.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/candidates/shared_mount/review.py -ScriptArgs proof -Tag border_shared_mount_idle_proof
+pwsh -NoProfile -File art/varangian/gear/run_blender.ps1 -Blend art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend -Script art/border_rider/candidates/shared_mount/review.py -ScriptArgs loop -Tag border_shared_mount_idle_loop
+python art/border_rider/candidates/shared_mount/compose.py
+```
+
+Review files are copied to `art/border_rider/review/shared_mount_r1/`.
+`border_rider_shared_horse_idle.gif` follows the native 10.65-second table.
+`border_rider_shared_horse_all_phases.gif` shows all phases sequentially for
+inspection, including 25–32 unused by that table; it is not native playback.
+The existing independent four-coat work on this horse remains available for
+the final appearance checks. Source attribution stays in the horse's existing
+documentation and credits.
+
+## Latest author correction: shield on bow arm
+
+[R2 notes](ARM_SHIELD_R2.md) track the author request to carry the round shield
+near the left elbow, hanging clear of the bow hand. The current isolated
+candidate uses a smaller shield and an upright bow hold to fit that carry.
+See `art/border_rider/review/arm_shield_r2/`; R1 and its saddle-mounted shield
+remain unchanged. This is still an idle review, with shooting clearance and
+the other actions pending. No game art was replaced.
