@@ -1,0 +1,8 @@
+{
+  "request": "Slightly more slender and conical helmet; approved black beard with random variety retained",
+  "source": "art/hoplite/beard_candidate/hoplite_black_beard_r1.blend",
+  "allowed": "321 iron crown vertex positions only, above local Z 1.733299970626831",
+  "protected": ["485 other helmet vertices", "brow band", "mail", "original head and masking", "approved beard", "all other geometry", "rig and pose channels", "topology", "UVs", "material assignments", "parent and object transform"],
+  "required_checks": ["nonempty iron-only selection", "protected object digest", "UV/topology equality", "full skull profile bounds", "no new full or masked head/crown triangle pairs", "32 saved run phase/halfway samples", "reopen saved candidate", "matched front/quarter/side views and eight native facings"],
+  "status": "Helmet appearance awaiting author verdict; no final sprite build or deployment"
+}

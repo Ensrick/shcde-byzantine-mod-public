@@ -18,6 +18,7 @@ Keep gameplay integration and missing actions separate from art approval.
 | Sleeve colour | Sleeves match trousers; shoulder coat stays team-coloured. Comparison `3b54c1e`; author, 2026-09-30: **"Oh, that's much better"**; approval recorded in `4f74105`. | **Approved** and used in walk round 2. | Apply the approved recipe to subsequent review packages and the eventual final build. |
 | Darker team colour | Author-approved Archer-like darker colour, recorded in [ISSUES H-02](../../ISSUES.md). | Carried forward in the new-look walk. | Preserve it in final art. |
 | Run | Free `Sprint_Loop`, round 1 gait `bac5f4d`; slower/lower-carry [run round 2](review/run_round2_2026-09-30/changes.md), `4e8cd0f`. Author, 2026-09-30: **"that'll do"**, accepting the delivered revision. | **Approved**, including 900 ms cadence and lower right-arm/spear carry. | Runtime travel matching and gait switching remain open; appearance experiments preserve this approval. |
+| Optional black beard / random variety | [Beard round 1](review/beard_round1_2026-09-30/changes.md), source/package `c88dde5`. Author, 2026-09-30: **"That looks good, we'll have them randomly have a beard"**. | **Black beard and bearded/clean-shaven random variation approved**. | Fixed saved appearance per soldier; precise frequency not specified. Final dual art sets and runtime selection/save-load wiring remain open. |
 
 Historical baseline acceptance also covers the installed size, smaller chest
 arrow and alert facing ([CURRENT_STATUS](../../CURRENT_STATUS.md), Hoplite
@@ -34,7 +35,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
 | Run integration | **Run round 2 art approved** (`4e8cd0f`): 900 ms cycle, right-hand target lowered 15 cm, spear 40 degrees forward from vertical. Old B3 jog stays rejected for excessive bounce. Runtime travel matching, gait switching and final atlas installation remain open. |
-| Optional black beard | Author requested a black beard like the Norse beard and possible occasional bearded Hoplites, 2026-09-30. Appearance comparison in progress; no verdict or runtime mixture yet. Preserve approved clean-shaven appearance and motions. |
+| Helmet shape | Author requested a slightly more slender, conical helmet, 2026-09-30. [Crown-only round 1](review/helmet_shape_round1_2026-09-30/changes.md) awaits verdict; brow band, mail, face, approved beard and all motions preserved. |
 | Ladder climb | Current action review pending; runtime integration separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 
@@ -61,5 +62,5 @@ never be reported as loss of a prior greenlight. Latest steering: skip already
 approved actions and proceed to the next action without a confirmed individual
 greenlight. The author subsequently prioritized the jog, rejected its bounce,
 and accepted run round 2's slower cadence and lower carry. The optional black
-beard is the current appearance experiment, followed by backward death in the
+beard is approved. The slender/conical helmet is the current appearance experiment, followed by backward death in the
 motion queue. Digging and filling are accepted.

@@ -1,0 +1,915 @@
+{
+  "schema": "hoplite_helmet_review/1",
+  "inputs": {
+    "head_before": {
+      "clip_sha256": "ba7985bdd23045c69c8dff8dad779f4214adbb070dbb04bda97c73736d4da821",
+      "images": {
+        "p00_f3.png": "069f3b2733cea6f1a59ad06c3169412f9ed81de5a1d16eb04ebec08c1b07c7cd",
+        "p00_f3_raw_m.png": "2c933c1b61a6a7ae988cce6e28fba9b8745d629f4d79e7178fd31c1f86ac9a6d",
+        "p00_f2.png": "60fdd410fda68ff611609ae4c5d14ff78eb3de2305dbdd247f00439cc830fcb1",
+        "p00_f2_raw_m.png": "0d61e51a7c9868e1b5f702f8567e69bfa8217068192232e1d0c52eb2caa22004",
+        "p00_f1.png": "19c375fea59ef23ac52be36bed24f6c3cf4d593a1697475e0f8a102cc990901e",
+        "p00_f1_raw_m.png": "4b093628f2ef5d8f818ea6924d88ab30f84c4e6370f043e1ffc3280c2a8e157d"
+      }
+    },
+    "head_after": {
+      "clip_sha256": "ef1f1ef06bbcf23e98975005f2a5b61ecd0b75390a2b67a281ba46ab7634e00e",
+      "images": {
+        "p00_f3.png": "1afdfa28dd4f63a88aa1e52b6483896422d1687469a9a2bf1b0e864fce74b97e",
+        "p00_f3_raw_m.png": "ad6c7b493b4db59804fbf788277d89c9c1f2b618999af070489ff1b57b8b0e9f",
+        "p00_f2.png": "730cc7fabcd59a1a4aa259c5b463640d811e9b56e8149e5e00ebc083e3233ad6",
+        "p00_f2_raw_m.png": "003839541beb4490d0f3e43cbe700c86cc9cc148199e1895f0d0bac839eae013",
+        "p00_f1.png": "ed0ac792139fe0b089e8b0a59771d2f39fdd7a430cd7830cd660fbf82632a68b",
+        "p00_f1_raw_m.png": "0edaf2ec851da617f6623ac9b69eeb97b3acc9022c12b878b2dbcfe0aa6d86fb"
+      }
+    },
+    "native_before": {
+      "clip_sha256": "ef8044e08c9e7768588e4d5e4ae1e00e9ecd61944dc738e007cf24c61b5213e8",
+      "images": {
+        "p00_f0.png": "a1ce7e073cbca424916b673cc6bf99b78177f3c92729ff12f024332efb4f636f",
+        "p00_f0_raw_m.png": "f0347da13beaa9e0f35b90734e80c1d4495649162fdd9edfabcaff09f1ead06a",
+        "p00_f1.png": "9b7655bcc41b6c623a355ce7890430cc95f4e93ed487a2a46bd1436d98716d92",
+        "p00_f1_raw_m.png": "9e347055eb2b17180c5b34812f1ea33369b37dba66e43d742e66529def6adc75",
+        "p00_f2.png": "50582f313c2e3f104fc1b27d298ce801259c2cbd05c5fd88fa50ef9976d8d274",
+        "p00_f2_raw_m.png": "35ece87db3d4391547550e1ea33538ea87ec88460ed0502ad828aad7282c3d63",
+        "p00_f3.png": "100c1847d347eb596dc203b2c4de8f923b0f896d6f7e705c5531d54e7ec75bc7",
+        "p00_f3_raw_m.png": "1bb253b65bf99cdc6ca81e9f2c301dc4479f2be410391646fb92124257624138",
+        "p00_f4.png": "6e8db0a0237691c061d5fffc76a9e774400285ee4350cf32551962194f315d47",
+        "p00_f4_raw_m.png": "9db8fde96feab1c8e64a6dd63da196eabcedd25f2204d871235755f3a7da4bcc",
+        "p00_f5.png": "37b4d4edc6a3c7c80294471124806cb92215a7a72f1c28f077d60949abe7a551",
+        "p00_f5_raw_m.png": "3dddd1149a3bec634b2dccdbed52538cb890ecd207ce69471657cbd466a673ca",
+        "p00_f6.png": "a286bb1cc6175fefe8b9fe755f632517683a79a10608996a1e654ffee76b5b3d",
+        "p00_f6_raw_m.png": "52271b093685f9b5711a1e067d7c8490d483685dba9e1644f92ef5b456a8068c",
+        "p00_f7.png": "2fab0decda2589513a7abab9cde72ce984805044223500c40011452a232740b3",
+        "p00_f7_raw_m.png": "78870fee892a082dfd1c63a0c835d28a80b62a020c178ceb4f4556e8c1d56b9b"
+      }
+    },
+    "native_after": {
+      "clip_sha256": "b93177ab4b2d872c9dbda6042a07544ef364478b0c9d04e2ff41a18d241d3dce",
+      "images": {
+        "p00_f0.png": "f00de4159e72e129e751e4bcc16b44950eadb2f989d4b13dd75ceb8ebb367b88",
+        "p00_f0_raw_m.png": "43829cb3df954c836a35caae14195c8a37381efd744738d11c8fcc8c0e66c631",
+        "p00_f1.png": "eebc208573340fca8da0ffaf9e387125d21742d3c33cc1e2d45b180ebfda06e5",
+        "p00_f1_raw_m.png": "f021cda49414aea6381c0d76326cc7d44c2e22712af74627ee462648b31136d0",
+        "p00_f2.png": "62858ce500c1d7d8bcf07080489c97612ebaabe6bd811e74ccde5211522e98f5",
+        "p00_f2_raw_m.png": "ee83f12e93d230cbf05c2303bcaa1034a20be101a95a31717f28f33ffd8198b4",
+        "p00_f3.png": "0ccf3cd85a5ca0eeec94bb903d929358bb4c2ff500cb6de5ded127ab2e3a6751",
+        "p00_f3_raw_m.png": "48cca39aaeb1fa28fd7bcf135a597738c38d7ac6518ef704e2a5f06b6fa5f7cd",
+        "p00_f4.png": "2488792f7335e62f8662a8f411d88bc0ec700dc4ea4a2abe42d674a77caf15a4",
+        "p00_f4_raw_m.png": "c32f8da5d1815633219ce0e52efed21d1791b692193260914220b22553a95aeb",
+        "p00_f5.png": "bb5820e9b2a80b2e8158fb49bfdf9895099e2c0779c3ca33c02fbaacf50187e5",
+        "p00_f5_raw_m.png": "55f0bc8066d03aae5960b6ac1768c1be46f2f17bcf7ecff45b2226dafd8c8daf",
+        "p00_f6.png": "391e96683b112b5ca816dc3d2306f814c59cc31cb5190a301e735ae7e508dd62",
+        "p00_f6_raw_m.png": "b227121c1cc8793be38c0e58e780f73e727e81e0ec46385cf6fde48c3c7c0c67",
+        "p00_f7.png": "ecb07ad4775fa589451eb5fffe24568eae76e91e832653626ac2c7ea410243ec",
+        "p00_f7_raw_m.png": "f36c19c707e47f669e19334bdce933db15640363c1f9bc17ef7eec2a0ae235a1"
+      }
+    }
+  },
+  "media": {
+    "hoplite_helmet_shape_comparison.png": {
+      "sha256": "8047023061449221667f4d92bdce1fc05967e5e3672a58f7710193ee4c6cc8ce",
+      "bytes": 262576
+    },
+    "hoplite_helmet_shape_full_figure.png": {
+      "sha256": "ab195de0f6e96c5c12f9c9f3333eb6e16ce626507d0b29d1e2c5b3c4dedd1623",
+      "bytes": 17266
+    },
+    "hoplite_helmet_shape_head_views.png": {
+      "sha256": "8f51c9ab4bb48c55a81a727ff0317e3b29120e1b2ecc1be7cadc1e88ce3a8f21",
+      "bytes": 1206874
+    },
+    "hoplite_helmet_shape_native_1x.png": {
+      "sha256": "57e4ea6be0c4e1dc55e7c1426f6520afcca2d606b1da88f9e0e7c59f2aa1c88c",
+      "bytes": 114553
+    },
+    "hoplite_helmet_shape_native_4x.png": {
+      "sha256": "d94e375492fb555b2e691be2cf0c02dc132f2373a7e53a65fbef40495676ba62",
+      "bytes": 198991
+    }
+  },
+  "candidate_manifest_sha256": "eb6a8e8c9a728a9a26d12283307a94d231f783528169cd96698640f06aa9b821",
+  "candidate_audit_sha256": "7e46baa943a0f7c2dbc4c54b3456ae0dd4e99522223294bce71e951c045b4bb6",
+  "helper_sha256": {
+    "art/hoplite/gear/beard_variant.py": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a",
+    "art/hoplite/review/tools/atlas_clip.py": "8d5561c0a9a22d15afb8c45c2ef9c5e78229b29a4beb245d9b67087b9d001739",
+    "art/hoplite/review/tools/package_beard.py": "fb5d012b30621f82a745ed52c92d97dca9a14252fb9de0e4d088d72c267f06a1"
+  },
+  "coverage": "Complete source head with render-mask culling temporarily disabled; crown-local radial containment against interpolated ellipse rings. This is a sampled profile margin, not exact surface distance.; Actual triangle overlap against full and normally masked source head. Six inherited lower-boundary contacts retained; zero new pairs allowed. No skin or masks changed.; 32 saved run samples checked for beard/helmet intersections.",
+  "status": "appearance awaiting author verdict; no runtime mixture enabled",
+  "crown_recipe": {
+    "recipe": {
+      "object": "Byzantine_Fitted_Helmet",
+      "selected_vertices": [
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480
+      ],
+      "protected_vertices": 485,
+      "crown_base_local_z": 1.733299970626831,
+      "cone_blend": 0.75,
+      "tip_raise_m": 0.015,
+      "rings_before": [
+        {
+          "z": 1.74601,
+          "rx": 0.09559132158756256,
+          "ry": 0.11134814098477364,
+          "cy": -0.003962989896535873
+        },
+        {
+          "z": 1.75872,
+          "rx": 0.098590187728405,
+          "ry": 0.11484131589531898,
+          "cy": -0.004334431141614914
+        },
+        {
+          "z": 1.77143,
+          "rx": 0.09759492427110672,
+          "ry": 0.11368199810385704,
+          "cy": -0.0046902187168598175
+        },
+        {
+          "z": 1.78415,
+          "rx": 0.09435559809207916,
+          "ry": 0.10990872606635094,
+          "cy": -0.005037177354097366
+        },
+        {
+          "z": 1.79686,
+          "rx": 0.08525814861059189,
+          "ry": 0.0993116945028305,
+          "cy": -0.005390435457229614
+        },
+        {
+          "z": 1.80957,
+          "rx": 0.06862224638462067,
+          "ry": 0.07993360981345177,
+          "cy": -0.0057657696306705475
+        },
+        {
+          "z": 1.82228,
+          "rx": 0.048797450959682465,
+          "ry": 0.05684099346399307,
+          "cy": -0.006170511245727539
+        },
+        {
+          "z": 1.83499,
+          "rx": 0.03197519853711128,
+          "ry": 0.03724583238363266,
+          "cy": -0.006597723811864853
+        },
+        {
+          "z": 1.8477,
+          "rx": 0.01623249053955078,
+          "ry": 0.018908174708485603,
+          "cy": -0.007026936858892441
+        },
+        {
+          "z": 1.86042,
+          "rx": 0.001314495108090341,
+          "ry": 0.0015311704482883215,
+          "cy": -0.007432000013068318
+        }
+      ],
+      "rings_after": [
+        {
+          "z": 1.7475116190195934,
+          "rx": 0.09559132158752315,
+          "ry": 0.11134814098472773,
+          "cy": -0.003962989896535873
+        },
+        {
+          "z": 1.7617231341360866,
+          "rx": 0.09178746993362183,
+          "ry": 0.10691748650327149,
+          "cy": -0.004334431141614914
+        },
+        {
+          "z": 1.775934782528849,
+          "rx": 0.07494059974594017,
+          "ry": 0.08729426589252014,
+          "cy": -0.0046902187168598175
+        },
+        {
+          "z": 1.7901464309216113,
+          "rx": 0.0647969575925458,
+          "ry": 0.07547899724031203,
+          "cy": -0.005037177354097366
+        },
+        {
+          "z": 1.8043580793143734,
+          "rx": 0.055818314586427956,
+          "ry": 0.06502066231774073,
+          "cy": -0.005390435457229614
+        },
+        {
+          "z": 1.8185695944308669,
+          "rx": 0.044955121266664205,
+          "ry": 0.05236713734691627,
+          "cy": -0.0057657696306705475
+        },
+        {
+          "z": 1.83278110954736,
+          "rx": 0.03329470464715871,
+          "ry": 0.038784979461071824,
+          "cy": -0.006170511245727539
+        },
+        {
+          "z": 1.8469927579401224,
+          "rx": 0.02238486090576988,
+          "ry": 0.026077112159290528,
+          "cy": -0.006597723811864853
+        },
+        {
+          "z": 1.8612045396091537,
+          "rx": 0.011744840398158644,
+          "ry": 0.01368354747560118,
+          "cy": -0.007026936858892441
+        },
+        {
+          "z": 1.8754160547256469,
+          "rx": 0.0013111237770225851,
+          "ry": 0.0015302926120720802,
+          "cy": -0.007432000013068318
+        }
+      ],
+      "lower_taper_ease": "smooth from normalized crown height 0.10 to 0.35; first ring radial dimensions retained",
+      "base_ring": {
+        "z": 1.733299970626831,
+        "rx": 0.09070015698671341,
+        "ry": 0.10565073415637016,
+        "cy": -0.003580000251531601
+      },
+      "band_mail_uvs_materials_parent_and_topology_unchanged": true
+    },
+    "skull_fit": {
+      "full_skull_vertices_above_brow_tested": 138,
+      "ellipse_profile_margin_mm_min": 9.392429891972382,
+      "coverage": "Complete source head with render-mask culling temporarily disabled; crown-local radial containment against interpolated ellipse rings. This is a sampled profile margin, not exact surface distance."
+    },
+    "run_checks": [
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 0,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 1,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 2,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 3,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 4,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 5,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 6,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 7,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 8,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 9,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 10,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 11,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 12,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 13,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 14,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 15,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 0,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 1,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 2,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 3,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 4,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 5,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 6,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 7,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 8,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 9,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 10,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 11,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 12,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 13,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 14,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 15,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 6,
+        "visible_crown_skin_pairs": 6,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      }
+    ],
+    "baseline_crown_skin_pairs": [
+      [
+        36,
+        2605
+      ],
+      [
+        36,
+        2606
+      ],
+      [
+        36,
+        2608
+      ],
+      [
+        38,
+        2607
+      ],
+      [
+        38,
+        2608
+      ],
+      [
+        38,
+        2610
+      ]
+    ],
+    "baseline_visible_crown_skin_pairs": [
+      [
+        36,
+        2605
+      ],
+      [
+        36,
+        2606
+      ],
+      [
+        36,
+        2608
+      ],
+      [
+        38,
+        2607
+      ],
+      [
+        38,
+        2608
+      ],
+      [
+        38,
+        2610
+      ]
+    ],
+    "surface_coverage": "Actual triangle overlap against full and normally masked source head. Six inherited lower-boundary contacts retained; zero new pairs allowed. No skin or masks changed.",
+    "protected_other_objects_sha256": "0171f3c024c6dde6a6e18647af0efd4754cd46b0f3ef306a442840182e06d85a",
+    "builder_sha256": "c446d9f1aca6870d560400c4d20d60e135e3dcd7fd8ca37c1af2eca2f229a7ac",
+    "profile_sha256": "fbb0d9d8acb184d90adb778c6b870740b11d0018a612763deba6b758439aa8ff"
+  }
+}

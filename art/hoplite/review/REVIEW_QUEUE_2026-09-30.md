@@ -15,8 +15,10 @@ motions rather than presenting them for another approval. All installed melee
 heights and both moat actions were reaffirmed as good in game. The author then
 requested the jog explicitly and suggested Quaternius's free animations.
 The jog was rejected for bounce. Run round 2's slower cadence and lower carry
-are approved ("that'll do", 2026-09-30). An optional black-beard appearance
-comparison is now prioritized; backward death follows in the motion queue.
+are approved ("that'll do", 2026-09-30). Black beard and random bearded/clean-shaven
+variety are approved ("That looks good, we'll have them randomly have a beard",
+`c88dde5`). The requested slender/conical helmet is now the appearance preview,
+`helmet_shape_round1_2026-09-30/`; backward death follows in the motion queue.
 
 | Order | Action | Current review status |
 |---|---|---|
@@ -28,7 +30,7 @@ comparison is now prioritized; backward death follows in the motion queue.
 | 6 | Melee downward | **APPROVED in game**, same verdict; skip repeat review |
 | 7 | Dig | **APPROVED motion in game**; shovel/dirt brightness polish open |
 | 8 | Fill (reverse dig) | **APPROVED motion in game**, author reaffirmed 2026-09-30; same prop brightness polish |
-| 9 | Backward death | Awaiting review after the prioritized jog |
+| 9 | Backward death | Awaiting review after the prioritized helmet shape |
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
 | 12 | Celebrate / cheer | Awaiting review |

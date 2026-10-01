@@ -17,8 +17,13 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--frames', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--kind', choices=('beard', 'helmet'), default='beard')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    helmet = args.kind == 'helmet'
+    prefix = 'hoplite_helmet_shape' if helmet else 'hoplite_black_beard'
+    before_label = 'Current helmet' if helmet else 'Clean-shaven'
+    after_label = 'Slender conical crown' if helmet else 'Optional black beard'
     clips, receipts = {}, {}
     for name in ('head_before', 'head_after', 'native_before', 'native_after'):
         root = args.frames / name
@@ -30,7 +35,7 @@ def main():
         assert sleeve['geometry_pose_sha256_before'] == sleeve['geometry_pose_sha256_after']
         assert clip['source']['source'] == 'run_candidate/round2/run.json'
         assert sha(REPO / 'art/hoplite/actions' / clip['source']['source']) == clip['source']['sha256']
-        assert bool(clip['beard_variant']) == name.endswith('after')
+        assert bool(clip['beard_variant']) == (helmet or name.endswith('after'))
         assert clip['head_close_camera'] == clip['diagnostic_hidden_shield'] == name.startswith('head')
         images = {}
         for entry in clip['frames']:
@@ -59,9 +64,9 @@ def main():
     draw = ImageDraw.Draw(comparison)
     for col, name in enumerate(('head_before', 'head_after')):
         comparison.paste(tile(name, 2), (col * 512, 36))
-        text(draw, (col * 512 + 12, 7), 'Clean-shaven' if col == 0 else 'Optional black beard')
+        text(draw, (col * 512 + 12, 7), before_label if col == 0 else after_label)
     text(draw, (12, 551), 'Same pose and atlas lighting; shield hidden only for this face comparison.', 15)
-    comparison.save(args.out / 'hoplite_black_beard_comparison.png')
+    comparison.save(args.out / f'{prefix}_comparison.png')
 
     views = Image.new('RGB', (1536, 1114), '#20252b')
     draw = ImageDraw.Draw(views)
@@ -69,9 +74,9 @@ def main():
         for col, facing in enumerate((3, 2, 1)):
             views.paste(tile(name, facing), (col * 512, row * 548 + 30))
             text(draw, (col * 512 + 10, row * 548 + 5),
-                 ('Clean-shaven' if row == 0 else 'Black beard') + ' / ' + ('front', 'three-quarter', 'right side')[col])
+                 (before_label if row == 0 else after_label) + ' / ' + ('front', 'three-quarter', 'right side')[col])
     text(draw, (12, 1096), 'Cycles 32 / atlas lighting / brushed steel / trouser-matched sleeves. Shield hidden in head views only.', 14)
-    views.save(args.out / 'hoplite_black_beard_head_views.png')
+    views.save(args.out / f'{prefix}_head_views.png')
 
     roots = ('native_before', 'native_after')
     images = {(name, f): tile(name, f) for name in roots for f in range(8)}
@@ -90,8 +95,9 @@ def main():
             for f in range(8):
                 image = images[name, f].crop(box).resize((width, height), Image.Resampling.NEAREST)
                 sheet.paste(image, (f*width, row*(height+32)+32))
-                text(draw, (f*width+4, row*(height+32)+5), f'{"Clean" if row == 0 else "Beard"} f{f}', 14)
-        sheet.save(args.out / f'hoplite_black_beard_native_{scale}x.png')
+                label = ('Before' if row == 0 else 'After') if helmet else ('Clean' if row == 0 else 'Beard')
+                text(draw, (f*width+4, row*(height+32)+5), f'{label} f{f}', 14)
+        sheet.save(args.out / f'{prefix}_native_{scale}x.png')
 
     # Same saved pose, equipped full figure, easy side-by-side at sprite-camera angle.
     figure_boxes = []
@@ -106,29 +112,39 @@ def main():
     for col, name in enumerate(roots):
         image = images[name, 2].crop(figure_box).resize((w*4, h*4), Image.Resampling.NEAREST)
         figure.paste(image, (col*w*4, 40))
-        text(draw, (col*w*4+12, 8), 'Clean-shaven' if col == 0 else 'Black beard / full loadout')
-    figure.save(args.out / 'hoplite_black_beard_full_figure.png')
+        text(draw, (col*w*4+12, 8), before_label if col == 0 else after_label)
+    figure.save(args.out / f'{prefix}_full_figure.png')
 
     media = {}
     for path in args.out.glob('*.png'):
         with Image.open(path) as im:
             im.load()
         media[path.name] = {'sha256': sha(path), 'bytes': path.stat().st_size}
-    candidate = REPO / 'art/hoplite/beard_candidate'
+    candidate = REPO / 'art/hoplite' / ('helmet_shape_candidate' if helmet else 'beard_candidate')
     manifest = json.loads((candidate / 'manifest.json').read_text())
     audit = json.loads((candidate / 'audit.json').read_text())
-    assert audit['reopened_candidate_sha256'] == manifest['candidate_sha256']
-    assert len(audit['run_sample_checks']) == 32
-    assert all(row['helmet_pairs'] == row['gorget_pairs'] == 0 for row in audit['run_sample_checks'])
-    receipt = {'schema': 'hoplite_beard_review/1', 'inputs': receipts, 'media': media,
+    if helmet:
+        assert audit['candidate_sha256'] == manifest['candidate_sha256']
+        assert len(audit['run_checks']) == 32
+        assert all(row['beard_helmet_pairs'] == 0 for row in audit['run_checks'])
+        assert all(row['new_crown_skin_pairs'] == row['new_visible_crown_skin_pairs'] == 0 for row in audit['run_checks'])
+        coverage = audit['skull_fit']['coverage'] + '; ' + audit['surface_coverage'] + '; 32 saved run samples checked for beard/helmet intersections.'
+    else:
+        assert audit['reopened_candidate_sha256'] == manifest['candidate_sha256']
+        assert len(audit['run_sample_checks']) == 32
+        assert all(row['helmet_pairs'] == row['gorget_pairs'] == 0 for row in audit['run_sample_checks'])
+        coverage = audit['coverage']
+    receipt = {'schema': f'hoplite_{args.kind}_review/1', 'inputs': receipts, 'media': media,
                'candidate_manifest_sha256': sha(candidate / 'manifest.json'),
                'candidate_audit_sha256': sha(candidate / 'audit.json'),
                'helper_sha256': {p: sha(REPO / p) for p in (
                    'art/hoplite/gear/beard_variant.py', 'art/hoplite/review/tools/atlas_clip.py',
                    'art/hoplite/review/tools/package_beard.py')},
-               'coverage': audit['coverage'], 'status': 'optional appearance awaiting author verdict; no runtime mixture enabled'}
+               'coverage': coverage, 'status': 'appearance awaiting author verdict; no runtime mixture enabled'}
+    if helmet:
+        receipt['crown_recipe'] = manifest['helmet_shape']
     (args.out / 'review_receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
-    print('Verified 22 beauty/mask pairs, 5 comparison sheets, and saved-candidate 32-pose fit audit.')
+    print('Verified', args.kind, 'review: 22 beauty/mask pairs, 5 comparison sheets, and saved-candidate 32-pose fit audit.')
 
 
 if __name__ == '__main__':

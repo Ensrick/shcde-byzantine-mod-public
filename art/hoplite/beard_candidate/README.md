@@ -25,14 +25,16 @@ are not covered by that sampled run audit. A numerical pass is not art approval.
 Review: `art/hoplite/review/beard_round1_2026-09-30/`. Matched front/three-quarter/
 side head views use atlas Cycles materials and lights; the shield is hidden only
 in those face diagnostics. Eight-facing native stills keep the complete loadout.
-The clean-shaven source and approved run remain unchanged. Beard verdict pending.
+The clean-shaven source and approved run remain unchanged. **Approved**, source/
+package `c88dde5`: "That looks good, we'll have them randomly have a beard",
+2026-09-30. Appearance and random variation are approved; frequency is unspecified.
 
 Build with headless Blender 4.4, two threads, below-normal priority, opening the
 baseline and running `build.py`. Reopen `hoplite_black_beard_r1.blend` and run
 `audit.py`. Render with `review/tools/run_beard_review.ps1`. Review code can also
 add this beard transiently with `HOPLITE_BEARD=black`; it is off by default.
 
-## Proposed variety
+## Approved variety; integration pending
 
 Start with clean-shaven and black-bearded looks, using the existing independent
 appearance-pool design. A one-card-each pool is a suggested initial equal mix,
@@ -44,7 +46,7 @@ for old saves without variant data. Explicit editor choices would bypass the poo
 The Hoplite route currently saves a set of exact IDs and selects a single art
 set; it needs saved appearance metadata and both complete art sets. Recruitment
 must consume a card only when the spawn succeeds. No runtime hooks or game files
-changed in this appearance experiment. Art approval, final dual-variant atlases
+changed in this appearance experiment. Final dual-variant atlases
 and recruitment/save-load integration remain separate work.
 
 Source: `art/varangian/head_variant_candidate/assets/Hair_Beard.gltf`, documented
