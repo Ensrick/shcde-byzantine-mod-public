@@ -22,7 +22,7 @@ animations and review one item at a time.
 
 | Border Rider action | Status on shared horse |
 | --- | --- |
-| Mounted idle / standing-shot horse loop | R2 elbow-side shield review pending; R1 retained |
+| Mounted idle / standing-shot horse loop | R2 rejected for wrist/elbow; R3 restored hold review pending |
 | Ride / slower movement | Not reviewed |
 | Standing bow shot | Not reviewed |
 | Moving bow shot and independent horse/rider facings | Not reviewed |
@@ -76,3 +76,8 @@ candidate uses a smaller shield and an upright bow hold to fit that carry.
 See `art/border_rider/review/arm_shield_r2/`; R1 and its saddle-mounted shield
 remain unchanged. This is still an idle review, with shooting clearance and
 the other actions pending. No game art was replaced.
+
+**R2 rejected by the author:** the wrist and elbow look anatomically wrong.
+Its numeric results did not establish a valid pose. [R3 notes](RESTORED_HOLD_R3.md)
+restore the prior mounted hold and expose the arm without the shield. Original
+rider maps are also missing; source colors were placeholders from the outset.

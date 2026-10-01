@@ -1,5 +1,10 @@
 # R2: shield carried on the left bow arm
 
+**Rejected by the author, 2026-09-30:** wrist bent in the wrong direction and
+elbow visibly impossible. These numerical checks failed to detect that defect;
+do not use R2 as an approved or anatomically valid reference. R3 restores the
+earlier hold for an unobstructed pose review.
+
 Author direction: move the round shield off the horse's flank and onto his
 left arm, hanging closer to the elbow with the hand visible. Preserve the
 finger grip, other gear, horse, materials and idle timing from round 1.
