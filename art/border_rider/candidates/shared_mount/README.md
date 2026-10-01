@@ -104,3 +104,8 @@ opposite way." Its zero straight-wrist calibration diagnostic did not validate
 the visible hand. [R8 wrist review](WRIST_R8.md) retains the elbow placement and
 checks the actual wrist-to-knuckle alignment instead. Review and deployment
 remain separate.
+
+[R9 forearm review](FOREARMS_R9.md) responds to the author's next request for
+slightly thicker arms. It expands the existing forearm sleeves locally while
+retaining R8's poses, hand grips and materials. Preview/verification only;
+author review pending, with no game sprite replacement.
