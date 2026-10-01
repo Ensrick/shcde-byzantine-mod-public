@@ -1,5 +1,10 @@
 # R23: visible elbow opening and removal of reins
 
+Rejected wrist orientation: the author subsequently directed the hand and bow
+to follow the forearm, instead of holding their actor-space orientation fixed.
+[R24](FOREARM_FOLLOW_R24.md) keeps the elbow opening and removed reins, restores
+R22's wrist-to-forearm relationship and lets the bow rotate with that chain.
+
 Author: reins in the hand are unnecessary and the arm did not appear to move.
 Clarification: the wrist/bow **did** tilt inward. Preserve that accepted facing.
 

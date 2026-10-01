@@ -202,3 +202,8 @@ insufficient and requested removal of reins. [R23](LOWER_FOREARM_R23.md) preserv
 that exact bow orientation, opens the elbow another 18 degrees, and removes
 reins from candidate frame data. The before/after views now use R22 directly;
 hand descent and empty-reins checks run through all 32 idle samples.
+
+R23's actor-space wrist compensation was rejected. [R24](FOREARM_FOLLOW_R24.md)
+keeps the same lowered hand and absent reins, but carries the wrist/fist/bow with
+the forearm rotation. It preserves and checks the complete wrist-to-forearm and
+bow-to-hand relative transforms, rather than freezing the global bow direction.
