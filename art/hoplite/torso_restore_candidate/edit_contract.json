@@ -1,0 +1,20 @@
+{
+  "request": "Yeah, go back to the previous torso we were using",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round4\\hoplite_guard_no_shoulders_r4.blend",
+  "source_sha256": "57093c8305e78dde84c96bfc08abeb24cddf8a4cab15ef03a37ff597fe045895",
+  "restore_from": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\collar_removal_candidate\\hoplite_no_throat_bib.blend",
+  "restore_from_sha256": "5faa13fd4479b671c8bfcdffce97bdfd96d013cf2ce5976e0ad6ce538bf2fdba",
+  "remove": [
+    "Hoplite_Guard_Torso",
+    "Hoplite_Guard_Undershirt"
+  ],
+  "restore": [
+    "Byzantine_Quilted_Cuirass",
+    "Male_Peasant_Body",
+    "Shared_Humanoid_Rectangular_Buckle",
+    "Byzantine_Mail_Front_Slit_Liner"
+  ],
+  "operation": "Delete donor torso/belt and donor underlayer; restore original object visibility; remove only original-skirt-only mask and its added vertex group. No new geometry, weights, materials or animations.",
+  "protect": "All other objects and rig pose, R3 corrected wrist source actions, approved gait timing, shield/spear mounts, head/beard, convex crown and R2 shortened lower helmet mail. Front mail bib stays absent.",
+  "review": "Matched R4/restored 4-angle diagnostic views, full equipped 16-phase run close/game at 900ms. Restoration appearance review; existing animation greenlights remain."
+}

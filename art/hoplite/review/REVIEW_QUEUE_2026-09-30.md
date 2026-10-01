@@ -25,7 +25,7 @@ removed as instructed, 2026-10-01; current assembled look is
 "That's good". The additional shoulder-strap request was then canceled in favor
 of trying `medieval-guard.zip` torso, shoulder armor, belt and skirt.
 The author likes the donor torso style but **rejected round 2** for front/back
-arm clipping, torso detachment and the shield wrist folding inward. Current
+arm clipping, torso detachment and the shield wrist folding inward. R3
 fitting is `../medieval_guard_candidate/round3/`; package
 `medieval_guard_round3_2026-10-01/` proposes broader upper chest/shoulders tapered
 toward the belt, seated torso articulation and a straightened walk/run carry wrist.
@@ -34,12 +34,16 @@ channels/timing and relaxed-rest hand stay exact; the new carry wrist correction
 awaits review. Author calls R3 "better" but requests shield clearance; equipped
 preview is `medieval_guard_round3_shield_2026-10-01/`. Shield board still contacts
 lower left shoulder lames. Author now requests removal of the shoulder pieces and
-their belts. Current R4 (`medieval_guard_round4_2026-10-01/`) removes those parts,
+their belts. R4 (`medieval_guard_round4_2026-10-01/`) removes those parts,
 retains torso/waist belt exactly and restores cloth underneath. Board/armor crossing
 is zero in 65 samples; cloth/band contacts remain. **R4 overall donor fit REJECTED**
 (2026-10-01): "not really working at all". The costume needs a replacement direction;
-R4 stays frozen as rejected history. Backward death follows in
-the motion queue after this prioritized costume experiment.
+R4 stays frozen as rejected history. Author asks to return to the previous torso.
+**Current:** `../torso_restore_candidate/hoplite_original_torso_restored.blend`,
+original quilted torso/tunic/belt restored exactly; donor assembly absent.
+`torso_restored_2026-10-01/` shows the restoration with shortened mail and R3 wrist
+retained. Existing motion approvals stay intact. Backward death is the next
+unapproved motion after this costume restoration.
 
 | Order | Action | Current review status |
 |---|---|---|
@@ -51,7 +55,7 @@ the motion queue after this prioritized costume experiment.
 | 6 | Melee downward | **APPROVED in game**, same verdict; skip repeat review |
 | 7 | Dig | **APPROVED motion in game**; shovel/dirt brightness polish open |
 | 8 | Fill (reverse dig) | **APPROVED motion in game**, author reaffirmed 2026-09-30; same prop brightness polish |
-| 9 | Backward death | Awaiting review after the prioritized helmet shape |
+| 9 | Backward death | Awaiting review after torso restoration |
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
 | 12 | Celebrate / cheer | Awaiting review |

@@ -217,3 +217,13 @@ The author rejects the overall donor torso and parts after the R4 shoulder-remov
 preview: "it's not really working at all". Preserve the rejected candidate as history;
 it is not an accepted outfit. Earlier head, skirt and animation approvals remain
 in force. No replacement design or rollback has been approved by this verdict.
+
+
+### Hoplite original torso restoration — 2026-10-01
+
+The author directs a return to the torso used before the medieval-guard donor
+experiment: "Yeah, go back to the previous torso we were using". Restore the
+original quilted cuirass, tunic and belt; keep rejected donor checkpoints as history.
+Retain earlier appearance and motion decisions, including the fitted convex crown,
+optional black beard, shortened lower helmet mail, original skirt and current wrist
+correction. This direction does not reopen accepted animation timing or motion.

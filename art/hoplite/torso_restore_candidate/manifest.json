@@ -1,0 +1,79 @@
+{
+  "object": "Hoplite_CC0_Black_Beard",
+  "variant": "black_beard",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\torso_restore_candidate\\hoplite_original_torso_restored.blend",
+  "candidate_sha256": "dcf0370765772901ef349f2ddd3e88978d0691aba3db5bc86e441c315baa8ad9",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round4\\hoplite_guard_no_shoulders_r4.blend",
+  "source_sha256": "57093c8305e78dde84c96bfc08abeb24cddf8a4cab15ef03a37ff597fe045895",
+  "restore_from": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\collar_removal_candidate\\hoplite_no_throat_bib.blend",
+  "restore_from_sha256": "5faa13fd4479b671c8bfcdffce97bdfd96d013cf2ce5976e0ad6ce538bf2fdba",
+  "removed": {
+    "Hoplite_Guard_Torso": {
+      "vertices": 60362,
+      "faces": 60360
+    },
+    "Hoplite_Guard_Undershirt": {
+      "vertices": 1465,
+      "faces": 2167
+    }
+  },
+  "restored": {
+    "Byzantine_Mail_Front_Slit_Liner": {
+      "vertices": 24,
+      "faces": 14,
+      "restored_signature": "b1780bbb512d98951882fe486a6062ff04d22d43f0e069072daff458138375db",
+      "source_exact": true,
+      "render_visible": true
+    },
+    "Byzantine_Quilted_Cuirass": {
+      "vertices": 912,
+      "faces": 672,
+      "restored_signature": "ffda11ae20d012a2d7ce535fafe7e3763118f6d1172847c28d8914af749db7ba",
+      "source_exact": true,
+      "render_visible": true
+    },
+    "Male_Peasant_Body": {
+      "vertices": 2932,
+      "faces": 3796,
+      "restored_signature": "1364b39af680734f0d71ccb07c448cd5f05a3e025addff7c9450c19e10abc9af",
+      "source_exact": true,
+      "render_visible": true
+    },
+    "Shared_Humanoid_Rectangular_Buckle": {
+      "vertices": 88,
+      "faces": 86,
+      "restored_signature": "fe90c514ced3847c0bc8ecdd34569eaa1ebbdbfb7773d11d339dce9892d59f54",
+      "source_exact": true,
+      "render_visible": true
+    }
+  },
+  "protected_object_sha256": "cf7fd95dd2ff2c79230e796b7db974697f05e11344efb879b484b946b232088b",
+  "builder_sha256": "dea419f2b1b9a6405f24cf3c601ce892cde90e88d9b2424ff6cfd72f7502f382",
+  "actions": {
+    "run": {
+      "source": "run_candidate/round2/run.json",
+      "source_sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+      "candidate_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "action": "Hoplite_Run_Phases",
+      "render_source": "../medieval_guard_candidate/round3/run.json"
+    },
+    "walk": {
+      "source": "b3/walk.json",
+      "source_sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\walk.json",
+      "candidate_sha256": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "action": "Hoplite_B3_Walk_Phases",
+      "render_source": "../medieval_guard_candidate/round3/walk.json"
+    },
+    "rest": {
+      "source": "b6_rest_relaxed/D3/rest.json",
+      "source_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\rest.json",
+      "candidate_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "render_source": "../medieval_guard_candidate/round3/rest.json"
+    }
+  },
+  "status": "Author requests pre-donor torso restored. Restoration implemented; appearance review pending. Approved gait timing, shortened helmet mail and R3 wrist retained. No atlas/install."
+}
