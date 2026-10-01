@@ -140,3 +140,9 @@ fingers and all body motion stay fixed; dependent string/rein orientation follow
 the attachment. The matched stills and updated eight-direction resting playback
 are separate from the unchanged R13 review. Shield fitting and other actions
 remain pending; no installation.
+
+**R14 bow turn rejected:** the author says it turns the wrong way. Its proxy
+target and contact passes did not establish the requested facing.
+[R15 direction proofs](BOW_REVERSE_R15.md) undo that turn and show gentler/further
+rotations in the opposite direction with the original hand/body unchanged.
+Review these close-ups before another loop; no new animation or installation.

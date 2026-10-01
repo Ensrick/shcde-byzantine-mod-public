@@ -1,5 +1,11 @@
 # Border Rider R14: string toward the inner forearm
 
+**Rejected by the author (2026-10-01): "it's turned the wrong way".**
+The title and direction interpretation below record the failed attempt, not a
+correct facing. The torso-directed proxy did not identify the author's intended
+inner forearm. Do not promote its clearance checks into direction approval.
+Use [R15 opposite-direction proofs](BOW_REVERSE_R15.md) for the next review.
+
 Author: "point the bow inward a little bit" so "the bowstring is near his
 forearm", clarified as **inner forearm**.
 
@@ -71,4 +77,5 @@ directions), using the original 71-entry/150 ms table: 10.65 seconds. All nine
 GIFs decode to that duration; the overview is 1.32 MB. All 192 transparent
 frames retain at least 40 pixels of framing margin. Four-angle close-ups and
 eight-direction phase 16/24 sheets were inspected. The R13 clips remain intact
-as the before checkpoint; use R14's folder to review the current bow facing.
+as the before checkpoint. R14's folder now records the rejected bow facing;
+it must not be treated as the approved current orientation.
