@@ -241,3 +241,9 @@ Separate sagged reins connect the bit to the existing free right-palm socket
 without moving the original hand. Five-angle fitting views, red/blue head
 close-ups and a native-timed close idle loop are ready. First-pass author review
 pending; rein routing and gait/contact/dynamics validation remain open. No install.
+
+The author liked R30 and requested rear straps attached to the saddle.
+[R31](REAR_SADDLE_R31.md) adds only two extensions to the real rear leather
+flap corners, with actual evaluated strap endpoints and saddle anchors rebuilt
+per pose. Four close angles and idle-phase proofs are ready; author review pending.
+R30 geometry and the protected model/motion remain unchanged. No installation.

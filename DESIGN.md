@@ -335,3 +335,10 @@ including pale flower/border and ivory crescent/eight-point star with navy borde
 Review: art/hoplite/review/shield_reference_patterns_2026-10-01/.
 Current geometry, rig and motion approvals retained. Stable per-unit random
 selection and final atlas/runtime integration remain separate.
+
+### Border Rider R31 - connect rear harness to saddle (2026-10-01)
+Author likes the first harness fitting and requests hindquarter straps connected
+to the saddle. Add only two extensions to the actual rear leather flap corners;
+preserve R30 bridle/harness/reins, R29 materials, horse/rider/saddle/blanket and
+accepted R28 rest motion. Four-angle close review and idle-phase checks before
+further work; no atlas export/install. See art/border_rider/candidates/shared_mount/REAR_SADDLE_R31.md.

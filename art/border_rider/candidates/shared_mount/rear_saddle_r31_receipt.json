@@ -1,0 +1,1305 @@
+{
+  "operation": "Connect existing R30 rear strap ends to actual R11 saddle rear leather flap corners.",
+  "source_sha256": {
+    "art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art\\cataphract\\b3\\cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art\\border_rider\\br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art\\border_rider\\build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art\\border_rider\\build_idle_death.py": "93dbee5005e84c5fe5b75712ea80a3c99907ede9a2bf96240d895966ca15fd55",
+    "art\\border_rider_warrior\\render_review.py": "67832a376928bef64f897d40a7fcbe2644236f8a96dec053829e12dcbe2e5650",
+    "art\\border_rider_warrior\\warrior.py": "71ad652a2db59bcb98dfe8d7da5c5508b41e60e26dd40ea42f9035df7c78f2d5",
+    "art\\border_rider_warrior\\chi_rho_shield.py": "4e9e384dd3e87375640e80ca0361790940d72ffe9816b3c1a5f7f683a0eae5cc",
+    "art\\border_rider_warrior\\_source\\prepared\\warrior.blend": "90dc928a3df4ad4ee806d057ec406ea5067e4b70508a54601bfd5b6a93ece4c7",
+    "art\\border_rider\\data\\mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art\\border_rider\\candidates\\shared_mount\\review.py": "1bc6471fdd5cc5fd96b061aaabb994f1ed1eeb4c8b73730eac2bfb03fed97915",
+    "art\\border_rider\\candidates\\shared_mount\\idle_padded_r6.py": "e6cc44840c30f62fad6c50894a0c89ff753a5bbfdf3a51aea0541c905e62ecc4",
+    "art\\border_rider\\candidates\\shared_mount\\left_elbow_r7.py": "5547f0cb765f701d06f5bc59517612e60c609ab6bd10d5f6c2d4cdadd25a71a4",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_fit_r5.py": "bbc07f079f56ee8d6902745be997a08b76eb422de2ea11c8ad0789836c015503",
+    "art\\border_rider\\candidates\\shared_mount\\warrior_textures_r4.py": "cbe81eb6c121a3e6efaea095eb37b7c891eb31f3d4b3f3ad081c3ed1e0b1c6e8",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\horse\\horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_r8.py": "d5bf111c191368dfde4a76f420cc1d7b149ff9478b6aa7fc6ca0b881589736ab",
+    "art\\border_rider\\candidates\\shared_mount\\forearms_r9.py": "8dae9d7d24437e282044fb1df5d1becd5bf6686da30516eae4487b0925184ca3",
+    "art\\border_rider\\candidates\\shared_mount\\remove_left_case_r10.py": "5af5c75cc5a61210eb27c56d18128f048b2b3aa453ebb8ef8d8b7f33e7e18f24",
+    "art\\border_rider\\candidates\\shared_mount\\saddle_r11.py": "d4f2e388f223ff79aac61c0e07574f80ca84220252d1401f849af711bfa636e5",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_r12.py": "f094aaed92b69b510b91393dfe217fcd5ddf239bac1332731dc3062afcd7e4e1",
+    "art\\border_rider\\candidates\\shared_mount\\rest_all_angles_r13.py": "949620c398bba34ab1f0154f5056b1643deb0594e4fbf9b654352930f7f1f1b4",
+    "art\\horse\\horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art\\border_rider\\build_actions.py": "92486345edbcd0ad47d673fd89f413a9bd68bda47799e11c1fec1842df9c0b22",
+    "art\\border_rider\\render_private_frames.py": "b5715866a1a2c921d46311830763ed9566416ebf180972f4d37d83977549d3de",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\tools\\attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\sprites\\carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15",
+    "art\\border_rider\\candidates\\shared_mount\\bow_inward_r14.py": "814f5d99e6ece8cbd4c6fcacee65e42761e55a108b82cd6b66f3db6fc472780d",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r28.py": "64c995b2904c313d91036fe13b487eb80aefee1ac5c5f628ae58d427e7fe87f2",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r27.py": "cc7e036eb9d7e34713f5910a823bb07d1c2b659fe047c444f2d9b17737c60593",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r26.py": "7c2a75e1eed38fbb31d4e4aff1a8cf9ee809d1835bf0f6627cad92f4997de2f3",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r27_receipt.json": "5d4400658afad10c3c8b709b9e01b13ffd935302bb2cc0925718f14d350097dd",
+    "art\\border_rider\\candidates\\shared_mount\\render_team_cloth_r29.py": "a85cf38310458d2ccc574d3a8d5ad50390894aede792844eb0826470d5eb8dae",
+    "art\\border_rider\\candidates\\shared_mount\\team_cloth_r29.py": "c9d1cb818f8ae6d5a62d2d2c85348a7546657e880508af958053510eb8c1e63d",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r28_receipt.json": "8a6b4b230dcdeb0abf076a96f2ebf382c3560499eb49096f694235dc6c687d92",
+    "art\\border_rider\\candidates\\shared_mount\\render_harness_r30.py": "fdfad1c12b67320cb74ad23cdfeced98f4023f69322fe0db5a125d671aea449b",
+    "art\\border_rider\\candidates\\shared_mount\\horse_harness_r30.py": "201bc0aeea43fa7bb3648bdad52d41ac8e69de996f28b6b864a850e11a392b72",
+    "art\\border_rider\\candidates\\shared_mount\\team_cloth_r29_receipt.json": "b60a9dace41e11f897380d219ebe4a460b4d5e0ffbb08649c3176fc0388013f4",
+    "art\\border_rider\\candidates\\shared_mount\\render_rear_saddle_r31.py": "95cd2f67e5ea5167f833b8e831bc30d76c815b6ad1048ba53992bcddf482726d",
+    "art\\border_rider\\candidates\\shared_mount\\rear_saddle_r31.py": "530db30a8c167214cfd8deafe1eaa1fb8ca5bf03cc8a0d57060621f2515d2139",
+    "art\\border_rider\\candidates\\shared_mount\\horse_harness_r30_receipt.json": "898c680b2d2ec627ddc08902e1a18487edb0756d4272c4b94c9c45b1a769ceaf"
+  },
+  "protected_meshes": {
+    "BR_Bow": "3c1bec88644128943bc67060d1821f730f275fd32641384e3e82d9fa08b081a4",
+    "BR_Bow_Case": "cea3c0a3c5b63105d8953353f1c9cfae7c7987e4778d0ab46034c0d5ea1007dd",
+    "BR_Chi_Rho_Shield_Arm": "d5d5c125dadd43a2421eac8ddec376d7eb00dcfe1f82a9dbdfa385ac733a5fdc",
+    "BR_Chi_Rho_Shield_Saddle": "d894534f635b09fbfb94a28cfe7047a3984f9ea0b96b57ebb56a8c8877aa4787",
+    "BR_Death_Arrow": "55b007d53f417a4b10e16c3e6f47cb4849cbdf04e777616cd044cfdd3900ca37",
+    "BR_Felt_Cap": "6a3f4ef59aa82d41292d7ff241675ca75832f211462676fe46a46e0536077cba",
+    "BR_Quiver": "0504338dbc46796a3cfd45aca95f859d24e65b763051ee2aad7053adb96ada28",
+    "BR_Reins": "453a39b98df6359822c48cf564842ecf4b8b70a0520a145ccfff84370b3fe687",
+    "BR_Spear": "cdba0340acaf10744eb1fbe13fc483e516e1cfb36076368ccca644fc8f1ab1ec",
+    "BR_Spear_Strap": "923230ec5b35b5135397df294f6dd857eb9c4730cdcd86070bb3ebe3f9f0d909",
+    "BR_Tack": "80a0b6131a55cd5bc49eacb124a376408b03ec93815885ae6dfb064f68763d43",
+    "Byzantine_Fitted_Helmet": "b258cbea7da599dc1f7c1dd5dc61ae73c59b878206c496c4e2ccf6b6c9ea4b25",
+    "Byzantine_Left_Forearm_Shield": "e9d657179ab9a12690555422b47f7e24382b5d8220fadc2045a0478dc59fda4a",
+    "Byzantine_Mail_Front_Slit_Liner": "c3734c31c41465d0e85b270c4ca60b2befbcf444743a6ec293d4c8bcf9e65c90",
+    "Byzantine_Mail_Gorget": "97c2fa9c0b6cd7ecc8374c3e26b8f9b31369a480c30791d425ef0f6865be37c4",
+    "Byzantine_Padded_Sleeve_L": "4c361a75195e13e883a79945ce70d4eca9921c56c814f593c65e81ea0e2f2a08",
+    "Byzantine_Padded_Sleeve_R": "e05e4749251d40d78c53d9fcc1e8343d6c327e939768969e97247949bd1abe7e",
+    "Byzantine_Quilted_Cuirass": "aa592d54aedc603765573c691a6a9c39555ffe3929682d8d117d471c46762533",
+    "Byzantine_Right_Hand_Spear": "e907c64bcaae46118269cf99c2d2c95b5301dffbccfbbd0b256646e1312d6191",
+    "CC0_Eyebrows": "963d761a04b82887a75f3f6ff8e82920147dff49cd10bc0851b44bdb449ed1ba",
+    "CC0_Eyes": "10ecb5c5c7425c987efe43d31f3738b2f37385a4ff5ad7e04c9d600c51b1b6ae",
+    "CC0_Head_Only": "a848e45de7e26f34d8d8f5b78000e10f34a2e4c7021481daa035763ba36b4cc7",
+    "Ground": "23ea5011f1531ce03555d4e252168a8b3ba26c04860ce3db1ac48a56b0b36b72",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "078718325ee1070d56352159112e35afabd10ff53b4f9c12d6c7858ed0686652",
+    "Kenchoo_Sphere": "148c7d936fd63c4c14b25ab5a6d08e226e16e6d957e5378770682d39b955b58c",
+    "Kenchoo_Sphere.001": "2e32ee356625d64d5c7f99b01ff451952bcce795f4ca6f6b1d7e823ef803169d",
+    "Male_Peasant_Arms": "897ae0342ab52752f96472a78eaa2151e5cf7cb49afbdb3011237a5e723754ec",
+    "Male_Peasant_Body": "09f5968ad6eace88c66c7625ad642b80c5ab350cb540c05376d36c7803370b7d",
+    "Male_Peasant_Feet": "3b03bd1aa75d0842e3b29db34c0c6027d602d1c096538d4962f9a752c88068a0",
+    "Male_Peasant_Legs": "6f3725e1253c9ca01ca552aba6f8bc3c25f610ecb8f696956f027458d63956cd",
+    "Shared_Humanoid_Rectangular_Buckle": "955613067491df1dcf0d61caa1e1ced38ccc160885133d67e31df92d7d51aea8",
+    "Shield_Band_lower_Rivet": "a4ab1ca648700af9b2790c6aee0fd250b11c49e8eba031a8dc5fb03eeb020069",
+    "Shield_Band_upper_Rivet": "bad8b749fa1064c47a157e6f0334499d7f928d11e1cce7e135bef1b4487009d9",
+    "Shield_Leather_Forearm_Band": "b1e429f930a29e89db8b9416ff17866227b6aa8215261d2be3a41848c5f9f157",
+    "Warrior_Bow_String": "4fd1cebf9a69c1cee370d298246e4e25a908c523ea082df365bb08514ea20135",
+    "Warrior_Outfit": "ff43a10a886a234cbb9dbd8a476c7c2dd063e2e2727dc074bae339d2a2ca6e80",
+    "Warrior_Outfit_Draped": "da731528891d9da71ae85c193a5e8acd331de611cd8a901bee3870032398f4f1",
+    "Warrior_Part_Leg_L": "75b637a247cbe6aaf15d376453b9c133e67d53a4b38cc3dd4cdc6fa2d985b246",
+    "Warrior_Part_Leg_R": "9306b95b1fe4621af1c26187ce4517d20d3d6598a96e5734d7426c98cd4b2830",
+    "Warrior_Part_Skirt_L": "8b9d56520b03a4aa567c988b0555a744d956540120768710772616e768522948",
+    "Warrior_Part_Skirt_R": "7d976e50011c235b588cd45992385a50da520ee593addd354db93f28ee65021a",
+    "Warrior_Part_Upper": "b561a261ebfca447128de82c98ffbb3e9e882218b9b96b4d9e46762cf9fd21a9"
+  },
+  "r30_harness_geometry_sha256": "2bf6f5287a5b12f398b997a5444125f300d8466fc0b90f2b7e9d234ee8c69c8c",
+  "saddle_anchor_local": [
+    [
+      0.23499999940395355,
+      -0.17000000178813934,
+      1.3194069862365723
+    ],
+    [
+      -0.23499999940395355,
+      -0.17000000178813934,
+      1.3194069862365723
+    ]
+  ],
+  "saddle_anchor_roles": [
+    5,
+    6
+  ],
+  "checks": [
+    {
+      "phase": 1,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19550836086273193,
+            0.2070849984884262,
+            1.3270225524902344
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16999991238117218,
+            1.3194069862365723
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19550848007202148,
+            0.20708484947681427,
+            1.3270224332809448
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.1699998676776886,
+            1.3194069862365723
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156255,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 2,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.1954699158668518,
+            0.20713895559310913,
+            1.3269199132919312
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16994746029376984,
+            1.319299340248108
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.1954701989889145,
+            0.20713883638381958,
+            1.3269197940826416
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16994741559028625,
+            1.319299340248108
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 8.464583156589762e-12,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 3,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19535544514656067,
+            0.2073000818490982,
+            1.3266128301620483
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16979078948497772,
+            1.3189775943756104
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.1953555792570114,
+            0.20730002224445343,
+            1.3266128301620483
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16979074478149414,
+            1.3189775943756104
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 2.98023223876967e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 4,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19517461955547333,
+            0.20755404233932495,
+            1.3261277675628662
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16954365372657776,
+            1.318469762802124
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19517481327056885,
+            0.20755401253700256,
+            1.3261274099349976
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16954360902309418,
+            1.318469762802124
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 4.4703483581542996e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 5,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19495350122451782,
+            0.2078646570444107,
+            1.3255324363708496
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.1692415177822113,
+            1.317848801612854
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19495363533496857,
+            0.20786458253860474,
+            1.32553231716156
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16924147307872772,
+            1.317848801612854
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0002402740045874879,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 6,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19473056495189667,
+            0.20817720890045166,
+            1.3249319791793823
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16893741488456726,
+            1.3172234296798706
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19473078846931458,
+            0.20817717909812927,
+            1.3249316215515137
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16893737018108368,
+            1.3172234296798706
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0001273155770498146,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 7,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19473056495189667,
+            0.20817720890045166,
+            1.3249319791793823
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16893741488456726,
+            1.3172234296798706
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19473078846931458,
+            0.20817717909812927,
+            1.3249316215515137
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16893737018108368,
+            1.3172234296798706
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0001273155770498146,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 8,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19495350122451782,
+            0.2078646570444107,
+            1.3255324363708496
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.1692415177822113,
+            1.317848801612854
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19495363533496857,
+            0.20786458253860474,
+            1.32553231716156
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16924147307872772,
+            1.317848801612854
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0002402740045874879,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 9,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19517461955547333,
+            0.20755404233932495,
+            1.3261277675628662
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16954365372657776,
+            1.318469762802124
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19517481327056885,
+            0.20755401253700256,
+            1.3261274099349976
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16954360902309418,
+            1.318469762802124
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 4.4703483581542996e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 10,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19535544514656067,
+            0.2073000818490982,
+            1.3266128301620483
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16979078948497772,
+            1.3189775943756104
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.1953555792570114,
+            0.20730002224445343,
+            1.3266128301620483
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16979074478149414,
+            1.3189775943756104
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 2.98023223876967e-05,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 11,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.1954699158668518,
+            0.20713895559310913,
+            1.3269199132919312
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16994746029376984,
+            1.319299340248108
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.1954701989889145,
+            0.20713883638381958,
+            1.3269197940826416
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.16994741559028625,
+            1.319299340248108
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 8.464583156589762e-12,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 12,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19550836086273193,
+            0.2070849984884262,
+            1.3270225524902344
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16999991238117218,
+            1.3194069862365723
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19550848007202148,
+            0.20708484947681427,
+            1.3270224332809448
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.1699998676776886,
+            1.3194069862365723
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156255,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 13,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19486209750175476,
+            0.21527844667434692,
+            1.3286726474761963
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16253860294818878,
+            1.31874418258667
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19486230611801147,
+            0.21527838706970215,
+            1.3286722898483276
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.1625385582447052,
+            1.31874418258667
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0002402740045874888,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 14,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19312451779842377,
+            0.23779627680778503,
+            1.3330516815185547
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.14212240278720856,
+            1.3169305324554443
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19312472641468048,
+            0.23779618740081787,
+            1.3330512046813965
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.14212235808372498,
+            1.3169305324554443
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0002402740045874879,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 15,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19116002321243286,
+            0.2641754150390625,
+            1.3379019498825073
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.1183590441942215,
+            1.3148196935653687
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19116023182868958,
+            0.26417529582977295,
+            1.3379017114639282
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.11835900694131851,
+            1.3148196935653687
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00024257332974820918,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 16,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18999363481998444,
+            0.2804451584815979,
+            1.3407410383224487
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10377742350101471,
+            1.3135243654251099
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18999385833740234,
+            0.2804449796676636,
+            1.3407405614852905
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10377738624811172,
+            1.3135243654251099
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012013700229374419,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 17,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 18,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 19,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 20,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 21,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 22,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 23,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 24,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18800032138824463,
+            0.28406164050102234,
+            1.345463752746582
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 25,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.1843380331993103,
+            0.28927677869796753,
+            1.356772541999817
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 26,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18742631375789642,
+            0.2874090373516083,
+            1.3512219190597534
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 27,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18958546221256256,
+            0.28302180767059326,
+            1.342181921005249
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 28,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18984663486480713,
+            0.28253039717674255,
+            1.34109628200531
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10191221535205841,
+            1.3133586645126343
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18984684348106384,
+            0.2825302481651306,
+            1.341096043586731
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10191217809915543,
+            1.3133586645126343
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0003625608998714817,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 29,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.18985408544540405,
+            0.2824259102344513,
+            1.3410784006118774
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.10200567543506622,
+            1.3133670091629028
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.18985414505004883,
+            0.28242576122283936,
+            1.3410784006118774
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.10200563818216324,
+            1.3133670091629028
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00035793817488742813,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 30,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.1912895143032074,
+            0.2624043822288513,
+            1.3375853300094604
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.11994953453540802,
+            1.3149609565734863
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.1912897229194641,
+            0.26240429282188416,
+            1.3375849723815918
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.11994949728250504,
+            1.3149609565734863
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0002457562461863555,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 31,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.1941578984260559,
+            0.2243177592754364,
+            1.3304576873779297
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.15432752668857574,
+            1.3180148601531982
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19415803253650665,
+            0.22431768476963043,
+            1.3304574489593506
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.15432748198509216,
+            1.3180148601531982
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.0002457562461863555,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    },
+    {
+      "phase": 32,
+      "joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19550836086273193,
+            0.2070849984884262,
+            1.3270225524902344
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16999991238117218,
+            1.3194069862365723
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19550848007202148,
+            0.20708484947681427,
+            1.3270224332809448
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.1699998676776886,
+            1.3194069862365723
+          ]
+        }
+      ],
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156255,
+        "evaluated_world_rotation_error_deg": 0.0
+      }
+    }
+  ],
+  "author_review": "pending",
+  "installed": false,
+  "coverage": "32 endpoint and seat checks; original mesh and R30 harness geometry fingerprints; four matched close views and phases 12/24. No continuous collision/gait/physics certification."
+}
