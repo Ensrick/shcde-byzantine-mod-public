@@ -227,3 +227,11 @@ original quilted cuirass, tunic and belt; keep rejected donor checkpoints as his
 Retain earlier appearance and motion decisions, including the fitted convex crown,
 optional black beard, shortened lower helmet mail, original skirt and current wrist
 correction. This direction does not reopen accepted animation timing or motion.
+
+
+### Hoplite shoulder straps held for source armor inspection — 2026-10-01
+
+The author approves the restored original torso with "Great" and requests leather
+shoulder straps. The author then says "Hold off on that" to check suitable chest
+armor from the Quaternius character packs. Hold the strap addition; keep the
+restored torso as the current assembly until a replacement is chosen.

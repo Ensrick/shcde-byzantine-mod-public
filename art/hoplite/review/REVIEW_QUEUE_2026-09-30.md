@@ -7,6 +7,10 @@ and brushed-steel helmet for every package. Render equipped 3D through the atlas
 path. Present one action, wait for its verdict, make any directed corrections,
 then proceed. No full sprite build or game install during this review.
 
+Latest direction, 2026-10-01: restoration (`0099b39`) accepted with "Great".
+Leather shoulder straps are **ON HOLD** at the author's request. Inspect Quaternius
+chest armor options first; no new strap mesh and no outfit change yet.
+
 The [approval ledger](../APPROVALS.md) is authoritative. Keep motion greenlights
 when refreshing the look; pending appearance media does not reset them.
 

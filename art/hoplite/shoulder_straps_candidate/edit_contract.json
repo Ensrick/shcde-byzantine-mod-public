@@ -1,0 +1,16 @@
+{
+  "request": "Great, can we add leather straps over the shoulders, so the chest part is not free-floating?",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\torso_restore_candidate\\hoplite_original_torso_restored.blend",
+  "source_sha256": "dcf0370765772901ef349f2ddd3e88978d0691aba3db5bc86e441c315baa8ad9",
+  "operation": "Two continuous brown leather straps from upper chest armor over original cloth shoulders to back armor. Separate fitted closed ribbons; weighted to actual supporting garment surface.",
+  "allowed": "Two new strap objects and their new leather material only.",
+  "protected": "All existing meshes/materials/modifiers/weights/transforms, rig/finger pose, shortened mail/helmet/beard, torso/skirt/sleeves, shields/spear and source actions/timing.",
+  "proposal_dimensions": {
+    "strap_width_m": 0.042,
+    "shoulder_center_x_m": 0.168,
+    "leather_thickness_m": 0.0035,
+    "surface_gap_m": 0.004
+  },
+  "checks": "Fresh saved-file preservation and connected shoulder straps/anchor support; 65 sampled run/walk/rest poses for new-part contacts and anchor gaps; equipped close/game run and four-angle torso proof.",
+  "status": "ON HOLD at author request; source armor anchor probe only. No strap mesh created and current restored torso not edited. Inspect Quaternius outfit chest armor options before proceeding."
+}
