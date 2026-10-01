@@ -127,3 +127,9 @@ tails with shaped feather vanes. Original rider/saddle/horse meshes and textures
 stay fixed; 32 sampled idle phases check the new quiver's contacts. Stills await
 author review; this does not approve the inherited saddle interfaces or install
 new sprites.
+
+[R13 resting review](REST_ALL_ANGLES_R13.md) presents this same assembly through
+the complete carrier idle table from eight directions. Camera/output changes
+only; separate larger angle clips and a synchronized overview are generated
+under `art/border_rider/review/rest_all_angles_r13/`. Review remains separate
+from sprite export and installation.
