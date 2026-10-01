@@ -57,3 +57,7 @@ relaxing the limit. The final bow gesture remains the same. A probe output-path
 copy error briefly wrote the R27 receipt; restore that exact receipt from HEAD,
 correct the R28 output path and probe guard, and rerun the full final checks.
 The approved model/source data were not changed by either probe.
+
+
+Author accepted R28 resting motion on 2026-10-01: "Ok that is fine."
+Next material request is isolated in [R29](TEAM_CLOTH_R29.md).

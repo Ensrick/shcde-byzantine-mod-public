@@ -292,3 +292,9 @@ Author requests the Chi-Rho Christian symbol on the shield and will gather other
 patterns for variety. Current paint-only candidate is
 `art/hoplite/shield_icon_candidate/hoplite_chi_rho.blend`; no verdict on its paint
 appearance yet. Additional designs and stable per-unit selection remain separate.
+
+### Border Rider R29 - team torso / saddle blanket (2026-10-01)
+Author accepts R28 resting idle and requests team color on the padded torso and
+the green field of the patterned saddle blanket. Preserve cream/gold motifs,
+cloth texture, geometry, grip, motion and synchronized seat. Review red/blue
+3D renders before export; game integration is not part of this material round.

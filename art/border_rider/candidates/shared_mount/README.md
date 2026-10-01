@@ -229,3 +229,8 @@ approved R25 neutral and R27 saddle tracking, then adds a coordinated bow
 readjustment and head glance. The elbow carries the rigid wrist/fist/bow;
 matching native-size previews show the resulting silhouette change.
 Review pending; no installation.
+
+
+The author accepted R28 idle motion. [R29](TEAM_CLOTH_R29.md) adds opt-in team
+dye to padded torso and the patterned saddle blanket green field, preserving
+the cream/gold motif and texture. Material review pending; no installation.
