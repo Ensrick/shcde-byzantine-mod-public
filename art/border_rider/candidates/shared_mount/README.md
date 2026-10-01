@@ -85,3 +85,7 @@ rider maps are also missing; source colors were placeholders from the outset.
 **Texture intake completed in R4:** [texture recipe](TEXTURED_HOLD_R4.md) applies
 the downloaded Warrior maps in an isolated material-only review, with retained
 UVs, patterned team-colored cloth and black beard. No production atlas changed.
+
+[R5 quiver correction](QUIVER_R5.md) shortens and lowers the right-hip quiver,
+aligning it with the thigh while preserving arrows, textures and the rider pose.
+This is a separate review; retrieval, riding and suspension fittings remain pending.
