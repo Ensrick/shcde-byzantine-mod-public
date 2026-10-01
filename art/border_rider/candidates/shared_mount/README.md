@@ -109,3 +109,8 @@ remain separate.
 slightly thicker arms. It expands the existing forearm sleeves locally while
 retaining R8's poses, hand grips and materials. Preview/verification only;
 author review pending, with no game sprite replacement.
+
+[R10 loadout cleanup](LEFT_CASE_R10.md) removes the legacy left-hip box bow
+case while keeping the fitted right-hip arrow quiver and R9 appearance.
+Use its cleanup helper for subsequent previews/export so the old kit builder
+does not reintroduce the retired placeholder. Review pending; no installation.
