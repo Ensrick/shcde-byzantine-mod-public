@@ -50,3 +50,8 @@ Align it in character coordinates rather than rotating a rendered image.
 Separate this inclination control from roll/string-side control. Recheck the
 existing accepted surface relationship after either changes; transporting the
 old facing alone can still create a sleeve intersection.
+
+**Author rejection:** the fist looks warped. R18 confirms the hand itself was
+unchanged, but the crosswise upright handle penetrated it deeply; excluding
+grip contacts missed this defect. Do not use R17 as a finished grip. See
+[R18 correction and fitting checks](BOW_GRIP_R18.md).

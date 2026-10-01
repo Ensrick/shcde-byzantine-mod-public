@@ -1,0 +1,3051 @@
+{
+  "baseline": "R17 upright bow rejected for visible fist/grip problem",
+  "operation": "21.6 degree forearm pronation; original wrist/finger local poses retained; source handle follows the fist, then a 1.58 degree upright correction.",
+  "bow_roll_deg_from_r13": 110.0,
+  "bow_local_shift_m": [
+    0,
+    0,
+    0
+  ],
+  "checks": [
+    {
+      "phase": 1,
+      "forearm_roll_deg": 21.616011220292368,
+      "bow_final_inclination_delta_deg": 1.5796296954581908,
+      "wrist_position_delta_mm": 6.664001874625056e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.6280729799754315,
+      "evaluated_hand_shape_max_delta_m": 8.177012205123901e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008488900963349779
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001168418207578294
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013781570112558258
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019429013449925505
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.664749056100845
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 2,
+      "forearm_roll_deg": 21.999585068365356,
+      "bow_final_inclination_delta_deg": 1.4703052607161435,
+      "wrist_position_delta_mm": 5.9604644775390625e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.7514740077100519,
+      "evaluated_hand_shape_max_delta_m": 7.562339305877686e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008710817457170048
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001161950069086988
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014014206480505546
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001921676311325159
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.564747363328934
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 149,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      }
+    },
+    {
+      "phase": 3,
+      "forearm_roll_deg": 22.27305509847002,
+      "bow_final_inclination_delta_deg": 1.3677105900189686,
+      "wrist_position_delta_mm": 5.9604644775390625e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.8688563047645688,
+      "evaluated_hand_shape_max_delta_m": 7.264316082000732e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008912282094660131
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001154779895091657
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014224911236861044
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019009485381960827
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.46884348988533
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 4,
+      "forearm_roll_deg": 22.350643826733666,
+      "bow_final_inclination_delta_deg": 1.2984279258427096,
+      "wrist_position_delta_mm": 0.0,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.952032854373103,
+      "evaluated_hand_shape_max_delta_m": 1.0058283805847168e-06,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009050531354900301
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011500613409760208
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014376134200249358
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018857607104522753
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.40124064683914
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 5,
+      "forearm_roll_deg": 22.21093750657537,
+      "bow_final_inclination_delta_deg": 1.271012293566219,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.9845686739278704,
+      "evaluated_hand_shape_max_delta_m": 7.916241884231567e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009111476395848514
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001148226663692688
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014440457253771122
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018804058998982635
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.374448359012604
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 6,
+      "forearm_roll_deg": 21.90203217492798,
+      "bow_final_inclination_delta_deg": 1.2838790893020535,
+      "wrist_position_delta_mm": 2.9802322387695312e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.9693463167020276,
+      "evaluated_hand_shape_max_delta_m": 9.201467037200928e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009076463232010508
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011485651670349525
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014404124748549699
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001882346885623009
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.38669338822365
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Shoulder / Warrior_Harness": 34,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 7,
+      "forearm_roll_deg": 21.507900835590778,
+      "bow_final_inclination_delta_deg": 1.3796759075060674,
+      "wrist_position_delta_mm": 2.9802322387695312e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.8561514592172574,
+      "evaluated_hand_shape_max_delta_m": 7.841736078262329e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008883478734400575
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001155547442563477
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014200377222712557
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019025465117191252
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.47928175330162
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 17,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 8,
+      "forearm_roll_deg": 21.152894789186306,
+      "bow_final_inclination_delta_deg": 1.532344936164427,
+      "wrist_position_delta_mm": 6.664001874625056e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.6804129863895036,
+      "evaluated_hand_shape_max_delta_m": 8.363276720046997e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008583602485481793
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011657590946250775
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013879707334891606
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001933779344258214
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.622288197278976
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 9,
+      "forearm_roll_deg": 20.965913201902435,
+      "bow_final_inclination_delta_deg": 1.6461141165088602,
+      "wrist_position_delta_mm": 0.0,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.5528469306433507,
+      "evaluated_hand_shape_max_delta_m": 8.022761903703213e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008354583541306804
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011731414109318484
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013644624076958878
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019557324266186275
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.72458466887474
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      }
+    },
+    {
+      "phase": 10,
+      "forearm_roll_deg": 21.000692803688253,
+      "bow_final_inclination_delta_deg": 1.6925331493253246,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.5024107327387138,
+      "evaluated_hand_shape_max_delta_m": 9.350478649139404e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008271490375134916
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011764882446814763
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013555218996406156
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019649103460980047
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.76517915725708
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      }
+    },
+    {
+      "phase": 11,
+      "forearm_roll_deg": 21.243614740062956,
+      "bow_final_inclination_delta_deg": 1.6636142351011964,
+      "wrist_position_delta_mm": 0.0,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.5333919372053627,
+      "evaluated_hand_shape_max_delta_m": 6.854534149169922e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008319968069289817
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011740743221555338
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013609933733288691
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001959142722211489
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.74003344774246
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 12,
+      "forearm_roll_deg": 21.616011220292368,
+      "bow_final_inclination_delta_deg": 1.5796296954581908,
+      "wrist_position_delta_mm": 6.664001874625056e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.6280729799754315,
+      "evaluated_hand_shape_max_delta_m": 8.177012205123901e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008488900963349779
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001168418207578294
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013781570112558258
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019429013449925505
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.664749056100845
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 13,
+      "forearm_roll_deg": 21.673305395354305,
+      "bow_final_inclination_delta_deg": 1.5646939927340768,
+      "wrist_position_delta_mm": 0.0,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.6443734932339313,
+      "evaluated_hand_shape_max_delta_m": 1.037493348121643e-06,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008518137108965082
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011677532641043657
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013816210509626746
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001939793998366593
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.65124860405922
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 14,
+      "forearm_roll_deg": 21.83172491418801,
+      "bow_final_inclination_delta_deg": 1.5241504167077042,
+      "wrist_position_delta_mm": 4.214684851089403e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.6904050195367034,
+      "evaluated_hand_shape_max_delta_m": 7.613562047481537e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008604403218503264
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011653283451491525
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001390389036673002
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019319449549202623
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.61426019668579
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      }
+    },
+    {
+      "phase": 15,
+      "forearm_roll_deg": 22.07256221147418,
+      "bow_final_inclination_delta_deg": 1.4628334606509725,
+      "wrist_position_delta_mm": 0.00011920928955078125,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.7600183075574733,
+      "evaluated_hand_shape_max_delta_m": 7.580965757369995e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008724079135861654
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011611137393226952
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014022859428081229
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019197072018718037
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.55735266208649
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      }
+    },
+    {
+      "phase": 16,
+      "forearm_roll_deg": 22.376036667811753,
+      "bow_final_inclination_delta_deg": 1.3864669298100583,
+      "wrist_position_delta_mm": 6.664001874625056e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.8485756588498026,
+      "evaluated_hand_shape_max_delta_m": 6.100162863731384e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008877475999963819
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011561928140084374
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014192257869438535
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019042565219532966
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.48551416397095
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 30
+        }
+      }
+    },
+    {
+      "phase": 17,
+      "forearm_roll_deg": 22.722855108022287,
+      "bow_final_inclination_delta_deg": 1.3002351512084127,
+      "wrist_position_delta_mm": 5.9604644775390625e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.9495632073796145,
+      "evaluated_hand_shape_max_delta_m": 8.195638656616211e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009050892786555444
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011505587058884426
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001437724533317251
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018866829132889729
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.40281271934509
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      }
+    },
+    {
+      "phase": 18,
+      "forearm_roll_deg": 23.092013428612574,
+      "bow_final_inclination_delta_deg": 1.2110986212188075,
+      "wrist_position_delta_mm": 0.00013328003749250113,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.0585089935095493,
+      "evaluated_hand_shape_max_delta_m": 7.37607479095459e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009232246210655621
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011443246765365997
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014573707857669423
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018671087981858951
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.31386396288872
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 19,
+      "forearm_roll_deg": 23.464280706235154,
+      "bow_final_inclination_delta_deg": 1.1225542899745835,
+      "wrist_position_delta_mm": 4.214684851089403e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.1690210273935324,
+      "evaluated_hand_shape_max_delta_m": 6.94766640663147e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009420838731376471
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011377543683964517
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014771771970595819
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018479214220429516
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.22300785779953
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 141,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 38,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 20,
+      "forearm_roll_deg": 23.81787066827517,
+      "bow_final_inclination_delta_deg": 1.0445411499351673,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.2744144748248256,
+      "evaluated_hand_shape_max_delta_m": 7.897615432739258e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009730004660613942
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011314394455521348
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014958802392899574
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018289429917830047
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.13595899939537
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 135,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 18
+        }
+      }
+    },
+    {
+      "phase": 21,
+      "forearm_roll_deg": 24.131940888112954,
+      "bow_final_inclination_delta_deg": 0.9763772494006152,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.368307164354287,
+      "evaluated_hand_shape_max_delta_m": 7.245689630508423e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 156,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0010116950394636615
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011256764255801709
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0015125516201557106
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018116747014954096
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.05770182609558
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 22,
+      "forearm_roll_deg": 24.383686425379658,
+      "bow_final_inclination_delta_deg": 0.9261879521623038,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.4441491580112853,
+      "evaluated_hand_shape_max_delta_m": 8.07223841547966e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 156,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001042301515162115
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011210604809170268
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0015261333544324771
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001798023996971881
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 38.994546979665756
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 139,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      }
+    },
+    {
+      "phase": 23,
+      "forearm_roll_deg": 24.55124251025376,
+      "bow_final_inclination_delta_deg": 0.8943741583080008,
+      "wrist_position_delta_mm": 2.9802322387695312e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.4950168851332495,
+      "evaluated_hand_shape_max_delta_m": 6.370246410369873e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 155,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001063667283454809
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001118034134535182
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001535020532863203
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0017889596450145172
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 168,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 38.95207121968269
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      }
+    },
+    {
+      "phase": 24,
+      "forearm_roll_deg": 24.612008212348563,
+      "bow_final_inclination_delta_deg": 0.8846953533672697,
+      "wrist_position_delta_mm": 2.9802322387695312e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.513360745531494,
+      "evaluated_hand_shape_max_delta_m": 7.059425115585327e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 155,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001070975289311344
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011173066882451087
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0015383773772293299
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0017860009809190312
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 168,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 38.93662989139557
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      }
+    },
+    {
+      "phase": 25,
+      "forearm_roll_deg": 24.479436407158637,
+      "bow_final_inclination_delta_deg": 0.9091295547101969,
+      "wrist_position_delta_mm": 0.0,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.4735262285183333,
+      "evaluated_hand_shape_max_delta_m": 7.543712854385376e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 156,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0010547777662942848
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011193356112116672
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0015312491572135167
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0017928507613893824
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 168,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 38.96983340382576
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      }
+    },
+    {
+      "phase": 26,
+      "forearm_roll_deg": 24.131940888112954,
+      "bow_final_inclination_delta_deg": 0.9763772494006152,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.368307164354287,
+      "evaluated_hand_shape_max_delta_m": 7.245689630508423e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 156,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0010116950394636615
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011256764255801709
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0015125516201557106
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018116747014954096
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.05770182609558
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 27,
+      "forearm_roll_deg": 23.645010514486305,
+      "bow_final_inclination_delta_deg": 1.0828048301609308,
+      "wrist_position_delta_mm": 4.214684851089403e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.2222132599891222,
+      "evaluated_hand_shape_max_delta_m": 8.642673492431641e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009514388973691102
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011345847128226994
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014868486810340632
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018385840278173898
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.17916491627693
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 21
+        }
+      }
+    },
+    {
+      "phase": 28,
+      "forearm_roll_deg": 23.092013428612574,
+      "bow_final_inclination_delta_deg": 1.2110986212188075,
+      "wrist_position_delta_mm": 0.00013328003749250113,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 1.0585089935095493,
+      "evaluated_hand_shape_max_delta_m": 7.37607479095459e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0009232246210655621
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011443246765365997
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014573707857669423
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018671087981858951
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 164,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.31386396288872
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      }
+    },
+    {
+      "phase": 29,
+      "forearm_roll_deg": 22.545005288224605,
+      "bow_final_inclination_delta_deg": 1.3440427038844052,
+      "wrist_position_delta_mm": 2.9802322387695312e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.898092609341691,
+      "evaluated_hand_shape_max_delta_m": 6.809132173657417e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 159,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008960494209147695
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011534148196128673
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014279722199141125
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0018954604622178888
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.44503515958786
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      }
+    },
+    {
+      "phase": 30,
+      "forearm_roll_deg": 22.07228802350351,
+      "bow_final_inclination_delta_deg": 1.461762935220279,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.7600183075574733,
+      "evaluated_hand_shape_max_delta_m": 6.388872861862183e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 12,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008723536956461615
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001161219792243217
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0014029198034679665
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019196123703375829
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.55729678273201
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      }
+    },
+    {
+      "phase": 31,
+      "forearm_roll_deg": 21.741317769452433,
+      "bow_final_inclination_delta_deg": 1.5465809713854377,
+      "wrist_position_delta_mm": 0.0001228781230931777,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.6644077187300481,
+      "evaluated_hand_shape_max_delta_m": 9.611248970031738e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.00085559121040105
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0011665776589896062
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013851100395199448
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019364574993278438
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.635490626096725
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    },
+    {
+      "phase": 32,
+      "forearm_roll_deg": 21.616011220292368,
+      "bow_final_inclination_delta_deg": 1.5796296954581908,
+      "wrist_position_delta_mm": 6.664001874625056e-05,
+      "preserved_finger_local_matrices": 20,
+      "knuckle_row_vertical_error_deg": 0.6280729799754315,
+      "evaluated_hand_shape_max_delta_m": 8.177012205123901e-07,
+      "selected_left_hand_vertices": 1114,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 160,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 161,
+          "inside_shaft_vertices": 3,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0008488900963349779
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.001168418207578294
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0013781570112558258
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 7,
+          "surface_contact_vertices": 21,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0019429013449925505
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 220,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      },
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 166,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_calibrated_volar_patch_mm": 39.664749056100845
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art\\cataphract\\b3\\cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art\\border_rider\\br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art\\border_rider\\build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art\\border_rider\\build_idle_death.py": "93dbee5005e84c5fe5b75712ea80a3c99907ede9a2bf96240d895966ca15fd55",
+    "art\\border_rider_warrior\\render_review.py": "67832a376928bef64f897d40a7fcbe2644236f8a96dec053829e12dcbe2e5650",
+    "art\\border_rider_warrior\\warrior.py": "71ad652a2db59bcb98dfe8d7da5c5508b41e60e26dd40ea42f9035df7c78f2d5",
+    "art\\border_rider_warrior\\chi_rho_shield.py": "4e9e384dd3e87375640e80ca0361790940d72ffe9816b3c1a5f7f683a0eae5cc",
+    "art\\border_rider_warrior\\_source\\prepared\\warrior.blend": "90dc928a3df4ad4ee806d057ec406ea5067e4b70508a54601bfd5b6a93ece4c7",
+    "art\\border_rider\\data\\mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art\\border_rider\\candidates\\shared_mount\\review.py": "1bc6471fdd5cc5fd96b061aaabb994f1ed1eeb4c8b73730eac2bfb03fed97915",
+    "art\\border_rider\\candidates\\shared_mount\\idle_padded_r6.py": "e6cc44840c30f62fad6c50894a0c89ff753a5bbfdf3a51aea0541c905e62ecc4",
+    "art\\border_rider\\candidates\\shared_mount\\left_elbow_r7.py": "5547f0cb765f701d06f5bc59517612e60c609ab6bd10d5f6c2d4cdadd25a71a4",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_fit_r5.py": "bbc07f079f56ee8d6902745be997a08b76eb422de2ea11c8ad0789836c015503",
+    "art\\border_rider\\candidates\\shared_mount\\warrior_textures_r4.py": "cbe81eb6c121a3e6efaea095eb37b7c891eb31f3d4b3f3ad081c3ed1e0b1c6e8",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\horse\\horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_r8.py": "d5bf111c191368dfde4a76f420cc1d7b149ff9478b6aa7fc6ca0b881589736ab",
+    "art\\border_rider\\candidates\\shared_mount\\forearms_r9.py": "8dae9d7d24437e282044fb1df5d1becd5bf6686da30516eae4487b0925184ca3",
+    "art\\border_rider\\candidates\\shared_mount\\remove_left_case_r10.py": "5af5c75cc5a61210eb27c56d18128f048b2b3aa453ebb8ef8d8b7f33e7e18f24",
+    "art\\border_rider\\candidates\\shared_mount\\saddle_r11.py": "d4f2e388f223ff79aac61c0e07574f80ca84220252d1401f849af711bfa636e5",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_r12.py": "f094aaed92b69b510b91393dfe217fcd5ddf239bac1332731dc3062afcd7e4e1",
+    "art\\border_rider\\candidates\\shared_mount\\rest_all_angles_r13.py": "949620c398bba34ab1f0154f5056b1643deb0594e4fbf9b654352930f7f1f1b4",
+    "art\\horse\\horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art\\border_rider\\build_actions.py": "92486345edbcd0ad47d673fd89f413a9bd68bda47799e11c1fec1842df9c0b22",
+    "art\\border_rider\\render_private_frames.py": "b5715866a1a2c921d46311830763ed9566416ebf180972f4d37d83977549d3de",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\tools\\attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\sprites\\carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15",
+    "art\\border_rider\\candidates\\shared_mount\\bow_inward_r14.py": "814f5d99e6ece8cbd4c6fcacee65e42761e55a108b82cd6b66f3db6fc472780d",
+    "art\\border_rider\\candidates\\shared_mount\\bow_forearm_fit_r18.py": "a566cbf8458d35f98a9d63f3811a9b1d92c606cc204f421047491634686678ef",
+    "art\\border_rider\\candidates\\shared_mount\\bow_grip_r18.py": "6f77adc984291c8744503174c04ecfc7bb12d61b85f847b58bc2ac33c041e9b9",
+    "art\\border_rider\\candidates\\shared_mount\\bow_upright_r17.py": "77a32525126a8e157fb8ad11d9fc31d10c5f4bb9a987396711725239d6ceeaa1",
+    "art\\border_rider\\candidates\\shared_mount\\bow_palm_r16.py": "ce7bddb692e6add68992e24293e953bfa11d0a29ea9d48b6a7063dc8acaa6a26",
+    "art\\tools\\grip_quality.py": "9561e4624b16ff9138f336ee6c6ba257eb4ca1a26b4bc6bf9b6570e0a5838556",
+    "art\\border_rider\\candidates\\shared_mount\\bow_grip_proof_r18.py": "166aeb913a1606639183a4a243c1dd794cf25eb9b32b7192feefb77192a69a17"
+  },
+  "protected_meshes": {
+    "BR_Tack": "d832082fd2f9d19ec947c6b1e0584f650658abecbe5afbe1adef9be90333af7f",
+    "BR_Quiver": "a5f3c13a741c2e3f4299bc132905aa8bcbf5b1f3810746043c34006e3a35498f",
+    "BR_Bow": "aa0c842ee77fbdb3af680adb0694eb3380803103bf63070430d04623257603e1",
+    "Warrior_Bow_String": "4a21f69abb950cab529f3291d89423133eaf24725903a7787f07315dde046a00",
+    "Warrior_Outfit": "cff5ac35e9a03fba8a4759ef97d6240304d9082a56a0b99c5a2dae1526e66a93",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "be8bfcffc5a76c1bb13bb3252d776bcbc7949cf29f1f236c935726b0e6f28c62",
+    "Male_Peasant_Arms": "eadf0493750f993744665646fd067c2a3d7bafc78a24997673fb8e2f46781ba5"
+  },
+  "materials": {
+    "Warrior_Tunic": "7bc3e0735b4c911ec8ab6738b09bfc4cc58466127b4aff9ae14ae587dc7e596b",
+    "Warrior_Head": "861b30d68a2d9200f824116ab43290c5311e6d4f00818a0cd54abb975dea1372",
+    "Warrior_Mail": "a3e6dd9f0bbffcb22ba32a331d44718b63f4d286c282857a2839acfde01ec524",
+    "Warrior_Eye": "5f905d9d62bac28ac2c6d2fe2c55be49bfce09aac2dbd4549b33f9f5dc79304e",
+    "Warrior_Helmet": "8036175745f5266ec9bc4744b87608acf4ba5ab3158702633f852f0dd0b2003c",
+    "Warrior_Trousers": "2ce8ed3fdc2f96b5372d921840623b7e5112f78bbd9074ad3bb3b767ddc4dd7e",
+    "Warrior_Belt": "cc357b9bb62c8d5f4e54d7d735482437f4ea1f1ba1086971bb7135a97d941732",
+    "Warrior_Harness": "544aed3b9d03c1c6a6914ff2ca858e34f2e1d12ed75a13e313deb7fd416495dc",
+    "Warrior_Boot": "57c84c2ff135fb33b5bb1c1df0d607d61a3a6e039a0ca62ef8660343d6c281c7",
+    "Warrior_Wraps": "07312aa0b7ef163483b60fd125d7b9b1eaf9674f15bf404abc251feaf5784f0e",
+    "Warrior_Hood": "1a5ca70b5ea83f30955882b0e931572e032749e2b34f6e432f3dd9902ca968ea",
+    "Warrior_Shoulder": "9e1f74088deca5e2a17bacb314fcfae175850e327a36045eba6a3d63933b8bd0",
+    "Warrior_Buckle": "c0826f0e89f12676107acc56fe063f3af31924c0dbece98eac41d1ab0693ffb4",
+    "Warrior_Bracer": "57b26cc9a033465887dcecdd83301b93ab5ad035e6108857eb161a7796414c38",
+    "Warrior_Beard": "d9607856c27d8512f6fcc20bff0f9b296e4b94139e6a58c9f704c3dfaf93e097",
+    "Warrior_Strips": "9e1f74088deca5e2a17bacb314fcfae175850e327a36045eba6a3d63933b8bd0"
+  },
+  "author_review": "pending",
+  "installed": false,
+  "limits": "Sampled 31 mm cylinder penetration/contact audit and 32 idle poses. Thumb inherited without direct shaft contact; no perfect grasp or continuous clearance claimed.",
+  "review_files_sha256": {
+    "arm_comparison.jpg": "5a656740a7bfb69d4bfae710e56fca9416f31fb6a0ab3cd6b38afa34d7b1cbb1",
+    "grip_front_comparison.jpg": "809aec7ee150d058b725c19b0784b1f346b5d820f893408eb5fa75a706f3f736",
+    "grip_front_left_comparison.jpg": "690d9d58d7e7613b6951ad59bdc13a1a3afa1efe59b9b1ccc44d554048d7a2d9",
+    "grip_left_comparison.jpg": "fbed48b859f1313a26ceacac6b15bd15f51e650a121db0e4efced4cd226d5668",
+    "hand_only_comparison.jpg": "fc7f180658789859b8a91f5ef74f353ae32a7eca945e9ded78c6d642cc3c8dfe"
+  },
+  "compositor_sha256": "c553de07e007bc92f6cd602583a8333d6e6ec14a04bcc90eb51f86acafbb3a1e",
+  "r16_r17_audit": {
+    "r16": {
+      "visible_hand_max_coordinate_delta_m": 0.0,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 190,
+          "inside_shaft_vertices": 1,
+          "surface_contact_vertices": 7,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0006756714077929583
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 176,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 6,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0017059811049710723
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 1,
+          "surface_contact_vertices": 7,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0006057786393399815
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 185,
+          "inside_shaft_vertices": 15,
+          "surface_contact_vertices": 27,
+          "deep_penetration_vertices": 8,
+          "deepest_sampled_overlap_m": 0.005230841869056157
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 215,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      }
+    },
+    "r17": {
+      "visible_hand_max_coordinate_delta_m": 0.0,
+      "grip": {
+        "palm": {
+          "sampled_vertices": 194,
+          "sampled_vertices_in_grip_span": 147,
+          "inside_shaft_vertices": 2,
+          "surface_contact_vertices": 6,
+          "deep_penetration_vertices": 2,
+          "deepest_sampled_overlap_m": 0.011469297504278879
+        },
+        "index": {
+          "sampled_vertices": 176,
+          "sampled_vertices_in_grip_span": 156,
+          "inside_shaft_vertices": 38,
+          "surface_contact_vertices": 33,
+          "deep_penetration_vertices": 30,
+          "deepest_sampled_overlap_m": 0.01199919877039224
+        },
+        "middle": {
+          "sampled_vertices": 175,
+          "sampled_vertices_in_grip_span": 175,
+          "inside_shaft_vertices": 4,
+          "surface_contact_vertices": 11,
+          "deep_penetration_vertices": 2,
+          "deepest_sampled_overlap_m": 0.005136405450929957
+        },
+        "ring": {
+          "sampled_vertices": 187,
+          "sampled_vertices_in_grip_span": 187,
+          "inside_shaft_vertices": 1,
+          "surface_contact_vertices": 8,
+          "deep_penetration_vertices": 1,
+          "deepest_sampled_overlap_m": 0.0021905353171198065
+        },
+        "pinky": {
+          "sampled_vertices": 200,
+          "sampled_vertices_in_grip_span": 180,
+          "inside_shaft_vertices": 10,
+          "surface_contact_vertices": 5,
+          "deep_penetration_vertices": 10,
+          "deepest_sampled_overlap_m": 0.012870636995735232
+        },
+        "thumb": {
+          "sampled_vertices": 220,
+          "sampled_vertices_in_grip_span": 196,
+          "inside_shaft_vertices": 0,
+          "surface_contact_vertices": 0,
+          "deep_penetration_vertices": 0,
+          "deepest_sampled_overlap_m": 0.0
+        }
+      }
+    }
+  }
+}

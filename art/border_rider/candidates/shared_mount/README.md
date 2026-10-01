@@ -162,3 +162,10 @@ bow. [R17 upright review](BOW_UPRIGHT_R17.md) aligns the handle with character
 vertical and makes a small clearance roll, keeping the same hand/arm and grip
 centre. Matched close views and 32-pose contact/preservation measurements remain
 separate from any sprite export. Appearance review pending.
+
+R17's fist/grip appearance was rejected. [R18 grip correction](BOW_GRIP_R18.md)
+finds deep handle penetration despite an unchanged hand, then aligns the whole
+forearm/grip while preserving the original wrist/finger-local poses and fist
+shape. It adds per-finger depth/contact checks inside the previously excluded
+grip region, close actual grip views and a hand-only diagnostic. Review pending;
+R17 is retained as rejected fitting evidence.
