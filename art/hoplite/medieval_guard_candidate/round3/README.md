@@ -59,3 +59,9 @@ Two threads and BelowNormal priority. `run_review.ps1` renders fitting/action
 proof; `package_review.py` checks input hashes before packaging. Original accepted
 actions remain immutable; new carry wrist correction awaits review. No atlas or
 game installation.
+
+Subsequent equipped review: author calls this fit "better" but requests shield
+clearance before approval. `shield_review/` checks the exact unchanged R3 model;
+shield board contact persists at the lower left shoulder plates. Equipped media
+is in `../../review/medieval_guard_round3_shield_2026-10-01/`. Clearance adjustment
+remains open; this preview does not resolve that failure.

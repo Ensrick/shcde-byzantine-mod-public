@@ -192,3 +192,11 @@ while tapering toward the belt; fit and attach the armor to the actual moving
 body. Correct the shield carry wrist. Preserve approved gait timing/channels,
 local fingers, shield mount, original skirt, shortened lower helmet mail and
 approved head/beard. Revised fitting and wrist need a new visual verdict.
+
+
+### Hoplite equipped shield-clearance review — 2026-10-01
+
+The author calls the revised torso fitting better, conditional on shield
+clearance, and requests a preview with the shield equipped. Show the current
+assembly with all equipment visible and check the shield against the new armor
+before treating the fit as approved. Prior gait approvals remain in effect.

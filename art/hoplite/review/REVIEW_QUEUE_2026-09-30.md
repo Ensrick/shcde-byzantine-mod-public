@@ -31,7 +31,9 @@ fitting is `../medieval_guard_candidate/round3/`; package
 toward the belt, seated torso articulation and a straightened walk/run carry wrist.
 Original skirt, shortened R2 mail and approved head/beard retained. Existing gait
 channels/timing and relaxed-rest hand stay exact; the new carry wrist correction
-awaits review. **Awaiting the revised appearance verdict.** Backward death follows in
+awaits review. Author calls R3 "better" but requests shield clearance; equipped
+preview is `medieval_guard_round3_shield_2026-10-01/`. Shield board still contacts
+lower left shoulder lames; adjustment remains open. **Fit/clearance verdict pending.** Backward death follows in
 the motion queue after this prioritized costume experiment.
 
 | Order | Action | Current review status |
