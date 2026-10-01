@@ -222,3 +222,10 @@ R26 was too subtle at game size. [R27](REST_FIDGET_R27.md) doubles rider/horse
 motion together while keeping speed, pauses, rest pose and grip. It adds actual
 world-space saddle position/orientation checks and a direct native-scale old/new
 loop comparison. Review pending; no installation.
+
+
+R27 was still too subtle for the author. [R28](REST_FIDGET_R28.md) retains the
+approved R25 neutral and R27 saddle tracking, then adds a coordinated bow
+readjustment and head glance. The elbow carries the rigid wrist/fist/bow;
+matching native-size previews show the resulting silhouette change.
+Review pending; no installation.

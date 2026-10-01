@@ -48,3 +48,9 @@ Maximum adjacent hand movement is 23.80 mm (R26: 11.90 mm); head rotation step
 were rendered at 57.37 px/m, and all visible poses inspected in the comparison
 and close contact sheets. Both GIFs verify 10,650 ms duration. Author verdict
 pending; no sprite export or installation.
+
+
+Author verdict: still no visible difference. Superseded for motion review by
+[R28](REST_FIDGET_R28.md). R27 remains the preserved synchronized baseline;
+R28 addresses the almost-fixed bow silhouette instead of further multiplying
+seat motion.
