@@ -167,3 +167,19 @@ artwork alpha, band shade, team mask, all shader graphs, geometry and motions
 remain exact. Frozen round-one scene retained. Matched before/after red and
 blue, four body angles and all eight native facings inspected. New tone verdict
 pending; preceding motion/look and other emblem verdicts remain in force.
+
+
+### Final art acceptance / game-ready export - 2026-10-01
+
+Author: "excellent, I think that's all the patterned variants and that covers
+every animation, the next step is to get it all game-ready". All six patterned
+shields are APPROVED, including both crosses and lighter star round 2 (203a225).
+Current walk, run, alert/rest, dig/fill, melee heights, celebrate/deaths and ladder
+climb are accepted; preserve their existing source motions and completed look.
+Author now authorizes final export and game integration. Both beard choices and
+stable per-soldier shield variety are included. Plain shield remains an option.
+Export work is isolated in shcde-byzantine-mod-hoplite-game-ready, under
+art/hoplite/game_ready_r1/. Native ladder fit/descent/destruction behavior still
+needs game validation; a missing dedicated fall action is not claimed to exist.
+Existing spear audio remains. The earlier shovel/dirt brightness correction is
+included as a bounded material export change, with dig/fill motion untouched.

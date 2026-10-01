@@ -16,31 +16,31 @@
         0.7
       ],
       "appearance": "original gold sign, uniform physical scale, surrounding field team-colored",
-      "status": "APPROVED: author Good work, this will do; 2026-10-01, a67a16e"
+      "status": "APPROVED: author excellent, all patterned variants complete; 2026-10-01"
     },
     {
       "id": "flower_border",
       "scene": "patterns_round1/flower_border/hoplite_flower_border.blend",
       "source": "user photo reference; locally reconstructed SVG without spatha/straps",
-      "status": "APPROVED: author excellent; 2026-10-01, e173da6"
+      "status": "APPROVED: author excellent, all patterned variants complete; 2026-10-01"
     },
     {
       "id": "crescent_star",
       "scene": "patterns_round1/crescent_star/hoplite_crescent_star.blend",
       "source": "user photo reference; locally reconstructed SVG without spatha/straps",
-      "status": "APPROVED: author excellent; 2026-10-01, e173da6"
+      "status": "APPROVED: author excellent, all patterned variants complete; 2026-10-01"
     },
     {
       "id": "tetragrammatic_cross",
       "scene": "patterns_round2/tetragrammatic_cross/hoplite_tetragrammatic_cross.blend",
       "source": "images4.jpg gold trace",
-      "status": "new appearance pending author review; gold paint, team field retained"
+      "status": "APPROVED: author excellent, all patterned variants complete; 2026-10-01"
     },
     {
       "id": "four_discs_cross",
       "scene": "patterns_round2/four_discs_cross/hoplite_four_discs_cross.blend",
       "source": "Exact Icon Bearer _emblem / shared four_discs_cross.svg",
-      "status": "new appearance pending author review; gold paint, team field retained"
+      "status": "APPROVED: author excellent, all patterned variants complete; 2026-10-01"
     },
     {
       "id": "scalloped_star",
@@ -48,11 +48,11 @@
       "source": "C:\\Users\\danjo\\Downloads\\Screenshot 2026-10-01 174839.png",
       "source_sha256": "b9fff301e7e01b4a9bf637e2e4b5c19f0732cb4f777b44b3ece346fc26f50a27",
       "appearance": "Upright faceted eight-point star in lighter blue-gray tones; fixed gold scallops/outer stripe, team field and darker team band",
-      "status": "lighter round-two star tone pending author review",
+      "status": "APPROVED: author excellent, all patterned variants complete; 2026-10-01",
       "previous_scene": "star_pattern_round1/scalloped_star/hoplite_scalloped_star.blend",
       "prior_verdict": "Excellent accepts round-one pattern subject to requested star lightening; 1e261e3"
     }
   ],
-  "selection_policy": "Future stable choice per Hoplite; retain through actions/save/load; independent of beard variety. No runtime randomization implemented here.",
+  "selection_policy": "Stable choice per saved Hoplite global ID; independent beard selection. Final art export/game integration authorized 2026-10-01; implementation in isolated game_ready_r1 work.",
   "additional_patterns": "Author will supply other designs"
 }
