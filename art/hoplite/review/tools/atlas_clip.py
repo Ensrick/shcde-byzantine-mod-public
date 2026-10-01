@@ -32,13 +32,14 @@ sys.path[:0] = [str(ACTIONS), str(SPRITES), str(GEAR)]
 sys.dont_write_bytecode = True
 
 import bpy  # noqa: E402
-from mathutils import Matrix, Quaternion  # noqa: E402
+from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 
 import b1_common as b1  # noqa: E402
 import b2_common as b2  # noqa: E402
 import b3_common  # noqa: F401,E402  (the renderer's own import order: B4 retains B3's power grip)
 import helmet_metal  # noqa: E402
 import sleeve_colour  # noqa: E402
+import beard_variant  # noqa: E402
 import render_sprites as rs  # noqa: E402
 
 DEFAULT_CONFIG = SPRITES / "candidates" / "sleeve_match" / "sprite_config.candidate.json"
@@ -54,6 +55,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
+    p.add_argument("--base", type=Path, default=b2.BASE, help="isolated appearance candidate, original base by default")
     p.add_argument("--source", required=True, help="action file relative to art/hoplite/actions")
     p.add_argument("--action", required=True)
     p.add_argument("--phases", nargs="*", type=int, default=None, help="default: every phase of the action")
@@ -62,6 +64,7 @@ def main():
     p.add_argument("--zoom", type=int, default=1, help="render at this multiple of the sprite's resolution (the same view, finer pixels)")
     p.add_argument("--key-suffix", default="", help="appended to the phase in the frame keys (the walk's x alternates: 'x')")
     p.add_argument("--hide-shield", action="store_true", help="diagnostic view only; leave source equipment unchanged")
+    p.add_argument("--head-close", action="store_true", help="orthographic face fitting view with atlas materials/lights")
     args = p.parse_args(argv)
     args.config = args.config.resolve()
     out = args.out.resolve()
@@ -74,9 +77,16 @@ def main():
                              pivot_px=[v * args.zoom for v in cfg["canvas"]["pivot_px"]])
 
     assert abs(cfg["ground_z"] - b1.GROUND_Z) < 1e-12
-    bpy.ops.wm.open_mainfile(filepath=str(b2.BASE))
+    args.base = args.base.resolve()
+    bpy.ops.wm.open_mainfile(filepath=str(args.base))
     ctx = b1.Ctx()
     assert ctx.uniform, "the renderer expects the uniform-scale base"
+    if beard_variant.OBJECT in bpy.data.objects:
+        beard_override = json.loads((args.base.parent / 'manifest.json').read_text())
+        assert beard_override['candidate_sha256'].upper() == sha(args.base)
+        assert beard_override['object'] == beard_variant.OBJECT
+    else:
+        beard_override = beard_variant.apply_from_env()
     moved = b2.attach_spear_to_palm(ctx)
     if ctx.ground:
         ctx.ground.hide_render = True
@@ -127,17 +137,19 @@ def main():
     order = sorted(poses)
 
     manifest = {"schema": "hoplite_atlas_clip/1", "config": args.config.relative_to(REPO).as_posix(), "config_sha256": sha(args.config),
-                "base": str(b2.BASE), "base_sha256": sha(b2.BASE), "rig": ctx.rig.name, "blender": bpy.app.version_string,
+                "base": str(args.base), "base_sha256": sha(args.base), "rig": ctx.rig.name, "blender": bpy.app.version_string,
                 "render": dict(cfg["render"], samples=args.samples), "lighting": light_info, "camera": cam.info(),
                 "team_colour": {"status": cfg["team_colour"]["status"], "regions": regions, "neutral": neutral},
                 "render_material_overrides": material_overrides, "helmet_material_override": helmet_override,
                 "sleeve_colour_override": sleeve_override,
+                "beard_variant": beard_override,
                 "helmet_flag": {"env": f"{helmet_metal.ENV_FLAG}={os.environ.get(helmet_metal.ENV_FLAG, '')}", "applied": helmet_flag},
                 "readability": {"shaft_scale": shaft_scale, "shafts": json.loads(json.dumps(shafts.report))},
                 "spear_moved_to_palm_mm": moved, "source": bmeta, "props_per_phase": [o.name for o in mats],
                 "left_fingers": "keyed per phase" if digits else "the base's fist", "phases": phases, "facings": args.facings,
                 "zoom": args.zoom, "key_suffix": args.key_suffix,
                 "diagnostic_hidden_shield": args.hide_shield, "frames": []}
+    manifest['head_close_camera'] = args.head_close
     vl = bpy.context.view_layer
     t_all = time.time()
     for facing in args.facings:
@@ -149,6 +161,13 @@ def main():
             b1.apply_pose(ctx, poses[phase])
             if hook:
                 hook(order.index(phase))
+            if args.head_close:
+                focus = ctx.rig.matrix_world @ ctx.rig.pose.bones['Head'].matrix @ Vector((0, .04, 0))
+                cam.cam.location = focus + Vector((0, -3, 0))
+                cam.cam.rotation_euler = Vector((0, 1, 0)).to_track_quat('-Z', 'Y').to_euler()
+                cam.cam.data.ortho_scale = .50
+                bpy.context.scene.render.resolution_x = bpy.context.scene.render.resolution_y = 512
+                bpy.context.view_layer.update()
             rec = {"key": key, "phase": phase, "facing": facing, "turntable_deg": round(math.degrees(b1.facing_turn(facing)), 3)}
             for pass_name in ("beauty", "mask"):
                 scene = bpy.context.scene

@@ -14,8 +14,9 @@ Latest author steering, 2026-09-30: proceed to unapproved actions. Skip accepted
 motions rather than presenting them for another approval. All installed melee
 heights and both moat actions were reaffirmed as good in game. The author then
 requested the jog explicitly and suggested Quaternius's free animations.
-The jog was rejected for bounce. The run gait was accepted subject to slower
-cadence and a lower carry; round 2 is the current preview, followed by backward death.
+The jog was rejected for bounce. Run round 2's slower cadence and lower carry
+are approved ("that'll do", 2026-09-30). An optional black-beard appearance
+comparison is now prioritized; backward death follows in the motion queue.
 
 | Order | Action | Current review status |
 |---|---|---|
@@ -31,7 +32,7 @@ cadence and a lower carry; round 2 is the current preview, followed by backward 
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
 | 12 | Celebrate / cheer | Awaiting review |
-| 13 | Jog / run | **CURRENT REVIEW**: B3 jog rejected as too jumpy; round 1 `Sprint_Loop` gait accepted conditionally. `run_round2_2026-09-30/`: slower 900 ms cycle and lower right-arm/spear carry, awaiting revised verdict; not installed |
+| 13 | Jog / run | **APPROVED** `run_round2_2026-09-30/`, `4e8cd0f`: slower 900 ms cycle and lower right-arm/spear carry, "that'll do", 2026-09-30; not installed. B3 jog stays rejected. |
 | 14 | Ladder climb | Awaiting review; game integration remains open |
 
 The ladder-destruction fall is missing and cannot be reviewed yet. The requested

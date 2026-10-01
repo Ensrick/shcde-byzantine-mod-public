@@ -17,7 +17,8 @@ no tested spear/body or shield/leg/boot crossings. Spear butt clearance is
 148.8–200.5 mm. These are scoped mesh and grip checks, not proof of continuous
 collision freedom or complete anatomical joint compliance.
 
-Pending author verdict on `review/run_round2_2026-09-30/`. No atlas build,
+**Approved**, author "that'll do", 2026-09-30, on `review/run_round2_2026-09-30/`
+(source/package `4e8cd0f`). No atlas build,
 installation or live travel test. Original round 1 remains immutable.
 Render: `review/tools/run_run_review.ps1 -Out art/hoplite/actions/_work/run_review_r2 -Source run_candidate/round2/run.json`.
 Package: `review/tools/package_run.py --frames art/hoplite/actions/_work/run_review_r2 --out art/hoplite/review/run_round2_2026-09-30 --source run_candidate/round2/run.json --cycle-ms 900`.

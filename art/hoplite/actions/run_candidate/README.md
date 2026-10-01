@@ -20,7 +20,8 @@ The leading sole can still reach about 10 cm above ground during flight;
 this is a run with a flight phase. The author conditionally accepted this gait:
 "That will do if we slow it down" (2026-09-30), requesting a lower right arm
 and spear angle. The immutable round 1 source remains here; the revision is in
-`round2/`, with its own checks and 900 ms cycle. Revised cadence/carry verdict pending.
+`round2/`, with its own checks and 900 ms cycle. The author accepted that delivered
+revision on 2026-09-30: "that'll do"; source/package `4e8cd0f`.
 
 The review uses the donor's 20-frame cycle at 30 fps (0.667 s; GIF 0.670 s).
 It is not a measured game movement cadence. No sprite atlas or game install.
