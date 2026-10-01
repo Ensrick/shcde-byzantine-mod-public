@@ -1,0 +1,19 @@
+{
+  "request": "Keep current torso, round buckle a bit, add basic shoulder parts so armor covers shoulders and wraps as full torso gear",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\torso_restore_candidate\\hoplite_original_torso_restored.blend",
+  "source_sha256": "dcf0370765772901ef349f2ddd3e88978d0691aba3db5bc86e441c315baa8ad9",
+  "allowed": "New left/right shoulder cover meshes using existing armor materials; existing buckle frame corners only.",
+  "protected": "Every other existing object, torso shape/materials/weights, buckle location/dimensions/pin/skin weights, head/beard/helmet/shortened mail, original cloth/skirt/sleeves, rig/fingers/shield/spear and action files/timing. No donor outfit and no narrow strap addition.",
+  "proposed_dimensions": {
+    "outer_buckle_corner_radius_m": 0.015,
+    "inner_corner_radius_m": 0.009,
+    "shoulder_padding_m": 0.0065,
+    "cloth_clearance_m": 0.005,
+    "front_back_inner_x_m": 0.105,
+    "front_back_outer_x_m": 0.165,
+    "top_inner_x_m": 0.148,
+    "top_outer_x_m": 0.245
+  },
+  "proof": "Green actual upper chest/back attachment zones and buckle; matched front/quarter/side/back; equipped run at close/game cameras. Fresh source/geometry preservation, sampled run/walk/rest attachment/contact checks.",
+  "refinement": "Endpoint rows anchor only to actual armor triangles; narrow ends avoid arm-driven outer tips. New covers use linear skinning to match imported Peasant cloth; original torso unchanged."
+}

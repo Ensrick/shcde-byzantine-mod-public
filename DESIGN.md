@@ -235,3 +235,12 @@ The author approves the restored original torso with "Great" and requests leathe
 shoulder straps. The author then says "Hold off on that" to check suitable chest
 armor from the Quaternius character packs. Hold the strap addition; keep the
 restored torso as the current assembly until a replacement is chosen.
+
+
+### Hoplite simple shoulder coverage and rounded buckle — 2026-10-01
+
+The author declines the Quaternius Knight armor option and keeps the current
+restored torso. Round the buckle a bit and add basic shoulder parts so the torso
+armor covers the shoulders and wraps around as a full torso garment. Preserve
+the accepted torso, head, skirt, sleeve colors and animations. The earlier narrow
+strap proposal is superseded; the new shoulder/buckle appearance awaits review.

@@ -1,0 +1,2500 @@
+{
+  "candidate_sha256": "4a0c7b61ff08b66e70bc123253a56b4f642afd04cf0f8e883b64af6846fdbc64",
+  "protected_other_objects_and_rig_pose_exact": true,
+  "buckle_frame_only_80_vertices_modified_pin_pose_weights_materials_preserved": true,
+  "shoulders": {
+    "Hoplite_Shoulder_Cover_L": {
+      "vertices": 594,
+      "faces": 592,
+      "closed_manifold": true,
+      "source_materials": "Original armor_leather / armor_edge",
+      "support_faces": {
+        "Male_Peasant_Body": 247,
+        "Byzantine_Quilted_Cuirass": 50
+      }
+    },
+    "Hoplite_Shoulder_Cover_R": {
+      "vertices": 594,
+      "faces": 592,
+      "closed_manifold": true,
+      "source_materials": "Original armor_leather / armor_edge",
+      "support_faces": {
+        "Male_Peasant_Body": 231,
+        "Byzantine_Quilted_Cuirass": 66
+      }
+    }
+  },
+  "samples": [
+    {
+      "action": "run",
+      "phase": 0.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.893181999964295,
+          "original_support_reference_distance_max_mm": 15.68350001454994,
+          "fitted_middle_cloth_gap_min_mm": 2.776581095531583,
+          "fitted_middle_cloth_gap_max_mm": 5.000131670385599,
+          "front_back_armor_gap_max_mm": 5.000138655304909,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 216,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.123252837327613,
+          "original_support_reference_distance_max_mm": 39.13412902872275,
+          "fitted_middle_cloth_gap_min_mm": 0.6506829522550106,
+          "fitted_middle_cloth_gap_max_mm": 5.000127013772726,
+          "front_back_armor_gap_max_mm": 5.000201053917408,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 78,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 0.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8304698477004198,
+          "original_support_reference_distance_max_mm": 15.629639625891912,
+          "fitted_middle_cloth_gap_min_mm": 2.6885338593274355,
+          "fitted_middle_cloth_gap_max_mm": 5.000147502869368,
+          "front_back_armor_gap_max_mm": 5.000256933271885,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 214,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.104919779142239,
+          "original_support_reference_distance_max_mm": 38.78864084729313,
+          "fitted_middle_cloth_gap_min_mm": 0.7603642879985273,
+          "fitted_middle_cloth_gap_max_mm": 5.0001549534499645,
+          "front_back_armor_gap_max_mm": 5.000325385481119,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 85,
+            "Male_Peasant_Arms": 11,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 1.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.770434162090912,
+          "original_support_reference_distance_max_mm": 15.576045172573636,
+          "fitted_middle_cloth_gap_min_mm": 2.5993110612034798,
+          "fitted_middle_cloth_gap_max_mm": 5.000164732336998,
+          "front_back_armor_gap_max_mm": 5.000236909836531,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 214,
+            "Male_Peasant_Arms": 5,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.0888568101512615,
+          "original_support_reference_distance_max_mm": 39.18482191385321,
+          "fitted_middle_cloth_gap_min_mm": 0.634141790214926,
+          "fitted_middle_cloth_gap_max_mm": 5.000136326998472,
+          "front_back_armor_gap_max_mm": 5.000184755772352,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 85,
+            "Male_Peasant_Arms": 11,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 1.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.6505566528374755,
+          "original_support_reference_distance_max_mm": 15.31946967387191,
+          "fitted_middle_cloth_gap_min_mm": 2.376805990934372,
+          "fitted_middle_cloth_gap_max_mm": 5.000137258321047,
+          "front_back_armor_gap_max_mm": 5.000325385481119,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 214,
+            "Male_Peasant_Arms": 5,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.1133018127929537,
+          "original_support_reference_distance_max_mm": 39.58372099118896,
+          "fitted_middle_cloth_gap_min_mm": 0.727333128452301,
+          "fitted_middle_cloth_gap_max_mm": 5.000119097530842,
+          "front_back_armor_gap_max_mm": 5.000294651836157,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 84,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 2.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.5397221356891915,
+          "original_support_reference_distance_max_mm": 15.42243018210549,
+          "fitted_middle_cloth_gap_min_mm": 2.1468563936650753,
+          "fitted_middle_cloth_gap_max_mm": 5.000138655304909,
+          "front_back_armor_gap_max_mm": 5.000120028853416,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 214,
+            "Male_Peasant_Arms": 9,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.1454524465523974,
+          "original_support_reference_distance_max_mm": 40.78819844582048,
+          "fitted_middle_cloth_gap_min_mm": 0.813341059256345,
+          "fitted_middle_cloth_gap_max_mm": 5.000126548111439,
+          "front_back_armor_gap_max_mm": 5.000096280127764,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 84,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 2.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.420211091761515,
+          "original_support_reference_distance_max_mm": 15.94639004121639,
+          "fitted_middle_cloth_gap_min_mm": 2.1162673365324736,
+          "fitted_middle_cloth_gap_max_mm": 5.000141449272633,
+          "front_back_armor_gap_max_mm": 5.000223405659199,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 221,
+            "Male_Peasant_Arms": 11,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.248768169789289,
+          "original_support_reference_distance_max_mm": 38.773611825221415,
+          "fitted_middle_cloth_gap_min_mm": 0.20642390882130712,
+          "fitted_middle_cloth_gap_max_mm": 5.000096280127764,
+          "front_back_armor_gap_max_mm": 5.000200122594833,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 45,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 3.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.3079769009709767,
+          "original_support_reference_distance_max_mm": 16.472384677338937,
+          "fitted_middle_cloth_gap_min_mm": 1.8219195771962404,
+          "fitted_middle_cloth_gap_max_mm": 5.000104196369648,
+          "front_back_armor_gap_max_mm": 5.000101868063211,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 227,
+            "Male_Peasant_Arms": 16,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.357437678979075,
+          "original_support_reference_distance_max_mm": 38.73674459266997,
+          "fitted_middle_cloth_gap_min_mm": 0.46837033005431294,
+          "fitted_middle_cloth_gap_max_mm": 5.000187084078789,
+          "front_back_armor_gap_max_mm": 5.000171717256308,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 35,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 3.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8482382790013978,
+          "original_support_reference_distance_max_mm": 16.916202012094942,
+          "fitted_middle_cloth_gap_min_mm": 1.5431346837431192,
+          "fitted_middle_cloth_gap_max_mm": 5.000147968530655,
+          "front_back_armor_gap_max_mm": 5.0002774223685265,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 223,
+            "Male_Peasant_Arms": 16,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.4694676034191754,
+          "original_support_reference_distance_max_mm": 39.729825521318844,
+          "fitted_middle_cloth_gap_min_mm": 1.166834495961666,
+          "fitted_middle_cloth_gap_max_mm": 5.0001684576272964,
+          "front_back_armor_gap_max_mm": 5.000265780836344,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 35,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 4.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.1687218437521694,
+          "original_support_reference_distance_max_mm": 17.361991672383283,
+          "fitted_middle_cloth_gap_min_mm": 1.2584170326590538,
+          "fitted_middle_cloth_gap_max_mm": 5.00014703720808,
+          "front_back_armor_gap_max_mm": 5.000016652047634,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 223,
+            "Male_Peasant_Arms": 16,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.528436388502339,
+          "original_support_reference_distance_max_mm": 43.533497511518995,
+          "fitted_middle_cloth_gap_min_mm": 1.8437424441799521,
+          "fitted_middle_cloth_gap_max_mm": 5.000092089176178,
+          "front_back_armor_gap_max_mm": 5.000065546482801,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 31,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 4.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.1486780126576248,
+          "original_support_reference_distance_max_mm": 17.84472548585213,
+          "fitted_middle_cloth_gap_min_mm": 4.006223753094673,
+          "fitted_middle_cloth_gap_max_mm": 5.0001549534499645,
+          "front_back_armor_gap_max_mm": 5.000386852771044,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 231,
+            "Male_Peasant_Arms": 16,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.586261721633131,
+          "original_support_reference_distance_max_mm": 38.81316911289121,
+          "fitted_middle_cloth_gap_min_mm": 2.4714788887649775,
+          "fitted_middle_cloth_gap_max_mm": 5.0001442432403564,
+          "front_back_armor_gap_max_mm": 5.0003500655293465,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 22,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 5.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.1349933298417194,
+          "original_support_reference_distance_max_mm": 17.273391719649723,
+          "fitted_middle_cloth_gap_min_mm": 3.6990069784224033,
+          "fitted_middle_cloth_gap_max_mm": 5.0001321360468864,
+          "front_back_armor_gap_max_mm": 5.000258330255747,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 243,
+            "Male_Peasant_Arms": 19,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.6465587656476472,
+          "original_support_reference_distance_max_mm": 38.80037522429975,
+          "fitted_middle_cloth_gap_min_mm": 3.060414921492338,
+          "fitted_middle_cloth_gap_max_mm": 5.000135395675898,
+          "front_back_armor_gap_max_mm": 5.000255070626736,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 22,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 5.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.133898710004574,
+          "original_support_reference_distance_max_mm": 16.69699644032358,
+          "fitted_middle_cloth_gap_min_mm": 3.3989830408245325,
+          "fitted_middle_cloth_gap_max_mm": 5.000169388949871,
+          "front_back_armor_gap_max_mm": 5.000135395675898,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 252,
+            "Male_Peasant_Arms": 19,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.69070398509091,
+          "original_support_reference_distance_max_mm": 38.760296546170466,
+          "fitted_middle_cloth_gap_min_mm": 2.415294758975506,
+          "fitted_middle_cloth_gap_max_mm": 5.000174045562744,
+          "front_back_armor_gap_max_mm": 5.000122357159853,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 26,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 6.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.1348390649448985,
+          "original_support_reference_distance_max_mm": 16.12421025468079,
+          "fitted_middle_cloth_gap_min_mm": 3.096094122156501,
+          "fitted_middle_cloth_gap_max_mm": 5.000164266675711,
+          "front_back_armor_gap_max_mm": 5.000184290111065,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 259,
+            "Male_Peasant_Arms": 19,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.736620257872318,
+          "original_support_reference_distance_max_mm": 38.720665724570615,
+          "fitted_middle_cloth_gap_min_mm": 4.031582269817591,
+          "fitted_middle_cloth_gap_max_mm": 5.000103265047073,
+          "front_back_armor_gap_max_mm": 5.000159610062838,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 16,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 6.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.1295663760667851,
+          "original_support_reference_distance_max_mm": 15.668541294787161,
+          "fitted_middle_cloth_gap_min_mm": 2.8287039604038,
+          "fitted_middle_cloth_gap_max_mm": 5.000142380595207,
+          "front_back_armor_gap_max_mm": 5.000086035579443,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 263,
+            "Male_Peasant_Arms": 23,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7679313142306157,
+          "original_support_reference_distance_max_mm": 38.68901007728113,
+          "fitted_middle_cloth_gap_min_mm": 4.85465582460165,
+          "fitted_middle_cloth_gap_max_mm": 5.00011770054698,
+          "front_back_armor_gap_max_mm": 5.000107921659946,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 18,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 7.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.45449544356917,
+          "original_support_reference_distance_max_mm": 15.21485847402345,
+          "fitted_middle_cloth_gap_min_mm": 2.559115644544363,
+          "fitted_middle_cloth_gap_max_mm": 5.00012282282114,
+          "front_back_armor_gap_max_mm": 5.000364501029253,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 267,
+            "Male_Peasant_Arms": 23,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.8000205946174863,
+          "original_support_reference_distance_max_mm": 38.65741332296801,
+          "fitted_middle_cloth_gap_min_mm": 2.6485472917556763,
+          "fitted_middle_cloth_gap_max_mm": 5.0001186318695545,
+          "front_back_armor_gap_max_mm": 5.000315140932798,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 30,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 7.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.0978749201693707,
+          "original_support_reference_distance_max_mm": 14.9574175199566,
+          "fitted_middle_cloth_gap_min_mm": 2.34621437266469,
+          "fitted_middle_cloth_gap_max_mm": 5.000166594982147,
+          "front_back_armor_gap_max_mm": 5.000127945095301,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 265,
+            "Male_Peasant_Arms": 23,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.8092228346457366,
+          "original_support_reference_distance_max_mm": 38.636709484519834,
+          "fitted_middle_cloth_gap_min_mm": 4.6975258737802505,
+          "fitted_middle_cloth_gap_max_mm": 5.000128876417875,
+          "front_back_armor_gap_max_mm": 5.0001442432403564,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 20,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 8.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.0715655800764092,
+          "original_support_reference_distance_max_mm": 14.700726227621361,
+          "fitted_middle_cloth_gap_min_mm": 2.132619731128216,
+          "fitted_middle_cloth_gap_max_mm": 5.00011770054698,
+          "front_back_armor_gap_max_mm": 5.000149831175804,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 265,
+            "Male_Peasant_Arms": 21,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.818955693821191,
+          "original_support_reference_distance_max_mm": 38.61599774888827,
+          "fitted_middle_cloth_gap_min_mm": 4.1186753660440445,
+          "fitted_middle_cloth_gap_max_mm": 5.000131670385599,
+          "front_back_armor_gap_max_mm": 5.000194068998098,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 20,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 8.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 0.9926589250771616,
+          "original_support_reference_distance_max_mm": 14.189182992783811,
+          "fitted_middle_cloth_gap_min_mm": 1.3618499506264925,
+          "fitted_middle_cloth_gap_max_mm": 5.00017823651433,
+          "front_back_armor_gap_max_mm": 5.000346340239048,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 263,
+            "Male_Peasant_Arms": 19,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7736676477478026,
+          "original_support_reference_distance_max_mm": 38.67921824979395,
+          "fitted_middle_cloth_gap_min_mm": 4.813800100237131,
+          "fitted_middle_cloth_gap_max_mm": 5.000175442546606,
+          "front_back_armor_gap_max_mm": 5.000261124223471,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 20,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 9.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 0.9235635442505272,
+          "original_support_reference_distance_max_mm": 14.702385663260072,
+          "fitted_middle_cloth_gap_min_mm": 0.609521463047713,
+          "fitted_middle_cloth_gap_max_mm": 5.000149831175804,
+          "front_back_armor_gap_max_mm": 5.000037606805563,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 274,
+            "Male_Peasant_Arms": 19,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.736587898444857,
+          "original_support_reference_distance_max_mm": 38.74559466677579,
+          "fitted_middle_cloth_gap_min_mm": 2.5128494016826153,
+          "fitted_middle_cloth_gap_max_mm": 5.0001624040305614,
+          "front_back_armor_gap_max_mm": 5.000067409127951,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 28,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 9.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 0.8664620584574614,
+          "original_support_reference_distance_max_mm": 15.167550058785173,
+          "fitted_middle_cloth_gap_min_mm": 2.6569354813545942,
+          "fitted_middle_cloth_gap_max_mm": 5.000171717256308,
+          "front_back_armor_gap_max_mm": 5.000181496143341,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 275,
+            "Male_Peasant_Arms": 27,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.6867883872895395,
+          "original_support_reference_distance_max_mm": 38.92359380843172,
+          "fitted_middle_cloth_gap_min_mm": 2.177857793867588,
+          "fitted_middle_cloth_gap_max_mm": 5.000159610062838,
+          "front_back_armor_gap_max_mm": 5.0001563504338264,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 26,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 10.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 0.8380838755733532,
+          "original_support_reference_distance_max_mm": 14.943530614992588,
+          "fitted_middle_cloth_gap_min_mm": 1.1044335551559925,
+          "fitted_middle_cloth_gap_max_mm": 5.000133533030748,
+          "front_back_armor_gap_max_mm": 5.000200122594833,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 274,
+            "Male_Peasant_Arms": 25,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.6609639692831313,
+          "original_support_reference_distance_max_mm": 38.98523748467483,
+          "fitted_middle_cloth_gap_min_mm": 1.9502489594742656,
+          "fitted_middle_cloth_gap_max_mm": 5.0001381896436214,
+          "front_back_armor_gap_max_mm": 5.00019546598196,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 26,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 10.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 0.8616374184720056,
+          "original_support_reference_distance_max_mm": 15.424243234924681,
+          "fitted_middle_cloth_gap_min_mm": 1.0372725082561374,
+          "fitted_middle_cloth_gap_max_mm": 5.000182427465916,
+          "front_back_armor_gap_max_mm": 5.000365432351828,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 268,
+            "Male_Peasant_Arms": 25,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.6042216820263824,
+          "original_support_reference_distance_max_mm": 39.09003106661344,
+          "fitted_middle_cloth_gap_min_mm": 1.962617039680481,
+          "fitted_middle_cloth_gap_max_mm": 5.0001745112240314,
+          "front_back_armor_gap_max_mm": 5.000270437449217,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 22,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 11.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 0.8951860848578663,
+          "original_support_reference_distance_max_mm": 15.256881117746214,
+          "fitted_middle_cloth_gap_min_mm": 0.9866282343864441,
+          "fitted_middle_cloth_gap_max_mm": 5.000101402401924,
+          "front_back_armor_gap_max_mm": 5.000056698918343,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 259,
+            "Male_Peasant_Arms": 25,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.493758363707465,
+          "original_support_reference_distance_max_mm": 41.553149742354485,
+          "fitted_middle_cloth_gap_min_mm": 1.1557734105736017,
+          "fitted_middle_cloth_gap_max_mm": 5.000094883143902,
+          "front_back_armor_gap_max_mm": 5.000091623514891,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 31,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 11.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 0.9609544943964712,
+          "original_support_reference_distance_max_mm": 13.914104485200781,
+          "fitted_middle_cloth_gap_min_mm": 1.4091887278482318,
+          "fitted_middle_cloth_gap_max_mm": 5.000169388949871,
+          "front_back_armor_gap_max_mm": 5.000104196369648,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 253,
+            "Male_Peasant_Arms": 25,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.4202331131400863,
+          "original_support_reference_distance_max_mm": 39.23285954586889,
+          "fitted_middle_cloth_gap_min_mm": 0.523769180290401,
+          "fitted_middle_cloth_gap_max_mm": 5.000086035579443,
+          "front_back_armor_gap_max_mm": 5.000193137675524,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 37,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 12.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.0341783768171036,
+          "original_support_reference_distance_max_mm": 13.627322575576498,
+          "fitted_middle_cloth_gap_min_mm": 1.8325763521715999,
+          "fitted_middle_cloth_gap_max_mm": 5.0001428462564945,
+          "front_back_armor_gap_max_mm": 5.00026810914278,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 252,
+            "Male_Peasant_Arms": 26,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.3511888463102335,
+          "original_support_reference_distance_max_mm": 39.26715465002224,
+          "fitted_middle_cloth_gap_min_mm": 0.1170067916973494,
+          "fitted_middle_cloth_gap_max_mm": 5.000159610062838,
+          "front_back_armor_gap_max_mm": 5.000377539545298,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 43,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 12.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.138268744888134,
+          "original_support_reference_distance_max_mm": 14.805736111637726,
+          "fitted_middle_cloth_gap_min_mm": 2.564608119428158,
+          "fitted_middle_cloth_gap_max_mm": 5.0001549534499645,
+          "front_back_armor_gap_max_mm": 5.000212229788303,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 240,
+            "Male_Peasant_Arms": 22,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.317221953285626,
+          "original_support_reference_distance_max_mm": 39.24518903354515,
+          "fitted_middle_cloth_gap_min_mm": 0.5278247408568859,
+          "fitted_middle_cloth_gap_max_mm": 5.000189878046513,
+          "front_back_armor_gap_max_mm": 5.0002713687717915,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 53,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 13.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.2591963947793567,
+          "original_support_reference_distance_max_mm": 15.998050700226404,
+          "fitted_middle_cloth_gap_min_mm": 3.3496711403131485,
+          "fitted_middle_cloth_gap_max_mm": 5.0001563504338264,
+          "front_back_armor_gap_max_mm": 5.0001549534499645,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 235,
+            "Male_Peasant_Arms": 11,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.253610171199483,
+          "original_support_reference_distance_max_mm": 41.99364588250981,
+          "fitted_middle_cloth_gap_min_mm": 0.9329929598607123,
+          "fitted_middle_cloth_gap_max_mm": 5.000165663659573,
+          "front_back_armor_gap_max_mm": 5.000147502869368,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 64,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 13.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.3913082877324034,
+          "original_support_reference_distance_max_mm": 16.481375807383174,
+          "fitted_middle_cloth_gap_min_mm": 4.169291350990534,
+          "fitted_middle_cloth_gap_max_mm": 5.000157281756401,
+          "front_back_armor_gap_max_mm": 4.9999975599348545,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 230,
+            "Male_Peasant_Arms": 11,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.213251419903262,
+          "original_support_reference_distance_max_mm": 41.43299187283934,
+          "fitted_middle_cloth_gap_min_mm": 0.96460513304919,
+          "fitted_middle_cloth_gap_max_mm": 5.000147968530655,
+          "front_back_armor_gap_max_mm": 5.000026896595955,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 72,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 14.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.9306364559832836,
+          "original_support_reference_distance_max_mm": 16.1993169777184,
+          "fitted_middle_cloth_gap_min_mm": 1.9241697154939175,
+          "fitted_middle_cloth_gap_max_mm": 5.000115837901831,
+          "front_back_armor_gap_max_mm": 5.000231321901083,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 219,
+            "Male_Peasant_Arms": 14,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.173658849780678,
+          "original_support_reference_distance_max_mm": 40.27317384657597,
+          "fitted_middle_cloth_gap_min_mm": 0.6929718074388802,
+          "fitted_middle_cloth_gap_max_mm": 5.0000944174826145,
+          "front_back_armor_gap_max_mm": 5.00020757317543,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 74,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 14.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.6526542011416046,
+          "original_support_reference_distance_max_mm": 15.423565237322979,
+          "fitted_middle_cloth_gap_min_mm": 2.3223108146339655,
+          "fitted_middle_cloth_gap_max_mm": 5.000167991966009,
+          "front_back_armor_gap_max_mm": 5.000223871320486,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 221,
+            "Male_Peasant_Arms": 6,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.150997033853788,
+          "original_support_reference_distance_max_mm": 40.05464935168386,
+          "fitted_middle_cloth_gap_min_mm": 0.658768170978874,
+          "fitted_middle_cloth_gap_max_mm": 5.000146571546793,
+          "front_back_armor_gap_max_mm": 5.000326782464981,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 74,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 15.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.7748901662107899,
+          "original_support_reference_distance_max_mm": 14.91423428610688,
+          "fitted_middle_cloth_gap_min_mm": 2.490780083462596,
+          "fitted_middle_cloth_gap_max_mm": 5.0001549534499645,
+          "front_back_armor_gap_max_mm": 5.000278819352388,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 214,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.128259842321808,
+          "original_support_reference_distance_max_mm": 39.26238165664774,
+          "fitted_middle_cloth_gap_min_mm": 0.6246537086553872,
+          "fitted_middle_cloth_gap_max_mm": 5.000177305191755,
+          "front_back_armor_gap_max_mm": 5.0001624040305614,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 76,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "run",
+      "phase": 15.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8335829574014209,
+          "original_support_reference_distance_max_mm": 15.298048892173059,
+          "fitted_middle_cloth_gap_min_mm": 2.6352591812610626,
+          "fitted_middle_cloth_gap_max_mm": 5.0001624040305614,
+          "front_back_armor_gap_max_mm": 5.000108387321234,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 214,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.125798725871069,
+          "original_support_reference_distance_max_mm": 39.198632535717195,
+          "fitted_middle_cloth_gap_min_mm": 0.6373940850608051,
+          "fitted_middle_cloth_gap_max_mm": 5.00015402212739,
+          "front_back_armor_gap_max_mm": 5.000206176191568,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 74,
+            "Male_Peasant_Arms": 8,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 0.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.2345407669299107,
+          "original_support_reference_distance_max_mm": 25.451079540353785,
+          "fitted_middle_cloth_gap_min_mm": 4.707952495664358,
+          "fitted_middle_cloth_gap_max_mm": 5.000125616788864,
+          "front_back_armor_gap_max_mm": 5.000131204724312,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.8940459956830422,
+          "original_support_reference_distance_max_mm": 37.54816013623756,
+          "fitted_middle_cloth_gap_min_mm": 4.999879281967878,
+          "fitted_middle_cloth_gap_max_mm": 5.00011770054698,
+          "front_back_armor_gap_max_mm": 5.00006228685379,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 4,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 0.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.6446189188598135,
+          "original_support_reference_distance_max_mm": 25.440874289987697,
+          "fitted_middle_cloth_gap_min_mm": 4.999839700758457,
+          "fitted_middle_cloth_gap_max_mm": 5.000189412385225,
+          "front_back_armor_gap_max_mm": 5.000190809369087,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.904350248587575,
+          "original_support_reference_distance_max_mm": 37.65957213427598,
+          "fitted_middle_cloth_gap_min_mm": 4.99986857175827,
+          "fitted_middle_cloth_gap_max_mm": 5.000146105885506,
+          "front_back_armor_gap_max_mm": 5.000169854611158,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 4,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 1.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.638968260115163,
+          "original_support_reference_distance_max_mm": 25.430751492294824,
+          "fitted_middle_cloth_gap_min_mm": 4.70826355740428,
+          "fitted_middle_cloth_gap_max_mm": 5.000171717256308,
+          "front_back_armor_gap_max_mm": 5.0001624040305614,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.92315043375568,
+          "original_support_reference_distance_max_mm": 37.771291000246094,
+          "fitted_middle_cloth_gap_min_mm": 4.999901633709669,
+          "fitted_middle_cloth_gap_max_mm": 5.00008137896657,
+          "front_back_armor_gap_max_mm": 5.000149831175804,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 4,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 1.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.6330655733879476,
+          "original_support_reference_distance_max_mm": 24.987622580997915,
+          "fitted_middle_cloth_gap_min_mm": 4.705347120761871,
+          "fitted_middle_cloth_gap_max_mm": 5.000131670385599,
+          "front_back_armor_gap_max_mm": 5.000272300094366,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.9576588039629774,
+          "original_support_reference_distance_max_mm": 37.89660009806903,
+          "fitted_middle_cloth_gap_min_mm": 4.999891854822636,
+          "fitted_middle_cloth_gap_max_mm": 5.0001004710793495,
+          "front_back_armor_gap_max_mm": 5.000228062272072,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 8,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 2.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.627463807580563,
+          "original_support_reference_distance_max_mm": 24.546306046650432,
+          "fitted_middle_cloth_gap_min_mm": 4.702332429587841,
+          "fitted_middle_cloth_gap_max_mm": 5.000155884772539,
+          "front_back_armor_gap_max_mm": 5.000078119337559,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.9971285881312524,
+          "original_support_reference_distance_max_mm": 38.022161962120705,
+          "fitted_middle_cloth_gap_min_mm": 4.999903496354818,
+          "fitted_middle_cloth_gap_max_mm": 5.00015914440155,
+          "front_back_armor_gap_max_mm": 5.000304896384478,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 8,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 2.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.595288991317447,
+          "original_support_reference_distance_max_mm": 23.705927970510235,
+          "fitted_middle_cloth_gap_min_mm": 4.999874159693718,
+          "fitted_middle_cloth_gap_max_mm": 5.000174045562744,
+          "front_back_armor_gap_max_mm": 5.000223405659199,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.05197160745297,
+          "original_support_reference_distance_max_mm": 38.1869024390262,
+          "fitted_middle_cloth_gap_min_mm": 4.999913740903139,
+          "fitted_middle_cloth_gap_max_mm": 5.000188481062651,
+          "front_back_armor_gap_max_mm": 5.000161938369274,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 8,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 3.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.0067526742330117,
+          "original_support_reference_distance_max_mm": 22.873767127266408,
+          "fitted_middle_cloth_gap_min_mm": 4.999854601919651,
+          "fitted_middle_cloth_gap_max_mm": 5.00017823651433,
+          "front_back_armor_gap_max_mm": 5.000127013772726,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.110348423791172,
+          "original_support_reference_distance_max_mm": 38.362950607038655,
+          "fitted_middle_cloth_gap_min_mm": 4.999921191483736,
+          "fitted_middle_cloth_gap_max_mm": 5.000115372240543,
+          "front_back_armor_gap_max_mm": 5.000140517950058,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 10,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 3.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.960830699439651,
+          "original_support_reference_distance_max_mm": 21.852939195287878,
+          "fitted_middle_cloth_gap_min_mm": 4.999822936952114,
+          "fitted_middle_cloth_gap_max_mm": 5.00018335878849,
+          "front_back_armor_gap_max_mm": 5.0001563504338264,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 27,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.5078788521521327,
+          "original_support_reference_distance_max_mm": 38.54323134000034,
+          "fitted_middle_cloth_gap_min_mm": 4.999925382435322,
+          "fitted_middle_cloth_gap_max_mm": 5.000148434191942,
+          "front_back_armor_gap_max_mm": 5.000161472707987,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 10,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 4.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.9219748169571926,
+          "original_support_reference_distance_max_mm": 20.511306835040187,
+          "fitted_middle_cloth_gap_min_mm": 4.999852739274502,
+          "fitted_middle_cloth_gap_max_mm": 5.00014703720808,
+          "front_back_armor_gap_max_mm": 5.0002196803689,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.4280181943435535,
+          "original_support_reference_distance_max_mm": 38.72430821420336,
+          "fitted_middle_cloth_gap_min_mm": 4.999842960387468,
+          "fitted_middle_cloth_gap_max_mm": 5.0001745112240314,
+          "front_back_armor_gap_max_mm": 5.000217817723751,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 12,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 4.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.1916050503926767,
+          "original_support_reference_distance_max_mm": 19.337753845543123,
+          "fitted_middle_cloth_gap_min_mm": 4.979091230779886,
+          "fitted_middle_cloth_gap_max_mm": 5.000163801014423,
+          "front_back_armor_gap_max_mm": 5.000108852982521,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.4646860308306975,
+          "original_support_reference_distance_max_mm": 38.8880210658437,
+          "fitted_middle_cloth_gap_min_mm": 4.999876953661442,
+          "fitted_middle_cloth_gap_max_mm": 5.000145174562931,
+          "front_back_armor_gap_max_mm": 5.000078584998846,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 12,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 5.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8903273595647831,
+          "original_support_reference_distance_max_mm": 18.175977294012384,
+          "fitted_middle_cloth_gap_min_mm": 4.938918631523848,
+          "fitted_middle_cloth_gap_max_mm": 5.000155884772539,
+          "front_back_armor_gap_max_mm": 5.000213626772165,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.5893347887997644,
+          "original_support_reference_distance_max_mm": 39.052275825104715,
+          "fitted_middle_cloth_gap_min_mm": 4.99989977106452,
+          "fitted_middle_cloth_gap_max_mm": 5.000075791031122,
+          "front_back_armor_gap_max_mm": 5.000201985239983,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 14,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 5.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.88370957067498,
+          "original_support_reference_distance_max_mm": 17.110950158882748,
+          "fitted_middle_cloth_gap_min_mm": 4.889224655926228,
+          "fitted_middle_cloth_gap_max_mm": 5.0001549534499645,
+          "front_back_armor_gap_max_mm": 5.000099074095488,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 35,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.5603941381272417,
+          "original_support_reference_distance_max_mm": 39.18448313364688,
+          "fitted_middle_cloth_gap_min_mm": 4.999849945306778,
+          "fitted_middle_cloth_gap_max_mm": 5.000123288482428,
+          "front_back_armor_gap_max_mm": 5.000188946723938,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 14,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 6.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8823182322358127,
+          "original_support_reference_distance_max_mm": 15.977888897352708,
+          "fitted_middle_cloth_gap_min_mm": 4.82945516705513,
+          "fitted_middle_cloth_gap_max_mm": 5.0001563504338264,
+          "front_back_armor_gap_max_mm": 5.000210367143154,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 35,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.617788618385115,
+          "original_support_reference_distance_max_mm": 39.31744956105588,
+          "fitted_middle_cloth_gap_min_mm": 4.999890923500061,
+          "fitted_middle_cloth_gap_max_mm": 5.000129342079163,
+          "front_back_armor_gap_max_mm": 5.0002350471913815,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 14,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 6.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.9107078237368678,
+          "original_support_reference_distance_max_mm": 15.090450862492016,
+          "fitted_middle_cloth_gap_min_mm": 4.767196252942085,
+          "fitted_middle_cloth_gap_max_mm": 5.000188015401363,
+          "front_back_armor_gap_max_mm": 5.000034347176552,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 36,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.666058127699044,
+          "original_support_reference_distance_max_mm": 39.40114234001335,
+          "fitted_middle_cloth_gap_min_mm": 4.999874625355005,
+          "fitted_middle_cloth_gap_max_mm": 5.000082775950432,
+          "front_back_armor_gap_max_mm": 5.000080913305283,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 14,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 7.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8592001566527683,
+          "original_support_reference_distance_max_mm": 15.436096832267232,
+          "fitted_middle_cloth_gap_min_mm": 4.713329952210188,
+          "fitted_middle_cloth_gap_max_mm": 5.000184290111065,
+          "front_back_armor_gap_max_mm": 5.000111181288958,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 36,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7164232920764793,
+          "original_support_reference_distance_max_mm": 39.485545032576354,
+          "fitted_middle_cloth_gap_min_mm": 4.999853670597076,
+          "fitted_middle_cloth_gap_max_mm": 5.000101868063211,
+          "front_back_armor_gap_max_mm": 5.000165197998285,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 19,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 7.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8228326728785604,
+          "original_support_reference_distance_max_mm": 15.044100227482298,
+          "fitted_middle_cloth_gap_min_mm": 4.676619078963995,
+          "fitted_middle_cloth_gap_max_mm": 5.000145640224218,
+          "front_back_armor_gap_max_mm": 5.000293720513582,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 36,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7409868237554282,
+          "original_support_reference_distance_max_mm": 39.51138892460528,
+          "fitted_middle_cloth_gap_min_mm": 4.999927710741758,
+          "fitted_middle_cloth_gap_max_mm": 5.000144708901644,
+          "front_back_armor_gap_max_mm": 5.000309552997351,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 19,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 8.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.795706469168583,
+          "original_support_reference_distance_max_mm": 14.653340217081228,
+          "fitted_middle_cloth_gap_min_mm": 4.635180346667767,
+          "fitted_middle_cloth_gap_max_mm": 5.000175442546606,
+          "front_back_armor_gap_max_mm": 5.000118166208267,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 40,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.8826243138057293,
+          "original_support_reference_distance_max_mm": 39.537748681200995,
+          "fitted_middle_cloth_gap_min_mm": 4.999906290322542,
+          "fitted_middle_cloth_gap_max_mm": 5.0001065246760845,
+          "front_back_armor_gap_max_mm": 5.000181496143341,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 19,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 8.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.7816906837663895,
+          "original_support_reference_distance_max_mm": 13.461647773034974,
+          "fitted_middle_cloth_gap_min_mm": 4.619214683771133,
+          "fitted_middle_cloth_gap_max_mm": 5.000178702175617,
+          "front_back_armor_gap_max_mm": 5.000097677111626,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 40,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7615416077228425,
+          "original_support_reference_distance_max_mm": 39.57026073306737,
+          "fitted_middle_cloth_gap_min_mm": 4.999873228371143,
+          "fitted_middle_cloth_gap_max_mm": 5.0000883638858795,
+          "front_back_armor_gap_max_mm": 5.000108852982521,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 19,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 9.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.6924573818499442,
+          "original_support_reference_distance_max_mm": 14.457045712556138,
+          "fitted_middle_cloth_gap_min_mm": 4.602172411978245,
+          "fitted_middle_cloth_gap_max_mm": 5.000147968530655,
+          "front_back_armor_gap_max_mm": 5.000240635126829,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 44,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.758213298363483,
+          "original_support_reference_distance_max_mm": 39.487933661002195,
+          "fitted_middle_cloth_gap_min_mm": 4.9998643808066845,
+          "fitted_middle_cloth_gap_max_mm": 5.0001610070466995,
+          "front_back_armor_gap_max_mm": 5.000228527933359,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 19,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 9.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.648103829369235,
+          "original_support_reference_distance_max_mm": 14.854267766756363,
+          "fitted_middle_cloth_gap_min_mm": 4.640856292098761,
+          "fitted_middle_cloth_gap_max_mm": 5.000109784305096,
+          "front_back_armor_gap_max_mm": 5.000072531402111,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 40,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7322843644738004,
+          "original_support_reference_distance_max_mm": 39.35144130359582,
+          "fitted_middle_cloth_gap_min_mm": 4.999878816306591,
+          "fitted_middle_cloth_gap_max_mm": 5.00015402212739,
+          "front_back_armor_gap_max_mm": 5.000077653676271,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 19,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 10.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.6089460292211255,
+          "original_support_reference_distance_max_mm": 15.252664499193898,
+          "fitted_middle_cloth_gap_min_mm": 4.675152711570263,
+          "fitted_middle_cloth_gap_max_mm": 5.000143777579069,
+          "front_back_armor_gap_max_mm": 5.0002397038042545,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 36,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7088504123542734,
+          "original_support_reference_distance_max_mm": 39.21357339316823,
+          "fitted_middle_cloth_gap_min_mm": 4.999814555048943,
+          "fitted_middle_cloth_gap_max_mm": 5.000076722353697,
+          "front_back_armor_gap_max_mm": 5.0001731142401695,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 14,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 10.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.59559703191076,
+          "original_support_reference_distance_max_mm": 18.07733687174504,
+          "fitted_middle_cloth_gap_min_mm": 4.6568335965275764,
+          "fitted_middle_cloth_gap_max_mm": 5.0001903437078,
+          "front_back_armor_gap_max_mm": 5.000002682209015,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 34,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.6842404619955,
+          "original_support_reference_distance_max_mm": 39.02270841722153,
+          "fitted_middle_cloth_gap_min_mm": 4.999757278710604,
+          "fitted_middle_cloth_gap_max_mm": 5.000115837901831,
+          "front_back_armor_gap_max_mm": 4.999998956918716,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 14,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 11.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.5934907774301823,
+          "original_support_reference_distance_max_mm": 17.60708597069633,
+          "fitted_middle_cloth_gap_min_mm": 4.858348518610001,
+          "fitted_middle_cloth_gap_max_mm": 5.0001502968370914,
+          "front_back_armor_gap_max_mm": 5.000096280127764,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 35,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.80618072061871,
+          "original_support_reference_distance_max_mm": 38.84979739619534,
+          "fitted_middle_cloth_gap_min_mm": 4.989575129002333,
+          "fitted_middle_cloth_gap_max_mm": 5.0000944174826145,
+          "front_back_armor_gap_max_mm": 5.000105127692223,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 14,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 11.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.6257964671023237,
+          "original_support_reference_distance_max_mm": 18.95158609446011,
+          "fitted_middle_cloth_gap_min_mm": 4.933102522045374,
+          "fitted_middle_cloth_gap_max_mm": 5.0001731142401695,
+          "front_back_armor_gap_max_mm": 5.000264383852482,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.7883262702801117,
+          "original_support_reference_distance_max_mm": 38.63651615287296,
+          "fitted_middle_cloth_gap_min_mm": 4.984797444194555,
+          "fitted_middle_cloth_gap_max_mm": 5.000086035579443,
+          "front_back_armor_gap_max_mm": 5.000305362045765,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 12,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 12.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.6698468278852434,
+          "original_support_reference_distance_max_mm": 20.345277586323007,
+          "fitted_middle_cloth_gap_min_mm": 4.989485256373882,
+          "fitted_middle_cloth_gap_max_mm": 5.00017125159502,
+          "front_back_armor_gap_max_mm": 5.0001065246760845,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.658515164826696,
+          "original_support_reference_distance_max_mm": 38.42383556435534,
+          "fitted_middle_cloth_gap_min_mm": 4.980320110917091,
+          "fitted_middle_cloth_gap_max_mm": 5.0001610070466995,
+          "front_back_armor_gap_max_mm": 5.00011071562767,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 12,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 12.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.7388226861902525,
+          "original_support_reference_distance_max_mm": 21.220527010647462,
+          "fitted_middle_cloth_gap_min_mm": 4.9998401664197445,
+          "fitted_middle_cloth_gap_max_mm": 5.000156816095114,
+          "front_back_armor_gap_max_mm": 5.0001973286271095,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 27,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.6680786920991464,
+          "original_support_reference_distance_max_mm": 38.20617628259026,
+          "fitted_middle_cloth_gap_min_mm": 4.983390681445599,
+          "fitted_middle_cloth_gap_max_mm": 5.000113043934107,
+          "front_back_armor_gap_max_mm": 5.0001912750303745,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 12,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 13.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.816085023686684,
+          "original_support_reference_distance_max_mm": 22.274126110409078,
+          "fitted_middle_cloth_gap_min_mm": 4.596405662596226,
+          "fitted_middle_cloth_gap_max_mm": 5.000073462724686,
+          "front_back_armor_gap_max_mm": 5.000206641852856,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.6801979260845945,
+          "original_support_reference_distance_max_mm": 37.989665316654005,
+          "fitted_middle_cloth_gap_min_mm": 4.987107589840889,
+          "fitted_middle_cloth_gap_max_mm": 5.000095814466476,
+          "front_back_armor_gap_max_mm": 5.000316072255373,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 12,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 13.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.8984013748953843,
+          "original_support_reference_distance_max_mm": 23.089307464412204,
+          "fitted_middle_cloth_gap_min_mm": 4.99983923509717,
+          "fitted_middle_cloth_gap_max_mm": 5.000132601708174,
+          "front_back_armor_gap_max_mm": 5.000181496143341,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 29,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.0081668215550974,
+          "original_support_reference_distance_max_mm": 37.811701145312774,
+          "fitted_middle_cloth_gap_min_mm": 4.996507428586483,
+          "fitted_middle_cloth_gap_max_mm": 5.000145640224218,
+          "front_back_armor_gap_max_mm": 5.000170785933733,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 10,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 14.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 1.9852533056482864,
+          "original_support_reference_distance_max_mm": 24.03273900305447,
+          "fitted_middle_cloth_gap_min_mm": 4.999843426048756,
+          "fitted_middle_cloth_gap_max_mm": 5.000163335353136,
+          "front_back_armor_gap_max_mm": 5.000137258321047,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 25,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.9745396198525247,
+          "original_support_reference_distance_max_mm": 37.642687732963815,
+          "fitted_middle_cloth_gap_min_mm": 4.99990489333868,
+          "fitted_middle_cloth_gap_max_mm": 5.00006228685379,
+          "front_back_armor_gap_max_mm": 5.000077188014984,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 8,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 14.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.0573066040330756,
+          "original_support_reference_distance_max_mm": 24.405061060768958,
+          "fitted_middle_cloth_gap_min_mm": 4.999873694032431,
+          "fitted_middle_cloth_gap_max_mm": 5.0001381896436214,
+          "front_back_armor_gap_max_mm": 5.000098142772913,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.9488587685826173,
+          "original_support_reference_distance_max_mm": 37.55077418947481,
+          "fitted_middle_cloth_gap_min_mm": 4.9998825415968895,
+          "fitted_middle_cloth_gap_max_mm": 5.00011071562767,
+          "front_back_armor_gap_max_mm": 5.000152625143528,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 8,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 15.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.131230899947065,
+          "original_support_reference_distance_max_mm": 24.979668976380623,
+          "fitted_middle_cloth_gap_min_mm": 4.999842960387468,
+          "fitted_middle_cloth_gap_max_mm": 5.0000986084342,
+          "front_back_armor_gap_max_mm": 5.000133998692036,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.9236597279726189,
+          "original_support_reference_distance_max_mm": 37.48748536792687,
+          "fitted_middle_cloth_gap_min_mm": 4.999909549951553,
+          "fitted_middle_cloth_gap_max_mm": 5.000077653676271,
+          "front_back_armor_gap_max_mm": 5.000114906579256,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 8,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 15.5,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 2.181924637031091,
+          "original_support_reference_distance_max_mm": 25.215065677522713,
+          "fitted_middle_cloth_gap_min_mm": 4.999823868274689,
+          "fitted_middle_cloth_gap_max_mm": 5.000115837901831,
+          "front_back_armor_gap_max_mm": 5.000186152756214,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 23,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 1.9071853985078409,
+          "original_support_reference_distance_max_mm": 37.51724632852016,
+          "fitted_middle_cloth_gap_min_mm": 4.999921191483736,
+          "fitted_middle_cloth_gap_max_mm": 5.00012980774045,
+          "front_back_armor_gap_max_mm": 5.000222008675337,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 4,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    },
+    {
+      "action": "rest",
+      "phase": 20.0,
+      "shoulders": {
+        "Hoplite_Shoulder_Cover_L": {
+          "original_support_reference_distance_min_mm": 4.9998953211208494,
+          "original_support_reference_distance_max_mm": 33.45545349068181,
+          "fitted_middle_cloth_gap_min_mm": 3.2699357252568007,
+          "fitted_middle_cloth_gap_max_mm": 5.000090226531029,
+          "front_back_armor_gap_max_mm": 5.000142380595207,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 46,
+            "Male_Peasant_Arms": 0,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        },
+        "Hoplite_Shoulder_Cover_R": {
+          "original_support_reference_distance_min_mm": 2.9062083456028827,
+          "original_support_reference_distance_max_mm": 43.410248987782474,
+          "fitted_middle_cloth_gap_min_mm": 1.1992347426712513,
+          "fitted_middle_cloth_gap_max_mm": 5.000074859708548,
+          "front_back_armor_gap_max_mm": 5.00014191493392,
+          "triangle_pairs": {
+            "Male_Peasant_Body": 229,
+            "Male_Peasant_Arms": 60,
+            "Byzantine_Fitted_Helmet": 0,
+            "Byzantine_Left_Forearm_Shield": 0,
+            "Shield_Leather_Forearm_Band": 0,
+            "Shield_Band_upper_Rivet": 0,
+            "Shield_Band_lower_Rivet": 0
+          }
+        }
+      }
+    }
+  ],
+  "coverage": "65 discrete poses: 16 run/walk plus cyclic halfway, rest20 with keyed shield. New shoulder/support distance and triangle crossings only; not a continuous or all-animation clearance certificate. Author appearance verdict pending."
+}

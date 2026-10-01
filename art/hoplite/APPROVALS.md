@@ -21,7 +21,7 @@ Keep gameplay integration and missing actions separate from art approval.
 | Optional black beard / random variety | [Beard round 1](review/beard_round1_2026-09-30/changes.md), source/package `c88dde5`. Author, 2026-09-30: **"That looks good, we'll have them randomly have a beard"**. | **Black beard and bearded/clean-shaven random variation approved**. | Fixed saved appearance per soldier; precise frequency not specified. Final dual art sets and runtime selection/save-load wiring remain open. |
 | Convex fitted helmet | [Helmet round 2](review/helmet_shape_round2_2026-09-30/changes.md), source/package `7295f87`. Author, 2026-09-30: **"That's good"**. | **Approved** curved crown and closer fit. Round 1 remains superseded. | Carry this shape into both final appearance variants. The subsequent collar-patch question is separate. |
 | Front collar patch removal | `collar_removal_candidate/hoplite_no_throat_bib.blend`, source/package `5a15b75`. Author, 2026-10-01: **"Remove it"**, followed by **"That's good"**. | **Approved** removal of the separate `Byzantine_Mail_Gorget`; helmet mail remains. | Carry into subsequent costume candidates. |
-| Original torso restored | `torso_restore_candidate/hoplite_original_torso_restored.blend`, `0099b39`; author requests pre-donor torso, then **"Great"** (2026-10-01). | **Restoration approved**; quilted cuirass/tunic/belt, shortened mail and current wrist retained. | Shoulder leather straps requested, then **ON HOLD** while checking Quaternius chest armor; no new strap geometry. |
+| Original torso restored | `torso_restore_candidate/hoplite_original_torso_restored.blend`, `0099b39`; author requests pre-donor torso, then **"Great"** (2026-10-01). | **Restoration approved**; quilted cuirass/tunic/belt, shortened mail and current wrist retained. | Narrow shoulder straps held; Knight option declined. Basic shoulder-cover and rounded-buckle review now pending; restoration approval retained. |
 
 Historical baseline acceptance also covers the installed size, smaller chest
 arrow and alert facing ([CURRENT_STATUS](../../CURRENT_STATUS.md), Hoplite
@@ -33,6 +33,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 
 | Item | Status |
 |---|---|
+| Shoulder coverage / buckle corners | Author keeps original torso and declines Knight armor; requests basic shoulder parts wrapping chest to back, plus rounded buckle (2026-10-01). `shoulder_cover_candidate/hoplite_shoulder_cover.blend`, [preview](review/shoulder_cover_2026-10-01/changes.md). **New appearance/fit verdict pending.** All existing geometry except buckle frame and all motion data retained. 65 sampled poses: armor anchors <=5.001 mm; no new shoulder/helmet/shield contacts; cloth/arm seam contacts remain. |
 | Shovel / carried dirt brightness | Author, 2026-09-30: "The only issue I recall is the shovel and dirt was a bit too bright". Reduce their apparent brightness in a separate material/render pass; dig/fill motions stay approved. No colour correction or new verdict yet. |
 | Smoother/slower melee candidate | B5 work remains unfinished; the existing installed attacks are approved. |
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |

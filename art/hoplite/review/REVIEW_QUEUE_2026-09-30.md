@@ -8,8 +8,11 @@ path. Present one action, wait for its verdict, make any directed corrections,
 then proceed. No full sprite build or game install during this review.
 
 Latest direction, 2026-10-01: restoration (`0099b39`) accepted with "Great".
-Leather shoulder straps are **ON HOLD** at the author's request. Inspect Quaternius
-chest armor options first; no new strap mesh and no outfit change yet.
+Author declines Knight armor and keeps the torso; current review is basic shoulder
+covers joining its front/back plus rounded buckle corners:
+`../shoulder_cover_candidate/hoplite_shoulder_cover.blend`,
+`shoulder_cover_2026-10-01/`. New parts/fit pending; earlier motion approvals kept.
+The narrow strap prototype is superseded; no full atlas/install.
 
 The [approval ledger](../APPROVALS.md) is authoritative. Keep motion greenlights
 when refreshing the look; pending appearance media does not reset them.

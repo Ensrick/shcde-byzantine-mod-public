@@ -1,0 +1,7944 @@
+{
+  "object": "Hoplite_CC0_Black_Beard",
+  "variant": "black_beard",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\torso_restore_candidate\\hoplite_original_torso_restored.blend",
+  "source_sha256": "dcf0370765772901ef349f2ddd3e88978d0691aba3db5bc86e441c315baa8ad9",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shoulder_cover_candidate\\hoplite_shoulder_cover.blend",
+  "candidate_sha256": "4a0c7b61ff08b66e70bc123253a56b4f642afd04cf0f8e883b64af6846fdbc64",
+  "protected_object_sha256": "6a258544a78a4b0f082fbe1f573788aaa53453a9f66ba148769e787f1d9c6806",
+  "buckle": {
+    "outer_corner_radius_before_m": 0.007,
+    "outer_corner_radius_after_m": 0.015,
+    "inner_corner_radius_before_m": 0.004,
+    "inner_corner_radius_after_m": 0.009,
+    "affine_fit_max_error_m": 1.412237091713564e-07,
+    "changed_frame_vertex_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+    ],
+    "pin_vertex_ids_unchanged": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87
+    ],
+    "affine_source_to_current": [
+      [
+        1.0000000018348365,
+        2.2738907923671708e-05,
+        4.408473106525756e-05
+      ],
+      [
+        -2.306034514557536e-05,
+        0.9999880296526485,
+        0.004390718263030058
+      ],
+      [
+        -4.894886092400771e-05,
+        -0.004879729526184873,
+        0.8999891839534699
+      ],
+      [
+        5.754922955958489e-05,
+        0.005747282037370072,
+        2.976375607149917e-05
+      ]
+    ]
+  },
+  "shoulders": [
+    {
+      "object": "Hoplite_Shoulder_Cover_L",
+      "vertices": 594,
+      "faces": 592,
+      "rows": 33,
+      "columns": 9,
+      "bottom_surface_gap_m": 0.005,
+      "thickness_m": 0.0065,
+      "support": [
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            819,
+            868,
+            867
+          ],
+          "barycentric": [
+            0.5869665807881627,
+            0.3546661648235755,
+            0.05836725438826189
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            819,
+            820,
+            868
+          ],
+          "barycentric": [
+            0.3076581367058461,
+            0.29460224251203826,
+            0.39773962078211567
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            820,
+            869,
+            868
+          ],
+          "barycentric": [
+            0.6180754284271516,
+            0.03173047136612904,
+            0.35019410020671937
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            820,
+            821,
+            869
+          ],
+          "barycentric": [
+            0.5733339819413198,
+            0.0666674425901297,
+            0.3599985754685505
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            820,
+            821,
+            869
+          ],
+          "barycentric": [
+            0.19470630383546172,
+            0.46750091543862565,
+            0.3377927807259127
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            821,
+            870,
+            869
+          ],
+          "barycentric": [
+            0.688181768029916,
+            0.21805415662237487,
+            0.09376407534770917
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            821,
+            822,
+            870
+          ],
+          "barycentric": [
+            0.3479762129613617,
+            0.3709148441497615,
+            0.2811089428888768
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            822,
+            871,
+            870
+          ],
+          "barycentric": [
+            0.7515993957950284,
+            0.09829368411548062,
+            0.15010692008949084
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            822,
+            823,
+            871
+          ],
+          "barycentric": [
+            0.401783013406927,
+            0.39155478669254096,
+            0.206662199900532
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            819,
+            820,
+            868
+          ],
+          "barycentric": [
+            0.04489027614930585,
+            0.17668391766152297,
+            0.7784258061891712
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            820,
+            869,
+            868
+          ],
+          "barycentric": [
+            0.25221894036155573,
+            0.3816877636463402,
+            0.366093295992104
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            820,
+            821,
+            869
+          ],
+          "barycentric": [
+            0.18809581005289844,
+            0.09603687280821202,
+            0.7158673171388895
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            821,
+            870,
+            869
+          ],
+          "barycentric": [
+            0.32246716436651857,
+            0.2653160545385318,
+            0.41221678109494964
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            821,
+            822,
+            870
+          ],
+          "barycentric": [
+            0.2522195829363638,
+            0.11392527694233112,
+            0.6338551401213051
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            359,
+            360,
+            340
+          ],
+          "barycentric": [
+            0.3867684814262339,
+            0.043053434869984857,
+            0.5701780837037813
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            359,
+            360,
+            340
+          ],
+          "barycentric": [
+            0.03006396388048016,
+            0.7163819608762266,
+            0.2535540752432932
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            340,
+            360,
+            341
+          ],
+          "barycentric": [
+            0.012710002461775893,
+            0.6365079843910109,
+            0.35078201314721325
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            371,
+            372,
+            341
+          ],
+          "barycentric": [
+            0.239020924370823,
+            0.23032710163228703,
+            0.53065197399689
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            194,
+            200,
+            201
+          ],
+          "barycentric": [
+            0.09311111284614049,
+            0.1852110205074656,
+            0.7216778666463939
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            245,
+            294,
+            293
+          ],
+          "barycentric": [
+            0.00031158588473489957,
+            0.08060137826440605,
+            0.919087035850859
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            245,
+            294,
+            293
+          ],
+          "barycentric": [
+            0.05719599221541155,
+            0.6059654251923717,
+            0.3368385825922167
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            821,
+            822,
+            870
+          ],
+          "barycentric": [
+            0.030894642656064564,
+            0.019594761256450818,
+            0.9495105960874847
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            822,
+            871,
+            870
+          ],
+          "barycentric": [
+            0.12415733409714741,
+            0.5368909623978135,
+            0.33895170350503906
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            288,
+            291
+          ],
+          "barycentric": [
+            0.0845269836026612,
+            0.004135896625057453,
+            0.9113371197722814
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            340,
+            341,
+            306
+          ],
+          "barycentric": [
+            0.5016965327401435,
+            0.13696513077505532,
+            0.3613383364848011
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            340,
+            341,
+            306
+          ],
+          "barycentric": [
+            0.13554868118132085,
+            0.3655842826709197,
+            0.49886703614775946
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            306,
+            341,
+            342
+          ],
+          "barycentric": [
+            0.4533174612012463,
+            0.32752001311969225,
+            0.2191625256790615
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            200,
+            199,
+            201
+          ],
+          "barycentric": [
+            0.06382576511684057,
+            0.08842813584604438,
+            0.8477460990371151
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            200,
+            199,
+            201
+          ],
+          "barycentric": [
+            0.14569090811007424,
+            0.4139189561989406,
+            0.4403901356909852
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            502,
+            285,
+            288
+          ],
+          "barycentric": [
+            0.49549194081051695,
+            0.3328972873157896,
+            0.17161077187369342
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            502,
+            288
+          ],
+          "barycentric": [
+            0.33036309399577357,
+            0.0703071391212648,
+            0.5993297668829616
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            288,
+            291
+          ],
+          "barycentric": [
+            0.3410930447439442,
+            0.13020183136551192,
+            0.5287051238905439
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            291,
+            290
+          ],
+          "barycentric": [
+            0.28741596386689094,
+            0.7065905283867749,
+            0.00599350774633414
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            291,
+            290
+          ],
+          "barycentric": [
+            0.2377264012805883,
+            0.2868839150868975,
+            0.4753896836325142
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            498,
+            290
+          ],
+          "barycentric": [
+            0.11922047134367697,
+            0.06539775401826904,
+            0.815381774638054
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            290,
+            289
+          ],
+          "barycentric": [
+            0.10298636538503769,
+            0.4860971064164358,
+            0.41091652819852653
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            201,
+            199
+          ],
+          "barycentric": [
+            0.12883117120963697,
+            0.7236234362851969,
+            0.14754539250516616
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            201,
+            199
+          ],
+          "barycentric": [
+            0.04082477829046216,
+            0.37135093997879665,
+            0.5878242817307412
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            502,
+            288
+          ],
+          "barycentric": [
+            0.06681308773907768,
+            0.5695203376329631,
+            0.36366657462795926
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            288,
+            291
+          ],
+          "barycentric": [
+            0.5714491671457022,
+            0.34943147521273826,
+            0.07911935764155956
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            501,
+            291
+          ],
+          "barycentric": [
+            0.15319189278084278,
+            0.3706758500178237,
+            0.47613225720133345
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            291,
+            290
+          ],
+          "barycentric": [
+            0.47620687878750634,
+            0.43590667730648835,
+            0.08788644390600532
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            498,
+            290
+          ],
+          "barycentric": [
+            0.0024617693486199688,
+            0.42846141239221297,
+            0.569076818259167
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            290,
+            289
+          ],
+          "barycentric": [
+            0.3694954426857076,
+            0.6025862419410394,
+            0.027918315373253025
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            290,
+            289
+          ],
+          "barycentric": [
+            0.2847903014820562,
+            0.1869913287015988,
+            0.5282183698163451
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            201,
+            199
+          ],
+          "barycentric": [
+            0.3173052599522425,
+            0.5597735610555711,
+            0.1229211789921864
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            201,
+            199
+          ],
+          "barycentric": [
+            0.21339145280189598,
+            0.19577282440392235,
+            0.5908357227941817
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            502,
+            288
+          ],
+          "barycentric": [
+            0.3362355483271624,
+            0.4533437431269951,
+            0.21042070854584247
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            288,
+            291
+          ],
+          "barycentric": [
+            0.7400898030170155,
+            0.061139303960918934,
+            0.19877089302206558
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            501,
+            291
+          ],
+          "barycentric": [
+            0.3770184277453057,
+            0.32005266975106134,
+            0.302928902503633
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            291,
+            290
+          ],
+          "barycentric": [
+            0.6543411778825113,
+            0.19116466128147877,
+            0.15449416083600986
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            498,
+            290
+          ],
+          "barycentric": [
+            0.23751831311438376,
+            0.3652940274938582,
+            0.39718765939175804
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            290,
+            289
+          ],
+          "barycentric": [
+            0.5380247163470628,
+            0.3484091288983576,
+            0.11356615475457951
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            515,
+            497,
+            289
+          ],
+          "barycentric": [
+            0.07533573617971046,
+            0.37941786265556515,
+            0.5452464011647244
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            201,
+            199
+          ],
+          "barycentric": [
+            0.5130216133800221,
+            0.4072759010041334,
+            0.07970248561584463
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            201,
+            199
+          ],
+          "barycentric": [
+            0.3919455525183605,
+            0.033096981527382476,
+            0.574957465954257
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            501,
+            502,
+            288
+          ],
+          "barycentric": [
+            0.5810555448765898,
+            0.36060005853517607,
+            0.05834439658823408
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            501,
+            291
+          ],
+          "barycentric": [
+            0.14465524375243372,
+            0.7574711865174568,
+            0.09787356973010945
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            498,
+            501,
+            291
+          ],
+          "barycentric": [
+            0.5804036140871411,
+            0.28266954078153894,
+            0.13692684513131995
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            498,
+            290
+          ],
+          "barycentric": [
+            0.027409880777976098,
+            0.7964016803642292,
+            0.1761884388577947
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            498,
+            290
+          ],
+          "barycentric": [
+            0.45044896846316673,
+            0.31477604993308966,
+            0.2347749816037437
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            290,
+            289
+          ],
+          "barycentric": [
+            0.6983024095439194,
+            0.11850846728805475,
+            0.18318912316802585
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            515,
+            497,
+            289
+          ],
+          "barycentric": [
+            0.2967291692871779,
+            0.3177229296150897,
+            0.38554790109773246
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            201,
+            199
+          ],
+          "barycentric": [
+            0.7213355805661735,
+            0.26449034564925566,
+            0.014174073784570803
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            196,
+            183,
+            199
+          ],
+          "barycentric": [
+            0.09902825092764639,
+            0.4982253838605203,
+            0.4027463652118333
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            274,
+            502,
+            501
+          ],
+          "barycentric": [
+            0.13114834289458643,
+            0.23693141017239766,
+            0.631920246933016
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            273,
+            501,
+            498
+          ],
+          "barycentric": [
+            0.0887118980164242,
+            0.6922926963004785,
+            0.21899540568309728
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            273,
+            501,
+            498
+          ],
+          "barycentric": [
+            0.03715953062847088,
+            0.2385650786006717,
+            0.7242753907708575
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            498,
+            290
+          ],
+          "barycentric": [
+            0.20698999933930448,
+            0.7723355813649743,
+            0.020674419295721246
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            497,
+            498,
+            290
+          ],
+          "barycentric": [
+            0.6426002364942167,
+            0.27916164520082665,
+            0.0782381183049567
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            515,
+            497,
+            289
+          ],
+          "barycentric": [
+            0.08014834892059644,
+            0.7726184526623551,
+            0.1472331984170485
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            515,
+            497,
+            289
+          ],
+          "barycentric": [
+            0.49623464516648064,
+            0.26928817244763004,
+            0.23447718238588933
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            183,
+            184,
+            201
+          ],
+          "barycentric": [
+            0.8818226512278602,
+            0.056756944257437984,
+            0.061420404514701855
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            196,
+            183,
+            199
+          ],
+          "barycentric": [
+            0.2167258490111154,
+            0.6001518513278311,
+            0.18312229966105348
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            274,
+            502,
+            501
+          ],
+          "barycentric": [
+            0.3369649103500487,
+            0.10018938392682142,
+            0.5628457057231299
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            273,
+            501,
+            498
+          ],
+          "barycentric": [
+            0.3156989132957916,
+            0.5588332971330774,
+            0.12546778957113103
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            273,
+            501,
+            498
+          ],
+          "barycentric": [
+            0.27235390425844186,
+            0.09380271423481172,
+            0.6338433815067465
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            498,
+            497
+          ],
+          "barycentric": [
+            0.20276080259578227,
+            0.5923445873993128,
+            0.2048946100049049
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            498,
+            497
+          ],
+          "barycentric": [
+            0.11608133535317677,
+            0.1625477362533582,
+            0.7213709283934651
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            497,
+            515
+          ],
+          "barycentric": [
+            0.0025102414462813694,
+            0.7506628445698758,
+            0.24682691398384288
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            515,
+            497,
+            289
+          ],
+          "barycentric": [
+            0.6743551105619161,
+            0.23760551258321502,
+            0.08803937685486887
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            313,
+            184,
+            183
+          ],
+          "barycentric": [
+            0.2686623616809829,
+            0.055571252884439294,
+            0.6757663854345778
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            196,
+            182,
+            183
+          ],
+          "barycentric": [
+            0.055148605565915165,
+            0.2160901002893826,
+            0.7287612941447023
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            196,
+            183,
+            199
+          ],
+          "barycentric": [
+            0.6547706839815476,
+            0.24823030020205156,
+            0.09699901581640082
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            273,
+            501,
+            498
+          ],
+          "barycentric": [
+            0.5350287454474025,
+            0.4416354741006324,
+            0.023335780451965042
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            273,
+            498
+          ],
+          "barycentric": [
+            0.042353683663505004,
+            0.45586574714487776,
+            0.5017805691916173
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            498,
+            497
+          ],
+          "barycentric": [
+            0.4316861277656706,
+            0.40513987676814184,
+            0.16317399546618763
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            272,
+            497
+          ],
+          "barycentric": [
+            0.06526541252630236,
+            0.2738420733784358,
+            0.6608925140952618
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            497,
+            515
+          ],
+          "barycentric": [
+            0.1970261999486636,
+            0.4608391095835464,
+            0.34213469046778994
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            497,
+            515
+          ],
+          "barycentric": [
+            0.07533553385381542,
+            0.11360808942443058,
+            0.811056376721754
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            313,
+            184,
+            183
+          ],
+          "barycentric": [
+            0.6671035307667067,
+            0.03493392554972681,
+            0.29796254368356645
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            182,
+            313,
+            183
+          ],
+          "barycentric": [
+            0.2885194846165872,
+            0.3404907686333142,
+            0.3709897467500986
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            196,
+            182,
+            183
+          ],
+          "barycentric": [
+            0.0056397043482250275,
+            0.6025404666014218,
+            0.3918198290503532
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            273,
+            274,
+            501
+          ],
+          "barycentric": [
+            0.6461315738685245,
+            0.09707716724222101,
+            0.25679125888925447
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            273,
+            498
+          ],
+          "barycentric": [
+            0.18131942103091875,
+            0.5345095934032249,
+            0.28417098556585635
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            498,
+            497
+          ],
+          "barycentric": [
+            0.6585505018733375,
+            0.23693913513994333,
+            0.10451036298671909
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            272,
+            497
+          ],
+          "barycentric": [
+            0.39518791025930355,
+            0.13127179859400037,
+            0.47354029114669605
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            497,
+            515
+          ],
+          "barycentric": [
+            0.3935408923802938,
+            0.18968798662109448,
+            0.41677112099861163
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            275,
+            515,
+            504
+          ],
+          "barycentric": [
+            0.21182900303353233,
+            0.675552644416236,
+            0.1126183525502317
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            233,
+            311,
+            313
+          ],
+          "barycentric": [
+            0.07237644015486144,
+            0.025103738560243984,
+            0.9025198212848946
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            182,
+            312,
+            313
+          ],
+          "barycentric": [
+            0.1785709270564625,
+            0.11708758790782416,
+            0.7043414850357134
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            182,
+            313,
+            183
+          ],
+          "barycentric": [
+            0.6284702031928796,
+            0.36687499176773664,
+            0.004654805039383721
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            196,
+            182,
+            183
+          ],
+          "barycentric": [
+            0.06912973726263802,
+            0.89732955856697,
+            0.03354070417039193
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            273,
+            498
+          ],
+          "barycentric": [
+            0.2974928527521202,
+            0.6352739661599923,
+            0.06723318108788752
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            272,
+            498,
+            497
+          ],
+          "barycentric": [
+            0.8868965542887568,
+            0.08713145146824075,
+            0.02597199424300245
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            272,
+            497
+          ],
+          "barycentric": [
+            0.6903201361311864,
+            0.03449915609260436,
+            0.2751807077762093
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            275,
+            314,
+            515
+          ],
+          "barycentric": [
+            0.14293269290516192,
+            0.41839653294960016,
+            0.43867077414523786
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            275,
+            515,
+            504
+          ],
+          "barycentric": [
+            0.3554273008557274,
+            0.20936191546037006,
+            0.43521078368390254
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            233,
+            311,
+            313
+          ],
+          "barycentric": [
+            0.4221111520540429,
+            0.03844955183918183,
+            0.5394392961067752
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            312,
+            233,
+            313
+          ],
+          "barycentric": [
+            0.2799717768003869,
+            0.28932625575322424,
+            0.4307019674463889
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            312,
+            233,
+            313
+          ],
+          "barycentric": [
+            0.5981622661711897,
+            0.14387055358813758,
+            0.25796718024067267
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            182,
+            312,
+            313
+          ],
+          "barycentric": [
+            0.006354468838872737,
+            0.9103165587785749,
+            0.0833289723825524
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            312,
+            272,
+            314
+          ],
+          "barycentric": [
+            0.6430814723483573,
+            0.24364001129227525,
+            0.11327851635936743
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            312,
+            272,
+            314
+          ],
+          "barycentric": [
+            0.24991444498611903,
+            0.3176975368373931,
+            0.43238801817648786
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            314,
+            497,
+            515
+          ],
+          "barycentric": [
+            0.9373805281691859,
+            0.05571369348046022,
+            0.006905778350353862
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            275,
+            515,
+            504
+          ],
+          "barycentric": [
+            0.6501896652408751,
+            0.33339118977085597,
+            0.01641914498826901
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            278,
+            275,
+            504
+          ],
+          "barycentric": [
+            0.19502984178966365,
+            0.24745634738239586,
+            0.5575138108279405
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            233,
+            311,
+            313
+          ],
+          "barycentric": [
+            0.803093053062462,
+            0.06437276585629265,
+            0.1325341810812453
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            312,
+            233,
+            313
+          ],
+          "barycentric": [
+            0.2591756422790855,
+            0.663853770488357,
+            0.07697058723255745
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            312,
+            232,
+            233
+          ],
+          "barycentric": [
+            0.427215399861742,
+            0.14776648944225118,
+            0.42501811069600676
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            312,
+            232,
+            233
+          ],
+          "barycentric": [
+            0.45625402357885186,
+            0.42796227706253787,
+            0.11578369935861027
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            312,
+            314
+          ],
+          "barycentric": [
+            0.5056073808150926,
+            0.26020444241560453,
+            0.23418817676930292
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            314,
+            275
+          ],
+          "barycentric": [
+            0.4017352651913492,
+            0.5150928681944356,
+            0.0831718666142152
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            314,
+            275
+          ],
+          "barycentric": [
+            0.07554824549595412,
+            0.45143842148335694,
+            0.473013333020689
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            278,
+            275,
+            504
+          ],
+          "barycentric": [
+            0.0716849805924687,
+            0.7203574274996156,
+            0.20795759190791568
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            278,
+            504,
+            506
+          ],
+          "barycentric": [
+            0.49312501712345885,
+            0.4611577996563376,
+            0.045717183220203524
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            231,
+            233,
+            242
+          ],
+          "barycentric": [
+            0.08809954519156876,
+            0.755301337506982,
+            0.1565991173014492
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            242,
+            233
+          ],
+          "barycentric": [
+            0.21211511360649626,
+            0.1489940476516804,
+            0.6388908387418233
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            242,
+            233
+          ],
+          "barycentric": [
+            0.5238331820371873,
+            0.12661197053431053,
+            0.3495548474285022
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            242,
+            233
+          ],
+          "barycentric": [
+            0.835550267308927,
+            0.10423115770220596,
+            0.060218574988867075
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            232,
+            275
+          ],
+          "barycentric": [
+            0.10943730616873076,
+            0.7371938645399867,
+            0.15336882929128254
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            232,
+            275
+          ],
+          "barycentric": [
+            0.12214490578563425,
+            0.38538950547383133,
+            0.4924655887405344
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            232,
+            275
+          ],
+          "barycentric": [
+            0.13485290455789167,
+            0.03358489008455748,
+            0.8315622053575509
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            278,
+            275,
+            504
+          ],
+          "barycentric": [
+            0.409362889345955,
+            0.44804836477745125,
+            0.1425887458765938
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            278,
+            504,
+            506
+          ],
+          "barycentric": [
+            0.5838919977339844,
+            0.1596117115850108,
+            0.25649629068100477
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            231,
+            233,
+            242
+          ],
+          "barycentric": [
+            0.1336871507323496,
+            0.3577832581117458,
+            0.5085295911559046
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            242,
+            233
+          ],
+          "barycentric": [
+            0.16392672409327902,
+            0.49682629201609657,
+            0.33924698389062435
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            242,
+            233
+          ],
+          "barycentric": [
+            0.4786008307713006,
+            0.4649355040071776,
+            0.05646366522152174
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            240,
+            242
+          ],
+          "barycentric": [
+            0.5390778219223069,
+            0.2395366183293982,
+            0.22138555974829494
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            232,
+            275
+          ],
+          "barycentric": [
+            0.46301761129614477,
+            0.45003862009906487,
+            0.08694376860479029
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            232,
+            275
+          ],
+          "barycentric": [
+            0.46261442319695034,
+            0.10675829545123991,
+            0.4306272813518097
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            275,
+            278
+          ],
+          "barycentric": [
+            0.24987804562152144,
+            0.4524413411522325,
+            0.297680613226246
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            278,
+            275,
+            504
+          ],
+          "barycentric": [
+            0.730821493021053,
+            0.2076378840904201,
+            0.06154062288852685
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            276,
+            278,
+            506
+          ],
+          "barycentric": [
+            0.15346539948368942,
+            0.4998980626485523,
+            0.3466365378677583
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            231,
+            242,
+            241
+          ],
+          "barycentric": [
+            0.09286266745177116,
+            0.7526183132680765,
+            0.15451901928015235
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            242,
+            233
+          ],
+          "barycentric": [
+            0.10275234531273165,
+            0.8685306795933695,
+            0.02871697509389885
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            240,
+            242
+          ],
+          "barycentric": [
+            0.14211721014664047,
+            0.2613585869580594,
+            0.5965242028953001
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            232,
+            240,
+            242
+          ],
+          "barycentric": [
+            0.14910734846211282,
+            0.5532064135682577,
+            0.29768623796962945
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            232,
+            275
+          ],
+          "barycentric": [
+            0.8438734204554239,
+            0.1547872155785848,
+            0.001339363965991314
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            275,
+            278
+          ],
+          "barycentric": [
+            0.6680244953570381,
+            0.11152078137078078,
+            0.22045472327218107
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            275,
+            278
+          ],
+          "barycentric": [
+            0.3521203731114062,
+            0.015444674596407413,
+            0.6324349522921864
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            234,
+            278,
+            276
+          ],
+          "barycentric": [
+            0.02726604820806037,
+            0.9197485512286677,
+            0.05298540056327191
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            276,
+            278,
+            506
+          ],
+          "barycentric": [
+            0.48709401196278507,
+            0.21073012415228146,
+            0.3021758638849335
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            241,
+            242,
+            236
+          ],
+          "barycentric": [
+            0.357896842577639,
+            0.1689235010705879,
+            0.47317965635177317
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            236,
+            242
+          ],
+          "barycentric": [
+            0.05389153281262671,
+            0.37792169589249347,
+            0.5681867712948798
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            236,
+            242
+          ],
+          "barycentric": [
+            0.3519040061990712,
+            0.35643276737148405,
+            0.2916632264294448
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            236,
+            242
+          ],
+          "barycentric": [
+            0.6499168197073215,
+            0.3349421063194783,
+            0.015141073973200194
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            234,
+            236
+          ],
+          "barycentric": [
+            0.6887802506561387,
+            0.2404702892158239,
+            0.07074946012803737
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            234,
+            240,
+            278
+          ],
+          "barycentric": [
+            0.3513238785283865,
+            0.4021918537956712,
+            0.24648426767594228
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            234,
+            240,
+            278
+          ],
+          "barycentric": [
+            0.4132339514995621,
+            0.009756055571587501,
+            0.5770099929288504
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            234,
+            278,
+            276
+          ],
+          "barycentric": [
+            0.09335656076150267,
+            0.4983694229426362,
+            0.40827401629586113
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            276,
+            506,
+            511
+          ],
+          "barycentric": [
+            0.7627334929165833,
+            0.19166070601846621,
+            0.04560580106495052
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            241,
+            236,
+            238
+          ],
+          "barycentric": [
+            0.031078005779758666,
+            0.513182757201599,
+            0.45573923701864233
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            236,
+            242
+          ],
+          "barycentric": [
+            0.013294547598500892,
+            0.9537317721109825,
+            0.03297368029051663
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            234,
+            236
+          ],
+          "barycentric": [
+            0.08481065813474276,
+            0.209710640144167,
+            0.7054787017210903
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            234,
+            236
+          ],
+          "barycentric": [
+            0.12388221366016322,
+            0.4495387566376266,
+            0.42657902970221023
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            240,
+            234,
+            236
+          ],
+          "barycentric": [
+            0.16295368181213785,
+            0.6893672791265362,
+            0.14767903906132598
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            234,
+            240,
+            278
+          ],
+          "barycentric": [
+            0.831345893933297,
+            0.011758947584717669,
+            0.1568951584819853
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            234,
+            278,
+            276
+          ],
+          "barycentric": [
+            0.5095081098843015,
+            0.11916884617834707,
+            0.3713230439373513
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            234,
+            278,
+            276
+          ],
+          "barycentric": [
+            0.1759081795901185,
+            0.06909695963620376,
+            0.7549948607736777
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            279,
+            277,
+            512
+          ],
+          "barycentric": [
+            0.172735766090544,
+            0.6802180186972694,
+            0.1470462152121866
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            239,
+            243,
+            245
+          ],
+          "barycentric": [
+            0.4590570333532277,
+            0.45820846884778776,
+            0.08273449779898459
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            239,
+            237,
+            243
+          ],
+          "barycentric": [
+            0.06711538497978775,
+            0.39690736150040123,
+            0.535977253519811
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            235,
+            243,
+            237
+          ],
+          "barycentric": [
+            0.2390906772984956,
+            0.4869347447372935,
+            0.27397457796421093
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            235,
+            243,
+            237
+          ],
+          "barycentric": [
+            0.5141100791480443,
+            0.4341296391848482,
+            0.05176028166710756
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            235,
+            244,
+            243
+          ],
+          "barycentric": [
+            0.5978396212799608,
+            0.17538447439321297,
+            0.22677590432682626
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            235,
+            277
+          ],
+          "barycentric": [
+            0.38042500560365344,
+            0.5831773449914176,
+            0.03639764940492897
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            235,
+            277
+          ],
+          "barycentric": [
+            0.3909091819478653,
+            0.23625372805232167,
+            0.372837089999813
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            277,
+            279
+          ],
+          "barycentric": [
+            0.2883376154212308,
+            0.5679567308392168,
+            0.14370565373955238
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            279,
+            277,
+            512
+          ],
+          "barycentric": [
+            0.5864316320232408,
+            0.36224679906994167,
+            0.05132156890681758
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            245,
+            243,
+            107
+          ],
+          "barycentric": [
+            0.4611097113306973,
+            0.47545235859833734,
+            0.06343793007096539
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            245,
+            243,
+            107
+          ],
+          "barycentric": [
+            0.11230512531357863,
+            0.7948599401786549,
+            0.09283493450776646
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            107,
+            243
+          ],
+          "barycentric": [
+            0.16878827740385893,
+            0.08026083377279711,
+            0.7509508888233439
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            107,
+            243
+          ],
+          "barycentric": [
+            0.41773009110582093,
+            0.047760476858236256,
+            0.5345094320359428
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            107,
+            243
+          ],
+          "barycentric": [
+            0.6666704723802619,
+            0.015257113069247768,
+            0.31807241455049023
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            235,
+            244,
+            243
+          ],
+          "barycentric": [
+            0.02416208078929731,
+            0.8942955134278068,
+            0.08154240578289591
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            277,
+            279
+          ],
+          "barycentric": [
+            0.7644882004024449,
+            0.0190013744333358,
+            0.21651042516421928
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            244,
+            279
+          ],
+          "barycentric": [
+            0.013407773683264845,
+            0.39996821760549656,
+            0.5866240087112385
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            244,
+            279
+          ],
+          "barycentric": [
+            0.03731028859620278,
+            0.02259563523419763,
+            0.9400940761695996
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            245,
+            107,
+            108
+          ],
+          "barycentric": [
+            0.42998482373827507,
+            0.5270474697113993,
+            0.04296770655032569
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            245,
+            243,
+            107
+          ],
+          "barycentric": [
+            0.1632541635826068,
+            0.25733224530758225,
+            0.5794135911098109
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            107,
+            243
+          ],
+          "barycentric": [
+            0.1294177422503915,
+            0.5612320765205987,
+            0.3093501812290098
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            107,
+            243
+          ],
+          "barycentric": [
+            0.3753407481741238,
+            0.5152025958674339,
+            0.10945665595844234
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            111,
+            107
+          ],
+          "barycentric": [
+            0.5383394272231267,
+            0.084048559457723,
+            0.3776120133191504
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            111,
+            107
+          ],
+          "barycentric": [
+            0.6009785209665641,
+            0.269817011004154,
+            0.12920446802928187
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            244,
+            279
+          ],
+          "barycentric": [
+            0.36132645883297854,
+            0.4712895701151484,
+            0.1673839710518731
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            244,
+            279
+          ],
+          "barycentric": [
+            0.35066209728155306,
+            0.13314422090407452,
+            0.5161936818143724
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            279,
+            267
+          ],
+          "barycentric": [
+            0.14693293382678613,
+            0.617912220793538,
+            0.23515484537967585
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            246,
+            108,
+            107
+          ],
+          "barycentric": [
+            0.08004594860672876,
+            0.3067123214701606,
+            0.6132417299231107
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            246,
+            108,
+            107
+          ],
+          "barycentric": [
+            0.06634278387814563,
+            0.12015478137760464,
+            0.8135024347442498
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            107,
+            111
+          ],
+          "barycentric": [
+            0.036516341443851554,
+            0.9174846293426424,
+            0.045999029213506036
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            111,
+            107
+          ],
+          "barycentric": [
+            0.03303375151231702,
+            0.2953730761360346,
+            0.6715931723516484
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            111,
+            107
+          ],
+          "barycentric": [
+            0.1093005794979976,
+            0.46359143558884974,
+            0.42710798491315266
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            244,
+            111,
+            107
+          ],
+          "barycentric": [
+            0.18556814970586014,
+            0.6318081555200058,
+            0.18262369477413407
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            244,
+            279
+          ],
+          "barycentric": [
+            0.7463162392562083,
+            0.16684936420135096,
+            0.08683439654244078
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            279,
+            267
+          ],
+          "barycentric": [
+            0.5775986709684572,
+            0.2725061566463489,
+            0.14989517238519393
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            111,
+            279,
+            267
+          ],
+          "barycentric": [
+            0.2516401617929751,
+            0.25951843520952905,
+            0.4888414029974959
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            246,
+            108,
+            107
+          ],
+          "barycentric": [
+            0.46793122455572245,
+            0.3214923034997492,
+            0.2105764719445283
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            246,
+            108,
+            107
+          ],
+          "barycentric": [
+            0.4431475256637916,
+            0.1389167698576462,
+            0.41793570447856215
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            246,
+            107
+          ],
+          "barycentric": [
+            0.05170265410337771,
+            0.35628115885169437,
+            0.592016187044928
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            246,
+            107
+          ],
+          "barycentric": [
+            0.26791489498188037,
+            0.07187397143022731,
+            0.6602111335878923
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            107,
+            111
+          ],
+          "barycentric": [
+            0.26882008372415866,
+            0.4961063262825405,
+            0.23507358999330086
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            107,
+            111
+          ],
+          "barycentric": [
+            0.1969141356167562,
+            0.25344139751221595,
+            0.5496444668710279
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            107,
+            111
+          ],
+          "barycentric": [
+            0.12500776474670883,
+            0.010776596334971638,
+            0.8642156389183195
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            111,
+            267
+          ],
+          "barycentric": [
+            0.10192740097713898,
+            0.5909670020568092,
+            0.30710559696605183
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            111,
+            267
+          ],
+          "barycentric": [
+            0.0811135224007642,
+            0.29040208206672485,
+            0.628484395532511
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            246,
+            247,
+            108
+          ],
+          "barycentric": [
+            0.5954954210330685,
+            0.23176732674332953,
+            0.17273725222360187
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            246,
+            108,
+            107
+          ],
+          "barycentric": [
+            0.8144068903305187,
+            0.16331681067218196,
+            0.022276298997299347
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            246,
+            107
+          ],
+          "barycentric": [
+            0.017506390146438205,
+            0.7581531138830354,
+            0.22434049597052638
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            246,
+            107
+          ],
+          "barycentric": [
+            0.22828400305259522,
+            0.46732995317484677,
+            0.30438604377255807
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            246,
+            107
+          ],
+          "barycentric": [
+            0.43906068427103145,
+            0.17650671624850792,
+            0.38443259948046066
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            107,
+            111
+          ],
+          "barycentric": [
+            0.5362165129598073,
+            0.33960190990395334,
+            0.12418157713623933
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            107,
+            111
+          ],
+          "barycentric": [
+            0.4579418082478507,
+            0.10195984435311456,
+            0.44009834739903475
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            111,
+            267
+          ],
+          "barycentric": [
+            0.3971233924137161,
+            0.422689609754873,
+            0.18018699783141087
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            111,
+            267
+          ],
+          "barycentric": [
+            0.34942299612281336,
+            0.15479843497544288,
+            0.49577856890174377
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            299,
+            247,
+            246
+          ],
+          "barycentric": [
+            0.24379446212316436,
+            0.48847816220134943,
+            0.2677273756754862
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            299,
+            247,
+            246
+          ],
+          "barycentric": [
+            0.2182890430505272,
+            0.2519517071226402,
+            0.5297592498268325
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            299,
+            247,
+            246
+          ],
+          "barycentric": [
+            0.19278370027453806,
+            0.015425569145815386,
+            0.7917907305796466
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            246,
+            248
+          ],
+          "barycentric": [
+            0.0745867595854,
+            0.8188061558577012,
+            0.10660708455689878
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            246,
+            107
+          ],
+          "barycentric": [
+            0.38602297880740516,
+            0.5802149049373239,
+            0.03376211625527097
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            246,
+            107
+          ],
+          "barycentric": [
+            0.5907964383526146,
+            0.2846028503463899,
+            0.12460071130099552
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            107,
+            111
+          ],
+          "barycentric": [
+            0.7848288530368546,
+            0.20341947429931784,
+            0.011751672663827591
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            111,
+            267
+          ],
+          "barycentric": [
+            0.7026026909673896,
+            0.2594741724674908,
+            0.03792313656511961
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            111,
+            267
+          ],
+          "barycentric": [
+            0.6306212127657844,
+            0.02268074716836423,
+            0.3466980400658514
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            299,
+            301,
+            247
+          ],
+          "barycentric": [
+            0.4640065228864726,
+            0.2568539801171425,
+            0.27913949699638485
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            299,
+            247,
+            246
+          ],
+          "barycentric": [
+            0.703008563236177,
+            0.2713624996002316,
+            0.025628937163591346
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            299,
+            247,
+            246
+          ],
+          "barycentric": [
+            0.6699405912100571,
+            0.042548395071815494,
+            0.2875110137181273
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            299,
+            246
+          ],
+          "barycentric": [
+            0.1471665263714131,
+            0.4005912089028509,
+            0.452242264725736
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            299,
+            246
+          ],
+          "barycentric": [
+            0.3279501953693953,
+            0.07727186681937365,
+            0.594777937811231
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            246,
+            248
+          ],
+          "barycentric": [
+            0.27830614348183325,
+            0.47765055105194315,
+            0.24404330546622366
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            246,
+            248
+          ],
+          "barycentric": [
+            0.15629665209354737,
+            0.2789753052574611,
+            0.5647280426489916
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            246,
+            248
+          ],
+          "barycentric": [
+            0.03428732415878821,
+            0.08030033524591293,
+            0.8854123405952988
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            248,
+            267,
+            280
+          ],
+          "barycentric": [
+            0.80732722882278,
+            0.05386678962072315,
+            0.13880598155649695
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            102,
+            301,
+            299
+          ],
+          "barycentric": [
+            0.15423915121141055,
+            0.6168424811037213,
+            0.22891836768486815
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            102,
+            301,
+            299
+          ],
+          "barycentric": [
+            0.1330064820827901,
+            0.3589892404461262,
+            0.5080042774710838
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            102,
+            301,
+            299
+          ],
+          "barycentric": [
+            0.11177398255144344,
+            0.10113574393640945,
+            0.7870902735121471
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            299,
+            300
+          ],
+          "barycentric": [
+            0.0222613823112177,
+            0.8821809683345818,
+            0.09555764935420048
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            299,
+            246
+          ],
+          "barycentric": [
+            0.28370298397578275,
+            0.5772447837445803,
+            0.13905223227963692
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            299,
+            246
+          ],
+          "barycentric": [
+            0.4570602310248402,
+            0.24947378842534765,
+            0.29346598054981216
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            246,
+            248
+          ],
+          "barycentric": [
+            0.5594591889643843,
+            0.36515237814077084,
+            0.0753884328948449
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            246,
+            248
+          ],
+          "barycentric": [
+            0.4357454847542282,
+            0.17325355654420016,
+            0.39100095870157164
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            248,
+            280
+          ],
+          "barycentric": [
+            0.3138127180413627,
+            0.6561946510005329,
+            0.02999263095810444
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            102,
+            103,
+            301
+          ],
+          "barycentric": [
+            0.3052056428420859,
+            0.24915459070241955,
+            0.4456397664554946
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            102,
+            301,
+            299
+          ],
+          "barycentric": [
+            0.5361915888829342,
+            0.43385962594195887,
+            0.02994878517510693
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            102,
+            301,
+            299
+          ],
+          "barycentric": [
+            0.5106767461238043,
+            0.18602116548545886,
+            0.3033020883907368
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            102,
+            299
+          ],
+          "barycentric": [
+            0.06806296463312089,
+            0.40672895274623055,
+            0.5252080826206486
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            102,
+            299
+          ],
+          "barycentric": [
+            0.3409357217450759,
+            0.06674900739983092,
+            0.5923152708550932
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            299,
+            300
+          ],
+          "barycentric": [
+            0.214391527394443,
+            0.5323107643101377,
+            0.2532977082954193
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            299,
+            246
+          ],
+          "barycentric": [
+            0.5619770322689216,
+            0.43090760622895785,
+            0.007115361502120539
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            299,
+            246
+          ],
+          "barycentric": [
+            0.7274695259648445,
+            0.10162648067392983,
+            0.17090399336122564
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            300,
+            246,
+            248
+          ],
+          "barycentric": [
+            0.6928065280137411,
+            0.09390961939382754,
+            0.21328385259243132
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            835,
+            884,
+            883
+          ],
+          "barycentric": [
+            0.17922204649231543,
+            0.4874426734466205,
+            0.33333528006106405
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            835,
+            884,
+            883
+          ],
+          "barycentric": [
+            0.21689529169782706,
+            0.00297038900913125,
+            0.7801343192930417
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            834,
+            883,
+            882
+          ],
+          "barycentric": [
+            0.26886585003361285,
+            0.47068563723607093,
+            0.2604485127303162
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            833,
+            834,
+            882
+          ],
+          "barycentric": [
+            0.07769374754366232,
+            0.24524383379786374,
+            0.6770624186584739
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            833,
+            882,
+            881
+          ],
+          "barycentric": [
+            0.3930863825252144,
+            0.3184900392639694,
+            0.28842357821081627
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            832,
+            833,
+            881
+          ],
+          "barycentric": [
+            0.32894557984579365,
+            0.14636670166632187,
+            0.5246877184878844
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            299,
+            300
+          ],
+          "barycentric": [
+            0.5864089532046295,
+            0.3235567593044701,
+            0.09003428749090041
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            299,
+            300
+          ],
+          "barycentric": [
+            0.3646667305146542,
+            0.2393340244397785,
+            0.3959992450455673
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            299,
+            300
+          ],
+          "barycentric": [
+            0.14292870033331861,
+            0.1551100075573998,
+            0.7019612921092816
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            836,
+            885,
+            884
+          ],
+          "barycentric": [
+            0.5723548627831372,
+            0.04105650986451775,
+            0.38658862735234506
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            835,
+            836,
+            884
+          ],
+          "barycentric": [
+            0.4033994474305583,
+            0.19529599803830877,
+            0.40130455453113295
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            835,
+            884,
+            883
+          ],
+          "barycentric": [
+            0.6256659616202206,
+            0.1383151748606583,
+            0.23601886351912102
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            834,
+            835,
+            883
+          ],
+          "barycentric": [
+            0.3576687966109467,
+            0.30251565467700425,
+            0.33981554871204905
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            834,
+            883,
+            882
+          ],
+          "barycentric": [
+            0.6975974191276537,
+            0.12775395888445984,
+            0.1746486219878865
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            833,
+            834,
+            882
+          ],
+          "barycentric": [
+            0.4416600068608915,
+            0.30389710763010724,
+            0.25444288550900124
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            832,
+            833,
+            881
+          ],
+          "barycentric": [
+            0.03709657591264451,
+            0.760324453031048,
+            0.20257897105630748
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            832,
+            833,
+            881
+          ],
+          "barycentric": [
+            0.7190509885710767,
+            0.1487887508220455,
+            0.13216026060687774
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            106,
+            299,
+            300
+          ],
+          "barycentric": [
+            0.7277907415680714,
+            0.07347156559923289,
+            0.19873769283269568
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            692,
+            741,
+            740
+          ],
+          "barycentric": [
+            0.018246534374082635,
+            0.5228010543010222,
+            0.45895241132489517
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            692,
+            741,
+            740
+          ],
+          "barycentric": [
+            0.028507246213450577,
+            0.13873412220978407,
+            0.8327586315767653
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            691,
+            740,
+            739
+          ],
+          "barycentric": [
+            0.04194133777104164,
+            0.7185329791215193,
+            0.2395256831074391
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            691,
+            740,
+            739
+          ],
+          "barycentric": [
+            0.05705741555925159,
+            0.2770201452698735,
+            0.6659224391708749
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            690,
+            739,
+            738
+          ],
+          "barycentric": [
+            0.07468857569368656,
+            0.8106109699148233,
+            0.11470045439149015
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            690,
+            739,
+            738
+          ],
+          "barycentric": [
+            0.09609121348746896,
+            0.2991385720040451,
+            0.6047702145084859
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            689,
+            738,
+            737
+          ],
+          "barycentric": [
+            0.12137687039682732,
+            0.7515109756903772,
+            0.1271121539127955
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            689,
+            738,
+            737
+          ],
+          "barycentric": [
+            0.15132468897228968,
+            0.14829093454956446,
+            0.7003843764781459
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            688,
+            737,
+            736
+          ],
+          "barycentric": [
+            0.19121401188994125,
+            0.4504161882174343,
+            0.3583697998926245
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            692,
+            693,
+            741
+          ],
+          "barycentric": [
+            0.09205578378069579,
+            0.3504692584974871,
+            0.5574749577218171
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            692,
+            693,
+            741
+          ],
+          "barycentric": [
+            0.4334542260471357,
+            0.012740884238097475,
+            0.5538048897147668
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            692,
+            741,
+            740
+          ],
+          "barycentric": [
+            0.4496690657109865,
+            0.2195673332161294,
+            0.33076360107288405
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            691,
+            692,
+            740
+          ],
+          "barycentric": [
+            0.14443787330718139,
+            0.3093889616261317,
+            0.5461731650666869
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            691,
+            740,
+            739
+          ],
+          "barycentric": [
+            0.4591188729377177,
+            0.4612921707731631,
+            0.07958895628911924
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            691,
+            740,
+            739
+          ],
+          "barycentric": [
+            0.46416985414707335,
+            0.061695704665764406,
+            0.4741344411871622
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            690,
+            691,
+            739
+          ],
+          "barycentric": [
+            0.3855336739827142,
+            0.08578087929499822,
+            0.5286854467222876
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            690,
+            739,
+            738
+          ],
+          "barycentric": [
+            0.47849851343199556,
+            0.15227072679434878,
+            0.3692307597736556
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            689,
+            690,
+            738
+          ],
+          "barycentric": [
+            0.3619687628846123,
+            0.12589998765396454,
+            0.5121312494614231
+          ]
+        }
+      ],
+      "endpoint_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296
+      ]
+    },
+    {
+      "object": "Hoplite_Shoulder_Cover_R",
+      "vertices": 594,
+      "faces": 592,
+      "rows": 33,
+      "columns": 9,
+      "bottom_surface_gap_m": 0.005,
+      "thickness_m": 0.0065,
+      "support": [
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            860,
+            861,
+            909
+          ],
+          "barycentric": [
+            0.3354672359382485,
+            0.24529019292943288,
+            0.4192425711323186
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            860,
+            909,
+            908
+          ],
+          "barycentric": [
+            0.5956140935931463,
+            0.32458913322924565,
+            0.07979677317760805
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            859,
+            860,
+            908
+          ],
+          "barycentric": [
+            0.03253637364573436,
+            0.578541585195411,
+            0.38892204115885465
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            859,
+            860,
+            908
+          ],
+          "barycentric": [
+            0.4123236203186406,
+            0.2205037352226235,
+            0.3671726444587358
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            859,
+            908,
+            907
+          ],
+          "barycentric": [
+            0.6544599316481661,
+            0.20117186539902387,
+            0.14436820295281005
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            858,
+            859,
+            907
+          ],
+          "barycentric": [
+            0.21305541521050209,
+            0.46726090782767776,
+            0.3196836769618202
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            858,
+            859,
+            907
+          ],
+          "barycentric": [
+            0.6446614214032232,
+            0.06604080050114783,
+            0.28929777809562895
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            857,
+            858,
+            906
+          ],
+          "barycentric": [
+            0.09950197861328541,
+            0.6433313944975401,
+            0.2571666268891745
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            857,
+            858,
+            906
+          ],
+          "barycentric": [
+            0.5957340180768553,
+            0.18873651906830705,
+            0.21552946285483768
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            860,
+            909,
+            908
+          ],
+          "barycentric": [
+            0.2145940075074172,
+            0.04719671951797093,
+            0.7382092729746119
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            859,
+            908,
+            907
+          ],
+          "barycentric": [
+            0.24502428651311906,
+            0.629614111970533,
+            0.12536160151634798
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            859,
+            908,
+            907
+          ],
+          "barycentric": [
+            0.27636251556617897,
+            0.19601833778508598,
+            0.5276191466487351
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            858,
+            859,
+            907
+          ],
+          "barycentric": [
+            0.25651569863174095,
+            0.05817303314278107,
+            0.6853112682254779
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            858,
+            907,
+            906
+          ],
+          "barycentric": [
+            0.35783012215871035,
+            0.2603289881635762,
+            0.38184088967771346
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            857,
+            858,
+            906
+          ],
+          "barycentric": [
+            0.2474316529586863,
+            0.16125661252759582,
+            0.5913117345137179
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            857,
+            906,
+            905
+          ],
+          "barycentric": [
+            0.4672641840155239,
+            0.2077868731748146,
+            0.3249489428096615
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            856,
+            857,
+            905
+          ],
+          "barycentric": [
+            0.3844213510496502,
+            0.15533866043063213,
+            0.46023998851971765
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            855,
+            856,
+            904
+          ],
+          "barycentric": [
+            0.017472058011433922,
+            0.6019858153251357,
+            0.38054212666343035
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            723,
+            730,
+            729
+          ],
+          "barycentric": [
+            0.19688595829894928,
+            0.6437751354364951,
+            0.1593389062645556
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            730,
+            728
+          ],
+          "barycentric": [
+            0.4141258660716861,
+            0.5671844083350899,
+            0.018689725593224002
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            282,
+            331,
+            330
+          ],
+          "barycentric": [
+            0.04826536462991271,
+            0.39647492247661076,
+            0.5552597128934765
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            858,
+            907,
+            906
+          ],
+          "barycentric": [
+            0.04121183550315233,
+            0.0315047521185228,
+            0.9272834123783249
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            857,
+            906,
+            905
+          ],
+          "barycentric": [
+            0.11486180047609329,
+            0.4663934493505451,
+            0.41874475017336166
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            856,
+            857,
+            905
+          ],
+          "barycentric": [
+            0.11569801068208341,
+            0.0790659898570315,
+            0.8052359994608851
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            856,
+            905,
+            904
+          ],
+          "barycentric": [
+            0.2949296238855976,
+            0.2346697630440332,
+            0.4704006130703692
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            855,
+            904,
+            903
+          ],
+          "barycentric": [
+            0.4204493135483964,
+            0.5262082349526909,
+            0.05334245149891277
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            854,
+            855,
+            903
+          ],
+          "barycentric": [
+            0.2693884688690425,
+            0.3048902014738321,
+            0.42572132965712534
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            723,
+            730,
+            729
+          ],
+          "barycentric": [
+            0.05417800815986826,
+            0.8265386064037265,
+            0.11928338543640529
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            730,
+            728
+          ],
+          "barycentric": [
+            0.2776508042858671,
+            0.4793857375802536,
+            0.2429634581338793
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            730,
+            728
+          ],
+          "barycentric": [
+            0.39229552080169383,
+            0.04143480482746832,
+            0.5662696743708379
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            728,
+            727
+          ],
+          "barycentric": [
+            0.1153040400067522,
+            0.4085240332741679,
+            0.4761719267190798
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            280,
+            329,
+            328
+          ],
+          "barycentric": [
+            0.00789641824032461,
+            0.4886147550129602,
+            0.5034888267467151
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            856,
+            905,
+            904
+          ],
+          "barycentric": [
+            0.04435769940306067,
+            0.03969545875781763,
+            0.9159468418391217
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            855,
+            904,
+            903
+          ],
+          "barycentric": [
+            0.2039606640389111,
+            0.28512387803936384,
+            0.510915457921725
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            854,
+            903,
+            902
+          ],
+          "barycentric": [
+            0.4068578964324676,
+            0.4576343744968487,
+            0.13550772907068362
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            853,
+            854,
+            902
+          ],
+          "barycentric": [
+            0.47475896280551955,
+            0.20431694974393635,
+            0.3209240874505441
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            730,
+            728
+          ],
+          "barycentric": [
+            0.010217563557918252,
+            0.8769910155548202,
+            0.11279142088726157
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            730,
+            728
+          ],
+          "barycentric": [
+            0.1477928515816161,
+            0.40658169827004337,
+            0.4456254501483405
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            728,
+            727
+          ],
+          "barycentric": [
+            0.2225879203812196,
+            0.7000093609826831,
+            0.07740271863609732
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            727,
+            728
+          ],
+          "barycentric": [
+            0.09207980471972488,
+            0.5716410889954248,
+            0.33627910628485036
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            801,
+            1023,
+            1024
+          ],
+          "barycentric": [
+            0.10023042035231697,
+            0.7091178923167356,
+            0.19065168733094742
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            278,
+            327,
+            326
+          ],
+          "barycentric": [
+            0.0838026648294035,
+            0.9119457850068374,
+            0.0042515501637590625
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            854,
+            903,
+            902
+          ],
+          "barycentric": [
+            0.20326651411099106,
+            0.35492495906379673,
+            0.4418085268252122
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            853,
+            902,
+            901
+          ],
+          "barycentric": [
+            0.5200268624587598,
+            0.4493930672317403,
+            0.03058007030949978
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            853,
+            901
+          ],
+          "barycentric": [
+            0.223334075363342,
+            0.7451894604673388,
+            0.03147646416931922
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.120374993714779,
+            0.16159711813036326,
+            0.7180278881548577
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            730,
+            728
+          ],
+          "barycentric": [
+            0.02075551972570666,
+            0.34762730038785233,
+            0.6316171798864411
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            729,
+            728,
+            727
+          ],
+          "barycentric": [
+            0.031209654319886954,
+            0.7791109711391929,
+            0.18967937454092013
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            727,
+            728
+          ],
+          "barycentric": [
+            0.26822692368969503,
+            0.5834187923425107,
+            0.14835428396779424
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1023,
+            801
+          ],
+          "barycentric": [
+            0.06213549992488844,
+            0.8388547841919023,
+            0.09900971588320927
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            278,
+            327,
+            326
+          ],
+          "barycentric": [
+            0.1044088533029448,
+            0.06223363548454051,
+            0.8333575112125147
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            853,
+            902,
+            901
+          ],
+          "barycentric": [
+            0.30291296772032517,
+            0.49164611558056126,
+            0.20544091669911355
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            853,
+            901
+          ],
+          "barycentric": [
+            0.175098030896267,
+            0.5928724548950172,
+            0.23202951420871584
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1019,
+            817,
+            1020
+          ],
+          "barycentric": [
+            0.7570501075182077,
+            0.14426107861197343,
+            0.09868881386981888
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.24836306381913276,
+            0.18912045937394406,
+            0.5625164768069232
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.09025542485342147,
+            0.7062215720870079,
+            0.20352300305957066
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            727,
+            728
+          ],
+          "barycentric": [
+            0.1292996927713509,
+            0.17899904482645468,
+            0.6917012624021944
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            801,
+            1023,
+            1024
+          ],
+          "barycentric": [
+            0.251806436528498,
+            0.5112899547518555,
+            0.23690360871964655
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1020,
+            1023
+          ],
+          "barycentric": [
+            0.20608212774346146,
+            0.06472735569907101,
+            0.7291905165574675
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            853,
+            902,
+            901
+          ],
+          "barycentric": [
+            0.029921473801687526,
+            0.6157133384939522,
+            0.3543651877043603
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            853,
+            901
+          ],
+          "barycentric": [
+            0.10060616627380825,
+            0.39329649009783,
+            0.5060973436283618
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1019,
+            817,
+            1020
+          ],
+          "barycentric": [
+            0.5712345284396168,
+            0.05289323348329009,
+            0.3758722380770932
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.013764340295501776,
+            0.15641749995570498,
+            0.8298181597487932
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.3788810446081265,
+            0.2028257416934571,
+            0.4182932136984164
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.19963212143702158,
+            0.747491215941623,
+            0.05287666262135536
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            727,
+            728
+          ],
+          "barycentric": [
+            0.2741375445140559,
+            0.13679901295327668,
+            0.5890634425326674
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            801,
+            1023,
+            1024
+          ],
+          "barycentric": [
+            0.33870092825764553,
+            0.6175504401179375,
+            0.04374863162441703
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1020,
+            1023
+          ],
+          "barycentric": [
+            0.2643256419228035,
+            0.18507454970276374,
+            0.5505998083744328
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            853,
+            901
+          ],
+          "barycentric": [
+            0.01572641538408026,
+            0.13738773729220757,
+            0.8468858473237122
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            853,
+            901
+          ],
+          "barycentric": [
+            0.32359707570468643,
+            0.4278806915010907,
+            0.24852223279422295
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1019,
+            817,
+            1020
+          ],
+          "barycentric": [
+            0.7899752987798578,
+            0.051194849544748136,
+            0.158829851675394
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.2523374148747396,
+            0.21318513359618138,
+            0.534477451529079
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.5160231316523551,
+            0.20003768856914542,
+            0.28393917977849953
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            728,
+            713
+          ],
+          "barycentric": [
+            0.07838038523499324,
+            0.6384631286034845,
+            0.2831564861615222
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            727,
+            728
+          ],
+          "barycentric": [
+            0.4083313576257839,
+            0.08054515408807557,
+            0.5111234882861405
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1023,
+            801
+          ],
+          "barycentric": [
+            0.12109074336260645,
+            0.586618070201551,
+            0.29229118643584256
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1020,
+            1023
+          ],
+          "barycentric": [
+            0.33283983035225184,
+            0.2781951115384396,
+            0.3889650581093086
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            853,
+            901
+          ],
+          "barycentric": [
+            0.21122931891943053,
+            0.15670285489003977,
+            0.6320678261905297
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.08552696743496707,
+            0.4638375095734994,
+            0.4506355229915335
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1019,
+            816,
+            817
+          ],
+          "barycentric": [
+            0.9563894354416599,
+            0.029966980850433315,
+            0.013643583707906734
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.46566386355457795,
+            0.2665588147586937,
+            0.26777732168672835
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.6644966427186214,
+            0.17740257191084624,
+            0.15810078537053235
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            728,
+            713
+          ],
+          "barycentric": [
+            0.19533554860189362,
+            0.44450362606232413,
+            0.3601608253357823
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            727,
+            728
+          ],
+          "barycentric": [
+            0.5338706966850022,
+            0.0028322708026833673,
+            0.4632970325123144
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1023,
+            801
+          ],
+          "barycentric": [
+            0.26398393070982884,
+            0.5039587644165116,
+            0.23205730487365964
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            276,
+            325,
+            324
+          ],
+          "barycentric": [
+            0.18783083858993518,
+            0.7967865554026335,
+            0.015382606007431281
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            853,
+            901
+          ],
+          "barycentric": [
+            0.36277961322846397,
+            0.19674948912082005,
+            0.440470897650716
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.11334693851943817,
+            0.6100443325835396,
+            0.2766087288970222
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.1653149949203141,
+            0.06799406108677045,
+            0.7666909439929155
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.6541755684154705,
+            0.31512129995826726,
+            0.030703131626262176
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            713,
+            728,
+            730
+          ],
+          "barycentric": [
+            0.8300478527185294,
+            0.1306688783924957,
+            0.03928326888897493
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            728,
+            713
+          ],
+          "barycentric": [
+            0.3040430172837422,
+            0.2416595434895401,
+            0.45429743922671767
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            728,
+            713
+          ],
+          "barycentric": [
+            0.6436843817605897,
+            0.2922333468504338,
+            0.06408227138897653
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1023,
+            801
+          ],
+          "barycentric": [
+            0.3873903134779787,
+            0.40084071778590086,
+            0.2117689687361205
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            901,
+            900
+          ],
+          "barycentric": [
+            0.0789091711593988,
+            0.7286552298280948,
+            0.19243559901250637
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.3116277252161046,
+            0.13919359235612333,
+            0.549178682427772
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.1535340856178267,
+            0.7278159921819547,
+            0.11864992220021861
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.32175168567974954,
+            0.0864737960492936,
+            0.5917745182709568
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            841,
+            816
+          ],
+          "barycentric": [
+            0.6652921165713607,
+            0.1312161990740571,
+            0.20349168435458223
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            713,
+            839
+          ],
+          "barycentric": [
+            0.04778616590507826,
+            0.9024537808614791,
+            0.049760053233442646
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            728,
+            713
+          ],
+          "barycentric": [
+            0.4060012291154933,
+            0.022412006727650837,
+            0.5715867641568558
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            728,
+            713
+          ],
+          "barycentric": [
+            0.744688781272869,
+            0.1044949145985649,
+            0.1508163041285662
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1023,
+            801
+          ],
+          "barycentric": [
+            0.49105356675723455,
+            0.2708388211496058,
+            0.23810761209315964
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            852,
+            901,
+            900
+          ],
+          "barycentric": [
+            0.20971633917990587,
+            0.6158382683365007,
+            0.17444539248359345
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.3835822111440399,
+            0.20929416213420815,
+            0.40712362672175195
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1019,
+            799
+          ],
+          "barycentric": [
+            0.04808077610912831,
+            0.8115027615517865,
+            0.14041646233908522
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.455487492293379,
+            0.09243211444459773,
+            0.45208039326202326
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            841,
+            816
+          ],
+          "barycentric": [
+            0.6555841266102843,
+            0.2593888485948755,
+            0.08502702479484024
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            713,
+            839
+          ],
+          "barycentric": [
+            0.0827349853900039,
+            0.5247490164666891,
+            0.39251599814330695
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            713,
+            839
+          ],
+          "barycentric": [
+            0.39885833135596216,
+            0.5337262635309822,
+            0.06741540511305565
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            725,
+            713,
+            712
+          ],
+          "barycentric": [
+            0.5376602357012773,
+            0.2181299311655076,
+            0.24420983313321507
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            800,
+            1023,
+            801
+          ],
+          "barycentric": [
+            0.5745787996424598,
+            0.10401437555751711,
+            0.321406824800023
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1020,
+            800
+          ],
+          "barycentric": [
+            0.1416539829615563,
+            0.24289463240099218,
+            0.6154513846374515
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.48250493953385337,
+            0.24360508851936194,
+            0.2738899719467847
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1037,
+            1019
+          ],
+          "barycentric": [
+            0.18432727604180743,
+            0.05454647278862907,
+            0.7611262511695635
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.566823811299242,
+            0.08094993284150617,
+            0.3522262558592518
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1026,
+            841,
+            1037
+          ],
+          "barycentric": [
+            0.03083788574629409,
+            0.3552217594104526,
+            0.6139403548432534
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            713,
+            839
+          ],
+          "barycentric": [
+            0.10928258288864368,
+            0.09931877593820883,
+            0.7913986411731475
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            713,
+            839
+          ],
+          "barycentric": [
+            0.42872832823581536,
+            0.1486912545566843,
+            0.42258041720750034
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            713,
+            839
+          ],
+          "barycentric": [
+            0.7481771593684298,
+            0.19807239895189915,
+            0.053750441679671156
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            800,
+            725
+          ],
+          "barycentric": [
+            0.4248898887497955,
+            0.35434784901109917,
+            0.2207622622391053
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1020,
+            800
+          ],
+          "barycentric": [
+            0.26506398615872373,
+            0.07275608083243713,
+            0.6621799330088391
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.6216424087530653,
+            0.2342516571320119,
+            0.14410593411492276
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1037,
+            1019
+          ],
+          "barycentric": [
+            0.23567049691482533,
+            0.14004039054526568,
+            0.624289112539909
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1037,
+            816,
+            1019
+          ],
+          "barycentric": [
+            0.656325764222447,
+            0.0441456544734771,
+            0.2995285813040759
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1026,
+            841,
+            1037
+          ],
+          "barycentric": [
+            0.20383009254286727,
+            0.40880648903572714,
+            0.3873634184214056
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            839,
+            761
+          ],
+          "barycentric": [
+            0.12557506066437701,
+            0.6595121391813104,
+            0.21491280015431263
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            839,
+            838
+          ],
+          "barycentric": [
+            0.0007627291946140646,
+            0.542057756273604,
+            0.45717951453178196
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            839,
+            838
+          ],
+          "barycentric": [
+            0.4687959254672235,
+            0.22298248048063696,
+            0.30822159405213956
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            799,
+            712
+          ],
+          "barycentric": [
+            0.14333951806164635,
+            0.1376870982800695,
+            0.7189733836582841
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            712,
+            799,
+            800
+          ],
+          "barycentric": [
+            0.33034055092176223,
+            0.5505840013587114,
+            0.11907544771952631
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            799,
+            1019,
+            1020
+          ],
+          "barycentric": [
+            0.8248504671933977,
+            0.16718980853632376,
+            0.00795972427027861
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1037,
+            1019
+          ],
+          "barycentric": [
+            0.31881574812463315,
+            0.2055713483489354,
+            0.47561290352643143
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1037,
+            1019
+          ],
+          "barycentric": [
+            0.022168091148811464,
+            0.7241684580536034,
+            0.2536634507975851
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1026,
+            841,
+            1037
+          ],
+          "barycentric": [
+            0.32903346998455996,
+            0.4449962825364425,
+            0.22597024747899755
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            839,
+            761
+          ],
+          "barycentric": [
+            0.1275840086273098,
+            0.2699178827437242,
+            0.602498108628966
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            839,
+            761
+          ],
+          "barycentric": [
+            0.46198962810420047,
+            0.17492447383347062,
+            0.3630858980623289
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            839,
+            761
+          ],
+          "barycentric": [
+            0.7963955755136877,
+            0.07993079905680368,
+            0.12367362542950865
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            840,
+            799
+          ],
+          "barycentric": [
+            0.8249889630686427,
+            0.005328274931629417,
+            0.16968276199972793
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            840,
+            799
+          ],
+          "barycentric": [
+            0.4059134319449274,
+            0.1256646815028705,
+            0.4684218865522021
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1019,
+            799
+          ],
+          "barycentric": [
+            0.2638319915711199,
+            0.022232695024263505,
+            0.7139353134046166
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1037,
+            1019
+          ],
+          "barycentric": [
+            0.45167399692827803,
+            0.25268153576990215,
+            0.2956444673018198
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1037,
+            1019
+          ],
+          "barycentric": [
+            0.11576720011063386,
+            0.7698866476660517,
+            0.11434615222331439
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1026,
+            841,
+            1037
+          ],
+          "barycentric": [
+            0.41152860530741975,
+            0.4551301079391215,
+            0.13334128675345883
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            761,
+            770
+          ],
+          "barycentric": [
+            0.11724890394161173,
+            0.8080846966115646,
+            0.0746663994468237
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            761,
+            760
+          ],
+          "barycentric": [
+            0.053275145754269726,
+            0.5532337036743268,
+            0.3934911505714035
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            761,
+            760
+          ],
+          "barycentric": [
+            0.2754658268527872,
+            0.21995164503009984,
+            0.504582528117113
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            840,
+            838
+          ],
+          "barycentric": [
+            0.4881115566236642,
+            0.12369643223144505,
+            0.3881920111448907
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            840,
+            838
+          ],
+          "barycentric": [
+            0.22407639619033348,
+            0.48746057580086594,
+            0.28846302800880064
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            838,
+            840,
+            799
+          ],
+          "barycentric": [
+            0.13593772833748305,
+            0.7990884648890655,
+            0.06497380677345146
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            840,
+            1037,
+            1019
+          ],
+          "barycentric": [
+            0.6709121529371473,
+            0.2847120180284943,
+            0.044375829034358334
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            802,
+            1037,
+            840
+          ],
+          "barycentric": [
+            0.09601044940904566,
+            0.7763134963269486,
+            0.12767605426400577
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1026,
+            841,
+            1037
+          ],
+          "barycentric": [
+            0.4611017242642472,
+            0.4232373207116296,
+            0.1156609550241232
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            761,
+            770
+          ],
+          "barycentric": [
+            0.10086280659066876,
+            0.45580499856622725,
+            0.443332194843104
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            761,
+            770
+          ],
+          "barycentric": [
+            0.42922792336940546,
+            0.24022970415747846,
+            0.3305423724731161
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            761,
+            770
+          ],
+          "barycentric": [
+            0.7575924252320706,
+            0.024653377965435964,
+            0.2177541968024934
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            802,
+            760
+          ],
+          "barycentric": [
+            0.10634979340806139,
+            0.08538478664766044,
+            0.8082654199442781
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            802,
+            840
+          ],
+          "barycentric": [
+            0.5703638722369605,
+            0.35004081588144564,
+            0.07959531188159381
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            802,
+            840
+          ],
+          "barycentric": [
+            0.20604889670876786,
+            0.37796086641748516,
+            0.415990236873747
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            802,
+            1037,
+            840
+          ],
+          "barycentric": [
+            0.3996510952929254,
+            0.21706603327447707,
+            0.38328287143259754
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            802,
+            1026,
+            1037
+          ],
+          "barycentric": [
+            0.30422684219864116,
+            0.09291632796210374,
+            0.6028568298392551
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1026,
+            841,
+            1037
+          ],
+          "barycentric": [
+            0.5000669004810585,
+            0.31351569698153214,
+            0.18641740253740935
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            761,
+            770
+          ],
+          "barycentric": [
+            0.07482622511866055,
+            0.0731006009728162,
+            0.8520731739085232
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            770,
+            768
+          ],
+          "barycentric": [
+            0.2683026467452814,
+            0.600448031696856,
+            0.13124932155786256
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            770,
+            768
+          ],
+          "barycentric": [
+            0.3840100217803064,
+            0.2773551028041197,
+            0.3386348754155739
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            802,
+            760
+          ],
+          "barycentric": [
+            0.4925574650035424,
+            0.047894736799369016,
+            0.4595477981970885
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            802,
+            760
+          ],
+          "barycentric": [
+            0.3222947671184316,
+            0.3862153727894144,
+            0.291489860092154
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            802,
+            760
+          ],
+          "barycentric": [
+            0.15203224614023583,
+            0.724535763741161,
+            0.12343199011860315
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            802,
+            1026,
+            1037
+          ],
+          "barycentric": [
+            0.9224028693611627,
+            0.0696044600663026,
+            0.007992670572534668
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            802,
+            1026,
+            1037
+          ],
+          "barycentric": [
+            0.45847420722780385,
+            0.33270759141680395,
+            0.2088182013553922
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            1026,
+            841,
+            1037
+          ],
+          "barycentric": [
+            0.5950986796046939,
+            0.019443181933561208,
+            0.3854581384617449
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            770,
+            764
+          ],
+          "barycentric": [
+            0.063193286120864,
+            0.5215808757064541,
+            0.41522583817268194
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            770,
+            764
+          ],
+          "barycentric": [
+            0.3722663594901922,
+            0.3749259860423873,
+            0.25280765446742054
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            770,
+            764
+          ],
+          "barycentric": [
+            0.6813398308501967,
+            0.22826987456396125,
+            0.09039029458584204
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            760,
+            770,
+            768
+          ],
+          "barycentric": [
+            0.05899439777208526,
+            0.003946567000776015,
+            0.9370590352271387
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            805,
+            802
+          ],
+          "barycentric": [
+            0.6683888522065469,
+            0.0784100307116564,
+            0.25320111708179666
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            805,
+            802
+          ],
+          "barycentric": [
+            0.334509369587378,
+            0.22568917660358204,
+            0.43980145380904
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            805,
+            802
+          ],
+          "barycentric": [
+            0.0006285983372705806,
+            0.3729668441290926,
+            0.6264045575336369
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            805,
+            1026,
+            802
+          ],
+          "barycentric": [
+            0.1830165518982782,
+            0.41268402790038294,
+            0.40429942020133885
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            802,
+            1026,
+            1037
+          ],
+          "barycentric": [
+            0.16921730638929586,
+            0.8143219206798578,
+            0.01646077293084639
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            763,
+            765,
+            771
+          ],
+          "barycentric": [
+            0.05726461881376989,
+            0.8762767194630355,
+            0.06645866172319458
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            764,
+            762
+          ],
+          "barycentric": [
+            0.12406400768559425,
+            0.6447805841282354,
+            0.2311554081861704
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            764,
+            762
+          ],
+          "barycentric": [
+            0.3155698773180716,
+            0.34361573582297444,
+            0.34081438685895393
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            764,
+            762
+          ],
+          "barycentric": [
+            0.5070784392798726,
+            0.04245002508706346,
+            0.4504715356330639
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            762,
+            805,
+            768
+          ],
+          "barycentric": [
+            0.2752677395695713,
+            0.2722060619083504,
+            0.4525261985220783
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            762,
+            805,
+            768
+          ],
+          "barycentric": [
+            0.053322262872776915,
+            0.5890786880967923,
+            0.35759904903043077
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            768,
+            805,
+            802
+          ],
+          "barycentric": [
+            0.08087930427765799,
+            0.7413594237110859,
+            0.17776127201125613
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            805,
+            1026,
+            802
+          ],
+          "barycentric": [
+            0.5497286298259343,
+            0.31690200552397463,
+            0.13336936465009105
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            805,
+            1026,
+            802
+          ],
+          "barycentric": [
+            0.2649111315153523,
+            0.7349838193505716,
+            0.00010504913407615535
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            763,
+            765,
+            771
+          ],
+          "barycentric": [
+            0.05402832258383361,
+            0.23539854694149343,
+            0.710573130474673
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            763,
+            765,
+            771
+          ],
+          "barycentric": [
+            0.3416721134989551,
+            0.148738689819426,
+            0.5095891966816188
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            763,
+            765,
+            771
+          ],
+          "barycentric": [
+            0.6293159276478894,
+            0.06207758542011989,
+            0.3086064869319908
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            763,
+            771,
+            772
+          ],
+          "barycentric": [
+            0.8908982642737708,
+            0.08503369195576108,
+            0.02406804377046816
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            762,
+            803,
+            805
+          ],
+          "barycentric": [
+            0.7769982368106341,
+            0.08102282929956858,
+            0.14197893388979735
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            762,
+            803,
+            805
+          ],
+          "barycentric": [
+            0.4624582898361489,
+            0.1274864837530859,
+            0.4100552264107652
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            762,
+            803,
+            805
+          ],
+          "barycentric": [
+            0.14791825629398359,
+            0.17395205298816555,
+            0.6781296907178509
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            803,
+            1028,
+            805
+          ],
+          "barycentric": [
+            0.0023606692814400754,
+            0.18150148262581708,
+            0.8161378480927428
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            805,
+            1028,
+            1026
+          ],
+          "barycentric": [
+            0.39795164385989884,
+            0.2090613552849772,
+            0.392987000855124
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            771,
+            644
+          ],
+          "barycentric": [
+            0.05329356646838668,
+            0.6419743705255665,
+            0.3047320630060468
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            771,
+            644
+          ],
+          "barycentric": [
+            0.30854211241471907,
+            0.5357381923614292,
+            0.15571969522385173
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            771,
+            644
+          ],
+          "barycentric": [
+            0.5637909397857128,
+            0.42950190134700517,
+            0.006707158867282047
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            763,
+            771,
+            772
+          ],
+          "barycentric": [
+            0.20025976751264418,
+            0.16035662088376357,
+            0.6393836116035923
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            804,
+            763
+          ],
+          "barycentric": [
+            0.5352957793316548,
+            0.1403957676591267,
+            0.3243084530092184
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            804,
+            763
+          ],
+          "barycentric": [
+            0.19547193742014662,
+            0.47409493434477623,
+            0.33043312823507714
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            762,
+            803,
+            805
+          ],
+          "barycentric": [
+            0.20322686931981093,
+            0.6646699800103476,
+            0.13210315066984146
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            803,
+            1028,
+            805
+          ],
+          "barycentric": [
+            0.5122149521405819,
+            0.1133104803876548,
+            0.37447456747176333
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            803,
+            1028,
+            805
+          ],
+          "barycentric": [
+            0.06963506453041551,
+            0.44692124331118405,
+            0.4834436921584005
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            771,
+            644
+          ],
+          "barycentric": [
+            0.059961692667742206,
+            0.09141765306650648,
+            0.8486206542657513
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            644,
+            647
+          ],
+          "barycentric": [
+            0.30709299656953765,
+            0.6903634033289249,
+            0.0025436001015374573
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            644,
+            647
+          ],
+          "barycentric": [
+            0.4705058972770909,
+            0.4380743038763108,
+            0.09141979884659825
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            644,
+            647
+          ],
+          "barycentric": [
+            0.6339203706468295,
+            0.1857845865299186,
+            0.18029504282325193
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            647,
+            806,
+            772
+          ],
+          "barycentric": [
+            0.18855676812759337,
+            0.07773295634106492,
+            0.7337102755313417
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            806,
+            804
+          ],
+          "barycentric": [
+            0.6232634257325985,
+            0.32607798370195157,
+            0.05065859056544983
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            806,
+            804
+          ],
+          "barycentric": [
+            0.2969171856288288,
+            0.26527097167473696,
+            0.4378118426964342
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            806,
+            1034,
+            804
+          ],
+          "barycentric": [
+            0.15430168777588116,
+            0.02947059821522874,
+            0.81622771400889
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            803,
+            1028,
+            805
+          ],
+          "barycentric": [
+            0.6088452810015909,
+            0.35730151365306295,
+            0.03385320534534623
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            644,
+            774
+          ],
+          "barycentric": [
+            0.0625605136299919,
+            0.6971006422861212,
+            0.24033884408388687
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            647,
+            644
+          ],
+          "barycentric": [
+            0.171995181883418,
+            0.13803470390637027,
+            0.6899701142102117
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            647,
+            644
+          ],
+          "barycentric": [
+            0.03520729282815671,
+            0.5297489064771986,
+            0.43504380069464466
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            644,
+            647
+          ],
+          "barycentric": [
+            0.12510530128449737,
+            0.18707040032807826,
+            0.6878242983874243
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            647,
+            806,
+            772
+          ],
+          "barycentric": [
+            0.6899020295185735,
+            0.06766305162065152,
+            0.24243491886077498
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            647,
+            806,
+            772
+          ],
+          "barycentric": [
+            0.4520647709916732,
+            0.3517183979236765,
+            0.19621683108465038
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            647,
+            806,
+            772
+          ],
+          "barycentric": [
+            0.21422459999025392,
+            0.6357738714707112,
+            0.1500015285390349
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            772,
+            806,
+            804
+          ],
+          "barycentric": [
+            0.07675995494546096,
+            0.8801542136258066,
+            0.04308583142873244
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            806,
+            1034,
+            804
+          ],
+          "barycentric": [
+            0.32072806228647943,
+            0.2414812958036786,
+            0.43779064190984196
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            644,
+            774
+          ],
+          "barycentric": [
+            0.058315794407218235,
+            0.27996710869647035,
+            0.6617170968963114
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            644,
+            774
+          ],
+          "barycentric": [
+            0.29528791957718076,
+            0.4067156338009455,
+            0.2979964466218738
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            647,
+            644
+          ],
+          "barycentric": [
+            0.4649768502962127,
+            0.06932770171106252,
+            0.4656954479927248
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            647,
+            644
+          ],
+          "barycentric": [
+            0.3295870968853388,
+            0.4530033153699893,
+            0.21740958774467187
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            794,
+            647
+          ],
+          "barycentric": [
+            0.18811060469461405,
+            0.03572632517834667,
+            0.7761630701270393
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            794,
+            647
+          ],
+          "barycentric": [
+            0.003775844337592482,
+            0.32302219584810693,
+            0.6732019598143005
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            647,
+            794,
+            806
+          ],
+          "barycentric": [
+            0.40427200525755247,
+            0.3448059049543205,
+            0.250922089788127
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            647,
+            794,
+            806
+          ],
+          "barycentric": [
+            0.13186799604124821,
+            0.3610383596393805,
+            0.5070936443193713
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            794,
+            1032,
+            806
+          ],
+          "barycentric": [
+            0.13817115018272186,
+            0.13620855918750746,
+            0.7256202906297706
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            774,
+            826
+          ],
+          "barycentric": [
+            0.04679456418118702,
+            0.7950403702129093,
+            0.15816506560590368
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            776,
+            774
+          ],
+          "barycentric": [
+            0.02576069070258058,
+            0.25331207726446886,
+            0.7209272320329506
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            644,
+            774
+          ],
+          "barycentric": [
+            0.5071533516872822,
+            0.1092371783053365,
+            0.3836094700073814
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            644,
+            774
+          ],
+          "barycentric": [
+            0.7369866147198483,
+            0.23451641675879692,
+            0.028496968521354703
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            647,
+            644
+          ],
+          "barycentric": [
+            0.6326729277194273,
+            0.34433086038544786,
+            0.022996211895124928
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            794,
+            647
+          ],
+          "barycentric": [
+            0.4441987449126221,
+            0.250619174045031,
+            0.3051820810423469
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            794,
+            647
+          ],
+          "barycentric": [
+            0.24991922962521193,
+            0.5276874919183907,
+            0.22239327845639736
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            794,
+            647
+          ],
+          "barycentric": [
+            0.05564042790602819,
+            0.8047571102974782,
+            0.1396024617964936
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            794,
+            1032,
+            806
+          ],
+          "barycentric": [
+            0.7477871981357148,
+            0.06683194665503171,
+            0.18538085520925354
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            774,
+            826
+          ],
+          "barycentric": [
+            0.009475657934304604,
+            0.22245230567945895,
+            0.7680720363862364
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            774,
+            826
+          ],
+          "barycentric": [
+            0.2584261769230204,
+            0.36010295614084037,
+            0.3814708669361392
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            776,
+            774
+          ],
+          "barycentric": [
+            0.5015636007251728,
+            0.005294816459420195,
+            0.493141582815407
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            776,
+            774
+          ],
+          "barycentric": [
+            0.3122845378427604,
+            0.4044036637743031,
+            0.28331179838293646
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            776,
+            774
+          ],
+          "barycentric": [
+            0.12301032485467539,
+            0.803508717969211,
+            0.07348095717611364
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            807,
+            794
+          ],
+          "barycentric": [
+            0.8199124961071503,
+            0.08623234435987791,
+            0.0938551595329717
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            807,
+            794
+          ],
+          "barycentric": [
+            0.5430141637611245,
+            0.1591684699103854,
+            0.29781736632849
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            807,
+            794
+          ],
+          "barycentric": [
+            0.2661156939557613,
+            0.23210514506605728,
+            0.5017791609781814
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            807,
+            1035,
+            794
+          ],
+          "barycentric": [
+            0.2891988244358461,
+            0.00913289703536215,
+            0.7016682785287918
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            640,
+            826,
+            828
+          ],
+          "barycentric": [
+            0.38411085863761024,
+            0.48481274706945643,
+            0.13107639429293333
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            826,
+            640
+          ],
+          "barycentric": [
+            0.3145597864197909,
+            0.6220526972466496,
+            0.06338751633355955
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            827,
+            826
+          ],
+          "barycentric": [
+            0.143383225640626,
+            0.355102961355472,
+            0.5015138130039021
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            774,
+            826
+          ],
+          "barycentric": [
+            0.6811834537177384,
+            0.06263997684464562,
+            0.2561765694376161
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            776,
+            774
+          ],
+          "barycentric": [
+            0.792870380836951,
+            0.11670703457710029,
+            0.09042258458594864
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            807,
+            776
+          ],
+          "barycentric": [
+            0.5491977233908052,
+            0.14691332666951165,
+            0.30388894993968324
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            807,
+            776
+          ],
+          "barycentric": [
+            0.2520972028098899,
+            0.41216733340862444,
+            0.33573546378148567
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            807,
+            794
+          ],
+          "barycentric": [
+            0.3231087488516635,
+            0.6449649368687832,
+            0.03192631427955327
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            776,
+            807,
+            794
+          ],
+          "barycentric": [
+            0.06135432079576181,
+            0.6959292463698208,
+            0.2427164328344174
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            844,
+            893,
+            892
+          ],
+          "barycentric": [
+            0.17381520071825396,
+            0.4907992951624505,
+            0.3353855041192956
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            640,
+            826,
+            828
+          ],
+          "barycentric": [
+            0.9058384606321355,
+            0.042555157404066804,
+            0.05160638196379773
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            826,
+            640
+          ],
+          "barycentric": [
+            0.43968461346760995,
+            0.06492084831397897,
+            0.4953945382184111
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            826,
+            640
+          ],
+          "barycentric": [
+            0.9765358131503714,
+            0.011689911144731089,
+            0.011774275704897474
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            830,
+            827
+          ],
+          "barycentric": [
+            0.5728962652929606,
+            0.11773766694829044,
+            0.3093660677587489
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            830,
+            827
+          ],
+          "barycentric": [
+            0.12985290778691483,
+            0.24891936850781263,
+            0.6212277237052726
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            830,
+            807
+          ],
+          "barycentric": [
+            0.5455744059006437,
+            0.26101693872264625,
+            0.19340865537671015
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            830,
+            807
+          ],
+          "barycentric": [
+            0.30925084768294586,
+            0.22374339026970028,
+            0.4670057620473539
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            830,
+            807
+          ],
+          "barycentric": [
+            0.07292699430234117,
+            0.18646966757377972,
+            0.7406033381238791
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            843,
+            844,
+            892
+          ],
+          "barycentric": [
+            0.06425046793240957,
+            0.5032804890347461,
+            0.43246904303284434
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            844,
+            893,
+            892
+          ],
+          "barycentric": [
+            0.5927478496414808,
+            0.3932729438175631,
+            0.013979206540956227
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            844,
+            845,
+            893
+          ],
+          "barycentric": [
+            0.15944384707917897,
+            0.4602461311505541,
+            0.3803100217702669
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            845,
+            894,
+            893
+          ],
+          "barycentric": [
+            0.6527839349517891,
+            0.3402547498370407,
+            0.0069613152111701795
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            793,
+            830
+          ],
+          "barycentric": [
+            0.5106373850426409,
+            0.4330695839263077,
+            0.056293031031051474
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            793,
+            830
+          ],
+          "barycentric": [
+            0.4215309328758395,
+            0.2204933625094265,
+            0.357975704614734
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            643,
+            793,
+            830
+          ],
+          "barycentric": [
+            0.33242024145834337,
+            0.007921986310149974,
+            0.6596577722315067
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            827,
+            830,
+            807
+          ],
+          "barycentric": [
+            0.18682812502793095,
+            0.7690257516014105,
+            0.044146123370658534
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            830,
+            1027,
+            807
+          ],
+          "barycentric": [
+            0.6868529016177594,
+            0.02007639596189524,
+            0.29307070242034533
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            699,
+            748,
+            747
+          ],
+          "barycentric": [
+            0.013540020169302003,
+            0.44909832297821106,
+            0.5373616568524869
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            699,
+            748,
+            747
+          ],
+          "barycentric": [
+            0.023503657583329535,
+            0.8336013169387788,
+            0.14289502547789165
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            700,
+            749,
+            748
+          ],
+          "barycentric": [
+            0.03625499772399565,
+            0.25028664293323377,
+            0.7134583593427706
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            700,
+            749,
+            748
+          ],
+          "barycentric": [
+            0.051063403161099974,
+            0.6924952475083859,
+            0.25644134933051416
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            701,
+            750,
+            749
+          ],
+          "barycentric": [
+            0.06789869944234417,
+            0.1548994009592485,
+            0.7772018995984074
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            701,
+            750,
+            749
+          ],
+          "barycentric": [
+            0.08898405457531344,
+            0.6674467603098708,
+            0.24356918511481573
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            793,
+            1036,
+            830
+          ],
+          "barycentric": [
+            0.6565064886335039,
+            0.01802736113037301,
+            0.32546615023612313
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            793,
+            1036,
+            830
+          ],
+          "barycentric": [
+            0.37338698976477236,
+            0.07652277408913642,
+            0.5500902361460912
+          ]
+        },
+        {
+          "object": "Male_Peasant_Body",
+          "triangle_vertices": [
+            793,
+            1036,
+            830
+          ],
+          "barycentric": [
+            0.09026760177281457,
+            0.13502111560242913,
+            0.7747112826247563
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            699,
+            748,
+            747
+          ],
+          "barycentric": [
+            0.43783909455912956,
+            0.0657532095177502,
+            0.49640769592312023
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            699,
+            748,
+            747
+          ],
+          "barycentric": [
+            0.44099410950473605,
+            0.41323789652442794,
+            0.14576799397083606
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            699,
+            700,
+            748
+          ],
+          "barycentric": [
+            0.2427274977658661,
+            0.20154052183330595,
+            0.5557319804008279
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            700,
+            749,
+            748
+          ],
+          "barycentric": [
+            0.4480300962314911,
+            0.11577444161295014,
+            0.43619546215555877
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            700,
+            749,
+            748
+          ],
+          "barycentric": [
+            0.4527697382739322,
+            0.5158408748239529,
+            0.03138938690211488
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            700,
+            701,
+            749
+          ],
+          "barycentric": [
+            0.09039655955906822,
+            0.36739744578839234,
+            0.5422059946525394
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            701,
+            750,
+            749
+          ],
+          "barycentric": [
+            0.4641840020918605,
+            0.35765818801561916,
+            0.1781578098925204
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            701,
+            702,
+            750
+          ],
+          "barycentric": [
+            0.1828834109154852,
+            0.288368018440684,
+            0.5287485706438307
+          ]
+        },
+        {
+          "object": "Byzantine_Quilted_Cuirass",
+          "triangle_vertices": [
+            702,
+            751,
+            750
+          ],
+          "barycentric": [
+            0.47989525012420886,
+            0.32922576020867894,
+            0.19087898966711211
+          ]
+        }
+      ],
+      "endpoint_vertices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296
+      ]
+    }
+  ],
+  "actions": {
+    "run": {
+      "source": "run_candidate/round2/run.json",
+      "source_sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+      "candidate_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "action": "Hoplite_Run_Phases",
+      "render_source": "../medieval_guard_candidate/round3/run.json"
+    },
+    "walk": {
+      "source": "b3/walk.json",
+      "source_sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\walk.json",
+      "candidate_sha256": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "action": "Hoplite_B3_Walk_Phases",
+      "render_source": "../medieval_guard_candidate/round3/walk.json"
+    },
+    "rest": {
+      "source": "b6_rest_relaxed/D3/rest.json",
+      "source_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\rest.json",
+      "candidate_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "render_source": "../medieval_guard_candidate/round3/rest.json"
+    }
+  },
+  "builder_sha256": "2417abbad795f415a2c0b40a53f52028d4a4df7ea98caffd2340f5e1d57f6fe9",
+  "status": "Original torso retained, basic shoulder covers and rounded buckle proposed. Source motions/fingers retained. Appearance and fit review pending; no atlas/install."
+}
