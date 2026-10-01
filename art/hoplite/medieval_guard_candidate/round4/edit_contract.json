@@ -1,0 +1,11 @@
+{
+ "request": "The armor we're using, the shoulder pieces do not work, remove them and the belts on them",
+ "source": "../round3/hoplite_guard_refit_r3.blend",
+ "source_sha256": "213c62fcc11755897e1d5debafb8f0831d3d18a2a19b8c5af9f37ff04cf7f118",
+ "remove": "Original donor material 3: source components 107–146; layered pauldrons, leather shoulder cover, crossed shoulder straps, buckle and rivets",
+ "selection": {"faces":7484,"vertices":7543,"proof":"Atlas front/back highlighted selection, inspected before deletion"},
+ "retain_exact": ["material 5 lamellar torso and waist belt", "R3 torso fitting and weights", "head, beard, helmet and shortened mail", "original skirt", "arms and all animation/fingers", "corrected carry wrist", "shield and spear mounts"],
+ "dependent_cloth": "Restore the original 452 cloth faces previously removed beneath the shoulder armor, with original coordinates/UVs/weights and existing brown underlayer material",
+ "review": "Matched four-angle before/after, equipped shield views, 16-phase equipped run and game-camera loop, fresh saved-file preservation and 65-pose shield checks",
+ "status": "Removal requested; new appearance verdict pending; no atlas/install"
+}

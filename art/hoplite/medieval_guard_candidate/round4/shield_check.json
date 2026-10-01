@@ -1,0 +1,2209 @@
+{
+  "candidate_sha256": "57093c8305e78dde84c96bfc08abeb24cddf8a4cab15ef03a37ff597fe045895",
+  "scope": "All run/walk phases and cyclic halfway poses; relaxed rest phase 20 with its keyed prop transform. All actual shield parts against the entire guard armor and cloth core. Triangle crossings do not certify all animation states or continuous clearance. Forearm strap contact is expected and is not armor clearance.",
+  "shield_parts": {
+    "Byzantine_Left_Forearm_Shield": {
+      "vertices": 1258,
+      "triangles": 2506,
+      "parent_bone": "lowerarm_l"
+    },
+    "Shield_Leather_Forearm_Band": {
+      "vertices": 532,
+      "triangles": 1060,
+      "parent_bone": ""
+    },
+    "Shield_Band_upper_Rivet": {
+      "vertices": 62,
+      "triangles": 120,
+      "parent_bone": ""
+    },
+    "Shield_Band_lower_Rivet": {
+      "vertices": 62,
+      "triangles": 120,
+      "parent_bone": ""
+    }
+  },
+  "samples": [
+    {
+      "action": "run",
+      "phase": 0.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 424,
+          "source_components": {
+            "364": 12,
+            "367": 100,
+            "365": 20
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 21,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 0.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 385,
+          "source_components": {
+            "364": 11,
+            "367": 95,
+            "365": 16
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 21,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 1.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 379,
+          "source_components": {
+            "364": 5,
+            "367": 98,
+            "395": 3,
+            "365": 14
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 21,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 1.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 324,
+          "source_components": {
+            "367": 101,
+            "395": 8,
+            "365": 12
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 15,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 2.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 285,
+          "source_components": {
+            "367": 81,
+            "395": 8,
+            "365": 4
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 13,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 2.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 189,
+          "source_components": {
+            "367": 65,
+            "395": 8
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 13,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 3.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 134,
+          "source_components": {
+            "367": 43,
+            "395": 5
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 11,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 3.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 108,
+          "source_components": {
+            "367": 39
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 7,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 4.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 92,
+          "source_components": {
+            "367": 32
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 7,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 4.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 80,
+          "source_components": {
+            "367": 24
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 5.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 66,
+          "source_components": {
+            "367": 21
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 5.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 58,
+          "source_components": {
+            "367": 18
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 6.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 48,
+          "source_components": {
+            "367": 16
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 6.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 44,
+          "source_components": {
+            "367": 15
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 7.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 41,
+          "source_components": {
+            "367": 12
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 7.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 41,
+          "source_components": {
+            "367": 12
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 8.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 49,
+          "source_components": {
+            "367": 12
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 8.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 87,
+          "source_components": {
+            "367": 21,
+            "395": 8
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 9.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 234,
+          "source_components": {
+            "367": 34,
+            "394": 2,
+            "395": 42
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 9.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 634,
+          "source_components": {
+            "395": 112,
+            "394": 50,
+            "367": 30
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 10.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 709,
+          "source_components": {
+            "394": 92,
+            "395": 82,
+            "367": 35,
+            "400": 14,
+            "365": 15
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 10.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 689,
+          "source_components": {
+            "394": 93,
+            "367": 25,
+            "395": 65,
+            "400": 43,
+            "365": 32
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 11.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 483,
+          "source_components": {
+            "394": 85,
+            "400": 42,
+            "367": 6,
+            "365": 33,
+            "395": 15
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 11.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 449,
+          "source_components": {
+            "394": 80,
+            "400": 36,
+            "367": 6,
+            "365": 36,
+            "395": 10
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 12.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 406,
+          "source_components": {
+            "394": 61,
+            "400": 26,
+            "365": 50,
+            "395": 6
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 12.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 463,
+          "source_components": {
+            "394": 55,
+            "400": 17,
+            "367": 9,
+            "365": 50,
+            "395": 10
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 7,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 13.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 585,
+          "source_components": {
+            "394": 56,
+            "364": 14,
+            "367": 35,
+            "365": 51,
+            "395": 32,
+            "400": 11
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 9,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 13.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 583,
+          "source_components": {
+            "394": 48,
+            "367": 72,
+            "364": 15,
+            "365": 40,
+            "395": 26
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 9,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 14.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 601,
+          "source_components": {
+            "364": 13,
+            "367": 87,
+            "394": 14,
+            "395": 40,
+            "365": 48
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 13,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 14.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 495,
+          "source_components": {
+            "364": 13,
+            "367": 85,
+            "395": 14,
+            "365": 47
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 17,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 15.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 437,
+          "source_components": {
+            "364": 16,
+            "367": 84,
+            "395": 2,
+            "365": 28
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 21,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "run",
+      "phase": 15.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 428,
+          "source_components": {
+            "364": 18,
+            "367": 85,
+            "365": 27
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 21,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 0.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 725,
+          "source_components": {
+            "343": 9,
+            "367": 52,
+            "344": 55,
+            "360": 42,
+            "345": 23,
+            "366": 29,
+            "359": 54,
+            "365": 3,
+            "364": 9
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 33,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 0.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 736,
+          "source_components": {
+            "343": 9,
+            "367": 40,
+            "344": 62,
+            "345": 12,
+            "360": 41,
+            "366": 33,
+            "359": 53,
+            "365": 3,
+            "364": 9,
+            "358": 2
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 37,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 1.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 766,
+          "source_components": {
+            "343": 11,
+            "367": 39,
+            "344": 57,
+            "358": 10,
+            "345": 14,
+            "366": 34,
+            "359": 58,
+            "360": 34,
+            "365": 2,
+            "364": 9
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 39,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 1.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 762,
+          "source_components": {
+            "343": 10,
+            "367": 49,
+            "344": 58,
+            "358": 8,
+            "345": 14,
+            "360": 35,
+            "366": 28,
+            "359": 58,
+            "365": 3,
+            "364": 6
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 33,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 2.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 743,
+          "source_components": {
+            "343": 9,
+            "366": 31,
+            "367": 53,
+            "344": 59,
+            "345": 16,
+            "360": 39,
+            "359": 56,
+            "365": 2,
+            "364": 6,
+            "358": 4
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 33,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 2.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 671,
+          "source_components": {
+            "343": 8,
+            "366": 36,
+            "367": 54,
+            "344": 53,
+            "360": 38,
+            "345": 28,
+            "359": 50
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 31,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 3.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 620,
+          "source_components": {
+            "366": 28,
+            "345": 29,
+            "367": 52,
+            "344": 49,
+            "360": 48,
+            "359": 51,
+            "343": 4
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 28,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 3.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 586,
+          "source_components": {
+            "367": 40,
+            "366": 27,
+            "345": 22,
+            "344": 49,
+            "360": 53,
+            "359": 54
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 25,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 4.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 511,
+          "source_components": {
+            "367": 28,
+            "366": 19,
+            "345": 17,
+            "344": 40,
+            "360": 56,
+            "359": 30
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 25,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 4.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 502,
+          "source_components": {
+            "367": 50,
+            "366": 23,
+            "345": 22,
+            "344": 34,
+            "360": 56,
+            "359": 38
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 25,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 5.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 420,
+          "source_components": {
+            "366": 15,
+            "344": 22,
+            "345": 15,
+            "360": 45,
+            "367": 31,
+            "359": 41
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 25,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 5.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 352,
+          "source_components": {
+            "366": 12,
+            "360": 58,
+            "367": 30,
+            "359": 42,
+            "344": 8
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 13,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 6.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 326,
+          "source_components": {
+            "367": 32,
+            "359": 36,
+            "366": 10,
+            "360": 68
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 13,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 6.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 319,
+          "source_components": {
+            "367": 27,
+            "359": 32,
+            "360": 68,
+            "366": 6,
+            "365": 4
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 11,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 7.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 280,
+          "source_components": {
+            "359": 31,
+            "367": 26,
+            "360": 67,
+            "365": 7
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 7,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 7.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 291,
+          "source_components": {
+            "359": 24,
+            "367": 27,
+            "360": 64,
+            "365": 10,
+            "364": 9
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 7,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 8.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 288,
+          "source_components": {
+            "359": 24,
+            "367": 23,
+            "360": 65,
+            "365": 11,
+            "364": 9
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 8.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 291,
+          "source_components": {
+            "359": 24,
+            "367": 27,
+            "360": 65,
+            "365": 11,
+            "364": 9
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 9.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 287,
+          "source_components": {
+            "359": 23,
+            "367": 27,
+            "360": 62,
+            "365": 11,
+            "364": 9
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 9.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 275,
+          "source_components": {
+            "359": 29,
+            "367": 32,
+            "360": 67,
+            "365": 7
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 10.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 288,
+          "source_components": {
+            "367": 26,
+            "359": 26,
+            "360": 75,
+            "365": 2
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 7,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 10.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 329,
+          "source_components": {
+            "367": 34,
+            "359": 32,
+            "360": 79,
+            "366": 7
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 7,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 11.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 362,
+          "source_components": {
+            "366": 9,
+            "360": 62,
+            "345": 10,
+            "367": 34,
+            "359": 39
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 13,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 11.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 439,
+          "source_components": {
+            "345": 24,
+            "366": 13,
+            "344": 16,
+            "360": 51,
+            "367": 43,
+            "359": 35
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 13,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 12.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 504,
+          "source_components": {
+            "367": 45,
+            "366": 17,
+            "345": 24,
+            "344": 25,
+            "360": 63,
+            "359": 35
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 21,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 12.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 491,
+          "source_components": {
+            "367": 35,
+            "366": 15,
+            "345": 23,
+            "344": 31,
+            "360": 62,
+            "359": 36
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 25,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 13.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 540,
+          "source_components": {
+            "367": 43,
+            "366": 25,
+            "345": 22,
+            "344": 34,
+            "360": 57,
+            "359": 37
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 25,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 13.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 548,
+          "source_components": {
+            "366": 23,
+            "345": 22,
+            "367": 43,
+            "344": 35,
+            "360": 57,
+            "359": 36
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 25,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 14.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 599,
+          "source_components": {
+            "366": 28,
+            "345": 19,
+            "367": 56,
+            "344": 46,
+            "360": 59,
+            "359": 42,
+            "365": 2
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 28,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 14.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 645,
+          "source_components": {
+            "366": 30,
+            "345": 22,
+            "367": 55,
+            "344": 46,
+            "360": 58,
+            "359": 49,
+            "365": 2
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 31,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 15.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 701,
+          "source_components": {
+            "366": 38,
+            "345": 22,
+            "367": 63,
+            "344": 49,
+            "360": 56,
+            "359": 54,
+            "365": 6,
+            "364": 6
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 31,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "walk",
+      "phase": 15.5,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 710,
+          "source_components": {
+            "366": 33,
+            "345": 25,
+            "367": 57,
+            "344": 49,
+            "360": 52,
+            "359": 57,
+            "365": 3,
+            "364": 6
+          }
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 33,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    },
+    {
+      "action": "rest",
+      "phase": 20.0,
+      "shield_armor": {
+        "Byzantine_Left_Forearm_Shield": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Leather_Forearm_Band": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_upper_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        },
+        "Shield_Band_lower_Rivet": {
+          "triangle_pairs": 0,
+          "source_components": {}
+        }
+      },
+      "shield_underlayer": {
+        "Byzantine_Left_Forearm_Shield": 0,
+        "Shield_Leather_Forearm_Band": 0,
+        "Shield_Band_upper_Rivet": 0,
+        "Shield_Band_lower_Rivet": 0
+      }
+    }
+  ],
+  "source_scene_not_modified": true
+}

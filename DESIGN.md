@@ -200,3 +200,12 @@ The author calls the revised torso fitting better, conditional on shield
 clearance, and requests a preview with the shield equipped. Show the current
 assembly with all equipment visible and check the shield against the new armor
 before treating the fit as approved. Prior gait approvals remain in effect.
+
+
+### Hoplite shoulder armor and attached strap removal — 2026-10-01
+
+The author rejects the donor shoulder pieces and requests their removal together
+with the belts attached to them. Remove the shoulder armor and crossed straps;
+retain the lamellar torso armor and waist belt. Restore the original cloth under
+removed armor where earlier fitting cuts would expose open seams. Keep existing
+head, skirt, wrist and gait decisions; the resulting look needs a fresh verdict.
