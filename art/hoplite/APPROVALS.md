@@ -32,7 +32,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Smoother/slower melee candidate | B5 work remains unfinished; the existing installed attacks are approved. |
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
-| Jog | **Current-look first preview ready, awaiting verdict**, [jog round 1](review/jog_round1_2026-09-30/changes.md). B3 `actions/b3/jog.json` uses Quaternius's free CC0 `Jog_Fwd_Loop`; author explicitly requested the jog on 2026-09-30. Not installed or approved; runtime integration remains open (H-05). |
+| Jog / run | **B3 jog rejected for excessive bounce**, author, 2026-09-30: "Ah, it's a bit too jumpy. We used this for the archer. Is there a run animation instead?" [Jog round 1](review/jog_round1_2026-09-30/changes.md) remains historical. [Run round 1](review/run_round1_2026-09-30/changes.md) is the isolated free `Sprint_Loop` alternative, awaiting verdict; not installed or approved. |
 | Ladder climb | Current action review pending; runtime integration separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 

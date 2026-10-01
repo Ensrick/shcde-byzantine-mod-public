@@ -19,7 +19,7 @@ costume review does not reset accepted motion.
 | Dig and fill (482-601) | **Both motions approved in game**, installed `b4_dig/dig.json` and reverse fill | | Reaffirmed 2026-09-30: "Last I checked moat filling/digging was good" | Existing in-game moat actions | Shovel and dirt a bit too bright; material/render polish open (author, 2026-09-30) |
 | Deaths back / back arrow / forward (602-1177) | not yet reviewed (installed: `b3/death_*.json`, `b4_arrow/` smaller arrow) | | | | |
 | Celebrate (128-191) | not yet reviewed (installed: `b3/celebrate.json`; the cheer trigger is source-only, H-08) | | | | |
-| Jog (private track, no Pikeman slots) | **Under review**, unchanged `b3/jog.json`, Quaternius CC0 `Jog_Fwd_Loop` | | Awaiting first verdict | `art/hoplite/review/jog_round1_2026-09-30/`, approved current look | Not installed; travel timing and gait switching remain open (H-05) |
+| Jog / run (private track, no Pikeman slots) | B3 jog **REJECTED** as too jumpy; `run_candidate/run.json`, free Quaternius `Sprint_Loop` alternative **under review** | | Awaiting run verdict, 2026-09-30 | `art/hoplite/review/run_round1_2026-09-30/` | Not installed; travel timing and gait switching remain open (H-05) |
 | Ladder climb (private track) | not yet reviewed (staged: `b4_ladder_climb/`; off by default, H-06) | | | | |
 
 ## The rest's history in this folder

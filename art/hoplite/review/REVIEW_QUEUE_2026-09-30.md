@@ -30,7 +30,7 @@ Jog is now the next preview; backward death follows after the jog verdict.
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
 | 12 | Celebrate / cheer | Awaiting review |
-| 13 | Jog | **CURRENT REVIEW**, explicitly requested; `jog_round1_2026-09-30/` shows the Quaternius-derived B3 draft with current look; awaiting verdict, not installed |
+| 13 | Jog / run | **CURRENT REVIEW**: B3 jog rejected as too jumpy; free `Sprint_Loop` alternative in `run_round1_2026-09-30/`, awaiting verdict; not installed |
 | 14 | Ladder climb | Awaiting review; game integration remains open |
 
 The ladder-destruction fall is missing and cannot be reviewed yet. The requested

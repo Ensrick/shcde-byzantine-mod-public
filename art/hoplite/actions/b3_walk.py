@@ -53,11 +53,13 @@ def ground_speed(ctx, poses, plant_height=0.02):
     return statistics.median(speeds)
 
 
-def build(spec, grip_offset=None, axis_of=None, adjust=None):
+def build(spec, grip_offset=None, axis_of=None, adjust=None, pre_lock_adjust=None):
     """A walk-like loop: the donor on the upright layer with feet locked (each pose then passed through
     `adjust(ctx, pose)` when given), the spear arm on the chest's carry (plus `grip_offset(ctx, pose)`, a
     world vector, when given) along `axis_of(ctx, pose)` (default vertical), solved smoothly. Returns
-    (ctx, times, poses, reports, checks, ppm)."""
+    (ctx, times, poses, reports, checks, ppm). New run candidates may opt into
+    pre-lock posture, vertical bob scaling and ground alignment; defaults keep
+    the existing walk/jog path unchanged."""
     ctx = b1.Ctx()
     assert ctx.uniform, "open the uniform-scale base"
     moved = b2.attach_spear_to_palm(ctx)
@@ -74,9 +76,31 @@ def build(spec, grip_offset=None, axis_of=None, adjust=None):
     if spec.get("pelvis_up"):              # hips raised in the world: lock_feet then straightens the knees
         layered = [dict(p, pelvis=(p["pelvis"][0], p["pelvis"][1] + b1.pelvis_shift(ctx, p, spec["pelvis_up"])))
                    for p in layered]
-    speed = ground_speed(ctx, layered, 0.02 + spec.get("pelvis_up", 0.0))
+    if pre_lock_adjust:
+        layered = [pre_lock_adjust(ctx, p) for p in layered]
+    if "pelvis_bob_keep" in spec:
+        heights = []
+        for pose in layered:
+            b1.apply_pose(ctx, pose)
+            heights.append((ctx.rig.matrix_world @ ctx.rig.pose.bones["pelvis"].head).z)
+        mean_height = sum(heights) / len(heights)
+        layered = [dict(p, pelvis=(p["pelvis"][0], p["pelvis"][1] + b1.pelvis_shift(
+            ctx, p, (mean_height - z) * (1.0 - spec["pelvis_bob_keep"]))))
+            for p, z in zip(layered, heights)]
+    ground_alignment = 0.0
+    if spec.get("align_lowest_sole"):
+        sole_heights = []
+        for pose in layered:
+            b1.apply_pose(ctx, pose)
+            sole_heights.extend(b1.sole_min(ctx, side) for side in "lr")
+        lowest = min(sole_heights)
+        ground_alignment = b1.CONTACT_Z - lowest
+        layered = [dict(p, pelvis=(p["pelvis"][0], p["pelvis"][1]
+                   + b1.pelvis_shift(ctx, p, ground_alignment))) for p in layered]
+    plant_height = spec.get("plant_height", 0.02 + spec.get("pelvis_up", 0.0))
+    speed = ground_speed(ctx, layered, plant_height)
     locked, lock = b1.lock_feet(ctx, layered, step_world=(0.0, speed, 0.0), cyclic=True, ease=EASE,
-                                plant_height=0.02 + spec.get("pelvis_up", 0.0))
+                                plant_height=plant_height, plant_speed=spec.get("plant_speed", 0.015))
     if adjust:
         locked = [adjust(ctx, p) for p in locked]
 
@@ -137,6 +161,8 @@ def build(spec, grip_offset=None, axis_of=None, adjust=None):
                             "fist_travel_m": [round(float(v), 3) for v in fist.max(axis=0) - fist.min(axis=0)],
                             "hand_swing_m": round(float(spec["swing"] * (rel.max() - rel.min())), 3)},
               "max_step_deg": b1.max_step_deg(poses, cyclic=True), "game_px_per_m": round(ppm, 2)}
+    if spec.get("align_lowest_sole"):
+        checks["ground_alignment_dz_m"] = round(ground_alignment, 6)
     return ctx, (first, last, times), poses, reports, checks, ppm
 
 
