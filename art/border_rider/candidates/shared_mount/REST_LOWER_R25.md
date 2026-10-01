@@ -1,5 +1,9 @@
 # R25: lower the rest pose further
 
+Author accepted this rest position and requested subtle idle movement/fidgeting.
+[R26](REST_FIDGET_R26.md) uses this position as its neutral; animation approval
+remains separate from this pose approval.
+
 Author accepted R24's forearm/wrist relationship for continuation and asked to
 increase the arm angle more and tilt the bow inward slightly more for rest.
 Baseline: R24, commit `5969222`. Allowed changes: another 12 degrees of internal

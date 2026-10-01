@@ -212,3 +212,8 @@ R24's forearm/wrist relationship was accepted for continuation.
 [R25](REST_LOWER_R25.md) opens the elbow another 12 degrees, carrying the wrist
 and bow, then adds a bounded 6-degree inward wrist/bow tilt for a lower rest pose.
 Original fist, grip socket, gear and absent reins remain protected.
+
+R25's rest position was accepted. [R26](REST_FIDGET_R26.md) softens the existing
+coordinated idle around that neutral pose for slight breathing, settling and
+fidgeting, with local wrists/digits fixed and both sprite-camera and close
+Cycles looping previews at the existing carrier table timing. Review pending.
