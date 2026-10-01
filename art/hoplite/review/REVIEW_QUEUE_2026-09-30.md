@@ -36,7 +36,9 @@ preview is `medieval_guard_round3_shield_2026-10-01/`. Shield board still contac
 lower left shoulder lames. Author now requests removal of the shoulder pieces and
 their belts. Current R4 (`medieval_guard_round4_2026-10-01/`) removes those parts,
 retains torso/waist belt exactly and restores cloth underneath. Board/armor crossing
-is zero in 65 samples; cloth/band contacts remain. **Appearance/overall fit pending.** Backward death follows in
+is zero in 65 samples; cloth/band contacts remain. **R4 overall donor fit REJECTED**
+(2026-10-01): "not really working at all". The costume needs a replacement direction;
+R4 stays frozen as rejected history. Backward death follows in
 the motion queue after this prioritized costume experiment.
 
 | Order | Action | Current review status |

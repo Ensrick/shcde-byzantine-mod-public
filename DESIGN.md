@@ -209,3 +209,11 @@ with the belts attached to them. Remove the shoulder armor and crossed straps;
 retain the lamellar torso armor and waist belt. Restore the original cloth under
 removed armor where earlier fitting cuts would expose open seams. Keep existing
 head, skirt, wrist and gait decisions; the resulting look needs a fresh verdict.
+
+
+### Hoplite donor torso fitting rejected — 2026-10-01
+
+The author rejects the overall donor torso and parts after the R4 shoulder-removal
+preview: "it's not really working at all". Preserve the rejected candidate as history;
+it is not an accepted outfit. Earlier head, skirt and animation approvals remain
+in force. No replacement design or rollback has been approved by this verdict.
