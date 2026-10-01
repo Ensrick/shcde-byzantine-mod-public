@@ -1,5 +1,6 @@
 param(
     [string]$Out = 'art/hoplite/actions/_work/run_review_r1',
+    [string]$Source = 'run_candidate/run.json',
     [string]$BlenderPath = 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe'
 )
 $ErrorActionPreference = 'Stop'
@@ -18,7 +19,7 @@ foreach ($job in $jobs) {
     $target = Join-Path $outputRoot $job.Name
     $arguments = @('--background','-t','2','--factory-startup','--python-exit-code','1',
         '--python','art/hoplite/review/tools/atlas_clip.py','--','--out',"`"$target`"",
-        '--source','run_candidate/run.json','--action',$job.Action,'--samples','32','--zoom',$job.Zoom,
+        '--source',$Source,'--action',$job.Action,'--samples','32','--zoom',$job.Zoom,
         '--facings') + $job.Facings
     if ($job.Suffix) { $arguments += @('--key-suffix',$job.Suffix) }
     if ($job.Phases.Count) { $arguments += '--phases'; $arguments += $job.Phases }

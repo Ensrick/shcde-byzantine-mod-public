@@ -17,7 +17,10 @@ original path and parameters.
 0 mm planted drift, minimum sole clearance 0.8 mm, wrist bend 7.41 degrees,
 knuckle row 0 degrees and no tested spear/body or shield/leg mesh crossings.
 The leading sole can still reach about 10 cm above ground during flight;
-this is a run with a flight phase, and the author's visual verdict is pending.
+this is a run with a flight phase. The author conditionally accepted this gait:
+"That will do if we slow it down" (2026-09-30), requesting a lower right arm
+and spear angle. The immutable round 1 source remains here; the revision is in
+`round2/`, with its own checks and 900 ms cycle. Revised cadence/carry verdict pending.
 
 The review uses the donor's 20-frame cycle at 30 fps (0.667 s; GIF 0.670 s).
 It is not a measured game movement cadence. No sprite atlas or game install.

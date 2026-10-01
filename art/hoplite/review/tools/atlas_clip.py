@@ -61,6 +61,7 @@ def main():
     p.add_argument("--samples", type=int, default=32)
     p.add_argument("--zoom", type=int, default=1, help="render at this multiple of the sprite's resolution (the same view, finer pixels)")
     p.add_argument("--key-suffix", default="", help="appended to the phase in the frame keys (the walk's x alternates: 'x')")
+    p.add_argument("--hide-shield", action="store_true", help="diagnostic view only; leave source equipment unchanged")
     args = p.parse_args(argv)
     args.config = args.config.resolve()
     out = args.out.resolve()
@@ -95,6 +96,10 @@ def main():
         if o.name == b2.SPEAR:
             o["sprite_spear"] = 1.0
     mask_mat = rs.mask_material()
+    if args.hide_shield:
+        for obj in bpy.data.objects:
+            if obj.name in rs.SHIELD_PARTS or obj.name == b2.SHIELD:
+                obj.hide_render = True
     shafts = rs.Shafts(cfg["px_per_m"])
     read = cfg.get("readability", {})
     shaft_scale = read.get("shaft_scale", 1.0)
@@ -131,7 +136,8 @@ def main():
                 "readability": {"shaft_scale": shaft_scale, "shafts": json.loads(json.dumps(shafts.report))},
                 "spear_moved_to_palm_mm": moved, "source": bmeta, "props_per_phase": [o.name for o in mats],
                 "left_fingers": "keyed per phase" if digits else "the base's fist", "phases": phases, "facings": args.facings,
-                "zoom": args.zoom, "key_suffix": args.key_suffix, "frames": []}
+                "zoom": args.zoom, "key_suffix": args.key_suffix,
+                "diagnostic_hidden_shield": args.hide_shield, "frames": []}
     vl = bpy.context.view_layer
     t_all = time.time()
     for facing in args.facings:

@@ -1,0 +1,35 @@
+{
+  "request": "That will do if we slow it down. Can we lower his right arm and have him carry his spear at a lower angle when he runs?",
+  "baseline": {
+    "path": "art/hoplite/actions/run_candidate/run.json",
+    "sha256": "3ad714a250851fbd44e5c8cc51046c9c39b52bda7fe6646b3412d76a764827e9",
+    "scene": "art/shared_humanoid/candidates/uniform_scale/Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+    "scene_sha256": "7DA826F551E5E2859BBEDEC744CAA57F51461210426A79D30A64E22B63FD8C54"
+  },
+  "approval_scope": "Round 1 run body gait accepted subject to slower cadence and revised right-arm/spear carry; round 2 pending author review",
+  "allowed": [
+    "right upperarm/forearm/hand rotations",
+    "dependent spear carry orientation",
+    "continuous action timing"
+  ],
+  "protected": [
+    "all remaining body pose channels",
+    "shield poses and mesh",
+    "finger local rotations and palm grip",
+    "geometry and materials",
+    "approved walk"
+  ],
+  "reference": {
+    "author": "Quaternius",
+    "library": "UAL1_Standard.glb",
+    "clip": "Sprint_Loop",
+    "license": "CC0 1.0 Universal"
+  },
+  "candidate": {
+    "source": "art/hoplite/actions/run_candidate/round2/run.json",
+    "cycle_ms": 900,
+    "hand_drop_from_round1_mm": 150,
+    "spear_forward_from_vertical_deg": 40
+  },
+  "coverage": "32 saved sample poses tested for grip/feet/selected spear-body and shield-leg intersections. These checks do not establish continuous collision clearance or full anatomical joint compliance. Visual review and runtime travel matching remain separate."
+}
