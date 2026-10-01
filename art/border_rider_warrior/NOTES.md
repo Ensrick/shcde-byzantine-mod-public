@@ -1,5 +1,12 @@
 # Border Rider in the Warrior outfit (review only)
 
+**Texture update, 2026-09-30:** the author supplied the original Warrior texture
+archive. Maps are extracted under `_source/textures/Textures/Warrior/`; an opt-in
+4K textured mounted review is complete. See the
+[R4 recipe and review limits](../border_rider/candidates/shared_mount/TEXTURED_HOLD_R4.md).
+The flat-color preparation and earlier missing-texture notes below describe the
+previous baseline. Its prepared blend remains unchanged; no game atlas was replaced.
+
 The author (2026-09-27): "I downloaded a Warrior OBJ file I was wondering if we could use (minus the spear and
 shield) for the Border Rider, we'll need to adjust some elements, but I think it could be good". With it, the
 cavalry recurve bow ("a little shorter and bow a little wider for the cavalry bow on the Border Rider").

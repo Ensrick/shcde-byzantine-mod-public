@@ -81,3 +81,7 @@ the other actions pending. No game art was replaced.
 Its numeric results did not establish a valid pose. [R3 notes](RESTORED_HOLD_R3.md)
 restore the prior mounted hold and expose the arm without the shield. Original
 rider maps are also missing; source colors were placeholders from the outset.
+
+**Texture intake completed in R4:** [texture recipe](TEXTURED_HOLD_R4.md) applies
+the downloaded Warrior maps in an isolated material-only review, with retained
+UVs, patterned team-colored cloth and black beard. No production atlas changed.
