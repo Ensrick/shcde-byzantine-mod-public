@@ -41,3 +41,8 @@ rendered and inspected; no new playback was rendered. The inherited
 `string_to_inner_proxy_mm` field is only R14's legacy proxy distance, not a
 validated inner-forearm measure, and is not used to choose either candidate.
 The user now has a visible opposite-direction comparison for the next correction.
+
+**Author verdict:** no visible difference sufficient to judge; continue turning
+until the string is near the inner forearm. R15 is not accepted. R16 resolves
+that surface from actual palm landmarks and shows a much larger bow-only turn
+in closer perpendicular views. See [BOW_PALM_R16.md](BOW_PALM_R16.md).

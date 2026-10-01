@@ -146,3 +146,13 @@ target and contact passes did not establish the requested facing.
 [R15 direction proofs](BOW_REVERSE_R15.md) undo that turn and show gentler/further
 rotations in the opposite direction with the original hand/body unchanged.
 Review these close-ups before another loop; no new animation or installation.
+
+R15's turn was not visibly sufficient for the author. [R16 palm-facing bow
+review](BOW_PALM_R16.md) makes a larger rigid turn plus a small tilt, keeping
+the original hand/arm/fingers and grip centre fixed. The inner forearm is mapped
+from actual wrist/knuckle/curl landmarks and an evaluated sleeve surface.
+Close before/after views and a labelled diagnostic precede more playback.
+All 32 idle samples clear the tested non-grip contacts; a fresh load confirms
+unchanged bones and evaluated hand geometry. Facing awaits author review.
+The [attachment-facing procedure](ATTACHMENT_FACING_REVIEW.md) records why the
+old proxy failed and how to calibrate the actual anatomy/prop frames instead.
