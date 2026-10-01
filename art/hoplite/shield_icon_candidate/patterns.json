@@ -8,10 +8,12 @@
     },
     {
       "id": "chi_rho",
-      "scene": "hoplite_chi_rho.blend",
-      "paint_mask": "chi_rho_paint_mask.png",
-      "source_icon": "../../shared_gear/shield_icons/chi_rho.svg",
-      "status": "paint appearance pending author review"
+      "scene": "round2/hoplite_chi_rho.blend",
+      "source_icon": "packed original Red_Chi_Rho_sign.png (user download)",
+      "source_icon_sha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1",
+      "canvas_metres": [0.7, 0.7],
+      "appearance": "original gold sign, uniform physical scale, surrounding field team-colored",
+      "status": "round 2 appearance pending author review; supersedes ivory round 1"
     }
   ],
   "selection_policy": "Future stable choice per Hoplite; retain through actions/save/load; independent of beard variety. No runtime randomization implemented here.",

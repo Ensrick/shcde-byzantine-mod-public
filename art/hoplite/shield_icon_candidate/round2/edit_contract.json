@@ -1,0 +1,38 @@
+{
+  "request": "Use newly downloaded sign, no stretching; sign gold, field team-colored",
+  "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "base_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "icon": "C:/Users/danjo/Downloads/Red_Chi_Rho_sign.png",
+  "icon_sha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1",
+  "allowed": "Replace only shield paint material slot0 with gold sign keyed over team field; shader mapping and render-copy mask exclusion only",
+  "protected": "All existing geometry, UVs, normals, weights, modifiers, rigs, finger channels, transforms, all other materials, original paint texture, all actions, no runtime/atlas/install",
+  "target": {
+    "object": "Byzantine_Left_Forearm_Shield",
+    "slot": 0,
+    "paint_faces": 384,
+    "paint_vertices": 432,
+    "uv_layer": "UVMap",
+    "uv_xz_fit": [
+      [
+        1.23,
+        0
+      ],
+      [
+        0,
+        1.107
+      ],
+      [
+        -0.3075,
+        -0.5535
+      ]
+    ]
+  },
+  "motif_canvas_m": [
+    0.7,
+    0.7
+  ],
+  "review": "Source paint-face selection proof, matched shield detail before/after, full unit front/side/back/quarter, red/blue, native facings, fresh reopen fingerprints and paint-mask pixels",
+  "status": "proposed; rounded serif source glyph at uniform physical scale",
+  "provenance": "User-supplied download; original PNG unchanged, packed as source image. Original publisher/license not established here.",
+  "uniform_scale": "2000x2000 source maps to0.7x0.7metres:2857.142857source pixels/metre on both physical axes."
+}

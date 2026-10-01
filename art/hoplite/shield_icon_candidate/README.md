@@ -51,3 +51,13 @@ Reproduce: source probe.py, render.ps1 -Mode selection/before, Blender build.py
 with source model, fresh audit.py, render.ps1 -Mode detail/turn/native, package.py
 with bundled Python/Pillow. Blender 4.4 Hidden/BelowNormal/two threads. Receipt
 records exact base/config/action/helper/source-icon/frame/output hashes.
+
+## Current candidate: downloaded gold sign, round 2
+
+The author supplies `Red_Chi_Rho_sign.png`, requests no stretching and gold paint
+with the shield field retaining team color. [Round 2](round2/README.md) uses the
+original PNG packed unchanged, keyed over the existing field at uniform physical
+scale. [Review](../review/shield_chi_rho_round2_2026-10-01/changes.md) includes
+red/blue and native-size proof. `patterns.json` now points to this candidate;
+the ivory scene and its recipes above remain historical round 1. Appearance
+awaits author verdict; existing look/motion approvals remain in force.

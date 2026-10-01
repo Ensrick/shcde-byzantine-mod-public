@@ -122,8 +122,11 @@ current animations are complete. Angled game ladder is approximately 30 degrees;
 its exact projection/reference axis and sprite alignment still need a later fit
 test. Freeze approved motion; no further animation review requested now.
 Current active review is the Chi-Rho shield paint variant:
-`art/hoplite/shield_icon_candidate/hoplite_chi_rho.blend`,
-`art/hoplite/review/shield_chi_rho_2026-10-01/`. Appearance verdict pending.
+`art/hoplite/shield_icon_candidate/round2/hoplite_chi_rho.blend`,
+`art/hoplite/review/shield_chi_rho_round2_2026-10-01/`. Author supplies a downloaded
+sign: gold, original proportions, surrounding shield field team-colored.
+Original PNG packed unchanged at uniform physical scale. Round 2 appearance
+verdict pending; ivory round 1 is superseded.
 All geometry/rig/UV/mounts and current motions preserved. Author will supply other
 shield designs for variety. Stable random assignment and final atlas/runtime fit
 remain separate; this does not create missing ladder-fall/top-arrival clips.

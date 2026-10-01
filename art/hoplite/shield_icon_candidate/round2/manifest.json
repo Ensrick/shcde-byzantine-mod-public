@@ -1,0 +1,56 @@
+{
+  "object": "Hoplite_CC0_Black_Beard",
+  "variant": "black_beard",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shield_icon_candidate\\round2\\hoplite_chi_rho.blend",
+  "candidate_sha256": "26856ef2d967f4bb57a3f411cd311978e32e282219c7f4a211edd5ff44285c1f",
+  "protected_object_sha256": "fe1613adb2509e71cccf8f9943907ba7bc20459d93a64a74a1f18afcc8779c5b",
+  "shield_geometry_uv_sha256": "f6c4ba5195b64b3ef7b424d3c014ea5858d0e04fc954b6835e312d511b427ece",
+  "slot": {
+    "object": "Byzantine_Left_Forearm_Shield",
+    "index": 0,
+    "before": "team_colour",
+    "after": "Hoplite_Shield_Downloaded_Gold_Chi_Rho",
+    "faces": 384,
+    "vertices": 432
+  },
+  "icon": "C:/Users/danjo/Downloads/Red_Chi_Rho_sign.png",
+  "icon_sha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1",
+  "original_png_packed_exact": true,
+  "canvas_metres": [
+    0.7,
+    0.7
+  ],
+  "source_pixels_per_metre": [
+    2857.1428571428573,
+    2857.1428571428573
+  ],
+  "actions": {
+    "run": {
+      "source": "run_candidate/round2/run.json",
+      "source_sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+      "candidate_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "action": "Hoplite_Run_Phases",
+      "render_source": "../medieval_guard_candidate/round3/run.json"
+    },
+    "walk": {
+      "source": "b3/walk.json",
+      "source_sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\walk.json",
+      "candidate_sha256": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "action": "Hoplite_B3_Walk_Phases",
+      "render_source": "../medieval_guard_candidate/round3/walk.json"
+    },
+    "rest": {
+      "source": "b6_rest_relaxed/D3/rest.json",
+      "source_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\rest.json",
+      "candidate_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "render_source": "../medieval_guard_candidate/round3/rest.json"
+    }
+  },
+  "status": "Downloaded gold sign candidate pending review; no stretch; original scene retained"
+}

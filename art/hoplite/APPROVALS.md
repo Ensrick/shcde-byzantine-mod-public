@@ -78,8 +78,10 @@ filling are accepted.
 ### Shield iconography — 2026-10-01
 
 Author moves from current accepted animation work to shield variety. Chi-Rho
-paint candidate: `shield_icon_candidate/hoplite_chi_rho.blend`,
-[review](review/shield_chi_rho_2026-10-01/changes.md). Original shield geometry,
-UVs, boss/rim/back and approved motion remain exact; ivory emblem excluded from
-team tint. **Pattern appearance pending author review.** Author will gather
+paint candidate now uses the author's downloaded gold sign without stretching:
+`shield_icon_candidate/round2/hoplite_chi_rho.blend`,
+[review](review/shield_chi_rho_round2_2026-10-01/changes.md). Original shield geometry,
+UVs, boss/rim/back and approved motion remain exact; gold emblem excluded from
+team tint, surrounding field team-colored. Original PNG packed unchanged.
+**Round 2 pattern appearance pending author review; ivory round 1 superseded.** Author will gather
 other random patterns. Stable per-entity selection/runtime remains separate.

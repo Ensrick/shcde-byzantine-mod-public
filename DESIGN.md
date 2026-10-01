@@ -298,3 +298,18 @@ Author accepts R28 resting idle and requests team color on the padded torso and
 the green field of the patterned saddle blanket. Preserve cream/gold motifs,
 cloth texture, geometry, grip, motion and synchronized seat. Review red/blue
 3D renders before export; game integration is not part of this material round.
+
+
+## Hoplite downloaded gold shield sign - 2026-10-01
+
+Author: "I just downloaded a sign you can use and put on the sheild don't try
+to stretch it." Then: "It will need to be a gold sign with the rest of the shield
+maintaining it's team color."
+Use the supplied Red_Chi_Rho_sign.png directly, preserving its proportions and
+gold design while the surrounding shield field follows team tint. Round 2
+candidate: art/hoplite/shield_icon_candidate/round2/hoplite_chi_rho.blend;
+review: art/hoplite/review/shield_chi_rho_round2_2026-10-01/.
+Original PNG packed unchanged at uniform physical scale; only shield paint
+material changes. Existing model and animation approvals remain in force.
+Appearance verdict, other supplied patterns and stable random selection remain
+open. This supersedes the ivory round 1 preview; no atlas/runtime deployment.
