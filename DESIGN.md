@@ -366,3 +366,10 @@ endpoints, original hand/pose, horse, bridle, rear saddle connections and materi
 32 sampled idle poses: zero actual neck/full-horse triangle crossings; local neck
 normal clearance at least 8.09 mm. Four close views and idle loop for author review;
 no game export/install. See art/border_rider/candidates/shared_mount/REINS_CLEAR_R32.md.
+
+### Border Rider rein review - 2026-10-01
+Author accepts the displayed R32 thicker reins and clarifies that reins do not
+have to be in the rider's hand. Hand contact is optional; future rein fittings
+may hang naturally while remaining clear of the horse. Preserve current R32 as
+the reviewed rest-idle checkpoint; no new geometry or game installation here.
+Other actions still require separate review and clearance checks.

@@ -1,7 +1,7 @@
 # Border Rider R32 - thicker reins clear of neck
 
 2026-10-01. Author: "Thicken the reigns on the horse too and make sure they don't
-clip with the neck." Appearance review pending; no production export/install.
+clip with the neck." Reviewed rest-idle appearance accepted; no export/install.
 
 Baseline R31 (`ccec177`) supplies the connected rear straps. R30 supplies the
 bridle/reins; R29 the torso/blanket materials; R28 the accepted rest motion.
@@ -58,9 +58,9 @@ loop use actual candidate geometry/materials and the sprite lighting. The
 71-entry carrier loop lasts 10.65 seconds and starts at its first moving entry;
 the review camera is diagnostic, not the native sprite camera.
 
-Author appearance review, halfway phases, walk/run/death, rein/rider/kit contacts,
-continuous collision freedom and physical strap dynamics remain open. No change
-to installed art. Review these reins before expanding the checks to other actions.
+Halfway phases, walk/run/death, rein/rider/kit contacts, continuous collision
+freedom and physical strap dynamics remain open. No change to installed art.
+Review other actions separately when expanding the checks beyond rest idle.
 
 ## Reproduction
 
@@ -68,3 +68,12 @@ Use the existing headless runner with the uniform-scale source blend and
 `render_reins_clear_r32.py`, then Pillow script `compose_reins_clear_r32.py`.
 Outputs: `art/border_rider/review/reins_clear_r32/`. Receipts record all frozen
 inputs and checks. Do not save/distribute the private assembled source blend.
+
+## Author response - 2026-10-01
+
+"Good the reigns don't have to be in hand." R32's displayed thicker/clear reins
+are accepted for the reviewed rest idle. Hand contact is optional in future
+fittings; reins may hang naturally without changing the hand to meet them.
+Keep the current version as the checkpoint. This does not approve unreviewed
+gaits or certify clearance in them. The generated receipt remains the original
+pre-review measurement record, with its pending status superseded by this note.
