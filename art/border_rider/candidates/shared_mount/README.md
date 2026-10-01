@@ -119,3 +119,11 @@ does not reintroduce the retired placeholder. Review pending; no installation.
 with a curved seat and rounded bows/flaps. The blanket uses the original trouser
 pattern maps and fits to the shared horse. Stirrup/strap vertices and seat height
 stay fixed. Review pending; no production sprite export or installation.
+
+The author accepted R11's visible saddle/blanket appearance for continuation.
+[R12 riding quiver](QUIVER_R12.md) keeps its right-hip mount and length while
+giving it a wider oval opening, a tapered lower body and eight gently fanned
+tails with shaped feather vanes. Original rider/saddle/horse meshes and textures
+stay fixed; 32 sampled idle phases check the new quiver's contacts. Stills await
+author review; this does not approve the inherited saddle interfaces or install
+new sprites.
