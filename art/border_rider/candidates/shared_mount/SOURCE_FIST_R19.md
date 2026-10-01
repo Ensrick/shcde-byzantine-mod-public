@@ -4,6 +4,9 @@ Author correction: the pinky still looked mangled, and the original fist should
 retain its shape through every action. This round restores and checks the hand
 only. The bow mount needs a separate correction. Private candidate; not installed.
 
+The author accepted this source fist for continuation on 2026-10-01 ("That'll
+have to do") and requested the small inward wrist tilt recorded in R20.
+
 ## Root cause
 
 `br_common.load_grip()` reads the unapproved Hoplite B3 power-grip preset.

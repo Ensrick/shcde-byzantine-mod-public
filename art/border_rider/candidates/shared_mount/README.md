@@ -177,3 +177,9 @@ standing fist, keeps the arm/wrist and all stored deform data. The bow mount
 requires recalibration; a translation-only probe was rejected. A reusable fixed-digit helper prevents action edits from silently
 reapplying the override. Idle coverage and static review remain separate from
 unverified shooting/gaits and any production installation.
+
+The author accepted the R19 fist for continuation. [R20](WRIST_INWARD_R20.md)
+turns the wrist inward by 8 degrees, carrying the restored fist and bow together.
+It preserves the shoulder/elbow and the neutral digit preset. Matched actual
+renders show the slight bow lean from three angles; idle shape verification
+remains distinct from pending action/equipment-clearance reviews.
