@@ -1,0 +1,315 @@
+{
+  "base_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "action_sha256": "6b8cb6d45052de51d6356a44c3e707f4f9c8ed8aaed5ff71f94df74e03da0894",
+  "audit_sha256": "3414be8010bab1cfa00172ed622785a329cf940982f63ea5b4721a07a70ceb8b",
+  "source_motion_sha256": "87cb2d218f985c9e9903a469b110a5fe0f3e9fd5fae7daab56cb3ee7b223a8f1",
+  "status": "Current finished look accepted. Existing climb refreshed unchanged with back shield/hidden spear and visible review ladder. Climb verdict pending; no Hoplite runtime timing/route proof or atlas/install.",
+  "inputs": {
+    "probe": {
+      "clip_sha256": "59a8d4a655d9db4ee6f5f89ee19f7ac5653f846ddaddcf4866e0fdea9118a83f",
+      "phases": [
+        1
+      ],
+      "facings": [
+        3,
+        2,
+        1,
+        7
+      ],
+      "ladder_review": {
+        "shield_mount": "spine_03",
+        "spear_hidden": true,
+        "visible_guide": true,
+        "camera": "Follows ascent; same reference rung spacing 0.30m. Guide extends beyond frame for periodic cycle.",
+        "selection_vertices_per_bone": {
+          "upperarm_l": 1270,
+          "lowerarm_l": 688,
+          "hand_l": 374,
+          "thigh_l": 842,
+          "calf_l": 965,
+          "foot_l": 527,
+          "upperarm_r": 1288,
+          "lowerarm_r": 707,
+          "hand_r": 374,
+          "thigh_r": 1007,
+          "calf_r": 965,
+          "foot_r": 527
+        },
+        "finger_policy": "Current saved fingers retained",
+        "preview_cycle_ms": 2400,
+        "timing_status": "8 updates/phase at40Hz inherited carrier reference; Hoplite runtime not wired or proven"
+      },
+      "frames": {
+        "p01_f3.png": "33bb36a301606d3c9eb61dc25e83dde7bc18b6d9a89e66f0b4021b43c829c1f8",
+        "p01_f3_raw_m.png": "dd3d2e56dafbf35dfaaf560be804eee5bd0fda08c7ece326f3ab0d10cbf20092",
+        "p01_f2.png": "2b30acc423840c83dc59f1e9a1f59fb61907b46d3274603632489ad075950758",
+        "p01_f2_raw_m.png": "7b83bc9e2aa011c63011bb701b1f6fc0e209814faeda5758b58f07d5f21f3ee2",
+        "p01_f1.png": "b820fab718d829fffedcb1cf732e757b0ac9173d776c9a73323f4c0b0cdc57c5",
+        "p01_f1_raw_m.png": "1fcae0ef806333b7764da174c7d42fdb48216752801c44b4a3c42b03c33c774f",
+        "p01_f7.png": "7ae0905633ffc9d327a17657d1826a98a4b4f35fe8ebb8e985c3d96fe23a71bf",
+        "p01_f7_raw_m.png": "44ccbbb801a10a3f4ba1c81b2e4a929cc8c9912a649fe5b82ced6df108296b33"
+      }
+    },
+    "close": {
+      "clip_sha256": "569fb0c06cabde32dffe6cae72b648fb2537107a2ff5e4fbff88fd115478ca9d",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "facings": [
+        2
+      ],
+      "ladder_review": {
+        "shield_mount": "spine_03",
+        "spear_hidden": true,
+        "visible_guide": true,
+        "camera": "Follows ascent; same reference rung spacing 0.30m. Guide extends beyond frame for periodic cycle.",
+        "selection_vertices_per_bone": {
+          "upperarm_l": 1270,
+          "lowerarm_l": 688,
+          "hand_l": 374,
+          "thigh_l": 842,
+          "calf_l": 965,
+          "foot_l": 527,
+          "upperarm_r": 1288,
+          "lowerarm_r": 707,
+          "hand_r": 374,
+          "thigh_r": 1007,
+          "calf_r": 965,
+          "foot_r": 527
+        },
+        "finger_policy": "Current saved fingers retained",
+        "preview_cycle_ms": 2400,
+        "timing_status": "8 updates/phase at40Hz inherited carrier reference; Hoplite runtime not wired or proven"
+      },
+      "frames": {
+        "p01_f2.png": "9663abb6555cab9d778038feeb01fa21ad6d412f054c840efd081c4a36352a12",
+        "p01_f2_raw_m.png": "cccb4b3ba2dc5d10fac5fe9e034e269aa919ed4496adac1e97e6dc382d674a3a",
+        "p02_f2.png": "d2e26882fc4dbefd2ffdf467eee8aac847550256129ca28ea4a3db9d6fe916c5",
+        "p02_f2_raw_m.png": "5cb46c6dc4623dccef5281a3572aef52aaa8d37753d24910ac777d5e5d0602db",
+        "p03_f2.png": "7879b6aaead34d2d349d6ee920f7b76f9926199e05d38c8a40d24efac90f114f",
+        "p03_f2_raw_m.png": "0114d198f818ed316c9020e5f1ea13cc4b011b544c459d7b13058151e824656f",
+        "p04_f2.png": "544cec314cb6f2bf329cf71d0898342f467dcf9ec451b92e582c5776445dd412",
+        "p04_f2_raw_m.png": "1d8a9616c5e497545fc8487cf56f4c4cfaf15420780ddebf727782d33c5e6823",
+        "p05_f2.png": "456bf894a3b3e17298180a3c27c857982bb6ed7c3b46f855cca213d4d18b9be1",
+        "p05_f2_raw_m.png": "123ed4dbdc360600b2cd0f3f0674890ec2f07eb3d52ea0f0f7a9ea47489feb3b",
+        "p06_f2.png": "c41f0ad9039d2e94db39cfb11eede63489fdaf57fc6f336160953f709eddf33e",
+        "p06_f2_raw_m.png": "387e098712cbee5935abdc940bd431d3afe84f11319e7373259c1ae5d0f9ea29",
+        "p07_f2.png": "0d48edd4a73eeb58f72e176d3f3df2216eab6603530fafd0a3ba662fa390e1c9",
+        "p07_f2_raw_m.png": "6712bce67853741a309be1effec18b149faee7094295afc208c3a288c5558071",
+        "p08_f2.png": "35c91784596e94939d3d273c0e724889c586762e6da4630af8bd413701ecb5ff",
+        "p08_f2_raw_m.png": "83d2822651e94627d810352abe4f3518e7de2275536c364d0d900e403c4acd82",
+        "p09_f2.png": "b15a0c03edf261e33dec56fe93900cb9437ec7d71b34b19b4cc600851ea86e7e",
+        "p09_f2_raw_m.png": "873a3d95ad15e274afa5843ea4218c6abfe4a8bfb371f8cd5f6c5de75f59455e",
+        "p10_f2.png": "62c0ef5302e4863f4dfc69c21d6a509104613c8bdc07851a7fc3d17a3aab30a5",
+        "p10_f2_raw_m.png": "79b3f528845a3e581d90ba8af63f643b71718ccf264b32e230892767bdf935de",
+        "p11_f2.png": "7db9ae9f45768b65ae8dbd893d1d83a1c5ae0f200c7703b5d19f4228f9d4e68f",
+        "p11_f2_raw_m.png": "8813539aec1bf039eaf65f1f66ed25812bd8d987c25fc0d782bbee3ef89ab65d",
+        "p12_f2.png": "8131288f0fbab74b770dc629b5137885f61bec0366decc52f42ba3046f7efe02",
+        "p12_f2_raw_m.png": "1292998ae43bda32736a530eee27e6cb884c025fba06dcf00725111baba0ca0a"
+      }
+    },
+    "side": {
+      "clip_sha256": "d6ed5384a29fa625b123f3afe20074e655a89d4811a12c58d3778cadc5a5a519",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "facings": [
+        1
+      ],
+      "ladder_review": {
+        "shield_mount": "spine_03",
+        "spear_hidden": true,
+        "visible_guide": true,
+        "camera": "Follows ascent; same reference rung spacing 0.30m. Guide extends beyond frame for periodic cycle.",
+        "selection_vertices_per_bone": {
+          "upperarm_l": 1270,
+          "lowerarm_l": 688,
+          "hand_l": 374,
+          "thigh_l": 842,
+          "calf_l": 965,
+          "foot_l": 527,
+          "upperarm_r": 1288,
+          "lowerarm_r": 707,
+          "hand_r": 374,
+          "thigh_r": 1007,
+          "calf_r": 965,
+          "foot_r": 527
+        },
+        "finger_policy": "Current saved fingers retained",
+        "preview_cycle_ms": 2400,
+        "timing_status": "8 updates/phase at40Hz inherited carrier reference; Hoplite runtime not wired or proven"
+      },
+      "frames": {
+        "p01_f1.png": "d5c83f3df1899a92994a88167465d614a69aaafb3e52143bf4a061626f04a2d6",
+        "p01_f1_raw_m.png": "f11a1d804b610a048330f3670db420a1d6e63d17b6a7bb9b143d92b39de93326",
+        "p02_f1.png": "7d7e88f737a290fd8da2c7c3aeaa34270b22637ccf6e757f2ba1e022ab661fc3",
+        "p02_f1_raw_m.png": "29530b699ebc71525c0c1bdb0d0db264434b64789535f40669dffff36e982830",
+        "p03_f1.png": "b5ca54246d51ae7802de82c998abe278df84db10f1ab890b895ef51b701e59b7",
+        "p03_f1_raw_m.png": "762aa621b86153b75613e81ce82e47653feaa5e37f7447d08cc8894043791bc1",
+        "p04_f1.png": "5c67c07dac33b3425771943084309799cb46645e11c9c7400588f2171acf0c0f",
+        "p04_f1_raw_m.png": "e6828b85cc7ee88921fe4cc6421ac96c9443baec5be12e324ad6d53d5019a8b4",
+        "p05_f1.png": "8cbefb3a6499b89321df3e40a672d524a6e885f39f8d238cdadfa53c8f7505ce",
+        "p05_f1_raw_m.png": "02ecbd74568e034fa4d900c8d792a51f72f7f1ff4c90e47af7d1397d47bb4bf7",
+        "p06_f1.png": "3dc31a1deaa795e4232930a2ae3db17fb62f3ff57b8c8906960f7eaee1ae8728",
+        "p06_f1_raw_m.png": "429818d1d2ffef39065219569a214fb7e316c9dece0d354613dbced276cdb24c",
+        "p07_f1.png": "b5677b3d65e173858cc361d2121db8f398a871cf926f95bdcd15013c3bab3786",
+        "p07_f1_raw_m.png": "ce0465a6f9676dfbf52d2b06e650cc0183c652740d5be8b8716cb141038ed9a7",
+        "p08_f1.png": "aaca45637e0ba680c6bf27e3f100e4127a2357da51ed73fec71881c663000a6e",
+        "p08_f1_raw_m.png": "f7af1bc34a9a0c4022cc1db7e4602e0b78981b9b149b10144db04005a0d2e6f5",
+        "p09_f1.png": "f8ac909f671a574403d74bae3899d2cf4298e671d19484eac3e514231fca1d55",
+        "p09_f1_raw_m.png": "463caf59dc1ab86e988244af12cd8d8ba99b3e79eca0fa4e8674d9aefcec260e",
+        "p10_f1.png": "801beeee7089812913d6230726fbb25d330ecfd6fb635fd1af34fa9903546564",
+        "p10_f1_raw_m.png": "512b5114cc699c5e3b4144aef9fd80771067d5cdb9fbacf8c39a2ddb27dc7e20",
+        "p11_f1.png": "44038afc1de591ed1e70d1d10fd9556d96b38d447ed555d58e990581852b06ae",
+        "p11_f1_raw_m.png": "5e0afd6dbb8aed9fcc094414d27038135b12d22b26f07cffa9845a7dff193168",
+        "p12_f1.png": "b149c9767b0d7c34e5f5368c214f3c1681787d6ba5ace8879a39abfdd92faaa4",
+        "p12_f1_raw_m.png": "928ba437106ac3ee917393844317fbc2b042614ee4889cab34c7365a5657b53e"
+      }
+    },
+    "game": {
+      "clip_sha256": "3a4517ccd37971acc1e70e3a8b336742f25f18bbcdb2a5c8e03032df915399e8",
+      "phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "facings": [
+        2
+      ],
+      "ladder_review": {
+        "shield_mount": "spine_03",
+        "spear_hidden": true,
+        "visible_guide": true,
+        "camera": "Follows ascent; same reference rung spacing 0.30m. Guide extends beyond frame for periodic cycle.",
+        "selection_vertices_per_bone": {
+          "upperarm_l": 1270,
+          "lowerarm_l": 688,
+          "hand_l": 374,
+          "thigh_l": 842,
+          "calf_l": 965,
+          "foot_l": 527,
+          "upperarm_r": 1288,
+          "lowerarm_r": 707,
+          "hand_r": 374,
+          "thigh_r": 1007,
+          "calf_r": 965,
+          "foot_r": 527
+        },
+        "finger_policy": "Current saved fingers retained",
+        "preview_cycle_ms": 2400,
+        "timing_status": "8 updates/phase at40Hz inherited carrier reference; Hoplite runtime not wired or proven"
+      },
+      "frames": {
+        "p01_f2.png": "a1114ba95d44d6c0cec524b591067f833a509f7b3a87b9a1feda21b31908894b",
+        "p01_f2_raw_m.png": "a8558794fe723e31f293d2c822905e1c2259261274a52c5fd4c7d04abd4c2927",
+        "p02_f2.png": "04019891ba200e6b337b4296bf00dd7c1200612221397b2b307e9f037cd7a70b",
+        "p02_f2_raw_m.png": "af153e65e6f67cd2543ecff22edb3b8fcc15e55945b98a411bf5f3585c937000",
+        "p03_f2.png": "177589b58dc5a413d1a58bb1f24113560f864832d11c536d806a7357850647be",
+        "p03_f2_raw_m.png": "6ed6a4853a4a712561afdb32ed0902db389dc095e42bff966992f8643d3b26b7",
+        "p04_f2.png": "e6afbb912bec78930eb3d41de8c0852debc3f1f4fdecec593a7a0f34157a22ce",
+        "p04_f2_raw_m.png": "7a113385de23685467baeb6cd1c92f1b9491c6c67a2727245ea7ec27a8364d41",
+        "p05_f2.png": "0f8249926c128268f817df9a3a9971d0e748f690ba867b1aff3e5074279cd199",
+        "p05_f2_raw_m.png": "6efd2b967fc60a729d210824b0ad06e2affc745e2a695ec1de3225ea78b94717",
+        "p06_f2.png": "bb25c12fcb318c6f5f5cd11e2d11e588e0b255855a66b753743551a22ffb1743",
+        "p06_f2_raw_m.png": "1c1d19fa514f6faa764ee99caa19c59c8c30f387953457f577d36926bd5bb06c",
+        "p07_f2.png": "325524637cd0e691010a76dd5881b537af24d0db4693be9729e789da5456768c",
+        "p07_f2_raw_m.png": "657af5e12c376acd1c21efeb360f45cfd4afd3cad5c52830c70c9205abc4efcd",
+        "p08_f2.png": "c9a1a0b814e5fbd72a311507f3bc5b2596fc34afe835e9dc60535b4eb0f36099",
+        "p08_f2_raw_m.png": "00fa5300e90234ee941dd9ae9fc69e9bc5207b1459e6c820757b9613d5d71ecd",
+        "p09_f2.png": "51ff87568b876a7f36c6c44a035c74c561010d158643406a7653aee127fb262e",
+        "p09_f2_raw_m.png": "05ab4e1d229bbb08a2f1fa2109c924fea8366b64af3ca7b1f13d5ac7f709c898",
+        "p10_f2.png": "085a00207df8a805c2b0741d57b9e485964a2cab0ea30f6291f7b5092f5f0777",
+        "p10_f2_raw_m.png": "e5c0b425616249e6192c5ba79c8585a14fce4e66aee1335735d54d4375f3c55a",
+        "p11_f2.png": "10e75e1e0d6475fd7ce4730ea13c5270c25f81140ce6088db69b8614dc973947",
+        "p11_f2_raw_m.png": "71729f909ea6dda1c676a073d8e62f5e07a759f0abee22848e55bbb55d65e1d9",
+        "p12_f2.png": "f95a562d8055882573a4e05a9200c8e741d526f7f0a8346a07de5b24a3fc9cc6",
+        "p12_f2_raw_m.png": "874c22c8dc2559dd9fad7c18dcc881f2e04cab374ac7be42bc3eb2708fd65044"
+      }
+    }
+  },
+  "outputs": {
+    "climb_close.gif": {
+      "sha256": "63719ed2fe3e689cd11406b8e87294d41fc13d0feb7a70b13180879970ce8740",
+      "bytes": 496672
+    },
+    "climb_close_all_phases.png": {
+      "sha256": "b5ef1998cbace8d86128e8530370a640ff2ab5efc5aa776a05d9748e8645c0d8",
+      "bytes": 342405
+    },
+    "climb_game.gif": {
+      "sha256": "8ab3d8e8a4523c13261e4a19104b2341304c6b6c5b9d6832b2b3ea4bafd38a25",
+      "bytes": 153795
+    },
+    "climb_game_all_phases.png": {
+      "sha256": "4e25cff2215993e5bbecbf808e4df3010fe90374719e31858fe2e2d0ddb380b4",
+      "bytes": 131991
+    },
+    "climb_side.gif": {
+      "sha256": "1764de3b7bb35fa2508d0cf1b1232552c32980a0d13b5ebc651b3067817d10d7",
+      "bytes": 423007
+    },
+    "climb_side_all_phases.png": {
+      "sha256": "9b375d3be3c9ec6a02957575757987120096b688505725a38054bd4e055a63e3",
+      "bytes": 300437
+    },
+    "contact_detail.png": {
+      "sha256": "fe6fdd909f2dac348891da73894ed8026add9b2052cdf064b98f9a0c3901a273",
+      "bytes": 294379
+    },
+    "turnaround.png": {
+      "sha256": "41a3758e99721b5f2f6bd585102dfab630428a2fb7b3a854a329e2c162910aa1",
+      "bytes": 178710
+    }
+  },
+  "recipe_sha256": {
+    "art\\hoplite\\actions\\ladder_candidate\\round1\\prepare.py": "01f14840e23a472add7601891bfb13e02871e67b2c762dde7e0e6d6aa4fc7b34",
+    "art\\hoplite\\actions\\ladder_candidate\\round1\\common.py": "a927cc0fb325713667a1637db67eaa0043f6b765d46dfc017257a78b0853cefe",
+    "art\\hoplite\\actions\\ladder_candidate\\round1\\audit.py": "2353942ca6d54d8d7375f6c33b2c0652b40fb10f4efcc1234734080d7f3ff4f6",
+    "art\\hoplite\\actions\\ladder_candidate\\round1\\render_clip.py": "7ee969bcccb086f11fdcc9816250df4fdb7ad9c3c828e50bca23347ce8cd7015",
+    "art\\hoplite\\actions\\ladder_candidate\\round1\\render.ps1": "a0357fecab599d326754f39218c058427aa40eb4b29393855e636c29ccd3a219",
+    "art\\hoplite\\actions\\ladder_candidate\\round1\\package.py": "866f36b4fbd954b5e08640c5f49ef5cabf999e3161ec71c9ea26bcf5d3adb769",
+    "art\\hoplite\\review\\tools\\atlas_clip.py": "c35e54dcb0a63db0e14cfa1d85792ca92577bd8316c51b5d9ef642a69ff98e35",
+    "art\\hoplite\\review\\tools\\atlas_gif.py": "90abf2ac2632d64d7e6b4c28b82a57e9f11b18180227db75f34ead68b4db011e",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\hoplite\\sprites\\candidates\\sleeve_match\\sprite_config.candidate.json": "9d64b4449e1a4a34f9242a90c001d210d8f6e6d22cd9dcf62c8793c2d62caed9",
+    "art\\hoplite\\gear\\helmet_metal.py": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+    "art\\hoplite\\gear\\helmet_metal.json": "fbf00a3f593814485f81dc564012618bb16841eec12eb2f247b15c09f5060925",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\gear\\beard_variant.py": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\actions\\b3_common.py": "96a14e53c2cb83300bb2c3254a6f4321cdf96815903684edac306777f2d50b15",
+    "art\\hoplite\\actions\\b3\\idle.json": "5271f1101d16821e870b231c7a236963e76634cfd4e2e31887336edd2dd0ad6f"
+  }
+}

@@ -261,3 +261,12 @@ The delivered waist correction (`efb1599`: separate mail strip removed, buckle
 geometry and the current assembled look; give the buckle the helmet's existing
 brushed-steel material finish. The material preview awaits a new visual verdict;
 prior motion greenlights remain approved.
+
+### Hoplite current-work approval and ladder priority - 2026-10-01
+
+Author: "Ok, I think we're good, I like all the animations, let's move back to
+doing a ladder climbing animation". Accept the current finished look, including
+helmet-matched buckle steel (`3b2dada`), and current animation work. Preserve
+earlier motion greenlights. Resume ladder climbing as the active animation review
+ahead of the previous death-review queue. Rejected experiments, missing clips
+and gameplay integration remain separate; the new climb preview awaits verdict.

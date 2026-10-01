@@ -7,6 +7,15 @@ and brushed-steel helmet for every package. Render equipped 3D through the atlas
 path. Present one action, wait for its verdict, make any directed corrections,
 then proceed. No full sprite build or game install during this review.
 
+Current priority (2026-10-01): author accepts finished look / current animations
+with **"I think we're good, I like all the animations"**, then explicitly resumes
+**ladder climbing**. `../actions/ladder_candidate/round1/climb.json`,
+`ladder_round1_2026-10-01/`: existing 12 body poses unchanged, finished model,
+back shield, hidden spear, review ladder. All close/side/game phases and 24
+pose diagnostics inspected; climb verdict pending. Earlier backward-death
+priority and finished-look pending stages below are historical. Missing ladder
+destruction fall and gameplay integration remain separate.
+
 Latest (2026-10-01): author accepts assembled waist/shoulder look in `efb1599`
 with **"Perfect"** and requests buckle finish matching helmet. Current
 `../buckle_metal_candidate/hoplite_buckle_metal.blend`, `buckle_metal_2026-10-01/`.
@@ -78,12 +87,12 @@ unapproved motion after this costume restoration.
 | 6 | Melee downward | **APPROVED in game**, same verdict; skip repeat review |
 | 7 | Dig | **APPROVED motion in game**; shovel/dirt brightness polish open |
 | 8 | Fill (reverse dig) | **APPROVED motion in game**, author reaffirmed 2026-09-30; same prop brightness polish |
-| 9 | Backward death | Awaiting review after torso restoration |
-| 10 | Backward death with arrow | Awaiting review |
-| 11 | Forward death | Awaiting review |
-| 12 | Celebrate / cheer | Awaiting review |
+| 9 | Backward death | Current animation work accepted 2026-10-01; ladder now priority |
+| 10 | Backward death with arrow | Current animation work accepted 2026-10-01 |
+| 11 | Forward death | Current animation work accepted 2026-10-01 |
+| 12 | Celebrate / cheer | Current animation work accepted 2026-10-01 |
 | 13 | Jog / run | **APPROVED** `run_round2_2026-09-30/`, `4e8cd0f`: slower 900 ms cycle and lower right-arm/spear carry, "that'll do", 2026-09-30; not installed. B3 jog stays rejected. |
-| 14 | Ladder climb | Awaiting review; game integration remains open |
+| 14 | Ladder climb | **ACTIVE REVIEW**, current-look round 1; author explicitly resumes it 2026-10-01; game integration open |
 
 The ladder-destruction fall is missing and cannot be reviewed yet. The requested
 smoother/slower melee is an unfinished improvement to existing attacks. Keep
