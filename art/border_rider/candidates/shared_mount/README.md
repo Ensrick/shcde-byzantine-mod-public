@@ -114,3 +114,8 @@ author review pending, with no game sprite replacement.
 case while keeping the fitted right-hip arrow quiver and R9 appearance.
 Use its cleanup helper for subsequent previews/export so the old kit builder
 does not reintroduce the retired placeholder. Review pending; no installation.
+
+[R11 saddle/blanket review](SADDLE_R11.md) replaces the box saddle components
+with a curved seat and rounded bows/flaps. The blanket uses the original trouser
+pattern maps and fits to the shared horse. Stirrup/strap vertices and seat height
+stay fixed. Review pending; no production sprite export or installation.
