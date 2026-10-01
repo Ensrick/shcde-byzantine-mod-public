@@ -65,3 +65,8 @@ Output: `art/border_rider/review/bow_palm_r16/`. `before_after.jpg` is the close
 top comparison; `left_comparison.jpg` and `front_left_comparison.jpg` show other
 views. `anatomy_diagnostic.jpg` labels the resolved anatomy and string. The
 tracked receipt contains source hashes, exact settings and measurement coverage.
+
+**Author review:** "Great"; continue with this string-side correction, then
+straighten the bow. R16's facing is accepted for continuation, not approval of
+all Border Rider actions. [R17 upright review](BOW_UPRIGHT_R17.md) preserves this
+checkpoint and changes the rigid bow inclination about its existing grip.

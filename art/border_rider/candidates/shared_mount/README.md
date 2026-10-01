@@ -156,3 +156,9 @@ All 32 idle samples clear the tested non-grip contacts; a fresh load confirms
 unchanged bones and evaluated hand geometry. Facing awaits author review.
 The [attachment-facing procedure](ATTACHMENT_FACING_REVIEW.md) records why the
 old proxy failed and how to calibrate the actual anatomy/prop frames instead.
+
+The author accepted R16's facing for continuation and requested a straighter
+bow. [R17 upright review](BOW_UPRIGHT_R17.md) aligns the handle with character
+vertical and makes a small clearance roll, keeping the same hand/arm and grip
+centre. Matched close views and 32-pose contact/preservation measurements remain
+separate from any sprite export. Appearance review pending.
