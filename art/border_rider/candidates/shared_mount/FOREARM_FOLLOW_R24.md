@@ -1,5 +1,9 @@
 # R24: wrist and bow follow the lowered forearm
 
+Author follow-up: accepted this relationship for continuation; requested further
+elbow opening and a small additional inward bow tilt for rest. See
+[R25](REST_LOWER_R25.md). This approval does not certify shooting or riding.
+
 Author correction: R23 did not keep the wrist correctly attached/aligned to the
 arm. It is okay for the wrist and bow to move with the forearm as the elbow opens.
 

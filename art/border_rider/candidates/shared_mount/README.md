@@ -207,3 +207,8 @@ R23's actor-space wrist compensation was rejected. [R24](FOREARM_FOLLOW_R24.md)
 keeps the same lowered hand and absent reins, but carries the wrist/fist/bow with
 the forearm rotation. It preserves and checks the complete wrist-to-forearm and
 bow-to-hand relative transforms, rather than freezing the global bow direction.
+
+R24's forearm/wrist relationship was accepted for continuation.
+[R25](REST_LOWER_R25.md) opens the elbow another 12 degrees, carrying the wrist
+and bow, then adds a bounded 6-degree inward wrist/bow tilt for a lower rest pose.
+Original fist, grip socket, gear and absent reins remain protected.
