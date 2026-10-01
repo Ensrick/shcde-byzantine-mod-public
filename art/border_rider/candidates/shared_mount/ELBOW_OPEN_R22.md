@@ -1,5 +1,9 @@
 # R22: lower the hand by opening the elbow
 
+Author follow-up: wrist/bow inward tilt is correct, but arm movement does not
+read clearly and reins are unnecessary. R23 preserves the accepted tilt and
+opens the elbow further, with reins removed. Whole action remains unapproved.
+
 Author rejected R21: forearm appeared stretched/detached, the hand should drop
 by increasing the angle between bicep and forearm, and wrist/bow tilt was too
 subtle. R21 is retained as rejected evidence, not as the new pose baseline.

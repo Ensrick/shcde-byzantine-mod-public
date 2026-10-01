@@ -196,3 +196,9 @@ tilt. [R22](ELBOW_OPEN_R22.md) returns the shoulder to R20, opens the elbow angl
 12 degrees at its fixed hinge, and gives the wrist/bow a stronger inward lean.
 It adds explicit segment-length, tail/head connection and scale checks alongside
 the source fist check. Actual sleeve/cuff appearance still requires visual review.
+
+The author confirmed R22's inward wrist/bow tilt but found the arm movement
+insufficient and requested removal of reins. [R23](LOWER_FOREARM_R23.md) preserves
+that exact bow orientation, opens the elbow another 18 degrees, and removes
+reins from candidate frame data. The before/after views now use R22 directly;
+hand descent and empty-reins checks run through all 32 idle samples.
