@@ -1,0 +1,37 @@
+{
+  "request": "Author approves flower/crescent and requests images4.jpg tetragrammatic cross plus cross with four disks from Icon Bearer standard.",
+  "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "base_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "allowed": "Shield paint material slot 0 only; new vector art, shader and local render mask hook.",
+  "protected": "All geometry, UVs, rigs/fingers, weights, transforms/mounts, other materials and all animations. Three approved pattern scenes frozen; Icon Bearer sources read-only.",
+  "target": {
+    "object": "Byzantine_Left_Forearm_Shield",
+    "slot": 0,
+    "paint_faces": 384,
+    "paint_vertices": 432,
+    "uv_layer": "UVMap"
+  },
+  "patterns": [
+    "tetragrammatic_cross",
+    "four_discs_cross"
+  ],
+  "references": {
+    "tetragrammatic_cross": {
+      "path": "C:\\Users\\danjo\\Downloads\\images4.jpg",
+      "sha256": "d6cc0169f059fdc7504ab03e1baf563f2a897d8b43724dd2ae40e1585469bd38",
+      "usage": "Exact unmodified user JPEG read as vector tracing data. Single-pixel gold rows, max 8-source-pixel runs; color rule based on Icon Bearer R38, finer sampling for curves. Red disk/white background omitted. Original publisher/license not established here.",
+      "gold_polygons": 2320,
+      "scale_metres_per_source_pixel": 0.0018852459016393444
+    },
+    "four_discs_cross": {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_gear\\shield_icons\\four_discs_cross.svg",
+      "sha256": "fd7a13a38f559649b3ea8b80e2f6c66d0f685e962bdbee61b8c7467851506d2d",
+      "recipe": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\icon_bearer\\ib_common.py",
+      "recipe_sha256": "c6fd02e20ac1cd7cdf531e6d9506242fde68c0467385f3e0b3006c4864136933",
+      "emblem_function_sha256": "a69f73a6811461c850ff44b915960653cd6b524daec7ca0e470a1c1d3b1f374a",
+      "usage": "Exact existing Icon Bearer _emblem function, isolated by AST; 150-wide cross/420 reach, four 28-gon discs radius105 at +/-245. Uniform scale via .56m virtual banner field; gold shield paint. No Icon Bearer edits.",
+      "gold_polygons": 5
+    }
+  },
+  "status": "Two new cross pattern appearances pending review"
+}

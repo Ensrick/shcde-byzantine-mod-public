@@ -57,3 +57,6 @@ then bundled Python `package.py`. Blender uses two threads, Hidden/BelowNormal.
 Receipt records candidate, artwork, vector, action, helper, frame and review
 hashes. Before/plain and gold Chi-Rho review images are reused from the immutable
 round 2 package at the exact same source pose/camera/lighting, hash verified.
+
+Author approval: "excellent", 2026-10-01, source/review `e173da6`. Both flower/border
+and crescent/star appearances accepted. Subsequent cross variants are separate.

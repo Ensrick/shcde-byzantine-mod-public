@@ -124,3 +124,15 @@ a navy border, partially obscured by spatha/straps. Active material-only review:
 `art/hoplite/review/shield_reference_patterns_2026-10-01/`.
 Reconstruct motifs from symmetry; retain current shield shape and team field.
 New patterns pending appearance verdict. Existing look/motion approvals retained.
+
+
+### Flower/crescent accepted / two cross patterns - 2026-10-01
+
+Author approves both preceding patterns with "excellent" (`e173da6`). Gold
+Chi-Rho, flower/border and crescent/star scenes remain frozen and approved.
+Requests tetragrammatic cross from Downloads/images4.jpg plus cross with four
+disks from Icon Bearer's current standard. Active material-only review:
+`art/hoplite/shield_icon_candidate/patterns_round2/`,
+`art/hoplite/review/shield_cross_patterns_2026-10-01/`.
+Use original reference orientations and exact existing banner emblem proportions;
+gold paint over team field. New appearances pending, motions remain approved.

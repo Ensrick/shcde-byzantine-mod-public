@@ -85,5 +85,7 @@ UVs, boss/rim/back and approved motion remain exact; gold emblem excluded from
 team tint, surrounding field team-colored. Original PNG packed unchanged.
 **Gold Chi-Rho round 2 APPROVED**, author "Good work, this will do", 2026-10-01;
 review/source commit `a67a16e`. Ivory round 1 superseded. Author supplies flower/border
-and crescent/eight-point-star references; new pattern appearance pending. Author will gather
+and crescent/eight-point-star references; **both patterns APPROVED** with "excellent",
+2026-10-01, review/source `e173da6`. Author then requests the tetragrammatic cross
+from images4.jpg and Icon Bearer four-disc cross; these two appearances pending. Author will gather
 other random patterns. Stable per-entity selection/runtime remains separate.

@@ -22,13 +22,25 @@
       "id": "flower_border",
       "scene": "patterns_round1/flower_border/hoplite_flower_border.blend",
       "source": "user photo reference; locally reconstructed SVG without spatha/straps",
-      "status": "new appearance pending author review; team field retained"
+      "status": "APPROVED: author excellent; 2026-10-01, e173da6"
     },
     {
       "id": "crescent_star",
       "scene": "patterns_round1/crescent_star/hoplite_crescent_star.blend",
       "source": "user photo reference; locally reconstructed SVG without spatha/straps",
-      "status": "new appearance pending author review; team field retained"
+      "status": "APPROVED: author excellent; 2026-10-01, e173da6"
+    },
+    {
+      "id": "tetragrammatic_cross",
+      "scene": "patterns_round2/tetragrammatic_cross/hoplite_tetragrammatic_cross.blend",
+      "source": "images4.jpg gold trace",
+      "status": "new appearance pending author review; gold paint, team field retained"
+    },
+    {
+      "id": "four_discs_cross",
+      "scene": "patterns_round2/four_discs_cross/hoplite_four_discs_cross.blend",
+      "source": "Exact Icon Bearer _emblem / shared four_discs_cross.svg",
+      "status": "new appearance pending author review; gold paint, team field retained"
     }
   ],
   "selection_policy": "Future stable choice per Hoplite; retain through actions/save/load; independent of beard variety. No runtime randomization implemented here.",
