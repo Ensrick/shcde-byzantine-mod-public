@@ -1,0 +1,795 @@
+{
+  "base_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "action_sha256": "fc258871d947423245d60f657287e907b7c8f07e8500915bf1e31b779948fb80",
+  "protected_channels_exact": true,
+  "selection_vertices_per_bone": {
+    "upperarm_l": 1270,
+    "lowerarm_l": 688,
+    "hand_l": 374,
+    "thigh_l": 842,
+    "calf_l": 965,
+    "foot_l": 527,
+    "upperarm_r": 1288,
+    "lowerarm_r": 707,
+    "hand_r": 374,
+    "thigh_r": 1007,
+    "calf_r": 965,
+    "foot_r": 527
+  },
+  "samples": [
+    {
+      "phase": 1,
+      "deform_length_delta_m": 7.588395017910088e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.628041975592474,
+        "r": 15.05541374214934
+      },
+      "left_source_palm_target_miss_mm": 0.0004198850036741904,
+      "right_ball_world": [
+        -0.10999900847673416,
+        -0.1941310465335846,
+        0.5853169560432434
+      ],
+      "left_ball_world": [
+        0.10999980568885803,
+        -0.20069849491119385,
+        0.2824471890926361
+      ]
+    },
+    {
+      "phase": 1.25,
+      "deform_length_delta_m": 1.205628472056297e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.873292411927725,
+        "r": 15.055453015737069
+      }
+    },
+    {
+      "phase": 1.5,
+      "deform_length_delta_m": 9.748695217748349e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.212430628593971,
+        "r": 15.055400081771001
+      }
+    },
+    {
+      "phase": 1.75,
+      "deform_length_delta_m": 5.5714248131666366e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.660136409664862,
+        "r": 15.055348855352227
+      }
+    },
+    {
+      "phase": 2,
+      "deform_length_delta_m": 5.5714248131666366e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.231208213750877,
+        "r": 15.055400081771001
+      },
+      "left_source_palm_target_miss_mm": 0.00043110478346018293,
+      "right_ball_world": [
+        -0.10999894142150879,
+        -0.19413097202777863,
+        0.5853169560432434
+      ],
+      "left_ball_world": [
+        0.1099998876452446,
+        -0.12459026277065277,
+        0.35858234763145447
+      ]
+    },
+    {
+      "phase": 2.25,
+      "deform_length_delta_m": 9.183839838611263e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.196793451844123,
+        "r": 15.45626388415905
+      }
+    },
+    {
+      "phase": 2.5,
+      "deform_length_delta_m": 6.12894670570796e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.16579890716425,
+        "r": 15.858382733807089
+      }
+    },
+    {
+      "phase": 2.75,
+      "deform_length_delta_m": 1.1106100822333431e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.138316787265058,
+        "r": 16.261550017492723
+      }
+    },
+    {
+      "phase": 3,
+      "deform_length_delta_m": 6.762578155794507e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.11419085156928,
+        "r": 16.66574865974303
+      },
+      "left_source_palm_target_miss_mm": 0.0003964941112890861,
+      "right_ball_world": [
+        -0.10999885946512222,
+        -0.19413097202777863,
+        0.5853169560432434
+      ],
+      "left_ball_world": [
+        0.10999977588653564,
+        -0.06658470630645752,
+        0.5077254772186279
+      ]
+    },
+    {
+      "phase": 3.25,
+      "deform_length_delta_m": 7.741334540067868e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.111327294759752,
+        "r": 17.6262371815869
+      }
+    },
+    {
+      "phase": 3.5,
+      "deform_length_delta_m": 9.164494518820732e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.109227011589974,
+        "r": 18.586915241180243
+      }
+    },
+    {
+      "phase": 3.75,
+      "deform_length_delta_m": 8.651696586925439e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.107957450177997,
+        "r": 19.547914319664574
+      }
+    },
+    {
+      "phase": 4,
+      "deform_length_delta_m": 1.1435116087366026e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.107452016179417,
+        "r": 20.50916099250632
+      },
+      "left_source_palm_target_miss_mm": 0.0004655271575395259,
+      "right_ball_world": [
+        -0.10999888181686401,
+        -0.19413074851036072,
+        0.5853168964385986
+      ],
+      "left_ball_world": [
+        0.10999982059001923,
+        -0.1941327154636383,
+        0.585329532623291
+      ]
+    },
+    {
+      "phase": 4.25,
+      "deform_length_delta_m": 6.900494475825525e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.07538342425256,
+        "r": 19.918894336886527
+      }
+    },
+    {
+      "phase": 4.5,
+      "deform_length_delta_m": 8.334968459866587e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.153493467600827,
+        "r": 19.329039200164225
+      }
+    },
+    {
+      "phase": 4.75,
+      "deform_length_delta_m": 8.089643860342832e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.339592216821579,
+        "r": 18.73965193140007
+      }
+    },
+    {
+      "phase": 5,
+      "deform_length_delta_m": 7.377056060464682e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.628965987613864,
+        "r": 18.15087767211392
+      },
+      "left_source_palm_target_miss_mm": 0.0002950279395762582,
+      "right_ball_world": [
+        -0.10999901592731476,
+        -0.1941310465335846,
+        0.585317075252533
+      ],
+      "left_ball_world": [
+        0.10999975353479385,
+        -0.19413259625434875,
+        0.5853284597396851
+      ]
+    },
+    {
+      "phase": 5.25,
+      "deform_length_delta_m": 6.434599730820167e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.87749522716947,
+        "r": 17.370158021677494
+      }
+    },
+    {
+      "phase": 5.5,
+      "deform_length_delta_m": 7.550689290480861e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.151059671354114,
+        "r": 16.591029805317675
+      }
+    },
+    {
+      "phase": 5.75,
+      "deform_length_delta_m": 8.444910246097059e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.448029466277099,
+        "r": 15.813767938148564
+      }
+    },
+    {
+      "phase": 6,
+      "deform_length_delta_m": 6.009719705213357e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.767025767499728,
+        "r": 15.0385226843319
+      },
+      "left_source_palm_target_miss_mm": 0.00048628952718021636,
+      "right_ball_world": [
+        -0.10999897867441177,
+        -0.19413091242313385,
+        0.5853169560432434
+      ],
+      "left_ball_world": [
+        0.10999984294176102,
+        -0.19413234293460846,
+        0.5853281021118164
+      ]
+    },
+    {
+      "phase": 6.25,
+      "deform_length_delta_m": 7.069365290379714e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.97944550446077,
+        "r": 15.121142360079666
+      }
+    },
+    {
+      "phase": 6.5,
+      "deform_length_delta_m": 8.95954473945082e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.199471510836268,
+        "r": 15.209209111690518
+      }
+    },
+    {
+      "phase": 6.75,
+      "deform_length_delta_m": 6.430592425221704e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.426889489441013,
+        "r": 15.302733184448211
+      }
+    },
+    {
+      "phase": 7,
+      "deform_length_delta_m": 1.0593303156891665e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.661217911938518,
+        "r": 15.40151479531952
+      },
+      "left_source_palm_target_miss_mm": 0.000445292973443387,
+      "right_ball_world": [
+        -0.10999885946512222,
+        -0.19413122534751892,
+        0.5853168368339539
+      ],
+      "left_ball_world": [
+        0.10999978333711624,
+        -0.19413231313228607,
+        0.5853275060653687
+      ]
+    },
+    {
+      "phase": 7.25,
+      "deform_length_delta_m": 7.380381172872319e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 15.370044698718687,
+        "r": 15.302745137279258
+      }
+    },
+    {
+      "phase": 7.5,
+      "deform_length_delta_m": 6.67529386488841e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 16.078772447755888,
+        "r": 15.20928595131868
+      }
+    },
+    {
+      "phase": 7.75,
+      "deform_length_delta_m": 7.085711317689203e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 16.787341394894888,
+        "r": 15.121116746870278
+      }
+    },
+    {
+      "phase": 8,
+      "deform_length_delta_m": 8.873922691110536e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 17.495811304290925,
+        "r": 15.03856366546692
+      },
+      "left_source_palm_target_miss_mm": 0.0003478711107352004,
+      "right_ball_world": [
+        -0.10999896377325058,
+        -0.1941312998533249,
+        0.5853167176246643
+      ],
+      "left_ball_world": [
+        0.10999977588653564,
+        -0.1941319704055786,
+        0.5853273272514343
+      ]
+    },
+    {
+      "phase": 8.25,
+      "deform_length_delta_m": 5.740840824941529e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 15.558667202837759,
+        "r": 15.144035446630257
+      }
+    },
+    {
+      "phase": 8.5,
+      "deform_length_delta_m": 9.387095450952287e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.86927540692211,
+        "r": 15.258169615208462
+      }
+    },
+    {
+      "phase": 8.75,
+      "deform_length_delta_m": 8.358312610090568e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.528447801146077,
+        "r": 15.38079883156687
+      }
+    },
+    {
+      "phase": 9,
+      "deform_length_delta_m": 9.928653350518846e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 11.657089832876286,
+        "r": 15.51164135040222
+      },
+      "left_source_palm_target_miss_mm": 0.0005136039239053156,
+      "right_ball_world": [
+        -0.10999875515699387,
+        -0.19413109123706818,
+        0.5853169560432434
+      ],
+      "left_ball_world": [
+        0.1099996417760849,
+        -0.19413262605667114,
+        0.5853268504142761
+      ]
+    },
+    {
+      "phase": 9.25,
+      "deform_length_delta_m": 1.1007123637205019e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.249152828247794,
+        "r": 15.42012364571322
+      }
+    },
+    {
+      "phase": 9.5,
+      "deform_length_delta_m": 1.169979461507209e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.921782173747832,
+        "r": 15.333680771577539
+      }
+    },
+    {
+      "phase": 9.75,
+      "deform_length_delta_m": 1.1057115481549751e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.663217137399288,
+        "r": 15.2524442091367
+      }
+    },
+    {
+      "phase": 10,
+      "deform_length_delta_m": 7.544240584328454e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.462937520333048,
+        "r": 15.176526656512006
+      },
+      "left_source_palm_target_miss_mm": 0.0004422909641163298,
+      "right_ball_world": [
+        -0.11000124365091324,
+        -0.12267356365919113,
+        0.659542441368103
+      ],
+      "left_ball_world": [
+        0.10999955981969833,
+        -0.19413194060325623,
+        0.585326611995697
+      ]
+    },
+    {
+      "phase": 10.25,
+      "deform_length_delta_m": 1.0387940818645802e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.431440102975534,
+        "r": 15.252483482724427
+      }
+    },
+    {
+      "phase": 10.5,
+      "deform_length_delta_m": 9.954028924036296e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.408195261682687,
+        "r": 15.333680771577539
+      }
+    },
+    {
+      "phase": 10.75,
+      "deform_length_delta_m": 1.0427863250672686e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.393131279468225,
+        "r": 15.420098032503832
+      }
+    },
+    {
+      "phase": 11,
+      "deform_length_delta_m": 9.194260456799053e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.386453062007245,
+        "r": 15.51164135040222
+      },
+      "left_source_palm_target_miss_mm": 0.0005780805570265896,
+      "right_ball_world": [
+        -0.10999874025583267,
+        -0.06563125550746918,
+        0.8080257773399353
+      ],
+      "left_ball_world": [
+        0.10999969393014908,
+        -0.19602572917938232,
+        0.5847933292388916
+      ]
+    },
+    {
+      "phase": 11.25,
+      "deform_length_delta_m": 1.20912440979698e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.015843582547769,
+        "r": 15.483623914426827
+      }
+    },
+    {
+      "phase": 11.5,
+      "deform_length_delta_m": 8.080057058157397e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.646725645648292,
+        "r": 15.4559565256464
+      }
+    },
+    {
+      "phase": 11.75,
+      "deform_length_delta_m": 9.117951845286076e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.278995090923976,
+        "r": 15.428495750088363
+      }
+    },
+    {
+      "phase": 12,
+      "deform_length_delta_m": 8.418891535300066e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 12.91293622499902,
+        "r": 15.401451616069698
+      },
+      "left_source_palm_target_miss_mm": 0.00036286698764222624,
+      "right_ball_world": [
+        -0.11000003665685654,
+        -0.19412954151630402,
+        0.8852909803390503
+      ],
+      "left_ball_world": [
+        0.10999982804059982,
+        -0.19844448566436768,
+        0.5837813019752502
+      ]
+    },
+    {
+      "phase": 12.25,
+      "deform_length_delta_m": 9.854193683267454e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.340942345375053,
+        "r": 15.311658534146124
+      }
+    },
+    {
+      "phase": 12.5,
+      "deform_length_delta_m": 7.550721075472167e-08,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 13.769523055415013,
+        "r": 15.224040867473201
+      }
+    },
+    {
+      "phase": 12.75,
+      "deform_length_delta_m": 1.3485736105600665e-07,
+      "shield_contacts": {},
+      "spear_contacts": {},
+      "spear_allowed_grip_pairs": {
+        "Male_Peasant_Arms": 290
+      },
+      "hand_direction_deg": {
+        "l": 14.198580171149581,
+        "r": 15.138610568881974
+      }
+    }
+  ],
+  "source_motion_sha256": "6b8cb6d45052de51d6356a44c3e707f4f9c8ed8aaed5ff71f94df74e03da0894",
+  "both_feet_planted_during_left_reach_max_mm": 0.002689649276105998,
+  "left_palm_target_max_mm": 0.0005780805570265896,
+  "shield_max_unintended_triangle_pairs": 0,
+  "spear_max_unintended_triangle_pairs": 0,
+  "direction_range_deg": {
+    "l": [
+      11.657089832876286,
+      17.495811304290925
+    ],
+    "r": [
+      15.0385226843319,
+      20.50916099250632
+    ]
+  },
+  "coverage": "48 sampled poses, including quarter/intermediate/seam. Spear and shield vs all body meshes and preview ladder. Right hand-weighted grip triangles within 120mm allowed and reported. Triangle intersections do not prove absence of containment/continuous clearance. Original left palm target and boot-ball support are placement diagnostics; skin contact inspected visually. Wrist direction is not full anatomical certification. Native Hoplite runtime unimplemented/unproven.",
+  "fresh_reopen_model_and_rig_exact": true,
+  "fingers_saved_unchanged": true
+}

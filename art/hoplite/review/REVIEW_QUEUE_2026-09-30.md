@@ -102,3 +102,15 @@ material/render correction separately from the accepted dig/fill motions.
 
 The walk's 1.2-second cycle is the inferred Pikeman movement cadence, not a new
 live speed measurement. Clips include both its native and halfway poses.
+
+### Hoplite ladder R2 update — 2026-10-01
+
+R1 conditionally liked; author asks to lower the unnatural left elbow and try
+right-hand spear carry with three remaining climbing limbs. Preview ladder is
+allowed for situational awareness. R2 keeps current approved look/fingers and
+ascent, lowers the elbow around preserved grip targets, carries the spear upright,
+and moves the right foot after the left hand lands. Stowed shield is 40mm farther
+back for sleeve clearance. 48 sampled equipped contacts and fresh preservation
+checks; full close/left-side/game review package at
+`art/hoplite/review/ladder_round2_2026-10-01/`. R2 author verdict pending. Earlier
+approvals remain; native ladder route, arrival/descent and missing fall separate.

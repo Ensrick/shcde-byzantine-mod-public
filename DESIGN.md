@@ -270,3 +270,14 @@ helmet-matched buckle steel (`3b2dada`), and current animation work. Preserve
 earlier motion greenlights. Resume ladder climbing as the active animation review
 ahead of the previous death-review queue. Rejected experiments, missing clips
 and gameplay integration remain separate; the new climb preview awaits verdict.
+
+## Hoplite climbing spear trial — 2026-10-01
+
+Author requests lowering the climbing left elbow and proposes holding the spear
+in the right hand while climbing with the other three limbs. Ladder is allowed in
+the preview for situational awareness; the game supplies the actual ladder.
+R2 splits the left-hand reach and right-foot step, retains the grip-centre path,
+and carries the spear upright. Back shield moves 40mm outward for sleeve clearance.
+`art/hoplite/actions/ladder_candidate/round2/` and its matching review package are
+pending author review; all prior appearance/motion approvals remain recorded.
+No ladder atlas/runtime/install changes.

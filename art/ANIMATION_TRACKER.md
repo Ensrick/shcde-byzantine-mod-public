@@ -84,3 +84,15 @@ size (B3 enlarged it; author preferred the earlier arrow); the Knight carrier do
 | Varangian | Three loadouts: Danish axe (two hands) + round shield on the back; sword + round shield; one-handed axe + round shield | two-hand haft grip 0.23 m apart; `shaft_1h` sword and axe |
 | Fire Siphoner | Brass hand siphon, big gloves | right hand on the shaft, left on the side rail |
 | Lord | Custom Lord model (open) | ? |
+
+### Hoplite ladder R2 update — 2026-10-01
+
+R1 conditionally liked; author asks to lower the unnatural left elbow and try
+right-hand spear carry with three remaining climbing limbs. Preview ladder is
+allowed for situational awareness. R2 keeps current approved look/fingers and
+ascent, lowers the elbow around preserved grip targets, carries the spear upright,
+and moves the right foot after the left hand lands. Stowed shield is 40mm farther
+back for sleeve clearance. 48 sampled equipped contacts and fresh preservation
+checks; full close/left-side/game review package at
+`art/hoplite/review/ladder_round2_2026-10-01/`. R2 author verdict pending. Earlier
+approvals remain; native ladder route, arrival/descent and missing fall separate.

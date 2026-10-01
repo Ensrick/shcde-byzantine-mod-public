@@ -1,0 +1,56 @@
+{
+  "request": [
+    "Left elbow bends naturally down/in while climbing hand keeps its path",
+    "Right hand carries spear while the other three limbs climb",
+    "Preview ladder allowed for situational awareness; game supplies actual ladder"
+  ],
+  "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "base_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "motion": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\ladder_candidate\\round1\\climb.json",
+  "motion_sha256": "6b8cb6d45052de51d6356a44c3e707f4f9c8ed8aaed5ff71f94df74e03da0894",
+  "carry": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+  "carry_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+  "action": "Hoplite_Ladder_Climb_Phases",
+  "phases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "allowed_rotations": [
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r",
+    "thigh_r",
+    "calf_r",
+    "foot_r",
+    "ball_r"
+  ],
+  "protected": [
+    "All body locations, all other bone rotations/scales, saved finger channels",
+    "All model geometry, weights, materials, UVs, original shield scale/orientation; back mount only as allowed",
+    "All other actions, game/runtime/atlas/install state"
+  ],
+  "support_plan": "Left foot advances phases2-4 while left hand holds; left hand advances7-9 with both feet planted; right foot advances10-12 after hand lands. Preserve source ascent.",
+  "reference": "R1 procedural climb is preservation checkpoint; approved run carry is local direction reference, not a human motion benchmark. Human climb donor is absent; this is bounded adaptation for review.",
+  "checks": [
+    "Nonempty anatomical selection with visual overlay",
+    "Matched before/after phase1 front, left side, back, quarter before full clips",
+    "Fresh pose-channel/model preservation, key and half samples, support events, weapon/body and shield/body contacts",
+    "All close/side/game frames and encoded GIF inspection"
+  ],
+  "status": "implemented candidate; awaiting author verdict",
+  "allowed_attachment": "Stowed shield centre 40mm farther back to clear lowered right sleeve; original orientation, scale, geometry, materials and spine parent retained",
+  "carry_plan": "Upright beside right shoulder, 3.4deg back, grip follows pelvis ascent; initial running-angle trial rejected for guide crossing"
+}
