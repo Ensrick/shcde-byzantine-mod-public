@@ -23,7 +23,7 @@ Keep gameplay integration and missing actions separate from art approval.
 | Front collar patch removal | `collar_removal_candidate/hoplite_no_throat_bib.blend`, source/package `5a15b75`. Author, 2026-10-01: **"Remove it"**, followed by **"That's good"**. | **Approved** removal of the separate `Byzantine_Mail_Gorget`; helmet mail remains. | Carry into subsequent costume candidates. |
 | Original torso restored | `torso_restore_candidate/hoplite_original_torso_restored.blend`, `0099b39`; author requests pre-donor torso, then **"Great"** (2026-10-01). | **Restoration approved**; quilted cuirass/tunic/belt, shortened mail and current wrist retained. | Narrow shoulder straps held; Knight option declined. Assembled shoulder covers and waist accepted in efb1599; helmet-matched buckle finish accepted in 3b2dada. |
 | Current assembled original torso / shoulders / waist | `skirt_buckle_candidate/hoplite_skirt_buckle.blend`, `efb1599`, [review](review/skirt_buckle_2026-10-01/changes.md). Author, 2026-10-01: **"Perfect"**, then requests helmet-matched buckle material. | **Delivered assembled look approved**, including shoulder covers, removed slit liner and 25% narrower continuous rounded buckle. | Buckle finish later accepted in 3b2dada; prior geometry and motions retained. |
-| Finished look and current animation work | Author, 2026-10-01: **"Ok, I think we're good, I like all the animations"**, then explicitly resumes ladder climb. Finished model `buckle_metal_candidate/hoplite_buckle_metal.blend`, `3b2dada`. | **Current look / buckle finish and current animation work accepted**. Earlier individual greenlights retained. | Ladder climb is the next active review. Missing ladder fall, rejected experiments and runtime integration are separate; no new atlas approval. |
+| Finished look and current animation work | Author, 2026-10-01: **"Ok, I think we're good, I like all the animations"**, then explicitly resumes ladder climb. Finished model `buckle_metal_candidate/hoplite_buckle_metal.blend`, `3b2dada`. | **Current look / buckle finish and current animation work accepted**. Earlier individual greenlights retained. | Ladder R2 motion subsequently accepted (73e0111); angled game-ladder fit deferred. Shield paint is now active review. Missing ladder fall, rejected experiments and runtime integration remain separate; no new atlas approval. |
 
 Historical baseline acceptance also covers the installed size, smaller chest
 arrow and alert facing ([CURRENT_STATUS](../../CURRENT_STATUS.md), Hoplite
@@ -44,7 +44,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Celebrate | Covered by author acceptance of current animation work, "I like all the animations", 2026-10-01; preserve current version. |
 | Run integration | **Run round 2 art approved** (`4e8cd0f`): 900 ms cycle, right-hand target lowered 15 cm, spear 40 degrees forward from vertical. Old B3 jog stays rejected for excessive bounce. Runtime travel matching, gait switching and final atlas installation remain open. |
 | Medieval guard torso | Torso style liked; R2 rejected for clipping/detachment/wrist. R3 "better" conditional on shield clearance; equipped check showed board contacts at lower left pauldrons. **Author rejects the donor shoulder pieces and attached straps, requests removal (2026-10-01).** [Round 4](review/medieval_guard_round4_2026-10-01/changes.md), `medieval_guard_candidate/round4/`, removes that assembly and restores original cloth underneath; torso/waist belt exact, gaits/fingers/R3 wrist/head/skirt retained. **R4 rejected overall (2026-10-01): author says donor torso/parts are "not really working at all".** Limited board/armor checks do not establish convincing garment fit. Keep R4 as rejected history. **Author requests the pre-donor torso restored** (2026-10-01); `torso_restore_candidate/hoplite_original_torso_restored.blend` restores the original quilted cuirass/tunic/belt exactly. [Restoration preview](review/torso_restored_2026-10-01/changes.md); later shortened mail, R3 wrist and motion approvals retained. Restoration approved with "Great" (2026-10-01); shoulder straps on hold during Quaternius chest-armor inspection. Board/armor pairs were zero in 65 samples; cloth and forearm-band contacts remain. Source attribution and remaining-action checks stay open. |
-| Ladder climb | **Active R2 review**, 2026-10-01. R1 conditionally liked with left-elbow correction. Author proposes right-hand spear and three-limb climb; permits preview ladder for situational awareness. `actions/ladder_candidate/round2/climb.json`, [review](review/ladder_round2_2026-10-01/changes.md): lowered elbow, upright spear, split hand/foot support events; back shield 40mm farther out. 48 sampled pose audit; protected channels/fingers/model exact. **R2 verdict pending**, runtime integration separate. |
+| Ladder climb | **R2 motion APPROVED**, author "Good", 2026-10-01, review commit `73e0111`. Lowered left elbow, upright right-hand spear, split support events, back shield 40 mm farther out. Author describes game ladder at about 30 degrees; **angled ladder/sprite fit remains deferred and unproven**. Current animation work accepted. Runtime route separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 
 ## Existing spear-combat audio
@@ -74,3 +74,12 @@ beard, convex fitted helmet and collar-patch removal are approved. The author ac
 finished look and current animations, and explicitly resumes ladder climbing
 (2026-10-01); it is now the active review. Digging and
 filling are accepted.
+
+### Shield iconography — 2026-10-01
+
+Author moves from current accepted animation work to shield variety. Chi-Rho
+paint candidate: `shield_icon_candidate/hoplite_chi_rho.blend`,
+[review](review/shield_chi_rho_2026-10-01/changes.md). Original shield geometry,
+UVs, boss/rim/back and approved motion remain exact; ivory emblem excluded from
+team tint. **Pattern appearance pending author review.** Author will gather
+other random patterns. Stable per-entity selection/runtime remains separate.

@@ -281,3 +281,14 @@ and carries the spear upright. Back shield moves 40mm outward for sleeve clearan
 `art/hoplite/actions/ladder_candidate/round2/` and its matching review package are
 pending author review; all prior appearance/motion approvals remain recorded.
 No ladder atlas/runtime/install changes.
+
+## Hoplite animation acceptance and shield iconography — 2026-10-01
+
+Author accepts the three-limb spear climb with "Good" (R2 review `73e0111`), describes
+an approximately 30 degree game ladder, and says all current animations are present.
+Current motion reviews are accepted; angled ladder fit/trial in game is deferred,
+with exact ladder projection/reference axis unmeasured. Preserve approved motions.
+Author requests the Chi-Rho Christian symbol on the shield and will gather other
+patterns for variety. Current paint-only candidate is
+`art/hoplite/shield_icon_candidate/hoplite_chi_rho.blend`; no verdict on its paint
+appearance yet. Additional designs and stable per-unit selection remain separate.

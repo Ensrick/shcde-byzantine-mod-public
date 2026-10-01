@@ -1,0 +1,53 @@
+# Hoplite Chi-Rho shield variant — 2026-10-01
+
+Author requests Chi-Rho iconography and will gather additional random shield patterns.
+Current look and animations are accepted, including the R2 three-limb spear climb
+(review commit `73e0111`). The game ladder is described as about 30 degrees; the reference
+axis and exact sprite alignment remain unmeasured. Leave the accepted motion frozen
+until the later game/sprite fit test. No ladder adjustment was requested this round.
+
+Paint-only source: buckle_metal_candidate/hoplite_buckle_metal.blend, SHA
+f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132.
+Candidate: hoplite_chi_rho.blend; manifest records its SHA. Source plain shield retained.
+The actual target is Byzantine_Left_Forearm_Shield slot 0: 384 paint faces, 432 vertices.
+Source selection/UV fit resolves original UVMap: X=1.23u-.3075, Z=1.107v-.5535,
+max affine residual0.000000035m. No new UVs or geometry. Original boss/rim/wood/straps
+remain unchanged. Nonempty source selection proof was inspected before editing.
+
+Existing mod vector drawing: art/shared_gear/shield_icons/chi_rho.svg and PNG.
+It combines chi(X) and rho(P). Historical form reference: The Met Byzantine Censer,
+https://www.metmuseum.org/art/collection/search/472757. This is our painted design,
+not a claim to reproduce a particular surviving Byzantine military shield.
+The symbol is pale ivory, centered around the boss, with a 0.5 by 0.95 m motif canvas.
+It is mapped onto the actual front paint UV island. A packed1024 pixel mask makes
+future icon swaps independent of shield geometry. patterns.json lists plain and
+Chi-Rho; user-supplied additional patterns and per-unit random assignment remain open.
+Random choice must stay stable per exact Hoplite across actions and save/load.
+No new runtime randomizer is implemented or enabled here.
+
+Fresh source/candidate scene reopen: shield geometry/UVs/weights/modifiers/mount
+exact; all other objects/rig/finger channels and protected material graphs exact.
+Only shield paint material slot 0 is replaced. The old now-unused paint material
+is omitted by Blender when saving; its immutable source is retained. Existing run,
+walk and rest action hashes exact. New image is packed. No collision retest is
+needed for a texture-only variant; no geometry or motion changes.
+
+Local atlas renderer wrapper preserves default sleeve/helmet/team lighting and
+neutralizes only the shield field, then restores the ivory symbol. Mask R excludes
+the symbol via the same UV mapping, gated by shield object property; G shield and
+B spear are retained. This hook must be used/promoted by eventual production
+rendering; it has not changed shared renderers or installed sprites. Without the
+mask hook the ordinary face-level team mask would tint the pale symbol.
+
+Checks: 69,142 interior nonteam shield pixels (emblem/boss/rim) differ by at most
+1 RGB level between red and blue teams;126,594 field pixels change with team colour.
+This does not isolate the emblem from the boss/rim mathematically; actual symbol
+and its mask were inspected. Matched close before/after, full figure front/side/
+back/quarter, red/blue and all 8 native facings inspected. Native symbol remains
+readable around the existing metal boss. Review uses actual Cycles atlas recipes.
+No full atlas, runtime, installation or game launch. Pattern awaits author verdict.
+
+Reproduce: source probe.py, render.ps1 -Mode selection/before, Blender build.py
+with source model, fresh audit.py, render.ps1 -Mode detail/turn/native, package.py
+with bundled Python/Pillow. Blender 4.4 Hidden/BelowNormal/two threads. Receipt
+records exact base/config/action/helper/source-icon/frame/output hashes.

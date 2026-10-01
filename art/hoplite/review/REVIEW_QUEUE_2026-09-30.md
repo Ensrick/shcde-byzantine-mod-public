@@ -7,16 +7,16 @@ and brushed-steel helmet for every package. Render equipped 3D through the atlas
 path. Present one action, wait for its verdict, make any directed corrections,
 then proceed. No full sprite build or game install during this review.
 
-Current priority (2026-10-01): author accepts finished look / current animations
-with **"I think we're good, I like all the animations"**, then explicitly resumes
-**ladder climbing**. `../actions/ladder_candidate/round1/climb.json`,
-`ladder_round1_2026-10-01/`: existing 12 body poses unchanged, finished model,
-back shield, hidden spear, review ladder. All close/side/game phases and 24
-pose diagnostics inspected; climb verdict pending. Earlier backward-death
-priority and finished-look pending stages below are historical. Missing ladder
-destruction fall and gameplay integration remain separate.
+Current priority (2026-10-01): **Chi-Rho shield paint variant**,
+`../shield_icon_candidate/hoplite_chi_rho.blend`,
+`shield_chi_rho_2026-10-01/`; paint appearance pending author review.
+Author accepts current animations and R2 three-limb spear climb with "Good"
+(review `73e0111`). Alignment to the roughly 30 degree game ladder remains a
+later sprite/game fit test. No more animation reviews requested now. Prior
+backward-death and ladder review priorities below are historical. Missing
+ladder-destruction fall and runtime integration remain separate.
 
-Latest (2026-10-01): author accepts assembled waist/shoulder look in `efb1599`
+Historical finish review (2026-10-01): author accepts assembled waist/shoulder look in `efb1599`
 with **"Perfect"** and requests buckle finish matching helmet. Current
 `../buckle_metal_candidate/hoplite_buckle_metal.blend`, `buckle_metal_2026-10-01/`.
 Exact existing helmet steel recipe on buckle slot 0; new material appearance
@@ -92,7 +92,7 @@ unapproved motion after this costume restoration.
 | 11 | Forward death | Current animation work accepted 2026-10-01 |
 | 12 | Celebrate / cheer | Current animation work accepted 2026-10-01 |
 | 13 | Jog / run | **APPROVED** `run_round2_2026-09-30/`, `4e8cd0f`: slower 900 ms cycle and lower right-arm/spear carry, "that'll do", 2026-09-30; not installed. B3 jog stays rejected. |
-| 14 | Ladder climb | **ACTIVE REVIEW**, current-look round 1; author explicitly resumes it 2026-10-01; game integration open |
+| 14 | Ladder climb | R2 motion APPROVED (73e0111); approximately 30 degree game-ladder alignment deferred; active review now shield Chi-Rho paint |
 
 The ladder-destruction fall is missing and cannot be reviewed yet. The requested
 smoother/slower melee is an unfinished improvement to existing attacks. Keep
@@ -114,3 +114,16 @@ back for sleeve clearance. 48 sampled equipped contacts and fresh preservation
 checks; full close/left-side/game review package at
 `art/hoplite/review/ladder_round2_2026-10-01/`. R2 author verdict pending. Earlier
 approvals remain; native ladder route, arrival/descent and missing fall separate.
+
+### Current acceptance / shield variety — 2026-10-01
+
+Author accepts R2 three-limb spear climbing with "Good", review commit `73e0111`, and says
+current animations are complete. Angled game ladder is approximately 30 degrees;
+its exact projection/reference axis and sprite alignment still need a later fit
+test. Freeze approved motion; no further animation review requested now.
+Current active review is the Chi-Rho shield paint variant:
+`art/hoplite/shield_icon_candidate/hoplite_chi_rho.blend`,
+`art/hoplite/review/shield_chi_rho_2026-10-01/`. Appearance verdict pending.
+All geometry/rig/UV/mounts and current motions preserved. Author will supply other
+shield designs for variety. Stable random assignment and final atlas/runtime fit
+remain separate; this does not create missing ladder-fall/top-arrival clips.

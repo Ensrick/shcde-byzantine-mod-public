@@ -1,0 +1,19 @@
+{
+  "schema": "hoplite_shield_patterns/1",
+  "patterns": [
+    {
+      "id": "plain",
+      "scene": "../buckle_metal_candidate/hoplite_buckle_metal.blend",
+      "status": "existing approved shield field"
+    },
+    {
+      "id": "chi_rho",
+      "scene": "hoplite_chi_rho.blend",
+      "paint_mask": "chi_rho_paint_mask.png",
+      "source_icon": "../../shared_gear/shield_icons/chi_rho.svg",
+      "status": "paint appearance pending author review"
+    }
+  ],
+  "selection_policy": "Future stable choice per Hoplite; retain through actions/save/load; independent of beard variety. No runtime randomization implemented here.",
+  "additional_patterns": "Author will supply other designs"
+}

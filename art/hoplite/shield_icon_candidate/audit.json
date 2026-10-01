@@ -1,0 +1,18 @@
+{
+  "fresh_reopen_exact": true,
+  "geometry_uv_weights_modifiers_mounts_exact": true,
+  "all_rig_channels_fingers_exact": true,
+  "protected_material_graphs_exact": true,
+  "other_shield_slots_exact": true,
+  "paint_faces": 384,
+  "paint_vertices": 432,
+  "packed_emblem_image": true,
+  "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "candidate_sha256": "fb39c44b21f49b0afe144264cf2857f9880d0b7f3aebaeecf5037e6df8656962",
+  "actions_exact": {
+    "run": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+    "walk": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+    "rest": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1"
+  },
+  "coverage": "Paint-only saved scene comparison, all original objects/shield geometry+UVs, protected material graphs and rig channels. Replaced shield paint slot excluded; its old unreferenced material is not saved in the new file. Immutable source retains it. No motion changes or new geometry; no new collision test needed. Pixel team-mask and native readability inspected separately. Pattern pending author review."
+}

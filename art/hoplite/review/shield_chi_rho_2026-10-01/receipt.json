@@ -1,0 +1,200 @@
+{
+  "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "candidate_sha256": "fb39c44b21f49b0afe144264cf2857f9880d0b7f3aebaeecf5037e6df8656962",
+  "status": "Chi-Rho shield paint trial; author review pending. Current animations including climb accepted, angled ladder alignment deferred.",
+  "inputs": {
+    "selection": {
+      "clip_sha256": "c53990b42cee4b0649c736652d28cdde9be85a18f26fa54ea295e1f61885eb40",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        3
+      ],
+      "frames": {
+        "p22_f3.png": "0725f80752bc4695c4c72071efde81a34e1e62d59458b2948ee532625874e984",
+        "p22_f3_raw_m.png": "d700730720889982bdc4e24d228999dfa1ac7eaa0500263e57ffd506926a6bcb"
+      }
+    },
+    "before": {
+      "clip_sha256": "78f53352d33ace75a89d043332428a306ae48192f7fe755ec2fc4fd9f9a314a1",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        3
+      ],
+      "frames": {
+        "p22_f3.png": "df27daac05cd1fd98aec6dda2cba146584b8e8821682d9e6d5150c323e8424d6",
+        "p22_f3_raw_m.png": "4b9a2139dbafb336bc3cda6019aff952c0fb7d46f16cbc77de1a37f7b71f23a3"
+      }
+    },
+    "detail": {
+      "clip_sha256": "4d903ff017dbeeb946f911e2fbcfd8020cfdd5b5e4ceac15b767f68e43d7c3ae",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        3
+      ],
+      "frames": {
+        "p22_f3.png": "14449d216d6f0d9806a0e4aa71a3bd5fa5a04e4a417215e95bb9e8ccac9bf76f",
+        "p22_f3_raw_m.png": "f136560a3fab3fd0b356c8f645123865901cbb6c740c8f480c291ed064a96fdb"
+      }
+    },
+    "turn": {
+      "clip_sha256": "35a98b24d8e4715c8fcb23381e7d2da261cbfc6a6fa358dc88164f94375ff6a8",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        3,
+        2,
+        5,
+        7
+      ],
+      "frames": {
+        "p22_f3.png": "c090c3f721c26499157c5883e7b9ad723d6db5edac252311506a32038afbf18f",
+        "p22_f3_raw_m.png": "b11773a54e2b1e565fd9d626f69b3aada3c14a895df4050a8a3cac98c7d626ce",
+        "p22_f2.png": "8a3a97b819364362bb70c0820bd7eaa9ce7ca4943c646a0b4402524d022e9b6c",
+        "p22_f2_raw_m.png": "a2d0705698409badd8dbc613f731c29712167df808ac5ed1253a83bc6af4090f",
+        "p22_f5.png": "f4f1518229ff5cf5e1e9788eaf46244452a00bf892a066b0c0fdf514aeaa69ae",
+        "p22_f5_raw_m.png": "815b60bda345eb68f243181bc71c74fd0fd8adb28ed211ad304853a317f63291",
+        "p22_f7.png": "5eaaa0eba6dd33fb62a88af57bae124d07240f995f1a72bf527b2540d01227b7",
+        "p22_f7_raw_m.png": "9eaa08d577f22c1b1e15d265f31565348c600242957e38ade94d2d6dbc8efd42"
+      }
+    },
+    "native": {
+      "clip_sha256": "d2f00a098ff62fc8000678ced00a2c8c3c4d4021c34b527629b3c565bb9028e3",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": {
+        "p22_f0.png": "dc448f585d445733bb6b9d6667706ed06d4d0cbafaa94f91e9d901113b644ee7",
+        "p22_f0_raw_m.png": "8281dad055126d52050a641d4553dcd332a4957afa1e3983d6c5ab4a4e44f897",
+        "p22_f1.png": "43dff92ed8d630358c841f1641b658c47329cc67ad0b458f8abbdc35713b09e4",
+        "p22_f1_raw_m.png": "199159056d68a70123097ad3073ae8154bd04694d4b227ac6d4b67100b3e4252",
+        "p22_f2.png": "0314d308b78477ba3b4def5e54d72b30aad42ebdbf121272eb537a3ad51d9fff",
+        "p22_f2_raw_m.png": "095d6ec26b7ceb12ee7e700c417c52b0b5414fe94a8d2704aaa31278b20f3a01",
+        "p22_f3.png": "cecbde6ee3f06c6882d6c7f4aedd37d25411c5d9c386f87d2e4b0fe9128a3c6a",
+        "p22_f3_raw_m.png": "7f54cdc1bd8e32b91ad7a1c276d2edb72fc29ec581254850e2335b56f354e2c9",
+        "p22_f4.png": "fc9406687483f090f37f985f9d7fc6625de3f445c71b8a02911f803c41eddf8d",
+        "p22_f4_raw_m.png": "b7520db2e36c181e58f8651c72e4c017fece73e3fb088a42a3aa3632f7c6badb",
+        "p22_f5.png": "9593cb3ff1ed7854aed49c4dfb74d098798abbdc23933a6dc8322e9ef0416fe2",
+        "p22_f5_raw_m.png": "3efb3b997845574c4537959ddc4f2b355e36598efc9f43e4622f90129385190c",
+        "p22_f6.png": "1d534d0824e35272faeae5e212269179f37f862db9a8f55197fbedce7d5e53c0",
+        "p22_f6_raw_m.png": "599461741f2fa3c280739531f63a4fb2c584559ae7f63977e5713b027d50c954",
+        "p22_f7.png": "8b570925994ebc839119075e36f92ce87a07c29b1f77e29af7709b02b385a521",
+        "p22_f7_raw_m.png": "7528a227b25e13448a38be4243c6ef59af4f00ff2a802aee64255703c880500d"
+      }
+    }
+  },
+  "outputs": {
+    "before.png": {
+      "sha256": "6fc5753995007e90a816dc296cab665cda082426873905f2dcfbff51fa49bc28",
+      "bytes": 364407
+    },
+    "detail_blue.png": {
+      "sha256": "2722edb169acdff7f99e448549bbf104aa48a8c7c82544a8693e16567f0a8689",
+      "bytes": 391505
+    },
+    "detail_red.png": {
+      "sha256": "b85ce5381ab4cf43c5a30fa0b77454489dd473ddef47192882c46a88eb117b83",
+      "bytes": 386348
+    },
+    "native_facings.png": {
+      "sha256": "3a66a697beababe4fecfaa1e58e3c24f8c9b4d4c619659cac3e07e7186754bc6",
+      "bytes": 118331
+    },
+    "native_shield.png": {
+      "sha256": "587d859e85fb623aa2a03c16e0115c6eba44b7f8b709c990d6b5c2051d498de8",
+      "bytes": 28419
+    },
+    "selection.png": {
+      "sha256": "376209a4a3fe3b134af55bdf8de894f685b40a2233f1757dd79e7b647b2dfb1a",
+      "bytes": 343278
+    },
+    "selection_proof.png": {
+      "sha256": "79b18f28878b3836a2eb7ee7c1a648a0280d3fbf2a05ffb7b2bdbcda5dd72582",
+      "bytes": 85214
+    },
+    "shield_comparison.png": {
+      "sha256": "1f6b3fb8cd47d93a0029997476c48560d089fcb8860d498bbe8ac0f7cff4f21a",
+      "bytes": 210399
+    },
+    "teams.png": {
+      "sha256": "136de876dc2fab8d5e7ea1c9be2659a46a6d34cb6730a7ea7ba9812842cc2dc9",
+      "bytes": 323455
+    },
+    "turnaround.png": {
+      "sha256": "00e443b181824eeeb942107a383753882d26f7a84fbd90a2b130f225788011b7",
+      "bytes": 303645
+    }
+  },
+  "pixel_check": {
+    "visible_shield_nonteam_pixels": 69142,
+    "visible_shield_team_pixels": 126594,
+    "red_blue_nonteam_max_channel_delta": 1,
+    "field_mean_red_blue_delta": 139.27859930170467,
+    "scope": "Nonteam shield includes ivory paint, boss and rim; no exact emblem-only surface projection claimed. Interior team-excluded pixels retain colour. Actual glyph and its mask inspected visually."
+  },
+  "recipes": {
+    "art\\hoplite\\shield_icon_candidate\\edit_contract.json": "3462565432ad8d7ab514e534e2e195fea6c3ff6be979c6d5462adfcc8ae529fb",
+    "art\\hoplite\\shield_icon_candidate\\manifest.json": "e05ebfa9560b6fe64b7637e0dc9d9162f43b78e0004b2100f9a77841bd764134",
+    "art\\hoplite\\shield_icon_candidate\\build.py": "4926df2fca3d469714748ef3db0760af8248e57d88084120bc8748020d59af92",
+    "art\\hoplite\\shield_icon_candidate\\audit.py": "b9f10353b8640362ac8a5418dd9dc5cc92375477b8d3ec936b6ab7052d9e2d01",
+    "art\\hoplite\\shield_icon_candidate\\render_clip.py": "488b439f248c8ce1e9a5f458f045b9f6b4f5630d333b06ee79fc356198dee251",
+    "art\\hoplite\\shield_icon_candidate\\render.ps1": "2e18b5537689203051c7b95e316211b41e78ff22eb77bf21ee5fc0fc4100cd37",
+    "art\\hoplite\\shield_icon_candidate\\package.py": "83ee440bb61695cf42534725258d73d1698e0b0c86f1335bf9eb80ebe50cebde",
+    "art\\hoplite\\shield_icon_candidate\\sprite_config.candidate.json": "1646ed878456d339a2aaacf60ab1d22677a7490fc3495b957e746d15d81e50dc",
+    "art\\hoplite\\shield_icon_candidate\\chi_rho_paint_mask.png": "6b58619e3db8d19bf9a53815d782258e92d77e113d3e9e5c6327eeff1b8c863c",
+    "art\\hoplite\\review\\tools\\atlas_clip.py": "c35e54dcb0a63db0e14cfa1d85792ca92577bd8316c51b5d9ef642a69ff98e35",
+    "art\\hoplite\\review\\tools\\atlas_gif.py": "90abf2ac2632d64d7e6b4c28b82a57e9f11b18180227db75f34ead68b4db011e",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\gear\\helmet_metal.py": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+    "art\\hoplite\\gear\\beard_variant.py": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a",
+    "art\\shared_gear\\shield_icons\\chi_rho.png": "a0771d7a6c86662ad7be9fe2a015fa026781d7568b4d986fe103a8a983fd367a",
+    "art\\shared_gear\\shield_icons\\chi_rho.svg": "35815fd51e9db6d6a09f0447868b89233de694fb1871ab52874df1be87f9fd67"
+  }
+}

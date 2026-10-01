@@ -1,0 +1,46 @@
+{
+  "inspected": [
+    {
+      "file": "before.png",
+      "sha256": "6fc5753995007e90a816dc296cab665cda082426873905f2dcfbff51fa49bc28"
+    },
+    {
+      "file": "detail_blue.png",
+      "sha256": "2722edb169acdff7f99e448549bbf104aa48a8c7c82544a8693e16567f0a8689"
+    },
+    {
+      "file": "detail_red.png",
+      "sha256": "b85ce5381ab4cf43c5a30fa0b77454489dd473ddef47192882c46a88eb117b83"
+    },
+    {
+      "file": "native_facings.png",
+      "sha256": "3a66a697beababe4fecfaa1e58e3c24f8c9b4d4c619659cac3e07e7186754bc6"
+    },
+    {
+      "file": "native_shield.png",
+      "sha256": "587d859e85fb623aa2a03c16e0115c6eba44b7f8b709c990d6b5c2051d498de8"
+    },
+    {
+      "file": "selection.png",
+      "sha256": "376209a4a3fe3b134af55bdf8de894f685b40a2233f1757dd79e7b647b2dfb1a"
+    },
+    {
+      "file": "selection_proof.png",
+      "sha256": "79b18f28878b3836a2eb7ee7c1a648a0280d3fbf2a05ffb7b2bdbcda5dd72582"
+    },
+    {
+      "file": "shield_comparison.png",
+      "sha256": "1f6b3fb8cd47d93a0029997476c48560d089fcb8860d498bbe8ac0f7cff4f21a"
+    },
+    {
+      "file": "teams.png",
+      "sha256": "136de876dc2fab8d5e7ea1c9be2659a46a6d34cb6730a7ea7ba9812842cc2dc9"
+    },
+    {
+      "file": "turnaround.png",
+      "sha256": "00e443b181824eeeb942107a383753882d26f7a84fbd90a2b130f225788011b7"
+    }
+  ],
+  "verdict": "Matched shield before/after, visible front orientation with rho loop at viewer right, actual nonempty paint selection, full-figure four angles, red/blue team mask and eight native facings inspected. Glyph remains readable. Candidate pending author review.",
+  "coverage": "Paint-only fresh scene preservation audit and native/readability probes; no animation edit or runtime/install validation."
+}

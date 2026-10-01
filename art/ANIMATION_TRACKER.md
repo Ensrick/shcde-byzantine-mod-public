@@ -52,7 +52,7 @@ it holds (section 3). Frame counts come from the carriers and can differ per uni
 | Second attack / melee | (in main) | REVIEW, sword thrust + swing, whole-body rebuild (e4f62b8) | REVIEW, axe stab + swing, whole-body rebuild (67e997b) | (in main) | REVIEW, spear (2c2eb5d, b18963a) | N/A | (in main: second block) | REVIEW, siphon club (bcd47b6) | (in main) |
 | Special | (building attack uses melee) | N/A | | TODO | REVIEW, shot while riding (2c2eb5d) | REVIEW, blessing, brass (5203f6d) | | N/A (spray is our code) | TODO (greet, inspect) |
 | Dig / fill moat | DONE motions in game; shovel/dirt brightness polish open (2026-09-30) | REVIEW (3880c73) | REVIEW (16c6a8f) | N/A | N/A | N/A | N/A | N/A | N/A |
-| Climb ladder | ACTIVE REVIEW, current-look 12-phase climb, actions/ladder_candidate/round1 (2026-10-01); 24 sampled poses; destruction fall/runtime open | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
+| Climb ladder | R2 motion APPROVED (73e0111, author 2026-10-01); upright spear/three-limb climb; angled game-ladder fit/runtime deferred | REVIEW + fall (0ef8c4a) | REVIEW + fall (566754d) | N/A | N/A | N/A | N/A | N/A | N/A |
 | Deaths | APPROVED current 3 motions, author 2026-10-01: "I like all the animations"; smaller arrow retained | REVIEW, 3 (9f69b48) | REVIEW, 3 + fall (1f416f0) | REVIEW, 2, shared by both families (4f4eda0) | REVIEW, 2 (40f6de1) | REVIEW, 3, brass (3378421) | REVIEW, 3 per loadout (4147946) | REVIEW, 3 (b99b3ee) | TODO |
 | Horse | | | | REVIEW, gaits (7d59b2d) | REVIEW, gaits (7d59b2d); rider and horse split into layers at sprite time | | | | |
 | Projectile art | | TODO (javelin) | TODO (arrow, needs a remap) | | TODO (arrow) | | | TODO (fire, needs a remap) | |
@@ -96,3 +96,16 @@ back for sleeve clearance. 48 sampled equipped contacts and fresh preservation
 checks; full close/left-side/game review package at
 `art/hoplite/review/ladder_round2_2026-10-01/`. R2 author verdict pending. Earlier
 approvals remain; native ladder route, arrival/descent and missing fall separate.
+
+### Current acceptance / shield variety — 2026-10-01
+
+Author accepts R2 three-limb spear climbing with "Good", review commit `73e0111`, and says
+current animations are complete. Angled game ladder is approximately 30 degrees;
+its exact projection/reference axis and sprite alignment still need a later fit
+test. Freeze approved motion; no further animation review requested now.
+Current active review is the Chi-Rho shield paint variant:
+`art/hoplite/shield_icon_candidate/hoplite_chi_rho.blend`,
+`art/hoplite/review/shield_chi_rho_2026-10-01/`. Appearance verdict pending.
+All geometry/rig/UV/mounts and current motions preserved. Author will supply other
+shield designs for variety. Stable random assignment and final atlas/runtime fit
+remain separate; this does not create missing ladder-fall/top-arrival clips.
