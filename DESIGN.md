@@ -252,3 +252,12 @@ wide, and don't have it be parted by the break in the skirt". Keep the current
 original torso and shoulder-cover candidate; remove the separate mail slit liner
 and narrow the rounded buckle. The new waist preview is pending appearance
 approval; prior accepted motions remain approved.
+
+### Hoplite waist approval and metal finish - 2026-10-01
+
+Author: "Perfect, make sure the material on the belt buckle matches the helmet".
+The delivered waist correction (`efb1599`: separate mail strip removed, buckle
+25% narrower and continuous above the skirt split) is approved. Preserve that
+geometry and the current assembled look; give the buckle the helmet's existing
+brushed-steel material finish. The material preview awaits a new visual verdict;
+prior motion greenlights remain approved.

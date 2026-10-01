@@ -1,0 +1,81 @@
+{
+  "object": "Hoplite_CC0_Black_Beard",
+  "variant": "black_beard",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\skirt_buckle_candidate\\hoplite_skirt_buckle.blend",
+  "source_sha256": "db7f27ea48fc3cc5263656ba3a6eed00b8a058b10abf189cc34cb1e1c5f666f1",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "candidate_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "protected_object_sha256": "f1434c1d83c0c1a2ba8b68c1d8ca48416e9106cd37f9bfbca2304f23bbd914a3",
+  "buckle_mesh_sha256": "3139a1f4b1a6656d950fd67196f5f2d2b7c8ba451ed2a2789cdb451a6b19d6f9",
+  "slot": {
+    "object": "Shared_Humanoid_Rectangular_Buckle",
+    "index": 0,
+    "faces": 86,
+    "vertices": 88,
+    "before": "Plain pewter buckle",
+    "after": "Hoplite_Buckle_Helmet_Matched_Steel"
+  },
+  "material": {
+    "material": "Hoplite_Buckle_Helmet_Matched_Steel",
+    "set": "Metal009",
+    "folder": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\_source\\metal\\Metal009_1K-PNG",
+    "mapping": "box",
+    "tiles_per_m": 4.0,
+    "uv_scale": null,
+    "metallic": 0.9,
+    "roughness_map_mean": 0.4694,
+    "roughness_target_mean": 0.3,
+    "roughness_keep_variation": 1.0,
+    "roughness_clamp": [
+      0.15,
+      0.6
+    ],
+    "color_gain": 1.0,
+    "surface_detail": {
+      "kind": "bump_from_displacement",
+      "strength": 0.3,
+      "distance_m": 0.0005
+    },
+    "maps": {
+      "color": "Metal009_1K-PNG_Color.png",
+      "roughness": "Metal009_1K-PNG_Roughness.png",
+      "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+      "displacement": "Metal009_1K-PNG_Displacement.png"
+    }
+  },
+  "texture_sha256": {
+    "color": "de0bfe65264422cc2e48545e747110d715bbf7d767aa443b9f9ffe333fcba888",
+    "roughness": "d3307a704f1708d6643c263983469827ea13818ba366083c4e93a1cec27c7317",
+    "normal_gl": "faa2530947b54f2bb0c2b5bfc654e2c075f4bd7ca2d603640cb2188f5d8668e5",
+    "displacement": "6b9360f731adcb5ed1af1fa70c897b8a3cc5e02e703eb7e104467f5f21c96afc"
+  },
+  "helmet_preset_sha256": "fbf00a3f593814485f81dc564012618bb16841eec12eb2f247b15c09f5060925",
+  "actions": {
+    "run": {
+      "source": "run_candidate/round2/run.json",
+      "source_sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+      "candidate_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "action": "Hoplite_Run_Phases",
+      "render_source": "../medieval_guard_candidate/round3/run.json"
+    },
+    "walk": {
+      "source": "b3/walk.json",
+      "source_sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\walk.json",
+      "candidate_sha256": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "action": "Hoplite_B3_Walk_Phases",
+      "render_source": "../medieval_guard_candidate/round3/walk.json"
+    },
+    "rest": {
+      "source": "b6_rest_relaxed/D3/rest.json",
+      "source_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\rest.json",
+      "candidate_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "render_source": "../medieval_guard_candidate/round3/rest.json"
+    }
+  },
+  "builder_sha256": "6c18bef1e63ff6c311d7636a8d15eba1e6f50d5c91470cb54fcccaafec1b058f",
+  "status": "Approved waist geometry retained; buckle uses the exact helmet steel recipe. Material appearance review pending. No atlas/install."
+}

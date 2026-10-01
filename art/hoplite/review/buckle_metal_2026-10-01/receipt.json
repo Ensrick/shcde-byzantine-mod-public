@@ -1,0 +1,319 @@
+{
+  "candidate_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "audit_sha256": "ba58186dc8de9bce53efb22a729d7d0f43167ab9c48bf0f106c09c4f3a179c4f",
+  "status": "Buckle material matches the exact existing helmet brushed-steel recipe. Approved waist geometry, all other model/UV/rig/material state and actions retained. Fresh shader/preservation audit, four-angle stills, native proof and 16-phase equipped run. Material appearance verdict pending. No atlas/install.",
+  "inputs": {
+    "before": {
+      "clip_sha256": "139a4fb48f97f8d44dd645a20b1c8af97bbe50c9c59cb66ce87d8a5a69d1bb3d",
+      "base_sha256": "DB7F27EA48FC3CC5263656BA3A6EED00B8A058B10ABF189CC34CB1E1C5F666F1",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/run.json",
+        "action": "Hoplite_Run_Phases",
+        "sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "phases": [
+        0
+      ],
+      "facings": [
+        3,
+        2,
+        1,
+        7
+      ],
+      "body_close": true,
+      "frames": {
+        "p00_f3.png": "b2da8dbe99c8e907a63979fa250c06565442af962f1031619a3712235294c4b0",
+        "p00_f3_raw_m.png": "96f3b184f1508592cee277393680deb60b2478c4bc546b72bc073d7e62a68e0b",
+        "p00_f2.png": "ac5b8e85059c61db87829e46739e0c945736eb68f2159cb5857475e9f8e3f616",
+        "p00_f2_raw_m.png": "dc6fb705d28d2494eb9a928bbdf78011d769a450a5034913ca31449344892aec",
+        "p00_f1.png": "4af72e23b6c52931361eb8ec2277327949a87d0f33e43d630c7c6c6c9a0f3b23",
+        "p00_f1_raw_m.png": "9248165061bcebbe819c8d4f94ec3f08c46948ad70bbf27d1ddf650cd2737d54",
+        "p00_f7.png": "7a7c7143b453a1dc31deeec4ed8b1b86d550e2c78c3a80b270f6b35b0ca89747",
+        "p00_f7_raw_m.png": "f1000bc47d9069c72121fbaaeeaa10d2805fa8e8ebe910d22f43d8cce2908a34"
+      }
+    },
+    "fit": {
+      "clip_sha256": "6ceb696d12f5ae0c0296732ff02ab7d5e31f6e927616a7f831a1f7263f2cc4d7",
+      "base_sha256": "F17D6E84B4CA11E3836CD70D8B1ED469CD8E38CCB559BC8D7493B867CC3BE132",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/run.json",
+        "action": "Hoplite_Run_Phases",
+        "sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "phases": [
+        0
+      ],
+      "facings": [
+        3,
+        2,
+        1,
+        7
+      ],
+      "body_close": true,
+      "frames": {
+        "p00_f3.png": "24dc4182cd9a3ba79532b8ae1c94353f55b17db7e6fad276607e7e1589015c65",
+        "p00_f3_raw_m.png": "89b504ddda4e99c7103bdd0042b24d54f0433e06e40d409e9ac514b5592cf647",
+        "p00_f2.png": "4e9a6962bca414929abf5b9b17bed2894baf201c1c877e5a801d54f97e6c2a58",
+        "p00_f2_raw_m.png": "23a25595c2a1a3ebd9f4aabd6ff59aaa2f0da4190bcc90893880c47e2bec15ca",
+        "p00_f1.png": "46ea40b75c9bf734ab2e05be17a40b2d3117a368a9f6e7368caccb128a6874ea",
+        "p00_f1_raw_m.png": "52ad1dd53b581232fede8a4a0b536f670e7b6fc276232f7cc1b4cff4306d8b53",
+        "p00_f7.png": "f92166f62b8547fe56b1f14528c8aa70da9b7ebdebfb714952de579fd24204df",
+        "p00_f7_raw_m.png": "d61eca090dd2ca418107622c2e3b7d13f71cc9a56c9f70ed5edccd7a5a8d03c3"
+      }
+    },
+    "run": {
+      "clip_sha256": "2d464c2e03a176a2bfcf7dc82738ac6c9c634ec61e0a9410f8c35f6705f51ffa",
+      "base_sha256": "F17D6E84B4CA11E3836CD70D8B1ED469CD8E38CCB559BC8D7493B867CC3BE132",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/run.json",
+        "action": "Hoplite_Run_Phases",
+        "sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "facings": [
+        2
+      ],
+      "body_close": true,
+      "frames": {
+        "p00_f2.png": "a2af4f6649767611bfc49386c5c60a0a68488052e66c53cf226d1bedb0b297cc",
+        "p00_f2_raw_m.png": "9dd2dcf5cdfcea429304d94656f07cbdacb815fd206ce3745dcba08d1ecdf594",
+        "p01_f2.png": "fab8f188570c5ae0baaf11c4c9faf0a13ce718d3e6fc134b240bb868b2f90e2c",
+        "p01_f2_raw_m.png": "4b987d6836d89517e9516c24d5e01b8c5a8602072c9798850ca70dc55a84cd05",
+        "p02_f2.png": "f3f9bf1973cf47ab8efa6e19df2fe092195d15b279bea3a60df156004ad2fd75",
+        "p02_f2_raw_m.png": "33cdabcf11de65e71924ae00e20f42e324911456f6801a40d389c5b39bc72039",
+        "p03_f2.png": "feea851ee07f58d305414e7e099ff2cf1cbb3b2e70984c18aa6bad96a0a96740",
+        "p03_f2_raw_m.png": "3c20821fa7aadc071821a64fbb0eb0918c9619dcecdd5c6002cae19070e7825c",
+        "p04_f2.png": "2166047a6daa30242ba3c47d87b898b081900b7cbdc6b07ca997fe617b6f06de",
+        "p04_f2_raw_m.png": "48605d78bc07d6602e059fb4ad366d99d219e8771fc7a1529a0c2aa789ccd163",
+        "p05_f2.png": "5521c46aac4bbbf055ed02630928ec1c07ce103b637db32380d61aa36786568b",
+        "p05_f2_raw_m.png": "c8b449f00651fe10bd5269503729a1d5d3c5605d9cb1e60b99a72ca2c1883cd4",
+        "p06_f2.png": "93f0fce846d6da50f45faa203cc4c43ac9961f600753db714ac36a4ae032cb34",
+        "p06_f2_raw_m.png": "c99d7752988cddb0a6580059a3c2fead414fc34abafa9ee12007fca0cdfab379",
+        "p07_f2.png": "86d58cdde5d826417c80a58ddb267ba186f777d79c380f2f7f5a9337c163f593",
+        "p07_f2_raw_m.png": "88cc3d26db63b45f8afcfa9007fe7b450e7826fa622e48ce31987570e1b89a44",
+        "p08_f2.png": "f239be6ed22cd844d43ffced4e45e15de3e252256435265949eba8ee66a64308",
+        "p08_f2_raw_m.png": "1631cdaa76247b48fa65d90843e5a1b40bf75624089ac919d183adebe920a45b",
+        "p09_f2.png": "cc8455336c47cf5925614d66ebd19868f8adc3f7558c272ea758d07e496e14fc",
+        "p09_f2_raw_m.png": "078f336508e76bd6c4145da0f5c57cbd5493d4440fc26fb40e4906166548ff76",
+        "p10_f2.png": "bd4e2ad9fded59ff7f1f28f661a185fff36bac97ce99d66602c8b8f44749de12",
+        "p10_f2_raw_m.png": "dfc639c64d52e44cb2a033eecba83da82be2a819d2f5909f80fa0315c36e091e",
+        "p11_f2.png": "a4bd789ba56b0163fbf1d0165590ca1ec0be7244097073d95b9decbeb476815d",
+        "p11_f2_raw_m.png": "cf3f6722801d4a6d845819121cc3c52d05728f8d0d27485df04c571f118bf2a2",
+        "p12_f2.png": "1d38014a22833e11f3e813f59b77eac699ee20da5f6d3d00181e916a7058c3a6",
+        "p12_f2_raw_m.png": "3e6557e52757c1b5a847da6a6c881c686ad7d5b1d1c805c05f95509f55035b9e",
+        "p13_f2.png": "121c8eae6b18c6811bf1d8e1da2bd0d2cb2af8fd7ca174f25f80fcef8092416f",
+        "p13_f2_raw_m.png": "5546faf449e7da7e3c0093dbe528ab6b8ff4b3e86dbe399affe9b99dc78a0ad2",
+        "p14_f2.png": "5cd356fd2c5321371ed88c4c515fafc12d79177e3f3a143cf829853b2255fcc4",
+        "p14_f2_raw_m.png": "540b34cc3ff516367ea765145eb7502dcc9e264547475c44e69c8bf8f8d7e308",
+        "p15_f2.png": "decfa7bc7060272a5fb0db3d78d2392b3a4e46b99518a2e16954c325d93e09c0",
+        "p15_f2_raw_m.png": "b1eb2d59716fcb279c5c25a79fef46ca1f5dbb2809db61598877fadced60eb47"
+      }
+    },
+    "game": {
+      "clip_sha256": "f0ed2b67c064b402523179033adf1a6f7830842be362ebca5173257de72b81de",
+      "base_sha256": "F17D6E84B4CA11E3836CD70D8B1ED469CD8E38CCB559BC8D7493B867CC3BE132",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/run.json",
+        "action": "Hoplite_Run_Phases",
+        "sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "phases": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "facings": [
+        2
+      ],
+      "body_close": false,
+      "frames": {
+        "p00_f2.png": "b75a20fb39359770edeb33647e031a495af5bd3385600e0dd57f8f66b598745d",
+        "p00_f2_raw_m.png": "13ca5071ca76487d8a8b0bf02585b8ab38bf750cf1dc000b655b1a4647969213",
+        "p01_f2.png": "f227636859e02786ec9d54cf1dc0be5d3603f3720c5d401ff9c813871df35643",
+        "p01_f2_raw_m.png": "aa8e46ca39f71b44696e767ddb7da46040f18a88e327521bbcdae5901ef645ce",
+        "p02_f2.png": "5c97134ea793e305dd3292595568cdef2b8259d0c126f025b7d6891e34885160",
+        "p02_f2_raw_m.png": "c7f72ebb88b769d87050e40b4783f6b7b5b7625371e3de8abb8fcdb1bf37cd67",
+        "p03_f2.png": "c781ed0c937a7f5434846fc03f39dd95475efbd64dd0aa4f37e1391347dde1bd",
+        "p03_f2_raw_m.png": "13cd8c9a8ee130a0b3dbbdc2fa5a08738e72180b4519340c21be26a9d94ee6a5",
+        "p04_f2.png": "4fd70074e59d975d3f48125d92c993c8cd17e60d5e8b717d177b3f23b9315cd0",
+        "p04_f2_raw_m.png": "89b76a74ba08215b6ae5cb0b84da1aba729372fe9d0684f0dc68f53b2f6fe7cb",
+        "p05_f2.png": "4d46974d823f1844cce8576c5546b84e552d18a8798f6b6169f9ad009ae11b75",
+        "p05_f2_raw_m.png": "321d2a7f48713510da2dec331137cc33803b597cc8ffe9a1e24761a7b66aa89a",
+        "p06_f2.png": "d5ed25e97e39b3cf4777c54886749ac519460156b2d83c575c7ee814a35cb63d",
+        "p06_f2_raw_m.png": "43cd637bfb3b73c867e0f04f3f84f4bc99910f77ffda0764641837d8b42e7af3",
+        "p07_f2.png": "518499ad0df48700f3d999b245708952b08154a076f8dd0ef643e0d07e60c98e",
+        "p07_f2_raw_m.png": "afd68f4a628ed0d6a6ccd62fb4094a49f1150d98996aae663e6f689e50b7f4d8",
+        "p08_f2.png": "8b1c91e574c9b65704898ec25fa306073c5c9d1b0a15e0018b50b57fc9ad8047",
+        "p08_f2_raw_m.png": "1d4713ba519cc94ead35dadf768f923687be73a5bd6106964fde3ca331dba293",
+        "p09_f2.png": "4b38e09ae9085d4c676f9984417eaa3a6c0523e23ffc0d151aeeb7575d69314d",
+        "p09_f2_raw_m.png": "44a799dbe2c24cf3747b796304e1e6c167a9a59b523ae749fd868295a59565ee",
+        "p10_f2.png": "850c9b1619192a6eb4ec397f85100f44a34e43b19cf3732652e6ec3192796f0e",
+        "p10_f2_raw_m.png": "8e84d6fa7aaa6e4ec43168b28b69b9b035d0470d1e1377912ab52576c3d41b3c",
+        "p11_f2.png": "439cccb155ba3109166a5cb87ef9522d47d2f94d64564a9e8eb85deb2aad0deb",
+        "p11_f2_raw_m.png": "04ded2334eb3644b670f31d84d2edd66582940cbf6260d607ffe01a31dfb48d3",
+        "p12_f2.png": "7ac020f30d67a51f2fc044d0752d8731137f93624d614c6e3813ebf8d40e64b5",
+        "p12_f2_raw_m.png": "c0094d4f5bd50538b63d8c9d208d937da0ee1ec139b9a8aad70273aee0e76f3d",
+        "p13_f2.png": "b2bc3f7395058c8e0b9b106385e6bff9e6f67e43d87eb0d28a3249f5a35d55a1",
+        "p13_f2_raw_m.png": "e9d6b0572d43009d414c4d4ae1835a1a29aff930f22c39565aa2a41599ec75ae",
+        "p14_f2.png": "58672927c118a65c12d76bf4b4e44abff42d1fdaea6a377f41cb5db74d0e5de4",
+        "p14_f2_raw_m.png": "3ff88e72c40629aacd28bb8fc137ff76d20f3252fdd709530553b29031d2c899",
+        "p15_f2.png": "214582b74b919004987988c4b9deac6437aac076ce726719f1290ec1367e2590",
+        "p15_f2_raw_m.png": "bc2c1c62825e73877e2bdb7fad83261f3ba910056d40b4be436c99d75b2d4be2"
+      }
+    },
+    "native": {
+      "clip_sha256": "8959413cbbbea8e0d8e15cb171ca39679d32f737da2fa05b2c5bfd9bf38734de",
+      "base_sha256": "F17D6E84B4CA11E3836CD70D8B1ED469CD8E38CCB559BC8D7493B867CC3BE132",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/run.json",
+        "action": "Hoplite_Run_Phases",
+        "sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "phases": [
+        0
+      ],
+      "facings": [
+        2
+      ],
+      "body_close": false,
+      "frames": {
+        "p00_f2.png": "13b1720986199be779e3f6cb85e902518ed633944a062b864a7b4f23a5ff5dae",
+        "p00_f2_raw_m.png": "117588161399c08339a7005b919cca75eec6226817ab450fac365c2d2f1d1eb2"
+      }
+    },
+    "native_before": {
+      "clip_sha256": "32158c6b2daa0c66b89526476624c152cb82313f19ba928cd5bf21f01704493a",
+      "base_sha256": "DB7F27EA48FC3CC5263656BA3A6EED00B8A058B10ABF189CC34CB1E1C5F666F1",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/run.json",
+        "action": "Hoplite_Run_Phases",
+        "sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.1549,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "phases": [
+        0
+      ],
+      "facings": [
+        2
+      ],
+      "body_close": false,
+      "frames": {
+        "p00_f2.png": "6f0cf7d9dd09999c81d15b61c118f5526cd0c6581b1603231c87eb81ba7d402b",
+        "p00_f2_raw_m.png": "93de4565936b3001ec281b4de42e5a3d426072ff41b66841dd5ea72e0cfc0846"
+      }
+    }
+  },
+  "outputs": {
+    "comparison.png": {
+      "sha256": "90566ddb9302dbcb262d0f3cb8235a364373f78ae278c4ee833745334518d9a8",
+      "bytes": 449733
+    },
+    "finish_detail.png": {
+      "sha256": "3f25a0539b1d84593eef01c021de7cca228f9e7a00bf29fb86f8e2bbf13a0873",
+      "bytes": 125138
+    },
+    "native_scale.png": {
+      "sha256": "fc43972a437cfca54db965da0f79e0f4ca152785a4f6ca13fc24ffa1a8a1d9e0",
+      "bytes": 27055
+    },
+    "run_equipped.gif": {
+      "sha256": "c34bfc339bc98327701b3ee7be7e6143bb356b9fa0e708746e27bdf5529e390e",
+      "bytes": 938781
+    },
+    "run_equipped_all_phases.png": {
+      "sha256": "acbd73d2e195e3822cb346b8c46acfa02bccbc5ef957bc3adc5afad4f959c9d4",
+      "bytes": 669362
+    },
+    "run_game.gif": {
+      "sha256": "01ce37d9c2d2345cc5331482411feb37b5d7e3424cccea9ed9b3497f5f113470",
+      "bytes": 170758
+    },
+    "run_game_all_phases.png": {
+      "sha256": "b3c04c7d17e2a546234b6858f0cc684da73bb0a31847d5d3fc2beb8f1377a02f",
+      "bytes": 149458
+    },
+    "selection_proof.png": {
+      "sha256": "0034d9d1cf3bca4fcdd9e848433496254489b2a5915585735902b876412226bc",
+      "bytes": 111992
+    },
+    "turnaround.png": {
+      "sha256": "b00315ad87796445f999a5f3f30d5ed43384e0ad18c93ae267eee4c006521e95",
+      "bytes": 225824
+    },
+    "waist_detail.png": {
+      "sha256": "5728c9fb802824359063faf252f4b61ef0270d68565ae96e4099ef2f536c16a3",
+      "bytes": 220743
+    }
+  },
+  "selection_clip_sha256": "ff47610dc9768dff833ab45f3a24e52cebaa655553f24ae2c644d71ede9909be",
+  "recipe_sha256": {
+    "art\\hoplite\\buckle_metal_candidate\\build.py": "6c18bef1e63ff6c311d7636a8d15eba1e6f50d5c91470cb54fcccaafec1b058f",
+    "art\\hoplite\\buckle_metal_candidate\\audit.py": "2972db28b1bfabeec9c3ae0440f7e7176c34cd52b15949b0a613c4727fd60f3e",
+    "art\\hoplite\\buckle_metal_candidate\\selection_preview.py": "e3f440929c6afd14df93978b85e818e74900aa536fd4ed3ff74a065bf5c94870",
+    "art\\hoplite\\buckle_metal_candidate\\render.ps1": "6d28fcecf449f34a4585c5bf648c630647804e91270ea8977fc8c80ef65107fa",
+    "art\\hoplite\\buckle_metal_candidate\\package.py": "14f0636bf476fa9548ba7dc12635b0c2d26b732ea2eaa9e080a5d776ca66f02b",
+    "art\\hoplite\\review\\tools\\atlas_clip.py": "c35e54dcb0a63db0e14cfa1d85792ca92577bd8316c51b5d9ef642a69ff98e35",
+    "art\\hoplite\\review\\tools\\atlas_gif.py": "90abf2ac2632d64d7e6b4c28b82a57e9f11b18180227db75f34ead68b4db011e",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\actions\\b3_common.py": "96a14e53c2cb83300bb2c3254a6f4321cdf96815903684edac306777f2d50b15",
+    "art\\hoplite\\gear\\beard_variant.py": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\gear\\helmet_metal.py": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+    "art\\hoplite\\gear\\helmet_metal.json": "fbf00a3f593814485f81dc564012618bb16841eec12eb2f247b15c09f5060925"
+  }
+}

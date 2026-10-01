@@ -7,6 +7,14 @@ and brushed-steel helmet for every package. Render equipped 3D through the atlas
 path. Present one action, wait for its verdict, make any directed corrections,
 then proceed. No full sprite build or game install during this review.
 
+Latest (2026-10-01): author accepts assembled waist/shoulder look in `efb1599`
+with **"Perfect"** and requests buckle finish matching helmet. Current
+`../buckle_metal_candidate/hoplite_buckle_metal.blend`, `buckle_metal_2026-10-01/`.
+Exact existing helmet steel recipe on buckle slot 0; new material appearance
+verdict pending. Prior geometry/motion approvals kept. Historical pending
+appearance stages below are superseded. Backward death remains the next
+unapproved motion after this finish check.
+
 Current correction, 2026-10-01: remove the fake strip under the skirt, narrow the
 buckle and make its frame uninterrupted. `../skirt_buckle_candidate/hoplite_skirt_buckle.blend`,
 `skirt_buckle_2026-10-01/`. Separate mail slit liner removed; buckle 25% narrower.
