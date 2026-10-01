@@ -21,7 +21,13 @@ variety are approved ("That looks good, we'll have them randomly have a beard",
 `helmet_shape_round2_2026-09-30/`. The separate front mail collar patch is
 removed as instructed, 2026-10-01; current assembled look is
 `../collar_removal_candidate/hoplite_no_throat_bib.blend` and comparison is
-`collar_removal_2026-10-01/`. Backward death follows in the motion queue.
+`collar_removal_2026-10-01/`, `5a15b75`; the author approved removal with
+"That's good". The additional shoulder-strap request was then canceled in favor
+of trying `medieval-guard.zip` torso, shoulder armor, belt and skirt.
+Current fitting: `../medieval_guard_candidate/`; first-look package
+`medieval_guard_round1_2026-10-01/`, awaiting an appearance verdict. Existing
+motions are unchanged and retain their greenlights. Backward death follows in
+the motion queue after this prioritized costume experiment.
 
 | Order | Action | Current review status |
 |---|---|---|

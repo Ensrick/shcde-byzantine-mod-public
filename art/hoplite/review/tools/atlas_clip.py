@@ -65,6 +65,7 @@ def main():
     p.add_argument("--key-suffix", default="", help="appended to the phase in the frame keys (the walk's x alternates: 'x')")
     p.add_argument("--hide-shield", action="store_true", help="diagnostic view only; leave source equipment unchanged")
     p.add_argument("--head-close", action="store_true", help="orthographic face fitting view with atlas materials/lights")
+    p.add_argument("--body-close", action="store_true", help="equipped full figure fitting view with atlas materials/lights")
     args = p.parse_args(argv)
     args.config = args.config.resolve()
     out = args.out.resolve()
@@ -150,6 +151,7 @@ def main():
                 "zoom": args.zoom, "key_suffix": args.key_suffix,
                 "diagnostic_hidden_shield": args.hide_shield, "frames": []}
     manifest['head_close_camera'] = args.head_close
+    manifest['body_close_camera'] = args.body_close
     vl = bpy.context.view_layer
     t_all = time.time()
     for facing in args.facings:
@@ -167,6 +169,14 @@ def main():
                 cam.cam.rotation_euler = Vector((0, 1, 0)).to_track_quat('-Z', 'Y').to_euler()
                 cam.cam.data.ortho_scale = .50
                 bpy.context.scene.render.resolution_x = bpy.context.scene.render.resolution_y = 512
+                bpy.context.view_layer.update()
+            elif args.body_close:
+                focus = ctx.rig.matrix_world @ Vector((0, 0, .86))
+                cam.cam.location = focus + Vector((0, -3, .25))
+                cam.cam.rotation_euler = (focus-cam.cam.location).to_track_quat('-Z', 'Y').to_euler()
+                cam.cam.data.ortho_scale = 1.9
+                bpy.context.scene.render.resolution_x = 640
+                bpy.context.scene.render.resolution_y = 800
                 bpy.context.view_layer.update()
             rec = {"key": key, "phase": phase, "facing": facing, "turntable_deg": round(math.degrees(b1.facing_turn(facing)), 3)}
             for pass_name in ("beauty", "mask"):

@@ -1,0 +1,1055 @@
+{
+  "candidate_sha256": "a177371d7993009e22f4a4ec6e4834c43b274e94e105d89d5c9cad530bf9a591",
+  "reopened": true,
+  "protected_objects_preserved": true,
+  "weights_max_influences": 3,
+  "weights_sum_error_max": 3.725290298461914e-08,
+  "selected_faces": 68312,
+  "selected_vertices": 68425,
+  "samples": [
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 0,
+      "edge_length_ratio_min": 0.5518077662575956,
+      "edge_length_ratio_max": 1.9063828667468143,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.05275863222175235,
+        "vertices": [
+          82,
+          81
+        ]
+      },
+      "trousers_surface_pairs": 9,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5
+        },
+        "bbox_world": [
+          [
+            0.1054973155260086,
+            0.061471424996852875,
+            0.9060047627426684
+          ],
+          [
+            0.11738578230142593,
+            0.0734047144651413,
+            0.9124153018929064
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 590,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 147,
+          "108": 65,
+          "109": 14,
+          "112": 25,
+          "127": 63,
+          "128": 14,
+          "131": 41
+        },
+        "bbox_world": [
+          [
+            -0.1529470533132553,
+            -0.04393700510263443,
+            1.2927951575256884
+          ],
+          [
+            0.17752152681350708,
+            0.13967591524124146,
+            1.4107944727875292
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 2,
+      "edge_length_ratio_min": 0.5901145495156934,
+      "edge_length_ratio_max": 1.395172781018548,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.05275863222175235,
+        "vertices": [
+          82,
+          81
+        ]
+      },
+      "trousers_surface_pairs": 9,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5
+        },
+        "bbox_world": [
+          [
+            0.12915363907814026,
+            0.060448598116636276,
+            0.9212209940887988
+          ],
+          [
+            0.14097240567207336,
+            0.0724676251411438,
+            0.9275595308281481
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 573,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 146,
+          "108": 66,
+          "109": 15,
+          "112": 25,
+          "127": 57,
+          "128": 13,
+          "131": 39
+        },
+        "bbox_world": [
+          [
+            -0.13315390050411224,
+            -0.05116187036037445,
+            1.310966467950493
+          ],
+          [
+            0.19667983055114746,
+            0.13342353701591492,
+            1.4260987997986376
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 4,
+      "edge_length_ratio_min": 0.4897840849882755,
+      "edge_length_ratio_max": 1.415482905624796,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 9,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5
+        },
+        "bbox_world": [
+          [
+            0.14981074631214142,
+            0.05797627195715904,
+            0.9599163294769824
+          ],
+          [
+            0.16145534813404083,
+            0.07018648833036423,
+            0.9661197424866259
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 558,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 146,
+          "108": 61,
+          "109": 13,
+          "112": 27,
+          "127": 51,
+          "128": 17,
+          "131": 39
+        },
+        "bbox_world": [
+          [
+            -0.13185681402683258,
+            -0.05909266695380211,
+            1.351018047425896
+          ],
+          [
+            0.20013883709907532,
+            0.12969857454299927,
+            1.456106758210808
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 6,
+      "edge_length_ratio_min": 0.24821968751502696,
+      "edge_length_ratio_max": 2.022146408107098,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 9,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5
+        },
+        "bbox_world": [
+          [
+            0.15598225593566895,
+            0.05503776669502258,
+            0.9551816345192492
+          ],
+          [
+            0.16741088032722473,
+            0.06745127588510513,
+            0.9613154889084399
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 543,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 143,
+          "108": 64,
+          "109": 15,
+          "112": 23,
+          "127": 47,
+          "128": 16,
+          "131": 35
+        },
+        "bbox_world": [
+          [
+            -0.14156271517276764,
+            -0.08935035765171051,
+            1.3367985249496996
+          ],
+          [
+            0.19691158831119537,
+            0.1345091015100479,
+            1.4270730973221362
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 8,
+      "edge_length_ratio_min": 0.5620880570254994,
+      "edge_length_ratio_max": 1.6730764671245206,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 9,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5
+        },
+        "bbox_world": [
+          [
+            0.1428326964378357,
+            0.05283534526824951,
+            0.9168755770660937
+          ],
+          [
+            0.1540927290916443,
+            0.06538988649845123,
+            0.9229759932495654
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 563,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 147,
+          "108": 66,
+          "109": 16,
+          "112": 23,
+          "127": 47,
+          "128": 15,
+          "131": 34
+        },
+        "bbox_world": [
+          [
+            -0.159688800573349,
+            -0.08939967304468155,
+            1.293397641275078
+          ],
+          [
+            0.17277461290359497,
+            0.13617920875549316,
+            1.3835553885437548
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 10,
+      "edge_length_ratio_min": 0.5708587189949093,
+      "edge_length_ratio_max": 1.4526570511557342,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 9,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5
+        },
+        "bbox_world": [
+          [
+            0.1198253408074379,
+            0.05279536545276642,
+            0.9290205002762377
+          ],
+          [
+            0.13107547163963318,
+            0.06535747647285461,
+            0.9351543546654284
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 585,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 150,
+          "108": 68,
+          "109": 15,
+          "112": 23,
+          "127": 50,
+          "128": 17,
+          "131": 37
+        },
+        "bbox_world": [
+          [
+            -0.1804698258638382,
+            -0.09905548393726349,
+            1.306623196695
+          ],
+          [
+            0.1548907458782196,
+            0.12969885766506195,
+            1.4052173853851855
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 12,
+      "edge_length_ratio_min": 0.47813551961095924,
+      "edge_length_ratio_max": 1.3370617629657233,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.03919925890042854,
+        "vertices": [
+          259,
+          258
+        ]
+      },
+      "trousers_surface_pairs": 9,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5
+        },
+        "bbox_world": [
+          [
+            0.09870932996273041,
+            0.0559019111096859,
+            0.9600891233421862
+          ],
+          [
+            0.11018869280815125,
+            0.0682602971792221,
+            0.9662925363518298
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 521,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 128,
+          "108": 62,
+          "109": 13,
+          "112": 27,
+          "127": 51,
+          "128": 17,
+          "131": 39
+        },
+        "bbox_world": [
+          [
+            -0.18742996454238892,
+            -0.0951521173119545,
+            1.3515980006195605
+          ],
+          [
+            0.14423060417175293,
+            0.12732383608818054,
+            1.4559749127365649
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_B3_Walk_Phases",
+      "phase": 14,
+      "edge_length_ratio_min": 0.2150455913433524,
+      "edge_length_ratio_max": 2.0922685282723044,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.05275863222175235,
+        "vertices": [
+          82,
+          81
+        ]
+      },
+      "trousers_surface_pairs": 33,
+      "trousers_locations": {
+        "components": {
+          "432": 3,
+          "442": 5,
+          "443": 20
+        },
+        "bbox_world": [
+          [
+            0.013301352970302105,
+            -0.18001225590705872,
+            0.7788425446487963
+          ],
+          [
+            0.10424664616584778,
+            0.07175491005182266,
+            0.9539384604431689
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 537,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 132,
+          "108": 65,
+          "109": 14,
+          "112": 25,
+          "127": 59,
+          "128": 14,
+          "131": 40
+        },
+        "bbox_world": [
+          [
+            -0.17315877974033356,
+            -0.054392796009778976,
+            1.3338563204742968
+          ],
+          [
+            0.15662160515785217,
+            0.13559290766716003,
+            1.449333167169243
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 0,
+      "edge_length_ratio_min": 0.12982645678885565,
+      "edge_length_ratio_max": 1.5789322151931549,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.03919925890042854,
+        "vertices": [
+          259,
+          258
+        ]
+      },
+      "trousers_surface_pairs": 40,
+      "trousers_locations": {
+        "components": {
+          "437": 17,
+          "442": 19
+        },
+        "bbox_world": [
+          [
+            -0.1245037168264389,
+            0.03096121922135353,
+            0.8710031867958605
+          ],
+          [
+            0.15426263213157654,
+            0.04354914650321007,
+            0.9007970453239977
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 421,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 121,
+          "108": 66,
+          "109": 38,
+          "110": 16,
+          "112": 10,
+          "121": 11
+        },
+        "bbox_world": [
+          [
+            -0.13964642584323883,
+            -0.10191639512777328,
+            1.2588711739517748
+          ],
+          [
+            0.17857155203819275,
+            0.12429972738027573,
+            1.344711518380791
+          ]
+        ]
+      },
+      "beard_surface_pairs": 100,
+      "beard_locations": {
+        "components": {
+          "108": 19,
+          "124": 19
+        },
+        "bbox_world": [
+          [
+            0.009013907983899117,
+            -0.10629285871982574,
+            1.3344101668335497
+          ],
+          [
+            0.07821725308895111,
+            -0.03700044006109238,
+            1.3562218905426562
+          ]
+        ]
+      }
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 2,
+      "edge_length_ratio_min": 0.06893214847799135,
+      "edge_length_ratio_max": 1.6214589481488828,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.03932840521877683,
+        "vertices": [
+          475,
+          474
+        ]
+      },
+      "trousers_surface_pairs": 40,
+      "trousers_locations": {
+        "components": {
+          "437": 17,
+          "442": 19
+        },
+        "bbox_world": [
+          [
+            -0.1339341402053833,
+            0.03196107968688011,
+            0.871763622853905
+          ],
+          [
+            0.14489415287971497,
+            0.0430227629840374,
+            0.897358036134392
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 408,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 119,
+          "108": 75,
+          "109": 34,
+          "110": 10,
+          "112": 14
+        },
+        "bbox_world": [
+          [
+            -0.142520934343338,
+            -0.10591311007738113,
+            1.255076623056084
+          ],
+          [
+            0.17115424573421478,
+            0.1220419779419899,
+            1.3420703173615038
+          ]
+        ]
+      },
+      "beard_surface_pairs": 62,
+      "beard_locations": {
+        "components": {
+          "108": 18,
+          "123": 12
+        },
+        "bbox_world": [
+          [
+            0.00859742984175682,
+            -0.11206331849098206,
+            1.3269753218628466
+          ],
+          [
+            0.06128635257482529,
+            -0.037208665162324905,
+            1.3481220961548388
+          ]
+        ]
+      }
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 4,
+      "edge_length_ratio_min": 0.10628136432098091,
+      "edge_length_ratio_max": 3.7036295258477314,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 74,
+      "trousers_locations": {
+        "components": {
+          "1": 12,
+          "437": 17,
+          "442": 19
+        },
+        "bbox_world": [
+          [
+            -0.14723293483257294,
+            -0.3314951956272125,
+            0.5831207991577685
+          ],
+          [
+            0.13154403865337372,
+            0.043170634657144547,
+            0.9260705471970141
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 402,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 119,
+          "108": 80,
+          "109": 26,
+          "110": 5,
+          "112": 24
+        },
+        "bbox_world": [
+          [
+            -0.15527191758155823,
+            -0.09373512119054794,
+            1.285412407014519
+          ],
+          [
+            0.14935295283794403,
+            0.11862336099147797,
+            1.3708082200028002
+          ]
+        ]
+      },
+      "beard_surface_pairs": 53,
+      "beard_locations": {
+        "components": {
+          "108": 11,
+          "123": 23
+        },
+        "bbox_world": [
+          [
+            -0.007891145534813404,
+            -0.11463966220617294,
+            1.356932616326958
+          ],
+          [
+            0.03478003665804863,
+            -0.06116000562906265,
+            1.373421406839043
+          ]
+        ]
+      }
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 6,
+      "edge_length_ratio_min": 0.023692768632312004,
+      "edge_length_ratio_max": 2.894616520825285,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 40,
+      "trousers_locations": {
+        "components": {
+          "437": 17,
+          "442": 19
+        },
+        "bbox_world": [
+          [
+            -0.15409567952156067,
+            0.030999988317489624,
+            0.92196104535833
+          ],
+          [
+            0.12459038197994232,
+            0.04334968701004982,
+            0.9455634118057787
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 397,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 120,
+          "108": 78,
+          "109": 26,
+          "110": 3,
+          "112": 24
+        },
+        "bbox_world": [
+          [
+            -0.16244405508041382,
+            -0.09501877427101135,
+            1.3124868632294238
+          ],
+          [
+            0.1429445892572403,
+            0.11950318515300751,
+            1.389866089913994
+          ]
+        ]
+      },
+      "beard_surface_pairs": 35,
+      "beard_locations": {
+        "components": {
+          "108": 6,
+          "123": 20
+        },
+        "bbox_world": [
+          [
+            -0.009927066043019295,
+            -0.11262746155261993,
+            1.3785103322006762
+          ],
+          [
+            0.018093524500727654,
+            -0.09767325222492218,
+            1.3893650532700121
+          ]
+        ]
+      }
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 8,
+      "edge_length_ratio_min": 0.10140367215442088,
+      "edge_length_ratio_max": 1.6805252483598911,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 40,
+      "trousers_locations": {
+        "components": {
+          "437": 17,
+          "442": 19
+        },
+        "bbox_world": [
+          [
+            -0.15485747158527374,
+            0.030972138047218323,
+            0.8999832035042346
+          ],
+          [
+            0.12381571531295776,
+            0.04371446743607521,
+            0.9235924244858325
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 385,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 118,
+          "108": 72,
+          "109": 25,
+          "112": 22,
+          "127": 4
+        },
+        "bbox_world": [
+          [
+            -0.18025550246238708,
+            -0.09438347071409225,
+            1.2824821234680712
+          ],
+          [
+            0.14432278275489807,
+            0.11959926784038544,
+            1.3682112456299365
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 10,
+      "edge_length_ratio_min": 0.04444100510134097,
+      "edge_length_ratio_max": 1.8386969992424373,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.03932840521877683,
+        "vertices": [
+          475,
+          474
+        ]
+      },
+      "trousers_surface_pairs": 40,
+      "trousers_locations": {
+        "components": {
+          "437": 17,
+          "442": 19
+        },
+        "bbox_world": [
+          [
+            -0.14408956468105316,
+            0.03223218768835068,
+            0.8736431957222521
+          ],
+          [
+            0.1347142904996872,
+            0.043642036616802216,
+            0.8970492244698107
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 384,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 121,
+          "108": 62,
+          "109": 30,
+          "110": 10,
+          "112": 10
+        },
+        "bbox_world": [
+          [
+            -0.15490223467350006,
+            -0.0880286768078804,
+            1.259964203927666
+          ],
+          [
+            0.1515590101480484,
+            0.12022461742162704,
+            1.3411150933243334
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 12,
+      "edge_length_ratio_min": 0.07926028633843168,
+      "edge_length_ratio_max": 2.94523070073091,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 70,
+      "trousers_locations": {
+        "components": {
+          "437": 17,
+          "442": 19,
+          "443": 24
+        },
+        "bbox_world": [
+          [
+            -0.13717958331108093,
+            -0.1963086575269699,
+            0.7687235833145678
+          ],
+          [
+            0.1416512429714203,
+            0.04301890358328819,
+            0.9385087848640978
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 377,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 117,
+          "108": 67,
+          "109": 33,
+          "110": 14
+        },
+        "bbox_world": [
+          [
+            -0.14725704491138458,
+            -0.0960274264216423,
+            1.2993726492859423
+          ],
+          [
+            0.16112060844898224,
+            0.12363474071025848,
+            1.3831922770477831
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    },
+    {
+      "action": "Hoplite_Run_Phases",
+      "phase": 14,
+      "edge_length_ratio_min": 0.08578393238978445,
+      "edge_length_ratio_max": 2.3797575144926086,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 40,
+      "trousers_locations": {
+        "components": {
+          "437": 17,
+          "442": 19
+        },
+        "bbox_world": [
+          [
+            -0.12815576791763306,
+            0.031374458223581314,
+            0.8872402072884142
+          ],
+          [
+            0.1506442129611969,
+            0.04334675148129463,
+            0.9154068590141833
+          ]
+        ]
+      },
+      "helmet_mail_surface_pairs": 402,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 121,
+          "108": 66,
+          "109": 38,
+          "110": 16,
+          "112": 8
+        },
+        "bbox_world": [
+          [
+            -0.14291366934776306,
+            -0.09782096743583679,
+            1.2742551327683032
+          ],
+          [
+            0.173682302236557,
+            0.12431009113788605,
+            1.3597657443024218
+          ]
+        ]
+      },
+      "beard_surface_pairs": 52,
+      "beard_locations": {
+        "components": {
+          "108": 16
+        },
+        "bbox_world": [
+          [
+            0.00420554680749774,
+            -0.1030845120549202,
+            1.3495673895813525
+          ],
+          [
+            0.07204560935497284,
+            -0.03346262127161026,
+            1.3712852955795825
+          ]
+        ]
+      }
+    },
+    {
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "phase": 20,
+      "edge_length_ratio_min": 0.7189671943621655,
+      "edge_length_ratio_max": 2.1175995154137905,
+      "worst_strain_edge": {
+        "component": 1,
+        "rest_length_m": 0.04321300717944744,
+        "vertices": [
+          81,
+          80
+        ]
+      },
+      "trousers_surface_pairs": 0,
+      "helmet_mail_surface_pairs": 323,
+      "helmet_mail_locations": {
+        "components": {
+          "107": 113,
+          "108": 31,
+          "112": 20,
+          "127": 32,
+          "131": 14
+        },
+        "bbox_world": [
+          [
+            -0.16346199810504913,
+            -0.01735062524676323,
+            1.3226494551636279
+          ],
+          [
+            0.15484848618507385,
+            0.16119764745235443,
+            1.4001724482513964
+          ]
+        ]
+      },
+      "beard_surface_pairs": 0
+    }
+  ],
+  "coverage": "Extraction/UV/material and saved-object preservation; 16 sampled walk/run poses plus relaxed rest. Surface pair counts are diagnostics, not a universal fit or author approval.",
+  "original_uvs_and_face_materials_preserved": true
+}

@@ -1,0 +1,10 @@
+{
+ "request":"Try medieval-guard.zip torso, shoulder armor, belt and skirt; canceled shoulder-strap request",
+ "baseline":"art/hoplite/collar_removal_candidate/hoplite_no_throat_bib.blend",
+ "source":"C:/Users/danjo/Downloads/medieval-guard.zip: Character_Enemy.FBX",
+ "selection":"Material 5 vest/belt, material 3 chest and shoulder armor, material 1 component 1 full lower mail/leather skirt; 68312 faces / 68425 vertices, verified front/side/back proof",
+ "allowed":["Extract selected donor surfaces with UVs/materials","Fit scale/height and pauldrons to shared rest arms","Skin onto shared rig","Hide replaced torso/old skirt/armor/buckle/slit liner reversibly"],
+ "protected":["Approved convex helmet and helmet mail","Approved beard and variety decision","No front throat bib","Original face","Arms/hands/fingers, trousers, boots","Spear and shield","All rig and motion channels","Original sources"],
+ "checks":["Nonempty semantic selection","Saved model/protected fingerprint","Weight normalization","Multi-angle equipped atlas-path renders","Motion deformation inspection"],
+ "status":"Local fitting preview; donor creator/license pending user source link; no final atlas or installation"
+}

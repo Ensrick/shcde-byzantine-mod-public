@@ -20,6 +20,7 @@ Keep gameplay integration and missing actions separate from art approval.
 | Run | Free `Sprint_Loop`, round 1 gait `bac5f4d`; slower/lower-carry [run round 2](review/run_round2_2026-09-30/changes.md), `4e8cd0f`. Author, 2026-09-30: **"that'll do"**, accepting the delivered revision. | **Approved**, including 900 ms cadence and lower right-arm/spear carry. | Runtime travel matching and gait switching remain open; appearance experiments preserve this approval. |
 | Optional black beard / random variety | [Beard round 1](review/beard_round1_2026-09-30/changes.md), source/package `c88dde5`. Author, 2026-09-30: **"That looks good, we'll have them randomly have a beard"**. | **Black beard and bearded/clean-shaven random variation approved**. | Fixed saved appearance per soldier; precise frequency not specified. Final dual art sets and runtime selection/save-load wiring remain open. |
 | Convex fitted helmet | [Helmet round 2](review/helmet_shape_round2_2026-09-30/changes.md), source/package `7295f87`. Author, 2026-09-30: **"That's good"**. | **Approved** curved crown and closer fit. Round 1 remains superseded. | Carry this shape into both final appearance variants. The subsequent collar-patch question is separate. |
+| Front collar patch removal | `collar_removal_candidate/hoplite_no_throat_bib.blend`, source/package `5a15b75`. Author, 2026-10-01: **"Remove it"**, followed by **"That's good"**. | **Approved** removal of the separate `Byzantine_Mail_Gorget`; helmet mail remains. | Carry into subsequent costume candidates. |
 
 Historical baseline acceptance also covers the installed size, smaller chest
 arrow and alert facing ([CURRENT_STATUS](../../CURRENT_STATUS.md), Hoplite
@@ -36,7 +37,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
 | Run integration | **Run round 2 art approved** (`4e8cd0f`): 900 ms cycle, right-hand target lowered 15 cm, spear 40 degrees forward from vertical. Old B3 jog stays rejected for excessive bounce. Runtime travel matching, gait switching and final atlas installation remain open. |
-| Collar patch | Author, 2026-10-01: **"Remove it"**. Separate `Byzantine_Mail_Gorget` removed in `collar_removal_candidate/`; [matched preview](review/collar_removal_2026-10-01/changes.md). Approved helmet, beard, helmet mail and motions retained. Removal requested and completed; revised preview available for inspection. |
+| Medieval guard torso | Author, 2026-10-01: **"Scratch that"** cancels the additional shoulder-strap request and prioritizes `medieval-guard.zip`: torso, shoulder armor, belt and skirt only. First fitting in `medieval_guard_candidate/`; [review](review/medieval_guard_round1_2026-10-01/changes.md). **Awaiting author verdict.** All prior head and motion approvals retained. Source attribution/license recovery and eventual final outfit checks remain open. |
 | Ladder climb | Current action review pending; runtime integration separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 
@@ -63,6 +64,6 @@ never be reported as loss of a prior greenlight. Latest steering: skip already
 approved actions and proceed to the next action without a confirmed individual
 greenlight. The author subsequently prioritized the jog, rejected its bounce,
 and accepted run round 2's slower cadence and lower carry. The optional black
-beard and convex fitted helmet are approved. The collar patch was removed as
-instructed; backward death follows in the motion queue. Digging and
+beard, convex fitted helmet and collar-patch removal are approved. The guard
+torso fitting is the current priority; backward death follows in the motion queue. Digging and
 filling are accepted.
