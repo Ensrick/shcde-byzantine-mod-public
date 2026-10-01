@@ -1,5 +1,10 @@
 # Border Rider R7: left elbow clearance
 
+**Author verdict:** wrist rejected ("His wrist is now bent the opposite way").
+The zero calibration scalar below did not establish a visibly straight wrist.
+See [R8](WRIST_R8.md) for the bounded correction. Historical measurements and
+the immutable R7 recipe remain here; they are not current approval.
+
 Author: "Grand! Now I can also clearly see his left elbow is clipping inside his
 body too." The R6 right-arm correction and matte brown body armor are accepted
 for this continuation; that approval does not certify unrelated actions or kit.
