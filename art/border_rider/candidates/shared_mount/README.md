@@ -217,3 +217,8 @@ R25's rest position was accepted. [R26](REST_FIDGET_R26.md) softens the existing
 coordinated idle around that neutral pose for slight breathing, settling and
 fidgeting, with local wrists/digits fixed and both sprite-camera and close
 Cycles looping previews at the existing carrier table timing. Review pending.
+
+R26 was too subtle at game size. [R27](REST_FIDGET_R27.md) doubles rider/horse
+motion together while keeping speed, pauses, rest pose and grip. It adds actual
+world-space saddle position/orientation checks and a direct native-scale old/new
+loop comparison. Review pending; no installation.

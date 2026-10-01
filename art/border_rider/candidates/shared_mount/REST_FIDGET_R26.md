@@ -1,5 +1,9 @@
 # R26: subtle movement around the approved resting pose
 
+Author follow-up: too subtle at game size; increase motion and keep it in sync
+with the horse. [R27](REST_FIDGET_R27.md) doubles motion amplitude and adds
+evaluated world-space saddle position/orientation checks and native-scale comparison.
+
 Author accepted R25's rest position, commit `f7d0cdb`, and requested slight
 movement and fidgeting. Preserve that pose at neutral; damp the existing
 coordinated full-body mounted idle to 25 percent of its rider motion. This gives
