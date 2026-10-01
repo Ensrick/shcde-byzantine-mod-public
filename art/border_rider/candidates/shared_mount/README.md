@@ -133,3 +133,10 @@ the complete carrier idle table from eight directions. Camera/output changes
 only; separate larger angle clips and a synchronized overview are generated
 under `art/border_rider/review/rest_all_angles_r13/`. Review remains separate
 from sprite export and installation.
+
+[R14 bow facing](BOW_INWARD_R14.md) turns only the bow around its existing round
+grip so the string faces toward the inner forearm. The hand, wrist, elbow,
+fingers and all body motion stay fixed; dependent string/rein orientation follows
+the attachment. The matched stills and updated eight-direction resting playback
+are separate from the unchanged R13 review. Shield fitting and other actions
+remain pending; no installation.
