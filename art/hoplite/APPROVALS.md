@@ -32,7 +32,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Smoother/slower melee candidate | B5 work remains unfinished; the existing installed attacks are approved. |
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
-| Jog | **Built draft, not installed or approved.** B3 source `actions/b3/jog.json` and old review MP4/sheet exist. Author, 2026-09-30: "I don't recall a jog animation". No confirmed author review; runtime integration remains open (H-05). |
+| Jog | **Current-look first preview ready, awaiting verdict**, [jog round 1](review/jog_round1_2026-09-30/changes.md). B3 `actions/b3/jog.json` uses Quaternius's free CC0 `Jog_Fwd_Loop`; author explicitly requested the jog on 2026-09-30. Not installed or approved; runtime integration remains open (H-05). |
 | Ladder climb | Current action review pending; runtime integration separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 
@@ -57,4 +57,5 @@ time. Update this ledger immediately when the author gives a verdict, including
 the exact version/package and any conditions. Pending refreshed media must
 never be reported as loss of a prior greenlight. Latest steering: skip already
 approved actions and proceed to the next action without a confirmed individual
-greenlight, currently backward death. Digging and filling are both accepted.
+greenlight. The author subsequently prioritized the jog: its first preview is
+now awaiting verdict, followed by backward death. Digging and filling are accepted.

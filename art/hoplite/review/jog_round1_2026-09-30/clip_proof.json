@@ -1,0 +1,432 @@
+{
+ "schema": "hoplite_atlas_clip/1",
+ "config": "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json",
+ "config_sha256": "9D64B4449E1A4A34F9242A90C001D210D8F6E6D22CD9DCF62C8793C2D62CAED9",
+ "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+ "base_sha256": "7DA826F551E5E2859BBEDEC744CAA57F51461210426A79D30A64E22B63FD8C54",
+ "rig": "Shared_Humanoid_CC0_Rig",
+ "blender": "4.4.0",
+ "render": {
+  "engine": "CYCLES",
+  "device": "CPU",
+  "samples": 32,
+  "adaptive_sampling": false,
+  "denoise": false,
+  "filter_width": 0.75,
+  "view_transform": "Standard",
+  "look": "None",
+  "mask_view_transform": "Raw",
+  "threads": 2,
+  "seed": 0,
+  "persistent_data": true
+ },
+ "lighting": {
+  "key": {
+   "location_m": [
+    -4.6,
+    -2.6,
+    5.8
+   ],
+   "energy_w": 380.0,
+   "size_m": 1.600000023841858,
+   "aimed_at_target": true,
+   "rotation_euler": [
+    0.833352,
+    0.0,
+    -1.056345
+   ]
+  },
+  "fill": {
+   "location_m": [
+    -0.4,
+    -5.0,
+    2.4
+   ],
+   "energy_w": 220.0,
+   "size_m": 4.0,
+   "aimed_at_target": true,
+   "rotation_euler": [
+    1.298615,
+    -0.0,
+    -0.07983
+   ]
+  },
+  "world": {
+   "color": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "strength": 0.4
+  },
+  "preset": "hoplite-b"
+ },
+ "camera": {
+  "type": "ORTHO",
+  "elevation_deg": 30.0,
+  "looks_from": "-Y",
+  "px_per_m": 57.37,
+  "ortho_scale_m": 6.693393707,
+  "canvas": [
+   384,
+   384
+  ],
+  "pivot_px_bottom_left": [
+   192,
+   144
+  ],
+  "pivot_px_top_left": [
+   192,
+   240
+  ],
+  "pivot_projected_check": [
+   192.0,
+   144.000172
+  ],
+  "location_m": [
+   0.0,
+   -25.562426,
+   15.720581
+  ],
+  "view_dir": [
+   0.0,
+   0.866025,
+   -0.5
+  ],
+  "ground_point_m": [
+   0.0,
+   0.0,
+   -0.004000000189989805
+  ]
+ },
+ "team_colour": {
+  "status": "REVIEW: sleeves match trousers; shoulder coat, underskirt and shield remain team-coloured",
+  "regions": [
+   {
+    "object": "Byzantine_Left_Forearm_Shield",
+    "material": "team_colour",
+    "faces": 384,
+    "of": 1301
+   },
+   {
+    "object": "Male_Peasant_Body",
+    "material": "MI_Peasant",
+    "polygon_vertex_count": 4,
+    "expected_faces": 52,
+    "faces": 52,
+    "of": 3796
+   },
+   {
+    "object": "Male_Peasant_Arms",
+    "material": "MI_Peasant",
+    "faces": 1408,
+    "of": 5338
+   },
+   {
+    "object": "Male_Peasant_Body",
+    "material": "Byzantine_Brown_Padded_Linen",
+    "faces": 2167,
+    "of": 3796
+   }
+  ],
+  "neutral": [
+   {
+    "material": "team_colour",
+    "texture_mean_linear_luminance": 0.05757,
+    "gain": 10.5956,
+    "neutral_albedo": 0.61
+   },
+   {
+    "material": "MI_Peasant",
+    "texture_mean_linear_luminance": 0.8,
+    "gain": 0.8375,
+    "neutral_albedo": 0.67
+   },
+   {
+    "material": "Byzantine_Brown_Padded_Linen",
+    "texture_mean_linear_luminance": 0.08906,
+    "gain": 7.5228,
+    "neutral_albedo": 0.67
+   }
+  ]
+ },
+ "render_material_overrides": [
+  {
+   "object": "Male_Peasant_Body",
+   "material": "MI_Peasant",
+   "polygon_vertex_count": 3,
+   "expected_faces": 1577,
+   "to_material": "Byzantine_Brown_Padded_Linen",
+   "faces": 1577,
+   "of": 3796
+  }
+ ],
+ "helmet_material_override": null,
+ "sleeve_colour_override": {
+  "kind": "match_trousers",
+  "trouser_object": "Male_Peasant_Legs",
+  "trouser_texture": "T_Peasant_BaseColor",
+  "trouser_samples": 1112,
+  "trouser_median_linear_rgb": [
+   0.014443845021450906,
+   0.006512091155769694,
+   0.0027317429774501374
+  ],
+  "quilt_mean_linear_luminance": 0.08906249978836205,
+  "changed": [
+   {
+    "object": "Byzantine_Padded_Sleeve_L",
+    "faces": 128,
+    "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+   },
+   {
+    "object": "Byzantine_Padded_Sleeve_R",
+    "faces": 128,
+    "material": "Candidate_Hoplite_Sleeves_Trouser_Colour"
+   }
+  ],
+  "geometry_pose_sha256_before": "de3881f4a975c19047df161427d4b803de689477d14cde709582ce216859d1e1",
+  "geometry_pose_sha256_after": "de3881f4a975c19047df161427d4b803de689477d14cde709582ce216859d1e1",
+  "geometry_and_source_material_unchanged": true
+ },
+ "helmet_flag": {
+  "env": "HOPLITE_HELMET=metal",
+  "applied": {
+   "kind": "helmet_metal",
+   "object": "Byzantine_Fitted_Helmet",
+   "slot": 0,
+   "before": {
+    "slot_material": "helmet_iron",
+    "Metallic": 0.7,
+    "Roughness": 0.48
+   },
+   "after": {
+    "material": "Hoplite_Helmet_Metal",
+    "set": "Metal009",
+    "folder": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\_source\\metal\\Metal009_1K-PNG",
+    "mapping": "box",
+    "tiles_per_m": 4.0,
+    "uv_scale": null,
+    "metallic": 0.9,
+    "roughness_map_mean": 0.4694,
+    "roughness_target_mean": 0.3,
+    "roughness_keep_variation": 1.0,
+    "roughness_clamp": [
+     0.15,
+     0.6
+    ],
+    "color_gain": 1.0,
+    "surface_detail": {
+     "kind": "bump_from_displacement",
+     "strength": 0.3,
+     "distance_m": 0.0005
+    },
+    "maps": {
+     "color": "Metal009_1K-PNG_Color.png",
+     "roughness": "Metal009_1K-PNG_Roughness.png",
+     "normal_gl": "Metal009_1K-PNG_NormalGL.png",
+     "displacement": "Metal009_1K-PNG_Displacement.png"
+    }
+   },
+   "untouched_slots": [
+    "mail.001"
+   ],
+   "preset": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\gear\\helmet_metal.json"
+  }
+ },
+ "readability": {
+  "shaft_scale": 1.4,
+  "shafts": {
+   "Byzantine_Right_Hand_Spear": {
+    "unchanged_fittings_radius_m": [
+     0.012,
+     0.0145,
+     0.017,
+     0.018,
+     0.019
+    ],
+    "material": "spear_wood",
+    "factor": 1.4,
+    "radius_m_before": [
+     0.015,
+     0.0165
+    ],
+    "radius_m_after": [
+     0.021,
+     0.0231
+    ],
+    "width_px_before": [
+     1.72,
+     1.89
+    ],
+    "width_px_after": [
+     2.41,
+     2.65
+    ],
+    "shaft_z_m": [
+     0.08,
+     2.44
+    ]
+   }
+  }
+ },
+ "spear_moved_to_palm_mm": 591.9,
+ "source": {
+  "source": "b3/jog.json",
+  "action": "Hoplite_B3_Jog_Phases",
+  "sha256": "f6378c9e6f53514d3d38aef0973fcbf0fe4b1b79032969c19a45eeede6babfa9",
+  "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+  "px_per_m_builder": 57.37,
+  "grip_height_m": 1.1549,
+  "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+ },
+ "props_per_phase": [],
+ "left_fingers": "the base's fist",
+ "phases": [
+  4,
+  12
+ ],
+ "facings": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "zoom": 1,
+ "key_suffix": "",
+ "frames": [
+  {
+   "key": "p04_f0",
+   "phase": 4,
+   "facing": 0,
+   "turntable_deg": 135.0,
+   "beauty_seconds": 0.8,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f0",
+   "phase": 12,
+   "facing": 0,
+   "turntable_deg": 135.0,
+   "beauty_seconds": 0.6,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p04_f1",
+   "phase": 4,
+   "facing": 1,
+   "turntable_deg": 90.0,
+   "beauty_seconds": 0.6,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f1",
+   "phase": 12,
+   "facing": 1,
+   "turntable_deg": 90.0,
+   "beauty_seconds": 0.6,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p04_f2",
+   "phase": 4,
+   "facing": 2,
+   "turntable_deg": 45.0,
+   "beauty_seconds": 0.6,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f2",
+   "phase": 12,
+   "facing": 2,
+   "turntable_deg": 45.0,
+   "beauty_seconds": 0.6,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p04_f3",
+   "phase": 4,
+   "facing": 3,
+   "turntable_deg": 0.0,
+   "beauty_seconds": 0.6,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f3",
+   "phase": 12,
+   "facing": 3,
+   "turntable_deg": 0.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p04_f4",
+   "phase": 4,
+   "facing": 4,
+   "turntable_deg": -45.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f4",
+   "phase": 12,
+   "facing": 4,
+   "turntable_deg": -45.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p04_f5",
+   "phase": 4,
+   "facing": 5,
+   "turntable_deg": -90.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f5",
+   "phase": 12,
+   "facing": 5,
+   "turntable_deg": -90.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p04_f6",
+   "phase": 4,
+   "facing": 6,
+   "turntable_deg": -135.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f6",
+   "phase": 12,
+   "facing": 6,
+   "turntable_deg": -135.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p04_f7",
+   "phase": 4,
+   "facing": 7,
+   "turntable_deg": -180.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  },
+  {
+   "key": "p12_f7",
+   "phase": 12,
+   "facing": 7,
+   "turntable_deg": -180.0,
+   "beauty_seconds": 0.5,
+   "mask_seconds": 0.5
+  }
+ ],
+ "seconds": 16.7
+}

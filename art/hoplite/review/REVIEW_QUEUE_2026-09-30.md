@@ -12,8 +12,9 @@ when refreshing the look; pending appearance media does not reset them.
 
 Latest author steering, 2026-09-30: proceed to unapproved actions. Skip accepted
 motions rather than presenting them for another approval. All installed melee
-heights and both moat actions were reaffirmed as good in game. The next action
-without a confirmed individual greenlight is backward death.
+heights and both moat actions were reaffirmed as good in game. The author then
+requested the jog explicitly and suggested Quaternius's free animations.
+Jog is now the next preview; backward death follows after the jog verdict.
 
 | Order | Action | Current review status |
 |---|---|---|
@@ -25,11 +26,11 @@ without a confirmed individual greenlight is backward death.
 | 6 | Melee downward | **APPROVED in game**, same verdict; skip repeat review |
 | 7 | Dig | **APPROVED motion in game**; shovel/dirt brightness polish open |
 | 8 | Fill (reverse dig) | **APPROVED motion in game**, author reaffirmed 2026-09-30; same prop brightness polish |
-| 9 | Backward death | **NEXT** action without a confirmed greenlight; awaiting review |
+| 9 | Backward death | Awaiting review after the prioritized jog |
 | 10 | Backward death with arrow | Awaiting review |
 | 11 | Forward death | Awaiting review |
 | 12 | Celebrate / cheer | Awaiting review |
-| 13 | Jog | B3 draft exists; **not installed or approved**, no confirmed author viewing; needs current-look first preview and runtime integration |
+| 13 | Jog | **CURRENT REVIEW**, explicitly requested; `jog_round1_2026-09-30/` shows the Quaternius-derived B3 draft with current look; awaiting verdict, not installed |
 | 14 | Ladder climb | Awaiting review; game integration remains open |
 
 The ladder-destruction fall is missing and cannot be reviewed yet. The requested
