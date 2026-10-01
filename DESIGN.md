@@ -244,3 +244,11 @@ restored torso. Round the buckle a bit and add basic shoulder parts so the torso
 armor covers the shoulders and wraps around as a full torso garment. Preserve
 the accepted torso, head, skirt, sleeve colors and animations. The earlier narrow
 strap proposal is superseded; the new shoulder/buckle appearance awaits review.
+
+### Hoplite waist correction direction - 2026-10-01
+
+Author: "Remove the fake armor strip under the skirt and make the buckle less
+wide, and don't have it be parted by the break in the skirt". Keep the current
+original torso and shoulder-cover candidate; remove the separate mail slit liner
+and narrow the rounded buckle. The new waist preview is pending appearance
+approval; prior accepted motions remain approved.

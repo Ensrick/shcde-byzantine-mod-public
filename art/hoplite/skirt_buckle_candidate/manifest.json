@@ -1,0 +1,50 @@
+{
+  "object": "Hoplite_CC0_Black_Beard",
+  "variant": "black_beard",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shoulder_cover_candidate\\hoplite_shoulder_cover.blend",
+  "source_sha256": "4a0c7b61ff08b66e70bc123253a56b4f642afd04cf0f8e883b64af6846fdbc64",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\skirt_buckle_candidate\\hoplite_skirt_buckle.blend",
+  "candidate_sha256": "db7f27ea48fc3cc5263656ba3a6eed00b8a058b10abf189cc34cb1e1c5f666f1",
+  "protected_object_sha256": "f1434c1d83c0c1a2ba8b68c1d8ca48416e9106cd37f9bfbca2304f23bbd914a3",
+  "removed": {
+    "object": "Byzantine_Mail_Front_Slit_Liner",
+    "vertices": 24,
+    "faces": 14
+  },
+  "buckle": {
+    "object": "Shared_Humanoid_Rectangular_Buckle",
+    "width_scale": 0.75,
+    "center_x": 7.76536762714386e-06,
+    "width_before_m": 0.10400164499878883,
+    "width_after_m": 0.0780012346804142,
+    "placement": "Y/Z and rig skin weights unchanged; strip removed first to resolve occlusion"
+  },
+  "actions": {
+    "run": {
+      "source": "run_candidate/round2/run.json",
+      "source_sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+      "candidate_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "action": "Hoplite_Run_Phases",
+      "render_source": "../medieval_guard_candidate/round3/run.json"
+    },
+    "walk": {
+      "source": "b3/walk.json",
+      "source_sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\walk.json",
+      "candidate_sha256": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "action": "Hoplite_B3_Walk_Phases",
+      "render_source": "../medieval_guard_candidate/round3/walk.json"
+    },
+    "rest": {
+      "source": "b6_rest_relaxed/D3/rest.json",
+      "source_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\rest.json",
+      "candidate_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+      "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+      "render_source": "../medieval_guard_candidate/round3/rest.json"
+    }
+  },
+  "builder_sha256": "5cf1c1ff0323d7931239c1ab9a461986aa05e9c28c2e55345a1e22b467a7db5f",
+  "status": "Requested strip removal and narrower rounded buckle implemented; appearance/waist occlusion review pending. Other model/motions retained; no atlas/install."
+}

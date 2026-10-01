@@ -7,6 +7,14 @@ and brushed-steel helmet for every package. Render equipped 3D through the atlas
 path. Present one action, wait for its verdict, make any directed corrections,
 then proceed. No full sprite build or game install during this review.
 
+Current correction, 2026-10-01: remove the fake strip under the skirt, narrow the
+buckle and make its frame uninterrupted. `../skirt_buckle_candidate/hoplite_skirt_buckle.blend`,
+`skirt_buckle_2026-10-01/`. Separate mail slit liner removed; buckle 25% narrower.
+Four-angle waist proof and all 16 equipped close/game run phases inspected.
+Appearance verdict pending; shoulder covers carried forward without a new
+approval. Earlier torso/motion greenlights retained. Backward death remains next
+unapproved motion once current outfit corrections are resolved.
+
 Latest direction, 2026-10-01: restoration (`0099b39`) accepted with "Great".
 Author declines Knight armor and keeps the torso; current review is basic shoulder
 covers joining its front/back plus rounded buckle corners:

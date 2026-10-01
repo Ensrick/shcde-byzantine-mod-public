@@ -1,0 +1,12 @@
+{
+  "request": "Remove fake armor strip under skirt; buckle less wide and not parted by skirt break",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shoulder_cover_candidate\\hoplite_shoulder_cover.blend",
+  "source_sha256": "4a0c7b61ff08b66e70bc123253a56b4f642afd04cf0f8e883b64af6846fdbc64",
+  "allowed": [
+    "Byzantine_Mail_Front_Slit_Liner",
+    "Shared_Humanoid_Rectangular_Buckle"
+  ],
+  "operation": "Delete the separate front-slit mail liner (24 vertices/14 faces) that extends up behind and across the buckle. Narrow current rounded buckle to 75 percent width about its center. Inspect remaining cloth before making any extra placement change.",
+  "protected": "Shoulder covers and all fitting modifiers/targets, original torso/cloth/skirt/sleeves, helmet/head/beard/shortened mail, rig/fingers/props and all source motions/timing. No entire skirt or helmet mail deletion.",
+  "review": "Green source strip and buckle, matched front/quarter/side/back and enlarged waist detail; 16-phase equipped close/game run. Fresh source/removal/buckle scope audit."
+}
