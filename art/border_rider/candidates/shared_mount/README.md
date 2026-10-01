@@ -94,3 +94,9 @@ This is a separate review; retrieval, riding and suspension fittings remain pend
 shorter quiver and hand shape, moves the right arm outward/forward, and replaces
 the mail/bracer shaders with matte brown fabric. The helmet is preserved. Review
 stills and a two-angle idle loop precede sprite export; no installation yet.
+
+The author accepted R6's right-arm and matte armor appearance, then identified
+the left elbow clipping the torso. [R7 left-elbow review](LEFT_ELBOW_R7.md) brings
+that elbow clear while turning the hand and bow together to retain the grip,
+preserving the R6 right arm, finger poses and all materials.
+Review and deployment remain separate; R7 awaits visual review.
