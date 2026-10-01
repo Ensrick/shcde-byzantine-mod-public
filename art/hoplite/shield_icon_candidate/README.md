@@ -87,3 +87,17 @@ inspected; fixed-color pixels differ by at most one RGB level across teams.
 Prior three motif approvals and look/motion approvals retained; both preceding
 cross variants remain pending until the author's ambiguous approval is clarified.
 Stable random selection and production sprite/runtime work remain separate.
+
+
+### Star readability correction - 2026-10-01
+
+Author: "Excellent, can you make the star pattern a bit lighter and clearer
+against the team color?" Round-one star pattern (`1e261e3`) accepted subject
+to this requested color correction. Current material review:
+`art/hoplite/shield_icon_candidate/star_pattern_round2/`,
+`art/hoplite/review/shield_star_lighter_r2_2026-10-01/`.
+Only two star tones become lighter blue-gray; physical shape, facets, gold,
+artwork alpha, band shade, team mask, all shader graphs, geometry and motions
+remain exact. Frozen round-one scene retained. Matched before/after red and
+blue, four body angles and all eight native facings inspected. New tone verdict
+pending; preceding motion/look and other emblem verdicts remain in force.

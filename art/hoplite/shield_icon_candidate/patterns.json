@@ -44,11 +44,13 @@
     },
     {
       "id": "scalloped_star",
-      "scene": "star_pattern_round1/scalloped_star/hoplite_scalloped_star.blend",
+      "scene": "star_pattern_round2/scalloped_star/hoplite_scalloped_star.blend",
       "source": "C:\\Users\\danjo\\Downloads\\Screenshot 2026-10-01 174839.png",
       "source_sha256": "b9fff301e7e01b4a9bf637e2e4b5c19f0732cb4f777b44b3ece346fc26f50a27",
-      "appearance": "Upright symmetric dark faceted eight-point star, fixed gold scallops and outer stripe; field and darker border band follow team color",
-      "status": "new appearance pending author review"
+      "appearance": "Upright faceted eight-point star in lighter blue-gray tones; fixed gold scallops/outer stripe, team field and darker team band",
+      "status": "lighter round-two star tone pending author review",
+      "previous_scene": "star_pattern_round1/scalloped_star/hoplite_scalloped_star.blend",
+      "prior_verdict": "Excellent accepts round-one pattern subject to requested star lightening; 1e261e3"
     }
   ],
   "selection_policy": "Future stable choice per Hoplite; retain through actions/save/load; independent of beard variety. No runtime randomization implemented here.",

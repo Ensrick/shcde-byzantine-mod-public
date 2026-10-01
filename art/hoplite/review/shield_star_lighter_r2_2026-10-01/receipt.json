@@ -1,0 +1,182 @@
+{
+  "status": "Lighter star tone pending review; frozen round-one pattern accepted subject to this correction. No motion/runtime/atlas/install changes.",
+  "source_sha256": "a9a354084ece8b4a260dd984b3d616c91fd9ace6a460773838418a9c9b83545f",
+  "candidate_sha256": "63f62023498bcf14e06b6298a23d0e5073ba20ee689bcd1d55f003469e697042",
+  "reference": {
+    "path": "C:\\Users\\danjo\\Downloads\\Screenshot 2026-10-01 174839.png",
+    "sha256": "b9fff301e7e01b4a9bf637e2e4b5c19f0732cb4f777b44b3ece346fc26f50a27",
+    "usage": "User screenshot read as visual reference only, unchanged and not packed. Upright symmetric vector interpretation of a tilted low-resolution design; dark star/gold trim retained, formerly contrasting field/band both follow team color. Publisher/license not established here."
+  },
+  "field_tone_sha256": "3f9cde397ecee41ac0e0c308df3b5f286f83fd93bfde84861de8d6a84eb9c1c6",
+  "inputs": {
+    "detail": {
+      "clip_sha256": "624b380d2baf938ce6daa0883e917846d34ab17f3fe8bcbb7b4ad9fcb375ad17",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        3
+      ],
+      "frames": {
+        "p22_f3.png": "6db20b236cb09bf6caec104d85c20f9605869c6f5ce019ca62754fa1c287786a",
+        "p22_f3_raw_m.png": "ca536d43dfae6cbb0132dab21aadc629bdee5cf69948a538b60e58f8a5c20d79"
+      }
+    },
+    "turn": {
+      "clip_sha256": "2a9a029b78cc3c0b02ddd36ce003dc21d4d3084367d8ae6ac51d5544ab95b230",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        3,
+        2,
+        5,
+        7
+      ],
+      "frames": {
+        "p22_f3.png": "0677fccde41acbf191e0169b3907cbf077f0bcb07c23c81f730d9a2dd3a83ab0",
+        "p22_f3_raw_m.png": "9d49c172d18c8c63968cb997c1e7490fdfa95e6655696f9123af1bcb36095787",
+        "p22_f2.png": "e5e8d184b6f943b50f39dc7131d4503bf2af3971db23e6f43bd19ad9c4ffbb1c",
+        "p22_f2_raw_m.png": "6a15b8f0aed2d531663909da959c35103c55fae58a2144c7145678e464b38f4b",
+        "p22_f5.png": "6e60a59830bc8ee2202be553d16a4373b1d26a62cec6eb83f23bcd7b6a3b2fe2",
+        "p22_f5_raw_m.png": "b7ea95262e634ae1e4403ab71101400e67121f1c5b619962a1ba5a062ebc2859",
+        "p22_f7.png": "90e7f2cece633619d66e28c91fa58dcf97596cd79a6b90e615a112bf4b160bc4",
+        "p22_f7_raw_m.png": "811fa5fe7c589f57211d1adc04f2916ae331d7cd44a09af168699078578fef67"
+      }
+    },
+    "native": {
+      "clip_sha256": "61c5d7971395f5e13b8a2c6b4398e412f56236ef77fa7018eb26367173ec94e1",
+      "source": {
+        "source": "../medieval_guard_candidate/round3/rest.json",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+        "px_per_m_builder": 57.37,
+        "grip_height_m": 1.15494585,
+        "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+      },
+      "facings": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "frames": {
+        "p22_f0.png": "b6ec8001c867df4be8084a99aa9dc8ca635ca3705240dfa61ae726b07541b539",
+        "p22_f0_raw_m.png": "11bfc2c64c5a7b2181d169bd5c15b7bb3fafb959d1866c14f1c34ef7a53938bd",
+        "p22_f1.png": "8dcf6d0650e9fe4bc2ef541efad819bbd91dee2e89508af909751cb0043410b8",
+        "p22_f1_raw_m.png": "e08b0a64f6a0e0c9842e0e3837c0976bc2e43c95adba48d3f2210d6f2c1ef7b2",
+        "p22_f2.png": "fb5e55eb50df3d68fedebe7d2f78ccf272547775715a3b3fd6b0aab96a87e45d",
+        "p22_f2_raw_m.png": "33731ec36640750285ca9e8b94ab9bcae8ebc413d0e202815276d9e02a0f1247",
+        "p22_f3.png": "12531bb01f49471030145388a06478adf2cb71795e98ee8696dd9b779907c506",
+        "p22_f3_raw_m.png": "6b71c4b547ec467757982145434c12fca2b5a0382297a2445d3f1d89bf373aad",
+        "p22_f4.png": "a83fa976e505bd99d6d771c2f3432f03b1cdbd293f94eabecebfce59e4969f4f",
+        "p22_f4_raw_m.png": "ddbcaba80e998ab3c2abc09da58af4defedf66e48f16fa68eae313539723f486",
+        "p22_f5.png": "cc704271df2b3ced14a00a362cc3f9d13a4f237ba7debbb2bafc5c2bb5666835",
+        "p22_f5_raw_m.png": "a9b28de4a8331fab4388fd635cfe7ab3902bbf963a72312f99c3bd459a8638e1",
+        "p22_f6.png": "c91e49c0ed506aebe5a7abcb653164cc340ec735f8ae3ae739f3ca2d14207efc",
+        "p22_f6_raw_m.png": "75ae1b6ac9f8154a8a572e4dd59be0aa92f6448ed22c4e4952aabd73e4bb8baa",
+        "p22_f7.png": "fa27a7f44d334989e9043417fb6fb208aca88f54b17789f354d0075ce3bfc6c4",
+        "p22_f7_raw_m.png": "b62457ae7321a1125b0932cbaacf86b83943fc204f03d380a7b0e98e9de7533a"
+      }
+    }
+  },
+  "outputs": {
+    "comparison.png": {
+      "sha256": "0642fe23840d1b46c3454354c872c3576a67d73281d533d28bbf462d5dfd59a6",
+      "bytes": 304094
+    },
+    "detail_blue.png": {
+      "sha256": "ef0887ba2f71ed86e17845594fd0de5a9eb3f36ab83e20ac12cefa436c5b4588",
+      "bytes": 418107
+    },
+    "detail_red.png": {
+      "sha256": "ef86ab59dbe3602059abcebb4125b8401bdf3e5ec287a8d5edaad46b014edaaa",
+      "bytes": 415523
+    },
+    "native_facings.png": {
+      "sha256": "97b8a0dc7f537d4a7c1509d2e4db56a49260dc3d515c9d6aa3d1f59f286d427c",
+      "bytes": 122221
+    },
+    "native_shield.png": {
+      "sha256": "1dc92a53143287c5761e2188c2288687dd4abb6841f6c09dfaaec2a7026baf96",
+      "bytes": 30497
+    },
+    "selection_proof.png": {
+      "sha256": "79b18f28878b3836a2eb7ee7c1a648a0280d3fbf2a05ffb7b2bdbcda5dd72582",
+      "bytes": 85214
+    },
+    "teams.png": {
+      "sha256": "5ba1df8da707db48bd7f9df355bac6cc1f4efe26abca4b9417075eff4a0fa092",
+      "bytes": 145890
+    },
+    "turnaround.png": {
+      "sha256": "25a0d70d8158eba1aaa1a7eb5ac1f4ae48d67c72cc75c35d3638c0b30011d610",
+      "bytes": 317156
+    }
+  },
+  "reused_before_proof": {
+    "source_receipt_sha256": "2d7c0da59a25506886f81ec9e820b490b8166f7f204cc731ff7e9b56d9484ee8",
+    "outputs": {
+      "detail_red.png": "a1d9d8c9cf0f258a8403585b3267990cad23b6b1f9801df387a9560a9945177b",
+      "detail_blue.png": "f06b4dbcb66d50eeb9f2702edf5330519025e6354d5a712734b8546d04a55fc9"
+    },
+    "scope": "Frozen round-one star, identical rest phase22/camera/atlas lighting."
+  },
+  "pixel_check": {
+    "nonteam_shield_pixels": 82551,
+    "team_field_and_band_pixels": 97465,
+    "red_blue_nonteam_max_channel_delta": 1,
+    "field_and_band_mean_red_blue_delta": 133.4129071974555,
+    "scope": "Nonteam includes lighter star/gold/boss/rim; interior-only color test. Field/band both mask R=team. Not an isolated motif statistic; actual pattern and tone separation visually inspected."
+  },
+  "selection_proof_source_sha256": "79b18f28878b3836a2eb7ee7c1a648a0280d3fbf2a05ffb7b2bdbcda5dd72582",
+  "artwork_delta": {
+    "star_artwork_changed_pixels": 71242,
+    "alpha_exact": true,
+    "vector_geometry_gold_exact": true,
+    "field_tone_bytes_exact": true,
+    "base_star_srgb": "#718a97",
+    "facet_star_srgb": "#a5b7bd",
+    "coverage": "Direct source/candidate artwork pixel and SVG comparison; colors only, including supersampled edge RGB. Alpha and physical vector geometry exact."
+  },
+  "recipes": {
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\prepare.py": "e4705db14e63a42017ce5708f47623a78da0166138b61f4d5a36e1562314ad93",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\build.py": "68d855ef9f65d33f0833d5707e02d098124f5f3ea0e0bc2ab465a2c1bd746200",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\audit.py": "df5ba5c6d49feffb8512ae51274f7283188cb260fa8d3a2a46933440e1672cff",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\decal.py": "e9840512bb4659dab67667ea7d0e2e3c34f7764434c7453b64d424d5ea0e3db1",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\edit_contract.json": "a96fac0c37a56bb555c7b65b87f9c46eb4893bf8123f778dafe3a12ef1b71b33",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\manifest.json": "e0da220ef49713a13cc1c13cda0fdb361504fc660b90d4e34efe70bb31ed786f",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\render_clip.py": "78ecdb993944321daded6f7f9218a45beebabbff683b348c0945af191893c63e",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\render.ps1": "ea402e491c910cb7226c5113c685058f44509f571c038497dd3af68200c8dbf1",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\package.py": "c02be7da908795eae8b527c219ac61326fd81d8e5081ee2dbee5020ed5b222fe",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\sprite_config.candidate.json": "3fe67bbafd5cf09bd094c1b201c21242643893ae0f21026d3d1fb80ba5e7a173",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\scalloped_star.svg": "59acd39adf31a0018b2d8806bee0246c6bb90fe017e03c52ad0c70c0b7d51ddc",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\scalloped_star.png": "414c186a8fea41d999f9f4d6936f9d45b1219ab3ba288ace35f28b2ef5342ee5",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\field_tone.png": "3f9cde397ecee41ac0e0c308df3b5f286f83fd93bfde84861de8d6a84eb9c1c6",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\artwork_delta.json": "1450a75dde31b2708282099adf4485ac9a4f26222d182849418e83a84fa58d95",
+    "art\\hoplite\\shield_icon_candidate\\star_pattern_round2\\scalloped_star\\manifest.json": "4ac345e1714926c2ddc7ed64998f1a1d1d67485a3c34b0b79aab8a7c5eafed4f",
+    "art\\hoplite\\review\\tools\\atlas_clip.py": "c35e54dcb0a63db0e14cfa1d85792ca92577bd8316c51b5d9ef642a69ff98e35",
+    "art\\hoplite\\review\\tools\\atlas_gif.py": "90abf2ac2632d64d7e6b4c28b82a57e9f11b18180227db75f34ead68b4db011e",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\gear\\helmet_metal.py": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+    "art\\hoplite\\gear\\beard_variant.py": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a"
+  }
+}

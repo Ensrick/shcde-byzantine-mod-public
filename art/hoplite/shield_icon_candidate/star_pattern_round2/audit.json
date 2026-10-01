@@ -1,0 +1,20 @@
+{
+  "scalloped_star": {
+    "fresh_reopen_exact": true,
+    "geometry_uv_weights_modifiers_mounts_exact": true,
+    "all_rig_channels_fingers_exact": true,
+    "protected_material_graphs_exact": true,
+    "other_shield_slots_exact": true,
+    "paint_faces": 384,
+    "paint_vertices": 432,
+    "packed_artwork_exact": true,
+    "source_sha256": "a9a354084ece8b4a260dd984b3d616c91fd9ace6a460773838418a9c9b83545f",
+    "candidate_sha256": "63f62023498bcf14e06b6298a23d0e5073ba20ee689bcd1d55f003469e697042",
+    "actions_exact": {
+      "run": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "walk": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "rest": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1"
+    },
+    "coverage": "Material-only saved-scene comparison. All shader graphs and packed images except changed artwork exact; frozen round-one source retained. No motion/geometry changes; new collision tests unnecessary. Team-mask/readability checks separately. Star tone only; shape, alpha, gold, mask and band shade exact. New tone pending."
+  }
+}
