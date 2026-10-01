@@ -357,3 +357,12 @@ Review: art/hoplite/review/shield_cross_patterns_2026-10-01/.
 Two new appearances await author verdict; existing geometry, rig and motion
 approvals retained. Stable random selection and final atlas/runtime integration
 remain separate. Icon Bearer sources are read-only for this work.
+
+### Border Rider R32 - thicker reins without neck clipping (2026-10-01)
+Author requests thicker reins and no neck clipping. Rein-only correction on R31:
+double width to 32 mm, thicken to 6 mm, orient the leather faces visibly and route
+the complete strap section outside the actual posed neck. Preserve bit/palm
+endpoints, original hand/pose, horse, bridle, rear saddle connections and materials.
+32 sampled idle poses: zero actual neck/full-horse triangle crossings; local neck
+normal clearance at least 8.09 mm. Four close views and idle loop for author review;
+no game export/install. See art/border_rider/candidates/shared_mount/REINS_CLEAR_R32.md.

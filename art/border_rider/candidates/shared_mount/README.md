@@ -247,3 +247,9 @@ The author liked R30 and requested rear straps attached to the saddle.
 flap corners, with actual evaluated strap endpoints and saddle anchors rebuilt
 per pose. Four close angles and idle-phase proofs are ready; author review pending.
 R30 geometry and the protected model/motion remain unchanged. No installation.
+
+[R32](REINS_CLEAR_R32.md) doubles rein width, thickens the leather, turns the
+flat faces toward the horse's sides and fixes the reversed Head-local/world
+side guide. Full strap sections and actual neck triangle contacts are checked
+in all 32 idle poses; close static/loop review pending. R31 saddle connections,
+original hand/pose and other geometry/materials remain protected. No installation.
