@@ -1,0 +1,10 @@
+{
+  "request": "Convex curved crown, tighter helmet fit",
+  "source": "art/hoplite/beard_candidate/hoplite_black_beard_r1.blend",
+  "previous_preview": "art/hoplite/helmet_shape_candidate/hoplite_slender_conical_r1.blend",
+  "allowed": "353 iron crown vertices, including its separate 32-vertex boundary ring at local Z 1.733299970626831",
+  "shape": "Smooth outward convex radial profile r(t)=r_tip+(r_base-r_tip)*(1-t**1.8)+0.040*t*(1-t)**5; depth arc preserves base aspect; eliminate wide lower shoulder, tip 10 mm above original",
+  "fit": "Narrow crown while retaining already snug brow band; add 1 mm radial clearance to separate crown seam to remove inherited skin crossings",
+  "protected": ["453 remaining helmet vertices", "brow band and seat", "mail", "skin and masks", "approved beard", "other objects", "UVs", "topology", "materials", "parent and transform", "all accepted motions"],
+  "status": "Round 1 shape superseded by correction request; round 2 appearance awaits verdict"
+}

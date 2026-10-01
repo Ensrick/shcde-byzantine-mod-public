@@ -35,7 +35,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
 | Run integration | **Run round 2 art approved** (`4e8cd0f`): 900 ms cycle, right-hand target lowered 15 cm, spear 40 degrees forward from vertical. Old B3 jog stays rejected for excessive bounce. Runtime travel matching, gait switching and final atlas installation remain open. |
-| Helmet shape | Author requested a slightly more slender, conical helmet, 2026-09-30. [Crown-only round 1](review/helmet_shape_round1_2026-09-30/changes.md) awaits verdict; brow band, mail, face, approved beard and all motions preserved. |
+| Helmet shape | Round 1 (`ed62506`) superseded by author correction: convex curved crown and tighter fit. [Round 2](review/helmet_shape_round2_2026-09-30/changes.md) awaits verdict; brow band, mail, face, approved beard and all motions preserved. |
 | Ladder climb | Current action review pending; runtime integration separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 

@@ -1,5 +1,8 @@
 # Hoplite slender/conical helmet — round 1
 
+Round 1 (`ed62506`) is superseded by the author's request for a convex curved
+crown and tighter fit. See `round2/README.md`; this shape was not approved.
+
 Author request, 2026-09-30: "That looks good, we'll have them randomly have a beard,
 can we make the helmets shape a bit more slender and conical?" Black beard and
 random bearded/clean-shaven variation are approved (`c88dde5`). This crown

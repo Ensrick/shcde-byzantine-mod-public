@@ -1,18 +1,20 @@
 param(
     [string]$Out = 'art/hoplite/actions/_work/helmet_shape_review_r1',
+    [string]$Base = 'art/hoplite/helmet_shape_candidate/hoplite_slender_conical_r1.blend',
+    [string]$Baseline = 'art/hoplite/actions/_work/beard_review_r1',
     [string]$BlenderPath = 'C:\Program Files\Blender Foundation\Blender 4.4\blender.exe'
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../../../..')).Path
 $outputRoot = [IO.Path]::GetFullPath((Join-Path $repo $Out))
 New-Item -ItemType Directory -Force -Path $outputRoot | Out-Null
-# Reuse the exact approved bearded baseline, same source pose/config/cameras.
+# Reuse the selected baseline's exact pose/config/cameras (approved look or previous round).
 foreach ($kind in @('head','native')) {
-    $baseline = Join-Path $repo "art/hoplite/actions/_work/beard_review_r1/$($kind)_after"
-    if (-not (Test-Path -LiteralPath (Join-Path $baseline 'clip.json'))) { throw 'Approved baseline raw review is missing' }
+    $baselineRoot = Join-Path $repo "$Baseline/$($kind)_after"
+    if (-not (Test-Path -LiteralPath (Join-Path $baselineRoot 'clip.json'))) { throw 'Baseline raw review is missing' }
     $target = Join-Path $outputRoot "$($kind)_before"
     New-Item -ItemType Directory -Force -Path $target | Out-Null
-    Get-ChildItem -LiteralPath $baseline -File | Where-Object { $_.Extension -in @('.png','.json') } |
+    Get-ChildItem -LiteralPath $baselineRoot -File | Where-Object { $_.Extension -in @('.png','.json') } |
         Copy-Item -Destination $target
 }
 $env:HOPLITE_HELMET = 'metal'
@@ -25,7 +27,7 @@ foreach ($job in $jobs) {
     $target = Join-Path $outputRoot $job.Name
     $arguments = @('--background','-t','2','--factory-startup','--python-exit-code','1',
         '--python','art/hoplite/review/tools/atlas_clip.py','--','--out',"`"$target`"",
-        '--base','art/hoplite/helmet_shape_candidate/hoplite_slender_conical_r1.blend',
+        '--base',$Base,
         '--source','run_candidate/round2/run.json','--action','Hoplite_Run_Phases',
         '--phases','0','--samples','32','--facings') + $job.Facings
     if ($job.Head) { $arguments += @('--head-close','--hide-shield') }

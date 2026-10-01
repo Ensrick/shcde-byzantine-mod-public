@@ -18,12 +18,15 @@ def main():
     parser.add_argument('--frames', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--kind', choices=('beard', 'helmet'), default='beard')
+    parser.add_argument('--candidate', type=Path)
+    parser.add_argument('--before-label')
+    parser.add_argument('--after-label')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     helmet = args.kind == 'helmet'
     prefix = 'hoplite_helmet_shape' if helmet else 'hoplite_black_beard'
-    before_label = 'Current helmet' if helmet else 'Clean-shaven'
-    after_label = 'Slender conical crown' if helmet else 'Optional black beard'
+    before_label = args.before_label or ('Current helmet' if helmet else 'Clean-shaven')
+    after_label = args.after_label or ('Slender conical crown' if helmet else 'Optional black beard')
     clips, receipts = {}, {}
     for name in ('head_before', 'head_after', 'native_before', 'native_after'):
         root = args.frames / name
@@ -121,6 +124,8 @@ def main():
             im.load()
         media[path.name] = {'sha256': sha(path), 'bytes': path.stat().st_size}
     candidate = REPO / 'art/hoplite' / ('helmet_shape_candidate' if helmet else 'beard_candidate')
+    if args.candidate:
+        candidate = args.candidate.resolve()
     manifest = json.loads((candidate / 'manifest.json').read_text())
     audit = json.loads((candidate / 'audit.json').read_text())
     if helmet:
@@ -128,6 +133,10 @@ def main():
         assert len(audit['run_checks']) == 32
         assert all(row['beard_helmet_pairs'] == 0 for row in audit['run_checks'])
         assert all(row['new_crown_skin_pairs'] == row['new_visible_crown_skin_pairs'] == 0 for row in audit['run_checks'])
+        if 'convex_profile' in audit:
+            assert audit['convex_profile']['successive_radius_slopes_strictly_decrease']
+            assert audit['source_helmet_comparison']['protected_vertex_positions_identical'] == 453
+            assert all(row['crown_skin_pairs'] == row['visible_crown_skin_pairs'] == 0 for row in audit['run_checks'])
         coverage = audit['skull_fit']['coverage'] + '; ' + audit['surface_coverage'] + '; 32 saved run samples checked for beard/helmet intersections.'
     else:
         assert audit['reopened_candidate_sha256'] == manifest['candidate_sha256']

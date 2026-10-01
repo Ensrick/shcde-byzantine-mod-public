@@ -1,5 +1,8 @@
 # Slender/conical helmet round 1 — 2026-09-30
 
+Superseded by author correction: convex curved crown and tighter helmet fit.
+See `../helmet_shape_round2_2026-09-30/`. Round 1 was not approved.
+
 Black beard and random bearded/clean-shaven appearance are approved: "That looks
 good, we'll have them randomly have a beard" (`c88dde5`). Exact frequency remains
 unspecified; runtime selection/save persistence is separate final integration.

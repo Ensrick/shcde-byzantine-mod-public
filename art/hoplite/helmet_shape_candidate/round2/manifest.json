@@ -1,0 +1,1684 @@
+{
+  "object": "Hoplite_CC0_Black_Beard",
+  "variant": "black_beard",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\helmet_shape_candidate\\round2\\hoplite_convex_fitted_r2.blend",
+  "candidate_sha256": "b49d9f56a39cf3c84cf5ef6953af9f7d43ec8084a850c628f03b492d2b39e986",
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\beard_candidate\\hoplite_black_beard_r1.blend",
+  "source_sha256": "23acc95745f694fa0ebea3fb05f504de6b4959911c49c741bdd4d8b02966f79e",
+  "beard_provenance": {
+    "variant": "black_beard",
+    "object": "Hoplite_CC0_Black_Beard",
+    "vertices": 596,
+    "faces": 1034,
+    "head_weighted_vertices": 596,
+    "protected_sha256_before": "0eb2c8146e125aae83deab4e593fa8af802e3f925445b719c3961940c2c649d6",
+    "protected_sha256_after": "0eb2c8146e125aae83deab4e593fa8af802e3f925445b719c3961940c2c649d6",
+    "helmet_mail_and_skin_unchanged": true,
+    "lower_lock_fit": {
+      "max_forward_m": 0.025,
+      "modified_vertices": [
+        77,
+        78,
+        79,
+        80,
+        81,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        90,
+        91,
+        93,
+        94,
+        95,
+        97,
+        98,
+        99,
+        100,
+        102,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        130,
+        131,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        300,
+        301,
+        302,
+        303,
+        381,
+        382,
+        383,
+        384,
+        385,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        394,
+        395,
+        397,
+        398,
+        399,
+        401,
+        402,
+        403,
+        404,
+        406,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        434,
+        435,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        485,
+        486,
+        487,
+        488,
+        489,
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497,
+        498,
+        499,
+        500,
+        501,
+        502,
+        503,
+        504,
+        505,
+        506,
+        507,
+        508,
+        509,
+        515,
+        516,
+        517,
+        518,
+        519,
+        520,
+        521,
+        522,
+        566,
+        567,
+        568,
+        569,
+        570,
+        571,
+        572,
+        573,
+        574,
+        575,
+        576,
+        577,
+        578,
+        579,
+        580,
+        581,
+        592,
+        593,
+        594,
+        595
+      ],
+      "frame": "Head rest-local +Z forward, +Y up; mouth roots above Y=0.02 m fixed"
+    },
+    "source_author": "Quaternius",
+    "license": "CC0 1.0 Universal",
+    "source_url": "https://quaternius.com/packs/universalbasecharacters.html",
+    "dependencies_sha256": {
+      "Hair_Beard.gltf": "80013b9791ce12c65fbe693cf669b02ef5c38091c653bf13b9415d2d8380e0ce",
+      "Hair_Beard.bin": "bf2f46ef5808665ef31082f787bc68c51ff063e81b76ca1a51ac86a9ae723be7",
+      "T_Hair_1_BaseColor.png": "bc7aa863bd22ab0a995cd838cceb4d3a5186ee54ee2fb0108fad85d20c057e6e",
+      "T_Hair_1_Normal.png": "57fd0ad8c96a4d01b38769637e066cecaa285b456f6e48ce00863754a457affb",
+      "LICENSE_BaseCharacters.txt": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e"
+    },
+    "recipe_sha256": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a",
+    "status": "appearance review candidate; no runtime pool",
+    "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+    "base_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\beard_candidate\\hoplite_black_beard_r1.blend",
+    "candidate_sha256": "23acc95745f694fa0ebea3fb05f504de6b4959911c49c741bdd4d8b02966f79e",
+    "protected_scene_sha256": "0eb2c8146e125aae83deab4e593fa8af802e3f925445b719c3961940c2c649d6",
+    "run_source": {
+      "source": "run_candidate/round2/run.json",
+      "action": "Hoplite_Run",
+      "sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+      "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+      "px_per_m_builder": 57.37,
+      "grip_height_m": 1.1549,
+      "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+    },
+    "run_sample_checks": [
+      {
+        "sample": "Hoplite_Run_Phases:0",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.05503,
+            -0.12987,
+            1.32245
+          ],
+          [
+            0.10317,
+            0.00163,
+            1.46626
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:1",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.06076,
+            -0.13013,
+            1.3208
+          ],
+          [
+            0.09758,
+            0.00097,
+            1.46358
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:2",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.06821,
+            -0.13041,
+            1.32055
+          ],
+          [
+            0.09032,
+            1e-05,
+            1.46178
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:3",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.07621,
+            -0.13025,
+            1.32748
+          ],
+          [
+            0.08243,
+            -0.00048,
+            1.4694
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:4",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.08804,
+            -0.1298,
+            1.35285
+          ],
+          [
+            0.07069,
+            -0.00043,
+            1.49586
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:5",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09629,
+            -0.12964,
+            1.36902
+          ],
+          [
+            0.06245,
+            -0.00051,
+            1.51274
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:6",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09881,
+            -0.12979,
+            1.37372
+          ],
+          [
+            0.05995,
+            -0.00084,
+            1.51786
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:7",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09848,
+            -0.13008,
+            1.36884
+          ],
+          [
+            0.06032,
+            -0.00124,
+            1.51316
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:8",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09706,
+            -0.13036,
+            1.35132
+          ],
+          [
+            0.06176,
+            -0.00157,
+            1.49567
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:9",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09079,
+            -0.13047,
+            1.32809
+          ],
+          [
+            0.06792,
+            -0.00126,
+            1.4717
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:10",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.08429,
+            -0.13038,
+            1.32225
+          ],
+          [
+            0.07419,
+            -0.00032,
+            1.4643
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:11",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.07745,
+            -0.13013,
+            1.33648
+          ],
+          [
+            0.08092,
+            0.00063,
+            1.47778
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:12",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.07029,
+            -0.12991,
+            1.36258
+          ],
+          [
+            0.08798,
+            0.0013,
+            1.50509
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:13",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.06371,
+            -0.12981,
+            1.35653
+          ],
+          [
+            0.0945,
+            0.00162,
+            1.49979
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:14",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.05882,
+            -0.12981,
+            1.33778
+          ],
+          [
+            0.09937,
+            0.0017,
+            1.48141
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_Phases:15",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.056,
+            -0.12985,
+            1.32863
+          ],
+          [
+            0.1022,
+            0.00166,
+            1.47242
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:0",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.05759,
+            -0.12998,
+            1.32095
+          ],
+          [
+            0.10068,
+            0.00135,
+            1.46431
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:1",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.06485,
+            -0.13033,
+            1.3195
+          ],
+          [
+            0.0936,
+            0.00045,
+            1.46148
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:2",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.07167,
+            -0.13041,
+            1.32174
+          ],
+          [
+            0.08694,
+            -0.00034,
+            1.46298
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:3",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.08178,
+            -0.13004,
+            1.33825
+          ],
+          [
+            0.07692,
+            -0.0005,
+            1.48075
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:4",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09273,
+            -0.1297,
+            1.36209
+          ],
+          [
+            0.066,
+            -0.00044,
+            1.50548
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:5",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09814,
+            -0.12968,
+            1.37177
+          ],
+          [
+            0.06061,
+            -0.00065,
+            1.51575
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:6",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.099,
+            -0.12992,
+            1.37322
+          ],
+          [
+            0.05978,
+            -0.00103,
+            1.51749
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:7",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09781,
+            -0.13023,
+            1.3609
+          ],
+          [
+            0.061,
+            -0.00141,
+            1.50525
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:8",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.09395,
+            -0.13043,
+            1.3385
+          ],
+          [
+            0.06483,
+            -0.00147,
+            1.48257
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:9",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.08752,
+            -0.13046,
+            1.32129
+          ],
+          [
+            0.07103,
+            -0.00083,
+            1.46419
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:10",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.08099,
+            -0.13025,
+            1.32655
+          ],
+          [
+            0.07744,
+            0.00021,
+            1.46774
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:11",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.07388,
+            -0.13002,
+            1.34995
+          ],
+          [
+            0.08444,
+            0.00098,
+            1.4919
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:12",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.06688,
+            -0.12985,
+            1.36369
+          ],
+          [
+            0.09135,
+            0.00148,
+            1.50661
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:13",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.06091,
+            -0.1298,
+            1.34564
+          ],
+          [
+            0.09728,
+            0.00169,
+            1.48913
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:14",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.05707,
+            -0.12983,
+            1.33347
+          ],
+          [
+            0.10112,
+            0.00169,
+            1.47721
+          ]
+        ]
+      },
+      {
+        "sample": "Hoplite_Run_X:15",
+        "helmet_crossing_pairs": 0,
+        "gorget_crossing_pairs": 0,
+        "bound_box_world_m": [
+          [
+            -0.05537,
+            -0.12986,
+            1.3241
+          ],
+          [
+            0.10284,
+            0.00165,
+            1.4679
+          ]
+        ]
+      }
+    ],
+    "max_helmet_crossing_pairs": 0,
+    "max_gorget_crossing_pairs": 0,
+    "coverage": "32 saved run phase/halfway poses; beard/helmet and beard/gorget surface intersections only. Face-root overlap is intentional; no continuous or full-body clearance claim."
+  },
+  "helmet_shape": {
+    "recipe": {
+      "object": "Byzantine_Fitted_Helmet",
+      "selected_vertices": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209,
+        210,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249,
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257,
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289,
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297,
+        298,
+        299,
+        300,
+        301,
+        302,
+        303,
+        304,
+        305,
+        306,
+        307,
+        308,
+        309,
+        310,
+        311,
+        312,
+        313,
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321,
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329,
+        330,
+        331,
+        332,
+        333,
+        334,
+        335,
+        336,
+        337,
+        338,
+        339,
+        340,
+        341,
+        342,
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        351,
+        352,
+        353,
+        354,
+        355,
+        356,
+        357,
+        358,
+        359,
+        360,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        369,
+        370,
+        371,
+        372,
+        373,
+        374,
+        375,
+        376,
+        377,
+        378,
+        379,
+        380,
+        381,
+        382,
+        383,
+        384,
+        385,
+        386,
+        387,
+        388,
+        389,
+        390,
+        391,
+        392,
+        393,
+        394,
+        395,
+        396,
+        397,
+        398,
+        399,
+        400,
+        401,
+        402,
+        403,
+        404,
+        405,
+        406,
+        407,
+        408,
+        409,
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417,
+        418,
+        419,
+        420,
+        421,
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433,
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441,
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449,
+        450,
+        451,
+        452,
+        453,
+        454,
+        455,
+        456,
+        457,
+        458,
+        459,
+        460,
+        461,
+        462,
+        463,
+        464,
+        465,
+        466,
+        467,
+        468,
+        469,
+        470,
+        471,
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480
+      ],
+      "protected_vertices": 453,
+      "crown_base_local_z": 1.733299970626831,
+      "snug_iron_radial_scale": 1.0,
+      "curve_power": 1.8,
+      "lower_curve_coefficient_m": 0.04,
+      "crown_seam_radial_clearance_m": 0.001,
+      "profile_equation": "r(t)=r_tip+(r_base-r_tip)*(1-t**1.8)+0.040*t*(1-t)**5; depth arc scaled by base aspect; negative second derivative for 0<t<=1",
+      "tip_raise_m": 0.01,
+      "rings_before": [
+        {
+          "z": 1.74601,
+          "rx": 0.09559132158756256,
+          "ry": 0.11134814098477364,
+          "cy": -0.003962989896535873
+        },
+        {
+          "z": 1.75872,
+          "rx": 0.098590187728405,
+          "ry": 0.11484131589531898,
+          "cy": -0.004334431141614914
+        },
+        {
+          "z": 1.77143,
+          "rx": 0.09759492427110672,
+          "ry": 0.11368199810385704,
+          "cy": -0.0046902187168598175
+        },
+        {
+          "z": 1.78415,
+          "rx": 0.09435559809207916,
+          "ry": 0.10990872606635094,
+          "cy": -0.005037177354097366
+        },
+        {
+          "z": 1.79686,
+          "rx": 0.08525814861059189,
+          "ry": 0.0993116945028305,
+          "cy": -0.005390435457229614
+        },
+        {
+          "z": 1.80957,
+          "rx": 0.06862224638462067,
+          "ry": 0.07993360981345177,
+          "cy": -0.0057657696306705475
+        },
+        {
+          "z": 1.82228,
+          "rx": 0.048797450959682465,
+          "ry": 0.05684099346399307,
+          "cy": -0.006170511245727539
+        },
+        {
+          "z": 1.83499,
+          "rx": 0.03197519853711128,
+          "ry": 0.03724583238363266,
+          "cy": -0.006597723811864853
+        },
+        {
+          "z": 1.8477,
+          "rx": 0.01623249053955078,
+          "ry": 0.018908174708485603,
+          "cy": -0.007026936858892441
+        },
+        {
+          "z": 1.86042,
+          "rx": 0.001314495108090341,
+          "ry": 0.0015311704482883215,
+          "cy": -0.007432000013068318
+        }
+      ],
+      "rings_after": [
+        {
+          "z": 1.7470116176128954,
+          "rx": 0.09262952524056617,
+          "ry": 0.10773172617851173,
+          "cy": -0.003962989896535873
+        },
+        {
+          "z": 1.760723136011684,
+          "rx": 0.0893330558296887,
+          "ry": 0.1038980607649606,
+          "cy": -0.004334431141614914
+        },
+        {
+          "z": 1.7744347829977483,
+          "rx": 0.0833670261862399,
+          "ry": 0.09695972456798162,
+          "cy": -0.0046902187168598175
+        },
+        {
+          "z": 1.7881464299838126,
+          "rx": 0.07557312878017676,
+          "ry": 0.08789562726213543,
+          "cy": -0.005037177354097366
+        },
+        {
+          "z": 1.8018580769698769,
+          "rx": 0.06636735466489609,
+          "ry": 0.07718957539566837,
+          "cy": -0.005390435457229614
+        },
+        {
+          "z": 1.8155695953686655,
+          "rx": 0.05590522333524112,
+          "ry": 0.06502243908523753,
+          "cy": -0.0057657696306705475
+        },
+        {
+          "z": 1.8292811137674538,
+          "rx": 0.044202193635313705,
+          "ry": 0.051412193722194965,
+          "cy": -0.006170511245727539
+        },
+        {
+          "z": 1.8429927607535184,
+          "rx": 0.03122053878694173,
+          "ry": 0.036314958527141804,
+          "cy": -0.006597723811864853
+        },
+        {
+          "z": 1.8567045363268584,
+          "rx": 0.016925206000458243,
+          "ry": 0.019689963161960054,
+          "cy": -0.007026936858892441
+        },
+        {
+          "z": 1.870416054725647,
+          "rx": 0.00131,
+          "ry": 0.00153,
+          "cy": -0.007432000013068318
+        }
+      ],
+      "base_ring": {
+        "z": 1.733299970626831,
+        "rx": 0.09170015698671341,
+        "ry": 0.10665073415637016,
+        "cy": -0.003580000251531601
+      },
+      "mail_uvs_materials_parent_and_topology_unchanged": true,
+      "brow_height_unchanged": true
+    },
+    "skull_fit": {
+      "full_skull_vertices_above_brow_tested": 138,
+      "ellipse_profile_margin_mm_min": 9.149573852263451,
+      "coverage": "Complete source head with render-mask culling temporarily disabled; crown-local radial containment against interpolated ellipse rings. This is a sampled profile margin, not exact surface distance."
+    },
+    "run_checks": [
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 0,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 1,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 2,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 3,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 4,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 5,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 6,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 7,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 8,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 9,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 10,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 11,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 12,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 13,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 14,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_Phases",
+        "phase": 15,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 0,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 1,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 2,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 3,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 4,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 5,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 6,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 7,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 8,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 9,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 10,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 11,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 12,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 13,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 14,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      },
+      {
+        "action": "Hoplite_Run_X",
+        "phase": 15,
+        "beard_helmet_pairs": 0,
+        "crown_skin_pairs": 0,
+        "visible_crown_skin_pairs": 0,
+        "new_crown_skin_pairs": 0,
+        "new_visible_crown_skin_pairs": 0
+      }
+    ],
+    "baseline_crown_skin_pairs": [
+      [
+        36,
+        2605
+      ],
+      [
+        36,
+        2606
+      ],
+      [
+        36,
+        2608
+      ],
+      [
+        38,
+        2607
+      ],
+      [
+        38,
+        2608
+      ],
+      [
+        38,
+        2610
+      ]
+    ],
+    "baseline_visible_crown_skin_pairs": [
+      [
+        36,
+        2605
+      ],
+      [
+        36,
+        2606
+      ],
+      [
+        36,
+        2608
+      ],
+      [
+        38,
+        2607
+      ],
+      [
+        38,
+        2608
+      ],
+      [
+        38,
+        2610
+      ]
+    ],
+    "surface_coverage": "Actual triangle overlap against full and normally masked source head. Original six lower-boundary contacts removed; zero candidate head/crown pairs in the tested poses. No skin or masks changed.",
+    "protected_other_objects_sha256": "0171f3c024c6dde6a6e18647af0efd4754cd46b0f3ef306a442840182e06d85a",
+    "builder_sha256": "68f9c730d6d0912f63b5a1725e8bba35e335eab711184a95d89972fd39529793",
+    "profile_sha256": "f793411859acbeb28659fcc2a8b69a3772a3444b7fde557c93e36d6448ea45c5"
+  },
+  "status": "convex closer-fitting crown round 2; approved beard retained; helmet verdict pending"
+}

@@ -18,7 +18,8 @@ The jog was rejected for bounce. Run round 2's slower cadence and lower carry
 are approved ("that'll do", 2026-09-30). Black beard and random bearded/clean-shaven
 variety are approved ("That looks good, we'll have them randomly have a beard",
 `c88dde5`). The requested slender/conical helmet is now the appearance preview,
-`helmet_shape_round1_2026-09-30/`; backward death follows in the motion queue.
+`helmet_shape_round2_2026-09-30/` (convex curve and tighter crown, correcting
+round 1); backward death follows in the motion queue.
 
 | Order | Action | Current review status |
 |---|---|---|
