@@ -2,7 +2,9 @@
 
 Author liked the first torso direction but requested shoulder clearance, shorter
 helmet mail, the original skirt, a slightly larger cuirass and a stable fit during
-the run. **Revised fitting awaits the author's verdict.** All original motion
+the run. **Author rejected this fitting on 2026-10-01:** front/back arm clipping,
+torso detachment and a bent shield wrist remain. Round 3 is the subsequent
+correction proposal; this source checkpoint stays frozen. All original motion
 data and their existing approvals remain intact.
 
 Baseline is the frozen first fit, `../hoplite_guard_torso_r1.blend`; source and

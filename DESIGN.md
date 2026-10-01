@@ -182,3 +182,13 @@ Retain the guard torso, shoulder armor and belt; restore the original skirt.
 Shorten the helmet's hanging lower mail while preserving the accepted crown and
 head. Existing motion approvals remain intact. Round 2 is a fitting review;
 no full sprite atlas or installation is requested.
+
+
+### Hoplite torso seating and shield wrist correction — 2026-10-01
+
+The author rejects guard fitting round 2 for front/back arm clipping, detached
+moving torso and an inward-folded shield fist. Broaden the shoulder/chest area
+while tapering toward the belt; fit and attach the armor to the actual moving
+body. Correct the shield carry wrist. Preserve approved gait timing/channels,
+local fingers, shield mount, original skirt, shortened lower helmet mail and
+approved head/beard. Revised fitting and wrist need a new visual verdict.

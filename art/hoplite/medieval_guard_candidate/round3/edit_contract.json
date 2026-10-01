@@ -1,0 +1,11 @@
+{
+ "source": "../round2/hoplite_guard_refit_r2.blend",
+ "source_sha256": "6768dfbb41c78d4a872967d591fdf9f64f9f8ec465f5682a69ad2f2e4be66ae9",
+ "known_failure": "Author rejects front/back arm clipping, poorly seated and detached torso, sharply bent shield wrist.",
+ "request": "Broader upper chest and shoulder openings, tapered toward belt; torso follows body without loose separation; shield carry wrist holds fist naturally.",
+ "allowed": ["guard armor upper fitting and torso skin weights", "retained underlayer fit", "left hand orientation in walk/run carry poses"],
+ "protected": ["original skirt", "R2 shortened helmet mail and approved crown", "beard/head", "all original arm geometry", "finger local poses", "shoulder/elbow animations", "shield mount", "spear grip", "all gait channels and timing", "relaxed rest hand on shield rim"],
+ "references": ["Original human-authored medieval-guard.zip geometry/textures, source inventory in parent", "Original Quaternius base anatomy and Sprint_Loop provenance; existing retarget is a correction checkpoint"],
+ "proof": ["matched run phase 0 front/side/quarter/back", "unobstructed whole arm before/after", "full 16-phase run and cyclic intermediate audit", "walk key poses and relaxed rest", "equipped game-camera loop"],
+ "review_status": "Pending author verdict; contact diagnostics are not proof of universal freedom; no atlas or install"
+}
