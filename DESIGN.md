@@ -373,3 +373,20 @@ have to be in the rider's hand. Hand contact is optional; future rein fittings
 may hang naturally while remaining clear of the horse. Preserve current R32 as
 the reviewed rest-idle checkpoint; no new geometry or game installation here.
 Other actions still require separate review and clearance checks.
+
+
+### Hoplite star shield reference - 2026-10-01
+
+Author: "This looks good, it's tilted in this snip I took, can you try to make
+a version of it where it's team colored?" Supplied Downloads/Screenshot
+2026-10-01 174839.png (SHA256
+b9fff301e7e01b4a9bf637e2e4b5c19f0732cb4f777b44b3ece346fc26f50a27).
+Reconstructed upright symmetric eight-point dark star with fixed gold scallops
+and outer stripe. Candidate field and darker border band follow team color;
+this division is an interpretation pending author appearance review.
+Material-only additional scene: art/hoplite/shield_icon_candidate/star_pattern_round1/.
+Review: art/hoplite/review/shield_star_team_2026-10-01/; red/blue, four body angles,
+eight native facings and preservation audit recorded. Original screenshot and
+all previous scenes retained. Prior look/motion and three emblem approvals kept.
+No approval inferred for the preceding crosses from the ambiguous opening phrase.
+No production atlas, runtime, random-selection or installation work in this change.

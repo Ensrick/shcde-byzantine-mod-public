@@ -1,0 +1,28 @@
+{
+  "request": "Make an upright team-colored shield version of the tilted star/scalloped-edge screenshot.",
+  "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "base_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "allowed": "Shield paint material slot 0 only: dark/faceted star, gold scallops and outer stripe, team field/border-band shade; local mask hook.",
+  "protected": "All existing geometry, UVs, weights, modifiers, mounts, rig/fingers, other materials and all animations. Five prior pattern scenes unchanged.",
+  "target": {
+    "object": "Byzantine_Left_Forearm_Shield",
+    "slot": 0,
+    "paint_faces": 384,
+    "paint_vertices": 432,
+    "uv_layer": "UVMap"
+  },
+  "patterns": [
+    "scalloped_star"
+  ],
+  "references": {
+    "scalloped_star": {
+      "path": "C:\\Users\\danjo\\Downloads\\Screenshot 2026-10-01 174839.png",
+      "sha256": "b9fff301e7e01b4a9bf637e2e4b5c19f0732cb4f777b44b3ece346fc26f50a27",
+      "usage": "User screenshot read as visual reference only, unchanged and not packed. Upright symmetric vector interpretation of a tilted low-resolution design; dark star/gold trim retained, formerly contrasting field/band both follow team color. Publisher/license not established here."
+    }
+  },
+  "field_tone_sha256": "3f9cde397ecee41ac0e0c308df3b5f286f83fd93bfde84861de8d6a84eb9c1c6",
+  "band_linear_multiplier": 0.47,
+  "geometry_frame": "Original physical X/Z shield frame, exact inherited UV affine relation. Screenshot perspective/tilt is not baked into vectors.",
+  "status": "New appearance pending author review"
+}

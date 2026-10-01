@@ -70,3 +70,20 @@ the obscuring sword/straps. Their appearances are pending review; Chi-Rho retain
 Flower/border and crescent/star approved with "excellent", 2026-10-01 (`e173da6`).
 [Two additional cross variants](patterns_round2/README.md) use images4.jpg and the
 Icon Bearer four-disc cross; new appearances pending. Earlier three retained.
+
+
+### Upright team-colored star shield - 2026-10-01
+
+Author supplies `Screenshot 2026-10-01 174839.png` and asks for a team-colored
+version of the tilted design. Additional material-only variant:
+`art/hoplite/shield_icon_candidate/star_pattern_round1/`, review at
+`art/hoplite/review/shield_star_team_2026-10-01/`.
+Upright symmetric dark eight-point star with gold scallops/outer stripe;
+field and darker border band both follow team color. This color split is the
+candidate interpretation and awaits appearance verdict. Original screenshot,
+shield geometry/UV/rig, all other materials and motion files unchanged.
+Red/blue close comparison, four full-body angles and all eight native facings
+inspected; fixed-color pixels differ by at most one RGB level across teams.
+Prior three motif approvals and look/motion approvals retained; both preceding
+cross variants remain pending until the author's ambiguous approval is clarified.
+Stable random selection and production sprite/runtime work remain separate.
