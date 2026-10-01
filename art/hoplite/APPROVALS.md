@@ -36,7 +36,7 @@ installed melee heights. The separate smoother/slower candidate is not covered.
 | Death back / arrow / forward | Individual motion verdicts not established in recovered evidence; review current versions. Smaller arrow appearance is already accepted. |
 | Celebrate | Current action review pending. |
 | Run integration | **Run round 2 art approved** (`4e8cd0f`): 900 ms cycle, right-hand target lowered 15 cm, spear 40 degrees forward from vertical. Old B3 jog stays rejected for excessive bounce. Runtime travel matching, gait switching and final atlas installation remain open. |
-| Collar patch | Author asks why a random patch sits in front of the collar. Identified as pre-existing `Byzantine_Mail_Gorget`, a separate front throat bib made by `shared_spearman/armor_module.py`. Helmet is approved; no collar geometry edit or verdict yet. |
+| Collar patch | Author, 2026-10-01: **"Remove it"**. Separate `Byzantine_Mail_Gorget` removed in `collar_removal_candidate/`; [matched preview](review/collar_removal_2026-10-01/changes.md). Approved helmet, beard, helmet mail and motions retained. Removal requested and completed; revised preview available for inspection. |
 | Ladder climb | Current action review pending; runtime integration separate. |
 | Ladder-destruction fall | Missing; must be authored before review. |
 
@@ -63,6 +63,6 @@ never be reported as loss of a prior greenlight. Latest steering: skip already
 approved actions and proceed to the next action without a confirmed individual
 greenlight. The author subsequently prioritized the jog, rejected its bounce,
 and accepted run round 2's slower cadence and lower carry. The optional black
-beard and convex fitted helmet are approved. The collar patch is the current
-appearance question; backward death follows in the motion queue. Digging and
+beard and convex fitted helmet are approved. The collar patch was removed as
+instructed; backward death follows in the motion queue. Digging and
 filling are accepted.

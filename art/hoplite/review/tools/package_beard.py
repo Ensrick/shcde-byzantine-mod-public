@@ -17,14 +17,14 @@ def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument('--frames', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
-    parser.add_argument('--kind', choices=('beard', 'helmet'), default='beard')
+    parser.add_argument('--kind', choices=('beard', 'helmet', 'collar'), default='beard')
     parser.add_argument('--candidate', type=Path)
     parser.add_argument('--before-label')
     parser.add_argument('--after-label')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
-    helmet = args.kind == 'helmet'
-    prefix = 'hoplite_helmet_shape' if helmet else 'hoplite_black_beard'
+    helmet = args.kind in ('helmet', 'collar')
+    prefix = 'hoplite_collar_removal' if args.kind == 'collar' else ('hoplite_helmet_shape' if helmet else 'hoplite_black_beard')
     before_label = args.before_label or ('Current helmet' if helmet else 'Clean-shaven')
     after_label = args.after_label or ('Slender conical crown' if helmet else 'Optional black beard')
     clips, receipts = {}, {}
@@ -128,7 +128,11 @@ def main():
         candidate = args.candidate.resolve()
     manifest = json.loads((candidate / 'manifest.json').read_text())
     audit = json.loads((candidate / 'audit.json').read_text())
-    if helmet:
+    if args.kind == 'collar':
+        assert audit['candidate_sha256'] == manifest['candidate_sha256']
+        assert audit['removed_object_absent'] and audit['remaining_objects_preserved'] and audit['reopened']
+        coverage = audit['coverage']
+    elif helmet:
         assert audit['candidate_sha256'] == manifest['candidate_sha256']
         assert len(audit['run_checks']) == 32
         assert all(row['beard_helmet_pairs'] == 0 for row in audit['run_checks'])
@@ -150,10 +154,13 @@ def main():
                    'art/hoplite/gear/beard_variant.py', 'art/hoplite/review/tools/atlas_clip.py',
                    'art/hoplite/review/tools/package_beard.py')},
                'coverage': coverage, 'status': 'appearance awaiting author verdict; no runtime mixture enabled'}
-    if helmet:
+    if args.kind == 'helmet':
         receipt['crown_recipe'] = manifest['helmet_shape']
+    elif args.kind == 'collar':
+        receipt['removed_object'] = manifest['removed_object']
     (args.out / 'review_receipt.json').write_text(json.dumps(receipt, indent=2), encoding='utf-8')
-    print('Verified', args.kind, 'review: 22 beauty/mask pairs, 5 comparison sheets, and saved-candidate 32-pose fit audit.')
+    proof = 'saved-model preservation audit' if args.kind == 'collar' else 'saved-candidate 32-pose fit audit'
+    print('Verified', args.kind, 'review: 22 beauty/mask pairs, 5 comparison sheets, and', proof+'.')
 
 
 if __name__ == '__main__':
