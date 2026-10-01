@@ -183,3 +183,10 @@ turns the wrist inward by 8 degrees, carrying the restored fist and bow together
 It preserves the shoulder/elbow and the neutral digit preset. Matched actual
 renders show the slight bow lean from three angles; idle shape verification
 remains distinct from pending action/equipment-clearance reviews.
+
+[R21](ARM_LOWER_R21.md) follows the author's request for more tilt and a lower
+arm. It lowers the left shoulder-to-hand chain 6 degrees while retaining elbow
+flexion, then turns the wrist so the bow leans 14 degrees inward, versus R20's
+8 degrees. The restored fist,
+existing bow mount, kit geometry and other body poses remain protected. Three
+matched static views precede further animation work or installation.

@@ -1,0 +1,2206 @@
+{
+  "operation": "Lower upper-arm chain 6 degrees; correct wrist so final bow leans 14 degrees inward versus R20 8 degrees; carry bow/string/reins; original fist remains fixed.",
+  "source_sha256": {
+    "art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art\\cataphract\\b3\\cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art\\border_rider\\br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art\\border_rider\\build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art\\border_rider\\build_idle_death.py": "93dbee5005e84c5fe5b75712ea80a3c99907ede9a2bf96240d895966ca15fd55",
+    "art\\border_rider_warrior\\render_review.py": "67832a376928bef64f897d40a7fcbe2644236f8a96dec053829e12dcbe2e5650",
+    "art\\border_rider_warrior\\warrior.py": "71ad652a2db59bcb98dfe8d7da5c5508b41e60e26dd40ea42f9035df7c78f2d5",
+    "art\\border_rider_warrior\\chi_rho_shield.py": "4e9e384dd3e87375640e80ca0361790940d72ffe9816b3c1a5f7f683a0eae5cc",
+    "art\\border_rider_warrior\\_source\\prepared\\warrior.blend": "90dc928a3df4ad4ee806d057ec406ea5067e4b70508a54601bfd5b6a93ece4c7",
+    "art\\border_rider\\data\\mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art\\border_rider\\candidates\\shared_mount\\review.py": "1bc6471fdd5cc5fd96b061aaabb994f1ed1eeb4c8b73730eac2bfb03fed97915",
+    "art\\border_rider\\candidates\\shared_mount\\idle_padded_r6.py": "e6cc44840c30f62fad6c50894a0c89ff753a5bbfdf3a51aea0541c905e62ecc4",
+    "art\\border_rider\\candidates\\shared_mount\\left_elbow_r7.py": "5547f0cb765f701d06f5bc59517612e60c609ab6bd10d5f6c2d4cdadd25a71a4",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_fit_r5.py": "bbc07f079f56ee8d6902745be997a08b76eb422de2ea11c8ad0789836c015503",
+    "art\\border_rider\\candidates\\shared_mount\\warrior_textures_r4.py": "cbe81eb6c121a3e6efaea095eb37b7c891eb31f3d4b3f3ad081c3ed1e0b1c6e8",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\horse\\horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_r8.py": "d5bf111c191368dfde4a76f420cc1d7b149ff9478b6aa7fc6ca0b881589736ab",
+    "art\\border_rider\\candidates\\shared_mount\\forearms_r9.py": "8dae9d7d24437e282044fb1df5d1becd5bf6686da30516eae4487b0925184ca3",
+    "art\\border_rider\\candidates\\shared_mount\\remove_left_case_r10.py": "5af5c75cc5a61210eb27c56d18128f048b2b3aa453ebb8ef8d8b7f33e7e18f24",
+    "art\\border_rider\\candidates\\shared_mount\\saddle_r11.py": "d4f2e388f223ff79aac61c0e07574f80ca84220252d1401f849af711bfa636e5",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_r12.py": "f094aaed92b69b510b91393dfe217fcd5ddf239bac1332731dc3062afcd7e4e1",
+    "art\\border_rider\\candidates\\shared_mount\\rest_all_angles_r13.py": "949620c398bba34ab1f0154f5056b1643deb0594e4fbf9b654352930f7f1f1b4",
+    "art\\horse\\horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art\\border_rider\\build_actions.py": "92486345edbcd0ad47d673fd89f413a9bd68bda47799e11c1fec1842df9c0b22",
+    "art\\border_rider\\render_private_frames.py": "b5715866a1a2c921d46311830763ed9566416ebf180972f4d37d83977549d3de",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\tools\\attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\sprites\\carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15",
+    "art\\border_rider\\candidates\\shared_mount\\bow_inward_r14.py": "814f5d99e6ece8cbd4c6fcacee65e42761e55a108b82cd6b66f3db6fc472780d",
+    "art\\border_rider\\candidates\\shared_mount\\arm_lower_r21.py": "9b68fcc733751bf8fb1973af2a738391dfe88c35adfb4805b9bd3a1119987b09",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_inward_r20.py": "1a559052248e91f297ff3398e9941989ade160e4ad5d74cc4613ad5afea3d156",
+    "art\\border_rider\\candidates\\shared_mount\\source_fist_r19.py": "58f44a1774eb9fa29f00f9e0675c04566215b9a52a10e2b330960deac3973f0a",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_inward_r20_receipt.json": "d17e48633c159a272ba0d5e3f0935e34c5459ec1e6f5b13c2a4e12279c5cd060"
+  },
+  "source_reference_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+  "protected_meshes": {
+    "BR_Bow": "aa0c842ee77fbdb3af680adb0694eb3380803103bf63070430d04623257603e1",
+    "Warrior_Bow_String": "4a21f69abb950cab529f3291d89423133eaf24725903a7787f07315dde046a00",
+    "BR_Quiver": "a5f3c13a741c2e3f4299bc132905aa8bcbf5b1f3810746043c34006e3a35498f",
+    "BR_Tack": "d832082fd2f9d19ec947c6b1e0584f650658abecbe5afbe1adef9be90333af7f",
+    "Warrior_Outfit": "cff5ac35e9a03fba8a4759ef97d6240304d9082a56a0b99c5a2dae1526e66a93",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "be8bfcffc5a76c1bb13bb3252d776bcbc7949cf29f1f236c935726b0e6f28c62",
+    "Male_Peasant_Arms": "eadf0493750f993744665646fd067c2a3d7bafc78a24997673fb8e2f46781ba5"
+  },
+  "checks": [
+    {
+      "phase": 1,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.584684705032274,
+      "wrist_down_mm": 29.236555099487305,
+      "elbow_down_mm": 6.577610969543457,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 5.997717380523682e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 44,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26966032385826
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.73277521133423
+      }
+    },
+    {
+      "phase": 2,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.486749183844399,
+      "wrist_down_mm": 28.99909019470215,
+      "elbow_down_mm": 6.370425224304199,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 7.972121238708496e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 149,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 152,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.28490048646927
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.74671897292137
+      }
+    },
+    {
+      "phase": 3,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.393480389406935,
+      "wrist_down_mm": 28.836727142333984,
+      "elbow_down_mm": 6.233096122741699,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 7.525086402893066e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 50,
+          "Warrior_Strips / Warrior_Mail": 43,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.29528659582138
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.75853559374809
+      }
+    },
+    {
+      "phase": 4,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.326955200664658,
+      "wrist_down_mm": 28.800487518310547,
+      "elbow_down_mm": 6.209731101989746,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 8.940696716308594e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 150,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 50,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.298572301864624
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.76592284440994
+      }
+    },
+    {
+      "phase": 5,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.29882079769973,
+      "wrist_down_mm": 28.901219367980957,
+      "elbow_down_mm": 6.308555603027344,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 9.313225746154785e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 149,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 50,
+          "Warrior_Strips / Warrior_Mail": 43,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.29173266887665
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.766742408275604
+      }
+    },
+    {
+      "phase": 6,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.308114123839179,
+      "wrist_down_mm": 29.10757064819336,
+      "elbow_down_mm": 6.500363349914551,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.780028343200684e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Shoulder / Warrior_Harness": 34,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 152,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.27930137515068
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.761754244565964
+      }
+    },
+    {
+      "phase": 7,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.396782785870638,
+      "wrist_down_mm": 29.35504913330078,
+      "elbow_down_mm": 6.718039512634277,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 1.0244548320770264e-06,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 17,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 149,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 44,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26391592621803
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.74902865290642
+      }
+    },
+    {
+      "phase": 8,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.5375529846646,
+      "wrist_down_mm": 29.56521511077881,
+      "elbow_down_mm": 6.892561912536621,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 8.121132850646973e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 23
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.252140283584595
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.73279383778572
+      }
+    },
+    {
+      "phase": 9,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.640653836412296,
+      "wrist_down_mm": 29.669642448425293,
+      "elbow_down_mm": 6.974339485168457,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 7.636845111846924e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Tunic / Warrior_Mail": 23,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 30
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.245963752269745
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.721327394247055
+      }
+    },
+    {
+      "phase": 10,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.682740608304268,
+      "wrist_down_mm": 29.63578701019287,
+      "elbow_down_mm": 6.9359540939331055,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 8.381903171539307e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 140,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Mail": 58,
+          "Warrior_Tunic / Warrior_Mail": 15,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Tunic / Warrior_Mail": 23,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 30
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.24740171432495
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.71697252988815
+      }
+    },
+    {
+      "phase": 11,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.659093639624038,
+      "wrist_down_mm": 29.47390079498291,
+      "elbow_down_mm": 6.788372993469238,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 1.1688098311424255e-06,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 16,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 149,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 23
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.256014585494995
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.72152855992317
+      }
+    },
+    {
+      "phase": 12,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.584684705032274,
+      "wrist_down_mm": 29.236555099487305,
+      "elbow_down_mm": 6.577610969543457,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 5.997717380523682e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 44,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26966032385826
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.73277521133423
+      }
+    },
+    {
+      "phase": 13,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.571480241819346,
+      "wrist_down_mm": 29.20055389404297,
+      "elbow_down_mm": 6.5460205078125,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.407499313354492e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 44,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.27186942100525
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.734745889902115
+      }
+    },
+    {
+      "phase": 14,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.535378423187597,
+      "wrist_down_mm": 29.101014137268066,
+      "elbow_down_mm": 6.458401679992676,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 7.7858567237854e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 34
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 152,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.2780385017395
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1677,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.739976197481155
+      }
+    },
+    {
+      "phase": 15,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.480672876804027,
+      "wrist_down_mm": 28.950929641723633,
+      "elbow_down_mm": 6.326436996459961,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 7.990747690200806e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 50,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.28756034374237
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.748045176267624
+      }
+    },
+    {
+      "phase": 16,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.411357555785798,
+      "wrist_down_mm": 28.7630558013916,
+      "elbow_down_mm": 6.161212921142578,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 5.62518835067749e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 143,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 30
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 150,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 50,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1677,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.30005496740341
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.75846481323242
+      }
+    },
+    {
+      "phase": 17,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.332491068986954,
+      "wrist_down_mm": 28.550267219543457,
+      "elbow_down_mm": 5.974292755126953,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 7.105991244316101e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 154,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Harness": 33,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.31491142511368
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.771369218826294
+      }
+    },
+    {
+      "phase": 18,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.248405463888574,
+      "wrist_down_mm": 28.325438499450684,
+      "elbow_down_mm": 5.776882171630859,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.435438990592957e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 48,
+          "Warrior_Shoulder / Warrior_Harness": 24,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.33188384771347
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.785126715898514
+      }
+    },
+    {
+      "phase": 19,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.163197146445372,
+      "wrist_down_mm": 28.100967407226562,
+      "elbow_down_mm": 5.579948425292969,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.109476089477539e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 141,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 38,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Strips / Warrior_Mail": 48,
+          "Warrior_Shoulder / Warrior_Harness": 24,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1675,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.349798768758774
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.79952868819237
+      }
+    },
+    {
+      "phase": 20,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.082429305736325,
+      "wrist_down_mm": 27.88984775543213,
+      "elbow_down_mm": 5.394697189331055,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 7.487833499908447e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 135,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 18
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Strips / Warrior_Mail": 48,
+          "Warrior_Shoulder / Warrior_Harness": 24,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.36819797754288
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.81418025493622
+      }
+    },
+    {
+      "phase": 21,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.010685852468157,
+      "wrist_down_mm": 27.704238891601562,
+      "elbow_down_mm": 5.232095718383789,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 9.98377799987793e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Harness": 23,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.384723365306854
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.82744973897934
+      }
+    },
+    {
+      "phase": 22,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 10.953226032301778,
+      "wrist_down_mm": 27.556419372558594,
+      "elbow_down_mm": 5.10251522064209,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 1.300126314163208e-06,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 139,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Shoulder / Warrior_Harness": 23,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.39837655425072
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.838163673877716
+      }
+    },
+    {
+      "phase": 23,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 10.914727671045002,
+      "wrist_down_mm": 27.458786964416504,
+      "elbow_down_mm": 5.01704216003418,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.221234798431396e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Shoulder / Warrior_Harness": 25,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.40805113315582
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.84572973847389
+      }
+    },
+    {
+      "phase": 24,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 10.900858118161644,
+      "wrist_down_mm": 27.423381805419922,
+      "elbow_down_mm": 4.986047744750977,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 1.2367963790893555e-06,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 137,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 27
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 146,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Shoulder / Warrior_Harness": 25,
+          "Warrior_Tunic / Warrior_Mail": 26
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.41145232319832
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.84801706671715
+      }
+    },
+    {
+      "phase": 25,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 10.931161106188052,
+      "wrist_down_mm": 27.500510215759277,
+      "elbow_down_mm": 5.0536394119262695,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.854534149169922e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Tunic / Warrior_Mail": 22,
+          "Warrior_Shoulder / Warrior_Harness": 28
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Shoulder / Warrior_Harness": 23,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.40395703911781
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.84260794520378
+      }
+    },
+    {
+      "phase": 26,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.010685852468157,
+      "wrist_down_mm": 27.704238891601562,
+      "elbow_down_mm": 5.232095718383789,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 9.98377799987793e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 136,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 35,
+          "Warrior_Shoulder / Warrior_Harness": 29,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Harness": 23,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.384723365306854
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.82744973897934
+      }
+    },
+    {
+      "phase": 27,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.122181860479445,
+      "wrist_down_mm": 27.993083000183105,
+      "elbow_down_mm": 5.485177040100098,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 5.327165126800537e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 138,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 53,
+          "Warrior_Strips / Warrior_Mail": 34,
+          "Warrior_Shoulder / Warrior_Harness": 30,
+          "Warrior_Tunic / Warrior_Mail": 21
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 49,
+          "Warrior_Strips / Warrior_Mail": 48,
+          "Warrior_Shoulder / Warrior_Harness": 24,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.35908219218254
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.80676320195198
+      }
+    },
+    {
+      "phase": 28,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.248405463888574,
+      "wrist_down_mm": 28.325438499450684,
+      "elbow_down_mm": 5.776882171630859,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.435438990592957e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 144,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 55,
+          "Warrior_Strips / Warrior_Mail": 39,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 19
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 147,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 48,
+          "Warrior_Shoulder / Warrior_Harness": 24,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.33188384771347
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.785126715898514
+      }
+    },
+    {
+      "phase": 29,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.37295737849834,
+      "wrist_down_mm": 28.65898609161377,
+      "elbow_down_mm": 6.069779396057129,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 8.456408977508545e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 142,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 29
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 50,
+          "Warrior_Strips / Warrior_Mail": 46,
+          "Warrior_Shoulder / Warrior_Harness": 31,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.30743104219437
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1680,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.76440665125847
+      }
+    },
+    {
+      "phase": 30,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.480467971128926,
+      "wrist_down_mm": 28.950929641723633,
+      "elbow_down_mm": 6.326436996459961,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 6.780028343200684e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 148,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 59,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 33
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 50,
+          "Warrior_Strips / Warrior_Mail": 45,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1678,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.28732192516327
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.74807497859001
+      }
+    },
+    {
+      "phase": 31,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.556021816180314,
+      "wrist_down_mm": 29.15799617767334,
+      "elbow_down_mm": 6.508469581604004,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 5.662441253662109e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 44,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.27473044395447
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.736999690532684
+      }
+    },
+    {
+      "phase": 32,
+      "arm_lower_deg": 6.0,
+      "wrist_correction_after_lowering_deg": 11.584684705032274,
+      "wrist_down_mm": 29.236555099487305,
+      "elbow_down_mm": 6.577610969543457,
+      "bow_axis_from_vertical_deg": 14.000000104994276,
+      "source_fist_max_error_m": 5.997717380523682e-07,
+      "arm_before": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / Warrior_Mail": 37,
+          "Warrior_Shoulder / Warrior_Mail": 57,
+          "Warrior_Tunic / Warrior_Mail": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "arm_after": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 151,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / Warrior_Mail": 51,
+          "Warrior_Strips / Warrior_Mail": 44,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / Warrior_Mail": 24
+        }
+      },
+      "contacts_before": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 43.26966032385826
+      },
+      "contacts_after": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 42.73277521133423
+      }
+    }
+  ],
+  "author_review": "pending",
+  "installed": false,
+  "mount": "R20/R19 socket retained; original fitting remains pending.",
+  "coverage": "32 mounted idle source-fist, non-arm preservation and sampled equipment/body contacts; three static Cycles views. Other actions and continuous contacts untested."
+}
