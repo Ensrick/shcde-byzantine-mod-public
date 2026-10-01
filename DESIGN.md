@@ -313,3 +313,11 @@ Original PNG packed unchanged at uniform physical scale; only shield paint
 material changes. Existing model and animation approvals remain in force.
 Appearance verdict, other supplied patterns and stable random selection remain
 open. This supersedes the ivory round 1 preview; no atlas/runtime deployment.
+
+### Border Rider R30 - simple horse harness (2026-10-01)
+Author requests a simple harness and reins based on the cleaner Downloads/images3.jpg
+reference and expects iterative careful fitting. Preserve R28 rest motion, original
+hands, horse/rider geometry and R29 team-cloth materials. Add fitted bridle, chest,
+rear and girth straps with small brass fittings and separate reins into the free
+right palm. First-pass 3D review only; no sprite export or deployment. Reference
+hash and current evidence/limits: art/border_rider/candidates/shared_mount/HORSE_HARNESS_R30.md.

@@ -234,3 +234,10 @@ Review pending; no installation.
 The author accepted R28 idle motion. [R29](TEAM_CLOTH_R29.md) adds opt-in team
 dye to padded torso and the patterned saddle blanket green field, preserving
 the cream/gold motif and texture. Material review pending; no installation.
+
+[R30](HORSE_HARNESS_R30.md) follows the cleaner downloaded horse reference with
+a fitted bridle, breast collar, rear/girth straps and small brass hardware.
+Separate sagged reins connect the bit to the existing free right-palm socket
+without moving the original hand. Five-angle fitting views, red/blue head
+close-ups and a native-timed close idle loop are ready. First-pass author review
+pending; rein routing and gait/contact/dynamics validation remain open. No install.
