@@ -83,5 +83,7 @@ paint candidate now uses the author's downloaded gold sign without stretching:
 [review](review/shield_chi_rho_round2_2026-10-01/changes.md). Original shield geometry,
 UVs, boss/rim/back and approved motion remain exact; gold emblem excluded from
 team tint, surrounding field team-colored. Original PNG packed unchanged.
-**Round 2 pattern appearance pending author review; ivory round 1 superseded.** Author will gather
+**Gold Chi-Rho round 2 APPROVED**, author "Good work, this will do", 2026-10-01;
+review/source commit `a67a16e`. Ivory round 1 superseded. Author supplies flower/border
+and crescent/eight-point-star references; new pattern appearance pending. Author will gather
 other random patterns. Stable per-entity selection/runtime remains separate.

@@ -61,3 +61,8 @@ scale. [Review](../review/shield_chi_rho_round2_2026-10-01/changes.md) includes
 red/blue and native-size proof. `patterns.json` now points to this candidate;
 the ivory scene and its recipes above remain historical round 1. Appearance
 awaits author verdict; existing look/motion approvals remain in force.
+
+Gold Chi-Rho round 2 subsequently approved: author "Good work, this will do",
+2026-10-01, `a67a16e`. [Two additional reference patterns](patterns_round1/README.md)
+recreate the supplied flower/border and crescent/eight-point-star designs without
+the obscuring sword/straps. Their appearances are pending review; Chi-Rho retained.

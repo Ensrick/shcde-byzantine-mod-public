@@ -1,0 +1,98 @@
+{
+  "flower_border": {
+    "object": "Hoplite_CC0_Black_Beard",
+    "variant": "black_beard",
+    "pattern": "flower_border",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+    "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+    "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shield_icon_candidate\\patterns_round1\\flower_border\\hoplite_flower_border.blend",
+    "candidate_sha256": "f251fad83abc02e5a8aa09ec4497c2adaae8ce8528f98a87f8ae2bf79e4dd7fd",
+    "protected_object_sha256": "fe1613adb2509e71cccf8f9943907ba7bc20459d93a64a74a1f18afcc8779c5b",
+    "shield_geometry_uv_sha256": "f6c4ba5195b64b3ef7b424d3c014ea5858d0e04fc954b6835e312d511b427ece",
+    "slot": {
+      "object": "Byzantine_Left_Forearm_Shield",
+      "index": 0,
+      "before": "team_colour",
+      "after": "Hoplite_Shield_Reference_Pattern",
+      "faces": 384,
+      "vertices": 432
+    },
+    "artwork_sha256": "92efc25eceb4be069624668a96fd89fbbb01820d438a602e4328a1d8f98ccca8",
+    "vector_sha256": "7ce5b468e76a8b22d20e247c7a04c1f3fa3da1a7b0144c6c33d1f8faa8c07ef5",
+    "actions": {
+      "run": {
+        "source": "run_candidate/round2/run.json",
+        "source_sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+        "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+        "candidate_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "action": "Hoplite_Run_Phases",
+        "render_source": "../medieval_guard_candidate/round3/run.json"
+      },
+      "walk": {
+        "source": "b3/walk.json",
+        "source_sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+        "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\walk.json",
+        "candidate_sha256": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+        "action": "Hoplite_B3_Walk_Phases",
+        "render_source": "../medieval_guard_candidate/round3/walk.json"
+      },
+      "rest": {
+        "source": "b6_rest_relaxed/D3/rest.json",
+        "source_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\rest.json",
+        "candidate_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "render_source": "../medieval_guard_candidate/round3/rest.json"
+      }
+    },
+    "status": "paint appearance pending review; approved Chi-Rho unchanged"
+  },
+  "crescent_star": {
+    "object": "Hoplite_CC0_Black_Beard",
+    "variant": "black_beard",
+    "pattern": "crescent_star",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+    "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+    "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\shield_icon_candidate\\patterns_round1\\crescent_star\\hoplite_crescent_star.blend",
+    "candidate_sha256": "a364b451e976e2a5712bfb68c0940ae43f46240f8be61e89d8dadc8d16a0a08b",
+    "protected_object_sha256": "fe1613adb2509e71cccf8f9943907ba7bc20459d93a64a74a1f18afcc8779c5b",
+    "shield_geometry_uv_sha256": "f6c4ba5195b64b3ef7b424d3c014ea5858d0e04fc954b6835e312d511b427ece",
+    "slot": {
+      "object": "Byzantine_Left_Forearm_Shield",
+      "index": 0,
+      "before": "team_colour",
+      "after": "Hoplite_Shield_Reference_Pattern",
+      "faces": 384,
+      "vertices": 432
+    },
+    "artwork_sha256": "4cc53d83e8e5bf12050f8c92462ca26a457ffe726978ab37ea1c088593aef986",
+    "vector_sha256": "9fbfca27bd856742f8534e1536985ffec1c2ad0d5c4c6e87d30137765b905a9d",
+    "actions": {
+      "run": {
+        "source": "run_candidate/round2/run.json",
+        "source_sha256": "845b229267807403099ad916eb2888da183f0916ddcfde59185ba88e78f24720",
+        "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\run.json",
+        "candidate_sha256": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+        "action": "Hoplite_Run_Phases",
+        "render_source": "../medieval_guard_candidate/round3/run.json"
+      },
+      "walk": {
+        "source": "b3/walk.json",
+        "source_sha256": "ce801fecb05607a9774e4bdcdd87c0dc49c17d68dff7ebe5df9df0d904165ba8",
+        "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\walk.json",
+        "candidate_sha256": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+        "action": "Hoplite_B3_Walk_Phases",
+        "render_source": "../medieval_guard_candidate/round3/walk.json"
+      },
+      "rest": {
+        "source": "b6_rest_relaxed/D3/rest.json",
+        "source_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\medieval_guard_candidate\\round3\\rest.json",
+        "candidate_sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+        "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+        "render_source": "../medieval_guard_candidate/round3/rest.json"
+      }
+    },
+    "status": "paint appearance pending review; approved Chi-Rho unchanged"
+  }
+}

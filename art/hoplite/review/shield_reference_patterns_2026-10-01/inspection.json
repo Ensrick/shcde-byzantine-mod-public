@@ -1,0 +1,58 @@
+{
+  "inspected": [
+    {
+      "file": "comparison.png",
+      "sha256": "d672e0df70b1e7d8b7bc4a7ce6034bcef5031ed0c659387e677fc35a2b7d5050"
+    },
+    {
+      "file": "crescent_star_blue.png",
+      "sha256": "b39c1b208de94461ad64294ade2a092c1bdc9eea048cd74a9f9df1dca4d586ce"
+    },
+    {
+      "file": "crescent_star_red.png",
+      "sha256": "5d2e3e56cfc41068c862815fe9f7de985a915e797991e33dc0ba8c57d1a15221"
+    },
+    {
+      "file": "flower_border_blue.png",
+      "sha256": "7d9d28a79c724c423bf66c6db538a7411ce520b01329d7e1c095bf9309e4bec2"
+    },
+    {
+      "file": "flower_border_red.png",
+      "sha256": "98eee77b4ee5f993d3e49f1ab0b3c2d24649b527e3ca4953022111953491e4b6"
+    },
+    {
+      "file": "native_facings_crescent_star.png",
+      "sha256": "801397921366ec19529fd816f2d2f1703299bb48997230057c2f90ea22765029"
+    },
+    {
+      "file": "native_facings_flower_border.png",
+      "sha256": "858cd5c6f4f6e0b2ae6ef75a02f43c76474b1a2b49ff0c265d2294eebbd313c7"
+    },
+    {
+      "file": "native_shields.png",
+      "sha256": "861f390b372f4b2ab7e55b9f04cf134a1cbc8806c86151eec91e7e693fc05347"
+    },
+    {
+      "file": "patterns.png",
+      "sha256": "144dad424c88025a8145dca47d1c5013bfd81c9224e91e4e38e79b2d47a765dd"
+    },
+    {
+      "file": "selection_proof.png",
+      "sha256": "79b18f28878b3836a2eb7ee7c1a648a0280d3fbf2a05ffb7b2bdbcda5dd72582"
+    },
+    {
+      "file": "teams.png",
+      "sha256": "ff4a4e83b18a6700e5a2b3fab999f9570e847ee9550bdbcf63e12c167ace2208"
+    },
+    {
+      "file": "turnaround_crescent_star.png",
+      "sha256": "5213c44777ff6c2a1caee47380f37e41ba41c25537483898dd4b1fce4b19a79a"
+    },
+    {
+      "file": "turnaround_flower_border.png",
+      "sha256": "5393d10140aa708465360117b227d463f0ba644f6f9dd15c5823bd59b8e9f2c0"
+    }
+  ],
+  "verdict": "Both new patterns retain reference colors across red/blue and surrounding field changes with team tint. Flower petals/border and upward crescent/eight-point-star readable at native scale; full figure front/quarter/side/back and eight facings inspected. Source photo occulted details reconstructed from symmetry, not exact extraction. Reused nonempty shield paint-face proof reopened. Gold Chi-Rho approval retained; new pattern appearances pending author review.",
+  "coverage": "Two independent fresh saved-scene preservation audits; same atlas lighting/material flags, one approved rest pose. No geometry/motion changes, so no new collision or animation audit. No production atlas, runtime or installation validation."
+}

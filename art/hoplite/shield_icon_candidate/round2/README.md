@@ -45,3 +45,6 @@ manifest's plain source with `--python build.py`, then fresh `audit.py`; run
 bundled Python/Pillow. Paths should be repo-relative as in `render.ps1`.
 Receipt records base/config/action/helper/frame/output hashes. Earlier ivory
 round 1 remains immutable history; parent `patterns.json` now selects round 2.
+
+Author approval: "Good work, this will do", 2026-10-01, source/review `a67a16e`.
+Gold Chi-Rho appearance accepted; later flower/crescent variants are separate.

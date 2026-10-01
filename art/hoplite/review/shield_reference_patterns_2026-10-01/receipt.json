@@ -1,0 +1,311 @@
+{
+  "status": "Chi-Rho approved; new reference-pattern appearances pending. Material-only, no motion changes or runtime/install.",
+  "reference_photos": {
+    "flower_border": {
+      "path": "C:\\Users\\danjo\\Downloads\\10th-century-byzantine-galovo-spathion-and-shield-v0-9x3d98qfdohc1.webp",
+      "sha256": "8deab9096c8bdf84e3be0781ef2293c6c05267355428076b028e1076b98f81a1",
+      "usage": "Visual reference only; source photo unchanged and not packed into scene. Sword/straps omitted; obscured motif inferred from symmetry. Publisher/license not established; vectors are local reconstructions."
+    },
+    "crescent_star": {
+      "path": "C:\\Users\\danjo\\Downloads\\5za306a5cri61.jpg",
+      "sha256": "c70da9bea343961939ea1c5e08ae267ecfc4931e6efd4601314e7ea6436efd14",
+      "usage": "Visual reference only; source photo unchanged and not packed into scene. Sword/straps omitted; obscured motif inferred from symmetry. Publisher/license not established; vectors are local reconstructions."
+    }
+  },
+  "patterns": {
+    "flower_border": {
+      "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+      "candidate_sha256": "f251fad83abc02e5a8aa09ec4497c2adaae8ce8528f98a87f8ae2bf79e4dd7fd",
+      "artwork_sha256": "92efc25eceb4be069624668a96fd89fbbb01820d438a602e4328a1d8f98ccca8",
+      "vector_sha256": "7ce5b468e76a8b22d20e247c7a04c1f3fa3da1a7b0144c6c33d1f8faa8c07ef5"
+    },
+    "crescent_star": {
+      "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+      "candidate_sha256": "a364b451e976e2a5712bfb68c0940ae43f46240f8be61e89d8dadc8d16a0a08b",
+      "artwork_sha256": "4cc53d83e8e5bf12050f8c92462ca26a457ffe726978ab37ea1c088593aef986",
+      "vector_sha256": "9fbfca27bd856742f8534e1536985ffec1c2ad0d5c4c6e87d30137765b905a9d"
+    }
+  },
+  "inputs": {
+    "flower_border": {
+      "detail": {
+        "clip_sha256": "9eb4f636cade8b8e6324c8823393c5e2e1b0a7f8540f2cb8883faf58e0b38e90",
+        "source": {
+          "source": "../medieval_guard_candidate/round3/rest.json",
+          "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+          "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+          "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+          "px_per_m_builder": 57.37,
+          "grip_height_m": 1.15494585,
+          "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+        },
+        "facings": [
+          3
+        ],
+        "frames": {
+          "p22_f3.png": "ec4f1a8dcfc3f2d1bd0da98334abf527694fe43bcd3a53beb34b3ea9869f873d",
+          "p22_f3_raw_m.png": "b4fb582795307a05a3142b455b57e5f502cc9e62e093f2f1b4a20b8181cb37be"
+        }
+      },
+      "turn": {
+        "clip_sha256": "47eaec0c6fbc61d6daf1dd5d76d2e4aedede91d5c1b268f409319d3dec81d0b0",
+        "source": {
+          "source": "../medieval_guard_candidate/round3/rest.json",
+          "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+          "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+          "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+          "px_per_m_builder": 57.37,
+          "grip_height_m": 1.15494585,
+          "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+        },
+        "facings": [
+          3,
+          2,
+          5,
+          7
+        ],
+        "frames": {
+          "p22_f3.png": "92722460db2802a56c7f5c9eda22521cf29d90b17460d09e27c52a57ae046535",
+          "p22_f3_raw_m.png": "dc4ad7d50cb0e28c836df6203a4288d298b26a0081b36d3483dbd94a2fa372ff",
+          "p22_f2.png": "2bb68c9f4a74d23249b004738d2b0d340a20c84959d796e5ecd3998fea716919",
+          "p22_f2_raw_m.png": "533aa5c8c629710d174e1af1b977a2a680b7aa2e03d7c6df92c16954af18b58e",
+          "p22_f5.png": "87660cdfe8dbb3a5e117e7d9986fde3f890efdf30204d000c3baace987e7b87a",
+          "p22_f5_raw_m.png": "8a77734fea754bd61b51658d614230069c53889ca567ac51f7baaaa324250904",
+          "p22_f7.png": "9279a36a4cc086a927c8fdb1c75f04355c45b61ffd79afaa82a3c626c0adb333",
+          "p22_f7_raw_m.png": "2842e9e8101d2b6ce66b79e1263b004922c6ebe9d71addd1b24c94be3e3c8f6e"
+        }
+      },
+      "native": {
+        "clip_sha256": "cb537edff013de5204a25012e997010d3f61bfbe41bb78b5e970d21bf4f6d782",
+        "source": {
+          "source": "../medieval_guard_candidate/round3/rest.json",
+          "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+          "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+          "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+          "px_per_m_builder": 57.37,
+          "grip_height_m": 1.15494585,
+          "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+        },
+        "facings": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "frames": {
+          "p22_f0.png": "9be8b25e9898fd5a3d8d4d28b92f80f798dfa721358d6a47d14ced345c74e975",
+          "p22_f0_raw_m.png": "5dec5a43a6f3c0fba09d64f0b190931940f7addbe99f28113587c69e0bf1b53b",
+          "p22_f1.png": "154cd79c92aa648dbe105d3f2491dec7cd250088b00e0f1baff080261dc42f93",
+          "p22_f1_raw_m.png": "1d5c67fa27c3a6bd7ba2e049274d49507e7c332c62caa4bc0b1fba043b8dbd31",
+          "p22_f2.png": "ca44d0ebacdd82307a1d722a61cb9c70a6b89e7d3e439bb4e37d0544b8d9d68d",
+          "p22_f2_raw_m.png": "bd46c240d4efd240a26bbfc16bf2526798104cbbf74ed4c1b8e3d31a8862dae6",
+          "p22_f3.png": "663017ea3b64fd91f51298f82d39de34727bdc6d94b0b5b2aa295c6f7cd936d9",
+          "p22_f3_raw_m.png": "3a3a7f356beda4295e39f6e4cca686b0005b66a632bcfa5568dbae47d834d383",
+          "p22_f4.png": "15f80208ac4ca9d20aaf6e88bc75f725bdac987fec14022cf477998f14ca654c",
+          "p22_f4_raw_m.png": "989208d708eda10ae304ff9a0b13b09f4bc9735121e696ac9cf6bb9a8ed68273",
+          "p22_f5.png": "c9c988c0e9107ab863e6fc8fba2b7a1cc6f3db8fed035c2bff79f5e63f986d22",
+          "p22_f5_raw_m.png": "34bd3a33134e5c1761110d031dce83a3c373a79fe9a3eb743ca505d68bc96cc3",
+          "p22_f6.png": "506822ae376bfce4ad086f25a39fe1a5638f13a89e3560037937bdf9e1cdf6a5",
+          "p22_f6_raw_m.png": "6a36c7834ef60d0d3099a3e64518a5f12454eec17bd6027865adb2faef0b57f6",
+          "p22_f7.png": "89e3c1a2b45d5e4276de146a11a27120688b259a3e54689fcdbf81a8ac145274",
+          "p22_f7_raw_m.png": "81ba452d395222bc46e0f7fe260715919b6eef64e8102fa9a3350fc8583fbfad"
+        }
+      }
+    },
+    "crescent_star": {
+      "detail": {
+        "clip_sha256": "5f952e25643f4138c66174d39720c7fdf4030ef2c1bc2e9123b57b62d010e1fb",
+        "source": {
+          "source": "../medieval_guard_candidate/round3/rest.json",
+          "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+          "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+          "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+          "px_per_m_builder": 57.37,
+          "grip_height_m": 1.15494585,
+          "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+        },
+        "facings": [
+          3
+        ],
+        "frames": {
+          "p22_f3.png": "4f9d0daf7b421cbce2011bdd5d8cf7a9a887623be90380b40546545ba4477403",
+          "p22_f3_raw_m.png": "81b2539d90c1499ae48e905f07804c3c28f7d8b713af82bd6ae889d2030ca97d"
+        }
+      },
+      "turn": {
+        "clip_sha256": "8fdc8942179d757e5650528a3a3b5969ba59d8b857ee8569a4b977c8a07c9992",
+        "source": {
+          "source": "../medieval_guard_candidate/round3/rest.json",
+          "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+          "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+          "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+          "px_per_m_builder": 57.37,
+          "grip_height_m": 1.15494585,
+          "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+        },
+        "facings": [
+          3,
+          2,
+          5,
+          7
+        ],
+        "frames": {
+          "p22_f3.png": "4a3abe0536d3304ddacbcdad85492d23f691e23c7d253d377f9d9da86d5b7080",
+          "p22_f3_raw_m.png": "aae1d0e46c5488fd89e7526843d82586a52fbe6cf5230f060e3ca340e2d33bed",
+          "p22_f2.png": "641c4f09966db446404a72411504dc4c5e08a45b46779d53c052991edf60c870",
+          "p22_f2_raw_m.png": "4f11526273a8e3ab87040b76ac9e8f496aee65537f25b33a92580e6384ad261e",
+          "p22_f5.png": "49379d778203095a36701b3915ee6c704c8a5d58531e2b5d067ed6f16edf2106",
+          "p22_f5_raw_m.png": "c09d56c5f1e29de4634f89bdef8e69fccaeb829b6437af108757c961a0332ce4",
+          "p22_f7.png": "e3a12357728b2d858ef5aca26792f73961ec658c7a8e78f7559dd9a0f7d5e5f0",
+          "p22_f7_raw_m.png": "503ca4e7486af0a7b97b706f25e5ff97b0350951b9ecbb3dd82683dd12ed51b9"
+        }
+      },
+      "native": {
+        "clip_sha256": "8ccbce8b8f797cdbcbcda161d8f22c6d4e3d658b3ebb0470710d1a0ea02f2704",
+        "source": {
+          "source": "../medieval_guard_candidate/round3/rest.json",
+          "action": "Hoplite_B6_Rest_Relaxed_D3_Phases",
+          "sha256": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+          "base": "Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+          "px_per_m_builder": 57.37,
+          "grip_height_m": 1.15494585,
+          "grip_file": "art/hoplite/actions/grip/power_grip_hand_local_b3.json"
+        },
+        "facings": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "frames": {
+          "p22_f0.png": "b01f3dd471d4a35a14b9b482ed1ddeebed91fce7316f912ab78fbe195798841d",
+          "p22_f0_raw_m.png": "c6597e33725bfc4f0afb82d745a2e20f6b8f01702bba7d1c6230b0634afc302b",
+          "p22_f1.png": "402aea62bce0eaafad570e0d6d3b0febb17a6af69d9680417e35c38a925a4f23",
+          "p22_f1_raw_m.png": "088a7ef498dd1913a4f69f9eb6376c2d8c5311dee2a47d3faad4f90b65e0ae11",
+          "p22_f2.png": "5d5b92d772de86858d778713520facb1536024a940870b560de854e9c1c37448",
+          "p22_f2_raw_m.png": "3dae89bcf438cd40ba1c394909ca15b3817a6fd8f168cc3d2f532aef6e8ca562",
+          "p22_f3.png": "47cb1ca78b8cdc05b5502af81db9db9d6e5b7a508af88bdd6f839242216699b7",
+          "p22_f3_raw_m.png": "9d2d9caf408fdc2f2b5ace33e86d6250a1fc0045371119cd1067ffe36e5cb03d",
+          "p22_f4.png": "df303b81c7688c9a4061740d9fdcbc7d2df76c87589f5533fef42d0e1b8130bb",
+          "p22_f4_raw_m.png": "b09227b47ffdcc2b6469343434902f42353e95cccea1af396d763c9837d9ba98",
+          "p22_f5.png": "48011ae472b2d94d8964778a5085ffc4c33f9adef29c1008610796d551593d70",
+          "p22_f5_raw_m.png": "ea8f5f0e7e214d81547209484688cc826ed94fff5d256f042f3334c797f6b3ab",
+          "p22_f6.png": "cfa6a2359e5a1c5d924e51c16df70bf8855ebd232a656fe1aed066b3c2c06629",
+          "p22_f6_raw_m.png": "3fd265ec9799959bf207e768682c55e37eaa8e11e5c5f22d45e395a15d8aa01d",
+          "p22_f7.png": "d4f11eae91a9df7b19481e31c82224e184d6e3787d739543c30de59ab0af6fd7",
+          "p22_f7_raw_m.png": "4493b53c2bfce1fa26e9ee48afeb8b18f49f00c6d5cb1a0244fce5b710dcdd8e"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "comparison.png": {
+      "sha256": "d672e0df70b1e7d8b7bc4a7ce6034bcef5031ed0c659387e677fc35a2b7d5050",
+      "bytes": 230164
+    },
+    "crescent_star_blue.png": {
+      "sha256": "b39c1b208de94461ad64294ade2a092c1bdc9eea048cd74a9f9df1dca4d586ce",
+      "bytes": 400925
+    },
+    "crescent_star_red.png": {
+      "sha256": "5d2e3e56cfc41068c862815fe9f7de985a915e797991e33dc0ba8c57d1a15221",
+      "bytes": 398903
+    },
+    "flower_border_blue.png": {
+      "sha256": "7d9d28a79c724c423bf66c6db538a7411ce520b01329d7e1c095bf9309e4bec2",
+      "bytes": 418753
+    },
+    "flower_border_red.png": {
+      "sha256": "98eee77b4ee5f993d3e49f1ab0b3c2d24649b527e3ca4953022111953491e4b6",
+      "bytes": 415925
+    },
+    "native_facings_crescent_star.png": {
+      "sha256": "801397921366ec19529fd816f2d2f1703299bb48997230057c2f90ea22765029",
+      "bytes": 119526
+    },
+    "native_facings_flower_border.png": {
+      "sha256": "858cd5c6f4f6e0b2ae6ef75a02f43c76474b1a2b49ff0c265d2294eebbd313c7",
+      "bytes": 119880
+    },
+    "native_shields.png": {
+      "sha256": "861f390b372f4b2ab7e55b9f04cf134a1cbc8806c86151eec91e7e693fc05347",
+      "bytes": 45062
+    },
+    "patterns.png": {
+      "sha256": "144dad424c88025a8145dca47d1c5013bfd81c9224e91e4e38e79b2d47a765dd",
+      "bytes": 304345
+    },
+    "selection_proof.png": {
+      "sha256": "79b18f28878b3836a2eb7ee7c1a648a0280d3fbf2a05ffb7b2bdbcda5dd72582",
+      "bytes": 85214
+    },
+    "teams.png": {
+      "sha256": "ff4a4e83b18a6700e5a2b3fab999f9570e847ee9550bdbcf63e12c167ace2208",
+      "bytes": 275022
+    },
+    "turnaround_crescent_star.png": {
+      "sha256": "5213c44777ff6c2a1caee47380f37e41ba41c25537483898dd4b1fce4b19a79a",
+      "bytes": 307719
+    },
+    "turnaround_flower_border.png": {
+      "sha256": "5393d10140aa708465360117b227d463f0ba644f6f9dd15c5823bd59b8e9f2c0",
+      "bytes": 309784
+    }
+  },
+  "reused_approved_media": {
+    "chi_rho_detail_sha256": "e58d09b32c1471589125169b688194330768d84e62828f7b79f58d8182d0d35e",
+    "plain_before_sha256": "3e3fa94bbeb39fcce20bc35e6e7e3b2cabfd927f86923d6b612b6e8d165a6eb6",
+    "plain_mask_sha256": "ff54e9e78536b10fb34936de5204410bc5ac874cbfe8d51137e2f5b7f9aa1b5a",
+    "source_receipt_sha256": "a344a9fe99b405cf782299d151a38d609fff4e3c4b2beb0f0463d04062b7b721",
+    "scope": "Same approved plain geometry/rest phase22/detail camera/lighting; prior immutable review frames reused."
+  },
+  "selection_proof_source_sha256": "79b18f28878b3836a2eb7ee7c1a648a0280d3fbf2a05ffb7b2bdbcda5dd72582",
+  "pixel_checks": {
+    "flower_border": {
+      "nonteam_shield_pixels": 88606,
+      "team_field_pixels": 102348,
+      "red_blue_nonteam_max_channel_delta": 1,
+      "field_mean_red_blue_delta": 142.0392777582366,
+      "scope": "Nonteam shield includes painted motif/border plus boss/rim; interior-only numerical test, anti-aliased boundaries omitted. Pattern visually inspected separately."
+    },
+    "crescent_star": {
+      "nonteam_shield_pixels": 79889,
+      "team_field_pixels": 107991,
+      "red_blue_nonteam_max_channel_delta": 1,
+      "field_mean_red_blue_delta": 142.34419534961248,
+      "scope": "Nonteam shield includes painted motif/border plus boss/rim; interior-only numerical test, anti-aliased boundaries omitted. Pattern visually inspected separately."
+    }
+  },
+  "recipes": {
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\prepare.py": "43e7eb6ab38b31dc505eab85a7e3e42607bd561b6a6bcea66056431dce84773f",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\build.py": "ebc2a3c38144bc9b42e2060e129687c9c08e774dc622a917a56d2b6e7abc2e54",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\audit.py": "0707a51421a75be806d8b9a7f21b57404b487a1abc5f1a113a37e3fcc2db0312",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\decal.py": "e9840512bb4659dab67667ea7d0e2e3c34f7764434c7453b64d424d5ea0e3db1",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\edit_contract.json": "f0a19d0d49cc1adac70853d535b45396fdfc044545e7066dfba9280b90b0162a",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\manifest.json": "f5a1f7765fdb500ae0762f6585cd520dd8326e9006da5b05281c073f3908e9a8",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\render_clip.py": "d27b36ea24c167185a60c7e1a350867686edab96f9c0813d6e2ac10ad8fa5022",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\render.ps1": "0d158b809e1864c410e129e1ca749bf2840585f66ab4debea91ba73166a31062",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\package.py": "c81184c94a5dbc2a08fb1016f790848f9e6457121f405a83166ae8ab47703fd4",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\sprite_config.candidate.json": "3fe67bbafd5cf09bd094c1b201c21242643893ae0f21026d3d1fb80ba5e7a173",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\flower_border.svg": "7ce5b468e76a8b22d20e247c7a04c1f3fa3da1a7b0144c6c33d1f8faa8c07ef5",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\flower_border.png": "92efc25eceb4be069624668a96fd89fbbb01820d438a602e4328a1d8f98ccca8",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\crescent_star.svg": "9fbfca27bd856742f8534e1536985ffec1c2ad0d5c4c6e87d30137765b905a9d",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\crescent_star.png": "4cc53d83e8e5bf12050f8c92462ca26a457ffe726978ab37ea1c088593aef986",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\flower_border\\manifest.json": "5d6f3a0299a74671e9519a16638287dcc1f42b0b692e36fc4de7027ac491f932",
+    "art\\hoplite\\shield_icon_candidate\\patterns_round1\\crescent_star\\manifest.json": "cfe643c1781262260e1150a9f0a47b9c78302c9b7fbc91a30acb365e3151392c",
+    "art\\hoplite\\review\\tools\\atlas_clip.py": "c35e54dcb0a63db0e14cfa1d85792ca92577bd8316c51b5d9ef642a69ff98e35",
+    "art\\hoplite\\review\\tools\\atlas_gif.py": "90abf2ac2632d64d7e6b4c28b82a57e9f11b18180227db75f34ead68b4db011e",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\gear\\helmet_metal.py": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+    "art\\hoplite\\gear\\beard_variant.py": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a"
+  }
+}

@@ -321,3 +321,17 @@ hands, horse/rider geometry and R29 team-cloth materials. Add fitted bridle, che
 rear and girth straps with small brass fittings and separate reins into the free
 right palm. First-pass 3D review only; no sprite export or deployment. Reference
 hash and current evidence/limits: art/border_rider/candidates/shared_mount/HORSE_HARNESS_R30.md.
+
+
+## Hoplite Chi-Rho approval and supplied shield references - 2026-10-01
+
+Author: "Good work, this will do." Gold Chi-Rho round 2 (`a67a16e`) approved;
+retain its gold sign, original proportions and team-colored field.
+Author supplies tear-drop shield photos "slightly obscured by a spatha" showing
+"a flower pattern and a border and one with a crescent and star" for shield variety.
+Additional material-only candidates use these references on the current shield;
+obscured parts reconstructed from symmetry. New appearances remain pending,
+including pale flower/border and ivory crescent/eight-point star with navy border.
+Review: art/hoplite/review/shield_reference_patterns_2026-10-01/.
+Current geometry, rig and motion approvals retained. Stable per-unit random
+selection and final atlas/runtime integration remain separate.

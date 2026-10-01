@@ -1,0 +1,31 @@
+{
+  "request": "Additional flower/border and crescent/eight-point-star shield patterns from user references, sword removed from reconstructed designs; Chi-Rho approved.",
+  "base": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "base_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "allowed": "Shield paint material slot 0 only; new vector art, shader and local render mask hook.",
+  "protected": "All geometry, UVs, rigs/fingers, weights, transforms/mounts, other materials and all animations. Approved Chi-Rho scene frozen.",
+  "target": {
+    "object": "Byzantine_Left_Forearm_Shield",
+    "slot": 0,
+    "paint_faces": 384,
+    "paint_vertices": 432,
+    "uv_layer": "UVMap"
+  },
+  "references": {
+    "flower_border": {
+      "path": "C:\\Users\\danjo\\Downloads\\10th-century-byzantine-galovo-spathion-and-shield-v0-9x3d98qfdohc1.webp",
+      "sha256": "8deab9096c8bdf84e3be0781ef2293c6c05267355428076b028e1076b98f81a1",
+      "usage": "Visual reference only; source photo unchanged and not packed into scene. Sword/straps omitted; obscured motif inferred from symmetry. Publisher/license not established; vectors are local reconstructions."
+    },
+    "crescent_star": {
+      "path": "C:\\Users\\danjo\\Downloads\\5za306a5cri61.jpg",
+      "sha256": "c70da9bea343961939ea1c5e08ae267ecfc4931e6efd4601314e7ea6436efd14",
+      "usage": "Visual reference only; source photo unchanged and not packed into scene. Sword/straps omitted; obscured motif inferred from symmetry. Publisher/license not established; vectors are local reconstructions."
+    }
+  },
+  "patterns": [
+    "flower_border",
+    "crescent_star"
+  ],
+  "status": "new patterns pending appearance review"
+}

@@ -11,9 +11,24 @@
       "scene": "round2/hoplite_chi_rho.blend",
       "source_icon": "packed original Red_Chi_Rho_sign.png (user download)",
       "source_icon_sha256": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1",
-      "canvas_metres": [0.7, 0.7],
+      "canvas_metres": [
+        0.7,
+        0.7
+      ],
       "appearance": "original gold sign, uniform physical scale, surrounding field team-colored",
-      "status": "round 2 appearance pending author review; supersedes ivory round 1"
+      "status": "APPROVED: author Good work, this will do; 2026-10-01, a67a16e"
+    },
+    {
+      "id": "flower_border",
+      "scene": "patterns_round1/flower_border/hoplite_flower_border.blend",
+      "source": "user photo reference; locally reconstructed SVG without spatha/straps",
+      "status": "new appearance pending author review; team field retained"
+    },
+    {
+      "id": "crescent_star",
+      "scene": "patterns_round1/crescent_star/hoplite_crescent_star.blend",
+      "source": "user photo reference; locally reconstructed SVG without spatha/straps",
+      "status": "new appearance pending author review; team field retained"
     }
   ],
   "selection_policy": "Future stable choice per Hoplite; retain through actions/save/load; independent of beard variety. No runtime randomization implemented here.",
