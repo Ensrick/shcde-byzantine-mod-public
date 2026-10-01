@@ -89,3 +89,8 @@ UVs, patterned team-colored cloth and black beard. No production atlas changed.
 [R5 quiver correction](QUIVER_R5.md) shortens and lowers the right-hip quiver,
 aligning it with the thigh while preserving arrows, textures and the rider pose.
 This is a separate review; retrieval, riding and suspension fittings remain pending.
+
+[R6 resting-arm and padded-armor review](IDLE_PADDED_R6.md) keeps the accepted
+shorter quiver and hand shape, moves the right arm outward/forward, and replaces
+the mail/bracer shaders with matte brown fabric. The helmet is preserved. Review
+stills and a two-angle idle loop precede sprite export; no installation yet.
