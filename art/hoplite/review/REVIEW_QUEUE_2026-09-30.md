@@ -26,7 +26,10 @@ removed as instructed, 2026-10-01; current assembled look is
 of trying `medieval-guard.zip` torso, shoulder armor, belt and skirt.
 Current fitting: `../medieval_guard_candidate/`; first-look package
 `medieval_guard_round1_2026-10-01/`, awaiting an appearance verdict. Existing
-motions are unchanged and retain their greenlights. Backward death follows in
+motions are unchanged and retain their greenlights. Latest fitting package is
+`medieval_guard_round2_2026-10-01/`: roomier rigid torso, reseated shoulders,
+original skirt and shorter helmet curtain, requested after the author liked R1
+but flagged its fit. **Awaiting the revised appearance verdict.** Backward death follows in
 the motion queue after this prioritized costume experiment.
 
 | Order | Action | Current review status |

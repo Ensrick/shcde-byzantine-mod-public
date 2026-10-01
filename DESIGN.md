@@ -173,3 +173,12 @@ weapon-based cost decisions made for this mod are parked here until then:
 - Visual style guide: period, palette, shield and armour styles.
 - Which seaside landscape objects.
 - Voice line scripts (units and lords).
+
+### Hoplite guard armor fitting correction — 2026-10-01
+
+The author likes the guard torso direction but requests more shoulder clearance,
+a slightly roomier armor fit and a torso that stays rigid and aligned while running.
+Retain the guard torso, shoulder armor and belt; restore the original skirt.
+Shorten the helmet's hanging lower mail while preserving the accepted crown and
+head. Existing motion approvals remain intact. Round 2 is a fitting review;
+no full sprite atlas or installation is requested.

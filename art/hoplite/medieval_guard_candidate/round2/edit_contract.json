@@ -1,0 +1,9 @@
+{
+  "baseline": "../hoplite_guard_torso_r1.blend",
+  "baseline_sha256": "a177371d7993009e22f4a4ec6e4834c43b274e94e105d89d5c9cad530bf9a591",
+  "author_direction": ["there's a lot of clipping in the shoulders", "The skirt hanging from the helmet is a bit long", "the skirt from this new outfit doesn't work as well as the original", "The armor is just a tad small", "when running it looks like the torso is protruding forward", "make sure it fits nicely and doesn't deform when moving"],
+  "allowed": ["Refit donor shoulder caps/lames and their source rivets", "Fit the copied brown torso underlayer beneath the new armor", "Slightly enlarge the guard armor", "Keep the main cuirass rigid while following the body", "Restore original skirt and original skinning", "Shorten only lower helmet mail"],
+  "protected": ["Helmet crown, brow band and upper mail", "Face and approved black beard", "Original arm/sleeve/hand/finger geometry and bone pose", "Trousers and boots", "Spear/shield and grip mounts", "All original motion JSONs, timing and greenlights", "R1 candidate and downloaded donor source"],
+  "evidence": ["Matched front/side/back standing shoulder proof", "Matched old/new side run poses", "Full 16-phase side, quarter and equipped game-camera run", "Four walk poses from three angles", "Fresh saved-file preservation, original skirt/UV/weights, source armor UV/topology and rigid-body distance checks"],
+  "status": "Revised fitting awaiting author verdict; no final atlas or installation"
+}
