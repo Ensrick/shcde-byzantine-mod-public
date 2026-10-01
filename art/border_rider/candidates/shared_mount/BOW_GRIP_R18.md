@@ -1,5 +1,10 @@
 # Border Rider R18: retain the original fist and correct the upright grip
 
+**Rejected for the remaining pinky deformation.** R19 found that "original"
+below meant the inherited experimental B3 wrap, not the source standing fist.
+The R18 preservation measurements remain valid for that comparison but do not
+establish preservation of the actual source hand. See [R19](SOURCE_FIST_R19.md).
+
 Author rejected R17's visible grip: "Looks like you warped his fingers/fist
 a bit." Inspection confirms a real fitting defect, even though the hand mesh
 and all finger poses stayed unchanged. R17 forced the handle across the fist's

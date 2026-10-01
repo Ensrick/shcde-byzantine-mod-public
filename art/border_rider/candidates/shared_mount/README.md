@@ -169,3 +169,11 @@ forearm/grip while preserving the original wrist/finger-local poses and fist
 shape. It adds per-finger depth/contact checks inside the previously excluded
 grip region, close actual grip views and a hand-only diagnostic. Review pending;
 R17 is retained as rejected fitting evidence.
+
+R18 was rejected for its still-mangled pinky. [R19 source-fist restoration](SOURCE_FIST_R19.md)
+identifies an inherited unapproved B3 finger-wrap override, including about 53
+degrees of extra pinky rotation. It restores the independently checked baked
+standing fist, keeps the arm/wrist and all stored deform data. The bow mount
+requires recalibration; a translation-only probe was rejected. A reusable fixed-digit helper prevents action edits from silently
+reapplying the override. Idle coverage and static review remain separate from
+unverified shooting/gaits and any production installation.

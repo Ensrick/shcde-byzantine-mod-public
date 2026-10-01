@@ -1,0 +1,255 @@
+{
+  "reference_scene_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+  "source_sha256": {
+    "art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art\\cataphract\\b3\\cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art\\border_rider\\br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art\\border_rider\\build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art\\border_rider\\build_idle_death.py": "93dbee5005e84c5fe5b75712ea80a3c99907ede9a2bf96240d895966ca15fd55",
+    "art\\border_rider_warrior\\render_review.py": "67832a376928bef64f897d40a7fcbe2644236f8a96dec053829e12dcbe2e5650",
+    "art\\border_rider_warrior\\warrior.py": "71ad652a2db59bcb98dfe8d7da5c5508b41e60e26dd40ea42f9035df7c78f2d5",
+    "art\\border_rider_warrior\\chi_rho_shield.py": "4e9e384dd3e87375640e80ca0361790940d72ffe9816b3c1a5f7f683a0eae5cc",
+    "art\\border_rider_warrior\\_source\\prepared\\warrior.blend": "90dc928a3df4ad4ee806d057ec406ea5067e4b70508a54601bfd5b6a93ece4c7",
+    "art\\border_rider\\data\\mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art\\border_rider\\candidates\\shared_mount\\review.py": "1bc6471fdd5cc5fd96b061aaabb994f1ed1eeb4c8b73730eac2bfb03fed97915",
+    "art\\border_rider\\candidates\\shared_mount\\idle_padded_r6.py": "e6cc44840c30f62fad6c50894a0c89ff753a5bbfdf3a51aea0541c905e62ecc4",
+    "art\\border_rider\\candidates\\shared_mount\\left_elbow_r7.py": "5547f0cb765f701d06f5bc59517612e60c609ab6bd10d5f6c2d4cdadd25a71a4",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_fit_r5.py": "bbc07f079f56ee8d6902745be997a08b76eb422de2ea11c8ad0789836c015503",
+    "art\\border_rider\\candidates\\shared_mount\\warrior_textures_r4.py": "cbe81eb6c121a3e6efaea095eb37b7c891eb31f3d4b3f3ad081c3ed1e0b1c6e8",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\horse\\horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_r8.py": "d5bf111c191368dfde4a76f420cc1d7b149ff9478b6aa7fc6ca0b881589736ab",
+    "art\\border_rider\\candidates\\shared_mount\\forearms_r9.py": "8dae9d7d24437e282044fb1df5d1becd5bf6686da30516eae4487b0925184ca3",
+    "art\\border_rider\\candidates\\shared_mount\\remove_left_case_r10.py": "5af5c75cc5a61210eb27c56d18128f048b2b3aa453ebb8ef8d8b7f33e7e18f24",
+    "art\\border_rider\\candidates\\shared_mount\\saddle_r11.py": "d4f2e388f223ff79aac61c0e07574f80ca84220252d1401f849af711bfa636e5",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_r12.py": "f094aaed92b69b510b91393dfe217fcd5ddf239bac1332731dc3062afcd7e4e1",
+    "art\\border_rider\\candidates\\shared_mount\\rest_all_angles_r13.py": "949620c398bba34ab1f0154f5056b1643deb0594e4fbf9b654352930f7f1f1b4",
+    "art\\horse\\horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art\\border_rider\\build_actions.py": "92486345edbcd0ad47d673fd89f413a9bd68bda47799e11c1fec1842df9c0b22",
+    "art\\border_rider\\render_private_frames.py": "b5715866a1a2c921d46311830763ed9566416ebf180972f4d37d83977549d3de",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\tools\\attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\sprites\\carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15",
+    "art\\border_rider\\candidates\\shared_mount\\bow_inward_r14.py": "814f5d99e6ece8cbd4c6fcacee65e42761e55a108b82cd6b66f3db6fc472780d",
+    "art\\border_rider\\candidates\\shared_mount\\source_fist_proof_r19.py": "2ec955fa5d2f27d7ec5877a034420fa6f83d5b4fc21ae4f91a20a4e5d4b22310",
+    "art\\border_rider\\candidates\\shared_mount\\source_fist_r19.py": "58f44a1774eb9fa29f00f9e0675c04566215b9a52a10e2b330960deac3973f0a",
+    "art\\border_rider\\candidates\\shared_mount\\bow_forearm_fit_r18.py": "a566cbf8458d35f98a9d63f3811a9b1d92c606cc204f421047491634686678ef"
+  },
+  "protected_meshes": {
+    "BR_Tack": "d832082fd2f9d19ec947c6b1e0584f650658abecbe5afbe1adef9be90333af7f",
+    "BR_Quiver": "a5f3c13a741c2e3f4299bc132905aa8bcbf5b1f3810746043c34006e3a35498f",
+    "BR_Bow": "aa0c842ee77fbdb3af680adb0694eb3380803103bf63070430d04623257603e1",
+    "Warrior_Bow_String": "4a21f69abb950cab529f3291d89423133eaf24725903a7787f07315dde046a00",
+    "Warrior_Outfit": "cff5ac35e9a03fba8a4759ef97d6240304d9082a56a0b99c5a2dae1526e66a93",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "be8bfcffc5a76c1bb13bb3252d776bcbc7949cf29f1f236c935726b0e6f28c62",
+    "Male_Peasant_Arms": "eadf0493750f993744665646fd067c2a3d7bafc78a24997673fb8e2f46781ba5"
+  },
+  "restoration": "Neutral local channels on all 20 left digit/leaf bones recover baked standing source fist. Arm and wrist retained. Bow remount unapproved/deferred.",
+  "mount": {
+    "status": "Old B3 socket invalid with restored fist; bow refitting deferred. Bounded translation-only probe rejected; see fit_failure.json."
+  },
+  "checks": [
+    {
+      "phase": 1,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.575137376785278e-07,
+      "digit_local_matrix_max_error": 3.012828528881073e-07
+    },
+    {
+      "phase": 2,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.780028343200684e-07,
+      "digit_local_matrix_max_error": 3.534369170665741e-07
+    },
+    {
+      "phase": 3,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.407499313354492e-07,
+      "digit_local_matrix_max_error": 4.78699803352356e-07
+    },
+    {
+      "phase": 4,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 8.055940270423889e-07,
+      "digit_local_matrix_max_error": 3.6694109439849854e-07
+    },
+    {
+      "phase": 5,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.407499313354492e-07,
+      "digit_local_matrix_max_error": 3.67872416973114e-07
+    },
+    {
+      "phase": 6,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.388872861862183e-07,
+      "digit_local_matrix_max_error": 4.3120235204696655e-07
+    },
+    {
+      "phase": 7,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 5.21540641784668e-07,
+      "digit_local_matrix_max_error": 2.654269337654114e-07
+    },
+    {
+      "phase": 8,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 5.140900611877441e-07,
+      "digit_local_matrix_max_error": 4.903413355350494e-07
+    },
+    {
+      "phase": 9,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 4.796311259269714e-07,
+      "digit_local_matrix_max_error": 4.470348358154297e-07
+    },
+    {
+      "phase": 10,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 9.592622518539429e-07,
+      "digit_local_matrix_max_error": 3.073364496231079e-07
+    },
+    {
+      "phase": 11,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 8.004717528820038e-07,
+      "digit_local_matrix_max_error": 3.320164978504181e-07
+    },
+    {
+      "phase": 12,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.575137376785278e-07,
+      "digit_local_matrix_max_error": 3.012828528881073e-07
+    },
+    {
+      "phase": 13,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 7.990747690200806e-07,
+      "digit_local_matrix_max_error": 5.667097866535187e-07
+    },
+    {
+      "phase": 14,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 7.050111889839172e-07,
+      "digit_local_matrix_max_error": 3.641471266746521e-07
+    },
+    {
+      "phase": 15,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 7.636845111846924e-07,
+      "digit_local_matrix_max_error": 4.852190613746643e-07
+    },
+    {
+      "phase": 16,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.05359673500061e-07,
+      "digit_local_matrix_max_error": 3.62517312169075e-07
+    },
+    {
+      "phase": 17,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 5.369074642658234e-07,
+      "digit_local_matrix_max_error": 2.8777867555618286e-07
+    },
+    {
+      "phase": 18,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 8.307397365570068e-07,
+      "digit_local_matrix_max_error": 2.4586915969848633e-07
+    },
+    {
+      "phase": 19,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 1.2051314115524292e-06,
+      "digit_local_matrix_max_error": 4.3958425521850586e-07
+    },
+    {
+      "phase": 20,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.204936653375626e-07,
+      "digit_local_matrix_max_error": 6.221234798431396e-07
+    },
+    {
+      "phase": 21,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 8.326023817062378e-07,
+      "digit_local_matrix_max_error": 5.019828677177429e-07
+    },
+    {
+      "phase": 22,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.407499313354492e-07,
+      "digit_local_matrix_max_error": 2.384185791015625e-07
+    },
+    {
+      "phase": 23,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 5.811452865600586e-07,
+      "digit_local_matrix_max_error": 2.8312206268310547e-07
+    },
+    {
+      "phase": 24,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 1.0468065738677979e-06,
+      "digit_local_matrix_max_error": 4.367902874946594e-07
+    },
+    {
+      "phase": 25,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 7.82310962677002e-07,
+      "digit_local_matrix_max_error": 5.615875124931335e-07
+    },
+    {
+      "phase": 26,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 8.326023817062378e-07,
+      "digit_local_matrix_max_error": 5.019828677177429e-07
+    },
+    {
+      "phase": 27,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.295740604400635e-07,
+      "digit_local_matrix_max_error": 3.6135315895080566e-07
+    },
+    {
+      "phase": 28,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 8.307397365570068e-07,
+      "digit_local_matrix_max_error": 2.4586915969848633e-07
+    },
+    {
+      "phase": 29,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 8.400529623031616e-07,
+      "digit_local_matrix_max_error": 2.8312206268310547e-07
+    },
+    {
+      "phase": 30,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.938353180885315e-07,
+      "digit_local_matrix_max_error": 3.2223761081695557e-07
+    },
+    {
+      "phase": 31,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.48200511932373e-07,
+      "digit_local_matrix_max_error": 2.9639340937137604e-07
+    },
+    {
+      "phase": 32,
+      "source_fist_core_vertices": 1018,
+      "source_fist_max_coordinate_delta_m": 6.575137376785278e-07,
+      "digit_local_matrix_max_error": 3.012828528881073e-07
+    }
+  ],
+  "author_review": "pending",
+  "installed": false,
+  "coverage": "32 mounted idle fist-shape samples; real Cycles isolated static views in diagnosis. No valid bow mount, shooting, attacks, gait or continuous collision verification; fixed digit helper reusable only on this validated rig."
+}
