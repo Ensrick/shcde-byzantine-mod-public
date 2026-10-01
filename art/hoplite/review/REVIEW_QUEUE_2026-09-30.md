@@ -17,9 +17,9 @@ requested the jog explicitly and suggested Quaternius's free animations.
 The jog was rejected for bounce. Run round 2's slower cadence and lower carry
 are approved ("that'll do", 2026-09-30). Black beard and random bearded/clean-shaven
 variety are approved ("That looks good, we'll have them randomly have a beard",
-`c88dde5`). The requested slender/conical helmet is now the appearance preview,
-`helmet_shape_round2_2026-09-30/` (convex curve and tighter crown, correcting
-round 1); backward death follows in the motion queue.
+`c88dde5`). Convex fitted helmet round 2 is approved ("That's good", `7295f87`),
+`helmet_shape_round2_2026-09-30/`. The author now asks about the separate front
+mail collar patch; backward death follows in the motion queue.
 
 | Order | Action | Current review status |
 |---|---|---|

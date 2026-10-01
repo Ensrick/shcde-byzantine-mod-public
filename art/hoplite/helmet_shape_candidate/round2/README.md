@@ -1,5 +1,8 @@
 # Convex, snugger crown — round 2
 
+**Approved**, "That's good", 2026-09-30; source/package `7295f87`. Subsequent
+question about the front mail bib is separate from this helmet greenlight.
+
 Author correction: "More of a convex look ... like a curve ... Tighten the
 helmet a bit too, it seems a bit big and loose." Round 1 (`ed62506`) is retained
 as a checkpoint and superseded appearance proposal, not an approval.
@@ -32,5 +35,5 @@ lower-boundary contacts are removed. The sampled full-skull ellipse margin is
 
 Review in `../../review/helmet_shape_round2_2026-09-30/`: matched round 1 versus
 round 2 head views and eight native facings, same pose/materials/lights. The
-shield is hidden only in close head diagnostics. Appearance awaits verdict.
+shield is hidden only in close head diagnostics. Helmet appearance is approved.
 No full atlas, runtime variety or game installation occurs in this round.
