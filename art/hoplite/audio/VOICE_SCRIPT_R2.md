@@ -10,7 +10,8 @@ No audio has been generated, replaced or installed by this script revision.
 ## Voice and recording direction
 
 An energetic Roman infantryman: proud, forceful, clear and ready to fight.
-Selections and movement orders project across a formation. Attack orders become
+Selections and movement acknowledgements project across a formation. Movement
+responses acknowledge the player's command and the soldier setting off. Attack orders become
 full-throated battle cries. Work orders stay vigorous. Dismissal sounds disappointed
 and uncertain: a hesitant question, then resigned acceptance. Recruitment is a short,
 crisp acknowledgement. Keep one consistent voice, without a comic accent or constant growl.
@@ -38,17 +39,17 @@ particular voice will shout well. Save each accepted take under its exact filena
 | `Hoplite_S3.wav` | [loud, proud, brisk, enthusiastic] Ασπίδα και κοντάρι, έτοιμα! | Shield and spear, ready! |
 | `Hoplite_S4.wav` | [loud, resolute, defiant, unwavering] Στη γραμμή, ακλόνητος! | In the line, unshakable! |
 | `Hoplite_S5.wav` | [shouting, proud, exuberant, spirited] Για τη δόξα της αυτοκρατορίας! | For the glory of the Empire! |
-| `Hoplite_S6.wav` | [shouting, proud, fervent, resolute] Για τον βασιλέα και την αυτοκρατορία! | For the emperor and the Empire! |
+| `Hoplite_S6.wav` | [shouting, proud, fervent, resolute] Για τον βασιλέα! | For the emperor! |
 
 ## Movement — five responses
 
 | File | Recording prompt | English meaning |
 | --- | --- | --- |
-| `Hoplite_M1.wav` | [shouting, excited, urging, energetic] Εμπρός, αδέλφια! | Forward, brothers! |
-| `Hoplite_M2.wav` | [loud, confident, commanding, upbeat] Στη θέση μας, με το κεφάλι ψηλά! | To our position, heads held high! |
-| `Hoplite_M3.wav` | [loud, rhythmic, commanding, disciplined] Βήμα σταθερό, ασπίδες ψηλά! | Steady step, shields high! |
-| `Hoplite_M4.wav` | [shouting, resolute, rallying, spirited] Μαζί, ώμο με ώμο! | Together, shoulder to shoulder! |
-| `Hoplite_M5.wav` | [loud, determined, upbeat, undaunted] Μακρύς ο δρόμος, μα θα φτάσουμε! | The road is long, but we will get there! |
+| `Hoplite_M1.wav` | [loud, eager, brisk, energetic] Πάμε! | We go! |
+| `Hoplite_M2.wav` | [loud, prompt, respectful, eager] Αμέσως, κύριε! | Right away, sir! |
+| `Hoplite_M3.wav` | [shouting, spirited, rhythmic, enthusiastic] Εμπρός, πεζικό! | Onward, infantry! |
+| `Hoplite_M4.wav` | [loud, confident, responsive, brisk] Κατευθυνόμαστε εκεί! | We're heading there! |
+| `Hoplite_M5.wav` | [loud, determined, upbeat, undaunted] Όσο μακριά κι αν είναι, θα φτάσουμε! | However far it is, we'll get there! |
 
 M1–M3 remain ordinary move alternatives. M4 stays a general movement acknowledgement.
 M5 is specifically the audited long-distance response; no additional movement slot

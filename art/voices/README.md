@@ -14,6 +14,9 @@ the Varangian. Existing recordings remain the baseline until replaced separately
 Direction cues need not be restricted to two words: the author has used four
 and welcomes fuller performance context. Choose compatible delivery/emotion cues
 for each line; four is an example, not a hard maximum.
+Movement responses should sound like troops following the player's move command:
+"We go", "Onward, infantry!" or "Right away, sir!" Prefer movement acknowledgements
+over instructions to take their own positions or general formation slogans.
 
 **War cry and prayer (2026-09-27).** "God is with us" (Μεθ' ημών ο Θεός) is the Roman army's battle cry in Maurice's *Strategikon*, tr. G. T. Dennis (1984; archive.org `maurice-strategikon-dennis-1984`). Book II, §18 "The Battle Cry Sometimes Used" (p. 33): it was customary to shout "Nobiscum" when beginning the charge; Maurice prefers that all first recite the "Kyrie eleison" (Lord have mercy) in camp, then each meros shouts the "Nobiscum Deus" (God is with us) three times as it marches out. Book VII, "The Day of Battle", §16 (p. 75): the Nobiscum is shouted while moving up to the line, not during the charge. The *Strategikon* gives the cry in Latin; Μεθ' ημών ο Θεός is the usual Greek form of the same words. It is used in Cataphract m3 and Icon Bearer ATKS2, and Icon Bearer S4 is the Κύριε ελέησον.
 
