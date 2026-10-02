@@ -17,25 +17,29 @@ Border Rider (20) and Vanguard (24) R2 recordings, plus Icon Bearer (24) R3.
 Their WAV masters and source hashes are under each unit's `audio/` folder.
 These 93 recordings and the Varangian's 20 October R2 recordings are installed,
 with exact-unit routing and passing source/installed offline checks. The units
-runtime is now 0.1.35; existing art and config were retained. Deployment receipts:
+runtime is now 0.1.36; existing art and config were retained. Deployment receipts:
 [Sentinel](../../runtime/units/sentinel_voice_install.json),
 [Border Rider](../../runtime/preview/border_rider_voice_install.json),
 [Vanguard](../../runtime/units/vanguard_voice_install.json), and
 [Icon Bearer](../../runtime/units/icon_bearer_voice_install.json), and
 [Varangian](../../runtime/units/varangian_voice_install.json).
+The author's 19 Fire Siphoner R3 recordings are also installed, including
+recruitment and the moat refusal. They use the same -14 LUFS median target and
+passed full source/installed checks; see the
+[Fire Siphoner receipt](../../runtime/units/fire_siphoner_voice_install.json).
 Live listening is still unverified.
 The Border Rider's first quiet-voice report led to a +5.1 dB gain correction with
 a -1 dBFS sample-peak ceiling, installed 2026-10-02. All 20 clip durations
 are unchanged and no samples clip. The
 [level update receipt](../../runtime/preview/border_rider_voice_level_install.json)
 records the bank-only deployment; the louder version awaits listening approval.
-The author then reported quiet speech across the roster. All 140 currently
+The author then reported quiet speech across the roster. The 140 existing
 recorded clips (including the Hoplite's 27) have been mastered to a common
 -14 LUFS family-median target, retaining the softer disband delivery and every
 clip's frame count. See [voice mastering](VOICE_MASTERING.md) for measured
 levels, reproduction and the bank-only installer. Listening approval is pending.
-Fire Siphoner is next for the author's
-recording session; Cataphract also remains a recording draft.
+With Fire Siphoner added, the recorded roster is seven families and 159 clips.
+Cataphract remains a recording draft for the author's next session.
 
 **Lord exclusion (author, 2026-10-01):** the Lord unit has no voice lines and is
 excluded from this project voice roster. This is intentional, not pending work.
