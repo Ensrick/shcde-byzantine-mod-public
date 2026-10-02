@@ -10,9 +10,12 @@ and reported as missing until it is recorded. There is no victory voice line.
 from __future__ import annotations
 
 import argparse
+import array
 import hashlib
+import json
 import shutil
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
@@ -55,6 +58,7 @@ def main() -> None:
     exe = ffmpeg_executable()
     args.dest.mkdir(parents=True, exist_ok=True)
     converted = 0
+    sources = []
     for name in NAMES:
         if name in absent:
             continue
@@ -72,14 +76,28 @@ def main() -> None:
                         wav.getsampwidth() != 2 or wav.getnframes() == 0 or
                         wav.getcomptype() != "NONE"):
                     raise RuntimeError(f"Invalid converted PCM WAV: {name}")
+                frames = wav.getnframes()
+                pcm = wav.readframes(frames)
             if sha256(source) != before:
                 raise RuntimeError(f"Source MP3 changed during conversion: {source}")
             temp.replace(destination)
+            samples = array.array("h", pcm)
+            if sys.byteorder != "little":
+                samples.byteswap()
+            sources.append({"name": source.name, "sha256": before,
+                            "master": destination.name, "masterSHA256": sha256(destination),
+                            "seconds": round(frames / 44100, 3),
+                            "peak": max(map(abs, samples)),
+                            "clippedSamples": sum(abs(v) >= 32767 for v in samples)})
             converted += 1
             print(f"{name}.wav")
         finally:
             temp.unlink(missing_ok=True)
     print(f"Converted {converted} named clips. Source MP3s untouched; no victory clip.")
+    (args.dest / "VarangianVoiceSources.json").write_text(json.dumps(
+        {"sourceDirectory": str(args.source), "sourceMP3sUnchanged": True,
+         "processing": "straight decode to mono 44.1 kHz signed16 PCM; no trim or gain change",
+         "entries": sources}, indent=2) + "\n", encoding="utf-8")
     if absent:
         print("Not recorded yet (optional): " + ", ".join(f"{name}.mp3" for name in absent))
 

@@ -19,6 +19,10 @@ namespace ByzantineUnits
     {
         internal const string PackFile = "VarangianVoices.dat";
         private const string VarangianKey = "byzantine:varangian";
+        private static VarangianVoices active;
+        private readonly object pendingGate = new object();
+        private readonly Queue<(int Unit, int Global, bool Paid)> pending = new Queue<(int, int, bool)>();
+        private DateTime lastRecruit = DateTime.MinValue;
         private readonly ManualLogSource log;
         private readonly UnitPlacement placement;
         private readonly VarangianVoicePack pack;
@@ -48,6 +52,7 @@ namespace ByzantineUnits
                 var voices = new VarangianVoices(log, placement, VarangianVoicePack.Parse(File.ReadAllBytes(path)));
                 if (!ByzantineVoiceApi.RegisterFamily(VarangianVoiceNames.NativePrefix, UnitsPlugin.Guid, voices.Resolve, voices.Clip))
                     throw new InvalidOperationException("the " + VarangianVoiceNames.NativePrefix + " voice family belongs to another plugin.");
+                active = voices;
                 log.LogInfo($"Varangian voice ready: {voices.pack.Count} recordings for exact-tagged Varangians, played through " +
                     "ByzantinePreview's speech route; ordinary Swordsmen keep the native voice.");
                 return true;
@@ -57,6 +62,48 @@ namespace ByzantineUnits
                 log.LogError("Varangian voice unavailable; Varangians keep the Swordsman voice. " + ex.Message);
                 return false;
             }
+        }
+
+        /// <summary>Only our exact editor placement or verified paid reservation may queue this bark.</summary>
+        internal static void QueueRecruitment(int unitId, int global, UnitVariant variant, bool paid)
+        {
+            VarangianVoices route = active;
+            if (route == null || variant?.Key != VarangianKey || !route.pack.Contains(VarangianVoiceNames.Recruit)) return;
+            lock (route.pendingGate) route.pending.Enqueue((unitId, global, paid));
+        }
+
+        internal static void ClearPendingRecruitment()
+        {
+            VarangianVoices route = active;
+            if (route != null) lock (route.pendingGate) route.pending.Clear();
+        }
+
+        /// <summary>Main-thread playback rechecks the original global identity, owner and carrier.</summary>
+        internal static void Tick()
+        {
+            VarangianVoices route = active;
+            if (route == null) return;
+            (int Unit, int Global, bool Paid) item;
+            lock (route.pendingGate)
+            {
+                if (route.pending.Count == 0) return;
+                item = route.pending.Dequeue();
+                route.pending.Clear();
+            }
+            if ((DateTime.UtcNow - route.lastRecruit).TotalSeconds < 1.25) return;
+            try
+            {
+                if (GameNetworkAPI.IsMultiplayerGame() ||
+                    !route.placement.IsLocalVoiceRecruitmentIdentity(item.Unit, item.Global, VarangianKey, item.Paid)) return;
+                MyAudioManager.Instance.PlaySpeech(2, "*",
+                    "byzantinevoice://" + VarangianVoiceNames.NativePrefix + "|" + VarangianVoiceNames.Recruit,
+                    false, true, false, false);
+                route.lastRecruit = DateTime.UtcNow;
+                route.log.LogInfo(item.Paid
+                    ? "Varangian recruitment bark queued for a verified paid Garrison reservation."
+                    : "Varangian recruitment bark previewed on exact editor placement.");
+            }
+            catch (Exception ex) { route.log.LogWarning("Varangian recruitment voice unavailable: " + ex.Message); }
         }
 
         /// <summary>

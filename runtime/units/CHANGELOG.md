@@ -1,5 +1,15 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.35 (2026-10-02)
+
+- Replace the September Varangian takes with the author's 20 October recordings.
+  Add his recruitment response on exact editor placement and verified paid Garrison
+  reservation, with main-thread identity recheck, cooldown and unload cleanup.
+- Vanguard and Varangian retain the shared armor pack, clip selection and volumes.
+  Armor sound distribution changes await the author's stock Swordsman comparison.
+- Offline checks compare all 20 decoded recordings to their new WAV masters and
+  verify the closed native speech table and recruitment route.
+
 ## 0.1.31 (2026-09-29)
 
 - **Vanguards scoop up enemy pitch as the Demolisher does** (the author, 2026-09-29: "they'll also

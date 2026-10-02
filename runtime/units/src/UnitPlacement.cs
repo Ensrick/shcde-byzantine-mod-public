@@ -261,6 +261,7 @@ namespace ByzantineUnits
                 SentinelVoices.QueueRecruitment(unitId, globalId, variant, true);
                 VanguardVoices.QueueRecruitment(unitId, globalId, variant, true);
                 IconBearerVoices.QueueRecruitment(unitId, globalId, variant, true);
+                VarangianVoices.QueueRecruitment(unitId, globalId, variant, true);
             }
             return added;
         }
@@ -295,6 +296,7 @@ namespace ByzantineUnits
                     SentinelVoices.ClearPendingRecruitment();
                     VanguardVoices.ClearPendingRecruitment();
                     IconBearerVoices.ClearPendingRecruitment();
+                    VarangianVoices.ClearPendingRecruitment();
                     Interlocked.Increment(ref revision);
                     // The unload event can come from a native detour off the Unity thread, so only
                     // drop the session here; UnitSprites.Refresh puts the cursor sprite back.
@@ -361,6 +363,7 @@ namespace ByzantineUnits
                 SentinelVoices.QueueRecruitment(id, global, variant, false);
                 VanguardVoices.QueueRecruitment(id, global, variant, false);
                 IconBearerVoices.QueueRecruitment(id, global, variant, false);
+                VarangianVoices.QueueRecruitment(id, global, variant, false);
             }));
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {

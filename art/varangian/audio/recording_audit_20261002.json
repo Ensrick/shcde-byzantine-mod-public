@@ -1,0 +1,402 @@
+{
+  "format": "mono 44100 Hz 16-bit PCM",
+  "clips": 20,
+  "missing": [],
+  "hopliteReference": {
+    "seconds": 1.92,
+    "peakDBFS": -2.5,
+    "activeRmsDBFS": -18.3,
+    "leadingQuietSeconds": 0.038,
+    "trailingQuietSeconds": 0.262
+  },
+  "rows": [
+    {
+      "name": "Varangian_s1.wav",
+      "seconds": 1.92,
+      "rate": 44100,
+      "peakDBFS": -4.7,
+      "activeRmsDBFS": -20.8,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.068,
+      "trailingQuietSeconds": 0.263,
+      "longestQuietSeconds": 0.26,
+      "longestPauseSeconds": 0.02,
+      "tailRmsDBFS": -86.6,
+      "nativeSeconds": 1.193,
+      "expectedGreek": "\u0397 \u03c6\u03c1\u03bf\u03c5\u03c1\u03ac \u03b5\u03af\u03bd\u03b1\u03b9 \u03ad\u03c4\u03bf\u03b9\u03bc\u03b7!",
+      "phraseBreaks": 0,
+      "notes": [
+        "1.6x the native Sword clip"
+      ]
+    },
+    {
+      "name": "Varangian_s2.wav",
+      "seconds": 1.92,
+      "rate": 44100,
+      "peakDBFS": -8.0,
+      "activeRmsDBFS": -22.6,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.203,
+      "trailingQuietSeconds": 0.208,
+      "longestQuietSeconds": 0.2,
+      "longestPauseSeconds": 0.0,
+      "tailRmsDBFS": -85.9,
+      "nativeSeconds": 1.124,
+      "expectedGreek": "\u039f\u03b9 \u03b4\u03b9\u03b1\u03c4\u03b1\u03b3\u03ad\u03c2 \u03c3\u03b1\u03c2, \u03c3\u03c4\u03c1\u03b1\u03c4\u03b7\u03b3\u03ad;",
+      "phraseBreaks": 1,
+      "notes": [
+        "1.7x the native Sword clip",
+        "speech level -4.3 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_s3.wav",
+      "seconds": 2.64,
+      "rate": 44100,
+      "peakDBFS": -6.9,
+      "activeRmsDBFS": -21.7,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.101,
+      "trailingQuietSeconds": 0.242,
+      "longestQuietSeconds": 0.24,
+      "longestPauseSeconds": 0.1,
+      "tailRmsDBFS": -88.4,
+      "nativeSeconds": 0.652,
+      "expectedGreek": "\u0397 \u03c6\u03c1\u03bf\u03c5\u03c1\u03ac \u03c0\u03b5\u03c1\u03b9\u03bc\u03ad\u03bd\u03b5\u03b9 \u03c4\u03b9\u03c2 \u03b4\u03b9\u03b1\u03c4\u03b1\u03b3\u03ad\u03c2 \u03c3\u03b1\u03c2!",
+      "phraseBreaks": 0,
+      "notes": [
+        "4.0x the native Sword clip",
+        "speech level -3.4 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_s4.wav",
+      "seconds": 1.84,
+      "rate": 44100,
+      "peakDBFS": -4.6,
+      "activeRmsDBFS": -20.3,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.032,
+      "trailingQuietSeconds": 0.252,
+      "longestQuietSeconds": 0.24,
+      "longestPauseSeconds": 0.04,
+      "tailRmsDBFS": -86.9,
+      "nativeSeconds": 1.224,
+      "expectedGreek": "\u0394\u03b9\u03b1\u03c4\u03ac\u03be\u03c4\u03b5, \u03c3\u03c4\u03c1\u03b1\u03c4\u03b7\u03b3\u03ad!",
+      "phraseBreaks": 1,
+      "notes": [
+        "1.5x the native Sword clip"
+      ]
+    },
+    {
+      "name": "Varangian_s5.wav",
+      "seconds": 2.96,
+      "rate": 44100,
+      "peakDBFS": -5.1,
+      "activeRmsDBFS": -22.0,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.021,
+      "trailingQuietSeconds": 0.296,
+      "longestQuietSeconds": 0.3,
+      "longestPauseSeconds": 0.3,
+      "tailRmsDBFS": -87.4,
+      "nativeSeconds": 1.516,
+      "expectedGreek": "\u0394\u03ce\u03c3\u03c4\u03b5 \u03c4\u03bf \u03c3\u03cd\u03bd\u03b8\u03b7\u03bc\u03b1! \u0398\u03b1 \u03c6\u03c1\u03bf\u03bd\u03c4\u03af\u03c3\u03c9 \u03bd\u03b1 \u03b3\u03af\u03bd\u03b5\u03b9!",
+      "phraseBreaks": 1,
+      "notes": [
+        "2.0x the native Sword clip",
+        "speech level -3.7 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_s6.wav",
+      "seconds": 2.96,
+      "rate": 44100,
+      "peakDBFS": -4.5,
+      "activeRmsDBFS": -22.6,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.049,
+      "trailingQuietSeconds": 0.273,
+      "longestQuietSeconds": 0.26,
+      "longestPauseSeconds": 0.24,
+      "tailRmsDBFS": -86.7,
+      "nativeSeconds": 0.882,
+      "expectedGreek": "\u03a0\u03b9\u03c3\u03c4\u03cc\u03c2 \u03c3\u03c4\u03bf\u03bd \u03cc\u03c1\u03ba\u03bf \u03bc\u03bf\u03c5, \u03c3\u03c4\u03b9\u03c2 \u03b4\u03b9\u03b1\u03c4\u03b1\u03b3\u03ad\u03c2 \u03c3\u03b1\u03c2!",
+      "phraseBreaks": 1,
+      "notes": [
+        "3.4x the native Sword clip",
+        "speech level -4.3 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_m1.wav",
+      "seconds": 1.28,
+      "rate": 44100,
+      "peakDBFS": -6.2,
+      "activeRmsDBFS": -21.8,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.028,
+      "trailingQuietSeconds": 0.254,
+      "longestQuietSeconds": 0.24,
+      "longestPauseSeconds": 0.0,
+      "tailRmsDBFS": -86.4,
+      "nativeSeconds": 1.062,
+      "expectedGreek": "\u0392\u03b1\u03b4\u03af\u03b6\u03bf\u03c5\u03bc\u03b5!",
+      "phraseBreaks": 0,
+      "notes": [
+        "speech level -3.5 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_m2.wav",
+      "seconds": 2.0,
+      "rate": 44100,
+      "peakDBFS": -6.0,
+      "activeRmsDBFS": -21.7,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.071,
+      "trailingQuietSeconds": 0.277,
+      "longestQuietSeconds": 0.26,
+      "longestPauseSeconds": 0.02,
+      "tailRmsDBFS": -87.1,
+      "nativeSeconds": 1.168,
+      "expectedGreek": "\u039a\u03b1\u03c4\u03b5\u03c5\u03b8\u03b5\u03af\u03b1\u03bd \u03b5\u03ba\u03b5\u03af, \u03c3\u03c4\u03c1\u03b1\u03c4\u03b7\u03b3\u03ad!",
+      "phraseBreaks": 1,
+      "notes": [
+        "1.7x the native Sword clip",
+        "speech level -3.4 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_m3.wav",
+      "seconds": 1.84,
+      "rate": 44100,
+      "peakDBFS": -6.8,
+      "activeRmsDBFS": -21.0,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.129,
+      "trailingQuietSeconds": 0.167,
+      "longestQuietSeconds": 0.16,
+      "longestPauseSeconds": 0.0,
+      "tailRmsDBFS": -84.6,
+      "nativeSeconds": 1.112,
+      "expectedGreek": "\u03a0\u03c1\u03bf\u03c7\u03c9\u03c1\u03bf\u03cd\u03bc\u03b5, \u03c3\u03c4\u03c1\u03b1\u03c4\u03b7\u03b3\u03ad!",
+      "phraseBreaks": 1,
+      "notes": [
+        "1.7x the native Sword clip"
+      ]
+    },
+    {
+      "name": "Varangian_m4.wav",
+      "seconds": 2.16,
+      "rate": 44100,
+      "peakDBFS": -6.6,
+      "activeRmsDBFS": -21.6,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.058,
+      "trailingQuietSeconds": 0.279,
+      "longestQuietSeconds": 0.26,
+      "longestPauseSeconds": 0.26,
+      "tailRmsDBFS": -87.1,
+      "nativeSeconds": 1.211,
+      "expectedGreek": "\u038c\u03c0\u03c9\u03c2 \u03b4\u03b9\u03b1\u03c4\u03ac\u03be\u03b1\u03c4\u03b5! \u039e\u03b5\u03ba\u03b9\u03bd\u03ac\u03c9!",
+      "phraseBreaks": 1,
+      "notes": [
+        "1.8x the native Sword clip",
+        "speech level -3.3 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_m5.wav",
+      "seconds": 2.8,
+      "rate": 44100,
+      "peakDBFS": -5.9,
+      "activeRmsDBFS": -21.5,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.028,
+      "trailingQuietSeconds": 0.317,
+      "longestQuietSeconds": 0.3,
+      "longestPauseSeconds": 0.26,
+      "tailRmsDBFS": -87.8,
+      "nativeSeconds": 1.248,
+      "expectedGreek": "\u039c\u03b1\u03ba\u03c1\u03b9\u03ac; \u0388\u03c7\u03bf\u03c5\u03bc\u03b5 \u03b4\u03b5\u03b9 \u03ba\u03b1\u03b9 \u03c7\u03b5\u03b9\u03c1\u03cc\u03c4\u03b5\u03c1\u03b1!",
+      "phraseBreaks": 1,
+      "notes": [
+        "2.2x the native Sword clip",
+        "speech level -3.2 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_ATKW1.wav",
+      "seconds": 2.64,
+      "rate": 44100,
+      "peakDBFS": -5.4,
+      "activeRmsDBFS": -22.0,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.104,
+      "trailingQuietSeconds": 0.269,
+      "longestQuietSeconds": 0.26,
+      "longestPauseSeconds": 0.18,
+      "tailRmsDBFS": -65.4,
+      "nativeSeconds": 2.068,
+      "expectedGreek": "\u03a0\u03ac\u03bd\u03c9 \u03c4\u03bf\u03c5\u03c2! \u03a3\u03c0\u03ac\u03c3\u03c4\u03b5 \u03c4\u03bf\u03c5\u03c2 \u03c4\u03b1 \u03ba\u03cc\u03ba\u03b1\u03bb\u03b1!",
+      "phraseBreaks": 1,
+      "notes": [
+        "speech level -3.7 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_ATKW2.wav",
+      "seconds": 2.0,
+      "rate": 44100,
+      "peakDBFS": -6.8,
+      "activeRmsDBFS": -22.9,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.026,
+      "trailingQuietSeconds": 0.252,
+      "longestQuietSeconds": 0.24,
+      "longestPauseSeconds": 0.0,
+      "tailRmsDBFS": -86.3,
+      "nativeSeconds": 1.453,
+      "expectedGreek": "\u03a3\u03c5\u03bd\u03c4\u03c1\u03af\u03c8\u03c4\u03b5 \u03c4\u03bf\u03c5\u03c2 \u03ac\u03b8\u03bb\u03b9\u03bf\u03c5\u03c2!",
+      "phraseBreaks": 0,
+      "notes": [
+        "speech level -4.6 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_ATKW3.wav",
+      "seconds": 2.64,
+      "rate": 44100,
+      "peakDBFS": -6.4,
+      "activeRmsDBFS": -21.7,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.008,
+      "trailingQuietSeconds": 0.098,
+      "longestQuietSeconds": 0.24,
+      "longestPauseSeconds": 0.24,
+      "tailRmsDBFS": -90.3,
+      "nativeSeconds": 1.323,
+      "expectedGreek": "\u0393\u03b9\u03b1 \u03c4\u03bf\u03bd \u03b2\u03b1\u03c3\u03b9\u03bb\u03ad\u03b1! \u03a7\u03c9\u03c1\u03af\u03c2 \u03ad\u03bb\u03b5\u03bf\u03c2!",
+      "phraseBreaks": 1,
+      "notes": [
+        "2.0x the native Sword clip",
+        "speech level -3.4 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_ATKW4.wav",
+      "seconds": 2.88,
+      "rate": 44100,
+      "peakDBFS": -6.9,
+      "activeRmsDBFS": -23.2,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.052,
+      "trailingQuietSeconds": 0.247,
+      "longestQuietSeconds": 0.24,
+      "longestPauseSeconds": 0.2,
+      "tailRmsDBFS": -87.2,
+      "nativeSeconds": 1.087,
+      "expectedGreek": "\u03a3\u03c0\u03ac\u03c3\u03c4\u03b5 \u03c4\u03b7 \u03b3\u03c1\u03b1\u03bc\u03bc\u03ae \u03c4\u03bf\u03c5\u03c2! \u03a1\u03af\u03be\u03c4\u03b5 \u03c4\u03bf\u03c5\u03c2 \u03ba\u03ac\u03c4\u03c9!",
+      "phraseBreaks": 1,
+      "notes": [
+        "2.6x the native Sword clip",
+        "speech level -4.9 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_Disband1.wav",
+      "seconds": 1.44,
+      "rate": 44100,
+      "peakDBFS": -10.0,
+      "activeRmsDBFS": -25.0,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.103,
+      "trailingQuietSeconds": 0.306,
+      "longestQuietSeconds": 0.3,
+      "longestPauseSeconds": 0.0,
+      "tailRmsDBFS": -86.0,
+      "nativeSeconds": 1.056,
+      "expectedGreek": "\u0395\u03af\u03c3\u03c4\u03b5 \u03c3\u03af\u03b3\u03bf\u03c5\u03c1\u03bf\u03c2;",
+      "phraseBreaks": 0,
+      "notes": [
+        "speech level -6.7 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_Moat1.wav",
+      "seconds": 1.52,
+      "rate": 44100,
+      "peakDBFS": -4.6,
+      "activeRmsDBFS": -21.7,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.024,
+      "trailingQuietSeconds": 0.276,
+      "longestQuietSeconds": 0.26,
+      "longestPauseSeconds": 0.0,
+      "tailRmsDBFS": -87.7,
+      "nativeSeconds": 1.174,
+      "expectedGreek": "\u0394\u03b5\u03bd \u03ad\u03c7\u03c9 \u03c6\u03c4\u03c5\u03ac\u03c1\u03b9!",
+      "phraseBreaks": 0,
+      "notes": [
+        "speech level -3.4 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_Moat2.wav",
+      "seconds": 2.0,
+      "rate": 44100,
+      "peakDBFS": -6.6,
+      "activeRmsDBFS": -22.7,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.038,
+      "trailingQuietSeconds": 0.155,
+      "longestQuietSeconds": 0.32,
+      "longestPauseSeconds": 0.32,
+      "tailRmsDBFS": -90.3,
+      "nativeSeconds": 0.925,
+      "expectedGreek": "\u039d\u03b1 \u03c3\u03ba\u03ac\u03c8\u03c9; \u039c\u03b5 \u03c4\u03b9;",
+      "phraseBreaks": 1,
+      "notes": [
+        "2.2x the native Sword clip",
+        "speech level -4.4 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_Moat3.wav",
+      "seconds": 1.44,
+      "rate": 44100,
+      "peakDBFS": -5.1,
+      "activeRmsDBFS": -21.7,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.021,
+      "trailingQuietSeconds": 0.296,
+      "longestQuietSeconds": 0.28,
+      "longestPauseSeconds": 0.0,
+      "tailRmsDBFS": -87.2,
+      "nativeSeconds": 1.354,
+      "expectedGreek": "\u0394\u03b5\u03bd \u03b4\u03b9\u03c8\u03ac\u03c9!",
+      "phraseBreaks": 0,
+      "notes": [
+        "speech level -3.4 dB vs Hoplite median"
+      ]
+    },
+    {
+      "name": "Varangian_Recruit1.wav",
+      "seconds": 2.08,
+      "rate": 44100,
+      "peakDBFS": -5.4,
+      "activeRmsDBFS": -21.3,
+      "clippedSamples": 0,
+      "leadingQuietSeconds": 0.118,
+      "trailingQuietSeconds": 0.301,
+      "longestQuietSeconds": 0.3,
+      "longestPauseSeconds": 0.06,
+      "tailRmsDBFS": -87.5,
+      "nativeSeconds": null,
+      "expectedGreek": "\u0397 \u03c6\u03c1\u03bf\u03c5\u03c1\u03ac \u03c0\u03b1\u03c1\u03bf\u03c5\u03c3\u03b9\u03ac\u03b6\u03b5\u03c4\u03b1\u03b9!",
+      "phraseBreaks": 0,
+      "notes": []
+    }
+  ]
+}

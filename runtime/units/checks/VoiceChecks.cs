@@ -330,5 +330,12 @@ internal static class VoiceChecks
         report(plugin.Contains("if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == \"byzantine:varangian\"))") &&
                plugin.Contains("VarangianVoices.TryRegister(logSource, placement, Path.GetDirectoryName(unitsDirectory));"),
             "Varangian voice registers only outside batch mode, only while a Varangian atlas is live, from the plugin folder");
+        report(voices.Contains("!route.placement.IsLocalVoiceRecruitmentIdentity(item.Unit, item.Global, VarangianKey, item.Paid)") &&
+               voices.Contains("route.pending.Clear();") && voices.Contains("TotalSeconds < 1.25") &&
+               plugin.Contains("VarangianVoices.Tick();") &&
+               placement.Contains("VarangianVoices.QueueRecruitment(unitId, globalId, variant, true);") &&
+               placement.Contains("VarangianVoices.QueueRecruitment(id, global, variant, false);") &&
+               placement.Contains("VarangianVoices.ClearPendingRecruitment();"),
+            "Varangian recruitment uses verified paid/editor identity, main-thread recheck, cooldown, burst coalescing and unload cleanup");
     }
 }
