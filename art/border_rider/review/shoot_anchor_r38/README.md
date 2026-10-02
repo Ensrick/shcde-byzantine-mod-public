@@ -20,7 +20,7 @@ Two complete shots; horse and rider clocks run independently. Labels are 1-based
 [Standing full draw](standing_full_draw_gait0_64_r38.jpg)
 [Riding full draw](moving_full_draw_gait0_64_r38.jpg)
 
-Review pending. R36 arrow/string contacts remain unresolved; inspect severe rear turns, waist seam and equipment occlusion.
+Author approved the shown corrected torso/seat attachment. R36 arrow/string contacts remain unresolved; severe rear turns and equipment occlusion still require review.
 Shield fit and bow deformation remain pending. Runtime needs measured upper offset routing to reproduce this attachment. No production atlas or game installation.
 See manifest.json for actual source hashes, layer membership, fist preservation and sampled contact diagnostics.
 

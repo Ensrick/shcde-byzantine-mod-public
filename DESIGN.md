@@ -483,3 +483,15 @@ gait sample without changing the source model, hands or shot poses. The preview
 requires equivalent exact-tag runtime offset routing before game deployment;
 that routing is not implemented in this art correction. Author review pending.
 See art/border_rider/candidates/shared_mount/SHOOT_ANCHOR_R38.md.
+
+
+### Border Rider attachment approval and lance review — 2026-10-01, R39
+
+Author approved the shown R38 torso/seat attachment ("That looks good!").
+That approval does not cover unresolved bow contacts or game routing.
+Next request: "Can I see melee lance fighting animations?" R39 provides a
+three-camera review of the existing standing two-thrust action with the current
+horse and textured rider, original fist-local poses, stowed bow and forearm shield.
+18 phases at the static carrier's 1.8-second cadence. Author review pending;
+no sprite export, runtime change or deployment. Checks/limits and reproduction:
+art/border_rider/review/melee_lance_r39/README.md.

@@ -292,3 +292,12 @@ seam vertices and records seat motion for independent upper/lower attachment.
 This preserves the model, hands and existing shot/gait poses. The preview's
 seat-following offset requires separate exact-tag runtime implementation before
 deployment; arrow/string contacts and shield fitting remain pending.
+
+**R38 author review:** the author approved the corrected attachment preview
+("That looks good!"). This covers the shown torso/seat join, not unresolved
+arrow/string contacts, severe rear aiming anatomy or in-game routing.
+
+[R39 lance melee](../../review/melee_lance_r39/README.md) previews the existing
+two-thrust action on the current shared horse and textured rider. Original
+finger-local poses are retained, bow stowed, shield on the left forearm.
+18-phase, three-camera Cycles review only; author approval and later export pending.
