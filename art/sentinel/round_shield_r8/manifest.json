@@ -1,0 +1,81 @@
+{
+  "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\source_idle_r6\\Sentinel_Source_Idle_R6.blend",
+  "baseline_sha256": "2c0adb4895a0a3a3daf9a29544b9f8465a6ed25a240aa9caca7407c304808dd4",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\Sentinel_Alternate_Back_Shield_R8.blend",
+  "candidate_sha256": "e67988a129884cf1662c9335bdc17f56fc4ab607788a6f290f5f411fae3bc2ef",
+  "source": "C:/Users/danjo/Downloads/VikingShield.obj",
+  "source_sha256": "9c1239c8c8935db4d096b17fa711d5576337320758cd80970eab6b32f8da3167",
+  "texture_archive_sha256": "bfb1dbd14c6e428819e1197a6ced8e07a0e3d320247b41474289134ea9028a42",
+  "fit": {
+    "source": "C:/Users/danjo/Downloads/VikingShield.obj",
+    "texture_archive": "C:/Users/danjo/Downloads/VikingShield_Textures_2k.rar",
+    "diameter_m": 0.55,
+    "world_board_centre": [
+      0,
+      0.223,
+      1.0955
+    ],
+    "tilt_x_deg": 10,
+    "source_board_centre": [
+      0,
+      -0.017,
+      -0.007363
+    ],
+    "obj_file_front": [
+      0,
+      0,
+      1
+    ],
+    "imported_front": [
+      0,
+      -1,
+      0
+    ],
+    "imported_up": [
+      0,
+      0,
+      1
+    ],
+    "character_forward": [
+      0,
+      -1,
+      0
+    ],
+    "outward": [
+      0,
+      1,
+      0
+    ],
+    "imported_frame_turn_z_deg": 180
+  },
+  "objects": {
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": {
+      "vertices": 77,
+      "faces": 140
+    },
+    "Sentinel_Alt_Round_R8_VikingShieldMiddle_Circle.008": {
+      "vertices": 219,
+      "faces": 386
+    },
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": {
+      "vertices": 178,
+      "faces": 228
+    },
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": {
+      "vertices": 195,
+      "faces": 390
+    }
+  },
+  "source_provenance": "User downloaded VikingShield.obj plus matching separately downloaded textures. Creator/page/license not confirmed from inspected files. Local review only; raw assets ignored.",
+  "status": "Alternate shield option, static author review pending; R7 preserved; no sprites or installation",
+  "review_input_sha256": {
+    "art/sentinel/round_shield_r8/fit.json": "3223c9fd7b51b2c278e7a16ad11196764e6a25014e89875df77e9160d3e3ac17",
+    "art/sentinel/round_shield_r8/shield_common.py": "0d95a91a6db359559855ea5852845cc16581927a4548dd1277b0cb77dc653ac5",
+    "art/sentinel/source_idle_r6/source_common.py": "ddb80fa09d86257cfc7cd7a48d771a30f5a2e01b38e02cf6ca1cf35dd3d6f6bd",
+    "art/sentinel/source_idle_r6/fit.json": "002088660e17c1aa0c60dc531d1693e437a5d01090b337895f1192941fc60e46",
+    "art/sentinel/gear/faolan_helmet.py": "64152769bf48a499ff82902af967fe97d8be4b745c39d1e9633d3f544c4a6756",
+    "art/sentinel/gear/hip_quiver.py": "ee88fc70211bf895a714adf8733ca3fd79658ed18f20c41725df57da877b7e48",
+    "art/sentinel/gear/sentinel_gear.py": "858a2f86e1c9ec37520840c244457d34a18f0753e2d7a757c265196969ffe6c1",
+    "art/hoplite/game_ready_r1/sprite_config.json": "bcfa4e69f8ce9cfa96f89608182358a782b2bc169213f5e24077465afc2596ec"
+  }
+}

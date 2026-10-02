@@ -1,0 +1,57 @@
+{
+  "checks": {
+    "meshes": true,
+    "actions": true,
+    "rest": true,
+    "pose": true,
+    "donor_vertices_faces_uvs_exact": true,
+    "static_shield_selected_contacts_clear": true,
+    "candidate_hash": true,
+    "source_hash": true
+  },
+  "selection": {
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": {
+      "vertices": 77,
+      "faces": 140
+    },
+    "Sentinel_Alt_Round_R8_VikingShieldMiddle_Circle.008": {
+      "vertices": 219,
+      "faces": 386
+    },
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": {
+      "vertices": 178,
+      "faces": 228
+    },
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": {
+      "vertices": 195,
+      "faces": 390
+    }
+  },
+  "surface_triangle_pairs": {
+    "Male_Peasant_Body": 0,
+    "Byzantine_Quilted_Cuirass": 0,
+    "Hoplite_Shoulder_Cover_L": 0,
+    "Hoplite_Shoulder_Cover_R": 0,
+    "Male_Peasant_Arms": 0,
+    "Male_Peasant_Legs": 0,
+    "Look2_Helmet": 0,
+    "Look2_Helmet_Skirt": 0,
+    "Sentinel_Hip_Quiver": 0,
+    "Hip_Quiver_Strap": 0,
+    "Sentinel_Bow_Low_Carry": 0
+  },
+  "minimum_sampled_shield_vertex_distance_mm": {
+    "Male_Peasant_Body": 23.49001169204712,
+    "Byzantine_Quilted_Cuirass": 21.83534950017929,
+    "Hoplite_Shoulder_Cover_L": 17.593052238225937,
+    "Hoplite_Shoulder_Cover_R": 16.95982553064823,
+    "Male_Peasant_Arms": 38.51388022303581,
+    "Male_Peasant_Legs": 107.3589026927948,
+    "Look2_Helmet": 226.97117924690247,
+    "Look2_Helmet_Skirt": 53.673725575208664,
+    "Sentinel_Hip_Quiver": 29.901189729571342,
+    "Hip_Quiver_Strap": 9.096560999751091,
+    "Sentinel_Bow_Low_Carry": 142.69885420799255
+  },
+  "coverage": "Fresh-saved static R6 frame 1 only. Original body/gear meshes, pose/fingers, rest rig and all action keys unchanged. Donor vertex positions, topology and UVs exact; uniform scale/rigid bone mount only. Surface intersections and sampled proximity; containment, support pressure, motion and transitions unverified. Alternate option pending author review."
+}
