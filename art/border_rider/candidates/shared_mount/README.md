@@ -259,3 +259,9 @@ idle from a new static selected stance with the bow held higher. Original wrist,
 fist and bow grip are carried by the elbow; horse and other gear remain intact.
 Matched multi-angle review precedes selection-aware exact-tag/two-layer routing.
 The native Horse Archer has one idle; this art candidate does not wire selection.
+
+[R34](UPRIGHT_SELECTED_R34.md) corrects the attentive torso/head to sit upright,
+superseding R33's posture claim. Connected spine/neck rotations carry the original
+arms, bow and slung spear while preserving pelvis/legs and local wrists/fingers.
+Four matched close angles and eight whole-figure views are ready for review;
+the approved relaxed idle is untouched. Static art candidate, not installed.

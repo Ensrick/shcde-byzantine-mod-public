@@ -429,3 +429,14 @@ or attack behavior changes. R33 raises the bow through 26 degrees of elbow flexi
 with original wrist/fist/grip preserved. Four close matched views and eight static
 facings per pose ready; author review pending, no atlas/runtime installation.
 See art/border_rider/candidates/shared_mount/SELECTED_STANCE_R33.md.
+
+### Border Rider R34 - upright attentive stance (2026-10-01)
+
+Author: "Can we have him sitting up straight for the attentive stance?"
+Correct the static selected torso/neck/head, preserving the approved relaxed
+R28 idle, seated pelvis/legs, original wrists/fingers and weapon sockets.
+R34 uses connected sagittal spine/neck rotations and carries dependent gear;
+matched four-angle close views and eight whole-figure views are ready.
+Supersedes R33's claim that its torso was already upright. Review pending;
+no sprite/runtime installation. See
+art/border_rider/candidates/shared_mount/UPRIGHT_SELECTED_R34.md.

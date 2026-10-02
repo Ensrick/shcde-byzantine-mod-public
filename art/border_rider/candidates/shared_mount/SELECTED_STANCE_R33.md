@@ -1,5 +1,10 @@
 # Border Rider R33 - relaxed idle and selected stance
 
+**2026-10-01 correction:** the author requests a straighter seated torso/head.
+R33's "already upright" claim below is superseded by the measured separate
+[R34 posture correction](UPRIGHT_SELECTED_R34.md). R33 remains unchanged as the
+before checkpoint; neither selected candidate is author-approved or installed.
+
 2026-10-01. Author wants separate relaxed and alert/selected stances, observes
 that enemies in auto-attack range should trigger shooting, and expects the alert
 stance mainly on selection. Use a static selected stance for the first review,
