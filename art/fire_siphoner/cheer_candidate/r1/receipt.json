@@ -1,0 +1,4415 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\idle_candidate\\r1\\fire_siphoner_idles_r1.blend",
+  "source_sha256": "725e08da67f562e730ff355bda119400cb63a5645080dee132db68be07b5d6e4",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\cheer_candidate\\r1\\fire_siphoner_cheer_r1.blend",
+  "candidate_sha256": "fcf8846f2c464e6c825fbde491532286733cfc709d0ec8727fe5b779c521ec0a",
+  "builder_sha256": "19737221330088e5809e313114682329a9774ba677d4c3ef3c4e95acb0ec3697",
+  "prepare_sha256": "a6ffcdee60ed04373d646d3b1ef544aff40dea56ab0a6d6cd6219c0d9be6c231",
+  "body_json_sha256": "072ea306b752596add3cdc119732b6d7c7d579a67220d75c6af52f7fef5d4098",
+  "helper_sha256": "0dce3cd8d44f008fd60cf1dba27bc21586dc9dc0e7addc575e5aba112cd35228",
+  "actions": {
+    "cheer": {
+      "body": "FS_Victory_Cheer_R1",
+      "prop": "FS_Victory_Cheer_R1_Prop",
+      "range": [
+        1,
+        81
+      ],
+      "seconds_preview": 2.8,
+      "fps_preview": 28.571428571428573,
+      "donor": {
+        "library": "UAL2",
+        "clip": "Yes",
+        "source_range": [
+          0,
+          75
+        ],
+        "license": "CC0",
+        "weights": {
+          "core": 0.65,
+          "spine": 0.85,
+          "neck": 0.65,
+          "legs": 0.4,
+          "arm_l": 0.0,
+          "arm_r": 0.0
+        }
+      },
+      "target_knots": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          -8
+        ],
+        [
+          11,
+          -3,
+          -0.006,
+          0,
+          0,
+          8,
+          0,
+          0,
+          -8
+        ],
+        [
+          29,
+          40,
+          0.025,
+          0.075,
+          -27,
+          18,
+          16,
+          46,
+          -16
+        ],
+        [
+          41,
+          45,
+          0.03,
+          0.08,
+          -30,
+          18,
+          16,
+          50,
+          -16
+        ],
+        [
+          51,
+          37,
+          0.02,
+          0.06,
+          -24,
+          18,
+          16,
+          42,
+          -16
+        ],
+        [
+          61,
+          42,
+          0.027,
+          0.074,
+          -28,
+          18,
+          16,
+          47,
+          -16
+        ],
+        [
+          81,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          -8
+        ]
+      ]
+    }
+  },
+  "samples": [
+    {
+      "frame": 1,
+      "target": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 9.143337987223982,
+        "bend": 43.683569186959915,
+        "twist": 49.74622050535636,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.948763442777998,
+        "bend": 99.47556671557167,
+        "twist": 22.677055087219976,
+        "swivel": 5.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00024978897890806515,
+          "wrist_knuckle_axis_deg": 7.948829014540977
+        },
+        "l": {
+          "grip_error_mm": 0.0004470348358154297,
+          "wrist_knuckle_axis_deg": 9.143314694707609
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 0.6024847473818723
+    },
+    {
+      "frame": 2,
+      "target": [
+        -0.08400000000000002,
+        -0.00016800000000000002,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 9.242647254258404,
+        "bend": 43.496981899066945,
+        "twist": 49.68241964125717,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 8.002063532096008,
+        "bend": 99.46410187797868,
+        "twist": 22.976676365477655,
+        "swivel": 4.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0003334134817123413,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.000605288029062447,
+          "wrist_knuckle_axis_deg": 8.002141202333865
+        },
+        "l": {
+          "grip_error_mm": 0.00040094924113374085,
+          "wrist_knuckle_axis_deg": 9.24260856976667
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 0.5184834811876041
+    },
+    {
+      "frame": 3,
+      "target": [
+        -0.31200000000000006,
+        -0.0006240000000000001,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 9.514353073568312,
+        "bend": 42.985570821510294,
+        "twist": 49.50973681746324,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.935098159368116,
+        "bend": 99.43282913432635,
+        "twist": 23.26229700338756,
+        "swivel": 4.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.000476837158203125,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0001367744784853296,
+          "wrist_knuckle_axis_deg": 7.9350619144951695
+        },
+        "l": {
+          "grip_error_mm": 0.0005855227322694212,
+          "wrist_knuckle_axis_deg": 9.514257999662771
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 0.29047262113701505
+    },
+    {
+      "frame": 4,
+      "target": [
+        -0.648,
+        -0.001296,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 9.921024626795164,
+        "bend": 42.21809723562345,
+        "twist": 49.256551367129184,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.9547387442423965,
+        "bend": 99.3861885296228,
+        "twist": 23.84925495543804,
+        "swivel": 3.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 9.010545909404755e-05,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00047813052460403275,
+          "wrist_knuckle_axis_deg": 7.954852387615282
+        },
+        "l": {
+          "grip_error_mm": 0.0003877166459339168,
+          "wrist_knuckle_axis_deg": 9.921032477003818
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -0.045498479509596707
+    },
+    {
+      "frame": 5,
+      "target": [
+        -1.0560000000000003,
+        -0.0021120000000000006,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 10.455191196701888,
+        "bend": 41.26312363680884,
+        "twist": 49.40301235658658,
+        "swivel": 13.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.959604847067634,
+        "bend": 99.32868596431837,
+        "twist": 24.434107678262272,
+        "swivel": 2.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00028870999813079834,
+      "grips": {
+        "r": {
+          "grip_error_mm": 9.313225746154785e-05,
+          "wrist_knuckle_axis_deg": 7.959638642676168
+        },
+        "l": {
+          "grip_error_mm": 0.0004290395989682665,
+          "wrist_knuckle_axis_deg": 10.455172053119034
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -0.4535184110043936
+    },
+    {
+      "frame": 6,
+      "target": [
+        -1.5,
+        -0.003,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 11.015833119049972,
+        "bend": 40.19321981403105,
+        "twist": 49.074418615892434,
+        "swivel": 13.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.981851261722659,
+        "bend": 99.26499820348803,
+        "twist": 25.021181125116662,
+        "swivel": 1.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0003762543201446533,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0002767767849714564,
+          "wrist_knuckle_axis_deg": 7.981901644275824
+        },
+        "l": {
+          "grip_error_mm": 0.00038541904557876474,
+          "wrist_knuckle_axis_deg": 11.015762390568769
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -0.8975263379323538
+    },
+    {
+      "frame": 7,
+      "target": [
+        -1.944,
+        -0.0038880000000000004,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 11.621720171101218,
+        "bend": 39.08897502939877,
+        "twist": 49.20279496567886,
+        "swivel": 12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.799504845380764,
+        "bend": 99.20012393947943,
+        "twist": 25.299034479298584,
+        "swivel": 0.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00010058283805847168,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00014600096599955427,
+          "wrist_knuckle_axis_deg": 7.799610725517354
+        },
+        "l": {
+          "grip_error_mm": 0.0002889442358861166,
+          "wrist_knuckle_axis_deg": 11.621677863350708
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -1.341500427201653
+    },
+    {
+      "frame": 8,
+      "target": [
+        -2.352,
+        -0.004704,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 12.164567821264102,
+        "bend": 38.041549049944344,
+        "twist": 48.90689046003841,
+        "swivel": 12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.6652188713479,
+        "bend": 99.13952588262049,
+        "twist": 25.582440913771762,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00011920928955078125,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00025506679368948477,
+          "wrist_knuckle_axis_deg": 7.665236998881109
+        },
+        "l": {
+          "grip_error_mm": 0.0003009887021291875,
+          "wrist_knuckle_axis_deg": 12.164535322167799
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -1.7495097653100384
+    },
+    {
+      "frame": 9,
+      "target": [
+        -2.6880000000000006,
+        -0.005376000000000001,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 12.623477852563857,
+        "bend": 37.15357558601237,
+        "twist": 48.66497077288645,
+        "swivel": 12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.3449383967076685,
+        "bend": 99.0888130734552,
+        "twist": 25.556519006192897,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00011920928955078125,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004796374552619304,
+          "wrist_knuckle_axis_deg": 7.344996749455891
+        },
+        "l": {
+          "grip_error_mm": 0.0003877166459339168,
+          "wrist_knuckle_axis_deg": 12.623435241933445
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -2.085497165765979
+    },
+    {
+      "frame": 10,
+      "target": [
+        -2.916,
+        -0.005832,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 12.96943548536662,
+        "bend": 36.53713363539761,
+        "twist": 48.958816860583525,
+        "swivel": 12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.127642928662588,
+        "bend": 99.05407227812157,
+        "twist": 25.538947282410767,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002868473529815674,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004998001405968792,
+          "wrist_knuckle_axis_deg": 7.127803990925479
+        },
+        "l": {
+          "grip_error_mm": 0.0003877166459339168,
+          "wrist_knuckle_axis_deg": 12.9694048139621
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -2.313515724428348
+    },
+    {
+      "frame": 11,
+      "target": [
+        -3.0,
+        -0.006,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 13.087583364021677,
+        "bend": 36.306961048217765,
+        "twist": 48.899111807027936,
+        "swivel": 12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.047661394742801,
+        "bend": 99.04112631122132,
+        "twist": 25.532454992687047,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.000275394463215414,
+          "wrist_knuckle_axis_deg": 7.047733683285419
+        },
+        "l": {
+          "grip_error_mm": 0.0004142951600092007,
+          "wrist_knuckle_axis_deg": 13.087550864904042
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -2.397513082493249
+    },
+    {
+      "frame": 12,
+      "target": [
+        -2.6165980795610424,
+        -0.005723593964334705,
+        0.000668724279835391,
+        -0.24074074074074073,
+        8.089163237311386,
+        0.14266117969821673,
+        0.4101508916323731,
+        -8.071330589849108
+      ],
+      "l": {
+        "grip_cant_deg": 0.14266117969821673,
+        "palm_roll_delta_deg": 8.089163237311386,
+        "wrist_deg": 12.876129200619294,
+        "bend": 36.78187941135941,
+        "twist": 49.05246450086739,
+        "swivel": 12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.071330589849108,
+        "palm_roll_delta_deg": 0.4101508916323731,
+        "wrist_deg": 7.105732172335256,
+        "bend": 98.88739684888475,
+        "twist": 25.377331015970203,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00027939677238464355,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005073101367959437,
+          "wrist_knuckle_axis_deg": 7.105807366703452
+        },
+        "l": {
+          "grip_error_mm": 0.0006460989531480908,
+          "wrist_knuckle_axis_deg": 12.876070278953877
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -1.9831881529980155
+    },
+    {
+      "frame": 13,
+      "target": [
+        -1.525377229080933,
+        -0.004936899862825789,
+        0.0025720164609053494,
+        -0.9259259259259258,
+        8.342935528120714,
+        0.5486968449931412,
+        1.577503429355281,
+        -8.27434842249657
+      ],
+      "l": {
+        "grip_cant_deg": 0.5486968449931412,
+        "palm_roll_delta_deg": 8.342935528120714,
+        "wrist_deg": 12.304105266243658,
+        "bend": 38.07100339562303,
+        "twist": 49.49783665100445,
+        "swivel": 12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.27434842249657,
+        "palm_roll_delta_deg": 1.577503429355281,
+        "wrist_deg": 7.351522014089681,
+        "bend": 98.452170579112,
+        "twist": 24.92891281341548,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004759058356285095,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003976125736274223,
+          "wrist_knuckle_axis_deg": 7.351564830116504
+        },
+        "l": {
+          "grip_error_mm": 0.0004193558478197541,
+          "wrist_knuckle_axis_deg": 12.304113652951594
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -0.8039593370851664
+    },
+    {
+      "frame": 14,
+      "target": [
+        0.18518518518518512,
+        -0.003703703703703704,
+        0.005555555555555555,
+        -2.0,
+        8.74074074074074,
+        1.1851851851851851,
+        3.4074074074074074,
+        -8.592592592592592
+      ],
+      "l": {
+        "grip_cant_deg": 1.1851851851851851,
+        "palm_roll_delta_deg": 8.74074074074074,
+        "wrist_deg": 11.456391585322246,
+        "bend": 39.92325878384417,
+        "twist": 49.76921779754122,
+        "swivel": 12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.592592592592592,
+        "palm_roll_delta_deg": 3.4074074074074074,
+        "wrist_deg": 7.928215767041794,
+        "bend": 97.77873547104065,
+        "twist": 24.2067913227489,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0003166496753692627,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0006062502225172029,
+          "wrist_knuckle_axis_deg": 7.928230871551511
+        },
+        "l": {
+          "grip_error_mm": 0.0005724839184373183,
+          "wrist_knuckle_axis_deg": 11.456348011848672
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 1.0445376436389116
+    },
+    {
+      "frame": 15,
+      "target": [
+        2.426611796982167,
+        -0.002087791495198903,
+        0.009465020576131687,
+        -3.407407407407407,
+        9.262002743484224,
+        2.01920438957476,
+        5.805212620027435,
+        -9.00960219478738
+      ],
+      "l": {
+        "grip_cant_deg": 2.01920438957476,
+        "palm_roll_delta_deg": 9.262002743484224,
+        "wrist_deg": 10.514731077120894,
+        "bend": 42.07660078206751,
+        "twist": 50.76815474048959,
+        "swivel": 12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -9.00960219478738,
+        "palm_roll_delta_deg": 5.805212620027435,
+        "wrist_deg": 8.699391235996796,
+        "bend": 96.9145702228936,
+        "twist": 21.976103055583,
+        "swivel": 2.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0005252659320831299,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005217534720901131,
+          "wrist_knuckle_axis_deg": 8.69942326186942
+        },
+        "l": {
+          "grip_error_mm": 0.0005440454561569894,
+          "wrist_knuckle_axis_deg": 10.514681783810062
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 3.508045518938712
+    },
+    {
+      "frame": 16,
+      "target": [
+        5.110425240054871,
+        -0.00015294924554183718,
+        0.014146090534979427,
+        -5.0925925925925934,
+        9.886145404663925,
+        3.017832647462278,
+        8.676268861454048,
+        -9.508916323731139
+      ],
+      "l": {
+        "grip_cant_deg": 3.017832647462278,
+        "palm_roll_delta_deg": 9.886145404663925,
+        "wrist_deg": 9.524947650330098,
+        "bend": 44.300170931180574,
+        "twist": 51.58472653120647,
+        "swivel": 13.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -9.508916323731139,
+        "palm_roll_delta_deg": 8.676268861454048,
+        "wrist_deg": 10.211382366537395,
+        "bend": 95.90908170008287,
+        "twist": 21.7006075203553,
+        "swivel": 0.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0001862645149230957,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005997601687162551,
+          "wrist_knuckle_axis_deg": 10.211416262019618
+        },
+        "l": {
+          "grip_error_mm": 0.0005138200417031844,
+          "wrist_knuckle_axis_deg": 9.52491309476799
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 6.473432449972267
+    },
+    {
+      "frame": 17,
+      "target": [
+        8.148148148148147,
+        0.002037037037037037,
+        0.01944444444444444,
+        -7.0,
+        10.592592592592592,
+        4.148148148148148,
+        11.925925925925926,
+        -10.074074074074074
+      ],
+      "l": {
+        "grip_cant_deg": 4.148148148148148,
+        "palm_roll_delta_deg": 10.592592592592592,
+        "wrist_deg": 8.601301770298361,
+        "bend": 46.418332515620875,
+        "twist": 52.65930612782258,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -10.074074074074074,
+        "palm_roll_delta_deg": 11.925925925925926,
+        "wrist_deg": 11.726070222821042,
+        "bend": 94.81272782967407,
+        "twist": 20.89749003678958,
+        "swivel": -0.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00028312206268310547,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003029190205075759,
+          "wrist_knuckle_axis_deg": 11.726101210476449
+        },
+        "l": {
+          "grip_error_mm": 0.0005204751848153168,
+          "wrist_knuckle_axis_deg": 8.601218801982975
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 9.838439817517818
+    },
+    {
+      "frame": 18,
+      "target": [
+        11.451303155006858,
+        0.004418381344307271,
+        0.025205761316872428,
+        -9.074074074074074,
+        11.36076817558299,
+        5.377229080932785,
+        15.459533607681756,
+        -10.688614540466393
+      ],
+      "l": {
+        "grip_cant_deg": 5.377229080932785,
+        "palm_roll_delta_deg": 11.36076817558299,
+        "wrist_deg": 7.972453271919727,
+        "bend": 48.31843400636823,
+        "twist": 55.738184917727445,
+        "swivel": 12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -10.688614540466393,
+        "palm_roll_delta_deg": 15.459533607681756,
+        "wrist_deg": 13.136222036259218,
+        "bend": 93.67332253320951,
+        "twist": 20.229690192777642,
+        "swivel": -2.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00019371509552001953,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00046000924826959167,
+          "wrist_knuckle_axis_deg": 13.136191203304643
+        },
+        "l": {
+          "grip_error_mm": 0.0005503352079576072,
+          "wrist_knuckle_axis_deg": 7.972427318123371
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 13.476660215247108
+    },
+    {
+      "frame": 19,
+      "target": [
+        14.931412894375857,
+        0.006927297668038408,
+        0.031275720164609055,
+        -11.25925925925926,
+        12.170096021947874,
+        6.672153635116598,
+        19.18244170096022,
+        -11.336076817558299
+      ],
+      "l": {
+        "grip_cant_deg": 6.672153635116598,
+        "palm_roll_delta_deg": 12.170096021947874,
+        "wrist_deg": 7.945356372149376,
+        "bend": 49.924862011040354,
+        "twist": 60.32479320339574,
+        "swivel": 9.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -11.336076817558299,
+        "palm_roll_delta_deg": 19.18244170096022,
+        "wrist_deg": 14.347909742759903,
+        "bend": 92.53494977587594,
+        "twist": 19.440291587551847,
+        "swivel": -3.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00017881393432617188,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005960464477539062,
+          "wrist_knuckle_axis_deg": 14.34794274791942
+        },
+        "l": {
+          "grip_error_mm": 0.0005732591170570654,
+          "wrist_knuckle_axis_deg": 7.9452226746592105
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 17.2983421256754
+    },
+    {
+      "frame": 20,
+      "target": [
+        18.5,
+        0.0095,
+        0.0375,
+        -13.5,
+        13.0,
+        8.0,
+        23.0,
+        -12.0
+      ],
+      "l": {
+        "grip_cant_deg": 8.0,
+        "palm_roll_delta_deg": 13.0,
+        "wrist_deg": 7.977588998774016,
+        "bend": 51.143522892877705,
+        "twist": 63.3017578306764,
+        "swivel": 8.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -12.0,
+        "palm_roll_delta_deg": 23.0,
+        "wrist_deg": 15.284091866061942,
+        "bend": 91.4366136157167,
+        "twist": 18.597231493596823,
+        "swivel": -5.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00032782554626464844,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00013265381615433736,
+          "wrist_knuckle_axis_deg": 15.284139701980143
+        },
+        "l": {
+          "grip_error_mm": 0.0005819089469244073,
+          "wrist_knuckle_axis_deg": 7.977572158115683
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 21.286869536293622
+    },
+    {
+      "frame": 21,
+      "target": [
+        22.068587105624143,
+        0.012072702331961593,
+        0.04372427983539095,
+        -15.740740740740742,
+        13.829903978052126,
+        9.327846364883403,
+        26.81755829903978,
+        -12.663923182441701
+      ],
+      "l": {
+        "grip_cant_deg": 9.327846364883403,
+        "palm_roll_delta_deg": 13.829903978052126,
+        "wrist_deg": 7.760685911733703,
+        "bend": 51.95189307466597,
+        "twist": 64.63643110422196,
+        "swivel": 9.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -12.663923182441701,
+        "palm_roll_delta_deg": 26.81755829903978,
+        "wrist_deg": 15.911866542387546,
+        "bend": 90.40605149598198,
+        "twist": 17.772229642503618,
+        "swivel": -6.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0003129243850708008,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0008478289316209712,
+          "wrist_knuckle_axis_deg": 15.911897265954138
+        },
+        "l": {
+          "grip_error_mm": 0.0006907777182161366,
+          "wrist_knuckle_axis_deg": 7.760684623663805
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 25.315825819071627
+    },
+    {
+      "frame": 22,
+      "target": [
+        25.54869684499314,
+        0.014581618655692732,
+        0.04979423868312757,
+        -17.925925925925927,
+        14.63923182441701,
+        10.622770919067216,
+        30.540466392318248,
+        -13.311385459533607
+      ],
+      "l": {
+        "grip_cant_deg": 10.622770919067216,
+        "palm_roll_delta_deg": 14.63923182441701,
+        "wrist_deg": 7.319099845840593,
+        "bend": 52.451818791509986,
+        "twist": 64.70332070053085,
+        "swivel": 11.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -13.311385459533607,
+        "palm_roll_delta_deg": 30.540466392318248,
+        "wrist_deg": 16.27223700230702,
+        "bend": 89.46124144805404,
+        "twist": 16.71366695900923,
+        "swivel": -7.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004544854164123535,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00024755668231600747,
+          "wrist_knuckle_axis_deg": 16.27226658430047
+        },
+        "l": {
+          "grip_error_mm": 0.0006899736465686695,
+          "wrist_knuckle_axis_deg": 7.3190659362719375
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 29.164780568094393
+    },
+    {
+      "frame": 23,
+      "target": [
+        28.85185185185185,
+        0.016962962962962964,
+        0.05555555555555555,
+        -20.0,
+        15.407407407407407,
+        11.851851851851851,
+        34.07407407407407,
+        -13.925925925925926
+      ],
+      "l": {
+        "grip_cant_deg": 11.851851851851851,
+        "palm_roll_delta_deg": 15.407407407407407,
+        "wrist_deg": 7.016632439001385,
+        "bend": 52.799731385443444,
+        "twist": 64.73215575751583,
+        "swivel": 14.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -13.925925925925926,
+        "palm_roll_delta_deg": 34.07407407407407,
+        "wrist_deg": 16.40940091766179,
+        "bend": 88.6146857534666,
+        "twist": 15.77835674976973,
+        "swivel": -8.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004917383193969727,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00048405843588056525,
+          "wrist_knuckle_axis_deg": 16.409440688496424
+        },
+        "l": {
+          "grip_error_mm": 0.0004951133646320149,
+          "wrist_knuckle_axis_deg": 7.016630709352474
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 32.63907116469398
+    },
+    {
+      "frame": 24,
+      "target": [
+        31.889574759945127,
+        0.01915294924554184,
+        0.06085390946502057,
+        -21.907407407407405,
+        16.113854595336075,
+        12.982167352537722,
+        37.32373113854595,
+        -14.491083676268861
+      ],
+      "l": {
+        "grip_cant_deg": 12.982167352537722,
+        "palm_roll_delta_deg": 16.113854595336075,
+        "wrist_deg": 6.799230346172422,
+        "bend": 53.10226065318481,
+        "twist": 64.64031398637302,
+        "swivel": 16.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -14.491083676268861,
+        "palm_roll_delta_deg": 37.32373113854595,
+        "wrist_deg": 16.385307685866596,
+        "bend": 87.87599661565777,
+        "twist": 15.005968958848795,
+        "swivel": -9.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002384185791015625,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0006160147967515703,
+          "wrist_knuckle_axis_deg": 16.385367686766713
+        },
+        "l": {
+          "grip_error_mm": 0.0006931843369968538,
+          "wrist_knuckle_axis_deg": 6.799186941370063
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 35.65730632713338
+    },
+    {
+      "frame": 25,
+      "target": [
+        34.573388203017835,
+        0.021087791495198904,
+        0.06553497942386831,
+        -23.59259259259259,
+        16.737997256515776,
+        13.98079561042524,
+        40.19478737997257,
+        -14.99039780521262
+      ],
+      "l": {
+        "grip_cant_deg": 13.98079561042524,
+        "palm_roll_delta_deg": 16.737997256515776,
+        "wrist_deg": 6.720450682472711,
+        "bend": 53.37074532831655,
+        "twist": 64.78325926565097,
+        "swivel": 18.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -14.99039780521262,
+        "palm_roll_delta_deg": 40.19478737997257,
+        "wrist_deg": 16.25112225402577,
+        "bend": 87.25197970075016,
+        "twist": 14.435012096978772,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00025331974029541016,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.000512738541784443,
+          "wrist_knuckle_axis_deg": 16.251181790332645
+        },
+        "l": {
+          "grip_error_mm": 0.0004777675730550706,
+          "wrist_knuckle_axis_deg": 6.72047370694072
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 38.22469979819867
+    },
+    {
+      "frame": 26,
+      "target": [
+        36.81481481481482,
+        0.022703703703703705,
+        0.06944444444444445,
+        -25.000000000000004,
+        17.25925925925926,
+        14.814814814814817,
+        42.592592592592595,
+        -15.407407407407408
+      ],
+      "l": {
+        "grip_cant_deg": 14.814814814814817,
+        "palm_roll_delta_deg": 17.25925925925926,
+        "wrist_deg": 6.6562213082908,
+        "bend": 53.589541363740004,
+        "twist": 64.6457280034795,
+        "swivel": 20.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -15.407407407407408,
+        "palm_roll_delta_deg": 42.592592592592595,
+        "wrist_deg": 16.076340599891022,
+        "bend": 86.74898763994359,
+        "twist": 13.77475693219954,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00022351741790771484,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003086375471533534,
+          "wrist_knuckle_axis_deg": 16.076356268336998
+        },
+        "l": {
+          "grip_error_mm": 0.0006208618478774923,
+          "wrist_knuckle_axis_deg": 6.656229374494404
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 40.327634555055
+    },
+    {
+      "frame": 27,
+      "target": [
+        38.52537722908093,
+        0.023936899862825788,
+        0.07242798353909465,
+        -26.074074074074073,
+        17.657064471879288,
+        15.451303155006858,
+        44.42249657064472,
+        -15.72565157750343
+      ],
+      "l": {
+        "grip_cant_deg": 15.451303155006858,
+        "palm_roll_delta_deg": 17.657064471879288,
+        "wrist_deg": 6.637704997623891,
+        "bend": 53.7812618347281,
+        "twist": 64.580310022892,
+        "swivel": 22.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -15.72565157750343,
+        "palm_roll_delta_deg": 44.42249657064472,
+        "wrist_deg": 15.900978221395084,
+        "bend": 86.37531291013032,
+        "twist": 13.36497225304666,
+        "swivel": -11.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002384185791015625,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005155457226039825,
+          "wrist_knuckle_axis_deg": 15.901042387815695
+        },
+        "l": {
+          "grip_error_mm": 0.0005786564302130818,
+          "wrist_knuckle_axis_deg": 6.637612413251064
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 41.89231037945329
+    },
+    {
+      "frame": 28,
+      "target": [
+        39.616598079561044,
+        0.024723593964334704,
+        0.07433127572016461,
+        -26.75925925925926,
+        17.910836762688614,
+        15.857338820301784,
+        45.58984910836763,
+        -15.928669410150892
+      ],
+      "l": {
+        "grip_cant_deg": 15.857338820301784,
+        "palm_roll_delta_deg": 17.910836762688614,
+        "wrist_deg": 6.6902034956446474,
+        "bend": 53.89424226122366,
+        "twist": 64.94136683138112,
+        "swivel": 22.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -15.928669410150892,
+        "palm_roll_delta_deg": 45.58984910836763,
+        "wrist_deg": 15.760901782582499,
+        "bend": 86.14093561125188,
+        "twist": 13.23322886312579,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00035762786865234375,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00044604031881975427,
+          "wrist_knuckle_axis_deg": 15.76097228341166
+        },
+        "l": {
+          "grip_error_mm": 0.0005372690074837192,
+          "wrist_knuckle_axis_deg": 6.690143398157633
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 42.89042013860434
+    },
+    {
+      "frame": 29,
+      "target": [
+        40.0,
+        0.025,
+        0.075,
+        -27.0,
+        18.0,
+        16.0,
+        46.0,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.676569800739888,
+        "bend": 53.93246799508255,
+        "twist": 64.78895312058299,
+        "swivel": 23.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 46.0,
+        "wrist_deg": 15.71453665430771,
+        "bend": 86.05932548344684,
+        "twist": 13.074731568813041,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002384185791015625,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00035294053799888523,
+          "wrist_knuckle_axis_deg": 15.714549195170374
+        },
+        "l": {
+          "grip_error_mm": 0.0005840038639982171,
+          "wrist_knuckle_axis_deg": 6.67649838774324
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.24112485289489
+    },
+    {
+      "frame": 30,
+      "target": [
+        40.098379629629626,
+        0.02509837962962963,
+        0.07509837962962963,
+        -27.05902777777778,
+        18.0,
+        16.0,
+        46.0787037037037,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.654257228413707,
+        "bend": 54.048859005731714,
+        "twist": 64.84037345134892,
+        "swivel": 23.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 46.0787037037037,
+        "wrist_deg": 15.74291066199684,
+        "bend": 86.05754097058056,
+        "twist": 13.007074480349823,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0007320195436477661,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00029839552036674006,
+          "wrist_knuckle_axis_deg": 15.742969612306798
+        },
+        "l": {
+          "grip_error_mm": 0.0006756653814765593,
+          "wrist_knuckle_axis_deg": 6.654313933319038
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.25791955420996
+    },
+    {
+      "frame": 31,
+      "target": [
+        40.370370370370374,
+        0.025370370370370373,
+        0.07537037037037037,
+        -27.22222222222222,
+        18.0,
+        16.0,
+        46.2962962962963,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.594464377575302,
+        "bend": 54.3715988178443,
+        "twist": 64.9827988550187,
+        "swivel": 23.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 46.2962962962963,
+        "wrist_deg": 15.820717109571241,
+        "bend": 86.05339459228668,
+        "twist": 12.819695416079215,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004470348358154297,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004915124923727108,
+          "wrist_knuckle_axis_deg": 15.820808155635556
+        },
+        "l": {
+          "grip_error_mm": 0.0005693725697559953,
+          "wrist_knuckle_axis_deg": 6.594484891284312
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.304290794033186
+    },
+    {
+      "frame": 32,
+      "target": [
+        40.78125,
+        0.025781250000000002,
+        0.07578125,
+        -27.46875,
+        18.0,
+        16.0,
+        46.625,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.431478970549455,
+        "bend": 54.911628215678014,
+        "twist": 64.76761992475592,
+        "swivel": 23.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 46.625,
+        "wrist_deg": 15.949718554396576,
+        "bend": 86.0492311587566,
+        "twist": 12.528376264069463,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00028312206268310547,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003713350234740112,
+          "wrist_knuckle_axis_deg": 15.94974505169247
+        },
+        "l": {
+          "grip_error_mm": 0.000644722808980463,
+          "wrist_knuckle_axis_deg": 6.431449556456577
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.33546876634625
+    },
+    {
+      "frame": 33,
+      "target": [
+        41.2962962962963,
+        0.026296296296296297,
+        0.07629629629629629,
+        -27.77777777777778,
+        18.0,
+        16.0,
+        47.03703703703704,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.224700035559817,
+        "bend": 55.63509961584859,
+        "twist": 64.61052417611575,
+        "swivel": 24.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 47.03703703703704,
+        "wrist_deg": 16.12009768747016,
+        "bend": 86.04768849016006,
+        "twist": 12.154966552970166,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00045320112483935204,
+          "wrist_knuckle_axis_deg": 16.120127535633024
+        },
+        "l": {
+          "grip_error_mm": 0.0006563280685408484,
+          "wrist_knuckle_axis_deg": 6.2247565062277666
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.33929553089734
+    },
+    {
+      "frame": 34,
+      "target": [
+        41.88078703703704,
+        0.026880787037037036,
+        0.07688078703703703,
+        -28.12847222222222,
+        18.0,
+        16.0,
+        47.50462962962963,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.06112170103087,
+        "bend": 56.459496927376065,
+        "twist": 64.92304806163256,
+        "swivel": 24.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 47.50462962962963,
+        "wrist_deg": 16.287591411265886,
+        "bend": 86.05054610412807,
+        "twist": 12.053183161182758,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004805624485015869,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00040011768287711,
+          "wrist_knuckle_axis_deg": 16.287629387291123
+        },
+        "l": {
+          "grip_error_mm": 0.0005462855929083633,
+          "wrist_knuckle_axis_deg": 6.061068888334295
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.33812165109736
+    },
+    {
+      "frame": 35,
+      "target": [
+        42.5,
+        0.0275,
+        0.0775,
+        -28.5,
+        18.0,
+        16.0,
+        48.0,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.850288503037186,
+        "bend": 57.268624620732766,
+        "twist": 64.8300228901885,
+        "swivel": 24.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 48.0,
+        "wrist_deg": 16.465713075040647,
+        "bend": 86.05783527041751,
+        "twist": 11.60782847085561,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0006295740604400635,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003182017282256875,
+          "wrist_knuckle_axis_deg": 16.465694126500647
+        },
+        "l": {
+          "grip_error_mm": 0.0003998401124775034,
+          "wrist_knuckle_axis_deg": 5.850188932144267
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.38024057666774
+    },
+    {
+      "frame": 36,
+      "target": [
+        43.11921296296296,
+        0.028119212962962964,
+        0.07811921296296297,
+        -28.87152777777778,
+        18.0,
+        16.0,
+        48.495370370370374,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.704014895565024,
+        "bend": 57.89790133602853,
+        "twist": 64.74300931213034,
+        "swivel": 25.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 48.495370370370374,
+        "wrist_deg": 16.59314045085384,
+        "bend": 86.0679588497626,
+        "twist": 11.187905268430889,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00019428737179048804,
+          "wrist_knuckle_axis_deg": 16.593171069622475
+        },
+        "l": {
+          "grip_error_mm": 0.000512738541784443,
+          "wrist_knuckle_axis_deg": 5.703960558429817
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.54729482064088
+    },
+    {
+      "frame": 37,
+      "target": [
+        43.7037037037037,
+        0.028703703703703703,
+        0.0787037037037037,
+        -29.22222222222222,
+        18.0,
+        16.0,
+        48.96296296296296,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.618086629233075,
+        "bend": 58.3352752379231,
+        "twist": 64.64169911730512,
+        "swivel": 25.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 48.96296296296296,
+        "wrist_deg": 16.668742338321213,
+        "bend": 86.07945997753338,
+        "twist": 10.814766039112731,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0003725290298461914,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004901553453027762,
+          "wrist_knuckle_axis_deg": 16.668774433545344
+        },
+        "l": {
+          "grip_error_mm": 0.0005339525004377638,
+          "wrist_knuckle_axis_deg": 5.618066233861853
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.813441530132
+    },
+    {
+      "frame": 38,
+      "target": [
+        44.21875,
+        0.029218749999999998,
+        0.07921875,
+        -29.53125,
+        18.0,
+        16.0,
+        49.375,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.64666507195809,
+        "bend": 58.653226653510565,
+        "twist": 64.9295632695374,
+        "swivel": 25.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 49.375,
+        "wrist_deg": 16.714248276858765,
+        "bend": 86.09164428996696,
+        "twist": 10.496168818581321,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00027439091354608536,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00035294053799888523,
+          "wrist_knuckle_axis_deg": 16.714336917951208
+        },
+        "l": {
+          "grip_error_mm": 0.0005280984981855556,
+          "wrist_knuckle_axis_deg": 5.646668931671751
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.090459657766466
+    },
+    {
+      "frame": 39,
+      "target": [
+        44.62962962962963,
+        0.02962962962962963,
+        0.07962962962962963,
+        -29.77777777777778,
+        18.0,
+        16.0,
+        49.7037037037037,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.594354718805548,
+        "bend": 58.868237383266255,
+        "twist": 64.73647697321424,
+        "swivel": 26.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 49.7037037037037,
+        "wrist_deg": 16.738095671587043,
+        "bend": 86.10275371693189,
+        "twist": 10.248017606462033,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0005364418029785156,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00032680797874124807,
+          "wrist_knuckle_axis_deg": 16.7381640328708
+        },
+        "l": {
+          "grip_error_mm": 0.0006982907363092888,
+          "wrist_knuckle_axis_deg": 5.594329618948766
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.334819634948964
+    },
+    {
+      "frame": 40,
+      "target": [
+        44.90162037037037,
+        0.02990162037037037,
+        0.07990162037037037,
+        -29.94097222222222,
+        18.0,
+        16.0,
+        49.9212962962963,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.633640430905523,
+        "bend": 58.98535838182054,
+        "twist": 64.8901603914563,
+        "swivel": 26.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 49.9212962962963,
+        "wrist_deg": 16.74619060983822,
+        "bend": 86.11071003217391,
+        "twist": 10.087835196732238,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003769728732309794,
+          "wrist_knuckle_axis_deg": 16.74621341080766
+        },
+        "l": {
+          "grip_error_mm": 0.0006258487701416016,
+          "wrist_knuckle_axis_deg": 5.633638211395836
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.51196123954103
+    },
+    {
+      "frame": 41,
+      "target": [
+        45.0,
+        0.03,
+        0.08,
+        -30.0,
+        18.0,
+        16.0,
+        50.0,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.649066514437341,
+        "bend": 59.027649760026485,
+        "twist": 64.9458433310072,
+        "swivel": 26.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 50.0,
+        "wrist_deg": 16.748862168275693,
+        "bend": 86.11374760960925,
+        "twist": 10.029903902097692,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00043213367462158203,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005318691819183453,
+          "wrist_knuckle_axis_deg": 16.748904505340644
+        },
+        "l": {
+          "grip_error_mm": 0.0005136039239053156,
+          "wrist_knuckle_axis_deg": 5.648924601645148
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.57603571465496
+    },
+    {
+      "frame": 42,
+      "target": [
+        44.776,
+        0.02972,
+        0.07944,
+        -29.832,
+        18.0,
+        16.0,
+        49.776,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.518322463359316,
+        "bend": 59.16034503412845,
+        "twist": 64.87019289436574,
+        "swivel": 26.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 49.776,
+        "wrist_deg": 16.816947537013814,
+        "bend": 86.16846837412591,
+        "twist": 10.143633309853744,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002123415470123291,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0002112604212575827,
+          "wrist_knuckle_axis_deg": 16.817006614007546
+        },
+        "l": {
+          "grip_error_mm": 0.0003919883500923486,
+          "wrist_knuckle_axis_deg": 5.518249422444463
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.31387735576387
+    },
+    {
+      "frame": 43,
+      "target": [
+        44.168,
+        0.02896,
+        0.07792,
+        -29.376,
+        18.0,
+        16.0,
+        49.168,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.192404454880678,
+        "bend": 59.4994720962367,
+        "twist": 64.6656499155543,
+        "swivel": 26.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 49.168,
+        "wrist_deg": 16.99344984629885,
+        "bend": 86.31624835402545,
+        "twist": 10.456840825766587,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00022677704691886902,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00031610136383170527,
+          "wrist_knuckle_axis_deg": 16.99348674932963
+        },
+        "l": {
+          "grip_error_mm": 0.0006454112478407536,
+          "wrist_knuckle_axis_deg": 5.192445983940271
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.61146514992084
+    },
+    {
+      "frame": 44,
+      "target": [
+        43.272,
+        0.02784,
+        0.07568,
+        -28.704,
+        18.0,
+        16.0,
+        48.272,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.871798543886386,
+        "bend": 59.89073878819194,
+        "twist": 64.78920469138158,
+        "swivel": 25.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 48.272,
+        "wrist_deg": 17.217256820323108,
+        "bend": 86.53272404392997,
+        "twist": 10.938689786182763,
+        "swivel": -12.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00033353312739132926,
+          "wrist_knuckle_axis_deg": 17.217308633336362
+        },
+        "l": {
+          "grip_error_mm": 0.0006583548198453939,
+          "wrist_knuckle_axis_deg": 4.8717818358996885
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 42.63738046589803
+    },
+    {
+      "frame": 45,
+      "target": [
+        42.184,
+        0.026479999999999997,
+        0.07296,
+        -27.887999999999998,
+        18.0,
+        16.0,
+        47.184,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.582020039990062,
+        "bend": 60.190342951919675,
+        "twist": 64.8524100584326,
+        "swivel": 25.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 47.184,
+        "wrist_deg": 17.448858163194277,
+        "bend": 86.79525158807701,
+        "twist": 11.236853717414904,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00033294782042503357,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00021073424255447018,
+          "wrist_knuckle_axis_deg": 17.448881074503767
+        },
+        "l": {
+          "grip_error_mm": 0.00043187668163148876,
+          "wrist_knuckle_axis_deg": 4.581975628755578
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 41.56246908049205
+    },
+    {
+      "frame": 46,
+      "target": [
+        41.0,
+        0.025,
+        0.07,
+        -27.0,
+        18.0,
+        16.0,
+        46.0,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.407388800619469,
+        "bend": 60.316499208210956,
+        "twist": 64.89007738247936,
+        "swivel": 24.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 46.0,
+        "wrist_deg": 17.60300085277112,
+        "bend": 87.08319777734854,
+        "twist": 11.945043706671749,
+        "swivel": -12.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0005885958671569824,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004962332786722992,
+          "wrist_knuckle_axis_deg": 17.60309137803702
+        },
+        "l": {
+          "grip_error_mm": 0.0006750077994409874,
+          "wrist_knuckle_axis_deg": 4.407311469979073
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 40.528654301706844
+    },
+    {
+      "frame": 47,
+      "target": [
+        39.816,
+        0.02352,
+        0.06704,
+        -26.112000000000002,
+        18.0,
+        16.0,
+        44.816,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.364439791005079,
+        "bend": 60.28311093126895,
+        "twist": 64.93472321460759,
+        "swivel": 24.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 44.816,
+        "wrist_deg": 17.711174843934604,
+        "bend": 87.37569207127792,
+        "twist": 12.36429150208399,
+        "swivel": -11.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00040605664253234863,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0006143906154658885,
+          "wrist_knuckle_axis_deg": 17.711189366936228
+        },
+        "l": {
+          "grip_error_mm": 0.0005364418029785156,
+          "wrist_knuckle_axis_deg": 4.364440506993019
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 39.61829442313169
+    },
+    {
+      "frame": 48,
+      "target": [
+        38.728,
+        0.02216,
+        0.06432,
+        -25.296,
+        18.0,
+        16.0,
+        43.728,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.478739834589064,
+        "bend": 60.171259814987685,
+        "twist": 64.59325329184318,
+        "swivel": 24.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 43.728,
+        "wrist_deg": 17.768646778641983,
+        "bend": 87.64942301357657,
+        "twist": 12.739586291122999,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00043213367462158203,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004933162140025749,
+          "wrist_knuckle_axis_deg": 17.768697852200443
+        },
+        "l": {
+          "grip_error_mm": 0.0004172325134277344,
+          "wrist_knuckle_axis_deg": 4.478771470396685
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 38.85798277182743
+    },
+    {
+      "frame": 49,
+      "target": [
+        37.832,
+        0.02104,
+        0.062079999999999996,
+        -24.624,
+        18.0,
+        16.0,
+        42.832,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.566772695507723,
+        "bend": 60.0480427542708,
+        "twist": 64.7389034296523,
+        "swivel": 23.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 42.832,
+        "wrist_deg": 17.773158697901778,
+        "bend": 87.87886153021904,
+        "twist": 13.313940953805925,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002384185791015625,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00039064069774503497,
+          "wrist_knuckle_axis_deg": 17.773207484599943
+        },
+        "l": {
+          "grip_error_mm": 0.0006488424854599607,
+          "wrist_knuckle_axis_deg": 4.566816877666382
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 38.27141645550568
+    },
+    {
+      "frame": 50,
+      "target": [
+        37.224000000000004,
+        0.02028,
+        0.06056,
+        -24.168,
+        18.0,
+        16.0,
+        42.224000000000004,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.608357137309095,
+        "bend": 59.95898661547175,
+        "twist": 64.9760296892615,
+        "swivel": 23.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 42.224000000000004,
+        "wrist_deg": 17.787401347228823,
+        "bend": 88.0365080200629,
+        "twist": 13.390733826068551,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00035762786865234375,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00024722009931559945,
+          "wrist_knuckle_axis_deg": 17.78739891014794
+        },
+        "l": {
+          "grip_error_mm": 0.0005693725697559953,
+          "wrist_knuckle_axis_deg": 4.608276979702005
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 37.88794561296882
+    },
+    {
+      "frame": 51,
+      "target": [
+        37.0,
+        0.02,
+        0.06,
+        -24.0,
+        18.0,
+        16.0,
+        42.0,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.663512464929159,
+        "bend": 59.9264880192753,
+        "twist": 64.90782049090953,
+        "swivel": 23.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 42.0,
+        "wrist_deg": 17.782821497566864,
+        "bend": 88.09510208838867,
+        "twist": 13.53477253545254,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.000492020457419725,
+          "wrist_knuckle_axis_deg": 17.782882447559267
+        },
+        "l": {
+          "grip_error_mm": 0.0005364418029785156,
+          "wrist_knuckle_axis_deg": 4.663544736031632
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 37.74772581166804
+    },
+    {
+      "frame": 52,
+      "target": [
+        37.14,
+        0.020196000000000002,
+        0.060392,
+        -24.112,
+        18.0,
+        16.0,
+        42.14,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.661912302190912,
+        "bend": 59.78336958186812,
+        "twist": 64.94508412273412,
+        "swivel": 23.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 42.14,
+        "wrist_deg": 17.73260829657845,
+        "bend": 88.06103724921434,
+        "twist": 13.464470708510872,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0003725290298461914,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004023313522338867,
+          "wrist_knuckle_axis_deg": 17.732595179795048
+        },
+        "l": {
+          "grip_error_mm": 0.0005915592086696388,
+          "wrist_knuckle_axis_deg": 4.6618645094958095
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 37.945100006383505
+    },
+    {
+      "frame": 53,
+      "target": [
+        37.52,
+        0.020728,
+        0.061456,
+        -24.416,
+        18.0,
+        16.0,
+        42.52,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.767704747441514,
+        "bend": 59.38772041231427,
+        "twist": 64.62212395729802,
+        "swivel": 23.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 42.52,
+        "wrist_deg": 17.593307663622447,
+        "bend": 87.9682541673175,
+        "twist": 13.275080157293182,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004805624485015869,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00035238962144808374,
+          "wrist_knuckle_axis_deg": 17.593342990544123
+        },
+        "l": {
+          "grip_error_mm": 0.0007077659420393655,
+          "wrist_knuckle_axis_deg": 4.767770434558265
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 38.48080420927409
+    },
+    {
+      "frame": 54,
+      "target": [
+        38.08,
+        0.021512,
+        0.063024,
+        -24.864,
+        18.0,
+        16.0,
+        43.08,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.824525747724338,
+        "bend": 58.78957952528194,
+        "twist": 64.771140790928,
+        "swivel": 23.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 43.08,
+        "wrist_deg": 17.38222968526694,
+        "bend": 87.82962322315872,
+        "twist": 12.9988766701258,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003151340183996648,
+          "wrist_knuckle_axis_deg": 17.38221159801527
+        },
+        "l": {
+          "grip_error_mm": 0.0005230286352272107,
+          "wrist_knuckle_axis_deg": 4.824545101373527
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 39.27039952416289
+    },
+    {
+      "frame": 55,
+      "target": [
+        38.76,
+        0.022464,
+        0.064928,
+        -25.408,
+        18.0,
+        16.0,
+        43.76,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 4.9853473261137875,
+        "bend": 58.04148670909868,
+        "twist": 64.95300565271886,
+        "swivel": 23.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 43.76,
+        "wrist_deg": 17.11723328779992,
+        "bend": 87.65856527942968,
+        "twist": 12.66797899718979,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0003725290298461914,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005310858305453281,
+          "wrist_knuckle_axis_deg": 17.117271975205064
+        },
+        "l": {
+          "grip_error_mm": 0.00045000519962732494,
+          "wrist_knuckle_axis_deg": 4.985230424239954
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 40.22405471674254
+    },
+    {
+      "frame": 56,
+      "target": [
+        39.5,
+        0.0235,
+        0.067,
+        -26.0,
+        18.0,
+        16.0,
+        44.5,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.270221381513152,
+        "bend": 57.20984467489714,
+        "twist": 64.72460310481502,
+        "swivel": 24.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 44.5,
+        "wrist_deg": 16.820861334106123,
+        "bend": 87.46882424748472,
+        "twist": 12.31214554431647,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00020485709734063625,
+          "wrist_knuckle_axis_deg": 16.820901529381747
+        },
+        "l": {
+          "grip_error_mm": 0.0005778884717722332,
+          "wrist_knuckle_axis_deg": 5.2701667065058455
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 41.24836406588782
+    },
+    {
+      "frame": 57,
+      "target": [
+        40.24,
+        0.024536000000000002,
+        0.069072,
+        -26.592,
+        18.0,
+        16.0,
+        45.24,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.606550039450701,
+        "bend": 56.38015492594481,
+        "twist": 64.9239052572816,
+        "swivel": 24.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 45.24,
+        "wrist_deg": 16.521822412601068,
+        "bend": 87.27502422414976,
+        "twist": 11.957897334616913,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.000130385160446167,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0002443972150513042,
+          "wrist_knuckle_axis_deg": 16.52185535695108
+        },
+        "l": {
+          "grip_error_mm": 0.000584763791273492,
+          "wrist_knuckle_axis_deg": 5.606507846238899
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 42.246714442898345
+    },
+    {
+      "frame": 58,
+      "target": [
+        40.92,
+        0.025488,
+        0.070976,
+        -27.136,
+        18.0,
+        16.0,
+        45.92,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 5.942633957127438,
+        "bend": 55.63477312123332,
+        "twist": 64.67873101968793,
+        "swivel": 24.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 45.92,
+        "wrist_deg": 16.228264751442396,
+        "bend": 87.09367581654797,
+        "twist": 11.953256479525164,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0005042232369091698,
+          "wrist_knuckle_axis_deg": 16.228283581140175
+        },
+        "l": {
+          "grip_error_mm": 0.0009200184965391833,
+          "wrist_knuckle_axis_deg": 5.942572363310567
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.13301716566208
+    },
+    {
+      "frame": 59,
+      "target": [
+        41.480000000000004,
+        0.026272,
+        0.072544,
+        -27.584,
+        18.0,
+        16.0,
+        46.480000000000004,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.258541078815361,
+        "bend": 55.05642721055316,
+        "twist": 64.8312399805828,
+        "swivel": 24.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 46.480000000000004,
+        "wrist_deg": 16.009423522385468,
+        "bend": 86.94213503194698,
+        "twist": 11.682102846214104,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004246830940246582,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003516800320507868,
+          "wrist_knuckle_axis_deg": 16.00946481070048
+        },
+        "l": {
+          "grip_error_mm": 0.000659029018506288,
+          "wrist_knuckle_axis_deg": 6.25852368082384
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.82675132112346
+    },
+    {
+      "frame": 60,
+      "target": [
+        41.86,
+        0.026804,
+        0.07360799999999999,
+        -27.887999999999998,
+        18.0,
+        16.0,
+        46.86,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.479297344418142,
+        "bend": 54.69771513542754,
+        "twist": 64.93557010901857,
+        "swivel": 24.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 46.86,
+        "wrist_deg": 15.868014794976261,
+        "bend": 86.8384556376848,
+        "twist": 11.494036267179144,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00031478703022003174,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00029085906290923265,
+          "wrist_knuckle_axis_deg": 15.868052574124533
+        },
+        "l": {
+          "grip_error_mm": 0.0005527507362065139,
+          "wrist_knuckle_axis_deg": 6.479260880646666
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.27032683439371
+    },
+    {
+      "frame": 61,
+      "target": [
+        42.0,
+        0.027,
+        0.074,
+        -28.0,
+        18.0,
+        16.0,
+        47.0,
+        -16.0
+      ],
+      "l": {
+        "grip_cant_deg": 16.0,
+        "palm_roll_delta_deg": 18.0,
+        "wrist_deg": 6.564601497109281,
+        "bend": 54.56379918196976,
+        "twist": 64.97413423243339,
+        "swivel": 24.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -16.0,
+        "palm_roll_delta_deg": 47.0,
+        "wrist_deg": 15.81520629815024,
+        "bend": 86.80006373749949,
+        "twist": 11.425142856916114,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00021047890186309814,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00027028258364226006,
+          "wrist_knuckle_axis_deg": 15.815284240144308
+        },
+        "l": {
+          "grip_error_mm": 0.0004626564591008432,
+          "wrist_knuckle_axis_deg": 6.5645605518700165
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.43374617862911
+    },
+    {
+      "frame": 62,
+      "target": [
+        41.6955,
+        0.026804249999999998,
+        0.0734635,
+        -27.797,
+        17.9275,
+        15.884,
+        46.65925,
+        -15.942
+      ],
+      "l": {
+        "grip_cant_deg": 15.884,
+        "palm_roll_delta_deg": 17.9275,
+        "wrist_deg": 6.511870907373863,
+        "bend": 54.57112322776745,
+        "twist": 64.7586873291083,
+        "swivel": 24.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -15.942,
+        "palm_roll_delta_deg": 46.65925,
+        "wrist_deg": 15.879117987148286,
+        "bend": 86.86118252008714,
+        "twist": 11.553231869823412,
+        "swivel": -11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004731118679046631,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003601028315304092,
+          "wrist_knuckle_axis_deg": 15.879153339073097
+        },
+        "l": {
+          "grip_error_mm": 0.0005413860715801999,
+          "wrist_knuckle_axis_deg": 6.511804170720838
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 44.13968277032754
+    },
+    {
+      "frame": 63,
+      "target": [
+        40.824,
+        0.026244,
+        0.07192799999999999,
+        -27.216,
+        17.72,
+        15.552,
+        45.684,
+        -15.776
+      ],
+      "l": {
+        "grip_cant_deg": 15.552,
+        "palm_roll_delta_deg": 17.72,
+        "wrist_deg": 6.422556518186829,
+        "bend": 54.588865498734336,
+        "twist": 64.57475609921296,
+        "swivel": 24.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -15.776,
+        "palm_roll_delta_deg": 45.684,
+        "wrist_deg": 16.071434362829933,
+        "bend": 87.03728519045362,
+        "twist": 11.602307533153105,
+        "swivel": -10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00038929283618927,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004425419093643873,
+          "wrist_knuckle_axis_deg": 16.071447069871052
+        },
+        "l": {
+          "grip_error_mm": 0.0006597025281542139,
+          "wrist_knuckle_axis_deg": 6.422541282231587
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 43.29800737928793
+    },
+    {
+      "frame": 64,
+      "target": [
+        39.4485,
+        0.02535975,
+        0.0695045,
+        -26.299,
+        17.3925,
+        15.028,
+        44.14475,
+        -15.514
+      ],
+      "l": {
+        "grip_cant_deg": 15.028,
+        "palm_roll_delta_deg": 17.3925,
+        "wrist_deg": 6.360918801467303,
+        "bend": 54.6767779810017,
+        "twist": 64.90212352751931,
+        "swivel": 22.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -15.514,
+        "palm_roll_delta_deg": 44.14475,
+        "wrist_deg": 16.359795789437054,
+        "bend": 87.3187667235043,
+        "twist": 11.873600066912774,
+        "swivel": -10.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00035762786865234375,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0002421152116249788,
+          "wrist_knuckle_axis_deg": 16.359851807574838
+        },
+        "l": {
+          "grip_error_mm": 0.0004805480091749757,
+          "wrist_knuckle_axis_deg": 6.360911631576916
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 41.924193727960336
+    },
+    {
+      "frame": 65,
+      "target": [
+        37.632,
+        0.024191999999999998,
+        0.066304,
+        -25.088,
+        16.96,
+        14.336,
+        42.112,
+        -15.168
+      ],
+      "l": {
+        "grip_cant_deg": 14.336,
+        "palm_roll_delta_deg": 16.96,
+        "wrist_deg": 6.218961540618676,
+        "bend": 54.86855402500763,
+        "twist": 64.92631898843834,
+        "swivel": 21.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -15.168,
+        "palm_roll_delta_deg": 42.112,
+        "wrist_deg": 16.713053388692277,
+        "bend": 87.69764619220845,
+        "twist": 12.351462871561218,
+        "swivel": -9.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00035762786865234375,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003271475195899628,
+          "wrist_knuckle_axis_deg": 16.71304259710349
+        },
+        "l": {
+          "grip_error_mm": 0.00038857474358097607,
+          "wrist_knuckle_axis_deg": 6.218895350146249
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 40.039743979866884
+    },
+    {
+      "frame": 66,
+      "target": [
+        35.4375,
+        0.02278125,
+        0.06243749999999999,
+        -23.625,
+        16.4375,
+        13.5,
+        39.65625,
+        -14.75
+      ],
+      "l": {
+        "grip_cant_deg": 13.5,
+        "palm_roll_delta_deg": 16.4375,
+        "wrist_deg": 6.005541151709785,
+        "bend": 55.172234904569045,
+        "twist": 64.69587202253064,
+        "swivel": 19.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -14.75,
+        "palm_roll_delta_deg": 39.65625,
+        "wrist_deg": 17.090455801446538,
+        "bend": 88.1675762665825,
+        "twist": 13.022859753212119,
+        "swivel": -9.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0004172325134277344,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00046343569576990566,
+          "wrist_knuckle_axis_deg": 17.09048397328027
+        },
+        "l": {
+          "grip_error_mm": 0.0005755784486480941,
+          "wrist_knuckle_axis_deg": 6.005474990471799
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 37.66886396314886
+    },
+    {
+      "frame": 67,
+      "target": [
+        32.928,
+        0.021168,
+        0.058016,
+        -21.951999999999998,
+        15.84,
+        12.544,
+        36.848,
+        -14.272
+      ],
+      "l": {
+        "grip_cant_deg": 12.544,
+        "palm_roll_delta_deg": 15.84,
+        "wrist_deg": 5.8636938716855935,
+        "bend": 55.53699829650561,
+        "twist": 64.69378038487663,
+        "swivel": 17.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -14.272,
+        "palm_roll_delta_deg": 36.848,
+        "wrist_deg": 17.43518092871834,
+        "bend": 88.72480355621099,
+        "twist": 13.878395067235608,
+        "swivel": -8.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00046938657760620117,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003188987755631312,
+          "wrist_knuckle_axis_deg": 17.43519849804894
+        },
+        "l": {
+          "grip_error_mm": 0.0006230039882769249,
+          "wrist_knuckle_axis_deg": 5.863642697261899
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 34.8615217662396
+    },
+    {
+      "frame": 68,
+      "target": [
+        30.166500000000003,
+        0.01939275,
+        0.0531505,
+        -20.111,
+        15.182500000000001,
+        11.492,
+        33.75775,
+        -13.746
+      ],
+      "l": {
+        "grip_cant_deg": 11.492,
+        "palm_roll_delta_deg": 15.182500000000001,
+        "wrist_deg": 5.8902309230037755,
+        "bend": 55.891587689818685,
+        "twist": 64.9739416311744,
+        "swivel": 15.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -13.746,
+        "palm_roll_delta_deg": 33.75775,
+        "wrist_deg": 17.699345476474956,
+        "bend": 89.36713003686202,
+        "twist": 14.593689325804883,
+        "swivel": -7.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00047921772989290956,
+          "wrist_knuckle_axis_deg": 17.699364601935645
+        },
+        "l": {
+          "grip_error_mm": 0.0005535535699429128,
+          "wrist_knuckle_axis_deg": 5.890091751049128
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 31.672057666749875
+    },
+    {
+      "frame": 69,
+      "target": [
+        27.215999999999994,
+        0.017495999999999998,
+        0.047951999999999995,
+        -18.144,
+        14.479999999999999,
+        10.367999999999999,
+        30.455999999999996,
+        -13.184
+      ],
+      "l": {
+        "grip_cant_deg": 10.367999999999999,
+        "palm_roll_delta_deg": 14.479999999999999,
+        "wrist_deg": 5.910824797495323,
+        "bend": 56.08242919025434,
+        "twist": 64.73682009976291,
+        "swivel": 13.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -13.184,
+        "palm_roll_delta_deg": 30.455999999999996,
+        "wrist_deg": 17.78613175310868,
+        "bend": 90.0946946781452,
+        "twist": 15.468381310746613,
+        "swivel": -6.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0007314102572535003,
+          "wrist_knuckle_axis_deg": 17.78615923081358
+        },
+        "l": {
+          "grip_error_mm": 0.0005213277245919675,
+          "wrist_knuckle_axis_deg": 5.910721910550328
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 28.22722277349395
+    },
+    {
+      "frame": 70,
+      "target": [
+        24.139499999999998,
+        0.015518249999999997,
+        0.04253149999999999,
+        -16.092999999999996,
+        13.747499999999999,
+        9.195999999999998,
+        27.013249999999996,
+        -12.597999999999999
+      ],
+      "l": {
+        "grip_cant_deg": 9.195999999999998,
+        "palm_roll_delta_deg": 13.747499999999999,
+        "wrist_deg": 6.26516599421874,
+        "bend": 55.968737539779134,
+        "twist": 64.91535526249986,
+        "swivel": 10.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -12.597999999999999,
+        "palm_roll_delta_deg": 27.013249999999996,
+        "wrist_deg": 17.626279317717767,
+        "bend": 90.90721298422007,
+        "twist": 16.47303471433589,
+        "swivel": -5.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00039452917262535473,
+          "wrist_knuckle_axis_deg": 17.626315728762357
+        },
+        "l": {
+          "grip_error_mm": 0.0005900558791525164,
+          "wrist_knuckle_axis_deg": 6.2651301812985345
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 24.679523867823423
+    },
+    {
+      "frame": 71,
+      "target": [
+        21.0,
+        0.0135,
+        0.037,
+        -14.0,
+        13.0,
+        8.0,
+        23.5,
+        -12.0
+      ],
+      "l": {
+        "grip_cant_deg": 8.0,
+        "palm_roll_delta_deg": 13.0,
+        "wrist_deg": 6.660700942589,
+        "bend": 55.470806291927225,
+        "twist": 64.71345330938337,
+        "swivel": 8.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -12.0,
+        "palm_roll_delta_deg": 23.5,
+        "wrist_deg": 17.193527948076483,
+        "bend": 91.80046726384856,
+        "twist": 17.25962944290973,
+        "swivel": -4.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002682209014892578,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004901553453027762,
+          "wrist_knuckle_axis_deg": 17.193606169369126
+        },
+        "l": {
+          "grip_error_mm": 0.0005280984981855556,
+          "wrist_knuckle_axis_deg": 6.660676681417728
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 21.17388692115251
+    },
+    {
+      "frame": 72,
+      "target": [
+        17.860499999999995,
+        0.011481749999999997,
+        0.03146849999999999,
+        -11.906999999999996,
+        12.2525,
+        6.8039999999999985,
+        19.986749999999997,
+        -11.402
+      ],
+      "l": {
+        "grip_cant_deg": 6.8039999999999985,
+        "palm_roll_delta_deg": 12.2525,
+        "wrist_deg": 7.247643691910036,
+        "bend": 54.57810530327569,
+        "twist": 64.6202126111697,
+        "swivel": 6.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -11.402,
+        "palm_roll_delta_deg": 19.986749999999997,
+        "wrist_deg": 16.469009635926227,
+        "bend": 92.76285666441547,
+        "twist": 18.07671978782141,
+        "swivel": -2.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00032782554626464844,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004089683345441061,
+          "wrist_knuckle_axis_deg": 16.46904262674125
+        },
+        "l": {
+          "grip_error_mm": 0.0006880400407680985,
+          "wrist_knuckle_axis_deg": 7.247653747178515
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 17.832279925434978
+    },
+    {
+      "frame": 73,
+      "target": [
+        14.783999999999999,
+        0.009503999999999999,
+        0.026047999999999995,
+        -9.855999999999998,
+        11.52,
+        5.632,
+        16.544,
+        -10.815999999999999
+      ],
+      "l": {
+        "grip_cant_deg": 5.632,
+        "palm_roll_delta_deg": 11.52,
+        "wrist_deg": 7.99734412221446,
+        "bend": 53.35161283449762,
+        "twist": 64.6771173627166,
+        "swivel": 4.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -10.815999999999999,
+        "palm_roll_delta_deg": 16.544,
+        "wrist_deg": 15.477922429187387,
+        "bend": 93.77437871474805,
+        "twist": 19.163222295259697,
+        "swivel": -1.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00038743019104003906,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00016609949476724829,
+          "wrist_knuckle_axis_deg": 15.477918998922576
+        },
+        "l": {
+          "grip_error_mm": 0.0005230286352272107,
+          "wrist_knuckle_axis_deg": 7.997258470850952
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 14.726771650560167
+    },
+    {
+      "frame": 74,
+      "target": [
+        11.833499999999997,
+        0.007607249999999999,
+        0.020849499999999993,
+        -7.888999999999999,
+        10.817499999999999,
+        4.507999999999999,
+        13.242249999999999,
+        -10.254
+      ],
+      "l": {
+        "grip_cant_deg": 4.507999999999999,
+        "palm_roll_delta_deg": 10.817499999999999,
+        "wrist_deg": 8.008189041106828,
+        "bend": 51.88972959856679,
+        "twist": 62.713941694249826,
+        "swivel": 5.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -10.254,
+        "palm_roll_delta_deg": 13.242249999999999,
+        "wrist_deg": 14.301921438033565,
+        "bend": 94.8063731075315,
+        "twist": 19.857352967159926,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00019371509552001953,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00022806566752514194,
+          "wrist_knuckle_axis_deg": 14.301938862538446
+        },
+        "l": {
+          "grip_error_mm": 0.00045417996210241827,
+          "wrist_knuckle_axis_deg": 8.008100542384701
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 11.889229210299378
+    },
+    {
+      "frame": 75,
+      "target": [
+        9.072000000000003,
+        0.005832000000000004,
+        0.015984000000000005,
+        -6.048000000000002,
+        10.16,
+        3.4560000000000013,
+        10.152000000000001,
+        -9.728000000000002
+      ],
+      "l": {
+        "grip_cant_deg": 3.4560000000000013,
+        "palm_roll_delta_deg": 10.16,
+        "wrist_deg": 7.900023974355585,
+        "bend": 50.3098852486515,
+        "twist": 60.036059657424325,
+        "swivel": 6.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -9.728000000000002,
+        "palm_roll_delta_deg": 10.152000000000001,
+        "wrist_deg": 13.009774406213975,
+        "bend": 95.82421449628825,
+        "twist": 20.411112759747112,
+        "swivel": 1.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004828528090125218,
+          "wrist_knuckle_axis_deg": 13.00980452912908
+        },
+        "l": {
+          "grip_error_mm": 0.000607850493620966,
+          "wrist_knuckle_axis_deg": 7.900005114806433
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 9.305795784571663
+    },
+    {
+      "frame": 76,
+      "target": [
+        6.5625,
+        0.00421875,
+        0.011562499999999996,
+        -4.375,
+        9.5625,
+        2.5,
+        7.34375,
+        -9.25
+      ],
+      "l": {
+        "grip_cant_deg": 2.5,
+        "palm_roll_delta_deg": 9.5625,
+        "wrist_deg": 7.993243863002844,
+        "bend": 48.71399275461647,
+        "twist": 57.52769330608083,
+        "swivel": 8.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -9.25,
+        "palm_roll_delta_deg": 7.34375,
+        "wrist_deg": 11.703485292950749,
+        "bend": 96.78962037625507,
+        "twist": 21.0900466573123,
+        "swivel": 2.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00037997961044311523,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003601799000880665,
+          "wrist_knuckle_axis_deg": 11.70347877017172
+        },
+        "l": {
+          "grip_error_mm": 0.0006314998895054189,
+          "wrist_knuckle_axis_deg": 7.993255979997325
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 6.963585306678135
+    },
+    {
+      "frame": 77,
+      "target": [
+        4.367999999999995,
+        0.002807999999999998,
+        0.0076959999999999945,
+        -2.9119999999999955,
+        9.04,
+        1.663999999999998,
+        4.887999999999991,
+        -8.831999999999999
+      ],
+      "l": {
+        "grip_cant_deg": 1.663999999999998,
+        "palm_roll_delta_deg": 9.04,
+        "wrist_deg": 7.991284736496279,
+        "bend": 47.1860664712081,
+        "twist": 53.86572812735499,
+        "swivel": 11.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.831999999999999,
+        "palm_roll_delta_deg": 4.887999999999991,
+        "wrist_deg": 10.430254472505743,
+        "bend": 97.66328861056768,
+        "twist": 21.261204607199574,
+        "swivel": 4.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00028312206268310547,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0006155189738369847,
+          "wrist_knuckle_axis_deg": 10.430244423969425
+        },
+        "l": {
+          "grip_error_mm": 0.00048811254960772984,
+          "wrist_knuckle_axis_deg": 7.991315352499395
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 4.88758640274272
+    },
+    {
+      "frame": 78,
+      "target": [
+        2.5515000000000043,
+        0.0016402500000000028,
+        0.0044954999999999995,
+        -1.7010000000000005,
+        8.607500000000002,
+        0.9720000000000013,
+        2.855250000000005,
+        -8.486
+      ],
+      "l": {
+        "grip_cant_deg": 0.9720000000000013,
+        "palm_roll_delta_deg": 8.607500000000002,
+        "wrist_deg": 8.237642262361048,
+        "bend": 45.81325601005206,
+        "twist": 50.386523410866104,
+        "swivel": 14.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.486,
+        "palm_roll_delta_deg": 2.855250000000005,
+        "wrist_deg": 9.31898069399296,
+        "bend": 98.40574276861696,
+        "twist": 21.514834371519957,
+        "swivel": 5.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00033527612686157227,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00027486483373786086,
+          "wrist_knuckle_axis_deg": 9.318947886572609
+        },
+        "l": {
+          "grip_error_mm": 0.00044926444982532667,
+          "wrist_knuckle_axis_deg": 8.237569285287742
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 3.1344974340302656
+    },
+    {
+      "frame": 79,
+      "target": [
+        1.176000000000002,
+        0.0007559999999999997,
+        0.0020720000000000044,
+        -0.7839999999999989,
+        8.280000000000001,
+        0.4480000000000004,
+        1.3160000000000025,
+        -8.224
+      ],
+      "l": {
+        "grip_cant_deg": 0.4480000000000004,
+        "palm_roll_delta_deg": 8.280000000000001,
+        "wrist_deg": 8.724470651242951,
+        "bend": 44.697522867403585,
+        "twist": 50.239694658061694,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.224,
+        "palm_roll_delta_deg": 1.3160000000000025,
+        "wrist_deg": 8.417856754630948,
+        "bend": 98.97873250702989,
+        "twist": 21.534526682843946,
+        "swivel": 6.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.000130385160446167,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0004898296371283634,
+          "wrist_knuckle_axis_deg": 8.41785639729846
+        },
+        "l": {
+          "grip_error_mm": 0.00038743019104003906,
+          "wrist_knuckle_axis_deg": 8.72442773064719
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 1.7804615785781495
+    },
+    {
+      "frame": 80,
+      "target": [
+        0.30449999999999733,
+        0.000195749999999998,
+        0.0005364999999999953,
+        -0.2029999999999994,
+        8.0725,
+        0.11599999999999966,
+        0.3407499999999999,
+        -8.058
+      ],
+      "l": {
+        "grip_cant_deg": 0.11599999999999966,
+        "palm_roll_delta_deg": 8.0725,
+        "wrist_deg": 9.03192882454974,
+        "bend": 43.951955037599646,
+        "twist": 49.87275999087023,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.058,
+        "palm_roll_delta_deg": 0.3407499999999999,
+        "wrist_deg": 7.993437515892232,
+        "bend": 99.3463651070197,
+        "twist": 22.233586555055005,
+        "swivel": 5.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00013224780559539795,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003588868187107545,
+          "wrist_knuckle_axis_deg": 7.993477107371704
+        },
+        "l": {
+          "grip_error_mm": 0.0005954873920288111,
+          "wrist_knuckle_axis_deg": 9.03189638009813
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 0.9093980422731196
+    },
+    {
+      "frame": 81,
+      "target": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        8.0,
+        0.0,
+        0.0,
+        -8.0
+      ],
+      "l": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 8.0,
+        "wrist_deg": 9.143337987223982,
+        "bend": 43.683569186959915,
+        "twist": 49.74622050535636,
+        "swivel": 13.5,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "r": {
+        "grip_cant_deg": -8.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 7.948763442777998,
+        "bend": 99.47556671557167,
+        "twist": 22.677055087219976,
+        "swivel": 5.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.0002980232238769531,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.00024978897890806515,
+          "wrist_knuckle_axis_deg": 7.948829014540977
+        },
+        "l": {
+          "grip_error_mm": 0.0004470348358154297,
+          "wrist_knuckle_axis_deg": 9.143314694707609
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": 0.6024847473818723
+    }
+  ],
+  "status": "Author review pending; no sprites or installation.",
+  "scope": "New cheer action pair only. Existing model, original fingers and all prior actions protected."
+}
