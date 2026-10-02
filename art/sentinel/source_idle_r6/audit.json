@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "source_hash": true,
+    "clean_source_hash": true,
+    "candidate_hash": true,
+    "geometry_uv_weights_mounts": true,
+    "material_slots": true,
+    "rest_skeleton": true,
+    "original_actions": true,
+    "neutral_core_spine_head_leg_rotations": true,
+    "original_idle_shoulder_elbow_rotations": true,
+    "fingers_preserved": true,
+    "static_endpoint": true,
+    "static_selected_contacts": false,
+    "quiver_behind_arm_contacts": true
+  },
+  "neutral_rotation_delta_deg": 0,
+  "idle_shoulder_elbow_delta_deg": 0,
+  "finger_channel_delta": 0,
+  "endpoint_matrix_delta": 0.0,
+  "selected_vertices": {
+    "l": 1397,
+    "r": 1414
+  },
+  "static_surface_triangle_pairs": {
+    "l_forearm_hand:Male_Peasant_Body": 0,
+    "l_forearm_hand:Byzantine_Quilted_Cuirass": 0,
+    "l_forearm_hand:Male_Peasant_Legs": 0,
+    "l_forearm_hand:quiver": 0,
+    "r_forearm_hand:Male_Peasant_Body": 0,
+    "r_forearm_hand:Byzantine_Quilted_Cuirass": 24,
+    "r_forearm_hand:Male_Peasant_Legs": 0,
+    "r_forearm_hand:quiver": 0,
+    "quiver:Male_Peasant_Body": 0,
+    "bow:Male_Peasant_Body": 18,
+    "quiver:Byzantine_Quilted_Cuirass": 0,
+    "bow:Byzantine_Quilted_Cuirass": 0,
+    "quiver:Male_Peasant_Legs": 0,
+    "bow:Male_Peasant_Legs": 78,
+    "quiver:Sentinel_Shield_Back": 0,
+    "bow:Sentinel_Shield_Back": 0,
+    "leather:CC0_Head_Only": 0,
+    "leather:Byzantine_Quilted_Cuirass": 0,
+    "leather:Hoplite_Shoulder_Cover_L": 0,
+    "leather:Hoplite_Shoulder_Cover_R": 0
+  },
+  "sole_min_m": {
+    "l": -0.002999955788254738,
+    "r": -0.0029690912924706936
+  },
+  "coverage": "One fresh-saved neutral standing pose. Source core/legs and source idle arm rotations verified; actual selected surface contacts only. Self-contact, containment, garment seams, strap fit, full grip pressure, moving loops/transitions unverified. Author review pending."
+}

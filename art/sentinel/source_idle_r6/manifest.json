@@ -1,0 +1,36 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\relaxed_r5\\Sentinel_Relaxed_Idle_R5.blend",
+  "source_sha256": "55d53537dd2444283b708270a87dc3a5de0e7283553355cb68f9a1013276aa80",
+  "clean_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\stance_r3\\Sentinel_Head_Forward_R3.blend",
+  "clean_source_sha256": "6c6182e5e32b9b2b467027594e5e79c6a0e2a3e460a37db367e4f854e168b652",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\source_idle_r6\\Sentinel_Source_Idle_R6.blend",
+  "candidate_sha256": "2c0adb4895a0a3a3daf9a29544b9f8465a6ed25a240aa9caca7407c304808dd4",
+  "action": "Sentinel_Source_Idle_R6",
+  "source_body": "Original Quaternius A_TPose, complete neutral core/spine/head/legs",
+  "source_arms": "Original Quaternius Idle_Loop frame 0, complete clavicle/upperarm/lowerarm chains",
+  "technical_changes": [
+    "whole-root vertical floor translation",
+    "hand-only rest-anatomy orientation mapping; original fingers kept"
+  ],
+  "root_world_vertical_offset_m": 0.018979296114295722,
+  "fit": {
+    "mouth": [
+      -0.35,
+      0.16,
+      1.02
+    ],
+    "forward_deg": 8.0,
+    "in_deg": 0.0
+  },
+  "status": "Static stance reset pending author review; no new loop/game timing, sprites or installation",
+  "reference_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "review_input_sha256": {
+    "art/sentinel/source_idle_r6/source_common.py": "ddb80fa09d86257cfc7cd7a48d771a30f5a2e01b38e02cf6ca1cf35dd3d6f6bd",
+    "art/sentinel/source_idle_r6/fit.json": "002088660e17c1aa0c60dc531d1693e437a5d01090b337895f1192941fc60e46",
+    "art/sentinel/gear/faolan_helmet.py": "64152769bf48a499ff82902af967fe97d8be4b745c39d1e9633d3f544c4a6756",
+    "art/sentinel/gear/hip_quiver.py": "ee88fc70211bf895a714adf8733ca3fd79658ed18f20c41725df57da877b7e48",
+    "art/sentinel/gear/sentinel_gear.py": "858a2f86e1c9ec37520840c244457d34a18f0753e2d7a757c265196969ffe6c1",
+    "art/hoplite/game_ready_r1/sprite_config.json": "bcfa4e69f8ce9cfa96f89608182358a782b2bc169213f5e24077465afc2596ec",
+    "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3"
+  }
+}
