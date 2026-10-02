@@ -30,6 +30,19 @@ excluded from this project voice roster. This is intentional, not pending work.
 The former `LORD.md` dialogue placeholder has been removed. Do not create a Lord
 troop script or add it to this rerecording pass.
 
+**Short lines (author, 2026-10-02):** aim for three or four spoken Greek words
+in all remaining recording scripts. The current Icon Bearer, Fire Siphoner and
+Cataphract drafts are R3 and all 63 prompts fit that range. Performance cues
+are nonspoken and do not count toward it. Retain the existing readiness,
+movement, dismissal and recruitment rules while shortening. Previously
+completed recording sets keep their approvals.
+
+**Icon Bearer character (author, 2026-10-02):** "proud and prodigious."
+Give him a booming, larger-than-life presence, hearty warmth and swagger.
+Readiness may show eagerness for glory; support should sound personal and
+rousing. The long "Lord, have mercy! At your command!" selection is replaced;
+the brief mercy prayer now appears in Heal4, paired with encouragement.
+
 **Delivery (author, 2026-09-29):** every line is fairly loud and intense ("All voicelines should be fairly loud and intense"). Each [cue] says so, starting with "Loud" or "Shouted", and still fits its own line.
 
 **Rerecording rules (author, 2026-10-01):** most disband responses should sound
@@ -69,7 +82,7 @@ should omit a title entirely to avoid repetition. Keep the reviewed Sentinel
 script and the completed Hoplite/Varangian set outside this wording pass.
 The Icon Bearer's **Κύριε ελέησον** is a prayer to God, not a player-address title.
 
-**War cry and prayer (2026-09-27).** "God is with us" (Μεθ' ημών ο Θεός) is the Roman army's battle cry in Maurice's *Strategikon*, tr. G. T. Dennis (1984; archive.org `maurice-strategikon-dennis-1984`). Book II, §18 "The Battle Cry Sometimes Used" (p. 33): it was customary to shout "Nobiscum" when beginning the charge; Maurice prefers that all first recite the "Kyrie eleison" (Lord have mercy) in camp, then each meros shouts the "Nobiscum Deus" (God is with us) three times as it marches out. Book VII, "The Day of Battle", §16 (p. 75): the Nobiscum is shouted while moving up to the line, not during the charge. The *Strategikon* gives the cry in Latin; Μεθ' ημών ο Θεός is the usual Greek form of the same words. In the R2 drafts it appears in Cataphract ATKW2 and Icon Bearer ATKS2; Icon Bearer S4 retains Κύριε ελέησον. These are retained project phrases, not a claim to reconstruct historical battlefield delivery.
+**War cry and prayer (2026-09-27).** "God is with us" (Μεθ' ημών ο Θεός) is the Roman army's battle cry in Maurice's *Strategikon*, tr. G. T. Dennis (1984; archive.org `maurice-strategikon-dennis-1984`). Book II, §18 "The Battle Cry Sometimes Used" (p. 33): it was customary to shout "Nobiscum" when beginning the charge; Maurice prefers that all first recite the "Kyrie eleison" (Lord have mercy) in camp, then each meros shouts the "Nobiscum Deus" (God is with us) three times as it marches out. Book VII, "The Day of Battle", §16 (p. 75): the Nobiscum is shouted while moving up to the line, not during the charge. The *Strategikon* gives the cry in Latin; Μεθ' ημών ο Θεός is the usual Greek form of the same words. In the current drafts it appears in Cataphract ATKW2 and Icon Bearer ATKS2; Icon Bearer Heal4 retains Κύριε ελέησον. These are retained project phrases, not a claim to reconstruct historical battlefield delivery.
 
 This is a writing inventory, **not a runtime voice feature**. The game must route each future recording by an exact custom-unit identity. Replacing a native carrier's files would also change ordinary stock troops and is not acceptable. Filename families below are present in the installed English troop-audio folder; their association with a Byzantine unit follows the current PreviewCatalog carrier mapping. Individual native event semantics are often only inferred from names. The Hoplite's M5 long-move and ladder caveats have a separate native audit.
 
@@ -79,10 +92,10 @@ This is a writing inventory, **not a runtime voice feature**. The game must rout
 | Vanguard | Bedouin Skirmisher / Bedouin | 23 | [R2 — proud, explosive elite infantry](VANGUARD.md) |
 | Sentinel | Archer / Arch | 24 | [R2 — alert, vigorous armoured bowman](SENTINEL.md) |
 | Varangian | Swordsman / Sword | 19 | [R2 — hearty, fierce imperial guardsman; Norse accent](VARANGIAN.md) |
-| Fire Siphoner | Fire Thrower / Agrenadier | 18 | [R2 — bold, controlled fire operator](FIRE_SIPHONER.md) |
-| Icon Bearer (the author's "Standard Bearer") | Bedouin healer / Healer | 23 | [R2 — fervent, warm, rallying standard bearer](ICON_BEARER.md) |
+| Fire Siphoner | Fire Thrower / Agrenadier | 18 | [R3 — short, bold fire operator](FIRE_SIPHONER.md) |
+| Icon Bearer (the author's "Standard Bearer") | Bedouin healer / Healer | 23 | [R3 — short, proud, prodigious standard bearer](ICON_BEARER.md) |
 | Border Rider | Horse Archer / Ahorse | 19 | [R2 — spirited frontier horseman](BORDER_RIDER.md) |
-| Cataphract | Knight / Knight | 19 | [R2 — resonant, commanding imperial cavalry](CATAPHRACT.md) |
+| Cataphract | Knight / Knight | 19 | [R3 — short, commanding imperial cavalry](CATAPHRACT.md) |
 
 Each troop sheet includes **every installed filename in that carrier family** and one proposed recruitment line outside the native inventory. The proposed new filename replaces the carrier prefix with the Byzantine unit's name and retains the carrier suffix, including its capitalization. The native counts exclude recruitment. There are **no victory lines** in these drafts; the author explicitly removed the Hoplite victory bark and no troop carrier here provides an evident victory WAV.
 

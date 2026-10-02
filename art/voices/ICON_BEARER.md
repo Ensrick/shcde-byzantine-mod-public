@@ -1,6 +1,7 @@
-# Icon Bearer (Standard Bearer) — voice rewrite R2
+# Icon Bearer (Standard Bearer) — voice rewrite R3
 
-**Author-review draft, 2026-10-01.** Full energy/flavor pass for the troop rerecording.
+**Author-review draft, 2026-10-02.** Short-line pass: aim for three or four
+spoken Greek words per recording. Bracketed performance cues do not count.
 All spoken dialogue is Greek; English meanings are review aids. Copy only the
 **Greek recording prompt** cell, one line per recording. Bracketed English cues
 are nonspoken performance directions. This script creates no audio and installs
@@ -11,7 +12,13 @@ Carrier: Bedouin healer; 23 native recording names plus recruitment. Icon Bearer
 
 ## Voice and delivery
 
-A courageous standard bearer whose voice carries across the ranks. Selections sound proud and devoted, movement replies eager, and battle cries fervent and rallying. Support lines offer forceful, warm encouragement. Keep the devotional phrases brief and heartfelt, without theatrical preaching.
+A proud, prodigious standard bearer with a booming voice and a larger-than-life
+presence. He volunteers to go first, relishes glory and treats the soldiers as
+his brothers and lions. Play his confidence with hearty warmth and swagger;
+his courage should be infectious. Selections still show readiness for orders,
+movement answers the move command, and attacks erupt into fierce rallying cries.
+Support is personal and forceful. Keep devotional phrases brief and heartfelt;
+dismissal dents his pride and sounds disappointed and uncertain.
 
 Selection replies address the player as a soldier ready for a command. Keep them
 loud, enthusiastic and attentive, with each unit's own personality.
@@ -26,30 +33,30 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
-| IconBearer_S1.wav | Healer_S1.wav | Selection; inferred | Banner ready, my lord! | [loud, proud, eager, spirited] Λάβαρο έτοιμο, άρχοντά μου! |
-| IconBearer_S2.wav | Healer_S2.wav | Selection; inferred | Where you send me, I go! | [loud, devoted, eager, resolute] Όπου με στείλετε, πηγαίνω! |
-| IconBearer_S3.wav | Healer_S3.wav | Selection; inferred | At your command, my lord! | [loud, respectful, brisk, attentive] Στις διαταγές σας, άρχοντά μου! |
-| IconBearer_S4.wav | Healer_S4.wav | Selection; inferred | Lord, have mercy! At your command! | [loud, fervent, attentive, devoted] Κύριε ελέησον! Στις διαταγές σας! |
-| IconBearer_S5.wav | Healer_S5.wav | Selection; inferred | With the banner, at your command! | [loud, devoted, proud, attentive] Με το λάβαρο, στις διαταγές σας! |
-| IconBearer_S6.wav | Healer_S6.wav | Selection; inferred | Where do you need the banner? | [loud, eager, energetic, attentive] Πού χρειάζεστε το λάβαρο; |
-| IconBearer_M1.wav | Healer_M1.wav | Move; inferred | I'm coming, general! | [loud, prompt, eager, respectful] Έρχομαι, στρατηγέ! |
+| IconBearer_S1.wav | Healer_S1.wav | Selection; inferred | Banner ready, my lord! | [loud, proud, booming, eager] Λάβαρο έτοιμο, άρχοντά μου! |
+| IconBearer_S2.wav | Healer_S2.wav | Selection; inferred | Give me the order! | [loud, eager, hearty, confident] Δώστε μου τη διαταγή! |
+| IconBearer_S3.wav | Healer_S3.wav | Selection; inferred | Ready to go first! | [loud, bold, proud, exuberant] Έτοιμος να μπω πρώτος! |
+| IconBearer_S4.wav | Healer_S4.wav | Selection; inferred | Always ready for glory! | [loud, proud, exuberant, resolute] Πάντα έτοιμος για δόξα! |
+| IconBearer_S5.wav | Healer_S5.wav | Selection; inferred | Where goes the banner? | [loud, attentive, spirited, proud] Πού στέλνετε το λάβαρο; |
+| IconBearer_S6.wav | Healer_S6.wav | Selection; inferred | Your command, my lord? | [loud, respectful, hearty, eager] Τι προστάζετε, άρχοντά μου; |
+| IconBearer_M1.wav | Healer_M1.wav | Move; inferred | At once, my lord! | [loud, prompt, hearty, respectful] Αμέσως, άρχοντά μου! |
 | IconBearer_M2.wav | Healer_M2.wav | Move; inferred | Onward, God willing! | [loud, fervent, spirited, resolute] Εμπρός, Θεού θέλοντος! |
-| IconBearer_M3.wav | Healer_M3.wav | Move; inferred | I'm moving with the banner! | [loud, proud, energetic, confident] Προχωρώ με το λάβαρο! |
-| IconBearer_M4.wav | Healer_M4.wav | Move branch; exact meaning unverified | As you say! On my way! | [loud, brisk, devoted, responsive] Όπως λέτε! Ξεκινάω! |
-| IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | Far away? I'll carry the banner there! | [loud, determined, vigorous, undaunted] Μακριά; Θα φέρω το λάβαρο ως εκεί! |
-| IconBearer_ATKS1.wav | Healer_ATKS1.wav | Attack variant; meaning unverified | Guard the banner! Strike them down! | [shouting, fierce, urgent, rallying] Φυλάξτε το λάβαρο! Χτυπήστε τους, να πέσουν! |
+| IconBearer_M3.wav | Healer_M3.wav | Move; inferred | Advancing with the banner! | [loud, proud, energetic, confident] Προχωρώ με το λάβαρο! |
+| IconBearer_M4.wav | Healer_M4.wav | Move branch; exact meaning unverified | Moving as you ordered! | [loud, brisk, eager, responsive] Πηγαίνω όπως διατάξατε! |
+| IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | Far? I'll get there! | [loud, hearty, vigorous, undaunted] Μακριά; Θα φτάσω εκεί! |
+| IconBearer_ATKS1.wav | Healer_ATKS1.wav | Attack variant; meaning unverified | Sweep them aside, brothers! | [shouting, fierce, booming, rallying] Σαρώστε τους, αδέλφια μου! |
 | IconBearer_ATKS2.wav | Healer_ATKS2.wav | Attack variant; meaning unverified | God is with us! | [shouting, fervent, defiant, exultant] Μεθ’ ημών ο Θεός! |
-| IconBearer_ATKS3.wav | Healer_ATKS3.wav | Attack variant; meaning unverified | Stand firm! Crush them! | [shouting, commanding, forceful, resolute] Σταθείτε γερά! Συντρίψτε τους! |
+| IconBearer_ATKS3.wav | Healer_ATKS3.wav | Attack variant; meaning unverified | Follow me! Crush them! | [shouting, bold, forceful, commanding] Πίσω μου! Συντρίψτε τους! |
 | IconBearer_ATKS4.wav | Healer_ATKS4.wav | Attack variant; meaning unverified | In this sign, conquer! | [shouting, fervent, proud, triumphant] Εν τούτω νίκα! |
-| IconBearer_Heal1.wav | Healer_Heal1.wav | Healer action; support semantics unverified | Take heart, brother! I'm here! | [loud, warm, urgent, encouraging] Θάρρος, αδελφέ! Είμαι εδώ! |
-| IconBearer_Heal2.wav | Healer_Heal2.wav | Healer action; support semantics unverified | On your feet! You can do it! | [loud, forceful, encouraging, energetic] Σήκω! Μπορείς! |
-| IconBearer_Heal3.wav | Healer_Heal3.wav | Healer action; support semantics unverified | You're not alone! Hold on! | [loud, reassuring, urgent, heartfelt] Δεν είσαι μόνος! Κράτα γερά! |
-| IconBearer_Heal4.wav | Healer_Heal4.wav | Healer action; support semantics unverified | Courage! Stand with us! | [loud, rousing, warm, resolute] Θάρρος! Στάσου μαζί μας! |
-| IconBearer_Disband1.wav | Healer_Disband1.wav | Dismissal; inferred | Must I lower the banner...? | [disappointed, hesitant, questioning, reluctant] Να κατεβάσω το λάβαρο; |
-| IconBearer_Moat1.wav | Healer_Moat1.wav | Moat work; inferred | I'll lend a hand! | [loud, willing, hearty, energetic] Θα βάλω κι εγώ ένα χέρι! |
-| IconBearer_Moat2.wav | Healer_Moat2.wav | Moat work; inferred | By God's grace, we'll get it done! | [loud, fervent, encouraging, confident] Με τη χάρη του Θεού, θα γίνει! |
+| IconBearer_Heal1.wav | Healer_Heal1.wav | Healer action; support semantics unverified | Courage, brother! I'm here! | [loud, warm, hearty, encouraging] Θάρρος, αδελφέ! Είμαι εδώ! |
+| IconBearer_Heal2.wav | Healer_Heal2.wav | Healer action; support semantics unverified | Up again, my lion! | [loud, hearty, affectionate, exuberant] Πάλι όρθιος, λιοντάρι μου! |
+| IconBearer_Heal3.wav | Healer_Heal3.wav | Healer action; support semantics unverified | Hold fast, my lad! | [loud, warm, forceful, encouraging] Κράτα γερά, παλικάρι μου! |
+| IconBearer_Heal4.wav | Healer_Heal4.wav | Healer action; support semantics unverified | Courage! Lord have mercy! | [loud, fervent, warm, encouraging] Θάρρος! Κύριε ελέησον! |
+| IconBearer_Disband1.wav | Healer_Disband1.wav | Dismissal; inferred | Lower the banner...? | [disappointed, uncertain, wounded, reluctant] Να κατεβάσω το λάβαρο; |
+| IconBearer_Moat1.wav | Healer_Moat1.wav | Moat work; inferred | Hands ready! I'll help! | [loud, hearty, willing, spirited] Χέρια έχω! Θα βοηθήσω! |
+| IconBearer_Moat2.wav | Healer_Moat2.wav | Moat work; inferred | I'll dig with vigor! | [loud, proud, vigorous, determined] Θα σκάψω με σθένος! |
 | IconBearer_Moat3.wav | Healer_Moat3.wav | Moat work; inferred | To work, brothers! | [loud, rousing, hearty, vigorous] Στη δουλειά, αδέλφια! |
-| IconBearer_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Ready with the banner! | [loud, proud, crisp, fervent] Έτοιμος με το λάβαρο! |
+| IconBearer_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Your standard bearer, reporting! | [loud, proud, booming, crisp] Ο σημαιοφόρος σας, παρών! |
 
 ## Recording scope
 
