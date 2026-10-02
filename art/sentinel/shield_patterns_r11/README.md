@@ -44,3 +44,8 @@ become invalid if another .blend is reopened in the same dressing process.
 The audit reads clean scenes without invoking that cache. A face team flag alone
 does not distinguish fixed emblems: the pattern shader also provides alpha-based
 pixel eligibility. The sprite exporter has not been connected to that node yet.
+
+Subsequent author verdict, 2026-10-02: "I like them all" accepts all six R11
+patterns. approval.json records the accepted hashes; frozen render manifests
+retain their original pre-verdict state. CURRENT_REVIEW/R12 track later sizes,
+border rings and the additional diamond variant.

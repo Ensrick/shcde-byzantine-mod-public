@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "actions": true,
+    "rest": true,
+    "pose": true,
+    "attachments": true,
+    "materials": true,
+    "all_other_meshes_exact": true,
+    "board_geometry_weights_mount_exact": true,
+    "original_uvs_and_render_selection_exact": true,
+    "one_nonempty_pattern_uv": true,
+    "continuous_source_plane_projection": true,
+    "only_178_front_faces_reassigned": true,
+    "face_team_flags_exact": true,
+    "boss_absent": true,
+    "fixed_art_separate_from_team": true,
+    "explicit_pixel_mask_excludes_fixed_art": true,
+    "packed_artwork_present": true,
+    "packed_artwork_matches_native_round_file": true,
+    "saved_candidate_hash": true,
+    "baseline_hash": true,
+    "hoplite_sources_unchanged": true
+  },
+  "coverage": "All saved geometry, mounts, source UVs, original materials, rig/rest, actions and frame-1 pose/fingers compared against accepted R10. Only 178 outward paint faces use the new pattern material and additional planar UV. Fixed art is separate from team field; explicit pixel eligibility supplied for future export. Native atlas-path red/blue full/side/three-quarter/close previews. Static material variants; no new motion or runtime testing. All six R11 choices accepted; these four changed/additional layouts await review."
+}

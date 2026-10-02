@@ -1,31 +1,82 @@
 {
   "date": "2026-10-02",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
-  "current_candidate_note": "First numbered review sample only; no pattern selected as default",
-  "current_candidates": ["shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend", "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend", "shield_patterns_r11/crescent_star/Sentinel_crescent_star_R11.blend", "shield_patterns_r11/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R11.blend", "shield_patterns_r11/four_discs_cross/Sentinel_four_discs_cross_R11.blend", "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend"],
-  "request": "Adapt six Hoplite shield patterns to accepted Sentinel round shield; show numbered variants before author decides exceptions",
+  "current_candidate": "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+  "current_candidate_note": "First revised pattern preview only; all seven possible patterns retained, no default selected",
+  "current_candidates": [
+    "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+    "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
+    "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+    "shield_patterns_r12/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R12.blend",
+    "shield_patterns_r12/four_discs_cross/Sentinel_four_discs_cross_R12.blend",
+    "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+    "shield_patterns_r12/diamond_ring/Sentinel_diamond_ring_R12.blend"
+  ],
+  "request": "Add reference diamond ring; reduce cross bars/discs and crescent/star; white crescent border; intersecting gold border on both crosses",
   "changed_actions": [],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "shield_patterns_r11/out/red_close_grid.png",
-  "blue_preview": "shield_patterns_r11/out/blue_close_grid.png",
-  "side_preview": "shield_patterns_r11/out/red_side_grid.png",
-  "whole_figure": "shield_patterns_r11/out/red_full_grid.png",
+  "preview": "shield_patterns_r12/out/red_close_grid.png",
+  "blue_preview": "shield_patterns_r12/out/blue_close_grid.png",
+  "side_preview": "shield_patterns_r12/out/red_side_grid.png",
+  "whole_figure": "shield_patterns_r12/out/red_full_grid.png",
   "arm_diagnostic": "source_idle_r6/out/unobstructed_arm.png",
   "motion_reviews": [],
-  "status": "round_patterns_pending_author_exclusions_static_material_review",
-  "shield_fit": "R8 second shield shape/back fit, R9 team finish and R10 boss removal accepted in their scopes. R11 changes outward paint material and adds one planar pattern UV only; board/cap geometry, original UVs, rim, grip, mount and stance exact against R10. All six labeled patterns pending author choice; static red/blue review only.",
-  "pattern_selection": {"chosen":null,"excluded":[],"status":"All six available; author will decide exceptions after seeing previews","registry":"shield_patterns_r11/manifest.json"},
-  "shield_options": ["round_shield_r7/Sentinel_Curved_Back_Shield_R7.blend", "round_shield_r8/Sentinel_Alternate_Back_Shield_R8.blend"],
-  "shield_author_feedback": {"candidate":"no_boss_r10/Sentinel_No_Boss_R10.blend","words":"Good, now I need the same patterns we have on the Hoplite shield adjusted to fit this one with the exception of a few, I'll decide when I see them","status":"Boss removal accepted; round pattern choices pending"},
-  "rejected": {"candidate": "stance_r1/Sentinel_Carry_R1.blend", "scope": "Walk/run arm carry", "reason": "Arms still mangled; bind-relative wrist check missed reversed left hand"},
-  "rejected_standing": {"candidate":"relaxed_r5/Sentinel_Relaxed_Idle_R5.blend","reason":"Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"},
+  "status": "six_R11_patterns_accepted_revised_3_4_5_and_added_7_pending_review",
+  "shield_fit": "Accepted R10 round shield/boss removal unchanged. R12 changes paint layouts only: 178 outward faces, one extra planar UV; board/rim/grip/mount/pose/rig/actions preserved. Seven options tracked; revised 3/4/5 and additional 7 await review. Static color/layout proof only.",
+  "pattern_selection": {
+    "chosen": [
+      "chi_rho",
+      "flower_border",
+      "crescent_star",
+      "tetragrammatic_cross",
+      "four_discs_cross",
+      "scalloped_star",
+      "diamond_ring"
+    ],
+    "excluded": [],
+    "approved_version": "All six R11 versions",
+    "current_approved_numbers": [
+      1,
+      2,
+      6
+    ],
+    "pending_current_numbers": [
+      3,
+      4,
+      5,
+      7
+    ],
+    "registry": "shield_patterns_r12/manifest.json"
+  },
+  "shield_options": [
+    "round_shield_r7/Sentinel_Curved_Back_Shield_R7.blend",
+    "round_shield_r8/Sentinel_Alternate_Back_Shield_R8.blend"
+  ],
+  "shield_author_feedback": {
+    "candidate": "shield_patterns_r11/manifest.json",
+    "words": "I like them all",
+    "status": "All six R11 accepted; subsequent edits pending preview review"
+  },
+  "rejected": {
+    "candidate": "stance_r1/Sentinel_Carry_R1.blend",
+    "scope": "Walk/run arm carry",
+    "reason": "Arms still mangled; bind-relative wrist check missed reversed left hand"
+  },
+  "rejected_standing": {
+    "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
+    "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
+  },
   "preserved": "All R3 source clips; geometry, materials and rest rig; original fingers; rigid Faolan helmet and bow grip. R6 uses Quaternius A_TPose body/legs plus original Idle_Loop arms, with hand-only anatomical rest mapping and whole-root floor offset. No R5 body/leg/arm solving. Quiver and strap fitted behind arm. Local render adapter required; shared runtime untouched.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
-  "last_author_verdict": {"candidate": "no_boss_r10/Sentinel_No_Boss_R10.blend", "scope": "Removal of shield boss and closure of outward face", "words": "Good"},
+  "last_author_verdict": {
+    "candidate": "shield_patterns_r11/manifest.json",
+    "scope": "All six R11 shield designs",
+    "words": "I like them all"
+  },
   "timing": "Static source reset study, no new loop; game timing unverified",
   "remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
-  "installed": false
+  "installed": false,
+  "before_after": "shield_patterns_r12/out/red_comparison.png"
 }

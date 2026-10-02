@@ -14,3 +14,7 @@
 
 Static material review only. Prior geometry/pose decisions remain tracked in
 CURRENT_REVIEW; this round does not revise or reapprove those scopes.
+
+2026-10-02 subsequent verdict: "I like them all" accepts all six R11 patterns,
+with no exclusions. Exact scene hashes are in approval.json. Requested later
+layout edits and additional diamond design are tracked separately under R12.

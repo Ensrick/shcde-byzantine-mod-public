@@ -1,0 +1,5 @@
+- Added 24 pale gold border diamonds using the supplied screenshot as a motif reference.
+- Crescent/star reduced 25%, border white; cross bar width/discs reduced 25%.
+- Both cross designs now join gold rings matching the cross color, per images5.jpg.
+- Four saved variants audited: 178 paint faces; geometry/UVs/rig/actions/pose protected.
+- All six R11 accepted; revised 3/4/5 plus new 7 pending static review, no sprite/runtime changes.

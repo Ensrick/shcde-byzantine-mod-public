@@ -1,0 +1,41 @@
+{
+  "source_sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\artwork\\four_discs_cross.json": "1d0f82005d5eac01ae82f797f1455bef96462e355692f115fb2fb59b751013cb",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\artwork\\crescent_star.json": "56686596748f18788edcdaebc791d9fa50c99375ed7a8afc4c5cbb6bddd9a25e",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\artwork\\tetragrammatic_cross.json": "15843cdb7735b9e80e2529ea01d0373af1d20934b6fd4db68b9a357c6a30609d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r11\\layout.json": "4c5c80c0a245d07ad1851ed40260b14fad7b73351a40c86f4d4d3fee422a13ac",
+    "C:\\Users\\danjo\\Downloads\\Screenshot 2026-10-02 133101.png": "410a935a24b388a85ce23f76204edda28fe0bb7b3f95f7cf3ed94a0bdb046bf6",
+    "C:\\Users\\danjo\\Downloads\\images5.jpg": "39b4ea55a27f59c004b6f676380ac614e5b890e5e58b2fbbaf0a7524cf42ad33"
+  },
+  "cross_rings": {
+    "outer_radius": 0.965,
+    "inner_radius": 0.875,
+    "color": "#e2b32c",
+    "intersections": "All four arms meet ring, per images5.jpg"
+  },
+  "four_discs_cross": {
+    "bar_width_scale": 0.75,
+    "disc_radius_scale": 0.75,
+    "quadrant_center": 0.43582113528248934,
+    "cross_tip_radius": 1.01,
+    "subsequent_request": "Arms extended to join new ring; reduced bars/discs retained, centers equidistant from bar edge and ring inner boundary"
+  },
+  "tetragrammatic_cross": {
+    "quadrant_center": 0.4207608998065956,
+    "glyph_scale": 1,
+    "ring_inner_boundary": 0.875
+  },
+  "crescent_star": {
+    "uniform_motif_scale": 0.75,
+    "white_ring_outer_radius": 0.965,
+    "white_ring_inner_radius": 0.905
+  },
+  "diamond_ring": {
+    "count": 24,
+    "center_radius": 0.865,
+    "radial_half_length": 0.07,
+    "tangent_half_width": 0.046,
+    "color": "#e2cf74",
+    "reference": "Partial shield screenshot; even ring reconstruction, count inferred for review"
+  }
+}
