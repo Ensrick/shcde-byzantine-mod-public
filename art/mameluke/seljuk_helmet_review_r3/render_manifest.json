@@ -1,0 +1,67 @@
+{
+  "source": {
+    "id": "H14",
+    "download": "C:\\Users\\danjo\\Downloads\\seljuk-helmet-eagle.zip",
+    "sha256": "e5b0d86df6f0b745c9e8fcc43f3139e9d290bb9d65191cf7d0a2776cec5629c2",
+    "root": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\seljuk_helmet_review_r3\\_source",
+    "models": [
+      "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\seljuk_helmet_review_r3\\_source\\helmet.fbx"
+    ],
+    "source_page": "https://www.cgtrader.com/free-3d-models/military/armor/seljuk-helmet-eagle",
+    "creator": "bilaleraslan",
+    "license": "CGTrader Royalty Free License (no AI)",
+    "alternate_creator_page": "https://sketchfab.com/3d-models/seljuk-helmet-eagle-fefbd18a70da49d0bb020350d8084f0b"
+  },
+  "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\seljuk_helmet_review_r3\\_source\\helmet.fbx",
+  "meshes": [
+    {
+      "name": "helmet",
+      "vertices": 138451,
+      "faces": 138236,
+      "materials": [
+        "all-baked-mat"
+      ]
+    }
+  ],
+  "provided_maps": [
+    {
+      "material": "all-baked-mat",
+      "map": "Base Color",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\seljuk_helmet_review_r3\\_source\\textures\\helmet Base Color.png"
+    },
+    {
+      "material": "all-baked-mat",
+      "map": "Roughness",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\seljuk_helmet_review_r3\\_source\\textures\\helmet Roughness.png"
+    },
+    {
+      "material": "all-baked-mat",
+      "map": "Normal",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\seljuk_helmet_review_r3\\_source\\textures\\helmet Normal.png"
+    }
+  ],
+  "unresolved_images": [],
+  "views": [
+    {
+      "id": "seljuk",
+      "objects": [
+        "helmet"
+      ],
+      "native_bounds": [
+        [
+          -1.241477370262146,
+          -1.1449750661849976,
+          -2.4042463302612305
+        ],
+        [
+          1.2456674575805664,
+          1.2369065284729004,
+          2.9826934337615967
+        ]
+      ],
+      "independently_normalized": true
+    }
+  ],
+  "review_status": "Source gear only; author review pending. No fitting, rigging or export.",
+  "steel_metallic": 0.9
+}
