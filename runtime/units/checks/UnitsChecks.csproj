@@ -18,6 +18,9 @@
     <Compile Include="VanguardVoiceChecks.cs" />
     <Compile Include="IconBearerVoiceChecks.cs" />
     <Compile Include="FireSiphonerVoiceChecks.cs" />
+    <Compile Include="CataphractVoiceChecks.cs" />
+    <Compile Include="../src/CataphractVoiceNames.cs" Link="CataphractVoiceNames.cs" />
+    <Compile Include="../src/CataphractVoicePack.cs" Link="CataphractVoicePack.cs" />
     <Compile Include="../src/FireSiphonerVoiceNames.cs" Link="FireSiphonerVoiceNames.cs" />
     <Compile Include="../src/FireSiphonerVoicePack.cs" Link="FireSiphonerVoicePack.cs" />
     <Compile Include="..\src\IconBearerVoiceNames.cs" Link="IconBearerVoiceNames.cs" />

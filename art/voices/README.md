@@ -47,8 +47,8 @@ The former `LORD.md` dialogue placeholder has been removed. Do not create a Lord
 troop script or add it to this rerecording pass.
 
 **Short lines (author, 2026-10-02):** aim for three or four spoken Greek words
-in all remaining recording scripts. The current Icon Bearer, Fire Siphoner and
-Cataphract scripts are R3 and all 63 prompts fit that range. Performance cues
+in all remaining recording scripts. The current Icon Bearer and Fire Siphoner
+scripts are R3; Cataphract is R4. All 63 prompts fit that range. Performance cues
 are nonspoken and do not count toward it. Retain the existing readiness,
 movement, dismissal and recruitment rules while shortening. Previously
 completed recording sets keep their approvals.
@@ -67,6 +67,12 @@ the brief mercy prayer now appears in Heal4, paired with encouragement.
 His Moat1 recording must decline the order in character as a fire operator;
 do not write acceptance of digging or other moat work for him.
 
+**Cavalry moat refusal (author, 2026-10-02):** cavalry cannot dig moats.
+Both Cataphract and Border Rider Moat lines must refuse the order. Native Moat
+filenames are inventory slots, not evidence of digging ability. Cataphract's
+three prompts and Border Rider's one prompt are corrected. The installed
+Border Rider take predates this correction and needs rerecording.
+
 **Delivery (author, 2026-09-29):** every line is fairly loud and intense ("All voicelines should be fairly loud and intense"). Each [cue] says so, starting with "Loud" or "Shouted", and still fits its own line.
 
 **Rerecording rules (author, 2026-10-01):** most disband responses should sound
@@ -76,9 +82,9 @@ loud/intense rule for those lines. Recruitment responses must be pithy and short
 "At your service", "Muster" or "Reporting for duty" are the requested examples.
 Apply these rules to the Hoplite rewrite and subsequent unit rewrites, including
 the Varangian. Existing recordings remain the baseline until replaced separately.
-Direction cues need not be restricted to two words: the author has used four
-and welcomes fuller performance context. Choose compatible delivery/emotion cues
-for each line; four is an example, not a hard maximum.
+Direction cues may use multiple words. Current author direction (2026-10-02):
+aim for at most three cues per recording, use a fourth only if truly needed,
+and never exceed four. Choose compatible vocal delivery and emotion cues.
 Movement responses should sound like troops following the player's move command:
 "We go", "Onward, infantry!" or "Right away, sir!" Prefer movement acknowledgements
 over instructions to take their own positions or general formation slogans.
@@ -99,6 +105,13 @@ infantry. The separated "Are you sure?" dismissal is assigned to the Varangian
 draft with disappointed, uncertain delivery and his established Norse accent.
 "At your service, my lord!" is the author's Cataphract recruitment line.
 
+**Cataphract revision (author, 2026-10-02):** avoid dialogue about his weapons;
+horses and riding are suitable. S4 now means "Awaiting your orders!". His chosen
+voice needs strong loudness prompting: use explicit high volume, projection,
+booming chest voice and full-volume war cries in the performance cues. Replace
+vague cues such as "rhythmic" and "respectful" with concrete vocal delivery.
+Keep disappointment and uncertainty in dismissal despite its clear projection.
+
 **Forms of address (author, 2026-10-02):** for the remaining Vanguard, Fire Siphoner,
 Icon Bearer, Border Rider and Cataphract scripts, use **άρχοντά μου** ("my lord")
 more often than **στρατηγέ** ("general") when addressing the player. Many replies
@@ -112,14 +125,14 @@ This is a writing inventory, **not a runtime voice feature**. The game must rout
 
 | Unit | Carrier | Installed troop WAVs | Review sheet |
 | --- | --- | ---: | --- |
-| Hoplite | Pikeman / Pike | 26 | [R2 loud/aggressive rewrite](../hoplite/audio/VOICE_SCRIPT_R2.md), pending author review; [original recorded script](../hoplite/audio/VOICE_SCRIPT_DRAFT.md) and 27 existing clips retained as the baseline |
+| Hoplite | Pikeman / Pike | 26 | [R2 loud/aggressive rewrite](../hoplite/audio/VOICE_SCRIPT_R2.md); October recordings installed in 27 slots, with four approved attack takes shared across the two attack tables |
 | Vanguard | Bedouin Skirmisher / Bedouin | 23 | [R2 — proud, explosive elite infantry](VANGUARD.md) |
 | Sentinel | Archer / Arch | 24 | [R2 — alert, vigorous armoured bowman](SENTINEL.md) |
 | Varangian | Swordsman / Sword | 19 | [R2 — hearty, fierce imperial guardsman; Norse accent](VARANGIAN.md) |
 | Fire Siphoner | Fire Thrower / Agrenadier | 18 | [R3 — short, bold fire operator](FIRE_SIPHONER.md) |
 | Icon Bearer (the author's "Standard Bearer") | Bedouin healer / Healer | 23 | [R3 — short, proud, prodigious standard bearer](ICON_BEARER.md) |
 | Border Rider | Horse Archer / Ahorse | 19 | [R2 — spirited frontier horseman](BORDER_RIDER.md) |
-| Cataphract | Knight / Knight | 19 | [R3 — short, commanding imperial cavalry](CATAPHRACT.md) |
+| Cataphract | Knight / Knight | 19 | [R4 — short, strongly projected imperial cavalry](CATAPHRACT.md) |
 
 Each troop sheet includes **every installed filename in that carrier family** and one proposed recruitment line outside the native inventory. The proposed new filename replaces the carrier prefix with the Byzantine unit's name and retains the carrier suffix, including its capitalization. The native counts exclude recruitment. There are **no victory lines** in these drafts; the author explicitly removed the Hoplite victory bark and no troop carrier here provides an evident victory WAV.
 

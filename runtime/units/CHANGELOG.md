@@ -1,5 +1,18 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.37 (2026-10-02)
+
+- Add the author's 20 Cataphract R4 recordings: all 19 Knight speech slots and
+  one recruitment response, including three refusals of moat work. Cavalry
+  cannot dig; no digging behavior is added.
+- Exact local Cataphract identity selects the custom voice. Ordinary Knights
+  retain their native speech. Recruitment uses verified paid reservations or
+  exact editor placement, main-thread identity checks, cooldown and unload cleanup.
+- Master to the same -14 LUFS median target as the roster. Compare every decoded
+  clip with its WAV master using the production parser. Add optional installation
+  and release packaging, plus a backed-up installer for only the DLL, metadata
+  and new bank.
+
 ## 0.1.36 (2026-10-02)
 
 - Add the author's 19 Fire Siphoner recordings: all 18 Agrenadier speech slots

@@ -366,6 +366,16 @@ if (Test-Path -LiteralPath $fireSiphonerPack) {
     Add-ToPlan $fireSiphonerPack 'FireSiphonerVoices.dat' $fireSiphonerManifest.containerSHA256
     Write-Host "Fire Siphoner voice pack: $($fireSiphonerManifest.clips) recordings; stock Fire Thrower speech retained."
 }
+$cataphractPack = Join-Path $artRoot 'audio\CataphractVoices.dat'
+if (Test-Path -LiteralPath $cataphractPack) {
+    $cataphractManifest = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($cataphractPack, '.json')) -Raw | ConvertFrom-Json
+    if ([int]$cataphractManifest.clips -notin @(19, 20) -or
+        @($cataphractManifest.entries).Count -ne [int]$cataphractManifest.clips) {
+        throw 'Cataphract voice pack manifest is invalid.'
+    }
+    Add-ToPlan $cataphractPack 'CataphractVoices.dat' $cataphractManifest.containerSHA256
+    Write-Host "Cataphract voice pack: $($cataphractManifest.clips) recordings; stock Knight speech retained."
+}
 $armorPack = Join-Path $artRoot 'audio\ArmorOrders.dat'
 $armorState = 'not built; native order sounds remain'
 if (Test-Path -LiteralPath $armorPack) {

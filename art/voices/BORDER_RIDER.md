@@ -7,7 +7,7 @@ are nonspoken performance directions. This script creates no audio and installs
 no runtime changes. Earlier scripts/takes remain available through Git history
 and the existing audio baseline; historical recorded takes may no longer match.
 
-Carrier: Arabian Horse Archer; 19 native recording names plus recruitment. Equipment includes bow, spear, small round shield and armour. Attack families have unverified meanings, so no line assumes a particular bow/spear action. The carrier's moat event remains unverified; the draft is conditional, not a gameplay commitment.
+Carrier: Arabian Horse Archer; 19 native recording names plus recruitment. Equipment includes bow, spear, small round shield and armour. Attack families have unverified meanings, so no line assumes a particular bow/spear action. Cavalry cannot dig moats. Moat1 is a refusal; its playback remains unverified.
 
 ## Voice and delivery
 
@@ -44,7 +44,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | BorderRider_ATKM3.wav | Ahorse_ATKM3.wav | Attack variant; meaning unverified | For the frontier! Bring them down! | [shouting, proud, explosive, rallying] Για τα σύνορα! Ρίξτε τους κάτω! |
 | BorderRider_ATKM4.wav | Ahorse_ATKM4.wav | Attack variant; meaning unverified | At them, brothers! | [shouting, hearty, fierce, spirited] Πάνω τους, αδέλφια! |
 | BorderRider_Disband1.wav | Ahorse_Disband1.wav | Dismissal; inferred | Back to the frontier, then... | [disappointed, hesitant, subdued, resigned] Πίσω στα σύνορα, λοιπόν... |
-| BorderRider_Moat1.wav | Ahorse_Moat1.wav | Moat work; inferred, carrier may not work moat | Me? With a shovel? Very well! | [loud, incredulous, gruff, reluctant] Εγώ; Με φτυάρι; Ας είναι! |
+| BorderRider_Moat1.wav | Ahorse_Moat1.wav | Moat refusal; carrier playback unverified | I fight mounted; I don't dig! | [very loud, forcefully projected, firm] Πολεμώ έφιππος, δεν σκάβω! |
 | BorderRider_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Of the line of Digenis! | [loud, proud, exuberant, spirited] Από τη γενιά του Διγενή! |
 
 ## Recording scope
@@ -56,5 +56,7 @@ M4 is a general movement acknowledgement. No victory, pain, death or extra wall
 bark is added. Native carrier events and future exact-unit routing are separate
 from script review; custom recordings must leave stock troops' speech intact.
 
-The moat prompts are retained for inventory completeness. Confirm that the
-mounted carrier can queue them before spending recording credits on those slots.
+Moat1 is a refusal retained for inventory completeness. Cavalry cannot dig
+moats; a native Moat filename does not establish that ability. Refusal playback
+remains unverified. This corrected line needs a new recording; the installed
+Border Rider audio still contains the previously approved take.

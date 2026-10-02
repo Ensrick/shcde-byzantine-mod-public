@@ -38,6 +38,7 @@ internal static class Program
             VanguardVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
             IconBearerVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
             FireSiphonerVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
+            CataphractVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
             Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
             return failures == 0 ? 0 : 1;
         }
@@ -96,6 +97,7 @@ internal static class Program
         VanguardVoiceChecks.Check(game, units, artRoot, layout, Report);
         IconBearerVoiceChecks.Check(game, units, artRoot, layout, Report);
         FireSiphonerVoiceChecks.Check(game, units, artRoot, layout, Report);
+        CataphractVoiceChecks.Check(game, units, artRoot, layout, Report);
         ArmorOrderChecks.Check(game, artRoot, layout, Report);
 
         Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
