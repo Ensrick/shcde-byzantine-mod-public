@@ -1,6 +1,38 @@
-# Hoplite voice route (installed preview 0.1.5; live QA pending)
+# Hoplite voice route (preview 0.1.8; R2 recordings installed)
 
-The author's 27 named MP3 files in Downloads were converted without modifying the MP3s.
+## R2 recording replacement — 2026-10-01
+
+The author requested immediate installation of the new Downloads recordings.
+There are 23 new MP3s: six selections, five moves, four attack cries, dismissal,
+three ladders, three moat-work responses and recruitment. All 27 runtime slots
+now use these new takes. Missing attack filenames are filled by sharing the
+four new cries across both native attack families:
+`ATKS2 = ATKW2`, `ATKS3 = ATKW3`, `ATKS4 = ATKW4`, and `ATKW1 = ATKS1`.
+This mapping was the stated default while awaiting the author's optional preference.
+No previous take remains in the bank.
+
+Source MP3s are untouched. [HopliteVoiceSources.json](../../art/hoplite/audio/HopliteVoiceSources.json)
+records each slot's source and hashes. Rebuild these masters with:
+
+```powershell
+py -3.13 -B art/hoplite/audio/convert_downloads.py --alias Hoplite_ATKS2=Hoplite_ATKW2 --alias Hoplite_ATKS3=Hoplite_ATKW3 --alias Hoplite_ATKS4=Hoplite_ATKW4 --alias Hoplite_ATKW1=Hoplite_ATKS1
+py -3.13 -B art/hoplite/audio/audit_voices.py
+py -3.13 -B art/hoplite/audio/build_voice_pack.py
+```
+
+The installed DAT decodes exactly to all 27 WAV masters (23 distinct recordings).
+The PCM audit found zero clipped samples and no level/silence flags; PreviewChecks
+passed with the new bank. These are technical checks, not a listening review of
+Greek wording or performance. In-game playback/timing remains author QA.
+Only `HopliteAudio/HopliteVoices.dat` was replaced; the runtime DLL, ladder routing,
+sprite assets, spear-impact bank and config were retained. See
+[installation receipt](hoplite_voice_r2_install.json) for hashes and the backup
+of the previous installed bank and all previous WAV masters. The game was closed
+and was not launched.
+
+## Original voice-bank implementation
+
+The original 27 named MP3 files were converted without modifying the MP3s.
 The WAV masters are `art/hoplite/audio/Hoplite_*.wav`: mono, 44,100 Hz, signed
 16-bit PCM. The set is the 26 Pikeman speech-family names with the `Hoplite_`
 prefix, plus `Hoplite_Recruit1.wav`. There is **no victory voice line**.
@@ -80,4 +112,4 @@ and save/load behavior still need in-game QA; the installer did not launch the g
 The shared voice-family change (commit c10ba73, described above) made no version edit.
 ByzantinePreview's version constant lives in `PreviewPlugin.cs`, which voice-route left to Sol.
 The change ships in the first ByzantinePreview version committed after c10ba73, which is Sol's
-pending 0.1.8. The installed 0.1.7 does not have it.
+pending 0.1.8. The then-installed 0.1.7 did not have it; the current 0.1.8 does.

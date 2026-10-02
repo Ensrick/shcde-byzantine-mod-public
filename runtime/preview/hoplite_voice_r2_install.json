@@ -1,0 +1,31 @@
+{
+  "schema": "hoplite_voice_r2_install/1",
+  "at": "2026-10-01T23:57:15.337917-05:00",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\backups\\20261001-235419-hoplite-voices-r2",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "installedFile": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantinePreview\\HopliteAudio\\HopliteVoices.dat",
+  "previousVoiceBankSha256": "28379D8E7218029DBC807C33FFA0F0FFCB36F74A35E93C247B9B6361F3262C56",
+  "voiceBankSha256": "26BC72645FEC5E18CCA7CB6FBB171D9B1135CC9C183B1042AC6D174F6736DDE7",
+  "voiceBankBytes": 4869954,
+  "requiredSlots": 27,
+  "uniqueNewRecordings": 23,
+  "attackAliases": {
+    "Hoplite_ATKS2.wav": "Hoplite_ATKW2.mp3",
+    "Hoplite_ATKS3.wav": "Hoplite_ATKW3.mp3",
+    "Hoplite_ATKS4.wav": "Hoplite_ATKW4.mp3",
+    "Hoplite_ATKW1.wav": "Hoplite_ATKS1.mp3"
+  },
+  "mappingDecision": "Stated default: share four new attack cries across both families while optional preference was pending.",
+  "sourceManifest": "art/hoplite/audio/HopliteVoiceSources.json",
+  "sourceManifestSha256": "843F51117B366EDA49D08D88C5BFCD40FA7F4A470D49DDE083972F38E69DD721",
+  "checks": "27 required entries; DAT decoded PCM equals all WAV masters; source MP3 hashes unchanged; zero clipped samples and no QA flags; PreviewChecks passed.",
+  "retainedPluginFiles": 436,
+  "otherPluginConfigFilesVerified": 1406,
+  "runtimeDllSha256": "D42F9A1EE2D65A0C2705EDF5F6E3D875B78172A76BF2225E3522BAB644B5D46F",
+  "runtimeDllChanged": false,
+  "spritesChanged": false,
+  "spearAudioChanged": false,
+  "configChanged": false,
+  "gameLaunched": false,
+  "livePlaybackVerified": false
+}

@@ -9,6 +9,8 @@ there is no victory voice line.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import shutil
 import subprocess
 import wave
@@ -42,14 +44,25 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=Path.home() / "Downloads")
     parser.add_argument("--dest", type=Path, default=Path(__file__).parent)
+    parser.add_argument("--alias", action="append", default=[], metavar="DEST=SOURCE",
+                        help="Use another named recording for this required slot (stems without extensions)")
     args = parser.parse_args()
-    missing = [name for name in NAMES if not (args.source / f"{name}.mp3").is_file()]
+    aliases = {}
+    for value in args.alias:
+        pair = value.split("=")
+        if len(pair) != 2 or any(name not in NAMES for name in pair) or pair[0] in aliases:
+            parser.error("Alias must be a unique required DEST=SOURCE name: " + value)
+        aliases[pair[0]] = pair[1]
+    missing = [name for name in NAMES
+               if not (args.source / f"{aliases.get(name, name)}.mp3").is_file()]
     if missing:
         raise SystemExit("Missing named MP3s: " + ", ".join(missing))
     exe = ffmpeg_executable()
     args.dest.mkdir(parents=True, exist_ok=True)
+    sources = []
     for name in NAMES:
-        source = args.source / f"{name}.mp3"
+        source_name = aliases.get(name, name)
+        source = args.source / f"{source_name}.mp3"
         destination = args.dest / f"{name}.wav"
         temp = args.dest / f"{name}.wav.tmp"
         command = [exe, "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
@@ -63,10 +76,18 @@ def main() -> None:
                         wav.getcomptype() != "NONE"):
                     raise RuntimeError(f"Invalid converted PCM WAV: {name}")
             temp.replace(destination)
+            sources.append({"slot": destination.name, "source": str(source.resolve()),
+                            "sourceName": source.name, "aliased": source_name != name,
+                            "sourceSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
+                            "wavSha256": hashlib.sha256(destination.read_bytes()).hexdigest()})
             print(f"{name}.wav")
         finally:
             temp.unlink(missing_ok=True)
-    print(f"Converted {len(NAMES)} named clips. Source MP3s untouched; no victory clip.")
+    (args.dest / "HopliteVoiceSources.json").write_text(
+        json.dumps({"schema": "hoplite_voice_sources/1", "entries": sources}, indent=2) + "\n",
+        encoding="utf-8")
+    print(f"Converted {len(NAMES)} slots from {len(set(row['source'] for row in sources))} recordings. "
+          "Source MP3s untouched; no victory clip.")
 
 
 if __name__ == "__main__":
