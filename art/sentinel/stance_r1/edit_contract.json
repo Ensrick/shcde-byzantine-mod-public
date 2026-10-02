@@ -1,0 +1,11 @@
+{
+  "request": "Correct arms tangled inside Sentinel torso in the body preview stance",
+  "source": "../hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
+  "source_sha256": "a52ca9e1ff94c7d274f994d44c2cfbe2b1b050685021b6a738a27afb49439fa5",
+  "allowed": ["walk and look-2 run upperarm/lowerarm/hand transforms", "low-carry bow attachment orientation for a natural upright grip", "matching low-carry string attachment"],
+  "protected": ["Hoplite body geometry/UV/weights/materials", "Sentinel helmet and other gear", "body/legs/feet/head motion and timing", "clavicle transforms", "finger local transforms", "other animations"],
+  "goal": "Bow held beside left hip, both elbows outside torso, right arm relaxed beside body, no backward folded forearm",
+  "reference": "Original Quaternius CC0 Walk_Loop arm swing; a bounded carry correction, not a new whole-body clip",
+  "selection": "probe.json and out/selection_front/side/back.png; nonzero evaluated arm/sleeve selections inspected",
+  "status": "candidate correction; pending author review"
+}

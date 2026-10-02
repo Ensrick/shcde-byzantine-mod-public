@@ -1,0 +1,1830 @@
+{
+  "saved_checks": {
+    "candidate_hash_matches": true,
+    "all_mesh_data_and_mounts_unchanged": true,
+    "original_actions_unchanged": true,
+    "walk_only_allowed_channels_changed": true,
+    "walk_timing_unchanged": true,
+    "run_only_allowed_channels_changed": true,
+    "run_timing_unchanged": true
+  },
+  "selection_vertices": {
+    "l": 1397,
+    "r": 1414
+  },
+  "sampled_intersections": {
+    "before": [
+      {
+        "frame": 1.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 106,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 128,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      }
+    ],
+    "walk": [
+      {
+        "frame": 1.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.028863677424641e-05
+      },
+      {
+        "frame": 1.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.2351741790771484e-05
+      },
+      {
+        "frame": 2.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 2.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 6.36577885249073e-05
+      },
+      {
+        "frame": 3.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013514129182113003
+      },
+      {
+        "frame": 3.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.028863677424641e-05
+      },
+      {
+        "frame": 4.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.028863677424641e-05
+      },
+      {
+        "frame": 4.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.028863677424641e-05
+      },
+      {
+        "frame": 5.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.2351741790771484e-05
+      },
+      {
+        "frame": 5.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 6.664001874625056e-05
+      },
+      {
+        "frame": 6.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 6.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 7.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.2351741790771484e-05
+      },
+      {
+        "frame": 7.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 8.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 8.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 9.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 9.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 10.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001228781230931777
+      },
+      {
+        "frame": 10.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012310379476739692
+      },
+      {
+        "frame": 11.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.0719530773294425e-05
+      },
+      {
+        "frame": 11.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 12.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 6.664001874625056e-05
+      },
+      {
+        "frame": 12.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 13.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013514129182113003
+      },
+      {
+        "frame": 13.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.9802322387695312e-05
+      },
+      {
+        "frame": 14.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0
+      },
+      {
+        "frame": 14.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 15.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 15.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001284009809763289
+      },
+      {
+        "frame": 16.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 16.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 17.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 17.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 18.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 18.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 19.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 19.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 20.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001383883924857282
+      },
+      {
+        "frame": 20.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012377834115800374
+      },
+      {
+        "frame": 21.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012013700229374392
+      },
+      {
+        "frame": 21.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 22.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 22.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001341104507446289
+      },
+      {
+        "frame": 23.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 6.143906154658885e-05
+      },
+      {
+        "frame": 23.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 24.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001228781230931777
+      },
+      {
+        "frame": 24.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 25.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 25.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013657139822709083
+      },
+      {
+        "frame": 26.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 26.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 27.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00024131141216608354
+      },
+      {
+        "frame": 27.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 28.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 28.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 29.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 29.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013657139822709083
+      },
+      {
+        "frame": 30.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 30.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012128666487410445
+      },
+      {
+        "frame": 31.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013657139822709083
+      },
+      {
+        "frame": 31.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.028863677424641e-05
+      },
+      {
+        "frame": 32.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 6.828569911354542e-05
+      },
+      {
+        "frame": 32.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      }
+    ],
+    "run": [
+      {
+        "frame": 1.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 1.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012128666487410445
+      },
+      {
+        "frame": 2.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.634573255449234e-05
+      },
+      {
+        "frame": 2.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 3.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001284009809763289
+      },
+      {
+        "frame": 3.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 4.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012128666487410445
+      },
+      {
+        "frame": 4.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012377834115800374
+      },
+      {
+        "frame": 5.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013075715880680268
+      },
+      {
+        "frame": 5.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 6.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 6.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013328003749250113
+      },
+      {
+        "frame": 7.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 1.4901161193847656e-05
+      },
+      {
+        "frame": 7.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012377834115800374
+      },
+      {
+        "frame": 8.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.9802322387695312e-05
+      },
+      {
+        "frame": 8.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 9.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 9.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001341104507446289
+      },
+      {
+        "frame": 10.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001228781230931777
+      },
+      {
+        "frame": 10.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 11.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013657139822709083
+      },
+      {
+        "frame": 11.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 12.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001228781230931777
+      },
+      {
+        "frame": 12.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 13.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001228781230931777
+      },
+      {
+        "frame": 13.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 14.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 14.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012013700229374392
+      },
+      {
+        "frame": 15.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001284009809763289
+      },
+      {
+        "frame": 15.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 16.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 16.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.9802322387695312e-05
+      },
+      {
+        "frame": 17.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 6.664001874625056e-05
+      },
+      {
+        "frame": 17.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001284009809763289
+      },
+      {
+        "frame": 18.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 18.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 1.4901161193847656e-05
+      },
+      {
+        "frame": 19.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 19.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012128666487410445
+      },
+      {
+        "frame": 20.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013514129182113003
+      },
+      {
+        "frame": 20.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.725290298461914e-05
+      },
+      {
+        "frame": 21.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001273155770498146
+      },
+      {
+        "frame": 21.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012013700229374392
+      },
+      {
+        "frame": 22.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0002421152116249788
+      },
+      {
+        "frame": 22.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013328003749250113
+      },
+      {
+        "frame": 23.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013657139822709083
+      },
+      {
+        "frame": 23.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 24.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 3.332000937312528e-05
+      },
+      {
+        "frame": 24.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.450580596923828e-05
+      },
+      {
+        "frame": 25.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 25.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0002421152116249788
+      },
+      {
+        "frame": 26.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00013657139822709083
+      },
+      {
+        "frame": 26.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012377834115800374
+      },
+      {
+        "frame": 27.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 27.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 6.36577885249073e-05
+      },
+      {
+        "frame": 28.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001264405455326821
+      },
+      {
+        "frame": 28.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 29.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001228781230931777
+      },
+      {
+        "frame": 29.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.9802322387695312e-05
+      },
+      {
+        "frame": 30.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.0001284009809763289
+      },
+      {
+        "frame": 30.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.214684851089403e-05
+      },
+      {
+        "frame": 31.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 0.00012489448945403258
+      },
+      {
+        "frame": 31.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 4.7706993203109864e-05
+      },
+      {
+        "frame": 32.0,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 2.9802322387695312e-05
+      },
+      {
+        "frame": 32.5,
+        "l": {
+          "triangles": 2211,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "r": {
+          "triangles": 2241,
+          "torso_intersection_pairs": 0,
+          "quiver_intersection_pairs": 0
+        },
+        "bow_grip_miss_mm": 7.028863677424641e-05
+      }
+    ]
+  },
+  "scope": "Forearm/hand skin surfaces versus torso and quiver, 64 samples per candidate cycle. Upper-arm garment seams and intentional hand/bow contact excluded. Surface intersections do not prove continuous clearance or absence of containment."
+}
