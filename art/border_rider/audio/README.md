@@ -39,6 +39,7 @@ For a level-only update, use
 command without -DryRun after the game is closed. It replaces only this DAT,
 backs up the old bank and receipt, verifies decoded PCM against all 20 masters,
 and preserves the installed preview DLL, art, other audio banks and config.
-The louder candidate has passed source checks and the dry run; installation
-is pending closure of the running game.
+The louder bank was installed on 2026-10-02 and passed source and installed
+checks. See runtime/preview/border_rider_voice_level_install.json for backup,
+checksum and retained-file evidence. Listening approval of this correction is pending.
 

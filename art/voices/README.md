@@ -23,6 +23,11 @@ runtime is now 0.1.34; existing art and config were retained. Deployment receipt
 [Vanguard](../../runtime/units/vanguard_voice_install.json), and
 [Icon Bearer](../../runtime/units/icon_bearer_voice_install.json).
 Live listening is still unverified.
+The Border Rider's quiet-voice report led to a +5.1 dB gain correction with
+a -1 dBFS sample-peak ceiling, installed 2026-10-02. All 20 clip durations
+are unchanged and no samples clip. The
+[level update receipt](../../runtime/preview/border_rider_voice_level_install.json)
+records the bank-only deployment; the louder version awaits listening approval.
 The Varangian R2 recordings are ready according to the author; its older installed
 bank has not been replaced in this pass. Fire Siphoner is next for the author's
 recording session; Cataphract also remains a recording draft.
