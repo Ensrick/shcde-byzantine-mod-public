@@ -1,5 +1,10 @@
 # Fire Siphoner death candidates
 
+> **Latest review, 2026-10-02:** the author accepted the R1 forward/melee
+> **body motion**, rejected its abrupt siphon drop, and requested a ranged redo.
+> R1 stays immutable as history. See [R2 correction](r2/README.md) for the new
+> review candidates; no whole death action is approved or installed yet.
+
 2026-10-02: author requests death animations, the accepted small arrow from the
 Hospitaller knight, a ground blood pool in the final pose, and ragdoll physics.
 Preserve the current Fire Siphoner model, materials, fingers, idle/run/bash work.

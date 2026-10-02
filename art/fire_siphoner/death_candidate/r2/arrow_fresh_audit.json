@@ -1,0 +1,3405 @@
+{
+  "report": {
+    "source_sha256": "725e08da67f562e730ff355bda119400cb63a5645080dee132db68be07b5d6e4",
+    "candidate_sha256": "588046f8291c1c5c20a11f9937f9b48d2ef6771e35fc6b0b5865cefc73e0b474",
+    "protected_meshes": 51,
+    "original_actions_preserved": 347,
+    "new_actions": [
+      "FS_Death_Arrow_R2",
+      "FS_Death_Arrow_R2Action",
+      "FS_Death_Arrow_R2_Dropped_Siphon",
+      "FS_Death_Arrow_R2_Held_Siphon",
+      "FS_Death_arrow_BloodAction"
+    ],
+    "materials_preserved": 75,
+    "packed_images_preserved": 40,
+    "bind_modifiers_parenting_scales_fingers_and_bone_lengths_preserved": true,
+    "quarter_frame_samples": 477,
+    "ground_test_objects": [
+      "Byzantine_Padded_Sleeve_L",
+      "Byzantine_Padded_Sleeve_R",
+      "CC0_Eyebrows",
+      "CC0_Eyes",
+      "CC0_Head_Only",
+      "FS_CC0_Black_Beard",
+      "FS_Fantasy_Scaled_Torso_Skirt",
+      "FS_Preserved_Tunic_Shoulders",
+      "FS_Scaled_Front_Skirt",
+      "IB_Helmet10_plume",
+      "IB_Helmet10_shell",
+      "Male_Peasant_Arms",
+      "Male_Peasant_Feet",
+      "Male_Peasant_Legs",
+      "Sol_Hand_Siphon",
+      "FS_Death_arrow_Dropped_Siphon"
+    ],
+    "minimum_ground_clearance_mm": 2.9918191732828356,
+    "pre_release_grip_max_error_mm": 0.0005247240323322716,
+    "released_prop_body_triangle_crossings": [],
+    "collision_targets": [
+      "FS_Fantasy_Scaled_Torso_Skirt",
+      "Male_Peasant_Legs",
+      "Male_Peasant_Feet",
+      "CC0_Head_Only",
+      "IB_Helmet10_shell"
+    ],
+    "corpse_hold": [
+      90,
+      120
+    ],
+    "blood_ground_and_final_visibility_checked": true,
+    "arrow_chest_mount_checked": true,
+    "limitations": [
+      "Body ragdoll uses floor-contact proxies without body self-collision. Separate siphon Bullet bake uses compound weapon hulls and smooth animated body capsules; hands/arms excluded.",
+      "Released prop crossing checks at integer frames; no containment or continuous-collision proof.",
+      "Garment self-contact and calibrated anatomical limits are not comprehensively tested.",
+      "Rigid plume/skirts, no cloth simulation in this round.",
+      "Candidate requires author review; no export or install."
+    ],
+    "approved_melee_body_bake_exactly_preserved": false,
+    "release_grip_error_mm": 0.0004470348358154297,
+    "largest_posed_bone_length_error_mm": 0.008529527749656651,
+    "posed_length_tolerance_mm": 0.1
+  },
+  "samples": [
+    {
+      "frame": 1.0,
+      "minimum_clearance_mm": 3.000036856159568,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004835421067353473,
+      "posed_length_error_mm": 0.0
+    },
+    {
+      "frame": 1.25,
+      "minimum_clearance_mm": 3.000019393861294,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00045491270787935694,
+      "posed_length_error_mm": 3.4607331913377726e-05
+    },
+    {
+      "frame": 1.5,
+      "minimum_clearance_mm": 3.000020558014512,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0003491453681546444,
+      "posed_length_error_mm": 9.093076231564412e-05
+    },
+    {
+      "frame": 1.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00033979875597332055,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 2.0,
+      "minimum_clearance_mm": 3.0000466350466013,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004078129584611657,
+      "posed_length_error_mm": 9.093076231564412e-05
+    },
+    {
+      "frame": 2.25,
+      "minimum_clearance_mm": 3.000048032030463,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0003650024149988857,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 2.5,
+      "minimum_clearance_mm": 3.0000363904982805,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005077339719951398,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 2.75,
+      "minimum_clearance_mm": 3.0000033285468817,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.000512738541784443,
+      "posed_length_error_mm": 0.00011309430963946099
+    },
+    {
+      "frame": 3.0,
+      "minimum_clearance_mm": 2.9999921526759863,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005232408602857423,
+      "posed_length_error_mm": 0.00011241096056768818
+    },
+    {
+      "frame": 3.25,
+      "minimum_clearance_mm": 3.0000135730952024,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005247240323322716,
+      "posed_length_error_mm": 6.284780379450794e-05
+    },
+    {
+      "frame": 3.5,
+      "minimum_clearance_mm": 3.000034062191844,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00045783196376971054,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 3.75,
+      "minimum_clearance_mm": 2.9999576937407255,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00043724181506398944,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 4.0,
+      "minimum_clearance_mm": 3.000003794208169,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 8.053878533531567e-05
+    },
+    {
+      "frame": 4.25,
+      "minimum_clearance_mm": 3.1684001870453358,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 9.622376984097514e-05
+    },
+    {
+      "frame": 4.5,
+      "minimum_clearance_mm": 3.0819606464356184,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00011618566032878253
+    },
+    {
+      "frame": 4.75,
+      "minimum_clearance_mm": 3.0257001481950283,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00015368860580011745
+    },
+    {
+      "frame": 5.0,
+      "minimum_clearance_mm": 3.0000398829579353,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00018380297103770538
+    },
+    {
+      "frame": 5.25,
+      "minimum_clearance_mm": 2.999995179474354,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00019533038271568604
+    },
+    {
+      "frame": 5.5,
+      "minimum_clearance_mm": 3.0000042598694563,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00022004572053369031
+    },
+    {
+      "frame": 5.75,
+      "minimum_clearance_mm": 3.0000235848128796,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0002381865410600037
+    },
+    {
+      "frame": 6.0,
+      "minimum_clearance_mm": 3.0001351106911898,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0002698342659729347
+    },
+    {
+      "frame": 6.25,
+      "minimum_clearance_mm": 2.9999723620712757,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00027725196982686384
+    },
+    {
+      "frame": 6.5,
+      "minimum_clearance_mm": 2.999976320192218,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0003022156738197168
+    },
+    {
+      "frame": 6.75,
+      "minimum_clearance_mm": 2.9999972749501467,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00033355659201372845
+    },
+    {
+      "frame": 7.0,
+      "minimum_clearance_mm": 2.9999912213534117,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0003686285793835786
+    },
+    {
+      "frame": 7.25,
+      "minimum_clearance_mm": 3.0000473335385323,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0004298180229789228
+    },
+    {
+      "frame": 7.5,
+      "minimum_clearance_mm": 2.9999975077807903,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00047981429351917626
+    },
+    {
+      "frame": 7.75,
+      "minimum_clearance_mm": 2.9999383687973022,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0005245870866865676
+    },
+    {
+      "frame": 8.0,
+      "minimum_clearance_mm": 3.000044772401452,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0005477197015379964
+    },
+    {
+      "frame": 8.25,
+      "minimum_clearance_mm": 3.000008450821042,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.000640996409090322
+    },
+    {
+      "frame": 8.5,
+      "minimum_clearance_mm": 3.000046867877245,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0006969624604113989
+    },
+    {
+      "frame": 8.75,
+      "minimum_clearance_mm": 3.0333542227745056,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0007499436741331689
+    },
+    {
+      "frame": 9.0,
+      "minimum_clearance_mm": 3.0000498946756124,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0007932241156138886
+    },
+    {
+      "frame": 9.25,
+      "minimum_clearance_mm": 2.9999798126518726,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.000836504569085017
+    },
+    {
+      "frame": 9.5,
+      "minimum_clearance_mm": 3.0000585094094276,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.000868591809588537
+    },
+    {
+      "frame": 9.75,
+      "minimum_clearance_mm": 2.9999879617244005,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009245579425387618
+    },
+    {
+      "frame": 10.0,
+      "minimum_clearance_mm": 2.9999698009341955,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009432133246389807
+    },
+    {
+      "frame": 10.25,
+      "minimum_clearance_mm": 2.9999369718134403,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009364973868331017
+    },
+    {
+      "frame": 10.5,
+      "minimum_clearance_mm": 2.9999320823699236,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009655997861290899
+    },
+    {
+      "frame": 10.75,
+      "minimum_clearance_mm": 2.9999334793537855,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009670922170024188
+    },
+    {
+      "frame": 11.0,
+      "minimum_clearance_mm": 3.000019859522581,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009573914165617037
+    },
+    {
+      "frame": 11.25,
+      "minimum_clearance_mm": 3.000033363699913,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009544065549815794
+    },
+    {
+      "frame": 11.5,
+      "minimum_clearance_mm": 2.999995179474354,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009544065549815794
+    },
+    {
+      "frame": 11.75,
+      "minimum_clearance_mm": 3.0000054240226746,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009320200951290492
+    },
+    {
+      "frame": 12.0,
+      "minimum_clearance_mm": 2.99999238550663,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009327663103853023
+    },
+    {
+      "frame": 12.25,
+      "minimum_clearance_mm": 3.000013340264559,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008835161097453526
+    },
+    {
+      "frame": 12.5,
+      "minimum_clearance_mm": 3.000049661844969,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008586554683942538
+    },
+    {
+      "frame": 12.75,
+      "minimum_clearance_mm": 3.000037321820855,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008783622942876157
+    },
+    {
+      "frame": 13.0,
+      "minimum_clearance_mm": 2.9999430254101753,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008417639025815049
+    },
+    {
+      "frame": 13.25,
+      "minimum_clearance_mm": 2.9999840036034584,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008609076770915713
+    },
+    {
+      "frame": 13.5,
+      "minimum_clearance_mm": 2.9999174140393734,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008941277542806603
+    },
+    {
+      "frame": 13.75,
+      "minimum_clearance_mm": 2.999960720539093,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008642859901653033
+    },
+    {
+      "frame": 14.0,
+      "minimum_clearance_mm": 3.000021256506443,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008507727377593532
+    },
+    {
+      "frame": 14.25,
+      "minimum_clearance_mm": 2.99998027831316,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008749839813249061
+    },
+    {
+      "frame": 14.5,
+      "minimum_clearance_mm": 3.00005292147398,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009267847767557846
+    },
+    {
+      "frame": 14.75,
+      "minimum_clearance_mm": 3.000003794208169,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.000889623337219092
+    },
+    {
+      "frame": 15.0,
+      "minimum_clearance_mm": 2.9999807439744473,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009211542558174024
+    },
+    {
+      "frame": 15.25,
+      "minimum_clearance_mm": 3.000035924836993,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009695767332895677
+    },
+    {
+      "frame": 15.5,
+      "minimum_clearance_mm": 2.99999494664371,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008986321713422285
+    },
+    {
+      "frame": 15.75,
+      "minimum_clearance_mm": 2.9999900572001934,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009875943978721047
+    },
+    {
+      "frame": 16.0,
+      "minimum_clearance_mm": 3.000003095716238,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009538112761275919
+    },
+    {
+      "frame": 16.25,
+      "minimum_clearance_mm": 3.000015901401639,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009988554378059789
+    },
+    {
+      "frame": 16.5,
+      "minimum_clearance_mm": 2.9999993704259396,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009470546514234179
+    },
+    {
+      "frame": 16.75,
+      "minimum_clearance_mm": 2.9999611862003803,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009470546514234179
+    },
+    {
+      "frame": 17.0,
+      "minimum_clearance_mm": 3.000100651755929,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008975060670768364
+    },
+    {
+      "frame": 17.25,
+      "minimum_clearance_mm": 3.0000000689178705,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010179992050440845
+    },
+    {
+      "frame": 17.5,
+      "minimum_clearance_mm": 3.0000170655548573,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009909727098911247
+    },
+    {
+      "frame": 17.75,
+      "minimum_clearance_mm": 2.999961419031024,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009628201088629496
+    },
+    {
+      "frame": 18.0,
+      "minimum_clearance_mm": 2.999965463250983,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009628201088629496
+    },
+    {
+      "frame": 18.25,
+      "minimum_clearance_mm": 2.999951407313347,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009020104840828935
+    },
+    {
+      "frame": 18.5,
+      "minimum_clearance_mm": 2.999887364105499,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010022337497694878
+    },
+    {
+      "frame": 18.75,
+      "minimum_clearance_mm": 2.999953232782456,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008625968336284373
+    },
+    {
+      "frame": 19.0,
+      "minimum_clearance_mm": 2.9999355748295784,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009166498390333899
+    },
+    {
+      "frame": 19.25,
+      "minimum_clearance_mm": 2.999948277168315,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009493068596766463
+    },
+    {
+      "frame": 19.5,
+      "minimum_clearance_mm": 3.0000047255307436,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010382690752708257
+    },
+    {
+      "frame": 19.75,
+      "minimum_clearance_mm": 3.000001698732376,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010179992050440845
+    },
+    {
+      "frame": 20.0,
+      "minimum_clearance_mm": 2.999999905757996,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009256586725459037
+    },
+    {
+      "frame": 20.25,
+      "minimum_clearance_mm": 2.9999909443571804,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010450256984761985
+    },
+    {
+      "frame": 20.5,
+      "minimum_clearance_mm": 3.000096395112891,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009673245251473617
+    },
+    {
+      "frame": 20.75,
+      "minimum_clearance_mm": 3.000007727144951,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009808377737230423
+    },
+    {
+      "frame": 21.0,
+      "minimum_clearance_mm": 2.9998726957462774,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.000930163089274405
+    },
+    {
+      "frame": 21.25,
+      "minimum_clearance_mm": 2.9998875843664194,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010461518023530125
+    },
+    {
+      "frame": 21.5,
+      "minimum_clearance_mm": 2.9999709680019158,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010348907636403837
+    },
+    {
+      "frame": 21.75,
+      "minimum_clearance_mm": 2.999862599620425,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009943510218546336
+    },
+    {
+      "frame": 22.0,
+      "minimum_clearance_mm": 3.0000296384096146,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001022503620773385
+    },
+    {
+      "frame": 22.25,
+      "minimum_clearance_mm": 3.000021256506443,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009425502349169612
+    },
+    {
+      "frame": 22.5,
+      "minimum_clearance_mm": 3.000014218659693,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010326385558867557
+    },
+    {
+      "frame": 22.75,
+      "minimum_clearance_mm": 2.9999840670900078,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010371429713940117
+    },
+    {
+      "frame": 23.0,
+      "minimum_clearance_mm": 2.999856297223099,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010202514129087348
+    },
+    {
+      "frame": 23.25,
+      "minimum_clearance_mm": 2.999971286151034,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009650723170051556
+    },
+    {
+      "frame": 23.5,
+      "minimum_clearance_mm": 3.000015202909708,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009481807555777877
+    },
+    {
+      "frame": 23.75,
+      "minimum_clearance_mm": 3.000025447458029,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009763333576051636
+    },
+    {
+      "frame": 24.0,
+      "minimum_clearance_mm": 3.000020232687809,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009966032298303062
+    },
+    {
+      "frame": 24.25,
+      "minimum_clearance_mm": 3.000002418250294,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008935647021757198
+    },
+    {
+      "frame": 24.5,
+      "minimum_clearance_mm": 3.0000028628855944,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009875943978721047
+    },
+    {
+      "frame": 24.75,
+      "minimum_clearance_mm": 2.9999698634681597,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009718289413762626
+    },
+    {
+      "frame": 25.0,
+      "minimum_clearance_mm": 2.9999972134697983,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009966032298303062
+    },
+    {
+      "frame": 25.25,
+      "minimum_clearance_mm": 3.0000019610859456,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008873711286327968
+    },
+    {
+      "frame": 25.5,
+      "minimum_clearance_mm": 2.9999955403296856,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009814008257169604
+    },
+    {
+      "frame": 25.75,
+      "minimum_clearance_mm": 2.9999725786287006,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010382690752708257
+    },
+    {
+      "frame": 26.0,
+      "minimum_clearance_mm": 2.9999688051641042,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009723919934256919
+    },
+    {
+      "frame": 26.25,
+      "minimum_clearance_mm": 2.999966509320263,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009836530338036553
+    },
+    {
+      "frame": 26.5,
+      "minimum_clearance_mm": 2.9999941731330173,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008620337814679857
+    },
+    {
+      "frame": 26.75,
+      "minimum_clearance_mm": 2.9999946336681065,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009555004322758798
+    },
+    {
+      "frame": 27.0,
+      "minimum_clearance_mm": 2.999976366064996,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009797116696796948
+    },
+    {
+      "frame": 27.25,
+      "minimum_clearance_mm": 3.000000648541005,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009650723170051556
+    },
+    {
+      "frame": 27.5,
+      "minimum_clearance_mm": 2.9999502517416046,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.000920591203712462
+    },
+    {
+      "frame": 27.75,
+      "minimum_clearance_mm": 2.9999531387480927,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0007812357861736174
+    },
+    {
+      "frame": 28.0,
+      "minimum_clearance_mm": 2.999873726119224,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008744209291644545
+    },
+    {
+      "frame": 28.25,
+      "minimum_clearance_mm": 2.9999790109387394,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008758285595655835
+    },
+    {
+      "frame": 28.5,
+      "minimum_clearance_mm": 2.9999025128781796,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009217173079223429
+    },
+    {
+      "frame": 28.75,
+      "minimum_clearance_mm": 2.999956762418151,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008451422158217703
+    },
+    {
+      "frame": 29.0,
+      "minimum_clearance_mm": 2.9998650252458687,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008671012510230725
+    },
+    {
+      "frame": 29.25,
+      "minimum_clearance_mm": 2.999951174482703,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0007885554658138005
+    },
+    {
+      "frame": 29.5,
+      "minimum_clearance_mm": 3.0000040270388126,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0007988311697681993
+    },
+    {
+      "frame": 29.75,
+      "minimum_clearance_mm": 3.0000093821436167,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.000819428326748195
+    },
+    {
+      "frame": 30.0,
+      "minimum_clearance_mm": 3.0000277757644653,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009112656532694885
+    },
+    {
+      "frame": 30.25,
+      "minimum_clearance_mm": 3.0000261335709455,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009493395668608295
+    },
+    {
+      "frame": 30.5,
+      "minimum_clearance_mm": 2.9999998226696127,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009984661642759018
+    },
+    {
+      "frame": 30.75,
+      "minimum_clearance_mm": 2.999985430566728,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001075420494975332
+    },
+    {
+      "frame": 31.0,
+      "minimum_clearance_mm": 2.9999898138748753,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0011485938961885989
+    },
+    {
+      "frame": 31.25,
+      "minimum_clearance_mm": 2.9999806439259222,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0011794647040569428
+    },
+    {
+      "frame": 31.5,
+      "minimum_clearance_mm": 2.999877731476471,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0012166277067460207
+    },
+    {
+      "frame": 31.75,
+      "minimum_clearance_mm": 2.9999346667923774,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0012740075073097712
+    },
+    {
+      "frame": 32.0,
+      "minimum_clearance_mm": 2.999971227021888,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00135338371727578
+    },
+    {
+      "frame": 32.25,
+      "minimum_clearance_mm": 3.000009527662769,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00140510067775379
+    },
+    {
+      "frame": 32.5,
+      "minimum_clearance_mm": 3.0000247705839165,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015291563564001631
+    },
+    {
+      "frame": 32.75,
+      "minimum_clearance_mm": 3.000052222982049,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001645563399710337
+    },
+    {
+      "frame": 33.0,
+      "minimum_clearance_mm": 2.9999934332445264,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017742826253497324
+    },
+    {
+      "frame": 33.25,
+      "minimum_clearance_mm": 2.999963356769549,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018138777570786413
+    },
+    {
+      "frame": 33.5,
+      "minimum_clearance_mm": 2.999900454066392,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019290603579247279
+    },
+    {
+      "frame": 33.75,
+      "minimum_clearance_mm": 3.0000093821436167,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020160404210212146
+    },
+    {
+      "frame": 34.0,
+      "minimum_clearance_mm": 2.999980177120127,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002067981257930507
+    },
+    {
+      "frame": 34.25,
+      "minimum_clearance_mm": 2.9999758521218576,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002111563802670302
+    },
+    {
+      "frame": 34.5,
+      "minimum_clearance_mm": 2.999991825374585,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002128912870075217
+    },
+    {
+      "frame": 34.75,
+      "minimum_clearance_mm": 2.999956472644189,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021751770403477533
+    },
+    {
+      "frame": 35.0,
+      "minimum_clearance_mm": 2.99987682635525,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002169767117921051
+    },
+    {
+      "frame": 35.25,
+      "minimum_clearance_mm": 2.9999941370875174,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021460753864555038
+    },
+    {
+      "frame": 35.5,
+      "minimum_clearance_mm": 2.999987624751298,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020580241954504253
+    },
+    {
+      "frame": 35.75,
+      "minimum_clearance_mm": 2.9999636153812093,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002016610270633157
+    },
+    {
+      "frame": 36.0,
+      "minimum_clearance_mm": 2.999883583762398,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019214701314496097
+    },
+    {
+      "frame": 36.25,
+      "minimum_clearance_mm": 2.999985699658963,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018975918129049418
+    },
+    {
+      "frame": 36.5,
+      "minimum_clearance_mm": 2.9999517306411283,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017901700221922834
+    },
+    {
+      "frame": 36.75,
+      "minimum_clearance_mm": 2.99997938745104,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017763649642899004
+    },
+    {
+      "frame": 37.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016752522799812208
+    },
+    {
+      "frame": 37.25,
+      "minimum_clearance_mm": 3.000023647297522,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001678983374164833
+    },
+    {
+      "frame": 37.5,
+      "minimum_clearance_mm": 2.9999599752261568,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016159019978756461
+    },
+    {
+      "frame": 37.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016670438730548298
+    },
+    {
+      "frame": 38.0,
+      "minimum_clearance_mm": 2.9998597321441967,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016133161293285792
+    },
+    {
+      "frame": 38.25,
+      "minimum_clearance_mm": 2.999970585861638,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001724502730560129
+    },
+    {
+      "frame": 38.5,
+      "minimum_clearance_mm": 3.0000072590452045,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001751366619257011
+    },
+    {
+      "frame": 38.75,
+      "minimum_clearance_mm": 2.9999958050144806,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018379280698477274
+    },
+    {
+      "frame": 39.0,
+      "minimum_clearance_mm": 2.9999809831456234,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001887178571802206
+    },
+    {
+      "frame": 39.25,
+      "minimum_clearance_mm": 2.999968076180099,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019856796223405304
+    },
+    {
+      "frame": 39.5,
+      "minimum_clearance_mm": 2.9999453442030486,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021080598020806196
+    },
+    {
+      "frame": 39.75,
+      "minimum_clearance_mm": 2.9999122183944382,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002134923756808016
+    },
+    {
+      "frame": 40.0,
+      "minimum_clearance_mm": 2.999993648707528,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0022826755905758223
+    },
+    {
+      "frame": 40.25,
+      "minimum_clearance_mm": 2.9999868659207305,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0023050622442732926
+    },
+    {
+      "frame": 40.5,
+      "minimum_clearance_mm": 2.9999783500005255,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0023759533354927864
+    },
+    {
+      "frame": 40.75,
+      "minimum_clearance_mm": 2.9998614253294345,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0024520680166340014
+    },
+    {
+      "frame": 41.0,
+      "minimum_clearance_mm": 3.0000177587469166,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002512512054603233
+    },
+    {
+      "frame": 41.25,
+      "minimum_clearance_mm": 3.00000580166691,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0025968352577732112
+    },
+    {
+      "frame": 41.5,
+      "minimum_clearance_mm": 3.0000147079184103,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002654294457754558
+    },
+    {
+      "frame": 41.75,
+      "minimum_clearance_mm": 3.0000322940702437,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027080225599718233
+    },
+    {
+      "frame": 42.0,
+      "minimum_clearance_mm": 2.9999782796699437,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027721978174688466
+    },
+    {
+      "frame": 42.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002862490956961894
+    },
+    {
+      "frame": 42.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0029587539484010605
+    },
+    {
+      "frame": 42.75,
+      "minimum_clearance_mm": 2.999936955188399,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0030475547450892204
+    },
+    {
+      "frame": 43.0,
+      "minimum_clearance_mm": 2.99998545974035,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.003121431076669179
+    },
+    {
+      "frame": 43.25,
+      "minimum_clearance_mm": 2.9998264612129155,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0032773923359652457
+    },
+    {
+      "frame": 43.5,
+      "minimum_clearance_mm": 2.999975538867352,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0033803716261437966
+    },
+    {
+      "frame": 43.75,
+      "minimum_clearance_mm": 2.9999692729933103,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.003489320804239693
+    },
+    {
+      "frame": 44.0,
+      "minimum_clearance_mm": 3.000007062524627,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0036020011986159783
+    },
+    {
+      "frame": 44.25,
+      "minimum_clearance_mm": 2.999903684936061,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00373035247547282
+    },
+    {
+      "frame": 44.5,
+      "minimum_clearance_mm": 3.0002025690813485,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.003881090737761772
+    },
+    {
+      "frame": 44.75,
+      "minimum_clearance_mm": 3.000076842027789,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004015412084307224
+    },
+    {
+      "frame": 45.0,
+      "minimum_clearance_mm": 2.9999773938842558,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004183313930122834
+    },
+    {
+      "frame": 45.25,
+      "minimum_clearance_mm": 3.0000310000146237,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004318381768370072
+    },
+    {
+      "frame": 45.5,
+      "minimum_clearance_mm": 2.999919448598464,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004422107977658518
+    },
+    {
+      "frame": 45.75,
+      "minimum_clearance_mm": 3.0000758107301926,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00458627909738496
+    },
+    {
+      "frame": 46.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004738510653690131
+    },
+    {
+      "frame": 46.25,
+      "minimum_clearance_mm": 2.999946085581757,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004854923120495291
+    },
+    {
+      "frame": 46.5,
+      "minimum_clearance_mm": 3.0000360414946905,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004986260366823814
+    },
+    {
+      "frame": 46.75,
+      "minimum_clearance_mm": 2.9998764599745673,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005081032198483992
+    },
+    {
+      "frame": 47.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005220578228631867
+    },
+    {
+      "frame": 47.25,
+      "minimum_clearance_mm": 2.999911486193416,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0053534082556372375
+    },
+    {
+      "frame": 47.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005469074944336461
+    },
+    {
+      "frame": 47.75,
+      "minimum_clearance_mm": 2.9998593828687685,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0055854879562888815
+    },
+    {
+      "frame": 48.0,
+      "minimum_clearance_mm": 2.9999782498304657,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005692199960244393
+    },
+    {
+      "frame": 48.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005778763597502623
+    },
+    {
+      "frame": 48.5,
+      "minimum_clearance_mm": 2.9998586036322736,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005744436632149075
+    },
+    {
+      "frame": 48.75,
+      "minimum_clearance_mm": 2.999987638547783,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005803389468594933
+    },
+    {
+      "frame": 49.0,
+      "minimum_clearance_mm": 2.9999870948272145,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005803389468594933
+    },
+    {
+      "frame": 49.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0057832410283176205
+    },
+    {
+      "frame": 49.5,
+      "minimum_clearance_mm": 2.9999486817231626,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005618322411277132
+    },
+    {
+      "frame": 49.75,
+      "minimum_clearance_mm": 2.999869916588068,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005623546075195218
+    },
+    {
+      "frame": 50.0,
+      "minimum_clearance_mm": 3.0000325649535595,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005533251337619394
+    },
+    {
+      "frame": 50.25,
+      "minimum_clearance_mm": 2.9999811051301846,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005400421157458757
+    },
+    {
+      "frame": 50.5,
+      "minimum_clearance_mm": 3.0000803513125263,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005294455589249791
+    },
+    {
+      "frame": 50.75,
+      "minimum_clearance_mm": 2.999888170340869,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005172072909870318
+    },
+    {
+      "frame": 51.0,
+      "minimum_clearance_mm": 2.9998685057342387,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005066107496759509
+    },
+    {
+      "frame": 51.25,
+      "minimum_clearance_mm": 2.999944222337004,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005028795748707182
+    },
+    {
+      "frame": 51.5,
+      "minimum_clearance_mm": 2.9999731079715617,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004954172279386659
+    },
+    {
+      "frame": 51.75,
+      "minimum_clearance_mm": 2.999900262514853,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004898950935056101
+    },
+    {
+      "frame": 52.0,
+      "minimum_clearance_mm": 2.9999233938795657,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0048198501245433345
+    },
+    {
+      "frame": 52.25,
+      "minimum_clearance_mm": 3.000035446781905,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004898950935056101
+    },
+    {
+      "frame": 52.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00494372499651452
+    },
+    {
+      "frame": 52.75,
+      "minimum_clearance_mm": 2.999869916588068,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0049377551209206505
+    },
+    {
+      "frame": 53.0,
+      "minimum_clearance_mm": 3.0000224841198637,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004963127093832176
+    },
+    {
+      "frame": 53.25,
+      "minimum_clearance_mm": 2.9999613693390095,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0049884990708515264
+    },
+    {
+      "frame": 53.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0050437204468511965
+    },
+    {
+      "frame": 53.75,
+      "minimum_clearance_mm": 2.9999042490428223,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005047451621609245
+    },
+    {
+      "frame": 54.0,
+      "minimum_clearance_mm": 2.999981632276206,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005064615026667552
+    },
+    {
+      "frame": 54.25,
+      "minimum_clearance_mm": 3.0000023604374073,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0049996925914341794
+    },
+    {
+      "frame": 54.5,
+      "minimum_clearance_mm": 2.999886857199579,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00497506684718485
+    },
+    {
+      "frame": 54.75,
+      "minimum_clearance_mm": 3.000007848523143,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004936262652049939
+    },
+    {
+      "frame": 55.0,
+      "minimum_clearance_mm": 2.9998980933147976,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00489223482694201
+    },
+    {
+      "frame": 55.25,
+      "minimum_clearance_mm": 2.999759037197094,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0048959659980918335
+    },
+    {
+      "frame": 55.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0048310436330245565
+    },
+    {
+      "frame": 55.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004794478174946493
+    },
+    {
+      "frame": 56.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004823581293944557
+    },
+    {
+      "frame": 56.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004773583631323408
+    },
+    {
+      "frame": 56.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004779553500644518
+    },
+    {
+      "frame": 56.75,
+      "minimum_clearance_mm": 2.9998868332288646,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004744480521651218
+    },
+    {
+      "frame": 57.0,
+      "minimum_clearance_mm": 2.99991835496043,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004752689090503637
+    },
+    {
+      "frame": 57.25,
+      "minimum_clearance_mm": 2.999853836823687,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004741495587629041
+    },
+    {
+      "frame": 57.5,
+      "minimum_clearance_mm": 2.999913107366279,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0047892545387839824
+    },
+    {
+      "frame": 57.75,
+      "minimum_clearance_mm": 2.9998329312218956,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004768359995854787
+    },
+    {
+      "frame": 58.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004761643893375078
+    },
+    {
+      "frame": 58.25,
+      "minimum_clearance_mm": 2.999906749199376,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004762390126977767
+    },
+    {
+      "frame": 58.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0047213472845197835
+    },
+    {
+      "frame": 58.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004729555852150957
+    },
+    {
+      "frame": 59.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004689259251566824
+    },
+    {
+      "frame": 59.25,
+      "minimum_clearance_mm": 3.0000080946608643,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00469448288437091
+    },
+    {
+      "frame": 59.5,
+      "minimum_clearance_mm": 2.9999515187700587,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004665379789464685
+    },
+    {
+      "frame": 59.75,
+      "minimum_clearance_mm": 3.0001368602289338,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004676573286871433
+    },
+    {
+      "frame": 60.0,
+      "minimum_clearance_mm": 2.999745370257819,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004676573286871433
+    },
+    {
+      "frame": 60.25,
+      "minimum_clearance_mm": 2.9998669163410105,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0054444491260075
+    },
+    {
+      "frame": 60.5,
+      "minimum_clearance_mm": 2.9997593024280906,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00632127990066178
+    },
+    {
+      "frame": 60.75,
+      "minimum_clearance_mm": 2.999894247409731,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.007057821559991462
+    },
+    {
+      "frame": 61.0,
+      "minimum_clearance_mm": 2.999992974927489,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00781190352822092
+    },
+    {
+      "frame": 61.25,
+      "minimum_clearance_mm": 2.9999064770230532,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.007990909914240563
+    },
+    {
+      "frame": 61.5,
+      "minimum_clearance_mm": 2.9999348018007153,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0082160907249329
+    },
+    {
+      "frame": 61.75,
+      "minimum_clearance_mm": 2.999838575665364,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.008391552882680564
+    },
+    {
+      "frame": 62.0,
+      "minimum_clearance_mm": 2.9999604704160876,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.008529527749656651
+    },
+    {
+      "frame": 62.25,
+      "minimum_clearance_mm": 2.993886832042155,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.008380895486548301
+    },
+    {
+      "frame": 62.5,
+      "minimum_clearance_mm": 2.9918191732828356,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.008186963652734303
+    },
+    {
+      "frame": 62.75,
+      "minimum_clearance_mm": 2.9938123632324944,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.008005820320622359
+    },
+    {
+      "frame": 63.0,
+      "minimum_clearance_mm": 2.999974560519699,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.007827285423922525
+    },
+    {
+      "frame": 63.25,
+      "minimum_clearance_mm": 2.999978106610537,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.007383685919265526
+    },
+    {
+      "frame": 63.5,
+      "minimum_clearance_mm": 2.9999781478325627,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0069734959455280965
+    },
+    {
+      "frame": 63.75,
+      "minimum_clearance_mm": 3.0000274417243644,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0065557746682098905
+    },
+    {
+      "frame": 64.0,
+      "minimum_clearance_mm": 2.9999787925088124,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.006099168404966049
+    },
+    {
+      "frame": 64.25,
+      "minimum_clearance_mm": 2.9999505356668696,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005766893742459311
+    },
+    {
+      "frame": 64.5,
+      "minimum_clearance_mm": 3.0000427571594788,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.005351907037848269
+    },
+    {
+      "frame": 64.75,
+      "minimum_clearance_mm": 2.9999635220662144,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004953023049092398
+    },
+    {
+      "frame": 65.0,
+      "minimum_clearance_mm": 2.999846028568797,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004558532212983746
+    },
+    {
+      "frame": 65.25,
+      "minimum_clearance_mm": 3.0000800576119,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0044331616529669216
+    },
+    {
+      "frame": 65.5,
+      "minimum_clearance_mm": 2.999930530243885,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004318542057374364
+    },
+    {
+      "frame": 65.75,
+      "minimum_clearance_mm": 3.0000006721842243,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004223575147149772
+    },
+    {
+      "frame": 66.0,
+      "minimum_clearance_mm": 2.999999629506273,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0040972730402655255
+    },
+    {
+      "frame": 66.25,
+      "minimum_clearance_mm": 2.999925070558709,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004030501696811184
+    },
+    {
+      "frame": 66.5,
+      "minimum_clearance_mm": 3.000006097606336,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004056437310884231
+    },
+    {
+      "frame": 66.75,
+      "minimum_clearance_mm": 2.9999794679711997,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004049718223014809
+    },
+    {
+      "frame": 67.0,
+      "minimum_clearance_mm": 2.9998863450548217,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004044853257390013
+    },
+    {
+      "frame": 67.25,
+      "minimum_clearance_mm": 3.000006927378524,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004062210964467239
+    },
+    {
+      "frame": 67.5,
+      "minimum_clearance_mm": 3.000015804041852,
+      "lowest_object": "IB_Helmet10_plume",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004094301440910053
+    },
+    {
+      "frame": 67.75,
+      "minimum_clearance_mm": 3.0000489390555294,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004088889112824345
+    },
+    {
+      "frame": 68.0,
+      "minimum_clearance_mm": 2.999873426057637,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004117798367786474
+    },
+    {
+      "frame": 68.25,
+      "minimum_clearance_mm": 2.999856774213789,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004105672586240949
+    },
+    {
+      "frame": 68.5,
+      "minimum_clearance_mm": 3.000018320419493,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0041185452160363845
+    },
+    {
+      "frame": 68.75,
+      "minimum_clearance_mm": 2.999850511393242,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004111455253225094
+    },
+    {
+      "frame": 69.0,
+      "minimum_clearance_mm": 2.999978519700731,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004129363371963013
+    },
+    {
+      "frame": 69.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00409391821301619
+    },
+    {
+      "frame": 69.5,
+      "minimum_clearance_mm": 2.999869916588068,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0041211559381193474
+    },
+    {
+      "frame": 69.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00412693891169158
+    },
+    {
+      "frame": 70.0,
+      "minimum_clearance_mm": 3.000025663651002,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0041288036990438925
+    },
+    {
+      "frame": 70.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00408440773538854
+    },
+    {
+      "frame": 70.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004153063402068113
+    },
+    {
+      "frame": 70.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0041122061331666515
+    },
+    {
+      "frame": 71.0,
+      "minimum_clearance_mm": 3.0000323091633785,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004125634252200028
+    },
+    {
+      "frame": 71.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004087209679787263
+    },
+    {
+      "frame": 71.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004129747520842386
+    },
+    {
+      "frame": 71.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0041640730662484415
+    },
+    {
+      "frame": 72.0,
+      "minimum_clearance_mm": 2.999984779767737,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004105114736668858
+    },
+    {
+      "frame": 72.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004158849719493318
+    },
+    {
+      "frame": 72.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004128443171630414
+    },
+    {
+      "frame": 72.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00410623992527781
+    },
+    {
+      "frame": 73.0,
+      "minimum_clearance_mm": 3.000068394975377,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004121717459920626
+    },
+    {
+      "frame": 73.25,
+      "minimum_clearance_mm": 3.0001972338128713,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004113515672421464
+    },
+    {
+      "frame": 73.5,
+      "minimum_clearance_mm": 3.0002800084898036,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00413291847134456
+    },
+    {
+      "frame": 73.75,
+      "minimum_clearance_mm": 3.0001954384948593,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004166683786444025
+    },
+    {
+      "frame": 74.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004138693133148852
+    },
+    {
+      "frame": 74.25,
+      "minimum_clearance_mm": 3.000021987284534,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004156046453679396
+    },
+    {
+      "frame": 74.5,
+      "minimum_clearance_mm": 3.0000097900044453,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004143175133280996
+    },
+    {
+      "frame": 74.75,
+      "minimum_clearance_mm": 2.9999665620988707,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004158286160793612
+    },
+    {
+      "frame": 75.0,
+      "minimum_clearance_mm": 2.9999129038511296,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004198765629320755
+    },
+    {
+      "frame": 75.25,
+      "minimum_clearance_mm": 2.999911741662722,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004178619346068002
+    },
+    {
+      "frame": 75.5,
+      "minimum_clearance_mm": 2.9999935021272384,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004233281203525063
+    },
+    {
+      "frame": 75.75,
+      "minimum_clearance_mm": 2.9999902817516753,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004186081209694992
+    },
+    {
+      "frame": 76.0,
+      "minimum_clearance_mm": 2.999897770712776,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0042426054711885985
+    },
+    {
+      "frame": 76.25,
+      "minimum_clearance_mm": 2.9999959479631335,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004233092102096103
+    },
+    {
+      "frame": 76.5,
+      "minimum_clearance_mm": 3.000006795170932,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004218540596984122
+    },
+    {
+      "frame": 76.75,
+      "minimum_clearance_mm": 2.9998272332349383,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004239994433580252
+    },
+    {
+      "frame": 77.0,
+      "minimum_clearance_mm": 2.999909859801416,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004272267380506234
+    },
+    {
+      "frame": 77.25,
+      "minimum_clearance_mm": 2.9998661726114393,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004279731550649313
+    },
+    {
+      "frame": 77.5,
+      "minimum_clearance_mm": 2.999874859115317,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004231785738190164
+    },
+    {
+      "frame": 77.75,
+      "minimum_clearance_mm": 2.9998704959555873,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004280477014256823
+    },
+    {
+      "frame": 78.0,
+      "minimum_clearance_mm": 2.9998840605827035,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004257714764588361
+    },
+    {
+      "frame": 78.25,
+      "minimum_clearance_mm": 2.999861723364441,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0042927912065060525
+    },
+    {
+      "frame": 78.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0043144323692845266
+    },
+    {
+      "frame": 78.75,
+      "minimum_clearance_mm": 3.000003585544354,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004328796873370733
+    },
+    {
+      "frame": 79.0,
+      "minimum_clearance_mm": 3.00006130333293,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0043258088515685245
+    },
+    {
+      "frame": 79.25,
+      "minimum_clearance_mm": 2.9999678226064717,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004328984182927487
+    },
+    {
+      "frame": 79.5,
+      "minimum_clearance_mm": 2.9999881925704233,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004361446880041253
+    },
+    {
+      "frame": 79.75,
+      "minimum_clearance_mm": 3.0000040548314906,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004373759265013932
+    },
+    {
+      "frame": 80.0,
+      "minimum_clearance_mm": 2.9998757965527916,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004317788118435306
+    },
+    {
+      "frame": 80.25,
+      "minimum_clearance_mm": 2.9999949634244607,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0043273057569737094
+    },
+    {
+      "frame": 80.5,
+      "minimum_clearance_mm": 2.999869916588068,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004379169591645082
+    },
+    {
+      "frame": 80.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004370586296348344
+    },
+    {
+      "frame": 81.0,
+      "minimum_clearance_mm": 2.999971304866501,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0043855070663290086
+    },
+    {
+      "frame": 81.25,
+      "minimum_clearance_mm": 3.000010219114845,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004387933892430196
+    },
+    {
+      "frame": 81.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004431589078368603
+    },
+    {
+      "frame": 81.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004417784400134739
+    },
+    {
+      "frame": 82.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004418901418279386
+    },
+    {
+      "frame": 82.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0044481933550444275
+    },
+    {
+      "frame": 82.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004445395592467261
+    },
+    {
+      "frame": 82.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004410695043949309
+    },
+    {
+      "frame": 83.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004463675341959128
+    },
+    {
+      "frame": 83.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004469461880679537
+    },
+    {
+      "frame": 83.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004480096586545468
+    },
+    {
+      "frame": 83.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004452111226044275
+    },
+    {
+      "frame": 84.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00450322373041212
+    },
+    {
+      "frame": 84.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004509197687851962
+    },
+    {
+      "frame": 84.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0045470704983507915
+    },
+    {
+      "frame": 84.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004546137106986592
+    },
+    {
+      "frame": 85.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004557325909537724
+    },
+    {
+      "frame": 85.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004537179700225824
+    },
+    {
+      "frame": 85.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004564044698118774
+    },
+    {
+      "frame": 85.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004534194770172695
+    },
+    {
+      "frame": 86.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004548743910870456
+    },
+    {
+      "frame": 86.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004545201227668105
+    },
+    {
+      "frame": 86.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004575424590758104
+    },
+    {
+      "frame": 86.75,
+      "minimum_clearance_mm": 2.999869916588068,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004552662918627659
+    },
+    {
+      "frame": 87.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0045535936069318605
+    },
+    {
+      "frame": 87.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004600981804686599
+    },
+    {
+      "frame": 87.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004619638572261886
+    },
+    {
+      "frame": 87.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004586057465588711
+    },
+    {
+      "frame": 88.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004617210764695789
+    },
+    {
+      "frame": 88.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00462094369257926
+    },
+    {
+      "frame": 88.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004639973420483834
+    },
+    {
+      "frame": 88.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004640531990562913
+    },
+    {
+      "frame": 89.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046213143938267365
+    },
+    {
+      "frame": 89.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00463530788077926
+    },
+    {
+      "frame": 89.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00467094240597099
+    },
+    {
+      "frame": 89.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004691275843821119
+    },
+    {
+      "frame": 90.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046550807796530425
+    },
+    {
+      "frame": 90.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468362419772661
+    },
+    {
+      "frame": 90.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468623650773381
+    },
+    {
+      "frame": 90.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004684930435372436
+    },
+    {
+      "frame": 91.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318783311157
+    },
+    {
+      "frame": 91.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004684930105885998
+    },
+    {
+      "frame": 91.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004683624527240804
+    },
+    {
+      "frame": 91.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199433503869
+    },
+    {
+      "frame": 92.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004684930435372436
+    },
+    {
+      "frame": 92.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046836243626502405
+    },
+    {
+      "frame": 92.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046849302708096285
+    },
+    {
+      "frame": 92.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004684930435372436
+    },
+    {
+      "frame": 93.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046849299406015454
+    },
+    {
+      "frame": 93.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004683624527240804
+    },
+    {
+      "frame": 93.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004686235848733178
+    },
+    {
+      "frame": 93.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004684930105885998
+    },
+    {
+      "frame": 94.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004686235683115658
+    },
+    {
+      "frame": 94.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318454518608
+    },
+    {
+      "frame": 94.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318289594978
+    },
+    {
+      "frame": 94.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004683624032442157
+    },
+    {
+      "frame": 95.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318124310525
+    },
+    {
+      "frame": 95.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 95.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199269274128
+    },
+    {
+      "frame": 95.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893689241155
+    },
+    {
+      "frame": 96.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893689241155
+    },
+    {
+      "frame": 96.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678587453066374
+    },
+    {
+      "frame": 96.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893525399992
+    },
+    {
+      "frame": 96.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004618888808788357
+    },
+    {
+      "frame": 97.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004707130875442056
+    },
+    {
+      "frame": 97.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678586958295483
+    },
+    {
+      "frame": 97.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678587453066374
+    },
+    {
+      "frame": 97.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 98.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 98.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199269274128
+    },
+    {
+      "frame": 98.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893196607443
+    },
+    {
+      "frame": 98.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893852749251
+    },
+    {
+      "frame": 99.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318783311157
+    },
+    {
+      "frame": 99.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893525399992
+    },
+    {
+      "frame": 99.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468119910471132
+    },
+    {
+      "frame": 99.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893525399992
+    },
+    {
+      "frame": 100.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893031683813
+    },
+    {
+      "frame": 100.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893196607443
+    },
+    {
+      "frame": 100.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893031683813
+    },
+    {
+      "frame": 100.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681198774503237
+    },
+    {
+      "frame": 101.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893031683813
+    },
+    {
+      "frame": 101.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00467989286639936
+    },
+    {
+      "frame": 101.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00467989286639936
+    },
+    {
+      "frame": 101.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004677281215476059
+    },
+    {
+      "frame": 102.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004677281215476059
+    },
+    {
+      "frame": 102.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678587288503566
+    },
+    {
+      "frame": 102.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468231795866525
+    },
+    {
+      "frame": 102.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318124310525
+    },
+    {
+      "frame": 103.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004686235683115658
+    },
+    {
+      "frame": 103.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004684930105885998
+    },
+    {
+      "frame": 103.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004686235683115658
+    },
+    {
+      "frame": 103.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046836243626502405
+    },
+    {
+      "frame": 104.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318783311157
+    },
+    {
+      "frame": 104.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318947180075
+    },
+    {
+      "frame": 104.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199597372787
+    },
+    {
+      "frame": 104.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199433503869
+    },
+    {
+      "frame": 105.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318454518608
+    },
+    {
+      "frame": 105.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 105.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046823186191091715
+    },
+    {
+      "frame": 105.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 106.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893031683813
+    },
+    {
+      "frame": 106.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678587123579936
+    },
+    {
+      "frame": 106.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468119893978769
+    },
+    {
+      "frame": 106.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681198608857962
+    },
+    {
+      "frame": 107.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678586792650208
+    },
+    {
+      "frame": 107.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678586460304945
+    },
+    {
+      "frame": 107.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004677280718567989
+    },
+    {
+      "frame": 107.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004675975801116117
+    },
+    {
+      "frame": 108.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004675975636914131
+    },
+    {
+      "frame": 108.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004618888313989711
+    },
+    {
+      "frame": 108.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00467989286639936
+    },
+    {
+      "frame": 108.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893031683813
+    },
+    {
+      "frame": 109.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046823177926869075
+    },
+    {
+      "frame": 109.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468119893978769
+    },
+    {
+      "frame": 109.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199269274128
+    },
+    {
+      "frame": 109.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004684930105885998
+    },
+    {
+      "frame": 110.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318454518608
+    },
+    {
+      "frame": 110.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199269274128
+    },
+    {
+      "frame": 110.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318289594978
+    },
+    {
+      "frame": 110.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318454518608
+    },
+    {
+      "frame": 111.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468119910471132
+    },
+    {
+      "frame": 111.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 111.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468119910471132
+    },
+    {
+      "frame": 111.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318454518608
+    },
+    {
+      "frame": 112.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893689241155
+    },
+    {
+      "frame": 112.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893196607443
+    },
+    {
+      "frame": 112.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318289594978
+    },
+    {
+      "frame": 112.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318289594978
+    },
+    {
+      "frame": 113.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318454518608
+    },
+    {
+      "frame": 113.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318289594978
+    },
+    {
+      "frame": 113.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046823186191091715
+    },
+    {
+      "frame": 113.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199433503869
+    },
+    {
+      "frame": 114.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00468119910471132
+    },
+    {
+      "frame": 114.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893196607443
+    },
+    {
+      "frame": 114.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199433503869
+    },
+    {
+      "frame": 114.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893525399992
+    },
+    {
+      "frame": 115.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0046811999240281565
+    },
+    {
+      "frame": 115.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199269274128
+    },
+    {
+      "frame": 115.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004681199269274128
+    },
+    {
+      "frame": 115.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004620194716364878
+    },
+    {
+      "frame": 116.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004675975307399938
+    },
+    {
+      "frame": 116.25,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893031683813
+    },
+    {
+      "frame": 116.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004677281215476059
+    },
+    {
+      "frame": 116.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004618888313989711
+    },
+    {
+      "frame": 117.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004677281215476059
+    },
+    {
+      "frame": 117.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678586958295483
+    },
+    {
+      "frame": 117.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004617582571697643
+    },
+    {
+      "frame": 117.75,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004617582571697643
+    },
+    {
+      "frame": 118.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00467485645136434
+    },
+    {
+      "frame": 118.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004618888644197794
+    },
+    {
+      "frame": 118.5,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 118.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004679893361170251
+    },
+    {
+      "frame": 119.0,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004682318454518608
+    },
+    {
+      "frame": 119.25,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678587781165033
+    },
+    {
+      "frame": 119.5,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678587781165033
+    },
+    {
+      "frame": 119.75,
+      "minimum_clearance_mm": 3.000001382777288,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004678587781165033
+    },
+    {
+      "frame": 120.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.004677281544990253
+    }
+  ]
+}

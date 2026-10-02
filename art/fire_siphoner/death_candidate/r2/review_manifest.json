@@ -1,0 +1,60 @@
+{
+  "status": "Author review pending. No sprites, runtime change or install.",
+  "actual_rendering": "Blender Cycles with sprite lights, existing R22 team tint. Pillows arranges renders only.",
+  "review_seconds": 4,
+  "clips": [
+    {
+      "paired_review_scene_sha256": "588046f8291c1c5c20a11f9937f9b48d2ef6771e35fc6b0b5865cefc73e0b474",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r2\\arrow_three_quarter.gif",
+      "sha256": "dd8e256668d3c347e5ea57e7a51b37b0052ebab480da14c7ecd68491fa91e500",
+      "bytes": 2038244,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "paired_review_scene_sha256": "588046f8291c1c5c20a11f9937f9b48d2ef6771e35fc6b0b5865cefc73e0b474",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r2\\arrow_side.gif",
+      "sha256": "a7f1d1fb9246662cb4f679b5fb4fbdcb688b8c46550b4841fd8d405700f2bf0f",
+      "bytes": 2649209,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "paired_review_scene_sha256": "588046f8291c1c5c20a11f9937f9b48d2ef6771e35fc6b0b5865cefc73e0b474",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r2\\arrow_sprite.gif",
+      "sha256": "1c3b6b3b0f7573a69a93a4d2e21b9f413f42b39d82927b5e341229aa849e8be6",
+      "bytes": 2103014,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "paired_review_scene_sha256": "3301352c4fda12e6630a62a7c8349acef546fe6454999da3fea17920b4bd04bd",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r2\\forward_three_quarter.gif",
+      "sha256": "eae989623e784d49604a5f193ae4d2ffd8ef13753d7dc2e359ded1fcfc06e170",
+      "bytes": 2026080,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "paired_review_scene_sha256": "3301352c4fda12e6630a62a7c8349acef546fe6454999da3fea17920b4bd04bd",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r2\\forward_side.gif",
+      "sha256": "0ca5d883405b1bb1b6b9ca570f53ff1f26881fee42a976442667d761dabd10e4",
+      "bytes": 2614081,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "paired_review_scene_sha256": "3301352c4fda12e6630a62a7c8349acef546fe6454999da3fea17920b4bd04bd",
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r2\\forward_sprite.gif",
+      "sha256": "8b1fed8c1f9df043e54576f941205705e4a8ff04b8c99369f5011427c3fa5f55",
+      "bytes": 2106595,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    }
+  ],
+  "limitations": [
+    "Body ragdoll uses floor-contact proxies without self-collision. Weapon uses compound hulls and animated body capsules; ranged also has fitted boot hulls. Hands/arms excluded from weapon solver.",
+    "Final blood contour is world-space geometry, not fluid simulation.",
+    "Plume and scale skirt remain rigid/skinned."
+  ]
+}
