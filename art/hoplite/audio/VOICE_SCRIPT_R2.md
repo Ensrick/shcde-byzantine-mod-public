@@ -13,7 +13,7 @@ An energetic Roman infantryman: proud, forceful, clear and ready to fight.
 Selections and movement acknowledgements project across a formation. Movement
 responses acknowledge the player's command and the soldier setting off. Attack orders become
 full-throated battle cries. Work orders stay vigorous. Dismissal sounds disappointed
-and uncertain: a hesitant question, then resigned acceptance. Recruitment is a short,
+and uncertain, settling into resigned acceptance. Recruitment is a short,
 crisp acknowledgement. Keep one consistent voice, without a comic accent or constant growl.
 
 Use Modern Standard Greek with restrained Byzantine vocabulary, as in the existing
@@ -75,7 +75,7 @@ target semantics, so every line works as a general combat response.
 
 | File | Recording prompt | English meaning |
 | --- | --- | --- |
-| `Hoplite_Disband1.wav` | [disappointed, uncertain, questioning, resigned] Είστε σίγουρος; Πίσω στο σπίτι, λοιπόν... | Are you sure? Back home, then... |
+| `Hoplite_Disband1.wav` | [disappointed, hesitant, subdued, resigned] Πίσω στο σπίτι, λοιπόν... | Back home, then... |
 
 ## Ladders — three responses
 
@@ -101,7 +101,7 @@ a ladder order triggers playback. No new routing or equipment-stow claim is made
 
 | File | Recording prompt | English meaning |
 | --- | --- | --- |
-| `Hoplite_Recruit1.wav` | [loud, crisp, confident, eager] Στην υπηρεσία σας! | At your service! |
+| `Hoplite_Recruit1.wav` | [loud, crisp, dutiful, eager] Παρουσιάζομαι για υπηρεσία! | Reporting for duty! |
 
 ## Preserved rules and review scope
 

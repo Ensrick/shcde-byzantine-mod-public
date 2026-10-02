@@ -23,6 +23,6 @@ Carrier: Knight. The 19 Knight troop WAVs below exist in the installed English i
 | Cataphract_Moat1.wav | Knight_Moat1.wav | Moat work; inferred, carrier event unverified | We will lend our hands. | [Loud, hearty.] Θα βάλουμε ένα χέρι. |
 | Cataphract_Moat2.wav | Knight_Moat2.wav | Moat work; inferred, carrier event unverified; changed 2026-09-27 | If you command it... to the work party. | [Loud, grudging.] Αν το ορίζετε... στην αγγαρεία. |
 | Cataphract_Moat3.wav | Knight_Moat3.wav | Moat work; inferred, carrier event unverified | The earthworks will be done. | [Loud, resolute.] Τα χωματουργικά θα γίνουν. |
-| Cataphract_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Armed and mounted. | [Loud, proud.] Οπλισμένος και έφιππος. |
+| Cataphract_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback; author edit 2026-10-01 | At your service, my lord! | [loud, proud, courteous, confident] Στην υπηρεσία σας, άρχοντά μου! |
 
 The carrier's moat lines may be inaccessible while mounted; confirm native queue behavior before recording. No victory bark is proposed.

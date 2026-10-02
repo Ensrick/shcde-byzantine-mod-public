@@ -19,7 +19,7 @@ Carrier: Swordsman. All 19 Sword troop WAV names below are present in the instal
 | Varangian_ATKW2.wav | Sword_ATKW2.wav | Attack variant; meaning unverified | Strike together! | [Norse accent; forceful.] Χτυπήστε μαζί! |
 | Varangian_ATKW3.wav | Sword_ATKW3.wav | Attack variant; meaning unverified | Give them no opening! | [Norse accent; fierce, controlled.] Μην τους αφήσετε κενό! |
 | Varangian_ATKW4.wav | Sword_ATKW4.wav | Attack variant; meaning unverified | Break their line! | [Norse accent; one strong breath.] Σπάστε τη γραμμή τους! |
-| Varangian_Disband1.wav | Sword_Disband1.wav | Dismissal; inferred | My watch ends here. | [Norse accent; reluctant, respectful.] Εδώ τελειώνει η βάρδια μου. |
+| Varangian_Disband1.wav | Sword_Disband1.wav | Dismissal; inferred; revised 2026-10-01 | Are you sure? | [Norse accent; disappointed, uncertain, questioning, respectful.] Είστε σίγουρος; |
 | Varangian_Moat1.wav | Sword_Moat1.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | I haven't got a spade. | [Norse accent; dry, matter of fact.] Δεν έχω φτυάρι. |
 | Varangian_Moat2.wav | Sword_Moat2.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | Dig? With what? | [Norse accent; incredulous, dry.] Να σκάψω; Με τι; |
 | Varangian_Moat3.wav | Sword_Moat3.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | I'm not thirsty. | [Norse accent; deadpan.] Δεν διψάω. |
