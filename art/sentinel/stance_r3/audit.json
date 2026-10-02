@@ -1,0 +1,58 @@
+{
+  "saved_checks": {
+    "source_sha256": true,
+    "candidate_sha256": true,
+    "geometry_uv_weights_mounts_preserved": true,
+    "material_slots_preserved": true,
+    "rest_skeleton_preserved": true,
+    "original_actions_preserved": true,
+    "protected_body_finger_channels_preserved": true,
+    "all_locations_scales_preserved": true,
+    "arm_world_poses_preserved": true,
+    "only_head_neck_rotation_curves_changed": true,
+    "gaze_aligns_chest_and_is_level": true
+  },
+  "alignment": {
+    "face_direction_armature": [
+      -0.9521158933639526,
+      -0.3057374656200409,
+      4.8428763221863846e-08
+    ],
+    "chest_forward_horizontal": [
+      -0.9521158337593079,
+      -0.30573752522468567,
+      0.0
+    ],
+    "head_to_chest_yaw_deg": -3.415094534117497e-06,
+    "gaze_pitch_deg": 2.7747637396511824e-06
+  },
+  "head_gear_bow_contacts": {
+    "CC0_Head_Only": {
+      "vertices": 1603,
+      "triangles": 2896,
+      "bow_intersection_pairs": 0
+    },
+    "CC0_Eyes": {
+      "vertices": 556,
+      "triangles": 768,
+      "bow_intersection_pairs": 0
+    },
+    "CC0_Eyebrows": {
+      "vertices": 646,
+      "triangles": 984,
+      "bow_intersection_pairs": 0
+    },
+    "Look2_Helmet": {
+      "vertices": 652,
+      "triangles": 770,
+      "bow_intersection_pairs": 0
+    },
+    "Look2_Helmet_Skirt": {
+      "vertices": 4922,
+      "triangles": 9808,
+      "bow_intersection_pairs": 0
+    }
+  },
+  "coverage": "One fresh-saved static standing pose. Actual head and helmet/lappet meshes versus bow; nonempty selections verified. Complete garment-seam contact, continuous animation and all other states are unverified. Face direction uses the rig rest-face -Y convention and is visually checked in matched Cycles views.",
+  "author_status": "pending static review"
+}

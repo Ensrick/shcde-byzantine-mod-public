@@ -1,0 +1,11 @@
+{
+  "request": "Why is his chin over on his left shoulder?",
+  "source": "../stance_r2/Sentinel_Standing_Carry_R2.blend",
+  "source_sha256": "4439905844397ccc2c3f3646a38d9e941ebaa51440f01f2b53926220a09b34da",
+  "action": "Sentinel_Standing_Carry_R2_Study frame 1",
+  "allowed": ["neck_01 and Head rotations in a separate standing study", "head-mounted gear follows those joints"],
+  "protected": ["torso and complete arm poses", "finger transforms", "hips, legs and feet", "mesh geometry, UVs, weights, materials and rest skeleton", "all existing actions and equipment mounts"],
+  "goal": "Head centered naturally above the neck, gaze level along the chest-facing direction rather than across the left shoulder",
+  "reference": "Original Quaternius CC0 Idle_Loop from the existing UAL1_Standard.glb; independent head/torso alignment reference",
+  "status": "static head/neck correction pending author review; no sprite export or install"
+}

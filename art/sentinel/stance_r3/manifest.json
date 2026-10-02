@@ -1,0 +1,64 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\stance_r2\\Sentinel_Standing_Carry_R2.blend",
+  "source_sha256": "4439905844397ccc2c3f3646a38d9e941ebaa51440f01f2b53926220a09b34da",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\stance_r3\\Sentinel_Head_Forward_R3.blend",
+  "candidate_sha256": "6c6182e5e32b9b2b467027594e5e79c6a0e2a3e460a37db367e4f854e168b652",
+  "source_action": "Sentinel_Standing_Carry_R2_Study",
+  "action": "Sentinel_Standing_Carry_R3_Study",
+  "changed_bones": [
+    "neck_01",
+    "Head"
+  ],
+  "before": {
+    "face_direction_armature": [
+      -0.0971391350030899,
+      -0.9372742176055908,
+      -0.33478501439094543
+    ],
+    "chest_forward_horizontal": [
+      -0.9521158337593079,
+      -0.30573752522468567,
+      0.0
+    ],
+    "head_to_chest_yaw_deg": 66.28044813200921,
+    "gaze_pitch_deg": -19.55946531484796
+  },
+  "after": {
+    "face_direction_armature": [
+      -0.9521158933639526,
+      -0.3057374358177185,
+      5.285253834586001e-08
+    ],
+    "chest_forward_horizontal": [
+      -0.9521158337593079,
+      -0.30573752522468567,
+      0.0
+    ],
+    "head_to_chest_yaw_deg": -5.122641839342893e-06,
+    "gaze_pitch_deg": 3.0282273837711257e-06
+  },
+  "reference": {
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "author": "Quaternius",
+    "license": "CC0",
+    "clip": "Idle_Loop",
+    "retargeted_alignment": {
+      "face_direction_armature": [
+        -0.0327075719833374,
+        -0.9701254367828369,
+        -0.24038870632648468
+      ],
+      "chest_forward_horizontal": [
+        -0.31381621956825256,
+        -0.9494837522506714,
+        0.0
+      ],
+      "head_to_chest_yaw_deg": 16.358382976968393,
+      "gaze_pitch_deg": -13.909483252040808
+    },
+    "use": "Independent head/chest alignment reference; neutral level gaze is the requested static edit, not a new whole-body motion."
+  },
+  "scope": "Static neck/head rotations only; all torso/arm/finger/leg pose, geometry and original actions preserved. No animation loop, sprites or install.",
+  "status": "pending author static review"
+}
