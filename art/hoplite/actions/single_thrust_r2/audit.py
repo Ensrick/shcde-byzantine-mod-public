@@ -39,6 +39,8 @@ for kind in ('low','high','overhand'):
     'knuckle_to_shaft_deg':b2.knuckle_angle(ctx,ctx.props[b2.SPEAR].matrix_world),'sole_ground_mm':[1000*(b1.sole_min(ctx,s)-b1.GROUND_Z) for s in 'lr'],
     'ankle_drift_mm':max((ankles[s]-start['ankles'][s]).length*1000 for s in 'lr'),'tip_world_m':list(tip),
     'elbow_world_m':list(ctx.rig.matrix_world@ctx.rig.pose.bones['lowerarm_r'].head)}
+   spear=ctx.props[b2.SPEAR]
+   r['spear_ground_mm']=1000*(min((spear.matrix_world@v.co).z for v in spear.data.vertices)-b1.GROUND_Z)
    if prev:
     r['local_step_deg']=max(angle(prev['pose'][n][0],pose[n][0]) for n in b1.BODY)
     r['world_arm_step_deg']=max(angle(prev['world'][n],world[n]) for n in ('upperarm_r','lowerarm_r','hand_r','upperarm_l','lowerarm_l','hand_l'))
@@ -51,12 +53,13 @@ for kind in ('low','high','overhand'):
   summary={'samples':sample_count,'contact_samples':ticks+1,'loop_orientation_deg':max(angle(start['pose'][n][0],pose[n][0]) for n in b1.BODY),
    'max_right_wrist_swing_deg':max(r['right_wrist_swing_deg'] for r in rows),'max_ankle_drift_mm':max(r['ankle_drift_mm'] for r in rows),
    'min_sole_ground_mm':min(min(r['sole_ground_mm']) for r in rows),'max_local_half_tick_step_deg':max(r.get('local_step_deg',0) for r in rows),
+   'min_spear_ground_mm':min(r['spear_ground_mm'] for r in rows),
    'max_world_arm_half_tick_step_deg':max(r.get('world_arm_step_deg',0) for r in rows),
    'max_prop_contacts':{n:max(r['contacts'][n] for r in rows if 'contacts' in r) for n in ('spear_body','spear_shield','shield_body')},
    'max_forearm_cuirass_pairs':max(r.get('right_forearm_hand_cuirass_triangle_pairs',0) for r in rows),
    'min_face_clearance_mm':min(r['head_clearance']['face_mm'] for r in rows if 'head_clearance' in r)}
   motions[key]={'summary':summary,'rows':rows};print('AUDIT',key,summary,flush=True)
-  if summary['max_right_wrist_swing_deg']>8 or summary['max_world_arm_half_tick_step_deg']>25 or any(summary['max_prop_contacts'].values()) or summary['max_forearm_cuirass_pairs'] or summary['min_sole_ground_mm']<-.5:issues.append(key)
+  if summary['max_right_wrist_swing_deg']>8 or summary['max_world_arm_half_tick_step_deg']>25 or any(summary['max_prop_contacts'].values()) or summary['max_forearm_cuirass_pairs'] or summary['min_sole_ground_mm']<-.5 or summary['min_spear_ground_mm']<-.5:issues.append(key)
   ctx.detach()
 report={'protected':checks,'counts':{k:len(v) for k,v in original.items()},'selection_counts':{'arms':{k:int(sum(v)) for k,v in masks.items()},'right_forearm_hand':int(sum(forearm_mask))},
  'motions':motions,'issues':issues,'status':'sampled gates pass' if not issues else 'needs correction',

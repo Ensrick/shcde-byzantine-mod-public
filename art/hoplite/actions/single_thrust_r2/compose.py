@@ -7,8 +7,9 @@ from atlas_gif import tinted,TEAMS,with_bands,save_gif
 src=HERE/'out/review';out=HOP/'review/single_thrust_r2_2026-10-02';out.mkdir(parents=True,exist_ok=True)
 manifests={p:json.loads((src/('clip_'+p+'.json')).read_text(encoding='utf-8')) for p in ('level','up','down')}
 W,H=432,352;files={};captions={'low':'1. Deep underarm stab','high':'2. Higher thrust','overhand':'3. Deliberate overhand stab'}
-def tile(key):
- beauty=Image.open(src/(key+'.png'));mask=Image.open(src/(key+'_mask.png'));bounds=beauty.getchannel('A').getbbox()
+def tile(key,still=False):
+ folder=HERE/'out/stills' if still else src
+ beauty=Image.open(folder/(key+'.png'));mask=Image.open(folder/(key+'_mask.png'));bounds=beauty.getchannel('A').getbbox()
  assert bounds and bounds[0]>0 and bounds[1]>0 and bounds[2]<beauty.width and bounds[3]<beauty.height,(key,bounds)
  return tinted(beauty,mask,TEAMS['red'])
 for kind in captions:
@@ -30,13 +31,13 @@ for kind in captions:
   for i,k in enumerate(picks):sheet.paste(frames[k].resize((432,204),Image.Resampling.LANCZOS),(216,i*204))
   sheet.save(out/f'sequence_{kind}_{pitch}.png')
 # The matched side pullback proof uses the same scene, fit/camera/lighting/team tint.
-before=tile('before_level_side_016');after=tile('low_level_side_016');assert before.size==after.size
+before=tile('before_level_side_016',True);after=tile('low_level_side_016',True);assert before.size==after.size
 im=Image.new('RGB',(1120,440));im.paste(before,(0,0));im.paste(after,(560,0))
 with_bands(im,'Pullback comparison | previous candidate (left), revised stab 1 (right)','Existing fingers and spear mount retained | hand draws back an additional 14 cm').save(out/'pullback_before_after.png')
 for kind in captions:
  t=26 if kind=='overhand' else 16
  im=Image.new('RGB',(1120,880))
- for i,view in enumerate(('front','side','close','unobstructed')):im.paste(tile(f'{kind}_level_{view}_{t:03d}'),((i%2)*560,(i//2)*440))
+ for i,view in enumerate(('front','side','close','unobstructed')):im.paste(tile(f'{kind}_level_{view}_{t:03d}',True),((i%2)*560,(i//2)*440))
  with_bands(im,captions[kind]+' | chamber inspection','Front / true side / three-quarter / front with shield hidden for diagnosis only').save(out/f'arm_proof_{kind}.png')
 manifest={'files':files,'renders':manifests,'source_blend':str(HERE/'out/hoplite_three_thrusts.blend'),
  'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [HERE/'out/hoplite_three_thrusts.blend',HERE/'audit.json',HERE/'edit_contract.json',*HERE.glob('*_level.json'),*HERE.glob('*_up.json'),*HERE.glob('*_down.json')]},

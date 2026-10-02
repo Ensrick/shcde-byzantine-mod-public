@@ -50,6 +50,10 @@ No changes to shared animation helpers or to other units.
   upper arm, forearm and hand as continuity guides, then returns along the
   solved path. A straight endpoint or an angular bound alone did not establish
   a usable weapon path.
+- The deeper downward underarm chamber initially put the spear tip 5 mm below
+  the floor. Raising that chamber target 3 cm preserves its pullback and gives
+  at least 25 mm sampled clearance. The anchor solve now rejects ground contact
+  using actual spear vertices; the saved-file audit checks them every half tick.
 
 These are local findings and implemented controls for this asset; they do not
 establish a general anatomical solver. Original fingers and the measured palm
@@ -73,7 +77,10 @@ With Blender 4.4 headlessly, `--factory-startup -t 2 --python-exit-code 1`:
 
 `build.py -- --overhand-only` is a scoped rebuild of the three overhand actions
 in an existing R2 scene; it preserves low/high actions. A full rebuild remains
-the primary recipe. Review renders use the production Cycles node/material,
+the primary recipe. `--low-down-only` rebuilds just that action;
+`render.py -- --pitch down --variant low` uses the existing fixed clip cameras.
+Still proofs use a separate folder so they cannot overwrite clip frames.
+Review renders use the production Cycles node/material,
 lighting and metallic-helmet path at 16 beauty/4 mask samples. CPU rendering
 avoids repeated GPU kernel initialization for these small review frames. The
 final sprite export has not happened.

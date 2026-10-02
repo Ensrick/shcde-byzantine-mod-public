@@ -5,7 +5,7 @@ from mathutils import Vector,Quaternion
 HERE=Path(__file__).resolve().parent;HOP=HERE.parents[1]
 sys.path[:0]=[str(HERE.parent),str(HOP/'sprites'),str(HOP/'gear')];sys.dont_write_bytecode=True
 import b1_common as b1,b2_common as b2,b3_common,render_sprites as rs,sleeve_colour,helmet_metal
-p=argparse.ArgumentParser();p.add_argument('--still',action='store_true');p.add_argument('--before',action='store_true');p.add_argument('--pitch',choices=['level','up','down','all'],default='all');args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
+p=argparse.ArgumentParser();p.add_argument('--still',action='store_true');p.add_argument('--before',action='store_true');p.add_argument('--pitch',choices=['level','up','down','all'],default='all');p.add_argument('--variant',choices=['low','high','overhand','all'],default='all');args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
 cfg=json.loads((HOP/'sprites/candidates/sleeve_match/sprite_config.candidate.json').read_text(encoding='utf-8'))
 bpy.ops.wm.open_mainfile(filepath=str(HERE/'out/hoplite_three_thrusts.blend'));ctx=b1.Ctx();ctx.detach();ctx.turntable.animation_data_clear()
 if ctx.ground:ctx.ground.hide_render=True
@@ -16,13 +16,14 @@ os.environ['HOPLITE_HELMET']='metal';helmet_metal.apply_from_env();albedos=cfg['
 for n in touched:rs.neutralize_team(bpy.data.materials[n],albedos.get(n,cfg['team_colour']['neutral_albedo']))
 rs.setup_lights(cfg,cfg['lighting']['preset']);mask=rs.mask_material();vl=bpy.context.view_layer;cam=rs.Camera(cfg).cam
 W,H=(560,440) if args.still else (432,352)
-variants=('low','high','overhand');pitches=('level','up','down');out=HERE/'out/review';out.mkdir(parents=True,exist_ok=True)
+variants=('low','high','overhand');pitches=('level','up','down');out=HERE/('out/stills' if args.still else 'out/review');out.mkdir(parents=True,exist_ok=True)
 views={'game':(2,Vector((0,-5,2.887))), 'side':(1,Vector((0,-5,0)))}
 if args.still:views.update({'front':(3,Vector((0,-5,.8))),'close':(4,Vector((0,-5,1.5))),'unobstructed':(3,Vector((0,-5,.8)))})
 indices=[16,30] if args.still else list(range(0,66,2));manifest={'renderer':'Cycles/atlas look','beauty_samples':16,'mask_samples':4,'width':W,'height':H,'duration_ms':1650,'frame_delay_ms':50,'indices':indices,'views':{},'variants':variants,'pitches':pitches,'status':'candidate/not installed'}
 manifest.pop('duration_ms');manifest.pop('indices')
 manifest['duration_ms_by_variant']={k:2150 if k=='overhand' else 1650 for k in variants}
 manifest['indices_by_variant']={k:([26,42] if k=='overhand' else [16,30]) if args.still else list(range(0,86 if k=='overhand' else 66,2)) for k in variants}
+locked=json.loads((out/('clip_'+args.pitch+'.json')).read_text(encoding='utf-8')) if args.variant!='all' and not args.still else None
 def sample(a,t):ctx.rig.animation_data.action=a;ctx.scene.frame_set(t);bpy.context.view_layer.update()
 def frame(key):
  for passname in ('beauty','mask'):
@@ -48,6 +49,8 @@ for view,(facing,offset) in views.items():
       pnt=o.matrix_world@v.co;x,y=pnt.dot(right),pnt.dot(up);bounds=[min(bounds[0],x-.08),max(bounds[1],x+.08),min(bounds[2],y-.08),max(bounds[3],y+.08)]
  focus=right*((bounds[0]+bounds[1])/2)+up*((bounds[2]+bounds[3])/2);cam.location=focus+offset;cam.rotation_euler=orientation.to_euler()
  cam.data.ortho_scale=max(bounds[1]-bounds[0],(bounds[3]-bounds[2])*W/H)*1.06;ctx.scene.render.resolution_x=W;ctx.scene.render.resolution_y=H
+ if locked:
+  focus=Vector(locked['views'][view]['focus']);cam.location=focus+offset;cam.data.ortho_scale=locked['views'][view]['ortho']
  manifest['views'][view]={'facing':facing,'ortho':cam.data.ortho_scale,'focus':list(focus)}
  for o in shield_objs:o.hide_render=view=='unobstructed'
  if args.before:
@@ -57,6 +60,7 @@ for view,(facing,offset) in views.items():
   b1.apply_pose(ctx,pose);frame(f'before_level_{view}_016');continue
  renderpitches=('level',) if args.still else pitches if args.pitch=='all' else (args.pitch,)
  for kind in variants:
+  if args.variant!='all' and kind!=args.variant:continue
   for pitch in renderpitches:
    a=bpy.data.actions[f'Hoplite_Thrust_{kind}_{pitch}_R2']
    action_indices=[26,42] if args.still and kind=='overhand' else indices if args.still else list(range(0,int(a.frame_range[1]),2))

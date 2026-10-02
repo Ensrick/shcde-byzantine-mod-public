@@ -9,6 +9,7 @@ BASE=HOP/'buckle_metal_candidate/hoplite_buckle_metal.blend'
 VARIANTS={'low':'Low underarm thrust, deeper pullback','high':'Higher single thrust, lifted chamber','overhand':'Single overhand stab, drawn behind shoulder'}
 PROBE='--probe' in sys.argv
 ONLY_OVERHAND='--overhand-only' in sys.argv
+ONLY_LOW_DOWN='--low-down-only' in sys.argv
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def write(p,d):p.write_text(json.dumps(d,indent=1)+'\n',encoding='utf-8')
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -35,14 +36,14 @@ def action(ctx,name,poses):
    for j in range(len(seq[0])):keys[(f'pose.bones["{n}"].{prop}',j)]=[v for i,q in enumerate(seq) for v in (i,q[j])]
  a=b1.ac.write_keys(name,ctx.rig,keys);a.use_fake_user=True;return r
 bpy.ops.wm.open_mainfile(filepath=str(BASE));ctx=b1.Ctx();fingers={n:q.copy() for n,q in ctx.finger_pose.items()};scales={b.name:b.scale.copy() for b in ctx.rig.pose.bones}
-if ONLY_OVERHAND:
+if ONLY_OVERHAND or ONLY_LOW_DOWN:
  bpy.ops.wm.open_mainfile(filepath=str(HERE/'out/hoplite_three_thrusts.blend'));ctx=b1.Ctx();ctx.detach()
- for n in [a.name for a in bpy.data.actions if a.name.startswith('Hoplite_Thrust_overhand_')]:bpy.data.actions.remove(bpy.data.actions[n])
+ for n in [a.name for a in bpy.data.actions if (ONLY_OVERHAND and a.name.startswith('Hoplite_Thrust_overhand_')) or (ONLY_LOW_DOWN and a.name=='Hoplite_Thrust_low_down_R2')]:bpy.data.actions.remove(bpy.data.actions[n])
 b2.attach_spear_to_palm(ctx);ctx.finger_pose=fingers;ctx.turntable.animation_data_clear();ctx.turntable.rotation_euler.z=0
 def restore_scales():
  for n,s in scales.items():ctx.rig.pose.bones[n].scale=s
  bpy.context.view_layer.update()
-def moved_arm(pose,delta,pole_override=None):
+def moved_arm(pose,delta,pole_override=None,ground_clearance=None):
  """Existing palm orientation, translated grip; prefer the original complete arm branch."""
  restore_scales();b1.apply_pose(ctx,pose);rig=ctx.rig
  refs={n:rig.pose.bones[n].matrix.to_quaternion() for n in ('upperarm_r','lowerarm_r')}
@@ -62,6 +63,13 @@ def moved_arm(pose,delta,pole_override=None):
   rel=b2._np(refs[n].to_matrix()).T@c[k];angle=np.degrees(np.arccos(np.clip((np.trace(rel,axis1=-2,axis2=-1)-1)/2,-1,1)))
   cost+=.07*angle
  valid=(c['wrist_deg']<=7.5)&(c['short']<=.001)&(c['bend']>=18)&(c['bend']<150)&(np.abs(c['swivel'])<=85)
+ if ground_clearance is not None:
+  # Actual spear vertices in the palm socket frame, including the blade width.
+  relative=socket.to_quaternion().to_matrix().transposed()
+  spear=ctx.props[b2.SPEAR]
+  verts=np.array([relative@(spear.matrix_world@v.co-socket.translation) for v in spear.data.vertices])
+  minimum_z=(rots[:,2,:]@verts.T).min(axis=1)+(socket.translation+Vector(delta)).z
+  valid&=(minimum_z>=b1.GROUND_Z+ground_clearance)[:,None]
  assert valid.any(),('No reachable straight-wrist chamber',float(c['wrist_deg'].min()))
  cost=np.where(valid,cost,np.inf);i,j=np.unravel_index(int(np.argmin(cost)),cost.shape)
  v={k:a[i,j] for k,a in c.items()};v.update(hand_rot=handrot[i],wrist=wristpos[i])
@@ -102,7 +110,7 @@ def curve(a,t,kind):
  if t<=58:
   u=2*ease((t-34)/24);return mix(a[4],a[3],u) if u<=1 else mix(a[3],a[1],u-1)
  return mix(a[1],a[1],0)
-out=HERE/'out';out.mkdir(exist_ok=True);inputs={BASE.relative_to(ROOT).as_posix():sha(BASE)};report=read(HERE/'build.json') if ONLY_OVERHAND else {}
+out=HERE/'out';out.mkdir(exist_ok=True);inputs={BASE.relative_to(ROOT).as_posix():sha(BASE)};report=read(HERE/'build.json') if ONLY_OVERHAND or ONLY_LOW_DOWN else {}
 for pitch,state in [('level','melee'),('up','melee_up'),('down','melee_down')]:
  p3=HERE.parent/'b3'/f'{state}.json';p4=HERE.parent/'b4_melee'/f'{state}.json';r1=HERE.parent/'single_thrust_r1'/f'{state}.json'
  d3,d4=read(p3),read(p4);original={i:loadpose(d3,i-1) for i in range(1,9)};original[4]=loadpose(d4,3)
@@ -110,8 +118,9 @@ for pitch,state in [('level','melee'),('up','melee_up'),('down','melee_down')]:
  body_cache=None
  for kind in VARIANTS:
   if ONLY_OVERHAND and kind!='overhand':continue
+  if ONLY_LOW_DOWN and (kind!='low' or pitch!='down'):continue
   anchors={k:mix(v,v,0) for k,v in original.items()};anchor_report={}
-  if kind=='low':anchors[2],anchor_report[2]=moved_arm(anchors[2],(-.04 if pitch=='down' else 0,.14,.06))
+  if kind=='low':anchors[2],anchor_report[2]=moved_arm(anchors[2],(-.04 if pitch=='down' else 0,.14,.09 if pitch=='down' else .06),ground_clearance=.012 if pitch=='down' else None)
   elif kind=='high':
    for k,delta in {2:(-.025,.13,.17),3:(-.02,.035,.10),4:(-.02,.075,.13)}.items():anchors[k],anchor_report[k]=moved_arm(anchors[k],delta)
   else:
