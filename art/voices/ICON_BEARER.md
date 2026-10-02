@@ -1,6 +1,6 @@
 # Icon Bearer (Standard Bearer) — voice rewrite R3
 
-**Author-review draft, 2026-10-02.** Short-line pass: aim for three or four
+**Author approved; recordings supplied, 2026-10-02.** Short-line pass: aim for three or four
 spoken Greek words per recording. Bracketed performance cues do not count.
 All spoken dialogue is Greek; English meanings are review aids. Copy only the
 **Greek recording prompt** cell, one line per recording. Bracketed English cues

@@ -346,6 +346,16 @@ if (Test-Path -LiteralPath $vanguardPack) {
     Add-ToPlan $vanguardPack 'VanguardVoices.dat' $vanguardManifest.containerSHA256
     Write-Host "Vanguard voice pack: $($vanguardManifest.clips) recordings; stock Skirmisher speech retained."
 }
+$iconBearerPack = Join-Path $artRoot 'audio\IconBearerVoices.dat'
+if (Test-Path -LiteralPath $iconBearerPack) {
+    $iconBearerManifest = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($iconBearerPack, '.json')) -Raw | ConvertFrom-Json
+    if ([int]$iconBearerManifest.clips -notin @(23, 24) -or
+        @($iconBearerManifest.entries).Count -ne [int]$iconBearerManifest.clips) {
+        throw 'Icon Bearer voice pack manifest is invalid.'
+    }
+    Add-ToPlan $iconBearerPack 'IconBearerVoices.dat' $iconBearerManifest.containerSHA256
+    Write-Host "Icon Bearer voice pack: $($iconBearerManifest.clips) recordings; stock Healer speech retained."
+}
 $armorPack = Join-Path $artRoot 'audio\ArmorOrders.dat'
 $armorState = 'not built; native order sounds remain'
 if (Test-Path -LiteralPath $armorPack) {

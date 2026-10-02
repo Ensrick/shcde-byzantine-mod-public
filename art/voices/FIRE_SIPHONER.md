@@ -37,7 +37,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | FireSiphoner_M2.wav | Agrenadier_M2.wav | Move; inferred | Make way! Under orders! | [shouting, urgent, commanding, energetic] Κάντε άκρη! Έχω διαταγές! |
 | FireSiphoner_M3.wav | Agrenadier_M3.wav | Move; inferred | Advancing with the siphon! | [loud, vigorous, focused, confident] Προχωρώ με τον σίφωνα! |
 | FireSiphoner_M4.wav | Agrenadier_M4.wav | Move branch; exact meaning unverified | Moving, my lord! | [loud, brisk, responsive, respectful] Πηγαίνω, άρχοντά μου! |
-| FireSiphoner_M5.wav | Agrenadier_M5.wav | Likely long move; verify | Far? I'll get there! | [loud, determined, straining, undaunted] Μακριά; Θα φτάσω εκεί! |
+| FireSiphoner_M5.wav | Agrenadier_M5.wav | Likely long move; verify | Far? The siphon's heavy! | [loud, weary, grudging, dutiful] Μακριά; Βαρύς ο σίφωνας! |
 | FireSiphoner_ATKH1.wav | Agrenadier_ATKH1.wav | Attack variant; meaning unverified | Back! Roman fire approaches! | [shouting, urgent, fierce, forceful] Πίσω! Έρχεται ρωμαϊκή φωτιά! |
 | FireSiphoner_ATKM1.wav | Agrenadier_ATKM1.wav | Attack variant; meaning unverified | Taste the Roman fire! | [shouting, grim, aggressive, vehement] Γευτείτε το ρωμαϊκό πυρ! |
 | FireSiphoner_ATKM2.wav | Agrenadier_ATKM2.wav | Attack variant; meaning unverified | They're marked! Now, fire! | [shouting, focused, urgent, explosive] Τους σημάδεψα! Τώρα φωτιά! |
