@@ -7070,7 +7070,7 @@
     70
   ],
   "probe": false,
-  "author_review": "pending",
+  "author_review": "rejected: unnatural elbow/shoulder/wrist orientation",
   "installed": false,
   "right_palm_socket": [
     [
@@ -7103,5 +7103,6 @@
   "reference": "Adapted local complete mounted-body recipe, not mocap. Quaternius Standard inventory lacks spear/rider attacks. Primary visual reference: Fiore mounted low lance guards, Getty MS Ludwig XV 13 folio 41r, https://www.wiktenauer.com/wiki/Fiore_de%27i_Liberi/Mounted_Fencing . Guard reference only, not captured timing or claim of Byzantine specificity.",
   "scope": "Hip-level single palm-down thrust on separate candidate. Fixed saddle/horse and original meshes/materials/fists; complete body and connected right arm solved around original palm socket; shield follows protected left local hold. R40 reins retained.",
   "timing": "Chosen 1.8s review action with one strike. Not the native two-hit melee timeline; routing/retiming before game export remains pending.",
-  "coverage": "73 pose solves and exact endpoint closure; sampled grip/finger/seat and actual spear/horse/body/outfit/forearm shield contacts; three Cycles cameras. Continuous collisions, all eight facings, entry from upright carry and complete anatomical hand quality not certified."
+  "coverage": "73 pose solves and exact endpoint closure; sampled grip/finger/seat and actual spear/horse/body/outfit/forearm shield contacts; three Cycles cameras. Continuous collisions, all eight facings, entry from upright carry and complete anatomical hand quality not certified.",
+  "rejection_note": "Old wrist check ignored axial rotation; measured 144\u2013163 degrees. Hinge solve assumed bone X rather than the calibrated source hinge. See arm_controls_r44/rejected_audit.json."
 }

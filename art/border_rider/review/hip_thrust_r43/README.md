@@ -1,5 +1,10 @@
 # Border Rider — hip-level lance thrust, R43
 
+**REJECTED: unnatural elbow/shoulder/wrist orientation.** Attack work is paused.
+Its collision passes did not check axial wrist twist or the correct elbow hinge.
+See [R44 arm controls](../arm_controls_r44/README.md). Retain R43 as a negative
+fixture; do not export/install it.
+
 Latest direction: **"His arm is raised, lower it and bring it back for a thrust
 from the hip."** The earlier palm-down direction still applies. R42 is rejected
 for its raised grip; it is a preservation checkpoint, not an approved attack.

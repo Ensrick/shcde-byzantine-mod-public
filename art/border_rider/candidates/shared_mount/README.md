@@ -327,3 +327,10 @@ hip, still palm down. [R43](../../review/hip_thrust_r43/README.md) lowers the gr
 True-side/front/three-quarter keys and full Cycles loops precede author review.
 Fixed shaft fitting, original digits/meshes/materials and saddle reins retained.
 Review candidate only; no sprite export or installation.
+
+**R43 anatomy rejected:** the wrist guard ignored axial rotation and the elbow
+solve used a guessed bone-X hinge. [R44](../../review/arm_controls_r44/README.md)
+builds a separate native right-arm foundation with calibrated hinge, distal
+forearm-twist skinning, constrained wrist/shoulder and locked original adapters.
+Known-failure, direct-edit and fresh-saved checks precede visual review. No new
+attack, sprites or install; left-arm/leg protection is outside this candidate.
