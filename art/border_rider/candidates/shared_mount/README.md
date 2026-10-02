@@ -301,3 +301,8 @@ arrow/string contacts, severe rear aiming anatomy or in-game routing.
 two-thrust action on the current shared horse and textured rider. Original
 finger-local poses are retained, bow stowed, shield on the left forearm.
 18-phase, three-camera Cycles review only; author approval and later export pending.
+
+**R39 reins rejected:** the new harness still routed reins into the weapon
+hand despite the legacy reins being empty. [R40](../../review/melee_free_reins_r40/README.md)
+replaces only the actual visible rein mesh with a horse-fixed saddle drape,
+preserving R39 poses, hands, lance grip and materials. Review pending; not installed.

@@ -1,5 +1,9 @@
 # Border Rider lance melee — R39 review
 
+**Rein attachment rejected:** R39 sends the reins into the lance hand.
+Use [R40 free-rein review](../melee_free_reins_r40/README.md) for the current
+attachment correction; R39 is preserved for comparison.
+
 Current shared horse, textured rider, team-coloured cloth and arm-mounted round
 shield. Existing two-thrust action; bow stowed at the original left-hip anchor.
 This is a review candidate, not deployed art or a new approved combat animation.
