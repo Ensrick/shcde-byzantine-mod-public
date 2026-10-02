@@ -356,6 +356,16 @@ if (Test-Path -LiteralPath $iconBearerPack) {
     Add-ToPlan $iconBearerPack 'IconBearerVoices.dat' $iconBearerManifest.containerSHA256
     Write-Host "Icon Bearer voice pack: $($iconBearerManifest.clips) recordings; stock Healer speech retained."
 }
+$fireSiphonerPack = Join-Path $artRoot 'audio\FireSiphonerVoices.dat'
+if (Test-Path -LiteralPath $fireSiphonerPack) {
+    $fireSiphonerManifest = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($fireSiphonerPack, '.json')) -Raw | ConvertFrom-Json
+    if ([int]$fireSiphonerManifest.clips -notin @(18, 19) -or
+        @($fireSiphonerManifest.entries).Count -ne [int]$fireSiphonerManifest.clips) {
+        throw 'Fire Siphoner voice pack manifest is invalid.'
+    }
+    Add-ToPlan $fireSiphonerPack 'FireSiphonerVoices.dat' $fireSiphonerManifest.containerSHA256
+    Write-Host "Fire Siphoner voice pack: $($fireSiphonerManifest.clips) recordings; stock Fire Thrower speech retained."
+}
 $armorPack = Join-Path $artRoot 'audio\ArmorOrders.dat'
 $armorState = 'not built; native order sounds remain'
 if (Test-Path -LiteralPath $armorPack) {

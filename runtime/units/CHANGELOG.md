@@ -1,5 +1,16 @@
 # Changelog: Byzantine units (runtime/units)
 
+## 0.1.36 (2026-10-02)
+
+- Add the author's 19 Fire Siphoner recordings: all 18 Agrenadier speech slots
+  and one recruitment response. Exact local Fire Siphoner identity selects the
+  custom voice; ordinary Fire Throwers keep their native speech.
+- Recruitment plays for exact editor placement or a verified paid Garrison
+  reservation, with a main-thread identity recheck, cooldown and unload cleanup.
+- Master the set to the roster's -14 LUFS median target, keeping duration and
+  relative delivery. Offline checks compare every decoded clip to its WAV master.
+- Include the optional bank in normal installation and release packaging.
+
 ## 0.1.35 (2026-10-02)
 
 - Replace the September Varangian takes with the author's 20 October recordings.
