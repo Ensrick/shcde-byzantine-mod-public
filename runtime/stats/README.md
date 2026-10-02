@@ -1,8 +1,17 @@
-# Exact Byzantine stats: source-only candidate
+# Exact Byzantine stats: Hoplite installed, remaining candidates staged
 
-This directory holds a **compile-checked, uninstalled candidate** for per-unit
-combat stats. `runtime/shared/ExactUnitStatsRuntime.cs` is not included in either
-plugin project and no plugin bootstrap calls it yet. The Imperial Garrison's
+**2026-10-01:** the [separate Hoplite balance plugin](../hoplite-balance/README.md)
+now compiles this shared runtime and is installed/enabled for exact Hoplites:
+20,000 HP, full live Spearman melee, 1,100/1,450 arrow/bolt damage taken and a
+separate ordinary-walking 3/2 cadence trial. Its saved identity comes from
+ByzantinePreview without modifying that plugin or the parallel ladder work.
+Offline runtime/matrix checks passed; activation and live playtest remain for
+the user's next game start. Vanguard also has its separate installed slice.
+
+This directory retains the **compile-checked candidates** for other units.
+`runtime/shared/ExactUnitStatsRuntime.cs` is not included directly in Preview or
+ByzantineUnits; the standalone balance plugins own their respective copies.
+The Imperial Garrison's
 eight provisional gold prices are separately installed in its structure add-on;
 that does not activate the health, speed, damage or armour values here.
 
@@ -40,7 +49,7 @@ observer and turns zero into positive damage can suppress the Hoplite's exact
 Spearman-row substitution. Hook order and the native melee AI-state predicate
 still need live evidence before melee is enabled.
 
-The Hoplite's source-only playtest profile is **20,000 HP, 1,100 damage per
+The Hoplite's installed playtest profile is **20,000 HP, 1,100 damage per
 arrow, and 1,450 per bolt**. Varangian, Sentinel, Border Rider and Cataphract
 profiles also reflect the first-test numbers in
 `runtime/BYZANTINE_BALANCE_CANDIDATE.md`. For every exact tagged defender, the
@@ -105,8 +114,10 @@ version should allow each feature to be disabled independently, start with HP
 and arrow/bolt resistance, and use development logging/counters for the first
 few exact hits. In particular, keep melee off with a non-1 Tweaker multiplier
 until hook-order compatibility is established. The proposed movement tier
-leaves Hoplite at the Pikeman's 2 and Border Rider at Horse Archer's 1; their
-requested in-between/faster speeds still need measured timing work.
+leaves Hoplite at the Pikeman's 2 and Border Rider at Horse Archer's 1. The
+installed Hoplite plugin therefore uses its own marker-gated 3/2 scheduler
+instead of this integer movement code. Its solo/group speed and transitions
+still need measured in-game evidence; Border Rider's speed remains pending.
 
 ## Offline check and in-game QA gate
 

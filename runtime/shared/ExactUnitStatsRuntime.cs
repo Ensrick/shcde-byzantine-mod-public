@@ -213,6 +213,8 @@ namespace ByzantineStats
                                 (long)unit.r_MaxHealth * profile.Hp / profile.NativeHp));
                             uint newCurrent = (uint)Math.Min((ulong)newMax,
                                 (ulong)unit.r_CurrentHealth * newMax / unit.r_MaxHealth);
+                            // Rescaling a living 1-HP unit must not manufacture a lethal hit.
+                            if (unit.r_CurrentHealth > 0 && newCurrent == 0) newCurrent = 1;
                             unit.r_MaxHealth = newMax;
                             unit.r_CurrentHealth = newCurrent;
                             unit.r_CurrentHealthPercentage = (ushort)Math.Min(100UL,

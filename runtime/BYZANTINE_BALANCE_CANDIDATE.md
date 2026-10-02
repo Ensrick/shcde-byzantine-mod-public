@@ -1,5 +1,13 @@
 # Byzantine unit balance candidate (not active)
 
+**Hoplite update, 2026-10-01:** its first-playtest profile is now installed and
+enabled through [ByzantineHopliteBalance](hoplite-balance/README.md), separately
+from the preview/ladder chat: 20,000 HP, full live Spearman melee column,
+1,100/1,450 arrow/bolt damage taken, and an ordinary-walking 3/2 cadence trial.
+Offline checks pass; new units, wounded saves, duels, projectiles, mixed groups
+and ladder transitions await the author's next in-game test. This supersedes
+the Hoplite's inactive status below. Other unit statuses are unchanged.
+
 **Status, 2026-09-27:** a first-playtest proposal. The separate Imperial Garrison
 now has the eight proposed gold prices (16/24/35/32/55/95/65/120) in the author's
 requested editor/Barracks order. Its existing goods rules remain as documented in

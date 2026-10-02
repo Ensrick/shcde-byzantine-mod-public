@@ -1,0 +1,61 @@
+{
+  "schema": "byzantine_hoplite_balance/1",
+  "installedAt": "2026-10-01T23:36:47.9456198-05:00",
+  "dll": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineHopliteBalance\\ByzantineHopliteBalance.dll",
+  "dllSha256": "16a9fc6890734dd661d2abf0b7fe98a277e3391e5948f1b67be2387b3bf0f913",
+  "config": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\config\\ByzantineHopliteBalance.cfg",
+  "configSha256": "43d9330f4f9f0b99009bb8e19f96a328cb1b4fe72397c0b0af6610a1f28f1faf",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\hoplite-balance\\backups\\20261001-233644-980",
+  "nativeDllSha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "sourceInputs": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\hoplite-balance\\src\\HopliteBalancePlugin.cs",
+      "sha256": "e40cdf563caefc39fbc721056debc69fb1093c573fa60e7d926cf74ac983d925"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\hoplite-balance\\src\\HopliteIdentityReader.cs",
+      "sha256": "a8e8875837ad30554e786b0dc57db594648950dbaeabe85208178044c48392d0"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\hoplite-balance\\src\\HopliteMovementRuntime.cs",
+      "sha256": "2efac51c6c084ea6fd55c6d64a70aab10ae078a250e29bddde4d66927ead2b06"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\hoplite-balance\\src\\HopliteStepSchedule.cs",
+      "sha256": "c5fa733efcc540c8ec9aaf206697c4425da225d9e6416b97853a1edf07fde17d"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\shared\\ExactUnitStatsRuntime.cs",
+      "sha256": "06df60e743eb20978f41d915d93c21b60d50cce598b634c388bcdcb2371f7d48"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\shared\\DefaultMeleeRow.cs",
+      "sha256": "87122026f8bdc9a10740de6281879b52a68211f49f9cbd6e9d19ea69d0690b49"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\shared\\ProjectileDamageRatio.cs",
+      "sha256": "d0221aa510d436fdc8ee2c8246f75bd203067145c18923833cab0ca6de5f2d4c"
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\hoplite-balance\\ByzantineHopliteBalance.csproj",
+      "sha256": "8eed2d0cb2661fc7044ac6cf60b6adec0bd2dddff8502dae1eb2f4b9a0abe175"
+    }
+  ],
+  "profile": {
+    "healthAtStockBaseline": 20000,
+    "meleeSource": "full live Spearman column",
+    "arrowTaken": 1100,
+    "boltTaken": 1450,
+    "walking": "ordinary state 101 only; alternate 3/2 flat-ground step intervals",
+    "singleplayerOnly": true
+  },
+  "validation": [
+    "release build: zero warnings/errors",
+    "actual shared/runtime sources passed simulated-engine HP/wounds/save-load/identity/melee/projectile/multiplayer tests",
+    "80-row installed melee CSV checks passed",
+    "movement scheduler and isolation checks passed; no ladder-state writes",
+    "installed Preview exact identity ABI inspected",
+    "other plugin/config files and native game DLL unchanged by SHA256",
+    "in-game activation, duels and travel/save-load observation pending next user game start"
+  ]
+}
