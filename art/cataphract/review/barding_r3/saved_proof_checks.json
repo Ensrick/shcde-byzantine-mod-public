@@ -1,0 +1,81 @@
+{
+  "reopened_proof": "art\\cataphract\\review\\barding_r3\\_work\\cataphract_full_barding_R3_PROOF.blend",
+  "proof_sha256": "246e6670e6aa67a6a3852769bd17d8164226fd15ee386e3dd478fd09e43c4021",
+  "protected_source_meshes_checked": 21,
+  "saved_parts": {
+    "body": {
+      "used_vertices": 3258,
+      "connected_surface_components": 1,
+      "materials": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "modifiers": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE"
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF"
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP"
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY"
+        ]
+      ],
+      "Tail_parting_edges": 66,
+      "Full_upper_barding": 2064,
+      "Free_lower_hem": 258
+    },
+    "neck": {
+      "used_vertices": 1111,
+      "connected_surface_components": 1,
+      "materials": [
+        "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae"
+      ],
+      "modifiers": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE"
+        ],
+        [
+          "Dense_neck_fit",
+          "SUBSURF"
+        ],
+        [
+          "Evaluated_neck_surface_fit",
+          "SHRINKWRAP"
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY"
+        ]
+      ],
+      "Jaw_and_face_mask_boundary": 277
+    },
+    "head": {
+      "used_vertices": 1355,
+      "connected_surface_components": 1,
+      "materials": [
+        "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor_Steel_Lamellae"
+      ],
+      "modifiers": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE"
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY"
+        ]
+      ],
+      "Eye_opening_edges": 256
+    }
+  },
+  "author_review": "pending",
+  "coverage": "saved first mace idle pose; live checks cover twelve idle samples; other actions untested"
+}
