@@ -289,7 +289,7 @@ internal static class VoiceChecks
     }
 
     /// <summary>A RIFF WAVE file's format and data chunk.</summary>
-    private static (int Rate, int Channels, int Bits, byte[] Pcm) ReadWav(string path)
+    internal static (int Rate, int Channels, int Bits, byte[] Pcm) ReadWav(string path)
     {
         byte[] b = File.ReadAllBytes(path);
         if (b.Length < 12 || Encoding.ASCII.GetString(b, 0, 4) != "RIFF" || Encoding.ASCII.GetString(b, 8, 4) != "WAVE")

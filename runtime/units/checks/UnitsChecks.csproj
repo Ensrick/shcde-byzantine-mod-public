@@ -14,10 +14,13 @@
     <Compile Include="Metadata.cs" />
     <Compile Include="TeamMaskChecks.cs" />
     <Compile Include="VoiceChecks.cs" />
+    <Compile Include="SentinelVoiceChecks.cs" />
     <Compile Include="ArmorOrderChecks.cs" />
     <Compile Include="..\src\ByzantineVoiceApi.cs" Link="ByzantineVoiceApi.cs" />
     <Compile Include="..\src\VarangianVoiceNames.cs" Link="VarangianVoiceNames.cs" />
     <Compile Include="..\src\VarangianVoicePack.cs" Link="VarangianVoicePack.cs" />
+    <Compile Include="..\src\SentinelVoiceNames.cs" Link="SentinelVoiceNames.cs" />
+    <Compile Include="..\src\SentinelVoicePack.cs" Link="SentinelVoicePack.cs" />
     <Compile Include="..\src\ArmorOrderPack.cs" Link="ArmorOrderPack.cs" />
     <Compile Include="..\src\ArmorOrderRecord.cs" Link="ArmorOrderRecord.cs" />
     <Compile Include="..\src\UnitCatalog.cs" Link="UnitCatalog.cs" />

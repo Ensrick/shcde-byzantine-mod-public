@@ -114,6 +114,21 @@ namespace ByzantineUnits
             }
         }
 
+        /// <summary>Recruitment playback rechecks the same global ID; a paid peasant reservation is allowed.</summary>
+        internal unsafe bool IsLocalVoiceRecruitmentIdentity(int unitId, int globalId, string key, bool paid)
+        {
+            if (unitId <= 0 || globalId <= 0) return false;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId != (uint)globalId ||
+                    (unit->r_ControllableForPlayerId | (unit->N00000569 << 8)) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
+                    !identities.TryGet(globalId, out UnitVariant variant) || variant.Key != key) return false;
+                return (int)unit->r_UnitChimp == variant.Chimp ||
+                    (paid && (int)unit->r_TransformIntoUnitOfType == variant.Chimp);
+            }
+        }
+
         /// <summary>
         /// Every live tagged Icon Bearer on the map, as the aura's sources (IconBearerAura): his owner
         /// (the native WORD, as LiveLocalVariant reads it) and his fine world position. Engine-locked
@@ -241,7 +256,10 @@ namespace ByzantineUnits
                 }
             }
             if (added)
+            {
                 log.LogInfo($"Paid {variant.DisplayName} reserved as unit {unitId}/{globalId} at Garrison {garrisonId}/{garrisonGlobalId}.");
+                SentinelVoices.QueueRecruitment(unitId, globalId, variant, true);
+            }
             return added;
         }
 
@@ -272,6 +290,7 @@ namespace ByzantineUnits
                 () =>
                 {
                     lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; }
+                    SentinelVoices.ClearPendingRecruitment();
                     Interlocked.Increment(ref revision);
                     // The unload event can come from a native detour off the Unity thread, so only
                     // drop the session here; UnitSprites.Refresh puts the cursor sprite back.
@@ -335,6 +354,7 @@ namespace ByzantineUnits
                     }
                 }
                 log.LogInfo($"{variant.DisplayName} placed in the editor: unit {id}, global {global}, tile {args.WorldTileX},{args.WorldTileY}.");
+                SentinelVoices.QueueRecruitment(id, global, variant, false);
             }));
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {
