@@ -1,0 +1,64 @@
+# Mameluke art direction — 2026-10-02
+
+## Current author direction
+
+Arabian heavy cavalry named **Mameluke**, with saber and lance loadouts in an
+even 50/50 pool. Intended role: strong against Bedouin camels and European
+crossbowmen, nearly European Knight strength in melee and stronger than the
+Cataphract. Exact stats and recruitment costs are not set by this art task.
+
+Latest loose appearance reference:
+`C:/Users/danjo/Downloads/06f6e8c59233621b48438a57217ca8c3.jpg`.
+Use the illustrated rider's lamellar chest/shoulder appearance and cloth waist
+wrap as guidance. The picture's labels, weapons, bow and full horse equipment
+are reference material, not instructions to add every depicted feature.
+
+The author's proposed armor donor is the **Varangian body/shoulder armor**.
+Replace the prominent midsection belt appearance with a cloth wrap/sash.
+The author wants to bring the Cataphract and Border Rider closer to completion
+first, then reuse their finalized mounted body and animations. **Do not begin
+new Mameluke animation work until that mounted baseline is identified.**
+
+## Candidate assets already reviewed
+
+- Seljuk eagle helmet: `seljuk_helmet_review_r3/`, original textures, four views.
+  This is the latest helmet candidate; head fit and mail rigging are untested.
+- Other helmet comparisons: `asset_review_r2/`. H3/H5 were rejected; H4 without
+  its face mask remains an alternative. H13 is the Kulah Khud candidate.
+- S2 plain round shield is acceptable; S1_2/S3 are alternatives. Final shield
+  selection, size, finish and rider mount remain to be reviewed.
+- Recent `scimitar.zip` and `turban.zip` are present in Downloads but have not
+  been evaluated or assigned to this unit.
+
+## Technical starting point and next fitting pass
+
+The Varangian donor is nordwar's **Viking lamellar armor**, recorded as CC BY 4.0
+in `art/varangian/gear/_source/prepared/varangian_armour.json` and repository
+credits. Its prepared armor and fitting helpers are specific to the Varangian
+`Shared_Humanoid_CC0_Rig`, so reuse its meshes/materials deliberately; do not
+assume the fitted file can be dropped onto any rider without recalibration.
+Relevant loader: `art/varangian/gear/armour.py`.
+
+1. Record the final mounted body, rig, horse and source commit chosen by the
+   author. Keep existing units and their clips unchanged.
+2. Build a separate Mameluke equipment candidate. Fit donor chest/shoulder
+   pieces to that body and preserve its approved fists and limb proportions.
+3. Identify the actual waist belt's geometry/material region before replacing
+   it with the sash; preserve armor plates and shoulder straps. The wrap is an
+   actual garment mesh, not a flat painted stripe. Its drape/tint are not yet
+   approved.
+4. Fit the lower armor around a seated rider. A split/overlapping lower skirt
+   may be needed for thigh and saddle clearance; this is a fitting proposal,
+   not an approved shape change to the Varangian armor.
+5. Fit chosen helmet and medium round shield, then test rest, attentive idle,
+   riding and each weapon action against actual gear/body geometry. Reused
+   motion still requires visual review on this equipped unit.
+6. Review 3D front/side/back views and clips before sprite rendering or export.
+
+Proposed readability: team color on cloth sleeves and sash, with metallic
+plates/mail retained. This color assignment and the horse's barding are not
+settled. Mounted-body fitting, armor edits and animations have not begun.
+
+Older general design notes mentioning a future Mamluk mounted archer are not
+the current art brief. The current working weapon brief is saber/lance; no
+bow equipment or ranged animations are added by copying this illustration.
