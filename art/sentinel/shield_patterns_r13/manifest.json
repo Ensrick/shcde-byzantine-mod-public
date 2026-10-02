@@ -1,0 +1,153 @@
+{
+  "date": "2026-10-02",
+  "scope": "Six current non-diamond layouts approved; revised 12-diamond ring pending. Seven possible art options, runtime unchanged.",
+  "author_words": "All look great except he diamonds",
+  "retained_approved_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "revised_numbers": [
+    7
+  ],
+  "added_numbers": [],
+  "excluded": [],
+  "patterns": [
+    {
+      "number": 1,
+      "key": "chi_rho",
+      "candidate": "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "candidate_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "status": "approved R11 pattern",
+      "previous_version_accepted": true,
+      "excluded": false
+    },
+    {
+      "number": 2,
+      "key": "flower_border",
+      "candidate": "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
+      "candidate_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+      "status": "approved R11 pattern",
+      "previous_version_accepted": true,
+      "excluded": false
+    },
+    {
+      "number": 3,
+      "key": "crescent_star",
+      "candidate": "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "candidate_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "status": "approved R12 pattern",
+      "previous_version_accepted": true,
+      "excluded": false,
+      "audit_sha256": "fc88a7bccfb1bbc555d60f198ef3a2f9024907cefac5475095cb451064a3abca",
+      "render_input_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "previews": {
+        "blue_close.png": "08a4cf60fc5a7cba158e8f6a8bb1a6f021d940376049509a0d99653789e29b88",
+        "blue_full.png": "82ae37293fe3e02782f3c8d5a3bc82ecc7bd9eef524b66f4b078a3f6950352ec",
+        "blue_native.png": "e017df1a6007f7b458e068a8bf66ab1bf29028ff80b247e801bb87e84ae39b64",
+        "blue_side.png": "871e5f93f9e7875a2a6a97b228eac95b2d7332bee9998e8a4c73c3e748dd9f38",
+        "blue_threequarter.png": "10357c088064421ced9e2d169fe75a017745e3ad646483cbfefc6b933f8a6b91",
+        "red_close.png": "8e3fbb4ad949a86895fa1869521fa40dfd5186cf9a8419f4794b6e066424d2e3",
+        "red_full.png": "8add429b6d69277189ab6e04e73577fff3eb8fde6deb8497ea0e9d1ffb85141d",
+        "red_native.png": "dd98f67e55e6ebed140eb5ccbb0887bdba1741a635e443cc647c824310c18e10",
+        "red_side.png": "ea78b57baa171529924d792695e6470982899ec2a7ba0ed00287ab969639bc7c",
+        "red_threequarter.png": "f3f07c3baade0ee3b1a74730e0354a47386e217f87336281630a3baec4f33800"
+      }
+    },
+    {
+      "number": 4,
+      "key": "tetragrammatic_cross",
+      "candidate": "shield_patterns_r12/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R12.blend",
+      "candidate_sha256": "5ac379ce2f5e028f9e41614b3159a69ae8ab78392a3f0c17f7eff4633beb3841",
+      "status": "approved R12 pattern",
+      "previous_version_accepted": true,
+      "excluded": false,
+      "audit_sha256": "fc88a7bccfb1bbc555d60f198ef3a2f9024907cefac5475095cb451064a3abca",
+      "render_input_sha256": "5ac379ce2f5e028f9e41614b3159a69ae8ab78392a3f0c17f7eff4633beb3841",
+      "previews": {
+        "blue_close.png": "bff1f8d514fa6154b2e3404f334811d0fc1af8e0e27953f0a6371ac127c1b595",
+        "blue_full.png": "b082ab95b0bf200fcdce2c778644c9c7e61c70303e6afda67e251cf25b1d05c2",
+        "blue_native.png": "64e30e3530fe4af602b880f32384eb796e55b90d7a368af0ce80bbb10616a0b5",
+        "blue_side.png": "ac472c85d6da0e214811e97612714f2e47a9de34de566f1fd7209468b2a85f77",
+        "blue_threequarter.png": "85e8e589b366b5bf56742a2a5ae399a22eb5e3e0704767975a9c83844f9ed027",
+        "red_close.png": "bc9d89e1267abc95bdc88eae3aa28ee1b08fdc325d5fe6972ee8be38f6abdda4",
+        "red_full.png": "604645e5c97ae7a67233f791918e2f4e1c399f4a51f112ae9296b01e7bf8be7b",
+        "red_native.png": "c7b6d242a0029940804a86eea01a7198051545dff85f5638b6c2e10e2c5f3b78",
+        "red_side.png": "1b6d437d2371d8951fa33e7090bf95ed82cda9844a10898a2d87075fa4a86497",
+        "red_threequarter.png": "4a994a294d7164d871092293ce1603e018c7734c0e89b0f964f1ccaebe55ce95"
+      }
+    },
+    {
+      "number": 5,
+      "key": "four_discs_cross",
+      "candidate": "shield_patterns_r12/four_discs_cross/Sentinel_four_discs_cross_R12.blend",
+      "candidate_sha256": "4bb95d914841cd2af3c25d9fb37f9b89079a7e81d2a1a3fa094ae0f85289c5a0",
+      "status": "approved R12 pattern",
+      "previous_version_accepted": true,
+      "excluded": false,
+      "audit_sha256": "fc88a7bccfb1bbc555d60f198ef3a2f9024907cefac5475095cb451064a3abca",
+      "render_input_sha256": "4bb95d914841cd2af3c25d9fb37f9b89079a7e81d2a1a3fa094ae0f85289c5a0",
+      "previews": {
+        "blue_close.png": "2be6a98bd3b816d3ca56e771878cd9ad1e9722d6838c48a3f4b716839f3ed670",
+        "blue_full.png": "b5623d3ecb7e85a4906bee37bf75efa1fd8d972174dc99bbf5d738ed1fed926d",
+        "blue_native.png": "46564f2cad71e915b80fd2ce1261dbaac8018bab832fd4b3fb31b77b70af53e1",
+        "blue_side.png": "969b84fdff851d07304fde2dd617702227294224c5b4f0848d75e38254f17145",
+        "blue_threequarter.png": "0cc95046af425c5758ec222f8c74e1620debfdc66fb84134ea5b7a2e5dfddcd7",
+        "red_close.png": "d67dd5982ebc9764b9e76a53906fe147ce800f78e2c4282e6652f8eb1f12cd40",
+        "red_full.png": "e874e7e554910cddbd72c26b6dfd2237fb410a89472e54a64a6d728eb6636d9c",
+        "red_native.png": "2617603188210e79779bc86813c86dd46b0c32ea5dceb404de5e6414df3d3a07",
+        "red_side.png": "fdfb659080bbd725eb3d320b033fdc4bc23487dc2ff8d2923ff1abab4ea7c9a0",
+        "red_threequarter.png": "ee83d29331a3b37393798daf892f65ffa069ed638e4e2af311028d98413e63af"
+      }
+    },
+    {
+      "number": 6,
+      "key": "scalloped_star",
+      "candidate": "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "candidate_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "status": "approved R11 pattern",
+      "previous_version_accepted": true,
+      "excluded": false
+    },
+    {
+      "number": 7,
+      "key": "diamond_ring",
+      "candidate": "shield_patterns_r13/diamond_ring/Sentinel_diamond_ring_R13.blend",
+      "candidate_sha256": "d2aa751cfa60b6414a10e5fa6d2770a5e60601f221fcf54e7e1f71ea40b0470d",
+      "status": "pending fuller 12-diamond review",
+      "previous_version_accepted": false,
+      "excluded": false,
+      "audit_sha256": "7088d0809df1709a8151b0e2bef7cc1fb52d30ee2103a32501188c27fe5e27fa",
+      "render_input_sha256": "d2aa751cfa60b6414a10e5fa6d2770a5e60601f221fcf54e7e1f71ea40b0470d",
+      "previews": {
+        "blue_close.png": "acbc84fa252dec3e8106caa56c9c9458be587e8287a13f9a9b986bdf8682f117",
+        "blue_full.png": "ea3027495cf69ca3a2bf537d7022750f7f22edf948521b82414e87f5ab75b92e",
+        "blue_native.png": "a71ef2f5943fdee2eea4ee3e345c948cb437d5ca32f51dab61aa3525cd77aabc",
+        "blue_side.png": "81de8495006dde82f7618b873ce9a2b2abfd4a45845ef13b004d95bf8d28d813",
+        "blue_threequarter.png": "1fbdcb02cc7c692181f6621151c79617dc45c258ef5db89d6f0543c5f4d463c6",
+        "red_close.png": "c1c0681ce779789b4ee5b6a8a48d4acb39b0a0348138fc308b6aaad785be34bc",
+        "red_full.png": "1126a413abb0a8f258a3f0a1f7897f039d2e917e69c79e69307b887abbf68434",
+        "red_native.png": "c834f3cb79cf8311b114088de5d3f3e99edbd8cb63e488e41df669743ba888dd",
+        "red_side.png": "956e36c6dcf1a416c782b2484a09812bb61167d711597d86bc83356ee5992ba3",
+        "red_threequarter.png": "b6b84b3d0dc66054582fa6b8d2c2c2b621bd77dbd744c7b7f89d74aa06bfeeca"
+      }
+    }
+  ],
+  "source_sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r12\\artwork\\diamond_ring.json": "7d0661e4f7207ab6fc99ff2c04be160f36c815e73511524bad9a20677be84698",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r12\\layout.json": "9db735fa5db7c367d2d51d49bd806b322a6e43d973aee82f3184aba89b3e1092",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\shield_patterns_r12\\diamond_ring\\Sentinel_diamond_ring_R12.blend": "ab0b760ed1ea23f65a3f460a47c7402b4cb834b4c21ed03612e548e546684ac8"
+  },
+  "recipe_sha256": {
+    "prepare.py": "ae65c478b7f90ed49ee8c37eb0f038b9d7f76c0c63f142aa4353f6311856557c",
+    "pattern_common.py": "6ecd95fafc76c8be908218111dc6f36bca35f69638b8b5bdf4f7ee8c70ad7195",
+    "review.py": "29aa705b40030da286e4a6866d4e07b20fffaaf7fa562fb7166fe630114658fa",
+    "native.py": "d45c1b292190d3b4c7ad1f629a001b5ce9ab2e5063a472fc79dc77ccaf708e38",
+    "build.py": "f00380c0f4c06a360184f7d2e9169da7f9d3428942d2384057defe6e75b52a79",
+    "audit.py": "2317581b8c851ebadef6ac1f8c1d3fd3212d8dc17fc3b7a0b07dfd7cb7ca57b5"
+  },
+  "review_coverage": "Static saved-scene geometry/UV/rig/pose/material comparisons plus red/blue Cycles close/full/side/three-quarter proof. No new animation validation."
+}

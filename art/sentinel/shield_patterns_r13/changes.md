@@ -1,0 +1,5 @@
+- Ring reduced from 24 to 12 equally spaced diamonds; gold, radius and orientation retained.
+- Each rhombus is 43% taller and 85% wider for a fuller shape; proportions pending review.
+- Only 178 outward paint faces use the new pattern shader; geometry, original UVs and pose protected.
+- Red/blue static close/full/side/three-quarter and game-size proofs; no motion/export changes.
+- All six non-diamond designs now approved; R13 diamond layout awaiting author review.
