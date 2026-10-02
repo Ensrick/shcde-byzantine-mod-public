@@ -1,5 +1,26 @@
 # Hoplite ladder-climb route
 
+The second failed session (23:14–23:16 on 2026-10-01) logged permission granted
+but no climb entry. The missing gate was `GameUnit.r_PathConnectionMode` at
+unit offset `0x35C`: native Pikeman initialization assigns 0, excluding ladder
+connections from macro routes. The cursor already queried mode 1 after the
+permission fix, while the unit planner still queried mode 0. A wall with an
+available ladder therefore offered movement that the planner could not execute.
+
+The route now sets mode 1 only on live, exact-tagged Hoplites, reconciles it on
+ticks after creation/load/native resets, and restores changed modes on disposal
+when the same identity remains present. Global type tables and path profiles
+remain native. An explicit nonzero mode is preserved. Enabled diagnostics include
+the path mode as well as permission, native climb and private sprite milestones.
+
+The expanded [native fixture](ladder-checks/README.md) uses real inline hooks in
+an isolated process. The previous permission-only code fails its path-mode check.
+The correction passes native macro query, connection selection/registration and
+entry to state 104 without forcing that state, plus the 96-slot ascent/descent
+checks. Native wall selection and ground approach helpers also pass with no usable
+ladder. The complete live cursor, wall-top exit and visual alignment remain unverified.
+See [routing correction receipt](hoplite_ladder_routing_fix.json) for the installation.
+
 On 2026-10-01, enabling the config alone failed in the author's game test. The
 session log confirmed the complete atlas and native hooks loaded, but Enabled
 mode did not log permission or climb callbacks. Investigation found that both
@@ -33,6 +54,16 @@ Recheck the binary before using any RVA in a later implementation.
   Maceman 26, and Bedouin Skirmisher 82 = **1**. The decompiled lookup takes the unit-manager
   pointer, unit index, and connection class. The path code calls this lookup before selecting a
   connection; see `CARRIER_ARCHER.md` and `CARRIER_SKIRMISHER.md` for the traced class-1 path.
+- The native initializers at RVAs `0x19A240` and `0x19C130` copy the per-type
+  path mode from `0x32B0C0` into unit `+0x35C`. Pikeman/Swordsman use 0;
+  Archer/Spearman/Maceman use 1. The planner at `0x196280` passes this mode to
+  macro query `0xE2610` before selector `0xDF720` checks permission. Mode 0
+  excludes class-1 records; mode 1 includes all; mode 2 includes only ladders.
+- The wall cursor at `0x8C5F0` uses selection predicate `0x182750` and a mode-1
+  macro query for permitted climbers. A successful query selects movement; a
+  failed query falls through to its enemy-wall attack/approach branch. Its
+  approach helper `0xB72C0` uses selected units' path mode through `0x18DC40`.
+  No cursor, alliance, wall-damage or surface-bypass function is patched.
 - When a permitted unit reaches a ladder, `FUN_1801988F0` (RVA `0x1988F0`) saves its previous
   state and sets state **104** and the ladder's facing. The common unit loop then calls
   `FUN_18019AB10` (RVA `0x19AB10`) while the ladder connection is active. That shared routine
@@ -56,7 +87,9 @@ Recheck the binary before using any RVA in a later implementation.
 1. Resolve and fingerprint the native permission lookup for the running DLL. Detour only
    class-1 queries for a **live, exact-tagged Hoplite** whose slot still contains a Pikeman with
    the saved global ID; return the same allowed value as native Spearman. Call the original
-   lookup for every other query. Do **not** alter the global permission table or temporarily
+   lookup for every other query. Also reconcile the exact Hoplite's per-unit macro
+   mode from 0 to 1 so the native planner can reach connection selection.
+   Do **not** alter the global permission table or temporarily
    change `r_UnitChimp`, because either would affect ordinary Pikemen or other systems.
 2. At the shared ladder update, before its image calculation, supply that same exact Hoplite's
    `r_SpriteAnimationGroup = 0x379` and sprite mode 0 **only while its native state is 104 and
@@ -76,11 +109,11 @@ Recheck the binary before using any RVA in a later implementation.
    numeric range is the Pikeman's arrow-death art. Preserve colour, clipping, transparency and
    stock behaviour for all ordinary Pikemen. Include state in the renderer binding refresh,
    since a state change can occur without a new image request. On exit, deletion, identity
-   change, mod disable, or a failed hook, restore the native frame and group/mode as needed.
+change, mod disable, or a failed hook, restore the native frame and group/mode as needed.
 5. Treat ladder destruction separately. The shared routine sets state **112** when the ladder
    disappears; Pikeman state 112 currently uses its generic 24-phase backward fall. Check that
    transition in play before deciding whether a private eight-phase ladder-fall visual is
-   necessary. Do not overwrite Pikeman death slots or claim this case is solved by the climb art.
+necessary. Do not overwrite Pikeman death slots or claim this case is solved by the climb art.
 
 ## Required proof before integrating
 
@@ -91,8 +124,9 @@ The tagged unit must enter 104, request the 12×8 climb sequence and move one ru
 Pikeman must retain native routing and art. Then check upward/downward climbing, destroyed
 ladder/state 112, reaching the wall top, interruption by an order/death, eight camera facings,
 save/load, pooled renderers, and config-off rollback. Test a null/unknown identity and a changed
-DLL hash as fail-closed cases. None of this has been run; the implementation remains a design
-candidate until these checks and the author's in-game visual review pass.
+DLL hash as fail-closed cases. The isolated native fixture covers routing entry, one-rung
+ascent/descent, identity guards, Trace and disposal; the remaining live scenarios and
+the author's in-game visual review are still pending.
 
 ## Current candidate and activation gate
 
@@ -117,8 +151,9 @@ the previous base/mode if the native update exits state 104.
 Run `py -3.13 -B runtime/preview/tools/check_hoplite_ladder_binary.py`,
 `dotnet build runtime/preview/ByzantinePreview.csproj -c Release`, and
 `dotnet run -c Release --project runtime/preview/checks/PreviewChecks.csproj`
-before staging. The offline checks do not prove route selection or in-game
-visual alignment. First use `LadderMode=Trace` during a user-launched game
+before staging. The isolated fixture proves native route selection on its synthetic
+graph; it does not prove live map/cursor behavior or visual alignment. The following
+is the original live candidate procedure: use `LadderMode=Trace` during a user-launched game
 to compare a tagged Hoplite, stock Pikeman and a native climber. Then test
 `Enabled` only in a reversible local build with one unit, including ascent,
 descent, wall-top exit, ladder destruction/state 112, interruption, save/load,

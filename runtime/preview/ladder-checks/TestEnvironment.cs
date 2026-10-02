@@ -1,4 +1,4 @@
-// Test doubles only for Unity/BepInEx hosting, identity storage and detour installation.
+// Test doubles only for Unity/BepInEx hosting, identity storage and unit API access.
 // The route under test is the production source; trampolines call the audited native DLL.
 // The API's array-base/index contract was verified in the installed SHCDESE.dll.
 using System;
@@ -50,6 +50,7 @@ namespace SHCDESE.Interop
         [FieldOffset(0x2BC)] public ushort r_AIState;
         [FieldOffset(0x358)] public short rungTick;
         [FieldOffset(0x35A)] public short descending;
+        [FieldOffset(0x35C)] public ushort r_PathConnectionMode;
         [FieldOffset(0x360)] public short rung;
     }
     [StructLayout(LayoutKind.Explicit)]
@@ -62,10 +63,18 @@ namespace SHCDESE.Interop
 namespace SHCDESE.API
 {
     public static class GameNetworkAPI { public static bool IsMultiplayerGame() => false; }
+    public sealed class GameTimeManagerAPI
+    {
+        public static readonly GameTimeManagerAPI Instance = new GameTimeManagerAPI();
+        public event Action<int> OnTick;
+        public void RaiseTick() => OnTick?.Invoke(1);
+    }
     public sealed unsafe class GameUnitManagerAPI
     {
         public static readonly GameUnitManagerAPI Instance = new GameUnitManagerAPI();
         public IntPtr Manager;
+        public Span<SHCDESE.Interop.GameUnit> GetUnitsAsSpan() =>
+            new Span<SHCDESE.Interop.GameUnit>((byte*)Manager + 0x65C + 0x490, 9999);
         public bool TryGetUnitById(int unitId, out SHCDESE.Interop.GameUnit* unit)
         {
             unit = null;
@@ -89,18 +98,5 @@ namespace ByzantinePreview
             global = (int)unit->r_GlobalId;
             tagged = unit->r_UnitChimp == SHCDESE.Interop.Enums.eChimps.CHIMP_TYPE_PIKEMAN && Tags.Contains(global);
         }
-    }
-}
-namespace PolyHook2.Managed
-{
-    public sealed class X64ManagedFunctionDetour<T> : IDisposable where T : Delegate
-    {
-        public T Trampoline { get; }
-        public X64ManagedFunctionDetour(ulong address, T callback, bool hook)
-        {
-            Trampoline = Marshal.GetDelegateForFunctionPointer<T>(new IntPtr(unchecked((long)address)));
-        }
-        public bool IsHooked() => true;
-        public void Dispose() { }
     }
 }

@@ -59,6 +59,9 @@ namespace ByzantinePreview
         private readonly HashSet<uint> permissionLogged = new HashSet<uint>();
         private readonly HashSet<uint> climbLogged = new HashSet<uint>();
         private readonly HashSet<uint> visualLogged = new HashSet<uint>();
+        private readonly HashSet<uint> pathModeLogged = new HashSet<uint>();
+        private readonly Dictionary<int, uint> changedPathModes = new Dictionary<int, uint>();
+        private bool tickSubscribed;
 
         internal HopliteLadderRoute(ManualLogSource log, HoplitePlacement hoplites)
         {
@@ -101,6 +104,8 @@ namespace ByzantinePreview
                     unchecked((ulong)module.ToInt64()) + PermissionRva, permissionCallback, true);
                 if (!permissionHook.IsHooked() || permissionHook.Trampoline == null)
                     throw new InvalidOperationException("Ladder permission hook did not activate.");
+                GameTimeManagerAPI.Instance.OnTick += OnTick;
+                tickSubscribed = true;
                 Volatile.Write(ref mode, (int)requested);
                 log.LogInfo("Hoplite ladder route " + requested +
                     ": exact global-ID guard; native Pikemen retain their permission and death art.");
@@ -156,6 +161,7 @@ namespace ByzantinePreview
                     Trace("permission", unitId, unit->r_GlobalId, unit->r_AIState, native);
                     return native;
                 }
+                IncludeLadders(unitId, unit);
                 LogOnce(permissionLogged, unit, unitId, "permission granted (native=0 effective=1)");
                 return 1; // Spearman's native class-1 result; only this exact Hoplite.
             }
@@ -255,8 +261,48 @@ namespace ByzantinePreview
                 Marshal.OffsetOf(typeof(GameUnitManager), nameof(GameUnitManager.GameUnitArray)).ToInt32() != UnitArrayOffset ||
                 Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.r_SpriteAnimationGroup)).ToInt32() != 4 ||
                 Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.N000000FE)).ToInt32() != 0x2C ||
-                Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.r_AIState)).ToInt32() != 0x2BC)
+                Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.r_AIState)).ToInt32() != 0x2BC ||
+                Marshal.OffsetOf(typeof(GameUnit), nameof(GameUnit.r_PathConnectionMode)).ToInt32() != 0x35C)
                 throw new InvalidOperationException("Script Extender unit layout differs from the audited ladder layout.");
+        }
+
+        // Permission and macro-route filtering are independent. Native Pikeman
+        // initialization copies 0 (exclude ladders) into this per-unit field from
+        // RVA 0x32B0C0; Spearman/Archer use 1 (include all). Leave the type table
+        // untouched. Reconcile after native ticks so new units and loaded saves
+        // regain the exact Hoplite setting after native initialization/reset.
+        private void OnTick(int tick)
+        {
+            if (!Enabled) return;
+            bool entered = false;
+            try
+            {
+                Monitor.TryEnter(engineLock, ref entered);
+                if (!entered) return;
+                Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
+                for (int index = 0; index < units.Length; index++)
+                {
+                    ref GameUnit unit = ref units[index];
+                    if (unit.r_AliveState != AliveState.IsAlive ||
+                        unit.r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                        unit.r_PathConnectionMode != 0 || unit.r_GlobalId == 0 ||
+                        unit.r_GlobalId > int.MaxValue) continue;
+                    hoplites.ReadIdentity(index + 1, out int global, out bool tagged);
+                    if (!tagged || global != unit.r_GlobalId) continue;
+                    if (GameUnitManagerAPI.Instance.TryGetUnitById(index + 1, out GameUnit* live))
+                        IncludeLadders(index + 1, live);
+                }
+            }
+            catch (Exception ex) { TraceFailure("path-mode reconciliation", ex); }
+            finally { if (entered) Monitor.Exit(engineLock); }
+        }
+
+        private void IncludeLadders(int unitId, GameUnit* unit)
+        {
+            if (unit->r_PathConnectionMode != 0) return;
+            changedPathModes[unitId] = unit->r_GlobalId;
+            unit->r_PathConnectionMode = 1;
+            LogOnce(pathModeLogged, unit, unitId, "macro path mode changed from exclude-ladders to include-all");
         }
 
         private static void VerifyDiskGame()
@@ -296,7 +342,7 @@ namespace ByzantinePreview
             if (seen.Count < TraceLimit && seen.Add(unit->r_GlobalId))
                 log.LogInfo($"Hoplite ladder {milestone}: unit={unitId} global={unit->r_GlobalId} " +
                     $"state={unit->r_AIState} connection={unit->r_SelectedConnectionRecordId}/{unit->r_SelectedConnectionRecordGlobalId} " +
-                    $"height={unit->r_HeightElevation} image={unit->r_AnimationFrame} group={unit->r_SpriteAnimationGroup} mode={unit->N000000FE}.");
+                    $"height={unit->r_HeightElevation} image={unit->r_AnimationFrame} group={unit->r_SpriteAnimationGroup} mode={unit->N000000FE} pathMode={unit->r_PathConnectionMode}.");
         }
 
         private void Trace(string kind, int unitId, uint global, int state, int result)
@@ -315,6 +361,24 @@ namespace ByzantinePreview
         {
             if (Interlocked.Exchange(ref disposed, 1) != 0) return;
             Volatile.Write(ref mode, (int)RouteMode.Off);
+            if (tickSubscribed)
+            {
+                GameTimeManagerAPI.Instance.OnTick -= OnTick;
+                tickSubscribed = false;
+            }
+            lock (engineLock)
+            {
+                foreach (KeyValuePair<int, uint> saved in changedPathModes)
+                {
+                    if (!GameUnitManagerAPI.Instance.TryGetUnitById(saved.Key, out GameUnit* unit) ||
+                        unit == null || unit->r_GlobalId != saved.Value ||
+                        unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                        unit->r_PathConnectionMode != 1) continue;
+                    hoplites.ReadIdentity(saved.Key, out int global, out bool tagged);
+                    if (tagged && global == saved.Value) unit->r_PathConnectionMode = 0;
+                }
+                changedPathModes.Clear();
+            }
             bool permissionReleased = permissionHook == null, sharedReleased = sharedHook == null;
             try { permissionHook?.Dispose(); permissionReleased = true; }
             catch (Exception ex) { log.LogWarning("Hoplite ladder permission hook release failed: " + ex.Message); }

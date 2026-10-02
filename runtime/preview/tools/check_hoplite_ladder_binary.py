@@ -1,7 +1,7 @@
 """Read-only gate for the exact game DLL used by HopliteLadderRoute.
 
 This checks PE section mapping, the full DLL hash, both detour entry hashes,
-the native class-1 permission row, and the two-argument shared-update call.
+the native class-1 permission row, per-type path defaults, and the shared-update call.
 It never loads the DLL, attaches to the game, or writes game files.
 
     py -3.13 -B runtime/preview/tools/check_hoplite_ladder_binary.py
@@ -56,6 +56,11 @@ def main():
            for typ in (22, 24, 25, 26, 82)}
     assert row == {22: 1, 24: 1, 25: 0, 26: 1, 82: 1}, row
     print("PASS native ladder permission: Pikeman=0, Archer/Spearman/Maceman/Skirmisher=1")
+
+    modes = {typ: struct.unpack("<I", read_rva(image, sections, 0x32B0C0 + typ * 4, 4))[0]
+             for typ in (22, 24, 25, 26, 28)}
+    assert modes == {22: 1, 24: 1, 25: 0, 26: 1, 28: 0}, modes
+    print("PASS native macro path defaults: Pikeman/Swordsman=0, Archer/Spearman/Maceman=1")
 
     # 0x1841B9 loads EDX (native unit ID, record zero reserved) before the call at 0x1841D6.
     call = read_rva(image, sections, 0x1841D6, 5)

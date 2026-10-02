@@ -6,6 +6,8 @@
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RouteSource Condition="'$(RouteSource)' == ''">../src/HopliteLadderRoute.cs</RouteSource>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition</GameDir>
+    <ExtenderDir>$(GameDir)\BepInEx\plugins\000shcdese</ExtenderDir>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
@@ -13,5 +15,7 @@
     <Compile Include="$(RouteSource)" Link="HopliteLadderRoute.cs" />
     <Compile Include="../src/HopliteLadderSequence.cs" Link="HopliteLadderSequence.cs" />
     <Compile Include="../src/FrameTable.cs" Link="FrameTable.cs" />
+    <Reference Include="PolyHook2.NET"><HintPath>$(ExtenderDir)\PolyHook2.NET.dll</HintPath></Reference>
+    <Content Include="$(ExtenderDir)\runtimes\win-x64\native\*.dll" Link="runtimes/win-x64/native/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
