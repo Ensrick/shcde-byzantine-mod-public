@@ -5,6 +5,13 @@ independent chance across units. Existing weapon impacts and death reactions sta
 at their current frequency. This is a separate BepInEx plugin; the shared animation
 preview DLL, sprites, spear sound pack and other plugins are not rebuilt or changed.
 
+**Latest trial:** the author confirmed 25% was working in-game but remained too
+frequent. The installed config is now **10%**, effective next game start. The
+original code/default trial remains 25%; configuration controls the active rate.
+The full material/matchup sound idea is tracked as [A-03](CONTACT_SOUND_ISSUE.md).
+Change the installed rate with `./runtime/combat-audio/set_hurt_chance.ps1 -Percent 10`
+while the game is closed; it backs up the config and updates its receipt.
+
 The audited native contact sound entry is RVA `0x196D30`, length `0x24D`,
 in the pinned CrusaderDE.dll recorded in `src/MeleeHurtRoute.cs`. Its eight unwind
 fragments comprise one function. Vocal branches cover the eight male hurt banks
@@ -19,8 +26,9 @@ The callback only reads the target record and either forwards the original sound
 call or suppresses it. It writes no unit state, health, animation, damage or native
 random state. A private, locked RNG supplies each trial. Guard failures leave stock
 audio active: the full DLL hash, whole function fingerprint, extender layout and
-live first 32 bytes must match before attachment. The plugin logs successful
-activation; runtime activation and listening remain pending the user's game start.
+live first 32 bytes must match before attachment. The latest game log confirms
+successful 25% activation; the author heard the reduction. The 10% comparison
+still needs the next game start and author listening.
 
 Build and verify:
 

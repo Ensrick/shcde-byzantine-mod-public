@@ -1,0 +1,57 @@
+# A-03: varied combat contact sounds and fewer hurt vocals
+
+Opened 2026-10-01 at the author's request. **Open.** The frequency trial is active;
+the full contact sound design remains unimplemented. Tracked in the project's
+[issue ledger](../../ISSUES.md), alongside existing audio-family work A-02.
+
+## Requested behavior
+
+Repeated nonfatal "ow/ah/eh" voices overwhelm melee fights. Across the roster,
+retain occasional pain vocals and audible contact feedback on each relevant hit.
+Use varied sounds matched to attacker weapon and defender equipment: a sword
+striking a Pikeman's wooden haft, wooden shield hits, metal armor contacts, and
+cloth/leather impacts. The author can create high-quality custom effects with
+ElevenLabs and has already supplied custom spear combat effects.
+
+A haft or shield contact sound is cosmetic feedback; it does not create a block,
+miss, damage reduction, or other new combat mechanic. Keep kill/death reactions
+distinct, preserve speech, and avoid layering a second impact over an existing
+spear sound for the same strike. Exact Byzantine equipment variants should select
+their actual material when available; other troops need sensible stock fallbacks.
+
+## Trial history
+
+- 2026-10-01: independent 25% playback chance installed for ordinary melee hurt
+  vocals across units. The native damage/death route and wood/spear impacts stay
+  unchanged. Release build and policy/native fingerprint checks passed.
+- Latest game startup log confirms the 25% hook activated. Author reports it
+  appeared to work in-game, but hurt vocals remain too frequent.
+- Next comparison: 10% chance in `ByzantineCombatAudio.cfg`; configured for the
+  next game start. Acceptance and subjective crowd/duel checks remain pending.
+
+## Follow-up work and acceptance
+
+- Settle the vocal chance by listening to duels and crowded fights. Consider
+  per-victim cooldown and a vocal budget if independent probability still crowds
+  the mix; those are proposals, not active behavior.
+- Capture attacker/defender context before native audio enters the managed queue.
+  Prove contact-to-damage association and event ordering before claiming one
+  sound per actual HP-losing hit. Do not filter shared hurt clips globally: fatal
+  reactions sometimes use the same banks.
+- Create short, isolated custom material strikes with several variants, matched
+  loudness, clear onset, short decay and no embedded vocals/music. Avoid immediate
+  repeats. Recording family counts and final prompts remain flexible.
+- Establish one owner for contact effects so current spear cues are retained or
+  replaced deliberately, never doubled. Verify male/female vocal branches and
+  siege impacts separately.
+- Test death reactions, ordinary stock troops, exact Byzantine identities,
+  crowded fights, save/load and interaction with other audio/gameplay plugins.
+  Combat stats, attack timing and gameplay RNG must remain unchanged.
+
+Evidence: [research JSON](../../art/sfx/melee_audio_research.json),
+[read-only research script](../../art/sfx/research_melee_audio.py),
+[trial implementation and controls](README.md), and [installation receipt](installed.json).
+
+Primary API references: [Script Extender sound API](https://rawra-stronghold-crusader.gitlab.io/shcde-script-extender/docs/guides/sound-api.html),
+[melee damage event](https://rawra-stronghold-crusader.gitlab.io/shcde-script-extender/docs/guides/lua-reference.html#onunittakemeleedamage),
+[ElevenLabs sound effects](https://elevenlabs.io/docs/overview/capabilities/sound-effects).
