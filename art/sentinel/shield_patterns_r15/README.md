@@ -22,3 +22,9 @@ no motion, sprite, runtime or randomizer changes. Appearance pending review.
 
 Local lesson: when placement/shape are unchanged by the latest request, trim
 both diagonals together rather than reopening ring radius or motif count.
+
+Later author acceptance, 2026-10-02: "Yes, that's good! Let's use that".
+approval.json records the exact R15 diamond hash. APPROVED_PATTERNS.json is the
+author-approved seven-option inventory; the original manifest remains a frozen
+pre-approval review record. record_approval.py reproduces that scoped tracking.
+ADDITIONAL_PATTERN_IDEAS.md records research proposals only, with sources.
