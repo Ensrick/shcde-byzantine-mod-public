@@ -1,0 +1,5 @@
+- Corrected the second jab's elbow using an outward guide measured against the posed chest, with the original calibrated hinge intact.
+- Added a reverse wind-up and a stronger donor-derived turn/forward lean across three connected spine joints; the seat and horse stay anchored.
+- Preserved the original fist, native joint limits, weapon sockets, geometry, textures and first attack.
+- Build checks: 97 grip/joint/clearance + 97 body/elbow samples; elbow at least 59.4 mm outward, shoulder travel 178.5 mm, all 97 rejected R45 samples fail the new guide. Fresh reopening rechecks them.
+- Actual Cycles loops and matched before/after views precede author review; carrier retiming and game export remain pending.

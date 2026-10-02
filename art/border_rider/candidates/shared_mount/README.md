@@ -341,3 +341,10 @@ drive a new low second jab. [R45](../../review/low_jab_r45/README.md) adapts UAL
 shoulder reach and full recovery. Original fists, live clothing, textures and
 saddle reins are preserved. Fresh-saved checks and actual multi-angle Cycles
 previews precede author review. First attack and installed game files unchanged.
+
+**R45 elbow/body rejected:** the author found the elbow twisted inward and wanted
+more body motion. [R46](../../review/body_jab_r46/README.md) adds a chest-relative
+elbow position/hinge guide, stronger donor-derived turn and lean across three
+connected spine joints, and a reverse wind-up. R45 is retained as a failure
+fixture. Original fist, mounts, geometry, textures, seat/horse and first attack
+are preserved. Fresh-saved checks and matched Cycles comparisons precede review.

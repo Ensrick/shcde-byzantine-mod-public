@@ -1,6 +1,11 @@
 # Border Rider: second low spear jab R45
 
-**Author review pending. No sprite export or game installation.** The author
+**R45 rejected (2026-10-02):** "His elbow is twisted inward too far, we need
+more motion, more use of the body." The numerical hinge/grip passes below did
+not certify pose quality. [R46](../body_jab_r46/README.md) adds a posed-chest
+elbow guide and coordinated spine motion; that correction awaits review.
+
+**Historical R45 build/review notes below; the subsequent verdict is rejection.** The author
 approved the R44 right-arm foundation and requested a new jab driven by the
 whole arm and shoulder. That approval does not reinstate rejected R43.
 
