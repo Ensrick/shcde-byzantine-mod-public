@@ -3,6 +3,9 @@
 2026-10-02. Author: "Maybe have an animation where he examines his weapon a bit."
 Separate occasional idle; it does not replace the downward relaxed idle.
 
+**Fidget preview accepted:** "Good" (2026-10-02). Preserve animation checkpoint
+`d171d8f`. This accepts the displayed motion; no sprite export or installation.
+
 ## Source and allowed change
 
 Immutable source: `../downward_r2/fire_siphoner_relaxed_downward_r2.blend`,
@@ -11,7 +14,7 @@ Preserve all 51 meshes, materials/team assignments, original fingers, both
 grips, cleanup and all 351 existing actions. Separate approved death scenes
 remain untouched. Add only one body/prop pair, `FS_Weapon_Inspection_Idle_R1`
 and `_Prop`. New scene: `fire_siphoner_weapon_inspection_r1.blend`.
-Author preview review pending; no sprites, runtime edits or installation.
+Fidget motion accepted; no sprites, runtime edits or installation.
 
 ## Motion
 
