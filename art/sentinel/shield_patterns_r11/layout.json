@@ -1,0 +1,54 @@
+{
+  "tetragrammatic_cross": {
+    "width_radius_units": 0.14865738292496622,
+    "quadrant_center_radius_units": 0.4766979292691058,
+    "axis_boundary_gap_residual": 1.1102230246251565e-16,
+    "glyphs": [
+      {
+        "center": [
+          -0.4766979292691058,
+          0.4766979292691058
+        ],
+        "uniform_scale": 3.584229390681003,
+        "polygons": 248
+      },
+      {
+        "center": [
+          0.4766979292691058,
+          0.4766979292691058
+        ],
+        "uniform_scale": 3.584229390681003,
+        "polygons": 251
+      },
+      {
+        "center": [
+          -0.4766979292691058,
+          -0.4766979292691058
+        ],
+        "uniform_scale": 3.584229390681003,
+        "polygons": 248
+      },
+      {
+        "center": [
+          0.4766979292691058,
+          -0.4766979292691058
+        ],
+        "uniform_scale": 3.584229390681003,
+        "polygons": 250
+      }
+    ]
+  },
+  "four_discs_cross": {
+    "width_radius_units": 0.3010752688172043,
+    "quadrant_center_radius_units": 0.5064140416881856,
+    "disc_radius_radius_units": 0.21075268817204298,
+    "axis_boundary_gap_residual": 0.0
+  },
+  "source_sha256": {
+    "art/hoplite/shield_icon_candidate/patterns.json": "837f284e31dc115f52ac369f3214149069522a9f24f994b8dccc8e0ee51f3fcb",
+    "art/hoplite/shield_icon_candidate/patterns_round1/prepare.py": "43e7eb6ab38b31dc505eab85a7e3e42607bd561b6a6bcea66056431dce84773f",
+    "art/hoplite/shield_icon_candidate/patterns_round3/tetragrammatic_cross.svg": "c56b55e64165d06cd43cf11010109a6414ae7c00b7a14c61fea9b86e72a681d0",
+    "art/hoplite/shield_icon_candidate/patterns_round3/prepare.py": "43e58069a3b5fbf0fb47ac532bf75b8fbe488c7e4d1675918399950cd3ff3f80",
+    "art/hoplite/shield_icon_candidate/star_pattern_round2/prepare.py": "e4705db14e63a42017ce5708f47623a78da0166138b61f4d5a36e1562314ad93"
+  }
+}

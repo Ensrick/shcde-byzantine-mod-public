@@ -1,0 +1,191 @@
+{
+  "date": "2026-10-02",
+  "request": "Adapt all six Hoplite patterns to the accepted Sentinel round shield; author decides exceptions after labeled preview.",
+  "baseline_acceptance": {
+    "candidate": "../no_boss_r10/Sentinel_No_Boss_R10.blend",
+    "words": "Good",
+    "scope": "Boss removal / filled face only"
+  },
+  "patterns": [
+    {
+      "key": "chi_rho",
+      "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\no_boss_r10\\Sentinel_No_Boss_R10.blend",
+      "baseline_sha256": "78a6e4b95642d48ae519bd94e1667a0b503f2214ea8491e45a622698ab0d4044",
+      "candidate_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "pattern_material": "Sentinel_Shield_Pattern_R11",
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "painted_faces": 178,
+      "status": "All six round pattern adaptations shown for author exclusions; no pattern approved/excluded yet. Static material variants only; no motion, sprite or runtime integration.",
+      "number": 1,
+      "author_status": "pending",
+      "excluded": false,
+      "audit_sha256": "35a231eb9b33b9748d8b3cc800d8914012ddf1204a6b06e18c35004d0f7222ba",
+      "review_input_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "rendered_previews": {
+        "blue_close.png": "480e90f07671bb98125666182b61e781a174cee91ed85344e2fcd12fd1e1a34a",
+        "blue_full.png": "d30ff6436046c6afadb3e5a9b76bdffb22443af64bdeb6fc192eadfda6119e74",
+        "blue_side.png": "bf54da991171594a508d3a4f4c0ca97ec500ac37986064b0d4cd2be7b1d95c7b",
+        "blue_threequarter.png": "996cc68e360838e6b244912c4d4e52b8b58542edd929fb14ab8ceb9fd7ac0502",
+        "red_close.png": "ad2c74ac6d24edce6bda706cb33e41876607b61c502902ae025f1b39de56c3cc",
+        "red_full.png": "663b190343f61b1b00c52980c4fc27b8eec21e1b127aef54dfc13a08c0a35add",
+        "red_side.png": "25477bc86eae89bab58d3fbfbabc9414faff1fd6bd9a3739e0dc745b33b054eb",
+        "red_threequarter.png": "78829f75a10afaa142593181679991b273df44558a2b461853b9aa39bc008b46"
+      }
+    },
+    {
+      "key": "flower_border",
+      "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\no_boss_r10\\Sentinel_No_Boss_R10.blend",
+      "baseline_sha256": "78a6e4b95642d48ae519bd94e1667a0b503f2214ea8491e45a622698ab0d4044",
+      "candidate_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+      "pattern_material": "Sentinel_Shield_Pattern_R11",
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "painted_faces": 178,
+      "status": "All six round pattern adaptations shown for author exclusions; no pattern approved/excluded yet. Static material variants only; no motion, sprite or runtime integration.",
+      "number": 2,
+      "author_status": "pending",
+      "excluded": false,
+      "audit_sha256": "42900db04cab7dbffefd445386f371e2e0dbe8544c781467f15071a5487228ef",
+      "review_input_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+      "rendered_previews": {
+        "blue_close.png": "66444e4b2f92ba5a0d54a5cc2bdb66eab35f13de7aa91f925db4755c6e57e416",
+        "blue_full.png": "dce8c537cb2e318a1337e16285ada3d54b174e3c0fbf12791754cb50f2ea76f8",
+        "blue_side.png": "f7e71e62f24c38c4f526672cea4e890655cb2fa936c8c0a795ab30e454331741",
+        "blue_threequarter.png": "04bb570116d6f5f0b8f9a0855da10fd3975136705cf2dc1fee3c33af88c53b9d",
+        "red_close.png": "0dfa73f8adcb9d76c16a3b49dcb48dba4be77002f96516a4bce8449936870914",
+        "red_full.png": "7bb4d32716d8ad995f76326f7c22ec95798d562306926e81ce8bc5cdbcb945c9",
+        "red_side.png": "43a9cd8dceee13091279eab595e3dd89c4bc443d96d37835b56840670681c3b1",
+        "red_threequarter.png": "32624f476d309f7e82067e6f3e9340df36afdbfaaef964a8d3f098ca0356847e"
+      }
+    },
+    {
+      "key": "crescent_star",
+      "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\no_boss_r10\\Sentinel_No_Boss_R10.blend",
+      "baseline_sha256": "78a6e4b95642d48ae519bd94e1667a0b503f2214ea8491e45a622698ab0d4044",
+      "candidate_sha256": "539ec58bc312b49bcef29491ee925a4bda35c36a728ad1d6b7bae2ed6ddad6a7",
+      "pattern_material": "Sentinel_Shield_Pattern_R11",
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "painted_faces": 178,
+      "status": "All six round pattern adaptations shown for author exclusions; no pattern approved/excluded yet. Static material variants only; no motion, sprite or runtime integration.",
+      "number": 3,
+      "author_status": "pending",
+      "excluded": false,
+      "audit_sha256": "42900db04cab7dbffefd445386f371e2e0dbe8544c781467f15071a5487228ef",
+      "review_input_sha256": "539ec58bc312b49bcef29491ee925a4bda35c36a728ad1d6b7bae2ed6ddad6a7",
+      "rendered_previews": {
+        "blue_close.png": "10c4839e63a3d35fc7d0bbfa666a019f1920ebc53b5732826c484e1bc7727c70",
+        "blue_full.png": "ab20f41ffb22379ead3b1eca1f2a33d3f132a31deea4e7d755f51e3ac365c34c",
+        "blue_side.png": "dabe764c63fde172d6c756791828f35b197775449ac32ff6eae6170d13e580dd",
+        "blue_threequarter.png": "aaeb758a72c892ffffd5b54de6fbb53101724465b39ac413cbb4a9f6cc7d72bb",
+        "red_close.png": "3e08b2fdfbe3dc375c53a67ed583b44957305614bb676558343813a025b65790",
+        "red_full.png": "195d7b5e4046db765a018ffcaa1718299e961ac9f1535396c37fc6bfd617eba2",
+        "red_side.png": "f5286cecce5238d7618b6c789bc4acca9c77686c1adfc3e19a2c5f6c8a53ac90",
+        "red_threequarter.png": "59fd5a30f08188214b8182063aa8ad01d6948a3b2c6e6f75aa0ed6247630894f"
+      }
+    },
+    {
+      "key": "tetragrammatic_cross",
+      "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\no_boss_r10\\Sentinel_No_Boss_R10.blend",
+      "baseline_sha256": "78a6e4b95642d48ae519bd94e1667a0b503f2214ea8491e45a622698ab0d4044",
+      "candidate_sha256": "ff8bc04936b8ed63402621f30aae975640ebbd754084332f0a4e2f27c24317f5",
+      "pattern_material": "Sentinel_Shield_Pattern_R11",
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "painted_faces": 178,
+      "status": "All six round pattern adaptations shown for author exclusions; no pattern approved/excluded yet. Static material variants only; no motion, sprite or runtime integration.",
+      "number": 4,
+      "author_status": "pending",
+      "excluded": false,
+      "audit_sha256": "42900db04cab7dbffefd445386f371e2e0dbe8544c781467f15071a5487228ef",
+      "review_input_sha256": "ff8bc04936b8ed63402621f30aae975640ebbd754084332f0a4e2f27c24317f5",
+      "rendered_previews": {
+        "blue_close.png": "42983aeb95afe0e16ca44af341bc0b5665c7472ee09c9feec35067d1ab8199e7",
+        "blue_full.png": "79197c30a3b8cb1bf8e59946178afeb14d80a19c18d95b4cf5149e686bb98ac7",
+        "blue_side.png": "0c3625af94c8dfc0e541004b0e7c274628b88155f07d4f1a0c4032a62dfdf9b9",
+        "blue_threequarter.png": "89113a1a22ce35688808338d09698f00d8c67cac2bf1b8a17c93f17b8f1dfc82",
+        "red_close.png": "634fa417faecbec288f5d2284ba55bc89799da400bb2cd78548a437389e12cac",
+        "red_full.png": "2e9d058341d309ba89c7c4ca98dd5d057f8a7f55d559c373cb3cb2d3aa560249",
+        "red_side.png": "e12b5dcfc9b8b7a576baf5b9a167c4f5e8a6a59d4292b411c0eabee72fc85ef1",
+        "red_threequarter.png": "64fdaf8545c894cbfc20a2f22f174ba0be0271c1fd3495798c7c43630c7f0eaf"
+      }
+    },
+    {
+      "key": "four_discs_cross",
+      "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\no_boss_r10\\Sentinel_No_Boss_R10.blend",
+      "baseline_sha256": "78a6e4b95642d48ae519bd94e1667a0b503f2214ea8491e45a622698ab0d4044",
+      "candidate_sha256": "17c4218f9f231b42e1221f7605a821e2bcfa6d323897ccaff5f639e5522989e7",
+      "pattern_material": "Sentinel_Shield_Pattern_R11",
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "painted_faces": 178,
+      "status": "All six round pattern adaptations shown for author exclusions; no pattern approved/excluded yet. Static material variants only; no motion, sprite or runtime integration.",
+      "number": 5,
+      "author_status": "pending",
+      "excluded": false,
+      "audit_sha256": "42900db04cab7dbffefd445386f371e2e0dbe8544c781467f15071a5487228ef",
+      "review_input_sha256": "17c4218f9f231b42e1221f7605a821e2bcfa6d323897ccaff5f639e5522989e7",
+      "rendered_previews": {
+        "blue_close.png": "e029951581e66b966d1fa152a54fbe2ccdd917dd2d0176ef889a87e71326b0c4",
+        "blue_full.png": "328e3aface0d16aa8ab243558da5cf893f449c163841a974703b484acb82b7f6",
+        "blue_side.png": "debd8d14311b832f26f625963ee27b1cd3917e47d6bea3ccbb415c4fc9ca6745",
+        "blue_threequarter.png": "9463b472a49022f979bd191e8f1ecb91fbed81952781ca158ab1b6bb07ff241c",
+        "red_close.png": "c676e876c42138805f130428f44156eb5c557c0ddb1be3ab214e2591ba902298",
+        "red_full.png": "75d463308e5cabd7517958bcd13ba2dfb262af977b26bd6e50f85764018f5fb9",
+        "red_side.png": "2b975b0e4814f1bb9e709ff04ab1fe0f7b63c06a83150ba37be192215a8b1b04",
+        "red_threequarter.png": "c3e9255db74b747a5c6dd64734e89a5373e9a1be13d51552942821742db45c90"
+      }
+    },
+    {
+      "key": "scalloped_star",
+      "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\no_boss_r10\\Sentinel_No_Boss_R10.blend",
+      "baseline_sha256": "78a6e4b95642d48ae519bd94e1667a0b503f2214ea8491e45a622698ab0d4044",
+      "candidate_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "pattern_material": "Sentinel_Shield_Pattern_R11",
+      "pattern_uv": "Sentinel_Round_Pattern_R11",
+      "painted_faces": 178,
+      "status": "All six round pattern adaptations shown for author exclusions; no pattern approved/excluded yet. Static material variants only; no motion, sprite or runtime integration.",
+      "number": 6,
+      "author_status": "pending",
+      "excluded": false,
+      "audit_sha256": "935088dabb314788a7388341b74ada0047c2058ef41adc973320c47fcc82517d",
+      "review_input_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "rendered_previews": {
+        "blue_close.png": "b71bf1c99bae53d18e862055194f23014c108e44bf295cfd667d8b5940954dd6",
+        "blue_full.png": "1980926ad1fe541f9634b93a6d2e67c3db9ae1fd1454918ff2058d3bd01c0e88",
+        "blue_side.png": "1d907247a70c1817014cf0e0dffbc02f51be115cf8db2a1cdb07ab00526b3d27",
+        "blue_threequarter.png": "feabc2ecaab98d19bb366af9d21e5ffcf0611c1d388e0ec194454744f7adae43",
+        "red_close.png": "6ba82b30de9b6210f30406952e8c7880b7487b16fa784f6f605cbc98856e1899",
+        "red_full.png": "6c239ab6d137bb2d0cbe4ef50f2a52b033dfdaa91ac4e1471ab0be757ae456f5",
+        "red_side.png": "8ad8818da8db08a43b78d725fa725e510f9f4103fd431be5f1bae0fcee42e137",
+        "red_threequarter.png": "f9eb82628a0f8845ff665a03a5b6774d01901b4ae01397cd714b2f31faea52e9"
+      }
+    }
+  ],
+  "source_sha256": {
+    "art/hoplite/shield_icon_candidate/patterns.json": "837f284e31dc115f52ac369f3214149069522a9f24f994b8dccc8e0ee51f3fcb",
+    "art/hoplite/shield_icon_candidate/patterns_round1/prepare.py": "43e7eb6ab38b31dc505eab85a7e3e42607bd561b6a6bcea66056431dce84773f",
+    "art/hoplite/shield_icon_candidate/patterns_round3/tetragrammatic_cross.svg": "c56b55e64165d06cd43cf11010109a6414ae7c00b7a14c61fea9b86e72a681d0",
+    "art/hoplite/shield_icon_candidate/patterns_round3/prepare.py": "43e58069a3b5fbf0fb47ac532bf75b8fbe488c7e4d1675918399950cd3ff3f80",
+    "art/hoplite/shield_icon_candidate/star_pattern_round2/prepare.py": "e4705db14e63a42017ce5708f47623a78da0166138b61f4d5a36e1562314ad93",
+    "C:/Users/danjo/Downloads/Red_Chi_Rho_sign.png": "63f4ea3c9e1feddef0315feb1872fc732e7ce511e23697b4cd3e25061771ffa1"
+  },
+  "artwork_sha256": {
+    "artwork/crescent_star.json": "56686596748f18788edcdaebc791d9fa50c99375ed7a8afc4c5cbb6bddd9a25e",
+    "artwork/crescent_star.png": "c8aa3fb7821a9556722fa346524a6dac6e091cddc0f045a7b3a25f03aab22fe3",
+    "artwork/flower_border.json": "e8a080223498cf7209c4cd4213875bd4bab5b3d89558f0c17935e987373218ef",
+    "artwork/flower_border.png": "afbcd21b070fb5d94bf80a819250d669e1830fa9a57902312d4f48aa98d40274",
+    "artwork/four_discs_cross.json": "1d0f82005d5eac01ae82f797f1455bef96462e355692f115fb2fb59b751013cb",
+    "artwork/four_discs_cross.png": "255787bf603d1d6468daf6a1ce29fc02e5a02474272b30b2cd124078b8103b24",
+    "artwork/scalloped_star.json": "05b5d2e2b08bd70cdbeed778fb837ecebae57dd44c451d5a822bdb3228a2ed56",
+    "artwork/scalloped_star.png": "0c227356f5aa15714b1aac286d21bd2cb9156eb4f3f6793de544debe588a97fb",
+    "artwork/scalloped_star_tone.png": "09becb55ca737a4bfefdb5c86e7107fbe95595ea32d114ed350980fbaf9d762f",
+    "artwork/tetragrammatic_cross.json": "15843cdb7735b9e80e2529ea01d0373af1d20934b6fd4db68b9a357c6a30609d",
+    "artwork/tetragrammatic_cross.png": "e0dbb8490b0fa9b7182dbfd26097b219feb7340f5101f572fc60b93f2eb897fa"
+  },
+  "adapter_sha256": {
+    "pattern_common.py": "01bbff86effd22ba10aadab2f99982b5f027701812dc369698fe3eaefb6aaa1c",
+    "review.py": "29aa705b40030da286e4a6866d4e07b20fffaaf7fa562fb7166fe630114658fa",
+    "build.py": "a37ec3791d2b92ded5f226d171c2a915acfeab95c782438e1bc8aa1cc22839c5"
+  },
+  "excluded_patterns": [],
+  "chosen_patterns": null,
+  "selection_status": "Pending author choice; all six available, plain accepted baseline retained.",
+  "coverage": "Saved scene comparisons plus static red/blue atlas-path close/full/side/three-quarter proof. No motion, sprite, installation or randomizer changes."
+}
