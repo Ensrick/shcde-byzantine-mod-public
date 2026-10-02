@@ -495,3 +495,12 @@ horse and textured rider, original fist-local poses, stowed bow and forearm shie
 18 phases at the static carrier's 1.8-second cadence. Author review pending;
 no sprite export, runtime change or deployment. Checks/limits and reproduction:
 art/border_rider/review/melee_lance_r39/README.md.
+
+## Hoplite ladder motion correction - 2026-10-02
+
+The author confirms climbing works in game and requests a pose fitting a ladder
+leaning about 30 degrees, no brief standing/climbing flicker between cycles, and
+visible upward progress during every climb animation. Author: "he has to ascend
+with each climb animation". Preserve the existing appearance, spear in the right
+hand and shield on the back. Other animation and shield approvals remain valid.
+The new angled motion is to be shown in 3D before its revised sprite export.

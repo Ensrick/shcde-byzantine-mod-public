@@ -105,7 +105,8 @@ Recheck the binary before using any RVA in a later implementation.
    and the shared ladder's per-rung screen offset.
 4. In the existing `SetBodySprite` hook, call stock first, then select the private climb frame
    only for file 40, an exact-tagged Hoplite, **state 104**, and the expected 888-983 slot.
-   Select phase/facing from the requested slot. The state guard is essential because the same
+   Select phase/facing from the coherent live native image under the engine lock;
+   Unity's requested slot can lag behind at entry or rung boundaries. The state guard is essential because the same
    numeric range is the Pikeman's arrow-death art. Preserve colour, clipping, transparency and
    stock behaviour for all ordinary Pikemen. Include state in the renderer binding refresh,
    since a state change can occur without a new image request. On exit, deletion, identity
@@ -164,3 +165,43 @@ The source facts above come from `art/hoplite/CARRIER_PIKEMAN.md`,
 `art/hoplite/CARRIER_ARCHER.md`, `art/hoplite/CARRIER_SKIRMISHER.md`, the installed DLL named
 above, `runtime/preview/src/HoplitePlacement.cs`, `runtime/preview/src/SpriteSwap.cs`, and the
 Script Extender 2.8.0 source in the sibling `ranger-sprite-prototype/vendor/runtime-research`.
+
+## Live climbing / cycle continuity correction — 2026-10-02
+
+The author confirms the Hoplite climbs in game. The preceding live log contains
+the native state-104, connection and private-sprite milestones. Current complaint:
+he climbs in place within each cycle, is too vertical for the leaning ladder, and
+briefly flickers between standing and climbing at cycle boundaries.
+
+Local audit of the fingerprinted DLL's `FUN_18019AB10` establishes one 12-pose
+sequence, eight updates per pose. Its phase tables at RVAs `0x32CB88`/`0x32CBA0`
+are 1–12 for ascent and 12–1 for descent. Height changes by 15 only at the
+96-update rung boundary. The common unit loop calls this shared routine for a
+ladder connection; it does not require two alternating climb actions.
+
+The installed art's `art/hoplite/game_ready_r1/render.py`, `Ladder.__call__`,
+subtracts the pelvis rise from every pose under the mistaken assumption that
+native height supplies continuous ascent. This leaves the body stationary until
+the native rung step. A separate Round 3 review retains the original 0.30 m
+within-cycle motion and applies a rigid 30-degree lean from vertical to the
+equipped figure and preview guide. Camera stays fixed for two consecutive rungs.
+The guide is review-only; no ladder is exported for the game. Native projection
+and pixel-height matching still need alignment work before the revised sprites
+can be claimed game-ready. The installed production export remains untouched.
+
+Two runtime corrections are installed independently: delayed Unity image requests
+use the current native phase while exact live identity/state guards hold; the
+shared update remembers presentation settings before its first call and restores
+those on native exit. Previously, the equality guard could expose carrier art,
+and repeatedly saving group 889 meant exit restored our own climbing settings.
+The previous installed source fails the new delayed-standing regression. The
+current source passes all 96 slots, ascent/descent in eight facings, delayed
+requests at seams and a real five-rung native exit with connection unregistration
+and presentation restoration. Release build has zero warnings/errors; PreviewChecks
+and native binary checks pass. Whole-DLL decompilation compares identically
+outside `HopliteLadderRoute` and assembly informational version.
+
+Receipt: `hoplite_ladder_continuity_fix.json`. Revised 3D art is pending author
+review at `art/hoplite/review/ladder_lean_r3_2026-10-02/`; it is not installed.
+No game was launched during this correction. Post-fix live flicker, projection,
+ladder destruction and interruptions are not yet verified.

@@ -104,14 +104,23 @@ internal static unsafe class Program
                     unit->N000000FE = 16;
                     for (int tick = 0; tick < 96; tick++)
                     {
+                        int previousImage = (int)unit->r_AnimationFrame;
                         Shared(route, manager, 1);
                         int image = (int)unit->r_AnimationFrame;
                         RequireSlot(route, image, slots);
+                        if (previousImage > 0 &&
+                            (!route.TryPrivateSlot(1, 101, previousImage, out int delayedSlot) ||
+                             delayedSlot != image - 889))
+                            throw new Exception("Delayed Unity image lost or reversed the live climb phase");
                     }
                     Require(unit->r_HeightElevation == (direction == 0 ? 15 : 60) && unit->rung == 1,
                         "native rung movement " + (direction == 0 ? "ascends" : "descends") + ", facing " + facing);
                 }
                 Require(slots.Count == 96, "real shared ladder code reaches every private phase/facing slot");
+                Require(route.TryPrivateSlot(1, 101, 1, out int standingRequest) &&
+                    standingRequest == (int)unit->r_AnimationFrame - 889,
+                    "a delayed standing request cannot flash carrier art during native climbing");
+                Console.WriteLine("PASS: delayed Unity requests stay on the live climb phase through all ascent/descent rung seams");
                 unit->r_AIState = 112;
                 Require(!route.TryPrivateSlot(1, 101, (int)unit->r_AnimationFrame, out _), "native fall/death state cannot select private climb art");
                 Require(log.Messages.Any(x => x.Contains("permission granted")) &&
@@ -190,6 +199,19 @@ internal static unsafe class Program
             Marshal.WriteInt16(module + 0x4C559B0 + 2, 3);
             Require(begin(nativeManager, 1) == 1 && unit->r_AIState == 104,
                 "native route enters climb state 104 without forcing that state");
+            unit->r_SpriteAnimationGroup = 1;
+            unit->N000000FE = 16;
+            Marshal.WriteByte(module + 0x4DDD350, 75);
+            Shared(route, nativeManager, 1);
+            Require(route.TryPrivateSlot(1, 101, 1, out int delayedEntry) && delayedEntry == 0,
+                "a delayed standing request resolves to the live native climb frame");
+            int updates = 1;
+            for (; updates < 480 && unit->r_AIState == 104; updates++)
+                Shared(route, nativeManager, 1);
+            Require(updates == 480 && unit->r_AIState != 104 && unit->connectionClass == 0,
+                "native five-rung climb exits and unregisters the ladder");
+            Require(unit->r_SpriteAnimationGroup == 1 && unit->N000000FE == 16,
+                "climb exit restores the settings saved before the first rung");
             // A native stats reset (or save load) puts the type default back to zero.
             unit->r_PathConnectionMode = 0;
             GameTimeManagerAPI.Instance.RaiseTick();
@@ -203,6 +225,7 @@ internal static unsafe class Program
             Marshal.WriteInt32(nativeManager, 4); // upper live ID bound
             Marshal.WriteInt16((IntPtr)unit, 0x30, 1); // selected
             Marshal.WriteInt16((IntPtr)unit, 0x92, 0); // current player
+            Marshal.WriteInt32((IntPtr)unit, 0xD0, 1); // restore ground tile after the full climb exit
             Marshal.WriteInt16(module + 0x50EC690 + 2, 11); // unit ground component
             Marshal.WriteInt16(module + 0x50EC690 + 20, 22); // wall-top component
             Marshal.WriteInt16(module + 0x50EC690 + 22, 11); // adjacent ground component

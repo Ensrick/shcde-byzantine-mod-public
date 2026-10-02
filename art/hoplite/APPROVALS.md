@@ -166,3 +166,27 @@ unchanged. Actual game launch/playback and angled ladder fit remain untested;
 LadderMode remains Off. No separate fall clip is claimed.
 Package, evidence, previews, installation receipt and rollback details:
 `art/hoplite/game_ready_r1/RELEASE.md`.
+
+### Live climbing correction / Round 3 review — 2026-10-02
+
+Author confirms the Hoplite can now climb in game, but requests a leaning ladder
+pose, removal of standing/climbing flicker, and upward movement within every
+cycle. Author: "he has to ascend with each climb animation". Preserve previous
+look, all other animation approvals, spear in the right hand and shield on back.
+
+Native audit finds one 12-pose cycle (reversed on descent), height advanced only
+at each 96-update rung boundary. Installed export removed within-cycle pelvis
+rise. Round 3 rigidly tilts the equipped figure and guide 30 degrees from vertical
+while retaining source rise. Original local limb/finger poses and source files
+are preserved. The fixed-camera two-rung review is at
+`review/ladder_lean_r3_2026-10-02/`; pending author review, not sprite-exported.
+48 game-view poses plus 24 true-side poses checked: maximum deform bone length
+error 0.000000119 m, saved finger quaternions unchanged. Decoded delivered GIF
+phase/seam sheets visually inspected. These limited preservation checks do not
+certify the source motion's anatomy or exact fit to the native ladder.
+
+Runtime delayed-image and climb-exit presentation corrections are installed
+separately, with the new voice bank and all appearance variants preserved.
+Native tests pass the complete five-rung exit and delayed phase requests for
+ascent/descent in all eight directions. Post-fix game flicker, exact native
+ladder projection/height matching and the revised art install remain pending.

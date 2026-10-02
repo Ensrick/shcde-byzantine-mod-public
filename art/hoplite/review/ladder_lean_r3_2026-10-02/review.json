@@ -1,0 +1,65 @@
+{
+  "status": "Pending author review; revised art not exported or installed",
+  "source_model_sha256": "F17D6E84B4CA11E3836CD70D8B1ED469CD8E38CCB559BC8D7493B867CC3BE132",
+  "source_action_sha256": "fc258871d947423245d60f657287e907b7c8f07e8500915bf1e31b779948fb80",
+  "renderer": "Cycles OptiX GPU, 16 samples, atlas lighting, red team tint",
+  "rungs": 2,
+  "pose_duration_ms": 200,
+  "total_duration_ms": 4800,
+  "static_lean_from_vertical_deg": 30,
+  "source_rise_per_rung_m": 0.3,
+  "deform_length_max_error_m": 1.1826206142151463e-07,
+  "original_fingers_preserved": true,
+  "checks": "48 game-angle poses and 24 true-side poses; local joint transforms preserved by whole-rig rigid tilt",
+  "limitations": "Native ladder projection/height scale, descent and destruction require separate game alignment verification. Preview loops restart after two rungs.",
+  "outputs": {
+    "hoplite_ladder_30deg_game.gif": {
+      "sha256": "d41768eb18bdc8c3be4e085b06164d7770596b94f65c8d79942ac093898eda3d",
+      "bytes": 484433
+    },
+    "hoplite_ladder_30deg_game_all_phases.png": {
+      "sha256": "8551c28c91210f001b6c2e20ca17a2183c4ec7881bdcdb6978b4ce16527e7020",
+      "bytes": 252328
+    },
+    "hoplite_ladder_30deg_game_proof.png": {
+      "sha256": "b2c7cf03ff278005e6f2cdf65d4267e0c7079590bd76a5566f4f49999e185c9b",
+      "bytes": 251929
+    },
+    "hoplite_ladder_30deg_quarter.gif": {
+      "sha256": "052d3baf06cf9ae7462a055079f5dbe9336dbe60a88dddcc8387f540c1ec7eb1",
+      "bytes": 496016
+    },
+    "hoplite_ladder_30deg_quarter_all_phases.png": {
+      "sha256": "72a18938c980bdae119a544db96024156aa940eb9009302fdec554e4b9abd06a",
+      "bytes": 271799
+    },
+    "hoplite_ladder_30deg_quarter_proof.png": {
+      "sha256": "176e423a3267880a2376338cfad12ed2e37283e93e1ef77f07476e07fc889be4",
+      "bytes": 258025
+    },
+    "hoplite_ladder_30deg_side.gif": {
+      "sha256": "e7ce0124ef8ca4af957566c72e287c45c1e37c44b5b2ac342151fcd79c576611",
+      "bytes": 838042
+    },
+    "hoplite_ladder_30deg_side_all_phases.png": {
+      "sha256": "deda925c9354a7cf4a243cb296ad3c751603d2f5ddf04342abb0d75ed31a8745",
+      "bytes": 565665
+    },
+    "hoplite_ladder_30deg_side_proof.png": {
+      "sha256": "9950143617ae5f6054eaa9906ed03f21da5124aeb41c7c6c509bcd67b788cd83",
+      "bytes": 546906
+    },
+    "hoplite_ladder_before_after.gif": {
+      "sha256": "628af8f1c51efce768ccd5be4cb7bc4826df88793a99bfdca4a2839b68c2a1cf",
+      "bytes": 967089
+    },
+    "hoplite_ladder_before_after_all_phases.png": {
+      "sha256": "1ae1f481e369ac0f08ed6f29d372c99c0ca2ab237cec1fac0b0b7a13fdd78b6f",
+      "bytes": 497517
+    },
+    "hoplite_ladder_before_after_proof.png": {
+      "sha256": "f94ae27a1ca8764dbc61cf78165f1967a02114dbc84d86bae8498a1ee5cbbfb4",
+      "bytes": 470076
+    }
+  }
+}

@@ -61,7 +61,13 @@ namespace ByzantinePreview
         private readonly HashSet<uint> visualLogged = new HashSet<uint>();
         private readonly HashSet<uint> pathModeLogged = new HashSet<uint>();
         private readonly Dictionary<int, uint> changedPathModes = new Dictionary<int, uint>();
+        private readonly Dictionary<int, ClimbPresentation> climbPresentation = new Dictionary<int, ClimbPresentation>();
         private bool tickSubscribed;
+
+        private struct ClimbPresentation
+        {
+            internal uint Global, Group, Mode;
+        }
 
         internal HopliteLadderRoute(ManualLogSource log, HoplitePlacement hoplites)
         {
@@ -121,22 +127,27 @@ namespace ByzantinePreview
         internal bool TryPrivateSlot(int unitId, int expectedGlobal, int image, out int privateSlot)
         {
             privateSlot = -1;
-            int stockSlot = image - 1;
-            if (!Enabled || !HopliteLadderSequence.TrySlot(stockSlot, true, false, out int mappedSlot) ||
-                unitId <= 0 || expectedGlobal <= 0) return false;
+            if (!Enabled || image <= 0 || unitId <= 0 || expectedGlobal <= 0) return false;
             bool entered = false;
             try
             {
                 Monitor.TryEnter(engineLock, ref entered);
                 if (!entered || !GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
-                    unit->r_AIState != LadderState || unit->r_AnimationFrame != (uint)image ||
+                    unit->r_AIState != LadderState ||
                     unit->r_SelectedConnectionRecordId == 0 ||
                     unit->r_SelectedConnectionRecordGlobalId == 0 ||
                     unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
                     unit->r_AliveState != AliveState.IsAlive) return false;
                 hoplites.ReadIdentity(unitId, out int liveGlobal, out bool tagged);
                 if (!tagged || liveGlobal != expectedGlobal) return false;
+                // Unity can still be painting the preceding native image after the
+                // engine has advanced the phase (especially 12 -> 1 at a rung).
+                // Rejecting that delayed request briefly restores carrier art.
+                // Use the coherent live climb image under the engine lock; state
+                // and exact identity still exclude Pikeman arrow-death frames.
+                if (!HopliteLadderSequence.TrySlot((int)unit->r_AnimationFrame - 1,
+                    true, false, out int mappedSlot)) return false;
                 privateSlot = mappedSlot;
                 LogOnce(visualLogged, unit, unitId, "private sprite selected");
                 return true;
@@ -199,8 +210,16 @@ namespace ByzantinePreview
                 }
                 LogOnce(climbLogged, unit, unitId, "native climb reached");
                 uint global = unit->r_GlobalId;
-                uint previousGroup = unit->r_SpriteAnimationGroup;
-                uint previousMode = unit->N000000FE; // Native +0x2C sprite mode, 0 = state-owned image.
+                // Capture before the FIRST climb update. Capturing each tick just
+                // saves our own ladder group again, so the final exit restores
+                // ladder presentation instead of the pre-climb carrier settings.
+                if (!climbPresentation.TryGetValue(unitId, out ClimbPresentation previous) ||
+                    previous.Global != global)
+                {
+                    previous = new ClimbPresentation { Global = global,
+                        Group = unit->r_SpriteAnimationGroup, Mode = unit->N000000FE };
+                    climbPresentation[unitId] = previous;
+                }
                 unit->r_SpriteAnimationGroup = LadderGroup;
                 unit->N000000FE = 0;
                 try
@@ -216,8 +235,9 @@ namespace ByzantinePreview
                         unit->r_AIState != LadderState)
                     {
                         if (unit->r_SpriteAnimationGroup == LadderGroup)
-                            unit->r_SpriteAnimationGroup = previousGroup;
-                        if (unit->N000000FE == 0) unit->N000000FE = previousMode;
+                            unit->r_SpriteAnimationGroup = previous.Group;
+                        if (unit->N000000FE == 0) unit->N000000FE = previous.Mode;
+                        climbPresentation.Remove(unitId);
                     }
                 }
             }
@@ -378,6 +398,7 @@ namespace ByzantinePreview
                     if (tagged && global == saved.Value) unit->r_PathConnectionMode = 0;
                 }
                 changedPathModes.Clear();
+                climbPresentation.Clear();
             }
             bool permissionReleased = permissionHook == null, sharedReleased = sharedHook == null;
             try { permissionHook?.Dispose(); permissionReleased = true; }

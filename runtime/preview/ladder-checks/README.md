@@ -31,6 +31,20 @@ and preservation of an explicit nonzero mode. It verifies
 height changes and selection of all 96 private climb slots. It also verifies
 that Enabled mode logs permission, native climb entry and private sprite selection.
 
+The 2026-10-02 continuity regression also runs a complete five-rung ascent (480
+native updates), exit and connection unregistration. It verifies that the initial
+sprite group/mode are restored, rather than settings overwritten by our own hook
+on later ticks. Delayed Unity requests for standing or the preceding climb phase
+must resolve to the coherent live native climb phase, including 12-to-1 ascent
+and reverse descent boundaries in all eight facings. State/identity/death guards
+still exclude native Pikeman death art. Restore the fixture's ground tile after
+the full climb before testing the independent wall-approach helper.
+
+Source from commit `b74471a`, saved as
+`../backups/ladder-loop-research/HopliteLadderRoute-before.cs`, fails the new
+delayed-standing regression. The current source passes. Before/after output is
+retained with the DLL-only installation backup in `hoplite_ladder_continuity_fix.json`.
+
 To demonstrate the regression, supply the old source with
 `-p:RouteSource=../backups/ladder-research/HopliteLadderRoute-before.cs`.
 The original pre-fix source fails the first permission assertion despite its
@@ -40,6 +54,6 @@ passes both. Save either historical source under the ignored backups directory
 and use `RouteSource` to reproduce its failure.
 
 This fixture does not assert the complete live cursor/order dispatch, wall ownership
-rules, a full map's micro pathfinding, wall-top exit, ladder destruction or visual
+rules, a full map's micro pathfinding, live wall-top exit, ladder destruction or visual
 alignment. Its synthetic graph establishes the missing macro filter and the native
 permission/connection/climb/renderer boundaries without another game launch.

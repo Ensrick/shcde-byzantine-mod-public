@@ -1,0 +1,21 @@
+{
+  "schema": "hoplite_ladder_continuity_fix/1",
+  "at": "2026-10-02T00:48:37-05:00",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\backups\\20261002-004836-hoplite-ladder-continuity",
+  "previousDllSha256": "D42F9A1EE2D65A0C2705EDF5F6E3D875B78172A76BF2225E3522BAB644B5D46F",
+  "dllSha256": "C83756C1B6F219B117FEC97A1D5959F9EF3411FF375B84D0980A4985D6FF8AA2",
+  "sourceSha256": "3A27F1AECAE10C3F75DACE7AA8F04A355A97B4653067AAE321BDB575A0CB62DF",
+  "changes": "Use coherent live phase for delayed Unity requests; restore initial group/mode after complete native climb.",
+  "nativeChecks": "Previous installed source fails delayed-standing regression; current source passes real inline hooks, five-rung exit, all 96 slots, ascent/descent eight facings, delayed requests at seams, exact identity guards, wall approach and stock denial.",
+  "build": "Release zero warnings/errors; PreviewChecks and native binary checks passed.",
+  "unrelatedPluginCodeUnchanged": true,
+  "retainedInstalledFiles": 436,
+  "otherPluginConfigFilesVerified": 1405,
+  "configSha256": "C923545D570976E5E5A835D30B9985C79F957D2A33FBC3C7F7A74F7B10DCA970",
+  "configChanged": false,
+  "spritesChanged": false,
+  "audioChanged": false,
+  "gameLaunched": false,
+  "liveVerification": "User confirmed climbing before this update; post-fix flicker not yet checked in game.",
+  "artCandidate": "art/hoplite/review/ladder_lean_r3_2026-10-02; 30-degree tilt and within-cycle rise await author review and sprite export."
+}
