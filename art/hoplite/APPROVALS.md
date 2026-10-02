@@ -152,3 +152,17 @@ inspected and preview delivered before resuming export as instructed. This is
 explicit authorization to continue; separate post-preview approval is not claimed.
 Sources: shield_icon_candidate/patterns_round3/; review/shield_cross_round3_2026-10-01/.
 All other look, shield and animation approvals remain in force.
+
+### Complete sprite package installed - 2026-10-01
+
+All fourteen shield/beard appearances are exported: 29,540 frames, 84 tracks.
+The requested R3 crosses were previewed before export; earlier approvals remain
+recorded above. Every atlas PNG decoded, all slots/pivots and masks passed, and
+pixel round-trip/page/table hashes passed. The runtime checked the complete
+package with the current shared mod assets and built with zero warnings/errors.
+The Hoplite update is installed with stable saved-ID appearances and the accepted
+run playback. Other units, configuration, speech and custom spear impacts compare
+unchanged. Actual game launch/playback and angled ladder fit remain untested;
+LadderMode remains Off. No separate fall clip is claimed.
+Package, evidence, previews, installation receipt and rollback details:
+`art/hoplite/game_ready_r1/RELEASE.md`.

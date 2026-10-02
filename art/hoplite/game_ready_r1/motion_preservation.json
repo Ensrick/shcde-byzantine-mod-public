@@ -1,0 +1,44 @@
+{
+  "schema": "hoplite_motion_preservation/1",
+  "audit_finding": "Full B4 clips differ beyond phase 4; initial full-B4 export superseded.",
+  "delivered_recipe": "B3 poses at phases 1,2,3,5,6,7,8; B4 pose at phase 4 only, for all three melee heights.",
+  "source_differences": {
+    "melee": {
+      "changed_phases": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "changed_field_count": 53
+    },
+    "melee_up": {
+      "changed_phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "changed_field_count": 83
+    },
+    "melee_down": {
+      "changed_phases": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "changed_field_count": 93
+    }
+  },
+  "source_files_modified": false
+}

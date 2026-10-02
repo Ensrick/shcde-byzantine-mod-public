@@ -1,0 +1,8 @@
+{
+  "schema": "hoplite_installer_fixture_checks/1",
+  "fixture": "Isolated fake game; fourteen directories duplicate two valid atlas sets for installer coverage only. Not delivery art.",
+  "dry_run": "passed without writes",
+  "install": "complete 14-appearance unit folder and DLL replaced; non-Hoplite files preserved",
+  "rollback": "previous DLL, unit folder and receipt restored byte-identically; other-unit/audio/config sentinels unchanged",
+  "game_folder_touched": false
+}

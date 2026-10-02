@@ -817,6 +817,7 @@ internal static class Program
                 .ToDictionary(x => Path.GetRelativePath(unitDir, x), Sha, StringComparer.OrdinalIgnoreCase);
             Report(actual.Count == inventory.Count && actual.All(x => inventory.TryGetValue(x.Key, out string h) &&
                 h.Equals(x.Value, StringComparison.OrdinalIgnoreCase)), "Hoplite complete asset inventory matches SHA-256");
+            Console.WriteLine("Hoplite assets SHA256: " + Sha(Path.Combine(unitDir, "assets.sha256")));
             string[] names = { "body_pikeman", "body_pikeman_alert", "body_pikeman_rest", "body_pikeman_dig", "body_pikeman_run", "body_pikeman_ladder" };
             foreach (string appearance in expected)
             {
