@@ -1,0 +1,1067 @@
+[
+  {
+    "id": "H1",
+    "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\model.dae",
+    "meshes": [
+      {
+        "name": "clean1",
+        "vertices": 3342,
+        "materials": [
+          "default_material"
+        ]
+      },
+      {
+        "name": "clean1.001",
+        "vertices": 2268,
+        "materials": [
+          "plume"
+        ]
+      }
+    ],
+    "texture_relinks": [
+      {
+        "material": "default_material",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\default_material_albedo.jpg"
+      },
+      {
+        "material": "default_material",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\default_material_metallic.jpg"
+      },
+      {
+        "material": "default_material",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\default_material_roughness.jpg"
+      },
+      {
+        "material": "default_material",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\default_material_normal.png"
+      },
+      {
+        "material": "plume",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\plume_albedo.jpg"
+      },
+      {
+        "material": "plume",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\plume_metallic.jpg"
+      },
+      {
+        "material": "plume",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\plume_roughness.jpg"
+      },
+      {
+        "material": "plume",
+        "map": "Alpha",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\plume_opacity.jpg"
+      },
+      {
+        "material": "plume",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\01_procedural-helmet-test-10\\source\\model\\model\\textures\\plume_normal.png"
+      }
+    ],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "H1",
+        "objects": [
+          "clean1",
+          "clean1.001"
+        ],
+        "native_bounds": [
+          [
+            -0.0018547199433669448,
+            -0.0015352200716733932,
+            -0.0018881902797147632
+          ],
+          [
+            0.0018545999191701412,
+            0.0024756002239882946,
+            0.004616509657353163
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H3",
+    "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\03_medieval-russian-helmet\\source\\helmet\\helmet.fbx",
+    "meshes": [
+      {
+        "name": "Sphere.003",
+        "vertices": 148357,
+        "materials": [
+          "Mat"
+        ]
+      }
+    ],
+    "texture_relinks": [
+      {
+        "material": "Mat",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\03_medieval-russian-helmet\\textures\\helmet_Mat_BaseColor.png"
+      },
+      {
+        "material": "Mat",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\03_medieval-russian-helmet\\textures\\helmet_Mat_Metallic.png"
+      },
+      {
+        "material": "Mat",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\03_medieval-russian-helmet\\textures\\helmet_Mat_Roughness.png"
+      }
+    ],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "H3",
+        "objects": [
+          "Sphere.003"
+        ],
+        "native_bounds": [
+          [
+            -2.2343180179595947,
+            -0.6323047876358032,
+            -0.0871201604604721
+          ],
+          [
+            -0.9146487712860107,
+            0.6391408443450928,
+            2.2369234561920166
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H6",
+    "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\06_medieval-mace-shield-and-helmet(1)\\source\\Homework15_01.fbx",
+    "meshes": [
+      {
+        "name": "Aventail_Low",
+        "vertices": 354,
+        "materials": [
+          "Helmet_Mat"
+        ]
+      },
+      {
+        "name": "Axis_Low",
+        "vertices": 48,
+        "materials": [
+          "Helmet_Mat"
+        ]
+      },
+      {
+        "name": "Belts_Low",
+        "vertices": 424,
+        "materials": [
+          "Shield_Mat"
+        ]
+      },
+      {
+        "name": "Details_Low",
+        "vertices": 160,
+        "materials": [
+          "Helmet_Mat"
+        ]
+      },
+      {
+        "name": "Diff_Low",
+        "vertices": 921,
+        "materials": [
+          "Shield_Mat"
+        ]
+      },
+      {
+        "name": "Main_Low",
+        "vertices": 360,
+        "materials": [
+          "Shield_Mat"
+        ]
+      },
+      {
+        "name": "MainCone_Low",
+        "vertices": 298,
+        "materials": [
+          "Helmet_Mat"
+        ]
+      },
+      {
+        "name": "Mask_Low",
+        "vertices": 654,
+        "materials": [
+          "Helmet_Mat"
+        ]
+      },
+      {
+        "name": "Metal_Low",
+        "vertices": 586,
+        "materials": [
+          "Mace_Mat"
+        ]
+      },
+      {
+        "name": "Rivets_Low",
+        "vertices": 874,
+        "materials": [
+          "Helmet_Mat"
+        ]
+      },
+      {
+        "name": "Rivets_Low.001",
+        "vertices": 892,
+        "materials": [
+          "Shield_Mat"
+        ]
+      },
+      {
+        "name": "Wood_Low",
+        "vertices": 224,
+        "materials": [
+          "Mace_Mat"
+        ]
+      }
+    ],
+    "texture_relinks": [],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "H6",
+        "objects": [
+          "Aventail_Low",
+          "Axis_Low",
+          "Belts_Low",
+          "Details_Low",
+          "Diff_Low",
+          "Main_Low",
+          "MainCone_Low",
+          "Mask_Low",
+          "Metal_Low",
+          "Rivets_Low",
+          "Rivets_Low.001",
+          "Wood_Low"
+        ],
+        "native_bounds": [
+          [
+            -0.5130475759506226,
+            -0.1714075356721878,
+            -0.5023440718650818
+          ],
+          [
+            0.7376682162284851,
+            0.12802396714687347,
+            0.5023440718650818
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H2",
+    "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\02_helmet\\source\\helmet\\helmet.obj",
+    "meshes": [
+      {
+        "name": "helmet_lp",
+        "vertices": 16307,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.001",
+        "vertices": 144,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.002",
+        "vertices": 362,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.003",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.004",
+        "vertices": 117,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.005",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.006",
+        "vertices": 768,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.007",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.008",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.009",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.010",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.011",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.012",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.013",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.014",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.015",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.016",
+        "vertices": 606,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.018",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.019",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.020",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.021",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.022",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.023",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.024",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.025",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.026",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.027",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.028",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.029",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.030",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.031",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      },
+      {
+        "name": "helmet_lp.032",
+        "vertices": 38,
+        "materials": [
+          "helmet"
+        ]
+      }
+    ],
+    "texture_relinks": [
+      {
+        "image": "helmet_Base_color.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\02_helmet\\textures\\helmet_Base_color.png"
+      },
+      {
+        "image": "helmet_Metallic.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\02_helmet\\textures\\helmet_Metallic.png"
+      },
+      {
+        "image": "helmet_Normal_OpenGL.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\02_helmet\\textures\\helmet_Normal_OpenGL.png"
+      },
+      {
+        "image": "helmet_Opacity.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\02_helmet\\textures\\helmet_Opacity.png"
+      },
+      {
+        "image": "helmet_Roughness.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\02_helmet\\textures\\helmet_Roughness.png"
+      }
+    ],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "H2",
+        "objects": [
+          "helmet_lp",
+          "helmet_lp.001",
+          "helmet_lp.002",
+          "helmet_lp.003",
+          "helmet_lp.004",
+          "helmet_lp.005",
+          "helmet_lp.006",
+          "helmet_lp.007",
+          "helmet_lp.008",
+          "helmet_lp.009",
+          "helmet_lp.010",
+          "helmet_lp.011",
+          "helmet_lp.012",
+          "helmet_lp.013",
+          "helmet_lp.014",
+          "helmet_lp.015",
+          "helmet_lp.016",
+          "helmet_lp.018",
+          "helmet_lp.019",
+          "helmet_lp.020",
+          "helmet_lp.021",
+          "helmet_lp.022",
+          "helmet_lp.023",
+          "helmet_lp.024",
+          "helmet_lp.025",
+          "helmet_lp.026",
+          "helmet_lp.027",
+          "helmet_lp.028",
+          "helmet_lp.029",
+          "helmet_lp.030",
+          "helmet_lp.031",
+          "helmet_lp.032"
+        ],
+        "native_bounds": [
+          [
+            -9.141457557678223,
+            -2.0705394744873047,
+            -7.603238105773926
+          ],
+          [
+            9.141457557678223,
+            11.964703559875488,
+            21.121723175048828
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "S1",
+    "selected_source": "C:\\Users\\danjo\\Downloads\\Medieval+shields.blend",
+    "meshes": [
+      {
+        "name": "Heater shield",
+        "vertices": 688,
+        "materials": [
+          "Shields"
+        ]
+      },
+      {
+        "name": "Round shield",
+        "vertices": 1736,
+        "materials": [
+          "Shields"
+        ]
+      }
+    ],
+    "texture_relinks": [
+      {
+        "image": "Shields1_BaseColor.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S1\\textures\\Shields1_BaseColor.png"
+      },
+      {
+        "image": "Shields_Metallic.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S1\\textures\\Shields_Metallic.png"
+      },
+      {
+        "image": "Shields_Normal.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S1\\textures\\Shields_Normal.png"
+      },
+      {
+        "image": "Shields_Roughness.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S1\\textures\\Shields_Roughness.png"
+      }
+    ],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "S1_pack",
+        "objects": [
+          "Heater shield",
+          "Round shield"
+        ],
+        "native_bounds": [
+          [
+            -0.24881723523139954,
+            -0.1049971878528595,
+            -0.32499998807907104
+          ],
+          [
+            0.9162787795066833,
+            -0.001498121884651482,
+            0.4015527367591858
+          ]
+        ],
+        "independently_normalized": true
+      },
+      {
+        "id": "S1_1",
+        "objects": [
+          "Heater shield"
+        ],
+        "native_bounds": [
+          [
+            0.46627873182296753,
+            -0.0596068874001503,
+            -0.32499998807907104
+          ],
+          [
+            0.9162787795066833,
+            -0.001498121884651482,
+            0.4015527367591858
+          ]
+        ],
+        "independently_normalized": true
+      },
+      {
+        "id": "S1_2",
+        "objects": [
+          "Round shield"
+        ],
+        "native_bounds": [
+          [
+            -0.24881723523139954,
+            -0.1049971878528595,
+            -0.24881727993488312
+          ],
+          [
+            0.24881722033023834,
+            -0.022333115339279175,
+            0.24881716072559357
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "S2",
+    "selected_source": "C:\\Users\\danjo\\Downloads\\VikingShield.fbx",
+    "meshes": [
+      {
+        "name": "VikingShieldHandle",
+        "vertices": 77,
+        "materials": [
+          "M_VikingShield"
+        ]
+      },
+      {
+        "name": "VikingShieldMiddle",
+        "vertices": 219,
+        "materials": [
+          "M_VikingShield"
+        ]
+      },
+      {
+        "name": "VikingShieldWood",
+        "vertices": 178,
+        "materials": [
+          "M_VikingShield"
+        ]
+      },
+      {
+        "name": "VikingShielRIm",
+        "vertices": 195,
+        "materials": [
+          "M_VikingShield"
+        ]
+      }
+    ],
+    "texture_relinks": [
+      {
+        "image": "VikingShield_BaseColor.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_BaseColor.png"
+      },
+      {
+        "image": "VikingShield_Metallic.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_Metallic.png"
+      },
+      {
+        "image": "VikingShield_NormalOpenGL.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_NormalOpenGL.png"
+      },
+      {
+        "image": "VikingShield_Roughness.png",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\S2\\textures\\1k\\Viking_Shield_1_Roughness.png"
+      }
+    ],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "S2",
+        "objects": [
+          "VikingShieldHandle",
+          "VikingShieldMiddle",
+          "VikingShieldWood",
+          "VikingShielRIm"
+        ],
+        "native_bounds": [
+          [
+            -0.42926540970802307,
+            -0.12620817124843597,
+            -0.43746671080589294
+          ],
+          [
+            0.4292632043361664,
+            0.017451904714107513,
+            0.42274120450019836
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H4",
+    "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\04_helmet-mask\\source\\helmet mask\\helmet mask.glb",
+    "meshes": [
+      {
+        "name": "Circle",
+        "vertices": 1348,
+        "materials": [
+          "Material.007"
+        ]
+      },
+      {
+        "name": "Cylinder",
+        "vertices": 525,
+        "materials": [
+          "Material.005"
+        ]
+      },
+      {
+        "name": "Cylinder.001",
+        "vertices": 990,
+        "materials": [
+          "Material.002"
+        ]
+      },
+      {
+        "name": "Lips_Jan 27",
+        "vertices": 20000,
+        "materials": [
+          "Material.008"
+        ]
+      },
+      {
+        "name": "Plane",
+        "vertices": 1503,
+        "materials": [
+          "Material.001"
+        ]
+      },
+      {
+        "name": "Sphere",
+        "vertices": 1614,
+        "materials": [
+          "Material.003"
+        ]
+      },
+      {
+        "name": "Sphere.001",
+        "vertices": 548,
+        "materials": [
+          "Material.004"
+        ]
+      },
+      {
+        "name": "Sphere.002",
+        "vertices": 263,
+        "materials": [
+          "Material.006"
+        ]
+      }
+    ],
+    "texture_relinks": [],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "H4",
+        "objects": [
+          "Circle",
+          "Cylinder",
+          "Cylinder.001",
+          "Lips_Jan 27",
+          "Plane",
+          "Sphere",
+          "Sphere.001",
+          "Sphere.002"
+        ],
+        "native_bounds": [
+          [
+            -1.2437171936035156,
+            -1.1350589990615845,
+            -2.0710432529449463
+          ],
+          [
+            1.2530916929244995,
+            1.1349369287490845,
+            3.3176441192626953
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H5",
+    "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\05_helmet-test\\source\\model\\model\\model.dae",
+    "meshes": [
+      {
+        "name": "Helm_002",
+        "vertices": 652,
+        "materials": [
+          "Material__26"
+        ]
+      }
+    ],
+    "texture_relinks": [
+      {
+        "material": "Material__26",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\05_helmet-test\\source\\model\\model\\textures\\Material _26_albedo.jpg"
+      },
+      {
+        "material": "Material__26",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\05_helmet-test\\source\\model\\model\\textures\\Material _26_metallic.jpg"
+      },
+      {
+        "material": "Material__26",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\05_helmet-test\\source\\model\\model\\textures\\Material _26_roughness.jpg"
+      },
+      {
+        "material": "Material__26",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\05_helmet-test\\source\\model\\model\\textures\\Material _26_normal.jpg"
+      }
+    ],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "H5",
+        "objects": [
+          "Helm_002"
+        ],
+        "native_bounds": [
+          [
+            -0.7312889695167542,
+            -0.8816260695457458,
+            -1.0000001192092896
+          ],
+          [
+            0.7312889695167542,
+            0.881627082824707,
+            1.0000001192092896
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H7",
+    "selected_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\07_early-medieval-nasal-helmet\\source\\SlavicHelmet_AO_LP.fbx",
+    "meshes": [
+      {
+        "name": "LP_Brwi",
+        "vertices": 2059,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Head",
+        "vertices": 1110,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Kolczuga",
+        "vertices": 137577,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Main",
+        "vertices": 1392,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Nity",
+        "vertices": 2545,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Nos",
+        "vertices": 1259,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Paski1",
+        "vertices": 3592,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Paski2",
+        "vertices": 1592,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Paski3",
+        "vertices": 4466,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Paski4",
+        "vertices": 5176,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Pioro",
+        "vertices": 680,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "name": "LP_Policzki",
+        "vertices": 2848,
+        "materials": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    ],
+    "texture_relinks": [
+      {
+        "material": "2",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\07_early-medieval-nasal-helmet\\textures\\2_Base_Color.jpg"
+      },
+      {
+        "material": "2",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\07_early-medieval-nasal-helmet\\textures\\2_Roughness.jpg"
+      },
+      {
+        "material": "1",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\07_early-medieval-nasal-helmet\\textures\\1_Base_Color.jpg"
+      },
+      {
+        "material": "1",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\07_early-medieval-nasal-helmet\\textures\\1_Roughness.jpg"
+      }
+    ],
+    "unresolved_images": [],
+    "views": [
+      {
+        "id": "H7",
+        "objects": [
+          "LP_Brwi",
+          "LP_Head",
+          "LP_Kolczuga",
+          "LP_Main",
+          "LP_Nity",
+          "LP_Nos",
+          "LP_Paski1",
+          "LP_Paski2",
+          "LP_Paski3",
+          "LP_Paski4",
+          "LP_Pioro",
+          "LP_Policzki"
+        ],
+        "native_bounds": [
+          [
+            -0.9491040706634521,
+            -1.121445655822754,
+            -1.5433679819107056
+          ],
+          [
+            0.9494726657867432,
+            1.2519817352294922,
+            1.7808446884155273
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  }
+]
