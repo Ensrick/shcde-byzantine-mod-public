@@ -1,0 +1,486 @@
+[
+  {
+    "id": "S3",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\Shield.blend",
+    "sha256": "8fd7597c00014808b0e85ad27ff8326769235c81c87bbf515600d7fdc7919a6d",
+    "texture_relinks": [],
+    "unresolved_images": [],
+    "changes": [],
+    "views": [
+      {
+        "id": "S3",
+        "objects": [
+          "handle_mount_01_low",
+          "handle_mount_02_low",
+          "handle_winding_low",
+          "shield_center_base_low",
+          "shield_center_low",
+          "shield_rim_low",
+          "shield_wooden_base_low",
+          "wooden_handle_low"
+        ],
+        "native_bounds": [
+          [
+            -0.5602496266365051,
+            -0.10211966931819916,
+            -0.560279905796051
+          ],
+          [
+            0.5603116750717163,
+            0.0766674280166626,
+            0.5602797269821167
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H8",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H8\\source\\ce1e1b4da462445198ff72765a4dabfc\\Character_Enemy.FBX",
+    "sha256": "8bb80c79e0149620e590d1c2d1335e4c53d2c169318fd4c966a5f766578aba01",
+    "texture_relinks": [],
+    "unresolved_images": [],
+    "changes": [
+      {
+        "operation": "isolate supplied helmet-material faces for review only",
+        "material_slot": 4,
+        "faces": 5230
+      }
+    ],
+    "views": [
+      {
+        "id": "H8",
+        "objects": [
+          "Char"
+        ],
+        "native_bounds": [
+          [
+            -0.2972361445426941,
+            -0.3661458492279053,
+            4.343583106994629
+          ],
+          [
+            0.29722097516059875,
+            0.30662065744400024,
+            5.185526371002197
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ],
+    "provided_maps": [
+      "Helmet_Diff.jpeg",
+      "Helmet_Norm.jpeg",
+      "Helmet_Gloss.jpeg",
+      "Helmet_Spec.jpeg"
+    ]
+  },
+  {
+    "id": "H4",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r1\\_source\\04_helmet-mask\\source\\helmet mask\\helmet mask.glb",
+    "sha256": "de9371db4ef8b3655c860cb9cb209a4591d21be873b43b8c21b18ec3d3b55966",
+    "texture_relinks": [],
+    "unresolved_images": [],
+    "changes": [
+      {
+        "operation": "hide independent face mask and its mouth/moustache meshes",
+        "objects": [
+          "Circle",
+          "Lips_Jan 27",
+          "Plane"
+        ]
+      }
+    ],
+    "views": [
+      {
+        "id": "H4_before",
+        "objects": [
+          "Circle",
+          "Cylinder",
+          "Cylinder.001",
+          "Lips_Jan 27",
+          "Plane",
+          "Sphere",
+          "Sphere.001",
+          "Sphere.002"
+        ],
+        "native_bounds": [
+          [
+            -1.2437171936035156,
+            -1.1350589990615845,
+            -2.0710432529449463
+          ],
+          [
+            1.2530916929244995,
+            1.1349369287490845,
+            3.3176441192626953
+          ]
+        ],
+        "independently_normalized": true
+      },
+      {
+        "id": "H4_open",
+        "objects": [
+          "Cylinder",
+          "Cylinder.001",
+          "Sphere",
+          "Sphere.001",
+          "Sphere.002"
+        ],
+        "native_bounds": [
+          [
+            -1.2437171936035156,
+            -1.1350589990615845,
+            -2.0710432529449463
+          ],
+          [
+            1.2530916929244995,
+            1.1349369287490845,
+            3.3176441192626953
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ],
+    "private_candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H4_open.blend"
+  },
+  {
+    "id": "H9",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\model.dae",
+    "sha256": "d499a08ae5880425db511ee70a8376cdf3eddfa01dc404e61d28fb4060491975",
+    "texture_relinks": [
+      {
+        "material": "boots",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\boots_albedo.jpg"
+      },
+      {
+        "material": "boots",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\boots_metallic.jpg"
+      },
+      {
+        "material": "boots",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\boots_roughness.jpg"
+      },
+      {
+        "material": "boots",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\boots_normal.png"
+      },
+      {
+        "material": "Box002",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Box002_albedo.jpg"
+      },
+      {
+        "material": "Box002",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Box002_metallic.jpg"
+      },
+      {
+        "material": "Box002",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Box002_roughness.jpg"
+      },
+      {
+        "material": "Box002",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Box002_normal.png"
+      },
+      {
+        "material": "Armor001",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Armor001_albedo.jpg"
+      },
+      {
+        "material": "Armor001",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Armor001_metallic.jpg"
+      },
+      {
+        "material": "Armor001",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Armor001_roughness.jpg"
+      },
+      {
+        "material": "Armor001",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H9\\source\\model\\model\\textures\\Armor001_normal.png"
+      }
+    ],
+    "unresolved_images": [],
+    "changes": [],
+    "views": [
+      {
+        "id": "H9",
+        "objects": [
+          "Helm"
+        ],
+        "native_bounds": [
+          [
+            -0.0013780499575659633,
+            -0.0015302093233913183,
+            0.007012019399553537
+          ],
+          [
+            0.0013780499575659633,
+            0.0017487906152382493,
+            0.009999999776482582
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H10",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\model.dae",
+    "sha256": "b766716ba0c731d0bf9365c22a82ada84243916a8ca82bfb9a300aefcfc28d0e",
+    "texture_relinks": [
+      {
+        "material": "concrete",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete_albedo.jpg"
+      },
+      {
+        "material": "concrete",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete_metallic.jpg"
+      },
+      {
+        "material": "concrete",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete_roughness.jpg"
+      },
+      {
+        "material": "concrete",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete_normal.png"
+      },
+      {
+        "material": "concrete1",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete1_albedo.jpg"
+      },
+      {
+        "material": "concrete1",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete1_metallic.jpg"
+      },
+      {
+        "material": "concrete1",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete1_roughness.jpg"
+      },
+      {
+        "material": "concrete1",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete1_normal.png"
+      },
+      {
+        "material": "concrete2",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete2_albedo.jpg"
+      },
+      {
+        "material": "concrete2",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete2_metallic.jpg"
+      },
+      {
+        "material": "concrete2",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete2_roughness.jpg"
+      },
+      {
+        "material": "concrete2",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete2_normal.png"
+      },
+      {
+        "material": "concrete3",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete3_albedo.jpg"
+      },
+      {
+        "material": "concrete3",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete3_metallic.jpg"
+      },
+      {
+        "material": "concrete3",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete3_roughness.jpg"
+      },
+      {
+        "material": "concrete3",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\concrete3_normal.png"
+      },
+      {
+        "material": "skin",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\skin_albedo.jpg"
+      },
+      {
+        "material": "skin",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\skin_metallic.jpg"
+      },
+      {
+        "material": "skin",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\skin_roughness.jpg"
+      },
+      {
+        "material": "skin",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H10\\source\\model\\model\\textures\\skin_normal.png"
+      }
+    ],
+    "unresolved_images": [],
+    "changes": [],
+    "views": [
+      {
+        "id": "H10",
+        "objects": [
+          "main_low",
+          "boridge_low",
+          "tridge_low",
+          "H_nape_low",
+          "top_low"
+        ],
+        "native_bounds": [
+          [
+            -0.1729319989681244,
+            -0.1994158774614334,
+            1.4705530405044556
+          ],
+          [
+            0.1729319989681244,
+            0.17941613495349884,
+            1.8845640420913696
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H12",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\gear\\_source\\prepared\\varangian_helmet.blend",
+    "sha256": "871e65487faf5b80a01e0835bfcff34bf67876529c2d85de10466a49f96274e0",
+    "texture_relinks": [],
+    "unresolved_images": [],
+    "changes": [],
+    "views": [
+      {
+        "id": "H12",
+        "objects": [
+          "Varangian_Helmet_Coif",
+          "Varangian_Helmet_Gold",
+          "Varangian_Helmet_Mail",
+          "Varangian_Helmet_Silver",
+          "Varangian_Helmet_Steel"
+        ],
+        "native_bounds": [
+          [
+            -0.1070508062839508,
+            -0.15466241538524628,
+            1.3854511976242065
+          ],
+          [
+            0.10709355771541595,
+            0.10227237641811371,
+            1.6801680326461792
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  },
+  {
+    "id": "H13",
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\Top.dae",
+    "sha256": "e8811d42579385112c42221a01d33e2b4d4a4f52179a0617f06f94bb4a6e6962",
+    "texture_relinks": [
+      {
+        "material": "Head_1001",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\Head_1001_albedo.jpg"
+      },
+      {
+        "material": "Head_1001",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\Head_1001_metallic.jpg"
+      },
+      {
+        "material": "Head_1001",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\Head_1001_roughness.jpg"
+      },
+      {
+        "material": "Head_1001",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\Head_1001_normal.png"
+      },
+      {
+        "material": "CM_1001",
+        "map": "Base Color",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\CM_1001_albedo.jpg"
+      },
+      {
+        "material": "CM_1001",
+        "map": "Metallic",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\CM_1001_metallic.jpg"
+      },
+      {
+        "material": "CM_1001",
+        "map": "Roughness",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\CM_1001_roughness.jpg"
+      },
+      {
+        "material": "CM_1001",
+        "map": "Normal",
+        "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\mameluke\\asset_review_r2\\_source\\H13\\source\\Top\\Top\\textures\\CM_1001_normal.png"
+      }
+    ],
+    "unresolved_images": [],
+    "changes": [
+      {
+        "operation": "repair DAE import opacity",
+        "materials": [
+          "Head_1001",
+          "CM_1001"
+        ],
+        "alpha_from": 0,
+        "alpha_to": 1
+      }
+    ],
+    "views": [
+      {
+        "id": "H13",
+        "objects": [
+          "Plane.001",
+          "Retopo_Plane.016"
+        ],
+        "native_bounds": [
+          [
+            -0.001155329984612763,
+            -0.001820958685129881,
+            0.014375980012118816
+          ],
+          [
+            0.0011819700011983514,
+            0.0011284512002021074,
+            0.020200129598379135
+          ]
+        ],
+        "independently_normalized": true
+      }
+    ]
+  }
+]

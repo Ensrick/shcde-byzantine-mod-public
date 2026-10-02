@@ -50,6 +50,8 @@ def load(record):
   if bs is None:continue
   nt=mat.node_tree;name=clean(mat.name)
   subset=[p for p in textures if clean(p.stem).startswith(name) or (len(clean(p.stem).split('mat')[0])>3 and name.startswith(clean(p.stem).split('mat')[0]))]
+  exact=[p for p in textures if clean(p.stem.rsplit('_',1)[0])==name]
+  if exact:subset=exact
   if record['id'] in ('H2','H3'):subset=textures
   def find(tags):return next((p for p in subset if any(t in clean(p.stem) for t in tags)),None)
   for target,tags in [('Base Color',('basecolor','albedo','diffuse')),('Metallic',('metallic','metalness')),('Roughness',('roughness',)),('Alpha',('opacity',))]:
@@ -74,9 +76,9 @@ def bounds(meshes):
  bpy.context.view_layer.update();pts=[o.matrix_world@Vector(c) for o in meshes for c in o.bound_box]
  lo=Vector(tuple(min(p[k] for p in pts) for k in range(3)));hi=Vector(tuple(max(p[k] for p in pts) for k in range(3)));return lo,hi
 
-def render_group(key,meshes):
+def render_group(key,meshes,views=None,framing_meshes=None):
  # Normalize display size only. All mesh/UV data is the imported original.
- lo,hi=bounds(meshes);center=(lo+hi)/2;span=max(hi-lo);assert span>0
+ lo,hi=bounds(framing_meshes or meshes);center=(lo+hi)/2;span=max(hi-lo);assert span>0
  D=Matrix.Translation((0,0,1))@Matrix.Diagonal((1/span,1/span,1/span,1))@Matrix.Translation(-center)
  saved={o:o.matrix_world.copy() for o in bpy.data.objects if o.type not in ('CAMERA','LIGHT')}
  for o,m in saved.items():
@@ -86,8 +88,9 @@ def render_group(key,meshes):
  bpy.context.view_layer.update();rs.setup_render(CFG,12);rs.setup_lights(CFG,CFG['lighting']['preset'])
  sc=bpy.context.scene;sc.render.threads=2;sc.render.resolution_x=sc.render.resolution_y=560;sc.render.resolution_percentage=100
  cam=bpy.data.objects.new('GearReviewCamera',bpy.data.cameras.new('GearReviewCamera'));sc.collection.objects.link(cam);cam.data.type='ORTHO';cam.data.ortho_scale=1.32;sc.camera=cam
- views=[('A',(0,-1,.12)),('B',(1,-1,.25))]
- if key=='H4':views=[('A',(-1,0,.12)),('B',(-1,-1,.25))]
+ if views is None:
+  views=[('A',(0,-1,.12)),('B',(1,-1,.25))]
+  if key.startswith('H4'):views=[('A',(-1,0,.12)),('B',(-1,-1,.25))]
  for view,d in views:
   cam.location=Vector((0,0,1))+Vector(d).normalized()*4;cam.rotation_euler=(Vector((0,0,1))-cam.location).to_track_quat('-Z','Y').to_euler();sc.render.filepath=str(OUT/f'{key}_{view}.png');bpy.ops.render.render(write_still=True)
  for o,m in saved.items():
@@ -96,22 +99,26 @@ def render_group(key,meshes):
  print('## rendered',key,[o.name for o in meshes],flush=True)
  return {'id':key,'objects':[o.name for o in meshes],'native_bounds':[list(lo),list(hi)],'independently_normalized':True}
 
-for record in ROWS:
- clear();before=hashlib.sha256(Path(record['download']).read_bytes()).hexdigest();assert before==record['sha256']
- path,fixes,missing=load(record);allmesh=[o for o in bpy.data.objects if o.type=='MESH'];assert allmesh
- if record['id']=='H2':
-  main=bpy.data.objects['helmet_lp'];lo,hi=bounds([main]);pad=(hi-lo)*.1
-  allmesh=[o for o in allmesh if all(lo[k]-pad[k]<=((bounds([o])[0]+bounds([o])[1])/2)[k]<=hi[k]+pad[k] for k in range(3))]
- details={'id':record['id'],'selected_source':str(path),'meshes':[{'name':o.name,'vertices':len(o.data.vertices),'materials':[s.material.name if s.material else None for s in o.material_slots]} for o in allmesh],'texture_relinks':fixes,'unresolved_images':missing,'views':[]}
- if record['id']=='H6':
-  helm=[o for o in allmesh if 'helm' in o.name.lower()];shield=[o for o in allmesh if 'shield' in o.name.lower()]
-  details['views'].append(render_group('H6',helm or allmesh))
-  if shield:details['views'].append(render_group('S3',shield))
- elif record['id']=='S1':
-  details['views'].append(render_group('S1_pack',allmesh))
-  for i,o in enumerate(allmesh):
-   if len(o.data.vertices)>30:details['views'].append(render_group(f'S1_{i+1}',[o]))
- else:details['views'].append(render_group(record['id'],allmesh))
- assert hashlib.sha256(Path(record['download']).read_bytes()).hexdigest()==before
- REPORT=[r for r in REPORT if r['id']!=record['id']];REPORT.append(details);(HERE/'render_manifest.json').write_text(json.dumps(REPORT,indent=2),encoding='utf-8')
-print('## asset review complete',flush=True)
+def main():
+ global REPORT
+ for record in ROWS:
+  clear();before=hashlib.sha256(Path(record['download']).read_bytes()).hexdigest();assert before==record['sha256']
+  path,fixes,missing=load(record);allmesh=[o for o in bpy.data.objects if o.type=='MESH'];assert allmesh
+  if record['id']=='H2':
+   main=bpy.data.objects['helmet_lp'];lo,hi=bounds([main]);pad=(hi-lo)*.1
+   allmesh=[o for o in allmesh if all(lo[k]-pad[k]<=((bounds([o])[0]+bounds([o])[1])/2)[k]<=hi[k]+pad[k] for k in range(3))]
+  details={'id':record['id'],'selected_source':str(path),'meshes':[{'name':o.name,'vertices':len(o.data.vertices),'materials':[s.material.name if s.material else None for s in o.material_slots]} for o in allmesh],'texture_relinks':fixes,'unresolved_images':missing,'views':[]}
+  if record['id']=='H6':
+   helm=[o for o in allmesh if 'helm' in o.name.lower()];shield=[o for o in allmesh if 'shield' in o.name.lower()]
+   details['views'].append(render_group('H6',helm or allmesh))
+   if shield:details['views'].append(render_group('S3',shield))
+  elif record['id']=='S1':
+   details['views'].append(render_group('S1_pack',allmesh))
+   for i,o in enumerate(allmesh):
+    if len(o.data.vertices)>30:details['views'].append(render_group(f'S1_{i+1}',[o]))
+  else:details['views'].append(render_group(record['id'],allmesh))
+  assert hashlib.sha256(Path(record['download']).read_bytes()).hexdigest()==before
+  REPORT=[r for r in REPORT if r['id']!=record['id']];REPORT.append(details);(HERE/'render_manifest.json').write_text(json.dumps(REPORT,indent=2),encoding='utf-8')
+ print('## asset review complete',flush=True)
+
+if __name__=="__main__":main()
