@@ -306,3 +306,11 @@ finger-local poses are retained, bow stowed, shield on the left forearm.
 hand despite the legacy reins being empty. [R40](../../review/melee_free_reins_r40/README.md)
 replaces only the actual visible rein mesh with a horse-fixed saddle drape,
 preserving R39 poses, hands, lance grip and materials. Review pending; not installed.
+
+[R41 underhand lance](../../review/underhand_lance_r41/README.md) is a separate
+single-thrust candidate requested by the author. Palm-up grip, elbow underneath,
+torso/shoulder wind-up and full recovery; original fists/meshes/materials and
+R40 saddle reins retained. Three full-figure Cycles loops and close arm proofs
+are ready. All 73 sampled lance/horse/body/outfit contacts are zero, wrist swing
+at most 21.98°. Review pending; chosen one-strike duration is not yet mapped to
+the native two-hit sequence. No export or installation.

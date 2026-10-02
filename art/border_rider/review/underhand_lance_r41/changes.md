@@ -1,0 +1,5 @@
+- Added a separate palm-up mounted lance thrust, with body wind-up and full recovery.
+- Preserved original fists/meshes/materials, forearm shield and R40 saddle reins.
+- 73 pose samples: no lance/horse/body/outfit crossings; maximum wrist swing 21.98°.
+- Three full-figure loops, close loop, grip proofs and unobstructed arm views await author review.
+- Not installed; native strike timing, carry transitions, all facings and remaining contacts deferred. See PROCESS_NOTES.md.
