@@ -1,0 +1,55 @@
+{
+  "checks": {
+    "source_hash": true,
+    "all_other_mesh_geometry_uv_weights_mounts": true,
+    "rest_skeleton": true,
+    "all_original_actions": true,
+    "entire_static_pose": true,
+    "gear_world_mounts": true,
+    "same_panel_top_vertices_count": true,
+    "rim_attachment_within_0_2mm": true,
+    "finite_nonempty_leather": true,
+    "outer_rim_anchor_within_0_05mm": true,
+    "nine_separate_closed_panels": true,
+    "all_material_slots_preserved": true
+  },
+  "band_drift_mm": 0.13380002500654933,
+  "outer_band_drift_mm": 0.00012151529215499825,
+  "panel_components": 9,
+  "leather_before": [
+    4922,
+    9808
+  ],
+  "leather_after": [
+    4906,
+    9776
+  ],
+  "static_contacts": {
+    "CC0_Head_Only": {
+      "vertices": 1603,
+      "triangles": 2896,
+      "leather_surface_triangle_pairs": 0
+    },
+    "Byzantine_Quilted_Cuirass": {
+      "vertices": 912,
+      "triangles": 1344,
+      "leather_surface_triangle_pairs": 0
+    },
+    "Hoplite_Shoulder_Cover_L": {
+      "vertices": 594,
+      "triangles": 1184,
+      "leather_surface_triangle_pairs": 0
+    },
+    "Hoplite_Shoulder_Cover_R": {
+      "vertices": 594,
+      "triangles": 1184,
+      "leather_surface_triangle_pairs": 0
+    },
+    "Sentinel_Bow_Low_Carry": {
+      "vertices": 8586,
+      "triangles": 17136,
+      "leather_surface_triangle_pairs": 0
+    }
+  },
+  "coverage": "Fresh reopened static pose. Preservation and selected evaluated surface intersections only; containment, self-contact and moving actions unverified. Author visual review pending."
+}

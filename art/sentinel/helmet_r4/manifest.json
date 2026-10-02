@@ -1,0 +1,49 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\stance_r3\\Sentinel_Head_Forward_R3.blend",
+  "source_sha256": "6c6182e5e32b9b2b467027594e5e79c6a0e2a3e460a37db367e4f854e168b652",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\helmet_r4\\Sentinel_Helmet_Leather_R4.blend",
+  "candidate_sha256": "bffa010a459b3182ff4bbd983416fef2e0840e73a669bc07c414d177aad7172f",
+  "action": "Sentinel_Standing_Carry_R3_Study",
+  "frame": 1,
+  "original_design": [
+    "Sentinel_Walk",
+    1
+  ],
+  "new_design": [
+    "Sentinel_Standing_Carry_R3_Study",
+    1
+  ],
+  "selected_object": "Look2_Helmet_Skirt",
+  "vertices": 4906,
+  "faces": 4990,
+  "skirt_parameters": {
+    "front_deg": 75.0,
+    "top": 0.005,
+    "off_band": 0.0015,
+    "thick": 0.003,
+    "clear": 0.016,
+    "clear_top": 0.002,
+    "flare_deg": 6.0,
+    "length_m": [
+      0.165,
+      0.185,
+      0.2
+    ],
+    "step": 0.005,
+    "cols": 72,
+    "smooth_cols": 2.0,
+    "colour": [
+      0.42,
+      0.28,
+      0.17
+    ],
+    "roughness": 0.7
+  },
+  "lappet_parameters": {
+    "count": 9,
+    "gap_m": 0.012,
+    "cols": 7
+  },
+  "operation": "Re-drape and bind existing nine leather panels in corrected standing pose. Same rim, length parameters, thickness and material; human helmet unchanged.",
+  "status": "static review pending; motion unverified; no sprites/install"
+}
