@@ -33,9 +33,10 @@ if((Get-Sha (Join-Path $PSScriptRoot 'inputs.json')) -ine $export.inputs_sha256 
    $validation.hopliteAssetsSha256 -ine (Get-Sha (Join-Path $candidate 'assets.sha256'))){throw 'Validation receipt drift.'}
 foreach($p in $frozen.inputs.PSObject.Properties){if((Get-Sha (Join-Path $repo $p.Name)) -ine $p.Value){throw "Frozen source drift: $($p.Name)"}}
 foreach($p in $frozen.patterns.PSObject.Properties){if((Get-Sha (Join-Path $repo $p.Value.scene)) -ine $p.Value.sha256){throw 'Frozen scene drift.'}}
+foreach($p in $export.after.PSObject.Properties){if(-not $export.before.PSObject.Properties[$p.Name]){throw 'Unexpected new asset path.'}}
 $changes=@($export.changed)
 foreach($rel in $changes){
-    if($rel -ne 'assets.sha256' -and $rel -notmatch '^(variants/[a-z_]+/)?body_pikeman/(manifest\.json|frames\.tsv|page\d+(_m)?\.png)$'){throw "Outside ladder scope: $rel"}
+    if($rel -ne 'assets.sha256' -and $rel -notmatch '^(variants/[a-z_]+/)?body_pikeman/(manifest\.json|frames\.tsv|page\d+(_m)?\.png)$'){throw "Outside death scope: $rel"}
 }
 $configHash=Get-Sha $paths.ConfigFile
 $dllHash=Get-Sha (Join-Path $paths.Target 'ByzantinePreview.dll')
@@ -58,15 +59,29 @@ $started=$false
 try{
     $started=$true
     foreach($rel in $changes){
-        Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $unit $rel) -Force
-        Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $repoUnit $rel) -Force
+        if($export.after.PSObject.Properties[$rel]){
+            Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $unit $rel) -Force
+            Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $repoUnit $rel) -Force
+        }else{
+            if($rel -notmatch '^(variants/[a-z_]+/)?body_pikeman/page[1-9]\d*(_m)?\.png$'){throw 'Unexpected removed file.'}
+            foreach($rootPath in @($unit,$repoUnit)){
+                $absolute=[IO.Path]::GetFullPath((Join-Path $rootPath $rel))
+                if(-not $absolute.StartsWith([IO.Path]::GetFullPath($rootPath)+'\',[StringComparison]::OrdinalIgnoreCase)){throw 'Unsafe removal path.'}
+                Remove-Item -LiteralPath $absolute
+            }
+        }
     }
     foreach($f in $record.files){
         $expected=$f.sha256
         $relative=$f.path.Replace('\','/')
         if($relative.StartsWith('units/Hoplite/')){
             $ownRel=$relative.Substring('units/Hoplite/'.Length)
-            $expected=$export.after.PSObject.Properties[$ownRel].Value
+            $prop=$export.after.PSObject.Properties[$ownRel]
+            if(-not $prop){
+                if((Test-Path -LiteralPath (Join-Path $unit $ownRel)) -or (Test-Path -LiteralPath (Join-Path $repoUnit $ownRel))){throw 'Obsolete page still present.'}
+                continue
+            }
+            $expected=$prop.Value
         }
         if((Get-Sha (Join-Path $paths.Target $f.path)) -ine $expected){throw "Post-install mismatch: $($f.path)"}
     }
@@ -75,13 +90,17 @@ try{
     }
     if((Get-Sha $paths.ConfigFile) -cne $configHash -or (Get-Sha (Join-Path $paths.Target 'ByzantinePreview.dll')) -cne $dllHash -or
        @(Compare-Fingerprint $others (Get-OthersFingerprint $paths)).Count){throw 'Unrelated config/plugin drift.'}
+    $record.files=@($record.files | Where-Object {
+        $relative=$_.path.Replace('\','/')
+        -not $relative.StartsWith('units/Hoplite/') -or [bool]$export.after.PSObject.Properties[$relative.Substring('units/Hoplite/'.Length)]
+    })
     foreach($f in $record.files){
         $rel=$f.path.Replace('\','/')
         if($rel.StartsWith('units/Hoplite/')){$f.sha256=$export.after.PSObject.Properties[$rel.Substring('units/Hoplite/'.Length)].Value;$f.bytes=(Get-Item -LiteralPath (Join-Path $paths.Target $f.path)).Length}
     }
     $receipt=[ordered]@{schema='hoplite_deaths_install/1';at=(Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz');backup=$backup
         author='That will do, use that; blood pooling for both, then set in-game';approvedMeleeCommit='271e450';approvedRanged='R2';appearances=14;uniqueFramesChecked=5376;installedDeathSlots=8640;bloodPhase=24;bloodTeamColour=$false;bloodShadow=$false
-        changedFiles=$changes.Count;retainedPluginFiles=($record.files.Count-$changes.Count);otherPluginConfigFilesVerified=$others.Count
+        changedFiles=$changes.Count;installedPluginFiles=$record.files.Count;removedUnusedPages=@($export.before.PSObject.Properties | Where-Object {-not $export.after.PSObject.Properties[$_.Name]}).Count;otherPluginConfigFilesVerified=$others.Count
         configSha256=$configHash;dllSha256=$dllHash;exportReceiptSha256=(Get-Sha (Join-Path $PSScriptRoot 'receipt.json'))
         artOnly=$true;configChanged=$false;audioChanged=$false;runtimeChanged=$false;gameLaunched=$false
         checks='5,376 unique Cycles death frames; 8,640 native death slots including default; every repacked crop read back; 9,716 unrelated variant sprite crops/pivots identical; complete package PNG/mask/inventory and PreviewChecks passed.'

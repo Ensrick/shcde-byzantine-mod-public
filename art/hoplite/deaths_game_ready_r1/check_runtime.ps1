@@ -22,7 +22,7 @@ $dll=Join-Path $game 'BepInEx/plugins/ByzantinePreview/ByzantinePreview.dll'
 $dllHash=(Get-FileHash -LiteralPath $dll).Hash
 Copy-Item -LiteralPath $dll -Destination "$preview/bin/Release/net481/ByzantinePreview.dll" -Force
 $log=Join-Path $PSScriptRoot 'runtime_checks.log'
-& dotnet run --project "$root/runtime/preview/checks/PreviewChecks.csproj" -c Release -- $game $preview *> $log
+& dotnet run --no-restore --project "$root/runtime/preview/checks/PreviewChecks.csproj" -c Release -- $game $preview *> $log
 if($LASTEXITCODE -ne 0){Get-Content -LiteralPath $log -Tail 20;throw 'Full-package runtime checks failed.'}
 if((Get-FileHash -LiteralPath $dll).Hash -cne $dllHash){throw 'Installed runtime changed during validation.'}
 $utf8=[Text.UTF8Encoding]::new($false)

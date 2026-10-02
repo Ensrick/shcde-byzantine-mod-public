@@ -1,0 +1,288 @@
+{
+  "schema": "hoplite_r5_receipt_reconciliation/1",
+  "reason": "Current receipt contained pre-R5 hashes; all 46 live and mirrored files match the approved R5 export exactly",
+  "changes": [
+    {
+      "path": "units/Hoplite/assets.sha256",
+      "before": "6488A06AC33DDA055BCBEF7E4F3A2148CAA6A5DA7E80B38FA3B7860DA79DA95F",
+      "after": "BCCE08AD0F8341F477D86BABECFDD2AF1F90D27F9F638047BECB6DEAE78A89BA",
+      "bytes": 47097
+    },
+    {
+      "path": "units/Hoplite/body_pikeman_ladder/manifest.json",
+      "before": "11A238397BB28A2DF064EAD75BA701B22BD57C98867C14D9CAF1D492130672E1",
+      "after": "490273922116259BB3DA527613FAD2C618159C1E335AA38FDDCE5BEC6BC0DB94",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/body_pikeman_ladder/page0_m.png",
+      "before": "A843C672E30352FBD1399EB66F441943F90153B5DA1570844A23D3CFC99A3AD2",
+      "after": "32FEE989EB9C7B84F8BAEDEBA6790FCC1541C7B3F4842FF6DE0CB33F4AACD0A6",
+      "bytes": 307034
+    },
+    {
+      "path": "units/Hoplite/body_pikeman_ladder/page0.png",
+      "before": "A0217B28BFD40EE807BA04D29FE23D2B4CDA94035BBF0E0E25FB7744A84D8FF5",
+      "after": "0B26B80AB407CABF34F387C912B121064418E0308C03210C3DB08A27BF71B767",
+      "bytes": 1007402
+    },
+    {
+      "path": "units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/manifest.json",
+      "before": "F034FF68B34B3265021C2190A8F2914F96169228403907B1DBB7DB98ADFB564E",
+      "after": "8B8D4AF38819DFE234E90BFD9BAFC2D68B4102213FCC3DE378D1F5563FC9489B",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/page0_m.png",
+      "before": "91911E303ADE6CC01F257AE4B0F7A28CEA017971BB57FBB49EE877AA612F810D",
+      "after": "5EB0E7FEF34E0639231A88F49962B6440C8B1B79F89C575483006B072A96A7C7",
+      "bytes": 325576
+    },
+    {
+      "path": "units/Hoplite/variants/chi_rho_black/body_pikeman_ladder/page0.png",
+      "before": "012AC985A11EBFC87573FE747C9F27DDA51361926DEA8F47FCFC25CD952910C7",
+      "after": "CA6103BBB9722243A0CB6F5149B082397565AE07D1B0098FF47F65F3F7D3AC69",
+      "bytes": 1031789
+    },
+    {
+      "path": "units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/manifest.json",
+      "before": "FEC11A6202DFDEB2C5DAD7A0BD81A719429D99239253CE58284D6476AB5DA395",
+      "after": "DDA65640E6193C6939C8D490FDD4E91D2D3D1BB71FFE9C3592D2713542659336",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/page0_m.png",
+      "before": "738E156402C3017728703828142809360BE405A7C18312A545837E1FA53030EB",
+      "after": "D7772FBD071F899DD989AB7D7EE5F07EE94AFD6A380FAE2EA15C60F66E89A1CE",
+      "bytes": 325598
+    },
+    {
+      "path": "units/Hoplite/variants/chi_rho_clean/body_pikeman_ladder/page0.png",
+      "before": "5DAA1831521034B2E8E9D91F8D1211530C878595327B54AF65586B717E047FE4",
+      "after": "64A1E693DE8F99A981BC364F2B43D7B49FC5471FA85133814C1D0F11572891F9",
+      "bytes": 1031464
+    },
+    {
+      "path": "units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/manifest.json",
+      "before": "C8694D0F56502812EF47F04F15A255714B2DC0381AE854F51C5E85C7874F542A",
+      "after": "8744F0D9F3A51D43324F2B5EF60E7F794A1E5D0169EDFCBC84870E5CF9DF32BE",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/page0_m.png",
+      "before": "DE22B4237006CA69E75516614F79C3367718720EC9544345FA32930CC7956DF4",
+      "after": "35A2BE1DDD0108A65DF104CBF7354FA553573F8B314BA0368FF04617F8A1B202",
+      "bytes": 347011
+    },
+    {
+      "path": "units/Hoplite/variants/crescent_star_black/body_pikeman_ladder/page0.png",
+      "before": "18141C3E724CEEC2473657D897ED000C75EA7FB8FAF124BE0BCA1E7B3843E7AC",
+      "after": "9DA00950E3C07A3AFA920B08CAA00F87A1ECC0870FD5DCC439DD3F9F82C07924",
+      "bytes": 1045606
+    },
+    {
+      "path": "units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/manifest.json",
+      "before": "0BFEA8B301E8D96FC620E36DCAA686D5AB957FFF54D2A4B37EB6960D1780E641",
+      "after": "3DBCFDEC01C9FD32C6698045030FE53C7EB786E9F48E1ED84707E8829441CBEB",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/page0_m.png",
+      "before": "36D98B464979FA999EAB42E3B227BF52B196E923438FC5B1DA988321261CA457",
+      "after": "3C7AE5EACC6BAFD15C41D410B1814C846F7C7F190468140E78520D8A589097E2",
+      "bytes": 346603
+    },
+    {
+      "path": "units/Hoplite/variants/crescent_star_clean/body_pikeman_ladder/page0.png",
+      "before": "BDADD5574476579EC768CAABFDC77FAC4C593AC6F77CC6AE4E2EEECD3F0F5B0F",
+      "after": "BA66D48BDEE3C778C6D6FB242498A1C09E8B31F602DD9F07A0649EF0183234C8",
+      "bytes": 1045580
+    },
+    {
+      "path": "units/Hoplite/variants/flower_border_black/body_pikeman_ladder/manifest.json",
+      "before": "BDE9EBE0652EE40A61D732553DC6EC8146005BF27E2C689A91AEABB75966370F",
+      "after": "C98E99E4089359589DB74C1034BFFE1FF2F116872FBEA2ECB27125ED8128DB06",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/flower_border_black/body_pikeman_ladder/page0_m.png",
+      "before": "85656F23FCC3B41A347061FD6A64D7616A5112AFB494422106DAEDBDA04AB187",
+      "after": "C5720DE29D9DB20E530EFB6703C1D8EEE862A9DBAEB7628882519620D267A4D7",
+      "bytes": 338587
+    },
+    {
+      "path": "units/Hoplite/variants/flower_border_black/body_pikeman_ladder/page0.png",
+      "before": "480F138940AD6AD252270B6DFD9E43FA39A44BDA11A94A81E15A9F48E0852E27",
+      "after": "C825634AD92E05E0F2D897AE17C732A19588EA09F022F79F502C1AD886F242A2",
+      "bytes": 1050732
+    },
+    {
+      "path": "units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/manifest.json",
+      "before": "D2B84EFBC26049DEFD07314462BBA0255C3F17A8A0ED37463684D1F3FB9F21E4",
+      "after": "201BB8322350B88221C65CE19AA891EB0069C81C660D6B29A9A24089C15D26DC",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/page0_m.png",
+      "before": "7DD114F83CA292CCE037EDD46B8ED646CB021D40AB1737614E987121F49179F5",
+      "after": "3F3A0AEF380D754BBE9B31E3086521190AA5DB0B1AD22C08DBB8BE1009BC2D28",
+      "bytes": 338719
+    },
+    {
+      "path": "units/Hoplite/variants/flower_border_clean/body_pikeman_ladder/page0.png",
+      "before": "D9D9A6DE56E71BF6561040D01D8D502E96DA68A5F40D069D7A38DC382C44E626",
+      "after": "D36305E2010F0ADD8A48B936187FD5D9E459F6564B6EC3BE12D605A0D1CF64EF",
+      "bytes": 1050602
+    },
+    {
+      "path": "units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/manifest.json",
+      "before": "78C315ED84C36F45BBCE4A7C18500CEAF8A1E797C666D400659195C238333AE5",
+      "after": "7EEDF478CD22C1CC0A3B9F7899EF6D292C261D5271097B32EEE9A667568701A5",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/page0_m.png",
+      "before": "C9D2DB9B9E46E9ED54685912D320684E5DA178E35691233255631FE562F847C5",
+      "after": "7A8B0EBAFCA4B64C6E1F605FC9C0A7D830B3B321D467E9A4D33577830103C278",
+      "bytes": 337658
+    },
+    {
+      "path": "units/Hoplite/variants/four_discs_cross_black/body_pikeman_ladder/page0.png",
+      "before": "C2D81C54C2237898D1DC8DFD23BD86A27BF10D6FBC45A16D81F68EFC697F2CF7",
+      "after": "AB5A26664A7B3A6301ADF6BD72B3D626191200B698BC74707D17E1CBB93FEE63",
+      "bytes": 1047913
+    },
+    {
+      "path": "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/manifest.json",
+      "before": "9E16147587F202ADD871BD1D5CC3A5434ED7DB850D2C19B6E8560E8D9ECAA416",
+      "after": "3CC0B44A31B4F7AFABDC736ACE7E415C2E2B07714743DEFC6A801585A16E1887",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/page0_m.png",
+      "before": "8061D91AB83BB43ED78B566679D12FFCB49FE45581DF2B4CF7DFEDD5109354AB",
+      "after": "8FCAA1622BF0EF0E15CED03DF658BFB070EE68AD8CC71FFF7705E558BC139B98",
+      "bytes": 337789
+    },
+    {
+      "path": "units/Hoplite/variants/four_discs_cross_clean/body_pikeman_ladder/page0.png",
+      "before": "953EF091B7549271897329B7175181CF7F51F200F0B693FE6EF06066B0A558A7",
+      "after": "11EF3634D9CD79AE09D43D23D0AAC0830C7444A7402B345E8272F4B73FE50ADE",
+      "bytes": 1047554
+    },
+    {
+      "path": "units/Hoplite/variants/plain_black/body_pikeman_ladder/manifest.json",
+      "before": "39727069DC73A06E3ACC8DE814A3E3D548ECF8F85880A464D61D9AAA2734AE8E",
+      "after": "D35A10BD05B2ABB1A6F6065174D453061A8EC962A6821A2F65989FBF3FE6014F",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/plain_black/body_pikeman_ladder/page0_m.png",
+      "before": "C9E8B68C43C3BA6CCB3BB5443DEE64D6E0B22F29FF052386481B46DCE495FCFE",
+      "after": "E3E4C9AEC31FBF5B7ECE09B36CAF8D4A796A1DB91C1FF0C54948DA08664CD274",
+      "bytes": 306901
+    },
+    {
+      "path": "units/Hoplite/variants/plain_black/body_pikeman_ladder/page0.png",
+      "before": "47A8261A9074B2F996A8C9F421A649638627D4318D4B7406BB3DB58278BA0617",
+      "after": "01ABF96BD05C0CFC7BBA09053670B67090147CAD59BB6E4C5338E4A9F9461DEA",
+      "bytes": 1007528
+    },
+    {
+      "path": "units/Hoplite/variants/plain_clean/body_pikeman_ladder/manifest.json",
+      "before": "11A238397BB28A2DF064EAD75BA701B22BD57C98867C14D9CAF1D492130672E1",
+      "after": "490273922116259BB3DA527613FAD2C618159C1E335AA38FDDCE5BEC6BC0DB94",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/plain_clean/body_pikeman_ladder/page0_m.png",
+      "before": "A843C672E30352FBD1399EB66F441943F90153B5DA1570844A23D3CFC99A3AD2",
+      "after": "32FEE989EB9C7B84F8BAEDEBA6790FCC1541C7B3F4842FF6DE0CB33F4AACD0A6",
+      "bytes": 307034
+    },
+    {
+      "path": "units/Hoplite/variants/plain_clean/body_pikeman_ladder/page0.png",
+      "before": "A0217B28BFD40EE807BA04D29FE23D2B4CDA94035BBF0E0E25FB7744A84D8FF5",
+      "after": "0B26B80AB407CABF34F387C912B121064418E0308C03210C3DB08A27BF71B767",
+      "bytes": 1007402
+    },
+    {
+      "path": "units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/manifest.json",
+      "before": "C3536E360AD82ECCEFF6C2DF53E069D200BA506470A7B87ADF022579A5B907BA",
+      "after": "40EE3DE0DA3A2EFD3693E69224D70BBBB813BF4C5C3EA56C9299A640E346F35D",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/page0_m.png",
+      "before": "6D3B522B75372E3B0F67CA8942189BBBE06E73540CC49DD945CD6B219E1F40CC",
+      "after": "68895A0D7246E652F78BF6A95F48CF57D728B7A010B1935CDC0552A823488129",
+      "bytes": 361870
+    },
+    {
+      "path": "units/Hoplite/variants/scalloped_star_black/body_pikeman_ladder/page0.png",
+      "before": "74B44F09FC4F99CD6197B5546EBDFB333B9A2F813E59EDC6D8411D3B897B37B4",
+      "after": "D21199809871AA07129983CDEEBAECEAA45B1FB698214B24443D94E14693317B",
+      "bytes": 1074300
+    },
+    {
+      "path": "units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/manifest.json",
+      "before": "7EB891D20CCCD92CD3BF551BD26D0A475BC02572FADE09DA5B14B434374F3892",
+      "after": "FD04FE2F49980B642061522AFF4AE245790478F61F5DF64B1ABA27BA698A2BB7",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/page0_m.png",
+      "before": "FDE30B9DEFDC9D45979F0E390E99B11BC6D05387E03082D04008289E7FB961BD",
+      "after": "6E37D849265D1CFBF7843CE346B7EE7A0673DFFE78465580B3FA12815D7C5CC8",
+      "bytes": 361912
+    },
+    {
+      "path": "units/Hoplite/variants/scalloped_star_clean/body_pikeman_ladder/page0.png",
+      "before": "AA2FEE5FACDDF92E032A258B80178F683E81224AD4B476930B949DF15EE94102",
+      "after": "8A787394F813CB937FE025915B8D5C6AAC95891D9313245655B0F42799F8F701",
+      "bytes": 1074188
+    },
+    {
+      "path": "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/manifest.json",
+      "before": "C16445F919090AF2CBA40A6FA436278249157CDD26486B0911EDF7159080EB63",
+      "after": "38F3573FD34AF3F8FB393D3AF67820F5FBA8BF3D14CD253056A2D535A5D0A495",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/page0_m.png",
+      "before": "71AF6DC8E0D00863149E4556A05CAC966B49B64B24FD8882F7D6832058D8E8BD",
+      "after": "635FA060A94D4DB6A13C091FF28552F082F8D7DD1778FBB7E808CB0191155A79",
+      "bytes": 339747
+    },
+    {
+      "path": "units/Hoplite/variants/tetragrammatic_cross_black/body_pikeman_ladder/page0.png",
+      "before": "ADF73C4CBE711E382C73A369E900D6A0CCF703772B2FDE2DA82C8181B1B8F0E2",
+      "after": "7B4952DA348B27B9F7F4A642EFC70B121A13A2A3B2235BEE13ABEDD75E2DA666",
+      "bytes": 1045846
+    },
+    {
+      "path": "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/manifest.json",
+      "before": "5FCDFC67F6DB80ADD628DA7E38DA5905C8668996540BAA0F9EA949932DD7FE7B",
+      "after": "EE8F5F6F8D4964FE92BBBA3F6C1607926C2EBEE88AF1AC1D4829839FCB9140E8",
+      "bytes": 3279
+    },
+    {
+      "path": "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/page0_m.png",
+      "before": "5225F46D1FBA1CA16AA8E195024B6C735571D922F6F5E50F088F626D779BE7CF",
+      "after": "BB4B4EA833BEF38F633055A461C4F4AD2A61794D389F4445CB10D6483EB9F359",
+      "bytes": 339971
+    },
+    {
+      "path": "units/Hoplite/variants/tetragrammatic_cross_clean/body_pikeman_ladder/page0.png",
+      "before": "A1626275066F51E96CF0C5B3A466A9CF56C63F2126C407624F2117FAF25ED5BF",
+      "after": "AD4EFC05F65D0C6808D4D411B1CB6CACDA09F2F161A955D5FD200F06BA014107",
+      "bytes": 1045650
+    }
+  ],
+  "sourceReceiptSha256": "D384029B838C083262C6FEBFCF4FB78510D12E178206C0F4FFE087C1867BFE89",
+  "sourceInstallationSha256": "EBF03146BCE91FFE487F4DCB1584D2BB5F3DC5FADF35063B54B1E9BE17B7D1CA",
+  "originalReceiptSha256": "21533FD3E8731CA851BE5A0631AAD2DA52430C365E76FE23E301AD6D6A916311",
+  "gameFilesChanged": false,
+  "allOtherInventoryEntriesVerified": true,
+  "reconciledReceiptSha256": "B4438858786935333BB3F09DA88BD02A634253C42759740C69AFD6CD07FB4F22"
+}

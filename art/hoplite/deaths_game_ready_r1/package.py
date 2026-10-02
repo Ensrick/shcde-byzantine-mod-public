@@ -87,10 +87,15 @@ for key in sorted(p.name for p in (source/'variants').iterdir()):
  save(track,frames,m)
  checks.append({'appearance':key,'native_death_slots':576,'unique_rendered_deaths':384,'retained_crops_and_pivots':retained,'every_crop_round_trip':True})
  print('PACKED',key,'all 1270 crops verified',flush=True)
-for p in (dest/'variants/plain_clean/body_pikeman').iterdir():shutil.copy2(p,dest/'body_pikeman'/p.name)
+default_source=dest/'variants/plain_clean/body_pikeman';default=dest/'body_pikeman'
+for p in default.iterdir():
+ if not (default_source/p.name).exists():
+  assert p.name.startswith('page') and p.suffix=='.png';p.unlink()
+for p in default_source.iterdir():shutil.copy2(p,default/p.name)
 contents={p.relative_to(dest).as_posix():sha(p).lower() for p in sorted(dest.rglob('*')) if p.is_file() and p.name!='assets.sha256'}
 (dest/'assets.sha256').write_text(''.join(h+'\t'+p.replace('/','\\')+'\n' for p,h in contents.items()))
 after=inventory(dest);changed=sorted(p for p in set(before)|set(after) if before.get(p)!=after.get(p))
+assert set(after)<=set(before),'Installer supports removed unused pages, not new asset paths'
 assert all(p=='assets.sha256' or ('/body_pikeman/' in '/'+p and p.split('/')[-1] in {'manifest.json','frames.tsv','page0.png','page0_m.png','page1.png','page1_m.png'}) for p in changed)
 assert all(before[p]==after[p] for p in before if p not in changed)
 subprocess.run([sys.executable,str(HOP/'game_ready_r1/check.py'),'--package',str(HERE/'out/staged'),'--report',str(HERE/'decoded_checks.json')],check=True)

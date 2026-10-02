@@ -25,6 +25,35 @@ foreach($p in $frozen.inputs.PSObject.Properties){if((Get-Sha (Join-Path $repo $
 foreach($p in $frozen.patterns.PSObject.Properties){if((Get-Sha (Join-Path $repo $p.Value.scene)) -ine $p.Value.sha256){throw 'Frozen scene drift.'}}
 """
 code=code.replace(needle,guard+needle)
+# Smaller deaths fit one atlas page; retain backups of the obsolete second page.
+# The package has no new asset paths. Only recorded, scope-checked old pages may be removed.
+code=code.replace("$changes=@($export.changed)","""foreach($p in $export.after.PSObject.Properties){if(-not $export.before.PSObject.Properties[$p.Name]){throw 'Unexpected new asset path.'}}
+$changes=@($export.changed)""")
+code=code.replace("""Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $unit $rel) -Force
+        Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $repoUnit $rel) -Force""","""if($export.after.PSObject.Properties[$rel]){
+            Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $unit $rel) -Force
+            Copy-Item -LiteralPath (Join-Path $candidate $rel) -Destination (Join-Path $repoUnit $rel) -Force
+        }else{
+            if($rel -notmatch '^(variants/[a-z_]+/)?body_pikeman/page[1-9]\\d*(_m)?\\.png$'){throw 'Unexpected removed file.'}
+            foreach($rootPath in @($unit,$repoUnit)){
+                $absolute=[IO.Path]::GetFullPath((Join-Path $rootPath $rel))
+                if(-not $absolute.StartsWith([IO.Path]::GetFullPath($rootPath)+'\\',[StringComparison]::OrdinalIgnoreCase)){throw 'Unsafe removal path.'}
+                Remove-Item -LiteralPath $absolute
+            }
+        }""")
+code=code.replace("""$expected=$export.after.PSObject.Properties[$ownRel].Value""","""$prop=$export.after.PSObject.Properties[$ownRel]
+            if(-not $prop){
+                if((Test-Path -LiteralPath (Join-Path $unit $ownRel)) -or (Test-Path -LiteralPath (Join-Path $repoUnit $ownRel))){throw 'Obsolete page still present.'}
+                continue
+            }
+            $expected=$prop.Value""")
+needle='    foreach($f in $record.files){\n        $rel=$f.path.Replace'
+code=code.replace(needle,"""    $record.files=@($record.files | Where-Object {
+        $relative=$_.path.Replace('\\','/')
+        -not $relative.StartsWith('units/Hoplite/') -or [bool]$export.after.PSObject.Properties[$relative.Substring('units/Hoplite/'.Length)]
+    })
+"""+needle)
+code=code.replace('retainedPluginFiles=($record.files.Count-$changes.Count)', 'installedPluginFiles=$record.files.Count;removedUnusedPages=@($export.before.PSObject.Properties | Where-Object {-not $export.after.PSObject.Properties[$_.Name]}).Count')
 (HERE/'install.ps1').write_text(code)
-(HERE/'check_runtime.ps1').write_bytes((HOP/'ladder_no_shadow_r5/check_runtime.ps1').read_bytes())
+(HERE/'check_runtime.ps1').write_text((HOP/'ladder_no_shadow_r5/check_runtime.ps1').read_text().replace('& dotnet run --project','& dotnet run --no-restore --project'))
 print('Death-only installer and runtime validation prepared')
