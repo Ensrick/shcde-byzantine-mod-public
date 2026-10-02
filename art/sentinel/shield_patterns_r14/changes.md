@@ -1,0 +1,5 @@
+- Twelve diamonds retained; ring center moved from .865 to .680 of paint radius.
+- Rhombuses 80% longer, 35% wider; outer tips .860 instead of .965 leave a clear margin.
+- Same pale gold and radial orientation; other six designs remain approved.
+- Saved geometry/UVs/rig/pose/material preservation plus red/blue static proof checks.
+- R13 appearance rejected; R14 awaits review. No motion, sprite or runtime changes.
