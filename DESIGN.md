@@ -450,3 +450,14 @@ full-horse side and game-angle Cycles loops; 32 samples, .8-second inferred
 carrier cadence. Movement review pending; no source-model, sprite/runtime or
 game-installation change. See
 art/border_rider/candidates/shared_mount/MOVEMENT_R35.md.
+
+### Border Rider R36 - eight standing-shot directions (2026-10-01)
+
+Author requests the eight shooting directions. Adapt the older whole-body keyed
+shot to the current kit/quiver and original baked fists; prepare all 32 phases
+in eight aligned horse/aim facings. Use actual Cycles sprite lighting and the
+native 1.95-second shooting table. Preview review only; arrow/string/outfit
+contacts remain recorded failures, not a game-ready result. Keep approved R28
+rest, R34 attentive and R35 movement files unchanged. Independent target/horse
+directions, riding shots and shield fitting still require separate review.
+See art/border_rider/candidates/shared_mount/SHOOT_DIRECTIONS_R36.md.

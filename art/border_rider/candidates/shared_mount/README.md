@@ -270,3 +270,11 @@ the approved relaxed idle is untouched. Static art candidate, not installed.
 current rest arm/grip profile, team textiles and fitted harness. Side/game-angle
 loops show the entire horse, hooves and tail. Movement review pending; attentive
 R34 and approved relaxed R28 are unchanged. No sprite/runtime installation.
+
+[R36](SHOOT_DIRECTIONS_R36.md) prepares 32 standing-shot phases in eight aligned
+horse/aim directions on the current kit and original baked fists. Nine native-
+timed GIFs and all-phase sheets are ready for review. Arrow/string/outfit
+contacts remain recorded failures; this is not FINAL or game-ready. Independent
+target directions, riding shots and shield fitting remain separate work.
+Approved R28 rest and the separate attentive/movement files are preserved;
+no installation.
