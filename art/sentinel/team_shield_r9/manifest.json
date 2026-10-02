@@ -1,0 +1,23 @@
+{
+  "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r8\\Sentinel_Alternate_Back_Shield_R8.blend",
+  "baseline_sha256": "e67988a129884cf1662c9335bdc17f56fc4ab607788a6f290f5f411fae3bc2ef",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\team_shield_r9\\Sentinel_Team_Shield_R9.blend",
+  "candidate_sha256": "eda9ae00489f5cddb710534a3081fc9251ec86d0a1de0d887e319f0e094eefa3",
+  "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+  "material": "Sentinel_Shield_Team_Paint_R9",
+  "selected_face_count": 114,
+  "team_parameter": "SHCDE_Team_Color RGB node, linear team RGB; local preview adapter paints shield and updates garment tint nodes",
+  "protected": "All geometry, UVs, weights, mounts, pose, fingers, rest rig, actions, rear board, grip and original steel boss/rim material unchanged",
+  "status": "R8 shield shape/back fit accepted; R9 painted finish pending author review. Static material change only; no sprites or installation",
+  "review_input_sha256": {
+    "art/sentinel/team_shield_r9/paint_common.py": "62cd11ab628cd9547720dffafacbcb99e345c40527728eef99b578da030be54b",
+    "art/sentinel/team_shield_r9/team_region.json": "3249076e2a5a29e0b5f48047bd035d6d6f2db66c2476c6d5f32212395f57b589",
+    "art/sentinel/round_shield_r8/shield_common.py": "0d95a91a6db359559855ea5852845cc16581927a4548dd1277b0cb77dc653ac5",
+    "art/sentinel/source_idle_r6/source_common.py": "ddb80fa09d86257cfc7cd7a48d771a30f5a2e01b38e02cf6ca1cf35dd3d6f6bd",
+    "art/sentinel/source_idle_r6/fit.json": "002088660e17c1aa0c60dc531d1693e437a5d01090b337895f1192941fc60e46",
+    "art/sentinel/gear/faolan_helmet.py": "64152769bf48a499ff82902af967fe97d8be4b745c39d1e9633d3f544c4a6756",
+    "art/sentinel/gear/hip_quiver.py": "ee88fc70211bf895a714adf8733ca3fd79658ed18f20c41725df57da877b7e48",
+    "art/sentinel/gear/sentinel_gear.py": "858a2f86e1c9ec37520840c244457d34a18f0753e2d7a757c265196969ffe6c1",
+    "art/hoplite/game_ready_r1/sprite_config.json": "bcfa4e69f8ce9cfa96f89608182358a782b2bc169213f5e24077465afc2596ec"
+  }
+}

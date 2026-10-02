@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "meshes": true,
+    "actions": true,
+    "rest": true,
+    "pose": true,
+    "materials": true,
+    "slots": true,
+    "exact_front_face_assignment": true,
+    "exact_team_face_attribute": true,
+    "paint_has_no_wood_albedo_or_normal": true,
+    "neutral_paint_ready_for_team_tint": true,
+    "candidate_hash": true,
+    "baseline_hash": true
+  },
+  "painted_faces": 114,
+  "protected_rear_faces": 114,
+  "coverage": "Fresh-saved static material delta only. Geometry/UV/weights/mounts, pose/fingers, rest rig, original action keys and all original materials exact. Only 114 front board-face material indices, one new shader and sprite_team face mask added. Original steel boss/rim and rear wood/grip unchanged. R8 standing contact evidence retained by geometry/pose identity; motion not re-certified. R8 shape/back fit accepted, R9 finish author review pending."
+}
