@@ -17,7 +17,7 @@ Border Rider (20) and Vanguard (24) R2 recordings, plus Icon Bearer (24) R3.
 Their WAV masters and source hashes are under each unit's `audio/` folder.
 These 93 recordings and the Varangian's 20 October R2 recordings are installed,
 with exact-unit routing and passing source/installed offline checks. The units
-runtime is now 0.1.36; existing art and config were retained. Deployment receipts:
+runtime is now 0.1.37; existing art and config were retained. Deployment receipts:
 [Sentinel](../../runtime/units/sentinel_voice_install.json),
 [Border Rider](../../runtime/preview/border_rider_voice_install.json),
 [Vanguard](../../runtime/units/vanguard_voice_install.json), and
@@ -38,15 +38,14 @@ recorded clips (including the Hoplite's 27) have been mastered to a common
 -14 LUFS family-median target, retaining the softer disband delivery and every
 clip's frame count. See [voice mastering](VOICE_MASTERING.md) for measured
 levels, reproduction and the bank-only installer. Listening approval is pending.
-With Fire Siphoner added, the recorded roster is seven families and 159 clips.
-The author's 20 Cataphract R4 recordings are also ready: their mastered WAVs,
-bank and exact-unit runtime 0.1.37 pass full source checks and the installer dry
-run. Installation awaits closure of the game; the installer stopped without
-changing game files when it found the running process. This completes recording
-sets for all eight troop units (179 clip slots). There is no additional troop
-script in this roster. The next recording correction is Border Rider Moat1:
-`[very loud, forcefully projected, firm] Πολεμώ έφιππος, δεν σκάβω!`
-("I fight mounted; I don't dig!"). Save it as `BorderRider_Moat1.mp3`.
+The author's 20 Cataphract R4 recordings are also installed: their mastered WAVs,
+bank and exact-unit runtime 0.1.37 pass full source and installed checks. See the
+[Cataphract receipt](../../runtime/units/cataphract_voice_install.json).
+This completes recording sets for all eight troop units (179 clip slots).
+There is no additional troop
+script in this roster. The author reports that Border Rider's moat refusal was
+already recorded; retain his approved installed take. No further recording
+correction is currently queued.
 
 **Lord exclusion (author, 2026-10-01):** the Lord unit has no voice lines and is
 excluded from this project voice roster. This is intentional, not pending work.
@@ -77,8 +76,10 @@ do not write acceptance of digging or other moat work for him.
 **Cavalry moat refusal (author, 2026-10-02):** cavalry cannot dig moats.
 Both Cataphract and Border Rider Moat lines must refuse the order. Native Moat
 filenames are inventory slots, not evidence of digging ability. Cataphract's
-three prompts and Border Rider's one prompt are corrected. The installed
-Border Rider take predates this correction and needs rerecording.
+three prompts and Border Rider's one prompt are corrected. The author reports
+that Border Rider already received a corrected recording. The current MP3
+matches the source used for the verified installed set; do not request another
+take based solely on older script wording.
 
 **Delivery (author, 2026-09-29):** every line is fairly loud and intense ("All voicelines should be fairly loud and intense"). Each [cue] says so, starting with "Loud" or "Shouted", and still fits its own line.
 

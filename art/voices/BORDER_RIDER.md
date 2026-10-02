@@ -58,5 +58,8 @@ from script review; custom recordings must leave stock troops' speech intact.
 
 Moat1 is a refusal retained for inventory completeness. Cavalry cannot dig
 moats; a native Moat filename does not establish that ability. Refusal playback
-remains unverified. This corrected line needs a new recording; the installed
-Border Rider audio still contains the previously approved take.
+remains unverified. The author reports that the corrected line was already
+recorded. His current `BorderRider_Moat1.mp3` matches the source used for the
+installed voice set, whose mastered WAV and bank match the verified deployment
+hashes. Retain that approved take; no additional rerecording is requested.
+Script wording alone does not establish the words spoken in a recording.

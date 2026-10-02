@@ -88,10 +88,11 @@ passed full source and installed checks; deployment evidence and the backup
 location are in `runtime/units/fire_siphoner_voice_install.json`. Other voices,
 sprites, armor effects and settings were retained.
 
-Cataphract's 20 R4 recordings are mastered and packaged. Runtime 0.1.37 builds
-with zero warnings, and all full source checks and the committed-source installer
-dry run passed. Installation is pending closure of the game; the installer
-stopped before modifying game files when it detected the running process.
-Use `runtime/units/install_cataphract_voice.ps1` once the game is closed.
+Cataphract's 20 R4 recordings were installed on 2026-10-02 with runtime 0.1.37,
+after the game was closed. Builds have zero warnings; full source and installed
+checks passed. The narrow installer retained other voices, sprites, effects and
+settings. Evidence and the backup folder are in
+`runtime/units/cataphract_voice_install.json`. All eight troop units now have
+their recorded voice sets installed; in-game listening remains an author check.
 The Lord has no voices.
 Offline checks establish file/level integrity, not in-game listening approval.
