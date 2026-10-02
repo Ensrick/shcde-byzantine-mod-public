@@ -1,0 +1,88 @@
+[
+  {
+    "option": "gentle",
+    "valid": true,
+    "report": {
+      "l": {
+        "grip_cant_deg": -32.0,
+        "palm_roll_delta_deg": -32.0,
+        "wrist_deg": 7.754113774318636,
+        "bend": 87.62507020431582,
+        "twist": 35.77374124288916,
+        "swivel": 8.5,
+        "short": 0.0,
+        "pen": 2.6077676493097002e-05
+      },
+      "r": {
+        "grip_cant_deg": 0.0,
+        "palm_roll_delta_deg": 0.0,
+        "wrist_deg": 6.408286020748656,
+        "bend": 112.82408055308282,
+        "twist": 58.74443585213952,
+        "swivel": 0.0,
+        "short": 0.0,
+        "pen": 0.0
+      },
+      "target_error_mm": 0.00035762786865234375,
+      "grips": {
+        "r": {
+          "grip_error_mm": 0.0003665201031043781,
+          "wrist_knuckle_axis_deg": 6.408206422711023
+        },
+        "l": {
+          "grip_error_mm": 0.000368935418222545,
+          "wrist_knuckle_axis_deg": 7.754156670364566
+        }
+      },
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      },
+      "actual_elevation": -7.955208971124743,
+      "gaze_turn_deg": 34.99990421295049,
+      "gaze_pitch_deg": -35.06169299320212,
+      "gaze_target_dot_before": 0.7307833656668663,
+      "gaze_target_dot_after": 0.9887035489082336,
+      "inspection_target_world": [
+        0.19542758166790009,
+        -0.33180591464042664,
+        1.0971393585205078
+      ],
+      "frame": 61,
+      "weapon_envelope": 1.0,
+      "gaze_envelope": 1.0,
+      "lift_target_m": 0.025,
+      "roll_target_deg": 4.0
+    }
+  },
+  {
+    "option": "moderate",
+    "valid": false,
+    "report": {
+      "failure": "r",
+      "min_wrist": 0.1991733007745019,
+      "short": 0.0,
+      "valid_wrist": 649,
+      "valid_elbow": 9980,
+      "min_wrist_low_elbow": 0.9204260210897406,
+      "best_valid_wrist_pen": 0.0
+    }
+  },
+  {
+    "option": "larger",
+    "valid": false,
+    "report": {
+      "failure": "r",
+      "min_wrist": 5.545154827461908,
+      "short": 0.0,
+      "valid_wrist": 294,
+      "valid_elbow": 9608,
+      "min_wrist_low_elbow": 5.595242193911283,
+      "best_valid_wrist_pen": 0.0
+    }
+  }
+]

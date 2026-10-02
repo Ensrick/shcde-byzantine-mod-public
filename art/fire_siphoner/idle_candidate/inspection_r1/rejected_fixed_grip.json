@@ -1,0 +1,13 @@
+{
+  "status": "Rejected diagnostic; never a candidate for review or installation",
+  "source": "../downward_r2/fire_siphoner_relaxed_downward_r2.blend",
+  "method": "Lift and turn while freezing both palm orientations to the quiet carry palette",
+  "protected": "Original finger poses; eight-degree wrist bound unchanged",
+  "tested_frame": 61,
+  "results": [
+    {"lift_m": 0.025, "pitch_delta_deg": 4, "barrel_roll_deg": 4, "failed_arm": "left", "minimum_wrist_deg": 21.625865},
+    {"lift_m": 0.04, "pitch_delta_deg": 6, "barrel_roll_deg": 6, "failed_arm": "left", "minimum_wrist_deg": 31.140782},
+    {"lift_m": 0.055, "pitch_delta_deg": 8, "barrel_roll_deg": 8, "failed_arm": "left", "minimum_wrist_deg": 40.882113}
+  ],
+  "lesson": "Use a bounded continuous grip-orientation change while moving the whole held prop, then refit both complete arms. Do not deform fingers, detach the support hand or widen wrist limits. Larger endpoint tests still fail other gates, as recorded in probe.json."
+}
