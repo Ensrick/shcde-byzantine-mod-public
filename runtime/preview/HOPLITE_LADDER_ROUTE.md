@@ -1,13 +1,22 @@
 # Hoplite ladder-climb route
 
-On 2026-10-01, the author requested wall climbing be enabled to test the animation.
-The installed runtime already contains `HopliteLadderRoute`; the installed
-`[Hoplite] LadderMode` is now `Enabled`, effective on the next game start.
-The audited native DLL checks passed, all 437 installed plugin files match their
-receipt, and the default plus all fourteen appearance atlases cover all 96 climb
-slots. Only this config value changed. Live ladder movement and alignment remain
-pending the author's in-game test; ordinary Pikemen retain their native behavior.
-See [enable receipt](hoplite_ladder_enabled.json) for hashes and the config backup.
+On 2026-10-01, enabling the config alone failed in the author's game test. The
+session log confirmed the complete atlas and native hooks loaded, but Enabled
+mode did not log permission or climb callbacks. Investigation found that both
+callbacks added one to the native unit ID before checking its API pointer and
+saved identity. The API already skips reserved record zero internally; the extra
+one selected the next soldier, so the pointer guard always rejected the Hoplite.
+
+The corrected callbacks use the native ID unchanged, reject reserved ID zero,
+and log three separately capped milestones in Enabled mode: permission granted,
+native climb reached, and private sprite selected. The pre-fix callback fails
+the first permission assertion in the [native fixture](ladder-checks/README.md).
+The corrected callback passes, including native ascent and descent in all eight
+facings and all 96 private slots. Ordinary Pikemen remain denied. Live order
+dispatch and visual alignment have not been verified by the fixture.
+
+See [config enable receipt](hoplite_ladder_enabled.json) and
+[runtime correction receipt](hoplite_ladder_fix.json) for backups and installed hashes.
 
 The sections below record the implementation evidence and original candidate
 test procedure. `Off` remains the source default for a fresh configuration.

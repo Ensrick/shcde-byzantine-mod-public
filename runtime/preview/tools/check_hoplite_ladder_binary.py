@@ -48,7 +48,7 @@ def main():
         assert actual == expected, f"RVA 0x{rva:X}: {actual} != {expected}"
         print(f"PASS RVA 0x{rva:X}: {length} unchanged bytes, sha256 {actual[:12]}")
 
-    # The permission function loads the unit type at manager + index*0x490 + 0x6E6:
+    # The permission function loads the unit type at manager + unitId*0x490 + 0x6E6:
     # 0x6E6 = the 0x65C unit array plus the GameUnit type field at +0x8A.
     permission = read_rva(image, sections, 0x181E00, 0x2C)
     assert permission[:19].hex() == "4863c24869d090040000480fbf840ae6060000"
@@ -57,13 +57,13 @@ def main():
     assert row == {22: 1, 24: 1, 25: 0, 26: 1, 82: 1}, row
     print("PASS native ladder permission: Pikeman=0, Archer/Spearman/Maceman/Skirmisher=1")
 
-    # 0x1841B9 loads EDX (unit index) before the call at 0x1841D6.
+    # 0x1841B9 loads EDX (native unit ID, record zero reserved) before the call at 0x1841D6.
     call = read_rva(image, sections, 0x1841D6, 5)
     assert call[0] == 0xE8
     target = 0x1841D6 + 5 + struct.unpack_from("<i", call, 1)[0]
     assert target == 0x19AB10, hex(target)
     assert read_rva(image, sections, 0x1841B9, 7).hex() == "48631504c17a00"
-    print("PASS shared ladder update is called with manager in RCX and unit index in EDX")
+    print("PASS shared ladder update is called with manager in RCX and native unit ID in EDX")
 
 
 if __name__ == "__main__":

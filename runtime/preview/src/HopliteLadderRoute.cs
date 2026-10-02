@@ -44,9 +44,9 @@ namespace ByzantinePreview
             new List<HopliteLadderRoute>();
 
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        private delegate int PermissionDelegate(IntPtr manager, int unitIndex, int connectionClass);
+        private delegate int PermissionDelegate(IntPtr manager, int unitId, int connectionClass);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        private delegate void SharedLadderDelegate(IntPtr manager, int unitIndex);
+        private delegate void SharedLadderDelegate(IntPtr manager, int unitId);
 
         private readonly ManualLogSource log;
         private readonly HoplitePlacement hoplites;
@@ -56,6 +56,9 @@ namespace ByzantinePreview
         private PermissionDelegate permissionCallback;
         private SharedLadderDelegate sharedCallback;
         private int mode, traceCount, disposed;
+        private readonly HashSet<uint> permissionLogged = new HashSet<uint>();
+        private readonly HashSet<uint> climbLogged = new HashSet<uint>();
+        private readonly HashSet<uint> visualLogged = new HashSet<uint>();
 
         internal HopliteLadderRoute(ManualLogSource log, HoplitePlacement hoplites)
         {
@@ -130,28 +133,30 @@ namespace ByzantinePreview
                 hoplites.ReadIdentity(unitId, out int liveGlobal, out bool tagged);
                 if (!tagged || liveGlobal != expectedGlobal) return false;
                 privateSlot = mappedSlot;
+                LogOnce(visualLogged, unit, unitId, "private sprite selected");
                 return true;
             }
             finally { if (entered) Monitor.Exit(engineLock); }
         }
 
-        private int OnPermission(IntPtr manager, int unitIndex, int connectionClass)
+        private int OnPermission(IntPtr manager, int unitId, int connectionClass)
         {
             PermissionDelegate trampoline = permissionHook?.Trampoline;
             if (trampoline == null) return 0;
-            int native = trampoline(manager, unitIndex, connectionClass);
+            int native = trampoline(manager, unitId, connectionClass);
             if (connectionClass != LadderClass || native != 0 ||
                 Volatile.Read(ref mode) == (int)RouteMode.Off) return native;
             bool entered = false;
             try
             {
                 Monitor.TryEnter(engineLock, ref entered);
-                if (!entered || !TryExact(manager, unitIndex, false, out GameUnit* unit)) return native;
+                if (!entered || !TryExact(manager, unitId, false, out GameUnit* unit)) return native;
                 if (Volatile.Read(ref mode) == (int)RouteMode.Trace)
                 {
-                    Trace("permission", unitIndex, unit->r_GlobalId, unit->r_AIState, native);
+                    Trace("permission", unitId, unit->r_GlobalId, unit->r_AIState, native);
                     return native;
                 }
+                LogOnce(permissionLogged, unit, unitId, "permission granted (native=0 effective=1)");
                 return 1; // Spearman's native class-1 result; only this exact Hoplite.
             }
             catch (Exception ex)
@@ -162,7 +167,7 @@ namespace ByzantinePreview
             finally { if (entered) Monitor.Exit(engineLock); }
         }
 
-        private void OnSharedLadder(IntPtr manager, int unitIndex)
+        private void OnSharedLadder(IntPtr manager, int unitId)
         {
             SharedLadderDelegate trampoline = sharedHook?.Trampoline;
             if (trampoline == null) return;
@@ -172,20 +177,21 @@ namespace ByzantinePreview
             {
                 Monitor.TryEnter(engineLock, ref entered);
                 if (!entered || Volatile.Read(ref mode) == (int)RouteMode.Off ||
-                    !TryExact(manager, unitIndex, true, out GameUnit* unit))
+                    !TryExact(manager, unitId, true, out GameUnit* unit))
                 {
                     nativeCalled = true;
-                    trampoline(manager, unitIndex);
+                    trampoline(manager, unitId);
                     return;
                 }
                 if (Volatile.Read(ref mode) == (int)RouteMode.Trace)
                 {
-                    Trace("shared", unitIndex, unit->r_GlobalId, unit->r_AIState,
+                    Trace("shared", unitId, unit->r_GlobalId, unit->r_AIState,
                         (int)unit->r_SpriteAnimationGroup);
                     nativeCalled = true;
-                    trampoline(manager, unitIndex);
+                    trampoline(manager, unitId);
                     return;
                 }
+                LogOnce(climbLogged, unit, unitId, "native climb reached");
                 uint global = unit->r_GlobalId;
                 uint previousGroup = unit->r_SpriteAnimationGroup;
                 uint previousMode = unit->N000000FE; // Native +0x2C sprite mode, 0 = state-owned image.
@@ -194,7 +200,7 @@ namespace ByzantinePreview
                 try
                 {
                     nativeCalled = true;
-                    trampoline(manager, unitIndex);
+                    trampoline(manager, unitId);
                 }
                 finally
                 {
@@ -214,19 +220,22 @@ namespace ByzantinePreview
                 // A managed preflight fault must still let this native update run.
                 Volatile.Write(ref mode, (int)RouteMode.Off);
                 TraceFailure("shared update", ex);
-                if (!nativeCalled) trampoline(manager, unitIndex);
+                if (!nativeCalled) trampoline(manager, unitId);
             }
             finally { if (entered) Monitor.Exit(engineLock); }
         }
 
-        private bool TryExact(IntPtr manager, int unitIndex, bool climbing, out GameUnit* unit)
+        private bool TryExact(IntPtr manager, int unitId, bool climbing, out GameUnit* unit)
         {
             unit = null;
-            if (manager == IntPtr.Zero || unitIndex < 0 ||
-                unitIndex >= GameUnitManager.NativeUnitSlotCount) return false;
+            if (manager == IntPtr.Zero || unitId <= 0 ||
+                unitId >= GameUnitManager.NativeUnitSlotCount) return false;
+            // Native slots reserve record zero. The callback ID and the API ID are
+            // the SAME value: API array begins at record 1, then indexes ID - 1.
+            // Adding one here selects the next soldier and makes this guard always fail.
             GameUnit* expected = (GameUnit*)((byte*)manager.ToPointer() +
-                UnitArrayOffset + unitIndex * UnitSize);
-            if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitIndex + 1, out GameUnit* live) ||
+                UnitArrayOffset + unitId * UnitSize);
+            if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* live) ||
                 live == null || live != expected || live->r_GlobalId == 0 ||
                 live->r_GlobalId > int.MaxValue ||
                 live->r_AliveState != AliveState.IsAlive ||
@@ -234,7 +243,7 @@ namespace ByzantinePreview
                 (climbing && (live->r_AIState != LadderState ||
                               live->r_SelectedConnectionRecordId == 0 ||
                               live->r_SelectedConnectionRecordGlobalId == 0))) return false;
-            hoplites.ReadIdentity(unitIndex + 1, out int global, out bool tagged);
+            hoplites.ReadIdentity(unitId, out int global, out bool tagged);
             if (!tagged || global != live->r_GlobalId) return false;
             unit = live;
             return true;
@@ -279,10 +288,21 @@ namespace ByzantinePreview
 
         private static string Hex(byte[] bytes) => BitConverter.ToString(bytes).Replace("-", "").ToLowerInvariant();
 
-        private void Trace(string kind, int index, uint global, int state, int result)
+        // These milestones remain visible in Enabled mode. Each is emitted once per
+        // exact global ID, capped separately so frequent permission queries cannot
+        // hide the first native climb or private sprite selection.
+        private void LogOnce(HashSet<uint> seen, GameUnit* unit, int unitId, string milestone)
+        {
+            if (seen.Count < TraceLimit && seen.Add(unit->r_GlobalId))
+                log.LogInfo($"Hoplite ladder {milestone}: unit={unitId} global={unit->r_GlobalId} " +
+                    $"state={unit->r_AIState} connection={unit->r_SelectedConnectionRecordId}/{unit->r_SelectedConnectionRecordGlobalId} " +
+                    $"height={unit->r_HeightElevation} image={unit->r_AnimationFrame} group={unit->r_SpriteAnimationGroup} mode={unit->N000000FE}.");
+        }
+
+        private void Trace(string kind, int unitId, uint global, int state, int result)
         {
             if (Interlocked.Increment(ref traceCount) <= TraceLimit)
-                log.LogInfo($"Hoplite ladder trace {kind}: index={index} global={global} state={state} result/group={result}.");
+                log.LogInfo($"Hoplite ladder trace {kind}: unit={unitId} global={global} state={state} result/group={result}.");
         }
 
         private void TraceFailure(string kind, Exception ex)
