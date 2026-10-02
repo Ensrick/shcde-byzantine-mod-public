@@ -10,6 +10,9 @@ and the existing audio baseline; historical recorded takes may no longer match.
 
 Carrier: Arabian Fire Thrower; 18 native recording names plus recruitment. The operator is one man using his own siphon. The native attack-family meanings are unverified; no line assigns an attack family to a specific target.
 
+He cannot dig moats (author, 2026-10-02). Moat1 is a refusal based on his
+role as a fire operator, never an agreement to dig.
+
 ## Voice and delivery
 
 A bold, practised operator of dangerous liquid fire. Project clearly and vigorously; his confidence comes from mastery of the equipment. Attacks are fierce warning calls and grim battle shouts, without gleeful laughter or a constant growl. This is one man handling his own siphon, not a commander ordering a separate crew.
@@ -44,7 +47,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | FireSiphoner_ATKM3.wav | Agrenadier_ATKM3.wav | Attack variant; meaning unverified | By your command! Blaze! | [shouting, grave, forceful, resolute] Όπως διατάξατε! Να φουντώσει! |
 | FireSiphoner_ATKM4.wav | Agrenadier_ATKM4.wav | Attack variant; meaning unverified | I'll burn them all! | [shouting, fierce, confident, aggressive] Θα τους κάψω όλους! |
 | FireSiphoner_Disband1.wav | Agrenadier_Disband1.wav | Dismissal; inferred | No more fire needed? | [disappointed, uncertain, hesitant, questioning] Δεν χρειάζεστε πια φωτιά; |
-| FireSiphoner_Moat1.wav | Agrenadier_Moat1.wav | Moat work; inferred | Fire aside! I'll dig! | [loud, willing, energetic, practical] Αφήνω τη φωτιά! Σκάβω! |
+| FireSiphoner_Moat1.wav | Agrenadier_Moat1.wav | Moat refusal; cannot dig (author) | Burning foes, not digging! | [loud, firm, dry, confident] Καίω εχθρούς, δεν σκάβω! |
 | FireSiphoner_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Liquid fire, ready! | [loud, crisp, proud, confident] Το υγρό πυρ, έτοιμο! |
 
 ## Recording scope

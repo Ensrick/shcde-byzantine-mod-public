@@ -45,6 +45,11 @@ He welcomes even a very long march with delight (author, 2026-10-02):
 "Glorious! A long march!" Avoid repeating generic distance replies across units.
 He cannot dig moats (author, 2026-10-02); all three Moat replies proudly
 invoke his duty as Icon Bearer instead of agreeing to work.
+
+**Fire Siphoner moat refusal (author, 2026-10-02):** he cannot dig.
+His Moat1 recording must decline the order in character as a fire operator;
+do not write acceptance of digging or other moat work for him.
+
 Readiness may show eagerness for glory; support should sound personal and
 rousing. The long "Lord, have mercy! At your command!" selection is replaced;
 the brief mercy prayer now appears in Heal4, paired with encouragement.
