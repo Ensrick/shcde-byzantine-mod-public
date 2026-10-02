@@ -1,10 +1,16 @@
-# Hoplite ladder-climb route (source candidate; not installed)
+# Hoplite ladder-climb route
 
-The installed Hoplite preview has **no working ladder-climb route**. The optional
-`HopliteLadderRoute` source candidate now implements this narrow route, but
-`[Hoplite] LadderMode` defaults to `Off`; the candidate has not been installed
-or tested on a live ladder. It never changes the native permission table or
-ordinary Pikemen.
+On 2026-10-01, the author requested wall climbing be enabled to test the animation.
+The installed runtime already contains `HopliteLadderRoute`; the installed
+`[Hoplite] LadderMode` is now `Enabled`, effective on the next game start.
+The audited native DLL checks passed, all 437 installed plugin files match their
+receipt, and the default plus all fourteen appearance atlases cover all 96 climb
+slots. Only this config value changed. Live ladder movement and alignment remain
+pending the author's in-game test; ordinary Pikemen retain their native behavior.
+See [enable receipt](hoplite_ladder_enabled.json) for hashes and the config backup.
+
+The sections below record the implementation evidence and original candidate
+test procedure. `Off` remains the source default for a fresh configuration.
 
 ## Evidence for the current game build
 
