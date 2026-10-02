@@ -1,7 +1,7 @@
 {
   "sourceDirectory": "C:\\Users\\danjo\\Downloads",
   "sourceMP3sUnchanged": true,
-  "gainDB": 5.1,
+  "gainDB": 7.1,
   "samplePeakCeilingDBFS": -1.0,
   "processing": "uniform gain plus 5 ms lookahead peak limiter; latency compensated; no trim or timing change",
   "entries": [
@@ -9,11 +9,11 @@
       "name": "BorderRider_S1.mp3",
       "sha256": "2c1b4134c280b0f7acfb4491415db8c967f1b08e7b958700f568921f0b6426c4",
       "master": "BorderRider_S1.wav",
-      "masterSHA256": "d60b7a6fb7f3e77aeffd17bfd2ddbc8690f4e25639582398f6697e092d7908ed",
+      "masterSHA256": "dcd298ec68aaf46d97bfbdc503c98ea835c729499115c45af8f9239bfaa90be0",
       "seconds": 2.32,
       "peak": 29205,
       "clippedSamples": 0,
-      "gainDB": 5.1,
+      "gainDB": 7.1,
       "sourceLevels": {
         "activeRmsDBFS": -21.98,
         "peakDBFS": -4.51,
@@ -21,7 +21,7 @@
         "clippedSamples": 0
       },
       "masterLevels": {
-        "activeRmsDBFS": -17.16,
+        "activeRmsDBFS": -15.64,
         "peakDBFS": -1.0,
         "peak": 29205,
         "clippedSamples": 0
@@ -32,314 +32,15 @@
       "name": "BorderRider_S2.mp3",
       "sha256": "afc1a95a9f590e908bd62be117fed5a71b7ac16bcf192551dac15200d0b185d5",
       "master": "BorderRider_S2.wav",
-      "masterSHA256": "bb16a3fcf7d8afa8a53abc8cac16939213fa31838072f5545b7abebee3e3601f",
+      "masterSHA256": "dc134767579088daf89b184a83a2d46861239d143dba650746e32fac47e74d9f",
       "seconds": 2.88,
       "peak": 29205,
       "clippedSamples": 0,
-      "gainDB": 5.1,
+      "gainDB": 7.1,
       "sourceLevels": {
         "activeRmsDBFS": -23.01,
         "peakDBFS": -5.12,
         "peak": 18184,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -18.02,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_S3.mp3",
-      "sha256": "7abac026b4b42781e8a1d85e59439a2bd43a8475ab3358d98878bea42a6b917b",
-      "master": "BorderRider_S3.wav",
-      "masterSHA256": "40c7231806414d4e206d2bce9d068c2f12664f76c8db536d2f9ab65d00e54777",
-      "seconds": 2.16,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -22.21,
-        "peakDBFS": -3.15,
-        "peak": 22810,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -17.54,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_S4.mp3",
-      "sha256": "ad9687a676be4a03a6e1130ae9f2e379a4840dae3e055287fc0b7c8b0b104fd9",
-      "master": "BorderRider_S4.wav",
-      "masterSHA256": "da9e4c34302ada849b84516490a03b3088ecb4e17efd65e443fef72284770fca",
-      "seconds": 2.24,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -22.99,
-        "peakDBFS": -2.98,
-        "peak": 23250,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -18.45,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_S5.mp3",
-      "sha256": "d955515b1f18768d18c7d950eee2bc28ae254c334a7bd2685790b3a7d2ea7b76",
-      "master": "BorderRider_S5.wav",
-      "masterSHA256": "b13962aaab82b412449e8c34f0deaf5af2a680070a34fbce60adce3e13420bc1",
-      "seconds": 2.8,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -23.01,
-        "peakDBFS": -2.19,
-        "peak": 25476,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -18.35,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_S6.mp3",
-      "sha256": "c670cd32a3c4c39b5391f1a1d6dbebbb6f03bcc7c47ca46c9112b25657842aba",
-      "master": "BorderRider_S6.wav",
-      "masterSHA256": "45434f6ca1eda88e1d498614de37fd4526b22953eebb5cbcb3a88b3f4bee16eb",
-      "seconds": 1.84,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -21.13,
-        "peakDBFS": -4.4,
-        "peak": 19736,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -16.3,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_M1.mp3",
-      "sha256": "e7220ddd5fdb038bacd747daaa60dc493d6176c1b50c6b6b98b40e26ae864b8a",
-      "master": "BorderRider_M1.wav",
-      "masterSHA256": "043154235dc9952479c15c5e8cf07748fe33992531ff4ff0216ef0bd6512f958",
-      "seconds": 1.68,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -21.98,
-        "peakDBFS": -4.47,
-        "peak": 19595,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -17.51,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_M2.mp3",
-      "sha256": "c87a68750f948ebeeb00638abe1373253cce4ebc3b2764e4517bc26769ff250b",
-      "master": "BorderRider_M2.wav",
-      "masterSHA256": "3c29e654b6f6740ded7b098667b26932267349d7758ca0b658cb697dc1715ea2",
-      "seconds": 1.6,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -23.04,
-        "peakDBFS": -2.35,
-        "peak": 24995,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -18.46,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_M3.mp3",
-      "sha256": "466edcd9b7dc5d06d6b2f13b22f41e8251b6f96e10f6a61ceba4cd130e598543",
-      "master": "BorderRider_M3.wav",
-      "masterSHA256": "ae79ae44b982c8e7baad44bcfbdadc1a36580003193e1ec14ff5493c54ced1fc",
-      "seconds": 1.84,
-      "peak": 29052,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -22.0,
-        "peakDBFS": -6.15,
-        "peak": 16150,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -17.14,
-        "peakDBFS": -1.05,
-        "peak": 29052,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_M4.mp3",
-      "sha256": "adfe7377133cf3fe08f24e1da81609703db9f0a1c5f76fbb352718e29e304921",
-      "master": "BorderRider_M4.wav",
-      "masterSHA256": "369269a0c30ab30d9b7e7f54289bc45446a43d2284b9fbcd3f4164c40028880d",
-      "seconds": 1.68,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -23.02,
-        "peakDBFS": -5.35,
-        "peak": 17699,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -18.18,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_M5.mp3",
-      "sha256": "3242d0725b3f6d26f1e5bee89657ca3f29a49dd68efe39eadbb3a0359629baad",
-      "master": "BorderRider_M5.wav",
-      "masterSHA256": "bd9fd1a3ef1c30247ad703b353f92df5b20e6c897f857c7ed67fd62d3cf3deca",
-      "seconds": 2.96,
-      "peak": 27731,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -23.33,
-        "peakDBFS": -6.55,
-        "peak": 15416,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -18.45,
-        "peakDBFS": -1.45,
-        "peak": 27731,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_ATKA1.mp3",
-      "sha256": "ce795d34ebd7a3cbbbc85e58d169b4d6030e0e6c0e3c29d33825868b11ae9f78",
-      "master": "BorderRider_ATKA1.wav",
-      "masterSHA256": "a4eed4a5a7fcdefffccf8291f4a22caa7807a300cf47b8d2c40d7b753fcae946",
-      "seconds": 2.4,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -20.45,
-        "peakDBFS": -3.37,
-        "peak": 22240,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -16.23,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_ATKH1.mp3",
-      "sha256": "034417c67b616be1d265bcd4bcee60cf259f01272dfe80593b4a9192d8b59af1",
-      "master": "BorderRider_ATKH1.wav",
-      "masterSHA256": "3e53cb17cbd908d302cae44612795e560fac34250b6cbdf9f96668e18a08afa9",
-      "seconds": 1.68,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -20.53,
-        "peakDBFS": -4.77,
-        "peak": 18919,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -15.81,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_ATKM1.mp3",
-      "sha256": "f4c3324bd7397fab81bb4dde25d240d1c3075f3c735879d4890864e45ae93cab",
-      "master": "BorderRider_ATKM1.wav",
-      "masterSHA256": "b8c0dbb19fe976ddef336cdb8ba6ad05305532dca1f3d74c4f76799cf5c35bf2",
-      "seconds": 1.6,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -21.64,
-        "peakDBFS": -3.22,
-        "peak": 22606,
-        "clippedSamples": 0
-      },
-      "masterLevels": {
-        "activeRmsDBFS": -17.24,
-        "peakDBFS": -1.0,
-        "peak": 29205,
-        "clippedSamples": 0
-      },
-      "durationUnchanged": true
-    },
-    {
-      "name": "BorderRider_ATKM2.mp3",
-      "sha256": "3e341c9cad6608de371b22daf3d7d69bce384b7771824d2d2016998ee72e2ebc",
-      "master": "BorderRider_ATKM2.wav",
-      "masterSHA256": "9d44bb5ac9630aa4576fb3bd27961e738a636b2fd8d7f6743375c1799bf4cb68",
-      "seconds": 1.92,
-      "peak": 29205,
-      "clippedSamples": 0,
-      "gainDB": 5.1,
-      "sourceLevels": {
-        "activeRmsDBFS": -21.21,
-        "peakDBFS": -5.27,
-        "peak": 17866,
         "clippedSamples": 0
       },
       "masterLevels": {
@@ -351,14 +52,313 @@
       "durationUnchanged": true
     },
     {
-      "name": "BorderRider_ATKM3.mp3",
-      "sha256": "0a4ecfe422f4c37e5cb4b805e11409f57b7cb6fe3d85986993acfe522e0c9f52",
-      "master": "BorderRider_ATKM3.wav",
-      "masterSHA256": "450379f3a157facc5ae540a2d0e9506b0a3ed2d63d375a0080c399c441314d7d",
+      "name": "BorderRider_S3.mp3",
+      "sha256": "7abac026b4b42781e8a1d85e59439a2bd43a8475ab3358d98878bea42a6b917b",
+      "master": "BorderRider_S3.wav",
+      "masterSHA256": "f54c42d24ce2232fb9a658e32f00317d2999c8cd0b33ff76645d60a3aee97298",
+      "seconds": 2.16,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -22.21,
+        "peakDBFS": -3.15,
+        "peak": 22810,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -16.22,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_S4.mp3",
+      "sha256": "ad9687a676be4a03a6e1130ae9f2e379a4840dae3e055287fc0b7c8b0b104fd9",
+      "master": "BorderRider_S4.wav",
+      "masterSHA256": "3b3bf954f5946fde00573bb09a7a6343962e52d113f13abc365630c8b0f07cc5",
+      "seconds": 2.24,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -22.99,
+        "peakDBFS": -2.98,
+        "peak": 23250,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -16.85,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_S5.mp3",
+      "sha256": "d955515b1f18768d18c7d950eee2bc28ae254c334a7bd2685790b3a7d2ea7b76",
+      "master": "BorderRider_S5.wav",
+      "masterSHA256": "bd9c831cc4a50fac55adf1fefe9be495fa8c6093ec9e4040ce4d5daa2ec09fb8",
       "seconds": 2.8,
       "peak": 29205,
       "clippedSamples": 0,
-      "gainDB": 5.1,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -23.01,
+        "peakDBFS": -2.19,
+        "peak": 25476,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -16.75,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_S6.mp3",
+      "sha256": "c670cd32a3c4c39b5391f1a1d6dbebbb6f03bcc7c47ca46c9112b25657842aba",
+      "master": "BorderRider_S6.wav",
+      "masterSHA256": "06fc8a570b87b9ce578089de34f133b134ce425bc9198ca4b40491ef24fedaa6",
+      "seconds": 1.84,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -21.13,
+        "peakDBFS": -4.4,
+        "peak": 19736,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -14.65,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_M1.mp3",
+      "sha256": "e7220ddd5fdb038bacd747daaa60dc493d6176c1b50c6b6b98b40e26ae864b8a",
+      "master": "BorderRider_M1.wav",
+      "masterSHA256": "c8a9c29406f0fc70afd39bff6cdb30af285430d019212fec5d57cd18b2bafc4e",
+      "seconds": 1.68,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -21.98,
+        "peakDBFS": -4.47,
+        "peak": 19595,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -16.2,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_M2.mp3",
+      "sha256": "c87a68750f948ebeeb00638abe1373253cce4ebc3b2764e4517bc26769ff250b",
+      "master": "BorderRider_M2.wav",
+      "masterSHA256": "dc34b319b1b70e95bf569b8e1d14d7b51459391107064f58f26bf38f671b49cf",
+      "seconds": 1.6,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -23.04,
+        "peakDBFS": -2.35,
+        "peak": 24995,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -16.86,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_M3.mp3",
+      "sha256": "466edcd9b7dc5d06d6b2f13b22f41e8251b6f96e10f6a61ceba4cd130e598543",
+      "master": "BorderRider_M3.wav",
+      "masterSHA256": "1d69c5944baee011be3945ad968aafbb2f395a6f6cc4dcae137adb5770bdde03",
+      "seconds": 1.84,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -22.0,
+        "peakDBFS": -6.15,
+        "peak": 16150,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -15.73,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_M4.mp3",
+      "sha256": "adfe7377133cf3fe08f24e1da81609703db9f0a1c5f76fbb352718e29e304921",
+      "master": "BorderRider_M4.wav",
+      "masterSHA256": "859ef480ca1486a7ac2091d349349d3589f555dd37a8a47c9120b122b9f85c1a",
+      "seconds": 1.68,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -23.02,
+        "peakDBFS": -5.35,
+        "peak": 17699,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -16.71,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_M5.mp3",
+      "sha256": "3242d0725b3f6d26f1e5bee89657ca3f29a49dd68efe39eadbb3a0359629baad",
+      "master": "BorderRider_M5.wav",
+      "masterSHA256": "fcef836b7f2cfee0ae0985c787aac5280c046766d5dd648788c843d97fbe3420",
+      "seconds": 2.96,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -23.33,
+        "peakDBFS": -6.55,
+        "peak": 15416,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -16.67,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_ATKA1.mp3",
+      "sha256": "ce795d34ebd7a3cbbbc85e58d169b4d6030e0e6c0e3c29d33825868b11ae9f78",
+      "master": "BorderRider_ATKA1.wav",
+      "masterSHA256": "082465a558d53539c0c70231f750194cdae5c61131dbb9e8aff864fc739e7e9c",
+      "seconds": 2.4,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -20.45,
+        "peakDBFS": -3.37,
+        "peak": 22240,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -15.08,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_ATKH1.mp3",
+      "sha256": "034417c67b616be1d265bcd4bcee60cf259f01272dfe80593b4a9192d8b59af1",
+      "master": "BorderRider_ATKH1.wav",
+      "masterSHA256": "0ad218d30cb22a1beeb9a4236431b156935b209979fe6878d5f6f65607058d55",
+      "seconds": 1.68,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -20.53,
+        "peakDBFS": -4.77,
+        "peak": 18919,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -14.45,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_ATKM1.mp3",
+      "sha256": "f4c3324bd7397fab81bb4dde25d240d1c3075f3c735879d4890864e45ae93cab",
+      "master": "BorderRider_ATKM1.wav",
+      "masterSHA256": "993a581244995382e6194979dc51f1d501fa5db76f5f6b2c22440a8ae393b9bb",
+      "seconds": 1.6,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -21.64,
+        "peakDBFS": -3.22,
+        "peak": 22606,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -15.82,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_ATKM2.mp3",
+      "sha256": "3e341c9cad6608de371b22daf3d7d69bce384b7771824d2d2016998ee72e2ebc",
+      "master": "BorderRider_ATKM2.wav",
+      "masterSHA256": "9af75dec091c95515e1907d443ead688b8570f2c0a3b898a36ac98936695d823",
+      "seconds": 1.92,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
+      "sourceLevels": {
+        "activeRmsDBFS": -21.21,
+        "peakDBFS": -5.27,
+        "peak": 17866,
+        "clippedSamples": 0
+      },
+      "masterLevels": {
+        "activeRmsDBFS": -14.81,
+        "peakDBFS": -1.0,
+        "peak": 29205,
+        "clippedSamples": 0
+      },
+      "durationUnchanged": true
+    },
+    {
+      "name": "BorderRider_ATKM3.mp3",
+      "sha256": "0a4ecfe422f4c37e5cb4b805e11409f57b7cb6fe3d85986993acfe522e0c9f52",
+      "master": "BorderRider_ATKM3.wav",
+      "masterSHA256": "14bbd22a4312d92ff57c8c15b10f10c34eed28fc20fcfd4741664a59dc7913f8",
+      "seconds": 2.8,
+      "peak": 29205,
+      "clippedSamples": 0,
+      "gainDB": 7.1,
       "sourceLevels": {
         "activeRmsDBFS": -21.78,
         "peakDBFS": -1.97,
@@ -366,7 +366,7 @@
         "clippedSamples": 0
       },
       "masterLevels": {
-        "activeRmsDBFS": -17.36,
+        "activeRmsDBFS": -15.91,
         "peakDBFS": -1.0,
         "peak": 29205,
         "clippedSamples": 0
@@ -377,11 +377,11 @@
       "name": "BorderRider_ATKM4.mp3",
       "sha256": "a6ae6280a26ec66bcaabdf09a645579232d7d055610638105f0e52ebe955b4cf",
       "master": "BorderRider_ATKM4.wav",
-      "masterSHA256": "e7f6960c3cd5a8c8e0ae549eec62eb242391240efe0ffc5b9b9cc41f070a6d3e",
+      "masterSHA256": "1b45d13b8d8092faebbbc542d2427e303f9783852494fee768225bddd02b37bf",
       "seconds": 2.0,
-      "peak": 26643,
+      "peak": 29205,
       "clippedSamples": 0,
-      "gainDB": 5.1,
+      "gainDB": 7.1,
       "sourceLevels": {
         "activeRmsDBFS": -23.47,
         "peakDBFS": -6.9,
@@ -389,9 +389,9 @@
         "clippedSamples": 0
       },
       "masterLevels": {
-        "activeRmsDBFS": -18.47,
-        "peakDBFS": -1.8,
-        "peak": 26643,
+        "activeRmsDBFS": -16.58,
+        "peakDBFS": -1.0,
+        "peak": 29205,
         "clippedSamples": 0
       },
       "durationUnchanged": true
@@ -400,11 +400,11 @@
       "name": "BorderRider_Disband1.mp3",
       "sha256": "19aa50178a8a0a9884c42683226da429d1119323a3f3c8660a86d95a32354c9e",
       "master": "BorderRider_Disband1.wav",
-      "masterSHA256": "6a11186e13cda960100772843244f98e5088cc157dde9fc70de141fe8a47f094",
+      "masterSHA256": "a3da2a6a53decbda8c9f38990f6094a00fe959a98a54449c40b711b9525f7a70",
       "seconds": 2.64,
-      "peak": 16422,
+      "peak": 20674,
       "clippedSamples": 0,
-      "gainDB": 5.1,
+      "gainDB": 7.1,
       "sourceLevels": {
         "activeRmsDBFS": -26.07,
         "peakDBFS": -11.1,
@@ -412,9 +412,9 @@
         "clippedSamples": 0
       },
       "masterLevels": {
-        "activeRmsDBFS": -21.12,
-        "peakDBFS": -6.0,
-        "peak": 16422,
+        "activeRmsDBFS": -19.16,
+        "peakDBFS": -4.0,
+        "peak": 20674,
         "clippedSamples": 0
       },
       "durationUnchanged": true
@@ -423,11 +423,11 @@
       "name": "BorderRider_Moat1.mp3",
       "sha256": "f846eb2065e973170e19274fa483334fa0bb181fbc7af00f46c106646d44edf6",
       "master": "BorderRider_Moat1.wav",
-      "masterSHA256": "0eb3f679738a5d341aa55b409a43dea309099656d38c9d80f68e7a7a660db8db",
+      "masterSHA256": "6c82ee247709daa98e0ce3f47d76ab007556f5af85050effc2942681c6f0a33f",
       "seconds": 2.16,
       "peak": 29205,
       "clippedSamples": 0,
-      "gainDB": 5.1,
+      "gainDB": 7.1,
       "sourceLevels": {
         "activeRmsDBFS": -22.74,
         "peakDBFS": -3.89,
@@ -435,7 +435,7 @@
         "clippedSamples": 0
       },
       "masterLevels": {
-        "activeRmsDBFS": -17.85,
+        "activeRmsDBFS": -16.15,
         "peakDBFS": -1.0,
         "peak": 29205,
         "clippedSamples": 0
@@ -446,11 +446,11 @@
       "name": "BorderRider_Recruit1.mp3",
       "sha256": "05d4d7637639ceccccdcaa5103e5ac612489223f93067b91ff7ecfa417cc40cb",
       "master": "BorderRider_Recruit1.wav",
-      "masterSHA256": "0b7253aadeedb258f1975dd54d33a85d3b46b85592a19ad2a71f6903b776c625",
+      "masterSHA256": "b23737aa7b67fd80778c498bbabcf43cc505133175f6a12c54024c6f617868e5",
       "seconds": 2.16,
       "peak": 29205,
       "clippedSamples": 0,
-      "gainDB": 5.1,
+      "gainDB": 7.1,
       "sourceLevels": {
         "activeRmsDBFS": -22.91,
         "peakDBFS": -4.69,
@@ -458,7 +458,7 @@
         "clippedSamples": 0
       },
       "masterLevels": {
-        "activeRmsDBFS": -17.94,
+        "activeRmsDBFS": -16.06,
         "peakDBFS": -1.0,
         "peak": 29205,
         "clippedSamples": 0

@@ -1,13 +1,38 @@
 {
   "schema": "border_rider_voice_level_audit/1",
   "clips": 20,
-  "gainDB": 5.1,
+  "gainDB": 7.1,
   "medianBeforeActiveRmsDBFS": -22.475,
-  "medianAfterActiveRmsDBFS": -17.695,
+  "medianAfterActiveRmsDBFS": -16.175,
   "referenceNativeHorseArcherActiveRmsDBFS": -17.37,
   "samplePeakCeilingDBFS": -1.0,
   "loudestAfterPeakDBFS": -1.0,
   "clippedSamples": 0,
   "allDurationsUnchanged": true,
-  "originalMP3sUnchanged": true
+  "originalMP3sUnchanged": true,
+  "previousCorrection": {
+    "gainDB": 5.1,
+    "medianAfterActiveRmsDBFS": -17.695,
+    "packSHA256": "3A4F369BD803BB29BD19A994535EAD6F4BFFE2B3577ABDC44134F6F7F936F38D",
+    "review": "Author reports still a tad quiet in game."
+  },
+  "playbackAudit": {
+    "at": "2026-10-02",
+    "gameManagedAssemblySHA256": "BC8B6A395F01D48557DB413600C8DD8D1FDFD3ABDF97BFBBB68A3C56B04FD789",
+    "settingsPath": "C:/Users/danjo/AppData/LocalLow/Firefly Studios/Stronghold Crusader Definitive Edition/settings.cfg",
+    "savedMasterVolume": 0.2,
+    "savedUnitSpeechVolume": 1.0,
+    "savedSpeechVolume": 1.0,
+    "savedMusicVolume": 0.0,
+    "savedReduceMusicVolumeForSpeech": true,
+    "unitSpeechFormula": "AudioSource.volume = Settings_UnitSpeechVolume * GetMasterVolume()",
+    "nativeAndCustomUseSameUnitSpeechCategory": true,
+    "perClipLoudnessNormalizationFound": false,
+    "speechDistanceAttenuationFound": false,
+    "ducking": "Music only: default faded multiplier 0.3 while speech plays. No speech ducking in inspected path.",
+    "nativeFloatVolumeArgument": "SFXManager.playSpeech does not use its incoming float volume, matching the custom detour.",
+    "customDecode": "signed16 PCM / 32768f; AudioClip.SetData; no extra gain or attenuation",
+    "settingsChanged": false,
+    "liveAudioMeasured": false
+  }
 }

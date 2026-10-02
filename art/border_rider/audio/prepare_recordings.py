@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 DEST = ROOT.parents[2] / "runtime" / "preview" / "out" / "audio" / "BorderRiderVoices.dat"
 MAGIC = b"BRDRVOX1"
 KEY = hashlib.sha256(b"ByzantineMod/BorderRiderVoices/v1").digest()
-GAIN_DB = 5.1
+GAIN_DB = 7.1
 PEAK_CEILING_DBFS = -1.0
 NAMES = (
     *(f"BorderRider_S{i}" for i in range(1, 7)),
