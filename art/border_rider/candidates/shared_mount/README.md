@@ -348,3 +348,12 @@ elbow position/hinge guide, stronger donor-derived turn and lean across three
 connected spine joints, and a reverse wind-up. R45 is retained as a failure
 fixture. Original fist, mounts, geometry, textures, seat/horse and first attack
 are preserved. Fresh-saved checks and matched Cycles comparisons precede review.
+
+**R46 direction/pullback correction requested:** the author wants the spear aimed
+slightly down, a straight forward thrust, and more draw-back before extension.
+[R47](../../review/straight_jab_r47/README.md) holds the shaft near eight degrees
+down through a longer low stroke. A small connected-spine anticipation/reach
+overlay retains R46's human-authored donor turn underneath. Original fingers,
+rigid palm fitting, live outfit, textures, horse/seat, native arm guards and first
+attack remain preserved. Direction and continuity are separate gates; matched
+multi-angle Cycles review is pending. No sprite export or installation.
