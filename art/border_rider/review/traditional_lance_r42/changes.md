@@ -1,0 +1,5 @@
+- Corrected the rejected palm-up interpretation to the author's traditional palm-down thrust.
+- Retained R41 trajectory/timing/body outside the right clavicle chain; original fists and kit unchanged.
+- Original forward shaft socket restored; low wrist swing and palm-down orientation checked over 73 poses.
+- Reins stay on the saddle; shield remains on the forearm; multi-angle Cycles review awaits approval.
+- No export/install; native strike timing, carry entry and remaining contact/facing work deferred.

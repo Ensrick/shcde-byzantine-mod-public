@@ -1,5 +1,10 @@
 # Border Rider — underhand lance thrust, R41
 
+**R41 rejected:** the author clarified "we need palm down". This palm-up
+candidate is retained as history. Use the separate
+[R42 traditional thrust review](../traditional_lance_r42/README.md) for the
+current correction; neither candidate has been approved or installed.
+
 Author requested a new underhand attack after reviewing the existing two
 overhand thrusts. This is a separate single-action candidate. R40, the approved
 rest pose and the reviewed shooting attachment remain preserved.

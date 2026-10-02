@@ -1,0 +1,6523 @@
+{
+  "source_sha256": {
+    "art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art\\cataphract\\b3\\cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art\\border_rider\\br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art\\border_rider\\build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art\\border_rider\\build_idle_death.py": "93dbee5005e84c5fe5b75712ea80a3c99907ede9a2bf96240d895966ca15fd55",
+    "art\\border_rider_warrior\\render_review.py": "67832a376928bef64f897d40a7fcbe2644236f8a96dec053829e12dcbe2e5650",
+    "art\\border_rider_warrior\\warrior.py": "71ad652a2db59bcb98dfe8d7da5c5508b41e60e26dd40ea42f9035df7c78f2d5",
+    "art\\border_rider_warrior\\chi_rho_shield.py": "4e9e384dd3e87375640e80ca0361790940d72ffe9816b3c1a5f7f683a0eae5cc",
+    "art\\border_rider_warrior\\_source\\prepared\\warrior.blend": "90dc928a3df4ad4ee806d057ec406ea5067e4b70508a54601bfd5b6a93ece4c7",
+    "art\\border_rider\\data\\mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art\\border_rider\\candidates\\shared_mount\\review.py": "1bc6471fdd5cc5fd96b061aaabb994f1ed1eeb4c8b73730eac2bfb03fed97915",
+    "art\\border_rider\\candidates\\shared_mount\\idle_padded_r6.py": "e6cc44840c30f62fad6c50894a0c89ff753a5bbfdf3a51aea0541c905e62ecc4",
+    "art\\border_rider\\candidates\\shared_mount\\left_elbow_r7.py": "5547f0cb765f701d06f5bc59517612e60c609ab6bd10d5f6c2d4cdadd25a71a4",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_fit_r5.py": "bbc07f079f56ee8d6902745be997a08b76eb422de2ea11c8ad0789836c015503",
+    "art\\border_rider\\candidates\\shared_mount\\warrior_textures_r4.py": "cbe81eb6c121a3e6efaea095eb37b7c891eb31f3d4b3f3ad081c3ed1e0b1c6e8",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\horse\\horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_r8.py": "d5bf111c191368dfde4a76f420cc1d7b149ff9478b6aa7fc6ca0b881589736ab",
+    "art\\border_rider\\candidates\\shared_mount\\forearms_r9.py": "8dae9d7d24437e282044fb1df5d1becd5bf6686da30516eae4487b0925184ca3",
+    "art\\border_rider\\candidates\\shared_mount\\remove_left_case_r10.py": "5af5c75cc5a61210eb27c56d18128f048b2b3aa453ebb8ef8d8b7f33e7e18f24",
+    "art\\border_rider\\candidates\\shared_mount\\saddle_r11.py": "d4f2e388f223ff79aac61c0e07574f80ca84220252d1401f849af711bfa636e5",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_r12.py": "f094aaed92b69b510b91393dfe217fcd5ddf239bac1332731dc3062afcd7e4e1",
+    "art\\border_rider\\candidates\\shared_mount\\rest_all_angles_r13.py": "949620c398bba34ab1f0154f5056b1643deb0594e4fbf9b654352930f7f1f1b4",
+    "art\\horse\\horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art\\border_rider\\build_actions.py": "92486345edbcd0ad47d673fd89f413a9bd68bda47799e11c1fec1842df9c0b22",
+    "art\\border_rider\\render_private_frames.py": "b5715866a1a2c921d46311830763ed9566416ebf180972f4d37d83977549d3de",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\tools\\attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\sprites\\carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15",
+    "art\\border_rider\\candidates\\shared_mount\\bow_inward_r14.py": "814f5d99e6ece8cbd4c6fcacee65e42761e55a108b82cd6b66f3db6fc472780d",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r28.py": "64c995b2904c313d91036fe13b487eb80aefee1ac5c5f628ae58d427e7fe87f2",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r27.py": "cc7e036eb9d7e34713f5910a823bb07d1c2b659fe047c444f2d9b17737c60593",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r26.py": "7c2a75e1eed38fbb31d4e4aff1a8cf9ee809d1835bf0f6627cad92f4997de2f3",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r27_receipt.json": "5d4400658afad10c3c8b709b9e01b13ffd935302bb2cc0925718f14d350097dd",
+    "art\\border_rider\\candidates\\shared_mount\\render_team_cloth_r29.py": "a85cf38310458d2ccc574d3a8d5ad50390894aede792844eb0826470d5eb8dae",
+    "art\\border_rider\\candidates\\shared_mount\\team_cloth_r29.py": "c9d1cb818f8ae6d5a62d2d2c85348a7546657e880508af958053510eb8c1e63d",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r28_receipt.json": "8a6b4b230dcdeb0abf076a96f2ebf382c3560499eb49096f694235dc6c687d92",
+    "art\\border_rider\\candidates\\shared_mount\\render_harness_r30.py": "fdfad1c12b67320cb74ad23cdfeced98f4023f69322fe0db5a125d671aea449b",
+    "art\\border_rider\\candidates\\shared_mount\\horse_harness_r30.py": "201bc0aeea43fa7bb3648bdad52d41ac8e69de996f28b6b864a850e11a392b72",
+    "art\\border_rider\\candidates\\shared_mount\\team_cloth_r29_receipt.json": "b60a9dace41e11f897380d219ebe4a460b4d5e0ffbb08649c3176fc0388013f4",
+    "art\\border_rider\\candidates\\shared_mount\\render_rear_saddle_r31.py": "95cd2f67e5ea5167f833b8e831bc30d76c815b6ad1048ba53992bcddf482726d",
+    "art\\border_rider\\candidates\\shared_mount\\rear_saddle_r31.py": "530db30a8c167214cfd8deafe1eaa1fb8ca5bf03cc8a0d57060621f2515d2139",
+    "art\\border_rider\\candidates\\shared_mount\\horse_harness_r30_receipt.json": "898c680b2d2ec627ddc08902e1a18487edb0756d4272c4b94c9c45b1a769ceaf",
+    "art\\border_rider\\candidates\\shared_mount\\render_reins_clear_r32.py": "d9b00f78c29126de7095aa6ec14ae4be3210fecad7e657a5138959390a79dc80",
+    "art\\border_rider\\candidates\\shared_mount\\reins_clear_r32.py": "aa26acec3403c7bd0b682a1b2572cbaf9ac33c1aab3c1b48cb8e21cbcba7bc20",
+    "art\\border_rider\\candidates\\shared_mount\\rear_saddle_r31_receipt.json": "f8a8d12af70c71c8c5047d93c58e1ecd9e51bfb6c9d1a5a7c6e9eb3c14c6e105",
+    "art\\border_rider\\candidates\\shared_mount\\render_upright_selected_r34.py": "e935db70112391b9c7e364395a33941a459c2998e89f8b6b576f657b79c1b03d",
+    "art\\border_rider\\candidates\\shared_mount\\selected_stance_r33.py": "effaf0236bba78d307df3a1bed9dd5c448cb17aaeb46966d81005194bd1efbbd",
+    "art\\border_rider\\candidates\\shared_mount\\upright_selected_r34.py": "70e2ae739d5e65b31c96f860a92dce44fceb35f35fefe0d5c83616ea695feae2",
+    "art\\border_rider\\candidates\\shared_mount\\selected_stance_r33_receipt.json": "d2b185fca323cf5d21e60ee9f07f5f6669a14287034311c4584c8201f71a782d",
+    "art\\border_rider\\candidates\\shared_mount\\reins_clear_r32_receipt.json": "7745825653fbab3e9dedd82f95f3c6401676c848e5284e603599c83369d5082f",
+    "art\\border_rider\\candidates\\shared_mount\\traditional_lance_r42.py": "d27cd425be2c238d1ba43fd0b5eb37ad172e56fd2ad338b83b11a9fd17f62c71",
+    "art\\border_rider\\candidates\\shared_mount\\underhand_lance_r41.py": "c9c31a2030579d3034c99004527e485cef661be163e3c547f8490bb7e14058c6",
+    "art\\border_rider\\candidates\\shared_mount\\melee_lance_r39.py": "c41d53ed146fad0166ccc7c4aee64b67a94a1b7876120c8beeab051005e6e8ed",
+    "art\\border_rider\\candidates\\shared_mount\\melee_free_reins_r40.py": "bf018b782dcee49b050157a013fa984bac7c9e46322715d8917b6e4828bce8e3",
+    "art\\border_rider\\candidates\\shared_mount\\shoot_directions_r36.py": "c432c22ac85e0707f1c6b2d8c38084598a9119d5231b7253b2673770eda114ac"
+  },
+  "protected_meshes": {
+    "BR_Bow": "3c1bec88644128943bc67060d1821f730f275fd32641384e3e82d9fa08b081a4",
+    "BR_Bow_Case": "cea3c0a3c5b63105d8953353f1c9cfae7c7987e4778d0ab46034c0d5ea1007dd",
+    "BR_Chi_Rho_Shield_Arm": "c8bb84f253fa737d14102e9eebed172ff3614622e43060e8cc11feeb679a9997",
+    "BR_Chi_Rho_Shield_Saddle": "c8bb84f253fa737d14102e9eebed172ff3614622e43060e8cc11feeb679a9997",
+    "BR_Death_Arrow": "55b007d53f417a4b10e16c3e6f47cb4849cbdf04e777616cd044cfdd3900ca37",
+    "BR_Felt_Cap": "51e9ceee2e967ea1c8dcfeec066f049464a21cc472a2339e5b5dc92eecf858e2",
+    "BR_Quiver": "0504338dbc46796a3cfd45aca95f859d24e65b763051ee2aad7053adb96ada28",
+    "BR_Reins": "453a39b98df6359822c48cf564842ecf4b8b70a0520a145ccfff84370b3fe687",
+    "BR_Spear": "cdba0340acaf10744eb1fbe13fc483e516e1cfb36076368ccca644fc8f1ab1ec",
+    "BR_Spear_Strap": "923230ec5b35b5135397df294f6dd857eb9c4730cdcd86070bb3ebe3f9f0d909",
+    "BR_Tack": "80a0b6131a55cd5bc49eacb124a376408b03ec93815885ae6dfb064f68763d43",
+    "Byzantine_Fitted_Helmet": "b258cbea7da599dc1f7c1dd5dc61ae73c59b878206c496c4e2ccf6b6c9ea4b25",
+    "Byzantine_Left_Forearm_Shield": "e9d657179ab9a12690555422b47f7e24382b5d8220fadc2045a0478dc59fda4a",
+    "Byzantine_Mail_Front_Slit_Liner": "c3734c31c41465d0e85b270c4ca60b2befbcf444743a6ec293d4c8bcf9e65c90",
+    "Byzantine_Mail_Gorget": "97c2fa9c0b6cd7ecc8374c3e26b8f9b31369a480c30791d425ef0f6865be37c4",
+    "Byzantine_Padded_Sleeve_L": "4c361a75195e13e883a79945ce70d4eca9921c56c814f593c65e81ea0e2f2a08",
+    "Byzantine_Padded_Sleeve_R": "e05e4749251d40d78c53d9fcc1e8343d6c327e939768969e97247949bd1abe7e",
+    "Byzantine_Quilted_Cuirass": "aa592d54aedc603765573c691a6a9c39555ffe3929682d8d117d471c46762533",
+    "Byzantine_Right_Hand_Spear": "e907c64bcaae46118269cf99c2d2c95b5301dffbccfbbd0b256646e1312d6191",
+    "CC0_Eyebrows": "963d761a04b82887a75f3f6ff8e82920147dff49cd10bc0851b44bdb449ed1ba",
+    "CC0_Eyes": "10ecb5c5c7425c987efe43d31f3738b2f37385a4ff5ad7e04c9d600c51b1b6ae",
+    "CC0_Head_Only": "a848e45de7e26f34d8d8f5b78000e10f34a2e4c7021481daa035763ba36b4cc7",
+    "Ground": "23ea5011f1531ce03555d4e252168a8b3ba26c04860ce3db1ac48a56b0b36b72",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "078718325ee1070d56352159112e35afabd10ff53b4f9c12d6c7858ed0686652",
+    "Kenchoo_Sphere": "148c7d936fd63c4c14b25ab5a6d08e226e16e6d957e5378770682d39b955b58c",
+    "Kenchoo_Sphere.001": "2e32ee356625d64d5c7f99b01ff451952bcce795f4ca6f6b1d7e823ef803169d",
+    "Male_Peasant_Arms": "897ae0342ab52752f96472a78eaa2151e5cf7cb49afbdb3011237a5e723754ec",
+    "Male_Peasant_Body": "09f5968ad6eace88c66c7625ad642b80c5ab350cb540c05376d36c7803370b7d",
+    "Male_Peasant_Feet": "3b03bd1aa75d0842e3b29db34c0c6027d602d1c096538d4962f9a752c88068a0",
+    "Male_Peasant_Legs": "6f3725e1253c9ca01ca552aba6f8bc3c25f610ecb8f696956f027458d63956cd",
+    "Shared_Humanoid_Rectangular_Buckle": "955613067491df1dcf0d61caa1e1ced38ccc160885133d67e31df92d7d51aea8",
+    "Shield_Band_lower_Rivet": "a4ab1ca648700af9b2790c6aee0fd250b11c49e8eba031a8dc5fb03eeb020069",
+    "Shield_Band_upper_Rivet": "bad8b749fa1064c47a157e6f0334499d7f928d11e1cce7e135bef1b4487009d9",
+    "Shield_Leather_Forearm_Band": "b1e429f930a29e89db8b9416ff17866227b6aa8215261d2be3a41848c5f9f157",
+    "Warrior_Bow_String": "4fd1cebf9a69c1cee370d298246e4e25a908c523ea082df365bb08514ea20135",
+    "Warrior_Outfit": "ff43a10a886a234cbb9dbd8a476c7c2dd063e2e2727dc074bae339d2a2ca6e80",
+    "Warrior_Outfit_Draped": "da731528891d9da71ae85c193a5e8acd331de611cd8a901bee3870032398f4f1",
+    "Warrior_Part_Leg_L": "75b637a247cbe6aaf15d376453b9c133e67d53a4b38cc3dd4cdc6fa2d985b246",
+    "Warrior_Part_Leg_R": "9306b95b1fe4621af1c26187ce4517d20d3d6598a96e5734d7426c98cd4b2830",
+    "Warrior_Part_Skirt_L": "8b9d56520b03a4aa567c988b0555a744d956540120768710772616e768522948",
+    "Warrior_Part_Skirt_R": "7d976e50011c235b588cd45992385a50da520ee593addd354db93f28ee65021a",
+    "Warrior_Part_Upper": "b561a261ebfca447128de82c98ffbb3e9e882218b9b96b4d9e46762cf9fd21a9"
+  },
+  "material_signatures": {
+    "armor_edge": "6d479d758b182b356a162b7285ae92d1af3a159091bf9e14ca138ddadd711af7",
+    "armor_leather": "14ed6c58157cfb45b08402692ad9208ef07d1285020874092714a57c7ceab30c",
+    "belt_leather": "fd08404f003fa678eff3e3a85ccb670b3ded74da67f10ef00d9f64edc120457a",
+    "BR_Chi_Rho_Shield_Arm_Face_Team": "7e332a0a2b394cb092e502a251e782ae6b7f178910abf6692c75aa212b357ad3",
+    "BR_Chi_Rho_Shield_Arm_Gold": "3c62a9e01fbc00973926f8f3d913c5b9e3021d36471bd0194c7f4ad9afdc3dd0",
+    "BR_Chi_Rho_Shield_Arm_Iron": "86a9203d9feff8f595cf4ee00d42dcb02fecd6b45d6776c04dafcdab12263dfe",
+    "BR_Chi_Rho_Shield_Arm_Leather": "02f8bf3525e63fe083ec910fec9ab32628cb6e9e1bd01c0da9e506a201be0916",
+    "BR_Chi_Rho_Shield_Arm_Wood": "c00ff8873ba6cb059c8b23c7ba7d14c069cd4c4a1ae64750989fea5a5c335c9b",
+    "BR_Chi_Rho_Shield_Saddle_Face_Team": "7e332a0a2b394cb092e502a251e782ae6b7f178910abf6692c75aa212b357ad3",
+    "BR_Chi_Rho_Shield_Saddle_Gold": "3c62a9e01fbc00973926f8f3d913c5b9e3021d36471bd0194c7f4ad9afdc3dd0",
+    "BR_Chi_Rho_Shield_Saddle_Iron": "86a9203d9feff8f595cf4ee00d42dcb02fecd6b45d6776c04dafcdab12263dfe",
+    "BR_Chi_Rho_Shield_Saddle_Leather": "02f8bf3525e63fe083ec910fec9ab32628cb6e9e1bd01c0da9e506a201be0916",
+    "BR_Chi_Rho_Shield_Saddle_Wood": "c00ff8873ba6cb059c8b23c7ba7d14c069cd4c4a1ae64750989fea5a5c335c9b",
+    "BR_R11_Saddle_Leather": "cbec321235867bcbabfa68c76e5287ac88f74f105a63ed3cc7411b29c97863b7",
+    "BR_R11_TrouserPattern_Blanket": "10c343db3b9b512acf632c8cdc877f894c6c50b7dd4953b2cb2ccf65afd09bdf",
+    "BR_R12_QuiverLeather": "048f27ceb8ffe3cf2dfa1ecab3f8e8e9f61f299bc4273f0dc60873f35984a53d",
+    "BR_R12_QuiverLining": "08e07ae7d6c9c369bacd1b94b8b821d7650a7a18747bd92546dcd060c006d883",
+    "BR_R29_Padded_Torso_Team": "b30e77ff4410d27d7876332ae0e24aae4a234c1d114b172ff8098180deb89a83",
+    "BR_R29_Pattern_Blanket_Team": "6cc1aa083381f82721b41307d18ea3073262c8a79f71b7a7a373cee1bcfa119a",
+    "Byzantine dark quilted padding": "2a0d6aeab5392b13eb0e147948e0d019c22cd2cdd4d3ef54fd14a9069f182a24",
+    "Byzantine_Brown_Padded_Linen": "fd8886d68aa2daee6119b979c3624d61c6aad043fa2913d1b7a79d48c066aae3",
+    "CC0 brown eyes": "242b16840b64b4da0be4aba08d6ed76523e0bee4f2a25fe979d4fdaa76412aed",
+    "CC0 Superhero Male skin": "2f79b2a666a023f824a87b53b74831803d30d5740007502935884f011c216558",
+    "Dark eyebrows": "1eca4ab5dc40020478da5e4e3f27d030a341ae94e473ec404ad2658091ce66e3",
+    "defaultMat": "712a24107a2b10c2189c63a407968bb52db386742294b5b92b66907d137fad20",
+    "Ground": "2d3f07f46e6338442a529d2a6e35be7504d0d328a35975b345b86a30e69a25fd",
+    "helmet_iron": "507ba0f6b304f5643ad327e706de22e568e269938efa692a80af2962abbe41b3",
+    "mail": "8efafbcc7f0c7b308fe999bb20ac8928aefc20bb233f4ed129ed687edd804dfd",
+    "mail.001": "8efafbcc7f0c7b308fe999bb20ac8928aefc20bb233f4ed129ed687edd804dfd",
+    "Material": "0b194b5d2c06fc6395f072d1aefba626035cc969f087f3257dc596ea2e1c8a39",
+    "Material.001": "0b194b5d2c06fc6395f072d1aefba626035cc969f087f3257dc596ea2e1c8a39",
+    "MI_Peasant": "b0263b4a4b868769e7a7d5176764bd01ca68c144951344d959243493b86a9129",
+    "MI_Regular_Male": "5889538daaec1f6cae6a6afff05e444082ffc2a0764449bbc4deef48e73765ab",
+    "Plain pewter buckle": "59fe6e0e01c2ea17aeb4b72afd8bfaa5dfde635f6c1f5295882b0d030e7020cd",
+    "recurve_bow_arrow_leather": "4321b7e3f8585d2ac5e0c9c891c5df9459eb417fa24fb89629286b8931754120",
+    "recurve_bow_arrow_metal": "046af39f28ac655b5e040da09ad57bd802da83f3b259d349a04ada2c413960f9",
+    "recurve_bow_arrow_wood": "e0acdcbe2b4248443b8b6223baac4766c97afa423012b917d8bacaa8bbf75db9",
+    "recurve_bow_bow_wood": "0d12beac6ce1bfadbbe2f21282ec0a233aa9a65ce7091829bc1ba060051388ab",
+    "recurve_bow_cord": "ce97f0cd82d8e03b47df240e9573d2f7cb56a9262783497e96382174b7c3310b",
+    "recurve_bow_feather": "ca306553b29dd614698ba8a1d57861d8587b6359fb95bb56e13b156e68ba5959",
+    "recurve_bow_grip_leather": "d70ab4331b4a32c233e882926c77b1276421708a7aff5b6cef484e4f8e64a19f",
+    "shield_back_wood": "b777947bbbbf928e3ef0a90c86b449ca2bec29810b4154eb24a1719d3001874f",
+    "shield_boss_iron": "da1524c34a88d5817e670a4a3c21dc8d53b1c06c82a3c451dc7213f69344cd2e",
+    "shield_rim": "0afa13addee66fe3823512b43cf518e45ebcdd28ee071e80f59722ff2bf61c00",
+    "spear_iron": "b9a48b8ad5ca90727461ee86ac5944e5f4ec9f4164514f715cac51812b53a9e7",
+    "spear_wood": "e9ee56852444bf2e24de24418643a8fedc92b6976b143c0529300963b7546fd8",
+    "team_colour": "903227cd49225b94f46e491e367af39cb509e2c9ab98d9d438c2c2e2c4dee401",
+    "Warrior_Beard": "d9607856c27d8512f6fcc20bff0f9b296e4b94139e6a58c9f704c3dfaf93e097",
+    "Warrior_Belt": "cc357b9bb62c8d5f4e54d7d735482437f4ea1f1ba1086971bb7135a97d941732",
+    "Warrior_Boot": "57c84c2ff135fb33b5bb1c1df0d607d61a3a6e039a0ca62ef8660343d6c281c7",
+    "Warrior_Bracer": "57b26cc9a033465887dcecdd83301b93ab5ad035e6108857eb161a7796414c38",
+    "Warrior_Buckle": "c0826f0e89f12676107acc56fe063f3af31924c0dbece98eac41d1ab0693ffb4",
+    "Warrior_Eye": "5f905d9d62bac28ac2c6d2fe2c55be49bfce09aac2dbd4549b33f9f5dc79304e",
+    "Warrior_Harness": "544aed3b9d03c1c6a6914ff2ca858e34f2e1d12ed75a13e313deb7fd416495dc",
+    "Warrior_Head": "861b30d68a2d9200f824116ab43290c5311e6d4f00818a0cd54abb975dea1372",
+    "Warrior_Helmet": "8036175745f5266ec9bc4744b87608acf4ba5ab3158702633f852f0dd0b2003c",
+    "Warrior_Hood": "1a5ca70b5ea83f30955882b0e931572e032749e2b34f6e432f3dd9902ca968ea",
+    "Warrior_Mail": "a3e6dd9f0bbffcb22ba32a331d44718b63f4d286c282857a2839acfde01ec524",
+    "Warrior_Shoulder": "9e1f74088deca5e2a17bacb314fcfae175850e327a36045eba6a3d63933b8bd0",
+    "Warrior_Strips": "9e1f74088deca5e2a17bacb314fcfae175850e327a36045eba6a3d63933b8bd0",
+    "Warrior_Trousers": "2ce8ed3fdc2f96b5372d921840623b7e5112f78bbd9074ad3bb3b767ddc4dd7e",
+    "Warrior_Tunic": "7bc3e0735b4c911ec8ab6738b09bfc4cc58466127b4aff9ae14ae587dc7e596b",
+    "Warrior_Wraps": "07312aa0b7ef163483b60fd125d7b9b1eaf9674f15bf404abc251feaf5784f0e"
+  },
+  "checks": [
+    {
+      "sample": 0,
+      "time_fraction": 0.0,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 1,
+      "time_fraction": 0.013888888888888888,
+      "left_fist_error_m": 8.456408977508545e-07,
+      "palm_grip_error_m": 6.664001874625056e-08,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.2963559178519,
+          "wrist_deg": 8.882004463667615
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759563326835632,
+        "thumb_forward_dot": 0.28962606680579484,
+        "elbow_outward_m": 0.07172974944114685,
+        "elbow_above_grip_m": -0.1691300868988037
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156203302183143,
+        "lowerarm_l": 0.2402481544233453,
+        "upperarm_r": 0.22691640953921022,
+        "lowerarm_r": 0.23700188717374937
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 2,
+      "time_fraction": 0.027777777777777776,
+      "left_fist_error_m": 5.811452865600586e-07,
+      "palm_grip_error_m": 4.2252084251516537e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.30866391873626,
+          "wrist_deg": 8.841070286198082
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759745121002197,
+        "thumb_forward_dot": 0.28963410446885973,
+        "elbow_outward_m": 0.07160529494285583,
+        "elbow_above_grip_m": -0.16912126541137695
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156196531104593,
+        "lowerarm_l": 0.24024807786240845,
+        "upperarm_r": 0.22691655908791497,
+        "lowerarm_r": 0.23700178107453032
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 3,
+      "time_fraction": 0.041666666666666664,
+      "left_fist_error_m": 9.052455425262451e-07,
+      "palm_grip_error_m": 5.204751848153168e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.32250871218388,
+          "wrist_deg": 8.780693975256108
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7760012149810791,
+        "thumb_forward_dot": 0.28962568985298276,
+        "elbow_outward_m": 0.07141995429992676,
+        "elbow_above_grip_m": -0.1691044569015503
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156204603386633,
+        "lowerarm_l": 0.24024811953482014,
+        "upperarm_r": 0.22691620458293507,
+        "lowerarm_r": 0.23700155905193676
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 4,
+      "time_fraction": 0.05555555555555555,
+      "left_fist_error_m": 9.024515748023987e-07,
+      "palm_grip_error_m": 4.308471767545033e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.33040441086442,
+          "wrist_deg": 8.708662800269154
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7760329842567444,
+        "thumb_forward_dot": 0.2896352343959734,
+        "elbow_outward_m": 0.07119277119636536,
+        "elbow_above_grip_m": -0.1690746545791626
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156207422660622,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691639414825732,
+        "lowerarm_r": 0.23700174374331232
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 5,
+      "time_fraction": 0.06944444444444445,
+      "left_fist_error_m": 6.966292858123779e-07,
+      "palm_grip_error_m": 6.258487701416016e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.32529542936524,
+          "wrist_deg": 8.632766591985618
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7760663032531738,
+        "thumb_forward_dot": 0.2896281653083861,
+        "elbow_outward_m": 0.07094553112983704,
+        "elbow_above_grip_m": -0.16903114318847656
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156201519052323,
+        "lowerarm_l": 0.2402481321334548,
+        "upperarm_r": 0.22691666682448508,
+        "lowerarm_r": 0.2370015767351598
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 6,
+      "time_fraction": 0.08333333333333333,
+      "left_fist_error_m": 6.165355443954468e-07,
+      "palm_grip_error_m": 4.995779578161303e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.30054282381312,
+          "wrist_deg": 8.561872643495471
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7760975956916809,
+        "thumb_forward_dot": 0.2896272565703839,
+        "elbow_outward_m": 0.0706973671913147,
+        "elbow_above_grip_m": -0.1689690351486206
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156201181703232,
+        "lowerarm_l": 0.2402481447320888,
+        "upperarm_r": 0.22691695206963328,
+        "lowerarm_r": 0.23700191075134716
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 7,
+      "time_fraction": 0.09722222222222222,
+      "left_fist_error_m": 1.123175024986267e-06,
+      "palm_grip_error_m": 2.6656007498500226e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.25154987689662,
+          "wrist_deg": 8.503571856287534
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761247158050537,
+        "thumb_forward_dot": 0.2896307841874659,
+        "elbow_outward_m": 0.07046626508235931,
+        "elbow_above_grip_m": -0.16888785362243652
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156196482911854,
+        "lowerarm_l": 0.24024816896022927,
+        "upperarm_r": 0.2269161766226779,
+        "lowerarm_r": 0.2370018498425481
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 8,
+      "time_fraction": 0.1111111111111111,
+      "left_fist_error_m": 7.133930921554565e-07,
+      "palm_grip_error_m": 3.0538293021796936e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.17575526767699,
+          "wrist_deg": 8.464327296863933
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761452794075012,
+        "thumb_forward_dot": 0.28962768614292145,
+        "elbow_outward_m": 0.07026588916778564,
+        "elbow_above_grip_m": -0.16878926753997803
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.241562025070032,
+        "lowerarm_l": 0.2402481767132337,
+        "upperarm_r": 0.22691650496309496,
+        "lowerarm_r": 0.2370019362937421
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 9,
+      "time_fraction": 0.125,
+      "left_fist_error_m": 8.456408977508545e-07,
+      "palm_grip_error_m": 4.2981520598697533e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.07348001504522,
+          "wrist_deg": 8.449228309929975
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761584520339966,
+        "thumb_forward_dot": 0.2896284486632794,
+        "elbow_outward_m": 0.0701061487197876,
+        "elbow_above_grip_m": -0.16867327690124512
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156204675675716,
+        "lowerarm_l": 0.24024818543536341,
+        "upperarm_r": 0.22691624280383146,
+        "lowerarm_r": 0.23700191664574624
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 10,
+      "time_fraction": 0.1388888888888889,
+      "left_fist_error_m": 7.115304470062256e-07,
+      "palm_grip_error_m": 2.3276357876976293e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.94807774188378,
+          "wrist_deg": 8.459235390837689
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761637568473816,
+        "thumb_forward_dot": 0.2896248979959637,
+        "elbow_outward_m": 0.06999273598194122,
+        "elbow_above_grip_m": -0.16854608058929443
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156202266039575,
+        "lowerarm_l": 0.2402481592689734,
+        "upperarm_r": 0.22691651984100886,
+        "lowerarm_r": 0.23700179286333478
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 11,
+      "time_fraction": 0.1527777777777778,
+      "left_fist_error_m": 8.866190910339355e-07,
+      "palm_grip_error_m": 4.851466594964178e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.80580490147241,
+          "wrist_deg": 8.493431586691004
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761619687080383,
+        "thumb_forward_dot": 0.2896312680095434,
+        "elbow_outward_m": 0.06992471218109131,
+        "elbow_above_grip_m": -0.16841113567352295
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156201832305044,
+        "lowerarm_l": 0.24024813794820904,
+        "upperarm_r": 0.2269164287778999,
+        "lowerarm_r": 0.23700159638318385
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 12,
+      "time_fraction": 0.16666666666666666,
+      "left_fist_error_m": 8.549541234970093e-07,
+      "palm_grip_error_m": 2.6656007498500226e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.65569100389388,
+          "wrist_deg": 8.546303227282428
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761545181274414,
+        "thumb_forward_dot": 0.2896251995116472,
+        "elbow_outward_m": 0.06989768147468567,
+        "elbow_above_grip_m": -0.16827642917633057
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156200049174112,
+        "lowerarm_l": 0.2402481205039459,
+        "upperarm_r": 0.2269163944047732,
+        "lowerarm_r": 0.23700194808253885
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 13,
+      "time_fraction": 0.18055555555555555,
+      "left_fist_error_m": 8.940696716308594e-07,
+      "palm_grip_error_m": 3.2236140449023154e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.50916295562959,
+          "wrist_deg": 8.609684821459206
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.776143491268158,
+        "thumb_forward_dot": 0.28963026707060635,
+        "elbow_outward_m": 0.06990212202072144,
+        "elbow_above_grip_m": -0.1681499481201172
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156193735925705,
+        "lowerarm_l": 0.2402481980339946,
+        "upperarm_r": 0.22691605990780583,
+        "lowerarm_r": 0.23700175553211864
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 14,
+      "time_fraction": 0.19444444444444445,
+      "left_fist_error_m": 8.828938007354736e-07,
+      "palm_grip_error_m": 6.143906154658885e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.37902053118417,
+          "wrist_deg": 8.673688816624104
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.776131272315979,
+        "thumb_forward_dot": 0.2896350643131882,
+        "elbow_outward_m": 0.06992481648921967,
+        "elbow_above_grip_m": -0.16804087162017822
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415619508532245,
+        "lowerarm_l": 0.2402481476394658,
+        "upperarm_r": 0.22691654421000365,
+        "lowerarm_r": 0.23700163469682606
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 15,
+      "time_fraction": 0.20833333333333334,
+      "left_fist_error_m": 7.748603820800781e-07,
+      "palm_grip_error_m": 2.1073424255447017e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.27889678814095,
+          "wrist_deg": 8.726816589309403
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761207222938538,
+        "thumb_forward_dot": 0.28962899022735655,
+        "elbow_outward_m": 0.06995272636413574,
+        "elbow_above_grip_m": -0.16795861721038818
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156200531101404,
+        "lowerarm_l": 0.24024814376296313,
+        "upperarm_r": 0.2269163241194084,
+        "lowerarm_r": 0.23700179286333478
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 16,
+      "time_fraction": 0.2222222222222222,
+      "left_fist_error_m": 8.698552846908569e-07,
+      "palm_grip_error_m": 6.172750943067068e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.2217622557338,
+          "wrist_deg": 8.75853854913588
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.776114284992218,
+        "thumb_forward_dot": 0.289627174846828,
+        "elbow_outward_m": 0.0699717104434967,
+        "elbow_above_grip_m": -0.16791188716888428
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156199133512232,
+        "lowerarm_l": 0.2402481282569519,
+        "upperarm_r": 0.22691656729641735,
+        "lowerarm_r": 0.23700138320203584
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 17,
+      "time_fraction": 0.2361111111111111,
+      "left_fist_error_m": 7.152557373046875e-07,
+      "palm_grip_error_m": 3.793216365980463e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.22739033160988,
+          "wrist_deg": 8.734982080462151
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761162519454956,
+        "thumb_forward_dot": 0.28963134996593,
+        "elbow_outward_m": 0.07001703977584839,
+        "elbow_above_grip_m": -0.16796767711639404
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156196145562694,
+        "lowerarm_l": 0.2402481544233453,
+        "upperarm_r": 0.22691644673400876,
+        "lowerarm_r": 0.23700172704250236
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 18,
+      "time_fraction": 0.25,
+      "left_fist_error_m": 7.897615432739258e-07,
+      "palm_grip_error_m": 1.884864366154897e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.35318192555401,
+          "wrist_deg": 8.483002741602041
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761386632919312,
+        "thumb_forward_dot": 0.28963107499293983,
+        "elbow_outward_m": 0.07039736211299896,
+        "elbow_above_grip_m": -0.16852307319641113
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156204579290275,
+        "lowerarm_l": 0.2402481733212943,
+        "upperarm_r": 0.2269164359603436,
+        "lowerarm_r": 0.23700190485694794
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 19,
+      "time_fraction": 0.2638888888888889,
+      "left_fist_error_m": 8.717179298400879e-07,
+      "palm_grip_error_m": 6.664001874625056e-08,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.56388643125973,
+          "wrist_deg": 8.03961076634691
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.776161253452301,
+        "thumb_forward_dot": 0.2896265920717269,
+        "elbow_outward_m": 0.07112446427345276,
+        "elbow_above_grip_m": -0.16952180862426758
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156191856408682,
+        "lowerarm_l": 0.24024810887443643,
+        "upperarm_r": 0.22691651445417807,
+        "lowerarm_r": 0.23700188226174954
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 20,
+      "time_fraction": 0.2777777777777778,
+      "left_fist_error_m": 7.040798664093018e-07,
+      "palm_grip_error_m": 5.101335873789695e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.80297037296685,
+          "wrist_deg": 7.495685236698359
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7761557698249817,
+        "thumb_forward_dot": 0.2896285082679242,
+        "elbow_outward_m": 0.07213856279850006,
+        "elbow_above_grip_m": -0.17079973220825195
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.241562025070032,
+        "lowerarm_l": 0.24024818252798688,
+        "upperarm_r": 0.2269162530644737,
+        "lowerarm_r": 0.237001535474304
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 21,
+      "time_fraction": 0.2916666666666667,
+      "left_fist_error_m": 7.413327693939209e-07,
+      "palm_grip_error_m": 3.2098083538618706e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.02227408683763,
+          "wrist_deg": 6.941026491655956
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.776100754737854,
+        "thumb_forward_dot": 0.28962533455342054,
+        "elbow_outward_m": 0.07336375117301941,
+        "elbow_above_grip_m": -0.17220032215118408
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415621002506709,
+        "lowerarm_l": 0.2402481408555861,
+        "upperarm_r": 0.22691662783411323,
+        "lowerarm_r": 0.23700176535612347
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 22,
+      "time_fraction": 0.3055555555555556,
+      "left_fist_error_m": 8.866190910339355e-07,
+      "palm_grip_error_m": 3.7342202920143806e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.19049481590588,
+          "wrist_deg": 6.453899961371586
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759913206100464,
+        "thumb_forward_dot": 0.28962611232418567,
+        "elbow_outward_m": 0.07469591498374939,
+        "elbow_above_grip_m": -0.17357754707336426
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156199133512232,
+        "lowerarm_l": 0.24024817186760597,
+        "upperarm_r": 0.22691637208788967,
+        "lowerarm_r": 0.23700176535612347
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 23,
+      "time_fraction": 0.3194444444444444,
+      "left_fist_error_m": 8.810311555862427e-07,
+      "palm_grip_error_m": 2.8115454709698567e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29626029520352,
+          "wrist_deg": 6.085706661331001
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7758411765098572,
+        "thumb_forward_dot": 0.2896244954317808,
+        "elbow_outward_m": 0.07600179314613342,
+        "elbow_above_grip_m": -0.17480826377868652
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415620197688322,
+        "lowerarm_l": 0.2402482164473775,
+        "upperarm_r": 0.22691643211260593,
+        "lowerarm_r": 0.23700189306814903
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 24,
+      "time_fraction": 0.3333333333333333,
+      "left_fist_error_m": 7.832422852516174e-07,
+      "palm_grip_error_m": 3.488272401904948e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.34711788376343,
+          "wrist_deg": 5.851394887419597
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7756820321083069,
+        "thumb_forward_dot": 0.28963074868079275,
+        "elbow_outward_m": 0.07712635397911072,
+        "elbow_above_grip_m": -0.17578637599945068
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156197302188365,
+        "lowerarm_l": 0.24024810402880734,
+        "upperarm_r": 0.2269164957285272,
+        "lowerarm_r": 0.23700168086966872
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 25,
+      "time_fraction": 0.3472222222222222,
+      "left_fist_error_m": 7.078051567077637e-07,
+      "palm_grip_error_m": 6.76978629326853e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.36271803582774,
+          "wrist_deg": 5.732562829352893
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7755575776100159,
+        "thumb_forward_dot": 0.28962485399097204,
+        "elbow_outward_m": 0.07790108025074005,
+        "elbow_above_grip_m": -0.176422119140625
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156199615439541,
+        "lowerarm_l": 0.24024810209055567,
+        "upperarm_r": 0.22691679110625065,
+        "lowerarm_r": 0.23700160227759076
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 26,
+      "time_fraction": 0.3611111111111111,
+      "left_fist_error_m": 6.146728992462158e-07,
+      "palm_grip_error_m": 3.625608998714816e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.36501980957804,
+          "wrist_deg": 5.699824878887375
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7755128741264343,
+        "thumb_forward_dot": 0.28962792770471424,
+        "elbow_outward_m": 0.07816337049007416,
+        "elbow_above_grip_m": -0.17663109302520752
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156204266037587,
+        "lowerarm_l": 0.24024813116432908,
+        "upperarm_r": 0.22691623677570394,
+        "lowerarm_r": 0.23700178500413188
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 27,
+      "time_fraction": 0.375,
+      "left_fist_error_m": 6.7148357629776e-07,
+      "palm_grip_error_m": 1.3657139822709083e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.42702426686341,
+          "wrist_deg": 5.599343831573202
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7754284143447876,
+        "thumb_forward_dot": 0.28962293767835945,
+        "elbow_outward_m": 0.07864177227020264,
+        "elbow_above_grip_m": -0.17723143100738525
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156206338324512,
+        "lowerarm_l": 0.2402481166274428,
+        "upperarm_r": 0.22691658871547685,
+        "lowerarm_r": 0.23700182822974467
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 28,
+      "time_fraction": 0.3888888888888889,
+      "left_fist_error_m": 6.332993507385254e-07,
+      "palm_grip_error_m": 6.880400407680986e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.54801423782102,
+          "wrist_deg": 5.420866719692538
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7751956582069397,
+        "thumb_forward_dot": 0.2896283423760906,
+        "elbow_outward_m": 0.07988937199115753,
+        "elbow_above_grip_m": -0.17869055271148682
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415618971183139,
+        "lowerarm_l": 0.24024809336842293,
+        "upperarm_r": 0.2269167147928939,
+        "lowerarm_r": 0.23700147456540846
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 29,
+      "time_fraction": 0.4027777777777778,
+      "left_fist_error_m": 7.35744833946228e-07,
+      "palm_grip_error_m": 4.626564591008432e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.63831616883776,
+          "wrist_deg": 5.350941804290886
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7747949957847595,
+        "thumb_forward_dot": 0.28962613723706454,
+        "elbow_outward_m": 0.0818617045879364,
+        "elbow_above_grip_m": -0.18073725700378418
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156190687734563,
+        "lowerarm_l": 0.2402480972449264,
+        "upperarm_r": 0.22691631552612326,
+        "lowerarm_r": 0.23700225655584517
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 30,
+      "time_fraction": 0.4166666666666667,
+      "left_fist_error_m": 8.791685104370117e-07,
+      "palm_grip_error_m": 2.384185791015625e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.60672654392646,
+          "wrist_deg": 5.560192760363866
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7742056846618652,
+        "thumb_forward_dot": 0.2896237630629912,
+        "elbow_outward_m": 0.08450248837471008,
+        "elbow_above_grip_m": -0.18308913707733154
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156196374478198,
+        "lowerarm_l": 0.24024816605285254,
+        "upperarm_r": 0.2269166549606391,
+        "lowerarm_r": 0.23700198541372466
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 31,
+      "time_fraction": 0.4305555555555556,
+      "left_fist_error_m": 9.313225746154785e-07,
+      "palm_grip_error_m": 2.6151431761360534e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.38515520725123,
+          "wrist_deg": 6.098046678727098
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.773422122001648,
+        "thumb_forward_dot": 0.28963234231923707,
+        "elbow_outward_m": 0.08770284056663513,
+        "elbow_above_grip_m": -0.18547964096069336
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156198139537124,
+        "lowerarm_l": 0.24024815636159655,
+        "upperarm_r": 0.2269164884178275,
+        "lowerarm_r": 0.23700176142652157
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 32,
+      "time_fraction": 0.4444444444444444,
+      "left_fist_error_m": 6.817281246185303e-07,
+      "palm_grip_error_m": 2.6151431761360534e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.94533200583743,
+          "wrist_deg": 6.8727672886381415
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7724651098251343,
+        "thumb_forward_dot": 0.28962567902635783,
+        "elbow_outward_m": 0.09128628671169281,
+        "elbow_above_grip_m": -0.18768680095672607
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415619209134832,
+        "lowerarm_l": 0.2402481476394658,
+        "upperarm_r": 0.2269165949600301,
+        "lowerarm_r": 0.23700170837688986
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 33,
+      "time_fraction": 0.4583333333333333,
+      "left_fist_error_m": 8.977949619293213e-07,
+      "palm_grip_error_m": 5.623090941939713e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.30741282792576,
+          "wrist_deg": 7.73573138130481
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7713881134986877,
+        "thumb_forward_dot": 0.28962387260980904,
+        "elbow_outward_m": 0.09501174092292786,
+        "elbow_above_grip_m": -0.18954980373382568
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156194390292773,
+        "lowerarm_l": 0.2402481893118654,
+        "upperarm_r": 0.2269160246022466,
+        "lowerarm_r": 0.2370019186105459
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 34,
+      "time_fraction": 0.4722222222222222,
+      "left_fist_error_m": 5.811452865600586e-07,
+      "palm_grip_error_m": 5.405651672845201e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 110.54091533888858,
+          "wrist_deg": 8.554366265597627
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7702781558036804,
+        "thumb_forward_dot": 0.2896244330331683,
+        "elbow_outward_m": 0.09859275817871094,
+        "elbow_above_grip_m": -0.190984845161438
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156194270506573,
+        "lowerarm_l": 0.24024819125011634,
+        "upperarm_r": 0.22691668278857147,
+        "lowerarm_r": 0.23700168676407352
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 35,
+      "time_fraction": 0.4861111111111111,
+      "left_fist_error_m": 8.270144462585449e-07,
+      "palm_grip_error_m": 3.332000937312528e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.75889282986797,
+          "wrist_deg": 9.234898139967372
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.76925128698349,
+        "thumb_forward_dot": 0.2896301948931068,
+        "elbow_outward_m": 0.10171627998352051,
+        "elbow_above_grip_m": -0.19198131561279297
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415620107439911,
+        "lowerarm_l": 0.2402481069361848,
+        "upperarm_r": 0.22691643159957425,
+        "lowerarm_r": 0.23700171427129396
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 36,
+      "time_fraction": 0.5,
+      "left_fist_error_m": 8.605420589447021e-07,
+      "palm_grip_error_m": 5.196212462831347e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.10415089603055,
+          "wrist_deg": 9.719406146478688
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7684429883956909,
+        "thumb_forward_dot": 0.28962436434812844,
+        "elbow_outward_m": 0.10406556725502014,
+        "elbow_above_grip_m": -0.19258391857147217
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156188118458533,
+        "lowerarm_l": 0.24024808270803807,
+        "upperarm_r": 0.22691634736616698,
+        "lowerarm_r": 0.23700200702651378
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 37,
+      "time_fraction": 0.5138888888888888,
+      "left_fist_error_m": 7.748603820800781e-07,
+      "palm_grip_error_m": 3.6378370570342845e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 108.72749328406103,
+          "wrist_deg": 9.969989565427177
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7679941058158875,
+        "thumb_forward_dot": 0.28962639020755887,
+        "elbow_outward_m": 0.10533350706100464,
+        "elbow_above_grip_m": -0.19285905361175537
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156196719357467,
+        "lowerarm_l": 0.2402480672020229,
+        "upperarm_r": 0.22691660885195608,
+        "lowerarm_r": 0.23700182822974467
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 38,
+      "time_fraction": 0.5277777777777778,
+      "left_fist_error_m": 7.525086402893066e-07,
+      "palm_grip_error_m": 3.998401124775034e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 108.70485803715161,
+          "wrist_deg": 9.997306053238997
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7679438591003418,
+        "thumb_forward_dot": 0.28963092947378755,
+        "elbow_outward_m": 0.10544951260089874,
+        "elbow_above_grip_m": -0.19291651248931885
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156194145564008,
+        "lowerarm_l": 0.24024813891733474,
+        "upperarm_r": 0.22691622189777147,
+        "lowerarm_r": 0.23700199720251897
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 39,
+      "time_fraction": 0.5416666666666666,
+      "left_fist_error_m": 7.729977369308472e-07,
+      "palm_grip_error_m": 4.2146848510894033e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 108.81994672466632,
+          "wrist_deg": 9.99879503447806
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7679439187049866,
+        "thumb_forward_dot": 0.28963027987629175,
+        "elbow_outward_m": 0.10531146824359894,
+        "elbow_above_grip_m": -0.19308674335479736
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156196493454016,
+        "lowerarm_l": 0.24024813310258053,
+        "upperarm_r": 0.22691638282949336,
+        "lowerarm_r": 0.23700205418168313
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 40,
+      "time_fraction": 0.5555555555555556,
+      "left_fist_error_m": 7.860362529754639e-07,
+      "palm_grip_error_m": 2.6151431761360534e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 108.99441707682513,
+          "wrist_deg": 10.000832992171663
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7679439187049866,
+        "thumb_forward_dot": 0.2896258058026433,
+        "elbow_outward_m": 0.10510486364364624,
+        "elbow_above_grip_m": -0.19334685802459717
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156197616947164,
+        "lowerarm_l": 0.2402481544233453,
+        "upperarm_r": 0.2269166274493398,
+        "lowerarm_r": 0.23700182822974467
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 41,
+      "time_fraction": 0.5694444444444444,
+      "left_fist_error_m": 7.897615432739258e-07,
+      "palm_grip_error_m": 5.066394805908203e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.18021871281698,
+          "wrist_deg": 10.002635308338899
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7679438591003418,
+        "thumb_forward_dot": 0.28962959349155426,
+        "elbow_outward_m": 0.10488773882389069,
+        "elbow_above_grip_m": -0.19362664222717285
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156196498725097,
+        "lowerarm_l": 0.24024811468919124,
+        "upperarm_r": 0.2269166544476079,
+        "lowerarm_r": 0.2370016730104621
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 42,
+      "time_fraction": 0.5833333333333334,
+      "left_fist_error_m": 8.754432201385498e-07,
+      "palm_grip_error_m": 2.2302015940987714e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.33227921430898,
+          "wrist_deg": 10.003967195227052
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7679438591003418,
+        "thumb_forward_dot": 0.28962934855371714,
+        "elbow_outward_m": 0.10471397638320923,
+        "elbow_above_grip_m": -0.19385969638824463
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415619443246142,
+        "lowerarm_l": 0.2402481030596815,
+        "upperarm_r": 0.22691632934592124,
+        "lowerarm_r": 0.2370016887288751
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 43,
+      "time_fraction": 0.5972222222222222,
+      "left_fist_error_m": 1.0281801223754883e-06,
+      "palm_grip_error_m": 2.682209014892578e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.40834020090624,
+          "wrist_deg": 10.004515317907945
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7679439187049866,
+        "thumb_forward_dot": 0.2896263441070914,
+        "elbow_outward_m": 0.10462741553783417,
+        "elbow_above_grip_m": -0.19397640228271484
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415619375324497,
+        "lowerarm_l": 0.24024810499793314,
+        "upperarm_r": 0.22691671411954065,
+        "lowerarm_r": 0.23700167497526378
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 44,
+      "time_fraction": 0.6111111111111112,
+      "left_fist_error_m": 8.102506399154663e-07,
+      "palm_grip_error_m": 4.588009213906721e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.45225831726943,
+          "wrist_deg": 9.961811267669734
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.768017053604126,
+        "thumb_forward_dot": 0.28963059466332197,
+        "elbow_outward_m": 0.10443329811096191,
+        "elbow_above_grip_m": -0.1938992738723755
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156190955430218,
+        "lowerarm_l": 0.24024811275093966,
+        "upperarm_r": 0.22691665364599667,
+        "lowerarm_r": 0.23700153743910682
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 45,
+      "time_fraction": 0.625,
+      "left_fist_error_m": 8.288770914077759e-07,
+      "palm_grip_error_m": 4.1295309247228556e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.61021327201513,
+          "wrist_deg": 9.796340543516067
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7682973146438599,
+        "thumb_forward_dot": 0.2896276598330587,
+        "elbow_outward_m": 0.10369130969047546,
+        "elbow_above_grip_m": -0.1935786008834839
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415618963803624,
+        "lowerarm_l": 0.24024812922607763,
+        "upperarm_r": 0.22691652356048717,
+        "lowerarm_r": 0.23700196773053211
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 46,
+      "time_fraction": 0.6388888888888888,
+      "left_fist_error_m": 6.332993507385254e-07,
+      "palm_grip_error_m": 3.674277068954096e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.86458317708475,
+          "wrist_deg": 9.521971844556653
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7687546610832214,
+        "thumb_forward_dot": 0.28962615388445556,
+        "elbow_outward_m": 0.10245336592197418,
+        "elbow_above_grip_m": -0.19302260875701904
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415619040159012,
+        "lowerarm_l": 0.2402480904610453,
+        "upperarm_r": 0.22691628617107398,
+        "lowerarm_r": 0.23700141562130114
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 47,
+      "time_fraction": 0.6527777777777778,
+      "left_fist_error_m": 9.480863809585571e-07,
+      "palm_grip_error_m": 3.1680303253932744e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 110.18890104944447,
+          "wrist_deg": 9.157878365565368
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7693495750427246,
+        "thumb_forward_dot": 0.28962249774485826,
+        "elbow_outward_m": 0.10078969597816467,
+        "elbow_above_grip_m": -0.19223618507385254
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156198744723015,
+        "lowerarm_l": 0.2402481495777171,
+        "upperarm_r": 0.22691638579545848,
+        "lowerarm_r": 0.23700213080881335
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 48,
+      "time_fraction": 0.6666666666666666,
+      "left_fist_error_m": 7.506459951400757e-07,
+      "palm_grip_error_m": 2.8115454709698567e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 110.55528605690229,
+          "wrist_deg": 8.727264820473684
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.770041286945343,
+        "thumb_forward_dot": 0.2896267503965646,
+        "elbow_outward_m": 0.0987703949213028,
+        "elbow_above_grip_m": -0.19121694564819336
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156192516117478,
+        "lowerarm_l": 0.24024810596705898,
+        "upperarm_r": 0.22691667850395988,
+        "lowerarm_r": 0.23700181840574244
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 49,
+      "time_fraction": 0.6805555555555556,
+      "left_fist_error_m": 7.059425115585327e-07,
+      "palm_grip_error_m": 3.0538293021796936e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 110.9365950276966,
+          "wrist_deg": 8.259060475511188
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7707892656326294,
+        "thumb_forward_dot": 0.2896272372454405,
+        "elbow_outward_m": 0.09646919369697571,
+        "elbow_above_grip_m": -0.18996798992156982
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156191339466176,
+        "lowerarm_l": 0.2402481166274428,
+        "upperarm_r": 0.22691644722950519,
+        "lowerarm_r": 0.23700160424239303
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 50,
+      "time_fraction": 0.6944444444444444,
+      "left_fist_error_m": 7.487833499908447e-07,
+      "palm_grip_error_m": 4.2981520598697533e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.30802071476188,
+          "wrist_deg": 7.789613889893395
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7715563178062439,
+        "thumb_forward_dot": 0.2896295911632478,
+        "elbow_outward_m": 0.09396067261695862,
+        "elbow_above_grip_m": -0.18849706649780273
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156194726888947,
+        "lowerarm_l": 0.24024815733072216,
+        "upperarm_r": 0.22691652769179343,
+        "lowerarm_r": 0.23700171820089663
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 51,
+      "time_fraction": 0.7083333333333334,
+      "left_fist_error_m": 5.587935447692871e-07,
+      "palm_grip_error_m": 3.332000937312528e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.64834855053611,
+          "wrist_deg": 7.362211387485262
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7723087668418884,
+        "thumb_forward_dot": 0.28963046439457685,
+        "elbow_outward_m": 0.09132012724876404,
+        "elbow_above_grip_m": -0.18682026863098145
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156191961830314,
+        "lowerarm_l": 0.24024816411460137,
+        "upperarm_r": 0.226916668251353,
+        "lowerarm_r": 0.2370016710456604
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 52,
+      "time_fraction": 0.7222222222222222,
+      "left_fist_error_m": 6.109476089477539e-07,
+      "palm_grip_error_m": 3.397987559733206e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 111.94103581684949,
+          "wrist_deg": 7.02380283486781
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7730187177658081,
+        "thumb_forward_dot": 0.2896296360413544,
+        "elbow_outward_m": 0.0886220932006836,
+        "elbow_above_grip_m": -0.18496131896972656
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156187220868483,
+        "lowerarm_l": 0.2402480768932825,
+        "upperarm_r": 0.22691632110534574,
+        "lowerarm_r": 0.2370016101367997
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 53,
+      "time_fraction": 0.7361111111111112,
+      "left_fist_error_m": 8.028000593185425e-07,
+      "palm_grip_error_m": 5.213277245919675e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.17490149403073,
+          "wrist_deg": 6.818770801267783
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7736644148826599,
+        "thumb_forward_dot": 0.2896294337697327,
+        "elbow_outward_m": 0.08594036102294922,
+        "elbow_above_grip_m": -0.1829589605331421
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156190151590232,
+        "lowerarm_l": 0.24024816411460137,
+        "upperarm_r": 0.22691663123294525,
+        "lowerarm_r": 0.23700152565028965
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 54,
+      "time_fraction": 0.75,
+      "left_fist_error_m": 6.686896085739136e-07,
+      "palm_grip_error_m": 4.172325134277344e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.34448826093298,
+          "wrist_deg": 6.77637410954222
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7742306590080261,
+        "thumb_forward_dot": 0.2896266967873089,
+        "elbow_outward_m": 0.08334353566169739,
+        "elbow_above_grip_m": -0.1808609962463379
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156190519059945,
+        "lowerarm_l": 0.24024811759656858,
+        "upperarm_r": 0.22691618226603286,
+        "lowerarm_r": 0.23700191271614687
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 55,
+      "time_fraction": 0.7638888888888888,
+      "left_fist_error_m": 7.748603820800781e-07,
+      "palm_grip_error_m": 4.805480091749757e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.44976196661038,
+          "wrist_deg": 6.900288255238238
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.774709165096283,
+        "thumb_forward_dot": 0.28962637623772025,
+        "elbow_outward_m": 0.08089461922645569,
+        "elbow_above_grip_m": -0.17872679233551025
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156195760020793,
+        "lowerarm_l": 0.2402481282569519,
+        "upperarm_r": 0.2269165754407905,
+        "lowerarm_r": 0.23700170444728702
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 56,
+      "time_fraction": 0.7777777777777778,
+      "left_fist_error_m": 6.258487701416016e-07,
+      "palm_grip_error_m": 4.6361533361983434e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.49637117750656,
+          "wrist_deg": 7.16510664219068
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7750977277755737,
+        "thumb_forward_dot": 0.2896295679965988,
+        "elbow_outward_m": 0.0786508321762085,
+        "elbow_above_grip_m": -0.17662477493286133
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156198651584912,
+        "lowerarm_l": 0.24024809821405227,
+        "upperarm_r": 0.2269166330926835,
+        "lowerarm_r": 0.237001466706195
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 57,
+      "time_fraction": 0.7916666666666666,
+      "left_fist_error_m": 7.878988981246948e-07,
+      "palm_grip_error_m": 3.332000937312528e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.49441091321476,
+          "wrist_deg": 7.52467768217777
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7753998041152954,
+        "thumb_forward_dot": 0.289625697536394,
+        "elbow_outward_m": 0.0766591727733612,
+        "elbow_above_grip_m": -0.17463040351867676
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156207988925016,
+        "lowerarm_l": 0.24024816314547578,
+        "upperarm_r": 0.22691657370930962,
+        "lowerarm_r": 0.23700179089853407
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 58,
+      "time_fraction": 0.8055555555555556,
+      "left_fist_error_m": 6.705522537231445e-07,
+      "palm_grip_error_m": 2.2302015940987714e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.4577737785068,
+          "wrist_deg": 7.923609394804351
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7756233811378479,
+        "thumb_forward_dot": 0.2896289505297318,
+        "elbow_outward_m": 0.07496148347854614,
+        "elbow_above_grip_m": -0.17282390594482422
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156199639535905,
+        "lowerarm_l": 0.24024813116432908,
+        "upperarm_r": 0.22691661693219886,
+        "lowerarm_r": 0.23700200702651378
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 59,
+      "time_fraction": 0.8194444444444444,
+      "left_fist_error_m": 6.817281246185303e-07,
+      "palm_grip_error_m": 6.454112478407536e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.40284539720157,
+          "wrist_deg": 8.305972776051773
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7757793068885803,
+        "thumb_forward_dot": 0.2896282181609422,
+        "elbow_outward_m": 0.07359254360198975,
+        "elbow_above_grip_m": -0.17128920555114746
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415620241061775,
+        "lowerarm_l": 0.24024809821405227,
+        "upperarm_r": 0.22691653959272062,
+        "lowerarm_r": 0.2370020443576903
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 60,
+      "time_fraction": 0.8333333333333334,
+      "left_fist_error_m": 8.344650268554688e-07,
+      "palm_grip_error_m": 5.535535699429127e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.34670807241324,
+          "wrist_deg": 8.622050878951514
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7758792638778687,
+        "thumb_forward_dot": 0.28963064367417246,
+        "elbow_outward_m": 0.07258376479148865,
+        "elbow_above_grip_m": -0.17011046409606934
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156199784114096,
+        "lowerarm_l": 0.2402481205039459,
+        "upperarm_r": 0.2269165462621294,
+        "lowerarm_r": 0.23700159638318385
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 61,
+      "time_fraction": 0.8472222222222222,
+      "left_fist_error_m": 6.780028343200684e-07,
+      "palm_grip_error_m": 3.6378370570342845e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.30541274869134,
+          "wrist_deg": 8.829809011804024
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759338617324829,
+        "thumb_forward_dot": 0.2896262016147375,
+        "elbow_outward_m": 0.07196669280529022,
+        "elbow_above_grip_m": -0.16936743259429932
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.2415619547086436,
+        "lowerarm_l": 0.24024808949191942,
+        "upperarm_r": 0.22691639312219375,
+        "lowerarm_r": 0.2370016789048671
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 62,
+      "time_fraction": 0.8611111111111112,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 63,
+      "time_fraction": 0.875,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 64,
+      "time_fraction": 0.8888888888888888,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 65,
+      "time_fraction": 0.9027777777777778,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 66,
+      "time_fraction": 0.9166666666666666,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 67,
+      "time_fraction": 0.9305555555555556,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 68,
+      "time_fraction": 0.9444444444444444,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 69,
+      "time_fraction": 0.9583333333333334,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 70,
+      "time_fraction": 0.9722222222222222,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 71,
+      "time_fraction": 0.9861111111111112,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    },
+    {
+      "sample": 72,
+      "time_fraction": 1.0,
+      "left_fist_error_m": 6.07222318649292e-07,
+      "palm_grip_error_m": 1.519626234052415e-07,
+      "spear_horse_pairs": 0,
+      "spear_source_body_outside_grip_pairs": 0,
+      "spear_outfit_pairs": 0,
+      "pose_solve": {
+        "leg_l": {
+          "short_mm": 0.0,
+          "knee_deg": 64.9028412294815,
+          "ball_off_mm": 0.00022500259981366247
+        },
+        "leg_r": {
+          "short_mm": 0.0,
+          "knee_deg": 64.90282073891399,
+          "ball_off_mm": 0.0003332000937312528
+        },
+        "arm_r": {
+          "short_mm": 0.0,
+          "elbow_deg": 112.29147233259535,
+          "wrist_deg": 8.896458851498654
+        }
+      },
+      "grip_profile": {
+        "palm_normal_up_dot": -0.7759497761726379,
+        "thumb_forward_dot": 0.2896265046438202,
+        "elbow_outward_m": 0.07177482545375824,
+        "elbow_above_grip_m": -0.16913330554962158
+      },
+      "arm_segment_lengths_m": {
+        "upperarm_l": 0.24156208506996685,
+        "lowerarm_l": 0.2402481786514848,
+        "upperarm_r": 0.22691645750767342,
+        "lowerarm_r": 0.2370018341241458
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00012287812309318025,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "shield_contacts": {
+        "horse": 0,
+        "tack": 0,
+        "quiver": 0,
+        "case": 0,
+        "bow": 0,
+        "spear": 0,
+        "rider": 0,
+        "forearm_l": 28
+      }
+    }
+  ],
+  "rein_checks": [
+    {
+      "phase": 0,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 1,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3010416428694941,
+        "r": 0.5475432366397585
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 2,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.29929719835292284,
+        "r": 0.5479285378191477
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 3,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.29659526203200365,
+        "r": 0.5485446518573082
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 4,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.29311139051645363,
+        "r": 0.5493739093776744
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 5,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2890216776014073,
+        "r": 0.5503990338524467
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 6,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2844661337369578,
+        "r": 0.5516003966482936
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 7,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2796076682641678,
+        "r": 0.5529530567767508
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 8,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.27465707142914636,
+        "r": 0.5544241159006396
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 9,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2697754782249343,
+        "r": 0.5559755434471692
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 10,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2651097299739017,
+        "r": 0.5575595465161638
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 11,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2607948244734849,
+        "r": 0.5591214978143362
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 12,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2569490764180232,
+        "r": 0.5606003828794509
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 13,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2536775560880266,
+        "r": 0.5619280327766434
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 14,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2510754391886495,
+        "r": 0.563034737250909
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 15,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2492293095892733,
+        "r": 0.563849486075476
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 16,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.24822870061435176,
+        "r": 0.5643012987692527
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 17,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.24821408476255058,
+        "r": 0.5642923683869586
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 18,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2494827513107064,
+        "r": 0.5635932589963207
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 19,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.25187523394701283,
+        "r": 0.5623688495251541
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 20,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2551575293311052,
+        "r": 0.5608665438697483
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 21,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.25905846122968734,
+        "r": 0.5593126029771016
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 22,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2632391964665647,
+        "r": 0.5578850538688501
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 23,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.267293777664761,
+        "r": 0.5567053581544076
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 24,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2707566913571948,
+        "r": 0.5558383313053921
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 25,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.27313084181058306,
+        "r": 0.5553128728304498
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 26,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2739389334800416,
+        "r": 0.5551476492418191
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 27,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.27620699202635945,
+        "r": 0.5549133749228545
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 28,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.28199624609810653,
+        "r": 0.5544249516013574
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 29,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2907162549009586,
+        "r": 0.5539600314090771
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 30,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.301853457974537,
+        "r": 0.5537996330404044
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 31,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3148125850786432,
+        "r": 0.5541631516723297
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 32,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.32871447276244653,
+        "r": 0.555151054679675
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 33,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3425133416612354,
+        "r": 0.5567209099345155
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 34,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.35545059566460635,
+        "r": 0.5586820980648334
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 35,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3663544335561819,
+        "r": 0.5607219992157131
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 36,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3743944544028172,
+        "r": 0.5624454516027964
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 37,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.37870146438058894,
+        "r": 0.5634394527380868
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 38,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.37904612672907184,
+        "r": 0.5635386253367395
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 39,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.37829033452706406,
+        "r": 0.5634586465774831
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 40,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.37713526737839026,
+        "r": 0.5633437435658063
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 41,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.37589295683853957,
+        "r": 0.5632302339384841
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 42,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3748659127637499,
+        "r": 0.5631452199883294
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 43,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.37434837230691786,
+        "r": 0.5631049456937461
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 44,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3739219084504509,
+        "r": 0.5629458259954192
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 45,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.37233638261092766,
+        "r": 0.5623422138694064
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 46,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.36969648118931825,
+        "r": 0.5613589485531744
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 47,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.36615364135115064,
+        "r": 0.5600853408742841
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 48,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.36186211795311674,
+        "r": 0.5586115455453948
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 49,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3568988475247334,
+        "r": 0.5570298828839216
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 50,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.35145014450993145,
+        "r": 0.5554250534575117
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 51,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.34571191808864893,
+        "r": 0.5538724385401447
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 52,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3398386856227918,
+        "r": 0.5524347576021459
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 53,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3339792677840195,
+        "r": 0.5511591027171955
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 54,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3282764871338932,
+        "r": 0.5500780107161873
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 55,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.32277344371856126,
+        "r": 0.5492034130444331
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 56,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.31766397786720396,
+        "r": 0.5485357722584052
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 57,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.31309003708285843,
+        "r": 0.5480586347385471
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 58,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3091550924479408,
+        "r": 0.5477437424936704
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 59,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30595428198910307,
+        "r": 0.5475565639694308
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 60,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30357739910434767,
+        "r": 0.547459377833692
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 61,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.3021147971237612,
+        "r": 0.5474185566892096
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 62,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 63,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 64,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 65,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 66,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 67,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 68,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 69,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 70,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 71,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 72,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.30165944841844594,
+        "r": 0.5474087826399162
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    },
+    {
+      "phase": 1,
+      "full_horse_rein_triangle_pairs": 0,
+      "minimum_centerline_to_palm_m": {
+        "l": 0.2955886459226501,
+        "r": 0.22043336094156837
+      },
+      "endpoints_world": [
+        [
+          -0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ],
+        [
+          0.06499999761581421,
+          -0.44971176981925964,
+          1.6074068546295166
+        ]
+      ],
+      "saddle_bound_anchor_local": {
+        "-1": [
+          0.06502040475606918,
+          0.3636458218097687,
+          0.4880780279636383
+        ],
+        "1": [
+          -0.06497959047555923,
+          0.3636458218097687,
+          0.48808345198631287
+        ]
+      }
+    }
+  ],
+  "constant_grip_choice": [
+    10.30467155848521,
+    150,
+    60,
+    10.00467155848521,
+    -0.7679438591003418,
+    0.2896233127685264,
+    -0.16790568828582764
+  ],
+  "keys": {
+    "0.0": {
+      "twist": 0,
+      "lean": 4,
+      "spear": [
+        [
+          -0.5,
+          -0.07,
+          0.5
+        ],
+        6,
+        4
+      ]
+    },
+    "0.23": {
+      "twist": -10,
+      "lean": 3,
+      "spear": [
+        [
+          -0.5,
+          0.0,
+          0.5
+        ],
+        4,
+        4
+      ]
+    },
+    "0.36": {
+      "twist": -4,
+      "lean": 5,
+      "spear": [
+        [
+          -0.5,
+          -0.06,
+          0.51
+        ],
+        7,
+        4
+      ]
+    },
+    "0.52": {
+      "twist": 14,
+      "lean": 10,
+      "spear": [
+        [
+          -0.5,
+          -0.2,
+          0.54
+        ],
+        13,
+        4
+      ]
+    },
+    "0.6": {
+      "twist": 13,
+      "lean": 9,
+      "spear": [
+        [
+          -0.5,
+          -0.19,
+          0.54
+        ],
+        13,
+        4
+      ]
+    },
+    "0.86": {
+      "twist": 0,
+      "lean": 4,
+      "spear": [
+        [
+          -0.5,
+          -0.07,
+          0.5
+        ],
+        6,
+        4
+      ]
+    },
+    "1.0": {
+      "twist": 0,
+      "lean": 4,
+      "spear": [
+        [
+          -0.5,
+          -0.07,
+          0.5
+        ],
+        6,
+        4
+      ]
+    }
+  },
+  "samples": 72,
+  "cycle_ms": 1800,
+  "pose_sample_ms": 25,
+  "render_frame_ms": 50,
+  "rendered_samples": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64,
+    66,
+    68,
+    70
+  ],
+  "probe": false,
+  "author_review": "pending",
+  "installed": false,
+  "right_palm_socket": [
+    [
+      -0.9714235067367554,
+      0.2312791347503662,
+      -0.053349871188402176,
+      -0.03145443648099899
+    ],
+    [
+      -0.2361665964126587,
+      -0.9193950295448303,
+      0.31454411149024963,
+      0.09138881415128708
+    ],
+    [
+      0.023697884753346443,
+      0.3181550204753876,
+      0.9477424621582031,
+      -0.0016392050310969353
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "author_correction": "No no no, we need palm down, a traditionion thrust",
+  "preservation": "R41 timing, trajectory and all bones outside the right clavicle subtree unchanged. Original forward shaft socket convention restored; original finger-local poses retained.",
+  "reference": "Adapted local complete mounted-body recipe, not mocap. Quaternius Standard inventory lacks spear/rider attacks. Primary visual reference: Fiore mounted low lance guards, Getty MS Ludwig XV 13 folio 41r, https://www.wiktenauer.com/wiki/Fiore_de%27i_Liberi/Mounted_Fencing . Guard reference only, not captured timing or claim of Byzantine specificity.",
+  "scope": "New single palm-down thrust on separate candidate. Fixed saddle/horse and original meshes/materials/fists; complete body and connected right arm solved around original palm socket; shield follows protected left local hold. R40 reins retained.",
+  "timing": "Chosen 1.8s review action with one strike. Not the native two-hit melee timeline; routing/retiming before game export remains pending.",
+  "coverage": "73 pose solves and exact endpoint closure; sampled grip/finger/seat and actual spear/horse/body/outfit/forearm shield contacts; three Cycles cameras. Continuous collisions, all eight facings, entry from upright carry and complete anatomical hand quality not certified."
+}

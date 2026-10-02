@@ -314,3 +314,9 @@ R40 saddle reins retained. Three full-figure Cycles loops and close arm proofs
 are ready. All 73 sampled lance/horse/body/outfit contacts are zero, wrist swing
 at most 21.98°. Review pending; chosen one-strike duration is not yet mapped to
 the native two-hit sequence. No export or installation.
+
+**R41 grip rejected:** the author meant a traditional palm-down thrust.
+[R42](../../review/traditional_lance_r42/README.md) restores the original forward
+shaft socket and corrects the right arm, retaining R41's body motion/trajectory
+and timing. Original fists, kit and saddle reins remain unchanged. Multi-angle
+3D review pending; no export or install.
