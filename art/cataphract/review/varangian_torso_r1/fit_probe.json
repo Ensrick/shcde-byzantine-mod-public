@@ -1,0 +1,72 @@
+{
+  "donor": "art\\varangian\\composite_review\\gold_trim_candidate\\helmet_bright_r2\\varangian_gold_trim_helmet_r2_rest_still.blend",
+  "sha256": "f601c05eb9771b3084c712abb931a94a7984714fc44b391e792dc90e16944b8e",
+  "rest_matrix_drift": {
+    "pelvis": 0.0,
+    "spine_01": 0.0,
+    "spine_02": 0.0,
+    "spine_03": 0.0,
+    "neck_01": 0.0,
+    "Head": 0.0,
+    "clavicle_l": 0.0,
+    "upperarm_l": 0.0,
+    "lowerarm_l": 0.0,
+    "clavicle_r": 0.0,
+    "upperarm_r": 0.0,
+    "lowerarm_r": 0.0,
+    "thigh_l": 0.0,
+    "calf_l": 0.0,
+    "foot_l": 0.0,
+    "thigh_r": 0.0,
+    "calf_r": 0.0,
+    "foot_r": 0.0
+  },
+  "weighted_bones": [
+    "pelvis",
+    "spine_01",
+    "spine_02",
+    "spine_03",
+    "neck_01",
+    "Head",
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "thigh_l",
+    "calf_l",
+    "foot_l",
+    "thigh_r",
+    "calf_r",
+    "foot_r"
+  ],
+  "vertices": 4304,
+  "faces": 6897,
+  "materials": [
+    "varangian_armour_torso_gold_trim",
+    "Varangian_Padded_Team"
+  ],
+  "team_faces": 960,
+  "hidden_layers": {
+    "Sol_Lamellar_Coat": false,
+    "Sol_Lamellar_Plates": false,
+    "Shared_Humanoid_Rectangular_Buckle": false,
+    "Byzantine_Padded_Sleeve_L": false,
+    "Byzantine_Padded_Sleeve_R": false
+  },
+  "hand_underlayer_kept_vertices": 2294,
+  "pose_drift": 0,
+  "torso_bounds_world": [
+    [
+      -0.42854827642440796,
+      -0.6237766146659851,
+      0.909611701965332
+    ],
+    [
+      0.4530141353607178,
+      -0.09420095384120941,
+      2.10622239112854
+    ]
+  ]
+}

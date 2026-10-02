@@ -1,0 +1,107 @@
+{
+  "solver": "Blender 4.4 native CLOTH modifier",
+  "vertices": 285,
+  "quads": 252,
+  "pinned_vertices": 15,
+  "fps": 20,
+  "cycle_frames": 36,
+  "cycle_seconds": 1.8,
+  "settle_cycles": 8,
+  "wind": 0,
+  "turbulence": 0,
+  "external_effectors": 0,
+  "gravity": -9.81,
+  "initial_anchor_adjustment_mm": 66.8422281742096,
+  "initial_back_layout_fit_vertices": 14,
+  "post_bake_fit": false,
+  "self_collision": true,
+  "collision_normals": "outward ray-sampled back/top contact sheets, current armor outer surface",
+  "collision_seam_excluded_vertices": 30,
+  "collision_proxy_type": "exterior back/top height meshes; shield/weapon direct meshes",
+  "field_motion": "fixed reference topology, four-nearest-source displacement weights; no ray hit/miss popping",
+  "flat_pattern_top_width_m": 0.6755025919867206,
+  "flat_pattern_length_m": 1.17,
+  "rest_shape_key": "Tailored_flat_rest_pattern",
+  "garment_total_mass_kg": 0.9000000252854079,
+  "flat_pattern_top_spacing": "measured sewn seam arc lengths",
+  "colliders": [
+    {
+      "name": "Native_cloak_collider_Rider_torso_helmet_limbs",
+      "vertices": 4187,
+      "triangles": 8112,
+      "enabled": true,
+      "source_members": [
+        "Byzantine_Mail_Front_Slit_Liner",
+        "Byzantine_Mail_Gorget",
+        "CC0_Eyebrows",
+        "CC0_Eyes",
+        "CC0_Head_Only",
+        "Male_Peasant_Arms",
+        "Male_Peasant_Body",
+        "Male_Peasant_Feet",
+        "Male_Peasant_Legs",
+        "Cataphract_Helmet",
+        "Cataphract_Varangian_Torso_R1"
+      ],
+      "captured_motion_mm": 37.43912670053248
+    },
+    {
+      "name": "Native_cloak_collider_Horse_barding_saddle",
+      "vertices": 6649,
+      "triangles": 12960,
+      "enabled": true,
+      "source_members": [
+        "Kenchoo_Barding_Collider",
+        "BR_Tack",
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split",
+        "Cataphract_R3_Full_Neck_Scale_Hood",
+        "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor"
+      ],
+      "captured_motion_mm": 90.08710327772042
+    },
+    {
+      "name": "Native_cloak_collider_Shield",
+      "vertices": 2381,
+      "triangles": 4040,
+      "enabled": true,
+      "source_members": [
+        "Cataphract_Shield"
+      ],
+      "captured_motion_mm": 7.4672944891536
+    },
+    {
+      "name": "Native_cloak_collider_Weapon_reins",
+      "vertices": 7806,
+      "triangles": 15600,
+      "enabled": true,
+      "source_members": [
+        "Cataphract_Mace",
+        "Cataphract_Reins"
+      ],
+      "captured_motion_mm": 88.02946677261957
+    }
+  ],
+  "settings": {
+    "quality": 8,
+    "mass": 0.0031578948255628347,
+    "air_damping": 0.029999999329447746,
+    "tension_stiffness": 80.0,
+    "compression_stiffness": 80.0,
+    "shear_stiffness": 60.0,
+    "bending_stiffness": 9.999999747378752e-05,
+    "tension_damping": 1.0,
+    "shear_damping": 1.0,
+    "bending_damping": 0.0010000000474974513,
+    "collision_quality": 4,
+    "distance_min": 0.012000000104308128,
+    "self_distance_min": 0.003000000026077032
+  },
+  "interpolation": "Native linear shape-key F-curves; 12 complete source samples per cycle",
+  "raw_loop_join_mm": 15.162952066666776,
+  "max_step_mm": 6.747046683321187,
+  "edge_ratio_min": 0.5319773744630066,
+  "edge_ratio_max": 1.285166247193013,
+  "minimum_height_m": 1.0591371059417725,
+  "post_bake_loop_correction_mm": 0,
+  "raw_cache_sha256": "d2fed0f1e856b6d128fb1b99d27011a7ec483c1c83e5ee9649e0d448c4bb0b20"
+}

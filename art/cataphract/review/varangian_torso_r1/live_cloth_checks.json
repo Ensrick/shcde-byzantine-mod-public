@@ -1,0 +1,36 @@
+{
+  "scene_sha256": "bde3ed7d47f60d9bfd90ae68bf09544aa79023159b65caa9dc27548f5b0dbc03",
+  "native_cloth_enabled": true,
+  "object_collision_enabled": true,
+  "self_collision_enabled": true,
+  "wind": 0,
+  "turbulence": 0,
+  "external_force_fields": 0,
+  "pinned_vertices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "rest_pattern": "Tailored_flat_rest_pattern",
+  "enabled_collision_objects": [
+    "Native_cloak_collider_Rider_torso_helmet_limbs",
+    "Native_cloak_collider_Horse_barding_saddle",
+    "Native_cloak_collider_Shield",
+    "Native_cloak_collider_Weapon_reins"
+  ],
+  "playback_scope": "Editable native cloth and full-source collider motion; visible source assembly is phase-one reference",
+  "author_review": "pending",
+  "installed": false
+}
