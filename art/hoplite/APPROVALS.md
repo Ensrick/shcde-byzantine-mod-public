@@ -317,3 +317,33 @@ checks, not continuous mesh collision or anatomical certification.
 R3 MELEE PENDING AUTHOR REVIEW. Cycles clip, matched R2/R3 landing views and
 unobstructed diagnostic: `review/death_physics_r3_2026-10-02/`.
 Recipe and saved-scene checks: `actions/death_physics_r3/`. No export or install.
+
+
+### Hoplite melee death: knees first — 2026-10-02
+
+Author: "maybe falling to the knees a bit first". R3 melee needs a clearer
+knee-drop beat before the forward collapse. Revise only the melee onset and
+dependent equipment timing, retaining soft torso motion, a flat prone landing
+and limbs clear of the body. The R2 ranged death remains approved and unchanged.
+Original outfit, materials, skeleton, scales, fingers and unrelated animation
+approvals remain protected. New melee R4 requires review; no sprite export or
+installation this round.
+
+R4 candidate reaches both knees before the soft forward collapse. Reference-led
+support lasts source frames 18–23, followed by Bullet release at 24; the knees
+gradually unfold during the fall. Late art cleanup of the bake relaxes residual
+waist curl/torso roll. R2 ranged remains approved and unchanged; R3 is a preserved
+comparison checkpoint requiring this correction.
+
+Fresh-reopen coverage: 449 quarter-frame samples, all 24 native poses, 21 knee-
+support samples, 292 contact-window and 269 settled landmark samples. Both knee
+joints stay within 9.32 cm of the floor with the head above 92.42 cm during the
+support beat. No checked limb landmark beneath the torso in the contact/settled
+windows; final chest facing is 4.77 degrees from horizontal. Original geometry,
+materials, rest bones/scales and finger poses are preserved. These are limited
+proxy/landmark checks, not continuous mesh collision or anatomical certification.
+
+R4 MELEE PENDING AUTHOR REVIEW; no sprites or installation. Cycles clip,
+matched R3/R4 knee-beat and final-landing comparisons, and equipment-hidden
+diagnostics: `review/death_physics_r4_2026-10-02/`. Sources/checks:
+`actions/death_physics_r4/`.

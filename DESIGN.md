@@ -592,3 +592,14 @@ Revise only forward melee with controlled torso and shoulder give, retaining
 the requested flat prone landing and limbs clear of the torso. Original outfit,
 materials, skeleton, scales, fingers and unrelated animation approvals remain.
 The new melee R3 requires review; no sprite export or installation this round.
+
+
+### Hoplite melee death: knees first — 2026-10-02
+
+Author: "maybe falling to the knees a bit first". R3 melee needs a clearer
+knee-drop beat before the forward collapse. Revise only the melee onset and
+dependent equipment timing, retaining soft torso motion, a flat prone landing
+and limbs clear of the body. The R2 ranged death remains approved and unchanged.
+Original outfit, materials, skeleton, scales, fingers and unrelated animation
+approvals remain protected. New melee R4 requires review; no sprite export or
+installation this round.
