@@ -1,0 +1,23 @@
+{
+ "request": "One deliberate thrust, with full recovery; current double stab too fast/spastic in game",
+ "allowed": "underarm cycle choreography/time and dependent planted legs; all three aimed heights",
+ "protected": "source models/materials/fingers/rest skeleton/scales, other actions, installed runtime/art/audio",
+ "inputs": {
+  "art/hoplite/buckle_metal_candidate/hoplite_buckle_metal.blend": "F17D6E84B4CA11E3836CD70D8B1ED469CD8E38CCB559BC8D7493B867CC3BE132",
+  "art/hoplite/actions/b3/melee.json": "85E35CDD7C4512739D13C7A7B695BEBD4D80968F397BC7252A5FB3549BE95AB9",
+  "art/hoplite/actions/b4_melee/melee.json": "A4FC3212992E2C83A80FECEC5417D2209593552C7E66CC50D7CDDD58AE26CE1A",
+  "art/hoplite/actions/b3/melee_up.json": "AF0D0B8D6D855AAD17B86D9785E754A2BA0CAA1F334DD11908A9B6BC7CF60F4F",
+  "art/hoplite/actions/b4_melee/melee_up.json": "442013AFAF80FA2DB05E5BC24D7E4AC2DF085DD63E85561F8976F9C7DD453ABA",
+  "art/hoplite/actions/b3/melee_down.json": "878A682B9895211E84D095BBFB0458E0AA9D05CDBF3C9753DC6126AE19FBE6C1",
+  "art/hoplite/actions/b4_melee/melee_down.json": "EC1886DE4B89CD93FFF718CB22F7C3A78B2554ECE7B9F0A6381A8534FC432EED",
+  "art/shared_humanoid/assets/UAL1_Standard.glb": "69591853D817488EDAA8FD9BF8FC1D821EAEAF789F8627B3CD23B41C4ED67997",
+  "art/shared_humanoid/assets/UAL2_Standard.glb": "8CEE20AB1BC55130092447E810E26DF22DD2803ECCC54F52137A7D54D7AB88A8"
+ },
+ "timing": {
+  "seconds": 1.65,
+  "fps": 40,
+  "contact_seconds": 0.75
+ },
+ "native_clock_plan": "pair native short+long variants: 22 entries x 3 updates / 40 Hz = 1.65 s; second native hit beat aligns with new contact; runtime and sound routing still require implementation after review",
+ "status": "Candidate, pending saved-file audit and author review; no export or install"
+}
