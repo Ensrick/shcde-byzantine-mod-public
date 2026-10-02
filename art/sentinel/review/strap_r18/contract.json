@@ -1,0 +1,13 @@
+{
+  "request": "Much improved. the over the shoulder belt looks a bit warped too, make it smooth thicker and darker brown",
+  "baseline": "art/sentinel/review/quiver_r17/Sentinel_Oval_Quiver_R17.blend",
+  "baseline_sha256": "8fe41722fc46421a2435f238bbe4230a9fe6cd0574a017e33711f4bf0ccf54cf",
+  "baseline_adapter": "art/sentinel/review/quiver_r17/refine.py",
+  "allowed": ["Hip_Quiver_Strap centerline, cross-section, material, UVs and torso/pelvis skin weights", "New clean procedural strap object saved with the R17 body/quiver scene"],
+  "protected": ["R17 quiver case/arrow geometry, mount, oval opening and materials", "All equipped body/armor/helmet/shield geometry and materials", "All seven accepted shield patterns", "Original rig rest, actions, fingers and complete R17 level-shooting poses and held-prop transforms", "Waist belt/buckle, shared helpers and runtime"],
+  "anchors": "First and last centerline points at the quiver attachments; maintain original body-space route across the same shoulder",
+  "proposed_controls": {"width_m": 0.032, "thickness_m": 0.006, "bevel_m": 0.0012, "srgb": [0.27,0.145,0.065], "roughness": 0.76, "center_smooth_iterations": 18, "normal_smooth_iterations": 12, "surface_clearance_m": 0.005},
+  "reference_policy": "R17 is a preservation checkpoint, not a benchmark of good belt geometry. This is a bounded procedural leather-band experiment fitted over the existing human-authored base anatomy. No human-authored strap donor or native cloth simulation is claimed.",
+  "proof": ["Verified nonempty strap selection before editing", "Matched shoulder/chest close before/after", "Front, three-quarter, side and back whole figure", "17 level-shooting poses and 16 intermediate strap checks", "Native sprite-camera proof"],
+  "status": "strap_shape_and_material_candidate_in_progress"
+}

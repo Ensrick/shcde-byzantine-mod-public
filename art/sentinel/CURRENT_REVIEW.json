@@ -1,8 +1,8 @@
 {
   "date": "2026-10-02",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/quiver_r17/Sentinel_Oval_Quiver_R17.blend",
-  "current_candidate_note": "R17 smaller oval quiver and diagonal strap candidate; local adapter required. Diamond shield used as a sample; all seven pattern approvals retained.",
+  "current_candidate": "review/strap_r18/Sentinel_Smooth_Strap_R18.blend",
+  "current_candidate_note": "R18 smooth, thicker dark-brown strap candidate; R17 oval quiver retained. Equipped preview requires local adapter. All seven shield-pattern approvals retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,13 +12,13 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Refine the Sentinel belt and oversized quiver; make the quiver opening oval.",
+  "request": "Much improved. the over the shoulder belt looks a bit warped too, make it smooth thicker and darker brown",
   "changed_actions": [],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/quiver_r17/out/before_after.png",
+  "preview": "review/strap_r18/out/strap_comparison.png",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/quiver_r17/out/after_side_draw_01.png",
-  "whole_figure": "review/quiver_r17/out/after_threequarter_draw_01.png",
+  "side_preview": "review/strap_r18/out/after_view_90_draw_01.png",
+  "whole_figure": "review/strap_r18/out/after_view_45_draw_01.png",
   "arm_diagnostic": "source_idle_r6/out/unobstructed_arm.png",
   "motion_reviews": [
     {
@@ -37,9 +37,19 @@
       "unique_phases": 17,
       "known_issue": "Inherited R16 string/armor contact unresolved; full drawing/release body poses are unchanged.",
       "up_down": "Current-look review pending; R17 does not establish shooting approval"
+    },
+    {
+      "action": "level_shooting_with_refined_strap",
+      "review": "review/strap_r18",
+      "status": "draft_pending_author_review",
+      "scope": "Strap-only geometry/material correction; complete R17 motion retained",
+      "unique_phases": 17,
+      "strap_samples": 33,
+      "known_issue": "Inherited R16 bowstring/armor contacts remain",
+      "up_down": "Current-look review pending; other actions not audited in R18"
     }
   ],
-  "status": "quiver_and_diagonal_strap_refinement_pending_author_review",
+  "status": "smooth_thicker_dark_brown_shoulder_strap_pending_author_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -86,7 +96,7 @@
     "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
     "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
   },
-  "preserved": "R17 fresh-reopen preservation: all non-quiver clean geometry/materials/UVs/weights, rig rest and saved actions; all seven accepted shield patterns. R16 original fingers, body/legs/head/left-arm and all poses except right upperarm/lowerarm/hand in draw 1/2 and release 8. Waist belt/buckle and borrowed arrow shape/UVs retained. Local review adapter required.",
+  "preserved": "R18 clean and dressed non-strap mesh/UV/weight/material-index/mount fingerprints, rest rig and saved actions preserved. Every R17 shooting pose and held-prop transform is identical, including original fingers. All seven shield patterns retained.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-02",
@@ -97,11 +107,11 @@
     "status": "Accepted. Other six current designs remain accepted; no general animation or whole-unit fit reapproval."
   },
   "timing": "R17 level-shot preview retains R16 Archer-table cadence, 129 frames at 40 fps. Other animations not reviewed here.",
-  "remaining_fit": "Raw strap/body contacts require review; inherited R16 string/armor intersections remain. Case/body/shield clear at 17 sampled level phases except mounted strap connection. No continuous or other-action certification.",
+  "remaining_fit": "Raw body/head/sleeve/back-shield contacts remain; not a complete fit pass; Inherited R16 bowstring/armor contacts remain",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
-  "before_after": "review/quiver_r17/out/before_after.png",
+  "before_after": "review/strap_r18/out/before_after.png",
   "rejected_diamond_layout": {
     "date": "2026-10-02",
     "candidate": "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend",
@@ -110,22 +120,22 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/quiver_r17",
-  "animation_preview": "review/quiver_r17/sentinel_quiver_shoot_close_r17.gif",
-  "animation_game_preview": "review/quiver_r17/sentinel_quiver_shoot_game_r17.gif",
+  "active_review": "review/strap_r18",
+  "animation_preview": "review/strap_r18/sentinel_strap_shoot_close_r18.gif",
+  "animation_game_preview": "review/strap_r18/sentinel_strap_shoot_game_r18.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
   "shooting_timing": "129 update frames at 40 fps from the local Archer tables; 3.225-second level MP4. No new live-game timing confirmation.",
   "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
   "source_idle_r6_remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
-  "geometry_preview": "review/quiver_r17/out/case_comparison.png",
+  "geometry_preview": "review/strap_r18/out/strap_comparison.png",
   "mouth_preview": "review/quiver_r17/out/oval_mouth_comparison.png",
   "latest_gear_feedback": {
     "date": "2026-10-02",
-    "author_words": "The belt and quiver need to be refined. The quiver is too big. Make it have an ovular opening",
-    "scope": "Quiver and diagonal strap; waist belt/buckle preserved after unanswered optional clarification",
-    "previous_review": "review/shot_r16",
-    "candidate": "review/quiver_r17/Sentinel_Oval_Quiver_R17.blend",
-    "candidate_sha256": "8fe41722fc46421a2435f238bbe4230a9fe6cd0574a017e33711f4bf0ccf54cf",
+    "author_words": "Much improved. the over the shoulder belt looks a bit warped too, make it smooth thicker and darker brown",
+    "scope": "Over-shoulder quiver strap shape, thickness and brown tone",
+    "previous_review": "review/quiver_r17",
+    "candidate": "review/strap_r18/Sentinel_Smooth_Strap_R18.blend",
+    "candidate_sha256": "ed71f1c80696344019b46bff16a3117d9f5641cd3e09382f98ebbed0153fd4ef",
     "status": "candidate_pending_author_review"
   },
   "quiver_refinement": {
@@ -160,5 +170,38 @@
   "source_idle_r6_preserved": "All R3 source clips; geometry, materials and rest rig; original fingers; rigid Faolan helmet and bow grip. R6 uses Quaternius A_TPose body/legs plus original Idle_Loop arms, with hand-only anatomical rest mapping and whole-root floor offset. No R5 body/leg/arm solving. Quiver and strap fitted behind arm. Local render adapter required; shared runtime untouched.",
   "shield_pattern_preview": "shield_patterns_r15/out/red_comparison.png",
   "shield_side_preview": "shield_patterns_r15/diamond_ring/out/red_side.png",
-  "shield_whole_figure": "shield_patterns_r15/diamond_ring/out/red_full.png"
+  "shield_whole_figure": "shield_patterns_r15/diamond_ring/out/red_full.png",
+  "quiver_author_feedback": {
+    "date": "2026-10-02",
+    "candidate": "review/quiver_r17/Sentinel_Oval_Quiver_R17.blend",
+    "candidate_sha256": "8fe41722fc46421a2435f238bbe4230a9fe6cd0574a017e33711f4bf0ccf54cf",
+    "author_words": "Much improved.",
+    "scope": "Favorable R17 quiver response; further shoulder-strap refinement requested",
+    "status": "Quiver retained; no general animation/complete-unit approval inferred"
+  },
+  "shoulder_strap_refinement": {
+    "review": "review/strap_r18",
+    "controls": {
+      "width_m": 0.032,
+      "thickness_m": 0.006,
+      "bevel_m": 0.0012,
+      "srgb": [
+        0.27,
+        0.145,
+        0.065
+      ],
+      "roughness": 0.76,
+      "center_smooth_iterations": 18,
+      "normal_smooth_iterations": 12,
+      "surface_clearance_m": 0.005
+    },
+    "clean_mesh_added": "Hip_Quiver_Strap",
+    "source_quiver_preserved": true,
+    "full_level_motion_preserved": true,
+    "sampled_self_pairs": 0,
+    "strap_samples": 33,
+    "coverage": "Fresh reopen; 17 poses and 16 half phases; calibrated four-angle Cycles proof; native camera",
+    "remaining_contacts": "Raw body/head/sleeve/back-shield contacts remain; not a complete fit pass",
+    "local_adapter_required": true
+  }
 }

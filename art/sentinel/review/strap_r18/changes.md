@@ -1,0 +1,5 @@
+- Smooth the shoulder strap's centerline and skin-weight transitions; add beveled edges.
+- Increase width 25 -> 32 mm and depth 3 -> 6 mm; use dark-brown leather.
+- Preserve the oval quiver, all non-strap equipped geometry, original fingers and all 17 shooting poses.
+- Fresh reopen, four-angle proof, native camera and 33 strap samples; zero sampled nonadjacent self-overlap pairs.
+- Pending author review; raw body/shield contacts and inherited bowstring fitting remain. No sprites or runtime changes.
