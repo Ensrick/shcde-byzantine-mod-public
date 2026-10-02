@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "meshes": true,
+    "actions": true,
+    "rest": true,
+    "pose": true,
+    "donor_vertices_faces_uvs_exact": true,
+    "static_shield_body_helmet_quiver_bow_clear": true,
+    "candidate_hash": true,
+    "source_hash": true
+  },
+  "shield_selection": {
+    "vertices": 1736,
+    "faces": 1762
+  },
+  "surface_triangle_pairs": {
+    "Male_Peasant_Body": 0,
+    "Byzantine_Quilted_Cuirass": 0,
+    "Hoplite_Shoulder_Cover_L": 0,
+    "Hoplite_Shoulder_Cover_R": 0,
+    "Male_Peasant_Arms": 0,
+    "Male_Peasant_Legs": 0,
+    "Look2_Helmet": 0,
+    "Look2_Helmet_Skirt": 0,
+    "Sentinel_Hip_Quiver": 0,
+    "Hip_Quiver_Strap": 0,
+    "Sentinel_Bow_Low_Carry": 0
+  },
+  "minimum_sampled_shield_vertex_surface_distance_mm": {
+    "Male_Peasant_Body": 18.356189131736755,
+    "Byzantine_Quilted_Cuirass": 13.35961651057005,
+    "Hoplite_Shoulder_Cover_L": 4.518313333392143,
+    "Hoplite_Shoulder_Cover_R": 4.59320517256856,
+    "Male_Peasant_Arms": 31.973842531442642,
+    "Male_Peasant_Legs": 100.33401101827621,
+    "Look2_Helmet": 226.62007808685303,
+    "Look2_Helmet_Skirt": 48.0511449277401,
+    "Sentinel_Hip_Quiver": 29.664473608136177,
+    "Hip_Quiver_Strap": 4.139697179198265,
+    "Sentinel_Bow_Low_Carry": 137.8720998764038
+  },
+  "coverage": "Fresh-saved R6 frame 1 only. All original meshes, UVs, weights, mounts, pose, fingers, rest skeleton and action keys preserved. Raw donor geometry and UVs exact; uniform scale and rigid bone mount only. Triangle surface intersections plus shield vertex proximity; containment, strap support pressure, full motion and transitions unverified. Source shield finish retained. Author review pending."
+}

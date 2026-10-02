@@ -1,0 +1,271 @@
+{
+  "old": {
+    "name": "Sentinel_Shield_Back",
+    "vertices": 138,
+    "faces": 90,
+    "bounds": [
+      [
+        -0.2760930061340332,
+        0.2759067416191101
+      ],
+      [
+        0.08205166459083557,
+        0.37259286642074585
+      ],
+      [
+        0.8225378394126892,
+        1.3625019788742065
+      ]
+    ],
+    "matrix": [
+      [
+        0.9999995231628418,
+        -4.858709871768951e-06,
+        0.0008495024521835148,
+        -9.337966912426054e-05
+      ],
+      [
+        0.00033450452610850334,
+        0.9214504361152649,
+        -0.3884951174259186,
+        0.23350593447685242
+      ],
+      [
+        -0.0007808870868757367,
+        0.3884952664375305,
+        0.9214500784873962,
+        1.0955058336257935
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "materials": [
+      "Sentinel_Leather",
+      "Sentinel_Dark_Wood",
+      "Sentinel_Steel"
+    ],
+    "parent": "Shared_Humanoid_CC0_Rig",
+    "bone": "spine_03"
+  },
+  "rig_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      -0.0005300282500684261
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "medieval": [
+    {
+      "name": "Heater shield",
+      "vertices": 688,
+      "faces": 670,
+      "bounds": [
+        [
+          0.46627873182296753,
+          0.9162787795066833
+        ],
+        [
+          -0.0596068874001503,
+          -0.001498121884651482
+        ],
+        [
+          -0.32499998807907104,
+          0.4015527367591858
+        ]
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.6912787556648254
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "materials": [
+        "Shields"
+      ],
+      "parent": null,
+      "bone": ""
+    },
+    {
+      "name": "Round shield",
+      "vertices": 1736,
+      "faces": 1762,
+      "bounds": [
+        [
+          -0.24881723523139954,
+          0.24881722033023834
+        ],
+        [
+          -0.1049971878528595,
+          -0.022333115339279175
+        ],
+        [
+          -0.24881727993488312,
+          0.24881716072559357
+        ]
+      ],
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "materials": [
+        "Shields"
+      ],
+      "parent": null,
+      "bone": ""
+    }
+  ],
+  "images": [
+    {
+      "name": "Render Result",
+      "path": "",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Shields1_BaseColor.png",
+      "path": "//..\\textures\\Shields1_BaseColor.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Shields_Metallic.png",
+      "path": "//..\\textures\\Shields_Metallic.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Shields_Normal.png",
+      "path": "//..\\textures\\Shields_Normal.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Shields_Roughness.png",
+      "path": "//..\\textures\\Shields_Roughness.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "Shields",
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "BSDF_PRINCIPLED",
+          "image": null
+        },
+        {
+          "name": "Material Output",
+          "type": "OUTPUT_MATERIAL",
+          "image": null
+        },
+        {
+          "name": "Image Texture",
+          "type": "TEX_IMAGE",
+          "image": "Shields1_BaseColor.png"
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "TEX_IMAGE",
+          "image": "Shields_Metallic.png"
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "TEX_IMAGE",
+          "image": "Shields_Roughness.png"
+        },
+        {
+          "name": "Image Texture.003",
+          "type": "TEX_IMAGE",
+          "image": "Shields_Normal.png"
+        },
+        {
+          "name": "Normal Map",
+          "type": "NORMAL_MAP",
+          "image": null
+        }
+      ]
+    }
+  ]
+}

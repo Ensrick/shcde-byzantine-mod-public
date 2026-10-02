@@ -1,0 +1,82 @@
+{
+  "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\source_idle_r6\\Sentinel_Source_Idle_R6.blend",
+  "baseline_sha256": "2c0adb4895a0a3a3daf9a29544b9f8465a6ed25a240aa9caca7407c304808dd4",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\round_shield_r7\\Sentinel_Curved_Back_Shield_R7.blend",
+  "candidate_sha256": "7bfdedaf8079b82d0fe443c4ab2198d71e4cd213e4a69617dd083307c23615e7",
+  "source": "C:/Users/danjo/Downloads/Medieval+shields.blend",
+  "source_sha256": "3293eb7e863c812300dc3600fd0f9550913c86a96236f08072ca9acda1ce972b",
+  "copied_source_sha256": "3293eb7e863c812300dc3600fd0f9550913c86a96236f08072ca9acda1ce972b",
+  "texture_archive": "C:/Users/danjo/Downloads/textures.rar",
+  "texture_archive_sha256": "c7917fd4da9e26f7631ca792a00c56664d5bc0a8f196fae78f527a579889641d",
+  "source_object": "Round shield",
+  "vertices": 1736,
+  "faces": 1762,
+  "parent_bone": "spine_03",
+  "matrix_basis": [
+    [
+      -1.105228304862976,
+      -0.0012733309995383024,
+      0.00016609937301836908,
+      0.00014254175766836852
+    ],
+    [
+      0.00032401696080341935,
+      -0.138201043009758,
+      1.0965543985366821,
+      -0.29153645038604736
+    ],
+    [
+      -0.001242567552253604,
+      1.0965536832809448,
+      0.13820132613182068,
+      -0.15839692950248718
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "fit": {
+    "source": "C:/Users/danjo/Downloads/Medieval+shields.blend",
+    "object": "Round shield",
+    "diameter_m": 0.55,
+    "world_board_centre": [
+      0.0,
+      0.223,
+      1.0955
+    ],
+    "tilt_x_deg": 10.0,
+    "source_front": [
+      0,
+      -1,
+      0
+    ],
+    "character_forward": [
+      0,
+      -1,
+      0
+    ],
+    "outward_direction": [
+      0,
+      1,
+      0
+    ],
+    "source_axis_flip_z_deg": 180,
+    "source_board_centre_y": -0.055,
+    "material": "original Shields1 textures"
+  },
+  "source_provenance": "User-downloaded human-authored Medieval shields set. Author/page/license not present in inspected source; local review only. Raw assets not committed.",
+  "status": "Static shield fit pending author review; no animation, sprites or installation",
+  "review_input_sha256": {
+    "art/sentinel/round_shield_r7/fit.json": "7e95ed37114a370a502d2910cebc0382a63a1cafad1bcd23b49163da7333c49c",
+    "art/sentinel/round_shield_r7/shield_common.py": "f839c2d17724c849e31e70dc0e0a4311d2ff4ead1ad19adeb8992fae34654aec",
+    "art/sentinel/source_idle_r6/source_common.py": "ddb80fa09d86257cfc7cd7a48d771a30f5a2e01b38e02cf6ca1cf35dd3d6f6bd",
+    "art/sentinel/source_idle_r6/fit.json": "002088660e17c1aa0c60dc531d1693e437a5d01090b337895f1192941fc60e46",
+    "art/sentinel/gear/faolan_helmet.py": "64152769bf48a499ff82902af967fe97d8be4b745c39d1e9633d3f544c4a6756",
+    "art/sentinel/gear/hip_quiver.py": "ee88fc70211bf895a714adf8733ca3fd79658ed18f20c41725df57da877b7e48",
+    "art/sentinel/gear/sentinel_gear.py": "858a2f86e1c9ec37520840c244457d34a18f0753e2d7a757c265196969ffe6c1",
+    "art/hoplite/game_ready_r1/sprite_config.json": "bcfa4e69f8ce9cfa96f89608182358a782b2bc169213f5e24077465afc2596ec"
+  }
+}
