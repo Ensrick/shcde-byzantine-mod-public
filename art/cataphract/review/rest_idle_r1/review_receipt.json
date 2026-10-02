@@ -1,0 +1,19 @@
+{
+  "source_manifest_sha256": "a88a5a33c035301be52802b7267ba1a7de898236c037017587e506a094309280",
+  "compose_script_sha256": "9caed18491b1a7ddd11ef0590898943cfcd80c3d338d936e70d85b3d5da584b5",
+  "outputs": {
+    "cataphract_rest_mace_all_angles_r1.gif": {
+      "sha256": "b25e860ced8849277f5008a82aa62b301e012d6a7cecc4c48c2cdbe328b8cd83",
+      "bytes": 2352752,
+      "cycle_ms": 1800
+    },
+    "cataphract_rest_lance_all_angles_r1.gif": {
+      "sha256": "623665f07020770b8d7de6e0839a6876927a007ae54fda9a789bf630d5b3b7b9",
+      "bytes": 2458412,
+      "cycle_ms": 1800
+    }
+  },
+  "all_input_frames": 192,
+  "fit_and_timing_checks": "nonempty alpha, no frame-edge clipping; 1.8 s per loop",
+  "author_review": "pending"
+}

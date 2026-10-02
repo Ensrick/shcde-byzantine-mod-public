@@ -1,0 +1,200 @@
+{
+  "unit": "Cataphract",
+  "source_module": "unit_cataphract_kenchoo",
+  "blend": "art\\outfits\\outfit_cataphract.blend",
+  "source_sha256": {
+    "art/border_rider/br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art/border_rider/build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art/border_rider/data/mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art/cataphract/b3/cat_celebrate.py": "2b24a972c4bc52ccbf5bd90e532b63b8365338fec24b97ee6d37970af2787d36",
+    "art/cataphract/b3/cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art/cataphract/b3/cat_idle.py": "86bef55ee3fcf627633068d4a07077eeb2e6088d7507b2b324c2f5189a21b2c2",
+    "art/cataphract/b3/cat_ride.py": "e048ed89c709f3a41304d2a97d5624d92d552e17f36c5cbec448939b4c4bbd5d",
+    "art/cataphract/b3/cloak/cat_cloak.py": "f968b71e6f9080c59fc26308a17a1e819558508c4110f58bf28822f0bb8b9574",
+    "art/cataphract/b3/cloak/cat_shield.py": "54c381e645a61d786fc13495d7f4da7dbb21ffe5df4362ff05182853c2116af3",
+    "art/cataphract/b3/cloak/unit_cataphract_cloak.py": "d17bd5e8f022ba79ec64004401af1ccf33d7d71510ac5f3d2f53a4a6c8a4f29b",
+    "art/cataphract/b3/data/ride.json": "ff8b83f733a59cc46725dd6b11ea71d4d528263f9c952e49f06b0a4199a809a4",
+    "art/cataphract/b3/deaths/cat_deaths.py": "8b99fb474e89fc5697c51601e5da9fa36065bcc0348f839954eebaa2e6d3e3ac",
+    "art/cataphract/b3/gear/_source/prepared/shield.blend": "d42f00bf06eefa493a59bf5e03e6fb36cbd8b2420a9afc27713d278e28d32c1b",
+    "art/cataphract/b3/gear/cat_helmet.py": "662ff50f1845d45c11f82b4b4d8393c752bbe83be94fb54ac3a8fffd5bacadd9",
+    "art/cataphract/b3/kenchoo_barding.py": "d84bc8646ad89445a3fb7e4e7c594d01e70e20e7208afeaa17104a7213a3bde9",
+    "art/cataphract/b3/melee/cat_melee.py": "a2b2213f8549b1ce99fb2a8b671852f2c170c7aeb829daf259499c00583806fc",
+    "art/cataphract/gear/cat_gear.py": "6832f4b1de889fdc00e5573436f9624434c4994cbef361fedcd26258d8b4ad85",
+    "art/hoplite/actions/grip/power_grip_hand_local_b3.json": "a3cbe0386fa27d10e55444ae409ea43d929edee4dca0798ab8d0917c5e232047",
+    "art/horse/Horse_Gaits.blend": "8aca5c116754e1964639ee3041697c1a654934a0880cee9501fb9f0a98484632",
+    "art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art/horse/horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art/horse/horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art/outfits/outfit_cataphract.blend": "9053be4997c8ccb770464836a07a309202f4706133a62c6f8893f81505c44007",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "runtime/preview/tools/unit_cataphract.py": "f248eb0e9e5988e686549644e5806a2cf35dd1847ccc252dc356cc12cf659d41",
+    "runtime/preview/tools/unit_cataphract_kenchoo.py": "9708f97bf49befa288296d0794d3cd06d8c32272597bbf578b62eb5e0922ea17",
+    "art\\cataphract\\candidates\\rest_review_r1\\render_rest_review.py": "515ce546a248e4cd6013249257239f7ae0b93d88e47d91a2ad5ce249f71b6a70"
+  },
+  "pinned_common_git": "f7cb2e0398c97b33f2be745f20546af10d6e936c",
+  "phases": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "families": {
+    "A": "mace",
+    "B": "lance"
+  },
+  "cameras": {
+    "0": {
+      "target": [
+        0.1686918124898238,
+        0.8439483868378395,
+        1.4617612844773733
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "rear right"
+    },
+    "1": {
+      "target": [
+        0.3587122847632828,
+        0.8016158002206298,
+        1.3884391036972448
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "right side"
+    },
+    "2": {
+      "target": [
+        0.13563091121173687,
+        0.6976128353558325,
+        1.208300709120951
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "front right"
+    },
+    "3": {
+      "target": [
+        0.04751196347982556,
+        0.6932763233049938,
+        1.2007896509514617
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "front"
+    },
+    "4": {
+      "target": [
+        -0.16869193557556805,
+        0.7733828472431384,
+        1.3395382013996533
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "front left"
+    },
+    "5": {
+      "target": [
+        -0.35871228518169,
+        0.9084168450995199,
+        1.5734239143568676
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "left side"
+    },
+    "6": {
+      "target": [
+        -0.1356308782147685,
+        0.9191968042892338,
+        1.5920953488160432
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "rear left"
+    },
+    "7": {
+      "target": [
+        -0.0475119089289428,
+        0.9020097857505779,
+        1.562326563559476
+      ],
+      "direction": [
+        0.0,
+        0.8660254037844387,
+        -0.49999999999999994
+      ],
+      "ortho": 4.497101428463292,
+      "label": "rear"
+    }
+  },
+  "checks": {
+    "A": {
+      "join_mm": 2.8,
+      "largest_step_mm": 8.9,
+      "resting_share": 0.163,
+      "cache": "cloth_85ee8e4b38e54a4a_idle_A.npz"
+    },
+    "B": {
+      "join_mm": 2.8,
+      "largest_step_mm": 8.9,
+      "resting_share": 0.163,
+      "cache": "cloth_85ee8e4b38e54a4a_idle_B.npz"
+    }
+  },
+  "cycle_ms": 1800,
+  "frame_ms": 150,
+  "render": {
+    "engine": "CYCLES",
+    "samples": 8,
+    "pixels": [
+      480,
+      480
+    ],
+    "lighting": "hoplite-b",
+    "team": [
+      0.8,
+      0.109,
+      0.219
+    ]
+  },
+  "scope": "Current 12-phase resting idle rendered without changes to models, materials, sockets or motion; cloak/shield checks run on both groups. No sprites or runtime files written.",
+  "author_review": "pending",
+  "installed": false
+}
