@@ -1,5 +1,9 @@
 # Border Rider approved Greek recordings
 
+Current WAV/runtime levels use the [shared roster mastering](../../voices/VOICE_MASTERING.md)
+pass. VoiceMastering.json records final hashes, loudness and unchanged frame
+counts; source-conversion and earlier level audits below retain their provenance.
+
 The author supplied all 20 R2 MP3s on 2026-10-02, named to match
 [the approved script](../../voices/BORDER_RIDER.md). The originals remain in
 Downloads and are never edited.

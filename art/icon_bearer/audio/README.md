@@ -1,5 +1,9 @@
 # Icon Bearer approved Greek recordings
 
+Current WAV/runtime levels use the [shared roster mastering](../../voices/VOICE_MASTERING.md)
+pass. VoiceMastering.json records final hashes, loudness and unchanged frame
+counts; source-conversion and earlier level audits below retain their provenance.
+
 The author supplied all 24 R3 MP3s on 2026-10-02, following the reviewed
 [script](../../voices/ICON_BEARER.md). Keep the original Downloads MP3s unchanged.
 

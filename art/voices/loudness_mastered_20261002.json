@@ -1,0 +1,1339 @@
+{
+  "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
+  "targetMedianLUFS": -14.0,
+  "processing": "one uniform gain per family, 192 kHz oversampled peak limiter, no silence trim",
+  "families": {
+    "Hoplite": {
+      "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
+      "additionalGainDB": 5.31,
+      "beforeMedianLUFS": -18.17,
+      "afterMedianLUFS": -14.09,
+      "maxTruePeakDBTP": -1.5,
+      "clips": 27,
+      "allDurationsUnchanged": true,
+      "clippedSamples": 0,
+      "entries": [
+        {
+          "baselineWavSHA256": "5083da6088dab7b3fec945a81ad78cd21edc523524db5008d1380fae5e789d75",
+          "name": "Hoplite_ATKS1.wav",
+          "wavSHA256": "90c0d8338b75392583b1a4531916dd08dd20077f0b2ef296824a7da4700eafdc",
+          "frames": 91728,
+          "clippedSamples": 0,
+          "lufs": -13.6,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1e77bdc6ca1b6b368761b3079acc996635bc3ad26d689e306f4c30fa3fa2f6de",
+          "name": "Hoplite_ATKS2.wav",
+          "wavSHA256": "14c7ecc5a28e1f551159d38bd60e542e9445765bacaf3a30e7a04e724f004713",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -15.38,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "8dfea923cbbe5625da3a7abdaff3f08761aa9f00a2ffd026c08ace5c3dc9f37d",
+          "name": "Hoplite_ATKS3.wav",
+          "wavSHA256": "813baed92744ce46eeadfaa688f1e3ae72ecb95aad584365737dd9ba8a0e1c83",
+          "frames": 127008,
+          "clippedSamples": 0,
+          "lufs": -13.26,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "28e50e908633a32d94b0a7d075aec9be315ab51cad7270d560b71175f44356a8",
+          "name": "Hoplite_ATKS4.wav",
+          "wavSHA256": "5fdd9e9b474b211e5f167fe5faefcfbf37671f5ef64af6f4dd53e5beaec0f108",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -14.56,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "5083da6088dab7b3fec945a81ad78cd21edc523524db5008d1380fae5e789d75",
+          "name": "Hoplite_ATKW1.wav",
+          "wavSHA256": "90c0d8338b75392583b1a4531916dd08dd20077f0b2ef296824a7da4700eafdc",
+          "frames": 91728,
+          "clippedSamples": 0,
+          "lufs": -13.6,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1e77bdc6ca1b6b368761b3079acc996635bc3ad26d689e306f4c30fa3fa2f6de",
+          "name": "Hoplite_ATKW2.wav",
+          "wavSHA256": "14c7ecc5a28e1f551159d38bd60e542e9445765bacaf3a30e7a04e724f004713",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -15.38,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "8dfea923cbbe5625da3a7abdaff3f08761aa9f00a2ffd026c08ace5c3dc9f37d",
+          "name": "Hoplite_ATKW3.wav",
+          "wavSHA256": "813baed92744ce46eeadfaa688f1e3ae72ecb95aad584365737dd9ba8a0e1c83",
+          "frames": 127008,
+          "clippedSamples": 0,
+          "lufs": -13.26,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "28e50e908633a32d94b0a7d075aec9be315ab51cad7270d560b71175f44356a8",
+          "name": "Hoplite_ATKW4.wav",
+          "wavSHA256": "5fdd9e9b474b211e5f167fe5faefcfbf37671f5ef64af6f4dd53e5beaec0f108",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -14.56,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "89a34bdd85e5eef6522bdc28dc790f4a0a84df8045dcf9df9ed56b5872bf65bc",
+          "name": "Hoplite_Disband1.wav",
+          "wavSHA256": "043733295709f06cf7239c7dadd310b6dc3b65ac1698d7f77560d98b7506462e",
+          "frames": 119952,
+          "clippedSamples": 0,
+          "lufs": -17.11,
+          "truePeakDBTP": -1.69
+        },
+        {
+          "baselineWavSHA256": "caa65f334f6871ca1555bdbfa08a10d01270e35437a4b82f9d0e69a905554af5",
+          "name": "Hoplite_Ladder1.wav",
+          "wavSHA256": "96ba1503a5b56f5c20d28e2275cf9a0e9b85bc2cf0d365116210636f27e639fd",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -14.49,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "9cedc2e5cc042619f6b7f8d6fca918726b9c34645f3cf4e3f3b460873a47e11b",
+          "name": "Hoplite_Ladder2.wav",
+          "wavSHA256": "46c3a28ae347a1d0c7279f8afd2ca6d8ebe8a519af1c1ebe55a9a590a375b995",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -14.09,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "11f518de815a9c8af9f69bae5a7405107af139359e73ea7ce612c6d6c8613cb1",
+          "name": "Hoplite_Ladder3.wav",
+          "wavSHA256": "29e004756d8f839d0a7988d1be0dc1f77535887b3aacdbc1513aed9686c0570a",
+          "frames": 130536,
+          "clippedSamples": 0,
+          "lufs": -13.72,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "cc60ca3b14bcc03ed884dd69a6fe0ac28211256f8b3393505ffccc6d7baaeb67",
+          "name": "Hoplite_M1.wav",
+          "wavSHA256": "6da4407f6019fc0fa624ebc2a4af93029054efdbf34129d39a940c6775ae12d1",
+          "frames": 38808,
+          "clippedSamples": 0,
+          "lufs": -15.16,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "e0db7cf3614cba87bac39e329e5f69471c9a9a749f348544b69d41de50c70e5a",
+          "name": "Hoplite_M2.wav",
+          "wavSHA256": "60d3d4598e3310cdd69e5cf787cf90fba3d2a1bc378a73c04b13bbf920fe3003",
+          "frames": 56448,
+          "clippedSamples": 0,
+          "lufs": -16.01,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "ba3d46ca6f0e91bb7dcf821e16e9d84693c06ce2e8ebf7b34e2f3a183de6ede8",
+          "name": "Hoplite_M3.wav",
+          "wavSHA256": "8a2c606b5414fc2dc0afbcaa063474e98d72ddfe443581e46b2e2e148b751d6a",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -14.25,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "84cad5b15372298aa37e63d147c78a5a1e9ab032c8ac33bc5ddcd262a57e06b3",
+          "name": "Hoplite_M4.wav",
+          "wavSHA256": "480f52e3156a1cc9804483af91c5aede0c8536c94516bfc2c0d16a8b572c7778",
+          "frames": 70560,
+          "clippedSamples": 0,
+          "lufs": -13.54,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "0a770f4121b788a66f1cdac5391dd502799ecf3d46f26be228792d372871bc90",
+          "name": "Hoplite_M5.wav",
+          "wavSHA256": "6a5729be2fdbfc08bd3ed66943450df3ecf52a6f483478cd47f7de20255103ad",
+          "frames": 119952,
+          "clippedSamples": 0,
+          "lufs": -14.08,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "ca0b0e278d4b8d9c7e0fa06566ca1238abe8e8b1213eb27e0a7669dc6d3c570b",
+          "name": "Hoplite_Moat1.wav",
+          "wavSHA256": "3208cb22a8a69a211297ccf6c75ed9e6c167c023f1f9d8f212df43366afc9568",
+          "frames": 91728,
+          "clippedSamples": 0,
+          "lufs": -13.98,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "18e69fcf8b02d1fa5e5b844964620fcf898a1a77d1b7815acef8f7dc147aabcd",
+          "name": "Hoplite_Moat2.wav",
+          "wavSHA256": "652d0a97f45226f73597d67ad41bc307bc55443d9871b5502187429957fdca26",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -12.44,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "97b7631522102f24eda1685761a9d95712f581cf9f616e2da1d7b65980de5d42",
+          "name": "Hoplite_Moat3.wav",
+          "wavSHA256": "989b03ee22abb85bbc426ec525ddb7fe9d67356d5c8786b570a4116e6f391379",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -14.85,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "cbf3dd45186d983d00ee1b99cbc4e5289fa3355e1d4574bda154ede0454d31d5",
+          "name": "Hoplite_Recruit1.wav",
+          "wavSHA256": "bceb9697da7e3130707292e173ef5272e76f80a3a4d59787d739f854c0f71c9f",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -13.75,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "dcac18c01ba47f50d7369a3bd96878d2b9d8c7b2dc5b0fb64f6d6d21395c33fd",
+          "name": "Hoplite_S1.wav",
+          "wavSHA256": "a3faba70c7c6d78eda56f9933d189f1495c8a64b828ff41c5cd8f9777bb29acf",
+          "frames": 70560,
+          "clippedSamples": 0,
+          "lufs": -15.5,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3412c51775f3aff5c0ae17b2f064458d176236a750ee8712e0c4e9f7473fdb35",
+          "name": "Hoplite_S2.wav",
+          "wavSHA256": "badbf18ec5aedb42fb660ce4b90d416d02f741b076fbd49acfe2ae964a6044ff",
+          "frames": 59976,
+          "clippedSamples": 0,
+          "lufs": -13.01,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "8f84aee2cf4ff11728769059d4fc156c68a60c77292053bb47ea7d6012c66989",
+          "name": "Hoplite_S3.wav",
+          "wavSHA256": "8aec8eb77074b1bee6cf78431bfba8289af37bb36f6c96f095a3eaeff06635cd",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -15.14,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "fa0b30503c8d152aadc21d6872a9a9857c7edfc8c456bc27e9b735360c5cf062",
+          "name": "Hoplite_S4.wav",
+          "wavSHA256": "3f21951df0f4b4bc95563906250ed612f5973521a4735a7582c83dc8574cf409",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -13.33,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "925ee38e7b00bd560b130d9cf1686888aa077d3644f9cd6d4e3be18873f7f94a",
+          "name": "Hoplite_S5.wav",
+          "wavSHA256": "e3c21e9bb6a3042945cb1ab30b67ed633923119e4f9bd764e64277f57ac7a07a",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -13.17,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "c1e3a334113678632c48fcda0c597fefe32e3ef25dfece17b5f5ad7d048976cc",
+          "name": "Hoplite_S6.wav",
+          "wavSHA256": "9d33e6fd90651cbddc6313a7da43d9299d66a401d68002875045670e95d2245a",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -15.2,
+          "truePeakDBTP": -1.5
+        }
+      ]
+    },
+    "Sentinel": {
+      "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
+      "additionalGainDB": 0.8,
+      "beforeMedianLUFS": -14.8,
+      "afterMedianLUFS": -14.12,
+      "maxTruePeakDBTP": -1.5,
+      "clips": 25,
+      "allDurationsUnchanged": true,
+      "clippedSamples": 0,
+      "entries": [
+        {
+          "baselineWavSHA256": "7068ba96443d806bd8bd0b41e00cfb05ad7e84e1d39628dbf1de5555fdb21c2c",
+          "name": "Sentinel_ATK_EQP1.wav",
+          "wavSHA256": "e1ad105e5d0025add83f15ed88eb70f683a5b3688ee2dea569655cd74e03eea6",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -15.99,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "5d10843a7e17019a6c5eadd98bec2936be79ce8abc4d60c1d3d7d5ded8a4ee33",
+          "name": "Sentinel_ATKA1.wav",
+          "wavSHA256": "82314780a892c278b27caeb394967a63e6d46223c3ae4c7a8b682046d7d7636d",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -14.19,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "71be31e12a699ff690bcccd590a8ad83a2015091d7d5987e5f22335b9cfbc3ce",
+          "name": "Sentinel_ATKH1.wav",
+          "wavSHA256": "6751fc9357a5faa2cb169d02d4f9a9d7e1a4d16825e5534174aabb90b1c2a27c",
+          "frames": 70560,
+          "clippedSamples": 0,
+          "lufs": -13.13,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "9472a66856b2d4a191e01f7e63393d66f24c31de5a48e4bf06948c6168d1f04b",
+          "name": "Sentinel_ATKM1.wav",
+          "wavSHA256": "261a17e253ab9a40ccaeae22ecf803df63dc20757f2b04450f451448913dfabb",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -13.83,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "5d07530753fdbee902d4858f31520c1ebaf831052597e69523faabf46603bfd8",
+          "name": "Sentinel_ATKM2.wav",
+          "wavSHA256": "443ee70c61302b393ad0f93636d9f31b189054913b459fa3acaa360f73af4dbb",
+          "frames": 56448,
+          "clippedSamples": 0,
+          "lufs": -14.1,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "60d5ef2727f5450b250fb807cec3b6a5927e057ee3ccfc3370434e5eb7a7ab5c",
+          "name": "Sentinel_ATKM3.wav",
+          "wavSHA256": "53bce6e300b452c0befa11b38d7676e9d86087d2d9be96cd197e2ae57cb513d8",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -14.12,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1bb9ac7358805ef9662b8236b08486402bdc0ee069acd9c5a9642014c0c3d7d2",
+          "name": "Sentinel_ATKM4.wav",
+          "wavSHA256": "c0cbf56b35b3328882494704de3ae63cdd41ceeab5e03499b813673efef85097",
+          "frames": 134064,
+          "clippedSamples": 0,
+          "lufs": -12.88,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "80045556af4f7cc7b3c4a99e156da381cb2bbc75ceb0d294fbd3c46984638dea",
+          "name": "Sentinel_ATKNT.wav",
+          "wavSHA256": "7ae3ccab8f2760a257db3fb0d29da7bd9a786aa7470d6b6b55503987d6417b2f",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -12.97,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "53018b9b571472f474f827dacbc1e13dd07fe00c73851e04087bcf8a8796c02c",
+          "name": "Sentinel_Disband1.wav",
+          "wavSHA256": "a1f98c783f0a06a49b83b9caf70783dfdac662d6a68c8fefd8ddaff681af1e38",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -12.43,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "da0b4509d175a6a6680a7e4ee6dac5aa88a052ee6c84ed945c4ecda7d3c76bbc",
+          "name": "Sentinel_Light_Pitch1.wav",
+          "wavSHA256": "da17c2bc468e326a74b3d5461f80ea7f4feec590f6604bfa8dbda9661ce84ff8",
+          "frames": 112896,
+          "clippedSamples": 0,
+          "lufs": -14.51,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "c902d0fc2c0790467ca97a6140819023b69b2ee895e19b0197e02db50ff722b2",
+          "name": "Sentinel_m1.wav",
+          "wavSHA256": "b6311689f54e682e16306ab6c3d154034b6c192f2c1f458339b847bd822b8b6f",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -14.14,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1df8b717a71387f1df3f356b03e5361ac4ac649b49e5349fadf575f6de25afd1",
+          "name": "Sentinel_m2.wav",
+          "wavSHA256": "278a1cfc210443ef608a450d86806c5a698570fa0daef72c89c1e288e734f462",
+          "frames": 67032,
+          "clippedSamples": 0,
+          "lufs": -15.11,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3741f9bfbd17eb244977814dea86aef53502b7b4b87a2ea35d0b829a63c4c93c",
+          "name": "Sentinel_m3.wav",
+          "wavSHA256": "d1a701b6825d482a0ea5d6080e17a1e42fb52487617da4b17588a5ad8e005a0b",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -15.49,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "d1f800728383645766787c2ece24d85c11da20aa72a888cbf06dc33a12297b7b",
+          "name": "Sentinel_m4.wav",
+          "wavSHA256": "8ce3744aa42bc668f7f3bd4d216b1c302465072b6cb8527ba3dee3a30505235c",
+          "frames": 56448,
+          "clippedSamples": 0,
+          "lufs": -12.23,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "b0a3e908825d1a7ba8e4825d4dc74d14a9750390896866738802fb6c5170f89b",
+          "name": "Sentinel_m5.wav",
+          "wavSHA256": "8d33bfc50a045cceb253a4d11b36f65e90c01b619213749bc18e56cb5d328250",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -13.33,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "74e76657d1d16ae8d3df13fab17f6621b3ec1be360f6c1e1f05e3434c2ab05b7",
+          "name": "Sentinel_Moat1.wav",
+          "wavSHA256": "b67d7fab4e5bcbb929aa5456129262508ee3ecc3251c1785175f90abd8c5eaae",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -13.28,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "ab59a21c018ed882ce1824ee3507d128f16fd345960863bfaa601314110e6e34",
+          "name": "Sentinel_Moat2.wav",
+          "wavSHA256": "8bc48983bd2840a0023d1d44cbc886818c8117dc1381800a3281c44e680d11b1",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -15.11,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "4ce07489848782583262698c37d26d6c6126b715445f874013bedcba97088a2c",
+          "name": "Sentinel_Moat3.wav",
+          "wavSHA256": "2cfdfcde5c9a6633f243619829af120868e98b93e2189ead8ad535691d698009",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -14.08,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "9e26f0f7f060af4c90d1c64beecef126a55c910d60989359d6377b14ce0b387a",
+          "name": "Sentinel_Recruit1.wav",
+          "wavSHA256": "d1fb22a24d432fcbdcba8b37e1f74c0ffb855e46064e3b64f41df60b43004959",
+          "frames": 67032,
+          "clippedSamples": 0,
+          "lufs": -14.77,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "d800281dd7884d8e39ca80766a0a35ab8583a671e37c29d6bbf92f7af636506c",
+          "name": "Sentinel_s1.wav",
+          "wavSHA256": "192024908f157ecb04b812b43adeaa390712d7e45a0624a61d0e3271c1400e6a",
+          "frames": 74088,
+          "clippedSamples": 0,
+          "lufs": -14.49,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3d7875a9d6c8164837a5b4026ac053bddadf2d59f63fb6965ee53ce4ff135078",
+          "name": "Sentinel_s2.wav",
+          "wavSHA256": "b7831c434ef9f0a96292402c7473f4c91c76f22918125c8618206da60b85fbd9",
+          "frames": 67032,
+          "clippedSamples": 0,
+          "lufs": -13.74,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "ca114e608bbf06ac018cfc397bbf29519f36ea418b9daf46e1ebc600850c4573",
+          "name": "Sentinel_s3.wav",
+          "wavSHA256": "81a656cf24ded4304776515669a4820a2e17c87126613dd8e0d125db74a71d36",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -14.27,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "64c2014814a5a80584a49a278d37209c0dadd08cb12151778f768c85b9baac12",
+          "name": "Sentinel_s4.wav",
+          "wavSHA256": "ba24c279450da9e9116f571447a624cbfecacc7b600d7ee73d8f4991dcdbff66",
+          "frames": 134064,
+          "clippedSamples": 0,
+          "lufs": -14.8,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "2812a95b2094154b5287e26ee2f2878727dd4f531ffa0816e5ff124cf5f347fa",
+          "name": "Sentinel_s5.wav",
+          "wavSHA256": "544e27e2ef85bd171d62f7906ad2f4332e288d36d4b7e5795248782c03aa8b79",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -14.53,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "eecf61f6065353ac6dd4b5e4256b3d263d1deb8277cf94f7dfe409fcaa8f5f9d",
+          "name": "Sentinel_s6.wav",
+          "wavSHA256": "6706c8d52b9d60fb38f8e5b1f5b4f31125c3c3b1b6673e57077a9a8a22449e28",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -13.3,
+          "truePeakDBTP": -1.5
+        }
+      ]
+    },
+    "Vanguard": {
+      "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
+      "additionalGainDB": 3.63,
+      "beforeMedianLUFS": -16.535,
+      "afterMedianLUFS": -14.105,
+      "maxTruePeakDBTP": -1.5,
+      "clips": 24,
+      "allDurationsUnchanged": true,
+      "clippedSamples": 0,
+      "entries": [
+        {
+          "baselineWavSHA256": "012e19469693c6c57f98257a17544444858afc1c593ad93ea27102e49f3850d9",
+          "name": "Vanguard_ATKS1.wav",
+          "wavSHA256": "f918f0672eff6becd4d60c702d9d0636a2417e42db91de4617a1b69f44e13730",
+          "frames": 112896,
+          "clippedSamples": 0,
+          "lufs": -13.4,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "ab6b53bca840fe07170bad7563a73440812841fdf149bd37d1c57b394bbbb06c",
+          "name": "Vanguard_ATKS2.wav",
+          "wavSHA256": "85562a86128a9d2643eeb3462a1b10f2d4a000e8613270f3251a0624ef133933",
+          "frames": 109368,
+          "clippedSamples": 0,
+          "lufs": -14.94,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "e0d69b8188e553861ed8dec62dab03645b2eb85c8dc413f288b116ed9ebbd8a7",
+          "name": "Vanguard_ATKS3.wav",
+          "wavSHA256": "c8a4cd90363b799fb31a79310bee7c8633f17ee88b127eb27ac52a6d6b07ed32",
+          "frames": 134064,
+          "clippedSamples": 0,
+          "lufs": -14.25,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "a157290d30f8e9d302f685fac6a6d5786a88bb66df83a3f76bd9769e2e92cece",
+          "name": "Vanguard_ATKS4.wav",
+          "wavSHA256": "84a2b8d4e87d1fc4a5111a3bf5d9d4408530ca4f46084da61787fcd0e9f1a148",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -13.53,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "36b71f072cf3c8565250a178a71915d121d1b28446d8bf2ec741457521f98770",
+          "name": "Vanguard_ATKW1.wav",
+          "wavSHA256": "459ae103f57364a35b84ef3e4eac362760ac06b0cce36276474fb4ae6111898e",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -12.46,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "2c5560a4db3bb6f0d71c6b2e154bafab76e42c0eddadc628b25a1c63b7a4bdd5",
+          "name": "Vanguard_ATKW2.wav",
+          "wavSHA256": "b95fa10ed3c27e4f04b39b463bd313f89e0b6294b49b064a054143da680dbd3b",
+          "frames": 112896,
+          "clippedSamples": 0,
+          "lufs": -13.71,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "16fb876a1cab9b5f90ebf6e7fa6c9dfea4e85c04254163b3cfeee2db1b66d3ee",
+          "name": "Vanguard_ATKW3.wav",
+          "wavSHA256": "e197636a353a3a8a16c96ede8c2df420ba7b6f7721fab39a7a33091a2cdd71ab",
+          "frames": 130536,
+          "clippedSamples": 0,
+          "lufs": -12.58,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "c3d186c4976f0350389ca00a0d3d4b787732d2e2be64e461e1b44ff3e3c5d620",
+          "name": "Vanguard_ATKW4.wav",
+          "wavSHA256": "486314c610a2dd8b0add7e8f3ca5e85e2ef49655496b3dbef6de7f2b9bd65cab",
+          "frames": 109368,
+          "clippedSamples": 0,
+          "lufs": -14.18,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3195a7aadbaf65ca99c6122d0a86b0e38e35a12b7c7fed46f9b1e6420c37e7fe",
+          "name": "Vanguard_Disband1.wav",
+          "wavSHA256": "064b674076f32cf03f68af1f2e527406aebc8dd6bb638509020fcaea1a091488",
+          "frames": 119952,
+          "clippedSamples": 0,
+          "lufs": -14.33,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3ee638df7442137b03d7edfb1c34b18e966e4a7c14d256cb02bc31b58c44a449",
+          "name": "Vanguard_M1.wav",
+          "wavSHA256": "19a897ea8b8a44a1f1f07ad74a95538d99238d5251cdb05fbb774ded78ef1f3e",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -14.96,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "b0f959d19d73c7491ebd79a1eb0640cc600a33a8b2647fcbe1e172e79866e4f7",
+          "name": "Vanguard_M2.wav",
+          "wavSHA256": "e97759391da4ae2d48616249d2e9d1bbc7001f9230894a499473666b007c30b8",
+          "frames": 91728,
+          "clippedSamples": 0,
+          "lufs": -14.21,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3177f35f7ba7d37e83c19aec387ca9ad15e779759ffedade76c4a1a79f592e68",
+          "name": "Vanguard_M3.wav",
+          "wavSHA256": "2b18d7189ae9ebde15fe2a55492cc1774fa93f504ab21b37fbf88e04139f97d8",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -14.4,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "a59d3325aa66eccc62d6c67b496bf22a17a885363e75b9ad15629ca946b9604f",
+          "name": "Vanguard_M4.wav",
+          "wavSHA256": "bf4c67c4ee9b29f17dba0bf9d0fc5ea8e6bf37b80432adbfb05b3abec6f5a0f3",
+          "frames": 67032,
+          "clippedSamples": 0,
+          "lufs": -14.59,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "c5d70bcfeb529c291c4b6567bbbaf1273dff80d20f03bedb82527aeb04ac7ed0",
+          "name": "Vanguard_M5.wav",
+          "wavSHA256": "86869a68fd42c4c2525431c419f283686a1511df06c8ff2a260d54b23e6e16f2",
+          "frames": 123480,
+          "clippedSamples": 0,
+          "lufs": -13.72,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "67abeca72b982bbd020e88cb59d4608f1940e401117e17c8fb5a154146d7cba5",
+          "name": "Vanguard_Moat1.wav",
+          "wavSHA256": "3388ee6650eebb61ba95d17d653837808ea1ab4e39b20994f27d8228fc89fe9c",
+          "frames": 98784,
+          "clippedSamples": 0,
+          "lufs": -14.03,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "977eefb65fb3f695bc9c9f230ba192968b7800b1f893f0ac188cca358e4d0dc1",
+          "name": "Vanguard_Moat2.wav",
+          "wavSHA256": "cc26485dfcc7688c0a375b8db90e9b97176151edd7c48feec8f598246b41201c",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -14.27,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "7092e38671ac09a735de716c2779e14f4af3f1d3ab50f1477df7a9b8de5dae8e",
+          "name": "Vanguard_Moat3.wav",
+          "wavSHA256": "5360c94ef8e6baa04479e8cfb5b7f176080b826c12637942b8a45796123ecea6",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -14.75,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "875ff0c1d9546964d9434d07a6df111aac70dc7ddbce009deb6c8181995bb9e1",
+          "name": "Vanguard_Recruit1.wav",
+          "wavSHA256": "af01ce7cd742630fbc84c10ccd0bf53f528203c5d1d52d284e07e043aa8a3ad8",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -13.63,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "7b57011602fc933fb8807ff9860f49479cbd54f466978ba38347f308649c600a",
+          "name": "Vanguard_S1.wav",
+          "wavSHA256": "9c60bdefeec86a81fa7800addfd9aef39a2caca090917a2a5f02d1c81c087ed3",
+          "frames": 123480,
+          "clippedSamples": 0,
+          "lufs": -15.13,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "56ef30ec03328ae31508d9ac8ed1b131786cf96c6c090c5c711d40431aae1d72",
+          "name": "Vanguard_S2.wav",
+          "wavSHA256": "4b989c4fb38d32ba75448deb05d854a7cc139c1ce45e584e7c52c80b0b008294",
+          "frames": 112896,
+          "clippedSamples": 0,
+          "lufs": -13.19,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "120c739c67e54b8d5ea33491a1a32807a5bf817344c16d8569d58c4fa2f758aa",
+          "name": "Vanguard_S3.wav",
+          "wavSHA256": "f08ac648276196d9a5555aca5df060c24a6f6b4f2d6c5660002fdf2d2c3b10f0",
+          "frames": 74088,
+          "clippedSamples": 0,
+          "lufs": -13.6,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "6173359f73c9d5d325d3c1e003061450ba96fed3cdca3f94c605efbde2e5889c",
+          "name": "Vanguard_S4.wav",
+          "wavSHA256": "4568dc0bcb436bd21c80cd82599a6b22a2b9c4122e56fed682b66315a6912d36",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -13.99,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "e57d43413227f5358b6edd675b9a11f2ab8929a145a42977c9cbdfabfac460bc",
+          "name": "Vanguard_S5.wav",
+          "wavSHA256": "8ef789e1e073cf6d564932c833272e7bc2f5f160938d039f77bd2c54a3a9ea8f",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -14.64,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "fa5ff30c054ef08ef79c822301d35ce802d78e1404e690f17ca7188b5059f0f7",
+          "name": "Vanguard_S6.wav",
+          "wavSHA256": "eba0b5161571dcf0860d23ccb7e765ba7bc4a6fede0d45c7f6885b1b43e18469",
+          "frames": 70560,
+          "clippedSamples": 0,
+          "lufs": -13.75,
+          "truePeakDBTP": -1.5
+        }
+      ]
+    },
+    "Varangian": {
+      "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
+      "additionalGainDB": 8.86,
+      "beforeMedianLUFS": -21.585,
+      "afterMedianLUFS": -14.105,
+      "maxTruePeakDBTP": -1.5,
+      "clips": 20,
+      "allDurationsUnchanged": true,
+      "clippedSamples": 0,
+      "entries": [
+        {
+          "baselineWavSHA256": "5b044409d5dabe744af3a5c07a27d71b08bb012918e192cce418b71635f86a77",
+          "name": "Varangian_ATKW1.wav",
+          "wavSHA256": "6393aedf4457b343cad6552fb8a9b8005c15c3c1588fb76ad6826d38987b9f10",
+          "frames": 116424,
+          "clippedSamples": 0,
+          "lufs": -15.16,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1cea080f430c18ff33a0681e79b464fd1c77fd8524810fb73a14d49ecd8bc27f",
+          "name": "Varangian_ATKW2.wav",
+          "wavSHA256": "25b9aafdc15035027ede83628b51ca02b3419187bb363c9362250d798449f659",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -14.41,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "26fa26c122d1233cc9b4d6eff7173819767d49835e6825df93ffeae67bf314ce",
+          "name": "Varangian_ATKW3.wav",
+          "wavSHA256": "d7c23cc46588293058380518ae44ba1ca0d58382f594218ea4b8bbd87b3b70f3",
+          "frames": 116424,
+          "clippedSamples": 0,
+          "lufs": -13.04,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "b8b1eb6207926853cb0d894b7a6f0029952da4706a0f4c57db38426d91d09dec",
+          "name": "Varangian_ATKW4.wav",
+          "wavSHA256": "fc5f14b7f40692aaaebf8d068f4a70c63a96e8150ad8595f16008ed6f20c988d",
+          "frames": 127008,
+          "clippedSamples": 0,
+          "lufs": -14.58,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "00d10297fd530877e5cd338f6540356b947b5f3321fcfbc48201976e3aba9998",
+          "name": "Varangian_Disband1.wav",
+          "wavSHA256": "78607cea9190be4568081c8f690bec64cd872791ae7283e902447932f8d4aedf",
+          "frames": 63504,
+          "clippedSamples": 0,
+          "lufs": -16.19,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "8db55864fb990b40b9362ffd8d5b542d74bccc5a429d5deb8ce3a65a67ae9e92",
+          "name": "Varangian_m1.wav",
+          "wavSHA256": "fc6fd5af9c905c345a394f4dbccf14df72fa32f97da3e45e31506ae5e627d70e",
+          "frames": 56448,
+          "clippedSamples": 0,
+          "lufs": -13.21,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "bfce00ccc246646593307a6fb9f878a1068455eeb922c9c67b67b6100e0a9100",
+          "name": "Varangian_m2.wav",
+          "wavSHA256": "58cb02d5ce9544edc1dea5241fee23514e72d3b833d85d7f6072ccc8fc380074",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -13.83,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "482a513d7c52420d7ddb647ab2b281c65f51171631ae37e64172a8c3191cf16f",
+          "name": "Varangian_m3.wav",
+          "wavSHA256": "3bc8f35f063c518a7e666d9375b0b870bd8cfc342d6962e87cb86936157f2add",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -13.08,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "2d3fce62da63eb0b1abebe35a8363fda72b2a02444602cc586a971f997c0deb2",
+          "name": "Varangian_m4.wav",
+          "wavSHA256": "edbdf92c99689dd154bbe6c28f859f878e21ea2a4dd9a5f8b5951e3d7d28a890",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -14.26,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "586e4b221b2b907dd68999f0e8c00800bf71f39e01272c05a095c97adee79b10",
+          "name": "Varangian_m5.wav",
+          "wavSHA256": "d87567f118affccc24f37f84ee69713a23718904671a553db916d6c5402d58d2",
+          "frames": 123480,
+          "clippedSamples": 0,
+          "lufs": -13.9,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "83bb0fef03d2c9317440bba5ff9031c0d7e649e9a60f5d6f2358cae07b755b1f",
+          "name": "Varangian_Moat1.wav",
+          "wavSHA256": "5d66e4e83ac2ec9614f27ab0e78c2489b8f2a0fa0607041d046f932686cea8d9",
+          "frames": 67032,
+          "clippedSamples": 0,
+          "lufs": -14.43,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1aac853a1160b2dd2760ac33e1cbdf2dca298635341d016990de3859edab7fd2",
+          "name": "Varangian_Moat2.wav",
+          "wavSHA256": "729fd119745296394dbbeecaf135c094b75113d3fc668c4ae7815e52b55e11f3",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -14.26,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "e6b6d71b311f819f77472f5b5e2f666feb79adc05a933b30f82080ccf2aad325",
+          "name": "Varangian_Moat3.wav",
+          "wavSHA256": "afa8929be74bdd8945fdbc9d7de8034d9857c97a7bfb8679493bcf3161e98cab",
+          "frames": 63504,
+          "clippedSamples": 0,
+          "lufs": -14.09,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "5d464d8d884ed7d49508c31b58f03518d4cfbd8e4675d9b18ce209ec6de78af4",
+          "name": "Varangian_Recruit1.wav",
+          "wavSHA256": "87c7d3c29befabe2458e91da65ecc56df06d0c6260c18bd300dd67ab68952cee",
+          "frames": 91728,
+          "clippedSamples": 0,
+          "lufs": -13.03,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "7ef919682ff3b0250f161488e1f768ceb31eb1f3e20be8a68792bd19036828f5",
+          "name": "Varangian_s1.wav",
+          "wavSHA256": "940b964ff3074a343c678cd84cab99a2b0a47d9a78ecf34bfa8a2cde345a5e3c",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -13.25,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "fdca19a71413687fe053fcae271aaa30fd7e2b7f924a6958d5635f3348f27da1",
+          "name": "Varangian_s2.wav",
+          "wavSHA256": "845af5126db4bb806887a312e0f4aa35e238d78e0c4f4f180696591a80e7e4f7",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -14.57,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "a76fc498a1838bc26c0cf755f9d2541618ec661896085ab5068e8825f083425e",
+          "name": "Varangian_s3.wav",
+          "wavSHA256": "94d3190bdb694bd707e1c9e006de5de9d97b7038e51e7f1c58c25f797c8f1dae",
+          "frames": 116424,
+          "clippedSamples": 0,
+          "lufs": -13.33,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "fba9df2142056f3fd950c5eba2c9914860539c7a2e896f295dae0c2d30f07d49",
+          "name": "Varangian_s4.wav",
+          "wavSHA256": "3e65a44d2e87ad7d72bbb70c7b70f2b8b7b3ebea7a7961e82f0cb2cb5f4822c8",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -13.63,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "8292e80d70d2ad1668d1e60c94a4e10c4296bd13ce8dc6f06743587c61d1cd22",
+          "name": "Varangian_s5.wav",
+          "wavSHA256": "bcc81ba287063e804226041edc84c240462e671b81e96e3fd0932e94dfab36d0",
+          "frames": 130536,
+          "clippedSamples": 0,
+          "lufs": -14.12,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "a8979ac7ab420315b3e793ab5aa2aecfe6eb83daf8869c6fcb9c4574e63a9e29",
+          "name": "Varangian_s6.wav",
+          "wavSHA256": "bf96faad5140a43dab1b680369cc9ddc583064ea29965021b26d3a72a63c8895",
+          "frames": 130536,
+          "clippedSamples": 0,
+          "lufs": -15.47,
+          "truePeakDBTP": -1.5
+        }
+      ]
+    },
+    "IconBearer": {
+      "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
+      "additionalGainDB": 0.2,
+      "beforeMedianLUFS": -14.2,
+      "afterMedianLUFS": -14.0,
+      "maxTruePeakDBTP": -1.5,
+      "clips": 24,
+      "allDurationsUnchanged": true,
+      "clippedSamples": 0,
+      "entries": [
+        {
+          "baselineWavSHA256": "f7eed014ede1604bc736bb9dd083bf9eb1c4c9b4a4ce7ff4e04d11344f422703",
+          "name": "IconBearer_ATKS1.wav",
+          "wavSHA256": "0889c8d2e2fcd5e8ebee2bd3979ff374a8c48a9867919a86b8952b0e3dea1a2c",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -14.78,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "43526b793a99ac5deadfd06696239ad9f86681782609a7b1a0770c690670a410",
+          "name": "IconBearer_ATKS2.wav",
+          "wavSHA256": "4360709838267bd7eb2b09005625a678da66ba1fa970d220c3413ea8569f792d",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -12.88,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "75d10738f002a569228488b7c41ee65d16f9e2ffbdfc784f639d6b0abdf9bfba",
+          "name": "IconBearer_ATKS3.wav",
+          "wavSHA256": "ab9f26fddaec4a88e578852e2100ac76f00f83b1ac1baaaf94bc315a8ef28cde",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -15.17,
+          "truePeakDBTP": -1.81
+        },
+        {
+          "baselineWavSHA256": "6f4445ab2b51536314f2099263301f771b265da1e14ba181beb9e938be437bdf",
+          "name": "IconBearer_ATKS4.wav",
+          "wavSHA256": "09f40820dcf15d4a58f6170600c2ce67f57549d63ec0b875ccd83b5fb1f2cbfe",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -13.86,
+          "truePeakDBTP": -1.71
+        },
+        {
+          "baselineWavSHA256": "9afff71d678e878e0230c667c099529260d355dd20ac585650793bc691e4d296",
+          "name": "IconBearer_Disband1.wav",
+          "wavSHA256": "bd902d3deea98ef818f02b0726ae13687f71befb9921340a2d2cd9dc609da127",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -14.31,
+          "truePeakDBTP": -1.84
+        },
+        {
+          "baselineWavSHA256": "54237286127b9efe096255123f2906e5cc5ebb20385bcd7e058898c2c04828f2",
+          "name": "IconBearer_Heal1.wav",
+          "wavSHA256": "ec64d0ca93cce49d794ecd949d25713193f2dbe5830df0485d542704403044e5",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -14.04,
+          "truePeakDBTP": -2.19
+        },
+        {
+          "baselineWavSHA256": "fcb97ed5311e4416f76e9fe5e4ef63ada6e979717e89b6a40f95a50dbea89c56",
+          "name": "IconBearer_Heal2.wav",
+          "wavSHA256": "d0be643a9f47a63bb33b3c6a63cbdf503972fa470cecca46c0263dc9302814cb",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -13.77,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "41a05aa8422b9f4aa414b5333c0b05036ca24f31d72647ecc581d45e78a96a36",
+          "name": "IconBearer_Heal3.wav",
+          "wavSHA256": "26dd473d9469ce5fab0277da09db1f51ddba9be74335cb6b229505f87faf0271",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -14.23,
+          "truePeakDBTP": -1.96
+        },
+        {
+          "baselineWavSHA256": "84a9cebb941ea11416459d7a8d6a6ccfa5eedb37688531b0089958fc232148f1",
+          "name": "IconBearer_Heal4.wav",
+          "wavSHA256": "67f40a4c78ffda349b06c6735c1319f0de7d594044b76ca645909fdba210f6b1",
+          "frames": 123480,
+          "clippedSamples": 0,
+          "lufs": -12.59,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3b7a4c8635d10582668d4d4b43abcf564c31a298310a998fe7d78597903bfd60",
+          "name": "IconBearer_M1.wav",
+          "wavSHA256": "8422461939a43809039e9a485ba2a6680886565eb0d549a1d84b169f8cee019f",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -15.9,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "6953777ce1e55291331c7c61a873b51ff183b3e217bd95b10650807cc8db2bc7",
+          "name": "IconBearer_M2.wav",
+          "wavSHA256": "6e8c44bb32ebd28d81d56956d44aacc1dc0ccb69aaacc2154c9d4699dd4c3ed0",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -14.69,
+          "truePeakDBTP": -1.52
+        },
+        {
+          "baselineWavSHA256": "2be3c60a86e8ecfa297aa507834f79ad480d72134a9cfe945421b34b1938d245",
+          "name": "IconBearer_M3.wav",
+          "wavSHA256": "70ac6206e12a50ce54d6c63fd496c5c99696436c4ab4ea02afbd4ab0ab4b89d3",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -12.43,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "a6205e56433cb29b89f2b05d2f91cb3681234e8bd9f3c9edb5b2dafe2037f654",
+          "name": "IconBearer_M4.wav",
+          "wavSHA256": "c4657621d77c07deafcf44838bc60a7727ef915a31227a4d121096b6f2ea359b",
+          "frames": 77616,
+          "clippedSamples": 0,
+          "lufs": -13.96,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "b62826ea898a0c7120d4678634c8329245928dd9e986a9a90e823361959315d4",
+          "name": "IconBearer_M5.wav",
+          "wavSHA256": "dc4ac4b0d90af077d2070c9e6899c50015d9df4e4c8a2d2ab125dc27566cc7b6",
+          "frames": 148176,
+          "clippedSamples": 0,
+          "lufs": -13.73,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "54688a24d978fa636e71c9eb5268ba770898eb750a9e0d388746ba84544fb9ca",
+          "name": "IconBearer_Moat1.wav",
+          "wavSHA256": "c570148cd5cc111eb0e7b1a8998f745c6e34fc26041862326acb10c265b16d86",
+          "frames": 109368,
+          "clippedSamples": 0,
+          "lufs": -13.2,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "a7e0c6c9ddc46704828ed01b66d3dc74a85edc177464f7cac196b9efb57f4a3a",
+          "name": "IconBearer_Moat2.wav",
+          "wavSHA256": "8e43a900b4c5048480cf2ff7c4fd2cdd2860c6338810e32dfc831bf5050b5136",
+          "frames": 134064,
+          "clippedSamples": 0,
+          "lufs": -14.78,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "ed1a2fef4148cd76d33550c9ecd72bad14b72237470bc92998ce0801ff396377",
+          "name": "IconBearer_Moat3.wav",
+          "wavSHA256": "58c703b6a03ade28e3f3178a97cb64d4b861cbd275d197ad871619dd14191135",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -13.1,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "2feb8ee4fc1bb6667f207de859970d7e9aa4bfd7610873050a51975e0c2049d1",
+          "name": "IconBearer_Recruit1.wav",
+          "wavSHA256": "796398caa967a95745646d20d31c1ef2dab3ae6d5e822f8ca530db5bc44cb749",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -13.75,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "fc986e43a1023020cdae34733c4a7c1c2b8c6338e778c90af18bd2cffa817f9a",
+          "name": "IconBearer_S1.wav",
+          "wavSHA256": "1ec598992469bdf1c942679e5b00172139a67b633416683c960e7909cf1b7612",
+          "frames": 119952,
+          "clippedSamples": 0,
+          "lufs": -14.7,
+          "truePeakDBTP": -1.58
+        },
+        {
+          "baselineWavSHA256": "2ecc05c43ca2c0d7db3e4be00362d4a3b80b242b78597fa2cc4a2695ca70b419",
+          "name": "IconBearer_S2.wav",
+          "wavSHA256": "863b9039f2af54a82a1ef1b1b1f9e25fba254d5e5ab803b3e1ea7c3cdc2bf501",
+          "frames": 74088,
+          "clippedSamples": 0,
+          "lufs": -14.26,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "7c96c206c5ae915e9c3082a02e22e3cd3bff5e04fc618fe9d4d190736d027821",
+          "name": "IconBearer_S3.wav",
+          "wavSHA256": "6c3caaca67e64f47229f58aadf95c3f39291d7b7e4cd5eda753fb9ed6a34a69d",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -14.5,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "263593d2746e5695361e9a23e6147b90b056d13995b91dc82eecce954658554e",
+          "name": "IconBearer_S4.wav",
+          "wavSHA256": "956740bd5441eab889360f156426c04a8ed744841b6479836520fb011cb24430",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -13.16,
+          "truePeakDBTP": -1.71
+        },
+        {
+          "baselineWavSHA256": "fd1edfd1cc8172941282f5eb713d8e01376099a9d1e152703417f5a39af68a4f",
+          "name": "IconBearer_S5.wav",
+          "wavSHA256": "04e92fce6f2bd4eb5536c66451b91241a16e51f7a3702d7e5301a63a5ee19f75",
+          "frames": 74088,
+          "clippedSamples": 0,
+          "lufs": -13.51,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "66856696c99235cebb6ebcfe2202c6b3a3edcd552a4a0f04448fa514e1f39fe9",
+          "name": "IconBearer_S6.wav",
+          "wavSHA256": "63732ef5082d9b2adfaadbf7f36cca1d94070c89f2475333b90285927b41be21",
+          "frames": 91728,
+          "clippedSamples": 0,
+          "lufs": -14.65,
+          "truePeakDBTP": -2.05
+        }
+      ]
+    },
+    "BorderRider": {
+      "baselineCommit": "4670ff19e2ed8c458a2e79dab8e3daa1825f82df",
+      "additionalGainDB": 2.66,
+      "beforeMedianLUFS": -15.535,
+      "afterMedianLUFS": -14.07,
+      "maxTruePeakDBTP": -1.5,
+      "clips": 20,
+      "allDurationsUnchanged": true,
+      "clippedSamples": 0,
+      "entries": [
+        {
+          "baselineWavSHA256": "082465a558d53539c0c70231f750194cdae5c61131dbb9e8aff864fc739e7e9c",
+          "name": "BorderRider_ATKA1.wav",
+          "wavSHA256": "049e10af75cb7894475e1c80bd7f356df5ce0516689d2bcc577a96083462eb12",
+          "frames": 105840,
+          "clippedSamples": 0,
+          "lufs": -13.22,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "0ad218d30cb22a1beeb9a4236431b156935b209979fe6878d5f6f65607058d55",
+          "name": "BorderRider_ATKH1.wav",
+          "wavSHA256": "ced8114882a81b19769517d84625f1c96150266e555b265bfa7fec40c826244a",
+          "frames": 74088,
+          "clippedSamples": 0,
+          "lufs": -12.38,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "993a581244995382e6194979dc51f1d501fa5db76f5f6b2c22440a8ae393b9bb",
+          "name": "BorderRider_ATKM1.wav",
+          "wavSHA256": "102dfca07025d309cc942d960a31cb5b5d3672e55a5da431fa96e5aae9edded2",
+          "frames": 70560,
+          "clippedSamples": 0,
+          "lufs": -13.45,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "9af75dec091c95515e1907d443ead688b8570f2c0a3b898a36ac98936695d823",
+          "name": "BorderRider_ATKM2.wav",
+          "wavSHA256": "a706a7112481da57232b1cfcd7e40f314a2c1ab8fd97de5789ebf96b624421e9",
+          "frames": 84672,
+          "clippedSamples": 0,
+          "lufs": -12.25,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "14bbd22a4312d92ff57c8c15b10f10c34eed28fc20fcfd4741664a59dc7913f8",
+          "name": "BorderRider_ATKM3.wav",
+          "wavSHA256": "b53f4d2f17e7016f780230c55f0f2a931c9111bbd75376bbf75fbe1a9f846f61",
+          "frames": 123480,
+          "clippedSamples": 0,
+          "lufs": -13.42,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1b45d13b8d8092faebbbc542d2427e303f9783852494fee768225bddd02b37bf",
+          "name": "BorderRider_ATKM4.wav",
+          "wavSHA256": "4c150c1c9b636eaacf68993312db193ffe77d761bd44fc65a8d6685915ebb745",
+          "frames": 88200,
+          "clippedSamples": 0,
+          "lufs": -14.17,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "a3da2a6a53decbda8c9f38990f6094a00fe959a98a54449c40b711b9525f7a70",
+          "name": "BorderRider_Disband1.wav",
+          "wavSHA256": "0a4607bf9b6aef6facb3930c3dbdd03459099367538e39ef5c430a42226de1c3",
+          "frames": 116424,
+          "clippedSamples": 0,
+          "lufs": -16.33,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "c8a9c29406f0fc70afd39bff6cdb30af285430d019212fec5d57cd18b2bafc4e",
+          "name": "BorderRider_M1.wav",
+          "wavSHA256": "859d5496b292d67522bf604a41e7a3e824f3a070fb53209a32fcb8a484ea4fd1",
+          "frames": 74088,
+          "clippedSamples": 0,
+          "lufs": -14.32,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "dc34b319b1b70e95bf569b8e1d14d7b51459391107064f58f26bf38f671b49cf",
+          "name": "BorderRider_M2.wav",
+          "wavSHA256": "07d8d3fa1d12594dcc71f24b17e6ff0eab2f6b4bfaefd7b0476f223c66787367",
+          "frames": 70560,
+          "clippedSamples": 0,
+          "lufs": -14.01,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "1d69c5944baee011be3945ad968aafbb2f395a6f6cc4dcae137adb5770bdde03",
+          "name": "BorderRider_M3.wav",
+          "wavSHA256": "fb17f5fba383afae00f937abd6d86a6d3b59e420df2f8b9ea425165e2d02f8ca",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -14.18,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "859ef480ca1486a7ac2091d349349d3589f555dd37a8a47c9120b122b9f85c1a",
+          "name": "BorderRider_M4.wav",
+          "wavSHA256": "d6b71648978bdea185a3d9086ef5002d814fb3514b9e7108568961c6b06bf331",
+          "frames": 74088,
+          "clippedSamples": 0,
+          "lufs": -15.65,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "fcef836b7f2cfee0ae0985c787aac5280c046766d5dd648788c843d97fbe3420",
+          "name": "BorderRider_M5.wav",
+          "wavSHA256": "b89afc3fb4deb182085635f33da50963fafaf1f04034fa79b97d7c1f687ac88c",
+          "frames": 130536,
+          "clippedSamples": 0,
+          "lufs": -14.34,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "6c82ee247709daa98e0ce3f47d76ab007556f5af85050effc2942681c6f0a33f",
+          "name": "BorderRider_Moat1.wav",
+          "wavSHA256": "899d45759984d76f610ce18826a7060bdf52c1b3579e7b0fce1b53e33a87e9b0",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -14.41,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "b23737aa7b67fd80778c498bbabcf43cc505133175f6a12c54024c6f617868e5",
+          "name": "BorderRider_Recruit1.wav",
+          "wavSHA256": "f7434f95d07cb6bd45a99184446bc80ec496746ede6953610330ceac797a8440",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -13.37,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "dcd298ec68aaf46d97bfbdc503c98ea835c729499115c45af8f9239bfaa90be0",
+          "name": "BorderRider_S1.wav",
+          "wavSHA256": "ee8a420a998420ad2784d1a866f057dafd778dfb655499de04ca5d3e521af1e2",
+          "frames": 102312,
+          "clippedSamples": 0,
+          "lufs": -13.94,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "dc134767579088daf89b184a83a2d46861239d143dba650746e32fac47e74d9f",
+          "name": "BorderRider_S2.wav",
+          "wavSHA256": "fc5aa04fd6f1e295f55aed70a0a351dbeb600c541eb9e0f005effad85550e48e",
+          "frames": 127008,
+          "clippedSamples": 0,
+          "lufs": -13.7,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "f54c42d24ce2232fb9a658e32f00317d2999c8cd0b33ff76645d60a3aee97298",
+          "name": "BorderRider_S3.wav",
+          "wavSHA256": "a680afe9302d984a0401beca87e0a034159478852a5f39a0e92bc8abc0977d1c",
+          "frames": 95256,
+          "clippedSamples": 0,
+          "lufs": -14.13,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "3b3bf954f5946fde00573bb09a7a6343962e52d113f13abc365630c8b0f07cc5",
+          "name": "BorderRider_S4.wav",
+          "wavSHA256": "b3be5313f57cdae0ca67dcf9d927785c7a7579b385d6e93a0c404c704cb2eb36",
+          "frames": 98784,
+          "clippedSamples": 0,
+          "lufs": -15.21,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "bd9c831cc4a50fac55adf1fefe9be495fa8c6093ec9e4040ce4d5daa2ec09fb8",
+          "name": "BorderRider_S5.wav",
+          "wavSHA256": "bc776f3763afc460ecd16e1e95c784b16589c931f31b5047510e6572fad4f1e5",
+          "frames": 123480,
+          "clippedSamples": 0,
+          "lufs": -14.21,
+          "truePeakDBTP": -1.5
+        },
+        {
+          "baselineWavSHA256": "06fc8a570b87b9ce578089de34f133b134ce425bc9198ca4b40491ef24fedaa6",
+          "name": "BorderRider_S6.wav",
+          "wavSHA256": "96ae5ad1dd32d27347cbb8145cfaa68012f564cc3fdc1ca99af3fbb2e1727089",
+          "frames": 81144,
+          "clippedSamples": 0,
+          "lufs": -13.31,
+          "truePeakDBTP": -1.5
+        }
+      ]
+    }
+  }
+}

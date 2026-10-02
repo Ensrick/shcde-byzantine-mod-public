@@ -1,5 +1,9 @@
 # Varangian voice masters
 
+Current WAV/runtime levels use the [shared roster mastering](../../voices/VOICE_MASTERING.md)
+pass. VoiceMastering.json records final hashes, loudness and unchanged frame
+counts; source-conversion and earlier level audits below retain their provenance.
+
 **Source:** the author's October 1–2 rerecordings of the approved Greek R2 script
 ([VARANGIAN.md](../../voices/VARANGIAN.md)), 20 named MP3s in Downloads:
 `Varangian_s1`-`s6`, `m1`-`m5`, `ATKW1`-`ATKW4`, `Disband1`, `Moat1`-`Moat3`

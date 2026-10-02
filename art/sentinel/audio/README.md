@@ -1,5 +1,9 @@
 # Sentinel recordings — R2
 
+Current WAV/runtime levels use the [shared roster mastering](../../voices/VOICE_MASTERING.md)
+pass. VoiceMastering.json records final hashes, loudness and unchanged frame
+counts; source-conversion and earlier level audits below retain their provenance.
+
 The author approved the [script](../../voices/SENTINEL.md) and supplied all 25
 named MP3s in Downloads on 2026-10-02. `prepare_recordings.py` converts them to
 mono 44.1 kHz signed-16 PCM WAV masters without changing or trimming the sources,

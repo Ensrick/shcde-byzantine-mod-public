@@ -31,6 +31,15 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 5 && args[0] == "--voices-only")
+        {
+            VoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
+            SentinelVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
+            VanguardVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
+            IconBearerVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
+            Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+            return failures == 0 ? 0 : 1;
+        }
         string game = args.Length > 0 ? args[0]
             : @"C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition";
         string units = Path.GetFullPath(args.Length > 1 ? args[1]

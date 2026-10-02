@@ -25,6 +25,15 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length == 5 && args[0] == "--voices-only")
+        {
+            string bank = args[4] == "installed" ? Path.Combine(args[3], "..", "HopliteAudio", "HopliteVoices.dat")
+                : Path.Combine(args[3], "audio", "HopliteVoices.dat");
+            CheckHopliteVoiceNames(args[2], bank);
+            BorderRiderVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
+            Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+            return failures == 0 ? 0 : 1;
+        }
         if (args.Length > 0 && args[0] == "--border-voice-only")
         {
             if (args.Length != 5)
@@ -86,7 +95,7 @@ internal static class Program
 
     // 1. Game members -------------------------------------------------------------------------------
 
-    private static void CheckHopliteVoiceNames(string preview)
+    private static void CheckHopliteVoiceNames(string preview, string datPath = null)
     {
         bool mapped = HopliteVoiceNames.Required.Length == 27 &&
             HopliteVoiceNames.TryMapNative(@"EnglishSpeech\Troops\Pike_M5.wav", out string longMove) &&
@@ -97,7 +106,7 @@ internal static class Program
             !HopliteVoiceNames.TryMapNative("Arch_M5.wav", out _);
         Report(mapped, "Exact Hoplite speech maps native events one-to-one, with no victory slot");
 
-        string dat = Path.Combine(preview, "out", "audio", "HopliteVoices.dat");
+        string dat = datPath ?? Path.Combine(preview, "out", "audio", "HopliteVoices.dat");
         bool pack = false;
         if (File.Exists(dat))
         {
