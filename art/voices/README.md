@@ -39,7 +39,14 @@ recorded clips (including the Hoplite's 27) have been mastered to a common
 clip's frame count. See [voice mastering](VOICE_MASTERING.md) for measured
 levels, reproduction and the bank-only installer. Listening approval is pending.
 With Fire Siphoner added, the recorded roster is seven families and 159 clips.
-Cataphract remains a recording draft for the author's next session.
+The author's 20 Cataphract R4 recordings are also ready: their mastered WAVs,
+bank and exact-unit runtime 0.1.37 pass full source checks and the installer dry
+run. Installation awaits closure of the game; the installer stopped without
+changing game files when it found the running process. This completes recording
+sets for all eight troop units (179 clip slots). There is no additional troop
+script in this roster. The next recording correction is Border Rider Moat1:
+`[very loud, forcefully projected, firm] Πολεμώ έφιππος, δεν σκάβω!`
+("I fight mounted; I don't dig!"). Save it as `BorderRider_Moat1.mp3`.
 
 **Lord exclusion (author, 2026-10-01):** the Lord unit has no voice lines and is
 excluded from this project voice roster. This is intentional, not pending work.
