@@ -10,7 +10,7 @@ This is a writing inventory, **not a runtime voice feature**. The game must rout
 
 | Unit | Carrier | Installed troop WAVs | Review sheet |
 | --- | --- | ---: | --- |
-| Hoplite | Pikeman / Pike | 26 | [Existing recorded script](../hoplite/audio/VOICE_SCRIPT_DRAFT.md) — preserve its Greek and 27 recorded clips |
+| Hoplite | Pikeman / Pike | 26 | [R2 loud/aggressive rewrite](../hoplite/audio/VOICE_SCRIPT_R2.md), pending author review; [original recorded script](../hoplite/audio/VOICE_SCRIPT_DRAFT.md) and 27 existing clips retained as the baseline |
 | Vanguard | Bedouin Skirmisher / Bedouin | 23 | [Vanguard](VANGUARD.md) |
 | Sentinel | Archer / Arch | 24 | [Sentinel](SENTINEL.md) |
 | Varangian | Swordsman / Sword | 19 | [Varangian](VARANGIAN.md) |
