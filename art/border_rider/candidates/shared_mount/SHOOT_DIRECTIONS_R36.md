@@ -1,5 +1,11 @@
 # Border Rider R36 — eight standing-shot directions
 
+**Scope correction, 2026-10-01:** the author meant independent horse heading
+and rider aim: 64 combinations standing and 64 riding. R36 covers only eight
+aligned standing combinations and is incomplete for that request. See
+[independent shooting coverage](../../SHOOTING_COVERAGE.md) for the verified
+native layer mechanism and required next review.
+
 2026-10-01. Author requests eight shooting directions on the current shared
 mount and fitted Border Rider. This round is a 3D review candidate, not approval,
 sprite packing or installation. Retain the R28 relaxed idle, R34 attentive
