@@ -360,3 +360,19 @@ blocks, including Maceman/siege causes; R2 fills the arrow block. Preserve all
 other appearances, actions, shadow-free climbing, audio, config and runtime.
 This author request explicitly authorizes the art-only in-game installation.
 Recipes and receipts: `art/hoplite/deaths_game_ready_r1/`.
+
+
+### Hoplite approved deaths installed with blood — 2026-10-02
++
++R4 knees-first melee and R2 arrow deaths INSTALLED at 15:58:09 -05:00,
++all fourteen shield/beard appearances and default. Blood pools under both
++settled corpses, without team tint or blood shadow. Both non-arrow native
++death blocks reuse R4; arrow uses R2. Complete package / runtime checks and
++mocked install / injected-failure rollback passed. 5,376 unique renders,
++8,640 installed death slots; all 9,716 unrelated variant sprite crops and
++pivots identical. Private actions, shadow-free climbing, audio/config/runtime
++preserved. Installed previews decoded from the actual game files. Live gameplay
++remains for the author; the game was not launched.
++Receipt / rollback: `art/hoplite/deaths_game_ready_r1/installation.json` and
++`runtime/preview/backups/20261002-155803-hoplite-deaths-ragdoll-r1`.
++
