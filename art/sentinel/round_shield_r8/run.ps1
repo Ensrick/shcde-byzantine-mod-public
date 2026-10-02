@@ -7,5 +7,3 @@ $taskP=Start-Process 'C:/Program Files/Blender Foundation/Blender 4.4/blender.ex
 $taskP.PriorityClass='BelowNormal';$taskP.WaitForExit()
 Get-Content "$PSScriptRoot/$taskTag.log" -Tail 5
 if($taskP.ExitCode -ne 0){Get-Content "$PSScriptRoot/$taskTag.err";throw 'Sentinel round shield operation failed'}
-
-
