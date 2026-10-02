@@ -14,9 +14,13 @@ is retained until a separate recording installation; script edits alone do not i
 
 **Recording status, 2026-10-02:** the author supplied approved Sentinel (25),
 Border Rider (20) and Vanguard (24) R2 recordings. Their WAV masters and source
-hashes are under each unit's `audio/` folder. Exact-unit runtime routing and
-offline pack checks are implemented; install receipts under `runtime/units/`
-and `runtime/preview/` record each deployment. Live listening is still unverified.
+hashes are under each unit's `audio/` folder. All 69 recordings are installed,
+with exact-unit routing and passing source/installed offline checks. The units
+runtime is now 0.1.33; existing art and config were retained. Deployment receipts:
+[Sentinel](../../runtime/units/sentinel_voice_install.json),
+[Border Rider](../../runtime/preview/border_rider_voice_install.json), and
+[Vanguard](../../runtime/units/vanguard_voice_install.json).
+Live listening is still unverified.
 The Varangian R2 recordings are ready according to the author; its older installed
 bank has not been replaced in this pass. Icon Bearer is next for the author's
 recording session; Fire Siphoner and Cataphract remain recording drafts.
