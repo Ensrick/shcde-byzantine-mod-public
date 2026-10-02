@@ -24,6 +24,10 @@ This is static analysis of the recorded baseline, not a new live-game trace.
 - Therefore 64 displayed combinations do **not** require 64 separately stored
   whole-body shot loops. The native game combines eight upper aim directions
   with eight independently facing lower layers, for both movement states.
+- The same routine selects no high/low pose variant: its upper slot depends
+  only on phase and horizontal aim. Target height enters the projectile
+  calculation separately. The author confirmed keeping this native coverage
+  for now rather than adding an elevation extension.
 
 The local native reference sheet produced by `review_native_split.py` was also
 inspected: one held-draw upper pose in eight directions over eight horse
@@ -52,3 +56,13 @@ using both horse heading and aim heading. The native upper slot formula has no
 horse-heading input, so producing 64 whole-actor renders alone does not wire
 that alternative into the game. This remains a conditional approach, not an
 implemented fix.
+
+## Current preview
+
+[R37](candidates/shared_mount/SHOOT_SPLIT_R37.md) now provides current-kit
+independent layer previews for 64 standing and 64 moving combinations, with
+all 32 upper phases and 32 lower samples for each movement state. Review files
+are indexed in [the preview package](review/shoot_split_r37/README.md).
+Source hands/meshes/materials are preserved. R36 arrow/string contacts remain
+failures, severe torso turns and the seam need author review, and shield fit
+is still pending. No production atlas or installed unit was changed.

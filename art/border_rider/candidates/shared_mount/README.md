@@ -278,3 +278,10 @@ contacts remain recorded failures; this is not FINAL or game-ready. Independent
 target directions, riding shots and shield fitting remain separate work.
 Approved R28 rest and the separate attentive/movement files are preserved;
 no installation.
+
+[R37](SHOOT_SPLIT_R37.md) separates the current kit into native lower and upper
+layers for all 64 independent horse-heading/aim combinations, standing and moving.
+Per-heading motion previews hold the horse's direction fixed while varying aim;
+the horse and shot clocks remain independent. The shared pivot is beneath the
+seated pelvis. R36 contacts, severe torso turns, waist seam and shield fitting
+remain review items. Headless preview only; no sprite packing or installation.

@@ -461,3 +461,14 @@ contacts remain recorded failures, not a game-ready result. Keep approved R28
 rest, R34 attentive and R35 movement files unchanged. Independent target/horse
 directions, riding shots and shield fitting still require separate review.
 See art/border_rider/candidates/shared_mount/SHOOT_DIRECTIONS_R36.md.
+
+### Border Rider independent shooting — 2026-10-01, R37
+
+Author clarifies that shooting needs eight independent aim directions for every
+horse heading, not eight aligned whole-actor views. Use the native Horse Archer
+two-layer convention: 64 combinations standing and 64 moving. Author accepts
+keeping the native single elevation rather than adding high/low pose extensions
+now. R37 prepares offline current-kit layer previews with independent horse and
+shot clocks, preserving original hands, model/materials and approved rest.
+Review waist alignment, rear shots and equipment before export or installation.
+See art/border_rider/candidates/shared_mount/SHOOT_SPLIT_R37.md.
