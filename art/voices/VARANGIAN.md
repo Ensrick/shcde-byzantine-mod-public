@@ -9,6 +9,9 @@ and the existing audio baseline; historical recorded takes may no longer match.
 
 Carrier: Swordsman; 19 native recording names plus recruitment. He cannot dig or fill moats, so all three moat responses remain refusals. Recruitment stays a short guard acknowledgement.
 
+Varangians fight on foot and do not ride horses. Keep combat dialogue appropriate
+to infantry using either an axe or a sword; avoid cavalry or trampling imagery.
+
 ## Voice and delivery
 
 A seasoned imperial guardsman with a strong, consistent Norse accent in every Greek line. Project with chesty confidence and a brisk, dependable manner; attack orders become fierce, full-throated war cries. Keep the accent serious, without comic imitation. All three axe/sword loadouts share this voice set, so the words stay weapon-neutral.
@@ -40,7 +43,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Varangian_ATKW1.wav | Sword_ATKW1.wav | Attack variant; meaning unverified | At them! Break their bones! | [Norse accent; shouting, aggressive, explosive, ferocious] Πάνω τους! Σπάστε τους τα κόκαλα! |
 | Varangian_ATKW2.wav | Sword_ATKW2.wav | Attack variant; meaning unverified | Crush the wretches! | [Norse accent; shouting, furious, forceful, merciless] Συντρίψτε τους άθλιους! |
 | Varangian_ATKW3.wav | Sword_ATKW3.wav | Attack variant; meaning unverified | For the emperor! No mercy! | [Norse accent; shouting, fervent, fierce, rallying] Για τον βασιλέα! Χωρίς έλεος! |
-| Varangian_ATKW4.wav | Sword_ATKW4.wav | Attack variant; meaning unverified | Break their line! Trample them! | [Norse accent; shouting, commanding, vehement, aggressive] Σπάστε τη γραμμή τους! Πατήστε τους! |
+| Varangian_ATKW4.wav | Sword_ATKW4.wav | Attack variant; meaning unverified | Break their line! Bring them down! | [Norse accent; shouting, commanding, vehement, aggressive] Σπάστε τη γραμμή τους! Ρίξτε τους κάτω! |
 | Varangian_Disband1.wav | Sword_Disband1.wav | Dismissal; inferred | Are you sure? | [Norse accent; disappointed, uncertain, questioning, respectful] Είστε σίγουρος; |
 | Varangian_Moat1.wav | Sword_Moat1.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | I haven't got a spade! | [Norse accent; loud, gruff, incredulous, blunt] Δεν έχω φτυάρι! |
 | Varangian_Moat2.wav | Sword_Moat2.wav | Moat order; he refuses (cannot dig, author 2026-09-26) | Dig? With what? | [Norse accent; loud, incredulous, gruff, questioning] Να σκάψω; Με τι; |
