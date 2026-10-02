@@ -25,6 +25,17 @@ internal static class Program
 
     private static int Main(string[] args)
     {
+        if (args.Length > 0 && args[0] == "--border-voice-only")
+        {
+            if (args.Length != 5)
+            {
+                Console.Error.WriteLine("Usage: --border-voice-only <gameDir> <previewDir> <artRoot> source|installed");
+                return 2;
+            }
+            BorderRiderVoiceChecks.Check(args[1], args[2], args[3], args[4], Report);
+            Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");
+            return failures == 0 ? 0 : 1;
+        }
         string game = args.Length > 0 ? args[0]
             : @"C:\Program Files (x86)\Steam\steamapps\common\Stronghold Crusader Definitive Edition";
         string preview = args.Length > 1 ? args[1]
