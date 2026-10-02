@@ -1,0 +1,29 @@
+{
+  "request": "Sentinel body matches the accepted Hoplite body; keep Sentinel helmet.",
+  "sentinel_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\Sentinel_Actions.blend",
+  "sentinel_sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+  "hoplite_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\buckle_metal_candidate\\hoplite_buckle_metal.blend",
+  "hoplite_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "allowed": [
+    "Byzantine_Quilted_Cuirass",
+    "Hoplite_Shoulder_Cover_L",
+    "Hoplite_Shoulder_Cover_R",
+    "Byzantine_Padded_Sleeve_L",
+    "Byzantine_Padded_Sleeve_R",
+    "Shared_Humanoid_Rectangular_Buckle",
+    "Male_Peasant_Body",
+    "Male_Peasant_Arms",
+    "Male_Peasant_Legs",
+    "Male_Peasant_Feet",
+    "Byzantine_Mail_Front_Slit_Liner",
+    "Byzantine_Mail_Gorget"
+  ],
+  "protected": [
+    "rig/rest bones/actions/fingers/sockets",
+    "Sentinel Faolan helmet and leather lappets recipe",
+    "head/eyes/eyebrows",
+    "Sentinel bow/arrows/quiver/strap/shield/axe"
+  ],
+  "method": "Exact donor mesh, UV, weights and modifier transfer; no remeshing, rest skeleton is identical. Same Hoplite final sleeve and garment shader recipe at render time.",
+  "review_state": "Candidate, pending author 3D review; no sprite export or installation."
+}

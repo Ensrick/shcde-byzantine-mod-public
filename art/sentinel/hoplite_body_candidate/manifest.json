@@ -1,0 +1,60 @@
+{
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\hoplite_body_candidate\\Sentinel_Hoplite_Body.blend",
+  "candidate_sha256": "a52ca9e1ff94c7d274f994d44c2cfbe2b1b050685021b6a738a27afb49439fa5",
+  "source_sha256": "788bf4e01dc9cf8e76b4696fd4f549ff8fecc67cbda261a88dfca66546a62a7c",
+  "donor_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "rest_bones_identical": true,
+  "exact_donor_body": {
+    "Byzantine_Quilted_Cuirass": true,
+    "Hoplite_Shoulder_Cover_L": true,
+    "Hoplite_Shoulder_Cover_R": true,
+    "Byzantine_Padded_Sleeve_L": true,
+    "Byzantine_Padded_Sleeve_R": true,
+    "Shared_Humanoid_Rectangular_Buckle": true,
+    "Male_Peasant_Body": true,
+    "Male_Peasant_Arms": true,
+    "Male_Peasant_Legs": true,
+    "Male_Peasant_Feet": true
+  },
+  "protected_sha256": "0775c7e60f3b9c126ed2199834a876551e2a8ec2bf6d03fbcd75a4d549e6df2c",
+  "source_actions_sha256": "293e9c6141a75ea1bd733a501907fe7eef80328f1194770b31ad95d44113613f",
+  "materials": {
+    "Byzantine_Quilted_Cuirass": [
+      "armor_leather",
+      "armor_edge"
+    ],
+    "Hoplite_Shoulder_Cover_L": [
+      "armor_leather",
+      "armor_edge"
+    ],
+    "Hoplite_Shoulder_Cover_R": [
+      "armor_leather",
+      "armor_edge"
+    ],
+    "Byzantine_Padded_Sleeve_L": [
+      "Byzantine dark quilted padding"
+    ],
+    "Byzantine_Padded_Sleeve_R": [
+      "Byzantine dark quilted padding"
+    ],
+    "Shared_Humanoid_Rectangular_Buckle": [
+      "Hoplite_Buckle_Helmet_Matched_Steel"
+    ],
+    "Male_Peasant_Body": [
+      "MI_Peasant",
+      "Byzantine_Brown_Padded_Linen"
+    ],
+    "Male_Peasant_Arms": [
+      "MI_Peasant",
+      "MI_Regular_Male"
+    ],
+    "Male_Peasant_Legs": [
+      "MI_Peasant"
+    ],
+    "Male_Peasant_Feet": [
+      "MI_Peasant"
+    ]
+  },
+  "selection_nonzero": true,
+  "status": "Candidate, pending author 3D review; no sprite export or installation."
+}

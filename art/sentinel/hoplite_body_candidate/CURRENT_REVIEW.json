@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-01",
+  "request": "Sentinel exact Hoplite body; retain Sentinel helmet",
+  "candidate": "Sentinel_Hoplite_Body.blend",
+  "source_scene": "../Sentinel_Actions.blend",
+  "hoplite_body_source": "../../hoplite/buckle_metal_candidate/hoplite_buckle_metal.blend",
+  "review": "out/preview.png",
+  "comparison": "out/comparison.png",
+  "pose_reviews": ["out/walk.gif", "out/run.gif", "out/motion_checks.png", "out/draw_checks.png"],
+  "status": "pending_author_3d_review",
+  "original_animation_approvals": "preserved; no animation redesign",
+  "sprite_export": false,
+  "installed": false
+}
