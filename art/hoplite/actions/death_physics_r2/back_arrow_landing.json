@@ -1,0 +1,148 @@
+{
+  "death_physics_r1": {
+    "torso_face_normal": [
+      0.6825786232948303,
+      -0.07284651696681976,
+      0.7271724939346313
+    ],
+    "face_correct": true,
+    "torso_flat_error_deg": 43.35012497132911,
+    "pelvis_chest_fold_deg": 49.142237776285015,
+    "torso_axis_height_span_m": 0.06767001748085022,
+    "torso_center_height_m": 0.2592170089483261,
+    "under_torso_landmarks": [
+      "elbow_l",
+      "wrist_l",
+      "elbow_r"
+    ],
+    "landmarks": {
+      "elbow_l": {
+        "lateral_m": -0.04065373167395592,
+        "axial_m": 0.26182699762284756,
+        "z_m": 0.14537976682186127,
+        "torso_axis_z_m": 0.2625575744488059,
+        "under_torso": true
+      },
+      "wrist_l": {
+        "lateral_m": 0.19928624480962753,
+        "axial_m": 0.25249820202589035,
+        "z_m": 0.13758717477321625,
+        "torso_axis_z_m": 0.2612330229837485,
+        "under_torso": true
+      },
+      "knee_l": {
+        "lateral_m": 0.36972591280937195,
+        "axial_m": -0.16621645539999008,
+        "z_m": 0.16438210010528564,
+        "torso_axis_z_m": 0.225382000207901,
+        "under_torso": false
+      },
+      "ankle_l": {
+        "lateral_m": 0.0459827184677124,
+        "axial_m": -0.4226493537425995,
+        "z_m": 0.14338228106498718,
+        "torso_axis_z_m": 0.225382000207901,
+        "under_torso": false
+      },
+      "elbow_r": {
+        "lateral_m": -0.19272682070732117,
+        "axial_m": 0.3090899232774973,
+        "z_m": 0.15429994463920593,
+        "torso_axis_z_m": 0.26926821321970806,
+        "under_torso": true
+      },
+      "wrist_r": {
+        "lateral_m": -0.22775203734636307,
+        "axial_m": 0.07571623474359512,
+        "z_m": 0.1323956400156021,
+        "torso_axis_z_m": 0.2361325894577037,
+        "under_torso": false
+      },
+      "knee_r": {
+        "lateral_m": -0.16220179945230484,
+        "axial_m": -0.3523370027542114,
+        "z_m": 0.1643821895122528,
+        "torso_axis_z_m": 0.225382000207901,
+        "under_torso": false
+      },
+      "ankle_r": {
+        "lateral_m": -0.468189500272274,
+        "axial_m": -0.0746428444981575,
+        "z_m": 0.18068569898605347,
+        "torso_axis_z_m": 0.225382000207901,
+        "under_torso": false
+      }
+    }
+  },
+  "death_physics_r2": {
+    "torso_face_normal": [
+      0.009921365417540073,
+      0.01863201893866062,
+      0.9997771978378296
+    ],
+    "face_correct": true,
+    "torso_flat_error_deg": 1.2094986685184774,
+    "pelvis_chest_fold_deg": 0.0,
+    "torso_axis_height_span_m": 0.007634297013282776,
+    "torso_center_height_m": 0.15871570259332657,
+    "under_torso_landmarks": [],
+    "landmarks": {
+      "elbow_l": {
+        "lateral_m": 0.35761228017508984,
+        "axial_m": 0.26538069173693657,
+        "z_m": 0.14704300463199615,
+        "torso_axis_z_m": 0.15878991526697853,
+        "under_torso": false
+      },
+      "wrist_l": {
+        "lateral_m": 0.5793562429025769,
+        "axial_m": 0.18196044862270355,
+        "z_m": 0.10717316716909409,
+        "torso_axis_z_m": 0.1575666978068811,
+        "under_torso": false
+      },
+      "knee_l": {
+        "lateral_m": 0.2440929003059864,
+        "axial_m": -0.3252713605761528,
+        "z_m": 0.25182896852493286,
+        "torso_axis_z_m": 0.15489855408668518,
+        "under_torso": false
+      },
+      "ankle_l": {
+        "lateral_m": 0.3151647225022316,
+        "axial_m": -0.7101176232099533,
+        "z_m": 0.1182229295372963,
+        "torso_axis_z_m": 0.15489855408668518,
+        "under_torso": false
+      },
+      "elbow_r": {
+        "lateral_m": -0.3456982262432575,
+        "axial_m": 0.3066196907311678,
+        "z_m": 0.1493901163339615,
+        "torso_axis_z_m": 0.15939461577759212,
+        "under_torso": false
+      },
+      "wrist_r": {
+        "lateral_m": -0.5765296220779419,
+        "axial_m": 0.274724543094635,
+        "z_m": 0.10615399479866028,
+        "torso_axis_z_m": 0.15892692712044007,
+        "under_torso": false
+      },
+      "knee_r": {
+        "lateral_m": -0.3195523712784052,
+        "axial_m": -0.2816900908946991,
+        "z_m": 0.20360621809959412,
+        "torso_axis_z_m": 0.15489855408668518,
+        "under_torso": false
+      },
+      "ankle_r": {
+        "lateral_m": -0.15755047649145126,
+        "axial_m": -0.6524644643068314,
+        "z_m": 0.11822368949651718,
+        "torso_axis_z_m": 0.15489855408668518,
+        "under_torso": false
+      }
+    }
+  }
+}

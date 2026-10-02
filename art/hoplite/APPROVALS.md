@@ -263,3 +263,27 @@ PENDING AUTHOR REVIEW, not approved or installed. Current 24-phase Cycles clips,
 multi-angle landed comparisons and checks are in
 `review/death_physics_r1_2026-10-02/`; reproducible scenes and recipes are in
 `actions/death_physics_r1/`. No sprite export or runtime changes in this round.
+
+### Flat torso and clear limbs: death R2 — 2026-10-02
+
+Author: "Try again and stiffen the midsection, make sure he is flat on the back
+or stomach without limbs rolling underneath his body". R1 is rejected for this
+correction. All unrelated animation and look approvals remain protected.
+
+R2 uses fixed spinal/clavicle joints, broad front/back torso collision surfaces,
+and tighter hip/knee/shoulder limits. It preserves the original outfit, materials,
+finger poses, rest skeleton and scales. Arrow lands on the back; forward melee
+lands on the stomach. The separately released shield moves clear of the body.
+
+Each saved fall is sampled 449 times, with 269 settled torso/limb landmark checks
+and all 24 native output poses. Contact-window checks cover 344 forward and 337
+arrow samples with no elbow/wrist/knee/ankle beneath the torso footprint. Final
+torso face tilt is 0 degrees forward / about 1.21 degrees arrow; pelvis/chest
+folding is zero. This test detects tucked limbs in R1; it is not continuous
+triangle-level collision certification. All native poses clear the floor; the
+forward continuous interpolation has at most 1.24 mm of garment penetration.
+
+PENDING AUTHOR REVIEW; no sprite export or installation. Cycles clips, matching
+R1/R2 comparisons and unobstructed diagnostic views are in
+`review/death_physics_r2_2026-10-02/`; reproducible scenes and checks are in
+`actions/death_physics_r2/`.

@@ -562,3 +562,21 @@ Cycles clips and matched corpse comparisons are in
 `art/hoplite/review/death_physics_r1_2026-10-02/`. Both candidates await author
 review; no death sprites exported or installed. Existing climbing approval and
 shadow removal remain protected.
+
+
+### Hoplite flat death landings — 2026-10-02
+
+Author: "Try again and stiffen the midsection, make sure he is flat on the back
+or stomach without limbs rolling underneath his body". R1 death physics is
+rejected for this correction. R2 keeps physics but fixes the three spine links
+and clavicles in the neutral armor shape, uses broad front/back body contact and
+restrains hip/knee/shoulder folding. Arrow is supine; forward melee is prone.
+The shield is released sideways clear of the landing area. Outfit, materials,
+rest skeleton, scales, finger poses and unrelated approvals remain protected.
+
+Saved R2 scenes and native review phases are checked for torso facing/flatness,
+waist folding, floor contact and eight limb landmarks beneath the torso. The
+landmark test detects the rejected R1 tuck and finds none in 269 settled samples
+per revised fall. It is not continuous triangle-level collision certification.
+Multi-angle Cycles review: `art/hoplite/review/death_physics_r2_2026-10-02/`.
+R2 is pending author review; no death sprites exported or installed.

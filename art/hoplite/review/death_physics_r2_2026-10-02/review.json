@@ -1,0 +1,1838 @@
+{
+  "status": "R2 candidate; author review pending; no sprite export or installation",
+  "inputs": {
+    "art/hoplite/actions/death_physics_r2/audit.py": "296A76DFB279288C7DDC34D10160B6D3A7066B97F2AA66B2514C59AA604EF14D",
+    "art/hoplite/actions/death_physics_r2/build.py": "CF9CF4CB95FFD6BEDAB757D580597E8AF75FFC9B44D1FD05B59D0FC749306DE2",
+    "art/hoplite/actions/death_physics_r2/check_landing.py": "F99A200E23E55CF87E34C817FAB1E9A7C5915EDC2C4D1F477C156603A6C5B89C",
+    "art/hoplite/actions/death_physics_r2/finalize.py": "EF51AAEEC935392ADB43DC4073C0F2F62E556E2C75799CD3913C074D538E2289",
+    "art/hoplite/actions/death_physics_r2/landing_metrics.py": "D01968A9CFB8158F4F6BB630A30D6C706DBF6A3C06EEC28151E12BDA21A89BBC",
+    "art/hoplite/actions/death_physics_r2/material_audit.py": "3712CD49B99732B353BD6F5BA966D62F055AA69ADFA1E91181049ABFCC24D25C",
+    "art/hoplite/actions/death_physics_r2/package.py": "BE4210BD9DA71E4D15FCB21C2FEACABA8EEDF2808A4E74BEB6A1D29AB6F1B9FB",
+    "art/hoplite/actions/death_physics_r2/record_review.py": "3B6EDC741C5508370D3A9CCB7D0DB8524AC475C404FE09D2780B93A2378D0ADE",
+    "art/hoplite/actions/death_physics_r2/render.py": "7E7E927E343F9052BB769E685A944AD12B19D9AF7ED953D06EBEB2884BE37AB3",
+    "art/hoplite/actions/death_physics_r2/death_back_arrow.json": "32816A874C6D6CD556CB5DDBCF0AB50881751CFB3B63D1DC858DCB0BC50349D0",
+    "art/hoplite/actions/death_physics_r2/death_back_arrow_phases.json": "8CB9D6F19D1D05C1156DF62DB5DAD643277F3CEC13AE6398D8042D27214F3D72",
+    "art/hoplite/actions/death_physics_r2/death_forward.json": "E273FDC2715559318163D31E1695870D11F7019C5E18AB708C1EE9AED5C6FA8F",
+    "art/hoplite/actions/death_physics_r2/death_forward_phases.json": "4CA4A8249352A9D97AC1F161C3B3CAE7C64210D4EAB2A53F43D6B645F524C77C"
+  },
+  "media": {
+    "hoplite_forward_ragdoll_r2.gif": {
+      "sha256": "56A0CD4691DE82C1B5E58E5812A3CDDB354E52B4283D0F294CDDEDC77C2298EF",
+      "bytes": 421452,
+      "frames": 24,
+      "dimensions": [
+        896,
+        408
+      ],
+      "duration_ms": [
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        1000
+      ]
+    },
+    "hoplite_back_arrow_ragdoll_r2.gif": {
+      "sha256": "13396B9414CF1AF290E5316238C332396EC9B50A3393BFF9FAB0BB3DBF5C80AB",
+      "bytes": 547122,
+      "frames": 24,
+      "dimensions": [
+        896,
+        408
+      ],
+      "duration_ms": [
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        1000
+      ]
+    }
+  },
+  "renders": {
+    "forward": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r2\\death_forward_phases.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              0.5565255880355835,
+              -4.7200608253479,
+              3.3718268871307373
+            ],
+            "focus": [
+              0.5565255880355835,
+              0.27993902564048767,
+              0.48482686281204224
+            ],
+            "ortho": 4.741549968719482
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              -0.6052608489990234,
+              -4.684809684753418,
+              2.5506343841552734
+            ],
+            "focus": [
+              -0.6052608489990234,
+              0.31519028544425964,
+              1.050634503364563
+            ],
+            "ortho": 4.531911373138428
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": false,
+        "native": true,
+        "diagnostic_hidden_equipment": false,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "phase": 1,
+          "bounds": [
+            169,
+            15,
+            264,
+            309
+          ],
+          "beauty_sha256": "B8DD5D9071EA046A3F8BBBC55C065D493D59F814B04161353758D49C229A5712"
+        },
+        {
+          "view": "game",
+          "phase": 2,
+          "bounds": [
+            169,
+            16,
+            264,
+            309
+          ],
+          "beauty_sha256": "453DB3237839F5F5AF511D8BD18F5CE0756ABA6929FFD85B7516C1505BABF580"
+        },
+        {
+          "view": "game",
+          "phase": 3,
+          "bounds": [
+            163,
+            27,
+            268,
+            306
+          ],
+          "beauty_sha256": "812983BCF3ACA7506C1BD7B4D107286ADDC0059A4F29676C897AC5F71EAA9326"
+        },
+        {
+          "view": "game",
+          "phase": 4,
+          "bounds": [
+            150,
+            46,
+            276,
+            301
+          ],
+          "beauty_sha256": "8663EE608485D838F9749A70B120F24174E9A13051C99733CD5988201343BB3C"
+        },
+        {
+          "view": "game",
+          "phase": 5,
+          "bounds": [
+            145,
+            47,
+            284,
+            301
+          ],
+          "beauty_sha256": "37422BD31FDB5F784436E7610C2D08234F5624B4DACA1E2E14890D8294F9E18F"
+        },
+        {
+          "view": "game",
+          "phase": 6,
+          "bounds": [
+            145,
+            49,
+            291,
+            301
+          ],
+          "beauty_sha256": "C65CC1DAE1F88E42C95433A18369EF7E3F00F8973CC3B4CFCF1623EBDEFF0498"
+        },
+        {
+          "view": "game",
+          "phase": 7,
+          "bounds": [
+            145,
+            53,
+            298,
+            301
+          ],
+          "beauty_sha256": "64D9BB186B0DFB44D85EAB55E57E8216798675B36ECE88C9AC83F1BF7755DF42"
+        },
+        {
+          "view": "game",
+          "phase": 8,
+          "bounds": [
+            150,
+            58,
+            303,
+            301
+          ],
+          "beauty_sha256": "ADF97BB94D704422757E5536E19A90AD42133256E0225AE095DA3FBF3073C627"
+        },
+        {
+          "view": "game",
+          "phase": 9,
+          "bounds": [
+            150,
+            65,
+            306,
+            301
+          ],
+          "beauty_sha256": "318B6E3DD74F645491B91948E32F1C31DAA351595706A19A1A8D16C952C83AB5"
+        },
+        {
+          "view": "game",
+          "phase": 10,
+          "bounds": [
+            147,
+            74,
+            310,
+            301
+          ],
+          "beauty_sha256": "AD44D3962EF7A0FDE8FF5099B12EF59703DE599AD0476F9C39427FFC365F298B"
+        },
+        {
+          "view": "game",
+          "phase": 11,
+          "bounds": [
+            144,
+            85,
+            315,
+            315
+          ],
+          "beauty_sha256": "AD40CAE7A9500E0415987B32E27E0F39EF7A27C8FBB292C4F918A51CB2CB4D18"
+        },
+        {
+          "view": "game",
+          "phase": 12,
+          "bounds": [
+            145,
+            100,
+            324,
+            314
+          ],
+          "beauty_sha256": "438F1B8B73089D4DAFCC9C38E66E700641E8E3C5205FBA21131CFBA32DB09F67"
+        },
+        {
+          "view": "game",
+          "phase": 13,
+          "bounds": [
+            145,
+            118,
+            336,
+            322
+          ],
+          "beauty_sha256": "EA69304291135016CBDE0B81282BE4CA600200C7D15D482D57F30C45A18933C3"
+        },
+        {
+          "view": "game",
+          "phase": 14,
+          "bounds": [
+            144,
+            140,
+            350,
+            326
+          ],
+          "beauty_sha256": "973F2CEB3892819EBA0E2658890A1A4D9F50031E9B8C907016AE1E79A3626FBC"
+        },
+        {
+          "view": "game",
+          "phase": 15,
+          "bounds": [
+            146,
+            166,
+            366,
+            324
+          ],
+          "beauty_sha256": "B0B94FC47AEB43C3E3146FE027DF08CA986944D843626761BF81A137062176E1"
+        },
+        {
+          "view": "game",
+          "phase": 16,
+          "bounds": [
+            144,
+            184,
+            381,
+            324
+          ],
+          "beauty_sha256": "3C8F22C4A4B10E55EFCE83F95F5ACE867DF1AF34B48262945E208D8A62EE9FF4"
+        },
+        {
+          "view": "game",
+          "phase": 17,
+          "bounds": [
+            143,
+            210,
+            395,
+            324
+          ],
+          "beauty_sha256": "71A69652F532D1EF0D5189137F0F6E40900579A51FE680571EC32BDFBAB64D53"
+        },
+        {
+          "view": "game",
+          "phase": 18,
+          "bounds": [
+            142,
+            204,
+            408,
+            324
+          ],
+          "beauty_sha256": "A0A54ACF64F7BD69AEB6F6F38940BC9BFA5E230A1535B0D1B28D1AE6E767DF93"
+        },
+        {
+          "view": "game",
+          "phase": 19,
+          "bounds": [
+            142,
+            192,
+            424,
+            340
+          ],
+          "beauty_sha256": "D6AC8E6BA01570E6A65E186E9B1F574EA3D6300AF4147AC4A2F73DCC6B226F47"
+        },
+        {
+          "view": "game",
+          "phase": 20,
+          "bounds": [
+            142,
+            182,
+            437,
+            399
+          ],
+          "beauty_sha256": "597025B9BD8FE9FC337ECDB3EE9AB1AA66417896E1F87DCDE785B81C2461CBD4"
+        },
+        {
+          "view": "game",
+          "phase": 21,
+          "bounds": [
+            141,
+            173,
+            445,
+            423
+          ],
+          "beauty_sha256": "51EF22282C14504F65EC93A0A67145CE889DC2DC51AB2E1F91D07F25852DBC8C"
+        },
+        {
+          "view": "game",
+          "phase": 22,
+          "bounds": [
+            141,
+            196,
+            449,
+            424
+          ],
+          "beauty_sha256": "820767E59751106105757415FEEFE76FAAF751800F8C67FD7EE68BC7A2AC0246"
+        },
+        {
+          "view": "game",
+          "phase": 23,
+          "bounds": [
+            141,
+            222,
+            448,
+            425
+          ],
+          "beauty_sha256": "4F325C2E63E8F4CA5B307DB436FD518179551F54B0920A23F4FA2A6C6F0981E7"
+        },
+        {
+          "view": "game",
+          "phase": 24,
+          "bounds": [
+            140,
+            212,
+            448,
+            425
+          ],
+          "beauty_sha256": "638D36F6529752CC1352D8058A1BE992198583B4549DAA9E09E18A0E60FCC2B8"
+        },
+        {
+          "view": "close",
+          "phase": 1,
+          "bounds": [
+            303,
+            16,
+            387,
+            369
+          ],
+          "beauty_sha256": "55F65097BB36B6459F1068D96CD93992C28C562A59E5151E4CB27ECDEFD5EE97"
+        },
+        {
+          "view": "close",
+          "phase": 2,
+          "bounds": [
+            303,
+            16,
+            387,
+            369
+          ],
+          "beauty_sha256": "76F49691CAE0F10A30E9C27136BB1FF81BE3DBC971D222455506868D04A56559"
+        },
+        {
+          "view": "close",
+          "phase": 3,
+          "bounds": [
+            286,
+            23,
+            387,
+            368
+          ],
+          "beauty_sha256": "6BBF2946D0FFFF093F48F32CBCB989C3F1AC8B528CF588C4E58EED914DC5226F"
+        },
+        {
+          "view": "close",
+          "phase": 4,
+          "bounds": [
+            262,
+            38,
+            396,
+            363
+          ],
+          "beauty_sha256": "C4B4BB2A99855E190BEFCB0AB49CC523B4F59EE615E2EB8B3044EDAD81E34346"
+        },
+        {
+          "view": "close",
+          "phase": 5,
+          "bounds": [
+            261,
+            40,
+            404,
+            361
+          ],
+          "beauty_sha256": "2A926B95B626C1B711E07780AB3D655AFDE5B5745888D3A2389B2A0469089870"
+        },
+        {
+          "view": "close",
+          "phase": 6,
+          "bounds": [
+            258,
+            41,
+            412,
+            361
+          ],
+          "beauty_sha256": "348300D26477D3DB9E01E0DB4874F3A3C2900DC43FE049A9D1309EC6814EA73A"
+        },
+        {
+          "view": "close",
+          "phase": 7,
+          "bounds": [
+            253,
+            45,
+            419,
+            379
+          ],
+          "beauty_sha256": "52A66AF7D7863C3B26E4EF6A97983D5940BFAB711F27B7E95AA78EB78E391F8F"
+        },
+        {
+          "view": "close",
+          "phase": 8,
+          "bounds": [
+            247,
+            48,
+            423,
+            379
+          ],
+          "beauty_sha256": "97522069CBF7B202FC0A9A2BBD4A0FAA32E0C106482671D3D518952CE9A0AD3D"
+        },
+        {
+          "view": "close",
+          "phase": 9,
+          "bounds": [
+            239,
+            54,
+            428,
+            379
+          ],
+          "beauty_sha256": "97648E443141A34471932A4CE7BD6F31FC67B7F04CB14E42575AC1D8158965C0"
+        },
+        {
+          "view": "close",
+          "phase": 10,
+          "bounds": [
+            229,
+            62,
+            434,
+            379
+          ],
+          "beauty_sha256": "F02EFC7F133563C22B02A324D0F83D887495EBB89DF8ADAF9AE5F1CF1C1AF7DC"
+        },
+        {
+          "view": "close",
+          "phase": 11,
+          "bounds": [
+            218,
+            72,
+            440,
+            379
+          ],
+          "beauty_sha256": "F750A810CBEE579AA8814450659ACE012C7FFB464325EC9951CBA269ED4B40CB"
+        },
+        {
+          "view": "close",
+          "phase": 12,
+          "bounds": [
+            204,
+            85,
+            447,
+            379
+          ],
+          "beauty_sha256": "161D6A02912FC3E193D813FCBBC88BC07C88BBBD7955CC7AAB9705C42287F234"
+        },
+        {
+          "view": "close",
+          "phase": 13,
+          "bounds": [
+            188,
+            101,
+            456,
+            379
+          ],
+          "beauty_sha256": "7EE8D4C19CA9FA901FFA9AE9B0E3AABAC8B93040F03A3FA5CB0E2F95C04D8F71"
+        },
+        {
+          "view": "close",
+          "phase": 14,
+          "bounds": [
+            171,
+            122,
+            465,
+            379
+          ],
+          "beauty_sha256": "62FB5AD115A3F4FC96F3548463056E260B5CE5914FED70B2F8391DB17C88F371"
+        },
+        {
+          "view": "close",
+          "phase": 15,
+          "bounds": [
+            152,
+            148,
+            475,
+            380
+          ],
+          "beauty_sha256": "6EDD977CFC4A772E03A49D6F2099390CBC8E3A5B8EBE4EA3D4566D53FF8B3010"
+        },
+        {
+          "view": "close",
+          "phase": 16,
+          "bounds": [
+            132,
+            181,
+            484,
+            380
+          ],
+          "beauty_sha256": "FAFED9CB9356651ED6E92E2D1A577C84311C2B58F17C97563F92B5A5465BD913"
+        },
+        {
+          "view": "close",
+          "phase": 17,
+          "bounds": [
+            112,
+            221,
+            489,
+            402
+          ],
+          "beauty_sha256": "6FA00B0AAEF1495C06829615D688F2F17D6C51A6A3822F53E4FB6495A00B143B"
+        },
+        {
+          "view": "close",
+          "phase": 18,
+          "bounds": [
+            93,
+            270,
+            487,
+            411
+          ],
+          "beauty_sha256": "6E3C7214F2DFFC66D69444616DC8B2347FC023AAB0D48C8A591742ACFE7F236B"
+        },
+        {
+          "view": "close",
+          "phase": 19,
+          "bounds": [
+            76,
+            306,
+            477,
+            408
+          ],
+          "beauty_sha256": "1E86D2C97853E663FC85619CC21981ED43721C8B3B5EE8EB8E754B41C3AED056"
+        },
+        {
+          "view": "close",
+          "phase": 20,
+          "bounds": [
+            61,
+            306,
+            465,
+            402
+          ],
+          "beauty_sha256": "BA1CA53ABDF56E2493CD4525A0696B16D8CBE227DDB9B8BB34930F0B269C5681"
+        },
+        {
+          "view": "close",
+          "phase": 21,
+          "bounds": [
+            59,
+            306,
+            443,
+            421
+          ],
+          "beauty_sha256": "A62AE921CF84646029061A1E973EA67FC7C800F3A6B6130628128E5721B44841"
+        },
+        {
+          "view": "close",
+          "phase": 22,
+          "bounds": [
+            62,
+            306,
+            456,
+            425
+          ],
+          "beauty_sha256": "2EF17301393AE1765EB297956744D52BB210C38225C584C6FCB28A457C70FCD8"
+        },
+        {
+          "view": "close",
+          "phase": 23,
+          "bounds": [
+            63,
+            306,
+            472,
+            424
+          ],
+          "beauty_sha256": "B869863FF4D0B0A02F31DDF3E0EDD80AC4597116A145BFF320A9B6E03B2B6656"
+        },
+        {
+          "view": "close",
+          "phase": 24,
+          "bounds": [
+            63,
+            306,
+            465,
+            424
+          ],
+          "beauty_sha256": "614DC2C05CD511BF1ED50C3B7CAE117305C1AB4520326C11B698874162D8486D"
+        }
+      ]
+    },
+    "back_arrow": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r2\\death_back_arrow_phases.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              0.3187333047389984,
+              -4.419155597686768,
+              3.892965793609619
+            ],
+            "focus": [
+              0.3187333047389984,
+              0.580844521522522,
+              1.0059655904769897
+            ],
+            "ortho": 3.946272373199463
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              0.9301539659500122,
+              -4.669775485992432,
+              2.6007490158081055
+            ],
+            "focus": [
+              0.9301539659500122,
+              0.3302246332168579,
+              1.1007490158081055
+            ],
+            "ortho": 4.4593305587768555
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": false,
+        "native": true,
+        "diagnostic_hidden_equipment": false,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "phase": 1,
+          "bounds": [
+            180,
+            59,
+            295,
+            412
+          ],
+          "beauty_sha256": "11322CF01F4EB45726D3171B68B1CD65A4EC66605C38055FC7E32B201E0854A9"
+        },
+        {
+          "view": "game",
+          "phase": 2,
+          "bounds": [
+            178,
+            63,
+            294,
+            411
+          ],
+          "beauty_sha256": "E5AB93E564C46C053D77EBD7653EB1ABCAA6C44D977027C178488D1F88746889"
+        },
+        {
+          "view": "game",
+          "phase": 3,
+          "bounds": [
+            180,
+            48,
+            293,
+            415
+          ],
+          "beauty_sha256": "6E5785D5E808EF8C81ACF18381054D6CD88DD517AFD56EEAD4D8AA8708AC90F8"
+        },
+        {
+          "view": "game",
+          "phase": 4,
+          "bounds": [
+            171,
+            28,
+            306,
+            414
+          ],
+          "beauty_sha256": "2BBFA926C6C3FF1C9D2BF126167BCC63133F334D94374F06D08AFB2C9B19712A"
+        },
+        {
+          "view": "game",
+          "phase": 5,
+          "bounds": [
+            152,
+            35,
+            313,
+            420
+          ],
+          "beauty_sha256": "6C6769AC999B2C14DBF98B1E7E2F933B76B97DF923FEB40548CBAEC5296843B2"
+        },
+        {
+          "view": "game",
+          "phase": 6,
+          "bounds": [
+            115,
+            35,
+            322,
+            422
+          ],
+          "beauty_sha256": "1A74CA8C3B5B99337B7B7BB1634A5BF82D2A3F3FE84DCF014B8C31B25B4AB6E3"
+        },
+        {
+          "view": "game",
+          "phase": 7,
+          "bounds": [
+            119,
+            34,
+            330,
+            422
+          ],
+          "beauty_sha256": "9819B94B1C2118376AB145164A43CA1913A2E8B131F930D07BB6A0D2BD85804B"
+        },
+        {
+          "view": "game",
+          "phase": 8,
+          "bounds": [
+            144,
+            31,
+            335,
+            422
+          ],
+          "beauty_sha256": "4993EED971E10B45DB860E35B5ACDCC69D00C99C9C3029AADF4963A8E6799D15"
+        },
+        {
+          "view": "game",
+          "phase": 9,
+          "bounds": [
+            145,
+            28,
+            340,
+            422
+          ],
+          "beauty_sha256": "5DC50D4E7C45BD5C8FC2D39A8C667210AF686444A4DDBE5058DDC3D183617D00"
+        },
+        {
+          "view": "game",
+          "phase": 10,
+          "bounds": [
+            136,
+            25,
+            346,
+            422
+          ],
+          "beauty_sha256": "E59A9CA9BC9BE6A06B5F2BA599076FEF0379729DA8C2A5F98994564B8DCD967E"
+        },
+        {
+          "view": "game",
+          "phase": 11,
+          "bounds": [
+            131,
+            22,
+            356,
+            422
+          ],
+          "beauty_sha256": "ED5A95316F8D9B538A146A13AE09162DB8DA13E4A9AF3741931414B513F63278"
+        },
+        {
+          "view": "game",
+          "phase": 12,
+          "bounds": [
+            132,
+            20,
+            371,
+            422
+          ],
+          "beauty_sha256": "2B2174505A2C48D0BF346D198A2485D17265BDD1D182273ECC7DCBF16432EC91"
+        },
+        {
+          "view": "game",
+          "phase": 13,
+          "bounds": [
+            132,
+            17,
+            388,
+            422
+          ],
+          "beauty_sha256": "29DADFEC8F0B7EB5BE15BB47FAA12D06EC8B4D23A8AD0ED9660D4E600BF6E876"
+        },
+        {
+          "view": "game",
+          "phase": 14,
+          "bounds": [
+            120,
+            17,
+            408,
+            422
+          ],
+          "beauty_sha256": "960174E0E5FFF2E533AC9B9957AAFBF6491F6BE9C77187AEF47045CC2A31BADE"
+        },
+        {
+          "view": "game",
+          "phase": 15,
+          "bounds": [
+            105,
+            19,
+            430,
+            422
+          ],
+          "beauty_sha256": "6E5BDE0922094C3480C158869B14B762B8367D96703DAAAF87266AAA7B2EF10A"
+        },
+        {
+          "view": "game",
+          "phase": 16,
+          "bounds": [
+            81,
+            24,
+            452,
+            422
+          ],
+          "beauty_sha256": "E4E0B9552BFD375FEE807452C15E7DFFB1278FF8296F5083CBB30420273FA3C0"
+        },
+        {
+          "view": "game",
+          "phase": 17,
+          "bounds": [
+            68,
+            35,
+            467,
+            422
+          ],
+          "beauty_sha256": "90A9A5FC04CE87B2E6DEB44F1349971E0EE7AC81BA2C695AD1EE2938E1CE7F2F"
+        },
+        {
+          "view": "game",
+          "phase": 18,
+          "bounds": [
+            67,
+            53,
+            472,
+            422
+          ],
+          "beauty_sha256": "47D82EF69FE6645AC8D1E7DAD4D7AD4B056ABF8E35BFC4B89EC5C57B37759D12"
+        },
+        {
+          "view": "game",
+          "phase": 19,
+          "bounds": [
+            69,
+            80,
+            473,
+            422
+          ],
+          "beauty_sha256": "831ECC85B28895A71EF1E4F1E5A69ACA1AB50858D623D430E56B04FD7D8F99C3"
+        },
+        {
+          "view": "game",
+          "phase": 20,
+          "bounds": [
+            69,
+            117,
+            479,
+            421
+          ],
+          "beauty_sha256": "7939ED92485304F71E17DFD4D15C52272B593B64C057481FA53E655CBBB4BAA9"
+        },
+        {
+          "view": "game",
+          "phase": 21,
+          "bounds": [
+            69,
+            204,
+            488,
+            410
+          ],
+          "beauty_sha256": "5761D14BA462ECBF1639EAB2E4840F8598F8658E1FEAF7FB16903DA1B31368FE"
+        },
+        {
+          "view": "game",
+          "phase": 22,
+          "bounds": [
+            69,
+            207,
+            490,
+            408
+          ],
+          "beauty_sha256": "AC20A51B98DCECC5CA5E9D113869A5FE08B2EC3E6D0A88A6E22690A71BB3567D"
+        },
+        {
+          "view": "game",
+          "phase": 23,
+          "bounds": [
+            69,
+            207,
+            506,
+            408
+          ],
+          "beauty_sha256": "E1C3993DFC3FB5097DC7EF43AD7BB32614DF5E4B01385A48C7B3DCC2170BFECE"
+        },
+        {
+          "view": "game",
+          "phase": 24,
+          "bounds": [
+            68,
+            207,
+            507,
+            408
+          ],
+          "beauty_sha256": "A91FDD4F2A984BD36BF722461F8DA2315075632981666DBDD9A2A083127F226C"
+        },
+        {
+          "view": "close",
+          "phase": 1,
+          "bounds": [
+            87,
+            19,
+            196,
+            378
+          ],
+          "beauty_sha256": "5D50D8984D9436AE32843CEA8AE2CAABBC00ABC2B0E025540C60D995218E2CF8"
+        },
+        {
+          "view": "close",
+          "phase": 2,
+          "bounds": [
+            84,
+            28,
+            195,
+            377
+          ],
+          "beauty_sha256": "73287BA407CA8C889E40A94E7A4C44EA337EC99E325EE2F4733810ABAEC4F7F5"
+        },
+        {
+          "view": "close",
+          "phase": 3,
+          "bounds": [
+            85,
+            25,
+            198,
+            375
+          ],
+          "beauty_sha256": "E601D41D5251A750631752B02262F5BABEEAC652135634B81D412EF237B34B99"
+        },
+        {
+          "view": "close",
+          "phase": 4,
+          "bounds": [
+            97,
+            16,
+            209,
+            362
+          ],
+          "beauty_sha256": "06068E81AB34299B809543870B1FDEA27A4281AC282CE847AB590475D0A3413B"
+        },
+        {
+          "view": "close",
+          "phase": 5,
+          "bounds": [
+            97,
+            22,
+            220,
+            360
+          ],
+          "beauty_sha256": "CB2C8235C555891698D4F244210480694E6CA973BD3E2541DF0C914CB17C534D"
+        },
+        {
+          "view": "close",
+          "phase": 6,
+          "bounds": [
+            97,
+            25,
+            238,
+            364
+          ],
+          "beauty_sha256": "8B5E9132DA999CACDEBA347710100C9CCB8651EA61CD07464DAE386FF65C51F2"
+        },
+        {
+          "view": "close",
+          "phase": 7,
+          "bounds": [
+            97,
+            27,
+            245,
+            386
+          ],
+          "beauty_sha256": "32915249AAB7FD40D34C600AEF1048B93A92CBBB0CFE2968EF2DBA8049AE806D"
+        },
+        {
+          "view": "close",
+          "phase": 8,
+          "bounds": [
+            97,
+            28,
+            242,
+            386
+          ],
+          "beauty_sha256": "A2AA6F58F701D691E36F3706527001AFBF4EA162768FDA01D1D950A09AC4A405"
+        },
+        {
+          "view": "close",
+          "phase": 9,
+          "bounds": [
+            97,
+            31,
+            237,
+            386
+          ],
+          "beauty_sha256": "89CEDFB81AB41C0DA223371F60B04DA64457DB8B47381A20F4EC7FCC0E57C75B"
+        },
+        {
+          "view": "close",
+          "phase": 10,
+          "bounds": [
+            97,
+            35,
+            253,
+            387
+          ],
+          "beauty_sha256": "6FF539CC939A3AC4DCB02FA74ADDF7C5213024C8D96FC06327B545EBF65E3785"
+        },
+        {
+          "view": "close",
+          "phase": 11,
+          "bounds": [
+            97,
+            40,
+            273,
+            387
+          ],
+          "beauty_sha256": "019243A16DD5CFCF8CFF13173E573F9D3450401731EACC840FFE593D2ADDD3FE"
+        },
+        {
+          "view": "close",
+          "phase": 12,
+          "bounds": [
+            97,
+            47,
+            292,
+            387
+          ],
+          "beauty_sha256": "EDE4CAB46909E0ADAACFF1FCB7896E6934DD587D9A09001355651D4BC099B71D"
+        },
+        {
+          "view": "close",
+          "phase": 13,
+          "bounds": [
+            97,
+            57,
+            309,
+            387
+          ],
+          "beauty_sha256": "48CB3D035CE98ED5E55D37C9F98DBCEE6EBA2A48EFAC5C75D3966A81542B74A8"
+        },
+        {
+          "view": "close",
+          "phase": 14,
+          "bounds": [
+            97,
+            69,
+            324,
+            387
+          ],
+          "beauty_sha256": "720D6DAB160A1CD5BF913EE95025E0BE47D6480FCC9BB832FB2CDC960EF1F0D0"
+        },
+        {
+          "view": "close",
+          "phase": 15,
+          "bounds": [
+            97,
+            85,
+            325,
+            387
+          ],
+          "beauty_sha256": "F7D7D2C5FAE6AE1BC4752B3336B135542A87C0710D43A4B74DCBF1807216D71F"
+        },
+        {
+          "view": "close",
+          "phase": 16,
+          "bounds": [
+            97,
+            106,
+            329,
+            389
+          ],
+          "beauty_sha256": "F767652734C2E9C086CFDE3E09AE0C06E24D5FA83D74FBDE92FFD473ED7103BB"
+        },
+        {
+          "view": "close",
+          "phase": 17,
+          "bounds": [
+            97,
+            133,
+            357,
+            416
+          ],
+          "beauty_sha256": "BD7012B15D86D730E8764777DC643851CA3E99BBB1B055DB963BB276E115E5BC"
+        },
+        {
+          "view": "close",
+          "phase": 18,
+          "bounds": [
+            97,
+            167,
+            386,
+            424
+          ],
+          "beauty_sha256": "E507D3B30A17F34F685254F5825F1B2AA79C4640E9A55CE34C378174EBE4DB9B"
+        },
+        {
+          "view": "close",
+          "phase": 19,
+          "bounds": [
+            97,
+            210,
+            413,
+            425
+          ],
+          "beauty_sha256": "9E2480EE8ED06C0ECCFB62F05867DB340985DC3E6EB308BC17B2DAEF9B34ECB0"
+        },
+        {
+          "view": "close",
+          "phase": 20,
+          "bounds": [
+            100,
+            225,
+            438,
+            423
+          ],
+          "beauty_sha256": "E44E84AEBBE87149BDC0283EEE7850D8E7FBC8619ACDFCDC73F5ECBA20E25500"
+        },
+        {
+          "view": "close",
+          "phase": 21,
+          "bounds": [
+            117,
+            225,
+            473,
+            417
+          ],
+          "beauty_sha256": "E667AB87C6EC91288852F331A0120241ADA3863E68B059BB413FF046ECFCB11F"
+        },
+        {
+          "view": "close",
+          "phase": 22,
+          "bounds": [
+            119,
+            225,
+            474,
+            413
+          ],
+          "beauty_sha256": "D8A031487C99FFC5AE9387165CD6313B914578AB676165C12C30A7BD106B5BCA"
+        },
+        {
+          "view": "close",
+          "phase": 23,
+          "bounds": [
+            119,
+            225,
+            474,
+            420
+          ],
+          "beauty_sha256": "AE8833A82A80F0795FB4A7B2F4E38128E71178363A933052649B3A2483987085"
+        },
+        {
+          "view": "close",
+          "phase": 24,
+          "bounds": [
+            119,
+            225,
+            474,
+            424
+          ],
+          "beauty_sha256": "93A188D10B5FC90667219CB79051EA1AB648B3C1B24EEFFC4615560405815063"
+        }
+      ]
+    }
+  },
+  "audit": {
+    "forward": {
+      "samples": 449,
+      "protected_meshes": 20,
+      "rest_bones": 65,
+      "protected_fingers": 40,
+      "scale_error": 0,
+      "finger_dot_error": 0,
+      "min_body_clearance_m": -0.001234920885413885,
+      "min_prop_clearance_m": 0.0025331199986497986,
+      "max_knee_bend_deg": 64.98690036759685,
+      "max_elbow_bend_deg": 93.3218581771247,
+      "head_travel_from_start_m": 1.5619470685534835,
+      "settle_head_extent_m": 0.0005592702655276651,
+      "body_equipment_triangle_collision": "not certified; physics body/prop contact disabled and reviewed visually",
+      "anatomical_wrist_twist": "local proxy limits only; not anatomically calibrated certification",
+      "status": "candidate; author review required",
+      "max_knee_bend_frame": 18.0,
+      "max_elbow_bend_frame": 5.0,
+      "landed_samples": 269,
+      "landed_under_torso_landmark_samples": [],
+      "landed_max_flat_error_deg": 0.0,
+      "landed_max_pelvis_chest_fold_deg": 0.0,
+      "landed_face_correct": true,
+      "landed_final": {
+        "frame": 112.0,
+        "torso_face_normal": [
+          -1.66025674843695e-05,
+          -2.047911948466208e-05,
+          -1.0
+        ],
+        "face_correct": true,
+        "torso_flat_error_deg": 0.0,
+        "pelvis_chest_fold_deg": 0.0,
+        "torso_axis_height_span_m": 0.018249094486236572,
+        "torso_center_height_m": 0.27097463607788086,
+        "under_torso_landmarks": [],
+        "landmarks": {
+          "elbow_l": {
+            "lateral_m": -0.35051918122917414,
+            "axial_m": 0.27600949676707387,
+            "z_m": 0.19445466995239258,
+            "torso_axis_z_m": 0.27041808975724024,
+            "under_torso": false
+          },
+          "wrist_l": {
+            "lateral_m": -0.561480815988034,
+            "axial_m": 0.16553414333611727,
+            "z_m": 0.16268521547317505,
+            "torso_axis_z_m": 0.2742930369803679,
+            "under_torso": false
+          },
+          "knee_l": {
+            "lateral_m": -0.17057611653581262,
+            "axial_m": -0.3516328362748027,
+            "z_m": 0.1884893774986267,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          },
+          "ankle_l": {
+            "lateral_m": -0.2121156258508563,
+            "axial_m": -0.7583756186068058,
+            "z_m": 0.25048261880874634,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          },
+          "elbow_r": {
+            "lateral_m": 0.3457270096987486,
+            "axial_m": 0.3068367186933756,
+            "z_m": 0.28171321749687195,
+            "torso_axis_z_m": 0.2693368181949391,
+            "under_torso": false
+          },
+          "wrist_r": {
+            "lateral_m": 0.44915253669023514,
+            "axial_m": 0.10999242216348648,
+            "z_m": 0.1997053474187851,
+            "torso_axis_z_m": 0.2762411750178725,
+            "under_torso": false
+          },
+          "knee_r": {
+            "lateral_m": 0.23186773480847478,
+            "axial_m": -0.32053609867580235,
+            "z_m": 0.18849018216133118,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          },
+          "ankle_r": {
+            "lateral_m": 0.2289305180311203,
+            "axial_m": -0.7335030883550644,
+            "z_m": 0.20989131927490234,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          }
+        }
+      },
+      "contact_window_samples": 344,
+      "contact_window_under_torso_landmark_samples": [],
+      "native_min_body_clearance_m": 0.0002609172798693181,
+      "native_min_prop_clearance_m": 0.0027195588869259844
+    },
+    "back_arrow": {
+      "samples": 449,
+      "protected_meshes": 20,
+      "rest_bones": 65,
+      "protected_fingers": 40,
+      "scale_error": 0,
+      "finger_dot_error": 0,
+      "min_body_clearance_m": 0.001514564311131835,
+      "min_prop_clearance_m": 0.0020050386274740283,
+      "max_knee_bend_deg": 78.06697217535972,
+      "max_elbow_bend_deg": 98.0135492689523,
+      "head_travel_from_start_m": 1.7732414039414148,
+      "settle_head_extent_m": 0.00022137456601215973,
+      "body_equipment_triangle_collision": "not certified; physics body/prop contact disabled and reviewed visually",
+      "anatomical_wrist_twist": "local proxy limits only; not anatomically calibrated certification",
+      "status": "candidate; author review required",
+      "max_knee_bend_frame": 18.0,
+      "max_elbow_bend_frame": 6.0,
+      "landed_samples": 269,
+      "landed_under_torso_landmark_samples": [],
+      "landed_max_flat_error_deg": 1.2185252421579023,
+      "landed_max_pelvis_chest_fold_deg": 0.0,
+      "landed_face_correct": true,
+      "landed_final": {
+        "frame": 112.0,
+        "torso_face_normal": [
+          0.00992132443934679,
+          0.018631840124726295,
+          0.9997771978378296
+        ],
+        "face_correct": true,
+        "torso_flat_error_deg": 1.2094986685184774,
+        "pelvis_chest_fold_deg": 0.0,
+        "torso_axis_height_span_m": 0.007634371519088745,
+        "torso_center_height_m": 0.15871573984622955,
+        "under_torso_landmarks": [],
+        "landmarks": {
+          "elbow_l": {
+            "lateral_m": 0.3576122894883156,
+            "axial_m": 0.26538072526454926,
+            "z_m": 0.14704303443431854,
+            "torso_axis_z_m": 0.15878995378798727,
+            "under_torso": false
+          },
+          "wrist_l": {
+            "lateral_m": 0.5793561795726418,
+            "axial_m": 0.18196052312850952,
+            "z_m": 0.1071731224656105,
+            "torso_axis_z_m": 0.157566724974549,
+            "under_torso": false
+          },
+          "knee_l": {
+            "lateral_m": 0.2440929003059864,
+            "axial_m": -0.3252713121473789,
+            "z_m": 0.2518289089202881,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          },
+          "ankle_l": {
+            "lateral_m": 0.3151646926999092,
+            "axial_m": -0.7101175766438246,
+            "z_m": 0.11822278052568436,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          },
+          "elbow_r": {
+            "lateral_m": -0.3456982634961605,
+            "axial_m": 0.306619705632329,
+            "z_m": 0.14939016103744507,
+            "torso_axis_z_m": 0.15939465993507165,
+            "under_torso": false
+          },
+          "wrist_r": {
+            "lateral_m": -0.5765296705067158,
+            "axial_m": 0.27472469210624695,
+            "z_m": 0.10615401715040207,
+            "torso_axis_z_m": 0.15892696867382916,
+            "under_torso": false
+          },
+          "knee_r": {
+            "lateral_m": -0.3195524550974369,
+            "axial_m": -0.2816900163888931,
+            "z_m": 0.20360615849494934,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          },
+          "ankle_r": {
+            "lateral_m": -0.15755049884319305,
+            "axial_m": -0.6524642072618008,
+            "z_m": 0.11822367459535599,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          }
+        }
+      },
+      "contact_window_samples": 337,
+      "contact_window_under_torso_landmark_samples": [],
+      "native_min_body_clearance_m": 0.0020370337143540383,
+      "native_min_prop_clearance_m": 0.0027211794607194216
+    }
+  },
+  "materials": {
+    "forward": {
+      "material_count": 20,
+      "original_nodes_inputs_links_textures_unchanged": true,
+      "fingerprint": {
+        "Byzantine dark quilted padding": "1363478730a19722ddd423deb97a4122531ce893729752d68435388f94ba3e6e",
+        "Byzantine_Brown_Padded_Linen": "23968c9e35604ff79b445c0d7f5d1e515a1f71e8850b635bfc7034292206912d",
+        "CC0 Superhero Male skin": "4acadd0c83631eb7f6b86fd4d30df53c70d37dde8323b5e4c0808383e495d5c8",
+        "CC0 brown eyes": "25d94d9c3afeb137ad4802ddc8085d0fc72b4a9eda48a4980f510864eec0e587",
+        "Dark eyebrows": "d7f2177522c68d8dfb5a6af4fb6b2b0e74c00ed430f62f7debe56743c3518f81",
+        "Hoplite_Black_Beard_0": "2844e1b196871008d66786d849609888099661a270df4498801c978e12ff73f8",
+        "Hoplite_Buckle_Helmet_Matched_Steel": "e2dc7405db8173019eb4cf7d919598d0fdc6b79fac8bc384eec07bbebaa9258a",
+        "MI_Peasant": "a8e30f9b2407c7819ba5f83e5b438b622c4e90e84f3945c08925a1ebd453fa54",
+        "MI_Regular_Male": "4ce3214dbb78a094995b9d4bfb9b427d549dbb4817332165fbbe05ece8aa90c2",
+        "armor_edge": "9ede28a1c1c4f3692740c374efa0767de1584c2d0f89326dfcbcc82d631ab91e",
+        "armor_leather": "e5b1c0c0d9e49d021773cfbdba3c0c86ccfd5f149a27410bac2af3776da7ebb5",
+        "belt_leather": "f8a417687c672449aa0902ef8bb8557a844944003d5242c1b8ddf317fad9a787",
+        "helmet_iron": "cc376cfa0d09b56d7fc9ae4fb8316e4aba3269f46af74b2b2272734c50f7b09e",
+        "mail.001": "bccf0a15b9ab52b0301cd92472377d409794938dc78097b89e4473cad9cc6939",
+        "shield_back_wood": "bfae77de3f81c476cfbcc582b4a26803871dff6a255abb245ee44217bff7966d",
+        "shield_boss_iron": "efc953c39fe5b30d534763c195058e3f2f71e1a938ec3073846d74ee213d35ab",
+        "shield_rim": "c9c02b998fc9a9b0f913f5155e7c888fc94539f46eb6326dbb909734d93d5bfb",
+        "spear_iron": "c04c8104f6b47bd5a3ed50a277c85670a8a017ab8170ba69bf11dccd28edbaa4",
+        "spear_wood": "de09aca90b915670f9302a263effde665cfbcc74ad43b25ac012c5a730dec18f",
+        "team_colour": "4a828658ba0bb0ae6b18b9a2ed07eac6384b8a33337d814eacd8921c15edd978"
+      }
+    },
+    "back_arrow": {
+      "material_count": 20,
+      "original_nodes_inputs_links_textures_unchanged": true,
+      "fingerprint": {
+        "Byzantine dark quilted padding": "1363478730a19722ddd423deb97a4122531ce893729752d68435388f94ba3e6e",
+        "Byzantine_Brown_Padded_Linen": "23968c9e35604ff79b445c0d7f5d1e515a1f71e8850b635bfc7034292206912d",
+        "CC0 Superhero Male skin": "4acadd0c83631eb7f6b86fd4d30df53c70d37dde8323b5e4c0808383e495d5c8",
+        "CC0 brown eyes": "25d94d9c3afeb137ad4802ddc8085d0fc72b4a9eda48a4980f510864eec0e587",
+        "Dark eyebrows": "d7f2177522c68d8dfb5a6af4fb6b2b0e74c00ed430f62f7debe56743c3518f81",
+        "Hoplite_Black_Beard_0": "2844e1b196871008d66786d849609888099661a270df4498801c978e12ff73f8",
+        "Hoplite_Buckle_Helmet_Matched_Steel": "e2dc7405db8173019eb4cf7d919598d0fdc6b79fac8bc384eec07bbebaa9258a",
+        "MI_Peasant": "a8e30f9b2407c7819ba5f83e5b438b622c4e90e84f3945c08925a1ebd453fa54",
+        "MI_Regular_Male": "4ce3214dbb78a094995b9d4bfb9b427d549dbb4817332165fbbe05ece8aa90c2",
+        "armor_edge": "9ede28a1c1c4f3692740c374efa0767de1584c2d0f89326dfcbcc82d631ab91e",
+        "armor_leather": "e5b1c0c0d9e49d021773cfbdba3c0c86ccfd5f149a27410bac2af3776da7ebb5",
+        "belt_leather": "f8a417687c672449aa0902ef8bb8557a844944003d5242c1b8ddf317fad9a787",
+        "helmet_iron": "cc376cfa0d09b56d7fc9ae4fb8316e4aba3269f46af74b2b2272734c50f7b09e",
+        "mail.001": "bccf0a15b9ab52b0301cd92472377d409794938dc78097b89e4473cad9cc6939",
+        "shield_back_wood": "bfae77de3f81c476cfbcc582b4a26803871dff6a255abb245ee44217bff7966d",
+        "shield_boss_iron": "efc953c39fe5b30d534763c195058e3f2f71e1a938ec3073846d74ee213d35ab",
+        "shield_rim": "c9c02b998fc9a9b0f913f5155e7c888fc94539f46eb6326dbb909734d93d5bfb",
+        "spear_iron": "c04c8104f6b47bd5a3ed50a277c85670a8a017ab8170ba69bf11dccd28edbaa4",
+        "spear_wood": "de09aca90b915670f9302a263effde665cfbcc74ad43b25ac012c5a730dec18f",
+        "team_colour": "4a828658ba0bb0ae6b18b9a2ed07eac6384b8a33337d814eacd8921c15edd978"
+      }
+    }
+  },
+  "rejected_R1_landings": {
+    "forward": {
+      "death_physics_r1": {
+        "torso_face_normal": [
+          0.3829503357410431,
+          0.20365218818187714,
+          -0.9010410308837891
+        ],
+        "face_correct": true,
+        "torso_flat_error_deg": 25.704754708303813,
+        "pelvis_chest_fold_deg": 83.6407753683053,
+        "torso_axis_height_span_m": 0.08671808242797852,
+        "torso_center_height_m": 0.2592785060405731,
+        "under_torso_landmarks": [
+          "ankle_l"
+        ],
+        "landmarks": {
+          "elbow_l": {
+            "lateral_m": -0.31561030074954033,
+            "axial_m": 0.5245120134204626,
+            "z_m": 0.13592004776000977,
+            "torso_axis_z_m": 0.3026375472545624,
+            "under_torso": false
+          },
+          "wrist_l": {
+            "lateral_m": -0.19097478687763214,
+            "axial_m": 0.7294898927211761,
+            "z_m": 0.12292017042636871,
+            "torso_axis_z_m": 0.3026375472545624,
+            "under_torso": false
+          },
+          "knee_l": {
+            "lateral_m": -0.23873420618474483,
+            "axial_m": 0.36495228530839086,
+            "z_m": 0.15491938591003418,
+            "torso_axis_z_m": 0.2868097393751337,
+            "under_torso": false
+          },
+          "ankle_l": {
+            "lateral_m": 0.11584238335490227,
+            "axial_m": 0.1531907469034195,
+            "z_m": 0.13391970098018646,
+            "torso_axis_z_m": 0.24567605094332556,
+            "under_torso": true
+          },
+          "elbow_r": {
+            "lateral_m": 0.30405817180871964,
+            "axial_m": 0.37699007242918015,
+            "z_m": 0.19478200376033783,
+            "torso_axis_z_m": 0.2891480232229212,
+            "under_torso": false
+          },
+          "wrist_r": {
+            "lateral_m": 0.43204835057258606,
+            "axial_m": 0.563070759177208,
+            "z_m": 0.12293313443660736,
+            "torso_axis_z_m": 0.3026375472545624,
+            "under_torso": false
+          },
+          "knee_r": {
+            "lateral_m": 0.36513733491301537,
+            "axial_m": 0.1902853511273861,
+            "z_m": 0.15491944551467896,
+            "torso_axis_z_m": 0.25288150432330564,
+            "under_torso": false
+          },
+          "ankle_r": {
+            "lateral_m": 0.5020159184932709,
+            "axial_m": -0.1993703991174698,
+            "z_m": 0.1339193880558014,
+            "torso_axis_z_m": 0.21591946482658386,
+            "under_torso": false
+          }
+        }
+      },
+      "death_physics_r2": {
+        "torso_face_normal": [
+          -1.6731786672607996e-05,
+          -2.0181130821583793e-05,
+          -1.0
+        ],
+        "face_correct": true,
+        "torso_flat_error_deg": 0.0,
+        "pelvis_chest_fold_deg": 0.0,
+        "torso_axis_height_span_m": 0.018249213695526123,
+        "torso_center_height_m": 0.2709745764732361,
+        "under_torso_landmarks": [],
+        "landmarks": {
+          "elbow_l": {
+            "lateral_m": -0.35051924688741565,
+            "axial_m": 0.2760096210986376,
+            "z_m": 0.1944546103477478,
+            "torso_axis_z_m": 0.2704180265379912,
+            "under_torso": false
+          },
+          "wrist_l": {
+            "lateral_m": -0.5614809605758637,
+            "axial_m": 0.16553418897092342,
+            "z_m": 0.16268518567085266,
+            "torso_axis_z_m": 0.27429300008000673,
+            "under_torso": false
+          },
+          "knee_l": {
+            "lateral_m": -0.17057610815390944,
+            "axial_m": -0.3516328609548509,
+            "z_m": 0.18848936259746552,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          },
+          "ankle_l": {
+            "lateral_m": -0.21211554668843746,
+            "axial_m": -0.7583756914827973,
+            "z_m": 0.25048261880874634,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          },
+          "elbow_r": {
+            "lateral_m": 0.34572706557810307,
+            "axial_m": 0.30683682998642325,
+            "z_m": 0.28171318769454956,
+            "torso_axis_z_m": 0.2693367488592014,
+            "under_torso": false
+          },
+          "wrist_r": {
+            "lateral_m": 0.44915261399000883,
+            "axial_m": 0.10999248502776027,
+            "z_m": 0.1997053623199463,
+            "torso_axis_z_m": 0.27624114935729954,
+            "under_torso": false
+          },
+          "knee_r": {
+            "lateral_m": 0.23186776181682944,
+            "axial_m": -0.3205361710861325,
+            "z_m": 0.18849025666713715,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          },
+          "ankle_r": {
+            "lateral_m": 0.22893052641302347,
+            "axial_m": -0.733503247378394,
+            "z_m": 0.2098914533853531,
+            "torso_axis_z_m": 0.28009918332099915,
+            "under_torso": false
+          }
+        }
+      }
+    },
+    "back_arrow": {
+      "death_physics_r1": {
+        "torso_face_normal": [
+          0.6825786232948303,
+          -0.07284651696681976,
+          0.7271724939346313
+        ],
+        "face_correct": true,
+        "torso_flat_error_deg": 43.35012497132911,
+        "pelvis_chest_fold_deg": 49.142237776285015,
+        "torso_axis_height_span_m": 0.06767001748085022,
+        "torso_center_height_m": 0.2592170089483261,
+        "under_torso_landmarks": [
+          "elbow_l",
+          "wrist_l",
+          "elbow_r"
+        ],
+        "landmarks": {
+          "elbow_l": {
+            "lateral_m": -0.04065373167395592,
+            "axial_m": 0.26182699762284756,
+            "z_m": 0.14537976682186127,
+            "torso_axis_z_m": 0.2625575744488059,
+            "under_torso": true
+          },
+          "wrist_l": {
+            "lateral_m": 0.19928624480962753,
+            "axial_m": 0.25249820202589035,
+            "z_m": 0.13758717477321625,
+            "torso_axis_z_m": 0.2612330229837485,
+            "under_torso": true
+          },
+          "knee_l": {
+            "lateral_m": 0.36972591280937195,
+            "axial_m": -0.16621645539999008,
+            "z_m": 0.16438210010528564,
+            "torso_axis_z_m": 0.225382000207901,
+            "under_torso": false
+          },
+          "ankle_l": {
+            "lateral_m": 0.0459827184677124,
+            "axial_m": -0.4226493537425995,
+            "z_m": 0.14338228106498718,
+            "torso_axis_z_m": 0.225382000207901,
+            "under_torso": false
+          },
+          "elbow_r": {
+            "lateral_m": -0.19272682070732117,
+            "axial_m": 0.3090899232774973,
+            "z_m": 0.15429994463920593,
+            "torso_axis_z_m": 0.26926821321970806,
+            "under_torso": true
+          },
+          "wrist_r": {
+            "lateral_m": -0.22775203734636307,
+            "axial_m": 0.07571623474359512,
+            "z_m": 0.1323956400156021,
+            "torso_axis_z_m": 0.2361325894577037,
+            "under_torso": false
+          },
+          "knee_r": {
+            "lateral_m": -0.16220179945230484,
+            "axial_m": -0.3523370027542114,
+            "z_m": 0.1643821895122528,
+            "torso_axis_z_m": 0.225382000207901,
+            "under_torso": false
+          },
+          "ankle_r": {
+            "lateral_m": -0.468189500272274,
+            "axial_m": -0.0746428444981575,
+            "z_m": 0.18068569898605347,
+            "torso_axis_z_m": 0.225382000207901,
+            "under_torso": false
+          }
+        }
+      },
+      "death_physics_r2": {
+        "torso_face_normal": [
+          0.009921365417540073,
+          0.01863201893866062,
+          0.9997771978378296
+        ],
+        "face_correct": true,
+        "torso_flat_error_deg": 1.2094986685184774,
+        "pelvis_chest_fold_deg": 0.0,
+        "torso_axis_height_span_m": 0.007634297013282776,
+        "torso_center_height_m": 0.15871570259332657,
+        "under_torso_landmarks": [],
+        "landmarks": {
+          "elbow_l": {
+            "lateral_m": 0.35761228017508984,
+            "axial_m": 0.26538069173693657,
+            "z_m": 0.14704300463199615,
+            "torso_axis_z_m": 0.15878991526697853,
+            "under_torso": false
+          },
+          "wrist_l": {
+            "lateral_m": 0.5793562429025769,
+            "axial_m": 0.18196044862270355,
+            "z_m": 0.10717316716909409,
+            "torso_axis_z_m": 0.1575666978068811,
+            "under_torso": false
+          },
+          "knee_l": {
+            "lateral_m": 0.2440929003059864,
+            "axial_m": -0.3252713605761528,
+            "z_m": 0.25182896852493286,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          },
+          "ankle_l": {
+            "lateral_m": 0.3151647225022316,
+            "axial_m": -0.7101176232099533,
+            "z_m": 0.1182229295372963,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          },
+          "elbow_r": {
+            "lateral_m": -0.3456982262432575,
+            "axial_m": 0.3066196907311678,
+            "z_m": 0.1493901163339615,
+            "torso_axis_z_m": 0.15939461577759212,
+            "under_torso": false
+          },
+          "wrist_r": {
+            "lateral_m": -0.5765296220779419,
+            "axial_m": 0.274724543094635,
+            "z_m": 0.10615399479866028,
+            "torso_axis_z_m": 0.15892692712044007,
+            "under_torso": false
+          },
+          "knee_r": {
+            "lateral_m": -0.3195523712784052,
+            "axial_m": -0.2816900908946991,
+            "z_m": 0.20360621809959412,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          },
+          "ankle_r": {
+            "lateral_m": -0.15755047649145126,
+            "axial_m": -0.6524644643068314,
+            "z_m": 0.11822368949651718,
+            "torso_axis_z_m": 0.15489855408668518,
+            "under_torso": false
+          }
+        }
+      }
+    }
+  }
+}
