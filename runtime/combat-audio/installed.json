@@ -1,0 +1,18 @@
+{
+  "schema": "byzantine_combat_audio/1",
+  "installedAt": "2026-10-01T22:19:58.2267578-05:00",
+  "dll": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\plugins\\ByzantineCombatAudio\\ByzantineCombatAudio.dll",
+  "dllSha256": "08e8eaed5ff1ba036df0ca566a95929952b348a87ead055ef83b63898cfe54b3",
+  "config": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition\\BepInEx\\config\\ByzantineCombatAudio.cfg",
+  "configSha256": "5006a3cc905c3f41ee0e566dc7e6c7c5a5a1bdd227c64fd5d5d99b03bc74878b",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\combat-audio\\backups\\20261001-221951-633",
+  "nativeDllSha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "validation": [
+    "release build: zero warnings/errors",
+    "native DLL and complete sound function audit passed",
+    "vocal/siege/silent classification and 0-100 percentage checks passed",
+    "private RNG sample: 249509 of 1000000 at 25%",
+    "other BepInEx files unchanged by SHA256",
+    "in-game listening and hook activation pending next game start"
+  ]
+}
