@@ -334,3 +334,10 @@ builds a separate native right-arm foundation with calibrated hinge, distal
 forearm-twist skinning, constrained wrist/shoulder and locked original adapters.
 Known-failure, direct-edit and fresh-saved checks precede visual review. No new
 attack, sprites or install; left-arm/leg protection is outside this candidate.
+
+**R44 foundation approved:** the author requested the whole arm and shoulder
+drive a new low second jab. [R45](../../review/low_jab_r45/README.md) adapts UAL1
+`Punch_Cross` through those native controls, with a belt-height palm-down grip,
+shoulder reach and full recovery. Original fists, live clothing, textures and
+saddle reins are preserved. Fresh-saved checks and actual multi-angle Cycles
+previews precede author review. First attack and installed game files unchanged.

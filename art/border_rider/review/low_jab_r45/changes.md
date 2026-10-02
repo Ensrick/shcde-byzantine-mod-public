@@ -1,0 +1,5 @@
+- Added a separate low, palm-down second spear jab driven by the R44 shoulder, whole arm and a small donor-derived chest turn.
+- Adapted Quaternius UAL1 Punch_Cross reach/recovery; the mounted seat, legs and horse remain anchored.
+- Original fist, textures, live outfit and saddle-draped reins retained; rigid spear and shield sockets follow the native rig.
+- Calibrated hinge, limb length, fist preservation, grip, clearance and loop checks run again after reopening the saved candidate.
+- Review only: first attack and game files unchanged; author review and native carrier retiming remain pending.
