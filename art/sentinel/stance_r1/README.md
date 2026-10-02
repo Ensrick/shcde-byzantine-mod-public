@@ -1,5 +1,11 @@
 # Sentinel carry stance R1
 
+**Rejected by the author, 2026-10-01:** "His arms are still mangled, and is this
+normal standing?" The shared image was walk frame 1, not a standing idle.
+The clearance checks did not detect the reversed anatomical left wrist.
+`../stance_r2/` diagnoses the standing pose separately and supersedes R1 with
+a static standing arm-chain study. These R1 actions are not approved movement.
+
 2026-10-01 correction: the author noticed both arms folded into the body in the
 new Hoplite-body preview. This candidate corrects the **walk/run carry**, keeping
 the Hoplite body and Sentinel equipment. Pending author 3D review; no sprites

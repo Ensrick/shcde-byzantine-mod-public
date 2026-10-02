@@ -1,0 +1,43 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\hoplite_body_candidate\\Sentinel_Hoplite_Body.blend",
+  "source_sha256": "a52ca9e1ff94c7d274f994d44c2cfbe2b1b050685021b6a738a27afb49439fa5",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\stance_r2\\Sentinel_Standing_Carry_R2.blend",
+  "candidate_sha256": "4439905844397ccc2c3f3646a38d9e941ebaa51440f01f2b53926220a09b34da",
+  "action": "Sentinel_Standing_Carry_R2_Study",
+  "source_pose": "Sentinel_Standing_Rest frame 12",
+  "changed_bones": [
+    "clavicle_l",
+    "upperarm_l",
+    "lowerarm_l",
+    "hand_l",
+    "clavicle_r",
+    "upperarm_r",
+    "lowerarm_r",
+    "hand_r"
+  ],
+  "reference": {
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\assets\\UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "clip": "Idle_Loop",
+    "author": "Quaternius",
+    "license": "CC0",
+    "retargeted": true,
+    "use": "Diagnose full arm chain and roll; original finger poses kept."
+  },
+  "anatomy": {
+    "l": {
+      "rest_forward_to_forearm_deg": 116.43017764884038,
+      "forearm_roll_deg": 25.591775569805023,
+      "hand_forward_forearm_dot": 1.0000000819563866,
+      "facing_dot": 0.7320495843887329
+    },
+    "r": {
+      "rest_forward_to_forearm_deg": 13.27309722257567,
+      "forearm_roll_deg": -31.02166994489234,
+      "hand_forward_forearm_dot": 1.0000000223517418,
+      "facing_dot": 0.9481592988595366
+    }
+  },
+  "status": "static standing study pending author review; R1 walk/run rejected; no sprite export or install",
+  "scope": "Complete arm and clavicle rotations only. The standing body/head/legs, original fingers and all stored scene geometry/materials/actions are preserved. Two equal keys form a static proof, not a new idle animation."
+}

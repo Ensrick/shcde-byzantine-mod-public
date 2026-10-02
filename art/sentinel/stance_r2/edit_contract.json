@@ -1,0 +1,12 @@
+{
+  "request": "His arms are still mangled, and is this normal standing?",
+  "baseline": "../hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
+  "baseline_sha256": "a52ca9e1ff94c7d274f994d44c2cfbe2b1b050685021b6a738a27afb49439fa5",
+  "rejected_checkpoint": "../stance_r1/Sentinel_Carry_R1.blend",
+  "scope": "First resolve one normal standing carry proof. R1 walk/run rejected; no new loops in this round.",
+  "allowed": ["new static standing action complete shoulder-to-hand chain rotations", "existing low-carry bow and string orientation if needed for natural hand-facing"],
+  "protected": ["all saved source actions", "all mesh geometry, weights, UVs and materials", "rest skeleton", "torso/head/lower-body pose at standing-rest frame 12", "original finger-local transforms", "helmet, quiver and shield geometry/mounts"],
+  "reference": "Original Quaternius CC0 UAL1 Idle_Loop, full arm orientations rather than a wrist-error optimization",
+  "evidence": ["source-chain diagnostics with gear hidden", "front, true side, three-quarter and back standing proofs", "actual evaluated anatomy and contacts", "fresh saved-file preservation"],
+  "status": "R1 rejected by author; static standing study pending review"
+}

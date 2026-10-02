@@ -1,0 +1,53 @@
+{
+  "saved_checks": {
+    "candidate_sha256": true,
+    "source_unchanged": true,
+    "geometry_uv_weights_mounts_preserved": true,
+    "rest_skeleton_preserved": true,
+    "original_actions_preserved": true,
+    "only_eight_arm_chain_rotations_changed": true,
+    "locations_and_scales_preserved": true
+  },
+  "wrist_landmark_angle_deg": {
+    "standing_before": {
+      "l": 115.90139806367633,
+      "r": 10.026267762867144
+    },
+    "rejected_R1_walk": {
+      "l": 119.2423987565664,
+      "r": 7.433052402009341
+    },
+    "original_human_Idle_Loop": {
+      "l": 10.063352274965728,
+      "r": 12.08359245786127
+    },
+    "standing_after": {
+      "l": 0.0,
+      "r": 0.0
+    }
+  },
+  "contacts": {
+    "l": {
+      "selected_vertices": 1397,
+      "triangles": 2211,
+      "torso_pairs": 0,
+      "quiver_pairs": 0
+    },
+    "r": {
+      "selected_vertices": 1414,
+      "triangles": 2241,
+      "torso_pairs": 0,
+      "quiver_pairs": 0
+    },
+    "bow": {
+      "Male_Peasant_Body": 0,
+      "Byzantine_Quilted_Cuirass": 0,
+      "Male_Peasant_Legs": 0,
+      "Male_Peasant_Feet": 0,
+      "Sentinel_Hip_Quiver": 0,
+      "grip_center_error_mm": 7.450580596923828e-05
+    }
+  },
+  "coverage": "Fresh saved-file static pose only. Forearm/hand surface intersections versus torso and hip quiver; bow surfaces versus body/legs/feet/quiver. Wrist/MCP landmark direction and source reference measured independently. Upper-arm garment seam contacts, containment, hand self-contact and moving transitions are not certified.",
+  "author_status": "pending review; R1 rejected"
+}
