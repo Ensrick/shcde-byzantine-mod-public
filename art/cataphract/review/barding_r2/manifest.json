@@ -1,0 +1,170 @@
+{
+  "source": "art\\outfits\\outfit_cataphract.blend",
+  "source_sha256": {
+    "art/border_rider/br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art/border_rider/build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art/border_rider/data/mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art/cataphract/b3/cat_celebrate.py": "2b24a972c4bc52ccbf5bd90e532b63b8365338fec24b97ee6d37970af2787d36",
+    "art/cataphract/b3/cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art/cataphract/b3/cat_idle.py": "86bef55ee3fcf627633068d4a07077eeb2e6088d7507b2b324c2f5189a21b2c2",
+    "art/cataphract/b3/cat_ride.py": "e048ed89c709f3a41304d2a97d5624d92d552e17f36c5cbec448939b4c4bbd5d",
+    "art/cataphract/b3/cloak/cat_cloak.py": "f968b71e6f9080c59fc26308a17a1e819558508c4110f58bf28822f0bb8b9574",
+    "art/cataphract/b3/cloak/cat_shield.py": "54c381e645a61d786fc13495d7f4da7dbb21ffe5df4362ff05182853c2116af3",
+    "art/cataphract/b3/cloak/unit_cataphract_cloak.py": "d17bd5e8f022ba79ec64004401af1ccf33d7d71510ac5f3d2f53a4a6c8a4f29b",
+    "art/cataphract/b3/data/ride.json": "ff8b83f733a59cc46725dd6b11ea71d4d528263f9c952e49f06b0a4199a809a4",
+    "art/cataphract/b3/deaths/cat_deaths.py": "8b99fb474e89fc5697c51601e5da9fa36065bcc0348f839954eebaa2e6d3e3ac",
+    "art/cataphract/b3/gear/_source/prepared/shield.blend": "d42f00bf06eefa493a59bf5e03e6fb36cbd8b2420a9afc27713d278e28d32c1b",
+    "art/cataphract/b3/gear/cat_helmet.py": "662ff50f1845d45c11f82b4b4d8393c752bbe83be94fb54ac3a8fffd5bacadd9",
+    "art/cataphract/b3/kenchoo_barding.py": "d84bc8646ad89445a3fb7e4e7c594d01e70e20e7208afeaa17104a7213a3bde9",
+    "art/cataphract/b3/melee/cat_melee.py": "a2b2213f8549b1ce99fb2a8b671852f2c170c7aeb829daf259499c00583806fc",
+    "art/cataphract/gear/cat_gear.py": "6832f4b1de889fdc00e5573436f9624434c4994cbef361fedcd26258d8b4ad85",
+    "art/hoplite/actions/grip/power_grip_hand_local_b3.json": "a3cbe0386fa27d10e55444ae409ea43d929edee4dca0798ab8d0917c5e232047",
+    "art/horse/Horse_Gaits.blend": "8aca5c116754e1964639ee3041697c1a654934a0880cee9501fb9f0a98484632",
+    "art/horse/candidates/kenchoo_composite/_work/kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art/horse/horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art/horse/horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art/outfits/outfit_cataphract.blend": "9053be4997c8ccb770464836a07a309202f4706133a62c6f8893f81505c44007",
+    "art/tools/gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "runtime/preview/tools/unit_cataphract.py": "f248eb0e9e5988e686549644e5806a2cf35dd1847ccc252dc356cc12cf659d41",
+    "runtime/preview/tools/unit_cataphract_kenchoo.py": "9708f97bf49befa288296d0794d3cd06d8c32272597bbf578b62eb5e0922ea17",
+    "art\\cataphract\\candidates\\barding_r2\\barding.py": "da6e75f3ed216eff9a1ac321ac652d9c2a6ea7fbaceb57baa0f1eb364b3ae17e",
+    "art\\cataphract\\candidates\\barding_r2\\compose.py": "d8dd2e99680d4fb3007f482e067ce887defd6e1afe33086586b6a2e3cd724755",
+    "art\\cataphract\\candidates\\barding_r2\\probe.py": "64dc0bbd3f42cec713c6fb8b30f1cd16d0ff6fae098cc50c03259f5763faf098",
+    "art\\cataphract\\candidates\\barding_r2\\render.py": "348f6255a1493d1ed93e2fede9f06906517d2636ba1d6140605913d7d351d199"
+  },
+  "pinned_common_git": "f7cb2e0398c97b33f2be745f20546af10d6e936c",
+  "allowed": "new connected horse barding backing, barding materials and head defense only",
+  "protected": "rider/horse source meshes, rider fingers and poses, shield, weapons, cape and all runtime/sprites",
+  "physics": {
+    "solver": "Blender 4.4 native Cloth",
+    "backing_vertices": 1649,
+    "backing_quads": 1536,
+    "connected_components": 1,
+    "pinned_rows": 2,
+    "partial_pin_third_row": 0.65,
+    "fps": 20,
+    "settling_cycles": 10,
+    "cycle_seconds": 1.8,
+    "cached_subframes": 36,
+    "raw_loop_join_mm": 23.127878956911168,
+    "loop_join_mm": 0.0,
+    "loop_correction_mm_max": 23.127878956911168,
+    "pin_correction_mm_max": 0.0,
+    "max_step_mm": 7.168926502512063,
+    "edge_ratio_min": 0.9345061710734885,
+    "edge_ratio_max": 1.1434712331469108,
+    "ground_clearance_m": 0.5849141180515289,
+    "wind": 0,
+    "turbulence": 0,
+    "self_collision": false,
+    "horse_head_matrix_motion": 0.029282506555318832,
+    "recipe_sha256": "da6e75f3ed216eff9a1ac321ac652d9c2a6ea7fbaceb57baa0f1eb364b3ae17e",
+    "source_fingerprint": "85ee8e4b38e54a4a40fd5fc8a553f61bb6228b3577b8fa44eecbbd2dbdceede1"
+  },
+  "checks": [
+    {
+      "phase": 1,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 2,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 3,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 4,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 5,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 6,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 7,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 8,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 9,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 10,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 11,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    },
+    {
+      "phase": 12,
+      "horse": 0,
+      "rider_legs": 0,
+      "cloak": 0,
+      "shield": 0,
+      "head_horse": 0
+    }
+  ],
+  "render": {
+    "engine": "CYCLES",
+    "samples": 8,
+    "lighting": "hoplite-b",
+    "pixels": 640
+  },
+  "review": "pending",
+  "installed": false
+}
