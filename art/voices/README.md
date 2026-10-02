@@ -13,17 +13,19 @@ omitted Vanguard ATKW alternatives. Recording approvals and deployment are track
 is retained until a separate recording installation; script edits alone do not install audio.
 
 **Recording status, 2026-10-02:** the author supplied approved Sentinel (25),
-Border Rider (20) and Vanguard (24) R2 recordings. Their WAV masters and source
-hashes are under each unit's `audio/` folder. All 69 recordings are installed,
+Border Rider (20) and Vanguard (24) R2 recordings, plus Icon Bearer (24) R3.
+Their WAV masters and source hashes are under each unit's `audio/` folder.
+All 93 recordings are installed,
 with exact-unit routing and passing source/installed offline checks. The units
-runtime is now 0.1.33; existing art and config were retained. Deployment receipts:
+runtime is now 0.1.34; existing art and config were retained. Deployment receipts:
 [Sentinel](../../runtime/units/sentinel_voice_install.json),
-[Border Rider](../../runtime/preview/border_rider_voice_install.json), and
-[Vanguard](../../runtime/units/vanguard_voice_install.json).
+[Border Rider](../../runtime/preview/border_rider_voice_install.json),
+[Vanguard](../../runtime/units/vanguard_voice_install.json), and
+[Icon Bearer](../../runtime/units/icon_bearer_voice_install.json).
 Live listening is still unverified.
 The Varangian R2 recordings are ready according to the author; its older installed
-bank has not been replaced in this pass. Icon Bearer is next for the author's
-recording session; Fire Siphoner and Cataphract remain recording drafts.
+bank has not been replaced in this pass. Fire Siphoner is next for the author's
+recording session; Cataphract also remains a recording draft.
 
 **Lord exclusion (author, 2026-10-01):** the Lord unit has no voice lines and is
 excluded from this project voice roster. This is intentional, not pending work.
@@ -32,7 +34,7 @@ troop script or add it to this rerecording pass.
 
 **Short lines (author, 2026-10-02):** aim for three or four spoken Greek words
 in all remaining recording scripts. The current Icon Bearer, Fire Siphoner and
-Cataphract drafts are R3 and all 63 prompts fit that range. Performance cues
+Cataphract scripts are R3 and all 63 prompts fit that range. Performance cues
 are nonspoken and do not count toward it. Retain the existing readiness,
 movement, dismissal and recruitment rules while shortening. Previously
 completed recording sets keep their approvals.

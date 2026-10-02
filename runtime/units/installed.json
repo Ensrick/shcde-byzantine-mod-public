@@ -2,7 +2,7 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.33",
+  "version": "0.1.34",
   "installedAt": "2026-09-29T12:20:25-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.12.0",
@@ -662,19 +662,24 @@
       "bytes": 4446525
     },
     {
-      "path": "ByzantineUnits.dll",
-      "sha256": "8F4DD6BBD980FA707EE3BFEDF2012E8D8855D88777428ABA879AAE191D176B5C",
-      "bytes": 196096
-    },
-    {
-      "path": "info.json",
-      "sha256": "940B13EF1A0C8E05215C73E880B35ECD321201C69B73C73A448BA100C31CD67E",
-      "bytes": 360
-    },
-    {
       "path": "VanguardVoices.dat",
       "sha256": "DFB9C94C6207231BE235B5A56B6D45D001DC03E0C489A33B346053D4086DBCF0",
       "bytes": 4890993
+    },
+    {
+      "path": "ByzantineUnits.dll",
+      "sha256": "4F70CE01D871825EF929AEC8A07224FBAEC7DCEB75AB818C5FCE9C5B2E63606C",
+      "bytes": 203264
+    },
+    {
+      "path": "info.json",
+      "sha256": "C16BB606B128E66AAE1E45FD98DA2536332BE4D219EB3B4E034E43F93B90E86D",
+      "bytes": 360
+    },
+    {
+      "path": "IconBearerVoices.dat",
+      "sha256": "4907FF8408B15A59E99EC91F611783CEF0CF93B7E1EFD43DC5D8E6A8166419CE",
+      "bytes": 4686417
     }
   ],
   "units": [
@@ -880,6 +885,36 @@
       }
     ],
     "retainedPluginFiles": 127,
+    "otherPluginConfigFiles": 1715,
+    "sourceChecks": "ALL CHECKS PASSED",
+    "installedChecks": "ALL CHECKS PASSED",
+    "spritesChanged": false,
+    "gameLaunched": false,
+    "livePlaybackVerified": false
+  },
+  "iconBearerVoiceUpdate": {
+    "schema": "icon_bearer_voice_install/1",
+    "at": "2026-10-02T12:39:08.2039250-05:00",
+    "sourceCommit": "9f921d6a22f9e06f38061988010b221c6da1c787",
+    "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+    "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20261002-123904-icon_bearer-voice",
+    "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\icon_bearer-voice-9f921d6a22-20261002-123856",
+    "clips": 24,
+    "files": [
+      {
+        "sha256": "4F70CE01D871825EF929AEC8A07224FBAEC7DCEB75AB818C5FCE9C5B2E63606C",
+        "path": "ByzantineUnits.dll"
+      },
+      {
+        "sha256": "C16BB606B128E66AAE1E45FD98DA2536332BE4D219EB3B4E034E43F93B90E86D",
+        "path": "info.json"
+      },
+      {
+        "sha256": "4907FF8408B15A59E99EC91F611783CEF0CF93B7E1EFD43DC5D8E6A8166419CE",
+        "path": "IconBearerVoices.dat"
+      }
+    ],
+    "retainedPluginFiles": 128,
     "otherPluginConfigFiles": 1715,
     "sourceChecks": "ALL CHECKS PASSED",
     "installedChecks": "ALL CHECKS PASSED",
