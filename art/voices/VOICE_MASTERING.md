@@ -63,6 +63,11 @@ runtime DLLs, sprites, armor/combat effects and settings are protected. It never
 launches the game. Deployment evidence is in
 `runtime/voice_roster_level_install.json` after installation.
 
+Installed on 2026-10-02: all 140 decoded clips passed source and installed
+verification. The installer retained 1,841 other plugin/config files by SHA-256.
+The prior six banks and both installation records are saved in the receipt's
+backup folder. No game launch or live audio capture was performed.
+
 Fire Siphoner and Cataphract have no custom voice banks installed yet; their
 future recordings should be mastered to the same target. The Lord has no voices.
 Offline checks establish file/level integrity, not in-game listening approval.

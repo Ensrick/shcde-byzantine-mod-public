@@ -54,9 +54,9 @@ function Check-Voices([string]$layout) {
             [IO.File]::WriteAllText((Join-Path $script:backup "$($check.Plugin)-$layout-checks.log"), $result.Output, $Utf8NoBom)
         }
     }
-    $args = @('-3.13', '-B', (Join-Path $repo 'art\voices\master_roster.py'), '--verify')
-    if ($layout -eq 'installed') { $args += @('--installed-game', $paths.Game) }
-    $verified = Invoke-Native 'py' $args
+    $verifyArgs = @('-3.13', '-B', (Join-Path $repo 'art\voices\master_roster.py'), '--verify')
+    if ($layout -eq 'installed') { $verifyArgs += @('--installed-game', $paths.Game) }
+    $verified = Invoke-Native 'py' $verifyArgs
     if ($verified.ExitCode -ne 0 -or $verified.Output -notmatch 'ALL 140 VOICE CLIPS VERIFIED') { throw $verified.Output }
     if ($script:backup) { [IO.File]::WriteAllText((Join-Path $script:backup "$layout-pcm-checks.log"), $verified.Output, $Utf8NoBom) }
 }

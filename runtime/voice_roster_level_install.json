@@ -1,0 +1,64 @@
+{
+  "schema": "voice_roster_level_install/1",
+  "at": "2026-10-02T13:44:36.1059320-05:00",
+  "sourceCommit": "85054ce35587d2755def26f5b499be7d76351292",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\voice_backups\\20261002-134427-roster-levels",
+  "clips": 140,
+  "targetMedianLUFS": -14.0,
+  "truePeakCeilingDBTP": -1.0,
+  "files": [
+    {
+      "previousSHA256": "26BC72645FEC5E18CCA7CB6FBB171D9B1135CC9C183B1042AC6D174F6736DDE7",
+      "sha256": "9B699BAC61E0CDA274109FD8276C52A801115C9851C4159EED3C4601FD15E084",
+      "clips": 27,
+      "path": "HopliteAudio\\HopliteVoices.dat",
+      "plugin": "ByzantinePreview"
+    },
+    {
+      "previousSHA256": "89C5447E6B5C9119CE5FA1CF0E70142CA888F2A22AD32D7E26364A17AD2E46DD",
+      "sha256": "9FDAC46305C22B2C4AECFCE2855A8CF8B87E144EF5312922D9703EE0C54A77E1",
+      "clips": 20,
+      "path": "BorderRiderVoices.dat",
+      "plugin": "ByzantinePreview"
+    },
+    {
+      "previousSHA256": "86731DD5E074FC9D0ED409BAF4D85BCEF3F0BAE0B19D2C4DACB7BCA5684A3A1C",
+      "sha256": "57B734D3F1E5270D2B40225B6B01C4BE7F4CDA6D633AF7C4F0BE88918D9F8DFF",
+      "clips": 25,
+      "path": "SentinelVoices.dat",
+      "plugin": "ByzantineUnits"
+    },
+    {
+      "previousSHA256": "DFB9C94C6207231BE235B5A56B6D45D001DC03E0C489A33B346053D4086DBCF0",
+      "sha256": "3E7BFE830BC27B11F8B9DBB9719D85A0B77A32AECD09BA55C45EA9B345113C2D",
+      "clips": 24,
+      "path": "VanguardVoices.dat",
+      "plugin": "ByzantineUnits"
+    },
+    {
+      "previousSHA256": "7D66864C4CF2FF442BC3C95D7B2B745DE03660FE4B1661DC5767C7DDADEF100F",
+      "sha256": "6868FD12AC4FB28D9FDC4D4B20F2964A70666F4F18FF3E8EA4DD0393B47F7CA1",
+      "clips": 20,
+      "path": "VarangianVoices.dat",
+      "plugin": "ByzantineUnits"
+    },
+    {
+      "previousSHA256": "4907FF8408B15A59E99EC91F611783CEF0CF93B7E1EFD43DC5D8E6A8166419CE",
+      "sha256": "A542E7F3AFD1F3EDEC72FA79383AA1B57FB6FB768E5AF3930E2413BC109F6504",
+      "clips": 24,
+      "path": "IconBearerVoices.dat",
+      "plugin": "ByzantineUnits"
+    }
+  ],
+  "protectedFiles": 1841,
+  "sourceChecks": "ALL CHECKS PASSED",
+  "installedChecks": "ALL CHECKS PASSED",
+  "decodedPcmChecks": "ALL 140 VOICE CLIPS VERIFIED",
+  "runtimeChanged": false,
+  "spritesChanged": false,
+  "armorSfxChanged": false,
+  "configChanged": false,
+  "gameLaunched": false,
+  "livePlaybackVerified": false
+}
