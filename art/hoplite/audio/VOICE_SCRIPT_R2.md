@@ -11,8 +11,9 @@ No audio has been generated, replaced or installed by this script revision.
 
 An energetic Roman infantryman: proud, forceful, clear and ready to fight.
 Selections and movement orders project across a formation. Attack orders become
-full-throated battle cries. Work orders stay vigorous; dismissal stays respectful
-and audible. Keep one consistent voice, without a comic accent or constant growl.
+full-throated battle cries. Work orders stay vigorous. Dismissal sounds disappointed
+and uncertain: a hesitant question, then resigned acceptance. Recruitment is a short,
+crisp acknowledgement. Keep one consistent voice, without a comic accent or constant growl.
 
 Use Modern Standard Greek with restrained Byzantine vocabulary, as in the existing
 voice rules. Loyalty is to the **αυτοκρατορία** (Empire/the wider realm), rather
@@ -21,7 +22,8 @@ The brief liturgical phrase **Μεθ’ ημών ο Θεός** follows the proje
 war-cry convention; the script does not attempt reconstructed medieval pronunciation.
 
 Copy only the **Recording prompt** cell into ElevenLabs, one line at a time.
-Each begins with a loudness cue plus an emotional cue. Eleven v4 supports
+Each begins with a loudness cue plus an emotional cue, except dismissal, whose
+disappointed, hesitant delivery takes precedence over exuberance. Eleven v4 supports
 bracketed natural-language directions and combined cues; these are performance
 instructions, not extra dialogue. See the [official audio-tag guide](https://elevenlabs.io/blog/elevenlabs-audio-tags-list).
 Delivery remains a listening check: a tag is a direction, not a guarantee that a
@@ -72,7 +74,7 @@ target semantics, so every line works as a general combat response.
 
 | File | Recording prompt | English meaning |
 | --- | --- | --- |
-| `Hoplite_Disband1.wav` | [loud, resolute] Όπως διατάζετε! Πιστός ως το τέλος! | As you command! Loyal to the end! |
+| `Hoplite_Disband1.wav` | [disappointed, hesitant] Είστε σίγουρος; Πίσω στο σπίτι, λοιπόν... | Are you sure? Back home, then... |
 
 ## Ladders — three responses
 
@@ -98,7 +100,7 @@ a ladder order triggers playback. No new routing or equipment-stow claim is made
 
 | File | Recording prompt | English meaning |
 | --- | --- | --- |
-| `Hoplite_Recruit1.wav` | [shouting, excited] Στην υπηρεσία της αυτοκρατορίας! Έτοιμος για μάχη! | In the service of the Empire! Ready for battle! |
+| `Hoplite_Recruit1.wav` | [loud, crisp, confident] Στην υπηρεσία σας! | At your service! |
 
 ## Preserved rules and review scope
 
