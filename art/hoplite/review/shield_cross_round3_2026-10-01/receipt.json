@@ -1,0 +1,139 @@
+{
+  "status": "Requested cross revision; preview then game-ready export authorized. No motion changes.",
+  "patterns": {
+    "tetragrammatic_cross": {
+      "candidate_sha256": "5b8087449aca4849db9c7d59b884a0e7ebaa2cc40b48ab463ccd033bd1e45b89",
+      "fixed_gold_pixels": 57562,
+      "team_field_pixels": 133312,
+      "fixed_max_team_delta": 1,
+      "field_mean_team_delta": 140.11665866538647,
+      "layout": {
+        "cross_width": 0.041475409836065576,
+        "glyphs": [
+          {
+            "source_bbox_pixels": [
+              135,
+              124,
+              180,
+              190
+            ],
+            "translation_metres": [
+              -0.01055147052714897,
+              0.10582710524931746
+            ],
+            "center_metres": [
+              -0.13403507708452603,
+              0.2302533347575142
+            ],
+            "uniform_scale_metres_per_pixel": 0.0018852459016393444
+          },
+          {
+            "source_bbox_pixels": [
+              267,
+              124,
+              313,
+              190
+            ],
+            "translation_metres": [
+              0.007723601674689967,
+              0.10582710524931746
+            ],
+            "center_metres": [
+              0.13403507708452603,
+              0.2302533347575142
+            ],
+            "uniform_scale_metres_per_pixel": 0.0018852459016393444
+          },
+          {
+            "source_bbox_pixels": [
+              135,
+              257,
+              180,
+              322
+            ],
+            "translation_metres": [
+              -0.01055147052714897,
+              -0.10488448229849778
+            ],
+            "center_metres": [
+              -0.13403507708452603,
+              -0.2302533347575142
+            ],
+            "uniform_scale_metres_per_pixel": 0.0018852459016393444
+          },
+          {
+            "source_bbox_pixels": [
+              267,
+              257,
+              313,
+              322
+            ],
+            "translation_metres": [
+              0.007723601674689967,
+              -0.10488448229849778
+            ],
+            "center_metres": [
+              0.13403507708452603,
+              -0.2302533347575142
+            ],
+            "uniform_scale_metres_per_pixel": 0.0018852459016393444
+          }
+        ],
+        "axis_gap_residual": 0.0,
+        "polygons": 999
+      }
+    },
+    "four_discs_cross": {
+      "candidate_sha256": "c955353d9fbc2f2da302b0961cc42f833a94d7aae36bc8cf68292a665a2ae650",
+      "fixed_gold_pixels": 91810,
+      "team_field_pixels": 103434,
+      "fixed_max_team_delta": 1,
+      "field_mean_team_delta": 139.61518456213625,
+      "layout": {
+        "cross_width": 0.084,
+        "quarter_center_metres": [
+          0.14390505158156217,
+          0.23580995524769122
+        ],
+        "disc_radius_metres": 0.0588,
+        "disc_vertices": 28,
+        "axis_gap_residual": 2.7755575615628914e-17,
+        "polygons": 6
+      }
+    }
+  },
+  "outputs": {
+    "four_discs_cross_blue.png": {
+      "sha256": "22a9b4c725a61507310443aaf43e0457bd7354bf6a22dd3af3a9f3b17efb8862",
+      "bytes": 395891
+    },
+    "four_discs_cross_red.png": {
+      "sha256": "d4a7d4dd26e2673bea619af5055ec6b67d380a8b2dea2577df02bd95bce58a52",
+      "bytes": 389585
+    },
+    "native_four_discs_cross.png": {
+      "sha256": "d92bcc518355191d808ff069bacb32caf05fa8652fb9cdd61cf7fb031f7aa5b6",
+      "bytes": 119194
+    },
+    "native_tetragrammatic_cross.png": {
+      "sha256": "9fdb12fb99d5d5e32492958a018425c001baf2551d187cd50fa4ddbbea7d08bb",
+      "bytes": 119390
+    },
+    "patterns.png": {
+      "sha256": "6727a63f861ace506f2c17bb0f726a79a9c26a3034c1cc86d283f11d936adaa0",
+      "bytes": 250086
+    },
+    "teams.png": {
+      "sha256": "6750b51e516940a2fca9988d249ac68c40ea82e3a6145e078af2701eefd4b08e",
+      "bytes": 173096
+    },
+    "tetragrammatic_cross_blue.png": {
+      "sha256": "2fd7ebec31cfae66439938e18eff5fd39dcae91d7b8a6b86439a916572faab56",
+      "bytes": 393255
+    },
+    "tetragrammatic_cross_red.png": {
+      "sha256": "c9de774d5220696ec00c884f2567e1ce2ac418559bdfb4d274aa32f2f4f0734b",
+      "bytes": 386006
+    }
+  }
+}

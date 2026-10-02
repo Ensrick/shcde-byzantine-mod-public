@@ -1,0 +1,88 @@
+{
+  "tetragrammatic_cross": {
+    "cross_width": 0.041475409836065576,
+    "glyphs": [
+      {
+        "source_bbox_pixels": [
+          135,
+          124,
+          180,
+          190
+        ],
+        "translation_metres": [
+          -0.01055147052714897,
+          0.10582710524931746
+        ],
+        "center_metres": [
+          -0.13403507708452603,
+          0.2302533347575142
+        ],
+        "uniform_scale_metres_per_pixel": 0.0018852459016393444
+      },
+      {
+        "source_bbox_pixels": [
+          267,
+          124,
+          313,
+          190
+        ],
+        "translation_metres": [
+          0.007723601674689967,
+          0.10582710524931746
+        ],
+        "center_metres": [
+          0.13403507708452603,
+          0.2302533347575142
+        ],
+        "uniform_scale_metres_per_pixel": 0.0018852459016393444
+      },
+      {
+        "source_bbox_pixels": [
+          135,
+          257,
+          180,
+          322
+        ],
+        "translation_metres": [
+          -0.01055147052714897,
+          -0.10488448229849778
+        ],
+        "center_metres": [
+          -0.13403507708452603,
+          -0.2302533347575142
+        ],
+        "uniform_scale_metres_per_pixel": 0.0018852459016393444
+      },
+      {
+        "source_bbox_pixels": [
+          267,
+          257,
+          313,
+          322
+        ],
+        "translation_metres": [
+          0.007723601674689967,
+          -0.10488448229849778
+        ],
+        "center_metres": [
+          0.13403507708452603,
+          -0.2302533347575142
+        ],
+        "uniform_scale_metres_per_pixel": 0.0018852459016393444
+      }
+    ],
+    "axis_gap_residual": 0.0,
+    "polygons": 999
+  },
+  "four_discs_cross": {
+    "cross_width": 0.084,
+    "quarter_center_metres": [
+      0.14390505158156217,
+      0.23580995524769122
+    ],
+    "disc_radius_metres": 0.0588,
+    "disc_vertices": 28,
+    "axis_gap_residual": 2.7755575615628914e-17,
+    "polygons": 6
+  }
+}

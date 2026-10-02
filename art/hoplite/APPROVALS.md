@@ -136,3 +136,19 @@ art/hoplite/game_ready_r1/. Native ladder fit/descent/destruction behavior still
 needs game validation; a missing dedicated fall action is not claimed to exist.
 Existing spear audio remains. The earlier shovel/dirt brightness correction is
 included as a bounded material export change, with dig/fill motion untouched.
+
+### Shield-wide cross correction / export continuation - 2026-10-01
+
+After final acceptance, the author requested both cross patterns span the shield
+face and the disks/Bs move to fit. Author: "So the disks and Bs will have to be
+moved a bit to fit, then give me a preview, then return to making the sprites
+game-ready". R3 supersedes only tetragrammatic_cross and four_discs_cross R2.
+The gold arms now meet all four face edges. Each symbol center is equidistant
+along both axes between its cross arm and the actual 48-vertex face boundary.
+Original B outlines/orientation/scale and disk radius are preserved. All model
+geometry, UVs, rigs, fingers, weights, other materials and source motions compare
+exactly on fresh reopen. Fresh red/blue detail, body and eight native facings were
+inspected and preview delivered before resuming export as instructed. This is
+explicit authorization to continue; separate post-preview approval is not claimed.
+Sources: shield_icon_candidate/patterns_round3/; review/shield_cross_round3_2026-10-01/.
+All other look, shield and animation approvals remain in force.

@@ -1,0 +1,38 @@
+{
+  "tetragrammatic_cross": {
+    "fresh_reopen_exact": true,
+    "geometry_uv_weights_modifiers_mounts_exact": true,
+    "all_rig_channels_fingers_exact": true,
+    "protected_material_graphs_exact": true,
+    "other_shield_slots_exact": true,
+    "paint_faces": 384,
+    "paint_vertices": 432,
+    "packed_artwork_exact": true,
+    "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+    "candidate_sha256": "5b8087449aca4849db9c7d59b884a0e7ebaa2cc40b48ab463ccd033bd1e45b89",
+    "actions_exact": {
+      "run": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "walk": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "rest": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1"
+    },
+    "coverage": "Material-only saved-scene comparison. Replaced paint graph excluded; immutable plain source retained. No motion/geometry changes; new collision tests unnecessary. Team-mask/readability checks separately. Tetragrammatic from supplied JPEG; four-disc recipe exact; appearance pending."
+  },
+  "four_discs_cross": {
+    "fresh_reopen_exact": true,
+    "geometry_uv_weights_modifiers_mounts_exact": true,
+    "all_rig_channels_fingers_exact": true,
+    "protected_material_graphs_exact": true,
+    "other_shield_slots_exact": true,
+    "paint_faces": 384,
+    "paint_vertices": 432,
+    "packed_artwork_exact": true,
+    "source_sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+    "candidate_sha256": "c955353d9fbc2f2da302b0961cc42f833a94d7aae36bc8cf68292a665a2ae650",
+    "actions_exact": {
+      "run": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+      "walk": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+      "rest": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1"
+    },
+    "coverage": "Material-only saved-scene comparison. Replaced paint graph excluded; immutable plain source retained. No motion/geometry changes; new collision tests unnecessary. Team-mask/readability checks separately. Tetragrammatic from supplied JPEG; four-disc recipe exact; appearance pending."
+  }
+}
