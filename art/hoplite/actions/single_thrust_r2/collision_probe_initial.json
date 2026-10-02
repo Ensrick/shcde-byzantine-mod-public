@@ -1,0 +1,2389 @@
+{
+ "status": "rejected internal probe; not approved or installed",
+ "findings": {
+  "low_level": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 7.448936006924206,
+    "max_ankle_drift_mm": 3.9187206213119157,
+    "min_sole_ground_mm": 0.7979667708277703,
+    "max_local_half_tick_step_deg": 8.811550277332662,
+    "max_world_arm_half_tick_step_deg": 9.158286631603225,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 0,
+    "min_face_clearance_mm": 197.1
+   },
+   "contact_rows": []
+  },
+  "low_up": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 7.430723307502367,
+    "max_ankle_drift_mm": 3.9186292098806907,
+    "min_sole_ground_mm": 0.7980748042464257,
+    "max_local_half_tick_step_deg": 8.808170985135622,
+    "max_world_arm_half_tick_step_deg": 9.88872878801234,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 0,
+    "min_face_clearance_mm": 192.5
+   },
+   "contact_rows": []
+  },
+  "low_down": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 7.482298065925133,
+    "max_ankle_drift_mm": 3.9187535489000673,
+    "min_sole_ground_mm": 0.7979437205940486,
+    "max_local_half_tick_step_deg": 8.814193339985193,
+    "max_world_arm_half_tick_step_deg": 8.241352838445234,
+    "max_prop_contacts": {
+     "spear_body": 19,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 0,
+    "min_face_clearance_mm": 168.6
+   },
+   "contact_rows": [
+    {
+     "tick": 11.0,
+     "right_wrist_swing_deg": 2.977441035871111,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998211599886418,
+      0.9996048603206874
+     ],
+     "ankle_drift_mm": 0.24819385043837708,
+     "tip_world_m": [
+      -0.3487893044948578,
+      -1.1235783100128174,
+      0.11439251899719238
+     ],
+     "elbow_world_m": [
+      -0.16846542060375214,
+      0.3672010004520416,
+      1.168178677558899
+     ],
+     "local_step_deg": 1.325720130517555,
+     "world_arm_step_deg": 1.4454228255704846,
+     "tip_step_mm": 46.911100963954496,
+     "contacts": {
+      "spear_body": 14,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 14
+      }
+     },
+     "head_clearance": {
+      "face_mm": 272.1,
+      "helmet_mm": 236.1,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    },
+    {
+     "tick": 12.0,
+     "right_wrist_swing_deg": 2.8665351988927945,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.000234667211771,
+      0.9998525921255351
+     ],
+     "ankle_drift_mm": 0.27155876977334836,
+     "tip_world_m": [
+      -0.35568904876708984,
+      -1.0692386627197266,
+      0.06135845184326172
+     ],
+     "elbow_world_m": [
+      -0.16084226965904236,
+      0.37876617908477783,
+      1.1714091300964355
+     ],
+     "local_step_deg": 1.0651707662661851,
+     "world_arm_step_deg": 1.1620528047784842,
+     "tip_step_mm": 38.25134512599056,
+     "contacts": {
+      "spear_body": 16,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 16
+      }
+     },
+     "head_clearance": {
+      "face_mm": 277.3,
+      "helmet_mm": 238.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    },
+    {
+     "tick": 13.0,
+     "right_wrist_swing_deg": 2.7867820681623177,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9995492137968541,
+      0.999999973922968
+     ],
+     "ankle_drift_mm": 0.28839714342408473,
+     "tip_world_m": [
+      -0.35976916551589966,
+      -1.0288820266723633,
+      0.02395331859588623
+     ],
+     "elbow_world_m": [
+      -0.15515290200710297,
+      0.38682428002357483,
+      1.1736785173416138
+     ],
+     "local_step_deg": 0.7623713876165433,
+     "world_arm_step_deg": 0.8322921356363908,
+     "tip_step_mm": 27.64923969479672,
+     "contacts": {
+      "spear_body": 19,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 19
+      }
+     },
+     "head_clearance": {
+      "face_mm": 280.7,
+      "helmet_mm": 240.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    },
+    {
+     "tick": 14.0,
+     "right_wrist_swing_deg": 2.7391873890349645,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.000470058992505,
+      1.000003233551979
+     ],
+     "ankle_drift_mm": 0.2985298711673767,
+     "tip_world_m": [
+      -0.361821711063385,
+      -1.0041970014572144,
+      0.0018485784530639648
+     ],
+     "elbow_world_m": [
+      -0.15166424214839935,
+      0.39154964685440063,
+      1.1750168800354004
+     ],
+     "local_step_deg": 0.4555974985518202,
+     "world_arm_step_deg": 0.49764553019204694,
+     "tip_step_mm": 16.619577351139803,
+     "contacts": {
+      "spear_body": 15,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 15
+      }
+     },
+     "head_clearance": {
+      "face_mm": 282.7,
+      "helmet_mm": 242.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    },
+    {
+     "tick": 15.0,
+     "right_wrist_swing_deg": 2.7185346045321386,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999047461897136,
+      0.9998947344720365
+     ],
+     "ankle_drift_mm": 0.30294069062882456,
+     "tip_world_m": [
+      -0.36259666085243225,
+      -0.9936339855194092,
+      -0.007437229156494141
+     ],
+     "elbow_world_m": [
+      -0.15016977488994598,
+      0.3935270607471466,
+      1.1755785942077637
+     ],
+     "local_step_deg": 0.19264235798507945,
+     "world_arm_step_deg": 0.2104878331198911,
+     "tip_step_mm": 7.046415031844261,
+     "contacts": {
+      "spear_body": 15,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 15
+      }
+     },
+     "head_clearance": {
+      "face_mm": 283.5,
+      "helmet_mm": 242.5,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    },
+    {
+     "tick": 16.0,
+     "right_wrist_swing_deg": 2.715653758806274,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998232554644347,
+      0.9999184831976892
+     ],
+     "ankle_drift_mm": 0.3036260769403018,
+     "tip_world_m": [
+      -0.3627156913280487,
+      -0.9919331073760986,
+      -0.00892329216003418
+     ],
+     "elbow_world_m": [
+      -0.149929016828537,
+      0.3938429355621338,
+      1.1756683588027954
+     ],
+     "local_step_deg": 0.030889827475628434,
+     "world_arm_step_deg": 0.0337650324691442,
+     "tip_step_mm": 1.1308190163248872,
+     "contacts": {
+      "spear_body": 15,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 15
+      }
+     },
+     "head_clearance": {
+      "face_mm": 283.7,
+      "helmet_mm": 242.6,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    },
+    {
+     "tick": 17.0,
+     "right_wrist_swing_deg": 2.6703100538972637,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998253509402276,
+      0.9998605083674194
+     ],
+     "ankle_drift_mm": 0.32046440485398753,
+     "tip_world_m": [
+      -0.3645988702774048,
+      -0.9988079071044922,
+      -0.003135204315185547
+     ],
+     "elbow_world_m": [
+      -0.15173979103565216,
+      0.392493337392807,
+      1.1752077341079712
+     ],
+     "local_step_deg": 0.19152429528229079,
+     "world_arm_step_deg": 0.2028957370774247,
+     "tip_step_mm": 4.589398858184496,
+     "contacts": {
+      "spear_body": 15,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 15
+      }
+     },
+     "head_clearance": {
+      "face_mm": 283.6,
+      "helmet_mm": 242.6,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    },
+    {
+     "tick": 18.0,
+     "right_wrist_swing_deg": 2.393298071729056,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0003515481948853,
+      1.0000141765922308
+     ],
+     "ankle_drift_mm": 0.42405725284699797,
+     "tip_world_m": [
+      -0.3750079274177551,
+      -1.0405081510543823,
+      0.032610535621643066
+     ],
+     "elbow_world_m": [
+      -0.16272395849227905,
+      0.38397735357284546,
+      1.172356367111206
+     ],
+     "local_step_deg": 1.1731383198882386,
+     "world_arm_step_deg": 1.2429502969383093,
+     "tip_step_mm": 27.87709884468119,
+     "contacts": {
+      "spear_body": 13,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {
+       "_Spear|Male_Peasant_Body": 13
+      }
+     },
+     "head_clearance": {
+      "face_mm": 283.1,
+      "helmet_mm": 242.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 0
+    }
+   ]
+  },
+  "high_level": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 5.303616704192336,
+    "max_ankle_drift_mm": 3.9187206213119157,
+    "min_sole_ground_mm": 0.7979667708277703,
+    "max_local_half_tick_step_deg": 8.696270555287663,
+    "max_world_arm_half_tick_step_deg": 9.702853782252909,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 0,
+    "min_face_clearance_mm": 197.1
+   },
+   "contact_rows": []
+  },
+  "high_up": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 7.146171223377289,
+    "max_ankle_drift_mm": 3.9186292098806907,
+    "min_sole_ground_mm": 0.7980748042464257,
+    "max_local_half_tick_step_deg": 8.018069194774165,
+    "max_world_arm_half_tick_step_deg": 10.147005105745007,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 0,
+    "min_face_clearance_mm": 192.5
+   },
+   "contact_rows": []
+  },
+  "high_down": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 7.216948631764723,
+    "max_ankle_drift_mm": 3.9187535489000673,
+    "min_sole_ground_mm": 0.7979437205940486,
+    "max_local_half_tick_step_deg": 8.248782161586687,
+    "max_world_arm_half_tick_step_deg": 8.26702657442367,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 0,
+    "min_face_clearance_mm": 168.6
+   },
+   "contact_rows": []
+  },
+  "overhand_level": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 6.034927619946541,
+    "max_ankle_drift_mm": 3.894740583979578,
+    "min_sole_ground_mm": 0.8168383929878474,
+    "max_local_half_tick_step_deg": 15.271787260425903,
+    "max_world_arm_half_tick_step_deg": 15.491019436478751,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 216,
+    "min_face_clearance_mm": 196.0
+   },
+   "contact_rows": [
+    {
+     "tick": 5.0,
+     "right_wrist_swing_deg": 0.32385099157734804,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999080058187247,
+      0.9999869354069234
+     ],
+     "ankle_drift_mm": 0.22721309547088675,
+     "tip_world_m": [
+      -0.0795837938785553,
+      -1.5100337266921997,
+      1.5270934104919434
+     ],
+     "elbow_world_m": [
+      -0.06937960535287857,
+      0.2701701521873474,
+      1.046006679534912
+     ],
+     "local_step_deg": 13.165849586210486,
+     "world_arm_step_deg": 11.677082524480488,
+     "tip_step_mm": 71.04708727260001,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 265.5,
+      "helmet_mm": 227.6,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 86
+    },
+    {
+     "tick": 6.0,
+     "right_wrist_swing_deg": 0.5868397149254463,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.000042349100113,
+      1.0000511966645718
+     ],
+     "ankle_drift_mm": 0.2822279993055236,
+     "tip_world_m": [
+      -0.09705889225006104,
+      -1.559007167816162,
+      1.3485262393951416
+     ],
+     "elbow_world_m": [
+      -0.038853347301483154,
+      0.2612910270690918,
+      1.0390874147415161
+     ],
+     "local_step_deg": 10.055803352809223,
+     "world_arm_step_deg": 8.89144899842726,
+     "tip_step_mm": 105.47951774687978,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 272.9,
+      "helmet_mm": 232.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 197
+    },
+    {
+     "tick": 7.0,
+     "right_wrist_swing_deg": 1.0505186326759863,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0001541078090668,
+      1.0000407192856073
+     ],
+     "ankle_drift_mm": 0.3104806017866516,
+     "tip_world_m": [
+      -0.1368250846862793,
+      -1.5811634063720703,
+      1.225185751914978
+     ],
+     "elbow_world_m": [
+      -0.025058113038539886,
+      0.254695326089859,
+      1.0359487533569336
+     ],
+     "local_step_deg": 5.122632586542847,
+     "world_arm_step_deg": 4.515276050939897,
+     "tip_step_mm": 68.71892138100583,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 276.6,
+      "helmet_mm": 235.5,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 213
+    },
+    {
+     "tick": 8.0,
+     "right_wrist_swing_deg": 1.1364135975741858,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999864697456361,
+      0.9998749438673259
+     ],
+     "ankle_drift_mm": 0.3158450126647949,
+     "tip_world_m": [
+      -0.1464741826057434,
+      -1.5843641757965088,
+      1.2005364894866943
+     ],
+     "elbow_world_m": [
+      -0.02267078310251236,
+      0.253349632024765,
+      1.0354031324386597
+     ],
+     "local_step_deg": 0.9401621393757401,
+     "world_arm_step_deg": 0.8277273658958927,
+     "tip_step_mm": 13.426831613681607,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 277.2,
+      "helmet_mm": 236.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 214
+    },
+    {
+     "tick": 9.0,
+     "right_wrist_swing_deg": 1.033240281788264,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9997301232069732,
+      0.9999289605766536
+     ],
+     "ankle_drift_mm": 0.3378987407601263,
+     "tip_world_m": [
+      -0.16407281160354614,
+      -1.5810481309890747,
+      1.196745753288269
+     ],
+     "elbow_world_m": [
+      -0.027683064341545105,
+      0.2554544508457184,
+      1.0321000814437866
+     ],
+     "local_step_deg": 1.0905464132139513,
+     "world_arm_step_deg": 1.1069564095556612,
+     "tip_step_mm": 9.107368139497419,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 277.9,
+      "helmet_mm": 236.5,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 214
+    },
+    {
+     "tick": 10.0,
+     "right_wrist_swing_deg": 0.487786550673776,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9996248837560416,
+      1.0002223271876574
+     ],
+     "ankle_drift_mm": 0.459343236775289,
+     "tip_world_m": [
+      -0.25412511825561523,
+      -1.5601074695587158,
+      1.18726646900177
+     ],
+     "elbow_world_m": [
+      -0.055657483637332916,
+      0.26835164427757263,
+      1.018451452255249
+     ],
+     "local_step_deg": 5.942021347791517,
+     "world_arm_step_deg": 6.030554833446902,
+     "tip_step_mm": 45.09868731876219,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 281.3,
+      "helmet_mm": 239.2,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 146
+    },
+    {
+     "tick": 45.0,
+     "right_wrist_swing_deg": 2.0147192556120554,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0002472400665283,
+      0.9999431632459165
+     ],
+     "ankle_drift_mm": 0.9180605461111395,
+     "tip_world_m": [
+      -0.06999403238296509,
+      -1.6184186935424805,
+      0.8793967366218567
+     ],
+     "elbow_world_m": [
+      -0.12498444318771362,
+      0.22866538166999817,
+      1.0072994232177734
+     ],
+     "local_step_deg": 6.458469433656801,
+     "world_arm_step_deg": 7.612926423210277,
+     "tip_step_mm": 73.16041027506208,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 264.5,
+      "helmet_mm": 226.3,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 74
+    },
+    {
+     "tick": 46.0,
+     "right_wrist_swing_deg": 1.640875468137166,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000586472451687,
+      0.9998216256499292
+     ],
+     "ankle_drift_mm": 0.6561577497759538,
+     "tip_world_m": [
+      -0.08217397332191467,
+      -1.6093075275421143,
+      1.0097330808639526
+     ],
+     "elbow_world_m": [
+      -0.07982498407363892,
+      0.24171514809131622,
+      1.0133728981018066
+     ],
+     "local_step_deg": 5.189108163146655,
+     "world_arm_step_deg": 6.1158840229177445,
+     "tip_step_mm": 67.79358434467605,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 270.0,
+      "helmet_mm": 230.5,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 179
+    },
+    {
+     "tick": 47.0,
+     "right_wrist_swing_deg": 1.372851374586461,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999752938747407,
+      1.000270988792181
+     ],
+     "ankle_drift_mm": 0.4736781235148174,
+     "tip_world_m": [
+      -0.10913810133934021,
+      -1.5984721183776855,
+      1.109613299369812
+     ],
+     "elbow_world_m": [
+      -0.048769161105155945,
+      0.24861469864845276,
+      1.0230975151062012
+     ],
+     "local_step_deg": 3.7140115665420566,
+     "world_arm_step_deg": 4.376917506227575,
+     "tip_step_mm": 53.054642567331975,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 273.9,
+      "helmet_mm": 233.4,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 211
+    },
+    {
+     "tick": 48.0,
+     "right_wrist_swing_deg": 1.214325672158227,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998691231012345,
+      1.000216506421566
+     ],
+     "ankle_drift_mm": 0.3671944238140872,
+     "tip_world_m": [
+      -0.13279440999031067,
+      -1.589538812637329,
+      1.1705468893051147
+     ],
+     "elbow_world_m": [
+      -0.031065672636032104,
+      0.2519207000732422,
+      1.0309842824935913
+     ],
+     "local_step_deg": 2.2195035183988625,
+     "world_arm_step_deg": 2.6155117766270006,
+     "tip_step_mm": 33.335923922624545,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 276.1,
+      "helmet_mm": 235.2,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 215
+    },
+    {
+     "tick": 49.0,
+     "right_wrist_swing_deg": 1.1466981549169324,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999042805284263,
+      0.9998516608029605
+     ],
+     "ankle_drift_mm": 0.3229677883408496,
+     "tip_world_m": [
+      -0.1445026695728302,
+      -1.58511221408844,
+      1.1963928937911987
+     ],
+     "elbow_world_m": [
+      -0.02381853014230728,
+      0.25315919518470764,
+      1.0347713232040405
+     ],
+     "local_step_deg": 0.9384985148737055,
+     "world_arm_step_deg": 1.1059151799445355,
+     "tip_step_mm": 14.4187147567672,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 277.1,
+      "helmet_mm": 235.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 216
+    },
+    {
+     "tick": 50.0,
+     "right_wrist_swing_deg": 1.1364135975741858,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999864697456361,
+      0.9998749438673259
+     ],
+     "ankle_drift_mm": 0.3158450126647949,
+     "tip_world_m": [
+      -0.1464741826057434,
+      -1.5843641757965088,
+      1.2005364894866943
+     ],
+     "elbow_world_m": [
+      -0.02267078310251236,
+      0.253349632024765,
+      1.0354031324386597
+     ],
+     "local_step_deg": 0.15048620221778972,
+     "world_arm_step_deg": 0.17733336694528531,
+     "tip_step_mm": 2.3260936706961632,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 277.2,
+      "helmet_mm": 236.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 214
+    },
+    {
+     "tick": 51.0,
+     "right_wrist_swing_deg": 1.090009292353119,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0001638866961002,
+      0.9999080058187247
+     ],
+     "ankle_drift_mm": 0.31301379203796387,
+     "tip_world_m": [
+      -0.14123845100402832,
+      -1.5826998949050903,
+      1.2137534618377686
+     ],
+     "elbow_world_m": [
+      -0.023938171565532684,
+      0.2540721893310547,
+      1.035692811012268
+     ],
+     "local_step_deg": 0.5013520114679774,
+     "world_arm_step_deg": 0.4414123294702038,
+     "tip_step_mm": 7.130058287300937,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 276.9,
+      "helmet_mm": 235.7,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 208
+    },
+    {
+     "tick": 52.0,
+     "right_wrist_swing_deg": 0.8280292758876406,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.999970404431224,
+      1.0001417677849531
+     ],
+     "ankle_drift_mm": 0.2968311328515709,
+     "tip_world_m": [
+      -0.11507949233055115,
+      -1.5713838338851929,
+      1.28663170337677
+     ],
+     "elbow_world_m": [
+      -0.03149929642677307,
+      0.25801217555999756,
+      1.037416934967041
+     ],
+     "local_step_deg": 2.8909629949910953,
+     "world_arm_step_deg": 2.5491040664217697,
+     "tip_step_mm": 38.216528565118935,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 274.8,
+      "helmet_mm": 234.3,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 204
+    },
+    {
+     "tick": 53.0,
+     "right_wrist_swing_deg": 0.2741122200199929,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000016037374735,
+      0.9995405990630389
+     ],
+     "ankle_drift_mm": 0.26354193898073947,
+     "tip_world_m": [
+      -0.08228996396064758,
+      -1.541486144065857,
+      1.4207537174224854
+     ],
+     "elbow_world_m": [
+      -0.048962198197841644,
+      0.2650163173675537,
+      1.0413790941238403
+     ],
+     "local_step_deg": 6.1591088979960915,
+     "world_arm_step_deg": 5.445991217873167,
+     "tip_step_mm": 66.30705569092359,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 270.4,
+      "helmet_mm": 231.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 168
+    },
+    {
+     "tick": 54.0,
+     "right_wrist_swing_deg": 0.5496506689160492,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998151063919068,
+      0.999957598745823
+     ],
+     "ankle_drift_mm": 0.213772102631598,
+     "tip_world_m": [
+      -0.08603015542030334,
+      -1.5003525018692017,
+      1.5561870336532593
+     ],
+     "elbow_world_m": [
+      -0.07748483866453171,
+      0.2714381217956543,
+      1.0478477478027344
+     ],
+     "local_step_deg": 9.040696605085865,
+     "world_arm_step_deg": 8.016407674783625,
+     "tip_step_mm": 61.45918479251912,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 263.7,
+      "helmet_mm": 226.2,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 26
+    }
+   ]
+  },
+  "overhand_up": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 6.1463941727670335,
+    "max_ankle_drift_mm": 3.894382642906457,
+    "min_sole_ground_mm": 0.8168761115521194,
+    "max_local_half_tick_step_deg": 15.210272537164926,
+    "max_world_arm_half_tick_step_deg": 15.463533891423868,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 207,
+    "min_face_clearance_mm": 172.0
+   },
+   "contact_rows": [
+    {
+     "tick": 5.0,
+     "right_wrist_swing_deg": 1.7341054158737246,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998586457222701,
+      1.0001415349543095
+     ],
+     "ankle_drift_mm": 0.22685531129413328,
+     "tip_world_m": [
+      -0.044160664081573486,
+      -1.3731180429458618,
+      1.8410191535949707
+     ],
+     "elbow_world_m": [
+      -0.08168361335992813,
+      0.2770034670829773,
+      1.002419114112854
+     ],
+     "local_step_deg": 12.950027549159115,
+     "world_arm_step_deg": 11.59695160014359,
+     "tip_step_mm": 73.34091049871262,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 247.6,
+      "helmet_mm": 211.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 57
+    },
+    {
+     "tick": 6.0,
+     "right_wrist_swing_deg": 3.133210756969245,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998579472303392,
+      0.9998535234481097
+     ],
+     "ankle_drift_mm": 0.2822279934048527,
+     "tip_world_m": [
+      -0.04482308030128479,
+      -1.4529286623001099,
+      1.6803855895996094
+     ],
+     "elbow_world_m": [
+      -0.05131647735834122,
+      0.27325594425201416,
+      0.9978845119476318
+     ],
+     "local_step_deg": 9.890965477330267,
+     "world_arm_step_deg": 8.81194057224095,
+     "tip_step_mm": 100.75957094478873,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 256.3,
+      "helmet_mm": 218.3,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 175
+    },
+    {
+     "tick": 7.0,
+     "right_wrist_swing_deg": 3.845696604153836,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000979956239462,
+      0.9998972956091167
+     ],
+     "ankle_drift_mm": 0.3104209989315032,
+     "tip_world_m": [
+      -0.07310417294502258,
+      -1.49853515625,
+      1.5685155391693115
+     ],
+     "elbow_world_m": [
+      -0.03704698383808136,
+      0.26944708824157715,
+      0.9961633086204529
+     ],
+     "local_step_deg": 5.038662185416847,
+     "world_arm_step_deg": 4.467961603416833,
+     "tip_step_mm": 64.71430783466657,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 260.7,
+      "helmet_mm": 221.5,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 197
+    },
+    {
+     "tick": 8.0,
+     "right_wrist_swing_deg": 3.9765976064839537,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998355954885484,
+      0.9997985754162074
+     ],
+     "ankle_drift_mm": 0.3157257991555458,
+     "tip_world_m": [
+      -0.0804605484008789,
+      -1.5066522359848022,
+      1.5459890365600586
+     ],
+     "elbow_world_m": [
+      -0.03453034907579422,
+      0.26862019300460815,
+      0.9958906769752502
+     ],
+     "local_step_deg": 0.9247480408906565,
+     "world_arm_step_deg": 0.8185344914106246,
+     "tip_step_mm": 12.610068016926702,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 261.5,
+      "helmet_mm": 222.1,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 203
+    },
+    {
+     "tick": 9.0,
+     "right_wrist_swing_deg": 3.8146299156008565,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.999788098037243,
+      1.0000803004950285
+     ],
+     "ankle_drift_mm": 0.3375709178542019,
+     "tip_world_m": [
+      -0.09883391857147217,
+      -1.5053398609161377,
+      1.539039969444275
+     ],
+     "elbow_world_m": [
+      -0.039604440331459045,
+      0.2700646221637726,
+      0.9925220012664795
+     ],
+     "local_step_deg": 1.0861527030724263,
+     "world_arm_step_deg": 1.1052252033235674,
+     "tip_step_mm": 9.801988428433143,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 262.5,
+      "helmet_mm": 223.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 194
+    },
+    {
+     "tick": 10.0,
+     "right_wrist_swing_deg": 2.9340087167126465,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9997538719326259,
+      0.999981813132763
+     ],
+     "ankle_drift_mm": 0.4594326176360193,
+     "tip_world_m": [
+      -0.19554057717323303,
+      -1.4921276569366455,
+      1.513183355331421
+     ],
+     "elbow_world_m": [
+      -0.06774009764194489,
+      0.2799934148788452,
+      0.9781688451766968
+     ],
+     "local_step_deg": 5.918085204294214,
+     "world_arm_step_deg": 6.020848054972155,
+     "tip_step_mm": 49.23641132114916,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 267.7,
+      "helmet_mm": 228.2,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 115
+    },
+    {
+     "tick": 45.0,
+     "right_wrist_swing_deg": 3.959038043901497,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000965986400843,
+      1.0000796020030975
+     ],
+     "ankle_drift_mm": 0.9177625349859347,
+     "tip_world_m": [
+      -0.007044196128845215,
+      -1.6059072017669678,
+      1.2117626667022705
+     ],
+     "elbow_world_m": [
+      -0.13317613303661346,
+      0.23318132758140564,
+      0.9718520641326904
+     ],
+     "local_step_deg": 6.222839901247889,
+     "world_arm_step_deg": 7.281908578318795,
+     "tip_step_mm": 78.81988189695427,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 248.2,
+      "helmet_mm": 214.2,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 48
+    },
+    {
+     "tick": 46.0,
+     "right_wrist_swing_deg": 3.9582474495050683,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999797176569701,
+      0.9999557361006738
+     ],
+     "ankle_drift_mm": 0.6558597297764224,
+     "tip_world_m": [
+      -0.01610279083251953,
+      -1.5704362392425537,
+      1.34800124168396
+     ],
+     "elbow_world_m": [
+      -0.0899641215801239,
+      0.24957390129566193,
+      0.9764130115509033
+     ],
+     "local_step_deg": 4.9997901374027185,
+     "world_arm_step_deg": 5.848107796280362,
+     "tip_step_mm": 72.85223267364596,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 254.0,
+      "helmet_mm": 217.6,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 151
+    },
+    {
+     "tick": 47.0,
+     "right_wrist_swing_deg": 3.964965794327422,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9997201114892961,
+      1.000042349100113
+     ],
+     "ankle_drift_mm": 0.4737377316734569,
+     "tip_world_m": [
+      -0.04243570566177368,
+      -1.5393331050872803,
+      1.4519836902618408
+     ],
+     "elbow_world_m": [
+      -0.05997779965400696,
+      0.2600131034851074,
+      0.9848675727844238
+     ],
+     "local_step_deg": 3.5785112348054646,
+     "world_arm_step_deg": 4.184340569160358,
+     "tip_step_mm": 56.95174662509229,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 258.0,
+      "helmet_mm": 220.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 183
+    },
+    {
+     "tick": 48.0,
+     "right_wrist_swing_deg": 3.972067483516943,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999934546649457,
+      1.000150615349412
+     ],
+     "ankle_drift_mm": 0.3670454028293311,
+     "tip_world_m": [
+      -0.0664195716381073,
+      -1.5179697275161743,
+      1.5150688886642456
+     ],
+     "elbow_world_m": [
+      -0.042745716869831085,
+      0.2658470869064331,
+      0.9919103980064392
+     ],
+     "local_step_deg": 2.13852734421101,
+     "world_arm_step_deg": 2.500062323379393,
+     "tip_step_mm": 35.76780034845683,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 260.3,
+      "helmet_mm": 221.4,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 206
+    },
+    {
+     "tick": 49.0,
+     "right_wrist_swing_deg": 3.9758100002952865,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998376909643413,
+      0.9999562017619611
+     ],
+     "ankle_drift_mm": 0.3226697723615782,
+     "tip_world_m": [
+      -0.07843124866485596,
+      -1.5082502365112305,
+      1.5417230129241943
+     ],
+     "elbow_world_m": [
+      -0.03565535694360733,
+      0.2682401239871979,
+      0.9953204989433289
+     ],
+     "local_step_deg": 0.9042585825985687,
+     "world_arm_step_deg": 1.0570237671958564,
+     "tip_step_mm": 15.468515920365585,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 261.3,
+      "helmet_mm": 222.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 207
+    },
+    {
+     "tick": 50.0,
+     "right_wrist_swing_deg": 3.9765976064839537,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998355954885484,
+      0.9997985754162074
+     ],
+     "ankle_drift_mm": 0.3157257991555458,
+     "tip_world_m": [
+      -0.0804605484008789,
+      -1.5066522359848022,
+      1.5459890365600586
+     ],
+     "elbow_world_m": [
+      -0.03453034907579422,
+      0.26862019300460815,
+      0.9958906769752502
+     ],
+     "local_step_deg": 0.14499539973012332,
+     "world_arm_step_deg": 0.16948910454417512,
+     "tip_step_mm": 2.4953186225463417,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 261.5,
+      "helmet_mm": 222.1,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 203
+    },
+    {
+     "tick": 51.0,
+     "right_wrist_swing_deg": 3.9070889057348497,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.999855386093259,
+      1.0000111497938633
+     ],
+     "ankle_drift_mm": 0.3127455938559877,
+     "tip_world_m": [
+      -0.07645472884178162,
+      -1.5023423433303833,
+      1.5580754280090332
+     ],
+     "elbow_world_m": [
+      -0.035868220031261444,
+      0.2690659761428833,
+      0.9960343241691589
+     ],
+     "local_step_deg": 0.4931300749414754,
+     "world_arm_step_deg": 0.4365456036016962,
+     "tip_step_mm": 6.696912200725822,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 261.0,
+      "helmet_mm": 221.8,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 202
+    },
+    {
+     "tick": 52.0,
+     "right_wrist_swing_deg": 3.5046831881416707,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000716857612133,
+      1.0001426991075277
+     ],
+     "ankle_drift_mm": 0.2966523129303627,
+     "tip_world_m": [
+      -0.05708172917366028,
+      -1.476837396621704,
+      1.6244113445281982
+     ],
+     "elbow_world_m": [
+      -0.0437634140253067,
+      0.27142030000686646,
+      0.99693763256073
+     ],
+     "local_step_deg": 2.8435664348003806,
+     "world_arm_step_deg": 2.5226814579770798,
+     "tip_step_mm": 36.01393139989679,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 258.6,
+      "helmet_mm": 220.0,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 194
+    },
+    {
+     "tick": 53.0,
+     "right_wrist_swing_deg": 2.6479384096011214,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000055618584156,
+      0.9998584128916265
+     ],
+     "ankle_drift_mm": 0.2630651149093945,
+     "tip_world_m": [
+      -0.036773622035980225,
+      -1.4225239753723145,
+      1.745388388633728
+     ],
+     "elbow_world_m": [
+      -0.061529867351055145,
+      0.275138795375824,
+      0.999284565448761
+     ],
+     "local_step_deg": 6.05814823835381,
+     "world_arm_step_deg": 5.396451358672547,
+     "tip_step_mm": 63.22727593218708,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 253.3,
+      "helmet_mm": 216.1,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 136
+    },
+    {
+     "tick": 54.0,
+     "right_wrist_swing_deg": 1.3898500078833302,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9997184816747905,
+      1.0001108013093472
+     ],
+     "ankle_drift_mm": 0.21341443269916327,
+     "tip_world_m": [
+      -0.05359601974487305,
+      -1.3586993217468262,
+      1.867444634437561
+     ],
+     "elbow_world_m": [
+      -0.0895407497882843,
+      0.2771085500717163,
+      1.003766655921936
+     ],
+     "local_step_deg": 8.892498080610558,
+     "world_arm_step_deg": 7.952756537519462,
+     "tip_step_mm": 61.27613739117433,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 245.4,
+      "helmet_mm": 210.4,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 18
+    }
+   ]
+  },
+  "overhand_down": {
+   "summary": {
+    "samples": 133,
+    "contact_samples": 67,
+    "loop_orientation_deg": 2.4148365394514667e-06,
+    "max_right_wrist_swing_deg": 4.867786602122054,
+    "max_ankle_drift_mm": 3.8948610959720136,
+    "min_sole_ground_mm": 0.816809754818678,
+    "max_local_half_tick_step_deg": 15.067648708929282,
+    "max_world_arm_half_tick_step_deg": 15.27461394520169,
+    "max_prop_contacts": {
+     "spear_body": 0,
+     "spear_shield": 0,
+     "shield_body": 0
+    },
+    "max_forearm_cuirass_pairs": 214,
+    "min_face_clearance_mm": 192.3
+   },
+   "contact_rows": [
+    {
+     "tick": 5.0,
+     "right_wrist_swing_deg": 0.8613861055249846,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0004791393876076,
+      1.0002840273082256
+     ],
+     "ankle_drift_mm": 0.22694470895330637,
+     "tip_world_m": [
+      -0.10125815868377686,
+      -1.5774197578430176,
+      1.1822013854980469
+     ],
+     "elbow_world_m": [
+      -0.06502057611942291,
+      0.2627600133419037,
+      1.093079924583435
+     ],
+     "local_step_deg": 13.159499638956474,
+     "world_arm_step_deg": 11.663308693059928,
+     "tip_step_mm": 66.49680692724544,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 243.7,
+      "helmet_mm": 221.4,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 56
+    },
+    {
+     "tick": 6.0,
+     "right_wrist_swing_deg": 0.5787820126955353,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000258181244135,
+      1.0000628381967545
+     ],
+     "ankle_drift_mm": 0.2822578429275787,
+     "tip_world_m": [
+      -0.12401261925697327,
+      -1.5886059999465942,
+      1.0009499788284302
+     ],
+     "elbow_world_m": [
+      -0.03459789603948593,
+      0.2530471980571747,
+      1.0822018384933472
+     ],
+     "local_step_deg": 10.050957413471798,
+     "world_arm_step_deg": 8.870519501010724,
+     "tip_step_mm": 104.589682346021,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 251.2,
+      "helmet_mm": 226.1,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 181
+    },
+    {
+     "tick": 7.0,
+     "right_wrist_swing_deg": 0.8079353395971391,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.000118950381875,
+      1.0000679604709148
+     ],
+     "ankle_drift_mm": 0.3105104016055185,
+     "tip_world_m": [
+      -0.16720746457576752,
+      -1.5844249725341797,
+      0.8765811920166016
+     ],
+     "elbow_world_m": [
+      -0.021072477102279663,
+      0.24597160518169403,
+      1.0766687393188477
+     ],
+     "local_step_deg": 5.120162238176395,
+     "world_arm_step_deg": 4.512344852020503,
+     "tip_step_mm": 68.98427668416096,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 255.0,
+      "helmet_mm": 228.4,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 205
+    },
+    {
+     "tick": 8.0,
+     "right_wrist_swing_deg": 0.8650130426959672,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9995832070708276,
+      0.9996805302798749
+     ],
+     "ankle_drift_mm": 0.3160536995281346,
+     "tip_world_m": [
+      -0.1775422841310501,
+      -1.5823378562927246,
+      0.8519116044044495
+     ],
+     "elbow_world_m": [
+      -0.018750891089439392,
+      0.2445354163646698,
+      1.0756597518920898
+     ],
+     "local_step_deg": 0.9397101139387711,
+     "world_arm_step_deg": 0.8276544601728932,
+     "tip_step_mm": 13.514001949627188,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 255.7,
+      "helmet_mm": 228.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 209
+    },
+    {
+     "tick": 9.0,
+     "right_wrist_swing_deg": 0.8270834547701525,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998274464160205,
+      0.9996770378202201
+     ],
+     "ankle_drift_mm": 0.3381670299417359,
+     "tip_world_m": [
+      -0.194021075963974,
+      -1.578912377357483,
+      0.8508589863777161
+     ],
+     "elbow_world_m": [
+      -0.023699596524238586,
+      0.2468767762184143,
+      1.0726686716079712
+     ],
+     "local_step_deg": 1.0759690981337815,
+     "world_arm_step_deg": 1.0913262217455217,
+     "tip_step_mm": 8.383706234807839,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 256.4,
+      "helmet_mm": 229.3,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 206
+    },
+    {
+     "tick": 10.0,
+     "right_wrist_swing_deg": 0.7548473741080977,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999685417860747,
+      0.9998949673026801
+     ],
+     "ankle_drift_mm": 0.459730636985806,
+     "tip_world_m": [
+      -0.2765924334526062,
+      -1.5599420070648193,
+      0.854872465133667
+     ],
+     "elbow_world_m": [
+      -0.051530249416828156,
+      0.26023703813552856,
+      1.0607696771621704
+     ],
+     "local_step_deg": 5.862594465403498,
+     "world_arm_step_deg": 5.945579941510595,
+     "tip_step_mm": 40.9705566011206,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 259.9,
+      "helmet_mm": 231.4,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 167
+    },
+    {
+     "tick": 45.0,
+     "right_wrist_swing_deg": 1.359099429022875,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999385066330434,
+      0.9998730812221767
+     ],
+     "ankle_drift_mm": 0.91820957501265,
+     "tip_world_m": [
+      -0.086154043674469,
+      -1.5558018684387207,
+      0.5449748039245605
+     ],
+     "elbow_world_m": [
+      -0.12330060452222824,
+      0.22427724301815033,
+      1.0472391843795776
+     ],
+     "local_step_deg": 6.591919502597632,
+     "world_arm_step_deg": 7.792940697844547,
+     "tip_step_mm": 70.67160023596009,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 245.5,
+      "helmet_mm": 220.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 42
+    },
+    {
+     "tick": 46.0,
+     "right_wrist_swing_deg": 1.1028586924509114,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999641180038453,
+      1.0001750625669956
+     ],
+     "ankle_drift_mm": 0.6558895139859855,
+     "tip_world_m": [
+      -0.10466033220291138,
+      -1.571474313735962,
+      0.6695606708526611
+     ],
+     "elbow_world_m": [
+      -0.07701434195041656,
+      0.2367970496416092,
+      1.053816318511963
+     ],
+     "local_step_deg": 5.296329874968293,
+     "world_arm_step_deg": 6.261551651811906,
+     "tip_step_mm": 65.60565499357793,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 249.9,
+      "helmet_mm": 224.2,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 165
+    },
+    {
+     "tick": 47.0,
+     "right_wrist_swing_deg": 0.9569447208816942,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998616725206376,
+      1.000199742615223
+     ],
+     "ankle_drift_mm": 0.4737973206166067,
+     "tip_world_m": [
+      -0.1362052857875824,
+      -1.579438328742981,
+      0.764943540096283
+     ],
+     "elbow_world_m": [
+      -0.045292794704437256,
+      0.24207653105258942,
+      1.0635472536087036
+     ],
+     "local_step_deg": 3.790753327302727,
+     "world_arm_step_deg": 4.481724841381038,
+     "tip_step_mm": 51.41985385776847,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 253.0,
+      "helmet_mm": 226.7,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 207
+    },
+    {
+     "tick": 48.0,
+     "right_wrist_swing_deg": 0.8891078690145094,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9999042805284263,
+      1.0001173205673695
+     ],
+     "ankle_drift_mm": 0.3673136476087272,
+     "tip_world_m": [
+      -0.1625596284866333,
+      -1.5819121599197388,
+      0.8232030272483826
+     ],
+     "elbow_world_m": [
+      -0.027273833751678467,
+      0.2439393699169159,
+      1.0713225603103638
+     ],
+     "local_step_deg": 2.2653664132201623,
+     "world_arm_step_deg": 2.678345505444381,
+     "tip_step_mm": 32.342456928724005,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 254.8,
+      "helmet_mm": 228.1,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 214
+    },
+    {
+     "tick": 49.0,
+     "right_wrist_swing_deg": 0.86772329377514,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9998402521014215,
+      0.9999075401574374
+     ],
+     "ankle_drift_mm": 0.3229380217743469,
+     "tip_world_m": [
+      -0.17539159953594208,
+      -1.5823121070861816,
+      0.8479433059692383
+     ],
+     "elbow_world_m": [
+      -0.0199151411652565,
+      0.24446481466293335,
+      1.0750401020050049
+     ],
+     "local_step_deg": 0.9578891343253473,
+     "world_arm_step_deg": 1.132523765194727,
+     "tip_step_mm": 13.996247128006425,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 255.6,
+      "helmet_mm": 228.8,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 210
+    },
+    {
+     "tick": 50.0,
+     "right_wrist_swing_deg": 0.8650130426959672,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9995832070708276,
+      0.9996805302798749
+     ],
+     "ankle_drift_mm": 0.3160536995281346,
+     "tip_world_m": [
+      -0.1775422841310501,
+      -1.5823378562927246,
+      0.8519116044044495
+     ],
+     "elbow_world_m": [
+      -0.018750891089439392,
+      0.2445354163646698,
+      1.0756597518920898
+     ],
+     "local_step_deg": 0.15359577742443173,
+     "world_arm_step_deg": 0.18160086221538,
+     "tip_step_mm": 2.258013490864547,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 255.7,
+      "helmet_mm": 228.9,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 209
+    },
+    {
+     "tick": 51.0,
+     "right_wrist_swing_deg": 0.8346197147456154,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0003655180335045,
+      1.0001415349543095
+     ],
+     "ankle_drift_mm": 0.3128647875231682,
+     "tip_world_m": [
+      -0.17193886637687683,
+      -1.5835102796554565,
+      0.8651313185691833
+     ],
+     "elbow_world_m": [
+      -0.01998256891965866,
+      0.2453063428401947,
+      1.076197624206543
+     ],
+     "local_step_deg": 0.5011068802622796,
+     "world_arm_step_deg": 0.4413828352610539,
+     "tip_step_mm": 7.17517794073768,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 255.4,
+      "helmet_mm": 228.6,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 205
+    },
+    {
+     "tick": 52.0,
+     "right_wrist_swing_deg": 0.6749238621743406,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.000090777873993,
+      0.9998497981578113
+     ],
+     "ankle_drift_mm": 0.2971589983723077,
+     "tip_world_m": [
+      -0.14375433325767517,
+      -1.5877914428710938,
+      0.9383629560470581
+     ],
+     "elbow_world_m": [
+      -0.027365870773792267,
+      0.24952149391174316,
+      1.0793113708496094
+     ],
+     "local_step_deg": 2.889567175669881,
+     "world_arm_step_deg": 2.547131710109416,
+     "tip_step_mm": 38.339007720914644,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 253.2,
+      "helmet_mm": 227.3,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 199
+    },
+    {
+     "tick": 53.0,
+     "right_wrist_swing_deg": 0.5692372502172657,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      1.0000428147614002,
+      1.000021394342184
+     ],
+     "ankle_drift_mm": 0.26312472166041795,
+     "tip_world_m": [
+      -0.10721251368522644,
+      -1.586421012878418,
+      1.0742995738983154
+     ],
+     "elbow_world_m": [
+      -0.04460778832435608,
+      0.25708115100860596,
+      1.0859856605529785
+     ],
+     "local_step_deg": 6.156133219074576,
+     "world_arm_step_deg": 5.4339920678320075,
+     "tip_step_mm": 65.84169208519754,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 248.6,
+      "helmet_mm": 224.5,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 177
+    },
+    {
+     "tick": 54.0,
+     "right_wrist_swing_deg": 1.0241098129718378,
+     "left_bind_relative_wrist_deg": 0.0,
+     "knuckle_to_shaft_deg": 5.008956321717051e-06,
+     "sole_ground_mm": [
+      0.9995880965143443,
+      0.999853989109397
+     ],
+     "ankle_drift_mm": 0.21392110383304389,
+     "tip_world_m": [
+      -0.10662725567817688,
+      -1.57383131980896,
+      1.211347222328186
+     ],
+     "elbow_world_m": [
+      -0.07318343222141266,
+      0.2642025947570801,
+      1.0957239866256714
+     ],
+     "local_step_deg": 9.036339599807746,
+     "world_arm_step_deg": 8.001175848495736,
+     "tip_step_mm": 58.977555534672035,
+     "contacts": {
+      "spear_body": 0,
+      "spear_shield": 0,
+      "shield_body": 0,
+      "spear_own_arm": 290,
+      "shield_own_arm": 0,
+      "parts": {}
+     },
+     "head_clearance": {
+      "face_mm": 241.9,
+      "helmet_mm": 220.3,
+      "face_cuts": 0,
+      "helmet_cuts": 0
+     },
+     "right_forearm_hand_cuirass_triangle_pairs": 14
+    }
+   ]
+  }
+ }
+}

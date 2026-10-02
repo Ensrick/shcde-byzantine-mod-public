@@ -1,0 +1,20 @@
+{
+ "request": "Pull back more before striking; THREE attack animations total",
+ "allowed": "three single-thrust motion variants, right arm chamber/extension, dependent torso/legs and weapon movement; level/up/down aiming",
+ "protected": "source look/geometry/materials/fingers/rest skeleton/scales and existing actions; all installed art, runtime, audio, climbing and deaths",
+ "inputs": {
+  "art/hoplite/buckle_metal_candidate/hoplite_buckle_metal.blend": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132",
+  "art/hoplite/actions/b3/melee.json": "85e35cdd7c4512739d13c7a7b695bebd4d80968f397bc7252a5fb3549be95ab9",
+  "art/hoplite/actions/b4_melee/melee.json": "a4fc3212992e2c83a80fecec5417d2209593552c7e66cc50d7cddd58ae26ce1a",
+  "art/hoplite/actions/single_thrust_r1/melee.json": "a90742b1a880dc97636191a927f8323533955210a1c0d4b62d0e241aa1daa8de",
+  "art/hoplite/actions/b3/melee_up.json": "af0d0b8d6d855aad17b86d9785e754a2ba0caa1f334dd11908a9b6bc7cf60f4f",
+  "art/hoplite/actions/b4_melee/melee_up.json": "442013afaf80fa2db05e5bc24d7e4ac2df085dd63e85561f8976f9c7dd453aba",
+  "art/hoplite/actions/single_thrust_r1/melee_up.json": "92f202ee3ada81310105991c8e5aae84db107e0aa9e7ebe012182f88c684a05b",
+  "art/hoplite/actions/b3/melee_down.json": "878a682b9895211e84d095bbfb0458e0aa9d05cdbf3c9753dc6126ae19fbe6c1",
+  "art/hoplite/actions/b4_melee/melee_down.json": "ec1886de4b89cd93fff718cb22f7c3a78b2554ece7b9f0a6381a8534fc432eed",
+  "art/hoplite/actions/single_thrust_r1/melee_down.json": "2659af669d78da36b1b0ba33d951af144ca8b35a9a4c81df3c4dc45c657e0b68"
+ },
+ "human_reference": "Quaternius CC0 UAL1 Punch_Cross and UAL2 OverhandThrow beneath original anchors. Generic coordination references, not exact spear capture. B3/B4/R1 are immutable adaptation/preservation inputs, not quality certificates.",
+ "status": "nine candidate actions; human review required before export/install",
+ "native_timing_route": "unimplemented; three variants and hit sound synchronization must be routed after art approval, preserving native damage cadence"
+}
