@@ -1,0 +1,22 @@
+{
+  "source_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+  "candidate_sha256": "8fe41722fc46421a2435f238bbe4230a9fe6cd0574a017e33711f4bf0ccf54cf",
+  "controls": {
+    "case_major_diameter_m": 0.09,
+    "case_minor_diameter_m": 0.058,
+    "case_length_m": 0.42,
+    "mouth_z_local_m": 0.21,
+    "wall_thickness_m": 0.003,
+    "mouth_rest_m": [
+      -0.3,
+      0.16,
+      1.02
+    ],
+    "forward_deg": 25,
+    "in_deg": -20
+  },
+  "changed_meshes": [
+    "Sentinel_Hip_Quiver"
+  ],
+  "saved_actions_changed": []
+}

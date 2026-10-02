@@ -1,0 +1,5 @@
+- Replace the oversized capped cylinder with a thinner, hollow oval leather case.
+- Narrow and recolor the diagonal strap; average complete cross-sections onto the torso/pelvis.
+- Fit three dependent right-arm retrieval/recovery poses; preserve original fingers and other channels.
+- Fresh-reopen preservation, real opening/arrow proof, four-angle review and all 17 level poses checked.
+- Pending author review. Raw strap contacts and inherited string/armor fit remain; no sprites or runtime install.

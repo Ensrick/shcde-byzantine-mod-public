@@ -1,0 +1,267 @@
+{
+  "Hip_Quiver_Strap": {
+    "vertices": 464,
+    "faces": 462,
+    "dimensions_m": [
+      0.3624810576438904,
+      0.5000696182250977,
+      0.6991848349571228
+    ],
+    "parent": "Shared_Humanoid_CC0_Rig",
+    "parent_bone": "",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.0005300282500684261
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "matrix_basis": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "materials": [
+      "Hip_Quiver_Strap"
+    ],
+    "material_regions": {
+      "0": {
+        "faces": 462,
+        "vertices": 464
+      }
+    }
+  },
+  "Sentinel_Hip_Quiver": {
+    "vertices": 462,
+    "faces": 355,
+    "dimensions_m": [
+      0.20000003278255463,
+      0.19999998807907104,
+      0.560249924659729
+    ],
+    "parent": "Shared_Humanoid_CC0_Rig",
+    "parent_bone": "pelvis",
+    "matrix_world": [
+      [
+        0.4383711516857147,
+        0.8900470733642578,
+        -0.12508781254291534,
+        0.01664561778306961
+      ],
+      [
+        -0.8987941741943359,
+        0.43410488963127136,
+        -0.061009399592876434,
+        0.41752928495407104
+      ],
+      [
+        -7.920282740769835e-08,
+        0.13917288184165955,
+        0.9902682304382324,
+        0.7815139293670654
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "matrix_basis": [
+      [
+        1.0,
+        1.567648979516889e-07,
+        2.7854149209360912e-08,
+        -0.34999996423721313
+      ],
+      [
+        1.1023687422151516e-14,
+        -0.1749410629272461,
+        0.9845789074897766,
+        -0.17038270831108093
+      ],
+      [
+        1.592202494293815e-07,
+        -0.9845789074897766,
+        -0.1749410629272461,
+        -0.12593363225460052
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "materials": [
+      "Sentinel_Leather",
+      "Sentinel_Steel",
+      "Sentinel_Bow_Wood",
+      "recurve_bow_arrow_wood",
+      "recurve_bow_arrow_leather",
+      "recurve_bow_arrow_metal",
+      "recurve_bow_feather"
+    ],
+    "material_regions": {
+      "0": {
+        "faces": 14,
+        "vertices": 24
+      },
+      "1": {
+        "faces": 14,
+        "vertices": 24
+      },
+      "2": {
+        "faces": 0,
+        "vertices": 0
+      },
+      "3": {
+        "faces": 72,
+        "vertices": 120
+      },
+      "4": {
+        "faces": 144,
+        "vertices": 192
+      },
+      "5": {
+        "faces": 57,
+        "vertices": 72
+      },
+      "6": {
+        "faces": 54,
+        "vertices": 126
+      }
+    }
+  },
+  "Shared_Humanoid_Rectangular_Buckle": {
+    "vertices": 88,
+    "faces": 86,
+    "dimensions_m": [
+      0.049399957060813904,
+      0.07823522388935089,
+      0.05135554075241089
+    ],
+    "parent": "Shared_Humanoid_CC0_Rig",
+    "parent_bone": "",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.0005300282500684261
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "matrix_basis": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "materials": [
+      "Hoplite_Buckle_Helmet_Matched_Steel"
+    ],
+    "material_regions": {
+      "0": {
+        "faces": 86,
+        "vertices": 88
+      }
+    }
+  },
+  "quiver_arrow_vertex_ids": {
+    "count": 414,
+    "contiguous": true,
+    "model_vertices": 138
+  },
+  "Byzantine_Quilted_Cuirass": {
+    "vertices": 912,
+    "materials": [
+      "armor_leather",
+      "armor_edge"
+    ]
+  },
+  "Male_Peasant_Body": {
+    "vertices": 2932,
+    "materials": [
+      "MI_Peasant",
+      "Byzantine_Brown_Padded_Linen"
+    ]
+  }
+}

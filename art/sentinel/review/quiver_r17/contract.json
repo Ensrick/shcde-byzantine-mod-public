@@ -1,0 +1,48 @@
+{
+  "request": "Refine the Sentinel belt and oversized quiver; make the quiver opening oval.",
+  "baseline": "art/sentinel/shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
+  "baseline_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+  "motion_checkpoint": "art/sentinel/review/shot_r16/frames.json",
+  "allowed": [
+    "Local quiver case and lip geometry/material",
+    "Rigid translation of individual stored arrows to fit the smaller cross-section, preserving their size",
+    "Quiver diagonal strap width, material and torso/pelvis skin weights",
+    "Move the smaller case inward from rest mouth x=-0.35 to -0.30m and fit its lean to 25 degrees forward/-20 degrees inward, retaining mouth y/z and pelvis parenting",
+    "Dependent right-arm retrieval fit in draw phases 1/2 and recovery phase 8; held-arrow rigid position follows the fitted draw hand; withdrawal grip follows actual arrow direction and empty-hand recovery may relax"
+  ],
+  "protected": [
+    "Current body armor, sleeves, pants, helmet and shield geometry/materials",
+    "All seven accepted shield patterns",
+    "Rig rest, saved actions and original fingers",
+    "R16 shooting body/leg/head/left-arm poses; all poses other than the named dependent right retrieval chain",
+    "Held bow/arrow/string geometry and grip sockets; waist belt and buckle",
+    "Shared source helpers and runtime"
+  ],
+  "initial_controls": {
+    "case_major_diameter_m": 0.09,
+    "case_minor_diameter_m": 0.058,
+    "case_length_m": 0.42,
+    "mouth_z_local_m": 0.21,
+    "wall_thickness_m": 0.003,
+    "mouth_rest_m": [
+      -0.3,
+      0.16,
+      1.02
+    ],
+    "forward_deg": 25,
+    "in_deg": -20
+  },
+  "reference": "Existing source as a preservation checkpoint, not a quality example. The author's oval-opening request supplies shape direction; formidabelt's human-authored recurve-bow arrows are preserved at their real prepared size. Narrow procedural rigid-case refinement; not a historical quiver reconstruction or physically simulated leather.",
+  "success": [
+    "Visibly smaller case with a genuinely open oval mouth",
+    "Stored arrows retain individual shape and size",
+    "Rim and bottom are connected to a hollow case",
+    "Belt attachment supports the closer hip quiver without lower strap folding",
+    "Retrieval hand reaches the moved quiver; full-draw/aim/release body poses preserved"
+  ],
+  "scope_amendment_reason": "The thin case at the old wide-cylinder mount floats away from the hip; bring the mount inward and refit only the dependent retrieval hand. The old nearest-coat strap weights follow legs/arms unevenly; use complete cross-sections on the torso and pelvis.",
+  "mount_selection": "The first inward vertical mount worsened the measured retrieval wrist bend (48.7/25.1/58.3 degrees); rejected as a fit trial. Mount probes select x=-0.30, forward 25/inward -20 with 19.1/3.9/12.1 degree retrieval/withdrawal/recovery bends, pending visual and clearance checks. Numerical selection is not author approval.",
+  "review": "Matched before/after, close top and three-quarter opening views, full front/side/back, game-camera proof and full level-shot loop",
+  "belt_interpretation": "Diagonal quiver strap assumed after the optional question remained unanswered; waist belt and accepted buckle protected unless author steers otherwise.",
+  "status": "quiver_and_diagonal_strap_refinement_pending_author_review"
+}

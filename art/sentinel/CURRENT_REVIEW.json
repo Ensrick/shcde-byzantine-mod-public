@@ -1,8 +1,8 @@
 {
   "date": "2026-10-02",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
-  "current_candidate_note": "Unchanged accepted R15 diamond scene used for R16 level-shot draft; all seven shield patterns remain accepted; no permanent default selected.",
+  "current_candidate": "review/quiver_r17/Sentinel_Oval_Quiver_R17.blend",
+  "current_candidate_note": "R17 smaller oval quiver and diagonal strap candidate; local adapter required. Diamond shield used as a sample; all seven pattern approvals retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,13 +12,13 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Preview Sentinel taking an arrow and shooting; research shooting animation requirements",
+  "request": "Refine the Sentinel belt and oversized quiver; make the quiver opening oval.",
   "changed_actions": [],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "shield_patterns_r15/out/red_comparison.png",
+  "preview": "review/quiver_r17/out/before_after.png",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "shield_patterns_r15/diamond_ring/out/red_side.png",
-  "whole_figure": "shield_patterns_r15/diamond_ring/out/red_full.png",
+  "side_preview": "review/quiver_r17/out/after_side_draw_01.png",
+  "whole_figure": "review/quiver_r17/out/after_threequarter_draw_01.png",
   "arm_diagnostic": "source_idle_r6/out/unobstructed_arm.png",
   "motion_reviews": [
     {
@@ -28,9 +28,18 @@
       "unique_phases": 17,
       "known_issue": "Bowstring intersects the current left shoulder/chest/sleeve. Cant and chest-turn probes did not establish a consistent correction; original motion retained as a draft. Arm/body clearance and complete anatomical quality are not certified.",
       "up_down": "old checkpoint exists; current-look review pending"
+    },
+    {
+      "action": "level_shooting_with_smaller_quiver",
+      "review": "review/quiver_r17",
+      "status": "draft_pending_author_review",
+      "scope": "Three dependent right retrieval poses; remaining R16 body/finger/phase channels preserved",
+      "unique_phases": 17,
+      "known_issue": "Inherited R16 string/armor contact unresolved; full drawing/release body poses are unchanged.",
+      "up_down": "Current-look review pending; R17 does not establish shooting approval"
     }
   ],
-  "status": "level_shooting_draft_pending_author_review",
+  "status": "quiver_and_diagonal_strap_refinement_pending_author_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -77,7 +86,7 @@
     "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
     "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
   },
-  "preserved": "All R3 source clips; geometry, materials and rest rig; original fingers; rigid Faolan helmet and bow grip. R6 uses Quaternius A_TPose body/legs plus original Idle_Loop arms, with hand-only anatomical rest mapping and whole-root floor offset. No R5 body/leg/arm solving. Quiver and strap fitted behind arm. Local render adapter required; shared runtime untouched.",
+  "preserved": "R17 fresh-reopen preservation: all non-quiver clean geometry/materials/UVs/weights, rig rest and saved actions; all seven accepted shield patterns. R16 original fingers, body/legs/head/left-arm and all poses except right upperarm/lowerarm/hand in draw 1/2 and release 8. Waist belt/buckle and borrowed arrow shape/UVs retained. Local review adapter required.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-02",
@@ -87,12 +96,12 @@
     "scope": "R15 twelve-diamond paint size, shape, color and placement",
     "status": "Accepted. Other six current designs remain accepted; no general animation or whole-unit fit reapproval."
   },
-  "timing": "Static source reset study, no new loop; game timing unverified",
-  "remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
+  "timing": "R17 level-shot preview retains R16 Archer-table cadence, 129 frames at 40 fps. Other animations not reviewed here.",
+  "remaining_fit": "Raw strap/body contacts require review; inherited R16 string/armor intersections remain. Case/body/shield clear at 17 sampled level phases except mounted strap connection. No continuous or other-action certification.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
-  "before_after": "shield_patterns_r15/out/red_comparison.png",
+  "before_after": "review/quiver_r17/out/before_after.png",
   "rejected_diamond_layout": {
     "date": "2026-10-02",
     "candidate": "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend",
@@ -101,9 +110,55 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/shot_r16",
-  "animation_preview": "review/shot_r16/sentinel_shoot_close_r16.gif",
-  "animation_game_preview": "review/shot_r16/sentinel_shoot_game_r16.gif",
+  "active_review": "review/quiver_r17",
+  "animation_preview": "review/quiver_r17/sentinel_quiver_shoot_close_r17.gif",
+  "animation_game_preview": "review/quiver_r17/sentinel_quiver_shoot_game_r17.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
-  "shooting_timing": "129 update frames at 40 fps from the local Archer tables; 3.225-second level MP4. No new live-game timing confirmation."
+  "shooting_timing": "129 update frames at 40 fps from the local Archer tables; 3.225-second level MP4. No new live-game timing confirmation.",
+  "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
+  "source_idle_r6_remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
+  "geometry_preview": "review/quiver_r17/out/case_comparison.png",
+  "mouth_preview": "review/quiver_r17/out/oval_mouth_comparison.png",
+  "latest_gear_feedback": {
+    "date": "2026-10-02",
+    "author_words": "The belt and quiver need to be refined. The quiver is too big. Make it have an ovular opening",
+    "scope": "Quiver and diagonal strap; waist belt/buckle preserved after unanswered optional clarification",
+    "previous_review": "review/shot_r16",
+    "candidate": "review/quiver_r17/Sentinel_Oval_Quiver_R17.blend",
+    "candidate_sha256": "8fe41722fc46421a2435f238bbe4230a9fe6cd0574a017e33711f4bf0ccf54cf",
+    "status": "candidate_pending_author_review"
+  },
+  "quiver_refinement": {
+    "review": "review/quiver_r17",
+    "controls": {
+      "case_major_diameter_m": 0.09,
+      "case_minor_diameter_m": 0.058,
+      "case_length_m": 0.42,
+      "mouth_z_local_m": 0.21,
+      "wall_thickness_m": 0.003,
+      "mouth_rest_m": [
+        -0.3,
+        0.16,
+        1.02
+      ],
+      "forward_deg": 25,
+      "in_deg": -20
+    },
+    "strap_width_m": 0.025,
+    "strap_thickness_m": 0.003,
+    "saved_actions_changed": [],
+    "dependent_pose_changes": [
+      "draw 1",
+      "draw 2",
+      "release 8"
+    ],
+    "original_fingers_preserved": true,
+    "coverage": "Fresh reopen; opening/arrow geometry; 17 level poses and four retrieval views",
+    "limits": "Raw contacts recorded; penetration depth and continuous clearance not certified",
+    "local_adapter_required": true
+  },
+  "source_idle_r6_preserved": "All R3 source clips; geometry, materials and rest rig; original fingers; rigid Faolan helmet and bow grip. R6 uses Quaternius A_TPose body/legs plus original Idle_Loop arms, with hand-only anatomical rest mapping and whole-root floor offset. No R5 body/leg/arm solving. Quiver and strap fitted behind arm. Local render adapter required; shared runtime untouched.",
+  "shield_pattern_preview": "shield_patterns_r15/out/red_comparison.png",
+  "shield_side_preview": "shield_patterns_r15/diamond_ring/out/red_side.png",
+  "shield_whole_figure": "shield_patterns_r15/diamond_ring/out/red_full.png"
 }
