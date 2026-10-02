@@ -73,3 +73,8 @@ python "$dir/compose.py"
 Pillow is required by the compositor. It only arranges actual rendered pixels.
 Author review files: `r1/comparison_waist.jpg`, `r1/relaxed_three_quarter.gif`
 and `r1/relaxed_side.gif`. Cosmetic cleanup review pending.
+
+2026-10-02 follow-up: the author rejects the upward relaxed pose already in
+this source. The cleanup itself did not change the pose. Current corrected
+relaxed review: ../idle_candidate/downward_r2/README.md. Its model includes
+this exact cosmetic cleanup; keep these original cleanup checkpoints intact.
