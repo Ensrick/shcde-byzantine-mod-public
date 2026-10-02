@@ -57,7 +57,7 @@ horse-heading input, so producing 64 whole-actor renders alone does not wire
 that alternative into the game. This remains a conditional approach, not an
 implemented fix.
 
-## Current preview
+## Rejected R37 preview
 
 [R37](candidates/shared_mount/SHOOT_SPLIT_R37.md) now provides current-kit
 independent layer previews for 64 standing and 64 moving combinations, with
@@ -66,3 +66,10 @@ are indexed in [the preview package](review/shoot_split_r37/README.md).
 Source hands/meshes/materials are preserved. R36 arrow/string contacts remain
 failures, severe torso turns and the seam need author review, and shield fit
 is still pending. No production atlas or installed unit was changed.
+
+The author rejected R37 for torso detachment. Its rotation applied translation
+in the wrong order and its upper layer did not follow the lower layer's animated
+seat. [R38](candidates/shared_mount/SHOOT_ANCHOR_R38.md) corrects those attachment
+errors using actual shared mesh seam anchors. Equivalent per-frame upper offset
+routing is required before these compensated previews can be reproduced in-game.
+It is not part of the native slot formula and is not yet implemented.

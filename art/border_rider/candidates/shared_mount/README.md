@@ -285,3 +285,10 @@ Per-heading motion previews hold the horse's direction fixed while varying aim;
 the horse and shot clocks remain independent. The shared pivot is beneath the
 seated pelvis. R36 contacts, severe torso turns, waist seam and shield fitting
 remain review items. Headless preview only; no sprite packing or installation.
+
+**R37 rejected:** author found the upper body detached in the lower aiming row.
+[R38](SHOOT_ANCHOR_R38.md) corrects the transform order around 71 actual waist
+seam vertices and records seat motion for independent upper/lower attachment.
+This preserves the model, hands and existing shot/gait poses. The preview's
+seat-following offset requires separate exact-tag runtime implementation before
+deployment; arrow/string contacts and shield fitting remain pending.

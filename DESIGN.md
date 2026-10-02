@@ -472,3 +472,14 @@ now. R37 prepares offline current-kit layer previews with independent horse and
 shot clocks, preserving original hands, model/materials and approved rest.
 Review waist alignment, rear shots and equipment before export or installation.
 See art/border_rider/candidates/shared_mount/SHOOT_SPLIT_R37.md.
+
+### Border Rider detached shooting torso — 2026-10-01, R38
+
+Author rejects the independent-layer preview: the upper body drifts off the
+lower body, especially in the lower row of aiming views. Correct attachment
+before more animation changes. R38 measures the actual 71-vertex waist seam,
+fixes rotation/translation order, and attaches the upper anchor to each lower
+gait sample without changing the source model, hands or shot poses. The preview
+requires equivalent exact-tag runtime offset routing before game deployment;
+that routing is not implemented in this art correction. Author review pending.
+See art/border_rider/candidates/shared_mount/SHOOT_ANCHOR_R38.md.

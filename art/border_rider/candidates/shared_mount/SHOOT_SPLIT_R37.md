@@ -1,5 +1,10 @@
 # R37 — independent horse heading and rider aim
 
+**Rejected by author, 2026-10-01:** the upper body drifts off the lower body,
+especially the lower row of aiming views. Do not export or install this candidate.
+R38 investigates the transform order and the actual shared mesh seam; R37's
+source-preservation checks did not check alignment after independent rotation.
+
 2026-10-01. The author requests the native shooting coverage and a preview,
 after confirming that high/low pose extensions are unnecessary for now.
 

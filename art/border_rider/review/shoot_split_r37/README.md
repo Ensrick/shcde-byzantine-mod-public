@@ -1,5 +1,9 @@
 # Border Rider R37 shooting review
 
+**Rejected:** author found the torso detached in the lower row of aim views.
+Use the [R38 waist-anchor correction](../shoot_anchor_r38/README.md) for the next
+review. Keep these clips only as the failure comparison; do not export/install.
+
 Each clip fixes one horse heading and shows all eight independent aim directions.
 Two complete shots; horse and rider clocks run independently. Labels are 1-based native facings.
 
