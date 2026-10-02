@@ -234,3 +234,14 @@ native offsets, phase/rung movement, pixels and runtime code are preserved.
 Full package and runtime checks passed; all fourteen appearances plus default
 are installed. Receipt: `art/hoplite/ladder_alignment_r4/installation.json`.
 Exact live centering still awaits the author's game test.
+
+## Shadow-free climbing installed — 2026-10-02
+
+Author confirms the ladder animation is good and requests no climbing shadow.
+`art/hoplite/ladder_no_shadow_r5` omits the separately composited ground-shadow
+layer using the original Cycles body RGBA. All frame tables and pivots remain
+byte-identical, retaining the approved tilt, R4 alignment and native cycle/rung
+movement. Opaque body pixels and source team regions are preserved. Full decoded
+package and runtime checks pass. Fourteen appearances plus default are installed,
+with runtime/audio/configuration unchanged. No game launch was performed.
+Receipt: `art/hoplite/ladder_no_shadow_r5/installation.json`.

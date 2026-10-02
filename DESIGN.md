@@ -530,3 +530,15 @@ pivots, phase/rung displacement and runtime remain unchanged. Full package and
 runtime checks passed; metadata-only correction is installed across all
 appearances. Exact live centering remains pending the author's game test.
 Receipt: `art/hoplite/ladder_alignment_r4/installation.json`.
+
+
+### Hoplite climbing has no ground shadow — 2026-10-02
+
+Author: "The ladder animation is good, the problem is the shadow, they don't
+need a shadow while climbing". Preserve the accepted animation and alignment;
+omit the ground-shadow finishing layer for climbing only. R5 is installed across
+all fourteen appearances plus default. Original Cycles body colors, team regions,
+all frame tables/pivots, timing and native rung motion are preserved. All other
+actions retain their existing shadows. Complete package and runtime checks pass;
+no game launch was performed. Receipt:
+`art/hoplite/ladder_no_shadow_r5/installation.json`.

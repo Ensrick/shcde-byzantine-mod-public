@@ -227,3 +227,20 @@ other art preserved. The game was not launched. Live centering remains pending
 author verification; this entry records implementation, not a new approval.
 Receipt: `ladder_alignment_r4/installation.json`. Matched actual-pixel proofs:
 `review/ladder_alignment_r4_2026-10-02/`.
+
+### Climb approved; ground shadow removed and installed — 2026-10-02
+
+Author: "The ladder animation is good, the problem is the shadow, they don't
+need a shadow while climbing". Preserve the current animation and alignment;
+omit the ground-shadow finishing layer only from climbing sprites.
+
+R5 uses the original approved Cycles body renders, after first matching the
+previous finished crops to the installed pages. All 1,344 unique climb frames
+plus the default copy are shadow-free; opaque body pixels and every frame-table
+field remain identical. Full decoded package and runtime checks passed. Only
+46 climb page/mask/manifest/inventory files changed, retaining all other art,
+runtime, speech, configuration, movement and cycle seams.
+
+Installed with the game closed. The game was not launched; live verification
+of shadow removal remains pending. Receipt: `ladder_no_shadow_r5/installation.json`.
+Matched actual-pixel proofs: `review/ladder_no_shadow_r5_2026-10-02/`.
