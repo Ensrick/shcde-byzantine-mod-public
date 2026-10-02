@@ -1,0 +1,40 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\helmet_r4\\Sentinel_Helmet_Leather_R4.blend",
+  "source_sha256": "bffa010a459b3182ff4bbd983416fef2e0840e73a669bc07c414d177aad7172f",
+  "clean_source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\stance_r3\\Sentinel_Head_Forward_R3.blend",
+  "clean_source_sha256": "6c6182e5e32b9b2b467027594e5e79c6a0e2a3e460a37db367e4f854e168b652",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\sentinel\\relaxed_r5\\Sentinel_Relaxed_Idle_R5.blend",
+  "candidate_sha256": "55d53537dd2444283b708270a87dc3a5de0e7283553355cb68f9a1013276aa80",
+  "action": "Sentinel_Relaxed_Idle_R5",
+  "frames": [
+    1,
+    121
+  ],
+  "preview_duration_seconds": 4,
+  "reference": "Quaternius CC0 UAL1 Idle_Loop",
+  "reference_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "fit": {
+    "out_l": 18,
+    "out_r": 18,
+    "forward_l": 3,
+    "forward_r": 3,
+    "right_extra_out": 0,
+    "right_extra_forward": 0,
+    "quiver_back_m": 0.020000000000000004,
+    "quiver_out_m": 0.08
+  },
+  "geometry": "clean checkpoint unchanged; gear and leather refit in memory only",
+  "status": "pending author review; preview timing not carrier/game timing",
+  "review_input_sha256": {
+    "art/sentinel/gear/faolan_helmet.py": "64152769bf48a499ff82902af967fe97d8be4b745c39d1e9633d3f544c4a6756",
+    "art/sentinel/gear/hip_quiver.py": "ee88fc70211bf895a714adf8733ca3fd79658ed18f20c41725df57da877b7e48",
+    "art/sentinel/gear/sentinel_gear.py": "858a2f86e1c9ec37520840c244457d34a18f0753e2d7a757c265196969ffe6c1",
+    "art/sentinel/gear/data/helmet_fit.json": "5ff509773da7e009d05e26c8293a1bc18b2689beb50b412a8871b3d8782940e5",
+    "art/hoplite/game_ready_r1/sprite_config.json": "bcfa4e69f8ce9cfa96f89608182358a782b2bc169213f5e24077465afc2596ec",
+    "art/sentinel/relaxed_r5/idle_common.py": "d42633231f7f9b3c6055968d52ab35089a6e0e682be52cded9e13b06d8e04ad3",
+    "art/sentinel/relaxed_r5/fit.json": "54da655006a58f03954dc1a58c3855ad1956d8e58c3ee6e8273570151d5e785c",
+    "art/hoplite/actions/b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art/border_rider/br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art/tools/anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3"
+  }
+}
