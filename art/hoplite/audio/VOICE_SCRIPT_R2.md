@@ -10,7 +10,9 @@ No audio has been generated, replaced or installed by this script revision.
 ## Voice and recording direction
 
 An energetic Roman infantryman: proud, forceful, clear and ready to fight.
-Selections and movement acknowledgements project across a formation. Movement
+Selection replies address the player as a soldier ready for a command; keep them
+enthusiastic and attentive. Selections and movement acknowledgements project
+across a formation. Movement
 responses acknowledge the player's command and the soldier setting off. Attack orders become
 full-throated battle cries. Work orders stay vigorous. Dismissal sounds disappointed
 and uncertain, settling into resigned acceptance. Recruitment is a short,
@@ -38,8 +40,8 @@ particular voice will shout well. Save each accepted take under its exact filena
 | `Hoplite_S2.wav` | [loud, eager, energetic, attentive] Δώστε διαταγή! | Give the order! |
 | `Hoplite_S3.wav` | [loud, proud, brisk, enthusiastic] Ασπίδα και κοντάρι, έτοιμα! | Shield and spear, ready! |
 | `Hoplite_S4.wav` | [loud, resolute, defiant, unwavering] Στη γραμμή, ακλόνητος! | In the line, unshakable! |
-| `Hoplite_S5.wav` | [shouting, proud, exuberant, spirited] Για τη δόξα της αυτοκρατορίας! | For the glory of the Empire! |
-| `Hoplite_S6.wav` | [shouting, proud, fervent, resolute] Για τον βασιλέα! | For the emperor! |
+| `Hoplite_S5.wav` | [loud, eager, energetic, attentive] Περιμένω τις διαταγές σας! | Awaiting your orders! |
+| `Hoplite_S6.wav` | [loud, spirited, responsive, confident] Σας ακούω, στρατηγέ! | I'm listening, general! |
 
 ## Movement — five responses
 
