@@ -222,3 +222,15 @@ pass. The install preserves the current DLL and its previous continuity fix;
 no new runtime binary was needed. LadderMode remains Enabled. Installation
 receipt: `art/hoplite/game_ready_ladder_r3/installation.json`. Exact live ladder
 alignment and playback are still unverified; the game was not launched.
+
+## Horizontal centering correction installed — 2026-10-02
+
+The author confirms the R3 climb is much better, with a remaining constant side
+offset about a ladder's width. Read-only measurement attributes a 21.672-pixel
+diagonal / 30.649-pixel side-view displacement to the R3 tilt about its ground
+anchor. `art/hoplite/ladder_alignment_r4` restores the original first-pose pelvis
+horizontal anchor with constant per-facing pivot changes. All vertical placement,
+native offsets, phase/rung movement, pixels and runtime code are preserved.
+Full package and runtime checks passed; all fourteen appearances plus default
+are installed. Receipt: `art/hoplite/ladder_alignment_r4/installation.json`.
+Exact live centering still awaits the author's game test.

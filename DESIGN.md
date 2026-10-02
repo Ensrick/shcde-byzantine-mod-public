@@ -517,3 +517,16 @@ the rise through each rung boundary. Native ascent/descent checks, the complete
 the current runtime continuity correction, audio, other units and animation
 tracks were preserved. Live ladder alignment and playback await the author's
 game test. Receipt: `art/hoplite/game_ready_ladder_r3/installation.json`.
+
+
+### Hoplite live climb accepted; sideways alignment correction — 2026-10-02
+
+Author: "Much better!" The remaining issue is sideways displacement "about the
+width of the ladder", reversing with ladder direction. Preserve the approved
+30-degree climb and all prior look/motion decisions. R4 restores the original
+horizontal body anchor displaced by the R3 tilt, using constant facing-specific
+pivot changes (approximately 22 px diagonal and 31 px side). Images, vertical
+pivots, phase/rung displacement and runtime remain unchanged. Full package and
+runtime checks passed; metadata-only correction is installed across all
+appearances. Exact live centering remains pending the author's game test.
+Receipt: `art/hoplite/ladder_alignment_r4/installation.json`.

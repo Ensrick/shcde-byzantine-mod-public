@@ -209,3 +209,21 @@ decoded package check and runtime PreviewChecks pass. The installation changes
 audio, configuration, other animations and other units. LadderMode is Enabled.
 The game was not launched; exact alignment and playback on a live ladder remain
 for the author's playtest. Receipt: `game_ready_ladder_r3/installation.json`.
+
+### Live R3 accepted; horizontal centering correction installed — 2026-10-02
+
+Author: "Much better!" The remaining issue is a constant sideways displacement,
+"about the width of the ladder", with its direction changing by ladder facing.
+The existing 30-degree motion and all previous approvals remain protected.
+
+Read-only measurement finds that the R3 tilt shifts the first pelvis anchor by
+21.672 screen pixels in diagonal views and 30.649 pixels in side views. R4 removes
+only this added static horizontal displacement through the packed pivots, keeping
+all images, vertical pivots, cycle/rung movement and local poses unchanged. Fifteen
+tracks / 1,440 rows checked; full decoded package and runtime checks passed.
+
+Installed 31 metadata/inventory files with runtime, audio, configuration and all
+other art preserved. The game was not launched. Live centering remains pending
+author verification; this entry records implementation, not a new approval.
+Receipt: `ladder_alignment_r4/installation.json`. Matched actual-pixel proofs:
+`review/ladder_alignment_r4_2026-10-02/`.
