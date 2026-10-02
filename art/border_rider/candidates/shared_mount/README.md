@@ -320,3 +320,10 @@ the native two-hit sequence. No export or installation.
 shaft socket and corrects the right arm, retaining R41's body motion/trajectory
 and timing. Original fists, kit and saddle reins remain unchanged. Multi-angle
 3D review pending; no export or install.
+
+**R42 height rejected:** the author wants a lower weapon arm drawn back at the
+hip, still palm down. [R43](../../review/hip_thrust_r43/README.md) lowers the grip
+32 cm and solves the connected right chain around the original cupped fist.
+True-side/front/three-quarter keys and full Cycles loops precede author review.
+Fixed shaft fitting, original digits/meshes/materials and saddle reins retained.
+Review candidate only; no sprite export or installation.

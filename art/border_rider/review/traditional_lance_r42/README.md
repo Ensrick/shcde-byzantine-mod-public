@@ -1,5 +1,9 @@
 # Border Rider — traditional palm-down thrust, R42
 
+**R42 rejected for height:** the author asked to lower the whole weapon arm
+and draw back from the hip. See [R43](../hip_thrust_r43/README.md). R42
+remains unchanged as the raised-grip comparison.
+
 Author correction: "we need palm down". R41's palm-up interpretation was
 rejected. R42 retains the low thrust trajectory, torso/shoulder motion, timing
 and recovery, while correcting the complete right-arm chain and grip.
@@ -21,8 +25,8 @@ Review files:
 - [All weapon-side phases](all_phases_side_r42.jpg)
 
 This is a 1.8-second single-strike 3D review candidate, 36 Cycles frames at
-50 ms per frame. It has not been exported or installed. Author review is
-pending. Native carrier hit timing, carry transitions, all eight facings,
+50 ms per frame. It has not been exported or installed. Author review rejected
+the grip height. Native carrier hit timing, carry transitions, all eight facings,
 stowed-bow clearance and continuous collisions remain deferred as in R41.
 
 ## Scoped checks
