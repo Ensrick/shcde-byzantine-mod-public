@@ -1,32 +1,57 @@
-# Border Rider — English line review
+# Border Rider — voice rewrite R2
 
-Carrier: Arabian Horse Archer. All 19 Ahorse troop WAV names below exist in the installed inventory. The proposed Border Rider clips need exact-unit routing so ordinary Horse Archers keep their voices. The Greek is a first draft (Claude, 2026-09-26), to be adapted to the author's English edits. Record only the Greek text; the [bracketed] cue before each line is an ElevenLabs direction and is never spoken. Voice: alert frontier scout, accustomed to distance, horses and sudden contact. The design has a bow, a strapped spear, a small round shield and armour (author, 2026-09-27). ATKA/ATKH/ATKM are **unverified attack categories**, so do not assume they encode mounted bow versus lance.
+**Author-review draft, 2026-10-01.** Full energy/flavor pass for the troop rerecording.
+All spoken dialogue is Greek; English meanings are review aids. Copy only the
+**Greek recording prompt** cell, one line per recording. Bracketed English cues
+are nonspoken performance directions. This script creates no audio and installs
+no runtime changes. Earlier scripts/takes remain available through Git history
+and the existing audio baseline; historical recorded takes may no longer match.
 
-| Proposed WAV | Carrier WAV | Event / confidence | English draft — edit this column | Greek line with direction |
+Carrier: Arabian Horse Archer; 19 native recording names plus recruitment. Equipment includes bow, spear, small round shield and armour. Attack families have unverified meanings, so no line assumes a particular bow/spear action. The carrier's moat event remains unverified; the draft is conditional, not a gameplay commitment.
+
+## Voice and delivery
+
+A spirited frontier horseman: alert, quick to answer, proud of his riding and the akritai. Use bright, hearty projection and a little seasoned bravado. Attack orders become sharp, fierce cries. Keep the Digenis recruitment boast; movement replies acknowledge the destination without promising a flanking manoeuvre on every order.
+
+Use Modern Standard Greek with restrained Byzantine vocabulary. Movement lines
+acknowledge the player's move command. Attack lines are loud, aggressive order
+responses, not sounds for every melee hit. Dismissal sounds disappointed or
+uncertain; that direction takes precedence over exuberance. Recruitment is pithy.
+The [shared voice rules](README.md) apply; richer bracketed direction is allowed.
+
+## Complete recording inventory
+
+| Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
-| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | I watch the frontier. | [Loud, alert.] Φυλάω τα σύνορα. |
-| BorderRider_S2.wav | Ahorse_S2.wav | Selection; inferred | My horse is ready. | [Loud, confident.] Το άλογό μου, έτοιμο. |
-| BorderRider_S3.wav | Ahorse_S3.wav | Selection; inferred; changed 2026-09-27 | One word from you, and I ride ahead. | [Loud, eager.] Μια λέξη σας, και φεύγω μπροστά. |
-| BorderRider_S4.wav | Ahorse_S4.wav | Selection; inferred | Bow and spear are set. | [Loud, matter of fact.] Τόξο και κοντάρι, έτοιμα. |
-| BorderRider_S5.wav | Ahorse_S5.wav | Selection; inferred | There is a path through. | [Loud, sharp-eyed.] Υπάρχει πέρασμα. |
-| BorderRider_S6.wav | Ahorse_S6.wav | Selection; inferred | Give me the road. | [Loud, eager to ride.] Δείξτε μου τον δρόμο. |
-| BorderRider_M1.wav | Ahorse_M1.wav | Move; inferred; changed 2026-09-27 | Consider it done. Riding out. | [Loud, prompt.] Έγινε. Φεύγω καβάλα. |
-| BorderRider_M2.wav | Ahorse_M2.wav | Move; inferred | Taking the open ground. | [Loud, brisk.] Βγαίνω στον κάμπο. |
-| BorderRider_M3.wav | Ahorse_M3.wav | Move; inferred; changed 2026-09-27 | Whatever you say. I will circle around. | [Loud, quick.] Ό,τι πείτε. Θα κάνω κύκλο. |
-| BorderRider_M4.wav | Ahorse_M4.wav | Move branch; exact meaning unverified; changed 2026-09-27 | Yes, general. I will hold there. | [Loud, alert.] Ναι, στρατηγέ. Θα κρατήσω εκεί. |
-| BorderRider_M5.wav | Ahorse_M5.wav | Likely long move; verify; changed 2026-09-27 | Far? If you say so, we ride. | [Loud, untroubled.] Μακριά; Αφού το λέτε, πάμε. |
-| BorderRider_ATKA1.wav | Ahorse_ATKA1.wav | Attack variant; meaning unverified; changed 2026-09-27 (pass 2) | Here come the akritai! | [Shouted, fierce.] Έρχονται οι ακρίτες! |
-| BorderRider_ATKH1.wav | Ahorse_ATKH1.wav | Attack variant; meaning unverified | Close the distance! | [Shouted, urgent.] Κλείστε την απόσταση! |
-| BorderRider_ATKM1.wav | Ahorse_ATKM1.wav | Attack variant; meaning unverified | Loose on the move! | [Shouted, sharp.] Ρίξτε εν κινήσει! |
-| BorderRider_ATKM2.wav | Ahorse_ATKM2.wav | Attack variant; meaning unverified | Keep them turning! | [Shouted, brisk.] Κάντε τους να γυρίζουν! |
-| BorderRider_ATKM3.wav | Ahorse_ATKM3.wav | Attack variant; meaning unverified; changed 2026-09-27 | At once! I will ride them down! | [Shouted, forceful.] Αμέσως! Θα τους ποδοπατήσω! |
-| BorderRider_ATKM4.wav | Ahorse_ATKM4.wav | Attack variant; meaning unverified | Strike and withdraw! | [Shouted order.] Χτυπήστε και φύγετε! |
-| BorderRider_Disband1.wav | Ahorse_Disband1.wav | Dismissal; inferred; changed 2026-09-27 (pass 2) | Back to the frontier, then. | [Loud, a little disappointed.] Πίσω στα σύνορα, λοιπόν. |
-| BorderRider_Moat1.wav | Ahorse_Moat1.wav | Moat work; inferred, carrier may not work moat | I will help where needed. | [Loud, willing.] Θα βοηθήσω όπου χρειαστεί. |
-| BorderRider_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback; changed 2026-09-27 (pass 2) | Of the line of Digenis! | [Loud, proud.] Από τη γενιά του Διγενή! |
+| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | The frontier stands watch! | [loud, alert, proud, spirited] Τα σύνορα αγρυπνούν! |
+| BorderRider_S2.wav | Ahorse_S2.wav | Selection; inferred | Horse saddled! I'm ready! | [loud, hearty, confident, eager] Άλογο σελωμένο! Είμαι έτοιμος! |
+| BorderRider_S3.wav | Ahorse_S3.wav | Selection; inferred | One word, and I ride! | [loud, eager, brisk, enthusiastic] Μια λέξη σας, και καλπάζω! |
+| BorderRider_S4.wav | Ahorse_S4.wav | Selection; inferred | Bow and spear, ready! | [loud, confident, crisp, proud] Τόξο και κοντάρι, έτοιμα! |
+| BorderRider_S5.wav | Ahorse_S5.wav | Selection; inferred | A keen eye for every pass! | [loud, alert, confident, vigorous] Μάτι άγρυπνο σε κάθε πέρασμα! |
+| BorderRider_S6.wav | Ahorse_S6.wav | Selection; inferred | Show me the road, general! | [loud, eager, energetic, respectful] Δείξτε μου τον δρόμο, στρατηγέ! |
+| BorderRider_M1.wav | Ahorse_M1.wav | Move; inferred | Done! Riding out! | [loud, prompt, hearty, energetic] Έγινε! Ξεκινάω! |
+| BorderRider_M2.wav | Ahorse_M2.wav | Move; inferred | Straight there! | [loud, brisk, confident, responsive] Κατευθείαν εκεί! |
+| BorderRider_M3.wav | Ahorse_M3.wav | Move; inferred | As you wish! I'm on my way! | [loud, eager, quick, dutiful] Όπως θέλετε! Ξεκινάω! |
+| BorderRider_M4.wav | Ahorse_M4.wav | Move branch; exact meaning unverified | At once, general! | [loud, alert, prompt, respectful] Αμέσως, στρατηγέ! |
+| BorderRider_M5.wav | Ahorse_M5.wav | Likely long move; verify | Far? My horse can take it! | [loud, hearty, spirited, undaunted] Μακριά; Το άλογό μου αντέχει! |
+| BorderRider_ATKA1.wav | Ahorse_ATKA1.wav | Attack variant; meaning unverified | The akritai are upon you! | [shouting, fierce, proud, aggressive] Οι ακρίτες πέφτουν πάνω σας! |
+| BorderRider_ATKH1.wav | Ahorse_ATKH1.wav | Attack variant; meaning unverified | You won't escape us! | [shouting, menacing, defiant, urgent] Δεν θα μας ξεφύγετε! |
+| BorderRider_ATKM1.wav | Ahorse_ATKM1.wav | Attack variant; meaning unverified | Strike them hard! | [shouting, forceful, brisk, aggressive] Χτυπήστε τους γερά! |
+| BorderRider_ATKM2.wav | Ahorse_ATKM2.wav | Attack variant; meaning unverified | Give them no respite! | [shouting, relentless, fierce, commanding] Μην τους αφήσετε ανάσα! |
+| BorderRider_ATKM3.wav | Ahorse_ATKM3.wav | Attack variant; meaning unverified | For the frontier! Bring them down! | [shouting, proud, explosive, rallying] Για τα σύνορα! Ρίξτε τους κάτω! |
+| BorderRider_ATKM4.wav | Ahorse_ATKM4.wav | Attack variant; meaning unverified | At them, brothers! | [shouting, hearty, fierce, spirited] Πάνω τους, αδέλφια! |
+| BorderRider_Disband1.wav | Ahorse_Disband1.wav | Dismissal; inferred | Back to the frontier, then... | [disappointed, hesitant, subdued, resigned] Πίσω στα σύνορα, λοιπόν... |
+| BorderRider_Moat1.wav | Ahorse_Moat1.wav | Moat work; inferred, carrier may not work moat | Me? With a shovel? Very well! | [loud, incredulous, gruff, reluctant] Εγώ; Με φτυάρι; Ας είναι! |
+| BorderRider_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Of the line of Digenis! | [loud, proud, exuberant, spirited] Από τη γενιά του Διγενή! |
 
-Do not spend ElevenLabs credits on the moat line until a horse-archer moat order is shown to queue it. No victory bark is proposed.
+## Recording scope
 
-## Changes from Sol's English draft
+20 prompts: every installed Ahorse troop filename, plus one custom
+recruitment response. Native suffix capitalization is preserved. M5 uses long-road
+wording, but its exact long-move trigger remains unverified for this carrier;
+M4 is a general movement acknowledgement. No victory, pain, death or extra wall
+bark is added. Native carrier events and future exact-unit routing are separate
+from script review; custom recordings must leave stock troops' speech intact.
 
-- Sheet introduction: Sol's "no shield or heavy armour" became "no shield and no armour" on 2026-09-26, then "a small round shield and armour" on 2026-09-27, following the author's decisions in DESIGN.md. No voice line needed a change for either.
+The moat prompts are retained for inventory completeness. Confirm that the
+mounted carrier can queue them before spending recording credits on those slots.
