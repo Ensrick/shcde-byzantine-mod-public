@@ -287,3 +287,33 @@ PENDING AUTHOR REVIEW; no sprite export or installation. Cycles clips, matching
 R1/R2 comparisons and unobstructed diagnostic views are in
 `review/death_physics_r2_2026-10-02/`; reproducible scenes and checks are in
 `actions/death_physics_r2/`.
+
+
+### Hoplite ranged approved; melee death redo — 2026-10-02
+
+Author: "That's maybe a bit too rigid, but it works for the ranged death. Let's
+do the melee death over". R2 arrow/ranged death is approved as reviewed in
+`art/hoplite/review/death_physics_r2_2026-10-02/hoplite_back_arrow_ragdoll_r2.gif`.
+Its source/state/review files stay protected. R2 melee is rejected for stiffness.
+Revise only forward melee with controlled torso and shoulder give, retaining
+the requested flat prone landing and limbs clear of the torso. Original outfit,
+materials, skeleton, scales, fingers and unrelated animation approvals remain.
+The new melee R3 requires review; no sprite export or installation this round.
+
+R3 melee candidate: knees/hips buckle, bounded spine/clavicle/neck joints give
+during impact, and a gradual late correction of the baked spine eases out the
+residual waist arch. The raw Bullet simulation remains retained separately.
+The corrected knee hinge lets the lower legs settle instead of amplifying the
+initial bend. Original model, materials, skeleton/scales and fingers are preserved.
+
+Fresh-reopen coverage: 449 quarter-frame samples, all 24 native poses, 331
+contact-window and 269 settled landmark samples, with no checked elbow/wrist/
+knee/ankle beneath the torso. Waist flex peaks at 34.04 degrees and finishes
+at 3.46; final chest facing is 5.17 degrees from horizontal. Sampled body floor
+clearance is at least 1.53 mm (native poses 1.74 mm). R2 ranged inputs and review
+media retain their original SHA256 fingerprints. These are limited proxy/landmark
+checks, not continuous mesh collision or anatomical certification.
+
+R3 MELEE PENDING AUTHOR REVIEW. Cycles clip, matched R2/R3 landing views and
+unobstructed diagnostic: `review/death_physics_r3_2026-10-02/`.
+Recipe and saved-scene checks: `actions/death_physics_r3/`. No export or install.

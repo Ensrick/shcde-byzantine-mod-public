@@ -1,0 +1,1330 @@
+{
+  "status": "R3 melee candidate; author review pending; no sprite export or installation",
+  "ranged_status": "R2 approved as reviewed; byte-identical",
+  "inputs": {
+    "art/hoplite/actions/death_physics_r3/audit.py": "14798C08E85473D0D4F26B079D2065F3E2E4319E1F09B1C6194B9718BC231EEF",
+    "art/hoplite/actions/death_physics_r3/build.py": "1DEF07BD85F9EE235669D36D9DD513A5FEA2B0C79A27AB926B4CCF41A2856C85",
+    "art/hoplite/actions/death_physics_r3/finalize.py": "4C33898EC84FF409B12B6C8CC0D6BF7ABE9143B43D91F7CC586CEDC8842425D6",
+    "art/hoplite/actions/death_physics_r3/landing_metrics.py": "D01968A9CFB8158F4F6BB630A30D6C706DBF6A3C06EEC28151E12BDA21A89BBC",
+    "art/hoplite/actions/death_physics_r3/material_audit.py": "9482BC3D47AE7DE683715C7EAE0E8BD8389C8BF9CDFAE5AD0AC6638C6B3100DC",
+    "art/hoplite/actions/death_physics_r3/package.py": "EE724E2C201E7F85F8B68C3548D338958DF57B49F977030A037BA625145D2799",
+    "art/hoplite/actions/death_physics_r3/record_direction.py": "0F3E368F56DB2A16A542BF8A01B46CA6E593C7C9C00A8A8808E5802A21BFFD10",
+    "art/hoplite/actions/death_physics_r3/record_review.py": "28FA6333E026A5F328FC8B5BC7976E77C8CE49DB2A1057807F7298C11B5B021B",
+    "art/hoplite/actions/death_physics_r3/render.py": "5CD07DFABC38234B78AEC45AA823F1D5A8693266717EBEB6F0AABB41B18AE09A",
+    "art/hoplite/actions/death_physics_r3/death_forward.json": "35FF2EC928FE4787E1ED76D847C7DF9BBA1284BE32E23AD07E93B578F51A0D64",
+    "art/hoplite/actions/death_physics_r3/death_forward_phases.json": "2371BF39CBD7364516DE3C543FC9C03CCCC0BD84070AE2F17F6DD3519402F185",
+    "art/hoplite/actions/death_physics_r3/forward_audit.json": "C61D882A1F23392E248333B57FBA35E3D06418D27544E4332A4A046126356955",
+    "art/hoplite/actions/death_physics_r3/forward_build.json": "05672A5D4932C626EF529A8610243A39E17984D93363A1ECEB51ED181F4E967E",
+    "art/hoplite/actions/death_physics_r3/material_audit.json": "A88A489C0FA71B39CA50C3EB03E9FDC335B0CA7D55DDC09A3C0A21EBDB8E3126",
+    "art/hoplite/actions/b1_common.py": "CBFF17BCD8881B4232E02A16737379FD0AE1E400A79174DA5A7C4FF14F5C24F5",
+    "art/hoplite/actions/b2_common.py": "B1FEE99B02AAB1607087FAC526E34137E31A9E52482CEA1BFB13D3736F947FDF",
+    "art/hoplite/actions/b3_common.py": "96A14E53C2CB83300BB2C3254A6F4321CDF96815903684EDAC306777F2D50B15",
+    "art/hoplite/actions/b2_death.py": "6E9ABCD8199620ADE92EA828E2326E676C7BABEE965978D2FB6B8716B8AAF8A6",
+    "art/hoplite/actions/b3_death.py": "2C952607444D67C62F0696222CBA0DA1540A2460EB33B48B0A39516FD9F49807",
+    "art/hoplite/sprites/render_sprites.py": "51D45F16BA195982CCFBD5607C2F599CBE12CF5DA06223C4889A4169AB1C96A8",
+    "art/hoplite/gear/sleeve_colour.py": "6AF0052C6E8824987F1106CC89A033AD8540B9A7ED336C556FA51CE4D5E91444",
+    "art/hoplite/gear/helmet_metal.py": "F53DAB6056652DD2263ED0EDD342F5913068FC359A140BDB7590A02B26E06A01",
+    "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json": "9D64B4449E1A4A34F9242A90C001D210D8F6E6D22CD9DCF62C8793C2D62CAED9",
+    "art/hoplite/review/tools/atlas_gif.py": "90ABF2AC2632D64D7E6B4C28B82A57E9F11B18180227DB75F34EAD68B4DB011E",
+    "art/tools/anim_cookbook.py": "EF413FF8BCBB8E2EEFDA214454392656074C5B27973022224A8BE92CCC51E8C3",
+    "art/tools/gear_kit.py": "B81C1A7F81324AF231025B328990C8814907A1E36821478F0B5F5CFA39A2207E",
+    "art/tools/attachment_sockets.py": "B4155C1115BE67494E4D5A9A71533552C040E9ADBAD051CAE94871D9A48E575D",
+    "art/hoplite/shared_spearman/anatomy_map.json": "3FA6B611877861A7966DCA184F0C5F2F8123E63A8B417D357DB4E9AFB9065EC9",
+    "art/hoplite/CARRIER_KNIGHT.md": "1CB01A7E1E3A6724F719C56620338CE43F8D888679E1F42C3D033770211574EE",
+    "art/hoplite/CARRIER_PIKEMAN.md": "73CC58F14C24507311F61B9974921ABF44F977F23E85606A6DCAA1A36C15DBD4",
+    "art/shared_humanoid/assets/UAL1_Standard.glb": "69591853D817488EDAA8FD9BF8FC1D821EAEAF789F8627B3CD23B41C4ED67997",
+    "art/shared_humanoid/candidates/uniform_scale/attachment_frames_uniform.json": "47D27CC5741C7891DC982B92422A009C9E83403808FEA4C31E65B8208E8F933B",
+    "art/shared_humanoid/candidates/uniform_scale/gear_frames_uniform.json": "FE8F3FC17CCE64C7B25CFEEF06364D6A04BA69E1B535CD85DFF93EF76C0D417C",
+    "art/shared_humanoid/candidates/grip_wrap_solver/uniform_neutral_cup/power_grip_hand_local.json": "E4DC8A17640F1905E5239EDD0ABB179BE89BFD0E67000AEAFEC966C96D700914"
+  },
+  "protected_R2": {
+    "art/hoplite/actions/death_physics_r2/.gitignore": {
+      "raw_sha256": "B8F3DB084958B43ED1E5E80F8EB2E9CE8F75EDF876CC8EE3F4D5855DDFF31057",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/README.md": {
+      "raw_sha256": "3B1889B58EF1464FA21C1786061EF8DA6CB4FBEE688154FE4C539B9234945826",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/audit.py": {
+      "raw_sha256": "296A76DFB279288C7DDC34D10160B6D3A7066B97F2AA66B2514C59AA604EF14D",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/back_arrow_audit.json": {
+      "raw_sha256": "F4B8A8994B7C4C6A140B787DBFF88700A20E26E23E07FFC5C666C15B895BBDF6",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/back_arrow_build.json": {
+      "raw_sha256": "5086C20E46D35B5535EDAB83B2BD5FAE3D72AF9DC03C9940CB78F6170FD47338",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/back_arrow_landing.json": {
+      "raw_sha256": "1F7E41CE28733E6E444DE7EC23A52E4A01C84E6FD45520F69FD36972D9C0E20D",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/build.py": {
+      "raw_sha256": "CF9CF4CB95FFD6BEDAB757D580597E8AF75FFC9B44D1FD05B59D0FC749306DE2",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/check_landing.py": {
+      "raw_sha256": "F99A200E23E55CF87E34C817FAB1E9A7C5915EDC2C4D1F477C156603A6C5B89C",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/death_back_arrow.json": {
+      "raw_sha256": "32816A874C6D6CD556CB5DDBCF0AB50881751CFB3B63D1DC858DCB0BC50349D0",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/death_back_arrow_phases.json": {
+      "raw_sha256": "8CB9D6F19D1D05C1156DF62DB5DAD643277F3CEC13AE6398D8042D27214F3D72",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/death_forward.json": {
+      "raw_sha256": "E273FDC2715559318163D31E1695870D11F7019C5E18AB708C1EE9AED5C6FA8F",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/death_forward_phases.json": {
+      "raw_sha256": "4CA4A8249352A9D97AC1F161C3B3CAE7C64210D4EAB2A53F43D6B645F524C77C",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/finalize.py": {
+      "raw_sha256": "EF51AAEEC935392ADB43DC4073C0F2F62E556E2C75799CD3913C074D538E2289",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/forward_audit.json": {
+      "raw_sha256": "F8FC16FB5F46A4F2C45FE296C0EB1E0BCDBE7394B622754432913A9720F04E19",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/forward_build.json": {
+      "raw_sha256": "6B1DED25A826B9B26B38CFC15C1D4593B067657AE54DDCC91BD6DE9B4B32C948",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/forward_landing.json": {
+      "raw_sha256": "C7B59586F3B34CFA0CAEAAA07193D4145916C2E2DBE2889818765E0482442D37",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/landing_metrics.py": {
+      "raw_sha256": "D01968A9CFB8158F4F6BB630A30D6C706DBF6A3C06EEC28151E12BDA21A89BBC",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/material_audit.json": {
+      "raw_sha256": "35BDE3AF29FF21C6C473269159401C770B565A915244F7FDB43729B07EBA9CAF",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/material_audit.py": {
+      "raw_sha256": "3712CD49B99732B353BD6F5BA966D62F055AA69ADFA1E91181049ABFCC24D25C",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/package.py": {
+      "raw_sha256": "BE4210BD9DA71E4D15FCB21C2FEACABA8EEDF2808A4E74BEB6A1D29AB6F1B9FB",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/record_review.py": {
+      "raw_sha256": "3B6EDC741C5508370D3A9CCB7D0DB8524AC475C404FE09D2780B93A2378D0ADE",
+      "matches_committed_content": true
+    },
+    "art/hoplite/actions/death_physics_r2/render.py": {
+      "raw_sha256": "7E7E927E343F9052BB769E685A944AD12B19D9AF7ED953D06EBEB2884BE37AB3",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/back_arrow_after_body_landing.png": {
+      "raw_sha256": "2E992B14E67269DB8BB9F2CEADF1E7E6AE83E1787FA8EB46B0BB36F730D6959F",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/back_arrow_after_landing.png": {
+      "raw_sha256": "B9AC7A2ED025632FC6A39CBA807300D27BE84D9DF1FD3E5C0DB5F9949ABED2CD",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/back_arrow_before_after.png": {
+      "raw_sha256": "68E43477954FFBE9C6E3871728F366DC1B934F86E321C79287D74A2F5DDF7E1E",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/back_arrow_before_landing.png": {
+      "raw_sha256": "051125230598E025661BBA2253EB62575DA10FC34CD467A8563048810A1A5137",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/back_arrow_motion_sheet.png": {
+      "raw_sha256": "A86948EC66E758176E0A33418E580281B8915F48AEA2E578A53E4461A161BE78",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/changes.md": {
+      "raw_sha256": "929C3089E7C17A10E543D7055A30698AEFA4E41D39B3086C1F47F7FA167CF0F9",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/forward_after_body_landing.png": {
+      "raw_sha256": "0CF6883D8BCDAD15C816E584D761CA954D6A2FD7459BCFE65EBA440B241D361A",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/forward_after_landing.png": {
+      "raw_sha256": "9F7CD88DA1B6B0061898A941932C88741FB888659EC09922919FE26EB583A3FC",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/forward_before_after.png": {
+      "raw_sha256": "C239663033DC57CE74DCA32684267044932C690B61BD1DD545C1500CA862173D",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/forward_before_landing.png": {
+      "raw_sha256": "622D29CD882C2CEBAE515FD13AFBD964004A00AAA46E2FBC4A44B2F6AD371698",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/forward_motion_sheet.png": {
+      "raw_sha256": "6CF1F5CB0EAF583939EFC3E8DF281D1AA3D0D179CC6155824DDCF6733229BF25",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/hoplite_back_arrow_ragdoll_r2.gif": {
+      "raw_sha256": "13396B9414CF1AF290E5316238C332396EC9B50A3393BFF9FAB0BB3DBF5C80AB",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/hoplite_forward_ragdoll_r2.gif": {
+      "raw_sha256": "56A0CD4691DE82C1B5E58E5812A3CDDB354E52B4283D0F294CDDEDC77C2298EF",
+      "matches_committed_content": true
+    },
+    "art/hoplite/review/death_physics_r2_2026-10-02/review.json": {
+      "raw_sha256": "DED3FB85FFAD9D4069082D7D92738AA7FFA6A7BE60C29F9046B5CCD445C077EB",
+      "matches_committed_content": true
+    }
+  },
+  "media": {
+    "hoplite_forward_ragdoll_r3.gif": {
+      "sha256": "BC7E59D4C1A86E558AB5290FEBD11901C00E3971057B707742C4ACB7206EBFD2",
+      "bytes": 409340,
+      "frames": 24,
+      "dimensions": [
+        896,
+        408
+      ],
+      "duration_ms": [
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        1000
+      ]
+    },
+    "forward_after_body_landing.png": {
+      "sha256": "5896B376BF27C442F980B89269A68F0CE7038A1AAE5BCC2B3EE5E22710C188C7",
+      "bytes": 132371,
+      "dimensions": [
+        1680,
+        496
+      ]
+    },
+    "forward_after_landing.png": {
+      "sha256": "254FF4597263CD9E740AC76A57EB98CA92E4C1CD4B2F12F17D7B89AD3E3A20E5",
+      "bytes": 82838,
+      "dimensions": [
+        1680,
+        496
+      ]
+    },
+    "forward_before_after.png": {
+      "sha256": "AB6F202F4F5BA9B69CFF52FB2E47232590B76282A5BE84BE244D9E0CF488F554",
+      "bytes": 83546,
+      "dimensions": [
+        1008,
+        595
+      ]
+    },
+    "forward_before_landing.png": {
+      "sha256": "6A4B29951D92AA9C54B619508A52ADAC9F7DC0BD490A9687B847AF2AF0A89021",
+      "bytes": 81903,
+      "dimensions": [
+        1680,
+        496
+      ]
+    },
+    "forward_motion_sheet.png": {
+      "sha256": "D3AB5CB48F0495D3DDB90EAF55CC7F3EE614CDCF77D2590512756A60D6000022",
+      "bytes": 114428,
+      "dimensions": [
+        896,
+        816
+      ]
+    }
+  },
+  "renders": {
+    "after_native": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r3\\death_forward_phases.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              0.4781724512577057,
+              -4.7200608253479,
+              3.3718268871307373
+            ],
+            "focus": [
+              0.4781724512577057,
+              0.27993902564048767,
+              0.48482686281204224
+            ],
+            "ortho": 4.741549968719482
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              -0.6568155288696289,
+              -4.684809684753418,
+              2.5506343841552734
+            ],
+            "focus": [
+              -0.6568155288696289,
+              0.31519028544425964,
+              1.050634503364563
+            ],
+            "ortho": 4.531911373138428
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": false,
+        "native": true,
+        "diagnostic_hidden_equipment": false,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "source_index": 0,
+          "bounds": [
+            178,
+            16,
+            273,
+            309
+          ],
+          "beauty_sha256": "3494B2E730DED0A31AC893F4D99B0DC164A0D5D01B0A05563D21FAA4762B09A7",
+          "mask_sha256": "60745952320D64026F1985358AF554B3FFF78A18AF91598F0D57E3BD1002C446"
+        },
+        {
+          "view": "game",
+          "source_index": 1,
+          "bounds": [
+            178,
+            16,
+            274,
+            309
+          ],
+          "beauty_sha256": "371289EA8F4B4440890CF98A2062B466F5CE420066492BF99667C0BE9B487059",
+          "mask_sha256": "687DB04C8DBFA87CC8FFBFCF2DA1AF8CD1BDE9004FEE0E7638368CC39D1886E7"
+        },
+        {
+          "view": "game",
+          "source_index": 2,
+          "bounds": [
+            176,
+            25,
+            276,
+            306
+          ],
+          "beauty_sha256": "7FBECDBBD09603F024D7812B97D727964BC8E6EE895FBE038FDE0152036740FC",
+          "mask_sha256": "106496140EF995F84B248897EE04A98C895B66B32958AA47FFCE3171DD3F8FE5"
+        },
+        {
+          "view": "game",
+          "source_index": 3,
+          "bounds": [
+            168,
+            61,
+            283,
+            297
+          ],
+          "beauty_sha256": "19942320682A3847A45DDE7E12FEAA929C5C77D8091D4F61DF03EBD2DF1E95EA",
+          "mask_sha256": "E9C3BA9E167BA0CC6B8374530549BA10416B54035DE7FB438F563F7181345F33"
+        },
+        {
+          "view": "game",
+          "source_index": 4,
+          "bounds": [
+            160,
+            81,
+            292,
+            293
+          ],
+          "beauty_sha256": "38747C664E19C00EF9E3146FF56588EB89CACE22920BC61BEB3CC551D459746D",
+          "mask_sha256": "E878A7130EF14EEF6C5D6E49C172B257F5C3B03E2F37D0DA0E20502891B62B35"
+        },
+        {
+          "view": "game",
+          "source_index": 5,
+          "bounds": [
+            154,
+            84,
+            298,
+            293
+          ],
+          "beauty_sha256": "5A2F554A0F0CA1E01E921F7CF9DC6EAC82142203227AE948F5B5F2E753761337",
+          "mask_sha256": "5EDE2C5A2D6B72DEA2237AC66937491AB36BA162E181FAA68A5A1AFD2062725F"
+        },
+        {
+          "view": "game",
+          "source_index": 6,
+          "bounds": [
+            158,
+            91,
+            306,
+            293
+          ],
+          "beauty_sha256": "5F8C2F32CD3C7DC5F2A9B2B3F40665B6C75E181E42A4CAE32D298CEC896AF2F2",
+          "mask_sha256": "44C3CD09083B10A5A4DFFA78419593B347648F68245C1D23A53204F992A1360B"
+        },
+        {
+          "view": "game",
+          "source_index": 7,
+          "bounds": [
+            157,
+            100,
+            321,
+            293
+          ],
+          "beauty_sha256": "CF005531DACC82E5730504EEA3E7F5173F4E7F7049F9DE74E0BBA75EC667D177",
+          "mask_sha256": "E788796887FDABC44EAC4C639DAF6BB9FA88A08FA4D9AE74B784305AB4B613EC"
+        },
+        {
+          "view": "game",
+          "source_index": 8,
+          "bounds": [
+            159,
+            112,
+            343,
+            293
+          ],
+          "beauty_sha256": "64D4798D13CB21FB0E467AF261C26F0229B373AD7BA9059F2BB191234C1903A3",
+          "mask_sha256": "C6A36DDCF4F64BB388DB704040AE4C8B95FC76FC8ACD3E29E8A57F290F24C3BF"
+        },
+        {
+          "view": "game",
+          "source_index": 9,
+          "bounds": [
+            159,
+            129,
+            364,
+            293
+          ],
+          "beauty_sha256": "AC38D086AE634DDBFEEC812D118639D315BF624A77146CD58A96A8DAE6F0905F",
+          "mask_sha256": "E0F3C04EF8E7E93061BEC28A2CCCB91B56FBD55E1CA138EE11E59F99AC1F6E7C"
+        },
+        {
+          "view": "game",
+          "source_index": 10,
+          "bounds": [
+            155,
+            150,
+            384,
+            315
+          ],
+          "beauty_sha256": "033582A9B86C0EC829C458C024EF995A046D00C340ABCC1E132E4FEA427AC8E5",
+          "mask_sha256": "D4FD84B3D300658D5EFB98141C150249B64FF6F50FC37F5E7D82F7EBD42E1910"
+        },
+        {
+          "view": "game",
+          "source_index": 11,
+          "bounds": [
+            152,
+            177,
+            396,
+            327
+          ],
+          "beauty_sha256": "D860C2B0CB904B208182BF02759470BCA40E412265F0A4148309E82A92FC628F",
+          "mask_sha256": "C03108BB68C3FDC8433B3D01CC1484776D35C22FABEC8C9E05A98FBBAA9653DA"
+        },
+        {
+          "view": "game",
+          "source_index": 12,
+          "bounds": [
+            149,
+            210,
+            399,
+            336
+          ],
+          "beauty_sha256": "EAF334C5F0B031E77AE7FE13CE6D96297409C5C2DDC843B62071DEA9132DBC10",
+          "mask_sha256": "1471C4DA8BDEA24F965D1CF0278902202077A1A56F42FA29153B7A0E5AF36A75"
+        },
+        {
+          "view": "game",
+          "source_index": 13,
+          "bounds": [
+            139,
+            220,
+            401,
+            348
+          ],
+          "beauty_sha256": "0839E75E7BBB01E2C4373AAE7E27917B7B12DAF547B0DCDCB51E9256F7696160",
+          "mask_sha256": "F0B40C781825A214649A80C10F39CA6854256EAB71A1F80341DA6339D69B7635"
+        },
+        {
+          "view": "game",
+          "source_index": 14,
+          "bounds": [
+            127,
+            223,
+            403,
+            346
+          ],
+          "beauty_sha256": "4203F27E0BD735C2F2476C32132506CCFE13D802EBFBAAA450FB1267F914AA8D",
+          "mask_sha256": "9DD6DCD4829888F5832EE6E1AB4D85C61EBD9B8CEA7F990E9FEB6075BECF3FCD"
+        },
+        {
+          "view": "game",
+          "source_index": 15,
+          "bounds": [
+            124,
+            221,
+            416,
+            351
+          ],
+          "beauty_sha256": "A50E310A36EABA08D96D1F7ADA90C5FFEE294D8C188235CCFC047D394CBC11A1",
+          "mask_sha256": "AE6DB0FC4CBF82295D1CCF744594C89C4C432CA68174DB690FD997098BE516BC"
+        },
+        {
+          "view": "game",
+          "source_index": 16,
+          "bounds": [
+            124,
+            222,
+            427,
+            410
+          ],
+          "beauty_sha256": "7DD09054211D9FB9126402894F39726F275DCCE440A6627067C6EA9CF0D5FD5F",
+          "mask_sha256": "74D55D6BE505C1B64B3A422F2BA9A1C52BD447F58B5C26002451897164EA0DED"
+        },
+        {
+          "view": "game",
+          "source_index": 17,
+          "bounds": [
+            124,
+            222,
+            429,
+            423
+          ],
+          "beauty_sha256": "049AFA3F591B9F80FC961509F1AB8EF3FAAD32D8E4BA0E881F3C0DD1016F23FA",
+          "mask_sha256": "AA175AB59C0756249135E6447AD919A3520E7E67F0CB95C61E8E00056FF5012A"
+        },
+        {
+          "view": "game",
+          "source_index": 18,
+          "bounds": [
+            124,
+            222,
+            429,
+            423
+          ],
+          "beauty_sha256": "05074B16D5058D4584445636170FB43F7DB410247245CBE2F5770F70D2E0EF98",
+          "mask_sha256": "5EC40F43203BD4A7EEF4FACE9C272DF28F3B0E52A303F631CAFB603F5C294C41"
+        },
+        {
+          "view": "game",
+          "source_index": 19,
+          "bounds": [
+            124,
+            222,
+            429,
+            423
+          ],
+          "beauty_sha256": "749F9E2605D8B84ED002D7D12945ACF47DF5E4F09F01E6E9D4C28456AB6605F8",
+          "mask_sha256": "3DBB86A7BE9FC7B852C279A98C3A21BC31D7ECA1DA9C62F39EEF97C652AACFA7"
+        },
+        {
+          "view": "game",
+          "source_index": 20,
+          "bounds": [
+            125,
+            222,
+            429,
+            423
+          ],
+          "beauty_sha256": "92BDE62A2247F3C9A5BAD286430C1AF9492C45C960C178AD482A074C4F46DFCC",
+          "mask_sha256": "19529E6B004990F7D391E4CADDA73A1C38F03880D6558F880507B84C40FD50AB"
+        },
+        {
+          "view": "game",
+          "source_index": 21,
+          "bounds": [
+            125,
+            222,
+            429,
+            423
+          ],
+          "beauty_sha256": "349F98F9D18B2570910731136743D371367E2463D0E619488535090F99DF4F55",
+          "mask_sha256": "31FBF97742E0E6C1F0BD735A85B5926454161FD59ED44111AFCDAD56BDBDF16B"
+        },
+        {
+          "view": "game",
+          "source_index": 22,
+          "bounds": [
+            125,
+            222,
+            429,
+            423
+          ],
+          "beauty_sha256": "370A04208A6285C9B8910127773B6E479FDDABC0F7984D0D2691C71C18E479B7",
+          "mask_sha256": "B856C2934CD2E034D3B6830CDD5661780785D2DB1FBE11DD3CC3CFA897AD8C0A"
+        },
+        {
+          "view": "game",
+          "source_index": 23,
+          "bounds": [
+            125,
+            221,
+            429,
+            423
+          ],
+          "beauty_sha256": "751B0119528F633F9B71B4AFA86A41666188400B9B1EB5467CED615734FEB951",
+          "mask_sha256": "AF8A5359FE5B0B23F149C88FE4139D029EEAA91B2DF2BE0DAFCE2D67AF2AB201"
+        },
+        {
+          "view": "close",
+          "source_index": 0,
+          "bounds": [
+            309,
+            16,
+            393,
+            369
+          ],
+          "beauty_sha256": "22BEB866E3353C3E35C72E27B5DBECEED6BDFBFF21683EAF06F1C11E84A987F8",
+          "mask_sha256": "07ECE8F790D0C2B655DA1DF538FAA50CA5F160075C51C8CFF68AEC2D09001CBC"
+        },
+        {
+          "view": "close",
+          "source_index": 1,
+          "bounds": [
+            309,
+            16,
+            393,
+            369
+          ],
+          "beauty_sha256": "6A7628BD90123213B0882C2F46956DB9F5C10339DA3110C2FE83D61426F416A4",
+          "mask_sha256": "C9BC3523FB6F2E4718BDDB13301EEE230EDF9787C13EAC66DAA2B1753A437EE4"
+        },
+        {
+          "view": "close",
+          "source_index": 2,
+          "bounds": [
+            295,
+            22,
+            393,
+            368
+          ],
+          "beauty_sha256": "542F81FEB4AF60F3AFB652DD85928646D7D68F332662DDA98FCED987E15ECB3A",
+          "mask_sha256": "E077282D1395718CD41D3BC608456385FBC4519FA3DFB0E45F6C5A53429F1E69"
+        },
+        {
+          "view": "close",
+          "source_index": 3,
+          "bounds": [
+            253,
+            51,
+            398,
+            366
+          ],
+          "beauty_sha256": "E4259AB4A311B7760760746D21FA258AE65EFFBEDA9DCC8D4EB8A12C717E4785",
+          "mask_sha256": "49DEF1F719B741FFE59C0B621BA6EC9463D3B59BD5E2003CDAFE71F00FD4D889"
+        },
+        {
+          "view": "close",
+          "source_index": 4,
+          "bounds": [
+            234,
+            70,
+            406,
+            363
+          ],
+          "beauty_sha256": "B069AC30CEF38CD0C25AFE2F2F0F8363A8E3CF56C77DFE8B2E7D8C6AF5D18E98",
+          "mask_sha256": "141C2C8DA6AA38D80A665631F30518FBF37A4C094C5C1E190509B569B9D8CD6F"
+        },
+        {
+          "view": "close",
+          "source_index": 5,
+          "bounds": [
+            232,
+            72,
+            414,
+            363
+          ],
+          "beauty_sha256": "7061742954EBE2739841E06A8E12064E0869306C586C4317A361D60E578F436B",
+          "mask_sha256": "48B82A00D5321F78EE3AC93E0B2AECE4BA33377A1478906FCE728597D1880A2A"
+        },
+        {
+          "view": "close",
+          "source_index": 6,
+          "bounds": [
+            226,
+            77,
+            422,
+            362
+          ],
+          "beauty_sha256": "E8E3F59AEF6905FE583C6510EF41A7E9C3BBEA4946886139DADDBEAB7D3FD168",
+          "mask_sha256": "17BCCBA993A9C391D71E06F10AAB234A551012EDC49712B7770EC80B4CD4C070"
+        },
+        {
+          "view": "close",
+          "source_index": 7,
+          "bounds": [
+            217,
+            86,
+            429,
+            373
+          ],
+          "beauty_sha256": "8ED9FF05CCD7E353835DA8F6ACF82F08A5ED4E52BA5E185DC13AE33B085D08FF",
+          "mask_sha256": "3B46486E11B42A1AA5C2E553C5A0E5BD9066EB042BB759C57AC9D64C874DE0A3"
+        },
+        {
+          "view": "close",
+          "source_index": 8,
+          "bounds": [
+            206,
+            96,
+            434,
+            371
+          ],
+          "beauty_sha256": "58295532AF910FE25A979182F5936B4396FE48512E191B80DF691911014DE1A4",
+          "mask_sha256": "3CE22E0FD8AA265053E647A72ABE2BA6694DD121569B330E87935BF23F6D4E6E"
+        },
+        {
+          "view": "close",
+          "source_index": 9,
+          "bounds": [
+            193,
+            112,
+            438,
+            370
+          ],
+          "beauty_sha256": "065C83B0F820D74AFCD533FAA1C7094C10D765BAE59A54815DEA18C19F1B16CE",
+          "mask_sha256": "E6831E61B21DDAC63FD89DDF621C06732269A73526762284A1042C2799089DA4"
+        },
+        {
+          "view": "close",
+          "source_index": 10,
+          "bounds": [
+            177,
+            132,
+            439,
+            376
+          ],
+          "beauty_sha256": "151D25BB7996CDA12B93DB00802954F1FCFD1D61C86D36F24DEF72D5A79D93FC",
+          "mask_sha256": "C107749DE7C32E73C3A5AC03520D6D56B9593E2764F59ADD47AF3E145651E53B"
+        },
+        {
+          "view": "close",
+          "source_index": 11,
+          "bounds": [
+            159,
+            157,
+            438,
+            399
+          ],
+          "beauty_sha256": "B962486A4793D8877D31B01E25F959CCB76CE1CB884222029CB873B52BBFD632",
+          "mask_sha256": "CDD2257543EEF7D65ADB85EF94F5547925799084269F5F97A6E16001A83C2AFA"
+        },
+        {
+          "view": "close",
+          "source_index": 12,
+          "bounds": [
+            141,
+            190,
+            439,
+            408
+          ],
+          "beauty_sha256": "8D6465783FC29DDDD6811FEE0A323F45213B065A20A4EFB28AC9B79C067E13D8",
+          "mask_sha256": "79ABD142BD3A9B73060B98DFF9E1D03A37D7612721CCCD639BF0E9A793C020EE"
+        },
+        {
+          "view": "close",
+          "source_index": 13,
+          "bounds": [
+            122,
+            230,
+            440,
+            409
+          ],
+          "beauty_sha256": "65C3C70F06F54CEADECC362C2BA01BF446601473B48E75DF7E9B77217A6FDC42",
+          "mask_sha256": "38D5442609CC1BCEBAFA0D3DB80A34EC286CA61D4D4B914DD8B3C412787AFADA"
+        },
+        {
+          "view": "close",
+          "source_index": 14,
+          "bounds": [
+            103,
+            279,
+            441,
+            409
+          ],
+          "beauty_sha256": "AA2EB0D849F7BE72EFF5921ECD0A3E765C6670CA01A8F49E2EF812D8084EB0C0",
+          "mask_sha256": "86A20854C341483B0881B000870C293F54E7D73E3FD74F285C67EE3AB19C0F6A"
+        },
+        {
+          "view": "close",
+          "source_index": 15,
+          "bounds": [
+            88,
+            294,
+            444,
+            404
+          ],
+          "beauty_sha256": "64C37042F78029FEABE3D181FAC45BE991C6976405F7E829629E5667B8B0B894",
+          "mask_sha256": "A05782D49F4BC8354AAF5CB2BC17730D3DBE860CA26DC905C38A0573B19CA5C3"
+        },
+        {
+          "view": "close",
+          "source_index": 16,
+          "bounds": [
+            74,
+            294,
+            446,
+            402
+          ],
+          "beauty_sha256": "6EDA60914CA98822C4F08191727E21367669C0F827D015D5BFD2DD32D92E61D8",
+          "mask_sha256": "FCE7285019A7CD08544536B7E3C083C02198F4B660CC788396FE910084640949"
+        },
+        {
+          "view": "close",
+          "source_index": 17,
+          "bounds": [
+            72,
+            295,
+            447,
+            415
+          ],
+          "beauty_sha256": "6FA337F240DF1645A96C6DD0F9E7350EA7297349D65B33F61D50D090F2081D1C",
+          "mask_sha256": "5C6ACF8D2891B0524BEB905162DF5C17FDC318F005AA8891951AA90082F22441"
+        },
+        {
+          "view": "close",
+          "source_index": 18,
+          "bounds": [
+            72,
+            296,
+            447,
+            416
+          ],
+          "beauty_sha256": "AB0AEB4551A6AC9212911E4C600F86F5BCEC6598FDB05EBF6D8811CF388DEAB8",
+          "mask_sha256": "779EC84520185F8F0711ECFA2001562C177AC21FCACF04A5497F211B982D443E"
+        },
+        {
+          "view": "close",
+          "source_index": 19,
+          "bounds": [
+            72,
+            298,
+            446,
+            416
+          ],
+          "beauty_sha256": "BBDC74ED4B02A7F5FB72F6227036E9289D9A8E8CCDAD576258F3137F118CE94C",
+          "mask_sha256": "4422B0B5702E666798A51A4BA8B1DF11C87FF6FE26B31B64BAF19E80015C9313"
+        },
+        {
+          "view": "close",
+          "source_index": 20,
+          "bounds": [
+            72,
+            299,
+            447,
+            416
+          ],
+          "beauty_sha256": "F4B2A7D010516CAF28204C355932B77E5B874EBF92FAA281C3EB95049FFE8769",
+          "mask_sha256": "77FF317818B1EA67EE73B88C939408CE0586A71637F31732D68C32C4832F33D0"
+        },
+        {
+          "view": "close",
+          "source_index": 21,
+          "bounds": [
+            72,
+            299,
+            447,
+            416
+          ],
+          "beauty_sha256": "03C967D9A49A7DABE3CFBCE220D9F26FA7E3684851DBE733186B56AC472625A9",
+          "mask_sha256": "DC4130B93D09CB46B43688A8BCCE6EA622DBD6E4474AE9366B7B2C21F2895D0F"
+        },
+        {
+          "view": "close",
+          "source_index": 22,
+          "bounds": [
+            72,
+            299,
+            447,
+            416
+          ],
+          "beauty_sha256": "19DE95E3DBC36A32DD9CA19CE55EA43B5AFFD01CF556101E35425961FF924D77",
+          "mask_sha256": "7D0D85271E3EFD077AD6C16F98C1D5D87B3CFE9A98257204D3F3BE9C664FEAB2"
+        },
+        {
+          "view": "close",
+          "source_index": 23,
+          "bounds": [
+            72,
+            299,
+            447,
+            416
+          ],
+          "beauty_sha256": "01FE539293C84D83911F9E2AAE68FF7889614A44DA241CEDDCCB7EF2C9224EEC",
+          "mask_sha256": "B19C438B2FEECB9276EFE4DA21C4EA377236C3B5197A56A2D65FEF86E0618630"
+        }
+      ]
+    },
+    "after": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r3\\death_forward.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              0.4781724512577057,
+              -4.7200608253479,
+              3.3718268871307373
+            ],
+            "focus": [
+              0.4781724512577057,
+              0.27993902564048767,
+              0.48482686281204224
+            ],
+            "ortho": 4.741549968719482
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              -0.6568155288696289,
+              -4.684809684753418,
+              2.5506343841552734
+            ],
+            "focus": [
+              -0.6568155288696289,
+              0.31519028544425964,
+              1.050634503364563
+            ],
+            "ortho": 4.531911373138428
+          },
+          "side": {
+            "facing": 5,
+            "location": [
+              -0.9726834297180176,
+              -4.869147777557373,
+              1.8085192441940308
+            ],
+            "focus": [
+              -0.9726834297180176,
+              0.13085205852985382,
+              1.3085192441940308
+            ],
+            "ortho": 4.498534679412842
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": false,
+        "native": false,
+        "diagnostic_hidden_equipment": false,
+        "indices": [
+          82
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "source_index": 82,
+          "bounds": [
+            125,
+            221,
+            429,
+            423
+          ],
+          "beauty_sha256": "7241E36E6A0611DF54AA67C513505F262537C75F08F6B1ECD266842FEC178854",
+          "mask_sha256": "F99F018E13AEA87393436F5528C427D438005ADA1EDD589EB89FD5F8FC803880"
+        },
+        {
+          "view": "close",
+          "source_index": 82,
+          "bounds": [
+            72,
+            299,
+            447,
+            416
+          ],
+          "beauty_sha256": "2B6D9A338D6B49A1374BC8B260FB9AAB257B7441EB4577CB9C79D9077DD04459",
+          "mask_sha256": "5FA0983658EB494A8B46F7EF69419FC6CB2A7A1234A03E3919600557A82752C5"
+        },
+        {
+          "view": "side",
+          "source_index": 82,
+          "bounds": [
+            42,
+            327,
+            483,
+            399
+          ],
+          "beauty_sha256": "B24F1B0FF945F2D21A3C007CBF049DFC82D73B932E82A99ABF325CB593DDDAE4",
+          "mask_sha256": "C1F3C10DB867B3E2EA652217184CAEAA9A5B2368156243D38774E182030613A2"
+        }
+      ]
+    },
+    "before": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r2\\death_forward_phases.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              0.4781724512577057,
+              -4.7200608253479,
+              3.3718268871307373
+            ],
+            "focus": [
+              0.4781724512577057,
+              0.27993902564048767,
+              0.48482686281204224
+            ],
+            "ortho": 4.741549968719482
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              -0.6568155288696289,
+              -4.684809684753418,
+              2.5506343841552734
+            ],
+            "focus": [
+              -0.6568155288696289,
+              0.31519028544425964,
+              1.050634503364563
+            ],
+            "ortho": 4.531911373138428
+          },
+          "side": {
+            "facing": 5,
+            "location": [
+              -0.9726834297180176,
+              -4.869147777557373,
+              1.8085192441940308
+            ],
+            "focus": [
+              -0.9726834297180176,
+              0.13085205852985382,
+              1.3085192441940308
+            ],
+            "ortho": 4.498534679412842
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": true,
+        "native": false,
+        "diagnostic_hidden_equipment": false,
+        "indices": [
+          23
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "source_index": 23,
+          "bounds": [
+            149,
+            212,
+            457,
+            425
+          ],
+          "beauty_sha256": "E60774334847DC3897C6105D75251EE9BBC77D38863C775807B6715F943E2692",
+          "mask_sha256": "7590115F07F8C09E4811EF742DFF4B501FD975F3FE91F6DD59608E7DEE4E9767"
+        },
+        {
+          "view": "close",
+          "source_index": 23,
+          "bounds": [
+            68,
+            306,
+            471,
+            425
+          ],
+          "beauty_sha256": "3EF8D69F8E254FF261CBBFEED3F4FED83A2F86D5FEB59C421541C363F13203FA",
+          "mask_sha256": "BCCC11366BCC49830548E16AAEE422AA9C91A9AD4A4C07A9EA7F05A65BBF4863"
+        },
+        {
+          "view": "side",
+          "source_index": 23,
+          "bounds": [
+            18,
+            328,
+            467,
+            400
+          ],
+          "beauty_sha256": "F8C03E29A130E93384229AE2ED26DE2296816DA66A2EF7B9102AB4E8F043B6C0",
+          "mask_sha256": "4B0E4A789A0DD2ADD69AFA9B5484D6C7AD445592087D3ECFB10D3F871C12FF28"
+        }
+      ]
+    },
+    "after_body": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r3\\death_forward.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              -0.01282811164855957,
+              -4.774836540222168,
+              3.276960849761963
+            ],
+            "focus": [
+              -0.01282811164855957,
+              0.2251632809638977,
+              0.3899606764316559
+            ],
+            "ortho": 2.9369020462036133
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              -0.18759718537330627,
+              -4.80507230758667,
+              2.149759292602539
+            ],
+            "focus": [
+              -0.18759718537330627,
+              0.19492772221565247,
+              0.6497591733932495
+            ],
+            "ortho": 2.6860551834106445
+          },
+          "side": {
+            "facing": 5,
+            "location": [
+              -0.0493464469909668,
+              -4.92777156829834,
+              1.2222847938537598
+            ],
+            "focus": [
+              -0.0493464469909668,
+              0.07222854346036911,
+              0.722284734249115
+            ],
+            "ortho": 2.7270007133483887
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": false,
+        "native": false,
+        "diagnostic_hidden_equipment": true,
+        "indices": [
+          82
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "source_index": 82,
+          "bounds": [
+            123,
+            202,
+            422,
+            397
+          ],
+          "beauty_sha256": "2E1D0FF47562CF47134E6DEC246F834CC64471F238208320C05DB3DF2EC0A448",
+          "mask_sha256": "A22C5593BD3C625CBDAD42B26ECDB44E5D9ADCE8529BF58965CB40EDD332EADF"
+        },
+        {
+          "view": "close",
+          "source_index": 82,
+          "bounds": [
+            78,
+            266,
+            439,
+            384
+          ],
+          "beauty_sha256": "F9B31548A4280937AECDA0A52DAB6645FC04F81213FD5EE2E6914F3B284C84AB",
+          "mask_sha256": "2234D909D7C7F84533B179F7CC9B9C0ABA98391CE8340BCEDAC1F7E4DB06952A"
+        },
+        {
+          "view": "side",
+          "source_index": 82,
+          "bounds": [
+            69,
+            276,
+            426,
+            369
+          ],
+          "beauty_sha256": "C65D8888A9E98058EF7F4983CE0A1F5C8D0B7642A461AF053DD978C7EC948F77",
+          "mask_sha256": "2A3556CD643ADCB00FEAECD4F750BB885887815C560BB6614338E580757A905C"
+        }
+      ]
+    }
+  },
+  "audit": {
+    "samples": 449,
+    "protected_meshes": 20,
+    "rest_bones": 65,
+    "protected_fingers": 40,
+    "scale_error": 0,
+    "finger_dot_error": 0,
+    "min_body_clearance_m": 0.00153015348687768,
+    "min_prop_clearance_m": 0.0022241075134721254,
+    "max_knee_bend_deg": 66.49415919287857,
+    "max_elbow_bend_deg": 93.32597678119421,
+    "head_travel_from_start_m": 1.5153160987756822,
+    "settle_head_extent_m": 0.0009515062589140428,
+    "body_equipment_triangle_collision": "not certified; physics body/prop contact disabled and reviewed visually",
+    "anatomical_wrist_twist": "local proxy limits only; not anatomically calibrated certification",
+    "status": "candidate; author review required",
+    "max_knee_bend_frame": 11.0,
+    "max_elbow_bend_frame": 4.0,
+    "landed_samples": 269,
+    "landed_under_torso_landmark_samples": [],
+    "landed_max_flat_error_deg": 5.766363834664471,
+    "landed_max_pelvis_chest_fold_deg": 6.412121828652733,
+    "landed_face_correct": true,
+    "landed_max_ankle_above_knee_m": 0.08361352980136871,
+    "landed_final": {
+      "frame": 112.0,
+      "torso_face_normal": [
+        0.08801410347223282,
+        0.019296860322356224,
+        -0.9959323406219482
+      ],
+      "face_correct": true,
+      "torso_flat_error_deg": 5.169603596715381,
+      "pelvis_chest_fold_deg": 3.455077658633984,
+      "torso_axis_height_span_m": 0.012382328510284424,
+      "torso_center_height_m": 0.27596765756607056,
+      "under_torso_landmarks": [],
+      "landmarks": {
+        "elbow_l": {
+          "lateral_m": -0.33137787971645594,
+          "axial_m": 0.2971847075968981,
+          "z_m": 0.24096795916557312,
+          "torso_axis_z_m": 0.2751108280066659,
+          "under_torso": false
+        },
+        "wrist_l": {
+          "lateral_m": -0.5652638515457511,
+          "axial_m": 0.25688578467816114,
+          "z_m": 0.20365439355373383,
+          "torso_axis_z_m": 0.2760665520133312,
+          "under_torso": false
+        },
+        "knee_l": {
+          "lateral_m": -0.25714403484016657,
+          "axial_m": -0.31840482726693153,
+          "z_m": 0.19007879495620728,
+          "torso_axis_z_m": 0.28215882182121277,
+          "under_torso": false
+        },
+        "ankle_l": {
+          "lateral_m": -0.3545753210783005,
+          "axial_m": -0.711953530088067,
+          "z_m": 0.27153417468070984,
+          "torso_axis_z_m": 0.28215882182121277,
+          "under_torso": false
+        },
+        "elbow_r": {
+          "lateral_m": 0.3371290750801563,
+          "axial_m": 0.3605234520509839,
+          "z_m": 0.20082548260688782,
+          "torso_axis_z_m": 0.2736086945935999,
+          "under_torso": false
+        },
+        "wrist_r": {
+          "lateral_m": 0.5361781464889646,
+          "axial_m": 0.48799065314233303,
+          "z_m": 0.18346478044986725,
+          "torso_axis_z_m": 0.2705856990561983,
+          "under_torso": false
+        },
+        "knee_r": {
+          "lateral_m": 0.16590360086411238,
+          "axial_m": -0.3444040878675878,
+          "z_m": 0.190079003572464,
+          "torso_axis_z_m": 0.28215882182121277,
+          "under_torso": false
+        },
+        "ankle_r": {
+          "lateral_m": 0.17307043075561523,
+          "axial_m": -0.7572266946081072,
+          "z_m": 0.21319957077503204,
+          "torso_axis_z_m": 0.28215882182121277,
+          "under_torso": false
+        }
+      }
+    },
+    "contact_window_samples": 331,
+    "contact_window_under_torso_landmark_samples": [],
+    "motion_max_pelvis_chest_fold_deg": 34.04389971029673,
+    "motion_max_fold_frame": 27.0,
+    "native_min_body_clearance_m": 0.0017449984289705754,
+    "native_min_prop_clearance_m": 0.0022447110421982518
+  },
+  "materials": {
+    "forward": {
+      "material_count": 20,
+      "original_nodes_inputs_links_textures_unchanged": true,
+      "fingerprint": {
+        "Byzantine dark quilted padding": "1363478730a19722ddd423deb97a4122531ce893729752d68435388f94ba3e6e",
+        "Byzantine_Brown_Padded_Linen": "23968c9e35604ff79b445c0d7f5d1e515a1f71e8850b635bfc7034292206912d",
+        "CC0 Superhero Male skin": "4acadd0c83631eb7f6b86fd4d30df53c70d37dde8323b5e4c0808383e495d5c8",
+        "CC0 brown eyes": "25d94d9c3afeb137ad4802ddc8085d0fc72b4a9eda48a4980f510864eec0e587",
+        "Dark eyebrows": "d7f2177522c68d8dfb5a6af4fb6b2b0e74c00ed430f62f7debe56743c3518f81",
+        "Hoplite_Black_Beard_0": "2844e1b196871008d66786d849609888099661a270df4498801c978e12ff73f8",
+        "Hoplite_Buckle_Helmet_Matched_Steel": "e2dc7405db8173019eb4cf7d919598d0fdc6b79fac8bc384eec07bbebaa9258a",
+        "MI_Peasant": "a8e30f9b2407c7819ba5f83e5b438b622c4e90e84f3945c08925a1ebd453fa54",
+        "MI_Regular_Male": "4ce3214dbb78a094995b9d4bfb9b427d549dbb4817332165fbbe05ece8aa90c2",
+        "armor_edge": "9ede28a1c1c4f3692740c374efa0767de1584c2d0f89326dfcbcc82d631ab91e",
+        "armor_leather": "e5b1c0c0d9e49d021773cfbdba3c0c86ccfd5f149a27410bac2af3776da7ebb5",
+        "belt_leather": "f8a417687c672449aa0902ef8bb8557a844944003d5242c1b8ddf317fad9a787",
+        "helmet_iron": "cc376cfa0d09b56d7fc9ae4fb8316e4aba3269f46af74b2b2272734c50f7b09e",
+        "mail.001": "bccf0a15b9ab52b0301cd92472377d409794938dc78097b89e4473cad9cc6939",
+        "shield_back_wood": "bfae77de3f81c476cfbcc582b4a26803871dff6a255abb245ee44217bff7966d",
+        "shield_boss_iron": "efc953c39fe5b30d534763c195058e3f2f71e1a938ec3073846d74ee213d35ab",
+        "shield_rim": "c9c02b998fc9a9b0f913f5155e7c888fc94539f46eb6326dbb909734d93d5bfb",
+        "spear_iron": "c04c8104f6b47bd5a3ed50a277c85670a8a017ab8170ba69bf11dccd28edbaa4",
+        "spear_wood": "de09aca90b915670f9302a263effde665cfbcc74ad43b25ac012c5a730dec18f",
+        "team_colour": "4a828658ba0bb0ae6b18b9a2ed07eac6384b8a33337d814eacd8921c15edd978"
+      }
+    }
+  },
+  "before_checkpoint": "R2 melee rejected for excessive stiffness; comparison is diagnostic, not a quality benchmark"
+}

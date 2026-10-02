@@ -580,3 +580,15 @@ landmark test detects the rejected R1 tuck and finds none in 269 settled samples
 per revised fall. It is not continuous triangle-level collision certification.
 Multi-angle Cycles review: `art/hoplite/review/death_physics_r2_2026-10-02/`.
 R2 is pending author review; no death sprites exported or installed.
+
+
+### Hoplite ranged approved; melee death redo — 2026-10-02
+
+Author: "That's maybe a bit too rigid, but it works for the ranged death. Let's
+do the melee death over". R2 arrow/ranged death is approved as reviewed in
+`art/hoplite/review/death_physics_r2_2026-10-02/hoplite_back_arrow_ragdoll_r2.gif`.
+Its source/state/review files stay protected. R2 melee is rejected for stiffness.
+Revise only forward melee with controlled torso and shoulder give, retaining
+the requested flat prone landing and limbs clear of the torso. Original outfit,
+materials, skeleton, scales, fingers and unrelated animation approvals remain.
+The new melee R3 requires review; no sprite export or installation this round.
