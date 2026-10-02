@@ -10,9 +10,10 @@ their provenance and terms before distributing the audio pack with a public mod.
 
 The three-second spear files contain multiple strikes. Playing one whole file
 on every attack would produce several false impacts, so
-`build_spear_impact_pack.py` extracts one 0.4-second transient from each of
-four different author-supplied WAVs. It downmixes to mono, fades the edges,
-and limits peak level. The output is a deterministic four-clip PCM DAT with a
+`build_spear_impact_pack.py` extracts 16 distinct impact crops from all six
+author-supplied WAVs, using quiet-separated bursts and excluding multi-burst
+endings/doublets. It trims leading silence to 3 ms of pre-roll, downmixes to
+mono, fades the edges and limits peak level. The output is a sixteen-clip PCM DAT with a
 manifest of exact source filenames, SHA-256 hashes, and crop points. The script
 does not modify Downloads.
 
@@ -22,7 +23,7 @@ py -B art/sfx/check_spear_impact_pack.py
 ```
 
 Local output: `runtime/preview/out/audio/SpearImpacts.dat`, `.json`, and
-`SpearImpacts_review.wav` (the four thuds in sequence, separated by a quarter
+`SpearImpacts_review.wav` (the sixteen crops in sequence, separated by a quarter
 second of silence for listening).
 The preview installer should copy the DAT only to
 `BepInEx/plugins/ByzantinePreview/SpearAudio/SpearImpacts.dat`; no stock SFX
@@ -39,6 +40,13 @@ alive, in melee state 106, on an advanced animation frame with a target, and
 at a measured contact counter. The small DAT sample plays from the main
 thread only while that exact attacker is visible, with screen-position pan.
 There is no change to buildings, arrows, projectiles, voices, or multiplayer.
+
+Updated 2026-10-01 after author feedback: the earlier selector used global ID
+plus the fixed contact counter, so a Hoplite repeated one clip. Each attacker now
+uses its own shuffled bank, visiting every clip once before reshuffling and
+avoiding an adjacent repeat at a bank boundary. Event deduplication remains.
+Waveform checks bound levels, fades, and contact onset within 30 ms; they do not
+certify a listening verdict. Live sound quality/crowd mix remains author QA.
 
 | Attacker | Carrier | Contact counters | Scope |
 |---|---|---:|---|

@@ -171,20 +171,40 @@ namespace ByzantinePreview
             }
         }
 
-        internal unsafe bool TryReadRunFacing(int unitId, int expectedGlobal, out int facing)
+        internal unsafe bool TryReadTravel(int unitId, int expectedGlobal, out HopliteTravelSample sample)
         {
-            facing = 0;
+            sample = default;
             if (unitId <= 0 || expectedGlobal <= 0) return false;
             lock (engineLock)
             {
                 if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
                     unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
                     unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
-                    unit->r_AliveState != AliveState.IsAlive || unit->r_AIState == 104 ||
+                    unit->r_AliveState != AliveState.IsAlive ||
+                    (unit->r_AIState != 101 && unit->r_AIState != 105 && unit->r_AIState != 122 &&
+                     unit->r_AIState != 124 && unit->r_AIState != 125) ||
+                    (unit->r_PathPlanStateBitFlags != 2 && unit->r_PathPlanStateBitFlags != 4) ||
                     unit->r_CurrentPathPlanIndex >= unit->r_PathPlanLength ||
-                    unit->r_CurrentSpeed2 == 0 || !identities.Contains(expectedGlobal)) return false;
-                facing = (int)unit->r_Direction & 7;
+                    !identities.Contains(expectedGlobal)) return false;
+                sample = new HopliteTravelSample(unit->r_AliveTicks2, unit->r_CurrentWorldPositionX,
+                    unit->r_CurrentWorldPositionY, (int)unit->r_Direction & 7);
                 return true;
+            }
+        }
+
+        internal unsafe bool TryReadMelee(int unitId, int expectedGlobal, out int variant, out int counter)
+        {
+            variant = counter = -1;
+            if (unitId <= 0 || expectedGlobal <= 0) return false;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                    unit->r_AliveState != AliveState.IsAlive || unit->r_AIState != 106 ||
+                    !identities.Contains(expectedGlobal)) return false;
+                variant = *(int*)((byte*)unit + 0x37C);
+                counter = (int)unit->r_AnimationTimer;
+                return variant >= 0 && variant <= 3 && counter >= 0 && counter < 15;
             }
         }
 

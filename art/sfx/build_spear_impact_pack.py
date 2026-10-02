@@ -1,4 +1,4 @@
-"""Build four short spear-hit cues from the author's downloaded WAVs.
+"""Build distinct spear-hit cues from all six of the author's downloaded WAVs.
 
 Run locally; source WAVs and the resulting DAT are intentionally not committed.
 The source list and crop points are exact, so the local QA build is repeatable.
@@ -19,13 +19,25 @@ DEFAULT_DOWNLOADS = Path.home() / "Downloads"
 DEFAULT_OUTPUT = ROOT / "runtime" / "preview" / "out" / "audio" / "SpearImpacts.dat"
 MAGIC = b"SPRSFX01"
 RATE = 48000
-# A single transient per clip. The original three-second files contain several hits;
-# playing those whole files once per native strike would multiply the impacts.
+# Quiet-separated impacts only. Multi-burst endings and closely spaced doublets
+# are excluded. Boundaries preserve the principal impact and its natural decay.
 SOURCES = (
-    ("wooden_spears_in_com_#2-1790480803208.wav", 0.025, 0.425),
-    ("wooden_spears_in_com_#3-1790480806764.wav", 0.000, 0.400),
-    ("wooden_spears_in_com_#1-1790480798212.wav", 1.185, 1.585),
-    ("wooden_spears_in_com_#4-1790480808981.wav", 1.825, 2.225),
+    ("wooden_spears_in_com_#1-1790480798212.wav", .285, .545),
+    ("wooden_spears_in_com_#1-1790480798212.wav", .595, .870),
+    ("wooden_spears_in_com_#1-1790480798212.wav", 1.215, 1.515),
+    ("wooden_spears_in_com_#2-1790480803208.wav", .025, .390),
+    ("wooden_spears_in_com_#2-1790481257191.wav", .075, .310),
+    ("wooden_spears_in_com_#2-1790481257191.wav", .335, .650),
+    ("wooden_spears_in_com_#2-1790481257191.wav", .995, 1.180),
+    ("wooden_spears_in_com_#2-1790481257191.wav", 1.490, 1.800),
+    ("wooden_spears_in_com_#2-1790481257191.wav", 2.120, 2.415),
+    ("wooden_spears_in_com_#2-1790481257191.wav", 2.605, 2.930),
+    ("wooden_spears_in_com_#3-1790480806764.wav", .025, .370),
+    ("wooden_spears_in_com_#4-1790480808981.wav", .165, .410),
+    ("wooden_spears_in_com_#4-1790480808981.wav", .755, 1.030),
+    ("wooden_spears_in_com_#4-1790481267810.wav", .365, .665),
+    ("wooden_spears_in_com_#4-1790481267810.wav", .975, 1.270),
+    ("wooden_spears_in_com_#4-1790481267810.wav", 1.580, 1.915),
 )
 
 
@@ -43,20 +55,31 @@ def make_clip(path: Path, start: float, end: float) -> tuple[bytes, dict]:
     # first/last 10 ms. Runtime SFX volume is also lower than the native death cue.
     stereo = list(struct.iter_unpack("<hh", frames))
     mono = [(left + right) * 0.5 for left, right in stereo]
+    # Align the first sustained transient to contact, keeping 3 ms of pre-roll.
+    # Use a 2 ms energy window; individual waveform oscillations are not hits.
+    window = round(.002 * RATE)
+    energies = [(sum(v*v for v in mono[i:i+window]) / window)**.5
+                for i in range(0, len(mono)-window+1, window)]
+    threshold = max(energies) * .10
+    onset = next(i*window for i,v in enumerate(energies) if v >= threshold)
+    trim = max(0, onset-round(.003*RATE));mono = mono[trim:]
+    actual_start = start + trim/RATE
     peak = max(abs(value) for value in mono)
     if peak < 1000:
         raise ValueError(f"No spear transient in crop: {path}")
     gain = min(1.0, 20675.0 / peak)
-    fade = round(0.010 * RATE)
+    fade_in, fade_out = round(.002*RATE), round(.012*RATE)
     pcm = bytearray()
     for index, value in enumerate(mono):
-        edge = min(1.0, index / fade, (len(mono) - 1 - index) / fade)
+        edge = min(1.0, index / fade_in, (len(mono) - 1 - index) / fade_out)
         sample = round(value * gain * max(0.0, edge))
         pcm.extend(struct.pack("<h", max(-32768, min(32767, sample))))
     return bytes(pcm), {
         "source": path.name,
         "source_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "crop_seconds": [start, end],
+        "crop_seconds": [actual_start, end],
+        "selection_seconds": [start, end],
+        "onset_trim_ms": round(trim/RATE*1000,3),
         "rate": RATE,
         "channels": 1,
         "samples": len(mono),

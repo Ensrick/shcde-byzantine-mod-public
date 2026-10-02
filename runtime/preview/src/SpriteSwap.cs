@@ -47,8 +47,6 @@ namespace ByzantinePreview
         private static FileArt hopliteLadderArt;
         private static FileArt hopliteRunArt;
         private static HopliteAppearanceArt hopliteAppearances;
-        private static uint runTick;
-        private static bool runClockSubscribed;
         private static HopliteLadderRoute hopliteLadderRoute;
         private static BorderRiderPlacement borderRiders;
         private static FileArt[] borderHorseCoats;
@@ -92,11 +90,6 @@ namespace ByzantinePreview
             hopliteLadderRoute = placement == null ? null : ladderRoute;
             hopliteAppearances = placement == null ? null : appearanceArt;
             hopliteRunArt = hopliteAppearances?.Default.Run;
-            if (hopliteRunArt != null)
-            {
-                GameTimeManagerAPI.Instance.OnTick += OnRunTick;
-                runClockSubscribed = true;
-            }
             borderRiders = borderRoute;
             if (horseCoats != null && (horseCoats.Length != 4 || Array.Exists(horseCoats,
                 a => a == null || a.File.Gm != 199 || a.Unit.Name != "BorderRider")))
@@ -197,8 +190,6 @@ namespace ByzantinePreview
                 hopliteLadderArt = null;
                 hopliteRunArt = null;
                 hopliteAppearances = null;
-                if (runClockSubscribed) GameTimeManagerAPI.Instance.OnTick -= OnRunTick;
-                runClockSubscribed = false;
                 hopliteLadderRoute = null;
                 borderRiders = null;
                 borderHorseCoats = null;
@@ -227,7 +218,7 @@ namespace ByzantinePreview
             if (ReferenceEquals(renderer, null)) return;
             if (bindings.TryGetValue(renderer, out Binding binding) &&
                 (binding.PreviewingCelebrate || binding.PreviewingAlert || binding.PreviewingRest ||
-                 binding.PreviewingDig || binding.PreviewingRun ||
+                 binding.PreviewingDig || binding.PreviewingRun || binding.PlaybackActive ||
                  binding.PreviewingLord || binding.PreviewingBorder))
             {
                 if (binding.PreviewingCelebrate) celebratePreviewActive = false;
@@ -557,7 +548,22 @@ namespace ByzantinePreview
             staleBindings.Clear();
         }
 
-        private static void OnRunTick(int tick) => runTick = unchecked((uint)tick);
+        private static bool TryHoplitePlayback(Binding binding, out int slot, out int kind)
+        {
+            slot = -1; kind = 0;
+            if (!binding.WasHoplite || binding.PreviewingCelebrate)
+            { binding.Travel.Reset(); return false; }
+            int native = binding.Image - 1;
+            HopliteTravelSample sample = default;
+            bool travel = native >= 0 && native <= 127 &&
+                hoplites.TryReadTravel(binding.UnitId, binding.Global, out sample);
+            if (binding.Travel.TrySlot(native, travel, sample, out slot, out bool run))
+            { kind = run ? 1 : 0; return true; }
+            if (hoplites.TryReadMelee(binding.UnitId, binding.Global, out int variant, out int counter) &&
+                HopliteMeleeSequence.TrySlot(native, variant, counter, out slot))
+            { kind = 2; return true; }
+            return false;
+        }
 
         private static void RefreshRunTrack()
         {
@@ -568,11 +574,8 @@ namespace ByzantinePreview
                 SpriteRenderer renderer = pair.Key; Binding binding = pair.Value;
                 if (renderer == null) { staleBindings.Add(renderer); continue; }
                 if (!binding.HasFrame || binding.File != 40) continue;
-                int facing = 0, slot = -1;
-                bool eligible = binding.WasHoplite && !binding.PreviewingCelebrate &&
-                    hoplites.TryReadRunFacing(binding.UnitId, binding.Global, out facing) &&
-                    HopliteRunSequence.TrySlot(binding.Image - 1, facing, true, runTick, out slot, binding.Global);
-                if (eligible ? !binding.PreviewingRun || binding.RunSlot != slot : binding.PreviewingRun)
+                bool eligible = TryHoplitePlayback(binding, out int slot, out int kind);
+                if (eligible ? !binding.PlaybackActive || binding.RunSlot != slot || binding.PlaybackKind != kind : binding.PlaybackActive)
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
             }
             foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
@@ -672,7 +675,8 @@ namespace ByzantinePreview
                 if (file != 40 || art?.Unit.Name != "Hoplite")
                 { previous.PreviewingAlert = false; previous.AlertStarted = false; }
             }
-            if (bindings.TryGetValue(renderer, out Binding runBinding)) runBinding.PreviewingRun = false;
+            if (bindings.TryGetValue(renderer, out Binding runBinding))
+            { runBinding.PreviewingRun = false; runBinding.PlaybackActive = false; }
             // Native just repainted this renderer. Its previous Hoplite ghost ownership is gone,
             // even if the new request is for another sprite file.
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetHopliteGhost();
@@ -708,7 +712,8 @@ namespace ByzantinePreview
                         bool priorTag = binding.WasHoplite;
                         hoplites.ReadIdentity(binding.UnitId, out binding.Global, out binding.WasHoplite);
                         if (binding.Global != priorGlobal || binding.WasHoplite != priorTag)
-                        { binding.AlertStarted = false; binding.PreviewingAlert = false; }
+                        { binding.AlertStarted = false; binding.PreviewingAlert = false;
+                            binding.Travel.Reset(); binding.PlaybackActive = binding.PreviewingRun = false; }
                         if (!binding.WasHoplite)
                         {
                             // The dev-only Cheer includes ordinary Pikemen beside Hoplites. No
@@ -856,13 +861,20 @@ namespace ByzantinePreview
                     if (ladderFrame != null)
                     { frame = ladderFrame; previewLadder = true; }
                 }
-                if (!ghost && file == 40 && art.Unit.Name == "Hoplite" && hopliteRunArt != null &&
-                    runTrack != null && bindings.TryGetValue(renderer, out Binding moving) && moving.WasHoplite &&
-                    hoplites.TryReadRunFacing(moving.UnitId, moving.Global, out int runFacing) &&
-                    HopliteRunSequence.TrySlot(slots.NativeSlot, runFacing, true, runTick, out int runSlot, moving.Global))
+                if (!ghost && file == 40 && art.Unit.Name == "Hoplite" &&
+                    bindings.TryGetValue(renderer, out Binding moving))
                 {
-                    FrameArt runFrame = runTrack.Normal[runSlot];
-                    if (runFrame != null) { frame = runFrame; moving.PreviewingRun = true; moving.RunSlot = runSlot; }
+                    moving.PlaybackActive = false; moving.PreviewingRun = false;
+                    if (TryHoplitePlayback(moving, out int playbackSlot, out int kind))
+                    {
+                        FileArt track = kind == 1 ? runTrack : art;
+                        FrameArt playback = track?.Normal[playbackSlot];
+                        if (kind == 0 && alternateFrame && track?.Alternate[playbackSlot] != null)
+                            playback = track.Alternate[playbackSlot];
+                        if (playback != null)
+                        { frame = playback; moving.PlaybackActive = true; moving.PlaybackKind = kind;
+                            moving.PreviewingRun = kind == 1; moving.RunSlot = playbackSlot; }
+                    }
                 }
                 if (frame == null)
                 {
@@ -935,6 +947,9 @@ namespace ByzantinePreview
 
         private sealed class Binding
         {
+            internal readonly HopliteTravelSequence Travel = new HopliteTravelSequence();
+            internal bool PlaybackActive;
+            internal int PlaybackKind;
             internal bool PreviewingRun;
             internal int RunSlot;
             internal int UnitId, Global, File, Image, Colour, ChopFeet, Transparency;

@@ -31,6 +31,7 @@ namespace ByzantinePreview
         private readonly Queue<Hit> pending = new Queue<Hit>();
         private readonly object pendingLock = new object();
         private readonly Dictionary<int, Phase> lastBeat = new Dictionary<int, Phase>();
+        private readonly SpearHitShuffle variants = new SpearHitShuffle(Environment.TickCount);
         private readonly object beatLock = new object();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly (int Rate, short[] Samples)[] samples;
@@ -84,7 +85,7 @@ namespace ByzantinePreview
                     lock (pendingLock)
                     {
                         if (pending.Count >= MaxPending) return;
-                        int variant = (int)((unit->r_GlobalId + (uint)counter) % (uint)samples.Length);
+                        int variant = variants.Next(unit->r_GlobalId, samples.Length);
                         pending.Enqueue(new Hit(args.AttackingUnitId, unit->r_GlobalId, variant));
                     }
                 }
@@ -177,13 +178,15 @@ namespace ByzantinePreview
         {
             using (var reader = new BinaryReader(File.OpenRead(path)))
             {
-                if (System.Text.Encoding.ASCII.GetString(reader.ReadBytes(8)) != "SPRSFX01" ||
-                    reader.ReadInt32() != 4) throw new InvalidDataException("Invalid four-clip SpearImpacts.dat header.");
-                var result = new (int Rate, short[] Samples)[4];
+                if (System.Text.Encoding.ASCII.GetString(reader.ReadBytes(8)) != "SPRSFX01")
+                    throw new InvalidDataException("Invalid SpearImpacts.dat header.");
+                int clipCount = reader.ReadInt32();
+                if (clipCount < 2 || clipCount > 64) throw new InvalidDataException("Invalid spear bank size.");
+                var result = new (int Rate, short[] Samples)[clipCount];
                 for (int i = 0; i < result.Length; i++)
                 {
                     int rate = reader.ReadInt32(), count = reader.ReadInt32(), bytes = reader.ReadInt32();
-                    if (rate != 48000 || count < 5000 || count > 30000 || bytes != count * 2)
+                    if (rate != 48000 || count < 2400 || count > 30000 || bytes != count * 2)
                         throw new InvalidDataException("Invalid spear impact clip dimensions at " + i);
                     byte[] pcm = reader.ReadBytes(bytes);
                     if (pcm.Length != bytes) throw new EndOfStreamException("Truncated spear impact clip " + i);
@@ -199,7 +202,7 @@ namespace ByzantinePreview
 
         private void ClearPending()
         {
-            lock (pendingLock) pending.Clear();
+            lock (pendingLock) { pending.Clear(); variants.Clear(); }
             lock (beatLock) lastBeat.Clear();
         }
 

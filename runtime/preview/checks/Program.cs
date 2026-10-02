@@ -152,32 +152,81 @@ internal static class Program
             "Appearance indices resolve to fourteen unique stable asset directories.");
         bool invalid = false; try { HopliteAppearance.ForGlobal(0); } catch (ArgumentOutOfRangeException) { invalid = true; }
         Report(invalid, "Invalid or unbound identity cannot acquire appearance art.");
-        bool cycle = true; var phases = new HashSet<int>();
-        for (uint tick = 0; tick < 72; tick++) for (int facing = 0; facing < 8; facing++)
-        {
-            cycle &= HopliteRunSequence.TrySlot(0, facing, true, tick, out int slot);
-            cycle &= HopliteRunSequence.TrySlot(127, facing, true, tick + 36, out int next) && next == slot;
-            cycle &= slot % 8 == facing && slot >= 0 && slot < 128; phases.Add(slot / 8);
-        }
-        Report(cycle && phases.Count == 16, "Run cycles all sixteen phases in 36 ticks (900 ms), retaining all eight facings.");
-        var starts = new HashSet<int>();
-        bool shifted = true;
-        for (int id = 1; id <= 100; id++)
-        {
-            HopliteRunSequence.TrySlot(0, 3, true, 0, out int first, id); starts.Add(first);
-            HopliteRunSequence.TrySlot(0, 3, true, 36, out int repeated, id);
-            shifted &= first == repeated && first % 8 == 3;
-        }
-        Report(shifted && starts.Count == 16, "Run phases vary by saved soldier identity while retaining each 900 ms cycle.");
-        Report(!HopliteRunSequence.TrySlot(0, 3, false, 0, out _) &&
-            !HopliteRunSequence.TrySlot(192, 3, true, 0, out _) &&
-            !HopliteRunSequence.TrySlot(794, 3, true, 0, out _) &&
-            !HopliteRunSequence.TrySlot(0, 8, true, 0, out _),
-            "Run selection rejects ordinary units, idle/death slots and invalid directions.");
+        CheckHoplitePlayback();
         var frames = new List<FrameEntry>();
         for (int slot = 0; slot < 128; slot++) frames.Add(new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64));
         Report(HopliteRunSequence.IsCompleteAtlas(frames), "Run requires the complete 128 normal slots.");
         frames[127] = frames[0]; Report(!HopliteRunSequence.IsCompleteAtlas(frames), "Run rejects duplicated/missing slots.");
+    }
+
+    private static void CheckHoplitePlayback()
+    {
+        bool good = true, sawRun = false;
+        var gait = new HopliteTravelSequence();
+        int last = -1;
+        for (uint t = 0; t <= 144; t++)
+        {
+            good &= gait.TrySlot(3, true, new HopliteTravelSample(t, (int)t / 3, 0, 3), out int slot, out bool run);
+            good &= slot / 8 == (t / 3) % 16 && slot % 8 == 3;
+            sawRun |= run; last = slot;
+        }
+        Report(good && sawRun, "Run follows displacement: sixteen substeps per cycle, nominal 1.2 s rather than 0.9 s.");
+        for (uint t = 145; t <= 180; t++)
+        {
+            gait.TrySlot(3, true, new HopliteTravelSample(t, 48, 0, 3), out int slot, out _);
+            good &= slot == last;
+        }
+        Report(good, "A stalled path cannot keep cycling run legs.");
+        gait.Reset(); good = true;
+        for (uint t = 0; t <= 144; t++)
+        {
+            gait.TrySlot(3, true, new HopliteTravelSample(t, (int)t / 4, (int)t / 4, 3), out int slot, out bool run);
+            good &= !run && slot / 8 == (t / 4) % 16;
+        }
+        Report(good, "Slow formation travel stays on the walk; diagonal travel counts each substep once.");
+        gait.Reset(); good = true;
+        for (uint t = 0; t <= 196; t++)
+        {
+            int x = ((int)t / 7) * 2 + (((int)t % 7) >= 3 ? 1 : 0);
+            gait.TrySlot(3, true, new HopliteTravelSample(t, x, 0, 3), out _, out bool run);
+            good &= !run;
+        }
+        Report(good, "A modest 3/4-tick formation slowdown also selects walk instead of alternating gait spuriously.");
+        gait.Reset(); good = true;
+        for (uint t = 0; t <= 240; t++)
+        {
+            int x = t <= 96 ? (int)t / 3 : 32 + ((int)t - 96) / 5;
+            gait.TrySlot(3, true, new HopliteTravelSample(t, x, 0, 3), out int slot, out bool run);
+            if (t == 240) good &= !run;
+            good &= slot / 8 == x % 16;
+        }
+        Report(good, "Fast-to-slow gait transition preserves distance phase and returns to walk.");
+        good = !gait.TrySlot(3, false, default, out _, out _) &&
+            !gait.TrySlot(192, true, default, out _, out _) &&
+            !gait.TrySlot(3, true, new HopliteTravelSample(0, 0, 0, 8), out _, out _);
+        Report(good, "Travel rejects invalid identity/state, idle/death sprites and directions.");
+        good = true;
+        for (int pitch = 0; pitch < 3; pitch++) for (int facing = 0; facing < 8; facing++)
+        {
+            int source = 290 + pitch * 64 + facing;
+            good &= HopliteMeleeSequence.TrySlot(source, 0, 3, out int jab) && jab == source + 24;
+            good &= HopliteMeleeSequence.TrySlot(source, 3, 3, out int overhead) && overhead == source + 48;
+            good &= HopliteMeleeSequence.TrySlot(source + 56, 3, 9, out int recovery) && recovery == source;
+        }
+        Report(good, "Both melee contacts retain native pitch/facing/timing; overhead recovers before the old held tail.");
+        var shuffle = new SpearHitShuffle(1234); good = true;
+        for (uint id = 1; id <= 20; id++)
+        {
+            int previous = -1;
+            for (int bank = 0; bank < 5; bank++)
+            {
+                var seen = new HashSet<int>();
+                for (int n = 0; n < 16; n++)
+                { int clip = shuffle.Next(id, 16); good &= clip != previous && seen.Add(clip); previous = clip; }
+                good &= seen.Count == 16;
+            }
+        }
+        Report(good, "Every attacker visits all sixteen spear clips, with no adjacent repeats across shuffled-bank boundaries.");
     }
 
     private static void CheckHopliteIdentities()
