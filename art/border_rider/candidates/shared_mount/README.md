@@ -253,3 +253,9 @@ flat faces toward the horse's sides and fixes the reversed Head-local/world
 side guide. Full strap sections and actual neck triangle contacts are checked
 in all 32 idle poses; close static/loop review pending. R31 saddle connections,
 original hand/pose and other geometry/materials remain protected. No installation.
+
+[R33](SELECTED_STANCE_R33.md) separates the accepted unselected relaxed/fidget
+idle from a new static selected stance with the bow held higher. Original wrist,
+fist and bow grip are carried by the elbow; horse and other gear remain intact.
+Matched multi-angle review precedes selection-aware exact-tag/two-layer routing.
+The native Horse Archer has one idle; this art candidate does not wire selection.

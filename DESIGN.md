@@ -419,3 +419,13 @@ art/hoplite/game_ready_r1/. Native ladder fit/descent/destruction behavior still
 needs game validation; a missing dedicated fall action is not claimed to exist.
 Existing spear audio remains. The earlier shovel/dirt brightness correction is
 included as a bounded material export change, with dig/fill motion untouched.
+
+### Border Rider R33 - selected/alert stance distinct from relaxed idle (2026-10-01)
+Author requests distinct relaxed and selected/alert stances. Retain reviewed R28
+relaxed fidget and R32 thicker reins; prepare a static attentive selected stance
+first, since ranged enemies should trigger shooting. Native Horse Archer has one
+idle, so selection-aware exact-tag visual routing is required separately; no AI
+or attack behavior changes. R33 raises the bow through 26 degrees of elbow flexion
+with original wrist/fist/grip preserved. Four close matched views and eight static
+facings per pose ready; author review pending, no atlas/runtime installation.
+See art/border_rider/candidates/shared_mount/SELECTED_STANCE_R33.md.

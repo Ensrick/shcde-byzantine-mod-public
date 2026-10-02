@@ -1,0 +1,353 @@
+{
+  "operation": "Distinct static selected/alert stance; preserve reviewed relaxed idle separately.",
+  "source_sha256": {
+    "art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "art\\horse\\candidates\\kenchoo_composite\\_work\\kenchoo_cc0_geared_PROOF.blend": "9cae5cba7bf34a0a703396408488758b292c6a4d858d24d16d083be650f79c51",
+    "art\\cataphract\\b3\\cat_horse.py": "cdd783095e30813e6e2b13667a83aef1481dacf0e46179c9bc8a61d94de090cc",
+    "art\\border_rider\\br_common.py": "24f1e69ec74a8a21817220f7b62a878d3ca78df060136021c2f8de8504614482",
+    "art\\border_rider\\build_mounted.py": "d76d017b3e25acd32236a4ecc06f799ddd20e3ca20af0f963a9a7fb6d2b4671a",
+    "art\\border_rider\\build_idle_death.py": "93dbee5005e84c5fe5b75712ea80a3c99907ede9a2bf96240d895966ca15fd55",
+    "art\\border_rider_warrior\\render_review.py": "67832a376928bef64f897d40a7fcbe2644236f8a96dec053829e12dcbe2e5650",
+    "art\\border_rider_warrior\\warrior.py": "71ad652a2db59bcb98dfe8d7da5c5508b41e60e26dd40ea42f9035df7c78f2d5",
+    "art\\border_rider_warrior\\chi_rho_shield.py": "4e9e384dd3e87375640e80ca0361790940d72ffe9816b3c1a5f7f683a0eae5cc",
+    "art\\border_rider_warrior\\_source\\prepared\\warrior.blend": "90dc928a3df4ad4ee806d057ec406ea5067e4b70508a54601bfd5b6a93ece4c7",
+    "art\\border_rider\\data\\mounted.json": "f471605447f42ec6a4953a06e9336bd1e604247ce550cb70de0ef7907e0aee09",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087",
+    "art\\border_rider\\candidates\\shared_mount\\review.py": "1bc6471fdd5cc5fd96b061aaabb994f1ed1eeb4c8b73730eac2bfb03fed97915",
+    "art\\border_rider\\candidates\\shared_mount\\idle_padded_r6.py": "e6cc44840c30f62fad6c50894a0c89ff753a5bbfdf3a51aea0541c905e62ecc4",
+    "art\\border_rider\\candidates\\shared_mount\\left_elbow_r7.py": "5547f0cb765f701d06f5bc59517612e60c609ab6bd10d5f6c2d4cdadd25a71a4",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_fit_r5.py": "bbc07f079f56ee8d6902745be997a08b76eb422de2ea11c8ad0789836c015503",
+    "art\\border_rider\\candidates\\shared_mount\\warrior_textures_r4.py": "cbe81eb6c121a3e6efaea095eb37b7c891eb31f3d4b3f3ad081c3ed1e0b1c6e8",
+    "art\\hoplite\\sprites\\render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art\\horse\\horse_common.py": "7d42fbc5dcb6bec6fb0877b6cbde9f8f5fef9b5b8f5ae2a1242ea3fcf5339d08",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\border_rider\\candidates\\shared_mount\\wrist_r8.py": "d5bf111c191368dfde4a76f420cc1d7b149ff9478b6aa7fc6ca0b881589736ab",
+    "art\\border_rider\\candidates\\shared_mount\\forearms_r9.py": "8dae9d7d24437e282044fb1df5d1becd5bf6686da30516eae4487b0925184ca3",
+    "art\\border_rider\\candidates\\shared_mount\\remove_left_case_r10.py": "5af5c75cc5a61210eb27c56d18128f048b2b3aa453ebb8ef8d8b7f33e7e18f24",
+    "art\\border_rider\\candidates\\shared_mount\\saddle_r11.py": "d4f2e388f223ff79aac61c0e07574f80ca84220252d1401f849af711bfa636e5",
+    "art\\border_rider\\candidates\\shared_mount\\quiver_r12.py": "f094aaed92b69b510b91393dfe217fcd5ddf239bac1332731dc3062afcd7e4e1",
+    "art\\border_rider\\candidates\\shared_mount\\rest_all_angles_r13.py": "949620c398bba34ab1f0154f5056b1643deb0594e4fbf9b654352930f7f1f1b4",
+    "art\\horse\\horse_gaits.py": "9f55c8207977d4b4b79e629c04739f2da22225baaa44bde148d6ffdbac86bc5d",
+    "art\\border_rider\\build_actions.py": "92486345edbcd0ad47d673fd89f413a9bd68bda47799e11c1fec1842df9c0b22",
+    "art\\border_rider\\render_private_frames.py": "b5715866a1a2c921d46311830763ed9566416ebf180972f4d37d83977549d3de",
+    "art\\hoplite\\gear\\sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\tools\\attachment_sockets.py": "b4155c1115be67494e4d5a9a71533552c040e9adbad051cae94871d9a48e575d",
+    "art\\hoplite\\actions\\b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art\\hoplite\\sprites\\carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art\\shared_gear\\recurve_bow\\recurve_bow.py": "93e2fe81eebe4af9112e4fac305b733d786b159e547aeb3710dc2b450f831a15",
+    "art\\border_rider\\candidates\\shared_mount\\bow_inward_r14.py": "814f5d99e6ece8cbd4c6fcacee65e42761e55a108b82cd6b66f3db6fc472780d",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r28.py": "64c995b2904c313d91036fe13b487eb80aefee1ac5c5f628ae58d427e7fe87f2",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r27.py": "cc7e036eb9d7e34713f5910a823bb07d1c2b659fe047c444f2d9b17737c60593",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r26.py": "7c2a75e1eed38fbb31d4e4aff1a8cf9ee809d1835bf0f6627cad92f4997de2f3",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r27_receipt.json": "5d4400658afad10c3c8b709b9e01b13ffd935302bb2cc0925718f14d350097dd",
+    "art\\border_rider\\candidates\\shared_mount\\render_team_cloth_r29.py": "a85cf38310458d2ccc574d3a8d5ad50390894aede792844eb0826470d5eb8dae",
+    "art\\border_rider\\candidates\\shared_mount\\team_cloth_r29.py": "c9d1cb818f8ae6d5a62d2d2c85348a7546657e880508af958053510eb8c1e63d",
+    "art\\border_rider\\candidates\\shared_mount\\rest_fidget_r28_receipt.json": "8a6b4b230dcdeb0abf076a96f2ebf382c3560499eb49096f694235dc6c687d92",
+    "art\\border_rider\\candidates\\shared_mount\\render_harness_r30.py": "fdfad1c12b67320cb74ad23cdfeced98f4023f69322fe0db5a125d671aea449b",
+    "art\\border_rider\\candidates\\shared_mount\\horse_harness_r30.py": "201bc0aeea43fa7bb3648bdad52d41ac8e69de996f28b6b864a850e11a392b72",
+    "art\\border_rider\\candidates\\shared_mount\\team_cloth_r29_receipt.json": "b60a9dace41e11f897380d219ebe4a460b4d5e0ffbb08649c3176fc0388013f4",
+    "art\\border_rider\\candidates\\shared_mount\\render_rear_saddle_r31.py": "95cd2f67e5ea5167f833b8e831bc30d76c815b6ad1048ba53992bcddf482726d",
+    "art\\border_rider\\candidates\\shared_mount\\rear_saddle_r31.py": "530db30a8c167214cfd8deafe1eaa1fb8ca5bf03cc8a0d57060621f2515d2139",
+    "art\\border_rider\\candidates\\shared_mount\\horse_harness_r30_receipt.json": "898c680b2d2ec627ddc08902e1a18487edb0756d4272c4b94c9c45b1a769ceaf",
+    "art\\border_rider\\candidates\\shared_mount\\render_reins_clear_r32.py": "d9b00f78c29126de7095aa6ec14ae4be3210fecad7e657a5138959390a79dc80",
+    "art\\border_rider\\candidates\\shared_mount\\reins_clear_r32.py": "aa26acec3403c7bd0b682a1b2572cbaf9ac33c1aab3c1b48cb8e21cbcba7bc20",
+    "art\\border_rider\\candidates\\shared_mount\\rear_saddle_r31_receipt.json": "f8a8d12af70c71c8c5047d93c58e1ecd9e51bfb6c9d1a5a7c6e9eb3c14c6e105",
+    "art\\border_rider\\candidates\\shared_mount\\render_selected_stance_r33.py": "aa4b3c7d97e7fcd2e217264fad57728adaeae7327a4e50ce9d22e0686873a7df",
+    "art\\border_rider\\candidates\\shared_mount\\selected_stance_r33.py": "effaf0236bba78d307df3a1bed9dd5c448cb17aaeb46966d81005194bd1efbbd",
+    "art\\border_rider\\candidates\\shared_mount\\reins_clear_r32_receipt.json": "7745825653fbab3e9dedd82f95f3c6401676c848e5284e603599c83369d5082f"
+  },
+  "protected_meshes": {
+    "BR_Bow": "3c1bec88644128943bc67060d1821f730f275fd32641384e3e82d9fa08b081a4",
+    "BR_Bow_Case": "cea3c0a3c5b63105d8953353f1c9cfae7c7987e4778d0ab46034c0d5ea1007dd",
+    "BR_Chi_Rho_Shield_Arm": "c8bb84f253fa737d14102e9eebed172ff3614622e43060e8cc11feeb679a9997",
+    "BR_Chi_Rho_Shield_Saddle": "367eeab94c16900b7e4933cb2560ae6c3bdcee8d291080c4ae609c29150e065a",
+    "BR_Death_Arrow": "55b007d53f417a4b10e16c3e6f47cb4849cbdf04e777616cd044cfdd3900ca37",
+    "BR_Felt_Cap": "975caea93ee4c281bc9eb8f078638da944a7a3531574cf397c853c32161d165f",
+    "BR_Quiver": "0504338dbc46796a3cfd45aca95f859d24e65b763051ee2aad7053adb96ada28",
+    "BR_Reins": "453a39b98df6359822c48cf564842ecf4b8b70a0520a145ccfff84370b3fe687",
+    "BR_Spear": "cdba0340acaf10744eb1fbe13fc483e516e1cfb36076368ccca644fc8f1ab1ec",
+    "BR_Spear_Strap": "923230ec5b35b5135397df294f6dd857eb9c4730cdcd86070bb3ebe3f9f0d909",
+    "BR_Tack": "80a0b6131a55cd5bc49eacb124a376408b03ec93815885ae6dfb064f68763d43",
+    "Byzantine_Fitted_Helmet": "b258cbea7da599dc1f7c1dd5dc61ae73c59b878206c496c4e2ccf6b6c9ea4b25",
+    "Byzantine_Left_Forearm_Shield": "e9d657179ab9a12690555422b47f7e24382b5d8220fadc2045a0478dc59fda4a",
+    "Byzantine_Mail_Front_Slit_Liner": "c3734c31c41465d0e85b270c4ca60b2befbcf444743a6ec293d4c8bcf9e65c90",
+    "Byzantine_Mail_Gorget": "97c2fa9c0b6cd7ecc8374c3e26b8f9b31369a480c30791d425ef0f6865be37c4",
+    "Byzantine_Padded_Sleeve_L": "4c361a75195e13e883a79945ce70d4eca9921c56c814f593c65e81ea0e2f2a08",
+    "Byzantine_Padded_Sleeve_R": "e05e4749251d40d78c53d9fcc1e8343d6c327e939768969e97247949bd1abe7e",
+    "Byzantine_Quilted_Cuirass": "aa592d54aedc603765573c691a6a9c39555ffe3929682d8d117d471c46762533",
+    "Byzantine_Right_Hand_Spear": "e907c64bcaae46118269cf99c2d2c95b5301dffbccfbbd0b256646e1312d6191",
+    "CC0_Eyebrows": "963d761a04b82887a75f3f6ff8e82920147dff49cd10bc0851b44bdb449ed1ba",
+    "CC0_Eyes": "10ecb5c5c7425c987efe43d31f3738b2f37385a4ff5ad7e04c9d600c51b1b6ae",
+    "CC0_Head_Only": "a848e45de7e26f34d8d8f5b78000e10f34a2e4c7021481daa035763ba36b4cc7",
+    "Ground": "23ea5011f1531ce03555d4e252168a8b3ba26c04860ce3db1ac48a56b0b36b72",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "078718325ee1070d56352159112e35afabd10ff53b4f9c12d6c7858ed0686652",
+    "Kenchoo_Sphere": "148c7d936fd63c4c14b25ab5a6d08e226e16e6d957e5378770682d39b955b58c",
+    "Kenchoo_Sphere.001": "2e32ee356625d64d5c7f99b01ff451952bcce795f4ca6f6b1d7e823ef803169d",
+    "Male_Peasant_Arms": "897ae0342ab52752f96472a78eaa2151e5cf7cb49afbdb3011237a5e723754ec",
+    "Male_Peasant_Body": "09f5968ad6eace88c66c7625ad642b80c5ab350cb540c05376d36c7803370b7d",
+    "Male_Peasant_Feet": "3b03bd1aa75d0842e3b29db34c0c6027d602d1c096538d4962f9a752c88068a0",
+    "Male_Peasant_Legs": "6f3725e1253c9ca01ca552aba6f8bc3c25f610ecb8f696956f027458d63956cd",
+    "Shared_Humanoid_Rectangular_Buckle": "955613067491df1dcf0d61caa1e1ced38ccc160885133d67e31df92d7d51aea8",
+    "Shield_Band_lower_Rivet": "a4ab1ca648700af9b2790c6aee0fd250b11c49e8eba031a8dc5fb03eeb020069",
+    "Shield_Band_upper_Rivet": "bad8b749fa1064c47a157e6f0334499d7f928d11e1cce7e135bef1b4487009d9",
+    "Shield_Leather_Forearm_Band": "b1e429f930a29e89db8b9416ff17866227b6aa8215261d2be3a41848c5f9f157",
+    "Warrior_Bow_String": "4fd1cebf9a69c1cee370d298246e4e25a908c523ea082df365bb08514ea20135",
+    "Warrior_Outfit": "ff43a10a886a234cbb9dbd8a476c7c2dd063e2e2727dc074bae339d2a2ca6e80",
+    "Warrior_Outfit_Draped": "da731528891d9da71ae85c193a5e8acd331de611cd8a901bee3870032398f4f1",
+    "Warrior_Part_Leg_L": "75b637a247cbe6aaf15d376453b9c133e67d53a4b38cc3dd4cdc6fa2d985b246",
+    "Warrior_Part_Leg_R": "9306b95b1fe4621af1c26187ce4517d20d3d6598a96e5734d7426c98cd4b2830",
+    "Warrior_Part_Skirt_L": "8b9d56520b03a4aa567c988b0555a744d956540120768710772616e768522948",
+    "Warrior_Part_Skirt_R": "7d976e50011c235b588cd45992385a50da520ee593addd354db93f28ee65021a",
+    "Warrior_Part_Upper": "b561a261ebfca447128de82c98ffbb3e9e882218b9b96b4d9e46762cf9fd21a9"
+  },
+  "stance": {
+    "elbow_flex_deg": 26.0,
+    "relaxed_joint_metrics": {
+      "shoulder": [
+        0.19775846600532532,
+        -0.2912905514240265,
+        1.963191270828247
+      ],
+      "elbow": [
+        0.2993323802947998,
+        -0.32046911120414734,
+        1.7459737062454224
+      ],
+      "wrist": [
+        0.3975951671600342,
+        -0.5260334610939026,
+        1.6697711944580078
+      ],
+      "upper_segment_m": 0.24156182988941793,
+      "forearm_segment_m": 0.2402479964558159,
+      "elbow_internal_deg": 124.09402737923187,
+      "metacarpal_forearm_deg": 33.37420649236615,
+      "upper_tail_elbow_gap_m": 5.503352079576071e-07,
+      "lower_tail_wrist_gap_m": 7.708380911575295e-07,
+      "bone_axis_lengths": {
+        "upperarm_l": [
+          0.9999999818158766,
+          0.999999852013536,
+          0.9999997691249848
+        ],
+        "lowerarm_l": [
+          1.0000000682809156,
+          0.9999999360721297,
+          0.999999852768103
+        ],
+        "hand_l": [
+          1.0000004475491415,
+          1.0000003068655008,
+          0.9999996171126737
+        ]
+      }
+    },
+    "selected_joint_metrics": {
+      "shoulder": [
+        0.19775846600532532,
+        -0.2912905514240265,
+        1.963191270828247
+      ],
+      "elbow": [
+        0.2993323802947998,
+        -0.32046908140182495,
+        1.7459737062454224
+      ],
+      "wrist": [
+        0.36333167552948,
+        -0.5508649945259094,
+        1.769231915473938
+      ],
+      "upper_segment_m": 0.24156182639544252,
+      "forearm_segment_m": 0.24024805944901492,
+      "elbow_internal_deg": 98.0940312091754,
+      "metacarpal_forearm_deg": 33.37427479425785,
+      "upper_tail_elbow_gap_m": 5.732591170570655e-07,
+      "lower_tail_wrist_gap_m": 7.754332918678336e-07,
+      "bone_axis_lengths": {
+        "upperarm_l": [
+          0.9999999818158766,
+          0.999999852013536,
+          0.9999997691249848
+        ],
+        "lowerarm_l": [
+          1.0000000671228149,
+          0.9999998940642766,
+          0.999999842562728
+        ],
+        "hand_l": [
+          1.0000004341324915,
+          1.0000002679290056,
+          0.9999995699306665
+        ]
+      }
+    },
+    "bow_hand_socket_error": 1.341104507446289e-07,
+    "palm_rise_mm": 99.46072101593018,
+    "protected": "Only left forearm descendant world transforms change; local wrist/fingers, other bones, horse and geometry preserved."
+  },
+  "checks": {
+    "relaxed": {
+      "fist_error_m": 6.370246410369873e-07,
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 38.32855820655823
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Shoulder / BR_R29_Padded_Torso_Team": 57,
+          "Warrior_Shoulder / Warrior_Harness": 32,
+          "Warrior_Tunic / BR_R29_Padded_Torso_Team": 19,
+          "Warrior_Strips / BR_R29_Padded_Torso_Team": 37
+        }
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156255,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "reins": {
+        "neck_vertices": 465,
+        "neck_triangles": 894,
+        "neck_rein_triangle_crossings": 0,
+        "min_neck_normal_clearance_mm": 8.0895108403638,
+        "normal_clearance_samples": 707,
+        "full_horse_triangle_crossings": 0,
+        "right_palm_endpoint_mm": [
+          8.000045933462397,
+          7.999956802996867
+        ]
+      },
+      "rear_joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19550836086273193,
+            0.2070849984884262,
+            1.3270225524902344
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16999991238117218,
+            1.3194069862365723
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19550848007202148,
+            0.20708484947681427,
+            1.3270224332809448
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.1699998676776886,
+            1.3194069862365723
+          ]
+        }
+      ]
+    },
+    "selected": {
+      "fist_error_m": 6.556510925292969e-07,
+      "contacts": {
+        "bow_outfit_pairs": 0,
+        "bow_string_outfit_pairs": 0,
+        "bow_horse_pairs": 0,
+        "bow_string_horse_pairs": 0,
+        "bow_tack_pairs": 0,
+        "bow_string_tack_pairs": 0,
+        "bow_quiver_pairs": 0,
+        "bow_string_quiver_pairs": 0,
+        "bow_spear_pairs": 0,
+        "bow_string_spear_pairs": 0,
+        "string_visible_hands_pairs": 0,
+        "bow_visible_hands_pairs": 1676,
+        "bow_hands_outside_grip_pairs": 0,
+        "string_to_inner_proxy_mm": 39.585478603839874
+      },
+      "arm_body": {
+        "selected_arm_triangles": 1559,
+        "selected_forearm_triangles": 252,
+        "selected_body_triangles": 10556,
+        "arm_body_pairs": 145,
+        "forearm_body_pairs": 0,
+        "pairs_by_role": {
+          "Warrior_Strips / BR_R29_Padded_Torso_Team": 37,
+          "Warrior_Shoulder / BR_R29_Padded_Torso_Team": 57,
+          "Warrior_Tunic / BR_R29_Padded_Torso_Team": 19,
+          "Warrior_Shoulder / Warrior_Harness": 32
+        }
+      },
+      "seat": {
+        "evaluated_world_position_error_mm": 0.00023841857910156255,
+        "evaluated_world_rotation_error_deg": 0.0
+      },
+      "reins": {
+        "neck_vertices": 465,
+        "neck_triangles": 894,
+        "neck_rein_triangle_crossings": 0,
+        "min_neck_normal_clearance_mm": 8.0895108403638,
+        "normal_clearance_samples": 707,
+        "full_horse_triangle_crossings": 0,
+        "right_palm_endpoint_mm": [
+          8.000045933462397,
+          7.999956802996867
+        ]
+      },
+      "rear_joins": [
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            0.19550836086273193,
+            0.2070849984884262,
+            1.3270225524902344
+          ],
+          "saddle_world": [
+            0.23499998450279236,
+            -0.16999991238117218,
+            1.3194069862365723
+          ]
+        },
+        {
+          "strap_join_gap_mm": 0.0,
+          "saddle_join_gap_mm": 0.0,
+          "start_world": [
+            -0.19550848007202148,
+            0.20708484947681427,
+            1.3270224332809448
+          ],
+          "saddle_world": [
+            -0.23500001430511475,
+            -0.1699998676776886,
+            1.3194069862365723
+          ]
+        }
+      ]
+    }
+  },
+  "author_review": "pending",
+  "installed": false,
+  "runtime": "Not wired. Horse Archer has one native idle (state1); selection needs exact-tag, two-layer render routing, without changing shooting/AI states.",
+  "coverage": "Two static poses with fist/joint/grip/body/bow/rein checks; four matched close views and eight static facings. No transition animation or other action certification."
+}
