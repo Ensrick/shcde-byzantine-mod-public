@@ -13,6 +13,9 @@ Carrier: Bedouin Skirmisher; 23 native recording names plus recruitment. He may 
 
 An elite infantryman with bright, forceful projection and fierce pride in leading the advance. His readiness is eager, his replies brisk, and his war cries explosive. Loyalty is to the emperor and the Empire. Keep the author's Roman battle cries and proud tone.
 
+Selection replies address the player as a soldier ready for a command. Keep them
+loud, enthusiastic and attentive, with each unit's own personality.
+
 Use Modern Standard Greek with restrained Byzantine vocabulary. Movement lines
 acknowledge the player's move command. Attack lines are loud, aggressive order
 responses, not sounds for every melee hit. Dismissal sounds disappointed or
@@ -26,9 +29,9 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Vanguard_S1.wav | Bedouin_S1.wav | Selection; inferred | Ready, general! Give the word! | [loud, alert, eager, confident] Έτοιμος, στρατηγέ! Δώστε το σύνθημα! |
 | Vanguard_S2.wav | Bedouin_S2.wav | Selection; inferred | The vanguard stands ready! | [loud, proud, forceful, resolute] Η εμπροσθοφυλακή είναι έτοιμη! |
 | Vanguard_S3.wav | Bedouin_S3.wav | Selection; inferred | At your command, general! | [loud, respectful, crisp, spirited] Στις διαταγές σας, στρατηγέ! |
-| Vanguard_S4.wav | Bedouin_S4.wav | Selection; inferred | Always first, for the emperor! | [shouting, proud, exuberant, defiant] Πρώτοι πάντα, για τον βασιλέα! |
+| Vanguard_S4.wav | Bedouin_S4.wav | Selection; inferred | Ready to go first, general! | [loud, proud, eager, spirited] Έτοιμος να μπω πρώτος, στρατηγέ! |
 | Vanguard_S5.wav | Bedouin_S5.wav | Selection; inferred | Give the order, and we advance! | [loud, eager, energetic, resolute] Διατάξτε, και προελαύνουμε! |
-| Vanguard_S6.wav | Bedouin_S6.wav | Selection; inferred | We march! | [loud, crisp, vigorous, disciplined] Βαδίζουμε! |
+| Vanguard_S6.wav | Bedouin_S6.wav | Selection; inferred | Awaiting orders! | [loud, crisp, attentive, eager] Περιμένω διαταγές! |
 | Vanguard_M1.wav | Bedouin_M1.wav | Move; inferred | At once, general! | [loud, prompt, eager, respectful] Αμέσως, στρατηγέ! |
 | Vanguard_M2.wav | Bedouin_M2.wav | Move; inferred | As you command! We're moving! | [loud, brisk, dutiful, energetic] Όπως διατάζετε! Ξεκινάμε! |
 | Vanguard_M3.wav | Bedouin_M3.wav | Move; inferred | Onward, Romans! | [shouting, spirited, rhythmic, enthusiastic] Εμπρός, Ρωμαίοι! |

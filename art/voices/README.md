@@ -33,6 +33,13 @@ Movement responses should sound like troops following the player's move command:
 "We go", "Onward, infantry!" or "Right away, sir!" Prefer movement acknowledgements
 over instructions to take their own positions or general formation slogans.
 
+**Selection/readiness (author, 2026-10-01):** a selection response plays when the
+soldier is ready for a command. Keep the enthusiasm, but make the words acknowledge
+the player, readiness or waiting for orders. Apply this to all eight troop units.
+Unit flavor can come from equipment, role, accent or a brief devotional phrase
+paired with readiness. Standalone loyalty slogans, boasts, prayers or movement
+announcements do not serve as selection acknowledgements.
+
 **Assigned lines (author review, 2026-10-01):** Hoplite dismissal is only
 "Back home, then..." and recruitment is "Reporting for duty!", fitting ordinary
 infantry. The separated "Are you sure?" dismissal is assigned to the Varangian

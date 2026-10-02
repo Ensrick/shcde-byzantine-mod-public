@@ -13,6 +13,9 @@ Carrier: Knight; 19 native recording names plus recruitment. A heavily armoured 
 
 A proud imperial heavy horseman with a resonant, commanding voice. Recruitment is courteous and crisp; selections show disciplined confidence, movement replies have eager momentum, and attacks erupt into powerful cavalry cries. Keep 'At your service, my lord!' exactly in meaning.
 
+Selection replies address the player as a soldier ready for a command. Keep them
+loud, enthusiastic and attentive, with each unit's own personality.
+
 Use Modern Standard Greek with restrained Byzantine vocabulary. Movement lines
 acknowledge the player's move command. Attack lines are loud, aggressive order
 responses, not sounds for every melee hit. Dismissal sounds disappointed or
@@ -24,11 +27,11 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
 | Cataphract_s1.wav | Knight_s1.wav | Selection; inferred | Horse and rider, ready! | [loud, proud, resonant, confident] Ίππος και ιππέας, έτοιμοι! |
-| Cataphract_s2.wav | Knight_s2.wav | Selection; inferred | Name the field, my lord! | [loud, eager, commanding, respectful] Ορίστε το πεδίο, άρχοντά μου! |
+| Cataphract_s2.wav | Knight_s2.wav | Selection; inferred | Your orders, my lord? | [loud, eager, attentive, respectful] Οι διαταγές σας, άρχοντά μου; |
 | Cataphract_s3.wav | Knight_s3.wav | Selection; inferred | Armour fastened! Ready for battle! | [loud, confident, forceful, spirited] Πανοπλία δεμένη! Έτοιμος για μάχη! |
-| Cataphract_s4.wav | Knight_s4.wav | Selection; inferred | My mace is ready! | [loud, menacing, proud, forceful] Η κορύνη μου είναι έτοιμη! |
+| Cataphract_s4.wav | Knight_s4.wav | Selection; inferred | My mace is ready! | [loud, eager, proud, confident] Η κορύνη μου είναι έτοιμη! |
 | Cataphract_s5.wav | Knight_s5.wav | Selection; inferred | At your signal, my lord! | [loud, attentive, eager, courteous] Στο σύνθημά σας, άρχοντά μου! |
-| Cataphract_s6.wav | Knight_s6.wav | Selection; inferred | We are the emperor's horsemen! | [shouting, proud, spirited, resolute] Είμαστε οι ιππείς του βασιλέα! |
+| Cataphract_s6.wav | Knight_s6.wav | Selection; inferred | Your horsemen await orders! | [loud, proud, attentive, spirited] Οι ιππείς σας περιμένουν διαταγές! |
 | Cataphract_m1.wav | Knight_m1.wav | Move; inferred | As you wish, my lord! | [loud, courteous, brisk, confident] Όπως επιθυμείτε, άρχοντά μου! |
 | Cataphract_m2.wav | Knight_m2.wav | Move; inferred | At once! We ride! | [loud, prompt, energetic, eager] Αμέσως! Καλπάζουμε! |
 | Cataphract_m3.wav | Knight_m3.wav | Move; inferred | Horsemen, onward! | [shouting, commanding, rhythmic, spirited] Ιππείς, εμπρός! |

@@ -13,6 +13,9 @@ Carrier: Archer; 24 native recording names plus recruitment. Keep the native pit
 
 A keen-eyed armoured bowman: clear, vigorous and sharply attentive. Selections are alert calls, movement replies are immediate acknowledgements, and attack responses snap into fierce shouts. He takes pride in defending the realm, without assuming every movement destination is a wall.
 
+Selection replies address the player as a soldier ready for a command. Keep them
+loud, enthusiastic and attentive, with each unit's own personality.
+
 Use Modern Standard Greek with restrained Byzantine vocabulary. Movement lines
 acknowledge the player's move command. Attack lines are loud, aggressive order
 responses, not sounds for every melee hit. Dismissal sounds disappointed or
@@ -25,10 +28,10 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | --- | --- | --- | --- | --- |
 | Sentinel_s1.wav | Arch_s1.wav | Selection; inferred | Listening, general! | [loud, alert, attentive, crisp] Σας ακούω, στρατηγέ! |
 | Sentinel_s2.wav | Arch_s2.wav | Selection; inferred | Bow ready! | [loud, brisk, confident, eager] Τόξο έτοιμο! |
-| Sentinel_s3.wav | Arch_s3.wav | Selection; inferred | For the defence of the Empire! | [loud, proud, resolute, spirited] Για την άμυνα της αυτοκρατορίας! |
-| Sentinel_s4.wav | Arch_s4.wav | Selection; inferred | A steady hand, a keen eye! | [loud, confident, alert, vigorous] Σταθερό χέρι, μάτι άγρυπνο! |
+| Sentinel_s3.wav | Arch_s3.wav | Selection; inferred | Awaiting your orders, general! | [loud, eager, attentive, respectful] Περιμένω τις διαταγές σας, στρατηγέ! |
+| Sentinel_s4.wav | Arch_s4.wav | Selection; inferred | A steady hand, ready for your signal! | [loud, confident, alert, vigorous] Σταθερό χέρι, έτοιμος για το σύνθημά σας! |
 | Sentinel_s5.wav | Arch_s5.wav | Selection; inferred | Where do you need me, general? | [loud, eager, attentive, respectful] Πού με χρειάζεστε, στρατηγέ; |
-| Sentinel_s6.wav | Arch_s6.wav | Selection; inferred | One signal, and I'm ready! | [loud, responsive, energetic, confident] Ένα σύνθημα, κι είμαι έτοιμος! |
+| Sentinel_s6.wav | Arch_s6.wav | Selection; inferred | Ready for your signal! | [loud, responsive, energetic, confident] Έτοιμος για το σύνθημά σας! |
 | Sentinel_m1.wav | Arch_m1.wav | Move; inferred | Understood! Moving! | [loud, prompt, crisp, dutiful] Κατάλαβα! Ξεκινάω! |
 | Sentinel_m2.wav | Arch_m2.wav | Move; inferred | Right away, general! | [loud, brisk, eager, respectful] Αμέσως, στρατηγέ! |
 | Sentinel_m3.wav | Arch_m3.wav | Move; inferred | Onward! As ordered! | [loud, spirited, energetic, responsive] Εμπρός! Όπως διατάξατε! |

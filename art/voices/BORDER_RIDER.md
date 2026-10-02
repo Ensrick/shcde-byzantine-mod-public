@@ -13,6 +13,9 @@ Carrier: Arabian Horse Archer; 19 native recording names plus recruitment. Equip
 
 A spirited frontier horseman: alert, quick to answer, proud of his riding and the akritai. Use bright, hearty projection and a little seasoned bravado. Attack orders become sharp, fierce cries. Keep the Digenis recruitment boast; movement replies acknowledge the destination without promising a flanking manoeuvre on every order.
 
+Selection replies address the player as a soldier ready for a command. Keep them
+loud, enthusiastic and attentive, with each unit's own personality.
+
 Use Modern Standard Greek with restrained Byzantine vocabulary. Movement lines
 acknowledge the player's move command. Attack lines are loud, aggressive order
 responses, not sounds for every melee hit. Dismissal sounds disappointed or
@@ -23,12 +26,12 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
-| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | The frontier stands watch! | [loud, alert, proud, spirited] Τα σύνορα αγρυπνούν! |
+| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | Ready to ride, general! | [loud, alert, eager, spirited] Έτοιμος να καλπάσω, στρατηγέ! |
 | BorderRider_S2.wav | Ahorse_S2.wav | Selection; inferred | Horse saddled! I'm ready! | [loud, hearty, confident, eager] Άλογο σελωμένο! Είμαι έτοιμος! |
 | BorderRider_S3.wav | Ahorse_S3.wav | Selection; inferred | One word, and I ride! | [loud, eager, brisk, enthusiastic] Μια λέξη σας, και καλπάζω! |
 | BorderRider_S4.wav | Ahorse_S4.wav | Selection; inferred | Bow and spear, ready! | [loud, confident, crisp, proud] Τόξο και κοντάρι, έτοιμα! |
-| BorderRider_S5.wav | Ahorse_S5.wav | Selection; inferred | A keen eye for every pass! | [loud, alert, confident, vigorous] Μάτι άγρυπνο σε κάθε πέρασμα! |
-| BorderRider_S6.wav | Ahorse_S6.wav | Selection; inferred | Show me the road, general! | [loud, eager, energetic, respectful] Δείξτε μου τον δρόμο, στρατηγέ! |
+| BorderRider_S5.wav | Ahorse_S5.wav | Selection; inferred | Eyes open, awaiting your word! | [loud, alert, confident, attentive] Μάτια ανοιχτά, περιμένω το σύνθημά σας! |
+| BorderRider_S6.wav | Ahorse_S6.wav | Selection; inferred | Where do you need me, general? | [loud, eager, energetic, respectful] Πού με χρειάζεστε, στρατηγέ; |
 | BorderRider_M1.wav | Ahorse_M1.wav | Move; inferred | Done! Riding out! | [loud, prompt, hearty, energetic] Έγινε! Ξεκινάω! |
 | BorderRider_M2.wav | Ahorse_M2.wav | Move; inferred | Straight there! | [loud, brisk, confident, responsive] Κατευθείαν εκεί! |
 | BorderRider_M3.wav | Ahorse_M3.wav | Move; inferred | As you wish! I'm on my way! | [loud, eager, quick, dutiful] Όπως θέλετε! Ξεκινάω! |

@@ -13,6 +13,9 @@ Carrier: Arabian Fire Thrower; 18 native recording names plus recruitment. The o
 
 A bold, practised operator of dangerous liquid fire. Project clearly and vigorously; his confidence comes from mastery of the equipment. Attacks are fierce warning calls and grim battle shouts, without gleeful laughter or a constant growl. This is one man handling his own siphon, not a commander ordering a separate crew.
 
+Selection replies address the player as a soldier ready for a command. Keep them
+loud, enthusiastic and attentive, with each unit's own personality.
+
 Use Modern Standard Greek with restrained Byzantine vocabulary. Movement lines
 acknowledge the player's move command. Attack lines are loud, aggressive order
 responses, not sounds for every melee hit. Dismissal sounds disappointed or
@@ -24,10 +27,10 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
 | FireSiphoner_S1.wav | Agrenadier_S1.wav | Selection; inferred | Ready, general! On your order! | [loud, alert, controlled, confident] Έτοιμος, στρατηγέ! Με τη διαταγή σας! |
-| FireSiphoner_S2.wav | Agrenadier_S2.wav | Selection; inferred | A clear field, and I'm ready! | [loud, focused, brisk, eager] Καθαρό πεδίο, κι είμαι έτοιμος! |
-| FireSiphoner_S3.wav | Agrenadier_S3.wav | Selection; inferred | Liquid fire, secured! | [loud, confident, precise, forceful] Το υγρό πυρ, σφραγισμένο! |
-| FireSiphoner_S4.wav | Agrenadier_S4.wav | Selection; inferred | Stand clear of the nozzle! | [shouting, urgent, firm, commanding] Μακριά από το στόμιο! |
-| FireSiphoner_S5.wav | Agrenadier_S5.wav | Selection; inferred | The Empire's secret is safe! | [loud, proud, grave, resolute] Το μυστικό της αυτοκρατορίας είναι ασφαλές! |
+| FireSiphoner_S2.wav | Agrenadier_S2.wav | Selection; inferred | Ready for your signal! | [loud, focused, brisk, eager] Έτοιμος για το σύνθημά σας! |
+| FireSiphoner_S3.wav | Agrenadier_S3.wav | Selection; inferred | Liquid fire ready, awaiting orders! | [loud, confident, precise, attentive] Υγρό πυρ έτοιμο, περιμένω διαταγές! |
+| FireSiphoner_S4.wav | Agrenadier_S4.wav | Selection; inferred | Where do you need the fire, general? | [loud, alert, eager, respectful] Πού χρειάζεστε τη φωτιά, στρατηγέ; |
+| FireSiphoner_S5.wav | Agrenadier_S5.wav | Selection; inferred | Siphon ready, general! | [loud, proud, brisk, confident] Σίφωνας έτοιμος, στρατηγέ! |
 | FireSiphoner_S6.wav | Agrenadier_S6.wav | Selection; inferred | Give the word! I'll handle the fire! | [loud, confident, eager, forceful] Δώστε το σύνθημα! Τη φωτιά την αναλαμβάνω εγώ! |
 | FireSiphoner_M1.wav | Agrenadier_M1.wav | Move; inferred | As ordered! I'm moving! | [loud, prompt, deliberate, dutiful] Όπως διατάξατε! Ξεκινάω! |
 | FireSiphoner_M2.wav | Agrenadier_M2.wav | Move; inferred | Make way! I have orders! | [shouting, urgent, commanding, energetic] Δρόμο! Έχω διαταγές! |

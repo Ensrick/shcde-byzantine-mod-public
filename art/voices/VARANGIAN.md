@@ -13,6 +13,9 @@ Carrier: Swordsman; 19 native recording names plus recruitment. He cannot dig or
 
 A seasoned imperial guardsman with a strong, consistent Norse accent in every Greek line. Project with chesty confidence and a brisk, dependable manner; attack orders become fierce, full-throated war cries. Keep the accent serious, without comic imitation. All three axe/sword loadouts share this voice set, so the words stay weapon-neutral.
 
+Selection replies address the player as a soldier ready for a command. Keep them
+loud, enthusiastic and attentive, with each unit's own personality.
+
 Use Modern Standard Greek with restrained Byzantine vocabulary. Movement lines
 acknowledge the player's move command. Attack lines are loud, aggressive order
 responses, not sounds for every melee hit. Dismissal sounds disappointed or
@@ -24,11 +27,11 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
 | Varangian_s1.wav | Sword_s1.wav | Selection; inferred | The guard is ready! | [Norse accent; loud, confident, hearty, resolute] Η φρουρά είναι έτοιμη! |
-| Varangian_s2.wav | Sword_s2.wav | Selection; inferred | Show me the enemy! | [Norse accent; loud, eager, forceful, menacing] Δείξτε μου τον εχθρό! |
-| Varangian_s3.wav | Sword_s3.wav | Selection; inferred | No one breaks our line! | [Norse accent; loud, defiant, proud, unwavering] Κανείς δεν σπάει τη γραμμή μας! |
+| Varangian_s2.wav | Sword_s2.wav | Selection; inferred | Your orders, general? | [Norse accent; loud, eager, attentive, respectful] Οι διαταγές σας, στρατηγέ; |
+| Varangian_s3.wav | Sword_s3.wav | Selection; inferred | The guard awaits your orders! | [Norse accent; loud, proud, alert, resolute] Η φρουρά περιμένει τις διαταγές σας! |
 | Varangian_s4.wav | Sword_s4.wav | Selection; inferred | Give the order, general! | [Norse accent; loud, brisk, attentive, eager] Διατάξτε, στρατηγέ! |
-| Varangian_s5.wav | Sword_s5.wav | Selection; inferred | I'll see it done! | [Norse accent; loud, confident, forceful, dutiful] Θα φροντίσω να γίνει! |
-| Varangian_s6.wav | Sword_s6.wav | Selection; inferred | My oath stands firm! | [Norse accent; loud, solemn, proud, resolute] Ο όρκος μου μένει ακλόνητος! |
+| Varangian_s5.wav | Sword_s5.wav | Selection; inferred | Give the word! I'll see it done! | [Norse accent; loud, confident, eager, dutiful] Δώστε το σύνθημα! Θα φροντίσω να γίνει! |
+| Varangian_s6.wav | Sword_s6.wav | Selection; inferred | Faithful to my oath, at your command! | [Norse accent; loud, solemn, proud, attentive] Πιστός στον όρκο μου, στις διαταγές σας! |
 | Varangian_m1.wav | Sword_m1.wav | Move; inferred | We march! | [Norse accent; loud, rhythmic, vigorous, disciplined] Βαδίζουμε! |
 | Varangian_m2.wav | Sword_m2.wav | Move; inferred | Straight there, general! | [Norse accent; loud, brisk, confident, responsive] Κατευθείαν εκεί, στρατηγέ! |
 | Varangian_m3.wav | Sword_m3.wav | Move; inferred | We take the road! | [Norse accent; loud, hearty, energetic, eager] Παίρνουμε τον δρόμο! |
