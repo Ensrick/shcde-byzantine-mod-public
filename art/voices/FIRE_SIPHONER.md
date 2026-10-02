@@ -26,16 +26,16 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
-| FireSiphoner_S1.wav | Agrenadier_S1.wav | Selection; inferred | Ready, general! On your order! | [loud, alert, controlled, confident] Έτοιμος, στρατηγέ! Με τη διαταγή σας! |
+| FireSiphoner_S1.wav | Agrenadier_S1.wav | Selection; inferred | Ready, my lord! On your order! | [loud, alert, controlled, confident] Έτοιμος, άρχοντά μου! Με τη διαταγή σας! |
 | FireSiphoner_S2.wav | Agrenadier_S2.wav | Selection; inferred | Ready for your signal! | [loud, focused, brisk, eager] Έτοιμος για το σύνθημά σας! |
 | FireSiphoner_S3.wav | Agrenadier_S3.wav | Selection; inferred | Liquid fire ready, awaiting orders! | [loud, confident, precise, attentive] Υγρό πυρ έτοιμο, περιμένω διαταγές! |
 | FireSiphoner_S4.wav | Agrenadier_S4.wav | Selection; inferred | Where do you need the fire, general? | [loud, alert, eager, respectful] Πού χρειάζεστε τη φωτιά, στρατηγέ; |
-| FireSiphoner_S5.wav | Agrenadier_S5.wav | Selection; inferred | Siphon ready, general! | [loud, proud, brisk, confident] Σίφωνας έτοιμος, στρατηγέ! |
+| FireSiphoner_S5.wav | Agrenadier_S5.wav | Selection; inferred | Siphon ready! | [loud, proud, brisk, confident] Σίφωνας έτοιμος! |
 | FireSiphoner_S6.wav | Agrenadier_S6.wav | Selection; inferred | Give the word! I'll handle the fire! | [loud, confident, eager, forceful] Δώστε το σύνθημα! Τη φωτιά την αναλαμβάνω εγώ! |
 | FireSiphoner_M1.wav | Agrenadier_M1.wav | Move; inferred | As ordered! I'm moving! | [loud, prompt, deliberate, dutiful] Όπως διατάξατε! Ξεκινάω! |
 | FireSiphoner_M2.wav | Agrenadier_M2.wav | Move; inferred | Make way! I have orders! | [shouting, urgent, commanding, energetic] Κάντε στην άκρη! Έχω διαταγές! |
 | FireSiphoner_M3.wav | Agrenadier_M3.wav | Move; inferred | Moving the fire forward! | [loud, vigorous, focused, confident] Προχωρώ με το υγρό πυρ! |
-| FireSiphoner_M4.wav | Agrenadier_M4.wav | Move branch; exact meaning unverified | To that spot, general! | [loud, brisk, responsive, respectful] Σ' εκείνο το σημείο, στρατηγέ! |
+| FireSiphoner_M4.wav | Agrenadier_M4.wav | Move branch; exact meaning unverified | To that spot, my lord! | [loud, brisk, responsive, respectful] Σ' εκείνο το σημείο, άρχοντά μου! |
 | FireSiphoner_M5.wav | Agrenadier_M5.wav | Likely long move; verify | Far away? I'll get it there! | [loud, determined, straining, undaunted] Μακριά; Θα το φέρω ως εκεί! |
 | FireSiphoner_ATKH1.wav | Agrenadier_ATKH1.wav | Attack variant; meaning unverified | Stand back! Roman fire! | [shouting, urgent, fierce, forceful] Πίσω! Ρωμαϊκή φωτιά! |
 | FireSiphoner_ATKM1.wav | Agrenadier_ATKM1.wav | Attack variant; meaning unverified | Taste the fire of the Romans! | [shouting, grim, aggressive, vehement] Γευτείτε τη φωτιά των Ρωμαίων! |

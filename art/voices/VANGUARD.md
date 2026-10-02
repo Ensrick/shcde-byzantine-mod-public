@@ -26,13 +26,13 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
-| Vanguard_S1.wav | Bedouin_S1.wav | Selection; inferred | Ready, general! Give the word! | [loud, alert, eager, confident] Έτοιμος, στρατηγέ! Δώστε το σύνθημα! |
+| Vanguard_S1.wav | Bedouin_S1.wav | Selection; inferred | Ready, my lord! Give the word! | [loud, alert, eager, confident] Έτοιμος, άρχοντά μου! Δώστε το σύνθημα! |
 | Vanguard_S2.wav | Bedouin_S2.wav | Selection; inferred | The vanguard stands ready! | [loud, proud, forceful, resolute] Η εμπροσθοφυλακή είναι έτοιμη! |
-| Vanguard_S3.wav | Bedouin_S3.wav | Selection; inferred | At your command, general! | [loud, respectful, crisp, spirited] Στις διαταγές σας, στρατηγέ! |
+| Vanguard_S3.wav | Bedouin_S3.wav | Selection; inferred | At your command! | [loud, respectful, crisp, spirited] Στις διαταγές σας! |
 | Vanguard_S4.wav | Bedouin_S4.wav | Selection; inferred | Ready to go first, general! | [loud, proud, eager, spirited] Έτοιμος να μπω πρώτος, στρατηγέ! |
 | Vanguard_S5.wav | Bedouin_S5.wav | Selection; inferred | Give the order, and we advance! | [loud, eager, energetic, resolute] Διατάξτε, και προελαύνουμε! |
 | Vanguard_S6.wav | Bedouin_S6.wav | Selection; inferred | Awaiting orders! | [loud, crisp, attentive, eager] Περιμένω διαταγές! |
-| Vanguard_M1.wav | Bedouin_M1.wav | Move; inferred | At once, general! | [loud, prompt, eager, respectful] Αμέσως, στρατηγέ! |
+| Vanguard_M1.wav | Bedouin_M1.wav | Move; inferred | At once, my lord! | [loud, prompt, eager, respectful] Αμέσως, άρχοντά μου! |
 | Vanguard_M2.wav | Bedouin_M2.wav | Move; inferred | As you command! We're moving! | [loud, brisk, dutiful, energetic] Όπως διατάζετε! Ξεκινάμε! |
 | Vanguard_M3.wav | Bedouin_M3.wav | Move; inferred | Onward, Romans! | [shouting, spirited, rhythmic, enthusiastic] Εμπρός, Ρωμαίοι! |
 | Vanguard_M4.wav | Bedouin_M4.wav | Move branch; exact meaning unverified | We're heading there! | [loud, confident, responsive, brisk] Κατευθυνόμαστε εκεί! |

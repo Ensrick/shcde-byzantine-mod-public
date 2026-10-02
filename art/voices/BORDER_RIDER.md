@@ -26,7 +26,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
-| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | Ready to ride, general! | [loud, alert, eager, spirited] Έτοιμος να καλπάσω, στρατηγέ! |
+| BorderRider_S1.wav | Ahorse_S1.wav | Selection; inferred | Ready to ride, my lord! | [loud, alert, eager, spirited] Έτοιμος να καλπάσω, άρχοντά μου! |
 | BorderRider_S2.wav | Ahorse_S2.wav | Selection; inferred | Horse saddled! I'm ready! | [loud, hearty, confident, eager] Άλογο σελωμένο! Είμαι έτοιμος! |
 | BorderRider_S3.wav | Ahorse_S3.wav | Selection; inferred | One word, and I ride! | [loud, eager, brisk, enthusiastic] Μια λέξη σας, και καλπάζω! |
 | BorderRider_S4.wav | Ahorse_S4.wav | Selection; inferred | Bow and spear, ready! | [loud, confident, crisp, proud] Τόξο και κοντάρι, έτοιμα! |
@@ -35,7 +35,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | BorderRider_M1.wav | Ahorse_M1.wav | Move; inferred | Done! Riding out! | [loud, prompt, hearty, energetic] Έγινε! Ξεκινάω! |
 | BorderRider_M2.wav | Ahorse_M2.wav | Move; inferred | Straight there! | [loud, brisk, confident, responsive] Κατευθείαν εκεί! |
 | BorderRider_M3.wav | Ahorse_M3.wav | Move; inferred | As you wish! I'm on my way! | [loud, eager, quick, dutiful] Όπως θέλετε! Ξεκινάω! |
-| BorderRider_M4.wav | Ahorse_M4.wav | Move branch; exact meaning unverified | At once, general! | [loud, alert, prompt, respectful] Αμέσως, στρατηγέ! |
+| BorderRider_M4.wav | Ahorse_M4.wav | Move branch; exact meaning unverified | At once, my lord! | [loud, alert, prompt, respectful] Αμέσως, άρχοντά μου! |
 | BorderRider_M5.wav | Ahorse_M5.wav | Likely long move; verify | Far? My horse can take it! | [loud, hearty, spirited, undaunted] Μακριά; Το άλογό μου αντέχει! |
 | BorderRider_ATKA1.wav | Ahorse_ATKA1.wav | Attack variant; meaning unverified | The akritai are upon you! | [shouting, fierce, proud, aggressive] Οι ακρίτες πέφτουν πάνω σας! |
 | BorderRider_ATKH1.wav | Ahorse_ATKH1.wav | Attack variant; meaning unverified | You won't escape us! | [shouting, menacing, defiant, urgent] Δεν θα μας ξεφύγετε! |

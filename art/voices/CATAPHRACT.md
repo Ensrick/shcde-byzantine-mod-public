@@ -35,7 +35,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Cataphract_m1.wav | Knight_m1.wav | Move; inferred | As you wish, my lord! | [loud, courteous, brisk, confident] Όπως επιθυμείτε, άρχοντά μου! |
 | Cataphract_m2.wav | Knight_m2.wav | Move; inferred | At once! We ride! | [loud, prompt, energetic, eager] Αμέσως! Καλπάζουμε! |
 | Cataphract_m3.wav | Knight_m3.wav | Move; inferred | Horsemen, onward! | [shouting, commanding, rhythmic, spirited] Ιππείς, εμπρός! |
-| Cataphract_m4.wav | Knight_m4.wav | Move branch; exact meaning unverified | Straight there, general! | [loud, brisk, responsive, respectful] Κατευθείαν εκεί, στρατηγέ! |
+| Cataphract_m4.wav | Knight_m4.wav | Move branch; exact meaning unverified | Straight there! | [loud, brisk, responsive, respectful] Κατευθείαν εκεί! |
 | Cataphract_m5.wav | Knight_m5.wav | Likely long move; verify | A long ride! Our horses are ready! | [loud, hearty, confident, undaunted] Μακρινή πορεία! Τα άλογά μας είναι έτοιμα! |
 | Cataphract_ATKW1.wav | Knight_ATKW1.wav | Attack variant; meaning unverified | Into their ranks! Trample them! | [shouting, commanding, explosive, fierce] Στις τάξεις τους! Ποδοπατήστε τους! |
 | Cataphract_ATKW2.wav | Knight_ATKW2.wav | Attack variant; meaning unverified | God is with us! Charge! | [shouting, fervent, forceful, rallying] Μεθ’ ημών ο Θεός! Έφοδος! |

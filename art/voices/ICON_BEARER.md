@@ -26,9 +26,9 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 
 | Proposed WAV | Carrier WAV | Event / confidence | English meaning | Greek recording prompt |
 | --- | --- | --- | --- | --- |
-| IconBearer_S1.wav | Healer_S1.wav | Selection; inferred | Banner ready, general! | [loud, proud, eager, spirited] Λάβαρο έτοιμο, στρατηγέ! |
+| IconBearer_S1.wav | Healer_S1.wav | Selection; inferred | Banner ready, my lord! | [loud, proud, eager, spirited] Λάβαρο έτοιμο, άρχοντά μου! |
 | IconBearer_S2.wav | Healer_S2.wav | Selection; inferred | Where you send me, I go! | [loud, devoted, eager, resolute] Όπου με στείλετε, πηγαίνω! |
-| IconBearer_S3.wav | Healer_S3.wav | Selection; inferred | At your command, general! | [loud, respectful, brisk, attentive] Στις διαταγές σας, στρατηγέ! |
+| IconBearer_S3.wav | Healer_S3.wav | Selection; inferred | At your command, my lord! | [loud, respectful, brisk, attentive] Στις διαταγές σας, άρχοντά μου! |
 | IconBearer_S4.wav | Healer_S4.wav | Selection; inferred | Lord, have mercy! At your command! | [loud, fervent, attentive, devoted] Κύριε ελέησον! Στις διαταγές σας! |
 | IconBearer_S5.wav | Healer_S5.wav | Selection; inferred | With the banner, at your command! | [loud, devoted, proud, attentive] Με το λάβαρο, στις διαταγές σας! |
 | IconBearer_S6.wav | Healer_S6.wav | Selection; inferred | Where do you need the banner? | [loud, eager, energetic, attentive] Πού χρειάζεστε το λάβαρο; |
