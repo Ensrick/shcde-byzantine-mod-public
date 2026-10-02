@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "meshes": true,
+    "actions": true,
+    "rest": true,
+    "pose": true,
+    "materials": true,
+    "boss_object_removed": true,
+    "original_board_vertices_exact": true,
+    "original_board_faces_exact": true,
+    "original_board_uv_loops_exact": true,
+    "board_mount_exact": true,
+    "front_center_boundary_closed": true,
+    "new_cap_uses_paint_and_positive_front_normals": true,
+    "paint_region_178_faces": true,
+    "candidate_hash": true,
+    "baseline_hash": true,
+    "new_cap_selected_static_contacts_clear": true
+  },
+  "removed_boss": {
+    "vertices": 219,
+    "faces": 386
+  },
+  "original_board": {
+    "vertices": 178,
+    "faces": 228
+  },
+  "new_cap": {
+    "vertices": 33,
+    "faces": 64,
+    "welded_inner_edges": 32
+  },
+  "painted_faces": 178,
+  "cap_surface_triangle_pairs": {
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": 0,
+    "Male_Peasant_Body": 0,
+    "Byzantine_Quilted_Cuirass": 0,
+    "Male_Peasant_Arms": 0,
+    "Look2_Helmet_Skirt": 0,
+    "Sentinel_Hip_Quiver": 0,
+    "Hip_Quiver_Strap": 0
+  },
+  "coverage": "Fresh-saved standing frame 1. Original surrounding board vertices/faces/UV loops and mount exact; all other meshes, original materials, pose/fingers, rest rig/actions unchanged. Central metal object removed; connected front center cap closes 32 inner edges. Original rear opening/grip and outer boundaries under rim retained; no whole-board watertightness claim. Cap/selected external surface intersections clear. Motion unverified. R9 team finish accepted; R10 boss removal author review pending."
+}
