@@ -45,6 +45,10 @@ namespace ByzantinePreview
         private static FileArt hopliteRestArt;
         private static FileArt hopliteDigArt;
         private static FileArt hopliteLadderArt;
+        private static FileArt hopliteRunArt;
+        private static HopliteAppearanceArt hopliteAppearances;
+        private static uint runTick;
+        private static bool runClockSubscribed;
         private static HopliteLadderRoute hopliteLadderRoute;
         private static BorderRiderPlacement borderRiders;
         private static FileArt[] borderHorseCoats;
@@ -73,7 +77,8 @@ namespace ByzantinePreview
             FileArt alertArt, FileArt restArt, FileArt digArt, FileArt ladderArt,
             HopliteLadderRoute ladderRoute,
             LordAppearanceRoute lordRoute, FileArt privateLordArt,
-            BorderRiderPlacement borderRoute = null, FileArt[] horseCoats = null)
+            BorderRiderPlacement borderRoute = null, FileArt[] horseCoats = null,
+            HopliteAppearanceArt appearanceArt = null)
         {
             if (hook != null) throw new InvalidOperationException("The preview hook is already installed.");
             try
@@ -85,6 +90,13 @@ namespace ByzantinePreview
             hopliteDigArt = placement == null ? null : digArt;
             hopliteLadderArt = placement == null ? null : ladderArt;
             hopliteLadderRoute = placement == null ? null : ladderRoute;
+            hopliteAppearances = placement == null ? null : appearanceArt;
+            hopliteRunArt = hopliteAppearances?.Default.Run;
+            if (hopliteRunArt != null)
+            {
+                GameTimeManagerAPI.Instance.OnTick += OnRunTick;
+                runClockSubscribed = true;
+            }
             borderRiders = borderRoute;
             if (horseCoats != null && (horseCoats.Length != 4 || Array.Exists(horseCoats,
                 a => a == null || a.File.Gm != 199 || a.Unit.Name != "BorderRider")))
@@ -183,6 +195,10 @@ namespace ByzantinePreview
                 hopliteRestArt = null;
                 hopliteDigArt = null;
                 hopliteLadderArt = null;
+                hopliteRunArt = null;
+                hopliteAppearances = null;
+                if (runClockSubscribed) GameTimeManagerAPI.Instance.OnTick -= OnRunTick;
+                runClockSubscribed = false;
                 hopliteLadderRoute = null;
                 borderRiders = null;
                 borderHorseCoats = null;
@@ -211,7 +227,7 @@ namespace ByzantinePreview
             if (ReferenceEquals(renderer, null)) return;
             if (bindings.TryGetValue(renderer, out Binding binding) &&
                 (binding.PreviewingCelebrate || binding.PreviewingAlert || binding.PreviewingRest ||
-                 binding.PreviewingDig ||
+                 binding.PreviewingDig || binding.PreviewingRun ||
                  binding.PreviewingLord || binding.PreviewingBorder))
             {
                 if (binding.PreviewingCelebrate) celebratePreviewActive = false;
@@ -260,6 +276,8 @@ namespace ByzantinePreview
             catch (Exception ex) { FailAlertTrack(ex); }
             try { RefreshRestTrack(); }
             catch (Exception ex) { FailRestTrack(ex); }
+            try { RefreshRunTrack(); }
+            catch (Exception ex) { hopliteRunArt = null; LogFailure("private run track", ex); }
             int revision = hoplites.Revision;
             if (revision == lastRefreshRevision) return;
             staleBindings.Clear();
@@ -539,6 +557,31 @@ namespace ByzantinePreview
             staleBindings.Clear();
         }
 
+        private static void OnRunTick(int tick) => runTick = unchecked((uint)tick);
+
+        private static void RefreshRunTrack()
+        {
+            if (hopliteRunArt == null || hoplites == null) return;
+            pendingRefresh.Clear(); staleBindings.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                SpriteRenderer renderer = pair.Key; Binding binding = pair.Value;
+                if (renderer == null) { staleBindings.Add(renderer); continue; }
+                if (!binding.HasFrame || binding.File != 40) continue;
+                int facing = 0, slot = -1;
+                bool eligible = binding.WasHoplite && !binding.PreviewingCelebrate &&
+                    hoplites.TryReadRunFacing(binding.UnitId, binding.Global, out facing) &&
+                    HopliteRunSequence.TrySlot(binding.Image - 1, facing, true, runTick, out slot, binding.Global);
+                if (eligible ? !binding.PreviewingRun || binding.RunSlot != slot : binding.PreviewingRun)
+                    pendingRefresh.Add(new RefreshRequest(renderer, binding));
+            }
+            foreach (SpriteRenderer stale in staleBindings) bindings.Remove(stale);
+            foreach (RefreshRequest request in pendingRefresh)
+                SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image, request.Colour,
+                    request.Alternate, request.ChopFeet, request.Transparency);
+            pendingRefresh.Clear(); staleBindings.Clear();
+        }
+
         private static void FailRestTrack(Exception ex)
         {
             hopliteRestArt = null;
@@ -629,6 +672,7 @@ namespace ByzantinePreview
                 if (file != 40 || art?.Unit.Name != "Hoplite")
                 { previous.PreviewingAlert = false; previous.AlertStarted = false; }
             }
+            if (bindings.TryGetValue(renderer, out Binding runBinding)) runBinding.PreviewingRun = false;
             // Native just repainted this renderer. Its previous Hoplite ghost ownership is gone,
             // even if the new request is for another sprite file.
             if (ReferenceEquals(ghostRenderer, renderer)) ForgetHopliteGhost();
@@ -716,6 +760,17 @@ namespace ByzantinePreview
                         art = borderHorseCoats[(int)chosenBorderCoat];
                     }
                 }
+                HopliteAppearanceTracks appearance = null;
+                if (art.Unit.Name == "Hoplite" && hopliteAppearances != null)
+                {
+                    appearance = ghost ? hopliteAppearances.Default : hopliteAppearances.ForGlobal(bindings[renderer].Global);
+                    art = appearance.Main;
+                }
+                FileArt alertTrack = appearance?.Alert ?? hopliteAlertArt;
+                FileArt restTrack = appearance?.Rest ?? hopliteRestArt;
+                FileArt digTrack = appearance?.Dig ?? hopliteDigArt;
+                FileArt ladderTrack = appearance?.Ladder ?? hopliteLadderArt;
+                FileArt runTrack = appearance?.Run ?? hopliteRunArt;
                 // Every carrier file the preview covers maps image to slot image - 1
                 // (SpriteMapping.getBodyImage, the image - 1 branch).
                 SpriteSlotSelection slots = new SpriteSlotSelection(image);
@@ -763,7 +818,7 @@ namespace ByzantinePreview
                                                      HopliteAlertSequence.UpdatesPerSecond);
                         if (HopliteAlertSequence.TrySlot(update, alertFacing, out int alertSlot))
                         {
-                            frame = hopliteAlertArt.Normal[alertSlot];
+                            frame = alertTrack.Normal[alertSlot];
                             previewAlert = frame != null;
                             alertBinding.AlertSlot = alertSlot;
                         }
@@ -778,7 +833,7 @@ namespace ByzantinePreview
                     HopliteRestSequence.TrySlot(slots.NativeSlot, restFacing,
                         true, previewCelebrate, out int restSlot))
                 {
-                    FrameArt restFrame = hopliteRestArt.Normal[restSlot];
+                    FrameArt restFrame = restTrack.Normal[restSlot];
                     if (restFrame != null)
                     { frame = restFrame; previewRest = true; restBinding.RestSlot = restSlot; }
                 }
@@ -787,7 +842,7 @@ namespace ByzantinePreview
                     HopliteDigSequence.TrySlot(slots.NativeSlot, digBinding.WasHoplite,
                         alternateFrame, out int digSlot))
                 {
-                    FrameArt digFrame = hopliteDigArt.Normal[digSlot];
+                    FrameArt digFrame = digTrack.Normal[digSlot];
                     if (digFrame != null) { frame = digFrame; previewDig = true; }
                 }
                 if (!ghost && file == 40 && art.Unit.Name == "Hoplite" &&
@@ -797,9 +852,17 @@ namespace ByzantinePreview
                     hopliteLadderRoute.TryPrivateSlot(ladderBinding.UnitId, ladderBinding.Global,
                         image, out int ladderSlot))
                 {
-                    FrameArt ladderFrame = hopliteLadderArt.Normal[ladderSlot];
+                    FrameArt ladderFrame = ladderTrack.Normal[ladderSlot];
                     if (ladderFrame != null)
                     { frame = ladderFrame; previewLadder = true; }
+                }
+                if (!ghost && file == 40 && art.Unit.Name == "Hoplite" && hopliteRunArt != null &&
+                    runTrack != null && bindings.TryGetValue(renderer, out Binding moving) && moving.WasHoplite &&
+                    hoplites.TryReadRunFacing(moving.UnitId, moving.Global, out int runFacing) &&
+                    HopliteRunSequence.TrySlot(slots.NativeSlot, runFacing, true, runTick, out int runSlot, moving.Global))
+                {
+                    FrameArt runFrame = runTrack.Normal[runSlot];
+                    if (runFrame != null) { frame = runFrame; moving.PreviewingRun = true; moving.RunSlot = runSlot; }
                 }
                 if (frame == null)
                 {
@@ -872,6 +935,8 @@ namespace ByzantinePreview
 
         private sealed class Binding
         {
+            internal bool PreviewingRun;
+            internal int RunSlot;
             internal int UnitId, Global, File, Image, Colour, ChopFeet, Transparency;
             internal Chimp Chimp;
             internal bool Alternate, WasHoplite, HasFrame, PreviewingCelebrate;

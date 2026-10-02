@@ -171,6 +171,23 @@ namespace ByzantinePreview
             }
         }
 
+        internal unsafe bool TryReadRunFacing(int unitId, int expectedGlobal, out int facing)
+        {
+            facing = 0;
+            if (unitId <= 0 || expectedGlobal <= 0) return false;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) ||
+                    unit == null || unit->r_GlobalId != (uint)expectedGlobal ||
+                    unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                    unit->r_AliveState != AliveState.IsAlive || unit->r_AIState == 104 ||
+                    unit->r_CurrentPathPlanIndex >= unit->r_PathPlanLength ||
+                    unit->r_CurrentSpeed2 == 0 || !identities.Contains(expectedGlobal)) return false;
+                facing = (int)unit->r_Direction & 7;
+                return true;
+            }
+        }
+
         internal unsafe void Install()
         {
             if (saveRegistered) throw new InvalidOperationException("Hoplite placement is already installed.");

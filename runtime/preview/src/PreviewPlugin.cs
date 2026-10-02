@@ -39,6 +39,7 @@ namespace ByzantinePreview
         private static HopliteAudioRuntime voices;
         private static HopliteMovementTrace movementTrace;
         private static HopliteLadderRoute ladderRoute;
+        private static HopliteAppearanceArt hopliteAppearances;
         private static SpearImpactAudioRuntime spearAudio;
         private static LordAppearanceRoute lordRoute;
         private static LordOptionsSelector lordOptions;
@@ -347,8 +348,23 @@ namespace ByzantinePreview
                     }
                     ladderRoute = new HopliteLadderRoute(logSource, hoplites);
                 }
+                if (hoplites != null)
+                {
+                    try
+                    {
+                        PreviewUnit unit = loaded.Find(art => art.Unit.Name == "Hoplite").Unit;
+                        hopliteAppearances = HopliteAppearanceArt.Load(Path.Combine(unitsDirectory, "Hoplite"), unit, shader);
+                        if (hopliteAppearances != null)
+                            logSource.LogInfo("Hoplite: fourteen complete shield/beard appearances loaded, with stable saved-ID selection and private run art.");
+                    }
+                    catch (Exception ex)
+                    {
+                        hopliteAppearances = null;
+                        logSource.LogError("Hoplite appearance package unavailable; default art retained. " + ex);
+                    }
+                }
                 SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, ladder, ladderRoute, lordRoute, lordArt,
-                    borderRiders, borderHorseCoats);
+                    borderRiders, borderHorseCoats, hopliteAppearances);
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
                 if (ladderRoute != null)
                 {
@@ -426,6 +442,8 @@ namespace ByzantinePreview
             }
             catch (Exception ex)
             {
+                hopliteAppearances?.Dispose();
+                hopliteAppearances = null;
                 // If the sprite hook failed after the identity route started, remove its save
                 // handler and editor detours too. A failed startup must not leave partial hooks.
                 ladderRoute?.Dispose();

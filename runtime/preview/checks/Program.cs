@@ -34,8 +34,10 @@ internal static class Program
         string core = Path.Combine(game, "BepInEx", "core");
         string built = Path.Combine(preview, "bin", "Release", "net481", "ByzantinePreview.dll");
         Console.WriteLine($"game: {game}\npreview: {preview}");
+        if (File.Exists(built)) Console.WriteLine("runtime SHA256: " + Sha(built));
 
         CheckHopliteIdentities();
+        CheckHopliteAppearanceAndRun();
         CheckBorderRiderIdentities();
         CheckBorderRiderSlots();
         CheckEditorGhostFrame();
@@ -128,6 +130,54 @@ internal static class Program
             runtime.Contains("else if (!disposed && sharedChimp.Value != 0 && filename != IntPtr.Zero)") &&
             bridge.Contains("int speaker = clickedUnit > 0 ? clickedUnit : FirstSelectedLocal(chimpType);"),
             "ByzantineUnits voice families are asked only for single-player lines that are not an exact Hoplite's");
+    }
+
+    private static void CheckHopliteAppearanceAndRun()
+    {
+        var ids = new HopliteIdentities();
+        var counts = new int[HopliteAppearance.Count];
+        for (int global = 1; global <= 100000; global++)
+        {
+            int choice = HopliteAppearance.ForGlobal(global);
+            if (choice < 0 || choice >= counts.Length) { Fail("Appearance selector is outside its asset range."); return; }
+            counts[choice]++;
+            if (global <= 100) ids.Add(global);
+        }
+        var choices = Enumerable.Range(1, 100).ToDictionary(g => g, HopliteAppearance.ForGlobal);
+        byte[] saved = ids.Save(); var restored = new HopliteIdentities(); restored.Load(saved);
+        Report(Enumerable.Range(1, 100).All(g => restored.Contains(g) &&
+            HopliteAppearance.ForGlobal(g) == choices[g]), "Hoplite shield/beard choices use saved global identities.");
+        Report(counts.All(n => n > 6000 && n < 8500), "All fourteen independent appearance combinations occur without severe bias.");
+        Report(Enumerable.Range(0, 14).Select(HopliteAppearance.DirectoryName).Distinct().Count() == 14,
+            "Appearance indices resolve to fourteen unique stable asset directories.");
+        bool invalid = false; try { HopliteAppearance.ForGlobal(0); } catch (ArgumentOutOfRangeException) { invalid = true; }
+        Report(invalid, "Invalid or unbound identity cannot acquire appearance art.");
+        bool cycle = true; var phases = new HashSet<int>();
+        for (uint tick = 0; tick < 72; tick++) for (int facing = 0; facing < 8; facing++)
+        {
+            cycle &= HopliteRunSequence.TrySlot(0, facing, true, tick, out int slot);
+            cycle &= HopliteRunSequence.TrySlot(127, facing, true, tick + 36, out int next) && next == slot;
+            cycle &= slot % 8 == facing && slot >= 0 && slot < 128; phases.Add(slot / 8);
+        }
+        Report(cycle && phases.Count == 16, "Run cycles all sixteen phases in 36 ticks (900 ms), retaining all eight facings.");
+        var starts = new HashSet<int>();
+        bool shifted = true;
+        for (int id = 1; id <= 100; id++)
+        {
+            HopliteRunSequence.TrySlot(0, 3, true, 0, out int first, id); starts.Add(first);
+            HopliteRunSequence.TrySlot(0, 3, true, 36, out int repeated, id);
+            shifted &= first == repeated && first % 8 == 3;
+        }
+        Report(shifted && starts.Count == 16, "Run phases vary by saved soldier identity while retaining each 900 ms cycle.");
+        Report(!HopliteRunSequence.TrySlot(0, 3, false, 0, out _) &&
+            !HopliteRunSequence.TrySlot(192, 3, true, 0, out _) &&
+            !HopliteRunSequence.TrySlot(794, 3, true, 0, out _) &&
+            !HopliteRunSequence.TrySlot(0, 8, true, 0, out _),
+            "Run selection rejects ordinary units, idle/death slots and invalid directions.");
+        var frames = new List<FrameEntry>();
+        for (int slot = 0; slot < 128; slot++) frames.Add(new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64));
+        Report(HopliteRunSequence.IsCompleteAtlas(frames), "Run requires the complete 128 normal slots.");
+        frames[127] = frames[0]; Report(!HopliteRunSequence.IsCompleteAtlas(frames), "Run rejects duplicated/missing slots.");
     }
 
     private static void CheckHopliteIdentities()
@@ -390,7 +440,7 @@ internal static class Program
                        !HopliteDigSequence.TrySlot(nativeSlot, true, true, out _);
         }
         Report(mapping,
-            "Hoplite private dig maps only native 482–601 to 0–119 for exact tags, with no alternate frames");
+            "Hoplite private dig maps only native 482â€“601 to 0â€“119 for exact tags, with no alternate frames");
 
         var complete = Enumerable.Range(0, HopliteDigSequence.TotalSlots)
             .Select(slot => new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64)).ToArray();
@@ -437,7 +487,7 @@ internal static class Program
                        !HopliteLadderSequence.TrySlot(nativeSlot, true, true, out _);
         }
         Report(mapping,
-            "Hoplite private ladder maps only native 888–983 to 0–95 for exact state-104 tags; arrow death stays native");
+            "Hoplite private ladder maps only native 888â€“983 to 0â€“95 for exact state-104 tags; arrow death stays native");
 
         var complete = Enumerable.Range(0, HopliteLadderSequence.TotalSlots)
             .Select(slot => new FrameEntry(slot, false, 0, 0, 0, 1, 1, 0, 0, 64)).ToArray();
@@ -679,6 +729,10 @@ internal static class Program
                     CheckBorderCoats(unitDir, fileDir);
                     continue;
                 }
+                if (unit.Name == "Hoplite" && Path.GetFileName(fileDir) == "variants")
+                {
+                    CheckHopliteVariants(unitDir, fileDir); continue;
+                }
                 CarrierFile file = unit.Files.FirstOrDefault(f => f.Name == Path.GetFileName(fileDir));
                 bool privateAlert = unit.Name == "Hoplite" &&
                     Path.GetFileName(fileDir) == PreviewCatalog.HopliteAlertFile.Name;
@@ -692,6 +746,8 @@ internal static class Program
                 bool privateLadder = unit.Name == "Hoplite" &&
                     Path.GetFileName(fileDir) == PreviewCatalog.HopliteLadderFile.Name;
                 if (privateLadder) file = PreviewCatalog.HopliteLadderFile;
+                bool privateRun = unit.Name == "Hoplite" && Path.GetFileName(fileDir) == "body_pikeman_run";
+                if (privateRun) file = new CarrierFile("body_pikeman_run", "GM_BODY_PIKEMAN", 40, 127);
                 if (file == null) { Fail($"{unit.Name}: asset folder for a file the unit does not use: {fileDir}"); continue; }
                 folders++;
                 try
@@ -706,7 +762,7 @@ internal static class Program
                         sizes.Add((w, h));
                     }
                     List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(fileDir, "frames.tsv")), sizes, file.MaxSlot);
-                    if (!privateAlert && !privateRest && !privateDig && !privateLadder &&
+                    if (!privateAlert && !privateRest && !privateDig && !privateLadder && !privateRun &&
                         EditorGhostFrame.TryIdleSlot(unit.Name, file.Gm, out int ghostSlot))
                         Report(frames.Any(f => f.Slot == ghostSlot && !f.Alternate),
                             $"{unit.Name}/{file.Name}: editor ghost idle slot {ghostSlot} exists in private art");
@@ -723,6 +779,8 @@ internal static class Program
                     if (privateLadder)
                         Report(HopliteLadderSequence.IsCompleteAtlas(frames),
                             "Hoplite private ladder atlas has exactly 96 normal frames and no alternates");
+                    if (privateRun) Report(HopliteRunSequence.IsCompleteAtlas(frames),
+                        "Hoplite private run atlas has exactly 128 normal frames and no alternates");
                     if (unit.Name == "Lord")
                         Report(LordAppearanceData.IsCompleteAtlas(
                             frames.Select(f => (f.Slot, f.Alternate))),
@@ -740,6 +798,65 @@ internal static class Program
             }
         }
         Report(folders > 0, $"{folders} unit asset folder(s) found");
+    }
+
+    private static void CheckHopliteVariants(string unitDir, string root)
+    {
+        try
+        {
+            string[] expected = Enumerable.Range(0, HopliteAppearance.Count).Select(HopliteAppearance.DirectoryName).ToArray();
+            Report(Directory.GetDirectories(root).Select(Path.GetFileName).OrderBy(x => x).SequenceEqual(expected.OrderBy(x => x)),
+                "Hoplite has exactly 14 approved shield/beard appearances");
+            string marker = "hoplite_appearances/1\n" + string.Concat(expected.Select((x, i) => i + "\t" + x + "\n"));
+            Report(File.ReadAllText(Path.Combine(unitDir, "appearances.txt")).Replace("\r\n", "\n") == marker,
+                "Hoplite appearance index matches the saved identity selector");
+            var inventory = File.ReadAllLines(Path.Combine(unitDir, "assets.sha256"))
+                .Select(x => x.Split('\t')).ToDictionary(x => x[1], x => x[0], StringComparer.OrdinalIgnoreCase);
+            var actual = Directory.GetFiles(unitDir, "*", SearchOption.AllDirectories)
+                .Where(x => Path.GetFileName(x) != "assets.sha256")
+                .ToDictionary(x => Path.GetRelativePath(unitDir, x), Sha, StringComparer.OrdinalIgnoreCase);
+            Report(actual.Count == inventory.Count && actual.All(x => inventory.TryGetValue(x.Key, out string h) &&
+                h.Equals(x.Value, StringComparison.OrdinalIgnoreCase)), "Hoplite complete asset inventory matches SHA-256");
+            string[] names = { "body_pikeman", "body_pikeman_alert", "body_pikeman_rest", "body_pikeman_dig", "body_pikeman_run", "body_pikeman_ladder" };
+            foreach (string appearance in expected)
+            {
+                string folder = Path.Combine(root, appearance);
+                if (!Directory.GetDirectories(folder).Select(Path.GetFileName).OrderBy(x => x).SequenceEqual(names.OrderBy(x => x)))
+                    throw new InvalidDataException("Unexpected appearance tracks: " + appearance);
+                foreach (string name in names)
+                {
+                    string track = Path.Combine(folder, name);
+                    var sizes = new List<(int Width, int Height)>();
+                    using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(Path.Combine(track, "manifest.json")));
+                    bool hashes = Sha(Path.Combine(track, "frames.tsv")).Equals(manifest.RootElement.GetProperty("framesSha256").GetString(), StringComparison.OrdinalIgnoreCase);
+                    foreach (JsonElement page in manifest.RootElement.GetProperty("pages").EnumerateArray())
+                    {
+                        string colour = Path.Combine(track, page.GetProperty("name").GetString());
+                        string mask = Path.Combine(track, page.GetProperty("mask").GetString());
+                        var size = PngSize(colour);
+                        if (size != PngSize(mask) || size.Item1 > 4096 || size.Item2 > 4096) throw new InvalidDataException("Invalid page dimensions");
+                        sizes.Add(size);
+                        hashes &= Sha(colour).Equals(page.GetProperty("sha256").GetString(), StringComparison.OrdinalIgnoreCase) &&
+                            Sha(mask).Equals(page.GetProperty("maskSha256").GetString(), StringComparison.OrdinalIgnoreCase);
+                    }
+                    int max = name == "body_pikeman" ? 1177 : name.EndsWith("alert") ? 239 : name.EndsWith("rest") ? 255 : name.EndsWith("dig") ? 119 : name.EndsWith("run") ? 127 : 95;
+                    List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(track, "frames.tsv")), sizes, max);
+                    bool complete = name == "body_pikeman" ? frames.Count == 1270 &&
+                        frames.Select(f => (f.Slot, f.Alternate)).Distinct().Count() == 1270 &&
+                        frames.All(f => f.Alternate ? f.Slot <= 127 : f.Slot <= 253 || f.Slot >= 290)
+                        : name.EndsWith("alert") ? HopliteAlertSequence.IsCompleteAtlas(frames)
+                        : name.EndsWith("rest") ? HopliteRestSequence.IsCompleteAtlas(frames)
+                        : name.EndsWith("dig") ? HopliteDigSequence.IsCompleteAtlas(frames)
+                        : name.EndsWith("run") ? HopliteRunSequence.IsCompleteAtlas(frames)
+                        : HopliteLadderSequence.IsCompleteAtlas(frames);
+                    Report(hashes && complete, "Hoplite/" + appearance + "/" + name + ": complete slots and verified assets");
+                    if (appearance == "plain_clean")
+                        Report(Directory.GetFiles(track).All(x => Sha(x) == Sha(Path.Combine(unitDir, name, Path.GetFileName(x)))),
+                            "Hoplite default " + name + " matches plain clean appearance");
+                }
+            }
+        }
+        catch (Exception ex) { Fail("Hoplite variants: " + ex.Message); }
     }
 
     private static void CheckBorderCoats(string unitDir, string coatRoot)
