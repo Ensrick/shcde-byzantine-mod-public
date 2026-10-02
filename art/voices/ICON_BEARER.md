@@ -10,6 +10,9 @@ and the existing audio baseline; historical recorded takes may no longer match.
 
 Carrier: Bedouin healer; 23 native recording names plus recruitment. Icon Bearer is the gameplay/code name; the author also calls him Standard Bearer. He carries a sword and the cross-and-four-discs standard. The four Heal filenames are support recording targets; they do not establish an implemented aura or healing mechanic.
 
+He cannot dig moats (author, 2026-10-02). All three Moat recordings are proud
+refusals grounded in his duty as Icon Bearer; none agrees to dig or help.
+
 ## Voice and delivery
 
 A proud, prodigious standard bearer with a booming voice and a larger-than-life
@@ -53,9 +56,9 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | IconBearer_Heal3.wav | Healer_Heal3.wav | Healer action; support semantics unverified | Hold fast, my lad! | [loud, warm, forceful, encouraging] Κράτα γερά, παλικάρι μου! |
 | IconBearer_Heal4.wav | Healer_Heal4.wav | Healer action; support semantics unverified | Courage! Lord have mercy! | [loud, fervent, warm, encouraging] Θάρρος! Κύριε ελέησον! |
 | IconBearer_Disband1.wav | Healer_Disband1.wav | Dismissal; inferred | Lower the banner...? | [disappointed, uncertain, wounded, reluctant] Να κατεβάσω το λάβαρο; |
-| IconBearer_Moat1.wav | Healer_Moat1.wav | Moat work; inferred | Hands ready! I'll help! | [loud, hearty, willing, spirited] Χέρια έχω! Θα βοηθήσω! |
-| IconBearer_Moat2.wav | Healer_Moat2.wav | Moat work; inferred | I'll dig with vigor! | [loud, proud, vigorous, determined] Θα σκάψω με σθένος! |
-| IconBearer_Moat3.wav | Healer_Moat3.wav | Moat work; inferred | To work, brothers! | [loud, rousing, hearty, vigorous] Στη δουλειά, αδέλφια! |
+| IconBearer_Moat1.wav | Healer_Moat1.wav | Moat refusal; cannot dig (author) | I'm your icon bearer! | [loud, proud, booming, emphatic] Είμαι ο εικονοφόρος σας! |
+| IconBearer_Moat2.wav | Healer_Moat2.wav | Moat refusal; cannot dig (author) | Banners, not shovels! | [loud, proud, amused, emphatic] Λάβαρο κρατώ, όχι φτυάρι! |
+| IconBearer_Moat3.wav | Healer_Moat3.wav | Moat refusal; cannot dig (author) | The banner stays high! | [loud, proud, fervent, resolute] Το λάβαρο μένει ψηλά! |
 | IconBearer_Recruit1.wav | No native recruit WAV | Proposed exact-unit recruitment callback | Your standard bearer, reporting! | [loud, proud, booming, crisp] Ο σημαιοφόρος σας, παρών! |
 
 ## Recording scope

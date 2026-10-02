@@ -41,6 +41,8 @@ completed recording sets keep their approvals.
 Give him a booming, larger-than-life presence, hearty warmth and swagger.
 He welcomes even a very long march with delight (author, 2026-10-02):
 "Glorious! A long march!" Avoid repeating generic distance replies across units.
+He cannot dig moats (author, 2026-10-02); all three Moat replies proudly
+invoke his duty as Icon Bearer instead of agreeing to work.
 Readiness may show eagerness for glory; support should sound personal and
 rousing. The long "Lord, have mercy! At your command!" selection is replaced;
 the brief mercy prayer now appears in Heal4, paired with encouragement.
