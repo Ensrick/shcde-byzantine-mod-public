@@ -1,0 +1,95 @@
+{
+  "renderer": "Cycles",
+  "samples": 16,
+  "lighting": "hoplite-b",
+  "duration_ms": 1650,
+  "frame_delay_ms": 50,
+  "indices": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32,
+    34,
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    60,
+    62,
+    64
+  ],
+  "status": "proposed animation; not installed",
+  "views": {
+    "game": {
+      "facing": 2,
+      "ortho": 2.7240841388702393,
+      "focus": [
+        0.038078486919403076,
+        0.3037051558494568,
+        0.5259875059127808
+      ]
+    },
+    "side": {
+      "facing": 1,
+      "ortho": 3.823662757873535,
+      "focus": [
+        0.3064388632774353,
+        0.14058703184127808,
+        0.7029353380203247
+      ]
+    }
+  },
+  "files": {
+    "hoplite_single_thrust_level.gif": {
+      "sha256": "ac35b9ed7d3a2b56e104c87677d460f9e686afc65df76c21e700ebe2dbe4f674",
+      "bytes": 1402288,
+      "decoded_frames": 33,
+      "duration_ms": 1650
+    },
+    "hoplite_single_thrust_up.gif": {
+      "sha256": "b3558862646b525eca0c3256de031b8ba67be47f58e952a9252854b73539a00c",
+      "bytes": 1470594,
+      "decoded_frames": 33,
+      "duration_ms": 1650
+    },
+    "hoplite_single_thrust_down.gif": {
+      "sha256": "0d490cb99a9b08a5fb1104e3738d8b6c18f7767fb74668cab51e2324cd8475ca",
+      "bytes": 1490661,
+      "decoded_frames": 33,
+      "duration_ms": 1650
+    }
+  },
+  "author_review": "pending",
+  "source_blend": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\single_thrust_r1\\out\\hoplite_single_thrust.blend",
+  "checks": "Every rendered beauty has nonempty alpha bounds within canvas; GIFs decode and total 1650 ms, fixed camera and original look. Not an installed/native playback preview.",
+  "source_commit": "dd2271b0",
+  "source_sha256": {
+    "hoplite_single_thrust.blend": "20dd8da2ce51c1022fb49ba47540e9ef2681d1bc6cb3f39226a0e8fa6ee517ab",
+    "melee.json": "a90742b1a880dc97636191a927f8323533955210a1c0d4b62d0e241aa1daa8de",
+    "melee_up.json": "92f202ee3ada81310105991c8e5aae84db107e0aa9e7ebe012182f88c684a05b",
+    "melee_down.json": "2659af669d78da36b1b0ba33d951af144ca8b35a9a4c81df3c4dc45c657e0b68",
+    "audit.json": "834f4cb2c5d32ed7591026345309c4847c048d8c1fe0ee03cebc07d70249bd66"
+  },
+  "agent_visual_review": "Extension inspected before full clips; guard, wind-up, drive, extension and recovery sheets inspected from game/side views for all three pitches. Human review remains pending."
+}
