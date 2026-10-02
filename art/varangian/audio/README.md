@@ -48,6 +48,13 @@ The author's stock Swordsman comparison will guide later armor-distribution chan
 Vanguard and Varangian currently share the same five recordings, cycle and volumes.
 Offline verification does not establish listening approval.
 
+**Installed, 2026-10-02:** all 20 October recordings and runtime 0.1.35 passed
+source and installed checks, including decoded PCM equality and deterministic
+rebuild from the masters. The old DAT/runtime/metadata were backed up. The
+installer verified that every other units-plugin file and other plugin/config
+fingerprint was retained. See runtime/units/varangian_voice_install.json for the
+installed checksums and backup. In-game listening approval remains pending.
+
 **Historical audit of the superseded September takes, 2026-09-26:**
 - No clipped samples.
 - `s6`, `m4` and `Moat1` stop while the voice is still sounding on their last word (μου, σταθώ, φτυάρι). The cut is in the source MP3s, not the conversion.
