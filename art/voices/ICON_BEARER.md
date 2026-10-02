@@ -13,7 +13,7 @@ Carrier: Bedouin healer; 23 native recording names plus recruitment. Icon Bearer
 ## Voice and delivery
 
 A proud, prodigious standard bearer with a booming voice and a larger-than-life
-presence. He volunteers to go first, relishes glory and treats the soldiers as
+presence. He volunteers to go first, relishes glory and long marches, and treats the soldiers as
 his brothers and lions. Play his confidence with hearty warmth and swagger;
 his courage should be infectious. Selections still show readiness for orders,
 movement answers the move command, and attacks erupt into fierce rallying cries.
@@ -43,7 +43,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | IconBearer_M2.wav | Healer_M2.wav | Move; inferred | Onward, God willing! | [loud, fervent, spirited, resolute] Εμπρός, Θεού θέλοντος! |
 | IconBearer_M3.wav | Healer_M3.wav | Move; inferred | Advancing with the banner! | [loud, proud, energetic, confident] Προχωρώ με το λάβαρο! |
 | IconBearer_M4.wav | Healer_M4.wav | Move branch; exact meaning unverified | Moving as you ordered! | [loud, brisk, eager, responsive] Πηγαίνω όπως διατάξατε! |
-| IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | Far? I'll get there! | [loud, hearty, vigorous, undaunted] Μακριά; Θα φτάσω εκεί! |
+| IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | Glorious! A long march! | [loud, delighted, booming, exuberant] Υπέροχα! Μια μακρά πορεία! |
 | IconBearer_ATKS1.wav | Healer_ATKS1.wav | Attack variant; meaning unverified | Sweep them aside, brothers! | [shouting, fierce, booming, rallying] Σαρώστε τους, αδέλφια μου! |
 | IconBearer_ATKS2.wav | Healer_ATKS2.wav | Attack variant; meaning unverified | God is with us! | [shouting, fervent, defiant, exultant] Μεθ’ ημών ο Θεός! |
 | IconBearer_ATKS3.wav | Healer_ATKS3.wav | Attack variant; meaning unverified | Follow me! Crush them! | [shouting, bold, forceful, commanding] Πίσω μου! Συντρίψτε τους! |
