@@ -603,3 +603,16 @@ and limbs clear of the body. The R2 ranged death remains approved and unchanged.
 Original outfit, materials, skeleton, scales, fingers and unrelated animation
 approvals remain protected. New melee R4 requires review; no sprite export or
 installation this round.
+
+
+### Hoplite selected death approval and blood export â€” 2026-10-02
+
+Author: "That will do, let's use that, we'll need blood pooling for both and
+then get it set in-game". R4 knees-first forward/melee death is APPROVED
+(source commit 271e450). R2 ranged/arrow remains APPROVED. Add blood beneath
+both settled poses and export/install these two motions across all seven
+shield and two beard appearances. Reuse R4 for both non-arrow native death
+blocks, including Maceman/siege causes; R2 fills the arrow block. Preserve all
+other appearances, actions, shadow-free climbing, audio, config and runtime.
+This author request explicitly authorizes the art-only in-game installation.
+Recipes and receipts: `art/hoplite/deaths_game_ready_r1/`.
