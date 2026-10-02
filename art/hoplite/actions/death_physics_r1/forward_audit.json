@@ -1,0 +1,6882 @@
+{
+  "samples": 449,
+  "protected_meshes": 20,
+  "rest_bones": 65,
+  "protected_fingers": 40,
+  "scale_error": 0,
+  "finger_dot_error": 0,
+  "min_body_clearance_m": 0.0015891744252294303,
+  "min_prop_clearance_m": 0.0015241896787689911,
+  "max_knee_bend_deg": 153.86289279131185,
+  "max_elbow_bend_deg": 126.02295977206985,
+  "head_travel_from_start_m": 1.3078314642849194,
+  "settle_head_extent_m": 0.0018545177854959248,
+  "body_equipment_triangle_collision": "not certified; physics body/prop contact disabled and reviewed visually",
+  "anatomical_wrist_twist": "local proxy limits only; not anatomically calibrated certification",
+  "status": "candidate; author review required",
+  "contact_samples": [
+    {
+      "frame": 0.0,
+      "body_clearance_m": 0.0030027642343193293,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4933040232478201,
+        "Byzantine_Right_Hand_Spear": 0.004058190425307936
+      }
+    },
+    {
+      "frame": 0.25,
+      "body_clearance_m": 0.002664173297584057,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.49248612878906073,
+        "Byzantine_Right_Hand_Spear": 0.003793647637624646
+      }
+    },
+    {
+      "frame": 0.5,
+      "body_clearance_m": 0.002551008990034461,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.49166823462832454,
+        "Byzantine_Right_Hand_Spear": 0.0035291039790704254
+      }
+    },
+    {
+      "frame": 0.75,
+      "body_clearance_m": 0.002664076440036297,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4908503730713294,
+        "Byzantine_Right_Hand_Spear": 0.003264560315976006
+      }
+    },
+    {
+      "frame": 1.0,
+      "body_clearance_m": 0.0030028473548591138,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.490032544296889,
+        "Byzantine_Right_Hand_Spear": 0.003000016564638771
+      }
+    },
+    {
+      "frame": 1.25,
+      "body_clearance_m": 0.0019676587972790004,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.48770555750721467,
+        "Byzantine_Right_Hand_Spear": 0.0030000140587173275
+      }
+    },
+    {
+      "frame": 1.5,
+      "body_clearance_m": 0.0016215028436854483,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4853787137686898,
+        "Byzantine_Right_Hand_Spear": 0.0030000131225401587
+      }
+    },
+    {
+      "frame": 1.75,
+      "body_clearance_m": 0.0019673055931925774,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4830520676791684,
+        "Byzantine_Right_Hand_Spear": 0.003000013786375249
+      }
+    },
+    {
+      "frame": 2.0,
+      "body_clearance_m": 0.0030026645828038455,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.48072580311898017,
+        "Byzantine_Right_Hand_Spear": 0.003000016130782002
+      }
+    },
+    {
+      "frame": 2.25,
+      "body_clearance_m": 0.0019425616329535843,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4751918164311868,
+        "Byzantine_Right_Hand_Spear": 0.003000003514838365
+      }
+    },
+    {
+      "frame": 2.5,
+      "body_clearance_m": 0.0015891744252294303,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4696932495653716,
+        "Byzantine_Right_Hand_Spear": 0.0029999994726507572
+      }
+    },
+    {
+      "frame": 2.75,
+      "body_clearance_m": 0.0019438732843846084,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4642304261747561,
+        "Byzantine_Right_Hand_Spear": 0.003000004078724988
+      }
+    },
+    {
+      "frame": 3.0,
+      "body_clearance_m": 0.0030025421138852836,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4588032522032106,
+        "Byzantine_Right_Hand_Spear": 0.0030000174280559646
+      }
+    },
+    {
+      "frame": 3.25,
+      "body_clearance_m": 0.002711940133944154,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4495247698879038,
+        "Byzantine_Right_Hand_Spear": 0.0030008397593628846
+      }
+    },
+    {
+      "frame": 3.5,
+      "body_clearance_m": 0.0026158241517841817,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4404997449119158,
+        "Byzantine_Right_Hand_Spear": 0.0030011343020101356
+      }
+    },
+    {
+      "frame": 3.75,
+      "body_clearance_m": 0.0027129373475909234,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.43172865131098026,
+        "Byzantine_Right_Hand_Spear": 0.0030005710478184745
+      }
+    },
+    {
+      "frame": 4.0,
+      "body_clearance_m": 0.0030024082362651826,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.42321127000821357,
+        "Byzantine_Right_Hand_Spear": 0.002999999510453992
+      }
+    },
+    {
+      "frame": 4.25,
+      "body_clearance_m": 0.0027344578839838506,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4130151146904065,
+        "Byzantine_Right_Hand_Spear": 0.00300002331718489
+      }
+    },
+    {
+      "frame": 4.5,
+      "body_clearance_m": 0.0026798737663775683,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4033608174979415,
+        "Byzantine_Right_Hand_Spear": 0.0030000311766019824
+      }
+    },
+    {
+      "frame": 4.75,
+      "body_clearance_m": 0.002805756215006113,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3941633715179239,
+        "Byzantine_Right_Hand_Spear": 0.003000024229304357
+      }
+    },
+    {
+      "frame": 5.0,
+      "body_clearance_m": 0.0030025440929457546,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.38487071864505484,
+        "Byzantine_Right_Hand_Spear": 0.0030000034947189128
+      }
+    },
+    {
+      "frame": 5.25,
+      "body_clearance_m": 0.0026987265292555095,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3757405088110556,
+        "Byzantine_Right_Hand_Spear": 0.003000012501179888
+      }
+    },
+    {
+      "frame": 5.5,
+      "body_clearance_m": 0.0025992024885490538,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.36728163773363454,
+        "Byzantine_Right_Hand_Spear": 0.0030000138474511467
+      }
+    },
+    {
+      "frame": 5.75,
+      "body_clearance_m": 0.002701341624837369,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3594791415084605,
+        "Byzantine_Right_Hand_Spear": 0.0030000100886853794
+      }
+    },
+    {
+      "frame": 6.0,
+      "body_clearance_m": 0.0030024486323818565,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3523115985592222,
+        "Byzantine_Right_Hand_Spear": 0.003000003706278292
+      }
+    },
+    {
+      "frame": 6.25,
+      "body_clearance_m": 0.002690712789539248,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3461204678361737,
+        "Byzantine_Right_Hand_Spear": 0.0029999331281576405
+      }
+    },
+    {
+      "frame": 6.5,
+      "body_clearance_m": 0.0025896634170785547,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3406467507142147,
+        "Byzantine_Right_Hand_Spear": 0.002999893138112296
+      }
+    },
+    {
+      "frame": 6.75,
+      "body_clearance_m": 0.0026951574101112784,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.33585765479134266,
+        "Byzantine_Right_Hand_Spear": 0.0029999081497042585
+      }
+    },
+    {
+      "frame": 7.0,
+      "body_clearance_m": 0.003002416734583676,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3317127788737608,
+        "Byzantine_Right_Hand_Spear": 0.003000002313077725
+      }
+    },
+    {
+      "frame": 7.25,
+      "body_clearance_m": 0.0026942702089436353,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.32799131046583335,
+        "Byzantine_Right_Hand_Spear": 0.0029991019618992865
+      }
+    },
+    {
+      "frame": 7.5,
+      "body_clearance_m": 0.0025956504242494703,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3243021184449631,
+        "Byzantine_Right_Hand_Spear": 0.00299870220991404
+      }
+    },
+    {
+      "frame": 7.75,
+      "body_clearance_m": 0.0027004923168569804,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3211255724660448,
+        "Byzantine_Right_Hand_Spear": 0.002998957188146991
+      }
+    },
+    {
+      "frame": 8.0,
+      "body_clearance_m": 0.0030022232523187996,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3184213393110018,
+        "Byzantine_Right_Hand_Spear": 0.0030000196469366323
+      }
+    },
+    {
+      "frame": 8.25,
+      "body_clearance_m": 0.0027106245825998486,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.31599047849796796,
+        "Byzantine_Right_Hand_Spear": 0.002996939512315052
+      }
+    },
+    {
+      "frame": 8.5,
+      "body_clearance_m": 0.0026182444263249637,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3138638611280738,
+        "Byzantine_Right_Hand_Spear": 0.002995643387687149
+      }
+    },
+    {
+      "frame": 8.75,
+      "body_clearance_m": 0.0027179861636832357,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3120151402275498,
+        "Byzantine_Right_Hand_Spear": 0.002996536861581186
+      }
+    },
+    {
+      "frame": 9.0,
+      "body_clearance_m": 0.003001945019699633,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3092191325951117,
+        "Byzantine_Right_Hand_Spear": 0.003000013515820476
+      }
+    },
+    {
+      "frame": 9.25,
+      "body_clearance_m": 0.0027716711475513876,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3053283784963312,
+        "Byzantine_Right_Hand_Spear": 0.002993156466231963
+      }
+    },
+    {
+      "frame": 9.5,
+      "body_clearance_m": 0.002721887532155961,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3015552695005368,
+        "Byzantine_Right_Hand_Spear": 0.002990435903029772
+      }
+    },
+    {
+      "frame": 9.75,
+      "body_clearance_m": 0.002844335088506341,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.29789083492293966,
+        "Byzantine_Right_Hand_Spear": 0.002992517019898732
+      }
+    },
+    {
+      "frame": 10.0,
+      "body_clearance_m": 0.0030018070675432683,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2943257186192645,
+        "Byzantine_Right_Hand_Spear": 0.0030000289267857576
+      }
+    },
+    {
+      "frame": 10.25,
+      "body_clearance_m": 0.0027635877914726735,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2890433211236454,
+        "Byzantine_Right_Hand_Spear": 0.002988533008651203
+      }
+    },
+    {
+      "frame": 10.5,
+      "body_clearance_m": 0.0026941986717283727,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2838140704820278,
+        "Byzantine_Right_Hand_Spear": 0.0029841936253938543
+      }
+    },
+    {
+      "frame": 10.75,
+      "body_clearance_m": 0.002784915078431368,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2786359798324902,
+        "Byzantine_Right_Hand_Spear": 0.0029877937811653536
+      }
+    },
+    {
+      "frame": 11.0,
+      "body_clearance_m": 0.003001636984758079,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.27289371696510023,
+        "Byzantine_Right_Hand_Spear": 0.0030000394356782638
+      }
+    },
+    {
+      "frame": 11.25,
+      "body_clearance_m": 0.002813588754273951,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.26538571218979334,
+        "Byzantine_Right_Hand_Spear": 0.010570559576478036
+      }
+    },
+    {
+      "frame": 11.5,
+      "body_clearance_m": 0.0027558311549946667,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.25791185410516615,
+        "Byzantine_Right_Hand_Spear": 0.01815056363325143
+      }
+    },
+    {
+      "frame": 11.75,
+      "body_clearance_m": 0.0028208891591057182,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2504717601916515,
+        "Byzantine_Right_Hand_Spear": 0.025740702987383592
+      }
+    },
+    {
+      "frame": 12.0,
+      "body_clearance_m": 0.003001604039222002,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.24306525872915397,
+        "Byzantine_Right_Hand_Spear": 0.0333415398942013
+      }
+    },
+    {
+      "frame": 12.25,
+      "body_clearance_m": 0.0028605754915624858,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2621777487451471,
+        "Byzantine_Right_Hand_Spear": 0.025693080603684356
+      }
+    },
+    {
+      "frame": 12.5,
+      "body_clearance_m": 0.0028175557227805258,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2814850278753056,
+        "Byzantine_Right_Hand_Spear": 0.01808709049259224
+      }
+    },
+    {
+      "frame": 12.75,
+      "body_clearance_m": 0.0028667465513572098,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3009845607005672,
+        "Byzantine_Right_Hand_Spear": 0.010523347960979295
+      }
+    },
+    {
+      "frame": 13.0,
+      "body_clearance_m": 0.003001412536017597,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.32067346094834304,
+        "Byzantine_Right_Hand_Spear": 0.0030000346935485055
+      }
+    },
+    {
+      "frame": 13.25,
+      "body_clearance_m": 0.002915495816618204,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3373359462353518,
+        "Byzantine_Right_Hand_Spear": 0.002983230621195817
+      }
+    },
+    {
+      "frame": 13.5,
+      "body_clearance_m": 0.0028762685097754002,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.35315709643808657,
+        "Byzantine_Right_Hand_Spear": 0.0029355362585935206
+      }
+    },
+    {
+      "frame": 13.75,
+      "body_clearance_m": 0.002906517866998911,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3691853327511454,
+        "Byzantine_Right_Hand_Spear": 0.0029408497340312444
+      }
+    },
+    {
+      "frame": 14.0,
+      "body_clearance_m": 0.003001192394644022,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.38541713165007985,
+        "Byzantine_Right_Hand_Spear": 0.003000009809698053
+      }
+    },
+    {
+      "frame": 14.25,
+      "body_clearance_m": 0.0029286609925329686,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.39899182257586996,
+        "Byzantine_Right_Hand_Spear": 0.0030360103167407747
+      }
+    },
+    {
+      "frame": 14.5,
+      "body_clearance_m": 0.0029070319570600987,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4127570549795415,
+        "Byzantine_Right_Hand_Spear": 0.0031262155343233476
+      }
+    },
+    {
+      "frame": 14.75,
+      "body_clearance_m": 0.0029323713816702367,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.42670892557926166,
+        "Byzantine_Right_Hand_Spear": 0.0031403732866806637
+      }
+    },
+    {
+      "frame": 15.0,
+      "body_clearance_m": 0.0030011737681925298,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.43973521114100744,
+        "Byzantine_Right_Hand_Spear": 0.0029999688413636615
+      }
+    },
+    {
+      "frame": 15.25,
+      "body_clearance_m": 0.00987824685499072,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.45011815679175543,
+        "Byzantine_Right_Hand_Spear": 0.0029186770604548128
+      }
+    },
+    {
+      "frame": 15.5,
+      "body_clearance_m": 0.01656143720820546,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.46067289214955215,
+        "Byzantine_Right_Hand_Spear": 0.0028910674876640695
+      }
+    },
+    {
+      "frame": 15.75,
+      "body_clearance_m": 0.022896492663770914,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4713962189869144,
+        "Byzantine_Right_Hand_Spear": 0.002918531876172522
+      }
+    },
+    {
+      "frame": 16.0,
+      "body_clearance_m": 0.028926597718149424,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4822845652201361,
+        "Byzantine_Right_Hand_Spear": 0.0029999576977164204
+      }
+    },
+    {
+      "frame": 16.25,
+      "body_clearance_m": 0.03200896065309644,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4897607858243549,
+        "Byzantine_Right_Hand_Spear": 0.0031750794117064544
+      }
+    },
+    {
+      "frame": 16.5,
+      "body_clearance_m": 0.03522088918462396,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.49703982525460866,
+        "Byzantine_Right_Hand_Spear": 0.003071484915606406
+      }
+    },
+    {
+      "frame": 16.75,
+      "body_clearance_m": 0.03855250570550561,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5044720523991773,
+        "Byzantine_Right_Hand_Spear": 0.003008423298618664
+      }
+    },
+    {
+      "frame": 17.0,
+      "body_clearance_m": 0.04199304971471429,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.512054325586788,
+        "Byzantine_Right_Hand_Spear": 0.002999964068791657
+      }
+    },
+    {
+      "frame": 17.25,
+      "body_clearance_m": 0.04225037414208055,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5170440492836319,
+        "Byzantine_Right_Hand_Spear": 0.00299050218995622
+      }
+    },
+    {
+      "frame": 17.5,
+      "body_clearance_m": 0.04200795460119844,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5210495029898046,
+        "Byzantine_Right_Hand_Spear": 0.0030054878430587594
+      }
+    },
+    {
+      "frame": 17.75,
+      "body_clearance_m": 0.04186716470494867,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5251464703022211,
+        "Byzantine_Right_Hand_Spear": 0.003184725301962229
+      }
+    },
+    {
+      "frame": 18.0,
+      "body_clearance_m": 0.04182040858641267,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.529381525169542,
+        "Byzantine_Right_Hand_Spear": 0.0029999587419627625
+      }
+    },
+    {
+      "frame": 18.25,
+      "body_clearance_m": 0.04024386573210359,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5310563147604861,
+        "Byzantine_Right_Hand_Spear": 0.0027593545069181068
+      }
+    },
+    {
+      "frame": 18.5,
+      "body_clearance_m": 0.03694924506917596,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5320645167156615,
+        "Byzantine_Right_Hand_Spear": 0.0026720399177923536
+      }
+    },
+    {
+      "frame": 18.75,
+      "body_clearance_m": 0.02750107440724969,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.53279962426295,
+        "Byzantine_Right_Hand_Spear": 0.002750508595148079
+      }
+    },
+    {
+      "frame": 19.0,
+      "body_clearance_m": 0.01805290374532342,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5336637263019492,
+        "Byzantine_Right_Hand_Spear": 0.0029999559000004027
+      }
+    },
+    {
+      "frame": 19.25,
+      "body_clearance_m": 0.014228222701698542,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5319989983660798,
+        "Byzantine_Right_Hand_Spear": 0.0032925171364522575
+      }
+    },
+    {
+      "frame": 19.5,
+      "body_clearance_m": 0.010450182292610407,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5296327386892743,
+        "Byzantine_Right_Hand_Spear": 0.0037431956180752866
+      }
+    },
+    {
+      "frame": 19.75,
+      "body_clearance_m": 0.006710288856178522,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5269952901447221,
+        "Byzantine_Right_Hand_Spear": 0.0032922806282358295
+      }
+    },
+    {
+      "frame": 20.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.524480369859139,
+        "Byzantine_Right_Hand_Spear": 0.002999997963978703
+      }
+    },
+    {
+      "frame": 20.25,
+      "body_clearance_m": 0.006586937043815851,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5194666717883515,
+        "Byzantine_Right_Hand_Spear": 0.0027582688877422733
+      }
+    },
+    {
+      "frame": 20.5,
+      "body_clearance_m": 0.006381688449531794,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5134921087346955,
+        "Byzantine_Right_Hand_Spear": 0.002673793983758884
+      }
+    },
+    {
+      "frame": 20.75,
+      "body_clearance_m": 0.006109801862388849,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.5074859200404438,
+        "Byzantine_Right_Hand_Spear": 0.002754169841540973
+      }
+    },
+    {
+      "frame": 21.0,
+      "body_clearance_m": 0.0029999444223940373,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.501598236639705,
+        "Byzantine_Right_Hand_Spear": 0.0030000155855328635
+      }
+    },
+    {
+      "frame": 21.25,
+      "body_clearance_m": 0.005372224185615778,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4930260737740384,
+        "Byzantine_Right_Hand_Spear": 0.003266966588145622
+      }
+    },
+    {
+      "frame": 21.5,
+      "body_clearance_m": 0.007850406501442194,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.4835516314290498,
+        "Byzantine_Right_Hand_Spear": 0.0030166741555864816
+      }
+    },
+    {
+      "frame": 21.75,
+      "body_clearance_m": 0.009977122578769922,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.47419415706870416,
+        "Byzantine_Right_Hand_Spear": 0.0029243385889118866
+      }
+    },
+    {
+      "frame": 22.0,
+      "body_clearance_m": 0.002999884817749262,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.46495317528633884,
+        "Byzantine_Right_Hand_Spear": 0.0030000356201263477
+      }
+    },
+    {
+      "frame": 22.25,
+      "body_clearance_m": 0.0026806870438158513,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.45264430982684667,
+        "Byzantine_Right_Hand_Spear": 0.003233960761695017
+      }
+    },
+    {
+      "frame": 22.5,
+      "body_clearance_m": 0.002560322914272547,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.43985030588459173,
+        "Byzantine_Right_Hand_Spear": 0.003305178384096937
+      }
+    },
+    {
+      "frame": 22.75,
+      "body_clearance_m": 0.0026608014442026616,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.42717240034759485,
+        "Byzantine_Right_Hand_Spear": 0.0034953087766570433
+      }
+    },
+    {
+      "frame": 23.0,
+      "body_clearance_m": 0.002999899718910456,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.41461063281487354,
+        "Byzantine_Right_Hand_Spear": 0.002999996912086963
+      }
+    },
+    {
+      "frame": 23.25,
+      "body_clearance_m": 0.0025945806838572026,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3986080787946943,
+        "Byzantine_Right_Hand_Spear": 0.004146059259181097
+      }
+    },
+    {
+      "frame": 23.5,
+      "body_clearance_m": 0.0024352798201143742,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.38253707645783575,
+        "Byzantine_Right_Hand_Spear": 0.005495644035745564
+      }
+    },
+    {
+      "frame": 23.75,
+      "body_clearance_m": 0.002558743391185999,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.3665824231007444,
+        "Byzantine_Right_Hand_Spear": 0.007082921212870363
+      }
+    },
+    {
+      "frame": 24.0,
+      "body_clearance_m": 0.002999892268329859,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.350608746516591,
+        "Byzantine_Right_Hand_Spear": 0.0029999550839827603
+      }
+    },
+    {
+      "frame": 24.25,
+      "body_clearance_m": 0.0021400803662836552,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.33119833680018607,
+        "Byzantine_Right_Hand_Spear": 0.0072946343937146906
+      }
+    },
+    {
+      "frame": 24.5,
+      "body_clearance_m": 0.0017998645044863225,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.31190442782607786,
+        "Byzantine_Right_Hand_Spear": 0.0068070097374018125
+      }
+    },
+    {
+      "frame": 24.75,
+      "body_clearance_m": 0.002060090932995081,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.29272837550553854,
+        "Byzantine_Right_Hand_Spear": 0.004509429744683376
+      }
+    },
+    {
+      "frame": 25.0,
+      "body_clearance_m": 0.0029999220706522466,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2734577842121273,
+        "Byzantine_Right_Hand_Spear": 0.0029998128361562425
+      }
+    },
+    {
+      "frame": 25.25,
+      "body_clearance_m": 0.0020238364078104497,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.2508884481083258,
+        "Byzantine_Right_Hand_Spear": 0.0017474068571766664
+      }
+    },
+    {
+      "frame": 25.5,
+      "body_clearance_m": 0.0016907731033861638,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.22843726150756227,
+        "Byzantine_Right_Hand_Spear": 0.0015241896787689911
+      }
+    },
+    {
+      "frame": 25.75,
+      "body_clearance_m": 0.002014418873935938,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.20610560317088522,
+        "Byzantine_Right_Hand_Spear": 0.0023531387955231207
+      }
+    },
+    {
+      "frame": 26.0,
+      "body_clearance_m": 0.002999899718910456,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.18389458601996056,
+        "Byzantine_Right_Hand_Spear": 0.0030000166033724678
+      }
+    },
+    {
+      "frame": 26.25,
+      "body_clearance_m": 0.003255350325256586,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.15836024810446192,
+        "Byzantine_Right_Hand_Spear": 0.0026266453799016175
+      }
+    },
+    {
+      "frame": 26.5,
+      "body_clearance_m": 0.0035092661119997502,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.13282703663016093,
+        "Byzantine_Right_Hand_Spear": 0.0026731695832764545
+      }
+    },
+    {
+      "frame": 26.75,
+      "body_clearance_m": 0.0032685453034937383,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.10741542898267475,
+        "Byzantine_Right_Hand_Spear": 0.00313778195601817
+      }
+    },
+    {
+      "frame": 27.0,
+      "body_clearance_m": 0.003000190291553736,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0821264209255772,
+        "Byzantine_Right_Hand_Spear": 0.0029999675064086677
+      }
+    },
+    {
+      "frame": 27.25,
+      "body_clearance_m": 0.003036474619060755,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.06262350191454269,
+        "Byzantine_Right_Hand_Spear": 0.0024234376704162196
+      }
+    },
+    {
+      "frame": 27.5,
+      "body_clearance_m": 0.0030488500334322453,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.04276475989674544,
+        "Byzantine_Right_Hand_Spear": 0.0022230638218602126
+      }
+    },
+    {
+      "frame": 27.75,
+      "body_clearance_m": 0.003036556575447321,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.022806749910454168,
+        "Byzantine_Right_Hand_Spear": 0.002417190083254677
+      }
+    },
+    {
+      "frame": 28.0,
+      "body_clearance_m": 0.0029999518729746343,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000030252097049,
+        "Byzantine_Right_Hand_Spear": 0.0029999461991641156
+      }
+    },
+    {
+      "frame": 28.25,
+      "body_clearance_m": 0.0029962750114500523,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0022468692079897733,
+        "Byzantine_Right_Hand_Spear": 0.004045451602029088
+      }
+    },
+    {
+      "frame": 28.5,
+      "body_clearance_m": 0.002992650303989649,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002165176795402287,
+        "Byzantine_Right_Hand_Spear": 0.0034823271369011193
+      }
+    },
+    {
+      "frame": 28.75,
+      "body_clearance_m": 0.002992426786571741,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0023694762297117276,
+        "Byzantine_Right_Hand_Spear": 0.0032041819642557
+      }
+    },
+    {
+      "frame": 29.0,
+      "body_clearance_m": 0.002999877367168665,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999080199256643,
+        "Byzantine_Right_Hand_Spear": 0.0029999805821472846
+      }
+    },
+    {
+      "frame": 29.25,
+      "body_clearance_m": 0.0033656151928007604,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0021727669957385363,
+        "Byzantine_Right_Hand_Spear": 0.00308379232111982
+      }
+    },
+    {
+      "frame": 29.5,
+      "body_clearance_m": 0.003707250390201807,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.001935285907565195,
+        "Byzantine_Right_Hand_Spear": 0.003078055274047458
+      }
+    },
+    {
+      "frame": 29.75,
+      "body_clearance_m": 0.0036504567097872496,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0022311990031720318,
+        "Byzantine_Right_Hand_Spear": 0.0032763984831074462
+      }
+    },
+    {
+      "frame": 30.0,
+      "body_clearance_m": 0.003000624578911811,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999920296613553,
+        "Byzantine_Right_Hand_Spear": 0.0029999853078034565
+      }
+    },
+    {
+      "frame": 30.25,
+      "body_clearance_m": 0.0028650006125681103,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0026690306393459783,
+        "Byzantine_Right_Hand_Spear": 0.0029715671927992467
+      }
+    },
+    {
+      "frame": 30.5,
+      "body_clearance_m": 0.0028206510315649212,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002718762875107302,
+        "Byzantine_Right_Hand_Spear": 0.0029619535148607684
+      }
+    },
+    {
+      "frame": 30.75,
+      "body_clearance_m": 0.00286625463841483,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029418707730073344,
+        "Byzantine_Right_Hand_Spear": 0.002971360640665676
+      }
+    },
+    {
+      "frame": 31.0,
+      "body_clearance_m": 0.0030007466985844077,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999933945716956,
+        "Byzantine_Right_Hand_Spear": 0.002999946813680248
+      }
+    },
+    {
+      "frame": 31.25,
+      "body_clearance_m": 0.0030256830933503807,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.015789340351894273,
+        "Byzantine_Right_Hand_Spear": 0.0029998247358231055
+      }
+    },
+    {
+      "frame": 31.5,
+      "body_clearance_m": 0.003034747132100165,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.016240711837544716,
+        "Byzantine_Right_Hand_Spear": 0.0029997846903966896
+      }
+    },
+    {
+      "frame": 31.75,
+      "body_clearance_m": 0.003026599107310176,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.009431803702364846,
+        "Byzantine_Right_Hand_Spear": 0.0029998335512979243
+      }
+    },
+    {
+      "frame": 32.0,
+      "body_clearance_m": 0.003000724172219634,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999880927618038,
+        "Byzantine_Right_Hand_Spear": 0.002999975322477314
+      }
+    },
+    {
+      "frame": 32.25,
+      "body_clearance_m": 0.002998546041548252,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0024767621842562947,
+        "Byzantine_Right_Hand_Spear": 0.002978759191852344
+      }
+    },
+    {
+      "frame": 32.5,
+      "body_clearance_m": 0.0029981441176496447,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0022985510132698082,
+        "Byzantine_Right_Hand_Spear": 0.002971779331527199
+      }
+    },
+    {
+      "frame": 32.75,
+      "body_clearance_m": 0.0029988546003587545,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002472002166366224,
+        "Byzantine_Right_Hand_Spear": 0.00297888548226204
+      }
+    },
+    {
+      "frame": 33.0,
+      "body_clearance_m": 0.0030008168388158084,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999766067789722,
+        "Byzantine_Right_Hand_Spear": 0.0029999565018633927
+      }
+    },
+    {
+      "frame": 33.25,
+      "body_clearance_m": 0.0028447853829711676,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0059611929525504835,
+        "Byzantine_Right_Hand_Spear": 0.0033916926345591188
+      }
+    },
+    {
+      "frame": 33.5,
+      "body_clearance_m": 0.0028063726341351868,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.009202452293358029,
+        "Byzantine_Right_Hand_Spear": 0.003444804841168412
+      }
+    },
+    {
+      "frame": 33.75,
+      "body_clearance_m": 0.0028834609976038338,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.006989598005429292,
+        "Byzantine_Right_Hand_Spear": 0.0032006865530137957
+      }
+    },
+    {
+      "frame": 34.0,
+      "body_clearance_m": 0.0030003169514238835,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030000122922282345,
+        "Byzantine_Right_Hand_Spear": 0.002999378586216985
+      }
+    },
+    {
+      "frame": 34.25,
+      "body_clearance_m": 0.0032754519917070866,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0036148740690902757,
+        "Byzantine_Right_Hand_Spear": 0.002954158429222472
+      }
+    },
+    {
+      "frame": 34.5,
+      "body_clearance_m": 0.0036619285084307195,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003958090172653885,
+        "Byzantine_Right_Hand_Spear": 0.0029390589234371232
+      }
+    },
+    {
+      "frame": 34.75,
+      "body_clearance_m": 0.003410486314445734,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004284531254059944,
+        "Byzantine_Right_Hand_Spear": 0.0029545272228898543
+      }
+    },
+    {
+      "frame": 35.0,
+      "body_clearance_m": 0.0030002275444567204,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00300024597374279,
+        "Byzantine_Right_Hand_Spear": 0.0029997815479106647
+      }
+    },
+    {
+      "frame": 35.25,
+      "body_clearance_m": 0.0029207149483263493,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00390325993155324,
+        "Byzantine_Right_Hand_Spear": 0.002963320330998328
+      }
+    },
+    {
+      "frame": 35.5,
+      "body_clearance_m": 0.0028960684277117253,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004276556809843398,
+        "Byzantine_Right_Hand_Spear": 0.002950864687158713
+      }
+    },
+    {
+      "frame": 35.75,
+      "body_clearance_m": 0.002923665378242731,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0035776829156595157,
+        "Byzantine_Right_Hand_Spear": 0.002963364240744889
+      }
+    },
+    {
+      "frame": 36.0,
+      "body_clearance_m": 0.0030004063583910466,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030000711106327703,
+        "Byzantine_Right_Hand_Spear": 0.002999517397193282
+      }
+    },
+    {
+      "frame": 36.25,
+      "body_clearance_m": 0.002947566840797663,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0037768891879450504,
+        "Byzantine_Right_Hand_Spear": 0.0029610949318049327
+      }
+    },
+    {
+      "frame": 36.5,
+      "body_clearance_m": 0.0029308477379381657,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0042455088503421355,
+        "Byzantine_Right_Hand_Spear": 0.0029483241710731543
+      }
+    },
+    {
+      "frame": 36.75,
+      "body_clearance_m": 0.0029489675499498845,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004093999986400473,
+        "Byzantine_Right_Hand_Spear": 0.0029613467589249785
+      }
+    },
+    {
+      "frame": 37.0,
+      "body_clearance_m": 0.0030002275444567204,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030000477298845994,
+        "Byzantine_Right_Hand_Spear": 0.0029995735166043723
+      }
+    },
+    {
+      "frame": 37.25,
+      "body_clearance_m": 0.0030128637291491032,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00440345071577641,
+        "Byzantine_Right_Hand_Spear": 0.002980556993318808
+      }
+    },
+    {
+      "frame": 37.5,
+      "body_clearance_m": 0.003031847808510065,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0047397170663185904,
+        "Byzantine_Right_Hand_Spear": 0.0029940420511649045
+      }
+    },
+    {
+      "frame": 37.75,
+      "body_clearance_m": 0.0030577460266649724,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004253436058963885,
+        "Byzantine_Right_Hand_Spear": 0.0030421002626699577
+      }
+    },
+    {
+      "frame": 38.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000008212413304,
+        "Byzantine_Right_Hand_Spear": 0.002999491351969353
+      }
+    },
+    {
+      "frame": 38.25,
+      "body_clearance_m": 0.0029195228554308415,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.005024767206667221,
+        "Byzantine_Right_Hand_Spear": 0.0029986684194974085
+      }
+    },
+    {
+      "frame": 38.5,
+      "body_clearance_m": 0.0028922239281237126,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.005825021826660223,
+        "Byzantine_Right_Hand_Spear": 0.002997562165780985
+      }
+    },
+    {
+      "frame": 38.75,
+      "body_clearance_m": 0.002918807599693537,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.005205743404412013,
+        "Byzantine_Right_Hand_Spear": 0.002998455648991368
+      }
+    },
+    {
+      "frame": 39.0,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999940542945275,
+        "Byzantine_Right_Hand_Spear": 0.0029995372991322745
+      }
+    },
+    {
+      "frame": 39.25,
+      "body_clearance_m": 0.0029436031319200993,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0050451872538791985,
+        "Byzantine_Right_Hand_Spear": 0.0029977813358483853
+      }
+    },
+    {
+      "frame": 39.5,
+      "body_clearance_m": 0.0029245296455919743,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.005661224230718572,
+        "Byzantine_Right_Hand_Spear": 0.002997026931415986
+      }
+    },
+    {
+      "frame": 39.75,
+      "body_clearance_m": 0.0029433051086962224,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004922651977298683,
+        "Byzantine_Right_Hand_Spear": 0.002998041774391457
+      }
+    },
+    {
+      "frame": 40.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029998602108585147,
+        "Byzantine_Right_Hand_Spear": 0.0030000125487907557
+      }
+    },
+    {
+      "frame": 40.25,
+      "body_clearance_m": 0.0029800811745226384,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003998789293022883,
+        "Byzantine_Right_Hand_Spear": 0.0029998974512216413
+      }
+    },
+    {
+      "frame": 40.5,
+      "body_clearance_m": 0.0029735246635973454,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0043331401037538485,
+        "Byzantine_Right_Hand_Spear": 0.0030000509303205435
+      }
+    },
+    {
+      "frame": 40.75,
+      "body_clearance_m": 0.00298031959310174,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004046966863426867,
+        "Byzantine_Right_Hand_Spear": 0.0029996570152516742
+      }
+    },
+    {
+      "frame": 41.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029998421849770605,
+        "Byzantine_Right_Hand_Spear": 0.0030003747111058653
+      }
+    },
+    {
+      "frame": 41.25,
+      "body_clearance_m": 0.0029779354073107243,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003666427420156767,
+        "Byzantine_Right_Hand_Spear": 0.0029996631296719777
+      }
+    },
+    {
+      "frame": 41.5,
+      "body_clearance_m": 0.002970723245292902,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004113338098433058,
+        "Byzantine_Right_Hand_Spear": 0.002999726503023905
+      }
+    },
+    {
+      "frame": 41.75,
+      "body_clearance_m": 0.002978173825889826,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003541627871514571,
+        "Byzantine_Right_Hand_Spear": 0.002999689509698613
+      }
+    },
+    {
+      "frame": 42.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999908730422881,
+        "Byzantine_Right_Hand_Spear": 0.0029999578757250976
+      }
+    },
+    {
+      "frame": 42.25,
+      "body_clearance_m": 0.0029584446884691716,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0035878759958679583,
+        "Byzantine_Right_Hand_Spear": 0.0030000633787387564
+      }
+    },
+    {
+      "frame": 42.5,
+      "body_clearance_m": 0.002944616410881281,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0033880675838411332,
+        "Byzantine_Right_Hand_Spear": 0.0030001696715140046
+      }
+    },
+    {
+      "frame": 42.75,
+      "body_clearance_m": 0.0029586235024034978,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003223730238484098,
+        "Byzantine_Right_Hand_Spear": 0.0030006989448154407
+      }
+    },
+    {
+      "frame": 43.0,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999983890426317,
+        "Byzantine_Right_Hand_Spear": 0.0029999636364082503
+      }
+    },
+    {
+      "frame": 43.25,
+      "body_clearance_m": 0.002981988523155451,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030782042965257182,
+        "Byzantine_Right_Hand_Spear": 0.003000059831673587
+      }
+    },
+    {
+      "frame": 43.5,
+      "body_clearance_m": 0.002976028058677912,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0032027887059662384,
+        "Byzantine_Right_Hand_Spear": 0.00299974872173572
+      }
+    },
+    {
+      "frame": 43.75,
+      "body_clearance_m": 0.002981988523155451,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003368055741518213,
+        "Byzantine_Right_Hand_Spear": 0.0029994346046737196
+      }
+    },
+    {
+      "frame": 44.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999920436376754,
+        "Byzantine_Right_Hand_Spear": 0.002999531801227192
+      }
+    },
+    {
+      "frame": 44.25,
+      "body_clearance_m": 0.0029967704750597478,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003155644361769707,
+        "Byzantine_Right_Hand_Spear": 0.0029995294211163336
+      }
+    },
+    {
+      "frame": 44.5,
+      "body_clearance_m": 0.0029956379868090154,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0033633866385985,
+        "Byzantine_Right_Hand_Spear": 0.0029999448003047123
+      }
+    },
+    {
+      "frame": 44.75,
+      "body_clearance_m": 0.0029967108704149724,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0036101398086285617,
+        "Byzantine_Right_Hand_Spear": 0.0029999491489995887
+      }
+    },
+    {
+      "frame": 45.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000121705449412,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 45.25,
+      "body_clearance_m": 0.0029970088936388493,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.006706916392917924,
+        "Byzantine_Right_Hand_Spear": 0.0029998455734690753
+      }
+    },
+    {
+      "frame": 45.5,
+      "body_clearance_m": 0.002996174428611994,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.006840872027296548,
+        "Byzantine_Right_Hand_Spear": 0.0029997516818304724
+      }
+    },
+    {
+      "frame": 45.75,
+      "body_clearance_m": 0.0029971281029284,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004865132684541692,
+        "Byzantine_Right_Hand_Spear": 0.0030000681025192065
+      }
+    },
+    {
+      "frame": 46.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999593574925286,
+        "Byzantine_Right_Hand_Spear": 0.0029999656910251436
+      }
+    },
+    {
+      "frame": 46.25,
+      "body_clearance_m": 0.0029970088936388493,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002863064066541462,
+        "Byzantine_Right_Hand_Spear": 0.003000071480309504
+      }
+    },
+    {
+      "frame": 46.5,
+      "body_clearance_m": 0.0029961148239672185,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028173080289950435,
+        "Byzantine_Right_Hand_Spear": 0.003000166887093255
+      }
+    },
+    {
+      "frame": 46.75,
+      "body_clearance_m": 0.0029970684982836247,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002862989387274247,
+        "Byzantine_Right_Hand_Spear": 0.0030002601481098866
+      }
+    },
+    {
+      "frame": 47.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999831504441375,
+        "Byzantine_Right_Hand_Spear": 0.003000365937394247
+      }
+    },
+    {
+      "frame": 47.25,
+      "body_clearance_m": 0.0029987374283373357,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002864429664791942,
+        "Byzantine_Right_Hand_Spear": 0.003000981951484339
+      }
+    },
+    {
+      "frame": 47.5,
+      "body_clearance_m": 0.0029984394051134587,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028194360754194535,
+        "Byzantine_Right_Hand_Spear": 0.003000499310383955
+      }
+    },
+    {
+      "frame": 47.75,
+      "body_clearance_m": 0.0029988566376268865,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028648097401222615,
+        "Byzantine_Right_Hand_Spear": 0.003000016279292233
+      }
+    },
+    {
+      "frame": 48.0,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999787523560216,
+        "Byzantine_Right_Hand_Spear": 0.0029999911271339184
+      }
+    },
+    {
+      "frame": 48.25,
+      "body_clearance_m": 0.0029988566376268865,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028618795971717646,
+        "Byzantine_Right_Hand_Spear": 0.003000111743356893
+      }
+    },
+    {
+      "frame": 48.5,
+      "body_clearance_m": 0.0029984394051134587,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028164639920729116,
+        "Byzantine_Right_Hand_Spear": 0.0029997878590985634
+      }
+    },
+    {
+      "frame": 48.75,
+      "body_clearance_m": 0.002998797032982111,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028628303572379964,
+        "Byzantine_Right_Hand_Spear": 0.002999903368184228
+      }
+    },
+    {
+      "frame": 49.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999956711467796,
+        "Byzantine_Right_Hand_Spear": 0.0029995138035347167
+      }
+    },
+    {
+      "frame": 49.25,
+      "body_clearance_m": 0.002999691102653742,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028559688993516873,
+        "Byzantine_Right_Hand_Spear": 0.0029994143467809674
+      }
+    },
+    {
+      "frame": 49.5,
+      "body_clearance_m": 0.002999571893364191,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0028090125575697088,
+        "Byzantine_Right_Hand_Spear": 0.002999725130759131
+      }
+    },
+    {
+      "frame": 49.75,
+      "body_clearance_m": 0.0029997507072985173,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002857636849519892,
+        "Byzantine_Right_Hand_Spear": 0.002999609352460627
+      }
+    },
+    {
+      "frame": 50.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999815739158962,
+        "Byzantine_Right_Hand_Spear": 0.00299993932191683
+      }
+    },
+    {
+      "frame": 50.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004194456107436736,
+        "Byzantine_Right_Hand_Spear": 0.0029995177014648343
+      }
+    },
+    {
+      "frame": 50.5,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.005459786851767397,
+        "Byzantine_Right_Hand_Spear": 0.0029995164894590885
+      }
+    },
+    {
+      "frame": 50.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.006346523852477356,
+        "Byzantine_Right_Hand_Spear": 0.002999924656828242
+      }
+    },
+    {
+      "frame": 51.0,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999099314951226,
+        "Byzantine_Right_Hand_Spear": 0.0029999321046090786
+      }
+    },
+    {
+      "frame": 51.25,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0033415129471324988,
+        "Byzantine_Right_Hand_Spear": 0.00299994265626646
+      }
+    },
+    {
+      "frame": 51.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003459687992671042,
+        "Byzantine_Right_Hand_Spear": 0.0029999563549790963
+      }
+    },
+    {
+      "frame": 51.75,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003246225194274529,
+        "Byzantine_Right_Hand_Spear": 0.002999962252002438
+      }
+    },
+    {
+      "frame": 52.0,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999963477070402,
+        "Byzantine_Right_Hand_Spear": 0.002999973590161683
+      }
+    },
+    {
+      "frame": 52.25,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0033891618366659014,
+        "Byzantine_Right_Hand_Spear": 0.0029999648287450907
+      }
+    },
+    {
+      "frame": 52.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003310095832379841,
+        "Byzantine_Right_Hand_Spear": 0.002999955349162333
+      }
+    },
+    {
+      "frame": 52.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003151833895283059,
+        "Byzantine_Right_Hand_Spear": 0.0029999477322247246
+      }
+    },
+    {
+      "frame": 53.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999637395502453,
+        "Byzantine_Right_Hand_Spear": 0.002999940115287116
+      }
+    },
+    {
+      "frame": 53.25,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0031611604155997695,
+        "Byzantine_Right_Hand_Spear": 0.0029999356114125096
+      }
+    },
+    {
+      "frame": 53.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0031587908269008445,
+        "Byzantine_Right_Hand_Spear": 0.0029999374100308195
+      }
+    },
+    {
+      "frame": 53.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0031577714155597257,
+        "Byzantine_Right_Hand_Spear": 0.0029999422157732623
+      }
+    },
+    {
+      "frame": 54.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999993762139882,
+        "Byzantine_Right_Hand_Spear": 0.0029999377118986557
+      }
+    },
+    {
+      "frame": 54.25,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030198747930909563,
+        "Byzantine_Right_Hand_Spear": 0.002999940353128113
+      }
+    },
+    {
+      "frame": 54.5,
+      "body_clearance_m": 0.002999869916588068,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003042673344541221,
+        "Byzantine_Right_Hand_Spear": 0.002999933684740521
+      }
+    },
+    {
+      "frame": 54.75,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00306827523356756,
+        "Byzantine_Right_Hand_Spear": 0.0029999281608319127
+      }
+    },
+    {
+      "frame": 55.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000030377296011,
+        "Byzantine_Right_Hand_Spear": 0.00299993080206137
+      }
+    },
+    {
+      "frame": 55.25,
+      "body_clearance_m": 0.0029997507072985173,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029861696033097705,
+        "Byzantine_Right_Hand_Spear": 0.00299993932191683
+      }
+    },
+    {
+      "frame": 55.5,
+      "body_clearance_m": 0.002999691102653742,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002983680391246076,
+        "Byzantine_Right_Hand_Spear": 0.00299993932191683
+      }
+    },
+    {
+      "frame": 55.75,
+      "body_clearance_m": 0.0029997507072985173,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002992051937007075,
+        "Byzantine_Right_Hand_Spear": 0.00299993932191683
+      }
+    },
+    {
+      "frame": 56.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999963841497446,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 56.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.004494020022749897,
+        "Byzantine_Right_Hand_Spear": 0.002999950631081296
+      }
+    },
+    {
+      "frame": 56.5,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.005632140048479669,
+        "Byzantine_Right_Hand_Spear": 0.0029999622233677324
+      }
+    },
+    {
+      "frame": 56.75,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.005304444371135638,
+        "Byzantine_Right_Hand_Spear": 0.002999963078436165
+      }
+    },
+    {
+      "frame": 57.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999853045317125,
+        "Byzantine_Right_Hand_Spear": 0.002999966869033307
+      }
+    },
+    {
+      "frame": 57.25,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029787121295465867,
+        "Byzantine_Right_Hand_Spear": 0.002999960939886439
+      }
+    },
+    {
+      "frame": 57.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029715333663395925,
+        "Byzantine_Right_Hand_Spear": 0.0029999541493825575
+      }
+    },
+    {
+      "frame": 57.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002978584615471732,
+        "Byzantine_Right_Hand_Spear": 0.0029999366932560965
+      }
+    },
+    {
+      "frame": 58.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999696486258075,
+        "Byzantine_Right_Hand_Spear": 0.0029999306925138046
+      }
+    },
+    {
+      "frame": 58.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002985556545237685,
+        "Byzantine_Right_Hand_Spear": 0.0029999280364983692
+      }
+    },
+    {
+      "frame": 58.5,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002980707900800624,
+        "Byzantine_Right_Hand_Spear": 0.002999935762983543
+      }
+    },
+    {
+      "frame": 58.75,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002985485346515212,
+        "Byzantine_Right_Hand_Spear": 0.002999941698418992
+      }
+    },
+    {
+      "frame": 59.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999980613926475,
+        "Byzantine_Right_Hand_Spear": 0.002999940115287116
+      }
+    },
+    {
+      "frame": 59.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002990697260594196,
+        "Byzantine_Right_Hand_Spear": 0.002999946772497427
+      }
+    },
+    {
+      "frame": 59.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002987590497940836,
+        "Byzantine_Right_Hand_Spear": 0.0029999449098522778
+      }
+    },
+    {
+      "frame": 59.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002990679816684768,
+        "Byzantine_Right_Hand_Spear": 0.0029999411845619793
+      }
+    },
+    {
+      "frame": 60.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999980416009237,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 60.25,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029943019481097864,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 60.5,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029924235741902692,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 60.75,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029943002927450522,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 61.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999981694836947,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 61.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002996691999501252,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 61.5,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029955695289651772,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 61.75,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029966805039864895,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 62.0,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999982784082974,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 62.25,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002998018872529592,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 62.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002997368766505467,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 62.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029980250154300024,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 63.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999681285848255,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 63.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029984659125239475,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 63.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029979555773178533,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 63.75,
+      "body_clearance_m": 0.002999869916588068,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002998438553478252,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 64.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999964432067955,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 64.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029980561275428884,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 64.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029973999973464914,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 64.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029980516526104638,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 65.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999984152035836,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 65.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029968420292418828,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 65.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002995799479978075,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 65.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029968398745494583,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 66.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999706635366295,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 66.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002994773250985624,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 66.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00299304798767119,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 66.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002994766203760598,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 67.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999534100411084,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 67.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029917684310247737,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 67.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029890482440468845,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 67.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002991783669993083,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 68.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999792984205485,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 68.25,
+      "body_clearance_m": 0.002999869916588068,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029876612702115467,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 68.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029835907363788793,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 68.75,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029877120857908467,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 69.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00299999205905754,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 69.25,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0033894313321920465,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 69.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003784208975918354,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 69.75,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00418427367063989,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 70.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029998495733463103,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 70.25,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0031063943772173773,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 70.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003213957238096917,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 70.75,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0033228227136743414,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 71.0,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999989195730187,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 71.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029956842447451636,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 71.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029942434160390406,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 71.75,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029956681401235273,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 72.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999658675792205,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 72.25,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002992402922029399,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 72.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029899148945520225,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 72.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002992435564389325,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 73.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999769716790824,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 73.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030020988883925313,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 73.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030090081903835185,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 73.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003020727527415886,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 74.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999233286447068,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 74.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003025903698878892,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 74.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030189405589990913,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 74.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030163313594369044,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 75.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999239294518053,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 75.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030133447412725688,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 75.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003012491737228281,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 75.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030154809676461412,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 76.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002999943097774512,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 76.25,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003029891284440197,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 76.5,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030410414677164398,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 76.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003055748081193684,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 77.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999412074344332,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 77.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030601860119570078,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 77.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003049839068347545,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 77.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030429522338368785,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 78.0,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999863419357085,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 78.25,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.00303255356003573,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 78.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030286082757853237,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 78.75,
+      "body_clearance_m": 0.0029999295212328435,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003027685066116611,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 79.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999501239014147,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 79.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002996652727438539,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 79.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002995586119201362,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 79.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002996658502624868,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 80.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029999320301187203,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 80.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003024097259457733,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 80.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003024712622693656,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 80.75,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003026706581704893,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 81.0,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030000330082233205,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 81.25,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029990608881144652,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 81.5,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.002998750724986784,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 81.75,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0029990841421407254,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 82.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000020099876762,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 82.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000020099876762,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 82.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 82.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 83.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 83.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 83.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 83.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 84.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030000193080430525,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 84.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030000193080430525,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 84.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.0030000193080430525,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 84.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 85.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 85.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 85.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 85.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 86.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 86.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 86.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 86.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 87.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 87.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 87.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 87.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 88.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 88.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 88.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 88.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 89.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 89.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 89.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 89.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 90.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 90.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 90.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 90.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 91.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 91.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 91.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 91.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 92.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 92.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 92.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 92.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 93.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 93.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 93.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 93.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 94.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 94.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 94.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 94.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 95.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 95.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 95.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 95.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 96.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 96.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 96.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 96.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 97.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 97.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 97.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 97.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 98.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 98.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 98.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 98.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 99.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 99.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 99.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 99.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 100.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 100.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 100.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 100.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 101.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 101.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 101.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 101.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 102.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 102.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 102.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 102.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 103.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 103.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 103.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 103.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 104.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 104.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 104.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 104.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 105.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 105.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 105.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 105.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 106.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 106.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 106.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 106.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 107.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 107.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 107.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 107.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 108.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 108.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 108.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 108.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 109.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 109.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 109.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 109.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 110.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 110.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 110.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 110.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 111.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 111.25,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 111.5,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 111.75,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    },
+    {
+      "frame": 112.0,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": {
+        "Byzantine_Left_Forearm_Shield": 0.003000023267212489,
+        "Byzantine_Right_Hand_Spear": 0.002999947913367714
+      }
+    }
+  ],
+  "joint_samples": [
+    {
+      "frame": 0.0,
+      "knee_l": 21.98652066469632,
+      "elbow_l": 61.91668252435192,
+      "knee_r": 14.375026155525813,
+      "elbow_r": 93.24949915305758
+    },
+    {
+      "frame": 0.25,
+      "knee_l": 22.54216850650791,
+      "elbow_l": 61.93295886514406,
+      "knee_r": 16.23427024194769,
+      "elbow_r": 93.25528432328458
+    },
+    {
+      "frame": 0.5,
+      "knee_l": 23.097831716245125,
+      "elbow_l": 61.94925569650371,
+      "knee_r": 18.096280554983426,
+      "elbow_r": 93.26106949351158
+    },
+    {
+      "frame": 0.75,
+      "knee_l": 23.653517124097146,
+      "elbow_l": 61.96551837691751,
+      "knee_r": 19.95945200017806,
+      "elbow_r": 93.26687515430609
+    },
+    {
+      "frame": 1.0,
+      "knee_l": 24.209156428172268,
+      "elbow_l": 61.98180837808799,
+      "knee_r": 21.82231096421817,
+      "elbow_r": 93.27265349434393
+    },
+    {
+      "frame": 1.25,
+      "knee_l": 25.543042854204277,
+      "elbow_l": 62.04444804296618,
+      "knee_r": 24.956688189431606,
+      "elbow_r": 93.28188107991261
+    },
+    {
+      "frame": 1.5,
+      "knee_l": 26.877306648187925,
+      "elbow_l": 62.10710819841187,
+      "knee_r": 28.098614481225198,
+      "elbow_r": 93.29111549567047
+    },
+    {
+      "frame": 1.75,
+      "knee_l": 28.211556781793238,
+      "elbow_l": 62.169754693479234,
+      "knee_r": 31.24121013155745,
+      "elbow_r": 93.30032942086082
+    },
+    {
+      "frame": 2.0,
+      "knee_l": 29.545424424805027,
+      "elbow_l": 62.23240801873576,
+      "knee_r": 34.37812477204755,
+      "elbow_r": 93.30954334605117
+    },
+    {
+      "frame": 2.25,
+      "knee_l": 31.232901206432132,
+      "elbow_l": 62.0938917823679,
+      "knee_r": 37.390258686590684,
+      "elbow_r": 93.31365511993151
+    },
+    {
+      "frame": 2.5,
+      "knee_l": 32.92118736547589,
+      "elbow_l": 61.95527309316249,
+      "knee_r": 40.40632679009574,
+      "elbow_r": 93.31776006362269
+    },
+    {
+      "frame": 2.75,
+      "knee_l": 34.609432543384614,
+      "elbow_l": 61.81657244168704,
+      "knee_r": 43.42023313872849,
+      "elbow_r": 93.32185134693553
+    },
+    {
+      "frame": 3.0,
+      "knee_l": 36.29684785330919,
+      "elbow_l": 61.677769337374045,
+      "knee_r": 46.42603888300561,
+      "elbow_r": 93.32597678119421
+    },
+    {
+      "frame": 3.25,
+      "knee_l": 38.11498615375864,
+      "elbow_l": 61.196090736726404,
+      "knee_r": 49.60841184751673,
+      "elbow_r": 93.32075851666832
+    },
+    {
+      "frame": 3.5,
+      "knee_l": 39.934179718434855,
+      "elbow_l": 60.71313489070397,
+      "knee_r": 52.79374228393846,
+      "elbow_r": 93.31556074270995
+    },
+    {
+      "frame": 3.75,
+      "knee_l": 41.753342547259805,
+      "elbow_l": 60.22897010119845,
+      "knee_r": 55.975012172898616,
+      "elbow_r": 93.3103083272382
+    },
+    {
+      "frame": 4.0,
+      "knee_l": 43.571398885439216,
+      "elbow_l": 59.743712481425725,
+      "knee_r": 59.145387910132605,
+      "elbow_r": 93.30510372309065
+    },
+    {
+      "frame": 4.25,
+      "knee_l": 45.42174835801445,
+      "elbow_l": 59.07725677316173,
+      "knee_r": 61.92649750618923,
+      "elbow_r": 93.2895582125397
+    },
+    {
+      "frame": 4.5,
+      "knee_l": 47.27328628350526,
+      "elbow_l": 58.40821925339147,
+      "knee_r": 64.71439631028085,
+      "elbow_r": 93.27404002274544
+    },
+    {
+      "frame": 4.75,
+      "knee_l": 49.12480030333398,
+      "elbow_l": 57.736859469303404,
+      "knee_r": 67.50219949172407,
+      "elbow_r": 93.25848085181615
+    },
+    {
+      "frame": 5.0,
+      "knee_l": 50.975074643828336,
+      "elbow_l": 57.0633925718564,
+      "knee_r": 70.28319297456481,
+      "elbow_r": 93.24288752994102
+    },
+    {
+      "frame": 5.25,
+      "knee_l": 52.813495191018134,
+      "elbow_l": 56.372669201471346,
+      "knee_r": 72.93459044809372,
+      "elbow_r": 93.2170830752567
+    },
+    {
+      "frame": 5.5,
+      "knee_l": 54.65317932320439,
+      "elbow_l": 55.67867075537927,
+      "knee_r": 75.59281128060347,
+      "elbow_r": 93.19122397905903
+    },
+    {
+      "frame": 5.75,
+      "knee_l": 56.492856625201476,
+      "elbow_l": 54.981752403417026,
+      "knee_r": 78.25142143389591,
+      "elbow_r": 93.16530341115883
+    },
+    {
+      "frame": 6.0,
+      "knee_l": 58.33126351201294,
+      "elbow_l": 54.282252239948505,
+      "knee_r": 80.90402785090792,
+      "elbow_r": 93.13935552250196
+    },
+    {
+      "frame": 6.25,
+      "knee_l": 60.13657130210652,
+      "elbow_l": 53.7182732748968,
+      "knee_r": 82.9028485605663,
+      "elbow_r": 92.75573111757902
+    },
+    {
+      "frame": 6.5,
+      "knee_l": 61.94319048852074,
+      "elbow_l": 53.150609422787866,
+      "knee_r": 84.90491361008044,
+      "elbow_r": 92.37183350508928
+    },
+    {
+      "frame": 6.75,
+      "knee_l": 63.74981650512413,
+      "elbow_l": 52.579619268553145,
+      "knee_r": 86.90682156524366,
+      "elbow_r": 91.98764219446524
+    },
+    {
+      "frame": 7.0,
+      "knee_l": 65.55520625748775,
+      "elbow_l": 52.005599925421514,
+      "knee_r": 88.9052871050652,
+      "elbow_r": 91.6031981668419
+    },
+    {
+      "frame": 7.25,
+      "knee_l": 67.31647298781309,
+      "elbow_l": 51.67343416570546,
+      "knee_r": 90.0822653028418,
+      "elbow_r": 90.54363092089783
+    },
+    {
+      "frame": 7.5,
+      "knee_l": 69.0790647748374,
+      "elbow_l": 51.336644367921295,
+      "knee_r": 91.25989236858955,
+      "elbow_r": 89.48239027860708
+    },
+    {
+      "frame": 7.75,
+      "knee_l": 70.84170437318592,
+      "elbow_l": 50.99543543774414,
+      "knee_r": 92.43728037771635,
+      "elbow_r": 88.41975627772568
+    },
+    {
+      "frame": 8.0,
+      "knee_l": 72.60315551861885,
+      "elbow_l": 50.64997812990324,
+      "knee_r": 93.61343895279255,
+      "elbow_r": 87.35605676733374
+    },
+    {
+      "frame": 8.25,
+      "knee_l": 74.31380371700523,
+      "elbow_l": 50.607268957023145,
+      "knee_r": 93.79997824921476,
+      "elbow_r": 85.57375305436476
+    },
+    {
+      "frame": 8.5,
+      "knee_l": 76.02577697209058,
+      "elbow_l": 50.55859019880847,
+      "knee_r": 93.9864219229886,
+      "elbow_r": 83.78515190698103
+    },
+    {
+      "frame": 8.75,
+      "knee_l": 77.73783218944598,
+      "elbow_l": 50.50397259111046,
+      "knee_r": 94.17273582316821,
+      "elbow_r": 81.9916535139624
+    },
+    {
+      "frame": 9.0,
+      "knee_l": 79.44882189729086,
+      "elbow_l": 50.44344003959122,
+      "knee_r": 94.35881749691603,
+      "elbow_r": 80.19468538484541
+    },
+    {
+      "frame": 9.25,
+      "knee_l": 81.10403628037339,
+      "elbow_l": 50.7029428318221,
+      "knee_r": 94.28779035973707,
+      "elbow_r": 77.80101143926859
+    },
+    {
+      "frame": 9.5,
+      "knee_l": 82.7605142484524,
+      "elbow_l": 50.95622673681368,
+      "knee_r": 94.21674273199059,
+      "elbow_r": 75.39810307793391
+    },
+    {
+      "frame": 9.75,
+      "knee_l": 84.41713565050398,
+      "elbow_l": 51.20318247153925,
+      "knee_r": 94.14568827405496,
+      "elbow_r": 72.98895192369785
+    },
+    {
+      "frame": 10.0,
+      "knee_l": 86.07278033550423,
+      "elbow_l": 51.44370416806666,
+      "knee_r": 94.07464064630848,
+      "elbow_r": 70.57659741074104
+    },
+    {
+      "frame": 10.25,
+      "knee_l": 87.6679505255932,
+      "elbow_l": 51.97164022486821,
+      "knee_r": 94.04393894598928,
+      "elbow_r": 67.72803286644138
+    },
+    {
+      "frame": 10.5,
+      "knee_l": 89.26428867803024,
+      "elbow_l": 52.49479856434534,
+      "knee_r": 94.01325773623758,
+      "elbow_r": 64.8697899440878
+    },
+    {
+      "frame": 10.75,
+      "knee_l": 90.86079075500736,
+      "elbow_l": 53.012916224215,
+      "knee_r": 93.98256969629671,
+      "elbow_r": 62.00630826664083
+    },
+    {
+      "frame": 11.0,
+      "knee_l": 92.45646637909492,
+      "elbow_l": 53.52571316672122,
+      "knee_r": 93.95186116578833,
+      "elbow_r": 59.14208892876349
+    },
+    {
+      "frame": 11.25,
+      "knee_l": 93.98626482863769,
+      "elbow_l": 54.27014572964466,
+      "knee_r": 94.0032993204277,
+      "elbow_r": 56.15797928038492
+    },
+    {
+      "frame": 11.5,
+      "knee_l": 95.5170809763668,
+      "elbow_l": 55.01327372643663,
+      "knee_r": 94.05471015431038,
+      "elbow_r": 53.16677989564788
+    },
+    {
+      "frame": 11.75,
+      "knee_l": 97.04809519958184,
+      "elbow_l": 55.75462928913898,
+      "knee_r": 94.10612781838225,
+      "elbow_r": 50.17310115224212
+    },
+    {
+      "frame": 12.0,
+      "knee_l": 98.57845372463655,
+      "elbow_l": 56.49372405922607,
+      "knee_r": 94.15751133150825,
+      "elbow_r": 47.18160123918159
+    },
+    {
+      "frame": 12.25,
+      "knee_l": 100.0359409614364,
+      "elbow_l": 57.279380228885124,
+      "knee_r": 94.10152427088165,
+      "elbow_r": 44.35624226258704
+    },
+    {
+      "frame": 12.5,
+      "knee_l": 101.49424782093665,
+      "elbow_l": 58.06563062500197,
+      "knee_r": 94.04553038006588,
+      "elbow_r": 41.52695251212515
+    },
+    {
+      "frame": 12.75,
+      "knee_l": 102.95274592573367,
+      "elbow_l": 58.851887851307985,
+      "knee_r": 93.98952282887178,
+      "elbow_r": 38.697522742785274
+    },
+    {
+      "frame": 13.0,
+      "knee_l": 104.41073176634293,
+      "elbow_l": 59.637530360588705,
+      "knee_r": 93.93350161729934,
+      "elbow_r": 35.871740294462185
+    },
+    {
+      "frame": 13.25,
+      "knee_l": 105.78651628029108,
+      "elbow_l": 60.28326327491088,
+      "knee_r": 93.83423847809155,
+      "elbow_r": 33.42443570352243
+    },
+    {
+      "frame": 13.5,
+      "knee_l": 107.16293600183205,
+      "elbow_l": 60.929583585501675,
+      "knee_r": 93.73498899926209,
+      "elbow_r": 30.977329188068595
+    },
+    {
+      "frame": 13.75,
+      "knee_l": 108.5394991573456,
+      "elbow_l": 61.575897065903305,
+      "knee_r": 93.63570536948679,
+      "elbow_r": 28.533480672848864
+    },
+    {
+      "frame": 14.0,
+      "knee_l": 109.91570031283312,
+      "elbow_l": 62.221616319847136,
+      "knee_r": 93.53643540008981,
+      "elbow_r": 26.0960849788475
+    },
+    {
+      "frame": 14.25,
+      "knee_l": 111.19692085772246,
+      "elbow_l": 62.69566559919188,
+      "knee_r": 93.53886011724518,
+      "elbow_r": 24.420431254673687
+    },
+    {
+      "frame": 14.5,
+      "knee_l": 112.47855804415116,
+      "elbow_l": 63.17022031253519,
+      "knee_r": 93.54127800421136,
+      "elbow_r": 22.7613526920682
+    },
+    {
+      "frame": 14.75,
+      "knee_l": 113.76020889095821,
+      "elbow_l": 63.644754535310994,
+      "knee_r": 93.54368906098837,
+      "elbow_r": 21.123816546104937
+    },
+    {
+      "frame": 15.0,
+      "knee_l": 115.0416411717118,
+      "elbow_l": 64.11880381465573,
+      "knee_r": 93.54610011776539,
+      "elbow_r": 19.51398023232066
+    },
+    {
+      "frame": 15.25,
+      "knee_l": 115.55350920849091,
+      "elbow_l": 64.1187628335207,
+      "knee_r": 93.54706317443836,
+      "elbow_r": 19.514521524812384
+    },
+    {
+      "frame": 15.5,
+      "knee_l": 116.06428441500279,
+      "elbow_l": 64.1187423429532,
+      "knee_r": 93.54802623111134,
+      "elbow_r": 19.515062817304106
+    },
+    {
+      "frame": 15.75,
+      "knee_l": 116.57387116859911,
+      "elbow_l": 64.11872868257485,
+      "knee_r": 93.54899611797347,
+      "elbow_r": 19.51561606262688
+    },
+    {
+      "frame": 16.0,
+      "knee_l": 117.08220116738813,
+      "elbow_l": 64.11868087125067,
+      "knee_r": 93.54995917464645,
+      "elbow_r": 19.5161573551186
+    },
+    {
+      "frame": 16.25,
+      "knee_l": 117.56898874953494,
+      "elbow_l": 64.11866038068317,
+      "knee_r": 93.55081977848187,
+      "elbow_r": 19.51664742119155
+    },
+    {
+      "frame": 16.5,
+      "knee_l": 118.05461519952286,
+      "elbow_l": 64.11864672030482,
+      "knee_r": 93.55169404269563,
+      "elbow_r": 19.51713919481179
+    },
+    {
+      "frame": 16.75,
+      "knee_l": 118.53901221546016,
+      "elbow_l": 64.1186057391698,
+      "knee_r": 93.55255464653105,
+      "elbow_r": 19.517608770317228
+    },
+    {
+      "frame": 17.0,
+      "knee_l": 119.02209783507682,
+      "elbow_l": 64.11859207879147,
+      "knee_r": 93.55342208055563,
+      "elbow_r": 19.518098836390177
+    },
+    {
+      "frame": 17.25,
+      "knee_l": 119.48698783074457,
+      "elbow_l": 64.11856475803478,
+      "knee_r": 93.55418023155352,
+      "elbow_r": 19.518518893024133
+    },
+    {
+      "frame": 17.5,
+      "knee_l": 119.95064839236171,
+      "elbow_l": 64.11854426746727,
+      "knee_r": 93.55495887311889,
+      "elbow_r": 19.518947487394552
+    },
+    {
+      "frame": 17.75,
+      "knee_l": 120.41299755765822,
+      "elbow_l": 64.11852377689976,
+      "knee_r": 93.5557101939276,
+      "elbow_r": 19.51936754402851
+    },
+    {
+      "frame": 18.0,
+      "knee_l": 120.8740080058774,
+      "elbow_l": 64.11851011652142,
+      "knee_r": 93.5564820053038,
+      "elbow_r": 19.519796138398927
+    },
+    {
+      "frame": 18.25,
+      "knee_l": 121.36179279564303,
+      "elbow_l": 64.11842132406221,
+      "knee_r": 93.55737676008508,
+      "elbow_r": 19.5202349780531
+    },
+    {
+      "frame": 18.5,
+      "knee_l": 121.84676354747062,
+      "elbow_l": 64.11834619198135,
+      "knee_r": 93.55827151486635,
+      "elbow_r": 19.52066527997081
+    },
+    {
+      "frame": 18.75,
+      "knee_l": 122.3287699971984,
+      "elbow_l": 64.1182642297113,
+      "knee_r": 93.55916626964762,
+      "elbow_r": 19.52109387434123
+    },
+    {
+      "frame": 19.0,
+      "knee_l": 122.80775750331307,
+      "elbow_l": 64.11817543725209,
+      "knee_r": 93.56006102442889,
+      "elbow_r": 19.521534421542693
+    },
+    {
+      "frame": 19.25,
+      "knee_l": 123.88711863747184,
+      "elbow_l": 64.08623064250393,
+      "knee_r": 92.66161111081625,
+      "elbow_r": 19.51658594948902
+    },
+    {
+      "frame": 19.5,
+      "knee_l": 124.96922550767695,
+      "elbow_l": 64.05429267794496,
+      "knee_r": 91.76695195219295,
+      "elbow_r": 19.511637477435347
+    },
+    {
+      "frame": 19.75,
+      "knee_l": 126.0536956233349,
+      "elbow_l": 64.02236154357514,
+      "knee_r": 90.87639090707167,
+      "elbow_r": 19.506699250665427
+    },
+    {
+      "frame": 20.0,
+      "knee_l": 127.14017381460883,
+      "elbow_l": 63.99042357901617,
+      "knee_r": 89.99024899434339,
+      "elbow_r": 19.501738825780706
+    },
+    {
+      "frame": 20.25,
+      "knee_l": 129.25287426829883,
+      "elbow_l": 64.42862802559668,
+      "knee_r": 88.70179527912302,
+      "elbow_r": 19.574577670637012
+    },
+    {
+      "frame": 20.5,
+      "knee_l": 131.37132574127,
+      "elbow_l": 64.87005632146543,
+      "knee_r": 87.41777435667397,
+      "elbow_r": 19.647623128715715
+    },
+    {
+      "frame": 20.75,
+      "knee_l": 133.49328793147453,
+      "elbow_l": 65.31459918359572,
+      "knee_r": 86.13889656666996,
+      "elbow_r": 19.720926426435582
+    },
+    {
+      "frame": 21.0,
+      "knee_l": 135.61662981989141,
+      "elbow_l": 65.76213366858246,
+      "knee_r": 84.86578345632543,
+      "elbow_r": 19.794422676999506
+    },
+    {
+      "frame": 21.25,
+      "knee_l": 137.59584105644268,
+      "elbow_l": 69.08915979443069,
+      "knee_r": 85.09939641650737,
+      "elbow_r": 19.970043916033458
+    },
+    {
+      "frame": 21.5,
+      "knee_l": 139.60134852129852,
+      "elbow_l": 72.415666825902,
+      "knee_r": 85.33010654629207,
+      "elbow_r": 20.153723070740735
+    },
+    {
+      "frame": 21.75,
+      "knee_l": 141.62831644052653,
+      "elbow_l": 75.73419619642273,
+      "knee_r": 85.55787286454448,
+      "elbow_r": 20.345263773182694
+    },
+    {
+      "frame": 22.0,
+      "knee_l": 143.67177243641095,
+      "elbow_l": 79.03726201866256,
+      "knee_r": 85.78268854107546,
+      "elbow_r": 20.544418429001926
+    },
+    {
+      "frame": 22.25,
+      "knee_l": 145.29687934563208,
+      "elbow_l": 82.28490085578774,
+      "knee_r": 86.0803072039696,
+      "elbow_r": 20.078386084195493
+    },
+    {
+      "frame": 22.5,
+      "knee_l": 146.92193161333984,
+      "elbow_l": 85.54418516544777,
+      "knee_r": 86.37818541405218,
+      "elbow_r": 19.622124324996765
+    },
+    {
+      "frame": 22.75,
+      "knee_l": 148.54613693759055,
+      "elbow_l": 88.80813449431095,
+      "knee_r": 86.6763573222691,
+      "elbow_r": 19.176355443910467
+    },
+    {
+      "frame": 23.0,
+      "knee_l": 150.1686893560621,
+      "elbow_l": 92.06976838904546,
+      "knee_r": 86.97474779653943,
+      "elbow_r": 18.741885403258664
+    },
+    {
+      "frame": 23.25,
+      "knee_l": 151.10906980098943,
+      "elbow_l": 94.3147969277153,
+      "knee_r": 87.06748810508988,
+      "elbow_r": 18.009839388395037
+    },
+    {
+      "frame": 23.5,
+      "knee_l": 152.03908201875672,
+      "elbow_l": 96.5756168637462,
+      "knee_r": 87.16130758352917,
+      "elbow_r": 17.278030722605067
+    },
+    {
+      "frame": 23.75,
+      "knee_l": 152.95748291493496,
+      "elbow_l": 98.84784321569103,
+      "knee_r": 87.25622672242484,
+      "elbow_r": 16.546551613442553
+    },
+    {
+      "frame": 24.0,
+      "knee_l": 153.86289279131185,
+      "elbow_l": 101.12699537945424,
+      "knee_r": 87.35221137083103,
+      "elbow_r": 15.815495976008577
+    },
+    {
+      "frame": 24.25,
+      "knee_l": 153.61573556600578,
+      "elbow_l": 103.71971469782358,
+      "knee_r": 87.12337271287892,
+      "elbow_r": 13.158847794555221
+    },
+    {
+      "frame": 24.5,
+      "knee_l": 153.33836158381155,
+      "elbow_l": 106.31440111067387,
+      "knee_r": 86.89645333808359,
+      "elbow_r": 10.580185005497777
+    },
+    {
+      "frame": 24.75,
+      "knee_l": 153.03171341083467,
+      "elbow_l": 108.90822008949957,
+      "knee_r": 86.67157618985009,
+      "elbow_r": 8.160821010905247
+    },
+    {
+      "frame": 25.0,
+      "knee_l": 152.69680191507226,
+      "elbow_l": 111.49826880390341,
+      "knee_r": 86.44889836252933,
+      "elbow_r": 6.096028784714182
+    },
+    {
+      "frame": 25.25,
+      "knee_l": 151.57966983480333,
+      "elbow_l": 115.1307204988671,
+      "knee_r": 86.17081404066143,
+      "elbow_r": 10.026797956301467
+    },
+    {
+      "frame": 25.5,
+      "knee_l": 150.4613902827538,
+      "elbow_l": 118.76774159038554,
+      "knee_r": 85.89264092633432,
+      "elbow_r": 13.987133736145266
+    },
+    {
+      "frame": 25.75,
+      "knee_l": 149.34323367410937,
+      "elbow_l": 122.40119732315722,
+      "knee_r": 85.61439267992634,
+      "elbow_r": 17.95085045962822
+    },
+    {
+      "frame": 26.0,
+      "knee_l": 148.22641578254223,
+      "elbow_l": 126.02295977206985,
+      "knee_r": 85.33606930143749,
+      "elbow_r": 21.9015223755701
+    },
+    {
+      "frame": 26.25,
+      "knee_l": 147.69062842328975,
+      "elbow_l": 123.59168563511211,
+      "knee_r": 85.41806572242349,
+      "elbow_r": 25.209342009472255
+    },
+    {
+      "frame": 26.5,
+      "knee_l": 147.10918807962491,
+      "elbow_l": 121.146737459436,
+      "knee_r": 85.49069112386825,
+      "elbow_r": 28.60143422490132
+    },
+    {
+      "frame": 26.75,
+      "knee_l": 146.48463558191895,
+      "elbow_l": 118.69351109448584,
+      "knee_r": 85.5539045246367,
+      "elbow_r": 32.04656456678283
+    },
+    {
+      "frame": 27.0,
+      "knee_l": 145.81956640205647,
+      "elbow_l": 116.23707454062578,
+      "knee_r": 85.60765811340471,
+      "elbow_r": 35.52223951463263
+    },
+    {
+      "frame": 27.25,
+      "knee_l": 145.93175908936308,
+      "elbow_l": 116.88301919081222,
+      "knee_r": 85.90587100275664,
+      "elbow_r": 35.80037164782472
+    },
+    {
+      "frame": 27.5,
+      "knee_l": 146.03219019091895,
+      "elbow_l": 117.52878625608025,
+      "knee_r": 86.20137230700807,
+      "elbow_r": 36.15529901294985
+    },
+    {
+      "frame": 27.75,
+      "knee_l": 146.120736763319,
+      "elbow_l": 118.17425279302479,
+      "knee_r": 86.49386832802469,
+      "elbow_r": 36.58370896826056
+    },
+    {
+      "frame": 28.0,
+      "knee_l": 146.19730318391484,
+      "elbow_l": 118.81933683937582,
+      "knee_r": 86.78312683937473,
+      "elbow_r": 37.08138045684978
+    },
+    {
+      "frame": 28.25,
+      "knee_l": 146.32879798581592,
+      "elbow_l": 118.23143513675615,
+      "knee_r": 87.19185218949747,
+      "elbow_r": 37.06318824799545
+    },
+    {
+      "frame": 28.5,
+      "knee_l": 146.44773890002253,
+      "elbow_l": 117.63770045258528,
+      "knee_r": 87.60150644534733,
+      "elbow_r": 37.04643037886682
+    },
+    {
+      "frame": 28.75,
+      "knee_l": 146.5540029831296,
+      "elbow_l": 117.03851527745674,
+      "knee_r": 88.01199398427592,
+      "elbow_r": 37.03107269851805
+    },
+    {
+      "frame": 29.0,
+      "knee_l": 146.64743997097537,
+      "elbow_l": 116.43437138499077,
+      "knee_r": 88.42332163647242,
+      "elbow_r": 37.017166433367905
+    },
+    {
+      "frame": 29.25,
+      "knee_l": 146.6095324210818,
+      "elbow_l": 115.4444993893375,
+      "knee_r": 88.78071128479334,
+      "elbow_r": 37.00460571548425
+    },
+    {
+      "frame": 29.5,
+      "knee_l": 146.57361928642587,
+      "elbow_l": 114.45084346888405,
+      "knee_r": 89.13812142368177,
+      "elbow_r": 36.993585205258434
+    },
+    {
+      "frame": 29.75,
+      "knee_l": 146.53975520852094,
+      "elbow_l": 113.45473551051856,
+      "knee_r": 89.49553156257019,
+      "elbow_r": 36.98413222344714
+    },
+    {
+      "frame": 30.0,
+      "knee_l": 146.507899206232,
+      "elbow_l": 112.45742543885915,
+      "knee_r": 89.8529690222153,
+      "elbow_r": 36.97622627948285
+    },
+    {
+      "frame": 30.25,
+      "knee_l": 146.09791027111282,
+      "elbow_l": 111.76830716292905,
+      "knee_r": 90.29447245016493,
+      "elbow_r": 36.96942341106951
+    },
+    {
+      "frame": 30.5,
+      "knee_l": 145.68707439253654,
+      "elbow_l": 111.07907960397223,
+      "knee_r": 90.73674085930159,
+      "elbow_r": 36.96412318427359
+    },
+    {
+      "frame": 30.75,
+      "knee_l": 145.27545987239492,
+      "elbow_l": 110.38980423369122,
+      "knee_r": 91.17978791000364,
+      "elbow_r": 36.960291448149206
+    },
+    {
+      "frame": 31.0,
+      "knee_l": 144.8631076918229,
+      "elbow_l": 109.70053569359939,
+      "knee_r": 91.62357945132521,
+      "elbow_r": 36.95796235364224
+    },
+    {
+      "frame": 31.25,
+      "knee_l": 144.6441728081673,
+      "elbow_l": 109.60635421513408,
+      "knee_r": 92.1073890709939,
+      "elbow_r": 36.99292609200353
+    },
+    {
+      "frame": 31.5,
+      "knee_l": 144.41144094238828,
+      "elbow_l": 109.5124391140464,
+      "knee_r": 92.59274914360418,
+      "elbow_r": 37.10842117577386
+    },
+    {
+      "frame": 31.75,
+      "knee_l": 144.1651716416743,
+      "elbow_l": 109.4187562393905,
+      "knee_r": 93.0796255182102,
+      "elbow_r": 37.30369286904994
+    },
+    {
+      "frame": 32.0,
+      "knee_l": 143.90569275510552,
+      "elbow_l": 109.32535340249058,
+      "knee_r": 93.5679157419744,
+      "elbow_r": 37.577354643430255
+    },
+    {
+      "frame": 32.25,
+      "knee_l": 143.73379055407466,
+      "elbow_l": 109.77413781209545,
+      "knee_r": 94.06762604203088,
+      "elbow_r": 37.56870762394102
+    },
+    {
+      "frame": 32.5,
+      "knee_l": 143.54444404990355,
+      "elbow_l": 110.22236897637752,
+      "knee_r": 94.56924879505496,
+      "elbow_r": 37.56007767992471
+    },
+    {
+      "frame": 32.75,
+      "knee_l": 143.3380084124291,
+      "elbow_l": 110.66992395193178,
+      "knee_r": 95.07269520858743,
+      "elbow_r": 37.55143066043547
+    },
+    {
+      "frame": 33.0,
+      "knee_l": 143.11478416997474,
+      "elbow_l": 111.11677541800152,
+      "knee_r": 95.57789015054742,
+      "elbow_r": 37.54280071641916
+    },
+    {
+      "frame": 33.25,
+      "knee_l": 143.0057333696863,
+      "elbow_l": 111.11058726661349,
+      "knee_r": 96.18494370359981,
+      "elbow_r": 37.542544584325285
+    },
+    {
+      "frame": 33.5,
+      "knee_l": 142.8818337381423,
+      "elbow_l": 111.10112062442386,
+      "knee_r": 96.79226363402984,
+      "elbow_r": 37.54228162204224
+    },
+    {
+      "frame": 33.75,
+      "knee_l": 142.74329018101773,
+      "elbow_l": 111.08838915181096,
+      "knee_r": 97.39980896070247,
+      "elbow_r": 37.54201524466461
+    },
+    {
+      "frame": 34.0,
+      "knee_l": 142.59028028323112,
+      "elbow_l": 111.07236552801811,
+      "knee_r": 98.00753187229353,
+      "elbow_r": 37.541752282381566
+    },
+    {
+      "frame": 34.25,
+      "knee_l": 143.10167020676832,
+      "elbow_l": 110.77504056325829,
+      "knee_r": 98.68562622290322,
+      "elbow_r": 37.541260508761326
+    },
+    {
+      "frame": 34.5,
+      "knee_l": 143.61911167791013,
+      "elbow_l": 110.47743556074249,
+      "knee_r": 99.36410306410644,
+      "elbow_r": 37.54078922570859
+    },
+    {
+      "frame": 34.75,
+      "knee_l": 144.14235880984648,
+      "elbow_l": 110.17955052047071,
+      "knee_r": 100.04292824495732,
+      "elbow_r": 37.540300867182935
+    },
+    {
+      "frame": 35.0,
+      "knee_l": 144.67111107425384,
+      "elbow_l": 109.88143325376717,
+      "knee_r": 100.72199931261834,
+      "elbow_r": 37.5398295841302
+    },
+    {
+      "frame": 35.25,
+      "knee_l": 145.3391445562161,
+      "elbow_l": 109.59695587483614,
+      "knee_r": 101.38888532280004,
+      "elbow_r": 37.493551637408785
+    },
+    {
+      "frame": 35.5,
+      "knee_l": 146.00713705704337,
+      "elbow_l": 109.31325713747049,
+      "knee_r": 102.05506782349723,
+      "elbow_r": 37.44728052087653
+    },
+    {
+      "frame": 35.75,
+      "knee_l": 146.6750202748439,
+      "elbow_l": 109.03043949450777,
+      "knee_r": 102.72045802225071,
+      "elbow_r": 37.40102306472262
+    },
+    {
+      "frame": 36.0,
+      "knee_l": 147.342766888861,
+      "elbow_l": 108.74853026670466,
+      "knee_r": 103.38497395679042,
+      "elbow_r": 37.3547451180012
+    },
+    {
+      "frame": 36.25,
+      "knee_l": 147.72035340655765,
+      "elbow_l": 108.69669596109344,
+      "knee_r": 103.84881893351515,
+      "elbow_r": 37.30349479356401
+    },
+    {
+      "frame": 36.5,
+      "knee_l": 148.09810384879438,
+      "elbow_l": 108.64653505182886,
+      "knee_r": 104.31008209873362,
+      "elbow_r": 37.25224446912682
+    },
+    {
+      "frame": 36.75,
+      "knee_l": 148.47596357405783,
+      "elbow_l": 108.59804070872178,
+      "knee_r": 104.76822386750139,
+      "elbow_r": 37.20100780506797
+    },
+    {
+      "frame": 37.0,
+      "knee_l": 148.853932582348,
+      "elbow_l": 108.55122659215051,
+      "knee_r": 105.22270465487405,
+      "elbow_r": 37.14974723534702
+    },
+    {
+      "frame": 37.25,
+      "knee_l": 148.9574099482737,
+      "elbow_l": 108.35810982355757,
+      "knee_r": 105.37633609987515,
+      "elbow_r": 36.76060062248013
+    },
+    {
+      "frame": 37.5,
+      "knee_l": 149.0633461823006,
+      "elbow_l": 108.1649998851538,
+      "knee_r": 105.52387501613659,
+      "elbow_r": 36.37147450018075
+    },
+    {
+      "frame": 37.75,
+      "knee_l": 149.171713963672,
+      "elbow_l": 107.97186945618252,
+      "knee_r": 105.66523261119917,
+      "elbow_r": 35.98239618920556
+    },
+    {
+      "frame": 38.0,
+      "knee_l": 149.28244499049626,
+      "elbow_l": 107.77869804607622,
+      "knee_r": 105.80039522468455,
+      "elbow_r": 35.593382765027485
+    },
+    {
+      "frame": 38.25,
+      "knee_l": 149.31905480444752,
+      "elbow_l": 107.35575224210152,
+      "knee_r": 105.88591602328228,
+      "elbow_r": 35.28607889389027
+    },
+    {
+      "frame": 38.5,
+      "knee_l": 149.35615639201902,
+      "elbow_l": 106.93279277774847,
+      "knee_r": 105.97143682188002,
+      "elbow_r": 34.97879209822598
+    },
+    {
+      "frame": 38.75,
+      "knee_l": 149.39374975321078,
+      "elbow_l": 106.50975818131457,
+      "knee_r": 106.05695762047775,
+      "elbow_r": 34.67153262331837
+    },
+    {
+      "frame": 39.0,
+      "knee_l": 149.43184854840112,
+      "elbow_l": 106.0867167546915,
+      "knee_r": 106.14249890964298,
+      "elbow_r": 34.3642868087891
+    },
+    {
+      "frame": 39.25,
+      "knee_l": 149.38847684717152,
+      "elbow_l": 105.88631900444331,
+      "knee_r": 106.17415683644599,
+      "elbow_r": 34.51782604623641
+    },
+    {
+      "frame": 39.5,
+      "knee_l": 149.34522808934702,
+      "elbow_l": 105.68471914090122,
+      "knee_r": 106.20582159343817,
+      "elbow_r": 34.6713891893458
+    },
+    {
+      "frame": 39.75,
+      "knee_l": 149.30210227492753,
+      "elbow_l": 105.48201961690275,
+      "knee_r": 106.23747952024118,
+      "elbow_r": 34.82494208717144
+    },
+    {
+      "frame": 40.0,
+      "knee_l": 149.2590857435348,
+      "elbow_l": 105.2781999418804,
+      "knee_r": 106.26914427723337,
+      "elbow_r": 34.97850523028084
+    },
+    {
+      "frame": 40.25,
+      "knee_l": 149.10943629881982,
+      "elbow_l": 104.79602956761252,
+      "knee_r": 106.08957860395373,
+      "elbow_r": 35.640777447678204
+    },
+    {
+      "frame": 40.5,
+      "knee_l": 148.96262821279956,
+      "elbow_l": 104.31636587277004,
+      "knee_r": 105.90999244010658,
+      "elbow_r": 36.30319651414272
+    },
+    {
+      "frame": 40.75,
+      "knee_l": 148.8186888062307,
+      "elbow_l": 103.83951621586559,
+      "knee_r": 105.73043359701612,
+      "elbow_r": 36.96569754287727
+    },
+    {
+      "frame": 41.0,
+      "knee_l": 148.67772736214,
+      "elbow_l": 103.36580161579019,
+      "knee_r": 105.55085426335813,
+      "elbow_r": 37.62825321312519
+    },
+    {
+      "frame": 41.25,
+      "knee_l": 148.49365376400814,
+      "elbow_l": 102.54934812316354,
+      "knee_r": 105.31597088799057,
+      "elbow_r": 37.588924983884255
+    },
+    {
+      "frame": 41.5,
+      "knee_l": 148.30996265646982,
+      "elbow_l": 101.72454813937115,
+      "knee_r": 105.081087512623,
+      "elbow_r": 37.548647358348695
+    },
+    {
+      "frame": 41.75,
+      "knee_l": 148.1266403791467,
+      "elbow_l": 100.89193441916825,
+      "knee_r": 104.84618364668792,
+      "elbow_r": 37.50742375161308
+    },
+    {
+      "frame": 42.0,
+      "knee_l": 147.9437415735521,
+      "elbow_l": 100.05197141541842,
+      "knee_r": 104.61130710150952,
+      "elbow_r": 37.46521659763699
+    },
+    {
+      "frame": 42.25,
+      "knee_l": 147.78907876998633,
+      "elbow_l": 98.97038363959022,
+      "knee_r": 104.54768388939085,
+      "elbow_r": 37.456463710215615
+    },
+    {
+      "frame": 42.5,
+      "knee_l": 147.63437498528552,
+      "elbow_l": 97.8746095608559,
+      "knee_r": 104.48406067727218,
+      "elbow_r": 37.447533237875824
+    },
+    {
+      "frame": 42.75,
+      "knee_l": 147.47971218171978,
+      "elbow_l": 96.76571468872599,
+      "knee_r": 104.42045112553186,
+      "elbow_r": 37.43843542590137
+    },
+    {
+      "frame": 43.0,
+      "knee_l": 147.32499473664063,
+      "elbow_l": 95.64481917422438,
+      "knee_r": 104.35682108322402,
+      "elbow_r": 37.42917710448142
+    },
+    {
+      "frame": 43.25,
+      "knee_l": 147.23099767328293,
+      "elbow_l": 94.64868389510221,
+      "knee_r": 104.27348594516069,
+      "elbow_r": 37.450302879584264
+    },
+    {
+      "frame": 43.5,
+      "knee_l": 147.13678204387176,
+      "elbow_l": 93.65841574847708,
+      "knee_r": 104.18995273161144,
+      "elbow_r": 37.47076612633762
+    },
+    {
+      "frame": 43.75,
+      "knee_l": 147.04236150878552,
+      "elbow_l": 92.674738734401,
+      "knee_r": 104.10621461238708,
+      "elbow_r": 37.490570259836076
+    },
+    {
+      "frame": 44.0,
+      "knee_l": 146.94773606802414,
+      "elbow_l": 91.6982470793318,
+      "knee_r": 104.02229207805513,
+      "elbow_r": 37.50969478951211
+    },
+    {
+      "frame": 44.25,
+      "knee_l": 146.9204836132358,
+      "elbow_l": 91.41738970066088,
+      "knee_r": 103.73835428406854,
+      "elbow_r": 37.51852622410894
+    },
+    {
+      "frame": 44.5,
+      "knee_l": 146.8931491961774,
+      "elbow_l": 91.13693530315098,
+      "knee_r": 103.45316656546382,
+      "elbow_r": 37.52702297943643
+    },
+    {
+      "frame": 44.75,
+      "knee_l": 146.865773797984,
+      "elbow_l": 90.85688388680212,
+      "knee_r": 103.16679039394353,
+      "elbow_r": 37.53520554606211
+    },
+    {
+      "frame": 45.0,
+      "knee_l": 146.83831643752055,
+      "elbow_l": 90.5772081308576,
+      "knee_r": 102.87923942988598,
+      "elbow_r": 37.5430875843643
+    },
+    {
+      "frame": 45.25,
+      "knee_l": 146.83548873920415,
+      "elbow_l": 90.31809124431483,
+      "knee_r": 102.55957974654022,
+      "elbow_r": 37.54280071641916
+    },
+    {
+      "frame": 45.5,
+      "knee_l": 146.83268836164444,
+      "elbow_l": 90.06344813167841,
+      "knee_r": 102.23813055363192,
+      "elbow_r": 37.54250360319027
+    },
+    {
+      "frame": 45.75,
+      "knee_l": 146.8298743237064,
+      "elbow_l": 89.81333343446173,
+      "knee_r": 101.9149738134311,
+      "elbow_r": 37.54222015033971
+    },
+    {
+      "frame": 46.0,
+      "knee_l": 146.8270739461467,
+      "elbow_l": 89.56782228474562,
+      "knee_r": 101.59019148820782,
+      "elbow_r": 37.5419264522054
+    },
+    {
+      "frame": 46.25,
+      "knee_l": 146.79875598184782,
+      "elbow_l": 89.01543073562082,
+      "knee_r": 101.26805927638252,
+      "elbow_r": 37.54151322576062
+    },
+    {
+      "frame": 46.5,
+      "knee_l": 146.77027409300888,
+      "elbow_l": 88.46861945104794,
+      "knee_r": 100.94593389474637,
+      "elbow_r": 37.54111024459959
+    },
+    {
+      "frame": 46.75,
+      "knee_l": 146.7416146192515,
+      "elbow_l": 87.92762748764792,
+      "knee_r": 100.62380168292106,
+      "elbow_r": 37.54069360306021
+    },
+    {
+      "frame": 47.0,
+      "knee_l": 146.71279122095405,
+      "elbow_l": 87.39260510958248,
+      "knee_r": 100.30166947109575,
+      "elbow_r": 37.54028037661543
+    },
+    {
+      "frame": 47.25,
+      "knee_l": 146.67160518025887,
+      "elbow_l": 86.8206245779181,
+      "knee_r": 100.10528104189038,
+      "elbow_r": 37.5401266973591
+    },
+    {
+      "frame": 47.5,
+      "knee_l": 146.63043279994204,
+      "elbow_l": 86.24837083868692,
+      "knee_r": 99.908892612685,
+      "elbow_r": 37.539993508670285
+    },
+    {
+      "frame": 47.75,
+      "knee_l": 146.58927408000355,
+      "elbow_l": 85.67585072207811,
+      "knee_r": 99.71249052310128,
+      "elbow_r": 37.539843244508546
+    },
+    {
+      "frame": 48.0,
+      "knee_l": 146.54812902044338,
+      "elbow_l": 85.1031052092267,
+      "knee_r": 99.51608843351757,
+      "elbow_r": 37.53970322563056
+    },
+    {
+      "frame": 48.25,
+      "knee_l": 146.53811596312013,
+      "elbow_l": 84.55255781117782,
+      "knee_r": 99.39297427372809,
+      "elbow_r": 37.539986678481114
+    },
+    {
+      "frame": 48.5,
+      "knee_l": 146.52814388693193,
+      "elbow_l": 84.00013894129636,
+      "knee_r": 99.26983279318192,
+      "elbow_r": 37.540273546426256
+    },
+    {
+      "frame": 48.75,
+      "knee_l": 146.51821279187874,
+      "elbow_l": 83.44598520336571,
+      "knee_r": 99.1467049730141,
+      "elbow_r": 37.54056382946598
+    },
+    {
+      "frame": 49.0,
+      "knee_l": 146.5083090175822,
+      "elbow_l": 82.89011025776422,
+      "knee_r": 99.02356349246794,
+      "elbow_r": 37.54085069741112
+    },
+    {
+      "frame": 49.25,
+      "knee_l": 146.51651890496456,
+      "elbow_l": 82.31255629173711,
+      "knee_r": 98.9467238643053,
+      "elbow_r": 37.54074482947899
+    },
+    {
+      "frame": 49.5,
+      "knee_l": 146.52471513196858,
+      "elbow_l": 81.73130719336903,
+      "knee_r": 98.86988423614265,
+      "elbow_r": 37.54064920683061
+    },
+    {
+      "frame": 49.75,
+      "knee_l": 146.53293867972928,
+      "elbow_l": 81.14654054757838,
+      "knee_r": 98.7930241174125,
+      "elbow_r": 37.5405365087093
+    },
+    {
+      "frame": 50.0,
+      "knee_l": 146.54114856711163,
+      "elbow_l": 80.55836563739192,
+      "knee_r": 98.71617765906069,
+      "elbow_r": 37.54043747096634
+    },
+    {
+      "frame": 50.25,
+      "knee_l": 146.5424326426756,
+      "elbow_l": 80.52359314432738,
+      "knee_r": 98.67454765606946,
+      "elbow_r": 37.54047503700677
+    },
+    {
+      "frame": 50.5,
+      "knee_l": 146.54371671823955,
+      "elbow_l": 80.48552850008289,
+      "knee_r": 98.63291082288906,
+      "elbow_r": 37.54049894266887
+    },
+    {
+      "frame": 50.75,
+      "knee_l": 146.54500079380352,
+      "elbow_l": 80.44420585560432,
+      "knee_r": 98.59127398970867,
+      "elbow_r": 37.540519433236376
+    },
+    {
+      "frame": 51.0,
+      "knee_l": 146.54627120898914,
+      "elbow_l": 80.39960472032413,
+      "knee_r": 98.54964398671744,
+      "elbow_r": 37.54055358418223
+    },
+    {
+      "frame": 51.25,
+      "knee_l": 146.5463258505025,
+      "elbow_l": 80.41290309863815,
+      "knee_r": 98.54846236399102,
+      "elbow_r": 37.54048186719594
+    },
+    {
+      "frame": 51.5,
+      "knee_l": 146.54640781277254,
+      "elbow_l": 80.42280687293467,
+      "knee_r": 98.54730123183212,
+      "elbow_r": 37.540423810587995
+    },
+    {
+      "frame": 51.75,
+      "knee_l": 146.54647611466424,
+      "elbow_l": 80.42930921302452,
+      "knee_r": 98.54613326948405,
+      "elbow_r": 37.54035892379088
+    },
+    {
+      "frame": 52.0,
+      "knee_l": 146.54654441655595,
+      "elbow_l": 80.43244426985356,
+      "knee_r": 98.54495164675764,
+      "elbow_r": 37.54029062189918
+    },
+    {
+      "frame": 52.25,
+      "knee_l": 146.54583407688227,
+      "elbow_l": 80.52521189916067,
+      "knee_r": 98.55047043960701,
+      "elbow_r": 37.54036916907464
+    },
+    {
+      "frame": 52.5,
+      "knee_l": 146.54512373720857,
+      "elbow_l": 80.6179726982786,
+      "knee_r": 98.55597557207804,
+      "elbow_r": 37.54044771625009
+    },
+    {
+      "frame": 52.75,
+      "knee_l": 146.54442705791323,
+      "elbow_l": 80.71071300682904,
+      "knee_r": 98.56148753473823,
+      "elbow_r": 37.54053309361472
+    },
+    {
+      "frame": 53.0,
+      "knee_l": 146.5437303786179,
+      "elbow_l": 80.8034464851903,
+      "knee_r": 98.56699949739844,
+      "elbow_r": 37.54061505588476
+    },
+    {
+      "frame": 53.25,
+      "knee_l": 146.54228237851385,
+      "elbow_l": 80.93522815503654,
+      "knee_r": 98.57076976182029,
+      "elbow_r": 37.54057065965515
+    },
+    {
+      "frame": 53.5,
+      "knee_l": 146.5408616991665,
+      "elbow_l": 81.06701665507192,
+      "knee_r": 98.5745468564313,
+      "elbow_r": 37.54053309361472
+    },
+    {
+      "frame": 53.75,
+      "knee_l": 146.53945468019748,
+      "elbow_l": 81.19879832491816,
+      "knee_r": 98.57833761142066,
+      "elbow_r": 37.54050235776345
+    },
+    {
+      "frame": 54.0,
+      "knee_l": 146.53804766122843,
+      "elbow_l": 81.33056633438605,
+      "knee_r": 98.58210787584251,
+      "elbow_r": 37.54046479172302
+    },
+    {
+      "frame": 54.25,
+      "knee_l": 146.5369411705829,
+      "elbow_l": 81.4699500047785,
+      "knee_r": 98.58619915915534,
+      "elbow_r": 37.54054333889847
+    },
+    {
+      "frame": 54.5,
+      "knee_l": 146.5358483403157,
+      "elbow_l": 81.6093200147926,
+      "knee_r": 98.59029727265735,
+      "elbow_r": 37.54062530116851
+    },
+    {
+      "frame": 54.75,
+      "knee_l": 146.5347555100485,
+      "elbow_l": 81.74871734556339,
+      "knee_r": 98.5943885559702,
+      "elbow_r": 37.54069360306021
+    },
+    {
+      "frame": 55.0,
+      "knee_l": 146.5336626797813,
+      "elbow_l": 81.88809418576668,
+      "knee_r": 98.59847300909387,
+      "elbow_r": 37.540768735141086
+    },
+    {
+      "frame": 55.25,
+      "knee_l": 146.53285671745923,
+      "elbow_l": 82.01765604413265,
+      "knee_r": 98.59642395234286,
+      "elbow_r": 37.540884848356974
+    },
+    {
+      "frame": 55.5,
+      "knee_l": 146.53206441551552,
+      "elbow_l": 82.14720424212028,
+      "knee_r": 98.59442270691603,
+      "elbow_r": 37.54099754647828
+    },
+    {
+      "frame": 55.75,
+      "knee_l": 146.53128577395015,
+      "elbow_l": 82.27679342124293,
+      "knee_r": 98.59238731054337,
+      "elbow_r": 37.54112048988334
+    },
+    {
+      "frame": 56.0,
+      "knee_l": 146.5304934720064,
+      "elbow_l": 82.40636893998725,
+      "knee_r": 98.59036557454905,
+      "elbow_r": 37.5412434332884
+    },
+    {
+      "frame": 56.25,
+      "knee_l": 146.52889520774062,
+      "elbow_l": 82.49417102176776,
+      "knee_r": 98.58460772507873,
+      "elbow_r": 37.54132881065303
+    },
+    {
+      "frame": 56.5,
+      "knee_l": 146.52726962271817,
+      "elbow_l": 82.58202774506162,
+      "knee_r": 98.57885670579758,
+      "elbow_r": 37.54140052763931
+    },
+    {
+      "frame": 56.75,
+      "knee_l": 146.52567135845237,
+      "elbow_l": 82.66987080797716,
+      "knee_r": 98.57309885632726,
+      "elbow_r": 37.541506395571446
+    },
+    {
+      "frame": 57.0,
+      "knee_l": 146.5240730941866,
+      "elbow_l": 82.75770021051436,
+      "knee_r": 98.56733417666777,
+      "elbow_r": 37.5415849427469
+    },
+    {
+      "frame": 57.25,
+      "knee_l": 146.523567660188,
+      "elbow_l": 82.76035032391232,
+      "knee_r": 98.55337327000426,
+      "elbow_r": 37.54164299935484
+    },
+    {
+      "frame": 57.5,
+      "knee_l": 146.5230485658111,
+      "elbow_l": 82.76300043731028,
+      "knee_r": 98.53941919352992,
+      "elbow_r": 37.54168739558445
+    },
+    {
+      "frame": 57.75,
+      "knee_l": 146.5225431318125,
+      "elbow_l": 82.76565055070826,
+      "knee_r": 98.52545828686642,
+      "elbow_r": 37.54173179181406
+    },
+    {
+      "frame": 58.0,
+      "knee_l": 146.52203769781394,
+      "elbow_l": 82.76831432448455,
+      "knee_r": 98.51150421039209,
+      "elbow_r": 37.54178643332742
+    },
+    {
+      "frame": 58.25,
+      "knee_l": 146.5214093204103,
+      "elbow_l": 82.70557903695799,
+      "knee_r": 98.49205183163589,
+      "elbow_r": 37.54178643332742
+    },
+    {
+      "frame": 58.5,
+      "knee_l": 146.5207672826283,
+      "elbow_l": 82.64283691924226,
+      "knee_r": 98.47259945287969,
+      "elbow_r": 37.54179667861117
+    },
+    {
+      "frame": 58.75,
+      "knee_l": 146.52013890522468,
+      "elbow_l": 82.5800538203915,
+      "knee_r": 98.45316073450184,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 59.0,
+      "knee_l": 146.51951052782104,
+      "elbow_l": 82.51727072154074,
+      "knee_r": 98.43370835574564,
+      "elbow_r": 37.54179667861117
+    },
+    {
+      "frame": 59.25,
+      "knee_l": 146.51795324469026,
+      "elbow_l": 82.45993128345847,
+      "knee_r": 98.41244597685939,
+      "elbow_r": 37.54146199934184
+    },
+    {
+      "frame": 59.5,
+      "knee_l": 146.51640962193784,
+      "elbow_l": 82.40259184537622,
+      "knee_r": 98.39119725835148,
+      "elbow_r": 37.541130735167094
+    },
+    {
+      "frame": 59.75,
+      "knee_l": 146.51487965956377,
+      "elbow_l": 82.34519776578061,
+      "knee_r": 98.3699417096544,
+      "elbow_r": 37.54081654646527
+    },
+    {
+      "frame": 60.0,
+      "knee_l": 146.513322376433,
+      "elbow_l": 82.28775587486079,
+      "knee_r": 98.34868616095733,
+      "elbow_r": 37.54047162191219
+    },
+    {
+      "frame": 60.25,
+      "knee_l": 146.51180607443726,
+      "elbow_l": 82.28429979914077,
+      "knee_r": 98.34050359433165,
+      "elbow_r": 37.54058773512808
+    },
+    {
+      "frame": 60.5,
+      "knee_l": 146.51030343281985,
+      "elbow_l": 82.28085738379909,
+      "knee_r": 98.33231419751681,
+      "elbow_r": 37.540700433249384
+    },
+    {
+      "frame": 60.75,
+      "knee_l": 146.50878713082412,
+      "elbow_l": 82.27743545902491,
+      "knee_r": 98.32412480070195,
+      "elbow_r": 37.540796055897765
+    },
+    {
+      "frame": 61.0,
+      "knee_l": 146.50727082882835,
+      "elbow_l": 82.27404768519658,
+      "knee_r": 98.31593540388711,
+      "elbow_r": 37.54091216911365
+    },
+    {
+      "frame": 61.25,
+      "knee_l": 146.50664245142474,
+      "elbow_l": 82.3100564425009,
+      "knee_r": 98.31779321534135,
+      "elbow_r": 37.540918999302825
+    },
+    {
+      "frame": 61.5,
+      "knee_l": 146.50602773439942,
+      "elbow_l": 82.34594908658931,
+      "knee_r": 98.3196510267956,
+      "elbow_r": 37.54093948987033
+    },
+    {
+      "frame": 61.75,
+      "knee_l": 146.50539935699578,
+      "elbow_l": 82.38177342878602,
+      "knee_r": 98.3214951778715,
+      "elbow_r": 37.540946320059504
+    },
+    {
+      "frame": 62.0,
+      "knee_l": 146.5047846399705,
+      "elbow_l": 82.41750897852353,
+      "knee_r": 98.32335981951492,
+      "elbow_r": 37.54096339553243
+    },
+    {
+      "frame": 62.25,
+      "knee_l": 146.50376011159497,
+      "elbow_l": 82.44436528234002,
+      "knee_r": 98.32519031021248,
+      "elbow_r": 37.54117171630212
+    },
+    {
+      "frame": 62.5,
+      "knee_l": 146.50273558321948,
+      "elbow_l": 82.47118743521067,
+      "knee_r": 98.32703446128838,
+      "elbow_r": 37.541376621977214
+    },
+    {
+      "frame": 62.75,
+      "knee_l": 146.5017247152223,
+      "elbow_l": 82.49799592770296,
+      "knee_r": 98.32885812179677,
+      "elbow_r": 37.54159177293607
+    },
+    {
+      "frame": 63.0,
+      "knee_l": 146.5007001868468,
+      "elbow_l": 82.52476343906024,
+      "knee_r": 98.33068861249434,
+      "elbow_r": 37.54179667861117
+    },
+    {
+      "frame": 63.25,
+      "knee_l": 146.49966199809296,
+      "elbow_l": 82.53580785494815,
+      "knee_r": 98.32860540479749,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 63.5,
+      "knee_l": 146.49863746971747,
+      "elbow_l": 82.54683861045773,
+      "knee_r": 98.32652219710063,
+      "elbow_r": 37.54178643332742
+    },
+    {
+      "frame": 63.75,
+      "knee_l": 146.49758562058528,
+      "elbow_l": 82.55787619615646,
+      "knee_r": 98.32443898940377,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 64.0,
+      "knee_l": 146.49654743183146,
+      "elbow_l": 82.56892744223354,
+      "knee_r": 98.32234895151775,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 64.25,
+      "knee_l": 146.49538629967253,
+      "elbow_l": 82.57432329167786,
+      "knee_r": 98.32071653630612,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 64.5,
+      "knee_l": 146.49422516751363,
+      "elbow_l": 82.57973963168968,
+      "knee_r": 98.31907046071615,
+      "elbow_r": 37.54179667861117
+    },
+    {
+      "frame": 64.75,
+      "knee_l": 146.4930503749764,
+      "elbow_l": 82.58514231132315,
+      "knee_r": 98.31743804550452,
+      "elbow_r": 37.54180350880034
+    },
+    {
+      "frame": 65.0,
+      "knee_l": 146.49187558243915,
+      "elbow_l": 82.59055182114581,
+      "knee_r": 98.3157783095362,
+      "elbow_r": 37.54181033898951
+    },
+    {
+      "frame": 65.25,
+      "knee_l": 146.49137014844058,
+      "elbow_l": 82.58956144371615,
+      "knee_r": 98.31174849792589,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 65.5,
+      "knee_l": 146.49087837482034,
+      "elbow_l": 82.5885710662865,
+      "knee_r": 98.30769819574807,
+      "elbow_r": 37.54179667861117
+    },
+    {
+      "frame": 65.75,
+      "knee_l": 146.49040026157843,
+      "elbow_l": 82.58759434923519,
+      "knee_r": 98.30363423319191,
+      "elbow_r": 37.54178643332742
+    },
+    {
+      "frame": 66.0,
+      "knee_l": 146.48989482757986,
+      "elbow_l": 82.58659714161637,
+      "knee_r": 98.2995839310141,
+      "elbow_r": 37.54178643332742
+    },
+    {
+      "frame": 66.25,
+      "knee_l": 146.48880199731266,
+      "elbow_l": 82.59206812314154,
+      "knee_r": 98.29547898732292,
+      "elbow_r": 37.541608848409
+    },
+    {
+      "frame": 66.5,
+      "knee_l": 146.48770916704544,
+      "elbow_l": 82.5975459348559,
+      "knee_r": 98.29133306249672,
+      "elbow_r": 37.54146199934184
+    },
+    {
+      "frame": 66.75,
+      "knee_l": 146.48661633677824,
+      "elbow_l": 82.60303740694859,
+      "knee_r": 98.28724177918389,
+      "elbow_r": 37.54130490499093
+    },
+    {
+      "frame": 67.0,
+      "knee_l": 146.48552350651104,
+      "elbow_l": 82.60848789790626,
+      "knee_r": 98.2831163449252,
+      "elbow_r": 37.54115464082919
+    },
+    {
+      "frame": 67.25,
+      "knee_l": 146.48488146872907,
+      "elbow_l": 82.61560495502141,
+      "knee_r": 98.2821601184414,
+      "elbow_r": 37.54097364081618
+    },
+    {
+      "frame": 67.5,
+      "knee_l": 146.48423943094707,
+      "elbow_l": 82.6227356725149,
+      "knee_r": 98.28122438252511,
+      "elbow_r": 37.54081313137069
+    },
+    {
+      "frame": 67.75,
+      "knee_l": 146.48361105354346,
+      "elbow_l": 82.6298663900084,
+      "knee_r": 98.28026132585214,
+      "elbow_r": 37.54062530116851
+    },
+    {
+      "frame": 68.0,
+      "knee_l": 146.48296901576146,
+      "elbow_l": 82.63698344712355,
+      "knee_r": 98.27930509936833,
+      "elbow_r": 37.54046479172302
+    },
+    {
+      "frame": 68.25,
+      "knee_l": 146.48242260062787,
+      "elbow_l": 82.64864941022593,
+      "knee_r": 98.28024083528463,
+      "elbow_r": 37.54079947099235
+    },
+    {
+      "frame": 68.5,
+      "knee_l": 146.48187618549426,
+      "elbow_l": 82.66030854313914,
+      "knee_r": 98.28116291082257,
+      "elbow_r": 37.54114781064002
+    },
+    {
+      "frame": 68.75,
+      "knee_l": 146.48132977036065,
+      "elbow_l": 82.67199499680903,
+      "knee_r": 98.28210547692804,
+      "elbow_r": 37.54148590500393
+    },
+    {
+      "frame": 69.0,
+      "knee_l": 146.48078335522706,
+      "elbow_l": 82.68365412972224,
+      "knee_r": 98.28304121284432,
+      "elbow_r": 37.54183765974619
+    },
+    {
+      "frame": 69.25,
+      "knee_l": 146.48051014766025,
+      "elbow_l": 82.69168643218619,
+      "knee_r": 98.28293192981761,
+      "elbow_r": 37.54184448993536
+    },
+    {
+      "frame": 69.5,
+      "knee_l": 146.48029158160682,
+      "elbow_l": 82.69970507427178,
+      "knee_r": 98.28280215622338,
+      "elbow_r": 37.54184448993536
+    },
+    {
+      "frame": 69.75,
+      "knee_l": 146.4800456947967,
+      "elbow_l": 82.70774420692489,
+      "knee_r": 98.28269287319667,
+      "elbow_r": 37.54185473521912
+    },
+    {
+      "frame": 70.0,
+      "knee_l": 146.4798134683649,
+      "elbow_l": 82.71576284901047,
+      "knee_r": 98.28257675998077,
+      "elbow_r": 37.54184790502995
+    },
+    {
+      "frame": 70.25,
+      "knee_l": 146.4795402607981,
+      "elbow_l": 82.72578273652289,
+      "knee_r": 98.28306853360101,
+      "elbow_r": 37.54185473521912
+    },
+    {
+      "frame": 70.5,
+      "knee_l": 146.47925339285297,
+      "elbow_l": 82.73580945422447,
+      "knee_r": 98.28358762797794,
+      "elbow_r": 37.54185473521912
+    },
+    {
+      "frame": 70.75,
+      "knee_l": 146.47898018528616,
+      "elbow_l": 82.7458225115477,
+      "knee_r": 98.284072571409,
+      "elbow_r": 37.54184790502995
+    },
+    {
+      "frame": 71.0,
+      "knee_l": 146.47870697771938,
+      "elbow_l": 82.75584922924928,
+      "knee_r": 98.28456434502924,
+      "elbow_r": 37.54186156540828
+    },
+    {
+      "frame": 71.25,
+      "knee_l": 146.47821520409914,
+      "elbow_l": 82.76224228631241,
+      "knee_r": 98.28479657146103,
+      "elbow_r": 37.54184448993536
+    },
+    {
+      "frame": 71.5,
+      "knee_l": 146.4777234304789,
+      "elbow_l": 82.76860802261886,
+      "knee_r": 98.2850287978928,
+      "elbow_r": 37.54183082955702
+    },
+    {
+      "frame": 71.75,
+      "knee_l": 146.477245317237,
+      "elbow_l": 82.77498741930366,
+      "knee_r": 98.28525419413542,
+      "elbow_r": 37.54182058427327
+    },
+    {
+      "frame": 72.0,
+      "knee_l": 146.47673988323842,
+      "elbow_l": 82.78133949523178,
+      "knee_r": 98.28549325075636,
+      "elbow_r": 37.541813754084096
+    },
+    {
+      "frame": 72.25,
+      "knee_l": 146.47600222280806,
+      "elbow_l": 82.79087443931311,
+      "knee_r": 98.28364909968046,
+      "elbow_r": 37.541813754084096
+    },
+    {
+      "frame": 72.5,
+      "knee_l": 146.47527822275603,
+      "elbow_l": 82.80042304377278,
+      "knee_r": 98.28179811841538,
+      "elbow_r": 37.54182741446243
+    },
+    {
+      "frame": 72.75,
+      "knee_l": 146.4745269019473,
+      "elbow_l": 82.80995115766495,
+      "knee_r": 98.27993347677197,
+      "elbow_r": 37.54183082955702
+    },
+    {
+      "frame": 73.0,
+      "knee_l": 146.47378924151695,
+      "elbow_l": 82.81951342250298,
+      "knee_r": 98.27808932569607,
+      "elbow_r": 37.54184448993536
+    },
+    {
+      "frame": 73.25,
+      "knee_l": 146.47284667541152,
+      "elbow_l": 82.83123402711871,
+      "knee_r": 98.27791174077765,
+      "elbow_r": 37.54184448993536
+    },
+    {
+      "frame": 73.5,
+      "knee_l": 146.47190410930605,
+      "elbow_l": 82.84297512230197,
+      "knee_r": 98.27773415585924,
+      "elbow_r": 37.54182741446243
+    },
+    {
+      "frame": 73.75,
+      "knee_l": 146.47097520357892,
+      "elbow_l": 82.85472987786356,
+      "knee_r": 98.2775565709408,
+      "elbow_r": 37.54182058427327
+    },
+    {
+      "frame": 74.0,
+      "knee_l": 146.4700462978518,
+      "elbow_l": 82.86649146361432,
+      "knee_r": 98.27737898602238,
+      "elbow_r": 37.54182058427327
+    },
+    {
+      "frame": 74.25,
+      "knee_l": 146.46896712796294,
+      "elbow_l": 82.87287769048828,
+      "knee_r": 98.27425075938253,
+      "elbow_r": 37.541813754084096
+    },
+    {
+      "frame": 74.5,
+      "knee_l": 146.46787429769574,
+      "elbow_l": 82.87927074755142,
+      "knee_r": 98.27112936293183,
+      "elbow_r": 37.54179667861117
+    },
+    {
+      "frame": 74.75,
+      "knee_l": 146.46679512780688,
+      "elbow_l": 82.88567063480372,
+      "knee_r": 98.26798747591363,
+      "elbow_r": 37.54180350880034
+    },
+    {
+      "frame": 75.0,
+      "knee_l": 146.46570229753968,
+      "elbow_l": 82.89206369186685,
+      "knee_r": 98.26488657003044,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 75.25,
+      "knee_l": 146.46391278797714,
+      "elbow_l": 82.89635305066561,
+      "knee_r": 98.26023521120565,
+      "elbow_r": 37.54180350880034
+    },
+    {
+      "frame": 75.5,
+      "knee_l": 146.4621232784146,
+      "elbow_l": 82.90063557927522,
+      "knee_r": 98.25561800332673,
+      "elbow_r": 37.541813754084096
+    },
+    {
+      "frame": 75.75,
+      "knee_l": 146.46033376885205,
+      "elbow_l": 82.90489078712812,
+      "knee_r": 98.25098713506947,
+      "elbow_r": 37.54182741446243
+    },
+    {
+      "frame": 76.0,
+      "knee_l": 146.4585442592895,
+      "elbow_l": 82.90919380630524,
+      "knee_r": 98.24634943662302,
+      "elbow_r": 37.54183082955702
+    },
+    {
+      "frame": 76.25,
+      "knee_l": 146.4571099195638,
+      "elbow_l": 82.91632452379874,
+      "knee_r": 98.24325536092901,
+      "elbow_r": 37.54166348992236
+    },
+    {
+      "frame": 76.5,
+      "knee_l": 146.4556755798381,
+      "elbow_l": 82.92350305261641,
+      "knee_r": 98.2401817758025,
+      "elbow_r": 37.54150298047686
+    },
+    {
+      "frame": 76.75,
+      "knee_l": 146.45425490049072,
+      "elbow_l": 82.9306815814341,
+      "knee_r": 98.23710136048682,
+      "elbow_r": 37.541349301220535
+    },
+    {
+      "frame": 77.0,
+      "knee_l": 146.45283422114338,
+      "elbow_l": 82.9378122989276,
+      "knee_r": 98.23400728479281,
+      "elbow_r": 37.5411751313967
+    },
+    {
+      "frame": 77.25,
+      "knee_l": 146.45135890028266,
+      "elbow_l": 82.95158196029433,
+      "knee_r": 98.23238852995952,
+      "elbow_r": 37.54133905593678
+    },
+    {
+      "frame": 77.5,
+      "knee_l": 146.44989723980026,
+      "elbow_l": 82.96534479147192,
+      "knee_r": 98.23076294493706,
+      "elbow_r": 37.54148932009852
+    },
+    {
+      "frame": 77.75,
+      "knee_l": 146.44842191893954,
+      "elbow_l": 82.97911445283866,
+      "knee_r": 98.22914419010375,
+      "elbow_r": 37.5416532446386
+    },
+    {
+      "frame": 78.0,
+      "knee_l": 146.44694659807882,
+      "elbow_l": 82.99287728401623,
+      "knee_r": 98.22753226545963,
+      "elbow_r": 37.54179326351659
+    },
+    {
+      "frame": 78.25,
+      "knee_l": 146.44609965462175,
+      "elbow_l": 83.00403781312004,
+      "knee_r": 98.22475920865661,
+      "elbow_r": 37.541752282381566
+    },
+    {
+      "frame": 78.5,
+      "knee_l": 146.44525271116464,
+      "elbow_l": 83.015205172413,
+      "knee_r": 98.22198615185359,
+      "elbow_r": 37.54170447105737
+    },
+    {
+      "frame": 78.75,
+      "knee_l": 146.44441942808592,
+      "elbow_l": 83.02635204113847,
+      "knee_r": 98.21919260448306,
+      "elbow_r": 37.5416532446386
+    },
+    {
+      "frame": 79.0,
+      "knee_l": 146.44357248462882,
+      "elbow_l": 83.03750574005309,
+      "knee_r": 98.2164468684367,
+      "elbow_r": 37.54161226350358
+    },
+    {
+      "frame": 79.25,
+      "knee_l": 146.44235671095657,
+      "elbow_l": 83.0486662691569,
+      "knee_r": 98.21355769841779,
+      "elbow_r": 37.541472244625595
+    },
+    {
+      "frame": 79.5,
+      "knee_l": 146.44111361652762,
+      "elbow_l": 83.0598267982607,
+      "knee_r": 98.21066852839887,
+      "elbow_r": 37.541321980463856
+    },
+    {
+      "frame": 79.75,
+      "knee_l": 146.43989784285537,
+      "elbow_l": 83.07099415755367,
+      "knee_r": 98.2077930187583,
+      "elbow_r": 37.541192206869624
+    },
+    {
+      "frame": 80.0,
+      "knee_l": 146.43866840880477,
+      "elbow_l": 83.08216834703582,
+      "knee_r": 98.20491750911772,
+      "elbow_r": 37.54106243327539
+    },
+    {
+      "frame": 80.25,
+      "knee_l": 146.4370428237823,
+      "elbow_l": 83.09678495185965,
+      "knee_r": 98.2027796599075,
+      "elbow_r": 37.54114098045085
+    },
+    {
+      "frame": 80.5,
+      "knee_l": 146.43541723875984,
+      "elbow_l": 83.11142887744015,
+      "knee_r": 98.20064864088647,
+      "elbow_r": 37.54121611253172
+    },
+    {
+      "frame": 80.75,
+      "knee_l": 146.43377799335903,
+      "elbow_l": 83.12606597283148,
+      "knee_r": 98.19851079167626,
+      "elbow_r": 37.5413117351801
+    },
+    {
+      "frame": 81.0,
+      "knee_l": 146.43215240833658,
+      "elbow_l": 83.14068940784448,
+      "knee_r": 98.1963797726552,
+      "elbow_r": 37.54139369745014
+    },
+    {
+      "frame": 81.25,
+      "knee_l": 146.429638898722,
+      "elbow_l": 83.15711601279837,
+      "knee_r": 98.1950137348212,
+      "elbow_r": 37.54148590500393
+    },
+    {
+      "frame": 81.5,
+      "knee_l": 146.42709806835074,
+      "elbow_l": 83.17352212718474,
+      "knee_r": 98.19364086679803,
+      "elbow_r": 37.5415849427469
+    },
+    {
+      "frame": 81.75,
+      "knee_l": 146.42457089835784,
+      "elbow_l": 83.18995556232778,
+      "knee_r": 98.19226799877487,
+      "elbow_r": 37.54167373520611
+    },
+    {
+      "frame": 82.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 82.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 82.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090196094086,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 82.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090196094086,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 83.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20639582766,
+      "knee_r": 98.19088147037334,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 83.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090196094086,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 83.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19088830056252,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 83.75,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 84.0,
+      "knee_l": 146.4220573887433,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 84.25,
+      "knee_l": 146.4220573887433,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 84.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19090196094086,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 84.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 85.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 85.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 85.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 85.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 86.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 86.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 86.5,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 86.75,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 87.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 87.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 87.5,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54175911257074
+    },
+    {
+      "frame": 87.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 88.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 88.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 88.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 88.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 89.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 89.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 89.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 89.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 90.0,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 90.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 90.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 90.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 91.0,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 91.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 91.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 91.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 92.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 92.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 92.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 92.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 93.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 93.25,
+      "knee_l": 146.4220573887433,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 93.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 93.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 94.0,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 94.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 94.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 94.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 95.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 95.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 95.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 95.75,
+      "knee_l": 146.4220300679866,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 96.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 96.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 96.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 96.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 97.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 97.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 97.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 97.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 98.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 98.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 98.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 98.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 99.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 99.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 99.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 99.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 100.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 100.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 100.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 100.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 101.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 101.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 101.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 101.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 102.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 102.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 102.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 102.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 103.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 103.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 103.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 103.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 104.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 104.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 104.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 104.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 105.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 105.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 105.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 105.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 106.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 106.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 106.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 106.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 107.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 107.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 107.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 107.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 108.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 108.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 108.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 108.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 109.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 109.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 109.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 109.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 110.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 110.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 110.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 110.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 111.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 111.25,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.54177618804366
+    },
+    {
+      "frame": 111.5,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638216728166,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    },
+    {
+      "frame": 111.75,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19090879113003,
+      "elbow_r": 37.54176935785449
+    },
+    {
+      "frame": 112.0,
+      "knee_l": 146.42204372836494,
+      "elbow_l": 83.20638899747084,
+      "knee_r": 98.19089513075168,
+      "elbow_r": 37.5417659427599
+    }
+  ],
+  "max_knee_bend_frame": 24.0,
+  "max_elbow_bend_frame": 26.0,
+  "native_phase_contacts": [
+    {
+      "phase": 1,
+      "body_clearance_m": 0.0030027828607708217,
+      "prop_clearance_m": 0.004058136190243152
+    },
+    {
+      "phase": 2,
+      "body_clearance_m": 0.0016883113849908114,
+      "prop_clearance_m": 0.0030000134095577273
+    },
+    {
+      "phase": 3,
+      "body_clearance_m": 0.002800444882363081,
+      "prop_clearance_m": 0.0030000776001743766
+    },
+    {
+      "phase": 4,
+      "body_clearance_m": 0.002847387789282948,
+      "prop_clearance_m": 0.0029995754507177418
+    },
+    {
+      "phase": 5,
+      "body_clearance_m": 0.0027190001993440092,
+      "prop_clearance_m": 0.0029904576149770677
+    },
+    {
+      "phase": 6,
+      "body_clearance_m": 0.002873364878818393,
+      "prop_clearance_m": 0.02853969972292258
+    },
+    {
+      "phase": 7,
+      "body_clearance_m": 0.0029374675787985326,
+      "prop_clearance_m": 0.0030269199150400015
+    },
+    {
+      "phase": 8,
+      "body_clearance_m": 0.0362595969773829,
+      "prop_clearance_m": 0.003045885571837322
+    },
+    {
+      "phase": 9,
+      "body_clearance_m": 0.020041940543800593,
+      "prop_clearance_m": 0.002933425417510068
+    },
+    {
+      "phase": 10,
+      "body_clearance_m": 0.0060142258144915105,
+      "prop_clearance_m": 0.0031844061776060383
+    },
+    {
+      "phase": 11,
+      "body_clearance_m": 0.00249416920915246,
+      "prop_clearance_m": 0.0066442915031696935
+    },
+    {
+      "phase": 12,
+      "body_clearance_m": 0.0030539089776575566,
+      "prop_clearance_m": 0.0028866735604493564
+    },
+    {
+      "phase": 13,
+      "body_clearance_m": 0.0029928887225687505,
+      "prop_clearance_m": 0.002124643817627666
+    },
+    {
+      "phase": 14,
+      "body_clearance_m": 0.0028814789685420693,
+      "prop_clearance_m": 0.0029746004420707593
+    },
+    {
+      "phase": 15,
+      "body_clearance_m": 0.0028890208769589663,
+      "prop_clearance_m": 0.0032424305965290633
+    },
+    {
+      "phase": 16,
+      "body_clearance_m": 0.0028963366486132146,
+      "prop_clearance_m": 0.0029504602387606625
+    },
+    {
+      "phase": 17,
+      "body_clearance_m": 0.0030752697922289372,
+      "prop_clearance_m": 0.0030843495134913433
+    },
+    {
+      "phase": 18,
+      "body_clearance_m": 0.00297954473271966,
+      "prop_clearance_m": 0.002999553742405233
+    },
+    {
+      "phase": 19,
+      "body_clearance_m": 0.0029485503174364568,
+      "prop_clearance_m": 0.002999619092922231
+    },
+    {
+      "phase": 20,
+      "body_clearance_m": 0.002999989125877619,
+      "prop_clearance_m": 0.002999894598631477
+    },
+    {
+      "phase": 21,
+      "body_clearance_m": 0.003000167939811945,
+      "prop_clearance_m": 0.00299981015559991
+    },
+    {
+      "phase": 22,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": 0.002999210592492304
+    },
+    {
+      "phase": 23,
+      "body_clearance_m": 0.0030001083351671697,
+      "prop_clearance_m": 0.002999837096921972
+    },
+    {
+      "phase": 24,
+      "body_clearance_m": 0.0030000487305223943,
+      "prop_clearance_m": 0.0030000315910148033
+    }
+  ],
+  "native_min_body_clearance_m": 0.0016883113849908114,
+  "native_min_prop_clearance_m": 0.002124643817627666
+}

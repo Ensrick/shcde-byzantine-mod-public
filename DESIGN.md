@@ -542,3 +542,23 @@ all frame tables/pivots, timing and native rung motion are preserved. All other
 actions retain their existing shadows. Complete package and runtime checks pass;
 no game launch was performed. Receipt:
 `art/hoplite/ladder_no_shadow_r5/installation.json`.
+
+
+### Hoplite death physics direction — 2026-10-02
+
+Author: "We only need the arrow and the forward melee fall. I want more natural
+ragdolling" and "Do ragdoll physics if you can". Replace only those two death
+performances with actual Blender/Bullet ragdoll collapses baked to the current
+Hoplite rig. Keep the approved outfit, finger poses and all unrelated animations.
+The clean backward performance is outside this review; future native slot reuse
+can follow the two approved deaths without creating a third performance.
+
+R1 has twenty connected body proxies plus independently released spear/shield
+hulls, calibrated handoff joints, native 24-phase review timing and a one-second
+corpse hold. Both saved candidates pass 449 sampled floor/preservation checks plus
+all 24 native review poses. Proxy joint bounds do not certify anatomy; body/prop
+contact response is disabled and triangle-level clearance is not certified.
+Cycles clips and matched corpse comparisons are in
+`art/hoplite/review/death_physics_r1_2026-10-02/`. Both candidates await author
+review; no death sprites exported or installed. Existing climbing approval and
+shadow removal remain protected.

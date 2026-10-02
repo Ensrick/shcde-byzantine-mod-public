@@ -244,3 +244,22 @@ runtime, speech, configuration, movement and cycle seams.
 Installed with the game closed. The game was not launched; live verification
 of shadow removal remains pending. Receipt: `ladder_no_shadow_r5/installation.json`.
 Matched actual-pixel proofs: `review/ladder_no_shadow_r5_2026-10-02/`.
+
+### Arrow and forward death physics candidates — 2026-10-02
+
+Author: "We only need the arrow and the forward melee fall. I want more natural
+ragdolling"; "Do ragdoll physics if you can". These two deaths now require a new
+review. Other animation/look approvals and the climbing shadow removal remain
+in effect. No third clean backward performance is being developed.
+
+R1 uses actual Blender/Bullet physics with twenty jointed body proxies and two
+independent dropped equipment hulls, baked onto the existing model. Source mesh,
+material, rest-bone, bone-scale and original finger data are preserved. Each saved
+scene passes 449 sampled floor checks and all 24 native review poses. Generic
+proxy limits are not anatomical certification; triangle-level body/equipment
+clearance is not certified, and their contact response is disabled in the solver.
+
+PENDING AUTHOR REVIEW, not approved or installed. Current 24-phase Cycles clips,
+multi-angle landed comparisons and checks are in
+`review/death_physics_r1_2026-10-02/`; reproducible scenes and recipes are in
+`actions/death_physics_r1/`. No sprite export or runtime changes in this round.

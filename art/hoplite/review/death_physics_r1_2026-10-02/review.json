@@ -1,0 +1,1327 @@
+{
+  "status": "two candidates pending author review; no sprite export or installation",
+  "inputs": {
+    "art/hoplite/buckle_metal_candidate/hoplite_buckle_metal.blend": "F17D6E84B4CA11E3836CD70D8B1ED469CD8E38CCB559BC8D7493B867CC3BE132",
+    "art/shared_humanoid/assets/UAL1_Standard.glb": "69591853D817488EDAA8FD9BF8FC1D821EAEAF789F8627B3CD23B41C4ED67997",
+    "art/hoplite/actions/b1_common.py": "CBFF17BCD8881B4232E02A16737379FD0AE1E400A79174DA5A7C4FF14F5C24F5",
+    "art/hoplite/actions/b2_common.py": "B1FEE99B02AAB1607087FAC526E34137E31A9E52482CEA1BFB13D3736F947FDF",
+    "art/hoplite/actions/b3_common.py": "96A14E53C2CB83300BB2C3254A6F4321CDF96815903684EDAC306777F2D50B15",
+    "art/hoplite/actions/b2_death.py": "6E9ABCD8199620ADE92EA828E2326E676C7BABEE965978D2FB6B8716B8AAF8A6",
+    "art/hoplite/actions/b3_death.py": "2C952607444D67C62F0696222CBA0DA1540A2460EB33B48B0A39516FD9F49807",
+    "art/tools/anim_cookbook.py": "EF413FF8BCBB8E2EEFDA214454392656074C5B27973022224A8BE92CCC51E8C3",
+    "art/hoplite/sprites/render_sprites.py": "51D45F16BA195982CCFBD5607C2F599CBE12CF5DA06223C4889A4169AB1C96A8",
+    "art/hoplite/sprites/candidates/sleeve_match/sprite_config.candidate.json": "9D64B4449E1A4A34F9242A90C001D210D8F6E6D22CD9DCF62C8793C2D62CAED9",
+    "art/hoplite/gear/sleeve_colour.py": "6AF0052C6E8824987F1106CC89A033AD8540B9A7ED336C556FA51CE4D5E91444",
+    "art/hoplite/gear/helmet_metal.py": "F53DAB6056652DD2263ED0EDD342F5913068FC359A140BDB7590A02B26E06A01"
+  },
+  "media": {
+    "hoplite_back_arrow_ragdoll_r1.gif": {
+      "sha256": "CC73455533228526CD2041D3DC23FEA87C9ED9A0DDA6777F266BC384B39DE621",
+      "bytes": 334086,
+      "frames": 24,
+      "dimensions": [
+        896,
+        408
+      ],
+      "duration_ms": [
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        1000
+      ]
+    },
+    "hoplite_forward_ragdoll_r1.gif": {
+      "sha256": "78B923971A5738C927279DF520D07E87EDC85E0D2B0D0DAE143252F456735981",
+      "bytes": 388940,
+      "frames": 24,
+      "dimensions": [
+        896,
+        408
+      ],
+      "duration_ms": [
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        70,
+        80,
+        1000
+      ]
+    }
+  },
+  "renders": {
+    "forward": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r1\\death_forward_phases.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              -0.008937571197748184,
+              -4.766842365264893,
+              3.290806293487549
+            ],
+            "focus": [
+              -0.008937571197748184,
+              0.2331576645374298,
+              0.4038061499595642
+            ],
+            "ortho": 4.992445468902588
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              -0.80353844165802,
+              -4.657389163970947,
+              2.6420369148254395
+            ],
+            "focus": [
+              -0.80353844165802,
+              0.34261104464530945,
+              1.142037034034729
+            ],
+            "ortho": 4.282857418060303
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": false,
+        "native": true,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "phase": 1,
+          "bounds": [
+            238,
+            15,
+            329,
+            294
+          ],
+          "beauty_sha256": "E6481CBD26C186A81671C77E03E2FD9C6CB113C362919C5D8EFC5D89D7983CAD"
+        },
+        {
+          "view": "game",
+          "phase": 2,
+          "bounds": [
+            237,
+            17,
+            329,
+            294
+          ],
+          "beauty_sha256": "62AF7A05BF237BA6609CF2306A4C5A4523258497B91FA5988AA0A06AFD9E1BAF"
+        },
+        {
+          "view": "game",
+          "phase": 3,
+          "bounds": [
+            237,
+            20,
+            332,
+            293
+          ],
+          "beauty_sha256": "CEB70C8A6645B8E82596DB405806345C2378018205BD614536FE3E431B946FA7"
+        },
+        {
+          "view": "game",
+          "phase": 4,
+          "bounds": [
+            232,
+            34,
+            352,
+            288
+          ],
+          "beauty_sha256": "7604E2F4517832DDF04AAB4B4159759C90E1E98C1BD4DB3922549E7C08DF3A2C"
+        },
+        {
+          "view": "game",
+          "phase": 5,
+          "bounds": [
+            223,
+            102,
+            368,
+            277
+          ],
+          "beauty_sha256": "C03D2898E82EED64B00E9471B2589274A70DEF54809CF85C519DFE6391AC4C08"
+        },
+        {
+          "view": "game",
+          "phase": 6,
+          "bounds": [
+            218,
+            161,
+            376,
+            277
+          ],
+          "beauty_sha256": "66617260CB179F747AA2975FA4ADDB9A5B2914DE2AEDF0E152B60C175A82B538"
+        },
+        {
+          "view": "game",
+          "phase": 7,
+          "bounds": [
+            217,
+            153,
+            385,
+            277
+          ],
+          "beauty_sha256": "26561733E0CEE1AAD6E02FD6253CD1D560672BDC8895F75456AA47B15BBB0D63"
+        },
+        {
+          "view": "game",
+          "phase": 8,
+          "bounds": [
+            217,
+            148,
+            393,
+            281
+          ],
+          "beauty_sha256": "6029CC926AB7E4178D80394BCE730D09EDD32160D197F98EF5495D807B1BE0F7"
+        },
+        {
+          "view": "game",
+          "phase": 9,
+          "bounds": [
+            217,
+            145,
+            398,
+            313
+          ],
+          "beauty_sha256": "53F6D65487AD6C3C8C1C64030D423226BE95FB68BFED9FC76036B91E1F95F0A9"
+        },
+        {
+          "view": "game",
+          "phase": 10,
+          "bounds": [
+            216,
+            145,
+            402,
+            351
+          ],
+          "beauty_sha256": "6EC8FE8E7480491148492C909ACFD126CB7E2A1F51CF954AB0274A296F7A1398"
+        },
+        {
+          "view": "game",
+          "phase": 11,
+          "bounds": [
+            216,
+            148,
+            404,
+            394
+          ],
+          "beauty_sha256": "CFB151430045FA9CEFB93927E3DC648BEB38635ABEE49BDD58A63FD81F86A7E9"
+        },
+        {
+          "view": "game",
+          "phase": 12,
+          "bounds": [
+            216,
+            156,
+            406,
+            397
+          ],
+          "beauty_sha256": "2327F283E884157C9A3FEF7A87E7594C2CEFE4DD53079729FC1BAD15C7252C37"
+        },
+        {
+          "view": "game",
+          "phase": 13,
+          "bounds": [
+            216,
+            168,
+            409,
+            399
+          ],
+          "beauty_sha256": "A598F464EC2133C3E25F5D5FB81F2615634B8075864E996BB6A04548DCECBE3D"
+        },
+        {
+          "view": "game",
+          "phase": 14,
+          "bounds": [
+            217,
+            184,
+            416,
+            400
+          ],
+          "beauty_sha256": "008CFE03C056FB06899132E23C6C6675A5A3A89B8DBA078CE170CEDACB4598B7"
+        },
+        {
+          "view": "game",
+          "phase": 15,
+          "bounds": [
+            217,
+            198,
+            420,
+            400
+          ],
+          "beauty_sha256": "C2D5EE276553C2D3C0C07E54343D4E3F28101DA3020C1EDE6010BA613B3BEDE1"
+        },
+        {
+          "view": "game",
+          "phase": 16,
+          "bounds": [
+            217,
+            201,
+            425,
+            400
+          ],
+          "beauty_sha256": "D6DD9EBFF5715798859EF941A50ECBFDB0DA46A8DBE5B94C86C8FDFFC51003C0"
+        },
+        {
+          "view": "game",
+          "phase": 17,
+          "bounds": [
+            215,
+            189,
+            426,
+            400
+          ],
+          "beauty_sha256": "C10BBE34887B1045EC0556D1ED66BBC68B529199289083102040465EDB045671"
+        },
+        {
+          "view": "game",
+          "phase": 18,
+          "bounds": [
+            212,
+            182,
+            425,
+            401
+          ],
+          "beauty_sha256": "5F3DDECEC5D9B36B96775B33310B594E29A4FFE8DE73D2098A2E9796A0E2B3FD"
+        },
+        {
+          "view": "game",
+          "phase": 19,
+          "bounds": [
+            210,
+            182,
+            426,
+            401
+          ],
+          "beauty_sha256": "B36EC8A38300692FE213FF96BCFC82C56F8D03D61EC0E73A7C17430BFF5BB05C"
+        },
+        {
+          "view": "game",
+          "phase": 20,
+          "bounds": [
+            209,
+            186,
+            426,
+            401
+          ],
+          "beauty_sha256": "DD773A2B36D1DE42FAC0D2292E4592DB807242AA34E580BA148BBA898FAFFC50"
+        },
+        {
+          "view": "game",
+          "phase": 21,
+          "bounds": [
+            208,
+            187,
+            412,
+            401
+          ],
+          "beauty_sha256": "FAF1E94DE88037C9E9D9F2A1173B1BF1C2B611A5940F2FC6C7B661F8A946E56A"
+        },
+        {
+          "view": "game",
+          "phase": 22,
+          "bounds": [
+            208,
+            190,
+            414,
+            401
+          ],
+          "beauty_sha256": "52EA89A766F82E4F5C0A56B631392A318A97F494486CD8BFC6691BA21D2855C4"
+        },
+        {
+          "view": "game",
+          "phase": 23,
+          "bounds": [
+            208,
+            186,
+            412,
+            401
+          ],
+          "beauty_sha256": "CB42EC05F08E2EEE8FFEEA9493D6F8C942123613E8FCDF240EC68C02D4BEED6D"
+        },
+        {
+          "view": "game",
+          "phase": 24,
+          "bounds": [
+            208,
+            191,
+            410,
+            401
+          ],
+          "beauty_sha256": "1FBD9590C21FB225B25D24BC1FFF77AE17B6F4A3DCD1B512E3F7F1083FFA0F69"
+        },
+        {
+          "view": "close",
+          "phase": 1,
+          "bounds": [
+            330,
+            16,
+            419,
+            390
+          ],
+          "beauty_sha256": "AE06EF7A3BF8133FD69E5790465EA4CE33458F3F353CDA2643BDC23AA3B75513"
+        },
+        {
+          "view": "close",
+          "phase": 2,
+          "bounds": [
+            330,
+            17,
+            418,
+            390
+          ],
+          "beauty_sha256": "E6FF9698E5C59B33D1FE72CDBEFBE12FC7397B07817B03655374346796610E2F"
+        },
+        {
+          "view": "close",
+          "phase": 3,
+          "bounds": [
+            322,
+            19,
+            421,
+            390
+          ],
+          "beauty_sha256": "A66C682CF0876F16CE418E62FD0B816A3F03ACD2F4C5586B0443FF6283531A68"
+        },
+        {
+          "view": "close",
+          "phase": 4,
+          "bounds": [
+            296,
+            25,
+            420,
+            390
+          ],
+          "beauty_sha256": "90316A78D7431C7FDDE7B47DB1E51207F51065C56919B4B1BDBD2BE115068036"
+        },
+        {
+          "view": "close",
+          "phase": 5,
+          "bounds": [
+            214,
+            69,
+            419,
+            390
+          ],
+          "beauty_sha256": "D206D0C636E369646B71843612C518A360384E972CFB95552A84931531DB6054"
+        },
+        {
+          "view": "close",
+          "phase": 6,
+          "bounds": [
+            130,
+            191,
+            447,
+            390
+          ],
+          "beauty_sha256": "BFBA798AF673B47AAA74675109D6DD6F415438C47F1D641D0091F68E24434A2D"
+        },
+        {
+          "view": "close",
+          "phase": 7,
+          "bounds": [
+            121,
+            215,
+            449,
+            390
+          ],
+          "beauty_sha256": "9113B369287ACA84C8BE7E1108EE00A85E3111720E502D10D172D975C4359171"
+        },
+        {
+          "view": "close",
+          "phase": 8,
+          "bounds": [
+            111,
+            242,
+            453,
+            385
+          ],
+          "beauty_sha256": "8DED9B4ACE59DA51DF59F908A89A65E2DCB47E9783FB3CDE17FAB8E915B7D593"
+        },
+        {
+          "view": "close",
+          "phase": 9,
+          "bounds": [
+            101,
+            252,
+            458,
+            385
+          ],
+          "beauty_sha256": "1DA19CCD42E2BCBB47271DDECF405207B84D8B7A119BE035878B7B61E615DB66"
+        },
+        {
+          "view": "close",
+          "phase": 10,
+          "bounds": [
+            92,
+            260,
+            471,
+            382
+          ],
+          "beauty_sha256": "20EE915B4DD1D657D53F676AFA2DDBCE3B8F3E6263D239F45E1FAEEA08223483"
+        },
+        {
+          "view": "close",
+          "phase": 11,
+          "bounds": [
+            85,
+            275,
+            483,
+            380
+          ],
+          "beauty_sha256": "F41909A484917CFA8BBE0A092A437299C99946AA4EA254358F7289C1AC4013E6"
+        },
+        {
+          "view": "close",
+          "phase": 12,
+          "bounds": [
+            84,
+            296,
+            494,
+            387
+          ],
+          "beauty_sha256": "0E0428C80B202D1849590805994E5CB5444F2A5007621F52445B6E955E2A47FD"
+        },
+        {
+          "view": "close",
+          "phase": 13,
+          "bounds": [
+            84,
+            317,
+            506,
+            411
+          ],
+          "beauty_sha256": "37E1C0C0FAE1D6DF9CF8A5588C372E69E53C7E7E42B76A5C8562E4208188A4D9"
+        },
+        {
+          "view": "close",
+          "phase": 14,
+          "bounds": [
+            84,
+            318,
+            524,
+            414
+          ],
+          "beauty_sha256": "8F8999D090F4CCBC8872E4A2DB38AB99F064ADC8D7292BFF39F93838476AE10D"
+        },
+        {
+          "view": "close",
+          "phase": 15,
+          "bounds": [
+            84,
+            319,
+            536,
+            410
+          ],
+          "beauty_sha256": "76BF018D19740604B041E6896EA58B4D79F117545345EF7C02B171A724BDE4E0"
+        },
+        {
+          "view": "close",
+          "phase": 16,
+          "bounds": [
+            83,
+            320,
+            538,
+            408
+          ],
+          "beauty_sha256": "21D305683B43CFF0B3BB00D7156C9D452A94623E9A09863CEA1B4B3E49196027"
+        },
+        {
+          "view": "close",
+          "phase": 17,
+          "bounds": [
+            83,
+            319,
+            540,
+            419
+          ],
+          "beauty_sha256": "377C39A9B04C5D544EF4A6488611B5B79D283321ED90B57644462BE68BAC8760"
+        },
+        {
+          "view": "close",
+          "phase": 18,
+          "bounds": [
+            83,
+            316,
+            540,
+            424
+          ],
+          "beauty_sha256": "4DCE3AE5558CBC7CB67A4B43AF97495221141851135D65D6F3DAB4D4B31065E6"
+        },
+        {
+          "view": "close",
+          "phase": 19,
+          "bounds": [
+            83,
+            315,
+            539,
+            424
+          ],
+          "beauty_sha256": "0638E39657DA2FC208AB10A2A253E1F3CA17DE30A560DE0F741D93469FF37F97"
+        },
+        {
+          "view": "close",
+          "phase": 20,
+          "bounds": [
+            83,
+            314,
+            538,
+            422
+          ],
+          "beauty_sha256": "B689EE204F8AE6F028CD4448D4177181BF6FDAAD3D4653C851EFCA4FEC555ED9"
+        },
+        {
+          "view": "close",
+          "phase": 21,
+          "bounds": [
+            83,
+            315,
+            536,
+            409
+          ],
+          "beauty_sha256": "5672A8527C5EA936281A0344D21EF653517951DDB581E1DF7FFBF12FD2C68ECE"
+        },
+        {
+          "view": "close",
+          "phase": 22,
+          "bounds": [
+            83,
+            314,
+            538,
+            410
+          ],
+          "beauty_sha256": "223C6D5AB0930B8C020EBB95AECEEC6FB9BFCD7DB386CFAACE6C7581BB61385B"
+        },
+        {
+          "view": "close",
+          "phase": 23,
+          "bounds": [
+            83,
+            314,
+            536,
+            412
+          ],
+          "beauty_sha256": "2D64EFD01565D4D885B42597FC7DBCF72B66A0EC0236722ACD3CB63828100D6D"
+        },
+        {
+          "view": "close",
+          "phase": 24,
+          "bounds": [
+            83,
+            314,
+            539,
+            410
+          ],
+          "beauty_sha256": "13A68075C6027DDF11D0D38473631FD429A11C69BA6C6FC389C9452435412ABA"
+        }
+      ]
+    },
+    "back_arrow": {
+      "manifest": {
+        "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\death_physics_r1\\death_back_arrow_phases.json",
+        "views": {
+          "game": {
+            "facing": 2,
+            "location": [
+              -0.11210069060325623,
+              -4.737689018249512,
+              3.341296911239624
+            ],
+            "focus": [
+              -0.11210069060325623,
+              0.26231104135513306,
+              0.45429691672325134
+            ],
+            "ortho": 5.401703357696533
+          },
+          "close": {
+            "facing": 4,
+            "location": [
+              -0.5062535405158997,
+              -4.657270431518555,
+              2.6424317359924316
+            ],
+            "focus": [
+              -0.5062535405158997,
+              0.3427294194698334,
+              1.142431616783142
+            ],
+            "ortho": 5.250097274780273
+          }
+        },
+        "samples": 16,
+        "renderer": "Cycles/atlas settings",
+        "team_tint": "post-render atlas RGB multiplier",
+        "before": false,
+        "native": true,
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23
+        ]
+      },
+      "frames": [
+        {
+          "view": "game",
+          "phase": 1,
+          "bounds": [
+            252,
+            37,
+            336,
+            294
+          ],
+          "beauty_sha256": "E45B9A562DC30C53D53D5DFD728C91450EC70869FD316D5A4117583108B023A3"
+        },
+        {
+          "view": "game",
+          "phase": 2,
+          "bounds": [
+            250,
+            29,
+            332,
+            297
+          ],
+          "beauty_sha256": "3C0B347D828883FE0716B9B82C78711FDF867B3B979DE206C6E357BD9F7A3028"
+        },
+        {
+          "view": "game",
+          "phase": 3,
+          "bounds": [
+            247,
+            25,
+            333,
+            299
+          ],
+          "beauty_sha256": "52C38808B4BFEEEB60926828547FB24DDB8C26C910C012F5D4353C22E155F7FA"
+        },
+        {
+          "view": "game",
+          "phase": 4,
+          "bounds": [
+            246,
+            20,
+            337,
+            300
+          ],
+          "beauty_sha256": "95B50B747D9566455AD2EA70EF483B6042D790E42229F49F40A1E608DA9ADA36"
+        },
+        {
+          "view": "game",
+          "phase": 5,
+          "bounds": [
+            245,
+            20,
+            337,
+            300
+          ],
+          "beauty_sha256": "2EF686AF159911987CD57D63212072CBB0889CC9B8EEB79842B819863CA81E16"
+        },
+        {
+          "view": "game",
+          "phase": 6,
+          "bounds": [
+            245,
+            19,
+            338,
+            300
+          ],
+          "beauty_sha256": "62AA4490171ED308B8EB715D00C6E389CEBDD2CE56637DB83B53827F741B25D5"
+        },
+        {
+          "view": "game",
+          "phase": 7,
+          "bounds": [
+            245,
+            19,
+            337,
+            300
+          ],
+          "beauty_sha256": "58D44FD1E8E86024F7B81CE6408091A4CDAD19F7394491EF1DDA45A811158EA4"
+        },
+        {
+          "view": "game",
+          "phase": 8,
+          "bounds": [
+            243,
+            18,
+            342,
+            300
+          ],
+          "beauty_sha256": "825EDAC5E906A3B97DBC07F06D803D619CAD3A350B4D2689E9ABDD41D404EB57"
+        },
+        {
+          "view": "game",
+          "phase": 9,
+          "bounds": [
+            244,
+            16,
+            356,
+            300
+          ],
+          "beauty_sha256": "BF3EE9933D4F88B5442BD6201C3F55F3D29092F9E387C55A3FFB7EB6B419E986"
+        },
+        {
+          "view": "game",
+          "phase": 10,
+          "bounds": [
+            243,
+            15,
+            371,
+            300
+          ],
+          "beauty_sha256": "C80F232837E05397BFB47F96E3D28F8857A7798F32F4788225BA5F432588B018"
+        },
+        {
+          "view": "game",
+          "phase": 11,
+          "bounds": [
+            245,
+            15,
+            385,
+            300
+          ],
+          "beauty_sha256": "DF33EAD6B44A1387DD1A490F571EDEB7FA27B4F0300CD4F1C3248C146FAF69F2"
+        },
+        {
+          "view": "game",
+          "phase": 12,
+          "bounds": [
+            246,
+            15,
+            394,
+            300
+          ],
+          "beauty_sha256": "F95EF74BFD586EA0CF13A7232E77DF68552551EE3707C3714079AC1370F0ABDC"
+        },
+        {
+          "view": "game",
+          "phase": 13,
+          "bounds": [
+            247,
+            17,
+            397,
+            300
+          ],
+          "beauty_sha256": "2E9D1E51ED115B36CBA839DBCB562911C63ECF2887D72DA6CE58AF5AD2F1056A"
+        },
+        {
+          "view": "game",
+          "phase": 14,
+          "bounds": [
+            244,
+            21,
+            400,
+            300
+          ],
+          "beauty_sha256": "0323C83E6C748BC5A34C5737882FB3C467386206B7359D9E9DC2D6449611C6A0"
+        },
+        {
+          "view": "game",
+          "phase": 15,
+          "bounds": [
+            243,
+            28,
+            400,
+            300
+          ],
+          "beauty_sha256": "475C15A3AF7A8956CE42C3DAAB7690184A83DDEEA642D5A720C6D41D7FC7E5EA"
+        },
+        {
+          "view": "game",
+          "phase": 16,
+          "bounds": [
+            245,
+            39,
+            400,
+            300
+          ],
+          "beauty_sha256": "FC82872884A345F52D3C7711F0BB5E0497AAEC5DAAEB888D2E380622192B6ED9"
+        },
+        {
+          "view": "game",
+          "phase": 17,
+          "bounds": [
+            246,
+            57,
+            400,
+            300
+          ],
+          "beauty_sha256": "8DF43D8C945653A7626A7183AC337A6DF6EB6B52386F7C65CB85E0B737A55413"
+        },
+        {
+          "view": "game",
+          "phase": 18,
+          "bounds": [
+            247,
+            82,
+            408,
+            300
+          ],
+          "beauty_sha256": "CC0127D53ACCF6B9690F4058F8E4AA55648BF5EB48B91F02CBCD1BC67F581A52"
+        },
+        {
+          "view": "game",
+          "phase": 19,
+          "bounds": [
+            246,
+            115,
+            418,
+            290
+          ],
+          "beauty_sha256": "5314412FEFD5A8F33EB055766288731519361701CF924D3EB40D3DC7D2DD297C"
+        },
+        {
+          "view": "game",
+          "phase": 20,
+          "bounds": [
+            247,
+            134,
+            425,
+            283
+          ],
+          "beauty_sha256": "9CE84C3376E1B97F112FF0D57E477B4205E9DBACC1C0C9A54526F6754E9B94AF"
+        },
+        {
+          "view": "game",
+          "phase": 21,
+          "bounds": [
+            239,
+            134,
+            425,
+            283
+          ],
+          "beauty_sha256": "F9FB8421E8945BB93CF8DE4FCAE4BF187653B1819117810B5150850C0F12979F"
+        },
+        {
+          "view": "game",
+          "phase": 22,
+          "bounds": [
+            239,
+            134,
+            428,
+            288
+          ],
+          "beauty_sha256": "3677B2DC01454260219DBBC2FE96E4DAD13838A5D2F648A9F486E106DAABDE7E"
+        },
+        {
+          "view": "game",
+          "phase": 23,
+          "bounds": [
+            239,
+            134,
+            428,
+            288
+          ],
+          "beauty_sha256": "C8509508DA9C53B76A1E22896D2BECADE64D03329F6DE460D8D11FC24636F1F6"
+        },
+        {
+          "view": "game",
+          "phase": 24,
+          "bounds": [
+            239,
+            134,
+            428,
+            288
+          ],
+          "beauty_sha256": "A5F3D4FDAB2D890CFA129806DEBA1B4E4A57C275DD7AD9CD3E4324EF5C64A69E"
+        },
+        {
+          "view": "close",
+          "phase": 1,
+          "bounds": [
+            269,
+            54,
+            361,
+            359
+          ],
+          "beauty_sha256": "C474CCB1B5F74C750BE25D52803A3A6101953037B71500AB8AC64822DD7F37DB"
+        },
+        {
+          "view": "close",
+          "phase": 2,
+          "bounds": [
+            269,
+            60,
+            365,
+            359
+          ],
+          "beauty_sha256": "2C04EC41C72E6E00FA8E785E62FB57A98E4ABCE2A6F0D4D967B3BF1131E861F6"
+        },
+        {
+          "view": "close",
+          "phase": 3,
+          "bounds": [
+            269,
+            65,
+            369,
+            357
+          ],
+          "beauty_sha256": "F0A41786263DB8EF104584D57FE955BE5CF3B68CB0D04D1B56F09290D4E8B3D8"
+        },
+        {
+          "view": "close",
+          "phase": 4,
+          "bounds": [
+            278,
+            66,
+            376,
+            352
+          ],
+          "beauty_sha256": "32ED5BAD163651851A493643EFC686115F2A36083D3F04B1CFA3DC6CD5589F4B"
+        },
+        {
+          "view": "close",
+          "phase": 5,
+          "bounds": [
+            281,
+            66,
+            382,
+            350
+          ],
+          "beauty_sha256": "3921EA606EEDD1140A3ACF2D29574EF176CFE7D4A6150B98490BA6E1C17B5DBE"
+        },
+        {
+          "view": "close",
+          "phase": 6,
+          "bounds": [
+            281,
+            68,
+            382,
+            352
+          ],
+          "beauty_sha256": "B4021558970C4FDB020DB33126F126DAD849108B1A34EE2F950DDF30E06D4492"
+        },
+        {
+          "view": "close",
+          "phase": 7,
+          "bounds": [
+            281,
+            70,
+            382,
+            355
+          ],
+          "beauty_sha256": "B9D0EF2CD2245F8A01871220CEE777CDA3386E4F7DB94E869A0551361DF7AC30"
+        },
+        {
+          "view": "close",
+          "phase": 8,
+          "bounds": [
+            281,
+            74,
+            382,
+            355
+          ],
+          "beauty_sha256": "918D71630B707D9871E7B3BC79F4AC3B86C49E2613D6EC38EDE0800210A76787"
+        },
+        {
+          "view": "close",
+          "phase": 9,
+          "bounds": [
+            281,
+            79,
+            382,
+            350
+          ],
+          "beauty_sha256": "DA8A3AB084323423ACC4218950AC147B1220668230F543DFDBE55312FF71C88C"
+        },
+        {
+          "view": "close",
+          "phase": 10,
+          "bounds": [
+            281,
+            85,
+            384,
+            347
+          ],
+          "beauty_sha256": "61278453906025327A3AEC9B71E894AFB3A2320BB814963391ECC8232AFF52E8"
+        },
+        {
+          "view": "close",
+          "phase": 11,
+          "bounds": [
+            281,
+            93,
+            390,
+            352
+          ],
+          "beauty_sha256": "2A9CFDC0E2655C6141F9F8EA697BB8F8224C96B3F9DE62EA57BA1C446A9D1AD6"
+        },
+        {
+          "view": "close",
+          "phase": 12,
+          "bounds": [
+            281,
+            104,
+            404,
+            367
+          ],
+          "beauty_sha256": "08ECA9BEFB10A78888ED5A509CCCCD39ABE00B8BE70AD2AADEC0942961BAEEC1"
+        },
+        {
+          "view": "close",
+          "phase": 13,
+          "bounds": [
+            281,
+            117,
+            420,
+            378
+          ],
+          "beauty_sha256": "D5FE2F50617F63067BA01C33855CCE6B5DB197A4B29CD64A79C180A58F9FBA43"
+        },
+        {
+          "view": "close",
+          "phase": 14,
+          "bounds": [
+            281,
+            135,
+            437,
+            379
+          ],
+          "beauty_sha256": "DB2BBCF13AE9977679C38307B689581204B22A8E01FE1D05D27FA9B5725960C3"
+        },
+        {
+          "view": "close",
+          "phase": 15,
+          "bounds": [
+            281,
+            157,
+            456,
+            378
+          ],
+          "beauty_sha256": "772D1C3FF5DB978BD34CF48BF8DF48E5466580507CD03A12C5D12CD0ECCEC6C5"
+        },
+        {
+          "view": "close",
+          "phase": 16,
+          "bounds": [
+            281,
+            186,
+            476,
+            376
+          ],
+          "beauty_sha256": "E2633A2F7DDF6B4478485F45B7216D1449D4659655A9786CC52730FCF8233E39"
+        },
+        {
+          "view": "close",
+          "phase": 17,
+          "bounds": [
+            281,
+            220,
+            496,
+            376
+          ],
+          "beauty_sha256": "DA22378EEF2694168249AD450F9EAB5EF4F5BF28D3DA4AA80102DE6289596CAF"
+        },
+        {
+          "view": "close",
+          "phase": 18,
+          "bounds": [
+            282,
+            255,
+            515,
+            377
+          ],
+          "beauty_sha256": "540EDB9B97DA6C931BB5D7D477C17361A4BF0BE46CB16DAC122FDE5359DCF846"
+        },
+        {
+          "view": "close",
+          "phase": 19,
+          "bounds": [
+            282,
+            254,
+            532,
+            376
+          ],
+          "beauty_sha256": "C40819E428B21865849F71FCEB5C9AA468AE9C82C743050328B7A9B69839CD1B"
+        },
+        {
+          "view": "close",
+          "phase": 20,
+          "bounds": [
+            289,
+            253,
+            541,
+            373
+          ],
+          "beauty_sha256": "6E1772121150954F6C06531C0E10523EA2E5F5EF6C6B7E9C9497A7D88705B935"
+        },
+        {
+          "view": "close",
+          "phase": 21,
+          "bounds": [
+            303,
+            253,
+            542,
+            384
+          ],
+          "beauty_sha256": "E23F720B44DC2C2A001450D2DE5450FFED723B52FFF235E8FFE1B22B7B370A25"
+        },
+        {
+          "view": "close",
+          "phase": 22,
+          "bounds": [
+            301,
+            253,
+            541,
+            386
+          ],
+          "beauty_sha256": "40D441DB2B9A7BEBDA6B9A9F49B4D09EAEE30FBCE683F40F4BBB7C7832D14563"
+        },
+        {
+          "view": "close",
+          "phase": 23,
+          "bounds": [
+            301,
+            253,
+            541,
+            387
+          ],
+          "beauty_sha256": "CD0ED41A1ACF40722DCCCE1515A632CF3698C68D2B2CA3B4A7C87DB548C2D172"
+        },
+        {
+          "view": "close",
+          "phase": 24,
+          "bounds": [
+            302,
+            253,
+            541,
+            387
+          ],
+          "beauty_sha256": "0F4950219E65E997147118C9BF61DA84D6ECE88EAC61A7A3065AC31C66973CF0"
+        }
+      ]
+    }
+  },
+  "audit": {
+    "forward": {
+      "samples": 449,
+      "protected_meshes": 20,
+      "rest_bones": 65,
+      "protected_fingers": 40,
+      "scale_error": 0,
+      "finger_dot_error": 0,
+      "min_body_clearance_m": 0.0015891744252294303,
+      "min_prop_clearance_m": 0.0015241896787689911,
+      "max_knee_bend_deg": 153.86289279131185,
+      "max_elbow_bend_deg": 126.02295977206985,
+      "head_travel_from_start_m": 1.3078314642849194,
+      "settle_head_extent_m": 0.0018545177854959248,
+      "body_equipment_triangle_collision": "not certified; physics body/prop contact disabled and reviewed visually",
+      "anatomical_wrist_twist": "local proxy limits only; not anatomically calibrated certification",
+      "status": "candidate; author review required",
+      "max_knee_bend_frame": 24.0,
+      "max_elbow_bend_frame": 26.0,
+      "native_min_body_clearance_m": 0.0016883113849908114,
+      "native_min_prop_clearance_m": 0.002124643817627666
+    },
+    "back_arrow": {
+      "samples": 449,
+      "protected_meshes": 20,
+      "rest_bones": 65,
+      "protected_fingers": 40,
+      "scale_error": 0,
+      "finger_dot_error": 0,
+      "min_body_clearance_m": 0.0018182907216250897,
+      "min_prop_clearance_m": 0.0021647898823158283,
+      "max_knee_bend_deg": 152.5128239395888,
+      "max_elbow_bend_deg": 155.0615226887574,
+      "head_travel_from_start_m": 1.4381725551399576,
+      "settle_head_extent_m": 0.0003681396600892105,
+      "body_equipment_triangle_collision": "not certified; physics body/prop contact disabled and reviewed visually",
+      "anatomical_wrist_twist": "local proxy limits only; not anatomically calibrated certification",
+      "status": "candidate; author review required",
+      "max_knee_bend_frame": 19.0,
+      "max_elbow_bend_frame": 22.0,
+      "native_min_body_clearance_m": 0.0023220382127910853,
+      "native_min_prop_clearance_m": 0.0025881883343309396
+    }
+  }
+}
