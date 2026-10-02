@@ -559,6 +559,11 @@ namespace ByzantinePreview
                 hoplites.TryReadTravel(binding.UnitId, binding.Global, out sample);
             if (binding.Travel.TrySlot(native, travel, sample, out slot, out bool run))
             { kind = run ? 1 : 0; return true; }
+            if (hopliteAppearances?.ForGlobal(binding.Global).Attack != null &&
+                hoplites.TryReadAttack(binding.UnitId, binding.Global, out int state, out int attackVariant,
+                    out int attackCounter, out int substep) &&
+                HopliteAttackSequence.TrySlot(native, state, attackVariant, attackCounter, substep, out slot))
+            { kind = 3; return true; }
             if (hoplites.TryReadMelee(binding.UnitId, binding.Global, out int variant, out int counter) &&
                 HopliteMeleeSequence.TrySlot(native, variant, counter, out slot))
             { kind = 2; return true; }
@@ -867,7 +872,7 @@ namespace ByzantinePreview
                     moving.PlaybackActive = false; moving.PreviewingRun = false;
                     if (TryHoplitePlayback(moving, out int playbackSlot, out int kind))
                     {
-                        FileArt track = kind == 1 ? runTrack : art;
+                        FileArt track = kind == 3 ? appearance?.Attack : kind == 1 ? runTrack : art;
                         FrameArt playback = track?.Normal[playbackSlot];
                         if (kind == 0 && alternateFrame && track?.Alternate[playbackSlot] != null)
                             playback = track.Alternate[playbackSlot];

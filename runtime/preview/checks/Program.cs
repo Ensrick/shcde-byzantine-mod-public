@@ -58,6 +58,7 @@ internal static class Program
 
         CheckHopliteIdentities();
         CheckHopliteAppearanceAndRun();
+        HopliteAttackChecks.Check(Report);
         CheckBorderRiderIdentities();
         CheckBorderRiderSlots();
         CheckEditorGhostFrame();
@@ -819,6 +820,8 @@ internal static class Program
                 if (privateLadder) file = PreviewCatalog.HopliteLadderFile;
                 bool privateRun = unit.Name == "Hoplite" && Path.GetFileName(fileDir) == "body_pikeman_run";
                 if (privateRun) file = new CarrierFile("body_pikeman_run", "GM_BODY_PIKEMAN", 40, 127);
+                bool privateAttack = unit.Name == "Hoplite" && Path.GetFileName(fileDir) == "body_pikeman_attack";
+                if (privateAttack) file = new CarrierFile("body_pikeman_attack", "GM_BODY_PIKEMAN", 40, HopliteAttackSequence.TotalSlots - 1);
                 if (file == null) { Fail($"{unit.Name}: asset folder for a file the unit does not use: {fileDir}"); continue; }
                 folders++;
                 try
@@ -833,7 +836,7 @@ internal static class Program
                         sizes.Add((w, h));
                     }
                     List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(fileDir, "frames.tsv")), sizes, file.MaxSlot);
-                    if (!privateAlert && !privateRest && !privateDig && !privateLadder && !privateRun &&
+                    if (!privateAlert && !privateRest && !privateDig && !privateLadder && !privateRun && !privateAttack &&
                         EditorGhostFrame.TryIdleSlot(unit.Name, file.Gm, out int ghostSlot))
                         Report(frames.Any(f => f.Slot == ghostSlot && !f.Alternate),
                             $"{unit.Name}/{file.Name}: editor ghost idle slot {ghostSlot} exists in private art");
@@ -852,6 +855,8 @@ internal static class Program
                             "Hoplite private ladder atlas has exactly 96 normal frames and no alternates");
                     if (privateRun) Report(HopliteRunSequence.IsCompleteAtlas(frames),
                         "Hoplite private run atlas has exactly 128 normal frames and no alternates");
+                    if (privateAttack) Report(HopliteAttackSequence.IsCompleteAtlas(frames),
+                        "Hoplite private attack atlas has exactly 2304 normal frames and no alternates");
                     if (unit.Name == "Lord")
                         Report(LordAppearanceData.IsCompleteAtlas(
                             frames.Select(f => (f.Slot, f.Alternate))),
@@ -890,6 +895,7 @@ internal static class Program
                 h.Equals(x.Value, StringComparison.OrdinalIgnoreCase)), "Hoplite complete asset inventory matches SHA-256");
             Console.WriteLine("Hoplite assets SHA256: " + Sha(Path.Combine(unitDir, "assets.sha256")));
             string[] names = { "body_pikeman", "body_pikeman_alert", "body_pikeman_rest", "body_pikeman_dig", "body_pikeman_run", "body_pikeman_ladder" };
+            if (Directory.Exists(Path.Combine(root, expected[0], "body_pikeman_attack"))) names = names.Append("body_pikeman_attack").ToArray();
             foreach (string appearance in expected)
             {
                 string folder = Path.Combine(root, appearance);
@@ -911,7 +917,7 @@ internal static class Program
                         hashes &= Sha(colour).Equals(page.GetProperty("sha256").GetString(), StringComparison.OrdinalIgnoreCase) &&
                             Sha(mask).Equals(page.GetProperty("maskSha256").GetString(), StringComparison.OrdinalIgnoreCase);
                     }
-                    int max = name == "body_pikeman" ? 1177 : name.EndsWith("alert") ? 239 : name.EndsWith("rest") ? 255 : name.EndsWith("dig") ? 119 : name.EndsWith("run") ? 127 : 95;
+                    int max = name == "body_pikeman" ? 1177 : name.EndsWith("alert") ? 239 : name.EndsWith("rest") ? 255 : name.EndsWith("dig") ? 119 : name.EndsWith("run") ? 127 : name.EndsWith("attack") ? HopliteAttackSequence.TotalSlots - 1 : 95;
                     List<FrameEntry> frames = FrameTable.Parse(File.ReadAllText(Path.Combine(track, "frames.tsv")), sizes, max);
                     bool complete = name == "body_pikeman" ? frames.Count == 1270 &&
                         frames.Select(f => (f.Slot, f.Alternate)).Distinct().Count() == 1270 &&
@@ -920,6 +926,7 @@ internal static class Program
                         : name.EndsWith("rest") ? HopliteRestSequence.IsCompleteAtlas(frames)
                         : name.EndsWith("dig") ? HopliteDigSequence.IsCompleteAtlas(frames)
                         : name.EndsWith("run") ? HopliteRunSequence.IsCompleteAtlas(frames)
+                        : name.EndsWith("attack") ? HopliteAttackSequence.IsCompleteAtlas(frames)
                         : HopliteLadderSequence.IsCompleteAtlas(frames);
                     Report(hashes && complete, "Hoplite/" + appearance + "/" + name + ": complete slots and verified assets");
                     if (appearance == "plain_clean")

@@ -10,6 +10,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="HopliteAttackChecks.cs" />
+    <Compile Include="..\src\HopliteAttackSequence.cs" Link="HopliteAttackSequence.cs" />
     <Compile Include="BorderRiderVoiceChecks.cs" />
     <Compile Include="..\src\BorderRiderVoiceNames.cs" Link="BorderRiderVoiceNames.cs" />
     <Compile Include="..\src\BorderRiderVoicePack.cs" Link="BorderRiderVoicePack.cs" />

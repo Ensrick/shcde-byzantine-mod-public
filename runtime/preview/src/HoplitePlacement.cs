@@ -208,6 +208,32 @@ namespace ByzantinePreview
             }
         }
 
+        internal unsafe bool TryReadAttack(int unitId, int expectedGlobal, out int state,
+            out int variant, out int counter, out int substep)
+        {
+            state = variant = counter = substep = -1;
+            if (unitId <= 0 || expectedGlobal <= 0) return false;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)expectedGlobal || unit->r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN ||
+                    unit->r_AliveState != AliveState.IsAlive || !identities.Contains(expectedGlobal)) return false;
+                state = (int)unit->r_AIState;
+                if (state != 106 && state != 107) return false;
+                int delay = *(int*)((byte*)unit + 0x40);
+                if (delay != (state == 106 ? 2 : 3)) return false;
+                variant = *(int*)((byte*)unit + 0x37C);
+                counter = (int)unit->r_AnimationTimer;
+                // Last/current native clock. Counter advancement resets last to current.
+                // Reading their difference supplies the two intermediate poses per melee entry.
+                uint current = *(uint*)((byte*)unit + 0x3C), last = *(uint*)((byte*)unit + 0x38);
+                uint difference = unchecked(current - last);
+                if (difference > (uint)delay) return false;
+                substep = (int)difference;
+                return true;
+            }
+        }
+
         internal unsafe void Install()
         {
             if (saveRegistered) throw new InvalidOperationException("Hoplite placement is already installed.");
