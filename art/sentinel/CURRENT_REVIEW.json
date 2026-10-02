@@ -1,7 +1,7 @@
 {
   "date": "2026-10-02",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend",
+  "current_candidate": "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
   "current_candidate_note": "Only diamond ring revised; all other current shield designs accepted",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
@@ -10,19 +10,19 @@
     "shield_patterns_r12/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R12.blend",
     "shield_patterns_r12/four_discs_cross/Sentinel_four_discs_cross_R12.blend",
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
-    "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend"
+    "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Make diamonds substantially larger and longer; move ring inward from rim",
+  "request": "Reduce diamond size slightly; retain shape and placement",
   "changed_actions": [],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "shield_patterns_r14/out/red_comparison.png",
-  "blue_preview": "shield_patterns_r14/out/red_blue_close.png",
-  "side_preview": "shield_patterns_r14/diamond_ring/out/red_side.png",
-  "whole_figure": "shield_patterns_r14/diamond_ring/out/red_full.png",
+  "preview": "shield_patterns_r15/out/red_comparison.png",
+  "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
+  "side_preview": "shield_patterns_r15/diamond_ring/out/red_side.png",
+  "whole_figure": "shield_patterns_r15/diamond_ring/out/red_full.png",
   "arm_diagnostic": "source_idle_r6/out/unobstructed_arm.png",
   "motion_reviews": [],
-  "status": "six_patterns_approved_larger_inward_diamond_revision_pending",
-  "shield_fit": "Accepted R10 geometry/gear and six approved non-diamond patterns unchanged. Only diamond paint layout revised; 178 faces. R14 twelve larger/longer rhombuses moved inward, static red/blue and saved-scene preservation checked; appearance pending review.",
+  "status": "six_patterns_approved_slightly_smaller_diamond_revision_pending",
+  "shield_fit": "Accepted R10 geometry/gear and six approved non-diamond patterns unchanged. Only diamond paint layout revised; 178 faces. R15 twelve rhombuses reduced 10% with ring position retained, static red/blue and saved-scene preservation checked; appearance pending review.",
   "pattern_selection": {
     "chosen": [
       "chi_rho",
@@ -46,7 +46,7 @@
     "pending_current_numbers": [
       7
     ],
-    "registry": "shield_patterns_r14/manifest.json"
+    "registry": "shield_patterns_r15/manifest.json"
   },
   "shield_options": [
     "round_shield_r7/Sentinel_Curved_Back_Shield_R7.blend",
@@ -54,11 +54,11 @@
   ],
   "shield_author_feedback": {
     "date": "2026-10-02",
-    "candidate": "shield_patterns_r13/diamond_ring/Sentinel_diamond_ring_R13.blend",
-    "candidate_sha256": "d2aa751cfa60b6414a10e5fa6d2770a5e60601f221fcf54e7e1f71ea40b0470d",
+    "candidate": "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend",
+    "candidate_sha256": "81ecc7519fb470c8bea441e6fb067de64e9ad0b6bf9148c4115a454dd1ef0203",
     "scope": "Diamond paint count/layout/proportions",
-    "words": "The diamonds are too small, too close to the rim, and too fshort",
-    "status": "Rejected appearance; replaced by R14 pending visual review. Geometry preservation passes did not establish appearance approval."
+    "words": "Slirhglty too big",
+    "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
   "rejected": {
     "candidate": "stance_r1/Sentinel_Carry_R1.blend",
@@ -81,13 +81,13 @@
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
-  "before_after": "shield_patterns_r14/out/red_comparison.png",
+  "before_after": "shield_patterns_r15/out/red_comparison.png",
   "rejected_diamond_layout": {
     "date": "2026-10-02",
-    "candidate": "shield_patterns_r13/diamond_ring/Sentinel_diamond_ring_R13.blend",
-    "candidate_sha256": "d2aa751cfa60b6414a10e5fa6d2770a5e60601f221fcf54e7e1f71ea40b0470d",
+    "candidate": "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend",
+    "candidate_sha256": "81ecc7519fb470c8bea441e6fb067de64e9ad0b6bf9148c4115a454dd1ef0203",
     "scope": "Diamond paint count/layout/proportions",
-    "words": "The diamonds are too small, too close to the rim, and too fshort",
-    "status": "Rejected appearance; replaced by R14 pending visual review. Geometry preservation passes did not establish appearance approval."
+    "words": "Slirhglty too big",
+    "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   }
 }

@@ -1,0 +1,5 @@
+- Each of the twelve diamonds reduced 10% in length and width.
+- Ring position, radial orientation, aspect ratio and pale gold retained.
+- Other six designs and shield/body geometry, UVs, rig/actions/pose protected.
+- Red/blue static close/full/side/three-quarter and game-size proofs; preservation audit.
+- R14 size revision requested; R15 pending review, no sprites/runtime/motion changes.
