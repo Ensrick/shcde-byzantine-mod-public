@@ -1,0 +1,132 @@
+{
+  "schema": "hoplite_final_inputs/1",
+  "accepted_commit": "203a22526f458e43fa5cc825cef1d6041187b266",
+  "author": "That looks right, get it in-game",
+  "patterns": {
+    "plain": {
+      "scene": "art/hoplite/buckle_metal_candidate/hoplite_buckle_metal.blend",
+      "sha256": "f17d6e84b4ca11e3836cd70d8b1ed469cd8e38ccb559bc8d7493b867cc3be132"
+    },
+    "chi_rho": {
+      "scene": "art/hoplite/shield_icon_candidate/round2/hoplite_chi_rho.blend",
+      "sha256": "26856ef2d967f4bb57a3f411cd311978e32e282219c7f4a211edd5ff44285c1f"
+    },
+    "flower_border": {
+      "scene": "art/hoplite/shield_icon_candidate/patterns_round1/flower_border/hoplite_flower_border.blend",
+      "sha256": "f251fad83abc02e5a8aa09ec4497c2adaae8ce8528f98a87f8ae2bf79e4dd7fd"
+    },
+    "crescent_star": {
+      "scene": "art/hoplite/shield_icon_candidate/patterns_round1/crescent_star/hoplite_crescent_star.blend",
+      "sha256": "a364b451e976e2a5712bfb68c0940ae43f46240f8be61e89d8dadc8d16a0a08b"
+    },
+    "tetragrammatic_cross": {
+      "scene": "art/hoplite/shield_icon_candidate/patterns_round3/tetragrammatic_cross/hoplite_tetragrammatic_cross.blend",
+      "sha256": "5b8087449aca4849db9c7d59b884a0e7ebaa2cc40b48ab463ccd033bd1e45b89"
+    },
+    "four_discs_cross": {
+      "scene": "art/hoplite/shield_icon_candidate/patterns_round3/four_discs_cross/hoplite_four_discs_cross.blend",
+      "sha256": "c955353d9fbc2f2da302b0961cc42f833a94d7aae36bc8cf68292a665a2ae650"
+    },
+    "scalloped_star": {
+      "scene": "art/hoplite/shield_icon_candidate/star_pattern_round2/scalloped_star/hoplite_scalloped_star.blend",
+      "sha256": "63f62023498bcf14e06b6298a23d0e5073ba20ee689bcd1d55f003469e697042"
+    }
+  },
+  "beards": [
+    "clean",
+    "black"
+  ],
+  "inputs": {
+    "art/hoplite/medieval_guard_candidate/round3/walk.json": "8eb51b12bb55127269c1b37c4f7aa70d3965502cf1d1a0c380fdc1c020aa0321",
+    "art/hoplite/actions/b3/alert.json": "0178bf04605f1a447660639742fe14b8c87ebedbb65ede50c3294c427237c722",
+    "art/hoplite/medieval_guard_candidate/round3/rest.json": "129a48ceefe4fc02608763a38cc481a5a426f34d2626caf6bf2f550f672babd1",
+    "art/hoplite/actions/b3/celebrate.json": "be09ab938b149ecda8f163d60ebc72bd935a6ba58bda1d9bd1545f6b2145b32c",
+    "art/hoplite/actions/b4_dig/dig.json": "b48c8ec170fdc018790a4616a3b64216f6e61759a81a7b67c1f27daa746d08a9",
+    "art/hoplite/actions/b4_melee/melee.json": "a4fc3212992e2c83a80fecec5417d2209593552c7e66cc50d7cddd58ae26ce1a",
+    "art/hoplite/actions/b4_melee/melee_up.json": "442013afaf80fa2db05e5bc24d7e4ac2df085dd63e85561f8976f9c7dd453aba",
+    "art/hoplite/actions/b4_melee/melee_down.json": "ec1886de4b89cd93fff718cb22f7c3a78b2554ece7b9f0a6381a8534fc432eed",
+    "art/hoplite/actions/b3/death_back.json": "ece5ed288585db0270857ae8e1ea43bbfccb2d6408301fbef1bd3f948221c54d",
+    "art/hoplite/actions/b4_arrow/death_back_arrow.json": "52fcc7be5756fea98575892763d2163d75d1afc04096ce38188dc051829db9cd",
+    "art/hoplite/actions/b3/death_forward.json": "1a0042616e8325a920a0ae3c0ec02576451443bdfb345cec3c05fdf4b1331be1",
+    "art/hoplite/actions/b4/alert.json": "39b09eb90c9f4b54369d684a5879bef4b83c82d210b1b96d462ea5bf2190895c",
+    "art/hoplite/medieval_guard_candidate/round3/run.json": "fd0e705b303c5894805e28c3ecdad5a57de8b33b51e34a46fb7222ee28bae030",
+    "art/hoplite/actions/ladder_candidate/round2/climb.json": "fc258871d947423245d60f657287e907b7c8f07e8500915bf1e31b779948fb80",
+    "art/hoplite/gear/beard_variant.py": "7eb42c05c5c2a8fa17118081f364af47e95a1b0796601c3ba70742b18b2d6e0a",
+    "art/hoplite/gear/compose_helmet_review.py": "e6e09a36a4111caa2e14d03d443001fa1aefb1ef471a5595aa2d5af6440e7bc3",
+    "art/hoplite/gear/helmet_metal.py": "f53dab6056652dd2263ed0edd342f5913068fc359a140bdb7590a02b26e06a01",
+    "art/hoplite/gear/review_helmet_metal.py": "2da45e79b29b0c18404d4acf41ba126b4b083559261a9142a1beda939ef520ee",
+    "art/hoplite/gear/sleeve_colour.py": "6af0052c6e8824987f1106cc89a033ad8540b9a7ed336c556fa51ce4d5e91444",
+    "art/hoplite/sprites/carrier.py": "43ab6afa5bcfeadd68ed22cdb87aa757a291c155f6f3a7c541f79092919e988a",
+    "art/hoplite/sprites/finish_sprites.py": "6b78483f57a5dd2406aa04cde0e8829b398d9b9db508df9262296daf9fbe084d",
+    "art/hoplite/sprites/pack_sprites.py": "31010b1ba80a0689da89cb4c8dfd9d4c18c953cbcfb1c6b6d08e42035046fb00",
+    "art/hoplite/sprites/render_sprites.py": "51d45f16ba195982ccfbd5607c2f599cbe12cf5da06223c4889a4169ab1c96a8",
+    "art/hoplite/sprites/review_sprites.py": "0083540b94f4d7e0197e7e9b15c41cb4eba8c6eaa8e30dfd39e717a4138ab8be",
+    "art/hoplite/actions/assemble_b1.py": "97a95770715837d63a6ec771ad70be4feb0567e5b5fcdea427d5aaf32c3a6b67",
+    "art/hoplite/actions/assemble_b2.py": "12e97e13d3c3b84db32d70cfc65ebbedaf748e28a67b34a3b4cfc2dca69013c4",
+    "art/hoplite/actions/b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art/hoplite/actions/b1_sheet.py": "27ef870dd1b1ea4da94b5e25d044058ea1703f4d5a32d506a4d5430786e412a6",
+    "art/hoplite/actions/b2_celebrate.py": "8d865ee191d81f8da533ae5d7daafe398a3145426cb76ad56227cf1f7c2add8d",
+    "art/hoplite/actions/b2_common.py": "b1fee99b02aab1607087fac526e34137e31a9e52482cea1bfb13d3736f947fdf",
+    "art/hoplite/actions/b2_death.py": "6e9abcd8199620ade92ea828e2326e676c7babee965978d2fb6b8716b8aaf8a6",
+    "art/hoplite/actions/b2_dig.py": "b9f87211e57df261cf961352104f8f957107ac86566c2b652324a343af5eae90",
+    "art/hoplite/actions/b2_idle.py": "041053697cc2ee1a1b1563ac4eb3d600f3e58ba6b5507fdf63ae77b6129811ec",
+    "art/hoplite/actions/b2_melee.py": "0a7c4486c4631dbfb91e8ed86c4c91fabcaa7b9d425d63c0b259d0d972f2a058",
+    "art/hoplite/actions/b2_sit.py": "00149cddb9f0fd1b3b511cf4d6a3af154a78d9a6d0ee662764a02983db8288a2",
+    "art/hoplite/actions/b2_walk.py": "e574d365c01ad63ac555aa9e0ddcc36cff800448bc9824b92d0fd599e1315f7e",
+    "art/hoplite/actions/b3_alert.py": "a1fd7567c28d99f1ee8d7e9a7af80546c187831bc83da11314a61a216562329b",
+    "art/hoplite/actions/b3_celebrate.py": "320c8a76d07d8cc07fb335e611eb7c5c744d953065ff69ab4ace6f8e74ed79e2",
+    "art/hoplite/actions/b3_common.py": "96a14e53c2cb83300bb2c3254a6f4321cdf96815903684edac306777f2d50b15",
+    "art/hoplite/actions/b3_death.py": "2c952607444d67c62f0696222cba0da1540a2460eb33b48b0a39516fd9f49807",
+    "art/hoplite/actions/b3_dig.py": "4ba5a0fa11a751419c6b99e40c71434aed7e53ea32e4f79b228599b1435ce215",
+    "art/hoplite/actions/b3_grip_pinky.py": "6bd6feef85f2f94647cb17a029e03ed80aeaa50ab6ca7d489c3727c2ddf62cc1",
+    "art/hoplite/actions/b3_idle.py": "ec20c8d871f8eb46cd8f7f66335889f224bec561ea740ea7481afe6347e2cfc9",
+    "art/hoplite/actions/b3_jog.py": "d313427a56ba435bdf2a6fc9743e9b4c29808e5d594972f3415dae0c1e33f4ba",
+    "art/hoplite/actions/b3_melee.py": "45096de79f95820ba83b01368f90e0e9d403ad623df0d98a7ab3e3d1c5ebfe2e",
+    "art/hoplite/actions/b3_rest.py": "e894f6741aff91488dc1525a163b4523184512eb7984dff1ab08862a84e04d35",
+    "art/hoplite/actions/b3_walk.py": "ffaacc4b785f42144b54a9c78b61a857d54f607af53fedddb9a2e2ba78e3ef8b",
+    "art/hoplite/actions/b4_alert.py": "922f707bf9ccbc3f9a7659abcdcc4e986e930d7282502a9d47c3502d53e8dc15",
+    "art/hoplite/actions/b4_alert_facings_sheet.py": "5a086e2e94e8c35bfe6f032721d0421a4cdeb5312ac4f821f16a8f5d368f19cb",
+    "art/hoplite/actions/b4_arrow_death.py": "5cf7461d09233acd8c4a8d976945956d39aba46040ca2f35fbc488732d2eda52",
+    "art/hoplite/actions/b4_dig.py": "23f62cfaf80b937390eceb19fd3e63c4f095e77b01150956b0a3c3a2ff6c96d6",
+    "art/hoplite/actions/b4_dig_impl.py": "fde80339cbe0f4260cb1c83dffd4727ac894f054af8bcf699ac789232b0f1c76",
+    "art/hoplite/actions/b4_ladder_climb.py": "f8761e7a94420e5386740757decf314cd875ae2ab0ee1879c1b36dcea1338a0e",
+    "art/hoplite/actions/b4_melee_reach.py": "9f2733aef553c9e40e4d18ba84f7cfa052f6c9049535408ac82c5291ce0aa160",
+    "art/hoplite/actions/b4_rest_shield.py": "5b7e6eb7bb8229ad1f2a6615b20f7625fd7f2ce183f8c379dc31113d857c55f6",
+    "art/hoplite/actions/b4_rest_shield_sheet.py": "145210fcccb4f5312a0e155b792e36fb593a9bd5dfdcfa2e84c8974fd5893e0b",
+    "art/hoplite/actions/build_celebrate.py": "c260f8f9843720d549065f1a6f4220fbedce5afa0b0ff134f6380f74be84a3cb",
+    "art/hoplite/actions/build_death_back.py": "2ba1ce432c85f36efe32c620c87c5956846549d9fb23706160f0e279ee3bfb14",
+    "art/hoplite/actions/build_death_forward.py": "939c5e7e05bc46e5a3abb7ab0df398ed84ef03b1f53a39a03ebe5dc71a9adeef",
+    "art/hoplite/actions/build_dig.py": "c796f78214aa95421922d22c994ace404a96d36474c375bd742484f71f48c464",
+    "art/hoplite/actions/build_idle.py": "71b36aeac91fe97716a00e76a002e1170f51ace8b6561099eea299e4179a4749",
+    "art/hoplite/actions/build_melee.py": "f58a4f69212e5f97dd25ee097d49def762ebe78198af6da1a5043fc0b9b4f348",
+    "art/hoplite/actions/build_sit.py": "2d00144aecef4979f14af11758c695ac3c4b88864ed2ce4ea349a3da882ec69a",
+    "art/hoplite/actions/build_walk.py": "b546e1e353a0560eb0c59182fa359419652ca28608d64386f023a9aeeb5c8527",
+    "art/hoplite/actions/retarget_b1.py": "b22d21ea3ac0e1e0b6104c51ca75603aa647fb530410165b391d90b6f9b95e1e",
+    "art/hoplite/actions/validate_b2_assembly.py": "90ee2930be16f9cbbbb56c5752ee9f4c4c485f4e66434e0dcf8b8c1767e2ec2a",
+    "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009.png": "974368d4830b876fc027340d06f32049a2de5c7814396e67909cbdf36d6edf4d",
+    "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_Color.png": "de0bfe65264422cc2e48545e747110d715bbf7d767aa443b9f9ffe333fcba888",
+    "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_Displacement.png": "6b9360f731adcb5ed1af1fa70c897b8a3cc5e02e703eb7e104467f5f21c96afc",
+    "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_Metalness.png": "6313f8f290d05bf041e38f1b2553c93323a5679afb3356794655d7f8806bab50",
+    "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_NormalDX.png": "1c007ae655e5c877ba2f92e0fe62eace193f46a56f3f6054cab25cb4bef86df4",
+    "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_NormalGL.png": "faa2530947b54f2bb0c2b5bfc654e2c075f4bd7ca2d603640cb2188f5d8668e5",
+    "art/hoplite/gear/_source/metal/Metal009_1K-PNG/Metal009_1K-PNG_Roughness.png": "d3307a704f1708d6643c263983469827ea13818ba366083c4e93a1cec27c7317",
+    "runtime/preview/tools/render_hoplite_b3.py": "0d41a227d42be43b2e79d77e0b231f279394ec46f4e26b016c3094b712b864ab",
+    "art/hoplite/actions/b3/melee.json": "85e35cdd7c4512739d13c7a7b695bebd4d80968f397bc7252a5fb3549be95ab9",
+    "art/hoplite/actions/b3/melee_up.json": "af0d0b8d6d855aad17b86d9785e754a2ba0caa1f334dd11908a9b6bc7cf60f4f",
+    "art/hoplite/actions/b3/melee_down.json": "878a682b9895211e84d095bbfb0458e0aa9d05cdbf3c9753dc6126ae19fbe6c1",
+    "art/hoplite/shield_icon_candidate/round2/decal.py": "0604500d7556fa27ac2078881373d220c6a3ca8fcb87123457b6091a2e757ee7",
+    "art/hoplite/shield_icon_candidate/patterns_round1/decal.py": "e9840512bb4659dab67667ea7d0e2e3c34f7764434c7453b64d424d5ea0e3db1",
+    "art/hoplite/gear/helmet_metal.json": "fbf00a3f593814485f81dc564012618bb16841eec12eb2f247b15c09f5060925",
+    "art/hoplite/game_ready_r1/render.py": "370fbd80008630db64cae0b965b614b90a9e66507ab11fd2fab9ec1542d2229b",
+    "art/hoplite/game_ready_ladder_r3/render.py": "be9b8c0d90ae0d113d7ecfb0486c0ad8dc3e9667232cf6958b845f5522113223",
+    "art/hoplite/actions/ladder_candidate/round3/render_review.py": "65a0b278e271caa4722f967edb8c480c90d1c1500a044e1583f3950267a1d383"
+  },
+  "tracks": {
+    "body_pikeman_ladder": 96
+  },
+  "status": "Approved R3 climb frozen for art-only export",
+  "melee_recipe": "B3 poses with B4 at phase 4 only, preserving the approved installed composition; full B4 export audit trial superseded.",
+  "approval_commit": "89affac",
+  "cross_revision": "Requested R3 layout; actual rendered preview delivered, then export continued per author instruction.",
+  "accepted_review_commit": "7ce88fd"
+}

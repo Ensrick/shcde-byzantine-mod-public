@@ -102,10 +102,12 @@ internal static unsafe class Program
                     Marshal.WriteByte(module + 0x4DDD350, (byte)(direction == 0 ? 75 : 0));
                     unit->r_SpriteAnimationGroup = 1;
                     unit->N000000FE = 16;
+                    int initialScreenOffset = 0;
                     for (int tick = 0; tick < 96; tick++)
                     {
                         int previousImage = (int)unit->r_AnimationFrame;
                         Shared(route, manager, 1);
+                        if (tick == 0) initialScreenOffset = Marshal.ReadInt32((IntPtr)unit, 0x58);
                         int image = (int)unit->r_AnimationFrame;
                         RequireSlot(route, image, slots);
                         if (previousImage > 0 &&
@@ -115,6 +117,10 @@ internal static unsafe class Program
                     }
                     Require(unit->r_HeightElevation == (direction == 0 ? 15 : 60) && unit->rung == 1,
                         "native rung movement " + (direction == 0 ? "ascends" : "descends") + ", facing " + facing);
+                    int[] nativeOffsetSteps = { 2, 3, 2, 0, -2, -3, -2, 0 };
+                    int actualOffset = Marshal.ReadInt32((IntPtr)unit, 0x58) - initialScreenOffset;
+                    Require(actualOffset == nativeOffsetSteps[facing] * (direction == 0 ? 1 : -1),
+                        "native horizontal rung offset " + (direction == 0 ? "ascent" : "descent") + ", facing " + facing);
                 }
                 Require(slots.Count == 96, "real shared ladder code reaches every private phase/facing slot");
                 Require(route.TryPrivateSlot(1, 101, 1, out int standingRequest) &&

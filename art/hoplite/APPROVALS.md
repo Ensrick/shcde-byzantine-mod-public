@@ -190,3 +190,22 @@ separately, with the new voice bank and all appearance variants preserved.
 Native tests pass the complete five-rung exit and delayed phase requests for
 ascent/descent in all eight directions. Post-fix game flicker, exact native
 ladder projection/height matching and the revised art install remain pending.
+
+### Angled climb approved and installed — 2026-10-02
+
+Author: "That looks right, get it in-game". Round 3 from commit `7ce88fd` is
+APPROVED: 30 degrees from vertical with ascent within each cycle. This authorizes
+the sprite export and installation. All previous look and animation approvals
+remain in effect.
+
+Installed `game_ready_ladder_r3`: 1,344 new climb frames across fourteen shield/
+beard appearances, plus the default plain copy. Original local poses are
+preserved. Packed pivots match the native rung's 30-pixel vertical movement and
+facing-dependent horizontal movement at the existing 0.9 display scale.
+
+All sixteen native ascent/descent offset cases, the full 29,540-frame / 84-track
+decoded package check and runtime PreviewChecks pass. The installation changes
+61 art/inventory files and preserves the current runtime continuity correction,
+audio, configuration, other animations and other units. LadderMode is Enabled.
+The game was not launched; exact alignment and playback on a live ladder remain
+for the author's playtest. Receipt: `game_ready_ladder_r3/installation.json`.

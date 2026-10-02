@@ -205,3 +205,20 @@ Receipt: `hoplite_ladder_continuity_fix.json`. Revised 3D art is pending author
 review at `art/hoplite/review/ladder_lean_r3_2026-10-02/`; it is not installed.
 No game was launched during this correction. Post-fix live flicker, projection,
 ladder destruction and interruptions are not yet verified.
+
+## Approved R3 art installed — 2026-10-02
+
+Author approved the angled review and requested installation. The isolated
+`art/hoplite/game_ready_ladder_r3` export is now installed across fourteen
+appearances and the default copy. The native projection audit found that
+`GameUnit+0x58` is the horizontal offset, not vertical height. The managed map
+bridge maps the 15-unit rung height to 30 screen pixels and the offset to twice
+its value in pixels. Packed pivots spread this translation through each cycle
+at the existing 0.9 scale while preserving the reviewed pixels and local poses.
+
+The native fixture now asserts horizontal rung steps in ascent/descent for all
+eight facings. Native checks, the complete decoded package and PreviewChecks
+pass. The install preserves the current DLL and its previous continuity fix;
+no new runtime binary was needed. LadderMode remains Enabled. Installation
+receipt: `art/hoplite/game_ready_ladder_r3/installation.json`. Exact live ladder
+alignment and playback are still unverified; the game was not launched.

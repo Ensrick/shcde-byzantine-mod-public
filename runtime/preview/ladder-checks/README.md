@@ -57,3 +57,11 @@ This fixture does not assert the complete live cursor/order dispatch, wall owner
 rules, a full map's micro pathfinding, live wall-top exit, ladder destruction or visual
 alignment. Its synthetic graph establishes the missing macro filter and the native
 permission/connection/climb/renderer boundaries without another game launch.
+
+The approved R3 art integration also asserts the native `GameUnit+0x58`
+horizontal offset after each 96-update rung in both directions and all eight
+facings. The native offset steps are `[2,3,2,0,-2,-3,-2,0]`; descent reverses
+their signs. The managed map bridge projects each offset unit to two screen
+pixels and the 15-unit height step to 30 screen pixels. The R3 packed pivots
+spread these movements across the reviewed cycle, matching the native boundary
+without flattening the ascent or altering local limb poses.

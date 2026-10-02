@@ -504,3 +504,16 @@ visible upward progress during every climb animation. Author: "he has to ascend
 with each climb animation". Preserve the existing appearance, spear in the right
 hand and shield on the back. Other animation and shield approvals remain valid.
 The new angled motion is to be shown in 3D before its revised sprite export.
+
+
+### Hoplite angled climb approved and installed — 2026-10-02
+
+Author: "That looks right, get it in-game". Approved Round 3 leaning climb
+(30 degrees from vertical, ascent within every cycle) is installed across all
+fourteen shield/beard appearances plus the default copy. Original local poses
+and prior approvals remain preserved. Native projection-matched pivots continue
+the rise through each rung boundary. Native ascent/descent checks, the complete
+29,540-frame package check and PreviewChecks passed. LadderMode remains Enabled;
+the current runtime continuity correction, audio, other units and animation
+tracks were preserved. Live ladder alignment and playback await the author's
+game test. Receipt: `art/hoplite/game_ready_ladder_r3/installation.json`.
