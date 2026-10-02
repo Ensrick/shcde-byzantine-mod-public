@@ -1,0 +1,412 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\idle_candidate\\r1\\fire_siphoner_idles_r1.blend",
+  "source_sha256": "725e08da67f562e730ff355bda119400cb63a5645080dee132db68be07b5d6e4",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r1\\fire_siphoner_forward_death_r1.blend",
+  "candidate_sha256": "4094d61dd23ac2641aeb011409df769269863391fc462d3aafa637ec31e00390",
+  "actions": {
+    "body": "FS_Death_Forward_R1",
+    "held": "FS_Death_Forward_R1_Held_Siphon",
+    "drop": "FS_Death_Forward_R1_Dropped_Siphon"
+  },
+  "objects": {
+    "held": "Sol_Hand_Siphon",
+    "drop": "FS_Death_forward_Dropped_Siphon",
+    "blood": "FS_Death_forward_Blood",
+    "arrow": null
+  },
+  "kind": "forward",
+  "range": [
+    1,
+    120
+  ],
+  "fps_preview": 30,
+  "release": 29,
+  "settled_frame": 90,
+  "corpse_hold_frames": [
+    90,
+    120
+  ],
+  "blood": {
+    "visible_from": 90,
+    "plane_world_z": -0.0025,
+    "centre": [
+      0.29153820872306824,
+      -0.18744316697120667
+    ],
+    "radius_range": [
+      0.3905023258567952,
+      0.4877523172005047
+    ],
+    "geometry": "28-point seeded ground contour, Hoplite blood pigment; world-space placement"
+  },
+  "arrow": null,
+  "physics": {
+    "engine": "Blender 4.4 Bullet rigid bodies",
+    "proxies": 20,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.8100004196167
+    ],
+    "substeps": 15,
+    "iterations": 100,
+    "joint_specs": [
+      {
+        "parent": "pelvis",
+        "child": "spine_01",
+        "relative_limits_degrees": [
+          [
+            -15,
+            15
+          ],
+          [
+            -12,
+            12
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "spine_01",
+        "child": "spine_02",
+        "relative_limits_degrees": [
+          [
+            -15,
+            15
+          ],
+          [
+            -12,
+            12
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "spine_02",
+        "child": "spine_03",
+        "relative_limits_degrees": [
+          [
+            -15,
+            15
+          ],
+          [
+            -12,
+            12
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "spine_03",
+        "child": "neck_01",
+        "relative_limits_degrees": [
+          [
+            -15,
+            15
+          ],
+          [
+            -12,
+            12
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "neck_01",
+        "child": "Head",
+        "relative_limits_degrees": [
+          [
+            -15,
+            15
+          ],
+          [
+            -12,
+            12
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "spine_03",
+        "child": "clavicle_l",
+        "relative_limits_degrees": [
+          [
+            -8,
+            8
+          ],
+          [
+            -8,
+            8
+          ],
+          [
+            -8,
+            8
+          ]
+        ]
+      },
+      {
+        "parent": "clavicle_l",
+        "child": "upperarm_l",
+        "relative_limits_degrees": [
+          [
+            -85,
+            85
+          ],
+          [
+            -55,
+            55
+          ],
+          [
+            -75,
+            75
+          ]
+        ]
+      },
+      {
+        "parent": "upperarm_l",
+        "child": "lowerarm_l",
+        "relative_limits_degrees": [
+          [
+            -32.74346042972319,
+            77.2565395702768
+          ],
+          [
+            -5,
+            5
+          ],
+          [
+            -5,
+            5
+          ]
+        ]
+      },
+      {
+        "parent": "lowerarm_l",
+        "child": "hand_l",
+        "relative_limits_degrees": [
+          [
+            -20,
+            20
+          ],
+          [
+            -15,
+            15
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "pelvis",
+        "child": "thigh_l",
+        "relative_limits_degrees": [
+          [
+            -55,
+            55
+          ],
+          [
+            -35,
+            35
+          ],
+          [
+            -45,
+            45
+          ]
+        ]
+      },
+      {
+        "parent": "thigh_l",
+        "child": "calf_l",
+        "relative_limits_degrees": [
+          [
+            -119.3819375228554,
+            0
+          ],
+          [
+            -5,
+            5
+          ],
+          [
+            -5,
+            5
+          ]
+        ]
+      },
+      {
+        "parent": "calf_l",
+        "child": "foot_l",
+        "relative_limits_degrees": [
+          [
+            -20,
+            20
+          ],
+          [
+            -15,
+            15
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "spine_03",
+        "child": "clavicle_r",
+        "relative_limits_degrees": [
+          [
+            -8,
+            8
+          ],
+          [
+            -8,
+            8
+          ],
+          [
+            -8,
+            8
+          ]
+        ]
+      },
+      {
+        "parent": "clavicle_r",
+        "child": "upperarm_r",
+        "relative_limits_degrees": [
+          [
+            -85,
+            85
+          ],
+          [
+            -55,
+            55
+          ],
+          [
+            -75,
+            75
+          ]
+        ]
+      },
+      {
+        "parent": "upperarm_r",
+        "child": "lowerarm_r",
+        "relative_limits_degrees": [
+          [
+            -89.68742372884734,
+            20.312576271152665
+          ],
+          [
+            -5,
+            5
+          ],
+          [
+            -5,
+            5
+          ]
+        ]
+      },
+      {
+        "parent": "lowerarm_r",
+        "child": "hand_r",
+        "relative_limits_degrees": [
+          [
+            -20,
+            20
+          ],
+          [
+            -15,
+            15
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      },
+      {
+        "parent": "pelvis",
+        "child": "thigh_r",
+        "relative_limits_degrees": [
+          [
+            -55,
+            55
+          ],
+          [
+            -35,
+            35
+          ],
+          [
+            -45,
+            45
+          ]
+        ]
+      },
+      {
+        "parent": "thigh_r",
+        "child": "calf_r",
+        "relative_limits_degrees": [
+          [
+            -85.6913464228505,
+            4.308653577149499
+          ],
+          [
+            -5,
+            5
+          ],
+          [
+            -5,
+            5
+          ]
+        ]
+      },
+      {
+        "parent": "calf_r",
+        "child": "foot_r",
+        "relative_limits_degrees": [
+          [
+            -20,
+            20
+          ],
+          [
+            -15,
+            15
+          ],
+          [
+            -15,
+            15
+          ]
+        ]
+      }
+    ],
+    "head_drop_m": 0.8951599970459938,
+    "handoff_blend_frames": 4
+  },
+  "builder_sha256": "9ad568900540d9beadce4dc29fdf8de0c222399e81910705993fde7bbb389ee2",
+  "simulation_sha256": "31ad69818facaa9688fa96dd1b2ccf4eb3f4d67b0d7079b69de56961bfb2e6d5",
+  "bake_sha256": "530aa9f5ef7e4493b3722652ca6774513e9217082617bed239e8ad557eebc3a3",
+  "status": "Candidate requires fresh audit and author multi-angle review; no export/install.",
+  "drop_clearance_layer": {
+    "method": "Six-frame smoothstep offset to the open left side after release. Bullet orientation and vertical motion retained. Not a physical body/weapon collision solution.",
+    "world_x_offset_m": -0.65,
+    "frames": [
+      29,
+      34
+    ]
+  }
+}

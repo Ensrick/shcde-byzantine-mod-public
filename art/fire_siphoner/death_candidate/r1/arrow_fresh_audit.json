@@ -1,0 +1,3403 @@
+{
+  "report": {
+    "source_sha256": "725e08da67f562e730ff355bda119400cb63a5645080dee132db68be07b5d6e4",
+    "candidate_sha256": "19c32cd565470de1192d85feddc27dbee780778d357ceb6811379d5ccc49f08f",
+    "protected_meshes": 51,
+    "original_actions_preserved": 347,
+    "new_actions": [
+      "FS_Death_Arrow_R1",
+      "FS_Death_Arrow_R1Action",
+      "FS_Death_Arrow_R1_Dropped_Siphon",
+      "FS_Death_Arrow_R1_Held_Siphon",
+      "FS_Death_arrow_BloodAction"
+    ],
+    "materials_preserved": 75,
+    "packed_images_preserved": 40,
+    "bind_modifiers_parenting_scales_fingers_and_bone_lengths_preserved": true,
+    "quarter_frame_samples": 477,
+    "ground_test_objects": [
+      "Byzantine_Padded_Sleeve_L",
+      "Byzantine_Padded_Sleeve_R",
+      "CC0_Eyebrows",
+      "CC0_Eyes",
+      "CC0_Head_Only",
+      "FS_CC0_Black_Beard",
+      "FS_Fantasy_Scaled_Torso_Skirt",
+      "FS_Preserved_Tunic_Shoulders",
+      "FS_Scaled_Front_Skirt",
+      "IB_Helmet10_plume",
+      "IB_Helmet10_shell",
+      "Male_Peasant_Arms",
+      "Male_Peasant_Feet",
+      "Male_Peasant_Legs",
+      "Sol_Hand_Siphon",
+      "FS_Death_arrow_Dropped_Siphon"
+    ],
+    "minimum_ground_clearance_mm": 0.7604356352239848,
+    "pre_release_grip_max_error_mm": 0.0006946243060115973,
+    "released_prop_body_triangle_crossings": [],
+    "collision_targets": [
+      "FS_Fantasy_Scaled_Torso_Skirt",
+      "Male_Peasant_Legs",
+      "Male_Peasant_Feet",
+      "CC0_Head_Only",
+      "IB_Helmet10_shell"
+    ],
+    "corpse_hold": [
+      90,
+      120
+    ],
+    "blood_ground_and_final_visibility_checked": true,
+    "arrow_chest_mount_checked": true,
+    "limitations": [
+      "Proxy body/body and prop/body collisions disabled to avoid overlapping hull impulses; actual geometry contacts sampled separately.",
+      "Released prop crossing checks at integer frames; no containment or continuous-collision proof.",
+      "Garment self-contact and calibrated anatomical limits are not comprehensively tested.",
+      "Rigid plume/skirts, no cloth simulation in this round.",
+      "Candidate requires author review; no export or install."
+    ],
+    "largest_posed_bone_length_error_mm": 0.002923182923914025,
+    "posed_length_tolerance_mm": 0.1
+  },
+  "samples": [
+    {
+      "frame": 1.0,
+      "minimum_clearance_mm": 3.000036856159568,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004835421067353473,
+      "posed_length_error_mm": 0.0
+    },
+    {
+      "frame": 1.25,
+      "minimum_clearance_mm": 3.000019393861294,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00045491270787935694,
+      "posed_length_error_mm": 3.4607331913377726e-05
+    },
+    {
+      "frame": 1.5,
+      "minimum_clearance_mm": 3.000020558014512,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0003491453681546444,
+      "posed_length_error_mm": 9.093076231564412e-05
+    },
+    {
+      "frame": 1.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00033979875597332055,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 2.0,
+      "minimum_clearance_mm": 3.0000466350466013,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004078129584611657,
+      "posed_length_error_mm": 9.093076231564412e-05
+    },
+    {
+      "frame": 2.25,
+      "minimum_clearance_mm": 3.000048032030463,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0003650024149988857,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 2.5,
+      "minimum_clearance_mm": 3.0000363904982805,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005077339719951398,
+      "posed_length_error_mm": 9.54772936476167e-05
+    },
+    {
+      "frame": 2.75,
+      "minimum_clearance_mm": 3.0000033285468817,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.000512738541784443,
+      "posed_length_error_mm": 0.00011309430963946099
+    },
+    {
+      "frame": 3.0,
+      "minimum_clearance_mm": 2.9999921526759863,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005232408602857423,
+      "posed_length_error_mm": 0.00011241096056768818
+    },
+    {
+      "frame": 3.25,
+      "minimum_clearance_mm": 3.1947964299470186,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006258487701416016,
+      "posed_length_error_mm": 8.530130088391097e-05
+    },
+    {
+      "frame": 3.5,
+      "minimum_clearance_mm": 3.041941249743104,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.000611674062960559,
+      "posed_length_error_mm": 7.316109332244913e-05
+    },
+    {
+      "frame": 3.75,
+      "minimum_clearance_mm": 2.976621078327298,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004805480091749757,
+      "posed_length_error_mm": 8.362789500476753e-05
+    },
+    {
+      "frame": 4.0,
+      "minimum_clearance_mm": 3.0000531543046236,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006172750943067068,
+      "posed_length_error_mm": 8.118689492908615e-05
+    },
+    {
+      "frame": 4.25,
+      "minimum_clearance_mm": 2.9499158691614866,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00046648013122375394,
+      "posed_length_error_mm": 7.099112883657277e-05
+    },
+    {
+      "frame": 4.5,
+      "minimum_clearance_mm": 2.9595282822847366,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005075152625419617,
+      "posed_length_error_mm": 9.314565663220975e-05
+    },
+    {
+      "frame": 4.75,
+      "minimum_clearance_mm": 3.0128169301897287,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006433437211788565,
+      "posed_length_error_mm": 9.684516499852691e-05
+    },
+    {
+      "frame": 5.0,
+      "minimum_clearance_mm": 2.999854316934943,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005272569064186254,
+      "posed_length_error_mm": 0.00011491650822592625
+    },
+    {
+      "frame": 5.25,
+      "minimum_clearance_mm": 2.928098939359188,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.000642653067494864,
+      "posed_length_error_mm": 0.0001619278314490824
+    },
+    {
+      "frame": 5.5,
+      "minimum_clearance_mm": 2.9050470758229494,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00046361533361983435,
+      "posed_length_error_mm": 0.00017349411154943262
+    },
+    {
+      "frame": 5.75,
+      "minimum_clearance_mm": 2.929430730640888,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006056547591954939,
+      "posed_length_error_mm": 0.00021490886345509885
+    },
+    {
+      "frame": 6.0,
+      "minimum_clearance_mm": 3.000030104070902,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00035009801758738545,
+      "posed_length_error_mm": 0.0002626664288851721
+    },
+    {
+      "frame": 6.25,
+      "minimum_clearance_mm": 2.699214542284608,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00044304337344522793,
+      "posed_length_error_mm": 0.00028691832318350485
+    },
+    {
+      "frame": 6.5,
+      "minimum_clearance_mm": 2.6013203160837293,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005527507362065139,
+      "posed_length_error_mm": 0.0003656437290722181
+    },
+    {
+      "frame": 6.75,
+      "minimum_clearance_mm": 2.7028129398822784,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00051100338099844,
+      "posed_length_error_mm": 0.00041153580865316286
+    },
+    {
+      "frame": 7.0,
+      "minimum_clearance_mm": 2.9998999517410994,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005372690074837192,
+      "posed_length_error_mm": 0.00046302449938084855
+    },
+    {
+      "frame": 7.25,
+      "minimum_clearance_mm": 3.1206589620560408,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006093099206763765,
+      "posed_length_error_mm": 0.000501827581905756
+    },
+    {
+      "frame": 7.5,
+      "minimum_clearance_mm": 3.51123702339828,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006151130032703368,
+      "posed_length_error_mm": 0.0005555549428271078
+    },
+    {
+      "frame": 7.75,
+      "minimum_clearance_mm": 3.560332391411066,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00043901562281418544,
+      "posed_length_error_mm": 0.0006189831010805502
+    },
+    {
+      "frame": 8.0,
+      "minimum_clearance_mm": 3.0001441910862923,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006114925303662775,
+      "posed_length_error_mm": 0.0006633828271984665
+    },
+    {
+      "frame": 8.25,
+      "minimum_clearance_mm": 2.11580847017467,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005438413498072225,
+      "posed_length_error_mm": 0.000704424602093745
+    },
+    {
+      "frame": 8.5,
+      "minimum_clearance_mm": 1.7711300598457456,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005372690074837192,
+      "posed_length_error_mm": 0.0007126329583662105
+    },
+    {
+      "frame": 8.75,
+      "minimum_clearance_mm": 2.0749088572338223,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.000606387554090494,
+      "posed_length_error_mm": 0.0007499436741331689
+    },
+    {
+      "frame": 9.0,
+      "minimum_clearance_mm": 3.0001011174172163,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.000642653067494864,
+      "posed_length_error_mm": 0.000772508475632705
+    },
+    {
+      "frame": 9.25,
+      "minimum_clearance_mm": 2.4187036752700806,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005364418029785156,
+      "posed_length_error_mm": 0.0007588982472439554
+    },
+    {
+      "frame": 9.5,
+      "minimum_clearance_mm": 2.2363691087812185,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004225208425151654,
+      "posed_length_error_mm": 0.0007596444616952969
+    },
+    {
+      "frame": 9.75,
+      "minimum_clearance_mm": 2.43616527505219,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0003976125736274223,
+      "posed_length_error_mm": 0.0007924779009960137
+    },
+    {
+      "frame": 10.0,
+      "minimum_clearance_mm": 2.9999961107969284,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0003816559456248789,
+      "posed_length_error_mm": 0.0008231831793992228
+    },
+    {
+      "frame": 10.25,
+      "minimum_clearance_mm": 3.1438810247927904,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00042774379534743197,
+      "posed_length_error_mm": 0.0008592185205547054
+    },
+    {
+      "frame": 10.5,
+      "minimum_clearance_mm": 3.3266030214726925,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005230286352272107,
+      "posed_length_error_mm": 0.0008130482391788263
+    },
+    {
+      "frame": 10.75,
+      "minimum_clearance_mm": 3.1306662559509277,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00035262583393452264,
+      "posed_length_error_mm": 0.0008259984405345477
+    },
+    {
+      "frame": 11.0,
+      "minimum_clearance_mm": 3.000123469159007,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00036983709472390583,
+      "posed_length_error_mm": 0.0009380458183549933
+    },
+    {
+      "frame": 11.25,
+      "minimum_clearance_mm": 2.961679870262742,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00045000519962732494,
+      "posed_length_error_mm": 0.0008941277542806603
+    },
+    {
+      "frame": 11.5,
+      "minimum_clearance_mm": 2.9489084109663963,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00042146848510894036,
+      "posed_length_error_mm": 0.0009189020473976406
+    },
+    {
+      "frame": 11.75,
+      "minimum_clearance_mm": 2.9617120008915663,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00045000519962732494,
+      "posed_length_error_mm": 0.0009335414017375143
+    },
+    {
+      "frame": 12.0,
+      "minimum_clearance_mm": 3.0000203251838684,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00043495057580847813,
+      "posed_length_error_mm": 0.0009673245251473617
+    },
+    {
+      "frame": 12.25,
+      "minimum_clearance_mm": 2.9754536654800177,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00040535540904806385,
+      "posed_length_error_mm": 0.0010134947893147839
+    },
+    {
+      "frame": 12.5,
+      "minimum_clearance_mm": 2.9673078525811434,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006556510925292969,
+      "posed_length_error_mm": 0.0010044859576896492
+    },
+    {
+      "frame": 12.75,
+      "minimum_clearance_mm": 2.975607566535473,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00040094924113374085,
+      "posed_length_error_mm": 0.0009943510218546336
+    },
+    {
+      "frame": 13.0,
+      "minimum_clearance_mm": 2.99999494664371,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006085806446272772,
+      "posed_length_error_mm": 0.000924532568391534
+    },
+    {
+      "frame": 13.25,
+      "minimum_clearance_mm": 2.9847405813634396,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0003998401124775034,
+      "posed_length_error_mm": 0.0009819638777663897
+    },
+    {
+      "frame": 13.5,
+      "minimum_clearance_mm": 2.979635536670685,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005280984981855556,
+      "posed_length_error_mm": 0.0009673245251473617
+    },
+    {
+      "frame": 13.75,
+      "minimum_clearance_mm": 2.9847498945891857,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005280984981855556,
+      "posed_length_error_mm": 0.0009515590678743635
+    },
+    {
+      "frame": 14.0,
+      "minimum_clearance_mm": 2.9999867975711823,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005575503985246929,
+      "posed_length_error_mm": 0.0010630433597835776
+    },
+    {
+      "frame": 14.25,
+      "minimum_clearance_mm": 2.982880264520645,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00044304337344522793,
+      "posed_length_error_mm": 0.0009008843798175015
+    },
+    {
+      "frame": 14.5,
+      "minimum_clearance_mm": 2.9772276021540165,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005040030039932657,
+      "posed_length_error_mm": 0.000977459461648511
+    },
+    {
+      "frame": 14.75,
+      "minimum_clearance_mm": 2.9828134421259165,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005724839184373183,
+      "posed_length_error_mm": 0.001023629724650199
+    },
+    {
+      "frame": 15.0,
+      "minimum_clearance_mm": 2.9999658428132534,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005146836054077906,
+      "posed_length_error_mm": 0.0010844393315556644
+    },
+    {
+      "frame": 15.25,
+      "minimum_clearance_mm": 3.25201665610075,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005849536188361204,
+      "posed_length_error_mm": 0.0009470546514234179
+    },
+    {
+      "frame": 15.5,
+      "minimum_clearance_mm": 3.314018525183201,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005341603853981173,
+      "posed_length_error_mm": 0.0009493068596766463
+    },
+    {
+      "frame": 15.75,
+      "minimum_clearance_mm": 3.154493911191821,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005734527529744463,
+      "posed_length_error_mm": 0.0009661984210485031
+    },
+    {
+      "frame": 16.0,
+      "minimum_clearance_mm": 3.000097392126918,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00047050873648664187,
+      "posed_length_error_mm": 0.0010067381656098107
+    },
+    {
+      "frame": 16.25,
+      "minimum_clearance_mm": 3.007745645940304,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006536159574824961,
+      "posed_length_error_mm": 0.0009763333576051636
+    },
+    {
+      "frame": 16.5,
+      "minimum_clearance_mm": 2.9915359765291214,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005031211082975308,
+      "posed_length_error_mm": 0.00099547712584247
+    },
+    {
+      "frame": 16.75,
+      "minimum_clearance_mm": 2.989034676924348,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004777675730550706,
+      "posed_length_error_mm": 0.0010393951791476397
+    },
+    {
+      "frame": 17.0,
+      "minimum_clearance_mm": 3.0000519901514053,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004400260168383539,
+      "posed_length_error_mm": 0.001003359853701813
+    },
+    {
+      "frame": 17.25,
+      "minimum_clearance_mm": 2.9471049048006535,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005456755585551427,
+      "posed_length_error_mm": 0.0009098932137185933
+    },
+    {
+      "frame": 17.5,
+      "minimum_clearance_mm": 2.929704539477825,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.00047145164071191474,
+      "posed_length_error_mm": 0.0009605679006652323
+    },
+    {
+      "frame": 17.75,
+      "minimum_clearance_mm": 2.9472178276628256,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004470348358154297,
+      "posed_length_error_mm": 0.0011047091985072477
+    },
+    {
+      "frame": 18.0,
+      "minimum_clearance_mm": 3.0000370889902115,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004308471767545033,
+      "posed_length_error_mm": 0.0009707028373329152
+    },
+    {
+      "frame": 18.25,
+      "minimum_clearance_mm": 2.891523340716958,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004331601218506287,
+      "posed_length_error_mm": 0.0009312891934287748
+    },
+    {
+      "frame": 18.5,
+      "minimum_clearance_mm": 2.8561244681477547,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005136039239053156,
+      "posed_length_error_mm": 0.000983089981754226
+    },
+    {
+      "frame": 18.75,
+      "minimum_clearance_mm": 2.8926276564598083,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006531061828378179,
+      "posed_length_error_mm": 0.00099547712584247
+    },
+    {
+      "frame": 19.0,
+      "minimum_clearance_mm": 3.0001877304166555,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.000512738541784443,
+      "posed_length_error_mm": 0.0009138345785086877
+    },
+    {
+      "frame": 19.25,
+      "minimum_clearance_mm": 2.802856309339404,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005503352079576072,
+      "posed_length_error_mm": 0.0010450256984761985
+    },
+    {
+      "frame": 19.5,
+      "minimum_clearance_mm": 2.7391133327037096,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005593396538234788,
+      "posed_length_error_mm": 0.0009335414017375143
+    },
+    {
+      "frame": 19.75,
+      "minimum_clearance_mm": 2.805849114432931,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0004851466594964178,
+      "posed_length_error_mm": 0.0009532482240781626
+    },
+    {
+      "frame": 20.0,
+      "minimum_clearance_mm": 3.0000927355140448,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005172656463894183,
+      "posed_length_error_mm": 0.0009200281516075215
+    },
+    {
+      "frame": 20.25,
+      "minimum_clearance_mm": 5.702701207250357,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006645650601678418,
+      "posed_length_error_mm": 0.0010022337497694878
+    },
+    {
+      "frame": 20.5,
+      "minimum_clearance_mm": 8.425934050232172,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0005503352079576072,
+      "posed_length_error_mm": 0.0010309494000160235
+    },
+    {
+      "frame": 20.75,
+      "minimum_clearance_mm": 11.169078569859266,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": 0.0006946243060115973,
+      "posed_length_error_mm": 0.0009819638777663897
+    },
+    {
+      "frame": 21.0,
+      "minimum_clearance_mm": 13.750791359692812,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008980691191817769
+    },
+    {
+      "frame": 21.25,
+      "minimum_clearance_mm": 17.57055502012372,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009707028373329152
+    },
+    {
+      "frame": 21.5,
+      "minimum_clearance_mm": 17.104654382914305,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0008507727377593532
+    },
+    {
+      "frame": 21.75,
+      "minimum_clearance_mm": 16.781717348843813,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0009588787445724556
+    },
+    {
+      "frame": 22.0,
+      "minimum_clearance_mm": 16.603517156094313,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0010225686282311353
+    },
+    {
+      "frame": 22.25,
+      "minimum_clearance_mm": 13.685931261628866,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0011547389188876211
+    },
+    {
+      "frame": 22.5,
+      "minimum_clearance_mm": 10.984493229538202,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013578968387634172
+    },
+    {
+      "frame": 22.75,
+      "minimum_clearance_mm": 8.499999340623617,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014972396818052625
+    },
+    {
+      "frame": 23.0,
+      "minimum_clearance_mm": 6.232185797765851,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016794647108853145
+    },
+    {
+      "frame": 23.25,
+      "minimum_clearance_mm": 5.232590293511748,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017953634548623087
+    },
+    {
+      "frame": 23.5,
+      "minimum_clearance_mm": 4.365697080269456,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019017134182675033
+    },
+    {
+      "frame": 23.75,
+      "minimum_clearance_mm": 3.6239921310916543,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020029705058294267
+    },
+    {
+      "frame": 24.0,
+      "minimum_clearance_mm": 2.999866540543735,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020483425762912733
+    },
+    {
+      "frame": 24.25,
+      "minimum_clearance_mm": 2.891961353365332,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021330716376000147
+    },
+    {
+      "frame": 24.5,
+      "minimum_clearance_mm": 2.868991155177355,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021909143333720404
+    },
+    {
+      "frame": 24.75,
+      "minimum_clearance_mm": 2.911752598360181,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0023181778270459086
+    },
+    {
+      "frame": 25.0,
+      "minimum_clearance_mm": 2.999976902268827,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002340935339309458
+    },
+    {
+      "frame": 25.25,
+      "minimum_clearance_mm": 2.9661606959998608,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00249302713571653
+    },
+    {
+      "frame": 25.5,
+      "minimum_clearance_mm": 2.975409078411758,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0025686477373582095
+    },
+    {
+      "frame": 25.75,
+      "minimum_clearance_mm": 2.9970960887148976,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002671637104378899
+    },
+    {
+      "frame": 26.0,
+      "minimum_clearance_mm": 3.0001055411994457,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027636016714654987
+    },
+    {
+      "frame": 26.25,
+      "minimum_clearance_mm": 3.2102280957624316,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027607220890180084
+    },
+    {
+      "frame": 26.5,
+      "minimum_clearance_mm": 3.359950190410018,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002752350769075207
+    },
+    {
+      "frame": 26.75,
+      "minimum_clearance_mm": 3.24657610245049,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027741148112131464
+    },
+    {
+      "frame": 27.0,
+      "minimum_clearance_mm": 3.000061536207795,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002732615583520004
+    },
+    {
+      "frame": 27.25,
+      "minimum_clearance_mm": 3.364492017775774,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002757146235474184
+    },
+    {
+      "frame": 27.5,
+      "minimum_clearance_mm": 3.5317566208541393,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027639705535431602
+    },
+    {
+      "frame": 27.75,
+      "minimum_clearance_mm": 3.432372162118554,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027562955035448367
+    },
+    {
+      "frame": 28.0,
+      "minimum_clearance_mm": 2.999904375523329,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027490308309729983
+    },
+    {
+      "frame": 28.25,
+      "minimum_clearance_mm": 3.9813158065080643,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027553018252801653
+    },
+    {
+      "frame": 28.5,
+      "minimum_clearance_mm": 4.4111676244065166,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002762126143196486
+    },
+    {
+      "frame": 28.75,
+      "minimum_clearance_mm": 4.133181572891772,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00277817251465029
+    },
+    {
+      "frame": 29.0,
+      "minimum_clearance_mm": 2.9999235840514302,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027596154426184905
+    },
+    {
+      "frame": 29.25,
+      "minimum_clearance_mm": 6.091363305225968,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0026934011286006143
+    },
+    {
+      "frame": 29.5,
+      "minimum_clearance_mm": 7.2599493861198425,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0025948383040874656
+    },
+    {
+      "frame": 29.75,
+      "minimum_clearance_mm": 6.401434816420078,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0025046468819928114
+    },
+    {
+      "frame": 30.0,
+      "minimum_clearance_mm": 2.999993724282831,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002403988581214933
+    },
+    {
+      "frame": 30.25,
+      "minimum_clearance_mm": 1.331931022927165,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0022236062764552367
+    },
+    {
+      "frame": 30.5,
+      "minimum_clearance_mm": 0.7604356352239848,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002049336104162358
+    },
+    {
+      "frame": 30.75,
+      "minimum_clearance_mm": 0.8602813314646484,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019193273467499328
+    },
+    {
+      "frame": 31.0,
+      "minimum_clearance_mm": 2.9998428500257432,
+      "lowest_object": "Male_Peasant_Feet",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017848944397769184
+    },
+    {
+      "frame": 31.25,
+      "minimum_clearance_mm": 3.8385853747253638,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017724008264385915
+    },
+    {
+      "frame": 31.5,
+      "minimum_clearance_mm": 3.7928328295961897,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017157991040600562
+    },
+    {
+      "frame": 31.75,
+      "minimum_clearance_mm": 3.859736035533575,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015686172493284412
+    },
+    {
+      "frame": 32.0,
+      "minimum_clearance_mm": 3.0002871491014957,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014096316445499912
+    },
+    {
+      "frame": 32.25,
+      "minimum_clearance_mm": 3.11997327581048,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014081561415940635
+    },
+    {
+      "frame": 32.5,
+      "minimum_clearance_mm": 3.0861178375780582,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001346922793410421
+    },
+    {
+      "frame": 32.75,
+      "minimum_clearance_mm": 3.0346194244921207,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013808593419539772
+    },
+    {
+      "frame": 33.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013646288169189003
+    },
+    {
+      "frame": 33.25,
+      "minimum_clearance_mm": 2.997306916862726,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013314300261052514
+    },
+    {
+      "frame": 33.5,
+      "minimum_clearance_mm": 2.7257481552660465,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013550380536936357
+    },
+    {
+      "frame": 33.75,
+      "minimum_clearance_mm": 2.59807500615716,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013616778127278906
+    },
+    {
+      "frame": 34.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013540026184977183
+    },
+    {
+      "frame": 34.25,
+      "minimum_clearance_mm": 2.6395598389208317,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013953166915076087
+    },
+    {
+      "frame": 34.5,
+      "minimum_clearance_mm": 2.5111714340746403,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014081561415940635
+    },
+    {
+      "frame": 34.75,
+      "minimum_clearance_mm": 2.6102343536913395,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014243866755941914
+    },
+    {
+      "frame": 35.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014248267568989226
+    },
+    {
+      "frame": 35.25,
+      "minimum_clearance_mm": 2.729801271110773,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015214722983297735
+    },
+    {
+      "frame": 35.5,
+      "minimum_clearance_mm": 2.7164498306810856,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001608087043081241
+    },
+    {
+      "frame": 35.75,
+      "minimum_clearance_mm": 2.7921477295458317,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016899777061790688
+    },
+    {
+      "frame": 36.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017039950354069688
+    },
+    {
+      "frame": 36.25,
+      "minimum_clearance_mm": 2.728251550346613,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001798427634064348
+    },
+    {
+      "frame": 36.5,
+      "minimum_clearance_mm": 2.644328210502863,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018688832793545274
+    },
+    {
+      "frame": 36.75,
+      "minimum_clearance_mm": 2.73850354924798,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001874785325789441
+    },
+    {
+      "frame": 37.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018459206341248091
+    },
+    {
+      "frame": 37.25,
+      "minimum_clearance_mm": 2.8648653961718082,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019395234266555983
+    },
+    {
+      "frame": 37.5,
+      "minimum_clearance_mm": 2.8298178650438786,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002007765926681504
+    },
+    {
+      "frame": 37.75,
+      "minimum_clearance_mm": 2.83768567815423,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002038567290613136
+    },
+    {
+      "frame": 38.0,
+      "minimum_clearance_mm": 3.0002871491014957,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020418871988225895
+    },
+    {
+      "frame": 38.25,
+      "minimum_clearance_mm": 3.1545439697802067,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021514442480469187
+    },
+    {
+      "frame": 38.5,
+      "minimum_clearance_mm": 3.202942941337824,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0022429263451112513
+    },
+    {
+      "frame": 38.75,
+      "minimum_clearance_mm": 3.1501332260668278,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002267825724572292
+    },
+    {
+      "frame": 39.0,
+      "minimum_clearance_mm": 3.0002871491014957,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0023483337719260033
+    },
+    {
+      "frame": 39.25,
+      "minimum_clearance_mm": 3.1711140610277653,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0024741011928897105
+    },
+    {
+      "frame": 39.5,
+      "minimum_clearance_mm": 3.244785401970148,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0025758409203102683
+    },
+    {
+      "frame": 39.75,
+      "minimum_clearance_mm": 3.2239237762987614,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002672672293146938
+    },
+    {
+      "frame": 40.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "Male_Peasant_Arms",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027645238766527136
+    },
+    {
+      "frame": 40.25,
+      "minimum_clearance_mm": 3.738456411340737,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0028018731957069054
+    },
+    {
+      "frame": 40.5,
+      "minimum_clearance_mm": 3.6636565542351693,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002794290370186636
+    },
+    {
+      "frame": 40.75,
+      "minimum_clearance_mm": 3.7572453390508596,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027825991004565287
+    },
+    {
+      "frame": 41.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002777158088773657
+    },
+    {
+      "frame": 41.25,
+      "minimum_clearance_mm": 2.9077807404100895,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027748318318365772
+    },
+    {
+      "frame": 41.5,
+      "minimum_clearance_mm": 2.8746405579149723,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002758252881610024
+    },
+    {
+      "frame": 41.75,
+      "minimum_clearance_mm": 2.904323671013117,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002753641856159672
+    },
+    {
+      "frame": 42.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0027445581367996352
+    },
+    {
+      "frame": 42.25,
+      "minimum_clearance_mm": 3.13368234410882,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0026745628116109366
+    },
+    {
+      "frame": 42.5,
+      "minimum_clearance_mm": 3.1754055954515934,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0026577325878685
+    },
+    {
+      "frame": 42.75,
+      "minimum_clearance_mm": 3.1295100189745426,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0026104235398283215
+    },
+    {
+      "frame": 43.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002521225728163712
+    },
+    {
+      "frame": 43.25,
+      "minimum_clearance_mm": 3.1513253189623356,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0024386886448013456
+    },
+    {
+      "frame": 43.5,
+      "minimum_clearance_mm": 3.20079717412591,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002367884421261568
+    },
+    {
+      "frame": 43.75,
+      "minimum_clearance_mm": 3.149894807487726,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002268932363838627
+    },
+    {
+      "frame": 44.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002131524773241189
+    },
+    {
+      "frame": 44.25,
+      "minimum_clearance_mm": 3.105787370353937,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002054613514906878
+    },
+    {
+      "frame": 44.5,
+      "minimum_clearance_mm": 3.1340399719774723,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001981759994024168
+    },
+    {
+      "frame": 44.75,
+      "minimum_clearance_mm": 3.0951777435839176,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001833655448840732
+    },
+    {
+      "frame": 45.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017321314361162798
+    },
+    {
+      "frame": 45.25,
+      "minimum_clearance_mm": 3.0335465408861637,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001734194059688221
+    },
+    {
+      "frame": 45.5,
+      "minimum_clearance_mm": 3.032831285148859,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017193533340398304
+    },
+    {
+      "frame": 45.75,
+      "minimum_clearance_mm": 3.015903566032648,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016991072362970705
+    },
+    {
+      "frame": 46.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016712500985616163
+    },
+    {
+      "frame": 46.25,
+      "minimum_clearance_mm": 3.047017190605402,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016884481111867355
+    },
+    {
+      "frame": 46.5,
+      "minimum_clearance_mm": 3.0484477020800114,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015938138840376759
+    },
+    {
+      "frame": 46.75,
+      "minimum_clearance_mm": 3.025678727775812,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001606221223582338
+    },
+    {
+      "frame": 47.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015439469702172026
+    },
+    {
+      "frame": 47.25,
+      "minimum_clearance_mm": 2.80561837926507,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016022802571680206
+    },
+    {
+      "frame": 47.5,
+      "minimum_clearance_mm": 2.7312317825853825,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001582439154323989
+    },
+    {
+      "frame": 47.75,
+      "minimum_clearance_mm": 2.7910748459398746,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015560342116749393
+    },
+    {
+      "frame": 48.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015369995668701453
+    },
+    {
+      "frame": 48.25,
+      "minimum_clearance_mm": 2.2455731369554996,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001588037409211429
+    },
+    {
+      "frame": 48.5,
+      "minimum_clearance_mm": 1.9960680939257145,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014677103057636476
+    },
+    {
+      "frame": 48.75,
+      "minimum_clearance_mm": 2.2504607178270817,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013981335210688783
+    },
+    {
+      "frame": 49.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001361653447717881
+    },
+    {
+      "frame": 49.25,
+      "minimum_clearance_mm": 2.9518881775438786,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013249550364358154
+    },
+    {
+      "frame": 49.5,
+      "minimum_clearance_mm": 2.940801713615656,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013302426846439896
+    },
+    {
+      "frame": 49.75,
+      "minimum_clearance_mm": 2.959159944206476,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013207025460482136
+    },
+    {
+      "frame": 50.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013566346541704633
+    },
+    {
+      "frame": 50.25,
+      "minimum_clearance_mm": 2.961544129997492,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001471106179956605
+    },
+    {
+      "frame": 50.5,
+      "minimum_clearance_mm": 2.948907945305109,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015952640546601504
+    },
+    {
+      "frame": 50.75,
+      "minimum_clearance_mm": 2.961901757866144,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017748433764619431
+    },
+    {
+      "frame": 51.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019462188557695104
+    },
+    {
+      "frame": 51.25,
+      "minimum_clearance_mm": 2.946285340934992,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021840260556182933
+    },
+    {
+      "frame": 51.5,
+      "minimum_clearance_mm": 2.92923841252923,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002401041414717975
+    },
+    {
+      "frame": 51.75,
+      "minimum_clearance_mm": 2.9474774338304996,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0026218796485011353
+    },
+    {
+      "frame": 52.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0028867261301357416
+    },
+    {
+      "frame": 52.25,
+      "minimum_clearance_mm": 2.9193440414965153,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0028426285605398505
+    },
+    {
+      "frame": 52.5,
+      "minimum_clearance_mm": 2.893356416374445,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0028745223701887035
+    },
+    {
+      "frame": 52.75,
+      "minimum_clearance_mm": 2.9207745529711246,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0029059986894619527
+    },
+    {
+      "frame": 53.0,
+      "minimum_clearance_mm": 3.0002871491014957,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002923182923914025
+    },
+    {
+      "frame": 53.25,
+      "minimum_clearance_mm": 2.9335299469530582,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002761616593599525
+    },
+    {
+      "frame": 53.5,
+      "minimum_clearance_mm": 2.9312649704515934,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002591728292589135
+    },
+    {
+      "frame": 53.75,
+      "minimum_clearance_mm": 2.9441395737230778,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002441154512283772
+    },
+    {
+      "frame": 54.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0022727881529016614
+    },
+    {
+      "frame": 54.25,
+      "minimum_clearance_mm": 2.934841249138117,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002070935316678124
+    },
+    {
+      "frame": 54.5,
+      "minimum_clearance_mm": 2.9138604141771793,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018749592223255007
+    },
+    {
+      "frame": 54.75,
+      "minimum_clearance_mm": 2.935794923454523,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016798228703596152
+    },
+    {
+      "frame": 55.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014617405631744962
+    },
+    {
+      "frame": 55.25,
+      "minimum_clearance_mm": 2.925542924553156,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014434999973389484
+    },
+    {
+      "frame": 55.5,
+      "minimum_clearance_mm": 2.9017010666429996,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014302209470629101
+    },
+    {
+      "frame": 55.75,
+      "minimum_clearance_mm": 2.927092645317316,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014021873891434389
+    },
+    {
+      "frame": 56.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0013956184993224596
+    },
+    {
+      "frame": 56.25,
+      "minimum_clearance_mm": 3.3504048325121403,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014553035957015625
+    },
+    {
+      "frame": 56.5,
+      "minimum_clearance_mm": 3.8026848770678043,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014460820346312575
+    },
+    {
+      "frame": 56.75,
+      "minimum_clearance_mm": 4.074474757961518,
+      "lowest_object": "FS_Death_arrow_Dropped_Siphon",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0014516855986468347
+    },
+    {
+      "frame": 57.0,
+      "minimum_clearance_mm": 3.0001083351671696,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001500673660490004
+    },
+    {
+      "frame": 57.25,
+      "minimum_clearance_mm": 2.978650663048029,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001478541924823662
+    },
+    {
+      "frame": 57.5,
+      "minimum_clearance_mm": 2.9716769196093082,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015342401143980666
+    },
+    {
+      "frame": 57.75,
+      "minimum_clearance_mm": 2.978829476982355,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015439011358669985
+    },
+    {
+      "frame": 58.0,
+      "minimum_clearance_mm": 3.0001083351671696,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0015870579702786936
+    },
+    {
+      "frame": 58.25,
+      "minimum_clearance_mm": 2.98109445348382,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001612807692424889
+    },
+    {
+      "frame": 58.5,
+      "minimum_clearance_mm": 2.974716756492853,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016371525598801728
+    },
+    {
+      "frame": 58.75,
+      "minimum_clearance_mm": 2.9810348488390446,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0016623057276371478
+    },
+    {
+      "frame": 59.0,
+      "minimum_clearance_mm": 2.999989125877619,
+      "lowest_object": "FS_Scaled_Front_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017006673018182816
+    },
+    {
+      "frame": 59.25,
+      "minimum_clearance_mm": 3.817109201103449,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001711293700870642
+    },
+    {
+      "frame": 59.5,
+      "minimum_clearance_mm": 3.418592546135187,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001737482843475191
+    },
+    {
+      "frame": 59.75,
+      "minimum_clearance_mm": 3.145126435905695,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0017946562936022037
+    },
+    {
+      "frame": 60.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001789931661846933
+    },
+    {
+      "frame": 60.25,
+      "minimum_clearance_mm": 2.8445998169481754,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018710104494890079
+    },
+    {
+      "frame": 60.5,
+      "minimum_clearance_mm": 2.79190931096673,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018658464026322097
+    },
+    {
+      "frame": 60.75,
+      "minimum_clearance_mm": 2.843288514763117,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0018953552372857896
+    },
+    {
+      "frame": 61.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019576926141989803
+    },
+    {
+      "frame": 61.25,
+      "minimum_clearance_mm": 2.9093304611742496,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019816685152829194
+    },
+    {
+      "frame": 61.5,
+      "minimum_clearance_mm": 2.8794089294970036,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0019982672117696554
+    },
+    {
+      "frame": 61.75,
+      "minimum_clearance_mm": 2.909688089042902,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.001995386850597858
+    },
+    {
+      "frame": 62.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020672439797475572
+    },
+    {
+      "frame": 62.25,
+      "minimum_clearance_mm": 3.010419938713312,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020270382773968088
+    },
+    {
+      "frame": 62.5,
+      "minimum_clearance_mm": 3.013757798820734,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020480632802744037
+    },
+    {
+      "frame": 62.75,
+      "minimum_clearance_mm": 3.0101815201342106,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002077203187261789
+    },
+    {
+      "frame": 63.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002062079945727713
+    },
+    {
+      "frame": 63.25,
+      "minimum_clearance_mm": 2.9967108704149723,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020786786252974254
+    },
+    {
+      "frame": 63.5,
+      "minimum_clearance_mm": 2.9955187775194645,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020971215985016167
+    },
+    {
+      "frame": 63.75,
+      "minimum_clearance_mm": 2.9965916611254215,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002086793534042397
+    },
+    {
+      "frame": 64.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021070808022410903
+    },
+    {
+      "frame": 64.25,
+      "minimum_clearance_mm": 2.993134591728449,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002059199574119819
+    },
+    {
+      "frame": 64.5,
+      "minimum_clearance_mm": 2.990988824516535,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002119323653682059
+    },
+    {
+      "frame": 64.75,
+      "minimum_clearance_mm": 2.993134591728449,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002099703614408255
+    },
+    {
+      "frame": 65.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002130687798668207
+    },
+    {
+      "frame": 65.25,
+      "minimum_clearance_mm": 3.0010024048388004,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002139724850122593
+    },
+    {
+      "frame": 65.5,
+      "minimum_clearance_mm": 3.001121614128351,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002119139224057709
+    },
+    {
+      "frame": 65.75,
+      "minimum_clearance_mm": 3.0008831955492496,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021081873803480145
+    },
+    {
+      "frame": 66.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021327165245915713
+    },
+    {
+      "frame": 66.25,
+      "minimum_clearance_mm": 2.9956379868090153,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021147129130039133
+    },
+    {
+      "frame": 66.5,
+      "minimum_clearance_mm": 2.994207475334406,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002106343083493889
+    },
+    {
+      "frame": 66.75,
+      "minimum_clearance_mm": 2.9956379868090153,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021099177424238613
+    },
+    {
+      "frame": 67.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002118585935198536
+    },
+    {
+      "frame": 67.25,
+      "minimum_clearance_mm": 2.9987374283373356,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002141086346038601
+    },
+    {
+      "frame": 67.5,
+      "minimum_clearance_mm": 2.9981413818895817,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002106229149465011
+    },
+    {
+      "frame": 67.75,
+      "minimum_clearance_mm": 2.9987374283373356,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002119323653682059
+    },
+    {
+      "frame": 68.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021025405563257493
+    },
+    {
+      "frame": 68.25,
+      "minimum_clearance_mm": 3.001836869865656,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021227573240995
+    },
+    {
+      "frame": 68.5,
+      "minimum_clearance_mm": 3.002313707023859,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020808917823161854
+    },
+    {
+      "frame": 68.75,
+      "minimum_clearance_mm": 3.001717660576105,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002125339339159593
+    },
+    {
+      "frame": 69.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021102866017003175
+    },
+    {
+      "frame": 69.25,
+      "minimum_clearance_mm": 2.9967108704149723,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020949084419408237
+    },
+    {
+      "frame": 69.5,
+      "minimum_clearance_mm": 2.995757196098566,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021310566579307855
+    },
+    {
+      "frame": 69.75,
+      "minimum_clearance_mm": 2.996830079704523,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020941707230826
+    },
+    {
+      "frame": 70.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002126445917016717
+    },
+    {
+      "frame": 70.25,
+      "minimum_clearance_mm": 2.996830079704523,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020966388069587616
+    },
+    {
+      "frame": 70.5,
+      "minimum_clearance_mm": 2.995757196098566,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021471020342084257
+    },
+    {
+      "frame": 70.75,
+      "minimum_clearance_mm": 2.9967108704149723,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021009946223338183
+    },
+    {
+      "frame": 71.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020987814658840476
+    },
+    {
+      "frame": 71.25,
+      "minimum_clearance_mm": 2.9949227310717106,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020786786252974254
+    },
+    {
+      "frame": 71.5,
+      "minimum_clearance_mm": 2.993134591728449,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021110243202809853
+    },
+    {
+      "frame": 71.75,
+      "minimum_clearance_mm": 2.9949227310717106,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021240483316364855
+    },
+    {
+      "frame": 72.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021096628178146615
+    },
+    {
+      "frame": 72.25,
+      "minimum_clearance_mm": 2.991346452385187,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002126630346654945
+    },
+    {
+      "frame": 72.5,
+      "minimum_clearance_mm": 2.988127801567316,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020946100805080414
+    },
+    {
+      "frame": 72.75,
+      "minimum_clearance_mm": 2.9911080338060856,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021059742241064106
+    },
+    {
+      "frame": 73.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002143483930419632
+    },
+    {
+      "frame": 73.25,
+      "minimum_clearance_mm": 2.992538545280695,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002100327400361701
+    },
+    {
+      "frame": 73.5,
+      "minimum_clearance_mm": 2.989796731621027,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002114344053741335
+    },
+    {
+      "frame": 73.75,
+      "minimum_clearance_mm": 2.992538545280695,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021030938453098225
+    },
+    {
+      "frame": 74.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021189547944472364
+    },
+    {
+      "frame": 74.25,
+      "minimum_clearance_mm": 2.9987374283373356,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002074322813169771
+    },
+    {
+      "frame": 74.5,
+      "minimum_clearance_mm": 2.9982605911791325,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021186998716699046
+    },
+    {
+      "frame": 74.75,
+      "minimum_clearance_mm": 2.9987374283373356,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021013634817351745
+    },
+    {
+      "frame": 75.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021178482167011348
+    },
+    {
+      "frame": 75.25,
+      "minimum_clearance_mm": 2.9998103119432926,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020982986740081255
+    },
+    {
+      "frame": 75.5,
+      "minimum_clearance_mm": 2.9994526840746403,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021038315639460015
+    },
+    {
+      "frame": 75.75,
+      "minimum_clearance_mm": 2.999691102653742,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020719252266793164
+    },
+    {
+      "frame": 76.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002126700838211981
+    },
+    {
+      "frame": 76.25,
+      "minimum_clearance_mm": 2.999691102653742,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103278274975806
+    },
+    {
+      "frame": 76.5,
+      "minimum_clearance_mm": 2.999691102653742,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002085871385365534
+    },
+    {
+      "frame": 76.75,
+      "minimum_clearance_mm": 2.999691102653742,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103278274975806
+    },
+    {
+      "frame": 77.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002096015020228159
+    },
+    {
+      "frame": 77.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020966388069587616
+    },
+    {
+      "frame": 77.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002075060532069628
+    },
+    {
+      "frame": 77.75,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020701948561796524
+    },
+    {
+      "frame": 78.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002080962283060317
+    },
+    {
+      "frame": 78.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002086793534042397
+    },
+    {
+      "frame": 78.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002066945623754868
+    },
+    {
+      "frame": 78.75,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002063257028783738
+    },
+    {
+      "frame": 79.0,
+      "minimum_clearance_mm": 3.0002871491014957,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020846508771987793
+    },
+    {
+      "frame": 79.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020834737987501795
+    },
+    {
+      "frame": 79.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020936879321087343
+    },
+    {
+      "frame": 79.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021344468812134476
+    },
+    {
+      "frame": 80.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020880845421761274
+    },
+    {
+      "frame": 80.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021332698134785
+    },
+    {
+      "frame": 80.5,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002108556239721615
+    },
+    {
+      "frame": 80.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020818139310485595
+    },
+    {
+      "frame": 81.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020989658955916646
+    },
+    {
+      "frame": 81.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002092141996160035
+    },
+    {
+      "frame": 81.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021365895466751716
+    },
+    {
+      "frame": 81.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00211249975738681
+    },
+    {
+      "frame": 82.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021006962596936685
+    },
+    {
+      "frame": 82.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002089814908706744
+    },
+    {
+      "frame": 82.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002135184599558193
+    },
+    {
+      "frame": 82.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021261475493944415
+    },
+    {
+      "frame": 83.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00211249975738681
+    },
+    {
+      "frame": 83.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002094355152790217
+    },
+    {
+      "frame": 83.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020919575664385404
+    },
+    {
+      "frame": 83.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020973060282092337
+    },
+    {
+      "frame": 84.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002110400536534107
+    },
+    {
+      "frame": 84.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002123381105251232
+    },
+    {
+      "frame": 84.5,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021349296800837747
+    },
+    {
+      "frame": 84.75,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002120728597912458
+    },
+    {
+      "frame": 85.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021228278164198144
+    },
+    {
+      "frame": 85.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002099334754993021
+    },
+    {
+      "frame": 85.5,
+      "minimum_clearance_mm": 3.0002871491014957,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002090368197774084
+    },
+    {
+      "frame": 85.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.00215429478803153
+    },
+    {
+      "frame": 86.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002136220687440349
+    },
+    {
+      "frame": 86.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002131794376455942
+    },
+    {
+      "frame": 86.5,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021010651190256358
+    },
+    {
+      "frame": 86.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002119068731001872
+    },
+    {
+      "frame": 87.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021142735597140527
+    },
+    {
+      "frame": 87.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002132347665342871
+    },
+    {
+      "frame": 87.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021131669816765175
+    },
+    {
+      "frame": 87.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021100316771743843
+    },
+    {
+      "frame": 88.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002131609946817714
+    },
+    {
+      "frame": 88.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021370288953714844
+    },
+    {
+      "frame": 88.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021281057837746475
+    },
+    {
+      "frame": 88.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021276229862227103
+    },
+    {
+      "frame": 89.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021246016205789253
+    },
+    {
+      "frame": 89.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021015479114289137
+    },
+    {
+      "frame": 89.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021334542431028503
+    },
+    {
+      "frame": 89.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002101732341122653
+    },
+    {
+      "frame": 90.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021113226849334144
+    },
+    {
+      "frame": 90.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 90.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 90.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021013634817351745
+    },
+    {
+      "frame": 91.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 91.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 91.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 91.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002098114244342142
+    },
+    {
+      "frame": 92.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021223884647952884
+    },
+    {
+      "frame": 92.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002098114244342142
+    },
+    {
+      "frame": 92.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 92.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021319788060802924
+    },
+    {
+      "frame": 93.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 93.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 93.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 93.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 94.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 94.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 94.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 94.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 95.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002133823102351551
+    },
+    {
+      "frame": 95.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 95.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 95.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 96.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021223884647952884
+    },
+    {
+      "frame": 96.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 96.5,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002118331012351815
+    },
+    {
+      "frame": 96.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 97.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 97.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 97.5,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 97.75,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 98.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 98.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 98.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 98.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 99.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002133823102351551
+    },
+    {
+      "frame": 99.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002133823102351551
+    },
+    {
+      "frame": 99.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002133823102351551
+    },
+    {
+      "frame": 99.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 100.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021131669816765175
+    },
+    {
+      "frame": 100.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 100.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002133823102351551
+    },
+    {
+      "frame": 100.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 101.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 101.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 101.5,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    },
+    {
+      "frame": 101.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 102.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 102.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 102.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 102.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 103.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020995896816977666
+    },
+    {
+      "frame": 103.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020995896816977666
+    },
+    {
+      "frame": 103.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 103.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 104.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002135667398581176
+    },
+    {
+      "frame": 104.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 104.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 104.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    },
+    {
+      "frame": 105.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 105.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 105.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    },
+    {
+      "frame": 105.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 106.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 106.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 106.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    },
+    {
+      "frame": 106.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 107.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 107.25,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 107.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 107.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 108.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 108.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020995896816977666
+    },
+    {
+      "frame": 108.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021072652319209517
+    },
+    {
+      "frame": 108.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 109.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 109.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 109.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 109.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 110.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002135667398581176
+    },
+    {
+      "frame": 110.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 110.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    },
+    {
+      "frame": 110.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 111.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021223884647952884
+    },
+    {
+      "frame": 111.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002118331012351815
+    },
+    {
+      "frame": 111.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002118331012351815
+    },
+    {
+      "frame": 111.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021072652319209517
+    },
+    {
+      "frame": 112.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021072652319209517
+    },
+    {
+      "frame": 112.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021095488831335274
+    },
+    {
+      "frame": 112.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021013634817351745
+    },
+    {
+      "frame": 112.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 113.0,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021072652319209517
+    },
+    {
+      "frame": 113.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 113.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 113.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002103647134280018
+    },
+    {
+      "frame": 114.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 114.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021279213541364195
+    },
+    {
+      "frame": 114.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002133823102351551
+    },
+    {
+      "frame": 114.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.002133823102351551
+    },
+    {
+      "frame": 115.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 115.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020995896816977666
+    },
+    {
+      "frame": 115.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    },
+    {
+      "frame": 115.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021223884647952884
+    },
+    {
+      "frame": 116.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021223884647952884
+    },
+    {
+      "frame": 116.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0020995896816977666
+    },
+    {
+      "frame": 116.5,
+      "minimum_clearance_mm": 3.000167939811945,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    },
+    {
+      "frame": 116.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 117.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 117.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 117.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 117.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 118.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 118.25,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 118.5,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 118.75,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021054914308427097
+    },
+    {
+      "frame": 119.0,
+      "minimum_clearance_mm": 3.000048730522394,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 119.25,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 119.5,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 119.75,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021297656505048224
+    },
+    {
+      "frame": 120.0,
+      "minimum_clearance_mm": 2.9999295212328434,
+      "lowest_object": "FS_Fantasy_Scaled_Torso_Skirt",
+      "held_grip_error_mm": null,
+      "posed_length_error_mm": 0.0021238639019843797
+    }
+  ]
+}

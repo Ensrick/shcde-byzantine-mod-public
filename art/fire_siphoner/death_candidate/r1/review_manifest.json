@@ -1,0 +1,54 @@
+{
+  "status": "Author review pending. No sprites, runtime change or install.",
+  "actual_rendering": "Blender Cycles with sprite lights, existing R22 team tint. Pillows arranges renders only.",
+  "review_seconds": 4,
+  "clips": [
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r1\\arrow_three_quarter.gif",
+      "sha256": "fefe4b9ee4ba8b21e6de399463c06ad07546ecf9a3d8ddd3797d7898e0e1d18a",
+      "bytes": 2040706,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r1\\arrow_side.gif",
+      "sha256": "9a6d22a6fa8e4aad2d297fdbf0f952a64f10eeb17c1945f85d3b8b1cf722c222",
+      "bytes": 2632598,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r1\\arrow_sprite.gif",
+      "sha256": "2d94dbff614e4fec56a8cb4910da170e5e39dc2ea1839460eb9f0d228a1987f1",
+      "bytes": 2097525,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r1\\forward_three_quarter.gif",
+      "sha256": "92780127564d9ce051fa3770466f6f8c9a5c2ed0bd5da0e506e1a39e87f241af",
+      "bytes": 2036100,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r1\\forward_side.gif",
+      "sha256": "36e66bc42068bbb618e3ecb7153eacae737f857d1851a931c7c3fe1f4922a404",
+      "bytes": 2641247,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    },
+    {
+      "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\death_candidate\\r1\\forward_sprite.gif",
+      "sha256": "eb90d0788f542a09e6a27e90f53a613bc973181ba3ce69e930467801f79ff0cc",
+      "bytes": 2111243,
+      "duration_ms": 4000,
+      "gif_frames": 31
+    }
+  ],
+  "limitations": [
+    "Ragdoll proxy collisions with the floor; no proxy self-collision.",
+    "Final blood contour is world-space geometry, not fluid simulation.",
+    "Plume and scale skirt remain rigid/skinned."
+  ]
+}
