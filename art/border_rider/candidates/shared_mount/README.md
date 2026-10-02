@@ -265,3 +265,8 @@ superseding R33's posture claim. Connected spine/neck rotations carry the origin
 arms, bow and slung spear while preserving pelvis/legs and local wrists/fingers.
 Four matched close angles and eight whole-figure views are ready for review;
 the approved relaxed idle is untouched. Static art candidate, not installed.
+
+[R35](MOVEMENT_R35.md) previews the existing gallop/seat body recipe with the
+current rest arm/grip profile, team textiles and fitted harness. Side/game-angle
+loops show the entire horse, hooves and tail. Movement review pending; attentive
+R34 and approved relaxed R28 are unchanged. No sprite/runtime installation.

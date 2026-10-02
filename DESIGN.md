@@ -440,3 +440,13 @@ matched four-angle close views and eight whole-figure views are ready.
 Supersedes R33's claim that its torso was already upright. Review pending;
 no sprite/runtime installation. See
 art/border_rider/candidates/shared_mount/UPRIGHT_SELECTED_R34.md.
+
+### Border Rider R35 - full horse movement review (2026-10-01)
+
+Author requests the movement animation with the entire horse visible. Prepare
+the existing gallop/seat recipe with the current rest arm/grip profile and
+equipment, keeping attentive R34 and approved relaxed R28 separate. Render
+full-horse side and game-angle Cycles loops; 32 samples, .8-second inferred
+carrier cadence. Movement review pending; no source-model, sprite/runtime or
+game-installation change. See
+art/border_rider/candidates/shared_mount/MOVEMENT_R35.md.
