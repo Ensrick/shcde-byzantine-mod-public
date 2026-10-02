@@ -1,6 +1,7 @@
 # Fire Siphoner victory / cheer
 
-New action only; author review pending. No sprite export or game installation.
+R1 animation accepted: "That'll do" (2026-10-02). Preserve checkpoint 1cb2241.
+No sprite export or game installation yet.
 
 ## Edit contract
 
@@ -69,4 +70,4 @@ tint without saving those render-only changes back into the model.
 
 Review files: `r1/cheer_three_quarter.gif`, `r1/cheer_side.gif`,
 `r1/cheer_sprite.gif`, `r1/proof_comparison.jpg`, `r1/arms_front.png`,
-`r1/arms_side.png`. **Author review pending.** No sprites or game installation.
+`r1/arms_side.png`. **R1 animation accepted.** No sprites or game installation.

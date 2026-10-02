@@ -12,7 +12,7 @@ remain in their separate scenes. This candidate is not a merged export master.
 The immutable-source comparison and 321 saved-file contact/continuity samples
 pass. See `r1/fresh_audit.json` for selected objects, samples and limits. Lifted
 poses have been inspected from front, side and rear, including hidden-prop arm
-views. Full playback remains subject to author review.
+views. Author accepted the full playback: "That'll do" (2026-10-02).
 
 No ladder, digging, firing-cycle replacement, voice, runtime or installation
 changes. Plume stays rigid; native cloth work remains deferred.
