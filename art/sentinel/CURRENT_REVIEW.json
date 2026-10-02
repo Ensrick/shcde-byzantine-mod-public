@@ -2,7 +2,7 @@
   "date": "2026-10-02",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
-  "current_candidate_note": "Accepted diamond scene; all seven patterns approved, no default selected",
+  "current_candidate_note": "Unchanged accepted R15 diamond scene used for R16 level-shot draft; all seven shield patterns remain accepted; no permanent default selected.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,7 +12,7 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Use accepted R15 diamond ring; all seven current shield designs retained",
+  "request": "Preview Sentinel taking an arrow and shooting; research shooting animation requirements",
   "changed_actions": [],
   "standing_action": "Sentinel_Source_Idle_R6",
   "preview": "shield_patterns_r15/out/red_comparison.png",
@@ -20,8 +20,17 @@
   "side_preview": "shield_patterns_r15/diamond_ring/out/red_side.png",
   "whole_figure": "shield_patterns_r15/diamond_ring/out/red_full.png",
   "arm_diagnostic": "source_idle_r6/out/unobstructed_arm.png",
-  "motion_reviews": [],
-  "status": "all_seven_current_shield_patterns_approved",
+  "motion_reviews": [
+    {
+      "action": "level_shooting",
+      "review": "review/shot_r16",
+      "status": "draft_pending_author_review",
+      "unique_phases": 17,
+      "known_issue": "Bowstring intersects the current left shoulder/chest/sleeve. Cant and chest-turn probes did not establish a consistent correction; original motion retained as a draft. Arm/body clearance and complete anatomical quality are not certified.",
+      "up_down": "old checkpoint exists; current-look review pending"
+    }
+  ],
+  "status": "level_shooting_draft_pending_author_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -91,5 +100,10 @@
     "scope": "Diamond paint count/layout/proportions",
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
-  }
+  },
+  "active_review": "review/shot_r16",
+  "animation_preview": "review/shot_r16/sentinel_shoot_close_r16.gif",
+  "animation_game_preview": "review/shot_r16/sentinel_shoot_game_r16.gif",
+  "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
+  "shooting_timing": "129 update frames at 40 fps from the local Archer tables; 3.225-second level MP4. No new live-game timing confirmation."
 }

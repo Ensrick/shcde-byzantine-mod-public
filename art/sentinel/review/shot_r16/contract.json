@@ -1,0 +1,15 @@
+{
+  "request": "Preview the current Sentinel taking an arrow from his hip quiver and shooting; research the game's shooting requirements.",
+  "baseline": "art/sentinel/shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
+  "baseline_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+  "action_and_phases": "Existing B3 procedural level shot: draw 1-8, aim 1, release 1-8; Archer carrier table timing.",
+  "edit_kind": "Review adaptation of an existing shooting checkpoint to the current equipped body; no saved model edits.",
+  "allowed": ["In-memory shooting pose and dependent bow, arrow and string placement", "Restore the accepted back shield visibility in the old shot adapter", "Local review outputs and animation tracker"],
+  "protected": ["Immutable source scene", "All seven approved shield patterns", "Body and equipment geometry, UVs, materials and rest skeleton", "All existing saved actions", "Existing original cupped finger poses from the saved B3 grip", "Shared render/runtime modules"],
+  "loadout": "Current Hoplite body armor, Sentinel Faolan helmet, recurve bow in left hand, arrow in right, fitted hip quiver, accepted R15 diamond round shield on back.",
+  "human_reference": "World Archery recurve equipment explanation and Beginners Awards Programme: nock, draw/anchor, aim, release, follow-through. Modern reference used only for the basic sequence, not medieval shooting technique.",
+  "human_clip_provenance": "Quaternius CC0 UAL1/UAL2 source clips remain available in art/shared_humanoid/assets; the earlier build used UAL2 Idle_Shield_Loop. This is not a complete archery donor. The B3 checkpoint is adapted for this limited review and is not treated as a quality benchmark.",
+  "success": ["Arrow retrieval visibly corresponds to the fitted hip quiver", "Bow and string remain supported through draw and loose", "Held arrow disappears on release phase 6", "Review at game camera and close three-quarter, with front/side key poses"],
+  "scope": "Level shooting review only. Up/down motions exist in the old checkpoint but require separate review on the current model. No sprite export, installation or live game check.",
+  "status": "pending preview and author review"
+}
