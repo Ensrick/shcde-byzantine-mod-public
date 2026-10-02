@@ -15,7 +15,8 @@ full-throated battle cries. Work orders stay vigorous; dismissal stays respectfu
 and audible. Keep one consistent voice, without a comic accent or constant growl.
 
 Use Modern Standard Greek with restrained Byzantine vocabulary, as in the existing
-voice rules. **Πόλη** means Constantinople here. **Βασιλέας** means the emperor.
+voice rules. Loyalty is to the **αυτοκρατορία** (Empire/the wider realm), rather
+than a generic "City". **Βασιλέας** means the emperor.
 The brief liturgical phrase **Μεθ’ ημών ο Θεός** follows the project's existing
 war-cry convention; the script does not attempt reconstructed medieval pronunciation.
 
@@ -34,8 +35,8 @@ particular voice will shout well. Save each accepted take under its exact filena
 | `Hoplite_S2.wav` | [shouting, eager] Δώστε διαταγή! | Give the order! |
 | `Hoplite_S3.wav` | [shouting, proud] Ασπίδα και κοντάρι, έτοιμα! | Shield and spear, ready! |
 | `Hoplite_S4.wav` | [shouting, resolute] Στη γραμμή, ακλόνητος! | In the line, unshakable! |
-| `Hoplite_S5.wav` | [shouting, confident] Η Πόλη στηρίζεται σε εμάς! | The City relies on us! |
-| `Hoplite_S6.wav` | [shouting, proud] Για τον βασιλέα και την Πόλη! | For the emperor and the City! |
+| `Hoplite_S5.wav` | [shouting, proud] Για τη δόξα της αυτοκρατορίας! | For the glory of the Empire! |
+| `Hoplite_S6.wav` | [shouting, proud] Για τον βασιλέα και την αυτοκρατορία! | For the emperor and the Empire! |
 
 ## Movement — five responses
 
@@ -64,14 +65,14 @@ target semantics, so every line works as a general combat response.
 | `Hoplite_ATKS4.wav` | [shouting, commanding] Ασπίδες μπροστά! Συντρίψτε τους! | Shields forward! Crush them! |
 | `Hoplite_ATKW1.wav` | [shouting, aggressive] Πάνω τους! Χωρίς έλεος! | At them! No mercy! |
 | `Hoplite_ATKW2.wav` | [shouting, fierce] Τρυπήστε τους! Ρίξτε τους κάτω! | Run them through! Bring them down! |
-| `Hoplite_ATKW3.wav` | [shouting, furious] Για την Πόλη! Τσακίστε τους! | For the City! Smash them! |
+| `Hoplite_ATKW3.wav` | [shouting, furious] Για την αυτοκρατορία! Τσακίστε τους! | For the Empire! Smash them! |
 | `Hoplite_ATKW4.wav` | [shouting, defiant] Θάνατος στους εχθρούς μας! | Death to our enemies! |
 
 ## Dismissal — one response
 
 | File | Recording prompt | English meaning |
 | --- | --- | --- |
-| `Hoplite_Disband1.wav` | [loud, resolute] Όπως διατάζετε! Η Πόλη πάνω απ’ όλα! | As you command! The City above all! |
+| `Hoplite_Disband1.wav` | [loud, resolute] Όπως διατάζετε! Πιστός ως το τέλος! | As you command! Loyal to the end! |
 
 ## Ladders — three responses
 
@@ -97,7 +98,7 @@ a ladder order triggers playback. No new routing or equipment-stow claim is made
 
 | File | Recording prompt | English meaning |
 | --- | --- | --- |
-| `Hoplite_Recruit1.wav` | [shouting, excited] Στην υπηρεσία της Πόλης! Έτοιμος για μάχη! | In the service of the City! Ready for battle! |
+| `Hoplite_Recruit1.wav` | [shouting, excited] Στην υπηρεσία της αυτοκρατορίας! Έτοιμος για μάχη! | In the service of the Empire! Ready for battle! |
 
 ## Preserved rules and review scope
 
