@@ -33,10 +33,10 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | FireSiphoner_S5.wav | Agrenadier_S5.wav | Selection; inferred | Siphon ready, general! | [loud, proud, brisk, confident] Σίφωνας έτοιμος, στρατηγέ! |
 | FireSiphoner_S6.wav | Agrenadier_S6.wav | Selection; inferred | Give the word! I'll handle the fire! | [loud, confident, eager, forceful] Δώστε το σύνθημα! Τη φωτιά την αναλαμβάνω εγώ! |
 | FireSiphoner_M1.wav | Agrenadier_M1.wav | Move; inferred | As ordered! I'm moving! | [loud, prompt, deliberate, dutiful] Όπως διατάξατε! Ξεκινάω! |
-| FireSiphoner_M2.wav | Agrenadier_M2.wav | Move; inferred | Make way! I have orders! | [shouting, urgent, commanding, energetic] Δρόμο! Έχω διαταγές! |
+| FireSiphoner_M2.wav | Agrenadier_M2.wav | Move; inferred | Make way! I have orders! | [shouting, urgent, commanding, energetic] Κάντε στην άκρη! Έχω διαταγές! |
 | FireSiphoner_M3.wav | Agrenadier_M3.wav | Move; inferred | Moving the fire forward! | [loud, vigorous, focused, confident] Προχωρώ με το υγρό πυρ! |
 | FireSiphoner_M4.wav | Agrenadier_M4.wav | Move branch; exact meaning unverified | To that spot, general! | [loud, brisk, responsive, respectful] Σ' εκείνο το σημείο, στρατηγέ! |
-| FireSiphoner_M5.wav | Agrenadier_M5.wav | Likely long move; verify | A long haul! I'll get it there! | [loud, determined, straining, undaunted] Μακρύς δρόμος! Θα το φέρω ως εκεί! |
+| FireSiphoner_M5.wav | Agrenadier_M5.wav | Likely long move; verify | Far away? I'll get it there! | [loud, determined, straining, undaunted] Μακριά; Θα το φέρω ως εκεί! |
 | FireSiphoner_ATKH1.wav | Agrenadier_ATKH1.wav | Attack variant; meaning unverified | Stand back! Roman fire! | [shouting, urgent, fierce, forceful] Πίσω! Ρωμαϊκή φωτιά! |
 | FireSiphoner_ATKM1.wav | Agrenadier_ATKM1.wav | Attack variant; meaning unverified | Taste the fire of the Romans! | [shouting, grim, aggressive, vehement] Γευτείτε τη φωτιά των Ρωμαίων! |
 | FireSiphoner_ATKM2.wav | Agrenadier_ATKM2.wav | Attack variant; meaning unverified | I've got them in my sights! Fire! | [shouting, focused, urgent, explosive] Τους έχω στο στόχαστρο! Φωτιά! |
@@ -49,7 +49,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 ## Recording scope
 
 19 prompts: every installed Agrenadier troop filename, plus one custom
-recruitment response. Native suffix capitalization is preserved. M5 uses long-road
+recruitment response. Native suffix capitalization is preserved. M5 uses long-distance
 wording, but its exact long-move trigger remains unverified for this carrier;
 M4 is a general movement acknowledgement. No victory, pain, death or extra wall
 bark is added. Native carrier events and future exact-unit routing are separate

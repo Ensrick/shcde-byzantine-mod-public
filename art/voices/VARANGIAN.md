@@ -34,9 +34,9 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Varangian_s6.wav | Sword_s6.wav | Selection; inferred | Faithful to my oath, at your command! | [Norse accent; loud, solemn, proud, attentive] Πιστός στον όρκο μου, στις διαταγές σας! |
 | Varangian_m1.wav | Sword_m1.wav | Move; inferred | We march! | [Norse accent; loud, rhythmic, vigorous, disciplined] Βαδίζουμε! |
 | Varangian_m2.wav | Sword_m2.wav | Move; inferred | Straight there, general! | [Norse accent; loud, brisk, confident, responsive] Κατευθείαν εκεί, στρατηγέ! |
-| Varangian_m3.wav | Sword_m3.wav | Move; inferred | We take the road! | [Norse accent; loud, hearty, energetic, eager] Παίρνουμε τον δρόμο! |
+| Varangian_m3.wav | Sword_m3.wav | Move; inferred | Moving, general! | [Norse accent; loud, hearty, energetic, eager] Προχωρούμε, στρατηγέ! |
 | Varangian_m4.wav | Sword_m4.wav | Move branch; exact meaning unverified | As ordered! I'm on my way! | [Norse accent; loud, prompt, dutiful, resolute] Όπως διατάξατε! Ξεκινάω! |
-| Varangian_m5.wav | Sword_m5.wav | Likely long move; verify | A long road? We've seen worse! | [Norse accent; loud, hearty, confident, undaunted] Πολύς δρόμος; Έχουμε δει και χειρότερα! |
+| Varangian_m5.wav | Sword_m5.wav | Likely long move; verify | Far away? We've seen worse! | [Norse accent; loud, hearty, confident, undaunted] Μακριά; Έχουμε δει και χειρότερα! |
 | Varangian_ATKW1.wav | Sword_ATKW1.wav | Attack variant; meaning unverified | At them! Break their bones! | [Norse accent; shouting, aggressive, explosive, ferocious] Πάνω τους! Σπάστε τους τα κόκαλα! |
 | Varangian_ATKW2.wav | Sword_ATKW2.wav | Attack variant; meaning unverified | Crush the wretches! | [Norse accent; shouting, furious, forceful, merciless] Συντρίψτε τους άθλιους! |
 | Varangian_ATKW3.wav | Sword_ATKW3.wav | Attack variant; meaning unverified | For the emperor! No mercy! | [Norse accent; shouting, fervent, fierce, rallying] Για τον βασιλέα! Χωρίς έλεος! |
@@ -50,7 +50,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 ## Recording scope
 
 20 prompts: every installed Sword troop filename, plus one custom
-recruitment response. Native suffix capitalization is preserved. M5 uses long-road
+recruitment response. Native suffix capitalization is preserved. M5 uses long-distance
 wording, but its exact long-move trigger remains unverified for this carrier;
 M4 is a general movement acknowledgement. No victory, pain, death or extra wall
 bark is added. Native carrier events and future exact-unit routing are separate

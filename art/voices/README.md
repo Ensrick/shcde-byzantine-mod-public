@@ -32,6 +32,9 @@ for each line; four is an example, not a hard maximum.
 Movement responses should sound like troops following the player's move command:
 "We go", "Onward, infantry!" or "Right away, sir!" Prefer movement acknowledgements
 over instructions to take their own positions or general formation slogans.
+Movement dialogue must fit moving across the game's terrain: do not assume roads
+exist or say the soldier is taking a road. Long-move responses can acknowledge
+distance, a march or a ride without implying road infrastructure.
 
 **Selection/readiness (author, 2026-10-01):** a selection response plays when the
 soldier is ready for a command. Keep the enthusiasm, but make the words acknowledge

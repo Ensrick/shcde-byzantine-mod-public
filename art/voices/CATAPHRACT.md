@@ -36,7 +36,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | Cataphract_m2.wav | Knight_m2.wav | Move; inferred | At once! We ride! | [loud, prompt, energetic, eager] Αμέσως! Καλπάζουμε! |
 | Cataphract_m3.wav | Knight_m3.wav | Move; inferred | Horsemen, onward! | [shouting, commanding, rhythmic, spirited] Ιππείς, εμπρός! |
 | Cataphract_m4.wav | Knight_m4.wav | Move branch; exact meaning unverified | Straight there, general! | [loud, brisk, responsive, respectful] Κατευθείαν εκεί, στρατηγέ! |
-| Cataphract_m5.wav | Knight_m5.wav | Likely long move; verify | A long ride! Our horses are ready! | [loud, hearty, confident, undaunted] Μακρύς δρόμος! Τα άλογά μας είναι έτοιμα! |
+| Cataphract_m5.wav | Knight_m5.wav | Likely long move; verify | A long ride! Our horses are ready! | [loud, hearty, confident, undaunted] Μακρινή πορεία! Τα άλογά μας είναι έτοιμα! |
 | Cataphract_ATKW1.wav | Knight_ATKW1.wav | Attack variant; meaning unverified | Into their ranks! Trample them! | [shouting, commanding, explosive, fierce] Στις τάξεις τους! Ποδοπατήστε τους! |
 | Cataphract_ATKW2.wav | Knight_ATKW2.wav | Attack variant; meaning unverified | God is with us! Charge! | [shouting, fervent, forceful, rallying] Μεθ’ ημών ο Θεός! Έφοδος! |
 | Cataphract_ATKW3.wav | Knight_ATKW3.wav | Attack variant; meaning unverified | Crush them! For the emperor! | [shouting, aggressive, proud, vehement] Συντρίψτε τους! Για τον βασιλέα! |
@@ -50,7 +50,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 ## Recording scope
 
 20 prompts: every installed Knight troop filename, plus one custom
-recruitment response. Native suffix capitalization is preserved. M5 uses long-road
+recruitment response. Native suffix capitalization is preserved. M5 uses long-distance
 wording, but its exact long-move trigger remains unverified for this carrier;
 M4 is a general movement acknowledgement. No victory, pain, death or extra wall
 bark is added. Native carrier events and future exact-unit routing are separate

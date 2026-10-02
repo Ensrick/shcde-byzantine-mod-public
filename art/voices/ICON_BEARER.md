@@ -36,7 +36,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 | IconBearer_M2.wav | Healer_M2.wav | Move; inferred | Onward, God willing! | [loud, fervent, spirited, resolute] Εμπρός, Θεού θέλοντος! |
 | IconBearer_M3.wav | Healer_M3.wav | Move; inferred | I'm moving with the banner! | [loud, proud, energetic, confident] Προχωρώ με το λάβαρο! |
 | IconBearer_M4.wav | Healer_M4.wav | Move branch; exact meaning unverified | As you say! On my way! | [loud, brisk, devoted, responsive] Όπως λέτε! Ξεκινάω! |
-| IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | A long road! I'll carry it there! | [loud, determined, vigorous, undaunted] Μακρύς δρόμος! Θα το φέρω ως εκεί! |
+| IconBearer_M5.wav | Healer_M5.wav | Likely long move; verify | Far away? I'll carry the banner there! | [loud, determined, vigorous, undaunted] Μακριά; Θα φέρω το λάβαρο ως εκεί! |
 | IconBearer_ATKS1.wav | Healer_ATKS1.wav | Attack variant; meaning unverified | Guard the banner! Strike them down! | [shouting, fierce, urgent, rallying] Φυλάξτε το λάβαρο! Χτυπήστε τους, να πέσουν! |
 | IconBearer_ATKS2.wav | Healer_ATKS2.wav | Attack variant; meaning unverified | God is with us! | [shouting, fervent, defiant, exultant] Μεθ’ ημών ο Θεός! |
 | IconBearer_ATKS3.wav | Healer_ATKS3.wav | Attack variant; meaning unverified | Stand firm! Crush them! | [shouting, commanding, forceful, resolute] Σταθείτε γερά! Συντρίψτε τους! |
@@ -54,7 +54,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 ## Recording scope
 
 24 prompts: every installed Healer troop filename, plus one custom
-recruitment response. Native suffix capitalization is preserved. M5 uses long-road
+recruitment response. Native suffix capitalization is preserved. M5 uses long-distance
 wording, but its exact long-move trigger remains unverified for this carrier;
 M4 is a general movement acknowledgement. No victory, pain, death or extra wall
 bark is added. Native carrier events and future exact-unit routing are separate

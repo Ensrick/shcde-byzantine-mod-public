@@ -55,7 +55,7 @@ The [shared voice rules](README.md) apply; richer bracketed direction is allowed
 ## Recording scope
 
 25 prompts: every installed Arch troop filename, plus one custom
-recruitment response. Native suffix capitalization is preserved. M5 uses long-road
+recruitment response. Native suffix capitalization is preserved. M5 uses long-distance
 wording, but its exact long-move trigger remains unverified for this carrier;
 M4 is a general movement acknowledgement. No victory, pain, death or extra wall
 bark is added. Native carrier events and future exact-unit routing are separate
