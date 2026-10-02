@@ -10,6 +10,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
+    <Compile Include="BorderRiderVoiceChecks.cs" />
+    <Compile Include="..\src\BorderRiderVoiceNames.cs" Link="BorderRiderVoiceNames.cs" />
+    <Compile Include="..\src\BorderRiderVoicePack.cs" Link="BorderRiderVoicePack.cs" />
     <Compile Include="..\src\FrameTable.cs" Link="FrameTable.cs" />
     <Compile Include="..\src\PreviewCatalog.cs" Link="PreviewCatalog.cs" />
     <Compile Include="..\src\EditorGhostFrame.cs" Link="EditorGhostFrame.cs" />

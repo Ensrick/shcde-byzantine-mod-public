@@ -1,0 +1,189 @@
+{
+  "schema": "border_rider_voice_install/1",
+  "at": "2026-10-02T01:09:15.3941626-05:00",
+  "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\preview\\backups\\20261002-010912-border-rider-voice",
+  "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+  "baselineDllSHA256": "C83756C1B6F219B117FEC97A1D5959F9EF3411FF375B84D0980A4985D6FF8AA2",
+  "baselineReproduced": true,
+  "clips": 20,
+  "files": [
+    {
+      "sha256": "887D229A79C73E483274426F38333991D7D184D944BF753372DC56DD49892325",
+      "path": "ByzantinePreview.dll"
+    },
+    {
+      "sha256": "4ECE95C6B23C5090958133D3D16B1C5309EA94584F8CA2D5F36A2EB693F6F96F",
+      "path": "BorderRiderVoices.dat"
+    }
+  ],
+  "previewSourceHashes": [
+    {
+      "path": "runtime\\preview\\src\\BorderRiderIdentities.cs",
+      "sha256": "6C5C970221F6ADBBBB1C1EAA943B9244384459C4FB7E20A727DC7C0CD63690BA"
+    },
+    {
+      "path": "runtime\\preview\\src\\BorderRiderPlacement.cs",
+      "sha256": "D9ABCEB5B5EE5856D0F4935946B7A6F3DE5323E650D3333146CFEBFC747D05ED"
+    },
+    {
+      "path": "runtime\\preview\\src\\BorderRiderSlots.cs",
+      "sha256": "07264008C632B49277BF903D50C32354484C275FF080436BD34B0AE81FA77BE7"
+    },
+    {
+      "path": "runtime\\preview\\src\\BorderRiderVoiceNames.cs",
+      "sha256": "BACBFB18C69A956CE37DB393C971174F7C1408BD61D498D41ABE622063676EC8"
+    },
+    {
+      "path": "runtime\\preview\\src\\BorderRiderVoicePack.cs",
+      "sha256": "0BA0F7BD2A6EFB83A454DB434B9182F25081DD2CA398C14FF4B6C1351227BD78"
+    },
+    {
+      "path": "runtime\\preview\\src\\BorderRiderVoices.cs",
+      "sha256": "A0E835DB74E3771C5F09D1590671689E1EE6AAE5BB1D7AC90ECFAC5A26EC064D"
+    },
+    {
+      "path": "runtime\\preview\\src\\ByzantineVoiceBridge.cs",
+      "sha256": "C7646607B0DCE819E1D7BA15453415FC90BD6B77B7181E7E4E28EBC2B2216269"
+    },
+    {
+      "path": "runtime\\preview\\src\\EditorButtons.cs",
+      "sha256": "5681F4BC750CEB3DC727DDC647B454EAFD6181B7DE8DC30729E5AF0339D08B88"
+    },
+    {
+      "path": "runtime\\preview\\src\\EditorGhostFrame.cs",
+      "sha256": "367243565D5641F31F5B9287BFA78CEE666D9402AEA4CD8B1E0A15234A4BBF97"
+    },
+    {
+      "path": "runtime\\preview\\src\\EditorMenuBridge.cs",
+      "sha256": "246D47FA8D9B884EF7A71C781C5E0E08D240DDF321743EDE33515C63376355E2"
+    },
+    {
+      "path": "runtime\\preview\\src\\FrameTable.cs",
+      "sha256": "54022803C321BDCC02B931667C7C3893C8347D5201B7ACD737B71367B15E060C"
+    },
+    {
+      "path": "runtime\\preview\\src\\GarrisonReceiptBridge.cs",
+      "sha256": "C746D2203D21CA429136F1B8B71E56D520D53C5C8459D5CA9BB584B2B2079646"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteAlertSequence.cs",
+      "sha256": "5F146A6C7222EAC348DEB1FFEB4AF8A32D35240F8AB022819D4EF5A31CAD3494"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteAppearance.cs",
+      "sha256": "26F231736AD2A9658BA5E926CFFDAD5C63E6E854A8A352260881EFE82421E0FF"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteAppearanceArt.cs",
+      "sha256": "DAAC99FDCB8D19E951AAA180E606D51EDA33552869BFD764210FF325A97E7FBB"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteAudioRuntime.cs",
+      "sha256": "C32FA3BDCF8A316BC8C9C7AF5B3FF74D58C1D4208ABE16936E03E8A283893C25"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteCelebrateSequence.cs",
+      "sha256": "E9F25A0219D86402395FE2EC9D40CBB185F272E5B43016730BC64098D304F82F"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteDigSequence.cs",
+      "sha256": "71C44696FF94ED629EDC9DD3E01BA137026831C32048E98AE37141AC7F78E556"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteIdentities.cs",
+      "sha256": "BE4AA3D5F1CFE630BA57558570D2A7D2CF68A2C5F6D1FEBAEB5C8F09B844B41C"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteLadderRoute.cs",
+      "sha256": "3A27F1AECAE10C3F75DACE7AA8F04A355A97B4653067AAE321BDB575A0CB62DF"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteLadderSequence.cs",
+      "sha256": "493DD1F6D41180F3D0EAE82BA842B732350EC000E5CF677EFD621E4F3A580792"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteMeleeSequence.cs",
+      "sha256": "60984E18DDA74EF73990EC6A6D0B483A974878308D48B118D55F9783D0C19B6A"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteMovementTrace.cs",
+      "sha256": "A044D5F8812AD032C89E1555DB53D098EF377C0ABC41AE260FE3183F80166B99"
+    },
+    {
+      "path": "runtime\\preview\\src\\HoplitePlacement.cs",
+      "sha256": "188FD31A1F2AA424CAABDDE1AB0E1885ED789812274EF7E4E363B211AEEA41E8"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteRestSequence.cs",
+      "sha256": "D2B48E57FDE40FBB4EF19A546206785FB9F0EA19A7C629E239701FD37D6D5CFA"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteRunSequence.cs",
+      "sha256": "E024D81903A60958FDB9B0CDD5FC7310827C50BD161B595C5668851A86757542"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteTravelSequence.cs",
+      "sha256": "E1E6E9D3C06011DC40A3BFB68A15DE0248A9208F6C38E3D85445FD3E970F4E98"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteVoiceNames.cs",
+      "sha256": "2373D0572DB20E993BC422C7280EF99E376CFA71EF0481E306109AD1A4359057"
+    },
+    {
+      "path": "runtime\\preview\\src\\HopliteVoicePack.cs",
+      "sha256": "F6E66FD594EB0FAF649183DCA0BACCD720D8D2A0C487CFF15E05B5AB1A8EE5EC"
+    },
+    {
+      "path": "runtime\\preview\\src\\LordAppearanceData.cs",
+      "sha256": "22E936821279294786F411629D619A89B425A602EAED5E2F38DA9F13EE07EB78"
+    },
+    {
+      "path": "runtime\\preview\\src\\LordAppearanceRoute.cs",
+      "sha256": "C00F6AE866D0926AECE86EE44D6B4395CCAD80A65AFB7C26A547804FF638BB2E"
+    },
+    {
+      "path": "runtime\\preview\\src\\LordOptionsSelector.cs",
+      "sha256": "68D41A38F917A98787ED9A572869175AEDBD66812C367A8308A063217148F6F3"
+    },
+    {
+      "path": "runtime\\preview\\src\\PreviewArt.cs",
+      "sha256": "AC52CA0BFFDA56BFA7D9C922EEFEA6AA91AD6E075CB5120CDD9AEC270E5606F1"
+    },
+    {
+      "path": "runtime\\preview\\src\\PreviewCatalog.cs",
+      "sha256": "4B00C941D4BB4270E27FD3992D606FC81E694CFA94A2DC8FAAF5444562F750D1"
+    },
+    {
+      "path": "runtime\\preview\\src\\PreviewDriver.cs",
+      "sha256": "34EA50D5C1D2FCFAC1D0E7758A59AE46DE7FAFE9597253C179F6226F0EE46340"
+    },
+    {
+      "path": "runtime\\preview\\src\\PreviewPlugin.cs",
+      "sha256": "A84AE385988B679B02DC8B76C921109477E2CD7CB3B98AADEA0EEEC9C7B4FAA9"
+    },
+    {
+      "path": "runtime\\preview\\src\\SpearHitShuffle.cs",
+      "sha256": "6BE66742C60FE51D8ED6993EEE8D790F41BB342E32760C1DCE678BCCC406D4FB"
+    },
+    {
+      "path": "runtime\\preview\\src\\SpearImpactAudioRuntime.cs",
+      "sha256": "8C8A6365D2F7CDCB9B33BC38C2D80EA1E7714A2349F7F3800E71823E2B0A4798"
+    },
+    {
+      "path": "runtime\\preview\\src\\SpriteSlotSelection.cs",
+      "sha256": "DD061ED81B310BAFF2107FB13789BDFB612A77DF01C307025054C182A7038376"
+    },
+    {
+      "path": "runtime\\preview\\src\\SpriteSwap.cs",
+      "sha256": "A10BADF2920266D854F4EAFE90E64DC50B52CDAB5787E20134E80C10F6DA5701"
+    }
+  ],
+  "sourceChecks": "ALL CHECKS PASSED",
+  "installedChecks": "ALL CHECKS PASSED",
+  "retainedPluginFiles": 436,
+  "otherPluginConfigFiles": 1406,
+  "spritesChanged": false,
+  "configChanged": false,
+  "gameLaunched": false,
+  "livePlaybackVerified": false
+}

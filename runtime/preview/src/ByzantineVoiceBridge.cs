@@ -9,7 +9,7 @@ using UnityEngine;
 namespace ByzantinePreview
 {
     /// <summary>
-    /// Speech families registered with ByzantineUnits' ByzantineVoiceApi (the Varangian's Sword_ lines).
+    /// Border Rider speech and families registered with ByzantineUnits' ByzantineVoiceApi.
     /// HopliteAudioRuntime keeps sole ownership of the native speech detours and asks here only for a
     /// speech line that is not an exact Hoplite's. Reflection keeps the preview usable without
     /// ByzantineUnits, which loads after this plugin, so binding is retried at each line until found.
@@ -40,6 +40,11 @@ namespace ByzantinePreview
         /// </summary>
         internal string Resolve(string nativeFile, int chimpType, int clickedUnit)
         {
+            if (BorderRiderVoiceNames.TryMapNative(nativeFile, out _))
+            {
+                int rider = clickedUnit > 0 ? clickedUnit : FirstSelectedLocal(chimpType);
+                return rider > 0 ? BorderRiderVoices.TryGet(log)?.Resolve(rider, nativeFile) : null;
+            }
             Binding api = Bind();
             if (api == null || !api.Handles(nativeFile)) return null;
             int speaker = clickedUnit > 0 ? clickedUnit : FirstSelectedLocal(chimpType);
@@ -52,7 +57,12 @@ namespace ByzantinePreview
         /// <summary>Build the family's clip on the Unity thread; null (the line is skipped) on any failure.</summary>
         internal AudioClip LoadClip(string token)
         {
-            try { return Bind()?.Load(token); }
+            try
+            {
+                if (token != null && token.StartsWith(BorderRiderVoiceNames.TokenPrefix, StringComparison.Ordinal))
+                    return BorderRiderVoices.TryGet(log)?.Clip(token.Substring(BorderRiderVoiceNames.TokenPrefix.Length));
+                return Bind()?.Load(token);
+            }
             catch (Exception ex)
             {
                 log.LogError("Byzantine voice decode failed: " + ex);

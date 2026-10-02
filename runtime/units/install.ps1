@@ -337,6 +337,15 @@ if (Test-Path -LiteralPath $sentinelPack) {
     Add-ToPlan $sentinelPack 'SentinelVoices.dat' $sentinelManifest.containerSHA256
     Write-Host "Sentinel voice pack: $($sentinelManifest.clips) recordings; stock Archer speech retained."
 }
+$vanguardPack = Join-Path $artRoot 'audio\VanguardVoices.dat'
+if (Test-Path -LiteralPath $vanguardPack) {
+    $vanguardManifest = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($vanguardPack, '.json')) -Raw | ConvertFrom-Json
+    if ([int]$vanguardManifest.clips -notin @(23, 24) -or @($vanguardManifest.entries).Count -ne [int]$vanguardManifest.clips) {
+        throw 'Vanguard voice pack manifest is invalid.'
+    }
+    Add-ToPlan $vanguardPack 'VanguardVoices.dat' $vanguardManifest.containerSHA256
+    Write-Host "Vanguard voice pack: $($vanguardManifest.clips) recordings; stock Skirmisher speech retained."
+}
 $armorPack = Join-Path $artRoot 'audio\ArmorOrders.dat'
 $armorState = 'not built; native order sounds remain'
 if (Test-Path -LiteralPath $armorPack) {

@@ -181,6 +181,16 @@ foreach ($entry in $voiceManifest.entries) {
     }
 }
 Add-ToPlan $voicePack 'HopliteAudio\HopliteVoices.dat'
+$riderVoicePack = Join-Path $preview 'out\audio\BorderRiderVoices.dat'
+if (Test-Path -LiteralPath $riderVoicePack) {
+    $riderVoiceManifest = Get-Content -LiteralPath ([IO.Path]::ChangeExtension($riderVoicePack, '.json')) -Raw | ConvertFrom-Json
+    if ([int]$riderVoiceManifest.clips -notin @(19, 20) -or
+        @($riderVoiceManifest.entries).Count -ne [int]$riderVoiceManifest.clips -or
+        $riderVoiceManifest.containerSHA256 -ine (Get-Sha $riderVoicePack)) {
+        throw 'Border Rider voice bank differs from its verified manifest.'
+    }
+    Add-ToPlan $riderVoicePack 'BorderRiderVoices.dat'
+}
 $spearPack = Join-Path $preview 'out\audio\SpearImpacts.dat'
 $spearManifestPath = Join-Path $preview 'out\audio\SpearImpacts.json'
 if (Test-Path -LiteralPath $spearPack) {

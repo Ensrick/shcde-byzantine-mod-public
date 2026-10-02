@@ -21,6 +21,7 @@ namespace ByzantinePreview
     /// </summary>
     internal sealed class BorderRiderPlacement : IDisposable
     {
+        internal static BorderRiderPlacement Active { get; private set; }
         private const string SaveKey = "ByzantinePreview.BorderRider";
         private const string CoatSaveKey = "ByzantinePreview.BorderRiderHorseCoats";
         private const int Mapper = (int)global::Enums.eMappers.MAPPER_PEOPLE_ARAB_HORSEMAN;
@@ -101,7 +102,24 @@ namespace ByzantinePreview
             }
             if (added)
                 log.LogInfo($"Border Rider paid reservation tagged id={unitId} global={globalId} garrison={garrisonId}/{garrisonGlobalId}.");
+            if (added) BorderRiderVoices.QueueRecruitment(log, unitId, globalId, true);
             return added;
+        }
+
+        /// <summary>Speech requires saved identity, a live local owner, and the verified carrier/global ID.</summary>
+        internal unsafe bool IsLocalVoiceIdentity(int unitId, int expectedGlobal, bool paid)
+        {
+            if (!saveRegistered || unitId <= 0 || GameNetworkAPI.IsMultiplayerGame()) return false;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_AliveState != AliveState.IsAlive || unit->r_GlobalId == 0 || unit->r_GlobalId > int.MaxValue ||
+                    (expectedGlobal > 0 && unit->r_GlobalId != (uint)expectedGlobal) ||
+                    (unit->r_ControllableForPlayerId | (unit->N00000569 << 8)) != GamePlayerManagerAPI.Instance.GetLocalPlayerId() ||
+                    !identities.Contains((int)unit->r_GlobalId)) return false;
+                return unit->r_UnitChimp == eChimps.CHIMP_TYPE_ARAB_HORSEMAN ||
+                    (paid && expectedGlobal > 0 && unit->r_TransformIntoUnitOfType == eChimps.CHIMP_TYPE_ARAB_HORSEMAN);
+            }
         }
 
         internal unsafe void ReadIdentity(int unitId, out int global, out bool tagged)
@@ -132,6 +150,7 @@ namespace ByzantinePreview
                 () =>
                 {
                     lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; }
+                    BorderRiderVoices.ClearPendingRecruitment();
                     Interlocked.Increment(ref revision);
                     Disarm();
                 })) throw new InvalidOperationException("Border Rider save handler identifier is already registered.");
@@ -178,6 +197,7 @@ namespace ByzantinePreview
                         }
                     }
                     log.LogInfo($"Border Rider editor unit placed id={id} global={global} tile={args.WorldTileX},{args.WorldTileY}.");
+                    BorderRiderVoices.QueueRecruitment(log, id, global, false);
                 }));
                 subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
                 {
@@ -211,6 +231,7 @@ namespace ByzantinePreview
                 startOriginal = startHook.GenerateTrampoline<StartMapper>();
                 placeHook = new Hook(place, (PlaceMapper)PlaceMapperDetour);
                 placeOriginal = placeHook.GenerateTrampoline<PlaceMapper>();
+                Active = this;
                 log.LogInfo("Border Rider editor identity route ready; ordinary Horse Archers retain stock art.");
             }
             catch { Dispose(); throw; }
@@ -218,6 +239,7 @@ namespace ByzantinePreview
 
         public void Dispose()
         {
+            if (ReferenceEquals(Active, this)) { BorderRiderVoices.ClearPendingRecruitment(); Active = null; }
             Disarm();
             try { placeHook?.Dispose(); placeHook = null; placeOriginal = null; }
             catch (Exception ex) { log.LogWarning("Border Rider place hook could not unwind: " + ex.Message); }

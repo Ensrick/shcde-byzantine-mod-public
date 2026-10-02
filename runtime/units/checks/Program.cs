@@ -83,6 +83,7 @@ internal static class Program
         CheckArt(artRoot, layout, units);
         VoiceChecks.Check(game, units, artRoot, layout, Report);
         SentinelVoiceChecks.Check(game, units, artRoot, layout, Report);
+        VanguardVoiceChecks.Check(game, units, artRoot, layout, Report);
         ArmorOrderChecks.Check(game, artRoot, layout, Report);
 
         Console.WriteLine(failures == 0 ? "ALL CHECKS PASSED" : $"{failures} CHECK(S) FAILED");

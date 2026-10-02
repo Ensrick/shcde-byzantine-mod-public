@@ -259,6 +259,7 @@ namespace ByzantineUnits
             {
                 log.LogInfo($"Paid {variant.DisplayName} reserved as unit {unitId}/{globalId} at Garrison {garrisonId}/{garrisonGlobalId}.");
                 SentinelVoices.QueueRecruitment(unitId, globalId, variant, true);
+                VanguardVoices.QueueRecruitment(unitId, globalId, variant, true);
             }
             return added;
         }
@@ -291,6 +292,7 @@ namespace ByzantineUnits
                 {
                     lock (engineLock) { identities.Clear(); deleting.Clear(); placementDepth = 0; placing = null; }
                     SentinelVoices.ClearPendingRecruitment();
+                    VanguardVoices.ClearPendingRecruitment();
                     Interlocked.Increment(ref revision);
                     // The unload event can come from a native detour off the Unity thread, so only
                     // drop the session here; UnitSprites.Refresh puts the cursor sprite back.
@@ -355,6 +357,7 @@ namespace ByzantineUnits
                 }
                 log.LogInfo($"{variant.DisplayName} placed in the editor: unit {id}, global {global}, tile {args.WorldTileX},{args.WorldTileY}.");
                 SentinelVoices.QueueRecruitment(id, global, variant, false);
+                VanguardVoices.QueueRecruitment(id, global, variant, false);
             }));
             subscriptions.Add(UnitR3EventHooks.OnUnitDelete.Observable.Subscribe(args =>
             {

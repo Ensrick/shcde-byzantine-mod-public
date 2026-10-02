@@ -28,7 +28,7 @@ namespace ByzantineUnits
     {
         public const string Guid = "ByzantineUnits";
         public const string Name = "Byzantine units";
-        public const string Version = "0.1.32";
+        public const string Version = "0.1.33";
         private const string ScriptExtenderGuid = "000shcdese";
 
         // The game destroys the plugin's own object during startup, so the log, the settings and the
@@ -215,6 +215,8 @@ namespace ByzantineUnits
                     VarangianVoices.TryRegister(logSource, placement, Path.GetDirectoryName(unitsDirectory));
                 if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:sentinel"))
                     SentinelVoices.TryRegister(logSource, placement, Path.GetDirectoryName(unitsDirectory));
+                if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:vanguard"))
+                    VanguardVoices.TryRegister(logSource, placement, Path.GetDirectoryName(unitsDirectory));
                 if (!Application.isBatchMode && loaded.Exists(art => art.Variant.Key == "byzantine:vanguard" ||
                         art.Variant.Key == "byzantine:varangian"))
                 {
@@ -251,6 +253,7 @@ namespace ByzantineUnits
                     UnitSprites.Refresh();
                     armorOrders?.Tick();
                     SentinelVoices.Tick();
+                    VanguardVoices.Tick();
                     // The separate structure add-on is optional and may finish loading after us.
                     // Retry while it is absent; a changed/malformed ABI fails closed for this run.
                     if (garrisonReceipts != null && !garrisonReceipts.IsInstalled && ++garrisonRetryTicks >= 120)

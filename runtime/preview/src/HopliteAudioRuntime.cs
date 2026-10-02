@@ -256,6 +256,8 @@ namespace ByzantinePreview
         /// <summary>Called on the Unity main thread for an exact editor placement or paid reservation.</summary>
         internal void Tick()
         {
+            if (disposed || silent) return;
+            BorderRiderVoices.Tick();
             (int Unit, int Global, bool Paid) pending;
             lock (pendingGate)
             {

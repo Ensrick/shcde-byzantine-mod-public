@@ -2,7 +2,7 @@
   "schema": "byzantine_units_installed/1",
   "installed": true,
   "name": "Byzantine units",
-  "version": "0.1.31",
+  "version": "0.1.32",
   "installedAt": "2026-09-29T12:20:25-05:00",
   "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
   "scriptExtender": "2.12.0",
@@ -26,16 +26,6 @@
   ],
   "pluginFolder": "BepInEx\\plugins\\ByzantineUnits",
   "files": [
-    {
-      "path": "ByzantineUnits.dll",
-      "sha256": "A2AEF35F1D4F563934956EF9BAD7438CD005944907799D1ACFD03BF2E88C9C41",
-      "bytes": 181760
-    },
-    {
-      "path": "info.json",
-      "sha256": "C75D8F1E7CD36A7FEBE8B60B8B9ED0E73B422B61A4E6BB9F015F853D924A9F34",
-      "bytes": 360
-    },
     {
       "path": "assets\\menu_border_rider.png",
       "sha256": "7CBFC01B025545CCFE6E6B5060962005170BBE6D934D069170A2672D3F336EFF",
@@ -665,6 +655,21 @@
       "path": "ArmorOrders.dat",
       "sha256": "A9810949B0B429620A0B6F332CB5DBE276F3D00DFDD1AF763AABB34D480A157B",
       "bytes": 2380892
+    },
+    {
+      "path": "ByzantineUnits.dll",
+      "sha256": "86E7F4F1EBD7A0BD199C607856DDBBFE71B741B84DBB2E91A8F22929518FB9E0",
+      "bytes": 188928
+    },
+    {
+      "path": "info.json",
+      "sha256": "8D3E0C0543DE8B3DB8B70E8AD59308426824753DA0F5699524AE401FD8E151B2",
+      "bytes": 360
+    },
+    {
+      "path": "SentinelVoices.dat",
+      "sha256": "86731DD5E074FC9D0ED409BAF4D85BCEF3F0BAE0B19D2C4DACB7BCA5684A3A1C",
+      "bytes": 4446525
     }
   ],
   "units": [
@@ -816,5 +821,35 @@
     "otherFilesCompared": 1336,
     "otherFilesChanged": []
   },
-  "gameStarted": false
+  "gameStarted": false,
+  "sentinelVoiceUpdate": {
+    "schema": "sentinel_voice_install/1",
+    "at": "2026-10-02T00:50:30.5350184-05:00",
+    "sourceCommit": "11d486afa9c8fe8d1ee66160de326f8d80d9e65a",
+    "game": "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stronghold Crusader Definitive Edition",
+    "backup": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\runtime\\units\\backups\\20261002-005026-sentinel-voice",
+    "buildFolder": "C:\\Users\\danjo\\AppData\\Local\\Temp\\sentinel-voice-11d486afa9-20261002-005018",
+    "clips": 25,
+    "files": [
+      {
+        "path": "ByzantineUnits.dll",
+        "sha256": "86E7F4F1EBD7A0BD199C607856DDBBFE71B741B84DBB2E91A8F22929518FB9E0"
+      },
+      {
+        "path": "info.json",
+        "sha256": "8D3E0C0543DE8B3DB8B70E8AD59308426824753DA0F5699524AE401FD8E151B2"
+      },
+      {
+        "path": "SentinelVoices.dat",
+        "sha256": "86731DD5E074FC9D0ED409BAF4D85BCEF3F0BAE0B19D2C4DACB7BCA5684A3A1C"
+      }
+    ],
+    "retainedPluginFiles": 126,
+    "otherPluginConfigFiles": 1714,
+    "sourceChecks": "ALL CHECKS PASSED",
+    "installedChecks": "ALL CHECKS PASSED",
+    "spritesChanged": false,
+    "gameLaunched": false,
+    "livePlaybackVerified": false
+  }
 }

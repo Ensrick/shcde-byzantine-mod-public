@@ -352,6 +352,20 @@ if ($varangianVoices) {
 elseif ($voiceBridge) { Write-Host 'Varangian voices: left out; there is no VarangianVoices.dat in runtime\preview\out\audio.' }
 else { Write-Host 'Varangian voices: left out; the ByzantinePreview being built has no voice bridge.' }
 
+# Additional approved exact-unit voices, only when the selected source has their route.
+$sentinelVoices = $voiceBridge -and (Test-Path -LiteralPath (Join-Path $src 'runtime\units\src\SentinelVoices.cs')) -and
+    (Test-Path -LiteralPath (Join-Path $liveOut 'audio\SentinelVoices.dat'))
+$vanguardVoices = $voiceBridge -and (Test-Path -LiteralPath (Join-Path $src 'runtime\units\src\VanguardVoices.cs')) -and
+    (Test-Path -LiteralPath (Join-Path $liveOut 'audio\VanguardVoices.dat'))
+$borderRiderVoices = $voiceBridge -and (Test-Path -LiteralPath (Join-Path $srcPreview 'runtime\preview\src\BorderRiderVoices.cs')) -and
+    (Test-Path -LiteralPath (Join-Path $liveOut 'audio\BorderRiderVoices.dat'))
+foreach ($bank in @(@{Name='Sentinel';Enabled=$sentinelVoices;Root=$src}, @{Name='Vanguard';Enabled=$vanguardVoices;Root=$src},
+    @{Name='BorderRider';Enabled=$borderRiderVoices;Root=$srcPreview})) {
+    if ($bank.Enabled) {
+        foreach ($ext in @('dat', 'json')) { $export.Copied.Add((Copy-LiveFile $bank.Root ("audio\" + $bank.Name + "Voices." + $ext))) }
+    }
+}
+
 # 3. Staging game root: copies of what the builds and checks read, never shipped ------------------
 Copy-Tree (Join-Path $game $managedRel) (Join-Path $stage $managedRel)
 Copy-Tree (Join-Path $game 'BepInEx\core') (Join-Path $stage 'BepInEx\core')
@@ -471,10 +485,10 @@ foreach ($name in @($approved.PSObject.Properties.Name | Where-Object { $_ -like
     if (-not (Test-Path -LiteralPath (Join-Path $pluginsRoot ($name -replace '/', '\')))) { $problems.Add("$name (reviewed editor art) is missing") }
 }
 # The Varangian voice pack plays only through ByzantinePreview's voice bridge.
-$shippedVoices = @(Get-ChildItem -LiteralPath $pluginsRoot -Recurse -File -Filter 'VarangianVoices.dat')
+$shippedVoices = @(Get-ChildItem -LiteralPath $pluginsRoot -Recurse -File | Where-Object { $_.Name -in @('VarangianVoices.dat', 'SentinelVoices.dat', 'VanguardVoices.dat', 'BorderRiderVoices.dat') })
 $bridgeInDll = [IO.File]::ReadAllText((Join-Path $pluginsRoot 'ByzantinePreview\ByzantinePreview.dll'),
     [Text.Encoding]::GetEncoding(28591)).Contains('ByzantineVoiceBridge')
-if ($shippedVoices -and -not $bridgeInDll) { $problems.Add('VarangianVoices.dat would ship, but the packaged ByzantinePreview has no voice bridge to play it') }
+if ($shippedVoices -and -not $bridgeInDll) { $problems.Add('Recorded troop voices would ship, but the packaged ByzantinePreview has no voice bridge to play them') }
 # Each model in a shipped file: verified, and credited in the canonical CREDITS.md with its licence
 # and, where it has one, the list of our changes (CC BY requires both).
 $credits = (Get-Content -LiteralPath (Join-Path $src 'CREDITS.md') -Raw) -replace "`r`n", "`n"
@@ -558,6 +572,12 @@ $expectedLog = @(foreach ($entry in @(
         -not (Test-Path -LiteralPath (Join-Path $pluginsRoot $optional))) { "  - ``$line``" }
 })
 $changesFile = Join-Path $PSScriptRoot "changes\$tag.md"
+$voicedTroops = @('Hoplite')
+if ($varangianVoices) { $voicedTroops += 'Varangian' }
+if ($sentinelVoices) { $voicedTroops += 'Sentinel' }
+if ($vanguardVoices) { $voicedTroops += 'Vanguard' }
+if ($borderRiderVoices) { $voicedTroops += 'Border Rider' }
+$voiceRoster = $voicedTroops -join ', '
 $values = [ordered]@{
     RELEASE = $tag; ZIP = $zipName; README_NAME = $ReadmeName; CREDITS_NAME = $CreditsName
     UNITS_VERSION = $unitsPlugin.Version; PREVIEW_VERSION = $previewPlugin.Version
@@ -566,11 +586,9 @@ $values = [ordered]@{
     ISSUES_URL = "https://github.com/$buildsRepo/issues"
     EXTRA_TEST_STEPS = $(if ($extraSteps) { ($extraSteps -join "`n") + "`n" } else { '' })
     TEAM_COLOUR_NOTE = $teamNote
-    VOICE_TEST = $(if ($varangianVoices) { "8. Hoplites and Varangians: listen for their new voice lines when you select them and give orders.`n   Stock Pikemen and Swordsmen keep their normal voices." }
-        else { "8. Hoplites: listen for their new voice lines when you select them and give orders. Stock Pikemen`n   keep their normal voices." })
-    VOICE_NOTE = $(if ($varangianVoices) { "Only the Hoplite and the Varangian have their own voices; the other units still use their stock`n  unit's voice. Neither has a victory line yet, and the Hoplite's ladder lines are unverified." }
-        else { "Only the Hoplite has its own voice; the other units still use their stock unit's voice. The`n  Hoplite has no victory line, and its ladder lines are unverified." })
-    VOICE_MULTIPLAYER = $(if ($varangianVoices) { 'The Hoplite and Varangian voices are switched off in multiplayer.' } else { 'The Hoplite voices are switched off in multiplayer.' })
+    VOICE_TEST = "8. $($voiceRoster): listen for their Greek lines on selection, movement and combat orders.`n   Ordinary stock troops keep their normal voices."
+    VOICE_NOTE = "Greek voices are included for: $voiceRoster. Other troops retain carrier voices.`n  No victory bark is included; the Hoplite's ladder lines are unverified."
+    VOICE_MULTIPLAYER = 'Custom troop voices are switched off in multiplayer.'
     EXPECTED_LOG_LINES = $(if ($expectedLog) { $expectedLog -join "`n" } else { '  - none' })
     MODEL_CREDIT = $(if ($thirdParty) { ', and some weapons and shields from models by other artists' } else { '' })
     CHANGES = $(if (Test-Path -LiteralPath $changesFile) { "## Changes in $tag`n`n" + ((Get-Content -LiteralPath $changesFile -Raw) -replace "`r`n", "`n").Trim() + "`n`n" } else { '' })
@@ -703,11 +721,12 @@ $info = [ordered]@{
     release = $tag; zip = $zipName; zipBytes = $zipBytes; zipSha256 = $zipSha; files = $packaged.Count; unpackedBytes = $unpackedBytes
     commit = $commitHash; previewCommit = $previewHash; commitDate = $commitDate.ToString('o'); scriptExtender = $seVersion; bepInEx = $bepInExVersion
     plugins = @($plugins | ForEach-Object { [ordered]@{ name = $_.Name; version = $_.Version; commit = $_.Commit; files = $_.Files; lastChange = $_.LastChange; offlineChecks = $_.Checks } })
-    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; borderRiderCoats = $riderCoats; varangianVoices = $varangianVoices; readmeInZip = $ReadmeName; creditsInZip = $CreditsName
+    hopliteTracks = @($HopliteTracks); cataphractCoats = $catCoats; borderRiderCoats = $riderCoats; varangianVoices = $varangianVoices; sentinelVoices = $sentinelVoices; vanguardVoices = $vanguardVoices; borderRiderVoices = $borderRiderVoices; readmeInZip = $ReadmeName; creditsInZip = $CreditsName
     liveArtCopied = @($export.Copied); pinnedFrom = $(if ($pins) { $pinSet.release } else { $null }); pinnedFiles = @($export.Pinned); atlasesVerified = $export.Atlases
     reviewedArtFiles = $art.Count; models = [ordered]@{}; teamColour = @($teamColour | ForEach-Object { [ordered]@{ atlas = $_.Atlas; red = $_.Red; manifest = $_.Manifest } })
     leftOut = @(@('SpearAudio\SpearImpacts.dat', 'StrongholdStaticPreview') + $(if (-not $riderCoats) { 'units\BorderRider\coats' }) +
-        $(if (-not $varangianVoices) { 'VarangianVoices.dat' }) | Where-Object { $_ })
+        $(if (-not $varangianVoices) { 'VarangianVoices.dat' }) + $(if (-not $sentinelVoices) { 'SentinelVoices.dat' }) +
+        $(if (-not $vanguardVoices) { 'VanguardVoices.dat' }) + $(if (-not $borderRiderVoices) { 'BorderRiderVoices.dat' }) | Where-Object { $_ })
 }
 foreach ($model in ($modelUse.Keys | Sort-Object)) { $info.models[$model] = @($modelUse[$model]).Count }
 Write-Text (Join-Path $out 'build-info.json') ($info | ConvertTo-Json -Depth 6)

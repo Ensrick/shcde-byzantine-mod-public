@@ -9,8 +9,17 @@ direction and is never spoken.
 **Full troop rewrite (author, 2026-10-01):** redo all troop voice scripts with
 energy and distinct flavor, extending the Hoplite R2 direction. The seven other
 unit sheets now contain 152 R2 prompts in total, including the four previously
-omitted Vanguard ATKW alternatives. All are author-review drafts. Existing audio
-is retained; script changes do not generate, replace or install recordings.
+omitted Vanguard ATKW alternatives. Recording approvals and deployment are tracked below. Existing audio
+is retained until a separate recording installation; script edits alone do not install audio.
+
+**Recording status, 2026-10-02:** the author supplied approved Sentinel (25),
+Border Rider (20) and Vanguard (24) R2 recordings. Their WAV masters and source
+hashes are under each unit's `audio/` folder. Exact-unit runtime routing and
+offline pack checks are implemented; install receipts under `runtime/units/`
+and `runtime/preview/` record each deployment. Live listening is still unverified.
+The Varangian R2 recordings are ready according to the author; its older installed
+bank has not been replaced in this pass. Icon Bearer is next for the author's
+recording session; Fire Siphoner and Cataphract remain recording drafts.
 
 **Lord exclusion (author, 2026-10-01):** the Lord unit has no voice lines and is
 excluded from this project voice roster. This is intentional, not pending work.

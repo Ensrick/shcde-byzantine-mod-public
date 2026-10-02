@@ -15,6 +15,9 @@
     <Compile Include="TeamMaskChecks.cs" />
     <Compile Include="VoiceChecks.cs" />
     <Compile Include="SentinelVoiceChecks.cs" />
+    <Compile Include="VanguardVoiceChecks.cs" />
+    <Compile Include="..\src\VanguardVoiceNames.cs" Link="VanguardVoiceNames.cs" />
+    <Compile Include="..\src\VanguardVoicePack.cs" Link="VanguardVoicePack.cs" />
     <Compile Include="ArmorOrderChecks.cs" />
     <Compile Include="..\src\ByzantineVoiceApi.cs" Link="ByzantineVoiceApi.cs" />
     <Compile Include="..\src\VarangianVoiceNames.cs" Link="VarangianVoiceNames.cs" />

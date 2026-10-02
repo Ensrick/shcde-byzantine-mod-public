@@ -48,6 +48,8 @@ internal static class Program
         CheckHopliteDigSequence(preview);
         CheckHopliteLadderSequence(preview);
         CheckHopliteVoiceNames(preview);
+        BorderRiderVoiceChecks.Check(game, preview, args.Length > 2 ? args[2] : Path.Combine(preview, "out"),
+            args.Length > 3 ? args[3] : "source", Report);
 
         using (var csharp = new Md(Path.Combine(managed, "Assembly-CSharp.dll")))
         using (var se = new Md(Path.Combine(extender, "SHCDESE.dll")))

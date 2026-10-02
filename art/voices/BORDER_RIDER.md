@@ -1,6 +1,6 @@
 # Border Rider — voice rewrite R2
 
-**Author-review draft, 2026-10-01.** Full energy/flavor pass for the troop rerecording.
+**Author approved; recordings supplied, 2026-10-02.** Full energy/flavor pass for the troop rerecording.
 All spoken dialogue is Greek; English meanings are review aids. Copy only the
 **Greek recording prompt** cell, one line per recording. Bracketed English cues
 are nonspoken performance directions. This script creates no audio and installs
