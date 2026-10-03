@@ -22,8 +22,17 @@ flamethrower implementation.
 
 Production uses the existing 30-degree sprite camera, fixed pixels/metre,
 64-sample Cycles lighting, native team mask strength 0.76 and actual silhouette
-shadows. Four independent hidden, below-normal, two-thread Blender processes
-render disjoint block folders. Do not change inputs while they run.
+shadows. The first CPU jobs remain diagnostic outputs only. The chosen export
+is `unit_fire_siphoner_gpu_game.py` with `render_game_sprites_gpu.py`: one hidden,
+below-normal, two-thread process, OptiX on the RTX 3080 Ti. The shared camera
+helper hardcodes CPU; the isolated wrapper explicitly sets GPU afterwards and
+asserts it. Actual backend/device are included in the render fingerprint.
+
+`gpu_probe_checks.json` compares four frames from three actions/facings against
+the 64-sample CPU reference: exact socket geometry, opaque mean RGB difference
+below 0.05/255, edge alpha/mask differences at most 4/255. This verifies this
+backend comparison, not animation quality or live gameplay. No sample reduction,
+denoising, model changes or lighting changes. Do not change inputs during export.
 
 Runtime routing is exact-identity-only and preserves vanilla Arabian grenadiers.
 The private animation clock uses simulation ticks, not wall time. A separate

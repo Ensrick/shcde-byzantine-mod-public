@@ -1,0 +1,42 @@
+{
+  "complete": true,
+  "actual_device": "GPU",
+  "backend": "OPTIX",
+  "samples": 64,
+  "model_camera_lights_unchanged": true,
+  "samples_compared": [
+    {
+      "key": "private_rest_p00_f3",
+      "socket_delta_max": 0.0,
+      "opaque_rgb_mean": 0.042735042735042736,
+      "max": 19,
+      "alpha_max": 4,
+      "mask_max": 4
+    },
+    {
+      "key": "private_vertical_p16_f1",
+      "socket_delta_max": 0.0,
+      "opaque_rgb_mean": 0.04633378317588844,
+      "max": 13,
+      "alpha_max": 4,
+      "mask_max": 4
+    },
+    {
+      "key": "private_aim_high_p18_f7",
+      "socket_delta_max": 0.0,
+      "opaque_rgb_mean": 0.03741152679474216,
+      "max": 5,
+      "alpha_max": 0,
+      "mask_max": 4
+    },
+    {
+      "key": "private_aim_high_p19_f7",
+      "socket_delta_max": 0.0,
+      "opaque_rgb_mean": 0.03741152679474216,
+      "max": 5,
+      "alpha_max": 0,
+      "mask_max": 4
+    }
+  ],
+  "qualification": "Four comparison frames from three actions/facings. Opaque RGB mean difference <0.05/255, edge alpha/mask differences <=4/255; exact muzzle geometry. Backend changes sampling roundoff only. No live QA."
+}
