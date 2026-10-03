@@ -1,0 +1,579 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend",
+  "source_sha256": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\mantle_r58\\_work\\Border_Rider_Chest_Clasp_Mantle_R58_FIT_DRAFT.blend",
+  "candidate_sha256": "0acb6ad59df8ad7eb98febb018f34294a8f5d36d7dc69bee418076ee8efaf400",
+  "render_frames": [
+    31,
+    51
+  ],
+  "fps": 20,
+  "colliders": [
+    {
+      "name": "BR_Quiver | R58 preserved display",
+      "source": "BR_Quiver",
+      "vertices": 2354,
+      "enabled": true
+    },
+    {
+      "name": "BR_Spear | R58 preserved display",
+      "source": "BR_Spear",
+      "vertices": 56,
+      "enabled": true
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF | R58 preserved display",
+      "source": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "vertices": 7422,
+      "enabled": true
+    },
+    {
+      "name": "Male_Peasant_Arms | R58 preserved display",
+      "source": "Male_Peasant_Arms",
+      "vertices": 2228,
+      "enabled": true
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003 | R58 prese",
+      "source": "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+      "vertices": 77,
+      "enabled": true
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000 | R58 preserv",
+      "source": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+      "vertices": 211,
+      "enabled": true
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009 | R58 preserved",
+      "source": "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+      "vertices": 195,
+      "enabled": true
+    },
+    {
+      "name": "Warrior_Part_Upper | R58 preserved display",
+      "source": "Warrior_Part_Upper",
+      "vertices": 6885,
+      "enabled": true
+    }
+  ],
+  "native_cloth": true,
+  "native_samples": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\mantle_r58\\_work\\fit_native_cloth_samples.npz",
+  "original_idle_samples_retained": true,
+  "author_review": "pending",
+  "installed": false,
+  "checks": [
+    {
+      "frame": 1,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 775
+      },
+      "maximum_world_step_m": 0
+    },
+    {
+      "frame": 2,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 883
+      },
+      "maximum_world_step_m": 0.036040887815581915
+    },
+    {
+      "frame": 3,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1203
+      },
+      "maximum_world_step_m": 0.04616441313136572
+    },
+    {
+      "frame": 4,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 838
+      },
+      "maximum_world_step_m": 0.06772790330406374
+    },
+    {
+      "frame": 5,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 829
+      },
+      "maximum_world_step_m": 0.0660000298510696
+    },
+    {
+      "frame": 6,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 862
+      },
+      "maximum_world_step_m": 0.08067320400195735
+    },
+    {
+      "frame": 7,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 907
+      },
+      "maximum_world_step_m": 0.05833375378043955
+    },
+    {
+      "frame": 8,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 773
+      },
+      "maximum_world_step_m": 0.09704064127026053
+    },
+    {
+      "frame": 9,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 838
+      },
+      "maximum_world_step_m": 0.0759511676699144
+    },
+    {
+      "frame": 10,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 901
+      },
+      "maximum_world_step_m": 0.08069491377791674
+    },
+    {
+      "frame": 11,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 907
+      },
+      "maximum_world_step_m": 0.09616882410568879
+    },
+    {
+      "frame": 12,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 851
+      },
+      "maximum_world_step_m": 0.06785239182559658
+    },
+    {
+      "frame": 13,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 998
+      },
+      "maximum_world_step_m": 0.10425296412904862
+    },
+    {
+      "frame": 14,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1044
+      },
+      "maximum_world_step_m": 0.08297567150083925
+    },
+    {
+      "frame": 15,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1170
+      },
+      "maximum_world_step_m": 0.08246839723524493
+    },
+    {
+      "frame": 16,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1050
+      },
+      "maximum_world_step_m": 0.05764569282715658
+    },
+    {
+      "frame": 17,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1029
+      },
+      "maximum_world_step_m": 0.06980123117353838
+    },
+    {
+      "frame": 18,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1153
+      },
+      "maximum_world_step_m": 0.06208681503930121
+    },
+    {
+      "frame": 19,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1061
+      },
+      "maximum_world_step_m": 0.09254714640843346
+    },
+    {
+      "frame": 20,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1075
+      },
+      "maximum_world_step_m": 0.08612427714228493
+    },
+    {
+      "frame": 21,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1179
+      },
+      "maximum_world_step_m": 0.0858054985317508
+    },
+    {
+      "frame": 22,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1082
+      },
+      "maximum_world_step_m": 0.07582023196050963
+    },
+    {
+      "frame": 23,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1124
+      },
+      "maximum_world_step_m": 0.09453419234943014
+    },
+    {
+      "frame": 24,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1148
+      },
+      "maximum_world_step_m": 0.05795468357004547
+    },
+    {
+      "frame": 25,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1135
+      },
+      "maximum_world_step_m": 0.10076612963624074
+    },
+    {
+      "frame": 26,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1007
+      },
+      "maximum_world_step_m": 0.12959544030114467
+    },
+    {
+      "frame": 27,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1108
+      },
+      "maximum_world_step_m": 0.09360013349518181
+    },
+    {
+      "frame": 28,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1101
+      },
+      "maximum_world_step_m": 0.13585649100565883
+    },
+    {
+      "frame": 29,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1084
+      },
+      "maximum_world_step_m": 0.09453260973386055
+    },
+    {
+      "frame": 30,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 1002
+      },
+      "maximum_world_step_m": 0.09800190364102558
+    },
+    {
+      "frame": 31,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 994
+      },
+      "maximum_world_step_m": 0.0786430574574112
+    },
+    {
+      "frame": 32,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 920
+      },
+      "maximum_world_step_m": 0.08660979697304007
+    },
+    {
+      "frame": 33,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 940
+      },
+      "maximum_world_step_m": 0.0784606504858018
+    },
+    {
+      "frame": 34,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 888
+      },
+      "maximum_world_step_m": 0.12479984421177948
+    },
+    {
+      "frame": 35,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 866
+      },
+      "maximum_world_step_m": 0.06423951732450997
+    },
+    {
+      "frame": 36,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 839
+      },
+      "maximum_world_step_m": 0.04721672379115087
+    },
+    {
+      "frame": 37,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 815
+      },
+      "maximum_world_step_m": 0.10260056970337443
+    },
+    {
+      "frame": 38,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 857
+      },
+      "maximum_world_step_m": 0.10744155768851385
+    },
+    {
+      "frame": 39,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 756
+      },
+      "maximum_world_step_m": 0.07214162002137871
+    },
+    {
+      "frame": 40,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 730
+      },
+      "maximum_world_step_m": 0.08976087982442918
+    },
+    {
+      "frame": 41,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 685
+      },
+      "maximum_world_step_m": 0.09727134166729216
+    },
+    {
+      "frame": 42,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 712
+      },
+      "maximum_world_step_m": 0.05311237543809265
+    },
+    {
+      "frame": 43,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 669
+      },
+      "maximum_world_step_m": 0.05712340984740944
+    },
+    {
+      "frame": 44,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 675
+      },
+      "maximum_world_step_m": 0.040851412182346836
+    },
+    {
+      "frame": 45,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 721
+      },
+      "maximum_world_step_m": 0.05231365060833196
+    },
+    {
+      "frame": 46,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 753
+      },
+      "maximum_world_step_m": 0.04272137991559641
+    },
+    {
+      "frame": 47,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 745
+      },
+      "maximum_world_step_m": 0.04110625762626979
+    },
+    {
+      "frame": 48,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 770
+      },
+      "maximum_world_step_m": 0.06625156032524536
+    },
+    {
+      "frame": 49,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 729
+      },
+      "maximum_world_step_m": 0.0849049975322131
+    },
+    {
+      "frame": 50,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 684
+      },
+      "maximum_world_step_m": 0.05199101697648387
+    },
+    {
+      "frame": 51,
+      "triangle_pairs": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Male_Peasant_Arms": 0,
+        "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": 0,
+        "Warrior_Part_Upper": 689
+      },
+      "maximum_world_step_m": 0.07063860437608362
+    }
+  ],
+  "coverage": "Stationary 51-frame / 2.5-second native gravity-cloth fitting only. Original 32 idle samples retained in mesh keys; body is held at the approved first relaxed pose. No moving/shooting/death cloth approval implied."
+}
