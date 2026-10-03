@@ -1,6 +1,6 @@
 # Cataphract shield appearance set
 
-The author requested all six designs as **new Cataphract variants** on 2026-10-03:
+The author requested these designs as **new Cataphract variants** on 2026-10-03:
 
 | Design key | Fixed paint | Team-coloured background | Boss |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@ The author requested all six designs as **new Cataphract variants** on 2026-10-0
 | `diagonal_gold` | Broad golden-yellow straight stripes | Yes | Retained |
 | `chi_rho_gold` | Existing Hoplite Chi-Rho | Yes | Removed |
 | `cross_bs_gold` | Existing Hoplite four-B cross | Yes | Removed |
+| `four_discs_gold` | Existing Hoplite four-disc cross | Yes | Removed |
 
 Two geometry sets are prepared: the existing long kite and the new rounded,
 almond-like kite from `Downloads/kite-shield.zip`. The latter is the already
@@ -18,7 +19,7 @@ existing 1.0046 m local shield height (1.30 m carried size). Its native padded
 strap attachment stays at the old arm-pad anchor. Shape is a separate proposed
 appearance choice; it does not change troop stats, weapon or armour tier.
 
-`catalog.json` records twelve isolated gear libraries, exact source scene hashes,
+`catalog.json` records fourteen isolated gear libraries, exact source scene hashes,
 checks and review/export/install status. `_work/` contains the generated libraries
 and stays ignored: downloaded 3D model geometry does not enter Git. Each library
 contains an attachment anchor, board, paint, materials and packed maps. No horse,
@@ -36,6 +37,8 @@ From the repository root, use headless Blender via
    (`shield_almond_r21`) in that order if their ignored scenes are missing.
    Then build R22 (`candidates/shield_cross_center_r22/build.py`) for the two
    four-B crosses. The other ten designs retain their original sources.
+   Build R23 (`shield_cross_border_r23`) to extend their cross arms to the face
+   borders, then R24 (`shield_four_discs_r24`) to add the missing disc design.
 2. Run `art/cataphract/shields/package.py`, tag `cat_shield_package`.
 3. Run `art/cataphract/shields/verify_package.py`, tag `cat_shield_package_verify`.
 4. Run `art/cataphract/shields/verify_mask.py`, tag `cat_shield_mask_verify`.
@@ -49,10 +52,16 @@ export. Unselected catalog entries and library bytes must remain identical.
 R22 raises both cross intersections by 0.115 m and moves the original Hoplite
 four-B glyphs into equal +/-0.108 m offsets in X and Z: square corners instead
 of a tall tapered layout. Paint remains fixed gold and the board remains team
-coloured. Cross ends have clearance from the shield outline; existing grain,
+coloured. R23 supersedes the shortened ends with border-to-border cross arms;
+existing grain,
 boss masks, shader repair, fittings and mounted pose remain unchanged. See
 `../review/shield_cross_center_r22/cross_before_after_r22.jpg` for matched
-views. This new placement is pending author review.
+views. The raised centre and Bs were accepted; R23's border extensions await
+visual review. R24 adds the Hoplite four-disc alternative with unchanged
+58.8 mm radius discs and 84 mm cross width, positioned in a square around that
+same raised centre. See `../review/shield_four_discs_r24/cross_bs_and_discs_r24.jpg`.
+Run R24 `finalize.py` to add only those two libraries and verify all fourteen,
+preserving the existing twelve catalog entries and library bytes.
 
 The loader checks hashes and refuses a library with actor dependencies. A
 production render must freeze the chosen library, catalog and loader as inputs.
@@ -86,7 +95,8 @@ entries with datablocks when loading finishes.
 This is prepared 3D equipment, **not installed sprite variants**.
 
 - **C-SH-01:** R20 boss removal and R21 shield shape/fitting accepted by the
-  author; review the requested R22 cross placement on both shapes next.
+  author; R22 cross centre/B arrangement also accepted. Review R23 cross
+  extensions and the newly added R24 four-disc design on both shapes next.
 - **C-SH-02:** carry these assets into the final approved Cataphract assembly;
   review each complete action. Recompute shield collision outline, drop geometry
   and cloak-cache fingerprint for the almond board. An unchanged hand/rig hash

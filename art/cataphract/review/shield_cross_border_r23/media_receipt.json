@@ -1,0 +1,53 @@
+{
+  "views": [
+    {
+      "path": "art\\cataphract\\review\\shield_cross_border_r23\\frames\\long_kite_before_red.png",
+      "sha256": "abfab3a19735eee31a359a117a4e912470432f872940d635607656f08c33d799",
+      "shape": "long_kite",
+      "stage": "before",
+      "team": "red",
+      "scene_sha256": "f1d74d537ef06df278bc88f2772bbdf01bfcf602450e5c9b3cf1b172ffa02382"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_cross_border_r23\\frames\\long_kite_after_red.png",
+      "sha256": "83f61ad3ba4b3f8ba24a9235550d611cf38a5a078db123bd14cefdc1dba9d9a5",
+      "shape": "long_kite",
+      "stage": "after",
+      "team": "red",
+      "scene_sha256": "3ec76715399275ab00bae9c0f2b8016a261ef40da3354399d3d9f824856163f1"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_cross_border_r23\\frames\\long_kite_after_blue.png",
+      "sha256": "d94825e2e1deb0b16f788968ea6c834ea01df1f34cc25e177bb094969daadb89",
+      "shape": "long_kite",
+      "stage": "after",
+      "team": "blue",
+      "scene_sha256": "3ec76715399275ab00bae9c0f2b8016a261ef40da3354399d3d9f824856163f1"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_cross_border_r23\\frames\\almond_kite_before_red.png",
+      "sha256": "ba6991d4845a3414ee455a19e246a2bf07a38837bd042d93cb4117d91a5cfd3e",
+      "shape": "almond_kite",
+      "stage": "before",
+      "team": "red",
+      "scene_sha256": "cac670d8e877e407d0354992846d59e34248005825fc5aae5611634b7698b95d"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_cross_border_r23\\frames\\almond_kite_after_red.png",
+      "sha256": "ea2b4ffa98d9a0058eba20217b45a6c47acb055cd96a2c4da330ec5b21df6ded",
+      "shape": "almond_kite",
+      "stage": "after",
+      "team": "red",
+      "scene_sha256": "ab273c124ff9bc712a4f7b05593ad20b09e91afb136f4630fd54acfb40f43d41"
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_cross_border_r23\\frames\\almond_kite_after_blue.png",
+      "sha256": "52a9958b2f1ef55fccf5493b1ca7af33c2a059debf8e9c3921caa5b1964e3c0c",
+      "shape": "almond_kite",
+      "stage": "after",
+      "team": "blue",
+      "scene_sha256": "ab273c124ff9bc712a4f7b05593ad20b09e91afb136f4630fd54acfb40f43d41"
+    }
+  ],
+  "renderer": "Cycles / production hoplite-b, matched camera and original static shield mount"
+}
