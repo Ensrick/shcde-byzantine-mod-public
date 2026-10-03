@@ -1,0 +1,61 @@
+{
+  "source_review_sha256": "2184a2befa8ab27e559f8e153cbac136681f5171cb6f01cba7a65db0cd6388b7",
+  "script_sha256": "41ec9275b6f8a5b45719f1e177db7bdec14dfc1a8b027ce2f24ad5dfb003fcd8",
+  "px_per_m": 57.37,
+  "frames": {
+    "_frames\\native_side\\16.png": "d5c484210621b67d0730add1c516f88f540f2e0052d6cfafce790df494b751fa",
+    "_frames\\native_quarter\\16.png": "321d81ed3b3bf3bfb8e03c28cf235c695d340e233ce36f2d570f14037e4749f5",
+    "_frames\\native_side\\18.png": "5b77ae7cb9418413c83a819043c4e83705927e10ea037fcd4c49444b681dcd6c",
+    "_frames\\native_quarter\\18.png": "2d3f89f208154357e69e5f52771b2dada0b829011aaf0d752703f74b0ed68ba6",
+    "_frames\\native_side\\21.png": "c0e650852d8dfbaa69258577ce263b010e3649fbcf689ba6e4106031ee433ab2",
+    "_frames\\native_quarter\\21.png": "3f236a8d192b25ac233c49a0ecd13293a212d86a3b0b9d14ca5c2ab1e793e54a"
+  },
+  "checks": [
+    {
+      "phase": 16,
+      "active_draw": true,
+      "extra_limb_rotation_deg": 14.167096254087848,
+      "nock_local": [
+        -1.8135619939130265e-07,
+        -0.379362553358078,
+        0.03499903157353401
+      ],
+      "string_length_m": 1.047629758353296,
+      "string_error_m": -2.0768764041889654e-08,
+      "centreline_length_error_m": 1.6653345369377348e-16,
+      "tip_travel_m": 0.07987596781560152,
+      "grip_vertex_error_m": 0
+    },
+    {
+      "phase": 18,
+      "active_draw": true,
+      "extra_limb_rotation_deg": 20.55205909482216,
+      "nock_local": [
+        2.3455245923287293e-07,
+        -0.4521249830722809,
+        0.03499908372759819
+      ],
+      "string_length_m": 1.0476297780570203,
+      "string_error_m": -1.0650398341027767e-09,
+      "centreline_length_error_m": 1.6653345369377348e-16,
+      "tip_travel_m": 0.11562890266907386,
+      "grip_vertex_error_m": 0
+    },
+    {
+      "phase": 21,
+      "active_draw": true,
+      "extra_limb_rotation_deg": 27.71806907221925,
+      "nock_local": [
+        -7.332206308774403e-08,
+        -0.527090847492218,
+        0.03499920293688774
+      ],
+      "string_length_m": 1.0476297667722094,
+      "string_error_m": -1.2349850697646048e-08,
+      "centreline_length_error_m": 3.3306690738754696e-16,
+      "tip_travel_m": 0.15540139006623693,
+      "grip_vertex_error_m": 0
+    }
+  ],
+  "installed": false
+}

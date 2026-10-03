@@ -17,9 +17,11 @@ Elbow flexion and forearm pronation must be measured separately. Preserve the
 previous calibrated elbow hinge; an axial forearm roll is not an elbow bending
 sideways. Numerical bounds are local safeguards, not an anatomical certificate.
 
-Final scoped candidate rendered and inspected; author review pending. No sprites
-installed. “Final” below identifies this review's selected fitting, not approval
-of the unit or readiness of all mounted animation combinations.
+Author accepted the shown outward arm/shield correction on 2026-10-03:
+“That's good.” The next requested change concerns arrowhead shape and bow
+flexion, tracked separately in `../bow_flex_r64/README.md`. No sprites installed.
+“Final” below identifies this review's selected fitting; scoped acceptance does
+not approve the unit or all mounted animation combinations.
 
 ## Fitting history and what changed
 
@@ -110,8 +112,8 @@ phase sequences is not claimed as real-time GIF playback.
 inbetweens, image-generation edits, game launch or installation took place.
 The action covers **one fixed horse/relative-aim cycle viewed from four cameras**,
 not eight new independent aim actions or moving gait combinations. New mantle
-cloth is not integrated. Author acceptance, those combinations, sprite export
-and runtime installation remain pending.
+cloth is not integrated. Shown arm/shield motion is accepted; those combinations,
+new R64 equipment, sprite export and runtime installation remain pending.
 
 ## Reproduce
 

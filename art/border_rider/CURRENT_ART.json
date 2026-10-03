@@ -54,12 +54,20 @@
     "review": "art/border_rider/review/shoot_shield_r57/README.md",
     "close_playback_review": "art/border_rider/review/shoot_shield_close_r61/README.md",
     "close_playback_scope": "Existing shot with current Chi-Rho shield; stationary horse, eight aim headings; no cape/motion correction or installation",
-    "status": "Author rejected R61 inversion and corrected R62 direction on 2026-10-03: forearm and shield must stay outward while shooting. R63 final fitting rendered/inspected, 63-pose arm sweep passed and all 32 native shield-contact samples clear. Author review pending; one stationary relative-aim cycle only. No corrected sprites installed.",
+    "status": "Shown R63 outward arm/shield correction accepted by author on 2026-10-03: That's good. 63-pose arm sweep and 32 native shield-contact samples checked. Acceptance covers one stationary relative-aim cycle only; corrected sprites not installed. New bow flex and arrowhead reviewed separately in R64.",
     "arm_correction_review": "art/border_rider/review/shoot_arm_r62/README.md",
     "arm_correction_poses": "art/border_rider/review/shoot_arm_r62/fit_probe.json",
     "outward_arm_review": "art/border_rider/review/shoot_outward_r63/README.md",
     "outward_arm_poses": "art/border_rider/review/shoot_outward_r63/fit_probe.json",
     "melee_source_preserved": true
+  },
+  "shooting_equipment": {
+    "review": "art/border_rider/review/bow_flex_r64/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/bow_flex_r64.py",
+    "baseline": "Exact approved R63 body poses and final 5.5cm proximal shield fitting",
+    "changes": "Pointed 44mm-wide beveled steel shooting arrowhead; flexed working bow limbs and dependent fixed-length string; unpulled string during recovery",
+    "status": "R64 complete 32-phase headless native equipment review rendered/inspected: unchanged approved body poses, fixed string length, 15.54cm tip travel, all sampled shield contacts clear. Author acceptance pending; not exported or installed",
+    "protected": "Every approved body pose, original fist, horse, shield, grip/bindings, other gear, timing and original private source files"
   },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
