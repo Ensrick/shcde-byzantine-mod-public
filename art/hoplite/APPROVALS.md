@@ -601,3 +601,33 @@ remains unresolved, so this is motion approval, not installation or live QA.
 Keep the 400 ms recovery when integrating it; do not silently shorten it to fit
 the earlier132-update route. No runtime, audio, sprite export or installed file
 change occurs in this approval-recording turn.
+
+### Hoplite approved combat installed for live review — 2026-10-03
+
+Author requested: "Well get it in-game ready so I can verify I like it".
+INSTALLED at02:37:09 CDT, with the game closed. Approved R3 low/high double
+pokes and R6 overhead are exported across all three aims, eight directions,
+seven shields and both beard appearances:32,256 unique new sprites, plus the
+plain-clean default copy. The400 ms overhead recovery remains intact.
+
+The exact-Hoplite single-player route extends the native cycle from132 to148
+updates /3.7 seconds. Native damage amounts/formulas and counter3 contacts remain;
+repeated damage opportunities are about10.8% less frequent. Cosmetic overhead
+contacts use the existing shuffled spear bank and add no damage. Building attacks
+retain the previous atlas. Config, voices/banks, movement, climb, deaths and all
+unrelated installed files were verified unchanged.
+
+Coverage:288 actual exported pose samples,12 guard transitions, pinned native
+function/tables, all148 clock ticks/aims/facings and a separate terminal-counter
+model passed. All sprites/masks decoded, every new packed crop round-tripped,
+the fourteen-appearance atlas sample was visually inspected, and the complete
+candidate runtime/package checks passed. A workspace-copy installer test proved
+successful installation and restoration after an injected post-copy failure.
+The actual install verified588 preview files and1474 other plugin/config files.
+
+Receipt: `art/hoplite/combat_game_ready_r6/installation.json`; validation/source
+recipes and rollback are in the same folder. Backup:
+`runtime/preview/backups/20261003-023658-hoplite-combat-r6/`.
+Candidate DLL SHA256: `5B8DCCD35EC9CC65A0C46CF9BF34CC8B91E490F610DF07925E707760F9FBCD84`.
+LIVE AUTHOR REVIEW PENDING: the game was not launched, and native-hook behavior,
+interrupted combat and in-game acting are not certified by these offline checks.
