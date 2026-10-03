@@ -24,20 +24,20 @@
     "game_mapping": "Not installed; Horse Archer has no native victory art block"
   },
   "ordinary_death": {
-    "review": "art/border_rider/review/death_r54/README.md",
-    "candidate": "art/border_rider/review/death_r54/_work/Border_Rider_Ragdoll_Death_R54_DRAFT.blend",
+    "review": "art/border_rider/review/death_spear_settle_r56/README.md",
+    "candidate": "art/border_rider/review/death_spear_settle_r56/_work/Border_Rider_Ordinary_Death_Settled_Spear_R56_DRAFT.blend",
     "action": "Border_Rider_Shared_Horse_Ragdoll_Death_R54_DRAFT",
-    "status": "Shown R54 fall accepted by author on 2026-10-02: Wow, nailed it!",
-    "checks": "449 fresh-saved quarter-frame poses, original mesh/material/fist preservation and held-corpse checks passed",
+    "status": "R54 horse/rider fall accepted; R56 dropped-spear ground settling correction awaiting review",
+    "checks": "449 fresh-saved quarter-frame preservation/floor poses plus 213 final-hold ground-supported, level and stationary spear samples passed",
     "game_mapping": "Not exported or installed; native 24-phase retiming and layer composition remain pending",
-    "arrow_death": "Separate R55 review; no chest arrow in ordinary death"
+    "arrow_death": "Separate corrected R56 arrow review; no chest arrow in ordinary death"
   },
   "arrow_death": {
-    "review": "art/border_rider/review/arrow_death_r55/README.md",
-    "candidate": "art/border_rider/review/arrow_death_r55/_work/Border_Rider_Arrow_Death_R55_DRAFT.blend",
+    "review": "art/border_rider/review/arrow_size_spear_settle_r56/README.md",
+    "candidate": "art/border_rider/review/arrow_size_spear_settle_r56/_work/Border_Rider_Arrow_Death_Settled_Spear_R56_DRAFT.blend",
     "source": "Approved R54 fall; its horse and rider actions are preserved exactly",
-    "additions": "Embedded horse front-flank and rider chest arrows; blood pools under horse and rider in the held final pose",
-    "status": "Separate native 3D arrow-death motion review; author verdict pending",
+    "additions": "Both embedded arrows enlarged 10%; dropped spear settles flat on ground; both blood pools preserved",
+    "status": "R56 size and spear-settling correction awaiting author review",
     "game_mapping": "Not exported or installed"
   },
   "horse_coats": {

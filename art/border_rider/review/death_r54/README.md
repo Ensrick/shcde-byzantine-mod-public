@@ -35,6 +35,10 @@ are muted only in this separate death scene; the R51 source and other reviewed
 actions retain them. Physics proxies and the live rigid-body world are removed
 after baking, so the saved clip renders without simulation.
 
+Later author feedback rejects the dropped spear remaining up in the air. R56
+corrects that prop in `../death_spear_settle_r56/`, preserving the accepted horse
+and rider fall. This R54 scene remains the immutable motion source.
+
 The shield stays on the lower left arm. Lance and bow remain at their exact
 grips through frame 14 using Child Of constraints, then drop independently.
 A small irregular 3D blood pool grows beneath the rider late in the fall.

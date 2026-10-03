@@ -89,3 +89,7 @@ decoded to 37 frames and 2,800 ms each; the combined three-angle GIF is 1.50 MB.
 The six first/final key-pose images and six-phase three-angle sheet were inspected:
 the arrows remain visible in the landing pose, with pools beneath both bodies.
 Media integrity and this local inspection do not replace the author's review.
+
+Latest correction: the author requests arrows about 10% larger and rejects the
+raised, unsettled dropped spear in both deaths. Current candidate is
+`../arrow_size_spear_settle_r56/`; keep this R55 scene as the immutable baseline.
