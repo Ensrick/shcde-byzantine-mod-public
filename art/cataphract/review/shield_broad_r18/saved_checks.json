@@ -1,0 +1,99 @@
+{
+  "variants": [
+    {
+      "pattern": "chevrons",
+      "color": "white",
+      "scene_sha256": "bb73ed1d8987c525603a4dffdfef03351b980c8cfaf96af7119c3f56c1d8d131",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "eight_facing_board_local_drift_m": [
+        0.0,
+        2.886559162707704e-07,
+        1.1200678630451045e-07,
+        2.886559162707704e-07,
+        1.999200562387517e-07,
+        1.9082797281243946e-07,
+        6.322027276634104e-08,
+        2.7780276816341515e-07
+      ],
+      "paint_team_colour": false,
+      "board_team_colour": true
+    },
+    {
+      "pattern": "chevrons",
+      "color": "gold",
+      "scene_sha256": "9b1fef3dc674750443110bdc0dca9d77ad27db0b24deeef2379f34228c897fcb",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "eight_facing_board_local_drift_m": [
+        0.0,
+        2.886559162707704e-07,
+        1.1200678630451045e-07,
+        2.886559162707704e-07,
+        1.999200562387517e-07,
+        1.9082797281243946e-07,
+        6.322027276634104e-08,
+        2.7780276816341515e-07
+      ],
+      "paint_team_colour": false,
+      "board_team_colour": true
+    },
+    {
+      "pattern": "diagonal",
+      "color": "white",
+      "scene_sha256": "4aedf861f3bdc89c464f2fc25e0e91a85ea6a44f349514d9053c6542c0c0e394",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "eight_facing_board_local_drift_m": [
+        0.0,
+        2.9950963321688443e-07,
+        1.2013700229374393e-07,
+        2.9950963321688443e-07,
+        1.9824705564454303e-07,
+        2.0267770452403194e-07,
+        6.322027276634104e-08,
+        2.9839552036674004e-07
+      ],
+      "paint_team_colour": false,
+      "board_team_colour": true
+    },
+    {
+      "pattern": "diagonal",
+      "color": "gold",
+      "scene_sha256": "ebcb3381995c24061edd242a5b820fb09026b99796d8dabeea16809ceeee385c",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "eight_facing_board_local_drift_m": [
+        0.0,
+        2.9950963321688443e-07,
+        1.2013700229374393e-07,
+        2.9950963321688443e-07,
+        1.9824705564454303e-07,
+        2.0267770452403194e-07,
+        6.322027276634104e-08,
+        2.9839552036674004e-07
+      ],
+      "paint_team_colour": false,
+      "board_team_colour": true
+    }
+  ],
+  "coverage": "All original geometry/UV/weights, rigs, materials and object states unchanged except old paint hidden; broader paint mesh hashes and rigid attachment over eight facings. No complete action, cloth or runtime/export check.",
+  "author_review": "pending",
+  "installed": false
+}
