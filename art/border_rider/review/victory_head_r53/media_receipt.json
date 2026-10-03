@@ -1,0 +1,43 @@
+{
+  "media": {
+    "victory_game.gif": {
+      "sha256": "8d772d2a9e1672f947cb99a8e4458eb76048bce4facd9d5b186f017aaf78f280",
+      "bytes": 845134,
+      "duration_ms": 4000,
+      "frames": 48
+    },
+    "victory_shield_side.gif": {
+      "sha256": "68409a292441b9ec53014a983a0045ea963070efe6b8f4ffa9b0898acd61eb93",
+      "bytes": 972895,
+      "duration_ms": 4000,
+      "frames": 48
+    },
+    "victory_weapon_side.gif": {
+      "sha256": "3a36befa975ca3e28019dfbea80491b70a0cee073c3b1e00ecf0419341e8ae6b",
+      "bytes": 1010845,
+      "duration_ms": 4000,
+      "frames": 48
+    },
+    "victory_three_views.gif": {
+      "sha256": "ce824774ebac461a83c847e454d0b687166dc451c7d2b6436af7bd867e733088",
+      "bytes": 2708859,
+      "duration_ms": 4000,
+      "frames": 48
+    },
+    "victory_keyframes.jpg": {
+      "sha256": "e44a2c61d6fd8521f45f7737370f0c1f0496c39508efc5d0a557befdc9063038"
+    }
+  },
+  "source_frames": [
+    1,
+    95,
+    2
+  ],
+  "rendered_views": [
+    "game",
+    "shield_side",
+    "weapon_side"
+  ],
+  "timing": "97-key action at 24 fps; sampled every two frames; exact 4-second GIF period",
+  "pixel_processing": "Native renders composited onto neutral review background and GIF global palette only; no sprite repainting."
+}
