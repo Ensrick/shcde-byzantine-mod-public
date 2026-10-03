@@ -1,0 +1,11 @@
+{
+  "request": "Less stiff/sluggish attacks; longer double pokes plus quick overhead; remove raised elbow recovery pop",
+  "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\single_thrust_r2\\out\\hoplite_three_thrusts.blend",
+  "baseline_sha256": "8ea6dcd55311a32e05b6a41fd2e93ef3d7170ef4cc8c70de9c7a8714c4e57e17",
+  "allowed": "Three candidate melee motion styles, nine aiming actions, dependent body motion. Preview only.",
+  "protected": "Meshes/materials/source fingers/rest/scales/original actions; installed sprites/runtime/audio; every unrelated action.",
+  "timing": "Proposed two native passes (21+45 updates) become double poke 45 + overhead 21. Two motifs retain native 132 updates / 3.3 seconds at 40Hz. Low/high alternate. No engine damage/delay changes.",
+  "pending_runtime": "Requires continuous paired-pass playback and an extra exact-Hoplite overhead sound at motif tick54; not implemented or installed.",
+  "references": "Preserved R2 and B3/B4 adaptation inputs beneath Quaternius CC0 UAL1 Punch_Cross / UAL2 OverhandThrow. Generic coordination, not exact spear motion capture.",
+  "status": "Pending saved-file checks and author review before export/install"
+}

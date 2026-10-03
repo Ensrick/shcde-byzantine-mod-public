@@ -488,3 +488,34 @@ name each style. Existing movement, shadow-free climbing, deaths, audio,
 configuration and all unrelated installed files were retained. For rollback,
 close the game and use `art/hoplite/attacks_game_ready_r2/rollback.ps1`; it checks
 for later installation drift before restoring backup `C:\Users\danjo\source\repos\shcde-byzantine-mod\runtime\preview\backups\20261002-203741-hoplite-three-attacks-r2`.
+
+### Hoplite recovery and double-poke revision R3 — 2026-10-02
+
+Live author QA rejects R2 melee motion as stiff and slow, with an elbow pop and
+too much time between strikes. Author suggests longer double pokes with a quick
+overhead, then clarifies: "The slow recovery is what's bad yeah, and I like the
+attack variety, but we need to keep it smooth." The earlier R2 melee approval is
+superseded by this live correction. Appearance and all unrelated approvals stay
+protected; do not reopen movement, climbing, digging, deaths, shields or audio.
+
+R3 PENDING AUTHOR REVIEW: low and high double-poke styles plus a compact overhead.
+Remove the long resting guard hold, pace the pokes through their complete arm
+paths, and recover directly instead of reversing the raised overhead wind-up.
+An attempted strictly descending elbow guide was discarded after visual review
+because it spread the arm outward. The final overhead retains a small initial
+follow-through lift (recorded in the audit), then descends without the old second
+lift. That is a candidate acting choice, not an anatomical certification.
+
+Review timing is the proposed 40-Hz, 132-update native cycle: low double 45,
+overhead 21, high double 45, overhead 21. Paired-pass playback and an additional
+overhead impact sound would be needed after approval; neither is implemented.
+No sprite export, runtime/audio change, installation or game launch in this
+revision. State 107 building attacks retain installed behavior.
+
+Sources and saved-file checks: `art/hoplite/actions/double_thrust_r3/`. Multi-angle
+Cycles clips, aimed versions and matched elbow recovery proof:
+`art/hoplite/review/double_thrust_r3_2026-10-02/`. Explicit Blender action slots
+and comparison to authored poses guard the preview/audit playback. Check coverage
+is 675 half-tick poses and 342 integer-tick contact samples across nine actions;
+original geometry/materials, fingers, rest bones, scales and 18 existing actions
+are preserved. Author visual review remains the quality gate.

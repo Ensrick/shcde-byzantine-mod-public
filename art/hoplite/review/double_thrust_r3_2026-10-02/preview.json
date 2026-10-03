@@ -1,0 +1,39 @@
+{
+  "files": {
+    "hoplite_combat_level.gif": {
+      "sha256": "018543d0ec204f261e8ed0a12929543c7256437ad6413916b78aeb55e64c7f52",
+      "bytes": 1621782,
+      "decoded_frames": 68,
+      "duration_ms": 3300
+    },
+    "hoplite_combat_up.gif": {
+      "sha256": "5a9499cfa2ec54b03140c3841265c73894e21be5947fc50a1574f92ee42e27f0",
+      "bytes": 1621392,
+      "decoded_frames": 68,
+      "duration_ms": 3300
+    },
+    "hoplite_combat_down.gif": {
+      "sha256": "054a7ad82bd8bff3a4dcc57bfa8d95e53f7b5505453d0cf59e067d0cdf996c78",
+      "bytes": 1661141,
+      "decoded_frames": 68,
+      "duration_ms": 3300
+    }
+  },
+  "source_blend": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\double_thrust_r3\\out\\hoplite_double_thrusts.blend",
+  "source_sha256": {
+    "hoplite_double_thrusts.blend": "fea6caed94e4e64ca45b165e44c7648412f3569e99cfe3eb25b5e606bb861dde",
+    "audit.json": "e91db4bca8d710d00c8ce254fabbcba3b77de854152110c437dbff379c2ef84a",
+    "edit_contract.json": "9e9c3ad93406d1b2d05effad351b318400bade22da8453d94f2a850b361cc530",
+    "low_down.json": "6696607e34f79c8201c8093a4121fe1795f9bde8a4c20cc2e26db63d9abbfe69",
+    "low_level.json": "8925d8574e7ac1d0447b7b9d03f2f9120939e0e651df623a1ef0ac8c1b98ef46",
+    "low_up.json": "9e9c6c4e1da9d226fd1e1955d51ae8c174e5c572b0c4c35409252300c5aae4f2",
+    "high_down.json": "2f7077b3139f383865f6bed7944ccb8aabceb82c067c79e612fdef1389e84cd6",
+    "high_level.json": "8ef7d9d834e57637750313ee3839ae17465d4809b666d8e68a809ccd5fcfc6a5",
+    "high_up.json": "eb999443478c20e5d3ab55d4d82190f2bedfa80b8237e9ddd7cf4bb71f779e44",
+    "overhand_down.json": "a6dc8961644eb34d86cf3cade5b4522bec8f8ada3e4f54a0d15125532a17003a",
+    "overhand_level.json": "661e6a354604a685ef1d2e59c5e7710eaa451d30f9e4ef13533023e581e1b637",
+    "overhand_up.json": "4c1eee17d523f2968b1b23510b951d30ee19440fc1491799d846c67a055b03a4"
+  },
+  "timing": "40Hz, 45-update double + 21-update overhead, repeated with higher double: 132 updates / 3.3s. Proposed paired-pass route, not installed playback.",
+  "review": "Pending author review; installed sprites/runtime/audio unchanged. GIF decode/crop checks and scoped saved-file audit accompany these clips."
+}

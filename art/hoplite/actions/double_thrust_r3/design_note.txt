@@ -1,0 +1,5 @@
+
+
+### Hoplite smooth melee recovery R3 — 2026-10-02
+
+Author rejects installed R2 melee as stiff/slow, especially recovery and the elbow pop, and suggests longer double pokes with a quick overhead. Clarifies: "The slow recovery is what's bad yeah, and I like the attack variety, but we need to keep it smooth." Retain low/high/overhead variety, shorten the resting return, and give each poke a clear withdrawal. Appearance and all unrelated approved actions remain protected. R3 is a separate 3D review candidate at the proposed native 132-update / 3.3-second clock; paired-pass runtime selection and the extra overhead sound remain unimplemented. Candidate sources/checks: art/hoplite/actions/double_thrust_r3/. Cycles multi-angle motion and recovery proofs: art/hoplite/review/double_thrust_r3_2026-10-02/. Author review pending; no sprite export, installation or game launch.
