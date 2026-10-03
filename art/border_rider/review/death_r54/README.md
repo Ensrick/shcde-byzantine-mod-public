@@ -2,7 +2,9 @@
 
 Author, 2026-10-02: "Let's begin, horse falls over, had a death animation, the
 body needs to ragdoll a bit." Ordinary death only. Arrow death remains separate.
-This candidate is for motion review, not approved sprites or an installation.
+The author accepted the shown three-angle fall on 2026-10-02: "Wow, nailed it!"
+This approves the shown motion, not an unreviewed sprite export or installation.
+The requested arrow variant is isolated in `../arrow_death_r55/`.
 
 ## Assembly and motion
 
@@ -88,7 +90,8 @@ assertion of physically exact impact or support.
 This audit does not certify full human joint anatomy, complete skin self-contact,
 horse/rider intersections, continuous collisions or final sprite-layer occlusion.
 No eight-facing production export, native 24-phase retiming, variant integration,
-death sound setup or game installation has been done. Author review is pending.
+death sound setup or game installation has been done. The shown fall is accepted;
+these integration checks remain pending.
 
 All 111 native full-motion renders passed full-figure alpha bounds in three
 fixed views. Each GIF decoded to 37 frames and 2,800 ms, including a one-second

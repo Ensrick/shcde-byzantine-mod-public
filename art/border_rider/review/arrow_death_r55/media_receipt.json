@@ -1,0 +1,30 @@
+{
+  "media": {
+    "death_game.gif": {
+      "sha256": "fca869e895dd07a8292db4dbf020a9881cfe50e7aa7e24de67ff4e85277ac51c",
+      "bytes": 530585,
+      "frames": 37,
+      "duration_ms": 2800
+    },
+    "death_side.gif": {
+      "sha256": "ef36613f562e3cd586589eca186acb50b272f34160ead7a6bbd13f6188c2104e",
+      "bytes": 481999,
+      "frames": 37,
+      "duration_ms": 2800
+    },
+    "death_opposite.gif": {
+      "sha256": "f1e8c2b4edb9d568fd5fb269e2f1ee2f5c9f8e92055c82d6952ff78f6ed07904",
+      "bytes": 564325,
+      "frames": 37,
+      "duration_ms": 2800
+    },
+    "death_three_views.gif": {
+      "sha256": "c1851aa1ca9e8280b99bcd1be9ae8b5a99fd3b2bb0b9ebfb5ceea2d483b3ccaf",
+      "bytes": 1500963,
+      "frames": 37,
+      "duration_ms": 2800
+    }
+  },
+  "render": "Native Cycles atlas-light 480px views; alpha composed onto neutral background; no generated frames or sprite repaint.",
+  "timing": "40fps baked action sampled every two frames: 1.8s fall, 1s corpse hold. GIF repeats for review only."
+}

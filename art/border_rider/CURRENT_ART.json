@@ -27,10 +27,18 @@
     "review": "art/border_rider/review/death_r54/README.md",
     "candidate": "art/border_rider/review/death_r54/_work/Border_Rider_Ragdoll_Death_R54_DRAFT.blend",
     "action": "Border_Rider_Shared_Horse_Ragdoll_Death_R54_DRAFT",
-    "status": "First shared-horse fall with baked rider ragdoll; three-angle motion awaiting author review",
+    "status": "Shown R54 fall accepted by author on 2026-10-02: Wow, nailed it!",
     "checks": "449 fresh-saved quarter-frame poses, original mesh/material/fist preservation and held-corpse checks passed",
     "game_mapping": "Not exported or installed; native 24-phase retiming and layer composition remain pending",
-    "arrow_death": "Separate next review; no chest arrow in ordinary death"
+    "arrow_death": "Separate R55 review; no chest arrow in ordinary death"
+  },
+  "arrow_death": {
+    "review": "art/border_rider/review/arrow_death_r55/README.md",
+    "candidate": "art/border_rider/review/arrow_death_r55/_work/Border_Rider_Arrow_Death_R55_DRAFT.blend",
+    "source": "Approved R54 fall; its horse and rider actions are preserved exactly",
+    "additions": "Embedded horse front-flank and rider chest arrows; blood pools under horse and rider in the held final pose",
+    "status": "Separate native 3D arrow-death motion review; author verdict pending",
+    "game_mapping": "Not exported or installed"
   },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
