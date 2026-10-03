@@ -1,0 +1,53 @@
+{
+  "status": "pinned native function/table checks pass",
+  "native_dll_sha256": "fbcb93195fc7efca9bdac5204852efdd76f9818f59a6711750d77c9cef2831e2",
+  "pikeman_update_rva": "0x145030",
+  "length": 6714,
+  "sha256": "faaeb8b48cb776673d10327fb60363d296a53eaf3a0faebef60776d3b17fbef8",
+  "prologue_32": "48895c240848896c241048897424185741544155415641574883ec5048631571",
+  "active_unit_index_rva": "0x9302c4",
+  "long_tables": {
+    "0x32e2c8": [
+      1,
+      2,
+      3,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      0
+    ],
+    "0x32e310": [
+      5,
+      6,
+      6,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      3,
+      2,
+      1,
+      1,
+      0
+    ]
+  },
+  "interpretation": "Both long tables end at index15; index14 is valid noncontact recovery. Forwarding index14 during an eight-update terminal tail delays the next pair; counter3 damage amount/hit code stays native. Per cycle148 instead of132 updates: repeated native damage opportunities about10.8% slower.",
+  "sources": {
+    "C:\\Users\\danjo\\source\\repos\\ranger-sprite-prototype\\runtime-research\\native-decomp-182b00.txt": "72cff7fdc37d668764c9dcb5d5ffff4e5becd7df55f8d980b549647df3e42a80",
+    "C:\\Users\\danjo\\source\\repos\\ranger-sprite-prototype\\vendor\\runtime-research\\Serpens66\\_inspect\\CrusaderDE-Native-Baseline\\FBCB93195FC7EFCA9BDAC5204852EFDD76F9818F59A6711750D77C9CEF2831E2\\exports\\decompiled-functions.c": "17c4af34fbbdf5a3e4edf4b6e6185984d99edbcf0fea2fd7777efb6f24a9d541"
+  },
+  "live_hook_observed": false
+}
