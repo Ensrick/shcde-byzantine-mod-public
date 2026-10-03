@@ -19,6 +19,7 @@ def build(raw, atlas, output, module='fire_siphoner_game'):
     source = json.loads((ROOT/'art/fire_siphoner/finish_r1/final_receipt.json').read_text())
     assert sha(unit.BLEND) == source['candidate_sha256']
     module_sha = sha(Path(unit.__file__))
+    aim_revision = importlib.import_module('unit_fire_siphoner_gpu_game_r2') if module == 'fire_siphoner_gpu_game' else unit
     table = list(csv.DictReader((atlas/'frames.tsv').open(), delimiter='\t'))
     rows = {(int(r['slot']),r['alt']=='1'):r for r in table}
     assert len(rows) == len(table) == 3496
@@ -27,11 +28,14 @@ def build(raw, atlas, output, module='fire_siphoner_game'):
     reused = 0
     for block, m in manifests.items():
         assert m['unit'] == unit.UNIT and m['render']['samples'] == 64
+        expected_module = aim_revision if block in ('private_aim_low','private_aim_high') else unit
+        expected_module_sha = sha(Path(expected_module.__file__))
         expected = {(p,f,a,slot) for p,f,a,slot in unit.frames(block)}
         actual = set()
         for rec in m['frames']:
             assert rec['source']['sha256'] == source['candidate_sha256']
-            assert rec['source']['unit_module_sha256'] == module_sha
+            assert rec['source']['unit_module'] == Path(expected_module.__file__).name
+            assert rec['source']['unit_module_sha256'] == expected_module_sha
             slot = int(rec['slot'].removeprefix(unit.FILE+'-').removesuffix('x'))
             key = (slot,rec['alt'])
             assert key in rows and key not in seen
@@ -74,6 +78,7 @@ def build(raw, atlas, output, module='fire_siphoner_game'):
         'identity':'byzantine:fire_siphoner','gm':196,'separate_effect':True,'fire_baked_into_sprites':False,
         'atlas_manifest_sha256':sha(atlas/'manifest.json'),'model_sha256':source['candidate_sha256'],
         'unit_module_sha256':module_sha,
+        'aim_revision_module_sha256':sha(Path(aim_revision.__file__)),
         'socket':'center of FS_R1_Slender_Horn_Nozzle terminal rim, model local +Z',
         'coordinate_notes':'offset_sprite_units relative to sprite pivot, +Y up; use final displayed slot. '
             'Apply renderer transform and sorting independently. Death sockets are inactive. '

@@ -34,6 +34,15 @@ below 0.05/255, edge alpha/mask differences at most 4/255. This verifies this
 backend comparison, not animation quality or live gameplay. No sample reduction,
 denoising, model changes or lighting changes. Do not change inputs during export.
 
+The original export completed thirteen banks before finding a wrong return-clip
+label in the low/high mapping (`aim_to_ready_low` instead of
+`aim_low_to_ready`). `unit_fire_siphoner_gpu_game_r2.py` corrects only those two
+banks. The thirteen completed banks retain their original source module/hashes;
+the final source record includes both modules. `check_export_mapping.py` now
+checks every one of the 3,496 planned samples against the receipt's labels and
+ranges before rendering, and verifies that the revision changes no other bank.
+Never relabel already-rendered frames or rewrite their original provenance.
+
 Runtime routing is exact-identity-only and preserves vanilla Arabian grenadiers.
 The private animation clock uses simulation ticks, not wall time. A separate
 effect can consume `attachments.json` plus the final displayed slot and firing

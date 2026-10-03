@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "frames": 3496,
+  "blocks": {
+    "walk": 256,
+    "melee": 256,
+    "aim": 256,
+    "idle": 40,
+    "death_arrow": 192,
+    "death_back": 192,
+    "death_forward": 192,
+    "private_ready": 256,
+    "private_rest": 320,
+    "private_inspection": 384,
+    "private_run": 128,
+    "private_vertical": 256,
+    "private_cheer": 256,
+    "private_aim_low": 256,
+    "private_aim_high": 256
+  },
+  "unchanged_banks": 13,
+  "corrected_banks": [
+    "private_aim_low",
+    "private_aim_high"
+  ],
+  "model_changed": false,
+  "all_labels_and_source_ranges_valid": true
+}
