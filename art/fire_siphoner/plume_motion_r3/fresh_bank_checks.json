@@ -1,0 +1,390 @@
+{
+  "candidate_sha256": "ab0eee890b91376f8019039b6074800ef8d93d81574080122e04dfdb0c6decf7",
+  "preserved": {
+    "meshes": 51,
+    "actions": 395,
+    "materials": 75,
+    "images": 40,
+    "bind": 65
+  },
+  "source_sha256_verified": true,
+  "clips": {
+    "walk": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 2.358200840179175e-05,
+      "display_span_helmet_local_mm": 9.962671421165103
+    },
+    "run": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 9.067760167917736e-06,
+      "display_span_helmet_local_mm": 18.524169845194784
+    },
+    "rest": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 4.130706198905022e-05,
+      "display_span_helmet_local_mm": 2.467833099854985
+    },
+    "ready": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 4.400330075106319e-05,
+      "display_span_helmet_local_mm": 2.5781786305145706
+    },
+    "inspection": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 6.923296691781759e-05,
+      "display_span_helmet_local_mm": 7.1937129847625325
+    },
+    "vertical": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00016445144127351854,
+      "display_span_helmet_local_mm": 29.131177049135445
+    },
+    "diagonal": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0005892188108165222,
+      "display_span_helmet_local_mm": 21.66504190171961
+    },
+    "cheer": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 6.529848062382173e-05,
+      "display_span_helmet_local_mm": 6.356311853679121
+    },
+    "aim": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 8.965318194456118e-06,
+      "display_span_helmet_local_mm": 3.7947076036992655e-15
+    },
+    "rest_to_ready": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0002235312082232881,
+      "display_span_helmet_local_mm": 23.77372190483974
+    },
+    "ready_to_rest": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0002384318749210095,
+      "display_span_helmet_local_mm": 26.082915558779597
+    },
+    "rest_to_aim": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00021934044525429155,
+      "display_span_helmet_local_mm": 23.906103277752496
+    },
+    "aim_to_rest": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00020176885520513274,
+      "display_span_helmet_local_mm": 24.519719134651183
+    },
+    "ready_to_aim": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0004758491948148246,
+      "display_span_helmet_local_mm": 23.453767058778723
+    },
+    "aim_to_ready": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00033889634900652733,
+      "display_span_helmet_local_mm": 22.04306719714549
+    },
+    "rest_to_walk": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00035324650214611406,
+      "display_span_helmet_local_mm": 23.83912411132737
+    },
+    "walk_to_rest": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0002443840449568687,
+      "display_span_helmet_local_mm": 24.62521613855161
+    },
+    "walk_to_run": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0001855911616943066,
+      "display_span_helmet_local_mm": 19.44081768497205
+    },
+    "run_to_walk": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0007147161018301484,
+      "display_span_helmet_local_mm": 26.533337414238723
+    },
+    "rest_to_run": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00014032803167900832,
+      "display_span_helmet_local_mm": 23.49199976813567
+    },
+    "run_to_rest": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.000444415491983336,
+      "display_span_helmet_local_mm": 31.20749202515951
+    },
+    "ready_to_vertical": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0002214683207752013,
+      "display_span_helmet_local_mm": 23.749928879622622
+    },
+    "vertical_to_ready": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00016422227443522943,
+      "display_span_helmet_local_mm": 20.67676818737614
+    },
+    "ready_to_diagonal": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.00022096818216120457,
+      "display_span_helmet_local_mm": 26.478385188789158
+    },
+    "diagonal_to_ready": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0001733892900747576,
+      "display_span_helmet_local_mm": 25.32356155317822
+    },
+    "rest_to_cheer": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0002152055540452665,
+      "display_span_helmet_local_mm": 23.981406648217952
+    },
+    "cheer_to_rest": {
+      "samples": 9,
+      "max_saved_geometry_error_mm": 0.0001801864007520676,
+      "display_span_helmet_local_mm": 24.86360860444393
+    }
+  },
+  "helmet_contacts": {
+    "walk": [
+      {
+        "u": 0.0,
+        "before_triangle_pairs": 414,
+        "after_triangle_pairs": 429
+      },
+      {
+        "u": 0.125,
+        "before_triangle_pairs": 418,
+        "after_triangle_pairs": 450
+      },
+      {
+        "u": 0.25,
+        "before_triangle_pairs": 420,
+        "after_triangle_pairs": 449
+      },
+      {
+        "u": 0.375,
+        "before_triangle_pairs": 406,
+        "after_triangle_pairs": 431
+      },
+      {
+        "u": 0.5,
+        "before_triangle_pairs": 409,
+        "after_triangle_pairs": 433
+      },
+      {
+        "u": 0.625,
+        "before_triangle_pairs": 420,
+        "after_triangle_pairs": 447
+      },
+      {
+        "u": 0.75,
+        "before_triangle_pairs": 418,
+        "after_triangle_pairs": 453
+      },
+      {
+        "u": 0.875,
+        "before_triangle_pairs": 412,
+        "after_triangle_pairs": 430
+      },
+      {
+        "u": 1.0,
+        "before_triangle_pairs": 414,
+        "after_triangle_pairs": 429
+      }
+    ],
+    "run": [
+      {
+        "u": 0.0,
+        "before_triangle_pairs": 415,
+        "after_triangle_pairs": 418
+      },
+      {
+        "u": 0.125,
+        "before_triangle_pairs": 416,
+        "after_triangle_pairs": 431
+      },
+      {
+        "u": 0.25,
+        "before_triangle_pairs": 415,
+        "after_triangle_pairs": 483
+      },
+      {
+        "u": 0.375,
+        "before_triangle_pairs": 420,
+        "after_triangle_pairs": 419
+      },
+      {
+        "u": 0.5,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 381
+      },
+      {
+        "u": 0.625,
+        "before_triangle_pairs": 411,
+        "after_triangle_pairs": 424
+      },
+      {
+        "u": 0.75,
+        "before_triangle_pairs": 420,
+        "after_triangle_pairs": 466
+      },
+      {
+        "u": 0.875,
+        "before_triangle_pairs": 417,
+        "after_triangle_pairs": 396
+      },
+      {
+        "u": 1.0,
+        "before_triangle_pairs": 415,
+        "after_triangle_pairs": 418
+      }
+    ],
+    "inspection": [
+      {
+        "u": 0.0,
+        "before_triangle_pairs": 417,
+        "after_triangle_pairs": 454
+      },
+      {
+        "u": 0.125,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 444
+      },
+      {
+        "u": 0.25,
+        "before_triangle_pairs": 415,
+        "after_triangle_pairs": 439
+      },
+      {
+        "u": 0.375,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 465
+      },
+      {
+        "u": 0.5,
+        "before_triangle_pairs": 418,
+        "after_triangle_pairs": 467
+      },
+      {
+        "u": 0.625,
+        "before_triangle_pairs": 421,
+        "after_triangle_pairs": 467
+      },
+      {
+        "u": 0.75,
+        "before_triangle_pairs": 406,
+        "after_triangle_pairs": 469
+      },
+      {
+        "u": 0.875,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 456
+      },
+      {
+        "u": 1.0,
+        "before_triangle_pairs": 417,
+        "after_triangle_pairs": 454
+      }
+    ],
+    "vertical": [
+      {
+        "u": 0.0,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 461
+      },
+      {
+        "u": 0.125,
+        "before_triangle_pairs": 414,
+        "after_triangle_pairs": 452
+      },
+      {
+        "u": 0.25,
+        "before_triangle_pairs": 411,
+        "after_triangle_pairs": 447
+      },
+      {
+        "u": 0.375,
+        "before_triangle_pairs": 420,
+        "after_triangle_pairs": 384
+      },
+      {
+        "u": 0.5,
+        "before_triangle_pairs": 421,
+        "after_triangle_pairs": 452
+      },
+      {
+        "u": 0.625,
+        "before_triangle_pairs": 406,
+        "after_triangle_pairs": 466
+      },
+      {
+        "u": 0.75,
+        "before_triangle_pairs": 407,
+        "after_triangle_pairs": 470
+      },
+      {
+        "u": 0.875,
+        "before_triangle_pairs": 407,
+        "after_triangle_pairs": 479
+      },
+      {
+        "u": 1.0,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 461
+      }
+    ],
+    "diagonal": [
+      {
+        "u": 0.0,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 447
+      },
+      {
+        "u": 0.125,
+        "before_triangle_pairs": 404,
+        "after_triangle_pairs": 442
+      },
+      {
+        "u": 0.25,
+        "before_triangle_pairs": 408,
+        "after_triangle_pairs": 417
+      },
+      {
+        "u": 0.375,
+        "before_triangle_pairs": 406,
+        "after_triangle_pairs": 425
+      },
+      {
+        "u": 0.5,
+        "before_triangle_pairs": 408,
+        "after_triangle_pairs": 426
+      },
+      {
+        "u": 0.625,
+        "before_triangle_pairs": 406,
+        "after_triangle_pairs": 425
+      },
+      {
+        "u": 0.75,
+        "before_triangle_pairs": 424,
+        "after_triangle_pairs": 424
+      },
+      {
+        "u": 0.875,
+        "before_triangle_pairs": 425,
+        "after_triangle_pairs": 438
+      },
+      {
+        "u": 1.0,
+        "before_triangle_pairs": 419,
+        "after_triangle_pairs": 447
+      }
+    ]
+  },
+  "complete": true,
+  "author_review": "Pending",
+  "coverage": "All 27 living banks at nine saved-file samples each; every original motion-source mesh/action/material/image/bind fingerprint unchanged. Detailed hair/helmet triangle overlaps compared at nine samples of inspection, gaits and both bashes, with the narrow sewn-root region excluded. The wider fixed crest already has embedded contacts. This does not certify zero intersections or continuous contact freedom.",
+  "death_scenes": "Original approved separate scenes unchanged",
+  "installed": false
+}

@@ -1,5 +1,12 @@
 # Fire Siphoner transitions and helmet plume
 
+**2026-10-02 follow-up:** the author correctly reported that the R2 plume barely
+moved. Keep this R2 result as an immutable motion/model checkpoint. The revised
+physics and matched rendered comparison are in
+[`../plume_motion_r3/README.md`](../plume_motion_r3/README.md). That candidate
+preserves the R2 motion master and retunes only plume physics/display fitting.
+Author appearance review is pending; neither version is a sprite/game install.
+
 2026-10-02. Author: "Ok finish the transition polish and add cloth physics to
 the helmet plume." Proceed from the reviewed alert and approved downward
 rest/inspection. Preserve the existing performances and model in new candidates.

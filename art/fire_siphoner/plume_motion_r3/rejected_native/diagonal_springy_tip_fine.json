@@ -1,0 +1,80 @@
+{
+  "clip": "diagonal",
+  "file": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\plume_motion_r3\\rejected_native\\diagonal_springy_tip_fine.npz",
+  "sha256": "4d88f5f1905aec23f8d749743042b5887e19cf0be1c88bf33bb5fb1beafb00b2",
+  "settings": {
+    "quality": 90,
+    "mass": 0.014999999664723873,
+    "air_damping": 4.0,
+    "pin_stiffness": 20.0,
+    "tension_stiffness": 15.0,
+    "compression_stiffness": 15.0,
+    "shear_stiffness": 10.0,
+    "bending_stiffness": 0.05000000074505806,
+    "tension_damping": 0.5,
+    "compression_damping": 0.5,
+    "shear_damping": 0.5,
+    "bending_damping": 0.5,
+    "use_dynamic_mesh": false,
+    "wind": 0.0,
+    "turbulence": 0.0,
+    "other_fields": 0.0,
+    "all_field_multiplier": 1.0,
+    "gravity": 1.0,
+    "self_collision": false,
+    "colliders": [
+      "IB_Helmet10_shell",
+      "CC0_Head_Only",
+      "FS_Fantasy_Scaled_Torso_Skirt",
+      "FS_Preserved_Tunic_Shoulders",
+      "Male_Peasant_Arms",
+      "FS_Plume_Ground_R1"
+    ],
+    "excluded_hidden_underlayers": [
+      "FS_Padded_Armhole_Lining"
+    ],
+    "collision_margin_m": 0.001,
+    "simulation_scale": 1.0,
+    "original_scale": 70.0,
+    "method": "Native Cloth on an 11x5 quad ribbon proxy. Detailed strands follow bilinear position and orthonormal local patch frames; their rest offsets preserve the original detailed geometry.",
+    "proxy_vertices": 55,
+    "proxy_faces": 40,
+    "proxy_full_pin_rows": [
+      0,
+      1,
+      2
+    ],
+    "proxy_taper_weights": {
+      "3": 0.9,
+      "4": 0.7,
+      "5": 0.5,
+      "6": 0.3,
+      "7": 0.2,
+      "8": 0.15,
+      "9": 0.1,
+      "10": 0.1
+    },
+    "proxy_tail_goal": 0.1,
+    "collision_impulse_clamp": 0.0,
+    "profile": "springy_tip_fine",
+    "proxy_row_weights": [
+      1.0,
+      1.0,
+      1.0,
+      0.9,
+      0.7,
+      0.5,
+      0.3,
+      0.2,
+      0.15,
+      0.1,
+      0.1
+    ]
+  },
+  "span_mm": 39.38517403861843,
+  "step_mm": 24.671863033824195,
+  "displacement_mm": 26.798561472276827,
+  "root_mm": 0.00037085440354181384,
+  "seam_mm": 0.0,
+  "rejected": true
+}
