@@ -1,5 +1,23 @@
 # Byzantine mod: current in-game status
 
+## Latest scoped update — Fire Siphoner, 2026-10-03
+
+**Installed: ByzantineUnits 0.1.38 and the accepted Fire Siphoner's first animation
+assembly.** It has 3,496 frames, eight-direction alert/rest/inspection, approved
+walk, reserve run, both bashes, cheer, low/middle/high aiming and both falls with
+equipment drops/blood. Separate per-frame nozzle metadata is installed; flame
+art is not baked into the unit. The separate flame stream/mechanics, clean/bearded
+spawn bag and new device effects remain pending. Additional approved join clips
+are retained in the source beyond this first native-state routing.
+
+The [scoped receipt](art/fire_siphoner/game_r1/install_receipt.json) supersedes
+the older Fire Siphoner status below. All 136 installed files were rechecked;
+127 unrelated previous files stayed byte-identical, and other plugins/config
+were preserved. The accepted source model is unchanged. Offline checks passed;
+no game launch or author live QA occurred during this install. Next:
+[Fire Siphoner in-game checklist](art/fire_siphoner/game_r1/IN_GAME_QA.md).
+This updates only Fire Siphoner deployment; the other rows below remain historical.
+
 Reconciled 2026-09-27 against installed manifests, the game's 19:59 session log, the 19:48 selective Hoplite rest receipt, and the 20:56 Sentinel-only jog receipt. This is the working list for visible changes and QA. A rendered review, committed source, an installed file, a new game session, and an accepted in-game result are **different states**. Update this file when an install or author QA changes a state; older handoff and animation notes are historical snapshots.
 
 The local repository has no Git remote, so it cannot currently host GitHub issues. [ISSUES.md](ISSUES.md) lists the full active and later backlog; this file tracks exact deployment and the immediate QA queue. The two install receipts below and the installed plugin files take precedence over old prose saying something is or is not installed. Do not install from uncommitted working-tree art while other chats are editing it.

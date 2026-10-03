@@ -10,6 +10,13 @@ authorizes the game build. [game_r1/README.md](game_r1/README.md) tracks export,
 private animation routing, checks and deployment; consult its final install
 receipt to distinguish staged work from installed work.
 
+The first assembly is now **installed (ByzantineUnits 0.1.38, 2026-10-03)**:
+3,496 frames, eight-facing private animation banks and separate nozzle metadata.
+Offline checks passed; the author has not yet reviewed this assembly in-game.
+See [game_r1/install_receipt.json](game_r1/install_receipt.json) and
+[the test checklist](game_r1/IN_GAME_QA.md). It uses the saved bearded option;
+the independent clean/bearded spawn bag and flame stream are still pending.
+
 **Author's latest requirement:** the fire effect is separate from the model.
 No flame geometry or fire frames are baked into the character atlas. The actual
 nozzle rim supplies a separately exported per-frame attachment; the effect's

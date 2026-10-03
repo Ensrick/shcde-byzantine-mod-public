@@ -48,7 +48,26 @@ The private animation clock uses simulation ticks, not wall time. A separate
 effect can consume `attachments.json` plus the final displayed slot and firing
 phase. Native projectile phase 19 is an event reference, not a baked flame.
 
-Status: assembly in progress; no game launch or live QA performed in this pass.
+**Status: installed on 2026-10-03 at 02:27 America/Chicago, ByzantineUnits 0.1.38.**
+The [scoped install receipt](install_receipt.json) records 3,496 frames on two
+pages, 3,496 separate nozzle samples, 136 installed files rechecked and 127
+unrelated previous files verified byte-identical. Runtime/API/voice/atlas checks
+passed before and after installation. The accepted model hash is unchanged.
+The game was not launched; [author live QA](IN_GAME_QA.md) remains pending.
+
+The assembly backup is
+`runtime/units/backups/20261003-022751-fire-siphoner-assembly/` (old DLL, info,
+atlas and receipt), and the visual-only backup is
+`runtime/units/backups/20261003-022757-unit-art/`. The existing
+`rollback_unit_art.ps1 -DryRun` previews an atlas-only revert, then the same
+script without `-DryRun` restores the preceding art while retaining the safe
+0.1.38 old-atlas fallback. A full runtime restore uses the assembly backup; the
+general `rollback.ps1` removes the whole plugin, so do not use it for this unit.
+
+Live log to look for: `Fire Siphoner private animation banks present: directional
+alert/rest/inspection, reserve run, second bash, cheer and low/high aim. Flames
+are separate.` The separate flame stream, new device effects and clean/bearded
+spawn bag remain pending, as listed in the QA guide and scoped receipt.
 
 ## Reproduce this assembly
 
