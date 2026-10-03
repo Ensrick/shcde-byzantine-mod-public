@@ -14,4 +14,6 @@ has zero intersections with the nine checked surrounding meshes in this rest.
 The rear hem and tail split are retained.
 
 Inherited seated rider/saddle contacts still need separate cleanup before export.
-No motion, cloth rebake or in-game checks are included. Author approval pending.
+No motion, cloth rebake or in-game checks are included. The author accepted this
+rear-only gap correction ("That's good enough"), then requested head/neck coverage.
+That acceptance is limited to the displayed body gap, not complete motion or seating.

@@ -1,0 +1,78 @@
+{
+  "source_meshes_preserved": 62,
+  "source_rigs_materials_assignments_preserved": true,
+  "unchanged_visible_meshes": 27,
+  "maximum_coordinate_drift_m": 0.0,
+  "approved_R7_gap_m": 0.24103975296020508,
+  "new_parts": {
+    "Cataphract_R8_Poll_Cheek_Face_Armor": {
+      "base_used_vertices": 3421,
+      "evaluated_used_vertices": 26718,
+      "evaluated_triangles": 53440,
+      "connected_surface_components": 1,
+      "selected_regions": {
+        "Poll_between_ears": 812,
+        "Cheek_protection": 812,
+        "Eye_aperture_edges": 88
+      },
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Kenchoo_Sphere": 0,
+        "Kenchoo_Sphere.001": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R6_Team_Saddle_Blanket": 0,
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Varangian_Gloved_Hands_R2": 0,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "materials": [
+        "Cataphract_Varangian_Steel_Lamellae_R4_head"
+      ]
+    },
+    "Cataphract_R8_Fitted_Throat_Neck_Armor": {
+      "base_used_vertices": 1181,
+      "evaluated_used_vertices": 9106,
+      "evaluated_triangles": 18208,
+      "connected_surface_components": 1,
+      "selected_regions": {
+        "Added_front_throat_coverage": 287
+      },
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Kenchoo_Sphere": 0,
+        "Kenchoo_Sphere.001": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R6_Team_Saddle_Blanket": 770,
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Varangian_Gloved_Hands_R2": 0,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "materials": [
+        "Cataphract_Varangian_Steel_Lamellae_R4_neck"
+      ]
+    }
+  },
+  "head_neck_contacts": 0,
+  "eye_sightlines": {
+    "Kenchoo_Sphere": {
+      "rays": 6,
+      "blocked": 0
+    },
+    "Kenchoo_Sphere.001": {
+      "rays": 6,
+      "blocked": 0
+    }
+  },
+  "original_neck_back_surface_max_drift_m": 0.0,
+  "original_neck_back_samples": 1232,
+  "baseline_neck_blanket_contacts": 770,
+  "baseline_contact_method": "Reopen visible R7 source so Blender evaluates all modifiers",
+  "coverage": "Single saved mounted rest only; no cloth rebake, action validation, sprite export or installation",
+  "author_review": "pending",
+  "installed": false,
+  "remaining_limits": "Single mounted rest. Original neck/blanket contacts are retained at the same count and with unchanged rear neck surface. Head/neck motion, inherited seat/rider contacts and old cloak collider update/rebake remain unvalidated."
+}

@@ -1,0 +1,70 @@
+{
+  "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor visibility diagnosis": {
+    "hidden_triangles": 2464,
+    "enabled_triangles": 5424,
+    "enabled_blanket_contacts": 0
+  },
+  "Cataphract_R3_Full_Neck_Scale_Hood visibility diagnosis": {
+    "hidden_triangles": 2024,
+    "enabled_triangles": 16976,
+    "enabled_blanket_contacts": 770
+  },
+  "new head / original neck": {
+    "triangle_pairs": 319
+  },
+  "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor / blanket": {
+    "triangle_pairs": 0,
+    "crossed_triangles": 0
+  },
+  "Cataphract_R3_Full_Neck_Scale_Hood / blanket": {
+    "triangle_pairs": 770,
+    "crossed_triangles": 405,
+    "min": [
+      -0.19478991627693176,
+      -0.6012585759162903,
+      1.2939105033874512
+    ],
+    "max": [
+      0.19217076897621155,
+      -0.4032326936721802,
+      1.5267382860183716
+    ]
+  },
+  "Cataphract_R8_Poll_Cheek_Face_Armor / blanket": {
+    "triangle_pairs": 0,
+    "crossed_triangles": 0
+  },
+  "Cataphract_R8_Fitted_Throat_Neck_Armor / blanket": {
+    "triangle_pairs": 770,
+    "crossed_triangles": 405,
+    "min": [
+      -0.19478991627693176,
+      -0.6012585759162903,
+      1.2939105033874512
+    ],
+    "max": [
+      0.19217076897621155,
+      -0.4032326936721802,
+      1.5267382860183716
+    ]
+  },
+  "Cataphract_R8_Poll_Cheek_Face_Armor / Kenchoo_Body_CC0_Gaits_PROOF": {
+    "triangle_pairs": 0,
+    "unique_crossed_triangles": 0
+  },
+  "Cataphract_R8_Poll_Cheek_Face_Armor / Cataphract_R8_Fitted_Throat_Neck_Armor": {
+    "triangle_pairs": 0,
+    "unique_crossed_triangles": 0
+  },
+  "Cataphract_R8_Poll_Cheek_Face_Armor without Dense_skin_fit": {
+    "horse_contacts": 0
+  },
+  "Cataphract_R8_Fitted_Throat_Neck_Armor / Kenchoo_Body_CC0_Gaits_PROOF": {
+    "triangle_pairs": 0,
+    "unique_crossed_triangles": 0
+  },
+  "Cataphract_R8_Fitted_Throat_Neck_Armor / Cataphract_R8_Poll_Cheek_Face_Armor": {
+    "triangle_pairs": 0,
+    "unique_crossed_triangles": 0
+  }
+}
