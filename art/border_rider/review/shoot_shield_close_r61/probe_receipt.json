@@ -1,0 +1,228 @@
+{
+  "source_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\shoot_shield_close_r61.py": "7526399982aa03bb6249bbd2e311893afa60a031a24f5536f86a8de6e46f6440",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\shoot_shield_r57.py": "17dc93b09e75cb8967ba5fa15e4c339728eb913e5110599e6b11900b88abf76a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\shoot_anchor_r38.py": "7b589ade6ba5be3a34a69c03754f4f8c9f285b794576cedfb00f9bf0ab45d14f",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\shoot_directions_r36.py": "c432c22ac85e0707f1c6b2d8c38084598a9119d5231b7253b2673770eda114ac",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_chi_rho_R51.blend": "8ee56cf55baf5dd6ee83a7eddc62b0adfe585bf6c4d9f16b3593c3af65a50536",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\data\\actions.json": "f07199af0bf7917589ad38aed5d09857753e30754008eb87b04cb2edcbac8719"
+  },
+  "shield_mount": "C:/Users/danjo/source/repos/shcde-byzantine-mod/art/border_rider/review/shoot_shield_r57/mount.json",
+  "shot_table": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    21,
+    22,
+    22,
+    22,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    32,
+    32,
+    32
+  ],
+  "shot_entry_ms": 50,
+  "frames": {
+    "_probe\\forward\\01.png": "bfc70fd46e2812322bf9e8468b37b4bc451e4cd3e23395884aeaab74d655e6e0",
+    "_probe\\rear_left\\01.png": "ad6950bb84b4729bdc7522bb9545da95ec5365f9a50b2046c2509d8771e25b31",
+    "_probe\\left\\01.png": "d3f198640352b7be8465674d7d00b9dc323437b19df1499fa81b97e54baeac3d",
+    "_probe\\forward\\21.png": "338e33a10f8d44be21b324a5dabc1d36edcfb271b89a10d9246f3b3760b8d451",
+    "_probe\\rear_left\\21.png": "445ae739fc3f292a853fe90304e00aed0f8bc884b4ba7289611e5912a8703fcb",
+    "_probe\\left\\21.png": "794234d58f0b190b76bccf35d08f6af059033db689171af99a024c4e7ef91b66",
+    "_probe\\forward\\32.png": "32fb9e0fd9c8d2ae5ead0db27ce1acd61dd4d796d72655edc6d5c20adc371dfb",
+    "_probe\\rear_left\\32.png": "cb670d5924d2009189f8a25920248e53ff045ec9d8de5255a9fe6cd3a7bfff92",
+    "_probe\\left\\32.png": "194e6674b9748a28a91f64a0c15ed1df45f9c01abe79e451d7a7fd84fc03976f"
+  },
+  "phases": [
+    0,
+    20,
+    31
+  ],
+  "aims": [
+    [
+      "forward",
+      0
+    ],
+    [
+      "forward_right",
+      45
+    ],
+    [
+      "right",
+      90
+    ],
+    [
+      "rear_right",
+      135
+    ],
+    [
+      "rear",
+      180
+    ],
+    [
+      "rear_left",
+      -135
+    ],
+    [
+      "left",
+      -90
+    ],
+    [
+      "forward_left",
+      -45
+    ]
+  ],
+  "checks": [
+    {
+      "phase": 1,
+      "original_fist_max_error_m": 6.426125764846802e-07,
+      "aims": [
+        {
+          "aim": "forward",
+          "degrees": 0,
+          "shield_triangle_pairs": {
+            "bow": 0,
+            "string": 0,
+            "horse": 0,
+            "arrow": 0
+          },
+          "waist_anchor_error_m": 0.0
+        },
+        {
+          "aim": "rear_left",
+          "degrees": -135,
+          "shield_triangle_pairs": {
+            "bow": 0,
+            "string": 0,
+            "horse": 0,
+            "arrow": 0
+          },
+          "waist_anchor_error_m": 7.101334631443024e-09
+        },
+        {
+          "aim": "left",
+          "degrees": -90,
+          "shield_triangle_pairs": {
+            "bow": 0,
+            "string": 0,
+            "horse": 80,
+            "arrow": 0
+          },
+          "waist_anchor_error_m": 4.016328603029251e-09
+        }
+      ]
+    },
+    {
+      "phase": 21,
+      "original_fist_max_error_m": 1.862645149230957e-06,
+      "aims": [
+        {
+          "aim": "forward",
+          "degrees": 0,
+          "shield_triangle_pairs": {
+            "bow": 36,
+            "string": 0,
+            "horse": 0,
+            "arrow": 14
+          },
+          "waist_anchor_error_m": 0.0
+        },
+        {
+          "aim": "rear_left",
+          "degrees": -135,
+          "shield_triangle_pairs": {
+            "bow": 36,
+            "string": 0,
+            "horse": 0,
+            "arrow": 14
+          },
+          "waist_anchor_error_m": 1.587394523780359e-08
+        },
+        {
+          "aim": "left",
+          "degrees": -90,
+          "shield_triangle_pairs": {
+            "bow": 36,
+            "string": 0,
+            "horse": 0,
+            "arrow": 14
+          },
+          "waist_anchor_error_m": 1.5834195665939994e-08
+        }
+      ]
+    },
+    {
+      "phase": 32,
+      "original_fist_max_error_m": 6.183981895446777e-07,
+      "aims": [
+        {
+          "aim": "forward",
+          "degrees": 0,
+          "shield_triangle_pairs": {
+            "bow": 0,
+            "string": 0,
+            "horse": 0,
+            "arrow": 0
+          },
+          "waist_anchor_error_m": 0.0
+        },
+        {
+          "aim": "rear_left",
+          "degrees": -135,
+          "shield_triangle_pairs": {
+            "bow": 0,
+            "string": 0,
+            "horse": 0,
+            "arrow": 0
+          },
+          "waist_anchor_error_m": 1.565583204157574e-08
+        },
+        {
+          "aim": "left",
+          "degrees": -90,
+          "shield_triangle_pairs": {
+            "bow": 0,
+            "string": 0,
+            "horse": 80,
+            "arrow": 0
+          },
+          "waist_anchor_error_m": 1.4907554706864688e-08
+        }
+      ]
+    }
+  ],
+  "waist_seam_vertices": 71,
+  "scope": "Unchanged R38/R57 shooting motion, current exact Sentinel Chi-Rho shield. Horse held in its stationary rest pose; upper geometry rotates around calibrated waist for eight independent aim headings. No new cape or gait integration.",
+  "render": "Native Cycles with unit lighting, 8 samples, 512px close camera",
+  "limitations": "Equipment contacts remain diagnostic; no clearance correction, full asynchronous clocks, sprite export, runtime offsets, or installation.",
+  "author_review": "pending",
+  "installed": false
+}
