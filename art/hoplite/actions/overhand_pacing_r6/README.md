@@ -41,4 +41,10 @@ elapsed time before full clips. Render each pitch with `render.py -- --pitch
 level --variant overhand` (also up/down). `compose.py` uses R3's unchanged double
 poke renders, encodes the actual longer overhead motion, decodes all GIFs and
 checks 3.7-second playback. Review includes game and true-side views, sequence
-sheets and a matched R5/R6 recovery proof. R6 motion awaits author review.
+sheets and a matched R5/R6 recovery proof.
+
+Author verdict, 2026-10-03: "Great, this works". The displayed level-aim cycle
+and overhead recovery at source `5107489` are approved; preserve this timing.
+Up/down share the retiming and passed sampled checks but were not separately
+displayed in this verdict. `approval.json` records exact source/review hashes.
+Native cadence/contact integration, export, installation and live QA remain pending.

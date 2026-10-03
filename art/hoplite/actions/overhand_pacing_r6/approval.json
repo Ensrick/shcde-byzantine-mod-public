@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-03",
+  "author_quote": "Great, this works",
+  "source_commit": "5107489",
+  "source_scene": "art/hoplite/actions/overhand_pacing_r6/out/hoplite_overhand_pacing.blend",
+  "source_sha256": "e27a07fcaa94b7e29e9856f1219ea96684c40c7e5990bca1458ba010ece17086",
+  "reviewed_file": "art/hoplite/review/overhand_pacing_r6_2026-10-03/hoplite_combat_level.gif",
+  "reviewed_sha256": "0536450c59a3729613f82146414a1dd6263370af03b087649bad32d9f7e36b28",
+  "approved_scope": "Displayed level-aim cycle; overhead preparation125 ms, strike200 ms, recovery400 ms, contact update13, no added hold. Preserve R3 approved low/high double pokes at9c51df6.",
+  "other_aims": "Up/down share R6 timing and passed sampled checks; not separately displayed in this verdict.",
+  "review_cycle": {
+    "updates": 148,
+    "duration_ms": 3700,
+    "fps": 40
+  },
+  "check_coverage": "Existing fresh-file audit:177 half-tick poses,90 integer-tick contact samples; all33 original actions preserved. No new motion or tests in this approval-recording turn.",
+  "pending": [
+    "native cadence/contact mapping",
+    "sprite export",
+    "installation",
+    "live game QA"
+  ],
+  "constraint": "Preserve approved400 ms recovery; do not silently compress into earlier132-update route."
+}

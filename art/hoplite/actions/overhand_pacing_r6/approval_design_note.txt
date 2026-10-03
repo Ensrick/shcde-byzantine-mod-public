@@ -1,0 +1,10 @@
+
+### Hoplite R6 overhead recovery approved — 2026-10-03
+
+Author: "Great, this works". Approve the displayed R6 level-aim cycle from
+source5107489, including the overhead's200 ms strike and400 ms direct return.
+Retain the approved R3 low/high double pokes at9c51df6. Up/down share the timing
+and passed sampled checks but were not separately displayed in this verdict.
+The reviewed cycle is3.7 seconds; native cadence/contact integration remains
+pending. Preserve the approved recovery during integration, without silently
+compressing it to fit the earlier3.3-second route. No installation in this turn.

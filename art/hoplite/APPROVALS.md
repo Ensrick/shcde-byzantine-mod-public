@@ -581,3 +581,23 @@ Recipe: `art/hoplite/actions/overhand_pacing_r6/`. Review:
 `art/hoplite/review/overhand_pacing_r6_2026-10-03/`, including matched R5/R6
 elapsed-time recovery proof and Cycles game/side clips. No sprite export,
 runtime/audio edit, install or game launch. R6 author verdict remains pending.
+
+### Hoplite R6 overhead recovery approved — 2026-10-03
+
+Author: "Great, this works". APPROVED the displayed R6 level-aim combat cycle
+from source `5107489`, including the overhead's 200 ms strike and 400 ms direct
+recovery with no added hold. Retain the approved R3 low/high double pokes at
+`9c51df6`. This verdict supersedes R6's pending motion status and R5's rejected
+fast return; preserve the reviewed preparation, strike, recovery and transitions.
+
+The up/down aims use the same R6 timing and passed the recorded sampled audit;
+they were not separately displayed in this approval turn. Do not describe their
+individual acting as separately reviewed. Approval receipt:
+`art/hoplite/actions/overhand_pacing_r6/approval.json`, identifying the exact
+scene and reviewed GIF hashes.
+
+The approved review cycle is148 updates / 3.7 sec. Native cadence/contact mapping
+remains unresolved, so this is motion approval, not installation or live QA.
+Keep the 400 ms recovery when integrating it; do not silently shorten it to fit
+the earlier132-update route. No runtime, audio, sprite export or installed file
+change occurs in this approval-recording turn.
