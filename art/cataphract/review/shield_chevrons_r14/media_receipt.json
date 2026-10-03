@@ -1,0 +1,36 @@
+{
+  "scene_sha256": "980e6bf18cf80ad5195e39699b656a2570d89c8fb65c32252b26e8b4df797f5c",
+  "renderer": "Cycles / hoplite-b / existing shield tint convention",
+  "views": [
+    {
+      "path": "art\\cataphract\\review\\shield_chevrons_r14\\frames\\red_shield.png",
+      "sha256": "94761ac09f77434b3315ef97489fed7506d80d087a19126d11dd49f22e6eec15",
+      "shield_only_diagnostic": true,
+      "team": [
+        0.8,
+        0.109,
+        0.219
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_chevrons_r14\\frames\\blue_shield.png",
+      "sha256": "16728bf0a3e1365ebc5967364cca598293a23ef7a0cfd97dfad615c9df07c2a0",
+      "shield_only_diagnostic": true,
+      "team": [
+        0.109,
+        0.29,
+        0.8
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_chevrons_r14\\frames\\mounted.png",
+      "sha256": "f2100b881106f61a2b6b43b6e899d775f742afe94074eb059e0aebec69287bbb",
+      "shield_only_diagnostic": false,
+      "team": [
+        0.8,
+        0.109,
+        0.219
+      ]
+    }
+  ]
+}

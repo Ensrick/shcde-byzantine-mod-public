@@ -1,0 +1,49 @@
+{
+  "scene_sha256": "6be9c95d907cfb345426e8d5dbcfa906fafb5b927818bbb3b3864b98b08addba",
+  "protected_counts": {
+    "meshes": 78,
+    "states": 91,
+    "rigs": 2,
+    "materials": 67
+  },
+  "exact_protected_front_controls": 4240,
+  "duplicated_seam_controls": 17,
+  "maximum_original_control_move_m": 0.0024999999441205397,
+  "original_uvs_original_weights_faces_except_boundary_substitution": "exact",
+  "raw_nonmanifold_edges": 0,
+  "front_open_rays": [
+    {
+      "z": 0.6,
+      "front_open": true
+    },
+    {
+      "z": 0.75,
+      "front_open": true
+    },
+    {
+      "z": 0.9,
+      "front_open": true
+    },
+    {
+      "z": 1.025,
+      "front_open": true
+    }
+  ],
+  "maximum_unrelated_evaluated_drift_m": 0.0,
+  "saddle_gap_m": 0.24103975296020508,
+  "new_trim_contacts": {
+    "Cataphract_R15_Split_Front_Leather_Hem": {
+      "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+      "Cataphract_R6_Front_Quarter_Armor": 0,
+      "Cataphract_Varangian_Torso_R1": 0
+    },
+    "Cataphract_R15_Open_Front_Seam_Leather": {
+      "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+      "Cataphract_R6_Front_Quarter_Armor": 0,
+      "Cataphract_Varangian_Torso_R1": 0
+    }
+  },
+  "coverage": "Saved rest, actual slit ray proof, original control/UV/weight preservation, trim saved binding. No heavy cloth or complete gait test.",
+  "author_review": "pending",
+  "installed": false
+}
