@@ -1,0 +1,16 @@
+# Fire Siphoner flame renderer prototype
+
+Staged separate assembly, no registration, hooks or installation. Main plugin
+unchanged. See `art/fire_siphoner/flame_candidate/r1/README.md` for the reviewed
+offline effect, source provenance, repro commands and exact remaining integration.
+
+`FlamePlan` uses simulation ticks and the projected nozzle axis. `FlameDrawer`
+reuses supplied native flame sprites/material without mutating shared assets.
+Its caller owns identity verification, actual emission events, displayed-slot
+socket lookup, visibility, depth ordering, scene disposal and interruption signals.
+The drawer does not apply damage, spawn projectiles, ignite terrain or buildings,
+consume fuel, or infer a complete attack state machine. It is not game-ready combat.
+
+Current defaults match the reviewed JSON profile. The compiled planner's output
+matches 5,400 offline particle records to floating-point precision. Compilation
+proves installed Unity type compatibility, not live rendering or hook correctness.

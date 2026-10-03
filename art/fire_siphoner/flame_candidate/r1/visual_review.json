@@ -1,0 +1,30 @@
+{
+  "status": "agent_reviewed_author_pending",
+  "scope": "Separate native flame sprite visual prototype; no game install or combat changes.",
+  "inspected": [
+    "native/body_fire_sheet.jpg",
+    "native/body_fire2_sheet.jpg",
+    "native/body_missile_fire_sheet.jpg",
+    "review/isolated_burst.png",
+    "review/burst_phases.jpg",
+    "review/eight_directions.jpg",
+    "review/aim_bands.jpg"
+  ],
+  "media": {
+    "right_burst.gif": "2f1492a0c9a9bba2db3dc5c137dae58f9cc90aefc28c41417a95e417e91a36d5",
+    "burst_phases.jpg": "98357e007a6ecbe03e86071474fc8772158633abc5b2a0f59c74a6c127028f55",
+    "eight_directions.jpg": "600b60d18ca01cf4c362c934145af1ff330eb68afeb64d732f0ff138ae129b43",
+    "aim_bands.jpg": "71c5a27bfc2bd92079d1598da661f70f2e36abfd062c90eaf4abd815fa8da18b"
+  },
+  "observations": [
+    "Overlap corrected the initial dotted appearance.",
+    "All eight projected facings show a directed flame tongue.",
+    "Full burst grows, travels and clears; no persistent ground fire.",
+    "Old installed small aim pitch remains; use new R3 sockets after export."
+  ],
+  "remaining": [
+    "Native shader, depth, obstruction, fog and moving-nozzle history not verified in a live scene.",
+    "Connect exact-identity emission events before deployment.",
+    "Damage, fuel and ignition need separate controllers and tests."
+  ]
+}

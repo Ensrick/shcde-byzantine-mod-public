@@ -32,6 +32,12 @@ nozzle rim supplies a separately exported per-frame attachment; the effect's
 appearance, visibility, timing and mechanics are independent work. Preserve the
 completed body/device/plume animations while developing that effect.
 
+The first [separate flame visual prototype](flame_candidate/r1/README.md) now
+exists: native game flame sprites instanced into a short animated stream, with
+eight-direction and low/middle/high offline previews. Its independent Unity
+renderer compiles and the C#/preview particle plans agree. **Not installed; no
+damage, ignition or attack hooks yet.** Author visual review is pending.
+
 The source contains nordwar's Fantasy scaled armor and ghostnoface's Procedural
 helmet test 10. Their CC BY 4.0 attribution and modification records remain in
 `CREDITS.md`. The old generic prepared-gear detector does not identify these
