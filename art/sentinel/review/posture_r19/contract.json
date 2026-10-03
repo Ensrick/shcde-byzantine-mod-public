@@ -1,0 +1,31 @@
+{
+  "request": "The strap looks better, you need to make sure the model doesn't contort in odd ways and ensure the arms don't clip in the body. You keep showing me previews that look deformed",
+  "baseline": "art/sentinel/review/strap_r18/Sentinel_Smooth_Strap_R18.blend",
+  "baseline_sha256": "ed71f1c80696344019b46bff16a3117d9f5641cd3e09382f98ebbed0153fd4ef",
+  "scope": "Correct complete level-shooting posture and arm/body clearance before another author-facing motion preview",
+  "allowed": [
+    "Pelvis/spine/neck/head and full shoulder-to-hand pose corrections",
+    "Dependent leg solves retaining planted foot anchors",
+    "Bow/arrow/string trajectories and equipment transforms following corrected motion",
+    "A new level-shooting review action/cache; existing saved actions unchanged"
+  ],
+  "protected": [
+    "Current R18 strap shape, thickness and brown material",
+    "R17 oval quiver shape/material/mount",
+    "All body/outfit/helmet/shield/weapon mesh geometry, materials, UVs and skin weights",
+    "Rest skeleton, original finger-local poses, bow-hand grip socket",
+    "All prior saved actions and seven accepted shield patterns",
+    "Shared recipes and runtime"
+  ],
+  "required": [
+    "Verify actual nonempty left/right arm and torso surface selections",
+    "Validator detects a deliberately intruded arm and the rejected R18 motion",
+    "Zero unwanted arm/body surface crossings outside named proximal shoulder seams at keyed and intermediate samples",
+    "Containment checks and calibrated whole-chain posture/continuity diagnostics",
+    "Front/true-side/three-quarter whole-arm inspection, unobstructed diagnostic, full equipped loop"
+  ],
+  "reference_policy": "R18 is a rejected motion checkpoint, with favorable strap feedback only. Original human Quaternius clips and World Archery shooting references guide posture; source/reference suitability is independently inspected. Borrowed geometry remains in memory and is not redistributed.",
+  "status": "verified_level_shooting_candidate_pending_author_visual_review",
+  "candidate_sha256": "31985fdf93bec6cb059df7f5ed2685208e626364b11b86591878e48dade44fb2",
+  "motion_sha256": "0f6170a212a1703729ca0214fc968bcf309c842f4e5c949265be6dc0739105b3"
+}

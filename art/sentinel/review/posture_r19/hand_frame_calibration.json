@@ -1,0 +1,35 @@
+{
+  "method": "Rigid alignment of five original left/right MCP and thumb-root landmarks, in each hand bone rest frame; mirrored right frame then proper rotation",
+  "original_naive_mirror_max_error_mm": 2.1273422988284665,
+  "fitted_max_error_mm": 1.2968755978069542,
+  "fitted_rms_mm": 0.8694156476998152,
+  "rotation": [
+    [
+      0.9999735388891116,
+      0.0025527189254358363,
+      0.006812132388213456
+    ],
+    [
+      -0.0024455902075530074,
+      0.999873938252901,
+      -0.015688425388481725
+    ],
+    [
+      -0.006851321779302425,
+      0.01567135057105667,
+      0.9998537233821532
+    ]
+  ],
+  "translation": [
+    -0.00025835261258449517,
+    0.0005057055137157457,
+    -0.0013509180484213947
+  ],
+  "landmarks": [
+    "thumb",
+    "index",
+    "middle",
+    "ring",
+    "pinky"
+  ]
+}

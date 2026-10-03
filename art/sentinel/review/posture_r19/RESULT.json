@@ -1,0 +1,107 @@
+{
+  "candidate_sha256": "31985fdf93bec6cb059df7f5ed2685208e626364b11b86591878e48dade44fb2",
+  "motion_sha256": "0f6170a212a1703729ca0214fc968bcf309c842f4e5c949265be6dc0739105b3",
+  "samples": 68,
+  "contacts_pass": true,
+  "posture_profile_pass": true,
+  "fresh_native_reopen": {
+    "fresh_reopen": true,
+    "geometry_material_uv_weights_mount_rest_original_actions_preserved": true,
+    "native_action_world_matrix_max_error": 1.0728836059570312e-06,
+    "phases_checked": 17,
+    "candidate_sha256": "31985fdf93bec6cb059df7f5ed2685208e626364b11b86591878e48dade44fb2",
+    "note": "Clean scene only; borrowed bow/helmet/arrow render geometry added in memory by R18 dressing adapter."
+  },
+  "media": {
+    "close": {
+      "decoded_frames": 11,
+      "duration_ms": 3220,
+      "bytes": 298473,
+      "mp4": {
+        "ffmpeg_reader_frames": 129,
+        "fps": 40.0,
+        "size": [
+          360,
+          440
+        ],
+        "bytes": 113409
+      }
+    },
+    "front": {
+      "decoded_frames": 11,
+      "duration_ms": 3220,
+      "bytes": 327475,
+      "mp4": {
+        "ffmpeg_reader_frames": 129,
+        "fps": 40.0,
+        "size": [
+          360,
+          440
+        ],
+        "bytes": 122531
+      }
+    },
+    "side": {
+      "decoded_frames": 11,
+      "duration_ms": 3220,
+      "bytes": 270550,
+      "mp4": {
+        "ffmpeg_reader_frames": 129,
+        "fps": 40.0,
+        "size": [
+          360,
+          440
+        ],
+        "bytes": 96747
+      }
+    },
+    "unobstructed": {
+      "decoded_frames": 11,
+      "duration_ms": 3220,
+      "bytes": 296086,
+      "mp4": {
+        "ffmpeg_reader_frames": 129,
+        "fps": 40.0,
+        "size": [
+          360,
+          440
+        ],
+        "bytes": 111624
+      }
+    },
+    "game": {
+      "decoded_frames": 11,
+      "duration_ms": 3220,
+      "bytes": 179254,
+      "mp4": {
+        "ffmpeg_reader_frames": 129,
+        "fps": 40.0,
+        "size": [
+          340,
+          424
+        ],
+        "bytes": 53279
+      }
+    }
+  },
+  "final_helpers_sha256": {
+    "coherent.py": "b785faf070570697f3088c1408bc8bbbbcda030cb4929c4909228bb728e4b5bd",
+    "compose.py": "cef91e78b3eaa94945ebf4e8a9be55f908bfdb12f66dcdd1f3a97f44d2c4c515",
+    "contact_probe.py": "44e43e17b55171bf56cb9099d41ffdfeaaffe1fb1addb267001808d6984e5696",
+    "correct.py": "cc6039b6d86d706419bfb3b736379e9a3fa8c21c8edb8eddbd38d82e61a2988f",
+    "detail.py": "bdc68f22640f7ad982652b8926c6699793164ee00f8c94540a265fe30863b38c",
+    "encode.py": "48f0b00b34fe7c68a2c57d9d4a9b891b9d316bc6373175cfaa1447bb3d35959d",
+    "finalize.py": "0345a0c0cce49fb1f3c33ce36cbc9e5cbc09c589ce486d6dfe45621c889864ce",
+    "inspect.py": "02093363edc2c844ca75831e6b9b97503059705b64ecd69cda8513b67c73b049",
+    "low_probe.py": "b063e1af34bab87144e314b41f9c448bb75bc20c5f15ef36696a572c5c1f4922",
+    "nock_probe.py": "e8fc7ec492d61f960060bafdc8e7cb442a3ac836c291150d0ae611d07aba1920",
+    "package.py": "416d030ced2261ea267be05daeb22ebeec7a25f50073a30cb4177aeb76c57699",
+    "refine.py": "106f59a5011f71577f214b7d95458d5f82f2b61f281ef013e3a3ee6baf9f2b3f",
+    "validate.py": "d0b6182a72a8face177788d7529098a09b9db6e090db623a4a5cc6d9a2adf9fb",
+    "verify_media.py": "15c43bbedd15bd6cb1132e17c3c81de6735b937444bbbfbad41946f2fdce7b48",
+    "wrist_probe.py": "672dfd0ea0d3c56270697c255a14a3375e7120f8640a3ad07bbf855b2cb97655"
+  },
+  "author_visual_review": "pending",
+  "sprite_exported": false,
+  "installed": false
+}

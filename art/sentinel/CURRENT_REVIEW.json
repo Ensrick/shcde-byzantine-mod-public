@@ -1,8 +1,8 @@
 {
   "date": "2026-10-02",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/strap_r18/Sentinel_Smooth_Strap_R18.blend",
-  "current_candidate_note": "R18 smooth, thicker dark-brown strap candidate; R17 oval quiver retained. Equipped preview requires local adapter. All seven shield-pattern approvals retained.",
+  "current_candidate": "review/posture_r19/Sentinel_Level_Shoot_Posture_R19.blend",
+  "current_candidate_note": "R19 complete level-shot posture correction with original geometry, R18 strap and R17 oval quiver retained; local dressing/prop adapter required. All seven shield-pattern approvals retained.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,44 +12,61 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Much improved. the over the shoulder belt looks a bit warped too, make it smooth thicker and darker brown",
-  "changed_actions": [],
+  "request": "The strap looks better, you need to make sure the model doesn't contort in odd ways and ensure the arms don't clip in the body. You keep showing me previews that look deformed",
+  "changed_actions": [
+    "Sentinel_Level_Shoot_Posture_R19"
+  ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/strap_r18/out/strap_comparison.png",
+  "preview": "review/posture_r19/out/before_after.png",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/strap_r18/out/after_view_90_draw_01.png",
-  "whole_figure": "review/strap_r18/out/after_view_45_draw_01.png",
-  "arm_diagnostic": "source_idle_r6/out/unobstructed_arm.png",
+  "side_preview": "review/posture_r19/out/after_side_draw_04.png",
+  "whole_figure": "review/posture_r19/out/close_draw_08.png",
+  "arm_diagnostic": "review/posture_r19/out/unobstructed_draw_04.png",
   "motion_reviews": [
     {
       "action": "level_shooting",
       "review": "review/shot_r16",
-      "status": "draft_pending_author_review",
+      "status": "superseded_rejected_motion",
       "unique_phases": 17,
       "known_issue": "Bowstring intersects the current left shoulder/chest/sleeve. Cant and chest-turn probes did not establish a consistent correction; original motion retained as a draft. Arm/body clearance and complete anatomical quality are not certified.",
-      "up_down": "old checkpoint exists; current-look review pending"
+      "up_down": "old checkpoint exists; current-look review pending",
+      "replacement": "review/posture_r19"
     },
     {
       "action": "level_shooting_with_smaller_quiver",
       "review": "review/quiver_r17",
-      "status": "draft_pending_author_review",
+      "status": "superseded_rejected_motion",
       "scope": "Three dependent right retrieval poses; remaining R16 body/finger/phase channels preserved",
       "unique_phases": 17,
       "known_issue": "Inherited R16 string/armor contact unresolved; full drawing/release body poses are unchanged.",
-      "up_down": "Current-look review pending; R17 does not establish shooting approval"
+      "up_down": "Current-look review pending; R17 does not establish shooting approval",
+      "replacement": "review/posture_r19"
     },
     {
       "action": "level_shooting_with_refined_strap",
       "review": "review/strap_r18",
-      "status": "draft_pending_author_review",
+      "status": "superseded_rejected_motion",
       "scope": "Strap-only geometry/material correction; complete R17 motion retained",
       "unique_phases": 17,
       "strap_samples": 33,
       "known_issue": "Inherited R16 bowstring/armor contacts remain",
-      "up_down": "Current-look review pending; other actions not audited in R18"
+      "up_down": "Current-look review pending; other actions not audited in R18",
+      "replacement": "review/posture_r19"
+    },
+    {
+      "action": "Sentinel_Level_Shoot_Posture_R19",
+      "review": "review/posture_r19",
+      "status": "sampled_geometry_and_posture_checks_pass_author_visual_review_pending",
+      "unique_phases": 17,
+      "transition_probes": 51,
+      "scope": "Full shoulder-to-hand level-shot correction with stable upright core; separate wrist bend/twist and actual forearm roll",
+      "sampled_unwanted_surface_pairs": 0,
+      "sampled_contained_points": 0,
+      "saved_native_world_matrix_max_error": 1.0728836059570312e-06,
+      "up_down": "Other aiming heights/actions need their own current-look audit"
     }
   ],
-  "status": "smooth_thicker_dark_brown_shoulder_strap_pending_author_review",
+  "status": "verified_level_shooting_candidate_pending_author_visual_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -96,22 +113,22 @@
     "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
     "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
   },
-  "preserved": "R18 clean and dressed non-strap mesh/UV/weight/material-index/mount fingerprints, rest rig and saved actions preserved. Every R17 shooting pose and held-prop transform is identical, including original fingers. All seven shield patterns retained.",
+  "preserved": "Fresh reopen confirms unchanged mesh geometry, materials, UVs, weights, mounts, rest skeleton and every prior action. Original finger-local channels retained. R18 strap/R17 quiver and all seven shield-pattern approvals retained.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-02",
-    "candidate": "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
-    "candidate_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
-    "author_words": "Yes, that's good! Let's use that",
-    "scope": "R15 twelve-diamond paint size, shape, color and placement",
-    "status": "Accepted. Other six current designs remain accepted; no general animation or whole-unit fit reapproval."
+    "candidate": "review/strap_r18/Sentinel_Smooth_Strap_R18.blend",
+    "candidate_sha256": "ed71f1c80696344019b46bff16a3117d9f5641cd3e09382f98ebbed0153fd4ef",
+    "author_words": "The strap looks better, you need to make sure the model doesn't contort in odd ways and ensure the arms don't clip in the body. You keep showing me previews that look deformed",
+    "scope": "Favorable shoulder-strap response; current shooting posture and arm/body clipping explicitly rejected",
+    "status": "R18 strap retained; R18 motion rejected and superseded by R19 pending visual review"
   },
-  "timing": "R17 level-shot preview retains R16 Archer-table cadence, 129 frames at 40 fps. Other animations not reviewed here.",
-  "remaining_fit": "Raw body/head/sleeve/back-shield contacts remain; not a complete fit pass; Inherited R16 bowstring/armor contacts remain",
+  "timing": "Existing Archer carrier cadence: 129 update frames at 40 fps, 3.225 seconds; GIF rounded to 3.220 seconds. Additional smooth-transition probes are not native held-key interpolation.",
+  "remaining_fit": "R19 sampled level-shot arms versus torso, cuirass, shoulder covers, head and helmet/drape clear outside explicitly measured sewn clothing junctions. Full prop/self-contact and other actions are outside this scoped correction; no continuous-collision or whole-unit certificate.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
-  "before_after": "review/strap_r18/out/before_after.png",
+  "before_after": "review/posture_r19/out/before_after.png",
   "rejected_diamond_layout": {
     "date": "2026-10-02",
     "candidate": "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend",
@@ -120,9 +137,9 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/strap_r18",
-  "animation_preview": "review/strap_r18/sentinel_strap_shoot_close_r18.gif",
-  "animation_game_preview": "review/strap_r18/sentinel_strap_shoot_game_r18.gif",
+  "active_review": "review/posture_r19",
+  "animation_preview": "review/posture_r19/sentinel_posture_shoot_close_r19.gif",
+  "animation_game_preview": "review/posture_r19/sentinel_posture_shoot_game_r19.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
   "shooting_timing": "129 update frames at 40 fps from the local Archer tables; 3.225-second level MP4. No new live-game timing confirmation.",
   "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
@@ -203,5 +220,25 @@
     "coverage": "Fresh reopen; 17 poses and 16 half phases; calibrated four-angle Cycles proof; native camera",
     "remaining_contacts": "Raw body/head/sleeve/back-shield contacts remain; not a complete fit pass",
     "local_adapter_required": true
+  },
+  "shoulder_strap_author_feedback": {
+    "date": "2026-10-02",
+    "candidate": "review/strap_r18/Sentinel_Smooth_Strap_R18.blend",
+    "candidate_sha256": "ed71f1c80696344019b46bff16a3117d9f5641cd3e09382f98ebbed0153fd4ef",
+    "author_words": "The strap looks better, you need to make sure the model doesn't contort in odd ways and ensure the arms don't clip in the body. You keep showing me previews that look deformed",
+    "scope": "Favorable shoulder-strap response; current shooting posture and arm/body clipping explicitly rejected",
+    "status": "R18 strap retained; R18 motion rejected and superseded by R19 pending visual review"
+  },
+  "posture_correction": {
+    "review": "review/posture_r19",
+    "candidate_sha256": "31985fdf93bec6cb059df7f5ed2685208e626364b11b86591878e48dade44fb2",
+    "motion_sha256": "0f6170a212a1703729ca0214fc968bcf309c842f4e5c949265be6dc0739105b3",
+    "native_action": "Sentinel_Level_Shoot_Posture_R19",
+    "samples": 68,
+    "contacts_pass": true,
+    "posture_profile_pass": true,
+    "original_fingers_preserved": true,
+    "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
+    "author_review": "pending"
   }
 }

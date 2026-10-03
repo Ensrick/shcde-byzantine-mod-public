@@ -1,0 +1,1133 @@
+[
+  {
+    "label": "neutral_0",
+    "contacts": {
+      "l": {
+        "selected_vertices": 3033,
+        "selected_triangles": 5257,
+        "surface_pairs": {
+          "Male_Peasant_Body": 17,
+          "Byzantine_Quilted_Cuirass": 204,
+          "Hoplite_Shoulder_Cover_L": 4,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 1,
+          "Byzantine_Quilted_Cuirass": 46,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 17,
+          "Byzantine_Quilted_Cuirass": 204,
+          "Hoplite_Shoulder_Cover_L": 4,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      },
+      "r": {
+        "selected_vertices": 3046,
+        "selected_triangles": 5282,
+        "surface_pairs": {
+          "Male_Peasant_Body": 170,
+          "Byzantine_Quilted_Cuirass": 532,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 44,
+          "Byzantine_Quilted_Cuirass": 261,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 170,
+          "Byzantine_Quilted_Cuirass": 532,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      }
+    },
+    "details": {
+      "l": {
+        "Male_Peasant_Arms vs Byzantine_Quilted_Cuirass": {
+          "pairs": 78,
+          "original_shoulder_distance_mm": [
+            85.31550599912413,
+            205.43044912651806
+          ],
+          "along_original_upper_arm_mm": [
+            65.51017495803535,
+            197.17001274693757
+          ],
+          "posed_shoulder_distance_mm": [
+            85.31550599912413,
+            205.43044912651806
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 21,
+          "original_shoulder_distance_mm": [
+            88.27560668394906,
+            187.132166821552
+          ]
+        },
+        "Male_Peasant_Body vs Male_Peasant_Body": {
+          "pairs": 17,
+          "original_shoulder_distance_mm": [
+            93.40134211045286,
+            154.1214380150458
+          ],
+          "along_original_upper_arm_mm": [
+            55.42735755443573,
+            131.3410229049623
+          ],
+          "posed_shoulder_distance_mm": [
+            93.40134211045286,
+            154.1214380150458
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 112,
+          "original_shoulder_distance_mm": [
+            86.86561562529872,
+            174.50689028003632
+          ],
+          "along_original_upper_arm_mm": [
+            49.78788865264505,
+            154.52254889532924
+          ],
+          "posed_shoulder_distance_mm": [
+            86.86561562529872,
+            174.50689028003632
+          ]
+        },
+        "Male_Peasant_Body vs Hoplite_Shoulder_Cover_L": {
+          "pairs": 4,
+          "original_shoulder_distance_mm": [
+            152.36426646674227,
+            170.16877845316438
+          ],
+          "along_original_upper_arm_mm": [
+            131.05598744004965,
+            149.20194260776043
+          ],
+          "posed_shoulder_distance_mm": [
+            152.36426646674227,
+            170.16877845316438
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 23,
+          "original_shoulder_distance_mm": [
+            92.00237469216704,
+            171.41521792915387
+          ]
+        },
+        "Byzantine_Padded_Sleeve_L vs Byzantine_Quilted_Cuirass": {
+          "pairs": 14,
+          "original_shoulder_distance_mm": [
+            207.66287144707624,
+            212.07138213520554
+          ],
+          "along_original_upper_arm_mm": [
+            197.45564041659236,
+            201.9564942456782
+          ],
+          "posed_shoulder_distance_mm": [
+            207.66287144707624,
+            212.07138213520554
+          ]
+        },
+        "Byzantine_Padded_Sleeve_L inside cuirass": {
+          "points": 2,
+          "original_shoulder_distance_mm": [
+            207.82984882665593,
+            208.254908879492
+          ]
+        }
+      },
+      "r": {
+        "Male_Peasant_Arms vs Male_Peasant_Body": {
+          "pairs": 44,
+          "original_shoulder_distance_mm": [
+            100.01493327111378,
+            290.90946193935935
+          ],
+          "along_original_upper_arm_mm": [
+            73.86373449116945,
+            288.1881104549393
+          ],
+          "posed_shoulder_distance_mm": [
+            100.01493327111378,
+            290.90946193935935
+          ]
+        },
+        "Male_Peasant_Arms vs Byzantine_Quilted_Cuirass": {
+          "pairs": 231,
+          "original_shoulder_distance_mm": [
+            86.38504163905657,
+            315.5473844614356
+          ],
+          "along_original_upper_arm_mm": [
+            56.240439880639315,
+            311.7452194564976
+          ],
+          "posed_shoulder_distance_mm": [
+            86.38504163905657,
+            315.5473844614356
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 83,
+          "original_shoulder_distance_mm": [
+            86.31773973586311,
+            423.3721447977676
+          ]
+        },
+        "Male_Peasant_Body vs Male_Peasant_Body": {
+          "pairs": 46,
+          "original_shoulder_distance_mm": [
+            95.87082050025602,
+            164.058426433184
+          ],
+          "along_original_upper_arm_mm": [
+            55.23507436737418,
+            139.78521479293704
+          ],
+          "posed_shoulder_distance_mm": [
+            95.87082050025602,
+            164.058426433184
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 92,
+          "original_shoulder_distance_mm": [
+            90.22706802619443,
+            169.45983768668307
+          ],
+          "along_original_upper_arm_mm": [
+            50.806640181690454,
+            147.08637818694115
+          ],
+          "posed_shoulder_distance_mm": [
+            90.22706802619443,
+            169.45983768668307
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 29,
+          "original_shoulder_distance_mm": [
+            94.62873586606354,
+            165.9985139913356
+          ]
+        },
+        "Byzantine_Padded_Sleeve_R vs Male_Peasant_Body": {
+          "pairs": 80,
+          "original_shoulder_distance_mm": [
+            199.38691401133423,
+            294.12554337568594
+          ],
+          "along_original_upper_arm_mm": [
+            188.58704483136535,
+            288.63695240579545
+          ],
+          "posed_shoulder_distance_mm": [
+            199.38691401133423,
+            294.12554337568594
+          ]
+        },
+        "Byzantine_Padded_Sleeve_R vs Byzantine_Quilted_Cuirass": {
+          "pairs": 209,
+          "original_shoulder_distance_mm": [
+            201.31215976183898,
+            306.132692774475
+          ],
+          "along_original_upper_arm_mm": [
+            188.90607147477567,
+            299.4398544251453
+          ],
+          "posed_shoulder_distance_mm": [
+            201.31215976183898,
+            306.132692774475
+          ]
+        },
+        "Byzantine_Padded_Sleeve_R inside cuirass": {
+          "points": 149,
+          "original_shoulder_distance_mm": [
+            199.18844574556988,
+            433.79139154591314
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "draw_1",
+    "contacts": {
+      "l": {
+        "selected_vertices": 3033,
+        "selected_triangles": 5257,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 88,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 14,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 88,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      },
+      "r": {
+        "selected_vertices": 3046,
+        "selected_triangles": 5282,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      }
+    },
+    "details": {
+      "l": {
+        "Male_Peasant_Arms vs Byzantine_Quilted_Cuirass": {
+          "pairs": 31,
+          "original_shoulder_distance_mm": [
+            85.31550599912413,
+            139.46962036952198
+          ],
+          "along_original_upper_arm_mm": [
+            65.51017495803535,
+            126.55274418648332
+          ],
+          "posed_shoulder_distance_mm": [
+            84.33520923873823,
+            139.469822575502
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 7,
+          "original_shoulder_distance_mm": [
+            94.83563922343606,
+            189.53716918538538
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 57,
+          "original_shoulder_distance_mm": [
+            91.50915586914952,
+            168.14164132390752
+          ],
+          "along_original_upper_arm_mm": [
+            50.9153176099062,
+            155.76924080960453
+          ],
+          "posed_shoulder_distance_mm": [
+            82.66929001682958,
+            168.1417732193139
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 7,
+          "original_shoulder_distance_mm": [
+            92.18617033327843,
+            176.52809247722954
+          ]
+        }
+      },
+      "r": {}
+    }
+  },
+  {
+    "label": "draw_3",
+    "contacts": {
+      "l": {
+        "selected_vertices": 3033,
+        "selected_triangles": 5257,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 115,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 25,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 115,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      },
+      "r": {
+        "selected_vertices": 3046,
+        "selected_triangles": 5282,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 80,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 176,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 20,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 80,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 176,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      }
+    },
+    "details": {
+      "l": {
+        "Male_Peasant_Arms vs Byzantine_Quilted_Cuirass": {
+          "pairs": 32,
+          "original_shoulder_distance_mm": [
+            86.97346735982332,
+            146.6159032868514
+          ],
+          "along_original_upper_arm_mm": [
+            71.38621434569359,
+            133.22824373608455
+          ],
+          "posed_shoulder_distance_mm": [
+            86.97358860309558,
+            146.61604566371358
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 10,
+          "original_shoulder_distance_mm": [
+            86.97346735982332,
+            132.685202142028
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 83,
+          "original_shoulder_distance_mm": [
+            92.49368489646228,
+            174.50689028003632
+          ],
+          "along_original_upper_arm_mm": [
+            55.42735755443573,
+            154.52254889532924
+          ],
+          "posed_shoulder_distance_mm": [
+            91.87025461209905,
+            173.62232508294233
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 15,
+          "original_shoulder_distance_mm": [
+            94.92487080358842,
+            181.95656121089803
+          ]
+        }
+      },
+      "r": {
+        "Male_Peasant_Arms vs Byzantine_Quilted_Cuirass": {
+          "pairs": 16,
+          "original_shoulder_distance_mm": [
+            102.25696758663948,
+            139.16705155229982
+          ],
+          "along_original_upper_arm_mm": [
+            88.68440822698176,
+            126.73226208426058
+          ],
+          "posed_shoulder_distance_mm": [
+            102.25673462928776,
+            139.16685242891836
+          ]
+        },
+        "Male_Peasant_Arms vs Hoplite_Shoulder_Cover_R": {
+          "pairs": 92,
+          "original_shoulder_distance_mm": [
+            89.72082072774552,
+            139.16705155229982
+          ],
+          "along_original_upper_arm_mm": [
+            66.60018349066377,
+            126.73226208426058
+          ],
+          "posed_shoulder_distance_mm": [
+            84.23173214119673,
+            139.16685242891836
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 4,
+          "original_shoulder_distance_mm": [
+            85.1209424583698,
+            105.73031879786414
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 64,
+          "original_shoulder_distance_mm": [
+            94.62873586606354,
+            164.5846765814577
+          ],
+          "along_original_upper_arm_mm": [
+            53.037483245134354,
+            141.23841535911197
+          ],
+          "posed_shoulder_distance_mm": [
+            94.62865920718593,
+            164.40041448318826
+          ]
+        },
+        "Male_Peasant_Body vs Hoplite_Shoulder_Cover_R": {
+          "pairs": 84,
+          "original_shoulder_distance_mm": [
+            92.9866353517582,
+            164.5846765814577
+          ],
+          "along_original_upper_arm_mm": [
+            56.11306196078658,
+            141.23841535911197
+          ],
+          "posed_shoulder_distance_mm": [
+            91.04825697889918,
+            164.40041448318826
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 16,
+          "original_shoulder_distance_mm": [
+            96.66414065118636,
+            164.058426433184
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "draw_4",
+    "contacts": {
+      "l": {
+        "selected_vertices": 3033,
+        "selected_triangles": 5257,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 24,
+          "Hoplite_Shoulder_Cover_L": 98,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 3,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 24,
+          "Hoplite_Shoulder_Cover_L": 98,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      },
+      "r": {
+        "selected_vertices": 3046,
+        "selected_triangles": 5282,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 93,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 201,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 35,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 93,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 201,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      }
+    },
+    "details": {
+      "l": {
+        "Male_Peasant_Arms vs Hoplite_Shoulder_Cover_L": {
+          "pairs": 15,
+          "original_shoulder_distance_mm": [
+            89.93270739702609,
+            143.30336733092827
+          ],
+          "along_original_upper_arm_mm": [
+            61.70249870046973,
+            136.46095199510455
+          ],
+          "posed_shoulder_distance_mm": [
+            80.72282280882833,
+            143.30347026067827
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 2,
+          "original_shoulder_distance_mm": [
+            85.31550599912413,
+            109.64729647013311
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 24,
+          "original_shoulder_distance_mm": [
+            92.18617033327843,
+            139.38252392576968
+          ],
+          "along_original_upper_arm_mm": [
+            56.31091701798141,
+            116.04949354659766
+          ],
+          "posed_shoulder_distance_mm": [
+            84.36346842009394,
+            139.3827809650401
+          ]
+        },
+        "Male_Peasant_Body vs Hoplite_Shoulder_Cover_L": {
+          "pairs": 83,
+          "original_shoulder_distance_mm": [
+            86.04247907597363,
+            138.99126679593303
+          ],
+          "along_original_upper_arm_mm": [
+            41.76252102479339,
+            107.32071660459042
+          ],
+          "posed_shoulder_distance_mm": [
+            64.82063038928959,
+            138.73077958195827
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 1,
+          "original_shoulder_distance_mm": [
+            92.49368489646228,
+            92.49368489646228
+          ]
+        }
+      },
+      "r": {
+        "Male_Peasant_Arms vs Byzantine_Quilted_Cuirass": {
+          "pairs": 21,
+          "original_shoulder_distance_mm": [
+            86.31773973586311,
+            137.4715692307299
+          ],
+          "along_original_upper_arm_mm": [
+            68.18183092400432,
+            126.53238978236914
+          ],
+          "posed_shoulder_distance_mm": [
+            86.31763705672476,
+            137.47144374075788
+          ]
+        },
+        "Male_Peasant_Arms vs Hoplite_Shoulder_Cover_R": {
+          "pairs": 66,
+          "original_shoulder_distance_mm": [
+            87.60730838956148,
+            167.70686282330212
+          ],
+          "along_original_upper_arm_mm": [
+            68.428625469096,
+            159.1201287228614
+          ],
+          "posed_shoulder_distance_mm": [
+            76.93180967961875,
+            169.79350347905762
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 7,
+          "original_shoulder_distance_mm": [
+            85.1209424583698,
+            115.78200078372433
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 72,
+          "original_shoulder_distance_mm": [
+            94.62873586606354,
+            162.9838474040872
+          ],
+          "along_original_upper_arm_mm": [
+            53.037483245134354,
+            140.1829980313778
+          ],
+          "posed_shoulder_distance_mm": [
+            94.62862091616867,
+            163.254851321626
+          ]
+        },
+        "Male_Peasant_Body vs Hoplite_Shoulder_Cover_R": {
+          "pairs": 135,
+          "original_shoulder_distance_mm": [
+            85.45235904815577,
+            164.058426433184
+          ],
+          "along_original_upper_arm_mm": [
+            27.372067561373115,
+            144.08684591762722
+          ],
+          "posed_shoulder_distance_mm": [
+            69.44701516344023,
+            165.188899458653
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 28,
+          "original_shoulder_distance_mm": [
+            96.66414065118636,
+            164.058426433184
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "draw_6",
+    "contacts": {
+      "l": {
+        "selected_vertices": 3033,
+        "selected_triangles": 5257,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 1,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      },
+      "r": {
+        "selected_vertices": 3046,
+        "selected_triangles": 5282,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 76,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 206,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 11,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 76,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 206,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      }
+    },
+    "details": {
+      "l": {
+        "Male_Peasant_Body inside cuirass": {
+          "points": 1,
+          "original_shoulder_distance_mm": [
+            92.18617033327843,
+            92.18617033327843
+          ]
+        }
+      },
+      "r": {
+        "Male_Peasant_Arms vs Byzantine_Quilted_Cuirass": {
+          "pairs": 12,
+          "original_shoulder_distance_mm": [
+            86.31773973586311,
+            115.13874955182048
+          ],
+          "along_original_upper_arm_mm": [
+            68.18183092400432,
+            101.72836249694228
+          ],
+          "posed_shoulder_distance_mm": [
+            86.31750211434047,
+            115.13848730076595
+          ]
+        },
+        "Male_Peasant_Arms vs Hoplite_Shoulder_Cover_R": {
+          "pairs": 99,
+          "original_shoulder_distance_mm": [
+            85.1209424583698,
+            139.16705155229982
+          ],
+          "along_original_upper_arm_mm": [
+            61.631833552382886,
+            126.73226208426058
+          ],
+          "posed_shoulder_distance_mm": [
+            83.73656522036038,
+            139.1668167789475
+          ]
+        },
+        "Male_Peasant_Arms inside cuirass": {
+          "points": 2,
+          "original_shoulder_distance_mm": [
+            102.25696758663948,
+            102.25696758663948
+          ]
+        },
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 64,
+          "original_shoulder_distance_mm": [
+            94.62873586606354,
+            164.00440285836797
+          ],
+          "along_original_upper_arm_mm": [
+            53.037483245134354,
+            140.1829980313778
+          ],
+          "posed_shoulder_distance_mm": [
+            94.62859800306256,
+            164.38508428493887
+          ]
+        },
+        "Male_Peasant_Body vs Hoplite_Shoulder_Cover_R": {
+          "pairs": 107,
+          "original_shoulder_distance_mm": [
+            87.6339877605104,
+            164.058426433184
+          ],
+          "along_original_upper_arm_mm": [
+            39.14975142106414,
+            140.1829980313778
+          ],
+          "posed_shoulder_distance_mm": [
+            70.09195468787134,
+            164.38508428493887
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 9,
+          "original_shoulder_distance_mm": [
+            98.72642703608138,
+            159.214111128119
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "draw_8",
+    "contacts": {
+      "l": {
+        "selected_vertices": 3033,
+        "selected_triangles": 5257,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      },
+      "r": {
+        "selected_vertices": 3046,
+        "selected_triangles": 5282,
+        "surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 18,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 47,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 58
+        },
+        "contained_points": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 3,
+          "CC0_Head_Only": 0
+        },
+        "raw_surface_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 18,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 47,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 58
+        },
+        "allowed_sewn_underlap_pairs": {
+          "Male_Peasant_Body": 0,
+          "Byzantine_Quilted_Cuirass": 0,
+          "Hoplite_Shoulder_Cover_L": 0,
+          "Hoplite_Shoulder_Cover_R": 0,
+          "CC0_Head_Only": 0,
+          "Look2_Helmet": 0,
+          "Look2_Helmet_Skirt": 0
+        }
+      }
+    },
+    "details": {
+      "l": {},
+      "r": {
+        "Male_Peasant_Body vs Byzantine_Quilted_Cuirass": {
+          "pairs": 18,
+          "original_shoulder_distance_mm": [
+            94.62873586606354,
+            132.02530453206782
+          ],
+          "along_original_upper_arm_mm": [
+            53.037483245134354,
+            101.06789972633123
+          ],
+          "posed_shoulder_distance_mm": [
+            94.62862722111636,
+            132.0252304155469
+          ]
+        },
+        "Male_Peasant_Body vs Hoplite_Shoulder_Cover_R": {
+          "pairs": 47,
+          "original_shoulder_distance_mm": [
+            87.6339877605104,
+            134.29366771135565
+          ],
+          "along_original_upper_arm_mm": [
+            39.14975142106414,
+            105.28009955305606
+          ],
+          "posed_shoulder_distance_mm": [
+            70.60450774840712,
+            134.29353811403874
+          ]
+        },
+        "Male_Peasant_Body inside cuirass": {
+          "points": 3,
+          "original_shoulder_distance_mm": [
+            95.1548760423374,
+            97.91850043817603
+          ]
+        },
+        "Byzantine_Padded_Sleeve_R vs Look2_Helmet_Skirt": {
+          "pairs": 58,
+          "original_shoulder_distance_mm": [
+            412.4878844555459,
+            432.94711803877084
+          ],
+          "along_original_upper_arm_mm": [
+            371.5499360114336,
+            392.48998276889324
+          ],
+          "posed_shoulder_distance_mm": [
+            213.13106450628516,
+            242.5723671037829
+          ]
+        }
+      }
+    }
+  }
+]
