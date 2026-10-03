@@ -46,12 +46,16 @@ case['visual_review']={'status':'reviewed','candidate_sha256':h,'reviewer':'Code
     'limitations':['Review is for corrected footwork with approved source plume animation. New translational-inertia cloth bakes failed held-shape matching and were not integrated.',
         'Pixel review and numerical safeguards do not certify anatomical correctness at unsampled times or every future animation.',
         'No new game build or deployment; native rest/ready runtime routing still needs later integration.']}
-case['author_review']={'status':'not_reviewed','candidate_sha256':h,'evidence':None}
+approval_path=HERE/'author_approval.json'
+approval=json.loads(approval_path.read_text(encoding='utf-8')) if approval_path.exists() else None
+if approval:
+    assert approval['candidate_sha256']==h, 'Approval belongs to a different candidate.'
+case['author_review']=approval or {'status':'not_reviewed','candidate_sha256':h,'evidence':None}
 (CASE/'case.json').write_text(json.dumps(case,indent=2)+'\n',encoding='utf-8')
 (HERE/'case_review.json').write_text(json.dumps(case,indent=2)+'\n',encoding='utf-8')
 summary={'candidate_sha256':h,'source_sha256':r['source_sha256'],'motion':s,'asset_preservation':p['summary'],
     'plume_clearance_samples':c['sample_count'],'plume_min_separation_mm':c['minimum_separation_mm'],
     'maximum_wrist_deg':max(g['wrist_knuckle_axis_deg'] for records in v['actions'].values() for row in records for g in row['grips'].values()),
-    'review_frames':f['sample_count'],'native_physics_status':r['native_physics_status'],'author_review':'pending','installed':False}
+    'review_frames':f['sample_count'],'native_physics_status':r['native_physics_status'],'author_review':approval['status'] if approval else 'pending','installed':False}
 (HERE/'checks_summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8')
 print('Footwork case recorded; author approval and new cloth simulation remain separate.')

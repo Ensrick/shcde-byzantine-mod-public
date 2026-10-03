@@ -3,7 +3,8 @@
 Latest author correction supersedes R2's left-first entry. R2 is preserved as a
 checkpoint, not as the desired step order. This is a separate review candidate;
 the installed game atlas, runtime, accepted master and previous backup remain
-unchanged. The author must review this candidate before sprite export/deployment.
+unchanged. The author approved the shown footwork on 2026-10-03;
+see `author_approval.json` for the exact candidate hash and approval scope.
 
 ## Authority and operation
 
@@ -110,11 +111,12 @@ recovery, closer knee frames and low/high/ready phases were inspected.
 The workbench case has valid integrity and no missing evidence, but correctly
 reports **review_package_ready=false** for the complete physics/deployment
 package because the new native plume dependency remains unresolved. This does
-not make the footwork preview a newly approved game build. Author footwork
-review is still pending; the new bakes are not integrated or called successful.
+not make the footwork preview an installed game build. Author footwork review
+is approved; the new bakes are not integrated or called successful. Retain the
+approved source plume motion for the baseline rather than retrying those bakes.
 
-Author review pending. No new game package is implied by making these actions.
-After approval, use a new frozen export adapter, refresh exact nozzle tracks and
+Author review approved for the shown art baseline. No new game package is implied.
+Next, use a new frozen export adapter, refresh exact nozzle tracks and
 recheck the atlas. The installed native firing cycle begins at ready; explicit
 rest/ready runtime routing is still needed to play the longer stepping entries.
 Fire graphics remain separate from the character mesh.
