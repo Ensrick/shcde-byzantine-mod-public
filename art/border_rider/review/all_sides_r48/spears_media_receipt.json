@@ -1,0 +1,103 @@
+{
+  "operation": "Labels/background/resize and GIF timing on actual Cycles output; no anatomy edits or generated inbetweens.",
+  "composer_sha256": "a995266efc9b7cf60f9a5e051af46c94cc2df37a1801f60b6a2da1e1bcf8a9b8",
+  "media": {
+    "low_thrust_side1.gif": {
+      "sha256": "9620720854d5daf86d272b796a3e5acf633ab145966a7a0818b6a26008a73f4e",
+      "duration_ms": 2000,
+      "size_bytes": 497243
+    },
+    "low_thrust_side2.gif": {
+      "sha256": "6072101b8a1fcce90f8e4e0f61fe014c5c91b1ff0e6fcd86c51b826c9c6b3edb",
+      "duration_ms": 2000,
+      "size_bytes": 511181
+    },
+    "low_thrust_side3.gif": {
+      "sha256": "2441805e8a73a10cff47f03f2ee85d547d1fd95c85bd4f77ee37db8443625159",
+      "duration_ms": 2000,
+      "size_bytes": 493689
+    },
+    "low_thrust_side4.gif": {
+      "sha256": "325e9160001786187faf7e81abd6ba0a77e5f25023069b90fffcebf5659e27e3",
+      "duration_ms": 2000,
+      "size_bytes": 377133
+    },
+    "low_thrust_side5.gif": {
+      "sha256": "b7331a2386d501d541cad6d09986509d57fd2e14ab2e163fb838aaaf4c6e30dc",
+      "duration_ms": 2000,
+      "size_bytes": 476381
+    },
+    "low_thrust_side6.gif": {
+      "sha256": "44f7bb14daa51c223c34bae4884cc57d6056eea57f490178ec8a1dbd3188443a",
+      "duration_ms": 2000,
+      "size_bytes": 476333
+    },
+    "low_thrust_side7.gif": {
+      "sha256": "b67cd16d9508dba8b244c2212f69a63e867d44d963ba4a12ab9fd2b2b414422e",
+      "duration_ms": 2000,
+      "size_bytes": 456873
+    },
+    "low_thrust_side8.gif": {
+      "sha256": "db7ca973164251048f4a84b4b5c9e5500c09b91352dfe6e296d249aa81a10d9d",
+      "duration_ms": 2000,
+      "size_bytes": 396536
+    },
+    "low_thrust_all_sides.gif": {
+      "sha256": "e5301096e5d1d2ff68799c33346132d08dfb377238e1658faa91bc7d43fab467",
+      "duration_ms": 2000,
+      "size_bytes": 1538336
+    },
+    "earlier_spear_cycle_side1.gif": {
+      "sha256": "a99f1e384400860dfc0d4303f5381fe2cbf514d5e57c0112d3eb5df51c05917e",
+      "duration_ms": 1800,
+      "size_bytes": 371828
+    },
+    "earlier_spear_cycle_side2.gif": {
+      "sha256": "02a6483e39cd76b38387c624440b31761dd25ec85643636ac3200235891f63d3",
+      "duration_ms": 1800,
+      "size_bytes": 384054
+    },
+    "earlier_spear_cycle_side3.gif": {
+      "sha256": "60cf6c0b383b1c9c64c0d2e7312a1cc4e8546a39e0ac8157eaae705713a79c57",
+      "duration_ms": 1800,
+      "size_bytes": 376968
+    },
+    "earlier_spear_cycle_side4.gif": {
+      "sha256": "acb7884e28b9fad1f28cb58046b8c6650426c3a347e016e48dc09e805413cea8",
+      "duration_ms": 1800,
+      "size_bytes": 282865
+    },
+    "earlier_spear_cycle_side5.gif": {
+      "sha256": "d7a8cc4538e0ba9557b4cd6588863bce5895900f96a5c303a76d18e41f27e3c5",
+      "duration_ms": 1800,
+      "size_bytes": 360541
+    },
+    "earlier_spear_cycle_side6.gif": {
+      "sha256": "e37700f4783d1f46e371059c6dac9c5e42eeb8f267d3b855c66203ffc90036a6",
+      "duration_ms": 1800,
+      "size_bytes": 361577
+    },
+    "earlier_spear_cycle_side7.gif": {
+      "sha256": "e603b14ebb0dcc508187136ae657b6877e56625f554f3e5f7c996ce7c7cb4502",
+      "duration_ms": 1800,
+      "size_bytes": 349655
+    },
+    "earlier_spear_cycle_side8.gif": {
+      "sha256": "c9be36dd531eece4d575c069a57a525303d1bf9d23179a4b1b3aac76aa09cc9b",
+      "duration_ms": 1800,
+      "size_bytes": 290037
+    },
+    "earlier_spear_cycle_all_sides.gif": {
+      "sha256": "072bbf14671b7ca079fad45b2a68fc02aa513f3ecad16d2082baf952aedd58de",
+      "duration_ms": 1800,
+      "size_bytes": 1167560
+    }
+  },
+  "source_files_sha256": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\all_sides_r48\\low_thrust_receipt.json": "49aaeda0c7e67904e671fc87bebcbe5b47ecdd2f41b1a6214adf56d136f8aa3d",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\all_sides_r48\\earlier_spear_receipt.json": "ac8e05fbf8e5dee2774ff66d82da1693e3ee59a9f88ae39367af275bb97f6a80"
+  },
+  "author_review": "pending",
+  "installed": false,
+  "bow_clock_note": "Two complete 1.95s shots. The independent horse clock resets at the 3.9s GIF boundary, matching R38 preview; this is not a common gait/shot loop period."
+}
