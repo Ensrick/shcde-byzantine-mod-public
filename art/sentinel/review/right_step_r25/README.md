@@ -1,0 +1,11 @@
+# Sentinel R25 right-foot step back
+
+Current candidate: `Sentinel_Right_Step_Bow_R25.blend`, action of the same name. Author review pending. Replace R24's forward left-foot step with a rearward right-foot step; keep the left foot near its start with a small shift/lift and stance pivot. Both knees follow the visible toe direction while complete legs support the coordinated pelvis. Arrow placement, hand/finger/arm/torso local channels, complete shot timing, current appearance and fixed bow/string mechanics remain protected.
+
+Native scene contains a separate dense 200-frame action at60fps, duration3.3167s; all166 earlier actions and protected geometry/materials/UVs/weights/rest/mounts retained. Downloaded bow/equipment remain RAM-only for review, using the local dressing/fixed-string adapter. No game export or installation.
+
+Step height uses a squared-sine envelope so liftoff/landing velocity reaches zero at the plant join. `support_audit.py` checks actual native ankle positions at all399 integer/half-frame samples before the more expensive equipped surface audit. An earlier straight-sine height profile was superseded; its preliminary media and hashes do not represent the final candidate.
+
+Headless Blender4.4: run `package.py -- build`, then `-- fresh`; `scope_audit.py`; `audit.py -- full`; `audit.py -- clips`. Workspace Python/PIL: `compose.py`, `alignment_summary.py`, and `review_record.py` after actually inspecting the decoded views. `finish.py` binds verified diagnostics and author feedback; run the animation workbench case check for `sentinel-right-step-r25`.
+
+Checks cover nonempty evaluated boot soles, planted foot drift, connected joints, knee-plane/toe projection, protected native upper-body/prop channels, actual equipped arm/body/clothing/head/helmet and bow/string contacts, and arrow contacts/alignment during placement. Complete fixed multi-angle temporal strips and production-material samples must be opened. Generic workbench contacts remain uncalibrated; the equipped unit audit is separate. No claim of clinical twist limits, finger pressure, skin strain, swept continuous collision, dynamic balance, material stiffness, other shooting heights or live-game timing. Numerical consistency does not establish human approval.

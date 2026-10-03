@@ -1,8 +1,8 @@
 {
   "date": "2026-10-03",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/step_arrow_r24/Sentinel_Step_Arrow_R24.blend",
-  "current_candidate_note": "R24 larger supported step and rigid shaft aimed through the actual bow rest during placement; smooth R23 draw/recovery, fixed string and original natural hand/finger channels retained. Author review pending.",
+  "current_candidate": "review/right_step_r25/Sentinel_Right_Step_Bow_R25.blend",
+  "current_candidate_note": "R25 right foot steps backward; left foot stays near start with a small shift/pivot. Supported full legs and dependent pelvis translation; corrected arrow placement and smooth complete shot retained. Author review pending.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Better, he doesn't step out quite enough, and we need to keep the arrow straigh; in his hand; Toward the end of the motion, it looks like the arrow is dangling instead of pointing where he places it in the bow",
+  "request": "That's good, but I think we need him to move the right leg back instead of the left leg forward, only shifting his left leg as necessary not to twist it",
   "changed_actions": [
-    "Sentinel_Step_Arrow_R24"
+    "Sentinel_Right_Step_Bow_R25"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/step_arrow_r24/out/fixed_views_phases.jpg",
+  "preview": "review/right_step_r25/out/fixed_views_phases.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/step_arrow_r24/out/fixed_views_phases.jpg",
-  "whole_figure": "review/step_arrow_r24/out/fixed_views_phases.jpg",
-  "arm_diagnostic": "review/step_arrow_r24/out/fixed_views_phases.jpg",
+  "side_preview": "review/right_step_r25/out/fixed_views_phases.jpg",
+  "whole_figure": "review/right_step_r25/out/fixed_views_phases.jpg",
+  "arm_diagnostic": "review/right_step_r25/out/fixed_views_phases.jpg",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -130,8 +130,24 @@
     {
       "action": "Sentinel_Step_Arrow_R24",
       "review": "review/step_arrow_r24",
-      "status": "pending_author_visual_review",
+      "status": "author_favorable_response_right_step_revision_requested",
       "scope": "Larger supported step with dependent pelvis shift; correct rigid shaft direction/palm contact during bow placement; preserve natural arm/finger channels and whole R23 timing",
+      "native_samples": 200,
+      "contact_samples": 399,
+      "duration_s": 3.316666666666667,
+      "sampled_unwanted_arm_surface_pairs": 0,
+      "sampled_contained_points": 0,
+      "sampled_bow_string_pairs": 0,
+      "sampled_placement_arrow_pairs": 0,
+      "native_matrix_max_error": 9.5367431640625e-07,
+      "up_down": "Other heights, carrier conversion and installation pending.",
+      "replacement": "review/right_step_r25"
+    },
+    {
+      "action": "Sentinel_Right_Step_Bow_R25",
+      "review": "review/right_step_r25",
+      "status": "pending_author_visual_review",
+      "scope": "Rearward right step, small left pivot/shift and supported complete legs; protected upper-body/arrow channels and shot timing",
       "native_samples": 200,
       "contact_samples": 399,
       "duration_s": 3.316666666666667,
@@ -190,21 +206,17 @@
     "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
     "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
   },
-  "preserved": "Fresh R24 native reopen preserves clean meshes/materials/UVs/weights/rest/mounts and all 165 prior action curves. Actual saved source comparison includes unchanged original finger/arm/torso local channels. Current appearance and shield-pattern approvals retained. Downloaded equipment remains RAM-only.",
+  "preserved": "Fresh R25 native reopen preserves clean meshes/materials/UVs/weights/rest/mounts and all166 prior actions. Actual saved comparison protects arm/hand/finger/torso local channels and all bow/arrow/nock/timing controls. Appearance and separately tracked shield decisions retained; downloaded equipment remains RAM-only.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-03",
-    "candidate": "review/bow_continuity_r23/Sentinel_Continuous_Bow_R23.blend",
-    "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
-    "author_words": "Better, he doesn't step out quite enough, and we need to keep the arrow straigh",
-    "clarifications": [
-      "in his hand",
-      "Toward the end of the motion, it looks like the arrow is dangling instead of pointing where he places it in the bow"
-    ],
-    "scope": "Favorable R23 response with larger step and hand-arrow placement correction requested; no complete motion approval",
-    "status": "revision_requested"
+    "candidate": "review/step_arrow_r24/Sentinel_Step_Arrow_R24.blend",
+    "candidate_sha256": "09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc",
+    "author_words": "That's good, but I think we need him to move the right leg back instead of the left leg forward, only shifting his left leg as necessary not to twist it",
+    "scope": "Favorable R24 response; replace forward left step with rearward right step and minimal necessary left pivot. Retain arrow placement and complete smooth shot; no broad other-action approval inferred.",
+    "status": "step_revision_requested"
   },
-  "timing": "R24 native60fps, 200 samples, 3.317s; native30fps media and audited GIF cadence. Game carrier timing remains pending.",
+  "timing": "R25 native60fps, 200 samples, 3.317s; native30fps review media with audited GIF cadence. Game timing pending.",
   "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
@@ -218,11 +230,11 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/step_arrow_r24",
-  "animation_preview": "review/step_arrow_r24/sentinel_bow_close_r24.gif",
-  "animation_game_preview": "review/step_arrow_r24/sentinel_bow_game_r24.gif",
+  "active_review": "review/right_step_r25",
+  "animation_preview": "review/right_step_r25/sentinel_bow_close_r25.gif",
+  "animation_game_preview": "review/right_step_r25/sentinel_bow_game_r25.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
-  "shooting_timing": "R24 review duration 3.317s; game timing unverified.",
+  "shooting_timing": "R25 review duration 3.317s; game timing unverified.",
   "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
   "source_idle_r6_remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
   "geometry_preview": "review/strap_r18/out/strap_comparison.png",
@@ -322,9 +334,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc",
-  "animation_front_preview": "review/step_arrow_r24/sentinel_bow_front_r24.gif",
-  "animation_side_preview": "review/step_arrow_r24/sentinel_bow_left_r24.gif",
+  "current_candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+  "animation_front_preview": "review/right_step_r25/sentinel_bow_front_r25.gif",
+  "animation_side_preview": "review/right_step_r25/sentinel_bow_right_r25.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -412,15 +424,11 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-03",
-    "review": "review/bow_continuity_r23",
-    "author_quote": "Better, he doesn't step out quite enough, and we need to keep the arrow straigh",
-    "clarifications": [
-      "in his hand",
-      "Toward the end of the motion, it looks like the arrow is dangling instead of pointing where he places it in the bow"
-    ],
-    "status": "revision_requested",
-    "replacement_work": "review/step_arrow_r24",
-    "scope": "Favorable R23 response with larger step and hand-arrow placement correction requested; no complete motion approval"
+    "review": "review/step_arrow_r24",
+    "author_quote": "That's good, but I think we need him to move the right leg back instead of the left leg forward, only shifting his left leg as necessary not to twist it",
+    "status": "step_revision_requested",
+    "replacement_work": "review/right_step_r25",
+    "scope": "Favorable R24 response; replace forward left step with rearward right step and minimal necessary left pivot. Retain arrow placement and complete smooth shot; no broad other-action approval inferred."
   },
   "author_verdict_history": [
     {
@@ -471,6 +479,16 @@
     "contacts": "review/step_arrow_r24/audit.json",
     "native_preservation": "review/step_arrow_r24/saved_scene_audit.json",
     "visual_review": "review/step_arrow_r24/visual_review.json",
+    "author_review": "favorable_response_right_step_revision_requested"
+  },
+  "right_step_refinement": {
+    "review": "review/right_step_r25",
+    "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+    "source_sha256": "09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc",
+    "scope_audit": "review/right_step_r25/scope_audit.json",
+    "contacts": "review/right_step_r25/audit.json",
+    "native_preservation": "review/right_step_r25/saved_scene_audit.json",
+    "visual_review": "review/right_step_r25/visual_review.json",
     "author_review": "pending"
   }
 }

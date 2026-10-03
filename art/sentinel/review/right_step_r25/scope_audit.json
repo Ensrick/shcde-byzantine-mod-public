@@ -1,0 +1,55 @@
+{
+  "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+  "source_sha256": "09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc",
+  "native_samples": 200,
+  "unchanged_non_leg_non_pelvis_local_channels_max_error": 7.003545761108398e-07,
+  "unchanged_all_bow_arrow_nock_loaded_phase_controls_max_error": 9.853392839431763e-07,
+  "original_finger_channels_included": true,
+  "step_comparison": {
+    "R24": {
+      "foot_displacement_m": {
+        "l": [
+          0.015000537037849426,
+          -0.3649415075778961,
+          0.00012321770191192627
+        ],
+        "r": [
+          0.0,
+          -4.917383193969727e-07,
+          -2.7567148208618164e-07
+        ]
+      },
+      "step_travel_m": {
+        "l": 0.36524968638597727,
+        "r": 5.637387167819424e-07
+      },
+      "full_draw_ankle_separation_m": 0.654636654304093,
+      "closing_foot_error_m": 0.0
+    },
+    "R25": {
+      "foot_displacement_m": {
+        "l": [
+          0.005003541707992554,
+          -0.012006601318717003,
+          7.554888725280762e-06
+        ],
+        "r": [
+          -0.01999571919441223,
+          0.35492074489593506,
+          4.047900438308716e-05
+        ]
+      },
+      "step_travel_m": {
+        "l": 0.013007457944219265,
+        "r": 0.35548357177369466
+      },
+      "full_draw_ankle_separation_m": 0.6617646833932781,
+      "closing_foot_error_m": 0.0
+    }
+  },
+  "knee_plane_to_projected_toe_max_deg": {
+    "l": 0.0,
+    "r": 0.0
+  },
+  "limits": "Saved native integer frames; knee bend plane aligned with visible toe projection. Not full skin-strain, clinical twist, force or dynamic balance certification. Contacts/soles/arrow checks separate. Author review pending."
+}

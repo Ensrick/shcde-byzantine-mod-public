@@ -1,0 +1,9 @@
+# Sentinel R25 right-foot step back
+
+Author: “That's good, but I think we need him to move the right leg back instead of the left leg forward, only shifting his left leg as necessary not to twist it”. Favorable R24 response; replace its forward left-foot step. Keep the corrected arrow placement, smooth full shot, current appearance and bow/string mechanics. R25 remains pending until reviewed.
+
+Frozen current native scene: `../step_arrow_r24/Sentinel_Step_Arrow_R24.blend`, SHA256 `09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc`. Use the exact complete R24 recipe, replacing foot support and the dependent common pelvis/upper-body/prop translation. Preserve all166 prior actions and native rest/meshes/materials/UVs/weights/mounts. Original arm/hand/finger/torso local channels, bow mounts and arrow placement controls remain protected.
+
+Allowed: right foot travels back and lifts during the step; left foot stays near its starting position with a small shift/pivot to accommodate the stance turn. Solve both complete legs around the supporting pelvis; do not change limb lengths or slide planted boots. Measure actual native foot travel and toe/knee relationships, actual evaluated soles, connection/contacts, source-channel preservation and complete recovery. Review the full action from fixed front/rear/both sides/quarter and the production camera. No game launch, export or installation.
+
+Repository runbook/animation/reference guides read; doctor/routes/Bow discovery rerun. Dated route still points at R22 and must refresh; current authority plus author direction select R24. Prior KayKit source audition was rejected as firearm poses, not used as archery donor. Prior inspected World Archery phase photographs remain phase evidence only. This is a bounded support correction, not a new source transfer or a claim that earlier local work proves natural animation.

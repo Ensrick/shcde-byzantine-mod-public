@@ -1,0 +1,262 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-03T21:58:18.372753+00:00",
+  "unit": "sentinel",
+  "request": "Move right leg back instead of left leg forward; adjust left leg only as needed to avoid twisting",
+  "action_family": "bow",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/sentinel/review/step_arrow_r24/Sentinel_Step_Arrow_R24.blend",
+    "sha256": "09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc",
+    "reason": "CURRENT_REVIEW identifies R24; latest author accepts improved shot and requests rearward right step replacing forward left step; retain arrow alignment and smooth complete shot"
+  },
+  "reference": {
+    "id": "kaykit_knight",
+    "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "license": "CC0-1.0",
+    "actions": [
+      "2H_Ranged_Shooting"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/reference_workflow/cases/sentinel-bow-continuity-r23/reference_kaykit/2H_Ranged_Shooting_complete_samples.jpg",
+        "sha256": "126dd31cabc2f0f5327dbb814e3011b4e857979e1e1e7e40f79f8dc3b4b2d3b0",
+        "source_sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Human-authored KayKit source aims/recoils with both hands forward as for a firearm; no bow draw, jaw anchor or archery release. Original complete sampled sequence opened; not a watched movie.",
+    "adaptation_plan": "Prior R23 sampled firearm-source audition rejected as archery donors. R25 preserves complete current R24 shot and corrects foot support only; prior inspected human phase photographs remain phase evidence, not new transition timing or donor transfer."
+  },
+  "allowed_changes": [
+    "Rearward right-foot step with minimal left-foot shift and pivot",
+    "Both complete leg support solves and dependent common pelvis/upper-body/prop translation"
+  ],
+  "protected_details": [
+    "All clean geometry/materials/UVs/weights/rest/mounts and166 earlier actions",
+    "Arm/hand/finger/torso local channels and bow/arrow/nock/phase controls; current appearance and shield-pattern decisions",
+    "Complete action including recovery; fixed string/limb mechanics; no game export/install"
+  ],
+  "candidate": {
+    "path": "art/sentinel/review/right_step_r25/Sentinel_Right_Step_Bow_R25.blend",
+    "sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "art/sentinel/review/right_step_r25/out/fixed_views_phases.jpg",
+      "sha256": "2b75095b1a17f4ef299a9e027f90c06d823e35c42bfdf9c6c98f0f49ed340163",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/right_step_r25/out/decoded_close_complete.jpg",
+      "sha256": "2b93d2f46c7f4b6fc523f4154c13401929268c2ee29b43aafca7c825f7424599",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/right_step_r25/out/decoded_front_complete.jpg",
+      "sha256": "2be524c5e2cd6d603ca54e29e8b15d3b47b883279f8fc641e02eb9bf73f777a8",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/right_step_r25/out/decoded_left_complete.jpg",
+      "sha256": "b5c7c8724ecb89c2d9564c7975fa0ffcbfb77d429438139560a9f926c3ff4a64",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/right_step_r25/out/decoded_right_complete.jpg",
+      "sha256": "5cab9b8625a60c15abfcf21e330fd46d6294236286148f960795b93c3303e8f3",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/right_step_r25/out/decoded_rear_complete.jpg",
+      "sha256": "6934fe5256e8e0a14aaabfe872bea07641db77e63d4845a21ca971fe6da3c7ea",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 200,
+      "values": {
+        "source_actions": 166,
+        "native_matrix_max_error": 9.5367431640625e-07
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "report": {
+        "path": "art/sentinel/review/right_step_r25/saved_scene_audit.json",
+        "sha256": "277819f65c70d3419eedae8d444ef827af93c8049a66e07f9b70272fd058d9f7"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 200,
+      "values": {
+        "unchanged_upper_local_max_error": 7.003545761108398e-07,
+        "right_step_travel_m": 0.35548357177369466,
+        "left_shift_m": 0.013007457944219265
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "report": {
+        "path": "art/sentinel/review/right_step_r25/scope_audit.json",
+        "sha256": "864b1afe93b4ccaaa1a7c9d70e7960ec228b6a19ee086d768c45cf94c2039df9"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 399,
+      "values": {
+        "arm_pairs": 0,
+        "contained": 0,
+        "bow_string_pairs": 0,
+        "arrow_pairs": 0,
+        "sole_min_m": 0.0001540747471153736
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "report": {
+        "path": "art/sentinel/review/right_step_r25/audit.json",
+        "sha256": "aab9d03497f4ed8c3b2495a7ad7ffaac316eeb497be2cc8cd0ad845d698113ff"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 159,
+      "values": {
+        "palm_axis_error_m": 3.294468789780123e-05,
+        "bow_pass_axis_error_m": 0.0003299543554332321,
+        "shaft_vertex_count": 40
+      },
+      "limitations": "Completed arrow placement from phase7 through release. Preceding arrow turning interval retained in the complete audit; its first half-frame after nominal phase6.75 has1.30mm axis error as dense keys finish the turn. No tolerance widened and no sample deleted from the full contact or alignment data.",
+      "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+      "report": {
+        "path": "art/sentinel/review/right_step_r25/alignment_summary.json",
+        "sha256": "b893794ac4a08b8f1ecd2ca47171b462c036d5a4acdf597cb1439b792be07c75"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+    "reviewer": "Codex agent; author review pending",
+    "observations": [
+      "Opened all101 decoded frames in each of five fixed equipped views and the production camera, eight complete-shot fixed phases, and the enlarged complete lower-body temporal sheet. Sampled image review, not watched video.",
+      "The right foot lifts and travels backward to open the shooting stance, stays planted through draw/release, then steps in during recovery. The left foot stays near its starting position with a small stance pivot and shift; no forward left-foot lunge.",
+      "Both knees track the visible boot direction through the support turn. Actual boot silhouettes remain coherent during step, plant and return; the whole figure returns to its opening pose.",
+      "The corrected shaft placement, natural hand/finger/arm poses, smooth draw/release/recovery and peak bow bend remain. Original current-material helmet, armor, belt, quiver, strap and shield appearance retained."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683",
+    "evidence": null
+  }
+}
