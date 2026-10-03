@@ -6,6 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../preview/src/HopliteTravelSequence.cs" Link="HopliteTravelSequence.cs" />
     <Compile Include="../../shared/ExactUnitStatsRuntime.cs" Link="ExactUnitStatsRuntime.cs" />
     <Compile Include="../../shared/DefaultMeleeRow.cs" Link="DefaultMeleeRow.cs" />
     <Compile Include="../../shared/ProjectileDamageRatio.cs" Link="ProjectileDamageRatio.cs" />

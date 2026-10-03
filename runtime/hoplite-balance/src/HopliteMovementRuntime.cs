@@ -15,9 +15,8 @@ namespace ByzantineStats
         private readonly ManualLogSource log;
         private readonly Func<int, string> resolve;
         private readonly object engineLock;
-        private readonly Dictionary<uint, HopliteStepSchedule> schedules = new Dictionary<uint, HopliteStepSchedule>();
         private bool disposed, faulted;
-        internal long ShortenedSteps { get; private set; }
+        internal long SpeedApplications { get; private set; }
 
         internal HopliteMovementRuntime(ManualLogSource log, Func<int, string> resolve)
         {
@@ -30,7 +29,9 @@ namespace ByzantineStats
             GameTimeManagerAPI.Instance.OnTick += OnTick;
         }
 
-        private void Reset() { lock (engineLock) schedules.Clear(); }
+        // Retain the old empty save key for existing maps. No pending wait is
+        // stored or edited: native movement owns all recalculation and modifiers.
+        private void Reset() { }
 
         private void OnTick(int tick)
         {
@@ -41,29 +42,27 @@ namespace ByzantineStats
                 lock (engineLock)
                 {
                     Span<GameUnit> units = GameUnitManagerAPI.Instance.GetUnitsAsSpan();
-                    HashSet<uint> seen = new HashSet<uint>();
                     for (int index = 0; index < units.Length; index++)
                     {
                         ref GameUnit unit = ref units[index];
                         if (unit.r_AliveState != AliveState.IsAlive || unit.r_GlobalId == 0 ||
                             unit.r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN || resolve(index + 1) != "byzantine:hoplite") continue;
-                        seen.Add(unit.r_GlobalId);
-                        if (!schedules.TryGetValue(unit.r_GlobalId, out HopliteStepSchedule schedule))
-                        { schedule = new HopliteStepSchedule(); schedules.Add(unit.r_GlobalId, schedule); }
-                        bool walking = unit.r_AIState == 101;
-                        bool eligible = walking && (unit.r_PathPlanStateBitFlags == 2 || unit.r_PathPlanStateBitFlags == 4) &&
+                        int carrierBase = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_PIKEMAN);
+                        int targetBase = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_SPEARMAN);
+                        bool eligible = unit.r_AIState == 101 && targetBase >= 0 && targetBase <= 6 &&
+                            (unit.r_PathPlanStateBitFlags == 2 || unit.r_PathPlanStateBitFlags == 4) &&
                             unit.r_CurrentPathPlanIndex < unit.r_PathPlanLength &&
-                            unchecked((short)unit.r_SpeedBonus) == 0 &&
-                            unit.r_CurrentSpeed == GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_PIKEMAN);
-                        int active = unit.r_CurrentSpeed2;
-                        int next = schedule.Apply(unit.r_AliveTicks1, active, eligible, walking);
-                        if (next != active)
+                            (unit.r_CurrentSpeed == carrierBase || unit.r_CurrentSpeed == targetBase);
+                        if (eligible && unit.r_CurrentSpeed != targetBase)
                         {
-                            unit.r_CurrentSpeed2 = (ushort)next;
-                            if (next < active) ShortenedSteps++;
+                            // r_CurrentSpeed2 can include a formation maximum,
+                            // not just additive terrain. Leave it completely
+                            // untouched; native 0x19B260 reads this base at the
+                            // next attempt and computes the proper Spearman wait.
+                            unit.r_CurrentSpeed = (ushort)targetBase;
+                            SpeedApplications++;
                         }
                     }
-                    foreach (uint global in schedules.Keys.Where(g => !seen.Contains(g)).ToArray()) schedules.Remove(global);
                 }
             }
             catch (Exception ex)
