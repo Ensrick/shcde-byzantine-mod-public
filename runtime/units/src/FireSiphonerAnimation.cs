@@ -20,7 +20,7 @@ namespace ByzantineUnits
 
         public struct State
         {
-            internal int Global, Owner, LastCombatPhase, CombatCycle;
+            internal int Global, Owner, LastCombatPhase, CombatCycle, LastNativeSlot, LastChosenSlot;
             internal long Started, LastTick;
             internal bool Initialized;
         }
@@ -44,7 +44,7 @@ namespace ByzantineUnits
                 return nativeSlot;
             if (!state.Initialized || state.Global != global || tick < state.LastTick)
                 state = new State { Initialized = true, Global = global, Owner = owner,
-                    Started = tick, LastCombatPhase = -1 };
+                    Started = tick, LastCombatPhase = -1, LastNativeSlot = nativeSlot, LastChosenSlot = nativeSlot };
             if (state.Owner != owner)
             {
                 // The throw carrier's 4 -> 5 -> 6 is one action. A move state may
@@ -57,7 +57,9 @@ namespace ByzantineUnits
             state.LastTick = tick;
             int chosen = nativeSlot;
             long elapsed = Math.Max(0, tick - state.Started);
-            if (cheerUpdate >= 0 && cheerUpdate < EditorCheerSequence.TotalUpdates && CanCheer(nativeSlot, owner))
+            if ((owner == 108 || owner == 109) && nativeSlot == state.LastNativeSlot)
+                chosen = state.LastChosenSlot; // native freeze/fade does not request a new pose
+            else if (cheerUpdate >= 0 && cheerUpdate < EditorCheerSequence.TotalUpdates && CanCheer(nativeSlot, owner))
                 chosen = CheerFirst + 8 * GesturePhase(cheerUpdate, 112, CheerPhases) + facing;
             else if ((owner == 8 || owner == 11) && nativeSlot >= 640 && nativeSlot <= 679)
             {
@@ -94,7 +96,9 @@ namespace ByzantineUnits
                 if (aimBand > 0) chosen = AimHighFirst + 8 * phase + facing;
             }
             // Deaths and every unhandled state use the fully replaced native bank.
-            return hasFrame(chosen) ? chosen : nativeSlot;
+            state.LastNativeSlot = nativeSlot;
+            state.LastChosenSlot = hasFrame(chosen) ? chosen : nativeSlot;
+            return state.LastChosenSlot;
         }
 
         private static int LoopPhase(long elapsed, int duration, int count) =>

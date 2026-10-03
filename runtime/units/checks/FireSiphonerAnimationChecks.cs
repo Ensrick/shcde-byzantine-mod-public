@@ -26,6 +26,8 @@ internal static class FireSiphonerAnimationChecks
         bool pause = next != start;
         for (int i = 0; i < 100; i++) pause &= Slot(110, 11, 655) == next;
         report(pause, "Fire Siphoner: frozen native idle image advances on simulation ticks; repeated/paused paints do not advance");
+        report(Slot(111,108,655)==next && Slot(130,109,655)==next,
+            "Fire Siphoner: native freeze/fade states retain the last private pose rather than reverting to front-only art");
         state = default;
         Slot(0, 11, 655);
         bool fidget = Slot(599, 11, 655) < FireSiphonerAnimation.InspectionFirst &&

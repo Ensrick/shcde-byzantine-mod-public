@@ -438,7 +438,7 @@ internal static class Program
             "2428-2683, glance at the sword 2684-2939, practice swing 2940-3195");
         Report(UnitCatalog.Variants.Where(x => !ReferenceEquals(x, vanguard)).All(x => x.IdleClips == null &&
             x.MaxArtSlot == (x.Key == "byzantine:fire_siphoner" ? FireSiphonerAnimation.MaxSlot : x.File.MaxSlot)),
-            "Relaxed idle: no other variant has clips or art slots above its carrier's");
+            "Relaxed idle: Vanguard owns its optional clips; only Fire Siphoner has separate private animation banks");
         if (!layout) return;
 
         bool loopB = true;

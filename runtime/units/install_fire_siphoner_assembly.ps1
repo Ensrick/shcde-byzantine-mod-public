@@ -93,6 +93,9 @@ try {
     })
     $before.files=@($before.files | Where-Object { $_.path -notin $corePaths })+$coreEntries
     $before.version='0.1.38'; $before.gameStarted=$false
+    $before.sourceCommit=(& git -C $repo rev-parse HEAD)
+    $before.builtFrom='Committed runtime/units and runtime/shared sources; scoped Fire Siphoner assembly update, preserving installed art for other units'
+    $before.buildFolder=$PSScriptRoot
     $event=[pscustomobject]@{at=(Get-Date).ToString('o');version='0.1.38';scope='Fire Siphoner private animation routing';
         sourceCommit=(& git -C $repo rev-parse HEAD);assemblySha256=$assemblySha;
         attachmentSha256=$attachmentSha;backup=$backup;gameStarted=$false}
@@ -105,7 +108,7 @@ try {
     $oldReceipt=Get-Content -LiteralPath (Join-Path $backup 'installed.json') -Raw | ConvertFrom-Json
     foreach ($entry in $oldReceipt.files) {
         if ($entry.path -in $corePaths -or $entry.path.StartsWith($atlasRelative+'\',[StringComparison]::OrdinalIgnoreCase)) { continue }
-        if ((Get-Sha (Join-Path $paths.Target $entry.path)) -cne $entry.sha256) { throw "Unrelated plugin file changed: $($entry.path)" }
+        if ((Get-Sha (Join-Path $paths.Target $entry.path)) -ne $entry.sha256) { throw "Unrelated plugin file changed: $($entry.path)" }
     }
     if ($configSha -and (Get-Sha $paths.ConfigFile) -cne $configSha) { throw 'Plugin config changed.' }
     if (@(Compare-Fingerprint $externalBefore (Get-OthersFingerprint $paths)).Count) { throw 'Other plugins/config changed.' }
