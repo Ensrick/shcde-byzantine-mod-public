@@ -1,0 +1,266 @@
+{
+  "source_sha256": "498f51fd1b3e48757075344e5126870f71f6e98d43fcbc84f49678baa2e303e2",
+  "scene_sha256": "81d22672b8da4dda8123694975525f53e7e2f97f2f21e8644ea9888813f7363d",
+  "preserved": {
+    "meshes": 73,
+    "rigs": 2,
+    "materials": 66,
+    "unchanged_visible_meshes": 34,
+    "maximum_visible_drift_m": 0.0,
+    "saddle_gap_m": 0.24103975296020508,
+    "rider_R11_fit": "exact source geometry/pose/materials and evaluated coordinates"
+  },
+  "new_geometry": {
+    "Cataphract_R12_Paired_Front_Leather_Seam": {
+      "triangles": 3992,
+      "native_binding": "SURFACE_DEFORM",
+      "native_bound_target": "Cataphract_R6_Front_Quarter_Armor",
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      }
+    },
+    "Cataphract_R12_Leather_Tail_Parting_Edges": {
+      "triangles": 2512,
+      "native_binding": "ARMATURE",
+      "native_bound_target": "AnimalArmature",
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0
+      },
+      "clear_width_m": {
+        "minimum_below_tail_root": 0.09999999031424522,
+        "maximum_below_tail_root": 0.10000000894069672,
+        "row_widths": [
+          0.08881445974111557,
+          0.09738873690366745,
+          0.09992164373397827,
+          0.09998561069369316,
+          0.09999999031424522,
+          0.09999999776482582,
+          0.09999999776482582,
+          0.09999999031424522,
+          0.09999999031424522,
+          0.10000000521540642,
+          0.09999999403953552,
+          0.10000000149011612,
+          0.10000000521540642,
+          0.10000000149011612,
+          0.09999999403953552,
+          0.09999999031424522,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.10000000149011612,
+          0.09999999031424522,
+          0.09999999031424522,
+          0.09999999776482582,
+          0.09999999403953552,
+          0.09999999776482582,
+          0.09999999776482582,
+          0.10000000894069672,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999776482582,
+          0.10000000149011612,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.10000000521540642,
+          0.09999999776482582,
+          0.09999999403953552,
+          0.10000000521540642,
+          0.09999999776482582,
+          0.09999999403953552,
+          0.09999999776482582,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.10000000149011612
+        ]
+      },
+      "joined_existing_hem_contacts": {
+        "triangle_pairs": 165,
+        "bounds": [
+          [
+            -0.08869031816720963,
+            0.7009031176567078,
+            0.5697125196456909
+          ],
+          [
+            0.08866425603628159,
+            0.7031504511833191,
+            0.6008957028388977
+          ]
+        ]
+      }
+    }
+  },
+  "facings": [
+    {
+      "facing": 0,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 2.665665827198938e-07,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 1.6924465733171325e-07
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "facing": 1,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 2.4694628783297935e-07,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 0.0
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "facing": 2,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 2.665665827198938e-07,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 1.6924465733171325e-07
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "facing": 3,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 0.0,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 0.0
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "facing": 4,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 2.665665827198938e-07,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 1.6924465733171325e-07
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "facing": 5,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 0.0,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 1.1920928955078125e-07
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "facing": 6,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 2.665665827198938e-07,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 1.6924465733171325e-07
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    },
+    {
+      "facing": 7,
+      "local_evaluated_drift_m": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": 2.4668799504435634e-07,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 6.143906154658885e-08
+      },
+      "contacts": {
+        "Cataphract_R12_Paired_Front_Leather_Seam": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        },
+        "Cataphract_R12_Leather_Tail_Parting_Edges": {
+          "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+          "Cataphract_R6_Front_Quarter_Armor": 0,
+          "Cataphract_R7_Hind_Quarter_Armor": 0
+        }
+      }
+    }
+  ],
+  "coverage": "Static fitted rest, saved native bindings and eight rigid viewing facings; no gait/attack/cloth dynamics certification",
+  "author_review": "pending",
+  "installed": false
+}

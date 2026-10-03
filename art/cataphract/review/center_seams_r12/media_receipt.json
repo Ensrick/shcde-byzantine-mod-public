@@ -1,0 +1,127 @@
+{
+  "source_sha256": "498f51fd1b3e48757075344e5126870f71f6e98d43fcbc84f49678baa2e303e2",
+  "scene_sha256": "81d22672b8da4dda8123694975525f53e7e2f97f2f21e8644ea9888813f7363d",
+  "render": "Cycles / production hoplite-b lights / fixed matched source-candidate cameras; main pairs 20 samples, quarters 12, full views 8",
+  "views": [
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_front.png",
+      "sha256": "8c3414ebab289eb605b9809940569753d48a74e41f6425cff84e456acc499ffa",
+      "facing": 3,
+      "kind": "front",
+      "cloak_hidden_for_diagnostic": false,
+      "samples": 20,
+      "resolution": [
+        850,
+        850
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_rear.png",
+      "sha256": "416e37fefecebb2f3b7816bd5231b0669788afebe2ac498e7363aac020be7e93",
+      "facing": 7,
+      "kind": "rear",
+      "cloak_hidden_for_diagnostic": true,
+      "samples": 20,
+      "resolution": [
+        850,
+        850
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\before_front.png",
+      "sha256": "4973538f59936c913c1c0c65f020a6253b8ae4ade760048676b136e4b3f52abd",
+      "facing": 3,
+      "kind": "front",
+      "cloak_hidden_for_diagnostic": false,
+      "samples": 20,
+      "resolution": [
+        850,
+        850
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\before_rear.png",
+      "sha256": "b13f1a07a393ca769e34faeedf8b099e0e5482d571f52fa9ef7549037362e373",
+      "facing": 7,
+      "kind": "rear",
+      "cloak_hidden_for_diagnostic": true,
+      "samples": 20,
+      "resolution": [
+        850,
+        850
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_front_quarter.png",
+      "sha256": "ce484b9f56e235d844bea459fef93294b5e39340f6f9ad9dcb8509c811e41d97",
+      "facing": 2,
+      "kind": "front",
+      "cloak_hidden_for_diagnostic": false,
+      "samples": 12,
+      "resolution": [
+        720,
+        720
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_rear_quarter.png",
+      "sha256": "f95736a51b0fa220020d7e153cbe25eecdfdf11a898df2aa389ddeaf7247595e",
+      "facing": 6,
+      "kind": "rear",
+      "cloak_hidden_for_diagnostic": true,
+      "samples": 12,
+      "resolution": [
+        720,
+        720
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_full_quarter.png",
+      "sha256": "c643adbd8e71c4de2b0847868a6182c721a217e92be1641cb8b90397b3973d3a",
+      "facing": 2,
+      "kind": "full",
+      "cloak_hidden_for_diagnostic": false,
+      "samples": 8,
+      "resolution": [
+        540,
+        640
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_full_back.png",
+      "sha256": "53384611d241d2af91e362aed071b7d503d71fb4b7004046178a5593d7ceec11",
+      "facing": 7,
+      "kind": "full",
+      "cloak_hidden_for_diagnostic": false,
+      "samples": 8,
+      "resolution": [
+        540,
+        640
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_full_front.png",
+      "sha256": "5a749a8aaa2ff2e1c91e9cd9efbb64208799a7fae079542f3c557a40c76b97b5",
+      "facing": 3,
+      "kind": "full",
+      "cloak_hidden_for_diagnostic": false,
+      "samples": 8,
+      "resolution": [
+        540,
+        640
+      ]
+    },
+    {
+      "path": "art\\cataphract\\review\\center_seams_r12\\frames\\after_full_side.png",
+      "sha256": "6c5e4471fee60318e89ae4d1929b92bdd41087e2f6cd737e19ad0f73eb86ccff",
+      "facing": 1,
+      "kind": "full",
+      "cloak_hidden_for_diagnostic": false,
+      "samples": 8,
+      "resolution": [
+        540,
+        640
+      ]
+    }
+  ]
+}
