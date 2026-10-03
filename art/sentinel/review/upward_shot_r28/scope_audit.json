@@ -1,0 +1,61 @@
+{
+  "candidate_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
+  "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+  "native_samples": 236,
+  "unchanged_local_channels_except_three_spines_max_error": 9.853392839431763e-07,
+  "original_finger_channels_included": true,
+  "shared_draw_max_error": 1.0774174575652428e-06,
+  "source_mapped_feet_max_error_m": 5.660970553341993e-07,
+  "preserved_bow_local_nock_max_error_m": 1.1169245142025775e-06,
+  "closing_pose_max_error": 0.0,
+  "aim_samples": [
+    {
+      "time_s": 2.65,
+      "incline_deg": 30.758609409200353,
+      "added_incline_deg": 24.99998724529323
+    },
+    {
+      "time_s": 2.6666666666666665,
+      "incline_deg": 30.855456254528804,
+      "added_incline_deg": 24.999919650285182
+    },
+    {
+      "time_s": 2.683333333333333,
+      "incline_deg": 30.90795430921906,
+      "added_incline_deg": 24.99980867914202
+    },
+    {
+      "time_s": 2.7,
+      "incline_deg": 30.925218542217305,
+      "added_incline_deg": 24.999711568364386
+    },
+    {
+      "time_s": 2.716666666666667,
+      "incline_deg": 30.916540258422547,
+      "added_incline_deg": 24.999515102791065
+    },
+    {
+      "time_s": 2.7333333333333334,
+      "incline_deg": 30.89060165902541,
+      "added_incline_deg": 24.99944818576425
+    },
+    {
+      "time_s": 2.75,
+      "incline_deg": 30.85490329384681,
+      "added_incline_deg": 24.999559796215088
+    },
+    {
+      "time_s": 2.7666666666666666,
+      "incline_deg": 30.815273461638355,
+      "added_incline_deg": 24.999764288674697
+    },
+    {
+      "time_s": 2.783333333333333,
+      "incline_deg": 30.777043227840007,
+      "added_incline_deg": 24.999964660234063
+    }
+  ],
+  "aim_seconds": 0.6,
+  "pitch_added_deg": 25.0,
+  "limits": "Complete saved native integer frames against time-mapped saved approved source. Footwork, local arms/fingers, bow draw mechanics and shared level draw protected. Not clinical anatomy, dynamic balance, material force or continuous collision certification."
+}

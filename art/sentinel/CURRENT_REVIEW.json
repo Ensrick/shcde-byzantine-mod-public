@@ -1,8 +1,8 @@
 {
   "date": "2026-10-03",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
-  "current_candidate_note": "R27 complete level shooting approved by author on 2026-10-03; right foot farther around and behind, existing left pivot, complete draw and corrected arrow retained. Next review: upward shooting, then downward shooting.",
+  "current_candidate": "review/upward_shot_r28/Sentinel_Upward_Bow_R28.blend",
+  "current_candidate_note": "Complete upward branch from exact approved R27 level shot; unchanged retrieval/draw and footwork, inserted aiming transition with connected torso bend and preserved bow/arrow mechanics. Upward author approval pending.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Pretty good, can you bring the foot around the back a bit more",
+  "request": "Ok, let's do it",
   "changed_actions": [
-    "Sentinel_Rear_Foot_Bow_R27"
+    "Sentinel_Upward_Bow_R28"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/rear_foot_r27/out/fixed_views_phases.jpg",
+  "preview": "review/upward_shot_r28/out/fixed_views_phases.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/rear_foot_r27/out/fixed_views_phases.jpg",
-  "whole_figure": "review/rear_foot_r27/out/fixed_views_phases.jpg",
-  "arm_diagnostic": "review/rear_foot_r27/out/fixed_views_phases.jpg",
+  "side_preview": "review/upward_shot_r28/out/fixed_views_phases.jpg",
+  "whole_figure": "review/upward_shot_r28/out/fixed_views_phases.jpg",
+  "arm_diagnostic": "review/upward_shot_r28/out/fixed_views_phases.jpg",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -191,9 +191,21 @@
         "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
         "status": "approved_level_shooting"
       }
+    },
+    {
+      "action": "Sentinel_Upward_Bow_R28",
+      "review": "review/upward_shot_r28",
+      "status": "pending_author_visual_review",
+      "scope": "Complete upward aiming branch preserving approved R27 shared draw, footwork and local arms/fingers",
+      "native_samples": 236,
+      "contact_samples": 471,
+      "duration_s": 3.916666666666667,
+      "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+      "candidate_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
+      "down": "Next separate review after upward approval"
     }
   ],
-  "status": "approved_level_shooting",
+  "status": "pending_author_upward_shooting_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -240,7 +252,7 @@
     "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
     "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
   },
-  "preserved": "Fresh native reopen preserves all168 prior actions and geometry/materials/UVs/weights/rest/mounts. Saved source comparison protects non-leg/non-pelvis local channels and all bow/arrow controls; original fingers and appearance retained. Vendor review equipment remains RAM-only.",
+  "preserved": "Fresh native reopen retains all169 existing actions and native model/material/UV/weight/rest/mount data. Shared draw, pelvis/legs/footwork, local arms/fingers and bow-local nock geometry compared with exact saved R27 source.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-03",
@@ -250,8 +262,8 @@
     "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
     "status": "approved_level_shooting"
   },
-  "timing": "R27 native60fps, 200 frames, 3.317s; complete native30fps review GIFs with audited cadence. Game timing pending.",
-  "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights.",
+  "timing": "R28 native60fps, 236 frames, 3.917s; 0.6s upward aim inserted. Complete sampled30fps review GIFs; carrier/game timing pending.",
+  "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
@@ -264,11 +276,11 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/rear_foot_r27",
-  "animation_preview": "review/rear_foot_r27/sentinel_bow_close_r27.gif",
-  "animation_game_preview": "review/rear_foot_r27/sentinel_bow_game_r27.gif",
+  "active_review": "review/upward_shot_r28",
+  "animation_preview": "review/upward_shot_r28/sentinel_bow_close_r28.gif",
+  "animation_game_preview": "review/upward_shot_r28/sentinel_bow_game_r28.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
-  "shooting_timing": "R27 review duration 3.317s; game timing unverified.",
+  "shooting_timing": "R28 upward review3.917s; approved levelR27 unchanged; game timing unverified.",
   "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
   "source_idle_r6_remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
   "geometry_preview": "review/strap_r18/out/strap_comparison.png",
@@ -368,9 +380,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
-  "animation_front_preview": "review/rear_foot_r27/sentinel_bow_front_r27.gif",
-  "animation_side_preview": "review/rear_foot_r27/sentinel_bow_right_r27.gif",
+  "current_candidate_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
+  "animation_front_preview": "review/upward_shot_r28/sentinel_bow_front_r28.gif",
+  "animation_side_preview": "review/upward_shot_r28/sentinel_bow_right_r28.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -581,8 +593,19 @@
   },
   "next_review": {
     "action": "upward_shooting",
+    "status": "ready_for_author_review",
+    "review": "review/upward_shot_r28",
     "then": "downward_shooting",
-    "basis": "Approved R27 draw, stance, arrow placement and bow mechanics",
+    "basis": "Approved R27 shared draw, stance, arrow placement and bow mechanics",
     "queue_source": "review/shot_r16/SHOOTING_REQUIREMENTS.md"
+  },
+  "upward_shooting": {
+    "review": "review/upward_shot_r28",
+    "source_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+    "candidate_sha256": "1be103356b3ecfbbd670b3e42df5441803605e6c716473de94817061888763ef",
+    "author_review": "pending",
+    "scope_audit": "review/upward_shot_r28/scope_audit.json",
+    "contacts": "review/upward_shot_r28/audit.json",
+    "visual_review": "review/upward_shot_r28/visual_review.json"
   }
 }
