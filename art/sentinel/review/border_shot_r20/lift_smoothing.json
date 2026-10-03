@@ -1,0 +1,375 @@
+{
+  "frames": [
+    {
+      "phase": 7,
+      "actual_geometry": {
+        "l": {
+          "selected_vertices": 3033,
+          "selected_triangles": 5257,
+          "surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "contained_points": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "CC0_Head_Only": 0
+          },
+          "raw_surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 90,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "allowed_sewn_underlap_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 90,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "intersection_location_seam_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          }
+        },
+        "r": {
+          "selected_vertices": 3046,
+          "selected_triangles": 5282,
+          "surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "contained_points": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "CC0_Head_Only": 0
+          },
+          "raw_surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "allowed_sewn_underlap_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "intersection_location_seam_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          }
+        }
+      },
+      "joints": {
+        "l": {
+          "upper_direction_chest": [
+            0.5206889510154724,
+            -0.28751447796821594,
+            -0.8038774132728577
+          ],
+          "forearm_direction_chest": [
+            0.20492739975452423,
+            -0.9612554311752319,
+            0.1843692660331726
+          ],
+          "elbow_flexion_deg": 76.41613594353515,
+          "wrist_profile_swing_deg": 0.0,
+          "forearm_to_mcp_deg": 0.0,
+          "forearm_axial_roll_deg": -0.3658960086019334,
+          "forearm_reference_swing_deg": 0.0,
+          "wrist_physical_twist_deg": 3.009178761895027e-08,
+          "wrist_full_rotation_deg": 0.0,
+          "upper_hinge_plane_error_deg": 2.0245448601784317,
+          "upper_rotation_from_neutral_deg": 41.36126919833357,
+          "forearm_local_rotation": [
+            0.8851765990257263,
+            0.33721014857292175,
+            -0.00981119740754366,
+            0.3203992247581482
+          ],
+          "hand_frame_chest": [
+            [
+              -0.8395835757255554,
+              0.24253734946250916,
+              -0.4860804080963135
+            ],
+            [
+              -0.33602625131607056,
+              -0.9349392056465149,
+              0.11390011012554169
+            ],
+            [
+              -0.4268310070037842,
+              0.2589646279811859,
+              0.866459310054779
+            ]
+          ]
+        },
+        "r": {
+          "upper_direction_chest": [
+            -0.8522641658782959,
+            0.05436565726995468,
+            -0.5202791094779968
+          ],
+          "forearm_direction_chest": [
+            0.10823080688714981,
+            -0.7995442152023315,
+            0.5907748937606812
+          ],
+          "elbow_flexion_deg": 116.30037673385345,
+          "wrist_profile_swing_deg": 0.0,
+          "forearm_to_mcp_deg": 7.433078868992375,
+          "forearm_axial_roll_deg": -33.56149710959707,
+          "forearm_reference_swing_deg": 0.0,
+          "wrist_physical_twist_deg": 3.574265316709332e-08,
+          "wrist_full_rotation_deg": 0.0,
+          "upper_hinge_plane_error_deg": 8.509378661012807,
+          "upper_rotation_from_neutral_deg": 53.78501788346616,
+          "forearm_local_rotation": [
+            0.8377110958099365,
+            0.42609432339668274,
+            -0.24883557856082916,
+            -0.23401841521263123
+          ],
+          "hand_frame_chest": [
+            [
+              0.33902713656425476,
+              0.05894342437386513,
+              0.9389287829399109
+            ],
+            [
+              0.5797601938247681,
+              -0.7990880012512207,
+              -0.15917442739009857
+            ],
+            [
+              0.7409042716026306,
+              0.5983178019523621,
+              -0.3050852417945862
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "phase": 8,
+      "actual_geometry": {
+        "l": {
+          "selected_vertices": 3033,
+          "selected_triangles": 5257,
+          "surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "contained_points": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "CC0_Head_Only": 0
+          },
+          "raw_surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 76,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "allowed_sewn_underlap_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 76,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "intersection_location_seam_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          }
+        },
+        "r": {
+          "selected_vertices": 3046,
+          "selected_triangles": 5282,
+          "surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "contained_points": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "CC0_Head_Only": 0
+          },
+          "raw_surface_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 44,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 77,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "allowed_sewn_underlap_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 44,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 77,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          },
+          "intersection_location_seam_pairs": {
+            "Male_Peasant_Body": 0,
+            "Byzantine_Quilted_Cuirass": 0,
+            "Hoplite_Shoulder_Cover_L": 0,
+            "Hoplite_Shoulder_Cover_R": 0,
+            "CC0_Head_Only": 0,
+            "Look2_Helmet": 0,
+            "Look2_Helmet_Skirt": 0
+          }
+        }
+      },
+      "joints": {
+        "l": {
+          "upper_direction_chest": [
+            0.5409995317459106,
+            -0.5145018696784973,
+            -0.6652879118919373
+          ],
+          "forearm_direction_chest": [
+            -0.08394435793161392,
+            -0.7535783052444458,
+            0.6519768834114075
+          ],
+          "elbow_flexion_deg": 95.24695382488196,
+          "wrist_profile_swing_deg": 0.0,
+          "forearm_to_mcp_deg": 0.0,
+          "forearm_axial_roll_deg": 22.62031099325473,
+          "forearm_reference_swing_deg": 0.0,
+          "wrist_physical_twist_deg": 3.7751695442158815e-06,
+          "wrist_full_rotation_deg": 0.0,
+          "upper_hinge_plane_error_deg": 1.9761671658327333,
+          "upper_rotation_from_neutral_deg": 31.085410101494876,
+          "forearm_local_rotation": [
+            0.8285808563232422,
+            0.43180975317955017,
+            0.161803737282753,
+            0.31751173734664917
+          ],
+          "hand_frame_chest": [
+            [
+              -0.7009636163711548,
+              -0.06858858466148376,
+              -0.7098909020423889
+            ],
+            [
+              -0.4767341613769531,
+              -0.6952500343322754,
+              0.5379135608673096
+            ],
+            [
+              -0.5304463505744934,
+              0.7154868245124817,
+              0.4546467661857605
+            ]
+          ]
+        },
+        "r": {
+          "upper_direction_chest": [
+            -0.4619390368461609,
+            -0.8633661866188049,
+            -0.2030065953731537
+          ],
+          "forearm_direction_chest": [
+            0.650467574596405,
+            -0.4496525228023529,
+            0.6121317148208618
+          ],
+          "elbow_flexion_deg": 92.09339401338454,
+          "wrist_profile_swing_deg": 0.0,
+          "forearm_to_mcp_deg": 7.4331847369245105,
+          "forearm_axial_roll_deg": 7.385415247643087,
+          "forearm_reference_swing_deg": 0.0,
+          "wrist_physical_twist_deg": 3.3923089626880536e-06,
+          "wrist_full_rotation_deg": 0.0,
+          "upper_hinge_plane_error_deg": 7.628131966986691,
+          "upper_rotation_from_neutral_deg": 75.54841505099839,
+          "forearm_local_rotation": [
+            0.9531164765357971,
+            0.29066747426986694,
+            0.07868655025959015,
+            -0.029831327497959137
+          ],
+          "hand_frame_chest": [
+            [
+              -0.5925905108451843,
+              0.6334835290908813,
+              0.49752965569496155
+            ],
+            [
+              0.1856572926044464,
+              -0.4936169981956482,
+              0.8496320843696594
+            ],
+            [
+              0.7838165163993835,
+              0.5958537459373474,
+              0.17490166425704956
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "coverage": "Two loaded-lift transitions only; source torso/head/timing and all other phases retained."
+}

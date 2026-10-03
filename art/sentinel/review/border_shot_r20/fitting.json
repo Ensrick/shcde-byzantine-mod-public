@@ -1,0 +1,879 @@
+{
+  "grip": [
+    [
+      0.9883536696434021,
+      0.14251598715782166,
+      0.053349852561950684,
+      0.03145444393157959
+    ],
+    [
+      -0.1520867496728897,
+      0.9369800090789795,
+      0.3145442605018616,
+      0.0913887470960617
+    ],
+    [
+      -0.005160204134881496,
+      -0.3189946115016937,
+      0.9477427005767822,
+      -0.0016390159726142883
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "target_face_anchor_local": [
+    -0.15214002132415771,
+    0.0017329660477116704,
+    0.05366052687168121
+  ],
+  "retrieval_delta_m": [
+    -0.038739025592803955,
+    0.07272127270698547,
+    0.20137202739715576
+  ],
+  "anchor_delta_m": [
+    -0.03933471441268921,
+    -0.045012377202510834,
+    -0.09256649017333984
+  ],
+  "frames": [
+    {
+      "l": {
+        "swivel": -30,
+        "roll": -12.988786833468039,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 66.44096567962252,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08639767791377885
+        },
+        "source_elbow_fit_m": 0.024305472275956943,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 15,
+        "roll": 0,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 76.9537742840527,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07301137142645667
+        },
+        "source_elbow_fit_m": 0.17148171954499447,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": -12.988760959107276,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 66.44091103810915,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08639391016797092
+        },
+        "source_elbow_fit_m": 0.02430547467079451,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 15,
+        "roll": -30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 86.06095044786177,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07065439438056466
+        },
+        "source_elbow_fit_m": 0.20728235491408245,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": -12.988722413872534,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 66.44107496264924,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08626802543135277
+        },
+        "source_elbow_fit_m": 0.02430555998672883,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 15,
+        "roll": -30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 109.26588294538729,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06481811272871403
+        },
+        "source_elbow_fit_m": 0.34295909695303156,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": -12.98878481297301,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 66.44089737773082,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08622370191535357
+        },
+        "source_elbow_fit_m": 0.024305550856441396,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 30,
+        "roll": -30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 132.0184451839937,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06912712920515957
+        },
+        "source_elbow_fit_m": 0.31661416786293217,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": -12.988758108542026,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 66.4410817928384,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08630903323217506
+        },
+        "source_elbow_fit_m": 0.02430559336463567,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 15,
+        "roll": -30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 138.6928650597951,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07379584844342903
+        },
+        "source_elbow_fit_m": 0.041953223678869736,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": -12.9887916888068,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 66.44093152867667,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08622562300463997
+        },
+        "source_elbow_fit_m": 0.024305362188012884,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 15,
+        "roll": -60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 127.43676794912747,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06686516074577115
+        },
+        "source_elbow_fit_m": 0.23285668621618222,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -15,
+        "roll": -4.584264013048513,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 79.10200538180511,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07138223771095847
+        },
+        "source_elbow_fit_m": 0.14057342196845934,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 15,
+        "roll": -60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 134.81938281921086,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07062463944562071
+        },
+        "source_elbow_fit_m": 0.27611566570815027,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": 29.838675487509093,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 101.85609075259642,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07138517487448065
+        },
+        "source_elbow_fit_m": 0.2619489353227718,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 45,
+        "roll": 0,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 138.39840194429752,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08101679256850242
+        },
+        "source_elbow_fit_m": 0.12737446498476257,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -45,
+        "roll": 35.636958738297366,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 106.21227612220383,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08512208380521935
+        },
+        "source_elbow_fit_m": 0.3102471491672498,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -135,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 78.51415149050962,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.09956092844879769
+        },
+        "source_elbow_fit_m": 0.2393953142342403,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -45,
+        "roll": 29.067843382531095,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 107.07746301455852,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08220089194698534
+        },
+        "source_elbow_fit_m": 0.33461651736324594,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -150,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 79.47992657877109,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06483804826987825
+        },
+        "source_elbow_fit_m": 0.2095580744508614,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -45,
+        "roll": 30.633391181072398,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 105.93497044190131,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07614271088727208
+        },
+        "source_elbow_fit_m": 0.3643782904764268,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -165,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 76.64931860179938,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06656871242852112
+        },
+        "source_elbow_fit_m": 0.13074610001769887,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -45,
+        "roll": 22.401045156690888,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 103.2607533063554,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.0728561537232211
+        },
+        "source_elbow_fit_m": 0.3759449710206645,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -165,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 72.36368225612904,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06483786505333389
+        },
+        "source_elbow_fit_m": 0.1094718235391063,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -45,
+        "roll": 14.964421873155302,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 99.31894868350348,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07202639346216426
+        },
+        "source_elbow_fit_m": 0.37477980298024016,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -165,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 73.85127013660113,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06422466336651639
+        },
+        "source_elbow_fit_m": 0.08182775171294084,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": 8.032822705181841,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 82.6538062030493,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07516654408223976
+        },
+        "source_elbow_fit_m": 0.32617798245588225,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 165,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 69.25215542878388,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07442479945291348
+        },
+        "source_elbow_fit_m": 0.052779354013340704,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -7.4622114723914175,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 70.68242436174123,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08164681276585033
+        },
+        "source_elbow_fit_m": 0.28800089760947173,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 165,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 74.10315385281287,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07230544910684601
+        },
+        "source_elbow_fit_m": 0.121520791563727,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -12.422217263478956,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 69.09779315354159,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08186191327797117
+        },
+        "source_elbow_fit_m": 0.28894919030430377,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 150,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 81.1159959416101,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.0726739821094688
+        },
+        "source_elbow_fit_m": 0.1144154807748798,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -17.126332830134125,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 64.40228398596794,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.09362110230687501
+        },
+        "source_elbow_fit_m": 0.2767470414913285,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 135,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 84.30116586858632,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08436727043319131
+        },
+        "source_elbow_fit_m": 0.10648806614541144,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -26.269204637632946,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 56.10241569148687,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.04932608478533673
+        },
+        "source_elbow_fit_m": 0.24569717973906094,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 120,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 91.82213988068666,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.0697163976521287
+        },
+        "source_elbow_fit_m": 0.10444346521986582,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -35.78710128966328,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 47.11926551772147,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08883334463205439
+        },
+        "source_elbow_fit_m": 0.2063664004021848,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 105,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 98.91013454092155,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08606208057208665
+        },
+        "source_elbow_fit_m": 0.12815179726319043,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -40.359564087025554,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 42.60335275927872,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.059217973886262085
+        },
+        "source_elbow_fit_m": 0.18577502554058292,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 90,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 101.95904902414519,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06559523188856937
+        },
+        "source_elbow_fit_m": 0.10735809480975772,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -40.359564087025554,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 42.60335275927872,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.059217973886262085
+        },
+        "source_elbow_fit_m": 0.18577502554058292,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 90,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 101.95904902414519,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06559523188856937
+        },
+        "source_elbow_fit_m": 0.10735809480975772,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": -40.359564087025554,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 42.60335275927872,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.059217973886262085
+        },
+        "source_elbow_fit_m": 0.18577502554058292,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 75,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 106.09063045308591,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06191176945443285
+        },
+        "source_elbow_fit_m": 0.14983420520268445,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -75,
+        "roll": -26.94284842397269,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 40.09222346563978,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08507202386413915
+        },
+        "source_elbow_fit_m": 0.18496741298127706,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 45,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 102.36008358126249,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07335287457192134
+        },
+        "source_elbow_fit_m": 0.21481697947977105,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -75,
+        "roll": -16.784169070901488,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 53.86036170020058,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.053626463616901425
+        },
+        "source_elbow_fit_m": 0.24742337489750021,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 30,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 100.82139222542035,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07347195043385918
+        },
+        "source_elbow_fit_m": 0.225744598326838,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -75,
+        "roll": -0.5036027869816033,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 68.63322417676483,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08507183234946152
+        },
+        "source_elbow_fit_m": 0.30073680487385573,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -15,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 105.37112466553842,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08707782171541323
+        },
+        "source_elbow_fit_m": 0.244820948656152,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -75,
+        "roll": 36.25471816181011,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 94.98839018366196,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07700522913051211
+        },
+        "source_elbow_fit_m": 0.33554156946466407,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -45,
+        "roll": 60,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 119.55845893021957,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.05588795451702806
+        },
+        "source_elbow_fit_m": 0.05907017316910278,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": 50.52082664248255,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 104.48519448867441,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08503277130928469
+        },
+        "source_elbow_fit_m": 0.3265349257842119,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -60,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 121.95510400808536,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.09816100096259801
+        },
+        "source_elbow_fit_m": 0.22482252580477372,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -60,
+        "roll": 46.53561095451429,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 103.83744666854707,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08753767679489145
+        },
+        "source_elbow_fit_m": 0.28692929465706113,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -60,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 121.86788249238428,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.0426839184603328
+        },
+        "source_elbow_fit_m": 0.2873806924547665,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -45,
+        "roll": 40.59952693480759,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 102.51624902644566,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08361396713981314
+        },
+        "source_elbow_fit_m": 0.2687178038354647,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -60,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 106.85943654606254,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08848377397483394
+        },
+        "source_elbow_fit_m": 0.25161853504434173,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": 32.67491818522516,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 92.15498182913055,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07082917123772517
+        },
+        "source_elbow_fit_m": 0.17960624407036882,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": -30,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 87.81906846097974,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07157402024567078
+        },
+        "source_elbow_fit_m": 0.18850277066226165,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -15,
+        "roll": -13.836612168789827,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 73.56115785160483,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07405950869225592
+        },
+        "source_elbow_fit_m": 0.10860789601326355,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 0,
+        "roll": 30,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 75.99997934759544,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.06775747902515677
+        },
+        "source_elbow_fit_m": 0.11268792586853082,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    },
+    {
+      "l": {
+        "swivel": -30,
+        "roll": -12.988640483641444,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 66.44117741548679,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.08633717879110295
+        },
+        "source_elbow_fit_m": 0.024305648146213017,
+        "timeline_selection": "whole-chain dynamic programming"
+      },
+      "r": {
+        "swivel": 15,
+        "roll": 0,
+        "solver": {
+          "short_mm": 0.0,
+          "elbow_deg": 76.95378111424188,
+          "wrist_deg": 0.0,
+          "socket_error_mm": 0.07290807890617955
+        },
+        "source_elbow_fit_m": 0.17148172293938893,
+        "timeline_selection": "whole-chain dynamic programming"
+      }
+    }
+  ],
+  "note": "R19 serves only as physical grip/jaw-fitting checkpoint, not motion reference; source donor supplies all 32 motion phases, torso, head and bow trajectory.",
+  "measurement_scope": "Construction choices before connected phase 7/8 lift smoothing. Final measured posture/contact results are audit.json."
+}

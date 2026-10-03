@@ -1,0 +1,24 @@
+{
+  "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
+  "frames_sha256": "22a5f0ecc5e9d02aa0980f16ea03401edf7cf703642e407a1294ef8b5f883c93",
+  "inspected": [
+    "out/all_phases.png",
+    "out/front_side_phases.png"
+  ],
+  "coverage": "Every close motion phase and selected fixed front/side retrieval, nock, draw, release and recovery phases; full-loop previews rendered for all five views. Local static review cannot establish author approval or in-game cadence.",
+  "findings": "Coherent retrieve/nock/raise/release/recovery, connected torso and arm placement in sampled views. Source pace and bent bow-arm draw silhouette remain subject to author visual judgment.",
+  "source_timing_seconds": 1.95,
+  "max_adjacent_rotation_deg": 66.77880049634969,
+  "max_rotation_transition": [
+    7,
+    8
+  ],
+  "author_review": "pending",
+  "media_sha256": {
+    "sentinel_border_shot_close_r20.gif": "61ed41166fc3350190f5153bdcdd1cf3979384efef185cf4252656ce1a53e693",
+    "sentinel_border_shot_front_r20.gif": "aec1d95f4a1b2ec32272bd076a2b3625cf4707270e3fee148a4d54a4ef740b48",
+    "sentinel_border_shot_game_r20.gif": "3759f7810708f24b9ccbbee9b63864750cc04a075c6aa7e19ee287c67c4e7872",
+    "sentinel_border_shot_side_r20.gif": "4614ec8034bfec881b36ba93d0f40925fdd9bce527160c1d726e35670c65978e",
+    "sentinel_border_shot_unobstructed_r20.gif": "76fbec6caf5bc3e735ae7448168e48956c099aa5e55a00813a5432b7b7989b5f"
+  }
+}

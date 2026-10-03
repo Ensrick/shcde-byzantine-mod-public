@@ -1,0 +1,21 @@
+{
+  "request": "Doesn't quaternions have a bow animations This is terrible. Somehow the border rider has perfect archery animations but you don't for this guy",
+  "source_scene": "sentinel\\review\\strap_r18\\Sentinel_Smooth_Strap_R18.blend",
+  "source_sha256": "ed71f1c80696344019b46bff16a3117d9f5641cd3e09382f98ebbed0153fd4ef",
+  "allowed": [
+    "New source-derived standing bow shot action",
+    "Dependent bow/string/arrow review transforms"
+  ],
+  "protected": [
+    "All geometry, materials, UVs, weights, rest skeleton and prior actions",
+    "R18 strap, R17 oval quiver, current shield, helmet and body",
+    "Original finger-local poses"
+  ],
+  "donor": "Current Border Rider R36/R38 32-phase upper-body sequence, read-only",
+  "donor_quality_scope": "Author explicitly favors Border Rider archery; existing procedural work is not a human-authored Quaternius clip or a general quality certificate",
+  "review": "ready_pending_author_visual_review",
+  "sprite_exported": false,
+  "installed": false,
+  "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
+  "candidate": "Sentinel_Border_Rider_Shot_R20.blend"
+}
