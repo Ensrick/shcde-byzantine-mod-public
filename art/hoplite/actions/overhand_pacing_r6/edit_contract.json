@@ -1,0 +1,10 @@
+{
+  "request": "Too fast still, it's the recovery on it that's too fast",
+  "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\overhand_pacing_r5\\out\\hoplite_overhand_pacing.blend",
+  "baseline_sha256": "b980a10125c47aea7e52e1933703aa02a0b6a1df9bd3d7545cce85dfb2ad4a4c",
+  "allowed": "Retiming of three overhead aim actions only; no spatial pose edits.",
+  "protected": "Approved low/high double-poke poses and timing; all original actions, geometry, materials, fingers, equipment mount, rest skeleton, scales and installed game files.",
+  "timing": "Raise5 and drive8 unchanged from R5; contact13 unchanged. Recovery8 -> 16 updates (200 -> 400 ms), with no guard hold. Overhead29 / 725 ms. Low45 + overhead29 + high45 + overhead29 = 148 updates / 3.7 sec.",
+  "runtime": "Review only. Longer motion no longer fits the previous 132-update route; native cadence integration must be resolved separately after motion review. No runtime/damage/audio changes or automatic compression of this approved-candidate recovery.",
+  "status": "Candidate for author review; no sprite export/install"
+}

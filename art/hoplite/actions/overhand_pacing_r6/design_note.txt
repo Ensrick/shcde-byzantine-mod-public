@@ -1,0 +1,10 @@
+
+### Hoplite overhead recovery correction R6 — 2026-10-03
+
+Author clarifies: "Too fast still, it's the recovery on it that's too fast".
+The R5 return is rejected; preserve preparation, strike and the existing spatial
+path. R6 tests recovery8 -> 16 updates (200 -> 400 ms), without a guard pause.
+Overhead29 and complete review148 updates / 3.7 sec; R3 low/high double pokes
+remain unchanged. Motion review is pending. Longer choreography requires a
+separate native-cadence integration decision before export/install; no runtime,
+damage, audio, installed art or unrelated animation changes are authorized here.

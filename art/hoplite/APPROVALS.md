@@ -556,3 +556,28 @@ Sources: `art/hoplite/actions/overhand_pacing_r5/`. Cycles game/side previews:
 `art/hoplite/review/overhand_pacing_r5_2026-10-03/`. No sprite export, runtime/audio
 edit, install or game launch. Additional overhead sound remains a proposed
 motif-update58 event for later implementation.
+
+### Hoplite overhead recovery rejected; R6 slower return — 2026-10-03
+
+Author: "Too fast still, it's the recovery on it that's too fast". This corrects
+the interpretation of the speed complaint: R5 return is REJECTED. Retain its
+preparation/strike and spatial path as a scoped checkpoint, without claiming
+new approval of the entire overhead action. R3 approved double pokes stay intact.
+
+R6 PENDING AUTHOR REVIEW: recovery doubles from8 to16 updates (200 to400 ms),
+without a contact/guard hold. Preparation5, drive8 and contact13 are unchanged.
+Overhead now29 updates / 725 ms; complete review cycle148 updates / 3.7 sec.
+The longer choreography does not fit the previously proposed132-update route
+unchanged. Resolve cadence/contact integration separately before export/install;
+do not shorten the reviewed recovery silently or retime native damage by default.
+
+Fresh saved-file audit preserves all33 R5 actions, geometry/materials/fingers/
+rest/scales. Across three aims,177 half-tick poses and90 integer-tick contact
+checks pass, including correspondence to the original R5 path at half recovery
+speed. Selected arm regions are nonempty. No sampled spear/body/shield or selected
+forearm/cuirass crossings; numerical samples are not an acting certification.
+
+Recipe: `art/hoplite/actions/overhand_pacing_r6/`. Review:
+`art/hoplite/review/overhand_pacing_r6_2026-10-03/`, including matched R5/R6
+elapsed-time recovery proof and Cycles game/side clips. No sprite export,
+runtime/audio edit, install or game launch. R6 author verdict remains pending.
