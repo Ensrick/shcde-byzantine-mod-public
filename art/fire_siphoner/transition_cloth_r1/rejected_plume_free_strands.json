@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "quality": 12,
+    "mass": 0.0001500000071246177,
+    "air_damping": 8.0,
+    "pin_stiffness": 15.0,
+    "tension_stiffness": 200.0,
+    "compression_stiffness": 200.0,
+    "shear_stiffness": 120.0,
+    "bending_stiffness": 45.0,
+    "tension_damping": 28.0,
+    "compression_damping": 28.0,
+    "shear_damping": 28.0,
+    "bending_damping": 25.0,
+    "use_dynamic_mesh": false,
+    "wind": 0.0,
+    "turbulence": 0.0,
+    "other_fields": 0.0,
+    "all_field_multiplier": 1.0,
+    "gravity": 1.0,
+    "self_collision": false,
+    "colliders": [
+      "IB_Helmet10_shell",
+      "CC0_Head_Only",
+      "FS_Fantasy_Scaled_Torso_Skirt",
+      "FS_Preserved_Tunic_Shoulders",
+      "Male_Peasant_Arms",
+      "FS_Plume_Ground_R1"
+    ],
+    "excluded_hidden_underlayers": [
+      "FS_Padded_Armhole_Lining"
+    ],
+    "collision_margin_m": 0.001,
+    "simulation_scale": 1.0,
+    "original_scale": 70.0
+  },
+  "pin_count": 316,
+  "root_drift_mm": 0.8337078687617933,
+  "displacement_mm": 413.4986565371467,
+  "step_mm": 62.735567008017036
+}

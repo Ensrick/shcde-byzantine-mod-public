@@ -1,0 +1,189 @@
+{
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\transition_cloth_r1\\fire_siphoner_polished_cloth_r2.blend",
+  "candidate_sha256": "998fc4d61113d261acc589e09c4c393334a3762ad8947bf45f54833b85eefeb2",
+  "complete": true,
+  "rendered_pngs": 419,
+  "coverage": {
+    "final_frames\\rest_to_ready\\three_quarter": 25,
+    "final_frames\\rest_to_ready\\side": 25,
+    "final_frames\\ready_to_rest\\three_quarter": 25,
+    "final_frames\\ready_to_rest\\side": 25,
+    "final_frames\\rest_to_aim\\three_quarter": 25,
+    "final_frames\\rest_to_aim\\side": 25,
+    "final_frames\\aim_to_rest\\three_quarter": 25,
+    "final_frames\\aim_to_rest\\side": 25,
+    "final_frames\\walk\\three_quarter": 17,
+    "final_frames\\walk\\side": 17,
+    "final_frames\\run\\three_quarter": 17,
+    "final_frames\\run\\side": 17,
+    "final_frames\\plume_detail\\side": 61,
+    "join_proof\\rest_to_ready\\three_quarter": 3,
+    "join_proof\\rest_to_ready\\side": 3,
+    "join_proof\\rest_to_aim\\three_quarter": 3,
+    "join_proof\\rest_to_aim\\side": 3,
+    "join_proof\\ready_to_aim\\three_quarter": 3,
+    "join_proof\\ready_to_aim\\side": 3,
+    "join_proof\\rest_to_walk\\three_quarter": 3,
+    "join_proof\\rest_to_walk\\side": 3,
+    "join_proof\\walk_to_run\\three_quarter": 3,
+    "join_proof\\walk_to_run\\side": 3,
+    "join_proof\\rest_to_run\\three_quarter": 3,
+    "join_proof\\rest_to_run\\side": 3,
+    "join_proof\\ready_to_vertical\\three_quarter": 3,
+    "join_proof\\ready_to_vertical\\side": 3,
+    "join_proof\\ready_to_diagonal\\three_quarter": 3,
+    "join_proof\\ready_to_diagonal\\side": 3,
+    "join_proof\\rest_to_cheer\\three_quarter": 3,
+    "join_proof\\rest_to_cheer\\side": 3,
+    "final_proof\\rest_to_aim\\front": 3,
+    "final_proof\\rest_to_aim\\side": 3,
+    "final_proof\\rest_to_aim\\back": 3,
+    "final_proof\\rest_to_aim\\three_quarter": 3,
+    "final_proof\\walk\\front": 3,
+    "final_proof\\walk\\side": 3,
+    "final_proof\\walk\\back": 3,
+    "final_proof\\walk\\three_quarter": 3,
+    "final_proof\\run\\front": 3,
+    "final_proof\\run\\side": 3,
+    "final_proof\\run\\back": 3,
+    "final_proof\\run\\three_quarter": 3
+  },
+  "media": {
+    "walk.gif": {
+      "sha256": "f5a1a3d0e7ba27d5a4e29875d4dfc1f9e2c952f2ff45802b13e6bf4d521bee56",
+      "size": [
+        672,
+        398
+      ],
+      "frames": 16,
+      "seconds": 1.2,
+      "expected_seconds": 1.2
+    },
+    "run.gif": {
+      "sha256": "08d528bc48dad1f8113db6d613aeed81f7b80d826ef7b3ccafc7dcbd992af1af",
+      "size": [
+        672,
+        398
+      ],
+      "frames": 16,
+      "seconds": 0.8,
+      "expected_seconds": 0.8
+    },
+    "rest_ready_cycle.gif": {
+      "sha256": "04bdf7ba18538c45d0b19023ce8e97b320eee27b4ca855241cc3028bddaebcaf",
+      "size": [
+        672,
+        398
+      ],
+      "frames": 48,
+      "seconds": 2.4,
+      "expected_seconds": 2.4
+    },
+    "hipfire_cycle.gif": {
+      "sha256": "d6cada2cbb42c7ba3e448f2e81c139ad893adf2e3f1bebc781af5e189829003c",
+      "size": [
+        672,
+        398
+      ],
+      "frames": 48,
+      "seconds": 2.4,
+      "expected_seconds": 2.4
+    },
+    "plume_detail.gif": {
+      "sha256": "ce954766e9f963ff91d7fc282c42c0c8b6aa827f38521f922a171d4c738c310f",
+      "size": [
+        360,
+        400
+      ],
+      "frames": 60,
+      "seconds": 6.0,
+      "expected_seconds": 6.0
+    },
+    "rest_to_ready_motion.png": {
+      "sha256": "180fdf4c37bad46b12287b30a5128093c807b63c55f6d3d278ab32786efb75f7"
+    },
+    "ready_to_rest_motion.png": {
+      "sha256": "1267598cc2f52aaa3b7e6e0baa0f6ece507aca8b05497efc2c0ce272931ef341"
+    },
+    "rest_to_aim_motion.png": {
+      "sha256": "7a6c73a8e5b169501ffa85f854ece6788366d0e9bb32714d11e1d9d43bc43309"
+    },
+    "aim_to_rest_motion.png": {
+      "sha256": "c56dbb137387a6e0b24238227620413a3927efaad405091651d17fdc5635d84c"
+    },
+    "walk_motion.png": {
+      "sha256": "a1300c47694d03d7edc88474fb963d9d2acfae2c8e04420d30af2716d1316e0f"
+    },
+    "run_motion.png": {
+      "sha256": "47a787452b84644e258921b9271cd0a03b5d9ffeba0e549663a916e74ec5f550"
+    },
+    "rest_to_ready_join_proof.png": {
+      "sha256": "f091e6c91a9c6bd1af94dc1ff752129c4fb36b616095fe56e67fb67437607794"
+    },
+    "rest_to_aim_join_proof.png": {
+      "sha256": "e9cdd14d159289c228c5b9aff58727255dc579ee95adcd8a6b8f6e08eb49e111"
+    },
+    "ready_to_aim_join_proof.png": {
+      "sha256": "c94e8e856907cecd190e6daba2c813ea12fdaba66455020c49de9f87a0be336d"
+    },
+    "rest_to_walk_join_proof.png": {
+      "sha256": "6d8e04b39a377c82b7e59d583d35a0a3da07243b6dbd9c69ed68a3308f5a1b4c"
+    },
+    "walk_to_run_join_proof.png": {
+      "sha256": "925b1a4207ff213dfb658d81a637825ec322c5f4b77f8d6247cbe80e133457a4"
+    },
+    "rest_to_run_join_proof.png": {
+      "sha256": "af4141c576e43315eb33ab3a0760014511219d1113e58dbd619244c05705e906"
+    },
+    "ready_to_vertical_join_proof.png": {
+      "sha256": "e132770e96f64c4d04aadc595cbcd88b56695d47c18935512ffe6b6956b6aa77"
+    },
+    "ready_to_diagonal_join_proof.png": {
+      "sha256": "f4303d8ebf3a61c07036296d3422c4ea0a69d7c60085559574de6824b6e0a40e"
+    },
+    "rest_to_cheer_join_proof.png": {
+      "sha256": "9187742c4b20ef24fdc1048a752cc4a9189bc814403ba87cea69bafb24d03eb7"
+    },
+    "rest_to_aim_four_angles.png": {
+      "sha256": "249a0927c5ba446687a4a7badd8cce94a67cd0aa344dac01526b7e3a66599e5a"
+    },
+    "walk_four_angles.png": {
+      "sha256": "22b14ebd705f6b8965f28f2fb6d5bc336df26e13bfa4d33a43dee841e930eca0"
+    },
+    "run_four_angles.png": {
+      "sha256": "e9d6f91de6b2bcf9086df8227c1c0786ca754dce88932e5a5efa0fe80bc826a4"
+    },
+    "plume_detail_motion.png": {
+      "sha256": "d25104b8603a7cea6137ece3e435151e8ff3c315492aaca876cb7ea0dc47c53b"
+    }
+  },
+  "agent_visual_review": {
+    "recorded_after_direct_inspection": true,
+    "sheets": [
+      "rest_to_ready_motion.png",
+      "ready_to_rest_motion.png",
+      "rest_to_aim_motion.png",
+      "aim_to_rest_motion.png",
+      "walk_motion.png",
+      "run_motion.png",
+      "rest_to_ready_join_proof.png",
+      "rest_to_aim_join_proof.png",
+      "ready_to_aim_join_proof.png",
+      "rest_to_walk_join_proof.png",
+      "walk_to_run_join_proof.png",
+      "rest_to_run_join_proof.png",
+      "ready_to_vertical_join_proof.png",
+      "ready_to_diagonal_join_proof.png",
+      "rest_to_cheer_join_proof.png",
+      "rest_to_aim_four_angles.png",
+      "walk_four_angles.png",
+      "run_four_angles.png",
+      "plume_detail_motion.png"
+    ],
+    "coverage": "Rendered key samples and six-sample motion sheets; numerical subframe checks remain separate. This is not a claim of live playback inspection or author approval.",
+    "assessment": "No obvious disconnected grips, flipped wrists or detached plume roots in reviewed samples."
+  },
+  "author_review": "Pending review of timed previews",
+  "installed": false,
+  "death_scenes": "Approved separate R2 scenes untouched; not part of this living-action cloth bank"
+}

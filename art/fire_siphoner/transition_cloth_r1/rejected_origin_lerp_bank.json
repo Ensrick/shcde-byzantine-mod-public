@@ -1,0 +1,113 @@
+[
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 5,
+      "failure": "l",
+      "min_wrist": 19.791471157261242,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 169,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 29.14907204927994,
+        "bend": 25.75910448706271,
+        "pen": 0.0,
+        "swivel": 14.0
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 6,
+      "failure": "l",
+      "min_wrist": 13.201238977495029,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 151,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 45.17058015490406,
+        "bend": 25.360631335034725,
+        "pen": 0.0,
+        "swivel": 5.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      4.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 5,
+      "failure": "l",
+      "min_wrist": 13.409444855534609,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 164,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 31.72865824546033,
+        "bend": 30.459881653956405,
+        "pen": 0.0,
+        "swivel": 13.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      12.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  }
+]

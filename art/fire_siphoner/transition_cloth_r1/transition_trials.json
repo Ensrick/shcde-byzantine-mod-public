@@ -1,0 +1,937 @@
+[
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 5,
+      "failure": "l",
+      "min_wrist": 19.791471157261242,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 169,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 29.14907204927994,
+        "bend": 25.75910448706271,
+        "pen": 0.0,
+        "swivel": 14.0
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 6,
+      "failure": "l",
+      "min_wrist": 13.201238977495029,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 151,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 45.17058015490406,
+        "bend": 25.360631335034725,
+        "pen": 0.0,
+        "swivel": 5.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      4.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 5,
+      "failure": "l",
+      "min_wrist": 13.409444855534609,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 164,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 31.72865824546033,
+        "bend": 30.459881653956405,
+        "pen": 0.0,
+        "swivel": 13.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "ready"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      12.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "rest",
+      "aim"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 6,
+      "failure": "l",
+      "min_wrist": 27.00659903256088,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 133,
+        "bend": 0,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 27.960867423126597,
+        "bend": 10.091126592454497,
+        "pen": 0.0,
+        "swivel": 31.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "aim"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "ready",
+      "aim"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "rest",
+      "walk"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      4.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      12.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "l",
+      "min_wrist": 13.240065317850233,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 162,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 145
+      },
+      "best_unfiltered": {
+        "twist": 34.657238959042175,
+        "bend": 72.31661708285294,
+        "pen": 0.0,
+        "swivel": 13.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      4.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      -4.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      -4.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      4.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      -4.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 19.82095611304357,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.919158164808245,
+        "bend": 101.76356466038075,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "walk",
+      "run"
+    ],
+    "palm_mode": "forearm",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      4.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      12.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "l",
+      "min_wrist": 13.75455070682045,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 163,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 144
+      },
+      "best_unfiltered": {
+        "twist": 35.64982835592868,
+        "bend": 74.1265502242774,
+        "pen": 0.0,
+        "swivel": 12.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      4.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      -4.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      -4.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      4.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      -4.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 4,
+      "failure": "r",
+      "min_wrist": 20.86538207010668,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 190,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 42.85755276384384,
+        "bend": 101.09378146447705,
+        "pen": 0.0,
+        "swivel": 6.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "run"
+    ],
+    "palm_mode": "forearm",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "ready",
+      "vertical"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "ready",
+      "diagonal"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  },
+  {
+    "join": [
+      "rest",
+      "cheer"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      0.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 5,
+      "failure": "l",
+      "min_wrist": 19.484039830366335,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 168,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 29.42101952992497,
+        "bend": 26.40988463123067,
+        "pen": 0.0,
+        "swivel": 14.0
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "cheer"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      8.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 6,
+      "failure": "l",
+      "min_wrist": 12.707597178864969,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 151,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 45.53395358936347,
+        "bend": 26.432259961322647,
+        "pen": 0.0,
+        "swivel": 5.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "cheer"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      4.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": false,
+    "failure": {
+      "frame": 5,
+      "failure": "l",
+      "min_wrist": 13.149285662615583,
+      "short": 0.0,
+      "passing_gates": {
+        "wrist": 0,
+        "twist": 164,
+        "bend": 241,
+        "reach": 241,
+        "clearance": 241
+      },
+      "best_unfiltered": {
+        "twist": 31.99965115539058,
+        "bend": 31.0161242117673,
+        "pen": 0.0,
+        "swivel": 13.5
+      }
+    }
+  },
+  {
+    "join": [
+      "rest",
+      "cheer"
+    ],
+    "palm_mode": "prop",
+    "palm_bias": [
+      0.0,
+      12.0
+    ],
+    "rear_grip_pivot": true,
+    "screen_success": true,
+    "failure": null,
+    "success": true
+  }
+]
