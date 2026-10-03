@@ -1,0 +1,75 @@
+{
+  "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+  "source_sha256": "517f02c2f578d0aeaac3e93ece9c0241eb3734906c0e373abc00badd7b1c2932",
+  "native_samples": 200,
+  "unchanged_non_leg_non_pelvis_local_channels_max_error": 8.013739716261625e-07,
+  "unchanged_all_bow_arrow_nock_loaded_phase_controls_max_error": 8.568167686462402e-07,
+  "original_finger_channels_included": true,
+  "step_comparison": {
+    "R26": {
+      "foot_displacement_m": {
+        "l": [
+          0.00500035285949707,
+          -0.012008154764771461,
+          7.010996341705322e-06
+        ],
+        "r": [
+          0.25394314527511597,
+          0.45689791440963745,
+          4.063546657562256e-05
+        ]
+      },
+      "step_travel_m": {
+        "l": 0.013007665583141545,
+        "r": 0.522726338948808
+      },
+      "full_draw_ankle_separation_m": 0.6602958712167178,
+      "closing_foot_error_m": 0.0,
+      "shot_direction": [
+        0.07485760003328323,
+        -0.9971941709518433,
+        0.0
+      ],
+      "feet_line_to_shot_deg": 3.6298444454110257,
+      "shoulder_line_to_shot_deg": 3.674924308158919
+    },
+    "R27": {
+      "foot_displacement_m": {
+        "l": [
+          0.004999056458473206,
+          -0.012008802965283394,
+          6.981194019317627e-06
+        ],
+        "r": [
+          0.32392755150794983,
+          0.48189228773117065,
+          4.050135612487793e-05
+        ]
+      },
+      "step_travel_m": {
+        "l": 0.013007765272510676,
+        "r": 0.5806455323743748
+      },
+      "full_draw_ankle_separation_m": 0.6793187975461771,
+      "closing_foot_error_m": 0.0,
+      "shot_direction": [
+        0.07485760003328323,
+        -0.9971941709518433,
+        0.0
+      ],
+      "feet_line_to_shot_deg": 2.520388351496571,
+      "shoulder_line_to_shot_deg": 3.6748693614117176,
+      "additional_rear_foot_placement_m": [
+        0.06998442113399506,
+        0.024994373321533203,
+        -1.341104507446289e-07
+      ],
+      "left_foot_change_from_source_m": 1.4497267662448164e-06
+    }
+  },
+  "knee_plane_to_projected_toe_max_deg": {
+    "l": 0.0,
+    "r": 0.0
+  },
+  "limits": "Saved native integer frames; knee bend plane aligned with visible toe projection. Not full skin-strain, clinical twist, force or dynamic balance certification. Contacts/soles/arrow checks separate. Author review pending."
+}

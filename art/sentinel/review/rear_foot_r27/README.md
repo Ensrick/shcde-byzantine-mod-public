@@ -1,0 +1,9 @@
+# Sentinel R27 rear foot farther around
+
+Candidate: Sentinel_Rear_Foot_Bow_R27.blend, action of the same name; author review pending. The right foot moves7cm farther around and2.5cm farther behind than R26. Left placement/pivot retained. Body support follows the added foot placement and lowers another1cm to retain knee bend. Complete draw/release/recovery, all non-leg/non-pelvis local channels, original fingers, bow/arrow controls and current appearance remain protected.
+
+Separate native200-frame action at60fps (3.3167s); all168 source actions and native geometry/materials/UVs/weights/rest/mounts preserved. Vendor review gear remains RAM-only. No sprites exported, installed or game launched.
+
+Headless Blender4.4: package.py -- build, then -- fresh; scope_audit.py; support_audit.py; audit.py -- full; audit.py -- clips. Python/PIL: compose.py, footwork_media.py, alignment_summary.py; actually inspect the complete decoded five-view and production-camera sheets before review_record.py. finish.py binds verified diagnostics; animation workbench case check verifies evidence consistency only.
+
+Measurements compare actual saved added right-foot placement, unchanged left anchor, full-draw foot/shoulder directions, protected upper channels and all bow/arrow controls. Equipped contact audit checks399 native integer/half-frame samples including nonempty soles, plant drift, connected joints, calibrated arm/skin permissions, bow/string contacts and actual shaft alignment/contact selections. Complete motion pixels and GIF cadence are checked separately. No clinical twist/skin strain, finger pressure, force/dynamic balance, swept continuous collision, material stiffness, other shot-height or live-game timing certification. Generic contacts remain NOT_CHECKED; the equipped audit is separate. Numerical passes do not establish author approval.

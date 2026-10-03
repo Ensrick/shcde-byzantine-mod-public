@@ -1,0 +1,14 @@
+{
+  "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+  "native_samples": 399,
+  "sample_fps": 120,
+  "planted_ankle_max_drift_m": {
+    "l": 1.1099774851605433e-05,
+    "r": 6.825664753025761e-05
+  },
+  "closing_ankle_error_m": {
+    "l": 0.0,
+    "r": 0.0
+  },
+  "limits": "Actual native ankle positions at integer and half frames. Nonempty evaluated sole geometry and equipped contacts are checked separately."
+}
