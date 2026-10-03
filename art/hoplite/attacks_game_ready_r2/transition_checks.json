@@ -1,0 +1,101 @@
+{
+  "status": "guard continuity pass",
+  "transitions": [
+    {
+      "pitch": "up",
+      "before": "low",
+      "after": "high",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "up",
+      "before": "high",
+      "after": "low",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "up",
+      "before": "low",
+      "after": "overhand",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "up",
+      "before": "overhand",
+      "after": "low",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "level",
+      "before": "low",
+      "after": "high",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "level",
+      "before": "high",
+      "after": "low",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "level",
+      "before": "low",
+      "after": "overhand",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "level",
+      "before": "overhand",
+      "after": "low",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "down",
+      "before": "low",
+      "after": "high",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "down",
+      "before": "high",
+      "after": "low",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "down",
+      "before": "low",
+      "after": "overhand",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    },
+    {
+      "pitch": "down",
+      "before": "overhand",
+      "after": "low",
+      "maximum_bone_rotation_degrees": 0.0,
+      "maximum_bone_translation_m": 0.0
+    }
+  ],
+  "source_sha256": {
+    "low_up.json": "c125718bf42f82bf6c8e8e7180c9dbae96e45084c0194d3542cdc305d5e8cbb5",
+    "high_up.json": "64c0da7544327866b2b5bbb7367f56d717a1397092292c326e2f765cdf279284",
+    "overhand_up.json": "f5bd1ff85a50ddccab27afb870650d532f4c09ab39259dbf20ac1c55a7630764",
+    "low_level.json": "bf70db253523283a343abbb0f666d4f15de3d0e92ef73d68af071078c9e5e160",
+    "high_level.json": "95360d7a3bfdd48610f0dbdfa8de5046b61bd4b6855cc8767d6728c6a00dfd5b",
+    "overhand_level.json": "c9a0109e29d67ed24a9dc0f734f3649fe750b3738170367e9e37d949dae0be02",
+    "low_down.json": "a654665d04c5e1cc225d1b72ae6aa14505fcc3c1b2ee3dcbf3b3cd063a9cdaf2",
+    "high_down.json": "1cdd26b0450fc1a055db1498720603a4fb89663736483cf5b5d073f031aea4bc",
+    "overhand_down.json": "1c79f67ed43db08a4d1096d2810e595ee153cdeb91155308f0acf83c9ae7624c"
+  },
+  "coverage": "Actual last/first exported poses for every native style transition and aim height. Live game not observed."
+}

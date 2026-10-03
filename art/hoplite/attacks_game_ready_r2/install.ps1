@@ -13,7 +13,8 @@ $dll=Join-Path $PSScriptRoot 'out/runtime_snapshot/runtime/preview/bin/Release/n
 if($export.schema -cne 'hoplite_attacks_export/2' -or $export.unique_rendered_frames -ne 32256 -or
    $validation.checks -cne 'ALL CHECKS PASSED' -or (Get-Sha $dll) -ine $validation.dllSha256){throw 'Candidate/validation mismatch.'}
 if((Get-Sha (Join-Path $PSScriptRoot 'runtime_source_proof.json')) -ine $validation.sourceProofSha256 -or
-   (Get-Sha (Join-Path $PSScriptRoot 'pose_checks.json')) -ine $validation.poseChecksSha256){throw 'Runtime/pose proof drift.'}
+   (Get-Sha (Join-Path $PSScriptRoot 'pose_checks.json')) -ine $validation.poseChecksSha256 -or
+   (Get-Sha (Join-Path $PSScriptRoot 'transition_checks.json')) -ine $validation.transitionChecksSha256){throw 'Runtime/pose/transition proof drift.'}
 $unit=Join-Path $paths.Target 'units/Hoplite'
 $repoUnit=Join-Path $preview 'out/units/Hoplite'
 $candidate=Join-Path $PSScriptRoot 'out/staged/units/Hoplite'

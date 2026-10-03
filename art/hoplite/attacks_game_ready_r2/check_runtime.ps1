@@ -24,6 +24,9 @@ if($LASTEXITCODE -ne 0){Get-Content -LiteralPath $log -Tail 20;throw 'Complete c
 if((Get-FileHash -LiteralPath $installed).Hash -cne $baselineHash){throw 'Installed runtime changed during checks.'}
 $poses=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'pose_checks.json') -Raw | ConvertFrom-Json
 if($poses.status -cne 'sampled export poses pass' -or @($poses.issues).Count){throw 'Export pose check failed.'}
+$transitions=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'transition_checks.json') -Raw | ConvertFrom-Json
+if($transitions.status -cne 'guard continuity pass' -or @($transitions.transitions).Count -ne 12){throw 'Guard continuity check failed.'}
+foreach($p in $transitions.source_sha256.PSObject.Properties){if((Get-FileHash -LiteralPath (Join-Path "$PSScriptRoot/poses" $p.Name)).Hash -ine $p.Value){throw 'Guard continuity source drift.'}}
 $proof=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'runtime_source_proof.json') -Raw | ConvertFrom-Json
 if($proof.installed_dll_sha256 -cne $baselineHash -or $proof.protected_source_files_identical -ne 37){throw 'Installed-source proof mismatch.'}
 foreach($p in $proof.candidate_sources.PSObject.Properties){if((Get-FileHash -LiteralPath (Join-Path "$preview/src" $p.Name)).Hash -ine $p.Value){throw 'Frozen runtime source drift.'}}
@@ -37,5 +40,6 @@ if($LASTEXITCODE -ne 0 -or $runtimeCommit -notmatch '^[0-9a-f]{40}$'){throw 'Can
  checks='ALL CHECKS PASSED';logSha256=(Get-FileHash -LiteralPath $log).Hash
  sourceProofSha256=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'runtime_source_proof.json')).Hash
  poseChecksSha256=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'pose_checks.json')).Hash
+ transitionChecksSha256=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'transition_checks.json')).Hash
 } | ConvertTo-Json),$utf8)
 Get-Content -LiteralPath $log -Tail 3

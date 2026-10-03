@@ -8,6 +8,8 @@ production Cycles appearance renderer exports 32 poses per style/aim/direction,
 
 The private `body_pikeman_attack` track has 2,304 slots per appearance. Source
 extension is pose 9; preparation and recovery retain their approved trajectories.
+`check_transitions.py` verifies that all twelve native style/aim transitions
+share the same exported guard pose, without a rotation or translation jump.
 Runtime reads native counter and current-minus-last clock, drawing intermediate
 poses without changing AI, counters, delay, targets or damage. Four native passes
 select low / high / low / overhand, preserving 21 / 45 / 21 / 45 engine updates
