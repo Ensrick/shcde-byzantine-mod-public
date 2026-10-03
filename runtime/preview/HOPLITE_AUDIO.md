@@ -113,3 +113,9 @@ The shared voice-family change (commit c10ba73, described above) made no version
 ByzantinePreview's version constant lives in `PreviewPlugin.cs`, which voice-route left to Sol.
 The change ships in the first ByzantinePreview version committed after c10ba73, which is Sol's
 pending 0.1.8. The then-installed 0.1.7 did not have it; the current 0.1.8 does.
+
+## Spear combat update, 2026-10-02
+
+The installed impact shuffle and exact-Hoplite 2:1 spear/chop kill mix are tracked
+in [SPEAR_AUDIO.md](SPEAR_AUDIO.md). These are combat effects; the 27 speech clips
+and voice levels were retained.

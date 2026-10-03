@@ -419,8 +419,8 @@ namespace ByzantinePreview
                 {
                     string datPath = Path.Combine(Path.GetDirectoryName(unitsDirectory),
                         "SpearAudio", "SpearImpacts.dat");
-                    spearAudio = new SpearImpactAudioRuntime(logSource, borderRiders, datPath);
-                    spearAudio.Install();
+                    spearAudio = new SpearImpactAudioRuntime(logSource, borderRiders, hoplites, datPath);
+                    spearAudio.Install(libraryHandle, originalImage);
                 }
                 catch (Exception ex)
                 {

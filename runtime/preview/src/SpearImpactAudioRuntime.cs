@@ -10,15 +10,16 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 using UnityEngine;
 
 namespace ByzantinePreview
 {
     /// <summary>
     /// Adds a short, nonfatal wooden-spear impact on the carrier's actual melee contact beat.
-    /// The extender's Pre melee event runs on the simulation thread, so it only queues a request;
+    /// The extender's Pre/Post melee events run on the simulation thread and confirm HP loss;
     /// AudioClip creation and playback happen in Tick on Unity's main thread. Nothing changes
-    /// native damage, target-pain/death effects, unit types, or the shared SFX table.
+    /// native damage, unit types, or the shared SFX table. The separate exact-Hoplite route mixes kill sound IDs.
     /// </summary>
     internal sealed unsafe class SpearImpactAudioRuntime : IDisposable
     {
@@ -32,61 +33,86 @@ namespace ByzantinePreview
         private readonly object pendingLock = new object();
         private readonly Dictionary<int, Phase> lastBeat = new Dictionary<int, Phase>();
         private readonly SpearHitShuffle variants = new SpearHitShuffle(Environment.TickCount);
+        private readonly ThreadLocal<Contact> contact = new ThreadLocal<Contact>();
+        private readonly SpearKillAudioRoute kills;
+        private readonly FieldInfo sfxChannels = typeof(MyAudioManager).GetField("sfxSource", BindingFlags.Instance | BindingFlags.NonPublic)
+            ?? throw new MissingFieldException("MyAudioManager.sfxSource");
         private readonly object beatLock = new object();
         private readonly List<IDisposable> subscriptions = new List<IDisposable>();
         private readonly (int Rate, short[] Samples)[] samples;
         private AudioClip[] clips;
+        private int[] playbackCounts;
+        private int submitted, busySkipped;
         private bool installed, disposed, silent, warned, clipsFailed;
 
-        internal SpearImpactAudioRuntime(ManualLogSource log, BorderRiderPlacement borderRiders, string datPath)
+        internal SpearImpactAudioRuntime(ManualLogSource log, BorderRiderPlacement borderRiders, HoplitePlacement hoplites, string datPath)
         {
             this.log = log ?? throw new ArgumentNullException(nameof(log));
             this.borderRiders = borderRiders;
             engineLock = typeof(global::EngineInterface).GetField("threadLock", BindingFlags.Static | BindingFlags.NonPublic)
                 ?.GetValue(null) ?? throw new MissingFieldException("EngineInterface.threadLock");
             samples = ReadPack(datPath);
+            playbackCounts = new int[samples.Length];
+            kills = new SpearKillAudioRoute(log, hoplites);
             silent = Application.isBatchMode;
         }
 
-        internal void Install()
+        internal void Install(IntPtr module, ReadOnlySpan<byte> image)
         {
             if (disposed) throw new ObjectDisposedException(nameof(SpearImpactAudioRuntime));
             if (installed) return;
+            try { if (!silent) kills.Install(module, image); }
+            catch (Exception ex) { kills.Dispose(); log.LogWarning("Hoplite kill mix unavailable; native kills retained: " + ex.Message); }
             subscriptions.Add(UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Subscribe(OnMelee));
             subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => ClearPending()));
             installed = true;
-            log.LogInfo("Wooden spear impacts armed for Spearmen, Pikemen/Hoplites, Camel Lancers and exact Border Riders; native pain and death audio unchanged.");
+            log.LogInfo("Wooden spear impacts armed: " + samples.Length + " clips shuffled across rendered contacts; actual nonfatal HP loss required. Spearmen, Pikemen/Hoplites, Camel Lancers and exact Border Riders.");
         }
 
         private void OnMelee(UnitTakeDamageByMeleeEventArgs args)
         {
-            if (!installed || disposed || silent || args.Phase != EventHookPhase.Pre ||
+            if (!installed || disposed || silent ||
                 GameNetworkAPI.IsMultiplayerGame()) return;
             try
             {
                 lock (engineLock)
                 {
+                    if (args.Phase == EventHookPhase.Post)
+                    {
+                        Contact observed = contact.Value; contact.Value = null;
+                        if (observed == null || observed.Attacker != args.AttackingUnitId || observed.Victim != args.DamagedUnitId ||
+                            !GameUnitManagerAPI.Instance.TryGetUnitById(observed.Victim, out GameUnit* victim) ||
+                            victim == null || victim->r_GlobalId != observed.VictimGlobal ||
+                            victim->r_CurrentHealth == 0 || victim->r_CurrentHealth >= observed.Health ||
+                            !GameUnitManagerAPI.Instance.TryGetUnitById(observed.Attacker, out GameUnit* attacker) ||
+                            attacker == null || attacker->r_GlobalId != observed.Global) return;
+                        lock (beatLock)
+                        {
+                            if (lastBeat.TryGetValue(observed.Attacker, out Phase previous) && previous.Equals(observed.Phase)) return;
+                            if (lastBeat.Count > 100000) lastBeat.Clear();
+                            lastBeat[observed.Attacker] = observed.Phase;
+                        }
+                        lock (pendingLock)
+                        {
+                            if (pending.Count < MaxPending) pending.Enqueue(new Hit(observed.Attacker, observed.Global));
+                        }
+                        return;
+                    }
+                    if (args.Phase != EventHookPhase.Pre) return;
+                    contact.Value = null;
+                    if (args.SkipOriginalFunction) return;
                     if (!GameUnitManagerAPI.Instance.TryGetUnitById(args.AttackingUnitId, out GameUnit* unit) ||
                         unit == null || unit->r_GlobalId == 0 || unit->r_AliveState != AliveState.IsAlive ||
                         unit->r_AIState != 106 || unit->r_AttackingUnitId != args.DamagedUnitId ||
                         *(int*)((byte*)unit + 0x4C) == 0) return;
                     int counter = checked((int)unit->r_AnimationTimer);
                     if (!IsSpearBeat(unit->r_UnitChimp, args.AttackingUnitId, counter)) return;
-                    // This clock advances each engine update. One attack may touch more than one
-                    // defender, but receives just one thud on a contact frame.
                     var phase = new Phase(unit->r_GlobalId, *(int*)((byte*)unit + 0x3C), counter);
-                    lock (beatLock)
+                    if (GameUnitManagerAPI.Instance.TryGetUnitById(args.DamagedUnitId, out GameUnit* target) &&
+                        target != null && target->r_GlobalId != 0 && target->r_CurrentHealth > 0)
                     {
-                        if (lastBeat.TryGetValue(args.AttackingUnitId, out Phase previous) &&
-                            previous.Equals(phase)) return;
-                        if (lastBeat.Count > 100000) lastBeat.Clear();
-                        lastBeat[args.AttackingUnitId] = phase;
-                    }
-                    lock (pendingLock)
-                    {
-                        if (pending.Count >= MaxPending) return;
-                        int variant = variants.Next(unit->r_GlobalId, samples.Length);
-                        pending.Enqueue(new Hit(args.AttackingUnitId, unit->r_GlobalId, variant));
+                        contact.Value = new Contact { Attacker = args.AttackingUnitId, Victim = args.DamagedUnitId,
+                            Global = unit->r_GlobalId, VictimGlobal = target->r_GlobalId, Health = target->r_CurrentHealth, Phase = phase };
                     }
                 }
             }
@@ -138,8 +164,22 @@ namespace ByzantinePreview
                     var world = GameUnitManagerAPI.Instance.GetCurrentUnityPosition(hit.UnitId);
                     var view = Camera.main.WorldToViewportPoint(new Vector3(world.X, world.Y, world.Z));
                     if (view.z <= 0f) continue;
+                    MyAudioManager audio = MyAudioManager.Instance;
+                    if (ConfigSettings.Settings_SFXVolume * MyAudioManager.GetMasterVolume() <= 0f) continue;
+                    var channels = sfxChannels.GetValue(audio) as AudioSource[];
+                    if (channels == null || channels.Length != 20) throw new InvalidOperationException("Native SFX channel pool differs.");
+                    bool available = false;
+                    foreach (AudioSource channel in channels)
+                        if (channel != null && !channel.isPlaying) { available = true; break; }
+                    if (!available) { busySkipped++; continue; }
                     float pan = Mathf.Clamp((view.x - 0.5f) * 2f, -1f, 1f);
-                    MyAudioManager.Instance.playSFX(clips[hit.Variant], Volume, pan);
+                    // Pick after culling. Independent attacker bags could repeat the same clip
+                    // across a formation, and off-screen contacts used up clips nobody heard.
+                    int variant = variants.Next(0, clips.Length);
+                    audio.playSFX(clips[variant], Volume, pan);
+                    playbackCounts[variant]++; submitted++;
+                    if (submitted % (clips.Length * 4) == 0)
+                        log.LogInfo("Spear impacts submitted for playback: " + submitted + "; per-clip counts=" + string.Join(",", playbackCounts) + "; busy pool skipped=" + busySkipped);
                 }
                 catch (Exception ex)
                 {
@@ -202,7 +242,7 @@ namespace ByzantinePreview
 
         private void ClearPending()
         {
-            lock (pendingLock) { pending.Clear(); variants.Clear(); }
+            lock (pendingLock) pending.Clear();
             lock (beatLock) lastBeat.Clear();
         }
 
@@ -212,6 +252,7 @@ namespace ByzantinePreview
             disposed = true;
             foreach (IDisposable subscription in subscriptions) subscription.Dispose();
             subscriptions.Clear();
+            kills.Dispose();
             ClearPending();
             if (clips != null)
                 foreach (AudioClip clip in clips) if (clip != null) UnityEngine.Object.Destroy(clip);
@@ -220,10 +261,12 @@ namespace ByzantinePreview
 
         private readonly struct Hit
         {
-            internal readonly int UnitId, Variant;
+            internal readonly int UnitId;
             internal readonly uint Global;
-            internal Hit(int unitId, uint global, int variant) { UnitId = unitId; Global = global; Variant = variant; }
+            internal Hit(int unitId, uint global) { UnitId = unitId; Global = global; }
         }
+        private sealed class Contact
+        { internal int Attacker, Victim; internal uint Global, VictimGlobal, Health; internal Phase Phase; }
         private readonly struct Phase : IEquatable<Phase>
         {
             private readonly uint global;
