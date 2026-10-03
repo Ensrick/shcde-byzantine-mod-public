@@ -1,18 +1,27 @@
 """Export isolated rigid gear from reviewed scenes, without embedding actor rigs."""
-import bpy,sys,json
+import bpy,sys,json,argparse
 from pathlib import Path
 from mathutils import Matrix
 R=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(R/'art/cataphract/candidates/rear_trim_r7'))
 import common as c
-entries=[]
-for shape,review in [('long_kite','shield_broad_r18'),('long_kite','shield_no_boss_r20'),('almond_kite','shield_almond_r21')]:
+args=argparse.ArgumentParser();args.add_argument('--keys',nargs='+');args=args.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+selected=set(args.keys) if args.keys else None
+prior=json.loads((HERE/'catalog.json').read_text()) if selected else None
+entries=[v for v in prior['entries'] if v['key'] not in selected] if prior else []
+untouched={v['library']:v['library_sha256'] for v in entries}
+r22=R/'art/cataphract/review/shield_cross_center_r22/manifest.json'
+reviews=[('long_kite','shield_broad_r18'),('long_kite','shield_no_boss_r20'),('almond_kite','shield_almond_r21')]
+if r22.exists():reviews.append((None,'shield_cross_center_r22'))
+for source_shape,review in reviews:
  path=R/'art/cataphract/review'/review/'manifest.json';rec=json.loads(path.read_text())
  checks=json.loads((path.parent/'saved_checks.json').read_text());assert len(checks['variants'])==len(rec['variants'])
  for v in rec['variants']:
+  shape=v.get('shape',source_shape);pattern=v['pattern'];color=v.get('color','gold');key=f'{shape}/{pattern}_{color}'
+  if r22.exists() and pattern=='cross_bs' and review!='shield_cross_center_r22':continue
+  if selected and key not in selected:continue
   scene=R/v['scene'];assert c.sha(scene)==v['scene_sha256'];bpy.ops.wm.open_mainfile(filepath=str(scene))
   board=bpy.data.objects[v.get('board_object','Cataphract_Shield')];paint=bpy.data.objects[v['paint_object']]
-  pattern=v['pattern'];color=v.get('color','gold');key=f'{shape}/{pattern}_{color}'
   root=bpy.data.objects.new('Cataphract_Shield_Anchor',None);bpy.context.scene.collection.objects.link(root)
   root['local_frame']='Existing Cataphract shield frame: +Z up, face -Y, original forearm pad unchanged.'
   root['source_scene_sha256']=v['scene_sha256'];root['shield_variant_key']=key
@@ -46,8 +55,11 @@ for shape,review in [('long_kite','shield_broad_r18'),('long_kite','shield_no_bo
   dest=HERE/'_work'/shape/f'{pattern}_{color}.blend';dest.parent.mkdir(parents=True,exist_ok=True)
   bpy.data.libraries.write(str(dest),{root,*copies},fake_user=True,compress=True)
   assert c.sha(scene)==v['scene_sha256']
-  verdict='new shape pending' if shape=='almond_kite' else 'emblem accepted; boss removal pending' if pattern in ['chi_rho','cross_bs'] else 'static shape and broader paint accepted'
+  verdict='R22 raised cross and square glyph layout pending review' if review=='shield_cross_center_r22' else 'static shape and paint accepted'
   entries.append({'key':key,'shape':shape,'pattern':pattern,'paint_color':color,'boss_removed':pattern in ['chi_rho','cross_bs'],'source_scene':str(scene.relative_to(R)),'source_scene_sha256':v['scene_sha256'],'geometry_checks':str((path.parent/'saved_checks.json').relative_to(R)),'library':str(dest.relative_to(R)),'library_sha256':c.sha(dest),'objects':{'anchor':root.name,'board':copies[0].name,'paint':copies[1].name},'meshes':{o.name:c.mesh_hash(o) for o in copies},'materials':{m.name:c.material_hash(m) for m in mats.values()},'author_review':verdict,'atlas_exported':False,'installed':False})
   print('## shield package',key,flush=True)
 assert len(entries)==12 and len(set(v['key'] for v in entries))==12
+assert all(c.sha(R/path)==sha for path,sha in untouched.items()),'Unselected library changed'
+if selected:assert selected <= {v['key'] for v in entries} and sum(v['key'] in selected for v in entries)==len(selected)
+entries.sort(key=lambda v:(['long_kite','almond_kite'].index(v['shape']),['chevrons_white','chevrons_gold','diagonal_white','diagonal_gold','chi_rho_gold','cross_bs_gold'].index(v['key'].split('/')[1])))
 (HERE/'catalog.json').write_text(json.dumps({'schema':1,'unit_key':'byzantine:cataphract','appearance_only':True,'shield_designs':['chevrons_white','chevrons_gold','diagonal_white','diagonal_gold','chi_rho_gold','cross_bs_gold'],'shape_candidates':['long_kite','almond_kite'],'entries':entries,'game_integration':{'status':'pending full-action review, atlas export and runtime selection','selection_policy':'Separate saved shuffle bags per appearance axis: first draw random, consume remaining choices once before reshuffle. Keep coat, mace/lance and 1-in-7 gold lamellar cycles intact.','stats_changes':False}},indent=2))

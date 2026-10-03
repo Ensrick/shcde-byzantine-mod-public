@@ -1,0 +1,37 @@
+{
+  "variants": [
+    {
+      "shape": "long_kite",
+      "pattern": "cross_bs",
+      "color": "gold",
+      "scene": "art\\cataphract\\review\\shield_cross_center_r22\\_work\\cataphract_long_kite_cross_bs_r22.blend",
+      "scene_sha256": "f1d74d537ef06df278bc88f2772bbdf01bfcf602450e5c9b3cf1b172ffa02382",
+      "board_object": "Cataphract_No_Boss_Shield_R20",
+      "paint_object": "Cataphract_long_kite_Cross_Bs_R22",
+      "source_scene": "art\\cataphract\\review\\shield_no_boss_r20\\_work\\cataphract_cross_bs_no_boss_r20.blend",
+      "source_scene_sha256": "8977de0f49ea0c0dfc21ce5de61b2240d93f77da66ae1eb312bd5107d09529fa",
+      "old_paint_object": "Cataphract_Hoplite_cross_bs_R19",
+      "center_x": 0.48870860040187836,
+      "center_z": -1.659989356994629e-05
+    },
+    {
+      "shape": "almond_kite",
+      "pattern": "cross_bs",
+      "color": "gold",
+      "scene": "art\\cataphract\\review\\shield_cross_center_r22\\_work\\cataphract_almond_kite_cross_bs_r22.blend",
+      "scene_sha256": "cac670d8e877e407d0354992846d59e34248005825fc5aae5611634b7698b95d",
+      "board_object": "Cataphract_Almond_Shield_R21",
+      "paint_object": "Cataphract_almond_kite_Cross_Bs_R22",
+      "source_scene": "art\\cataphract\\review\\shield_almond_r21\\_work\\cataphract_almond_cross_bs_gold_r21.blend",
+      "source_scene_sha256": "2abcc4630e25c580e68d4552df9c9903b4ee1f8a4f7306a1564097effc54e38a",
+      "old_paint_object": "Cataphract_Almond_cross_bs_Paint_R21",
+      "center_x": 0.4331999719142914,
+      "center_z": 0.09240394830703735
+    }
+  ],
+  "source_svg": "art\\hoplite\\shield_icon_candidate\\patterns_round3\\tetragrammatic_cross.svg",
+  "source_svg_sha256": "c56b55e64165d06cd43cf11010109a6414ae7c00b7a14c61fea9b86e72a681d0",
+  "scope": "Only cross/four-B paint layout, two shield shapes. Existing assembly, boss masking, surface shaders, textures and other designs unchanged.",
+  "author_review": "pending",
+  "installed": false
+}

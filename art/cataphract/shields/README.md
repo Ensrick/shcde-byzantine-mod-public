@@ -34,9 +34,25 @@ From the repository root, use headless Blender via
 1. Build/verify R18 (`candidates/shield_broad_r18`), R19
    (`shield_emblems_r19`), R20 (`shield_no_boss_r20`) and R21
    (`shield_almond_r21`) in that order if their ignored scenes are missing.
+   Then build R22 (`candidates/shield_cross_center_r22/build.py`) for the two
+   four-B crosses. The other ten designs retain their original sources.
 2. Run `art/cataphract/shields/package.py`, tag `cat_shield_package`.
 3. Run `art/cataphract/shields/verify_package.py`, tag `cat_shield_package_verify`.
 4. Run `art/cataphract/shields/verify_mask.py`, tag `cat_shield_mask_verify`.
+
+For a bounded cross-only update, run R22 `finalize.py` after `build.py` and
+`render.py`; it reloads the saved scenes, updates only the two cross libraries
+and verifies all twelve libraries. `package.py -- --keys
+long_kite/cross_bs_gold almond_kite/cross_bs_gold` is the underlying incremental
+export. Unselected catalog entries and library bytes must remain identical.
+
+R22 raises both cross intersections by 0.115 m and moves the original Hoplite
+four-B glyphs into equal +/-0.108 m offsets in X and Z: square corners instead
+of a tall tapered layout. Paint remains fixed gold and the board remains team
+coloured. Cross ends have clearance from the shield outline; existing grain,
+boss masks, shader repair, fittings and mounted pose remain unchanged. See
+`../review/shield_cross_center_r22/cross_before_after_r22.jpg` for matched
+views. This new placement is pending author review.
 
 The loader checks hashes and refuses a library with actor dependencies. A
 production render must freeze the chosen library, catalog and loader as inputs.
@@ -69,7 +85,8 @@ entries with datablocks when loading finishes.
 
 This is prepared 3D equipment, **not installed sprite variants**.
 
-- **C-SH-01:** author review of R20 boss removal and R21 shield shape/fitting.
+- **C-SH-01:** R20 boss removal and R21 shield shape/fitting accepted by the
+  author; review the requested R22 cross placement on both shapes next.
 - **C-SH-02:** carry these assets into the final approved Cataphract assembly;
   review each complete action. Recompute shield collision outline, drop geometry
   and cloak-cache fingerprint for the almond board. An unchanged hand/rig hash
