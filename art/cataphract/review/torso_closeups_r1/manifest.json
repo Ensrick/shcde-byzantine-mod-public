@@ -1,0 +1,122 @@
+{
+  "source_scene": "art\\cataphract\\review\\varangian_torso_r1\\_work\\cataphract_varangian_native_cloak_PROOF.blend",
+  "source_sha256": "c9d14e86ed774bbe0a81d9626e3186ca93747963aee3a328dfd455e507ead3a0",
+  "recipe_sha256": "22b1a904a80b6c9c3dd518d002c8b907cbed92b64764d18e716b6eafa4bc1ab7",
+  "render": {
+    "engine": "CYCLES",
+    "samples": 32,
+    "pixels": [
+      1200,
+      1200
+    ],
+    "lighting": "hoplite-b",
+    "denoise": false
+  },
+  "views": [
+    {
+      "name": "cataphract_chest_front",
+      "label": "Chest, shoulder plates and gold belt",
+      "facing": 3,
+      "camera_elevation_degrees": 10,
+      "ortho_m": 0.8206876892413814,
+      "target_m": [
+        0.026367291808128357,
+        -0.3452719748020172,
+        1.7667346000671387
+      ],
+      "inspection_hidden_objects": [],
+      "surface_vertices": 3652
+    },
+    {
+      "name": "cataphract_chest_three_quarter",
+      "label": "Three-quarter armor / shield hidden",
+      "facing": 4,
+      "camera_elevation_degrees": 10,
+      "ortho_m": 0.8502315109196059,
+      "target_m": [
+        -0.25692272186279297,
+        -0.2615918517112732,
+        1.760845422744751
+      ],
+      "inspection_hidden_objects": [
+        "Cataphract_Shield"
+      ],
+      "surface_vertices": 3652
+    },
+    {
+      "name": "cataphract_chest_side",
+      "label": "Side fit / shield and cloak hidden",
+      "facing": 5,
+      "camera_elevation_degrees": 10,
+      "ortho_m": 0.8660528475041493,
+      "target_m": [
+        -0.35898879170417786,
+        -0.025656044483184814,
+        1.749550461769104
+      ],
+      "inspection_hidden_objects": [
+        "Cataphract_Shield",
+        "Cataphract_Native_Cloth_Cloak_R1"
+      ],
+      "surface_vertices": 3652
+    },
+    {
+      "name": "cataphract_chest_back",
+      "label": "Back armor / cloak hidden",
+      "facing": 7,
+      "camera_elevation_degrees": 10,
+      "ortho_m": 0.804351183294996,
+      "target_m": [
+        -0.026367252692580223,
+        0.3428364396095276,
+        1.7416887283325195
+      ],
+      "inspection_hidden_objects": [
+        "Cataphract_Native_Cloth_Cloak_R1"
+      ],
+      "surface_vertices": 3652
+    },
+    {
+      "name": "cataphract_horse_flank_armor",
+      "label": "Existing horse barding / cloak hidden",
+      "facing": 5,
+      "camera_elevation_degrees": 15,
+      "ortho_m": 2.45518938523588,
+      "target_m": [
+        -0.36208832263946533,
+        0.04266268014907837,
+        1.1432002782821655
+      ],
+      "inspection_hidden_objects": [
+        "Cataphract_Native_Cloth_Cloak_R1",
+        "Cataphract_Shield"
+      ],
+      "surface_vertices": 27372
+    },
+    {
+      "name": "cataphract_horse_head_armor",
+      "label": "Existing horse head and neck armor",
+      "facing": 4,
+      "camera_elevation_degrees": 15,
+      "ortho_m": 0.9249175824200848,
+      "target_m": [
+        -0.6248946785926819,
+        -0.6768009662628174,
+        1.4280071258544922
+      ],
+      "inspection_hidden_objects": [
+        "Cataphract_Shield"
+      ],
+      "surface_vertices": 11952
+    }
+  ],
+  "unchanged": {
+    "source_file": true,
+    "original_vertex_hashes": 48,
+    "rider_pose_bases": true,
+    "materials": true
+  },
+  "scope": "Camera-only still close-ups; temporary visibility changes noted by view; no scene saved, no model or game edits",
+  "author_review": "pending",
+  "installed": false
+}
