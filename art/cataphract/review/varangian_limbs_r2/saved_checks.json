@@ -1,0 +1,79 @@
+{
+  "scene_sha256": "ceae9b78d6f68017c2b90876903c121a113ce43dc4ad00b6f408dcb0ce9b1248",
+  "source_and_donor_unchanged": true,
+  "protected_meshes": 48,
+  "all_original_rig_poses_binds_digits_and_stirrups_preserved": true,
+  "visible_forearm_guard": {
+    "pass": true,
+    "failures": [],
+    "chest_core_vertices": 692,
+    "elbow_outward_m": 0.10248145619152638,
+    "elbow_below_shoulder_m": 0.2022489309310913,
+    "elbow_sleeve_clearance_m": 0.04460377961397171,
+    "forearm_capsule_clearance_m": 0.05460377961397171,
+    "visible_forearm": {
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2": {
+        "vertices": 1285,
+        "inside": 0,
+        "minimum_m": 0.03353075310587883
+      },
+      "Cataphract_Varangian_Torso_R1": {
+        "vertices": 217,
+        "inside": 0,
+        "minimum_m": 0.013547070324420929
+      }
+    }
+  },
+  "tests": [
+    {
+      "request": {
+        "flex": 160
+      },
+      "rejected_without_pose_change": true
+    },
+    {
+      "request": {
+        "twist": 80
+      },
+      "rejected_without_pose_change": true
+    },
+    {
+      "request": {
+        "end": [
+          0,
+          90,
+          0
+        ]
+      },
+      "rejected_without_pose_change": true
+    },
+    {
+      "request": {
+        "proximal": [
+          0,
+          0,
+          0
+        ],
+        "flex": 75,
+        "twist": 20
+      },
+      "rejected_without_pose_change": true
+    }
+  ],
+  "fist_preservation": {
+    "vertices": 2036,
+    "maximum_world_coordinate_error_m": 0.0
+  },
+  "visible_bracer_motion": {
+    "vertices": 819,
+    "moving_vertices": 819,
+    "maximum_travel_m": 0.048640055697523055
+  },
+  "hidden_forearm_selection_rejected": true,
+  "mace_finishes": {
+    "steel_selected": true,
+    "original_gold_separate_and_retained": true,
+    "normal_detail_preserved": true
+  },
+  "coverage": "One static mounted rest and local bracer-drive probe; full actions and changed-outfit cloak interactions unvalidated."
+}

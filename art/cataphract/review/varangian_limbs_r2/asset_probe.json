@@ -1,0 +1,845 @@
+{
+  "pid": 5884,
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\right_arm_guard_r1\\_work\\cataphract_guarded_rest_r1.blend",
+  "donor": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\varangian\\composite_review\\gold_trim_candidate\\helmet_bright_r2\\varangian_gold_trim_helmet_r2_rest_still.blend",
+  "donor_sha256": "f601c05eb9771b3084c712abb931a94a7984714fc44b391e792dc90e16944b8e",
+  "mace": {
+    "materials": [
+      {
+        "name": "cataphract_ornate_mace",
+        "team": false,
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "BSDF_PRINCIPLED",
+            "image": null,
+            "inputs": {
+              "Base Color": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929,
+                1.0
+              ],
+              "Metallic": 0.8500000238418579,
+              "Roughness": 0.30000001192092896,
+              "IOR": 1.5,
+              "Alpha": 1.0,
+              "Normal": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Weight": 0.0,
+              "Diffuse Roughness": 0.0,
+              "Subsurface Weight": 0.0,
+              "Subsurface Radius": [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ],
+              "Subsurface Scale": 0.05000000074505806,
+              "Subsurface IOR": 1.399999976158142,
+              "Subsurface Anisotropy": 0.0,
+              "Specular IOR Level": 0.5,
+              "Specular Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Anisotropic": 0.0,
+              "Anisotropic Rotation": 0.0,
+              "Tangent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Transmission Weight": 0.0,
+              "Coat Weight": 0.0,
+              "Coat Roughness": 0.029999999329447746,
+              "Coat IOR": 1.5,
+              "Coat Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Coat Normal": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Sheen Weight": 0.0,
+              "Sheen Roughness": 0.5,
+              "Sheen Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Strength": 0.0,
+              "Thin Film Thickness": 0.0,
+              "Thin Film IOR": 1.3300000429153442
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "OUTPUT_MATERIAL",
+            "image": null,
+            "inputs": {
+              "Displacement": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Thickness": 0.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "TEX_IMAGE",
+            "image": "ornate_mace_basecolor_1024",
+            "inputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "Image Texture.001",
+            "type": "TEX_IMAGE",
+            "image": "ornate_mace_normal_1024",
+            "inputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          {
+            "name": "Normal Map",
+            "type": "NORMAL_MAP",
+            "image": null,
+            "inputs": {
+              "Strength": 1.0,
+              "Color": [
+                0.5,
+                0.5,
+                1.0,
+                1.0
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "donor_mesh_names": [
+    "Varangian_Armour_Torso",
+    "Varangian_Armour_Throat",
+    "Varangian_Armour_BG",
+    "Male_Peasant_Legs",
+    "Male_Peasant_Feet",
+    "Male_Peasant_Body",
+    "Male_Peasant_Arms"
+  ],
+  "loaded": [
+    {
+      "name": "Varangian_Armour_BG",
+      "vertices": 5455,
+      "faces": 6235,
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "render": true,
+          "vertex_group": ""
+        },
+        {
+          "name": "Cape collision | review only",
+          "type": "COLLISION",
+          "render": true,
+          "vertex_group": null
+        }
+      ],
+      "materials": [
+        {
+          "name": "varangian_armour_bg",
+          "team": false,
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.800000011920929,
+                  0.800000011920929,
+                  0.800000011920929,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.5,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              }
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              }
+            },
+            {
+              "name": "Image Texture",
+              "type": "TEX_IMAGE",
+              "image": "varangian_armour_bg_albedo_1024",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "Image Texture.001",
+              "type": "TEX_IMAGE",
+              "image": "varangian_armour_bg_metallic_1024",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "Image Texture.002",
+              "type": "TEX_IMAGE",
+              "image": "varangian_armour_bg_roughness_1024",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "Image Texture.003",
+              "type": "TEX_IMAGE",
+              "image": "varangian_armour_bg_normal_1024",
+              "inputs": {
+                "Vector": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "Math",
+              "type": "MATH",
+              "image": null,
+              "inputs": {
+                "Value": 0.5
+              }
+            },
+            {
+              "name": "Mix",
+              "type": "MIX",
+              "image": null,
+              "inputs": {
+                "Factor": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "A": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "B": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            {
+              "name": "Normal Map",
+              "type": "NORMAL_MAP",
+              "image": null,
+              "inputs": {
+                "Strength": 1.0,
+                "Color": [
+                  0.5,
+                  0.5,
+                  1.0,
+                  1.0
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "groups": {
+        "upperarm_l": 0,
+        "lowerarm_l": 1288,
+        "upperarm_r": 0,
+        "lowerarm_r": 1291,
+        "calf_l": 1220,
+        "foot_l": 378,
+        "ball_l": 88,
+        "calf_r": 1220,
+        "foot_r": 378,
+        "ball_r": 88
+      },
+      "bounds": [
+        -0.32139983773231506,
+        -0.3624574542045593,
+        -0.017568714916706085,
+        0.24771994352340698,
+        0.18999572098255157,
+        1.24660062789917
+      ],
+      "original_skin_geometry_matches": false
+    },
+    {
+      "name": "Male_Peasant_Arms.001",
+      "vertices": 3315,
+      "faces": 5338,
+      "basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_inverse": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "parent_basis": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "modifiers": [
+        {
+          "name": "Varangian_Armour_Shown_Only",
+          "type": "MASK",
+          "render": true,
+          "vertex_group": "Varangian_Armour_Shown"
+        },
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "render": true,
+          "vertex_group": ""
+        },
+        {
+          "name": "Cape collision | review only",
+          "type": "COLLISION",
+          "render": true,
+          "vertex_group": null
+        }
+      ],
+      "materials": [
+        {
+          "name": "Varangian_Armour_Glove",
+          "team": false,
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.05087608844041824,
+                  0.03565232828259468,
+                  0.02833668701350689,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6000000238418579,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              }
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              }
+            }
+          ]
+        },
+        {
+          "name": "Varangian_Armour_Glove",
+          "team": false,
+          "nodes": [
+            {
+              "name": "Principled BSDF",
+              "type": "BSDF_PRINCIPLED",
+              "image": null,
+              "inputs": {
+                "Base Color": [
+                  0.05087608844041824,
+                  0.03565232828259468,
+                  0.02833668701350689,
+                  1.0
+                ],
+                "Metallic": 0.0,
+                "Roughness": 0.6000000238418579,
+                "IOR": 1.5,
+                "Alpha": 1.0,
+                "Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Weight": 0.0,
+                "Diffuse Roughness": 0.0,
+                "Subsurface Weight": 0.0,
+                "Subsurface Radius": [
+                  1.0,
+                  0.20000000298023224,
+                  0.10000000149011612
+                ],
+                "Subsurface Scale": 0.05000000074505806,
+                "Subsurface IOR": 1.399999976158142,
+                "Subsurface Anisotropy": 0.0,
+                "Specular IOR Level": 0.5,
+                "Specular Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Anisotropic": 0.0,
+                "Anisotropic Rotation": 0.0,
+                "Tangent": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Transmission Weight": 0.0,
+                "Coat Weight": 0.0,
+                "Coat Roughness": 0.029999999329447746,
+                "Coat IOR": 1.5,
+                "Coat Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Coat Normal": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Sheen Weight": 0.0,
+                "Sheen Roughness": 0.5,
+                "Sheen Tint": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Color": [
+                  1.0,
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "Emission Strength": 0.0,
+                "Thin Film Thickness": 0.0,
+                "Thin Film IOR": 1.3300000429153442
+              }
+            },
+            {
+              "name": "Material Output",
+              "type": "OUTPUT_MATERIAL",
+              "image": null,
+              "inputs": {
+                "Displacement": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "Thickness": 0.0
+              }
+            }
+          ]
+        }
+      ],
+      "groups": {
+        "root": 0,
+        "pelvis": 0,
+        "spine_01": 0,
+        "spine_02": 8,
+        "spine_03": 18,
+        "neck_01": 0,
+        "Head": 0,
+        "clavicle_l": 67,
+        "upperarm_l": 229,
+        "lowerarm_l": 338,
+        "hand_l": 217,
+        "index_01_l": 69,
+        "index_02_l": 55,
+        "index_03_l": 90,
+        "index_04_leaf_l": 4,
+        "middle_01_l": 72,
+        "middle_02_l": 54,
+        "middle_03_l": 89,
+        "middle_04_leaf_l": 4,
+        "pinky_01_l": 96,
+        "pinky_02_l": 49,
+        "pinky_03_l": 91,
+        "pinky_04_leaf_l": 0,
+        "ring_01_l": 84,
+        "ring_02_l": 59,
+        "ring_03_l": 89,
+        "ring_04_leaf_l": 3,
+        "thumb_01_l": 85,
+        "thumb_02_l": 66,
+        "thumb_03_l": 107,
+        "thumb_04_leaf_l": 0,
+        "clavicle_r": 67,
+        "upperarm_r": 238,
+        "lowerarm_r": 361,
+        "hand_r": 217,
+        "index_01_r": 69,
+        "index_02_r": 55,
+        "index_03_r": 90,
+        "index_04_leaf_r": 4,
+        "middle_01_r": 72,
+        "middle_02_r": 54,
+        "middle_03_r": 89,
+        "middle_04_leaf_r": 4,
+        "pinky_01_r": 96,
+        "pinky_02_r": 49,
+        "pinky_03_r": 91,
+        "pinky_04_leaf_r": 0,
+        "ring_01_r": 84,
+        "ring_02_r": 59,
+        "ring_03_r": 89,
+        "ring_04_leaf_r": 3,
+        "thumb_01_r": 85,
+        "thumb_02_r": 66,
+        "thumb_03_r": 107,
+        "thumb_04_leaf_r": 0,
+        "thigh_l": 0,
+        "calf_l": 0,
+        "foot_l": 0,
+        "ball_l": 0,
+        "ball_leaf_l": 0,
+        "thigh_r": 0,
+        "calf_r": 0,
+        "foot_r": 0,
+        "ball_r": 0,
+        "ball_leaf_r": 0,
+        "Varangian_Armour_Shown": 2032
+      },
+      "bounds": [
+        -0.3152686357498169,
+        -0.3308892846107483,
+        0.92459636926651,
+        0.2689877152442932,
+        0.12234646081924438,
+        1.3718479871749878
+      ],
+      "original_skin_geometry_matches": true
+    }
+  ]
+}

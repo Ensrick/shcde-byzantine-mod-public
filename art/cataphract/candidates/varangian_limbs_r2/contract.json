@@ -1,0 +1,11 @@
+{
+  "source": "art/cataphract/review/right_arm_guard_r1/_work/cataphract_guarded_rest_r1.blend",
+  "source_sha256": "037e14491481ac3128d45373a64d54a51eee08ec55369105fca6c0a4abe3af16",
+  "donor": "art/varangian/composite_review/gold_trim_candidate/helmet_bright_r2/varangian_gold_trim_helmet_r2_rest_still.blend",
+  "donor_sha256": "f601c05eb9771b3084c712abb931a94a7984714fc44b391e792dc90e16944b8e",
+  "requests": ["Use Varangian arms and gloves to eliminate visible sleeve clipping", "Use Varangian legs as well", "Make the non-gilded mace darker steel"],
+  "allowed": ["Append matching Varangian bracers, greaves/boots and gloved hands", "Hide superseded covered body/arm/leg underlayers", "Adapt donor right forearm weights to existing distal-twist helper", "Clone/recolor mace material; retain original gilded shader"],
+  "protected": ["All current joint poses and original rest matrices", "Original fist shapes and digit poses", "Native right-arm limits and palm mount", "Torso and helmet", "Shield, horse, saddle and stirrup placement", "Existing native-cloak bake"],
+  "coverage": "Static mounted mace-rest fitting; no action or cloak rebake in this pass",
+  "author_review": "pending"
+}
