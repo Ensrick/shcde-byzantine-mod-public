@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "excluded_intended_cloth_meshes": [
+    "BR_R58_Mantle | native cloth",
+    "BR_R58_Mantle | baked native cloth display"
+  ],
+  "protected_meshes": 78,
+  "named_rest_rig": "Shared_Humanoid_CC0_Rig",
+  "rest_bones": 65,
+  "noncloth_geometry_materials_hierarchy_and_rig_differences": 0,
+  "differences": [],
+  "external_loaded_texture_pixels_identical": true,
+  "external_textures": [
+    {
+      "WarriorbaseColor.png": {
+        "size": [
+          4096,
+          4096
+        ],
+        "pixel_sha256": "606d64d0f9e8e57ab78344bf82d7097acf7055a5c92b419623f240b9823c556b"
+      },
+      "WarriorbaseRMAO.png": {
+        "size": [
+          4096,
+          4096
+        ],
+        "pixel_sha256": "a06dcc45021b4734ef43dad593c77ec2744eaee095e412a7e5832b8022cf3f79"
+      },
+      "WarriorNORMAL.png": {
+        "size": [
+          4096,
+          4096
+        ],
+        "pixel_sha256": "01cb67f8144cb0d73b398328ced1833d2f94500a2619522d639b756e793ded1f"
+      }
+    },
+    {
+      "WarriorbaseColor.png": {
+        "size": [
+          4096,
+          4096
+        ],
+        "pixel_sha256": "606d64d0f9e8e57ab78344bf82d7097acf7055a5c92b419623f240b9823c556b"
+      },
+      "WarriorbaseRMAO.png": {
+        "size": [
+          4096,
+          4096
+        ],
+        "pixel_sha256": "a06dcc45021b4734ef43dad593c77ec2744eaee095e412a7e5832b8022cf3f79"
+      },
+      "WarriorNORMAL.png": {
+        "size": [
+          4096,
+          4096
+        ],
+        "pixel_sha256": "01cb67f8144cb0d73b398328ced1833d2f94500a2619522d639b756e793ded1f"
+      }
+    }
+  ],
+  "unresolved_coverage": [
+    [],
+    []
+  ],
+  "raw_workbench_report": "art/reference_workflow/cases/br-mantle-neck-r60/preservation.json",
+  "limitations": "No posed rig/constraint or animation approval. Intended cloth data excluded from this guard and checked separately against exact native samples."
+}

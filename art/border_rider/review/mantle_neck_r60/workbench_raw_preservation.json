@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "status": "semantic_preservation_comparison_not_animation_approval",
+  "all_passed": false,
+  "source": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\mantle_waist_r59\\_work\\Border_Rider_Chest_Clasp_Mantle_R58_WAIST_FIT_DRAFT.blend",
+    "sha256_before": "382dc98ad867bd77862d739c005670353091960e36e57760cf7db4368e3923ad",
+    "sha256_after": "382dc98ad867bd77862d739c005670353091960e36e57760cf7db4368e3923ad"
+  },
+  "candidate": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\mantle_neck_r60\\_work\\Border_Rider_Chest_Clasp_Mantle_R58_NECK_FIT_DRAFT.blend",
+    "sha256_before": "8576d3586eaebc2dd00b67d432c038101f2d42ab5cf4d44136dcf5e64d5489c9",
+    "sha256_after": "8576d3586eaebc2dd00b67d432c038101f2d42ab5cf4d44136dcf5e64d5489c9"
+  },
+  "armature": "Shared_Humanoid_CC0_Rig",
+  "input_files_unchanged": true,
+  "summary": {
+    "difference_count": 133349,
+    "reported_differences": 200,
+    "differences_truncated": true,
+    "coverage_complete": false,
+    "source_mesh_count": 80,
+    "candidate_mesh_count": 80,
+    "source_bone_count": 65,
+    "candidate_bone_count": 65
+  },
+  "category_hashes": {
+    "meshes": {
+      "source": "2fd7774efc00dcad541bd83dfdfd6a41266091346532e94bbe69b49a9ce477b7",
+      "candidate": "d909d2e21e01ac35527bfd8c4fecaed22708b3ec0da3f3e45095eda8cd8c0089"
+    },
+    "materials": {
+      "source": "2968c23719c6fea958db34d8c0b6a111232c2978bd40a8fc975d0b73aca7833d",
+      "candidate": "2968c23719c6fea958db34d8c0b6a111232c2978bd40a8fc975d0b73aca7833d"
+    },
+    "images": {
+      "source": "745d72b1703b84ecb79a84d7b600c21c21640ad9642fae33a5222ae8eba130e7",
+      "candidate": "745d72b1703b84ecb79a84d7b600c21c21640ad9642fae33a5222ae8eba130e7"
+    },
+    "object_hierarchy": {
+      "source": "dc29da9b924dcb303a1bbdf7b8ee67868ea41e601ee783dbd56e5f5d6d083f54",
+      "candidate": "007b60f5af564dc8641f8078a77586fc2118a9e1fe3d10f8849bec15b1e1841a"
+    },
+    "rig": {
+      "source": "f6a1af10d9ce1356a031b08760193ceb4fb8c9051cbf11c8c415ac0e59d82644",
+      "candidate": "f6a1af10d9ce1356a031b08760193ceb4fb8c9051cbf11c8c415ac0e59d82644"
+    }
+  },
+  "differences": [
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/6/0",
+      "source": 0.14001552760601044,
+      "candidate": 0.10487543046474457
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/6/1",
+      "source": -0.3932397663593292,
+      "candidate": -0.372570276260376
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/6/2",
+      "source": 2.0738954544067383,
+      "candidate": 2.091895341873169
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/7/0",
+      "source": 0.15807875990867615,
+      "candidate": 0.11162005364894867
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/7/1",
+      "source": -0.37974095344543457,
+      "candidate": -0.3594912886619568
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/7/2",
+      "source": 2.0743958950042725,
+      "candidate": 2.092395782470703
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/8/0",
+      "source": 0.17143595218658447,
+      "candidate": 0.1172543466091156
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/8/1",
+      "source": -0.36172589659690857,
+      "candidate": -0.34563156962394714
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/8/2",
+      "source": 2.074525833129883,
+      "candidate": 2.0925257205963135
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/9/0",
+      "source": 0.18048427999019623,
+      "candidate": 0.12249691784381866
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/9/1",
+      "source": -0.340859979391098,
+      "candidate": -0.33119112253189087
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/9/2",
+      "source": 2.0745439529418945,
+      "candidate": 2.092543840408325
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/10/0",
+      "source": 0.21896521747112274,
+      "candidate": 0.12915852665901184
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/10/1",
+      "source": -0.31970563530921936,
+      "candidate": -0.3160247802734375
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/10/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/11/0",
+      "source": 0.22420932352542877,
+      "candidate": 0.16121052205562592
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/11/1",
+      "source": -0.29193583130836487,
+      "candidate": -0.297207236289978
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/11/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/12/0",
+      "source": 0.2285643368959427,
+      "candidate": 0.15682528913021088
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/12/1",
+      "source": -0.26253071427345276,
+      "candidate": -0.27763742208480835
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/12/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/13/0",
+      "source": 0.18908047676086426,
+      "candidate": 0.1511480063199997
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/13/1",
+      "source": -0.24571214616298676,
+      "candidate": -0.2587346136569977
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/13/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/14/0",
+      "source": 0.18167051672935486,
+      "candidate": 0.13049601018428802
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/14/1",
+      "source": -0.2222731113433838,
+      "candidate": -0.24714963138103485
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/14/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/15/0",
+      "source": 0.16506050527095795,
+      "candidate": 0.10532676428556442
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/15/1",
+      "source": -0.20415736734867096,
+      "candidate": -0.2426566779613495
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/15/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/16/0",
+      "source": 0.14249290525913239,
+      "candidate": 0.09394719451665878
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/16/1",
+      "source": -0.19275280833244324,
+      "candidate": -0.23286494612693787
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/16/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/17/0",
+      "source": 0.11948997527360916,
+      "candidate": 0.08183103054761887
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/17/1",
+      "source": -0.18578852713108063,
+      "candidate": -0.22507138550281525
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/17/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/18/0",
+      "source": 0.09937207400798798,
+      "candidate": 0.06841670721769333
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/18/1",
+      "source": -0.1797625720500946,
+      "candidate": -0.22044377028942108
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/18/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/19/0",
+      "source": 0.0794191062450409,
+      "candidate": 0.05615150183439255
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/19/1",
+      "source": -0.17734815180301666,
+      "candidate": -0.21628674864768982
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/19/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/20/0",
+      "source": 0.06132625788450241,
+      "candidate": 0.04487120360136032
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/20/1",
+      "source": -0.1758863627910614,
+      "candidate": -0.2119024395942688
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/20/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/21/0",
+      "source": 0.04481915384531021,
+      "candidate": 0.033365778625011444
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/21/1",
+      "source": -0.1746509075164795,
+      "candidate": -0.20920957624912262
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/21/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/22/0",
+      "source": 0.029330004006624222,
+      "candidate": 0.0223403200507164
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/22/1",
+      "source": -0.1736137866973877,
+      "candidate": -0.20598244667053223
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/22/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/23/0",
+      "source": 0.01442131120711565,
+      "candidate": 0.011214462108910084
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/23/1",
+      "source": -0.17275235056877136,
+      "candidate": -0.202854722738266
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/23/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/24/1",
+      "source": -0.17212463915348053,
+      "candidate": -0.20221954584121704
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/24/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/25/0",
+      "source": -0.015071501024067402,
+      "candidate": -0.011670670472085476
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/25/1",
+      "source": -0.1718413531780243,
+      "candidate": -0.20376452803611755
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/25/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/26/0",
+      "source": -0.030297908931970596,
+      "candidate": -0.02279522269964218
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/26/1",
+      "source": -0.17169296741485596,
+      "candidate": -0.20643740892410278
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/26/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/27/0",
+      "source": -0.04636046662926674,
+      "candidate": -0.03416229411959648
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/27/1",
+      "source": -0.17166924476623535,
+      "candidate": -0.20847512781620026
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/27/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/28/0",
+      "source": -0.06376584619283676,
+      "candidate": -0.04612633213400841
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/28/1",
+      "source": -0.17175742983818054,
+      "candidate": -0.210365891456604
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/28/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/29/0",
+      "source": -0.08297625184059143,
+      "candidate": -0.05800362676382065
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/29/1",
+      "source": -0.1723209172487259,
+      "candidate": -0.21411284804344177
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/29/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/30/0",
+      "source": -0.10283248126506805,
+      "candidate": -0.06975766271352768
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/30/1",
+      "source": -0.1759418547153473,
+      "candidate": -0.21940837800502777
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/30/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/31/0",
+      "source": -0.12545913457870483,
+      "candidate": -0.08097093552350998
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/31/1",
+      "source": -0.18013896048069,
+      "candidate": -0.22654561698436737
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/31/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/32/0",
+      "source": -0.1495257169008255,
+      "candidate": -0.10108240693807602
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/32/1",
+      "source": -0.18739882111549377,
+      "candidate": -0.22742637991905212
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/32/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/33/0",
+      "source": -0.17204342782497406,
+      "candidate": -0.12249123305082321
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/33/1",
+      "source": -0.20001329481601715,
+      "candidate": -0.23195043206214905
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/33/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/34/0",
+      "source": -0.18916133046150208,
+      "candidate": -0.15047769248485565
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/34/1",
+      "source": -0.21890059113502502,
+      "candidate": -0.23770515620708466
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/34/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/35/0",
+      "source": -0.19111722707748413,
+      "candidate": -0.19053958356380463
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/35/1",
+      "source": -0.24520279467105865,
+      "candidate": -0.24540109932422638
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/35/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/36/0",
+      "source": -0.21388556063175201,
+      "candidate": -0.19207791984081268
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/36/1",
+      "source": -0.26573821902275085,
+      "candidate": -0.2703304588794708
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/36/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/37/0",
+      "source": -0.1912917047739029,
+      "candidate": -0.14217106997966766
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/37/1",
+      "source": -0.2947365343570709,
+      "candidate": -0.29884669184684753
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/37/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/38/0",
+      "source": -0.18519501388072968,
+      "candidate": -0.12348929047584534
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/38/1",
+      "source": -0.3182988464832306,
+      "candidate": -0.3157697319984436
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/38/2",
+      "source": 2.074544668197632,
+      "candidate": 2.0925445556640625
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/39/0",
+      "source": -0.17778287827968597,
+      "candidate": -0.11428000032901764
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/39/1",
+      "source": -0.3403172194957733,
+      "candidate": -0.32972872257232666
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/39/2",
+      "source": 2.0745439529418945,
+      "candidate": 2.092543840408325
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/40/0",
+      "source": -0.1685999035835266,
+      "candidate": -0.10798200964927673
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/40/1",
+      "source": -0.36071914434432983,
+      "candidate": -0.34271296858787537
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/40/2",
+      "source": 2.074525833129883,
+      "candidate": 2.0925257205963135
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/41/0",
+      "source": -0.15104708075523376,
+      "candidate": -0.10442070662975311
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/41/1",
+      "source": -0.3764350116252899,
+      "candidate": -0.3561123311519623
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/41/2",
+      "source": 2.0743958950042725,
+      "candidate": 2.092395782470703
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/42/0",
+      "source": -0.1342737078666687,
+      "candidate": -0.0998530238866806
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/42/1",
+      "source": -0.3895370066165924,
+      "candidate": -0.36929070949554443
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/42/2",
+      "source": 2.0738954544067383,
+      "candidate": 2.091895341873169
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/49/0",
+      "source": 0.026725102216005325,
+      "candidate": 0.027596501633524895
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/49/1",
+      "source": -0.4310886561870575,
+      "candidate": -0.4301423132419586
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/49/2",
+      "source": 1.9563010931015015,
+      "candidate": 1.9559648036956787
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/50/0",
+      "source": 0.0424051396548748,
+      "candidate": 0.0440775491297245
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/50/1",
+      "source": -0.4307081699371338,
+      "candidate": -0.4302287697792053
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/50/2",
+      "source": 1.9782826900482178,
+      "candidate": 1.9772919416427612
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/51/0",
+      "source": 0.062504343688488,
+      "candidate": 0.06306533515453339
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/51/1",
+      "source": -0.4277479946613312,
+      "candidate": -0.4264299273490906
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/51/2",
+      "source": 2.00414776802063,
+      "candidate": 2.0038108825683594
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/52/0",
+      "source": 0.08811960369348526,
+      "candidate": 0.0900687724351883
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/52/1",
+      "source": -0.42087650299072266,
+      "candidate": -0.4225706458091736
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/52/2",
+      "source": 2.033297061920166,
+      "candidate": 2.033151626586914
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/53/0",
+      "source": 0.1212746724486351,
+      "candidate": 0.12356847524642944
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/53/1",
+      "source": -0.4083627462387085,
+      "candidate": -0.41193708777427673
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/53/2",
+      "source": 2.06252121925354,
+      "candidate": 2.063978672027588
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/54/0",
+      "source": 0.13725557923316956,
+      "candidate": 0.14187680184841156
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/54/1",
+      "source": -0.3974480926990509,
+      "candidate": -0.40214207768440247
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/54/2",
+      "source": 2.0663464069366455,
+      "candidate": 2.0639355182647705
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/55/0",
+      "source": 0.15481629967689514,
+      "candidate": 0.14197182655334473
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/55/1",
+      "source": -0.38636964559555054,
+      "candidate": -0.40887174010276794
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/55/2",
+      "source": 2.0685760974884033,
+      "candidate": 2.0949699878692627
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/56/0",
+      "source": 0.17367877066135406,
+      "candidate": 0.16968706250190735
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/56/1",
+      "source": -0.37399858236312866,
+      "candidate": -0.4032381474971771
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/56/2",
+      "source": 2.071723222732544,
+      "candidate": 2.1185336112976074
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/57/0",
+      "source": 0.18317462503910065,
+      "candidate": 0.16952359676361084
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/57/1",
+      "source": -0.35729262232780457,
+      "candidate": -0.37662866711616516
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/57/2",
+      "source": 2.0728201866149902,
+      "candidate": 2.1118195056915283
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/58/0",
+      "source": 0.2177688479423523,
+      "candidate": 0.1818653792142868
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/58/1",
+      "source": -0.3400578200817108,
+      "candidate": -0.33765098452568054
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/58/2",
+      "source": 2.079024314880371,
+      "candidate": 2.103050947189331
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/59/0",
+      "source": 0.23972050845623016,
+      "candidate": 0.1808253973722458
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/59/1",
+      "source": -0.3134966194629669,
+      "candidate": -0.3221164047718048
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/59/2",
+      "source": 2.0955233573913574,
+      "candidate": 2.0984482765197754
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/60/0",
+      "source": 0.24796539545059204,
+      "candidate": 0.2083386331796646
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/60/1",
+      "source": -0.28659290075302124,
+      "candidate": -0.2931388318538666
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/60/2",
+      "source": 2.090611457824707,
+      "candidate": 2.1020946502685547
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/61/0",
+      "source": 0.24046868085861206,
+      "candidate": 0.1917485147714615
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/61/1",
+      "source": -0.2601813077926636,
+      "candidate": -0.27591025829315186
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/61/2",
+      "source": 2.0888679027557373,
+      "candidate": 2.1056504249572754
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/62/0",
+      "source": 0.21872800588607788,
+      "candidate": 0.1935885101556778
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/62/1",
+      "source": -0.2358258068561554,
+      "candidate": -0.2522786557674408
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/62/2",
+      "source": 2.0848562717437744,
+      "candidate": 2.1117653846740723
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/63/0",
+      "source": 0.19180677831172943,
+      "candidate": 0.17004337906837463
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/63/1",
+      "source": -0.22060880064964294,
+      "candidate": -0.2159867286682129
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/63/2",
+      "source": 2.085153102874756,
+      "candidate": 2.117971658706665
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/64/0",
+      "source": 0.1742270290851593,
+      "candidate": 0.1349637657403946
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/64/1",
+      "source": -0.20390202105045319,
+      "candidate": -0.1983821988105774
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/64/2",
+      "source": 2.083003044128418,
+      "candidate": 2.118565320968628
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/65/0",
+      "source": 0.1543310284614563,
+      "candidate": 0.1201758161187172
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/65/1",
+      "source": -0.19017294049263,
+      "candidate": -0.1955917775630951
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/65/2",
+      "source": 2.082310676574707,
+      "candidate": 2.112804412841797
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/66/0",
+      "source": 0.1303054690361023,
+      "candidate": 0.10556654632091522
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/66/1",
+      "source": -0.18192750215530396,
+      "candidate": -0.19442221522331238
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/66/2",
+      "source": 2.081878185272217,
+      "candidate": 2.1059582233428955
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/67/0",
+      "source": 0.10940933227539062,
+      "candidate": 0.0901608094573021
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/67/1",
+      "source": -0.17475374042987823,
+      "candidate": -0.18820732831954956
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/67/2",
+      "source": 2.08024263381958,
+      "candidate": 2.107908010482788
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/68/0",
+      "source": 0.0888911560177803,
+      "candidate": 0.06627343595027924
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/68/1",
+      "source": -0.1700962483882904,
+      "candidate": -0.1794254034757614
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/68/2",
+      "source": 2.078164577484131,
+      "candidate": 2.1095001697540283
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/69/0",
+      "source": 0.06900529563426971,
+      "candidate": 0.05013006180524826
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/69/1",
+      "source": -0.16795407235622406,
+      "candidate": -0.1816188246011734
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/69/2",
+      "source": 2.077212333679199,
+      "candidate": 2.1104023456573486
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/70/0",
+      "source": 0.05219816043972969,
+      "candidate": 0.040400873869657516
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/70/1",
+      "source": -0.1647956371307373,
+      "candidate": -0.18152153491973877
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/70/2",
+      "source": 2.0737831592559814,
+      "candidate": 2.1045286655426025
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/71/0",
+      "source": 0.035630304366350174,
+      "candidate": 0.028806764632463455
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/71/1",
+      "source": -0.16206228733062744,
+      "candidate": -0.17778685688972473
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/71/2",
+      "source": 2.0699946880340576,
+      "candidate": 2.1009111404418945
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/72/0",
+      "source": 0.01862417720258236,
+      "candidate": 0.017158841714262962
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/72/1",
+      "source": -0.16050724685192108,
+      "candidate": -0.1751679629087448
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/72/2",
+      "source": 2.0677809715270996,
+      "candidate": 2.0970680713653564
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/73/0",
+      "source": 0.0014226398197934031,
+      "candidate": 0.0024117291904985905
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/73/1",
+      "source": -0.15989531576633453,
+      "candidate": -0.1752774566411972
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/73/2",
+      "source": 2.067256450653076,
+      "candidate": 2.0953378677368164
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/74/0",
+      "source": -0.015744006261229515,
+      "candidate": -0.01255134679377079
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/74/1",
+      "source": -0.16008208692073822,
+      "candidate": -0.17475999891757965
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/74/2",
+      "source": 2.0684497356414795,
+      "candidate": 2.0977418422698975
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/75/0",
+      "source": -0.03265950456261635,
+      "candidate": -0.02376924268901348
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/75/1",
+      "source": -0.16113822162151337,
+      "candidate": -0.17619752883911133
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/75/2",
+      "source": 2.0713136196136475,
+      "candidate": 2.101330518722534
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/76/0",
+      "source": -0.04921680688858032,
+      "candidate": -0.031865574419498444
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/76/1",
+      "source": -0.16311012208461761,
+      "candidate": -0.17822329699993134
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/76/2",
+      "source": 2.075592517852783,
+      "candidate": 2.109602212905884
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/77/0",
+      "source": -0.06841922551393509,
+      "candidate": -0.04447980970144272
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/77/1",
+      "source": -0.16325952112674713,
+      "candidate": -0.17572948336601257
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/77/2",
+      "source": 2.076108694076538,
+      "candidate": 2.1074516773223877
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/78/0",
+      "source": -0.08954263478517532,
+      "candidate": -0.05929730087518692
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/78/1",
+      "source": -0.16446331143379211,
+      "candidate": -0.17687785625457764
+    },
+    {
+      "path": "/meshes/BR_R58_Mantle | baked native cloth display/coordinates/78/2",
+      "source": 2.077286720275879,
+      "candidate": 2.1095564365386963
+    }
+  ],
+  "unsupported_features": {
+    "source": [
+      {
+        "path": "images/WarriorNORMAL.png",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      },
+      {
+        "path": "images/WarriorbaseColor.png",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      },
+      {
+        "path": "images/WarriorbaseRMAO.png",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      }
+    ],
+    "candidate": [
+      {
+        "path": "images/WarriorNORMAL.png",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      },
+      {
+        "path": "images/WarriorbaseColor.png",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      },
+      {
+        "path": "images/WarriorbaseRMAO.png",
+        "reason": "unpacked_or_generated_image_pixels_not_hashed"
+      }
+    ]
+  },
+  "exclusions": {
+    "RNA_bookkeeping": [
+      "asset_data",
+      "id_data",
+      "is_editable",
+      "is_evaluated",
+      "is_library_indirect",
+      "is_missing",
+      "is_runtime_data",
+      "is_updated",
+      "is_updated_data",
+      "is_updated_shading",
+      "original",
+      "override_library",
+      "preview",
+      "rna_type",
+      "session_uid",
+      "tag",
+      "use_fake_user",
+      "users"
+    ],
+    "node_editor_UI": [
+      "dimensions",
+      "height",
+      "hide",
+      "location",
+      "parent",
+      "select",
+      "show_options",
+      "show_preview",
+      "show_texture",
+      "width"
+    ],
+    "animation": [
+      "Action assignment, keyframes, drivers, NLA and scene timing",
+      "Pose-bone transforms and transform channels with action/driver/NLA curves",
+      "Current shape-key values"
+    ],
+    "intent": "Allow intended action/time changes while comparing authored asset data"
+  },
+  "limitations": [
+    "Compares all saved mesh objects/materials/images and the named rig; it does not evaluate deformation or render pixels.",
+    "Mesh corner normals, arbitrary mesh attributes/color layers, simulation caches, modifier settings and constraint settings are not covered.",
+    "Nested non-ID shader RNA is bounded to eight levels. Unhandled payloads and unpacked/generated image pixels block coverage_complete.",
+    "Referenced shader IDs use names/library paths; non-image external resources and arbitrary referenced datablock contents are not hashed.",
+    "Animated shader values are compared as saved. An animation that changes those saved values may require a phase-aligned comparator.",
+    "Static object transform vectors are compared only when no component is animated in any scanned action slot; unkeyed components of partly animated vectors and constrained object transforms are excluded. Mapped evaluated pose checks remain required.",
+    "Linked libraries block coverage_complete; this comparator does not resolve duplicate linked datablock names or external library contents.",
+    "ID custom properties, asset metadata and UI layout are excluded; no contact, anatomical, visual-quality or author-approval claim is made.",
+    "Differences are counted in full and the first 200 are reported; large added/removed values receive a hash and preview."
+  ],
+  "author_approval": "not_reviewed"
+}
