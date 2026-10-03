@@ -1,0 +1,2314 @@
+{
+  "report": {
+    "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\idle_candidate\\inspection_r1\\fire_siphoner_weapon_inspection_r1.blend",
+    "source_sha256": "d58ef56f4eb9e9987cbab7a957690706a298e1986794433a1ae28a5ac0353732",
+    "actions": [
+      "FS_Alert_Idle_R1",
+      "FS_Alert_Idle_R1_Prop"
+    ],
+    "original_alert_action_fingerprints_unchanged": true,
+    "samples": 321,
+    "original_fingers_and_scales_preserved": true,
+    "current_meshes": 51,
+    "current_actions": 353,
+    "grip_max_error_mm": 0.0030866992002344783,
+    "forearm_knuckle_max_deg": 9.880294667472924,
+    "tested_prop_body_and_head_contacts": 0,
+    "contact_head_objects": [
+      "CC0_Eyes",
+      "CC0_Head_Only",
+      "FS_CC0_Black_Beard",
+      "IB_Helmet10_plume",
+      "IB_Helmet10_shell"
+    ],
+    "min_sole_clearance_mm": 2.9471633452922106,
+    "seam": 2.384185791015625e-07,
+    "largest_integer_joint_steps": [
+      [
+        0.5020199178521422,
+        "upperarm_l",
+        55,
+        56
+      ],
+      [
+        0.5020199178521422,
+        "upperarm_l",
+        15,
+        16
+      ],
+      [
+        0.5020199178521422,
+        "upperarm_l",
+        3,
+        4
+      ],
+      [
+        0.5004584192140008,
+        "upperarm_r",
+        80,
+        81
+      ],
+      [
+        0.5004584192140008,
+        "upperarm_r",
+        78,
+        79
+      ]
+    ],
+    "ankle_xy_drift_mm": 0.006066479409067154,
+    "limits": [
+      "Sampled intersections, not continuous proof or complete garment self-contact.",
+      "Forearm-to-knuckle is diagnostic, not a complete anatomical wrist measurement.",
+      "Four-second preview only; plume rigid; author review pending; no export/install."
+    ]
+  },
+  "samples": [
+    {
+      "frame": 1.0,
+      "grip_error_mm": 0.0008606630014296562,
+      "forearm_knuckle_angle_deg": 9.54122358650598,
+      "sole_clearance_mm": 2.9599750842899084,
+      "muzzle_elevation_deg": -1.067216894970099e-05
+    },
+    {
+      "frame": 1.25,
+      "grip_error_mm": 0.0009579719996717828,
+      "forearm_knuckle_angle_deg": 9.555305729027255,
+      "sole_clearance_mm": 2.9598633255809546,
+      "muzzle_elevation_deg": 5.122642691731569e-06
+    },
+    {
+      "frame": 1.5,
+      "grip_error_mm": 0.0009667397489135619,
+      "forearm_knuckle_angle_deg": 9.569408362116038,
+      "sole_clearance_mm": 2.9599038381129503,
+      "muzzle_elevation_deg": -1.3233494773787818e-05
+    },
+    {
+      "frame": 1.75,
+      "grip_error_mm": 0.0008678567277527474,
+      "forearm_knuckle_angle_deg": 9.583531485772331,
+      "sole_clearance_mm": 2.9598735701292753,
+      "muzzle_elevation_deg": -2.006368231535686e-05
+    },
+    {
+      "frame": 2.0,
+      "grip_error_mm": 0.0005585451368686948,
+      "forearm_knuckle_angle_deg": 9.597634118861116,
+      "sole_clearance_mm": 2.959920136258006,
+      "muzzle_elevation_deg": -1.1952840818186383e-05
+    },
+    {
+      "frame": 2.25,
+      "grip_error_mm": 0.002359658982374378,
+      "forearm_knuckle_angle_deg": 9.611081907563225,
+      "sole_clearance_mm": 2.9598244428634644,
+      "muzzle_elevation_deg": 0.0001553868427006365
+    },
+    {
+      "frame": 2.5,
+      "grip_error_mm": 0.002914729597927846,
+      "forearm_knuckle_angle_deg": 9.624532257586273,
+      "sole_clearance_mm": 2.9599534310400486,
+      "muzzle_elevation_deg": 0.0002108821427348277
+    },
+    {
+      "frame": 2.75,
+      "grip_error_mm": 0.0024308539705759644,
+      "forearm_knuckle_angle_deg": 9.637962970815456,
+      "sole_clearance_mm": 2.959853081032634,
+      "muzzle_elevation_deg": 0.0001703278815100998
+    },
+    {
+      "frame": 3.0,
+      "grip_error_mm": 0.0008205115734300735,
+      "forearm_knuckle_angle_deg": 9.6514372265006,
+      "sole_clearance_mm": 2.959745978936553,
+      "muzzle_elevation_deg": 8.11085371050016e-06
+    },
+    {
+      "frame": 3.25,
+      "grip_error_mm": 0.0005755784486480941,
+      "forearm_knuckle_angle_deg": 9.671481270393647,
+      "sole_clearance_mm": 2.9597389940172434,
+      "muzzle_elevation_deg": 0.0
+    },
+    {
+      "frame": 3.5,
+      "grip_error_mm": 0.0004020553101072324,
+      "forearm_knuckle_angle_deg": 9.691726804867212,
+      "sole_clearance_mm": 2.959689401090145,
+      "muzzle_elevation_deg": -1.152594666706259e-05
+    },
+    {
+      "frame": 3.75,
+      "grip_error_mm": 0.00043901562281418544,
+      "forearm_knuckle_angle_deg": 9.712174683694938,
+      "sole_clearance_mm": 2.9597362000495195,
+      "muzzle_elevation_deg": -1.6221705792556485e-05
+    },
+    {
+      "frame": 4.0,
+      "grip_error_mm": 0.0007896209537680012,
+      "forearm_knuckle_angle_deg": 9.73280100121473,
+      "sole_clearance_mm": 2.9596561063081026,
+      "muzzle_elevation_deg": -2.4332555431947143e-05
+    },
+    {
+      "frame": 4.25,
+      "grip_error_mm": 0.002244097065569961,
+      "forearm_knuckle_angle_deg": 9.744046907683156,
+      "sole_clearance_mm": 2.9596570376306772,
+      "muzzle_elevation_deg": 0.0001511179484142593
+    },
+    {
+      "frame": 4.5,
+      "grip_error_mm": 0.0029350748776268793,
+      "forearm_knuckle_angle_deg": 9.755280007546888,
+      "sole_clearance_mm": 2.9594717044383287,
+      "muzzle_elevation_deg": 0.00021600481066747678
+    },
+    {
+      "frame": 4.75,
+      "grip_error_mm": 0.0025645586750705136,
+      "forearm_knuckle_angle_deg": 9.766499447032281,
+      "sole_clearance_mm": 2.9594866055995226,
+      "muzzle_elevation_deg": 0.00016947413391894838
+    },
+    {
+      "frame": 5.0,
+      "grip_error_mm": 0.0010225497760950185,
+      "forearm_knuckle_angle_deg": 9.777727424254135,
+      "sole_clearance_mm": 2.9593306090682745,
+      "muzzle_elevation_deg": 1.109906228660278e-05
+    },
+    {
+      "frame": 5.25,
+      "grip_error_mm": 0.0012121341306921987,
+      "forearm_knuckle_angle_deg": 9.787474957973389,
+      "sole_clearance_mm": 2.9592700731009245,
+      "muzzle_elevation_deg": 2.0490580537590665e-05
+    },
+    {
+      "frame": 5.5,
+      "grip_error_mm": 0.0010225497760950185,
+      "forearm_knuckle_angle_deg": 9.797193463388671,
+      "sole_clearance_mm": 2.9592593628913164,
+      "muzzle_elevation_deg": 2.0063690457576846e-05
+    },
+    {
+      "frame": 5.75,
+      "grip_error_mm": 0.0008902118820693401,
+      "forearm_knuckle_angle_deg": 9.806942704655219,
+      "sole_clearance_mm": 2.959164135158062,
+      "muzzle_elevation_deg": 1.4941042066291056e-05
+    },
+    {
+      "frame": 6.0,
+      "grip_error_mm": 0.0008622095669203659,
+      "forearm_knuckle_angle_deg": 9.816662063844147,
+      "sole_clearance_mm": 2.9590845070779324,
+      "muzzle_elevation_deg": 1.152594666706259e-05
+    },
+    {
+      "frame": 6.25,
+      "grip_error_mm": 0.0009040720052789159,
+      "forearm_knuckle_angle_deg": 9.824410913457525,
+      "sole_clearance_mm": 2.958956217393279,
+      "muzzle_elevation_deg": 5.122644320175565e-06
+    },
+    {
+      "frame": 6.5,
+      "grip_error_mm": 0.0009924665573445984,
+      "forearm_knuckle_angle_deg": 9.83215378665538,
+      "sole_clearance_mm": 2.958957614377141,
+      "muzzle_elevation_deg": 6.4033039753309644e-06
+    },
+    {
+      "frame": 6.75,
+      "grip_error_mm": 0.0010612305292346988,
+      "forearm_knuckle_angle_deg": 9.839930810799087,
+      "sole_clearance_mm": 2.958803014829755,
+      "muzzle_elevation_deg": 6.4033039753309644e-06
+    },
+    {
+      "frame": 7.0,
+      "grip_error_mm": 0.0011824613639408784,
+      "forearm_knuckle_angle_deg": 9.847660877392249,
+      "sole_clearance_mm": 2.958765296265483,
+      "muzzle_elevation_deg": 0.0
+    },
+    {
+      "frame": 7.25,
+      "grip_error_mm": 0.0010154679439902795,
+      "forearm_knuckle_angle_deg": 9.853050750421035,
+      "sole_clearance_mm": 2.9586432930082083,
+      "muzzle_elevation_deg": -1.7502361376601945e-05
+    },
+    {
+      "frame": 7.5,
+      "grip_error_mm": 0.0009377081824870273,
+      "forearm_knuckle_angle_deg": 9.858417571561374,
+      "sole_clearance_mm": 2.958564130589366,
+      "muzzle_elevation_deg": -2.3905665351933318e-05
+    },
+    {
+      "frame": 7.75,
+      "grip_error_mm": 0.0008301966355552745,
+      "forearm_knuckle_angle_deg": 9.863841595536009,
+      "sole_clearance_mm": 2.9584884606301785,
+      "muzzle_elevation_deg": -2.6893876370702185e-05
+    },
+    {
+      "frame": 8.0,
+      "grip_error_mm": 0.0007622930742757716,
+      "forearm_knuckle_angle_deg": 9.869203294034468,
+      "sole_clearance_mm": 2.958530370146036,
+      "muzzle_elevation_deg": -2.219811805942999e-05
+    },
+    {
+      "frame": 8.25,
+      "grip_error_mm": 0.0021043900780570186,
+      "forearm_knuckle_angle_deg": 9.871972081969263,
+      "sole_clearance_mm": 2.9585047587752342,
+      "muzzle_elevation_deg": 0.00012891980755654747
+    },
+    {
+      "frame": 8.5,
+      "grip_error_mm": 0.002481703287422893,
+      "forearm_knuckle_angle_deg": 9.874740869904057,
+      "sole_clearance_mm": 2.958409996703267,
+      "muzzle_elevation_deg": 0.00017331605018933787
+    },
+    {
+      "frame": 8.75,
+      "grip_error_mm": 0.0021107114803344935,
+      "forearm_knuckle_angle_deg": 9.877507950291559,
+      "sole_clearance_mm": 2.9584232680499554,
+      "muzzle_elevation_deg": 0.00013532313595855541
+    },
+    {
+      "frame": 9.0,
+      "grip_error_mm": 0.0006309722471159736,
+      "forearm_knuckle_angle_deg": 9.880294667472924,
+      "sole_clearance_mm": 2.958523850888014,
+      "muzzle_elevation_deg": -1.2806607950662009e-05
+    },
+    {
+      "frame": 9.25,
+      "grip_error_mm": 0.0006508925458145605,
+      "forearm_knuckle_angle_deg": 9.880255393885196,
+      "sole_clearance_mm": 2.958291718736291,
+      "muzzle_elevation_deg": -1.0245285383463178e-05
+    },
+    {
+      "frame": 9.5,
+      "grip_error_mm": 0.0007330402062087562,
+      "forearm_knuckle_angle_deg": 9.880255393885196,
+      "sole_clearance_mm": 2.95831779576838,
+      "muzzle_elevation_deg": -4.268869045479971e-06
+    },
+    {
+      "frame": 9.75,
+      "grip_error_mm": 0.0006623897186187765,
+      "forearm_knuckle_angle_deg": 9.88027503067906,
+      "sole_clearance_mm": 2.9582651760429144,
+      "muzzle_elevation_deg": 2.049057239537068e-05
+    },
+    {
+      "frame": 10.0,
+      "grip_error_mm": 0.0005543552409928523,
+      "forearm_knuckle_angle_deg": 9.880234903317687,
+      "sole_clearance_mm": 2.958258656784892,
+      "muzzle_elevation_deg": 2.7320776221380005e-05
+    },
+    {
+      "frame": 10.25,
+      "grip_error_mm": 0.0020250782227757037,
+      "forearm_knuckle_angle_deg": 9.877468676703831,
+      "sole_clearance_mm": 2.9581627305597067,
+      "muzzle_elevation_deg": 0.00017502370170226477
+    },
+    {
+      "frame": 10.5,
+      "grip_error_mm": 0.002622265685493819,
+      "forearm_knuckle_angle_deg": 9.874640978387445,
+      "sole_clearance_mm": 2.9581189583986998,
+      "muzzle_elevation_deg": 0.00021728552324707125
+    },
+    {
+      "frame": 10.75,
+      "grip_error_mm": 0.0021519670723123187,
+      "forearm_knuckle_angle_deg": 9.871812426297414,
+      "sole_clearance_mm": 2.9580917172133923,
+      "muzzle_elevation_deg": 0.0001647783528094407
+    },
+    {
+      "frame": 11.0,
+      "grip_error_mm": 0.0007035178920097874,
+      "forearm_knuckle_angle_deg": 9.869024001568757,
+      "sole_clearance_mm": 2.957953182980418,
+      "muzzle_elevation_deg": 5.976418373538162e-06
+    },
+    {
+      "frame": 11.25,
+      "grip_error_mm": 0.0007800014214695931,
+      "forearm_knuckle_angle_deg": 9.863523137965958,
+      "sole_clearance_mm": 2.9578125532716513,
+      "muzzle_elevation_deg": 5.549529921968367e-06
+    },
+    {
+      "frame": 11.5,
+      "grip_error_mm": 0.000745653867912102,
+      "forearm_knuckle_angle_deg": 9.858078623423811,
+      "sole_clearance_mm": 2.9579536486417055,
+      "muzzle_elevation_deg": -1.664858935879431e-05
+    },
+    {
+      "frame": 11.75,
+      "grip_error_mm": 0.0008163062289239369,
+      "forearm_knuckle_angle_deg": 9.852592273972999,
+      "sole_clearance_mm": 2.957759002223611,
+      "muzzle_elevation_deg": 0.0
+    },
+    {
+      "frame": 12.0,
+      "grip_error_mm": 0.0006028988457961055,
+      "forearm_knuckle_angle_deg": 9.847181910376703,
+      "sole_clearance_mm": 2.9577268715947866,
+      "muzzle_elevation_deg": -2.1344350926954323e-05
+    },
+    {
+      "frame": 12.25,
+      "grip_error_mm": 0.00046932744228910276,
+      "forearm_knuckle_angle_deg": 9.839430499442384,
+      "sole_clearance_mm": 2.957706382498145,
+      "muzzle_elevation_deg": -1.7075485952584103e-05
+    },
+    {
+      "frame": 12.5,
+      "grip_error_mm": 0.0005623090941939713,
+      "forearm_knuckle_angle_deg": 9.831693602660051,
+      "sole_clearance_mm": 2.9576630759984255,
+      "muzzle_elevation_deg": -2.7320769707604016e-05
+    },
+    {
+      "frame": 12.75,
+      "grip_error_mm": 0.0005593396538234788,
+      "forearm_knuckle_angle_deg": 9.823931092668332,
+      "sole_clearance_mm": 2.9575862418860197,
+      "muzzle_elevation_deg": -2.9882091867690772e-06
+    },
+    {
+      "frame": 13.0,
+      "grip_error_mm": 0.0005075152625419617,
+      "forearm_knuckle_angle_deg": 9.81624200721019,
+      "sole_clearance_mm": 2.9577753003686666,
+      "muzzle_elevation_deg": -8.964628985195761e-06
+    },
+    {
+      "frame": 13.25,
+      "grip_error_mm": 0.0004012260442327338,
+      "forearm_knuckle_angle_deg": 9.806521794247615,
+      "sole_clearance_mm": 2.957653297111392,
+      "muzzle_elevation_deg": -1.6648597501014293e-05
+    },
+    {
+      "frame": 13.5,
+      "grip_error_mm": 0.0006939846886512647,
+      "forearm_knuckle_angle_deg": 9.79687244449768,
+      "sole_clearance_mm": 2.9576872903853655,
+      "muzzle_elevation_deg": -3.4150974347833724e-06
+    },
+    {
+      "frame": 13.75,
+      "grip_error_mm": 0.0006265579474457693,
+      "forearm_knuckle_angle_deg": 9.787173575876263,
+      "sole_clearance_mm": 2.9575189538300037,
+      "muzzle_elevation_deg": -1.3660388110689614e-05
+    },
+    {
+      "frame": 14.0,
+      "grip_error_mm": 0.0007880728138790937,
+      "forearm_knuckle_angle_deg": 9.777506296879755,
+      "sole_clearance_mm": 2.95763979293406,
+      "muzzle_elevation_deg": -1.0672179534586969e-05
+    },
+    {
+      "frame": 14.25,
+      "grip_error_mm": 0.002172147741303982,
+      "forearm_knuckle_angle_deg": 9.766217701729017,
+      "sole_clearance_mm": 2.957575298845768,
+      "muzzle_elevation_deg": 0.00014642227152517154
+    },
+    {
+      "frame": 14.5,
+      "grip_error_mm": 0.002661599345417751,
+      "forearm_knuckle_angle_deg": 9.75491715374723,
+      "sole_clearance_mm": 2.9573978818953037,
+      "muzzle_elevation_deg": 0.00019978312441614162
+    },
+    {
+      "frame": 14.75,
+      "grip_error_mm": 0.0025252962308305333,
+      "forearm_knuckle_angle_deg": 9.74366356331599,
+      "sole_clearance_mm": 2.9573487546294928,
+      "muzzle_elevation_deg": 0.00015239867402140104
+    },
+    {
+      "frame": 15.0,
+      "grip_error_mm": 0.0008205115734300735,
+      "forearm_knuckle_angle_deg": 9.732336548351169,
+      "sole_clearance_mm": 2.9572775084525347,
+      "muzzle_elevation_deg": -1.1525944224396595e-05
+    },
+    {
+      "frame": 15.25,
+      "grip_error_mm": 0.0006314998895054189,
+      "forearm_knuckle_angle_deg": 9.711607777993827,
+      "sole_clearance_mm": 2.957236297428608,
+      "muzzle_elevation_deg": -2.9882085761025785e-06
+    },
+    {
+      "frame": 15.5,
+      "grip_error_mm": 0.0005456755585551427,
+      "forearm_knuckle_angle_deg": 9.691077936896061,
+      "sole_clearance_mm": 2.9571687765419483,
+      "muzzle_elevation_deg": 3.841982222354174e-06
+    },
+    {
+      "frame": 15.75,
+      "grip_error_mm": 0.0004225208425151654,
+      "forearm_knuckle_angle_deg": 9.67068811467628,
+      "sole_clearance_mm": 2.9571834448724985,
+      "muzzle_elevation_deg": 4.695755461494771e-06
+    },
+    {
+      "frame": 16.0,
+      "grip_error_mm": 0.0008554875906948639,
+      "forearm_knuckle_angle_deg": 9.650540764172035,
+      "sole_clearance_mm": 2.957184376195073,
+      "muzzle_elevation_deg": -4.2688692490354677e-07
+    },
+    {
+      "frame": 16.25,
+      "grip_error_mm": 0.0023215224855125485,
+      "forearm_knuckle_angle_deg": 9.636923074514321,
+      "sole_clearance_mm": 2.957110336050391,
+      "muzzle_elevation_deg": 0.00016008259775503804
+    },
+    {
+      "frame": 16.5,
+      "grip_error_mm": 0.0028557794547708817,
+      "forearm_knuckle_angle_deg": 9.623326729197766,
+      "sole_clearance_mm": 2.9569911267608404,
+      "muzzle_elevation_deg": 0.00021429718520964968
+    },
+    {
+      "frame": 16.75,
+      "grip_error_mm": 0.0022948272037360386,
+      "forearm_knuckle_angle_deg": 9.60969111029348,
+      "sole_clearance_mm": 2.9567671436816454,
+      "muzzle_elevation_deg": 0.000150691061591132
+    },
+    {
+      "frame": 17.0,
+      "grip_error_mm": 0.000836192837154758,
+      "forearm_knuckle_angle_deg": 9.596077689504,
+      "sole_clearance_mm": 2.956619994714856,
+      "muzzle_elevation_deg": -1.750236463348994e-05
+    },
+    {
+      "frame": 17.25,
+      "grip_error_mm": 0.0011547198156153782,
+      "forearm_knuckle_angle_deg": 9.581808570554196,
+      "sole_clearance_mm": 2.956612776964903,
+      "muzzle_elevation_deg": -1.0672173020810982e-05
+    },
+    {
+      "frame": 17.5,
+      "grip_error_mm": 0.0008683682849605957,
+      "forearm_knuckle_angle_deg": 9.567559088398257,
+      "sole_clearance_mm": 2.956772731617093,
+      "muzzle_elevation_deg": -1.9636798749119035e-05
+    },
+    {
+      "frame": 17.75,
+      "grip_error_mm": 0.0009353372351214418,
+      "forearm_knuckle_angle_deg": 9.553289115674808,
+      "sole_clearance_mm": 2.9566653966903687,
+      "muzzle_elevation_deg": -1.1952835118632393e-05
+    },
+    {
+      "frame": 18.0,
+      "grip_error_mm": 0.0007963412532739274,
+      "forearm_knuckle_angle_deg": 9.539019142951359,
+      "sole_clearance_mm": 2.956675175577402,
+      "muzzle_elevation_deg": -2.4332563574167128e-05
+    },
+    {
+      "frame": 18.25,
+      "grip_error_mm": 0.002214615369219696,
+      "forearm_knuckle_angle_deg": 9.52454170323187,
+      "sole_clearance_mm": 2.956639552488923,
+      "muzzle_elevation_deg": 0.0001468491322931948
+    },
+    {
+      "frame": 18.5,
+      "grip_error_mm": 0.002632280740476897,
+      "forearm_knuckle_angle_deg": 9.51004206539758,
+      "sole_clearance_mm": 2.9566670265048742,
+      "muzzle_elevation_deg": 0.00019850237275389267
+    },
+    {
+      "frame": 18.75,
+      "grip_error_mm": 0.0022948272037360386,
+      "forearm_knuckle_angle_deg": 9.495541573789643,
+      "sole_clearance_mm": 2.9565967116504908,
+      "muzzle_elevation_deg": 0.0001579481766669528
+    },
+    {
+      "frame": 19.0,
+      "grip_error_mm": 0.0008355287175700776,
+      "forearm_knuckle_angle_deg": 9.48108120954308,
+      "sole_clearance_mm": 2.95649217069149,
+      "muzzle_elevation_deg": -3.841981815243174e-06
+    },
+    {
+      "frame": 19.25,
+      "grip_error_mm": 0.0007953647461582731,
+      "forearm_knuckle_angle_deg": 9.466682316999046,
+      "sole_clearance_mm": 2.9564779680222273,
+      "muzzle_elevation_deg": -5.1226430988425675e-06
+    },
+    {
+      "frame": 19.5,
+      "grip_error_mm": 0.0009965969686034897,
+      "forearm_knuckle_angle_deg": 9.452281716907722,
+      "sole_clearance_mm": 2.9564523566514254,
+      "muzzle_elevation_deg": 1.280660469377391e-06
+    },
+    {
+      "frame": 19.75,
+      "grip_error_mm": 0.0009064022496787041,
+      "forearm_knuckle_angle_deg": 9.437922097951416,
+      "sole_clearance_mm": 2.956304043531418,
+      "muzzle_elevation_deg": 1.3233491516899823e-05
+    },
+    {
+      "frame": 20.0,
+      "grip_error_mm": 0.0008960542904360836,
+      "forearm_knuckle_angle_deg": 9.423520644086443,
+      "sole_clearance_mm": 2.956326162442565,
+      "muzzle_elevation_deg": 1.536792400408488e-05
+    },
+    {
+      "frame": 20.25,
+      "grip_error_mm": 0.00213018861752849,
+      "forearm_knuckle_angle_deg": 9.409598157237019,
+      "sole_clearance_mm": 2.9563024137169123,
+      "muzzle_elevation_deg": 0.00017630425795123235
+    },
+    {
+      "frame": 20.5,
+      "grip_error_mm": 0.00280980746185827,
+      "forearm_knuckle_angle_deg": 9.395655179820084,
+      "sole_clearance_mm": 2.9562754053622484,
+      "muzzle_elevation_deg": 0.00023564160453141606
+    },
+    {
+      "frame": 20.75,
+      "grip_error_mm": 0.002508578511464274,
+      "forearm_knuckle_angle_deg": 9.381713056176796,
+      "sole_clearance_mm": 2.956152005121112,
+      "muzzle_elevation_deg": 0.00016648588707439903
+    },
+    {
+      "frame": 21.0,
+      "grip_error_mm": 0.0010413769012484638,
+      "forearm_knuckle_angle_deg": 9.367770932533507,
+      "sole_clearance_mm": 2.9561724942177534,
+      "muzzle_elevation_deg": -2.5613217529767807e-06
+    },
+    {
+      "frame": 21.25,
+      "grip_error_mm": 0.002591602826393803,
+      "forearm_knuckle_angle_deg": 9.354585252340797,
+      "sole_clearance_mm": 2.9561315160244703,
+      "muzzle_elevation_deg": 0.00016477837886454464
+    },
+    {
+      "frame": 21.5,
+      "grip_error_mm": 0.0030866992002344783,
+      "forearm_knuckle_angle_deg": 9.341423477810183,
+      "sole_clearance_mm": 2.956165509298444,
+      "muzzle_elevation_deg": 0.00021173594243618907
+    },
+    {
+      "frame": 21.75,
+      "grip_error_mm": 0.0025960542846182066,
+      "forearm_knuckle_angle_deg": 9.328243774032996,
+      "sole_clearance_mm": 2.956016730517149,
+      "muzzle_elevation_deg": 0.0001553868427006365
+    },
+    {
+      "frame": 22.0,
+      "grip_error_mm": 0.001107909100976056,
+      "forearm_knuckle_angle_deg": 9.31506663157675,
+      "sole_clearance_mm": 2.955843737348914,
+      "muzzle_elevation_deg": 0.0
+    },
+    {
+      "frame": 22.25,
+      "grip_error_mm": 0.0010062422165950616,
+      "forearm_knuckle_angle_deg": 9.302968659009364,
+      "sole_clearance_mm": 2.9558020606637,
+      "muzzle_elevation_deg": -1.0672173020810982e-05
+    },
+    {
+      "frame": 22.5,
+      "grip_error_mm": 0.0012521409486857486,
+      "forearm_knuckle_angle_deg": 9.29087751663115,
+      "sole_clearance_mm": 2.9556700456887484,
+      "muzzle_elevation_deg": -4.695756682827768e-06
+    },
+    {
+      "frame": 22.75,
+      "grip_error_mm": 0.0011454525614367492,
+      "forearm_knuckle_angle_deg": 9.278854676144634,
+      "sole_clearance_mm": 2.955653514713049,
+      "muzzle_elevation_deg": -7.257077621582564e-06
+    },
+    {
+      "frame": 23.0,
+      "grip_error_mm": 0.0010478599960654475,
+      "forearm_knuckle_angle_deg": 9.266731944141508,
+      "sole_clearance_mm": 2.9556714426726103,
+      "muzzle_elevation_deg": -1.4514156871609241e-05
+    },
+    {
+      "frame": 23.25,
+      "grip_error_mm": 0.0022864422534485617,
+      "forearm_knuckle_angle_deg": 9.255909509401624,
+      "sole_clearance_mm": 2.9556053187698126,
+      "muzzle_elevation_deg": 0.00015581372952376386
+    },
+    {
+      "frame": 23.5,
+      "grip_error_mm": 0.0028445219991183298,
+      "forearm_knuckle_angle_deg": 9.24515964542167,
+      "sole_clearance_mm": 2.9555340725928545,
+      "muzzle_elevation_deg": 0.00021813924478312108
+    },
+    {
+      "frame": 23.75,
+      "grip_error_mm": 0.0023123222281063584,
+      "forearm_knuckle_angle_deg": 9.234312451246042,
+      "sole_clearance_mm": 2.9553748164325953,
+      "muzzle_elevation_deg": 0.00018228073861278267
+    },
+    {
+      "frame": 24.0,
+      "grip_error_mm": 0.0009138433996714332,
+      "forearm_knuckle_angle_deg": 9.223516483489192,
+      "sole_clearance_mm": 2.955322662368417,
+      "muzzle_elevation_deg": 2.4332555431947143e-05
+    },
+    {
+      "frame": 24.25,
+      "grip_error_mm": 0.0008221336736758782,
+      "forearm_knuckle_angle_deg": 9.21403020450569,
+      "sole_clearance_mm": 2.955298215150833,
+      "muzzle_elevation_deg": 2.3905665351933318e-05
+    },
+    {
+      "frame": 24.5,
+      "grip_error_mm": 0.001052827938357335,
+      "forearm_knuckle_angle_deg": 9.204577222694393,
+      "sole_clearance_mm": 2.955232324078679,
+      "muzzle_elevation_deg": 1.1952834304410395e-05
+    },
+    {
+      "frame": 24.75,
+      "grip_error_mm": 0.0010699822348961972,
+      "forearm_knuckle_angle_deg": 9.19509350503183,
+      "sole_clearance_mm": 2.95521835424006,
+      "muzzle_elevation_deg": 7.257077621582564e-06
+    },
+    {
+      "frame": 25.0,
+      "grip_error_mm": 0.0009816687757969263,
+      "forearm_knuckle_angle_deg": 9.185642230767824,
+      "sole_clearance_mm": 2.955225106328726,
+      "muzzle_elevation_deg": 1.23797219417582e-05
+    },
+    {
+      "frame": 25.25,
+      "grip_error_mm": 0.0025950704851258424,
+      "forearm_knuckle_angle_deg": 9.177487838672475,
+      "sole_clearance_mm": 2.9550639875233173,
+      "muzzle_elevation_deg": 0.00016435150506896904
+    },
+    {
+      "frame": 25.5,
+      "grip_error_mm": 0.00301431007587678,
+      "forearm_knuckle_angle_deg": 9.16936930507027,
+      "sole_clearance_mm": 2.9550814498215914,
+      "muzzle_elevation_deg": 0.0002198468181307407
+    },
+    {
+      "frame": 25.75,
+      "grip_error_mm": 0.002309103093858041,
+      "forearm_knuckle_angle_deg": 9.161243087505246,
+      "sole_clearance_mm": 2.955055372789502,
+      "muzzle_elevation_deg": 0.00017416988897335327
+    },
+    {
+      "frame": 26.0,
+      "grip_error_mm": 0.0011573128604261637,
+      "forearm_knuckle_angle_deg": 9.15313138409221,
+      "sole_clearance_mm": 2.955013230443001,
+      "muzzle_elevation_deg": 3.415095236384176e-05
+    },
+    {
+      "frame": 26.25,
+      "grip_error_mm": 0.0010841042818235665,
+      "forearm_knuckle_angle_deg": 9.146602577019324,
+      "sole_clearance_mm": 2.9550348836928606,
+      "muzzle_elevation_deg": 1.4514156871609241e-05
+    },
+    {
+      "frame": 26.5,
+      "grip_error_mm": 0.0009844921028112727,
+      "forearm_knuckle_angle_deg": 9.140025958622248,
+      "sole_clearance_mm": 2.9548458252102137,
+      "muzzle_elevation_deg": 4.26886985970197e-06
+    },
+    {
+      "frame": 26.75,
+      "grip_error_mm": 0.0010018191524727113,
+      "forearm_knuckle_angle_deg": 9.133466415698097,
+      "sole_clearance_mm": 2.955060727894306,
+      "muzzle_elevation_deg": -2.9882085761025785e-06
+    },
+    {
+      "frame": 27.0,
+      "grip_error_mm": 0.0008571730266970191,
+      "forearm_knuckle_angle_deg": 9.126923948246871,
+      "sole_clearance_mm": 2.9549184683710337,
+      "muzzle_elevation_deg": -8.537736462515971e-06
+    },
+    {
+      "frame": 27.25,
+      "grip_error_mm": 0.000865807476421234,
+      "forearm_knuckle_angle_deg": 9.122142815827862,
+      "sole_clearance_mm": 2.9547745790332556,
+      "muzzle_elevation_deg": -9.818397746115376e-06
+    },
+    {
+      "frame": 27.5,
+      "grip_error_mm": 0.0010532496599598106,
+      "forearm_knuckle_angle_deg": 9.117338631520404,
+      "sole_clearance_mm": 2.954805312678218,
+      "muzzle_elevation_deg": -2.9882085761025785e-06
+    },
+    {
+      "frame": 27.75,
+      "grip_error_mm": 0.0009745177141870531,
+      "forearm_knuckle_angle_deg": 9.112573720800674,
+      "sole_clearance_mm": 2.9547485020011663,
+      "muzzle_elevation_deg": 1.6221702535668494e-05
+    },
+    {
+      "frame": 28.0,
+      "grip_error_mm": 0.0011561611140531792,
+      "forearm_knuckle_angle_deg": 9.107785758192495,
+      "sole_clearance_mm": 2.9547275472432375,
+      "muzzle_elevation_deg": 1.0672174649254977e-05
+    },
+    {
+      "frame": 28.25,
+      "grip_error_mm": 0.0025178994340162783,
+      "forearm_knuckle_angle_deg": 9.1049375693086,
+      "sole_clearance_mm": 2.954634414985776,
+      "muzzle_elevation_deg": 0.0001707547553056755
+    },
+    {
+      "frame": 28.5,
+      "grip_error_mm": 0.002871287888084629,
+      "forearm_knuckle_angle_deg": 9.102066328536257,
+      "sole_clearance_mm": 2.9546460565179586,
+      "muzzle_elevation_deg": 0.00021643164538039773
+    },
+    {
+      "frame": 28.75,
+      "grip_error_mm": 0.002406618265297701,
+      "forearm_knuckle_angle_deg": 9.099195087763912,
+      "sole_clearance_mm": 2.9545203279703856,
+      "muzzle_elevation_deg": 0.00016221700581557153
+    },
+    {
+      "frame": 29.0,
+      "grip_error_mm": 0.0009176018427813442,
+      "forearm_knuckle_angle_deg": 9.096344337559078,
+      "sole_clearance_mm": 2.954435344785452,
+      "muzzle_elevation_deg": -8.537736462515971e-06
+    },
+    {
+      "frame": 29.25,
+      "grip_error_mm": 0.0009277094850703108,
+      "forearm_knuckle_angle_deg": 9.0955878941085,
+      "sole_clearance_mm": 2.9542935509234667,
+      "muzzle_elevation_deg": -6.403303161108966e-06
+    },
+    {
+      "frame": 29.5,
+      "grip_error_mm": 0.0008554875906948639,
+      "forearm_knuckle_angle_deg": 9.094788761975607,
+      "sole_clearance_mm": 2.9543273113667965,
+      "muzzle_elevation_deg": 1.7075472925031882e-06
+    },
+    {
+      "frame": 29.75,
+      "grip_error_mm": 0.0009009967123169288,
+      "forearm_knuckle_angle_deg": 9.094032318525029,
+      "sole_clearance_mm": 2.9542721305042505,
+      "muzzle_elevation_deg": 4.2688686383689725e-06
+    },
+    {
+      "frame": 30.0,
+      "grip_error_mm": 0.000809065816432132,
+      "forearm_knuckle_angle_deg": 9.093254530733294,
+      "sole_clearance_mm": 2.9542190451174974,
+      "muzzle_elevation_deg": 5.976416337983166e-06
+    },
+    {
+      "frame": 30.25,
+      "grip_error_mm": 0.0008880892053694332,
+      "forearm_knuckle_angle_deg": 9.094745219519648,
+      "sole_clearance_mm": 2.95410961471498,
+      "muzzle_elevation_deg": 2.9882091867690772e-06
+    },
+    {
+      "frame": 30.5,
+      "grip_error_mm": 0.0009377081824870273,
+      "forearm_knuckle_angle_deg": 9.096322139444275,
+      "sole_clearance_mm": 2.9541068207472563,
+      "muzzle_elevation_deg": 8.537738090959968e-06
+    },
+    {
+      "frame": 30.75,
+      "grip_error_mm": 0.0007852501944455741,
+      "forearm_knuckle_angle_deg": 9.09781282823063,
+      "sole_clearance_mm": 2.9539566449820995,
+      "muzzle_elevation_deg": -2.1344349298509833e-06
+    },
+    {
+      "frame": 31.0,
+      "grip_error_mm": 0.0007964806565578441,
+      "forearm_knuckle_angle_deg": 9.099324861358141,
+      "sole_clearance_mm": 2.9539103116840124,
+      "muzzle_elevation_deg": 1.1952834304410395e-05
+    },
+    {
+      "frame": 31.25,
+      "grip_error_mm": 0.0022288570941152164,
+      "forearm_knuckle_angle_deg": 9.103405045613579,
+      "sole_clearance_mm": 2.953876318410039,
+      "muzzle_elevation_deg": 0.00016264393172135498
+    },
+    {
+      "frame": 31.5,
+      "grip_error_mm": 0.0028148605084701477,
+      "forearm_knuckle_angle_deg": 9.107375946842295,
+      "sole_clearance_mm": 2.9537715446203947,
+      "muzzle_elevation_deg": 0.0002194199052525078
+    },
+    {
+      "frame": 31.75,
+      "grip_error_mm": 0.002558360572588459,
+      "forearm_knuckle_angle_deg": 9.11138782920603,
+      "sole_clearance_mm": 2.9539298694580793,
+      "muzzle_elevation_deg": 0.00017459677579648105
+    },
+    {
+      "frame": 32.0,
+      "grip_error_mm": 0.0010816436674570742,
+      "forearm_knuckle_angle_deg": 9.115398004022474,
+      "sole_clearance_mm": 2.9539196249097586,
+      "muzzle_elevation_deg": -4.268869045479971e-06
+    },
+    {
+      "frame": 32.25,
+      "grip_error_mm": 0.0012291425840438176,
+      "forearm_knuckle_angle_deg": 9.121798745048423,
+      "sole_clearance_mm": 2.9539245143532753,
+      "muzzle_elevation_deg": 5.976416337983166e-06
+    },
+    {
+      "frame": 32.5,
+      "grip_error_mm": 0.0008242915085517962,
+      "forearm_knuckle_angle_deg": 9.128129476635378,
+      "sole_clearance_mm": 2.953865608200431,
+      "muzzle_elevation_deg": -2.9882085761025785e-06
+    },
+    {
+      "frame": 32.75,
+      "grip_error_mm": 0.001130918619692938,
+      "forearm_knuckle_angle_deg": 9.134520826151217,
+      "sole_clearance_mm": 2.9537852816283703,
+      "muzzle_elevation_deg": 4.2688697579242163e-07
+    },
+    {
+      "frame": 33.0,
+      "grip_error_mm": 0.0008865877855207632,
+      "forearm_knuckle_angle_deg": 9.14084302000171,
+      "sole_clearance_mm": 2.953876318410039,
+      "muzzle_elevation_deg": -8.537738498070935e-07
+    },
+    {
+      "frame": 33.25,
+      "grip_error_mm": 0.002497889789080651,
+      "forearm_knuckle_angle_deg": 9.149459303639683,
+      "sole_clearance_mm": 2.953697271645069,
+      "muzzle_elevation_deg": 0.00016520526568767222
+    },
+    {
+      "frame": 33.5,
+      "grip_error_mm": 0.0029437997284146424,
+      "forearm_knuckle_angle_deg": 9.158067903314837,
+      "sole_clearance_mm": 2.9535717759281397,
+      "muzzle_elevation_deg": 0.00023051891054365618
+    },
+    {
+      "frame": 33.75,
+      "grip_error_mm": 0.002511365158293511,
+      "forearm_knuckle_angle_deg": 9.166646620912372,
+      "sole_clearance_mm": 2.9535019267350435,
+      "muzzle_elevation_deg": 0.00016691272178731873
+    },
+    {
+      "frame": 34.0,
+      "grip_error_mm": 0.0012856516009642476,
+      "forearm_knuckle_angle_deg": 9.175196310205937,
+      "sole_clearance_mm": 2.95364954136312,
+      "muzzle_elevation_deg": 1.9636793863787044e-05
+    },
+    {
+      "frame": 34.25,
+      "grip_error_mm": 0.0010761898806850784,
+      "forearm_knuckle_angle_deg": 9.185514164720887,
+      "sole_clearance_mm": 2.9536108914762735,
+      "muzzle_elevation_deg": 1.8783021845979398e-05
+    },
+    {
+      "frame": 34.5,
+      "grip_error_mm": 0.0010306606570357432,
+      "forearm_knuckle_angle_deg": 9.19582006640479,
+      "sole_clearance_mm": 2.953446513041854,
+      "muzzle_elevation_deg": 1.536792726097287e-05
+    },
+    {
+      "frame": 34.75,
+      "grip_error_mm": 0.0009758838611860837,
+      "forearm_knuckle_angle_deg": 9.206114015257645,
+      "sole_clearance_mm": 2.9535207860171795,
+      "muzzle_elevation_deg": 1.579481571254268e-05
+    },
+    {
+      "frame": 35.0,
+      "grip_error_mm": 0.0010379597405951021,
+      "forearm_knuckle_angle_deg": 9.216440407509058,
+      "sole_clearance_mm": 2.9535559434443712,
+      "muzzle_elevation_deg": 1.835613502285358e-05
+    },
+    {
+      "frame": 35.25,
+      "grip_error_mm": 0.0024359638794564536,
+      "forearm_knuckle_angle_deg": 9.22818150269231,
+      "sole_clearance_mm": 2.9534153137356043,
+      "muzzle_elevation_deg": 0.0001707547553056755
+    },
+    {
+      "frame": 35.5,
+      "grip_error_mm": 0.002716306348159917,
+      "forearm_knuckle_angle_deg": 9.239908083723575,
+      "sole_clearance_mm": 2.95338318310678,
+      "muzzle_elevation_deg": 0.0002275307288368557
+    },
+    {
+      "frame": 35.75,
+      "grip_error_mm": 0.002482061152277476,
+      "forearm_knuckle_angle_deg": 9.251597952488053,
+      "sole_clearance_mm": 2.9534395281225443,
+      "muzzle_elevation_deg": 0.00017075476833322748
+    },
+    {
+      "frame": 36.0,
+      "grip_error_mm": 0.0008460920790778631,
+      "forearm_knuckle_angle_deg": 9.26335868446517,
+      "sole_clearance_mm": 2.95341950468719,
+      "muzzle_elevation_deg": 6.830192426900762e-06
+    },
+    {
+      "frame": 36.25,
+      "grip_error_mm": 0.0009508762439217458,
+      "forearm_knuckle_angle_deg": 9.276227614635118,
+      "sole_clearance_mm": 2.953297035768628,
+      "muzzle_elevation_deg": 1.0245287011907175e-05
+    },
+    {
+      "frame": 36.5,
+      "grip_error_mm": 0.0009117757404314491,
+      "forearm_knuckle_angle_deg": 9.28912130424081,
+      "sole_clearance_mm": 2.953308677300811,
+      "muzzle_elevation_deg": 4.268870266812969e-06
+    },
+    {
+      "frame": 36.75,
+      "grip_error_mm": 0.0008178009232289936,
+      "forearm_knuckle_angle_deg": 9.301955229691265,
+      "sole_clearance_mm": 2.953142436221242,
+      "muzzle_elevation_deg": 7.2570792500265615e-06
+    },
+    {
+      "frame": 37.0,
+      "grip_error_mm": 0.0008601468616522438,
+      "forearm_knuckle_angle_deg": 9.31483440514497,
+      "sole_clearance_mm": 2.9532569888979197,
+      "muzzle_elevation_deg": 1.2806611207550001e-05
+    },
+    {
+      "frame": 37.25,
+      "grip_error_mm": 0.002030935887980559,
+      "forearm_knuckle_angle_deg": 9.328496491032288,
+      "sole_clearance_mm": 2.95322322845459,
+      "muzzle_elevation_deg": 0.00017673120991212006
+    },
+    {
+      "frame": 37.5,
+      "grip_error_mm": 0.0025960542846182066,
+      "forearm_knuckle_angle_deg": 9.342160284466898,
+      "sole_clearance_mm": 2.953090514987707,
+      "muzzle_elevation_deg": 0.00021387035049672882
+    },
+    {
+      "frame": 37.75,
+      "grip_error_mm": 0.001988509573651824,
+      "forearm_knuckle_angle_deg": 9.355803587333998,
+      "sole_clearance_mm": 2.95311682485044,
+      "muzzle_elevation_deg": 0.00015752127681627345
+    },
+    {
+      "frame": 38.0,
+      "grip_error_mm": 0.0007058810759977705,
+      "forearm_knuckle_angle_deg": 9.369490432657058,
+      "sole_clearance_mm": 2.9531063474714756,
+      "muzzle_elevation_deg": 1.8783025102867392e-05
+    },
+    {
+      "frame": 38.25,
+      "grip_error_mm": 0.0020554962278032758,
+      "forearm_knuckle_angle_deg": 9.383723693113717,
+      "sole_clearance_mm": 2.9529845770448446,
+      "muzzle_elevation_deg": 0.00016179014504754798
+    },
+    {
+      "frame": 38.5,
+      "grip_error_mm": 0.0025438687006084084,
+      "forearm_knuckle_angle_deg": 9.397934755455577,
+      "sole_clearance_mm": 2.9529813174158335,
+      "muzzle_elevation_deg": 0.0002104552038014911
+    },
+    {
+      "frame": 38.75,
+      "grip_error_mm": 0.002191028151001072,
+      "forearm_knuckle_angle_deg": 9.412103982888768,
+      "sole_clearance_mm": 2.95287211984396,
+      "muzzle_elevation_deg": 0.000162643918693803
+    },
+    {
+      "frame": 39.0,
+      "grip_error_mm": 0.0006570043469979942,
+      "forearm_knuckle_angle_deg": 9.426356880139291,
+      "sole_clearance_mm": 2.952897498384118,
+      "muzzle_elevation_deg": 7.683963630486366e-06
+    },
+    {
+      "frame": 39.25,
+      "grip_error_mm": 0.0008053522775692737,
+      "forearm_knuckle_angle_deg": 9.440754065136032,
+      "sole_clearance_mm": 2.9527647849172354,
+      "muzzle_elevation_deg": 7.2570768073605664e-06
+    },
+    {
+      "frame": 39.5,
+      "grip_error_mm": 0.0007784341506128894,
+      "forearm_knuckle_angle_deg": 9.455151250132772,
+      "sole_clearance_mm": 2.952841153368354,
+      "muzzle_elevation_deg": 2.9882085761025785e-06
+    },
+    {
+      "frame": 39.75,
+      "grip_error_mm": 0.0009867449480976643,
+      "forearm_knuckle_angle_deg": 9.469546727582221,
+      "sole_clearance_mm": 2.9528588484972715,
+      "muzzle_elevation_deg": 8.11085371050016e-06
+    },
+    {
+      "frame": 40.0,
+      "grip_error_mm": 0.0010687363789702122,
+      "forearm_knuckle_angle_deg": 9.483900370123003,
+      "sole_clearance_mm": 2.952843016013503,
+      "muzzle_elevation_deg": 1.366038485380162e-05
+    },
+    {
+      "frame": 40.25,
+      "grip_error_mm": 0.002565121396297542,
+      "forearm_knuckle_angle_deg": 9.498232668322627,
+      "sole_clearance_mm": 2.952791327610612,
+      "muzzle_elevation_deg": 0.0001707547943883314
+    },
+    {
+      "frame": 40.5,
+      "grip_error_mm": 0.0027555466445002104,
+      "forearm_knuckle_angle_deg": 9.512583749542472,
+      "sole_clearance_mm": 2.9527917932718992,
+      "muzzle_elevation_deg": 0.0002066133266137493
+    },
+    {
+      "frame": 40.75,
+      "grip_error_mm": 0.0023037118097351443,
+      "forearm_knuckle_angle_deg": 9.526893849627294,
+      "sole_clearance_mm": 2.9527121651917696,
+      "muzzle_elevation_deg": 0.00016563212645569583
+    },
+    {
+      "frame": 41.0,
+      "grip_error_mm": 0.0008592428710066376,
+      "forearm_knuckle_angle_deg": 9.54120309593847,
+      "sole_clearance_mm": 2.952677473425865,
+      "muzzle_elevation_deg": 3.4150953992283762e-06
+    },
+    {
+      "frame": 41.25,
+      "grip_error_mm": 0.0009142077952729444,
+      "forearm_knuckle_angle_deg": 9.555140950713527,
+      "sole_clearance_mm": 2.9525724668055773,
+      "muzzle_elevation_deg": -6.830190798456764e-06
+    },
+    {
+      "frame": 41.5,
+      "grip_error_mm": 0.0009870824314164636,
+      "forearm_knuckle_angle_deg": 9.569079659262231,
+      "sole_clearance_mm": 2.9527484867721796,
+      "muzzle_elevation_deg": -1.7075476181920123e-05
+    },
+    {
+      "frame": 41.75,
+      "grip_error_mm": 0.0010734008826882842,
+      "forearm_knuckle_angle_deg": 9.58299873101707,
+      "sole_clearance_mm": 2.952667461708188,
+      "muzzle_elevation_deg": -5.122643505953567e-06
+    },
+    {
+      "frame": 42.0,
+      "grip_error_mm": 0.0011832122523251366,
+      "forearm_knuckle_angle_deg": 9.596896458430754,
+      "sole_clearance_mm": 2.9528607111424208,
+      "muzzle_elevation_deg": -2.262500976788781e-05
+    },
+    {
+      "frame": 42.25,
+      "grip_error_mm": 0.0027651994530591057,
+      "forearm_knuckle_angle_deg": 9.610120558437545,
+      "sole_clearance_mm": 2.952795984223485,
+      "muzzle_elevation_deg": 0.00016221704489822745
+    },
+    {
+      "frame": 42.5,
+      "grip_error_mm": 0.0030789203169397485,
+      "forearm_knuckle_angle_deg": 9.623367710332785,
+      "sole_clearance_mm": 2.9528455771505833,
+      "muzzle_elevation_deg": 0.00023137278841033052
+    },
+    {
+      "frame": 42.75,
+      "grip_error_mm": 0.0025963963883667593,
+      "forearm_knuckle_angle_deg": 9.636616569775317,
+      "sole_clearance_mm": 2.9527256693691015,
+      "muzzle_elevation_deg": 0.0001874034065454228
+    },
+    {
+      "frame": 43.0,
+      "grip_error_mm": 0.0008481889647697036,
+      "forearm_knuckle_angle_deg": 9.649848353744925,
+      "sole_clearance_mm": 2.9528192672878504,
+      "muzzle_elevation_deg": 3.116275762951267e-05
+    },
+    {
+      "frame": 43.25,
+      "grip_error_mm": 0.0006705522537231445,
+      "forearm_knuckle_angle_deg": 9.669509053270806,
+      "sole_clearance_mm": 2.952777124941349,
+      "muzzle_elevation_deg": 3.500473903764549e-05
+    },
+    {
+      "frame": 43.5,
+      "grip_error_mm": 0.0005773118325415408,
+      "forearm_knuckle_angle_deg": 9.689353314130633,
+      "sole_clearance_mm": 2.952735448256135,
+      "muzzle_elevation_deg": 1.6221707421000484e-05
+    },
+    {
+      "frame": 43.75,
+      "grip_error_mm": 0.0006670662547826585,
+      "forearm_knuckle_angle_deg": 9.70944090047964,
+      "sole_clearance_mm": 2.952597612515092,
+      "muzzle_elevation_deg": 2.5613217529767807e-06
+    },
+    {
+      "frame": 44.0,
+      "grip_error_mm": 0.0009924665573445984,
+      "forearm_knuckle_angle_deg": 9.72966935948028,
+      "sole_clearance_mm": 2.9525049459189177,
+      "muzzle_elevation_deg": -7.683967701596358e-06
+    },
+    {
+      "frame": 44.25,
+      "grip_error_mm": 0.0023502773531479224,
+      "forearm_knuckle_angle_deg": 9.740535336676123,
+      "sole_clearance_mm": 2.9525682758539915,
+      "muzzle_elevation_deg": 0.00016008263683769396
+    },
+    {
+      "frame": 44.5,
+      "grip_error_mm": 0.003008448128412588,
+      "forearm_knuckle_angle_deg": 9.751348379905899,
+      "sole_clearance_mm": 2.9524127449840307,
+      "muzzle_elevation_deg": 0.0002168586103688384
+    },
+    {
+      "frame": 44.75,
+      "grip_error_mm": 0.002637631809315144,
+      "forearm_knuckle_angle_deg": 9.762210942007158,
+      "sole_clearance_mm": 2.952524969354272,
+      "muzzle_elevation_deg": 0.00017288924153152196
+    },
+    {
+      "frame": 45.0,
+      "grip_error_mm": 0.0010474361044639333,
+      "forearm_knuckle_angle_deg": 9.773060697503723,
+      "sole_clearance_mm": 2.952393187209964,
+      "muzzle_elevation_deg": 1.2379723570202198e-05
+    },
+    {
+      "frame": 45.25,
+      "grip_error_mm": 0.001212775108180988,
+      "forearm_knuckle_angle_deg": 9.782311334960859,
+      "sole_clearance_mm": 2.9524821285158396,
+      "muzzle_elevation_deg": 2.049057239537068e-05
+    },
+    {
+      "frame": 45.5,
+      "grip_error_mm": 0.0008704115072792908,
+      "forearm_knuckle_angle_deg": 9.791532944114023,
+      "sole_clearance_mm": 2.9524181000888348,
+      "muzzle_elevation_deg": 1.2806606729328907e-06
+    },
+    {
+      "frame": 45.75,
+      "grip_error_mm": 0.0007754332918678336,
+      "forearm_knuckle_angle_deg": 9.800745161757078,
+      "sole_clearance_mm": 2.9524194970726967,
+      "muzzle_elevation_deg": -1.2806602658218914e-06
+    },
+    {
+      "frame": 46.0,
+      "grip_error_mm": 0.00048811254960772984,
+      "forearm_knuckle_angle_deg": 9.8100103133662,
+      "sole_clearance_mm": 2.9523061085492373,
+      "muzzle_elevation_deg": 2.988207354769581e-06
+    },
+    {
+      "frame": 46.25,
+      "grip_error_mm": 0.0005724839184373183,
+      "forearm_knuckle_angle_deg": 9.817263120491107,
+      "sole_clearance_mm": 2.9523019175976515,
+      "muzzle_elevation_deg": 2.988207354769581e-06
+    },
+    {
+      "frame": 46.5,
+      "grip_error_mm": 0.0009425499797385019,
+      "forearm_knuckle_angle_deg": 9.824591059696886,
+      "sole_clearance_mm": 2.9521240349859,
+      "muzzle_elevation_deg": 1.5794812455654685e-05
+    },
+    {
+      "frame": 46.75,
+      "grip_error_mm": 0.000874991312974882,
+      "forearm_knuckle_angle_deg": 9.831854112105548,
+      "sole_clearance_mm": 2.9521175157278776,
+      "muzzle_elevation_deg": 1.4087268420039434e-05
+    },
+    {
+      "frame": 47.0,
+      "grip_error_mm": 0.0009424321830774484,
+      "forearm_knuckle_angle_deg": 9.83915131546006,
+      "sole_clearance_mm": 2.9519459195435047,
+      "muzzle_elevation_deg": 1.024528375501918e-05
+    },
+    {
+      "frame": 47.25,
+      "grip_error_mm": 0.001009876660994138,
+      "forearm_knuckle_angle_deg": 9.844026362980156,
+      "sole_clearance_mm": 2.951895162463188,
+      "muzzle_elevation_deg": 1.6221702535668494e-05
+    },
+    {
+      "frame": 47.5,
+      "grip_error_mm": 0.0008488431792632409,
+      "forearm_knuckle_angle_deg": 9.84885872181794,
+      "sole_clearance_mm": 2.9519091323018074,
+      "muzzle_elevation_deg": 1.2379721127536203e-05
+    },
+    {
+      "frame": 47.75,
+      "grip_error_mm": 0.0008554875906948639,
+      "forearm_knuckle_angle_deg": 9.853689373108432,
+      "sole_clearance_mm": 2.951959190890193,
+      "muzzle_elevation_deg": 1.7075481067252113e-05
+    },
+    {
+      "frame": 48.0,
+      "grip_error_mm": 0.0008434636412909571,
+      "forearm_knuckle_angle_deg": 9.858557590439359,
+      "sole_clearance_mm": 2.9520825911313295,
+      "muzzle_elevation_deg": 1.4514158500053238e-05
+    },
+    {
+      "frame": 48.25,
+      "grip_error_mm": 0.0006939846886512647,
+      "forearm_knuckle_angle_deg": 9.860651897193613,
+      "sole_clearance_mm": 2.9519172813743353,
+      "muzzle_elevation_deg": 9.818402631447368e-06
+    },
+    {
+      "frame": 48.5,
+      "grip_error_mm": 0.000833000234328132,
+      "forearm_knuckle_angle_deg": 9.862785477535596,
+      "sole_clearance_mm": 2.951877001672983,
+      "muzzle_elevation_deg": 1.579482222631867e-05
+    },
+    {
+      "frame": 48.75,
+      "grip_error_mm": 0.0009253129182016864,
+      "forearm_knuckle_angle_deg": 9.864878076742558,
+      "sole_clearance_mm": 2.9517650101333857,
+      "muzzle_elevation_deg": 1.23797219417582e-05
+    },
+    {
+      "frame": 49.0,
+      "grip_error_mm": 0.000955999787589636,
+      "forearm_knuckle_angle_deg": 9.866951039155659,
+      "sole_clearance_mm": 2.95182135514915,
+      "muzzle_elevation_deg": 1.1952835118632393e-05
+    },
+    {
+      "frame": 49.25,
+      "grip_error_mm": 0.0010354966910536105,
+      "forearm_knuckle_angle_deg": 9.865875284361382,
+      "sole_clearance_mm": 2.9518325310200453,
+      "muzzle_elevation_deg": 8.537740533625931e-07
+    },
+    {
+      "frame": 49.5,
+      "grip_error_mm": 0.0008980345233273127,
+      "forearm_knuckle_angle_deg": 9.864758548432084,
+      "sole_clearance_mm": 2.951708199456334,
+      "muzzle_elevation_deg": -8.11085371050016e-06
+    },
+    {
+      "frame": 49.75,
+      "grip_error_mm": 0.0007598131170262075,
+      "forearm_knuckle_angle_deg": 9.86368193986416,
+      "sole_clearance_mm": 2.951738001778722,
+      "muzzle_elevation_deg": -5.122645134397564e-06
+    },
+    {
+      "frame": 50.0,
+      "grip_error_mm": 0.0010088867473489497,
+      "forearm_knuckle_angle_deg": 9.86256605770851,
+      "sole_clearance_mm": 2.951649060472846,
+      "muzzle_elevation_deg": -1.9636803634451025e-05
+    },
+    {
+      "frame": 50.25,
+      "grip_error_mm": 0.0009180856824367859,
+      "forearm_knuckle_angle_deg": 9.858597717800732,
+      "sole_clearance_mm": 2.9516581408679485,
+      "muzzle_elevation_deg": -2.6893886141366165e-05
+    },
+    {
+      "frame": 50.5,
+      "grip_error_mm": 0.0007755764531894389,
+      "forearm_knuckle_angle_deg": 9.85466694393339,
+      "sole_clearance_mm": 2.951532179489732,
+      "muzzle_elevation_deg": -2.0917464103828495e-05
+    },
+    {
+      "frame": 50.75,
+      "grip_error_mm": 0.0010049173414759258,
+      "forearm_knuckle_angle_deg": 9.850675552137163,
+      "sole_clearance_mm": 2.9513952750712633,
+      "muzzle_elevation_deg": -5.549530736190364e-06
+    },
+    {
+      "frame": 51.0,
+      "grip_error_mm": 0.000879673489519682,
+      "forearm_knuckle_angle_deg": 9.846742216948883,
+      "sole_clearance_mm": 2.9515941124409437,
+      "muzzle_elevation_deg": -3.8419838507981705e-06
+    },
+    {
+      "frame": 51.25,
+      "grip_error_mm": 0.0009035806617614944,
+      "forearm_knuckle_angle_deg": 9.840250122142786,
+      "sole_clearance_mm": 2.951453482732177,
+      "muzzle_elevation_deg": 0.0
+    },
+    {
+      "frame": 51.5,
+      "grip_error_mm": 0.0009011199255431207,
+      "forearm_knuckle_angle_deg": 9.833693994313219,
+      "sole_clearance_mm": 2.951330780982971,
+      "muzzle_elevation_deg": 3.4150953992283762e-06
+    },
+    {
+      "frame": 51.75,
+      "grip_error_mm": 0.0008800520336767078,
+      "forearm_knuckle_angle_deg": 9.827192507997013,
+      "sole_clearance_mm": 2.951222049072385,
+      "muzzle_elevation_deg": 0.0
+    },
+    {
+      "frame": 52.0,
+      "grip_error_mm": 0.0009277094850703108,
+      "forearm_knuckle_angle_deg": 9.820708097153732,
+      "sole_clearance_mm": 2.951316112652421,
+      "muzzle_elevation_deg": 1.7075468853921886e-06
+    },
+    {
+      "frame": 52.25,
+      "grip_error_mm": 0.0009405454300677478,
+      "forearm_knuckle_angle_deg": 9.812034610681463,
+      "sole_clearance_mm": 2.951086075976491,
+      "muzzle_elevation_deg": 9.391509294545576e-06
+    },
+    {
+      "frame": 52.5,
+      "grip_error_mm": 0.0009694920384653282,
+      "forearm_knuckle_angle_deg": 9.80337307704024,
+      "sole_clearance_mm": 2.9511005114763975,
+      "muzzle_elevation_deg": 3.415094992117377e-06
+    },
+    {
+      "frame": 52.75,
+      "grip_error_mm": 0.0010482837162590956,
+      "forearm_knuckle_angle_deg": 9.794664585848475,
+      "sole_clearance_mm": 2.9511691965162754,
+      "muzzle_elevation_deg": 1.0245287011907175e-05
+    },
+    {
+      "frame": 53.0,
+      "grip_error_mm": 0.0010679050008755276,
+      "forearm_knuckle_angle_deg": 9.785988538055266,
+      "sole_clearance_mm": 2.9511515013873577,
+      "muzzle_elevation_deg": 9.391513365655569e-06
+    },
+    {
+      "frame": 53.25,
+      "grip_error_mm": 0.0023453121227680713,
+      "forearm_knuckle_angle_deg": 9.775394060878929,
+      "sole_clearance_mm": 2.9510627929121256,
+      "muzzle_elevation_deg": 0.0001703278815100998
+    },
+    {
+      "frame": 53.5,
+      "grip_error_mm": 0.0030319743878372755,
+      "forearm_knuckle_angle_deg": 9.764849102574075,
+      "sole_clearance_mm": 2.951151268556714,
+      "muzzle_elevation_deg": 0.0002202736788987657
+    },
+    {
+      "frame": 53.75,
+      "grip_error_mm": 0.002695421947144273,
+      "forearm_knuckle_angle_deg": 9.754271700870666,
+      "sole_clearance_mm": 2.9512746687978506,
+      "muzzle_elevation_deg": 0.00017118165515635518
+    },
+    {
+      "frame": 54.0,
+      "grip_error_mm": 0.0008301966355552745,
+      "forearm_knuckle_angle_deg": 9.743743818038736,
+      "sole_clearance_mm": 2.9513319451361895,
+      "muzzle_elevation_deg": 1.7075476996141873e-06
+    },
+    {
+      "frame": 54.25,
+      "grip_error_mm": 0.001053671212772351,
+      "forearm_knuckle_angle_deg": 9.731690241700957,
+      "sole_clearance_mm": 2.9512234460562468,
+      "muzzle_elevation_deg": 2.9882087796580783e-06
+    },
+    {
+      "frame": 54.5,
+      "grip_error_mm": 0.0009798575772508142,
+      "forearm_knuckle_angle_deg": 9.719621297437543,
+      "sole_clearance_mm": 2.951154062524438,
+      "muzzle_elevation_deg": 2.0063687200688855e-05
+    },
+    {
+      "frame": 54.75,
+      "grip_error_mm": 0.0010172157386467463,
+      "forearm_knuckle_angle_deg": 9.70757796638352,
+      "sole_clearance_mm": 2.95102740265429,
+      "muzzle_elevation_deg": 6.83019324112276e-06
+    },
+    {
+      "frame": 55.0,
+      "grip_error_mm": 0.0009867449480976643,
+      "forearm_knuckle_angle_deg": 9.695539757971371,
+      "sole_clearance_mm": 2.9510751329362392,
+      "muzzle_elevation_deg": 0.0
+    },
+    {
+      "frame": 55.25,
+      "grip_error_mm": 0.0023707836435380007,
+      "forearm_knuckle_angle_deg": 9.674062228126266,
+      "sole_clearance_mm": 2.9510660525411367,
+      "muzzle_elevation_deg": 0.00016904726012337268
+    },
+    {
+      "frame": 55.5,
+      "grip_error_mm": 0.002732118863403417,
+      "forearm_knuckle_angle_deg": 9.652761429425935,
+      "sole_clearance_mm": 2.9508844446390867,
+      "muzzle_elevation_deg": 0.00021088211667972376
+    },
+    {
+      "frame": 55.75,
+      "grip_error_mm": 0.0021983127124202283,
+      "forearm_knuckle_angle_deg": 9.631698833572909,
+      "sole_clearance_mm": 2.951046261936426,
+      "muzzle_elevation_deg": 0.00015922879805367919
+    },
+    {
+      "frame": 56.0,
+      "grip_error_mm": 0.0008059035112255788,
+      "forearm_knuckle_angle_deg": 9.61077540282422,
+      "sole_clearance_mm": 2.9509780425578356,
+      "muzzle_elevation_deg": -8.964622471419774e-06
+    },
+    {
+      "frame": 56.25,
+      "grip_error_mm": 0.0006672326677214536,
+      "forearm_knuckle_angle_deg": 9.596589953691751,
+      "sole_clearance_mm": 2.9509007427841425,
+      "muzzle_elevation_deg": -1.2806606729328907e-06
+    },
+    {
+      "frame": 56.5,
+      "grip_error_mm": 0.0008497582333912404,
+      "forearm_knuckle_angle_deg": 9.582424141353144,
+      "sole_clearance_mm": 2.950676526874304,
+      "muzzle_elevation_deg": 1.7075474960586878e-06
+    },
+    {
+      "frame": 56.75,
+      "grip_error_mm": 0.0008642673492431641,
+      "forearm_knuckle_angle_deg": 9.568237838447027,
+      "sole_clearance_mm": 2.95071960054338,
+      "muzzle_elevation_deg": 1.707547903169687e-06
+    },
+    {
+      "frame": 57.0,
+      "grip_error_mm": 0.0006483289574923245,
+      "forearm_knuckle_angle_deg": 9.554071172334774,
+      "sole_clearance_mm": 2.9507230930030346,
+      "muzzle_elevation_deg": -3.841982629465173e-06
+    },
+    {
+      "frame": 57.25,
+      "grip_error_mm": 0.0023838132328774,
+      "forearm_knuckle_angle_deg": 9.539286374102636,
+      "sole_clearance_mm": 2.9507903810590506,
+      "muzzle_elevation_deg": 0.00017288922850397
+    },
+    {
+      "frame": 57.5,
+      "grip_error_mm": 0.002767125974045052,
+      "forearm_knuckle_angle_deg": 9.524562193799381,
+      "sole_clearance_mm": 2.950660228729248,
+      "muzzle_elevation_deg": 0.00022283497378243564
+    },
+    {
+      "frame": 57.75,
+      "grip_error_mm": 0.0022665445019998008,
+      "forearm_knuckle_angle_deg": 9.509814961607677,
+      "sole_clearance_mm": 2.9506083074957132,
+      "muzzle_elevation_deg": 0.00017843875720463144
+    },
+    {
+      "frame": 58.0,
+      "grip_error_mm": 0.0007498112693672851,
+      "forearm_knuckle_angle_deg": 9.495024186960014,
+      "sole_clearance_mm": 2.9506483543664217,
+      "muzzle_elevation_deg": 1.3233499659119808e-05
+    },
+    {
+      "frame": 58.25,
+      "grip_error_mm": 0.0008805565060790872,
+      "forearm_knuckle_angle_deg": 9.480148034947726,
+      "sole_clearance_mm": 2.9505535922944546,
+      "muzzle_elevation_deg": 1.878303161664338e-05
+    },
+    {
+      "frame": 58.5,
+      "grip_error_mm": 0.0008524975025884987,
+      "forearm_knuckle_angle_deg": 9.46522834047948,
+      "sole_clearance_mm": 2.9505077246576548,
+      "muzzle_elevation_deg": 1.3233499659119808e-05
+    },
+    {
+      "frame": 58.75,
+      "grip_error_mm": 0.0009658205761372329,
+      "forearm_knuckle_angle_deg": 9.450285594122786,
+      "sole_clearance_mm": 2.9503715187311172,
+      "muzzle_elevation_deg": 1.7075485952584103e-05
+    },
+    {
+      "frame": 59.0,
+      "grip_error_mm": 0.0010613351406528872,
+      "forearm_knuckle_angle_deg": 9.435443593056347,
+      "sole_clearance_mm": 2.9503363613039255,
+      "muzzle_elevation_deg": 1.2806611207550001e-05
+    },
+    {
+      "frame": 59.25,
+      "grip_error_mm": 0.0023828815826941337,
+      "forearm_knuckle_angle_deg": 9.420620375010127,
+      "sole_clearance_mm": 2.9503470715135336,
+      "muzzle_elevation_deg": 0.00017673122293967203
+    },
+    {
+      "frame": 59.5,
+      "grip_error_mm": 0.002752523199656452,
+      "forearm_knuckle_angle_deg": 9.40583728432528,
+      "sole_clearance_mm": 2.9502306561917067,
+      "muzzle_elevation_deg": 0.0002266770594110132
+    },
+    {
+      "frame": 59.75,
+      "grip_error_mm": 0.002307900774067562,
+      "forearm_knuckle_angle_deg": 9.391093467228162,
+      "sole_clearance_mm": 2.9503042306751013,
+      "muzzle_elevation_deg": 0.00017673124899477598
+    },
+    {
+      "frame": 60.0,
+      "grip_error_mm": 0.0009416071938264119,
+      "forearm_knuckle_angle_deg": 9.376284763333928,
+      "sole_clearance_mm": 2.950239969417453,
+      "muzzle_elevation_deg": 9.818400188781371e-06
+    },
+    {
+      "frame": 60.25,
+      "grip_error_mm": 0.0022411762554536254,
+      "forearm_knuckle_angle_deg": 9.362041257593512,
+      "sole_clearance_mm": 2.950190143659711,
+      "muzzle_elevation_deg": 0.00016477837886454464
+    },
+    {
+      "frame": 60.5,
+      "grip_error_mm": 0.0025778578192360295,
+      "forearm_knuckle_angle_deg": 9.347733718829629,
+      "sole_clearance_mm": 2.950347537174821,
+      "muzzle_elevation_deg": 0.0002160048367225807
+    },
+    {
+      "frame": 60.75,
+      "grip_error_mm": 0.002204767672798834,
+      "forearm_knuckle_angle_deg": 9.333467161200764,
+      "sole_clearance_mm": 2.950138920918107,
+      "muzzle_elevation_deg": 0.00016990103376962802
+    },
+    {
+      "frame": 61.0,
+      "grip_error_mm": 0.0007656355249086099,
+      "forearm_knuckle_angle_deg": 9.3192006035719,
+      "sole_clearance_mm": 2.9502758253365755,
+      "muzzle_elevation_deg": -9.391515808321564e-06
+    },
+    {
+      "frame": 61.25,
+      "grip_error_mm": 0.000748774083042211,
+      "forearm_knuckle_angle_deg": 9.305735739396866,
+      "sole_clearance_mm": 2.950056964531541,
+      "muzzle_elevation_deg": -6.403306825107959e-06
+    },
+    {
+      "frame": 61.5,
+      "grip_error_mm": 0.0008801781788839316,
+      "forearm_knuckle_angle_deg": 9.292252092201615,
+      "sole_clearance_mm": 2.9500227384269238,
+      "muzzle_elevation_deg": 6.830192426900762e-06
+    },
+    {
+      "frame": 61.75,
+      "grip_error_mm": 0.00113444723550524,
+      "forearm_knuckle_angle_deg": 9.278770152553657,
+      "sole_clearance_mm": 2.949968023225665,
+      "muzzle_elevation_deg": 2.3905670237265308e-05
+    },
+    {
+      "frame": 62.0,
+      "grip_error_mm": 0.0010705009135998373,
+      "forearm_knuckle_angle_deg": 9.265289066679344,
+      "sole_clearance_mm": 2.9498781505972147,
+      "muzzle_elevation_deg": 1.9209911925993214e-05
+    },
+    {
+      "frame": 62.25,
+      "grip_error_mm": 0.002299660052159769,
+      "forearm_knuckle_angle_deg": 9.25295801390653,
+      "sole_clearance_mm": 2.9498138893395662,
+      "muzzle_elevation_deg": 0.00016947410786384443
+    },
+    {
+      "frame": 62.5,
+      "grip_error_mm": 0.002827021659815618,
+      "forearm_knuckle_angle_deg": 9.24063123000195,
+      "sole_clearance_mm": 2.9498101640492678,
+      "muzzle_elevation_deg": 0.00023564155242120815
+    },
+    {
+      "frame": 62.75,
+      "grip_error_mm": 0.0025344680656651073,
+      "forearm_knuckle_angle_deg": 9.228330059306758,
+      "sole_clearance_mm": 2.949806671589613,
+      "muzzle_elevation_deg": 0.000180573152237615
+    },
+    {
+      "frame": 63.0,
+      "grip_error_mm": 0.0008324669434704436,
+      "forearm_knuckle_angle_deg": 9.21597083200362,
+      "sole_clearance_mm": 2.949905391782522,
+      "muzzle_elevation_deg": 1.2379721127536203e-05
+    },
+    {
+      "frame": 63.25,
+      "grip_error_mm": 0.001049976887104083,
+      "forearm_knuckle_angle_deg": 9.2051108312233,
+      "sole_clearance_mm": 2.949855798855424,
+      "muzzle_elevation_deg": 1.4514156871609241e-05
+    },
+    {
+      "frame": 63.5,
+      "grip_error_mm": 0.0011027866072701447,
+      "forearm_knuckle_angle_deg": 9.19421667949713,
+      "sole_clearance_mm": 2.9498371724039316,
+      "muzzle_elevation_deg": 1.536792888941687e-05
+    },
+    {
+      "frame": 63.75,
+      "grip_error_mm": 0.0010533550639790846,
+      "forearm_knuckle_angle_deg": 9.183373754189734,
+      "sole_clearance_mm": 2.949907021597028,
+      "muzzle_elevation_deg": 2.0063690457576846e-05
+    },
+    {
+      "frame": 64.0,
+      "grip_error_mm": 0.0010062422165950616,
+      "forearm_knuckle_angle_deg": 9.172454843027822,
+      "sole_clearance_mm": 2.9496886264532804,
+      "muzzle_elevation_deg": 1.792925308505975e-05
+    },
+    {
+      "frame": 64.25,
+      "grip_error_mm": 0.002693444139407874,
+      "forearm_knuckle_angle_deg": 9.163152125378264,
+      "sole_clearance_mm": 2.949595494195819,
+      "muzzle_elevation_deg": 0.00018484205955155057
+    },
+    {
+      "frame": 64.5,
+      "grip_error_mm": 0.0030116938865997994,
+      "forearm_knuckle_angle_deg": 9.153840016218599,
+      "sole_clearance_mm": 2.9495270419865847,
+      "muzzle_elevation_deg": 0.00023948358593958122
+    },
+    {
+      "frame": 64.75,
+      "grip_error_mm": 0.0023771439061901828,
+      "forearm_knuckle_angle_deg": 9.14453985988998,
+      "sole_clearance_mm": 2.949402943253517,
+      "muzzle_elevation_deg": 0.0001724623807634982
+    },
+    {
+      "frame": 65.0,
+      "grip_error_mm": 0.0011003677706367975,
+      "forearm_knuckle_angle_deg": 9.135252510166055,
+      "sole_clearance_mm": 2.9493705797940493,
+      "muzzle_elevation_deg": 2.5186333963530806e-05
+    },
+    {
+      "frame": 65.25,
+      "grip_error_mm": 0.0011174877440483972,
+      "forearm_knuckle_angle_deg": 9.12759159923824,
+      "sole_clearance_mm": 2.949335189536214,
+      "muzzle_elevation_deg": 1.366038485380162e-05
+    },
+    {
+      "frame": 65.5,
+      "grip_error_mm": 0.0011824613639408784,
+      "forearm_knuckle_angle_deg": 9.119902513780097,
+      "sole_clearance_mm": 2.949425993487239,
+      "muzzle_elevation_deg": 2.4332555431947143e-05
+    },
+    {
+      "frame": 65.75,
+      "grip_error_mm": 0.0009138433996714332,
+      "forearm_knuckle_angle_deg": 9.112186107565275,
+      "sole_clearance_mm": 2.9494665060192347,
+      "muzzle_elevation_deg": 1.1952835118632393e-05
+    },
+    {
+      "frame": 66.0,
+      "grip_error_mm": 0.0009973764735866494,
+      "forearm_knuckle_angle_deg": 9.104526904184754,
+      "sole_clearance_mm": 2.949483735486865,
+      "muzzle_elevation_deg": 1.6221705792556485e-05
+    },
+    {
+      "frame": 66.25,
+      "grip_error_mm": 0.002426465483824596,
+      "forearm_knuckle_angle_deg": 9.098633304704679,
+      "sole_clearance_mm": 2.9494786132127047,
+      "muzzle_elevation_deg": 0.00016862033421758912
+    },
+    {
+      "frame": 66.5,
+      "grip_error_mm": 0.0030634482576267627,
+      "forearm_knuckle_angle_deg": 9.092714092015216,
+      "sole_clearance_mm": 2.9493670873343945,
+      "muzzle_elevation_deg": 0.0002249694339531849
+    },
+    {
+      "frame": 66.75,
+      "grip_error_mm": 0.0025028628396588145,
+      "forearm_knuckle_angle_deg": 9.086812808572326,
+      "sole_clearance_mm": 2.9493577741086483,
+      "muzzle_elevation_deg": 0.000174596788824033
+    },
+    {
+      "frame": 67.0,
+      "grip_error_mm": 0.0008845819282326596,
+      "forearm_knuckle_angle_deg": 9.08086456757889,
+      "sole_clearance_mm": 2.949249042198062,
+      "muzzle_elevation_deg": 1.0245288640351173e-05
+    },
+    {
+      "frame": 67.25,
+      "grip_error_mm": 0.0009471326221269789,
+      "forearm_knuckle_angle_deg": 9.07681682672201,
+      "sole_clearance_mm": 2.949142638593912,
+      "muzzle_elevation_deg": 3.4150962134503745e-06
+    },
+    {
+      "frame": 67.5,
+      "grip_error_mm": 0.000946663628474986,
+      "forearm_knuckle_angle_deg": 9.072833118888601,
+      "sole_clearance_mm": 2.949167085811496,
+      "muzzle_elevation_deg": -2.5613217529767807e-06
+    },
+    {
+      "frame": 67.75,
+      "grip_error_mm": 0.0008107108180961277,
+      "forearm_knuckle_angle_deg": 9.06880416105194,
+      "sole_clearance_mm": 2.949245549738407,
+      "muzzle_elevation_deg": -1.152594666706259e-05
+    },
+    {
+      "frame": 68.0,
+      "grip_error_mm": 0.0008471411707134185,
+      "forearm_knuckle_angle_deg": 9.06477264189434,
+      "sole_clearance_mm": 2.949129367247224,
+      "muzzle_elevation_deg": -2.1344349298510327e-05
+    },
+    {
+      "frame": 68.25,
+      "grip_error_mm": 0.0009372344728420011,
+      "forearm_knuckle_angle_deg": 9.06288665590977,
+      "sole_clearance_mm": 2.9490227308124304,
+      "muzzle_elevation_deg": -9.391510108767576e-06
+    },
+    {
+      "frame": 68.5,
+      "grip_error_mm": 0.0010529333845931002,
+      "forearm_knuckle_angle_deg": 9.060957127469242,
+      "sole_clearance_mm": 2.949014814570546,
+      "muzzle_elevation_deg": -8.110851267834166e-06
+    },
+    {
+      "frame": 68.75,
+      "grip_error_mm": 0.0011170902737373896,
+      "forearm_knuckle_angle_deg": 9.059092485825829,
+      "sole_clearance_mm": 2.9489219151437283,
+      "muzzle_elevation_deg": 3.4150945850063776e-06
+    },
+    {
+      "frame": 69.0,
+      "grip_error_mm": 0.0013288795065651265,
+      "forearm_knuckle_angle_deg": 9.05713990549685,
+      "sole_clearance_mm": 2.9489621948450804,
+      "muzzle_elevation_deg": 1.3660381596913627e-05
+    },
+    {
+      "frame": 69.25,
+      "grip_error_mm": 0.000985731804879977,
+      "forearm_knuckle_angle_deg": 9.05748653759723,
+      "sole_clearance_mm": 2.9488988649100065,
+      "muzzle_elevation_deg": 9.818402631447368e-06
+    },
+    {
+      "frame": 69.5,
+      "grip_error_mm": 0.001025477083568886,
+      "forearm_knuckle_angle_deg": 9.057834023471253,
+      "sole_clearance_mm": 2.9487931597977877,
+      "muzzle_elevation_deg": 7.257077621582564e-06
+    },
+    {
+      "frame": 69.75,
+      "grip_error_mm": 0.0009397187844173647,
+      "forearm_knuckle_angle_deg": 9.058181509345278,
+      "sole_clearance_mm": 2.9487677812576294,
+      "muzzle_elevation_deg": 4.695756682827768e-06
+    },
+    {
+      "frame": 70.0,
+      "grip_error_mm": 0.0009225491697886054,
+      "forearm_knuckle_angle_deg": 9.0585067971045,
+      "sole_clearance_mm": 2.9488280843943357,
+      "muzzle_elevation_deg": 4.2688687401467185e-07
+    },
+    {
+      "frame": 70.25,
+      "grip_error_mm": 0.0008393732968275346,
+      "forearm_knuckle_angle_deg": 9.06134730202558,
+      "sole_clearance_mm": 2.9486990962177515,
+      "muzzle_elevation_deg": -8.537740533625931e-07
+    },
+    {
+      "frame": 70.5,
+      "grip_error_mm": 0.0008539288510021211,
+      "forearm_knuckle_angle_deg": 9.064144264490698,
+      "sole_clearance_mm": 2.948766617104411,
+      "muzzle_elevation_deg": -8.537740533625931e-07
+    },
+    {
+      "frame": 70.75,
+      "grip_error_mm": 0.001038066697135197,
+      "forearm_knuckle_angle_deg": 9.066983915638131,
+      "sole_clearance_mm": 2.948707478120923,
+      "muzzle_elevation_deg": 2.0063690457576846e-05
+    },
+    {
+      "frame": 71.0,
+      "grip_error_mm": 0.0009794042542669167,
+      "forearm_knuckle_angle_deg": 9.069821859238273,
+      "sole_clearance_mm": 2.9487603306770325,
+      "muzzle_elevation_deg": 2.0917468989160485e-05
+    },
+    {
+      "frame": 71.25,
+      "grip_error_mm": 0.0009551865166745988,
+      "forearm_knuckle_angle_deg": 9.07510671810857,
+      "sole_clearance_mm": 2.9486688282340765,
+      "muzzle_elevation_deg": 2.5186333963530806e-05
+    },
+    {
+      "frame": 71.5,
+      "grip_error_mm": 0.0009694920384653282,
+      "forearm_knuckle_angle_deg": 9.080453048681397,
+      "sole_clearance_mm": 2.948559397831559,
+      "muzzle_elevation_deg": 1.4087270048483432e-05
+    },
+    {
+      "frame": 71.75,
+      "grip_error_mm": 0.0010700859907495223,
+      "forearm_knuckle_angle_deg": 9.085753275477327,
+      "sole_clearance_mm": 2.948563588783145,
+      "muzzle_elevation_deg": 1.9636803634451025e-05
+    },
+    {
+      "frame": 72.0,
+      "grip_error_mm": 0.0007846844521571151,
+      "forearm_knuckle_angle_deg": 9.091071431519827,
+      "sole_clearance_mm": 2.948701424524188,
+      "muzzle_elevation_deg": 5.976419187760161e-06
+    },
+    {
+      "frame": 72.25,
+      "grip_error_mm": 0.0024358271466181176,
+      "forearm_knuckle_angle_deg": 9.098611960363522,
+      "sole_clearance_mm": 2.9484630059450865,
+      "muzzle_elevation_deg": 0.00017843875720463144
+    },
+    {
+      "frame": 72.5,
+      "grip_error_mm": 0.0029419889020826915,
+      "forearm_knuckle_angle_deg": 9.106167003359202,
+      "sole_clearance_mm": 2.9485510159283876,
+      "muzzle_elevation_deg": 0.00021600481066747678
+    },
+    {
+      "frame": 72.75,
+      "grip_error_mm": 0.00228143542184469,
+      "forearm_knuckle_angle_deg": 9.113673381257046,
+      "sole_clearance_mm": 2.9485798869282007,
+      "muzzle_elevation_deg": 0.0001600825716999341
+    },
+    {
+      "frame": 73.0,
+      "grip_error_mm": 0.0010914528415936224,
+      "forearm_knuckle_angle_deg": 9.121195127080522,
+      "sole_clearance_mm": 2.9486446138471365,
+      "muzzle_elevation_deg": 1.024528375501918e-05
+    },
+    {
+      "frame": 73.25,
+      "grip_error_mm": 0.0010712266418702262,
+      "forearm_knuckle_angle_deg": 9.130669453232978,
+      "sole_clearance_mm": 2.9485035184770823,
+      "muzzle_elevation_deg": 1.6221702535668494e-05
+    },
+    {
+      "frame": 73.5,
+      "grip_error_mm": 0.0008009287506566458,
+      "forearm_knuckle_angle_deg": 9.140154878442832,
+      "sole_clearance_mm": 2.9483824465423822,
+      "muzzle_elevation_deg": 5.122642691731569e-06
+    },
+    {
+      "frame": 73.75,
+      "grip_error_mm": 0.000871049031357496,
+      "forearm_knuckle_angle_deg": 9.149674454598538,
+      "sole_clearance_mm": 2.9483552053570747,
+      "muzzle_elevation_deg": 1.152594666706259e-05
+    },
+    {
+      "frame": 74.0,
+      "grip_error_mm": 0.0006963802245585872,
+      "forearm_knuckle_angle_deg": 9.159118898673373,
+      "sole_clearance_mm": 2.948254156857729,
+      "muzzle_elevation_deg": 6.830190798456764e-06
+    },
+    {
+      "frame": 74.25,
+      "grip_error_mm": 0.0022494338081018553,
+      "forearm_knuckle_angle_deg": 9.170269182493419,
+      "sole_clearance_mm": 2.9481111988425255,
+      "muzzle_elevation_deg": 0.00016520522660501627
+    },
+    {
+      "frame": 74.5,
+      "grip_error_mm": 0.002783926164664446,
+      "forearm_knuckle_angle_deg": 9.181426296502634,
+      "sole_clearance_mm": 2.9480534568428993,
+      "muzzle_elevation_deg": 0.00021600478461237282
+    },
+    {
+      "frame": 74.75,
+      "grip_error_mm": 0.0022839159045154956,
+      "forearm_knuckle_angle_deg": 9.192570603907155,
+      "sole_clearance_mm": 2.9480781368911266,
+      "muzzle_elevation_deg": 0.00016520522660501627
+    },
+    {
+      "frame": 75.0,
+      "grip_error_mm": 0.0010286119494093847,
+      "forearm_knuckle_angle_deg": 9.203680760365827,
+      "sole_clearance_mm": 2.948012012988329,
+      "muzzle_elevation_deg": 9.818399374559373e-06
+    },
+    {
+      "frame": 75.25,
+      "grip_error_mm": 0.0021606169891824553,
+      "forearm_knuckle_angle_deg": 9.216184275415182,
+      "sole_clearance_mm": 2.947873478755355,
+      "muzzle_elevation_deg": 0.00016776654754378187
+    },
+    {
+      "frame": 75.5,
+      "grip_error_mm": 0.002767125974045052,
+      "forearm_knuckle_angle_deg": 9.228628880082946,
+      "sole_clearance_mm": 2.9478106144815683,
+      "muzzle_elevation_deg": 0.00022326183455046076
+    },
+    {
+      "frame": 75.75,
+      "grip_error_mm": 0.002177252918368579,
+      "forearm_knuckle_angle_deg": 9.241056409277784,
+      "sole_clearance_mm": 2.947790591046214,
+      "muzzle_elevation_deg": 0.0001630707534067226
+    },
+    {
+      "frame": 76.0,
+      "grip_error_mm": 0.0007191257781990561,
+      "forearm_knuckle_angle_deg": 9.253573584705478,
+      "sole_clearance_mm": 2.947771033272147,
+      "muzzle_elevation_deg": 4.26886772236922e-07
+    },
+    {
+      "frame": 76.25,
+      "grip_error_mm": 0.0007996802249550068,
+      "forearm_knuckle_angle_deg": 9.26707089227907,
+      "sole_clearance_mm": 2.9476201590150595,
+      "muzzle_elevation_deg": 5.549529514857367e-06
+    },
+    {
+      "frame": 76.5,
+      "grip_error_mm": 0.0010409503696306335,
+      "forearm_knuckle_angle_deg": 9.280548563058797,
+      "sole_clearance_mm": 2.947707237675786,
+      "muzzle_elevation_deg": 7.683963630486366e-06
+    },
+    {
+      "frame": 76.75,
+      "grip_error_mm": 0.0009522763078612362,
+      "forearm_knuckle_angle_deg": 9.294028795159464,
+      "sole_clearance_mm": 2.9476646296679974,
+      "muzzle_elevation_deg": 1.2806607950662009e-05
+    },
+    {
+      "frame": 77.0,
+      "grip_error_mm": 0.0009372344728420011,
+      "forearm_knuckle_angle_deg": 9.3075730602836,
+      "sole_clearance_mm": 2.9476159680634737,
+      "muzzle_elevation_deg": 1.3233494773787818e-05
+    },
+    {
+      "frame": 77.25,
+      "grip_error_mm": 0.0025028628396588145,
+      "forearm_knuckle_angle_deg": 9.32183620281788,
+      "sole_clearance_mm": 2.947565443813801,
+      "muzzle_elevation_deg": 0.00017160856803458683
+    },
+    {
+      "frame": 77.5,
+      "grip_error_mm": 0.0029124051758188103,
+      "forearm_knuckle_angle_deg": 9.336119835919668,
+      "sole_clearance_mm": 2.947415268048644,
+      "muzzle_elevation_deg": 0.00022411566030692675
+    },
+    {
+      "frame": 77.75,
+      "grip_error_mm": 0.002293665804882823,
+      "forearm_knuckle_angle_deg": 9.350382124680301,
+      "sole_clearance_mm": 2.9474148023873568,
+      "muzzle_elevation_deg": 0.00015154486129249055
+    },
+    {
+      "frame": 78.0,
+      "grip_error_mm": 0.0008780312456283709,
+      "forearm_knuckle_angle_deg": 9.364643559667288,
+      "sole_clearance_mm": 2.9474129397422075,
+      "muzzle_elevation_deg": 1.0245287011907175e-05
+    },
+    {
+      "frame": 78.25,
+      "grip_error_mm": 0.0023406209725872528,
+      "forearm_knuckle_angle_deg": 9.379366032423249,
+      "sole_clearance_mm": 2.9473687019199133,
+      "muzzle_elevation_deg": 0.0001716085810621388
+    },
+    {
+      "frame": 78.5,
+      "grip_error_mm": 0.0030011693311406086,
+      "forearm_knuckle_angle_deg": 9.394002274040941,
+      "sole_clearance_mm": 2.947358690202236,
+      "muzzle_elevation_deg": 0.00022625014653278013
+    },
+    {
+      "frame": 78.75,
+      "grip_error_mm": 0.002358953124592816,
+      "forearm_knuckle_angle_deg": 9.408678643020005,
+      "sole_clearance_mm": 2.9474264439195395,
+      "muzzle_elevation_deg": 0.00016947410786384443
+    },
+    {
+      "frame": 79.0,
+      "grip_error_mm": 0.0010460572704544214,
+      "forearm_knuckle_angle_deg": 9.423332813884269,
+      "sole_clearance_mm": 2.94740735180676,
+      "muzzle_elevation_deg": -4.2688697579242163e-07
+    },
+    {
+      "frame": 79.25,
+      "grip_error_mm": 0.0011879880087372512,
+      "forearm_knuckle_angle_deg": 9.438172253629768,
+      "sole_clearance_mm": 2.9472858142107725,
+      "muzzle_elevation_deg": 3.4150941778953783e-06
+    },
+    {
+      "frame": 79.5,
+      "grip_error_mm": 0.0011214546991721857,
+      "forearm_knuckle_angle_deg": 9.453009985827974,
+      "sole_clearance_mm": 2.9472846500575542,
+      "muzzle_elevation_deg": 1.4514161756941231e-05
+    },
+    {
+      "frame": 79.75,
+      "grip_error_mm": 0.0008902118820693401,
+      "forearm_knuckle_angle_deg": 9.46786564727275,
+      "sole_clearance_mm": 2.9471633452922106,
+      "muzzle_elevation_deg": 6.83019324112276e-06
+    },
+    {
+      "frame": 80.0,
+      "grip_error_mm": 0.0010290435952317444,
+      "forearm_knuckle_angle_deg": 9.482656421920414,
+      "sole_clearance_mm": 2.947201995179057,
+      "muzzle_elevation_deg": 6.403306825107959e-06
+    },
+    {
+      "frame": 80.25,
+      "grip_error_mm": 0.0023821360002032,
+      "forearm_knuckle_angle_deg": 9.497321691842078,
+      "sole_clearance_mm": 2.9503559190779924,
+      "muzzle_elevation_deg": 0.00017203546788526652
+    },
+    {
+      "frame": 80.5,
+      "grip_error_mm": 0.0029488114170745394,
+      "forearm_knuckle_angle_deg": 9.511943419307782,
+      "sole_clearance_mm": 2.953606002032757,
+      "muzzle_elevation_deg": 0.0002300921018858388
+    },
+    {
+      "frame": 80.75,
+      "grip_error_mm": 0.002278513749739544,
+      "forearm_knuckle_angle_deg": 9.526563439226194,
+      "sole_clearance_mm": 2.956746654585004,
+      "muzzle_elevation_deg": 0.00015752131589892937
+    },
+    {
+      "frame": 81.0,
+      "grip_error_mm": 0.0009979328900726568,
+      "forearm_knuckle_angle_deg": 9.54120309593847,
+      "sole_clearance_mm": 2.959949007257819,
+      "muzzle_elevation_deg": -1.8356131765965586e-05
+    }
+  ]
+}

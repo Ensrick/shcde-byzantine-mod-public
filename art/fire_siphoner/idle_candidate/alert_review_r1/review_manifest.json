@@ -1,0 +1,42 @@
+{
+  "status": "Alert animation author review pending; no export or installation.",
+  "complete": true,
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\idle_candidate\\inspection_r1\\fire_siphoner_weapon_inspection_r1.blend",
+  "source_sha256": "d58ef56f4eb9e9987cbab7a957690706a298e1986794433a1ae28a5ac0353732",
+  "actions": [
+    "FS_Alert_Idle_R1",
+    "FS_Alert_Idle_R1_Prop"
+  ],
+  "rendering": "Authentic model, Cycles sprite lights, six samples in three-quarter/proofs and three in game-camera, denoising, current R22 red team tint. No pixel retouching. Four-second low-frame-rate preview only; the full 81-frame source action is unchanged. Front/side/back/three-quarter proof stills included.",
+  "files": [
+    {
+      "name": "alert_three_quarter.gif",
+      "sha256": "66b8acc1b9101ef3c017050c9bbac3b6116729647643145f016421b410513b2e",
+      "bytes": 419631,
+      "frames": 20,
+      "duration_ms": 4000
+    },
+    {
+      "name": "alert_sprite.gif",
+      "sha256": "e06cc8001bbf9c361ba487b628b9630804543974f77243972c35eee9f6994c54",
+      "bytes": 261405,
+      "frames": 20,
+      "duration_ms": 4000
+    }
+  ],
+  "dependency_sha256": {
+    "art\\fire_siphoner\\idle_candidate\\alert_review_r1\\audit.py": "3f27edc569bba2f25c39abd1c1eeac2b1da20da8ce1a085adfe5f0df40d34d8c",
+    "art\\fire_siphoner\\idle_candidate\\alert_review_r1\\render.py": "4deff23f455fa26b8e38f2eb446a62b133882c484753d6227ef1216e17c4f81f",
+    "art\\fire_siphoner\\idle_candidate\\alert_review_r1\\compose.py": "242d049a6db164b77a69049579250fd8d872beba252dad1d4e63b02eebc84b1a",
+    "art\\fire_siphoner\\idle_candidate\\alert_review_r1\\fresh_audit.json": "56560d370da649402934018eed7665b57d74c6a6a2e2054c5c8e314d34e0ac7e",
+    "art\\fire_siphoner\\idle_candidate\\r1\\fire_siphoner_idles_r1.blend": "725e08da67f562e730ff355bda119400cb63a5645080dee132db68be07b5d6e4",
+    "art\\fire_siphoner\\fs_look.py": "28d014dbf9ac22e623089464a9af4549609373c8821c95799ddb750869823557",
+    "art\\fire_siphoner\\carry_candidate\\team_review_r22.py": "108ba5957e299541e6d8fa23c3135cbce57fbe6395d599b60bc8aa324a8b6a1d",
+    "art\\fire_siphoner\\carry_candidate\\closer_carry_common.py": "5c8331dc213ef9b9b014598b90f8d00943757ac83639f87424c4d8c563b94934",
+    "art\\fire_siphoner\\aim_candidate\\elbow_coverage_r24.py": "d3a67bfec9d23e5cb0325d24b2d4a086fbfd97acb813360602e185adb62922f8",
+    "art\\tools\\anim_cookbook.py": "ef413ff8bcbb8e2eefda214454392656074c5b27973022224a8be92ccc51e8c3",
+    "art\\tools\\gear_kit.py": "b81c1a7f81324af231025b328990c8814907a1e36821478f0b5f5cfa39a2207e",
+    "art\\hoplite\\actions\\b1_common.py": "cbff17bcd8881b4232e02a16737379fd0ae1e400a79174da5a7c4ff14f5c24f5",
+    "art\\hoplite\\sprites\\sprite_config.json": "dbb18422e54d3e1bdd5ab787f5d92490ecab1be20e7f0c5e9605defa970dd087"
+  }
+}
