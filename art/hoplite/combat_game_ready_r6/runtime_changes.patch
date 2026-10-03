@@ -1,0 +1,153 @@
+--- a/runtime/preview/src/HopliteAppearanceArt.cs
++++ b/runtime/preview/src/HopliteAppearanceArt.cs
+@@ -8,7 +8,7 @@
+ {
+     internal sealed class HopliteAppearanceTracks
+     {
+-        internal FileArt Main, Alert, Rest, Dig, Run, Ladder, Attack;
++        internal FileArt Main, Alert, Rest, Dig, Run, Ladder, Attack, Combat;
+     }
+ 
+     /// <summary>All appearance tracks are checked before allocating variant art.</summary>
+@@ -19,6 +19,7 @@
+         internal HopliteAppearanceTracks Default => tracks[0];
+         internal static readonly CarrierFile RunFile = new CarrierFile("body_pikeman_run", "GM_BODY_PIKEMAN", 40, 127);
+         internal static readonly CarrierFile AttackFile = new CarrierFile("body_pikeman_attack", "GM_BODY_PIKEMAN", 40, HopliteAttackSequence.TotalSlots - 1);
++        internal static readonly CarrierFile CombatFile = new CarrierFile("body_pikeman_combat", "GM_BODY_PIKEMAN", 40, HopliteCombatSequence.TotalSlots - 1);
+         private static readonly CarrierFile[] Files = { PreviewCatalog.Units[0].Files[0],
+             PreviewCatalog.HopliteAlertFile, PreviewCatalog.HopliteRestFile,
+             PreviewCatalog.HopliteDigFile, RunFile, PreviewCatalog.HopliteLadderFile };
+@@ -35,6 +36,7 @@
+                 throw new InvalidDataException("Hoplite appearance order does not match the stable identity selector.");
+             VerifyHashes(directory);
+             bool attacks = Directory.Exists(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(0), AttackFile.Name));
++            bool combat = Directory.Exists(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(0), CombatFile.Name));
+             for (int index = 0; index < HopliteAppearance.Count; index++)
+                 foreach (CarrierFile file in Files)
+                     Preflight(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), file.Name), file);
+@@ -43,6 +45,9 @@
+                 string folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), AttackFile.Name);
+                 if (Directory.Exists(folder) != attacks) throw new InvalidDataException("Partial Hoplite attack appearance package.");
+                 if (attacks) Preflight(folder, AttackFile);
++                folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), CombatFile.Name);
++                if (Directory.Exists(folder) != combat) throw new InvalidDataException("Partial Hoplite combat appearance package.");
++                if (combat) Preflight(folder, CombatFile);
+             }
+             var result = new HopliteAppearanceArt();
+             var made = new List<FileArt>();
+@@ -59,6 +64,7 @@
+                     bundle.Run = Load(folder, Files[4], unit, shader, made);
+                     bundle.Ladder = Load(folder, Files[5], unit, shader, made);
+                     if (attacks) bundle.Attack = Load(folder, AttackFile, unit, shader, made);
++                    if (combat) bundle.Combat = Load(folder, CombatFile, unit, shader, made);
+                     result.tracks[i] = bundle;
+                 }
+                 return result;
+@@ -91,6 +97,7 @@
+                 : file.Name == "body_pikeman_dig" ? HopliteDigSequence.IsCompleteAtlas(frames)
+                 : file.Name == "body_pikeman_run" ? HopliteRunSequence.IsCompleteAtlas(frames)
+                 : file.Name == "body_pikeman_attack" ? HopliteAttackSequence.IsCompleteAtlas(frames)
++                : file.Name == "body_pikeman_combat" ? HopliteCombatSequence.IsCompleteAtlas(frames)
+                 : HopliteLadderSequence.IsCompleteAtlas(frames);
+             if (!complete) throw new InvalidDataException("Incomplete appearance track: " + folder);
+         }
+@@ -143,7 +150,7 @@
+         }
+ 
+         internal void Dispose() { var made = new List<FileArt>(); foreach (var b in tracks)
+-            if (b != null) { made.AddRange(new[] { b.Main, b.Alert, b.Rest, b.Dig, b.Run, b.Ladder }); if (b.Attack != null) made.Add(b.Attack); } Release(made); }
++            if (b != null) { made.AddRange(new[] { b.Main, b.Alert, b.Rest, b.Dig, b.Run, b.Ladder }); if (b.Attack != null) made.Add(b.Attack); if (b.Combat != null) made.Add(b.Combat); } Release(made); }
+         private static void Release(List<FileArt> files)
+         {
+             var objects = new HashSet<UnityEngine.Object>();
+--- a/runtime/preview/src/PreviewPlugin.cs
++++ b/runtime/preview/src/PreviewPlugin.cs
+@@ -39,6 +39,7 @@
+         private static HopliteAudioRuntime voices;
+         private static HopliteMovementTrace movementTrace;
+         private static HopliteLadderRoute ladderRoute;
++        private static HopliteCombatRuntime combatRoute;
+         private static HopliteAppearanceArt hopliteAppearances;
+         private static SpearImpactAudioRuntime spearAudio;
+         private static LordAppearanceRoute lordRoute;
+@@ -365,6 +366,21 @@
+                 }
+                 SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, ladder, ladderRoute, lordRoute, lordArt,
+                     borderRiders, borderHorseCoats, hopliteAppearances);
++                if (hoplites != null && hopliteAppearances?.Default.Combat != null)
++                {
++                    try
++                    {
++                        combatRoute = new HopliteCombatRuntime(logSource, hoplites);
++                        combatRoute.VisualOverheadContact += (id, global) => spearAudio?.QueueHopliteVisualImpact(id, global);
++                        combatRoute.Install(libraryHandle, originalImage, true);
++                        SpriteSwap.CombatRoute = combatRoute;
++                    }
++                    catch (Exception ex)
++                    {
++                        combatRoute?.Dispose(); combatRoute = null; SpriteSwap.CombatRoute = null;
++                        logSource.LogError("Hoplite combat R6 unavailable; prior attack route retained. " + ex);
++                    }
++                }
+                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
+                 if (ladderRoute != null)
+                 {
+@@ -448,6 +464,7 @@
+                 // handler and editor detours too. A failed startup must not leave partial hooks.
+                 ladderRoute?.Dispose();
+                 ladderRoute = null;
++                combatRoute?.Dispose(); combatRoute = null; SpriteSwap.CombatRoute = null;
+                 hoplites?.Dispose();
+                 hoplites = null;
+                 borderRiders?.Dispose();
+--- a/runtime/preview/src/SpearImpactAudioRuntime.cs
++++ b/runtime/preview/src/SpearImpactAudioRuntime.cs
+@@ -140,6 +140,19 @@
+         }
+ 
+         /// <summary>Called from PreviewDriver on the Unity main thread.</summary>
++        /// <summary>
++        /// Cosmetic contact of the reviewed overhead, not an additional damage event.
++        /// Caller has verified an exact Hoplite, live melee target and the unique simulation beat.
++        /// Retain the shared visibility/channel-gated shuffle used by actual native hits.
++        /// </summary>
++        internal void QueueHopliteVisualImpact(int unitId, uint global)
++        {
++            if (!installed || disposed || silent || unitId <= 0 || global == 0 ||
++                GameNetworkAPI.IsMultiplayerGame()) return;
++            lock (pendingLock)
++                if (pending.Count < MaxPending) pending.Enqueue(new Hit(unitId, global));
++        }
++
+         internal void Tick()
+         {
+             if (!installed || disposed || silent) return;
+--- a/runtime/preview/src/SpriteSwap.cs
++++ b/runtime/preview/src/SpriteSwap.cs
+@@ -48,6 +48,7 @@
+         private static FileArt hopliteRunArt;
+         private static HopliteAppearanceArt hopliteAppearances;
+         private static HopliteLadderRoute hopliteLadderRoute;
++        internal static HopliteCombatRuntime CombatRoute;
+         private static BorderRiderPlacement borderRiders;
+         private static FileArt[] borderHorseCoats;
+         private static LordAppearanceRoute lords;
+@@ -561,6 +562,9 @@
+                 hoplites.TryReadTravel(binding.UnitId, binding.Global, out sample);
+             if (binding.Travel.TrySlot(native, travel, sample, out slot, out bool run))
+             { kind = run ? 1 : 0; return true; }
++            if (hopliteAppearances?.ForGlobal(binding.Global).Combat != null &&
++                CombatRoute != null && CombatRoute.TryPlayback(binding.UnitId, binding.Global, out slot))
++            { kind = 4; return true; }
+             if (hopliteAppearances?.ForGlobal(binding.Global).Attack != null &&
+                 hoplites.TryReadAttack(binding.UnitId, binding.Global, out int state, out int attackVariant,
+                     out int attackCounter, out int substep) &&
+@@ -881,7 +885,7 @@
+                     moving.PlaybackActive = false; moving.PreviewingRun = false;
+                     if (TryHoplitePlayback(moving, out int playbackSlot, out int kind))
+                     {
+-                        FileArt track = kind == 3 ? appearance?.Attack : kind == 1 ? runTrack : art;
++                        FileArt track = kind == 4 ? appearance?.Combat : kind == 3 ? appearance?.Attack : kind == 1 ? runTrack : art;
+                         FrameArt playback = track?.Normal[playbackSlot];
+                         if (kind == 0 && alternateFrame && track?.Alternate[playbackSlot] != null)
+                             playback = track.Alternate[playbackSlot];
