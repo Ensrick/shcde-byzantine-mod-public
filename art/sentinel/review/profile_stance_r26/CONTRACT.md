@@ -1,0 +1,7 @@
+# Sentinel R26 profile stance
+
+Author: "I little bit more so that he's standing in profile, we want the point from leg a to b to be along a similar parallel ads the shot", followed by "To allow his shoulders to rotate enough to shoot". R25 is favorable with stance revision requested. Move the rear right foot to bring the foot-to-foot line close to the actual shot direction; keep the left near its current anchor with its necessary pivot. Preserve the complete shot and corrected arrow controls. R26 remains pending author review.
+
+Frozen source: ../right_step_r25/Sentinel_Right_Step_Bow_R25.blend, SHA256 36133baa0fab1ec09891ef2a26e3598378640c4a4b60160ffaadb4ca30281683. Preserve all167 prior actions, geometry/materials/UVs/weights/rest/mounts, original upper-body/finger local channels and current appearance. Complete leg support and common pelvis/body/prop translation are allowed. The saved foot-to-foot and shoulder-line directions are measured separately against the shot; contact checks are separate from artistic review.
+
+Runbook/process/current authority read; doctor/routes/Bow source discovery rerun. Dated route R22 is superseded by the actual R25 authority and author direction. Previously inspected original KayKit ranged sources were rejected as firearm donors; the primary World Archery photographs remain phase-only reference evidence. No new source transfer, no game launch/export/install, no clinical joint or dynamic-balance certification.

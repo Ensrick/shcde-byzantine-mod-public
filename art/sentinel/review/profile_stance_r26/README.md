@@ -1,0 +1,9 @@
+# Sentinel R26 profile shooting stance
+
+Candidate: Sentinel_Profile_Stance_Bow_R26.blend and action of the same name. Author review pending. Move the rear right foot farther around to align the foot-to-foot line with the shot and shoulder line, keeping only the small left-foot shift/pivot. Common supporting body translation places weight between the boots and lowers it slightly to avoid locking the longer rear leg. Complete upper-body local motion, original fingers, corrected arrow placement and shot timing remain protected.
+
+Native scene has a separate 200-frame action at 60fps, duration 3.3167s; all167 source actions and clean geometry/materials/UVs/weights/rest/mounts remain. Vendor review equipment stays RAM-only. No sprites exported, installed or game launched.
+
+Headless Blender4.4: package.py -- build, then -- fresh; scope_audit.py; support_audit.py; audit.py -- full; audit.py -- clips. Workspace Python/PIL: compose.py, footwork_media.py, alignment_summary.py; actually open all complete decoded multi-view sheets before review_record.py. finish.py binds exact candidate hashes and scoped feedback; animation workbench case check verifies evidence consistency only.
+
+Scope audit compares actual saved foot and shoulder lines against the saved arrow direction at full draw, and protects upper-body and bow/arrow controls. Full equipped checks use 399 actual integer/half-frame samples, nonempty evaluated soles, planted support, connected joints, calibrated arm/skin permissions, bow/string contacts and actual shaft alignment/contact selections. Complete five fixed views and production camera cover the cycle; GIF cadence checked. Generic contacts remain NOT_CHECKED; actual equipped checks are separate. No clinical twist, skin strain, finger pressure, continuous swept collision, force/dynamic balance, material stiffness, other shooting heights or live-game timing certification. Numerical consistency is separate from visual and author approval.
