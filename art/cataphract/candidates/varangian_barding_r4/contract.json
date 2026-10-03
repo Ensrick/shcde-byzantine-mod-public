@@ -1,0 +1,19 @@
+{
+  "source": "art/cataphract/review/varangian_limbs_r2/_work/cataphract_varangian_limbs_dark_steel_r2.blend",
+  "source_sha256": "ceae9b78d6f68017c2b90876903c121a113ce43dc4ad00b6f408dcb0ce9b1248",
+  "texture_source": "art/varangian/gear/_source/nordwar_armour/textures",
+  "original_model": "art/varangian/gear/_source/nordwar_armour/source/model/model.blend",
+  "original_model_sha256": "d0dd09925356102ff527e5ad0afb3bada3a462eabe6f7211b39055267b40e4a5",
+  "request": "Use the same texture/pattern as the Varangian lamellar on the horse armor",
+  "crop_pixels_top_left": [560, 846, 1012, 1133],
+  "tile_content": "Eight narrow lamellae across and two overlapping rows; cropped identically from the four original 4096x4096 maps",
+  "targets": {
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": [33, 129, true],
+    "Cataphract_R3_Full_Neck_Scale_Hood": [27, 49, false],
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": [31, 49, true]
+  },
+  "allowed": ["Read original horse armor UVs and calibrate shader repeat scale from their geometry", "Clone Varangian steel shader and substitute original lamellar-only texture crops", "Assign new horse armor material overrides"],
+  "protected": ["All mesh positions/topology/original UVs/weights", "All rig poses and binds", "All attachment transforms and modifier states", "Horse and rider geometry, helmet, gloves, limbs, shield, saddle, weapon finishes, cloak bake", "Source and donor files"],
+  "coverage": "One static mounted rest; same armor geometry and inherited animation binding; no new motion validation or deployment",
+  "author_review": "pending"
+}

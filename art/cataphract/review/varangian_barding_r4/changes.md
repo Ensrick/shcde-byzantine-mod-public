@@ -1,0 +1,5 @@
+- Replaced the simple horse-armor grid shader with cropped original Nordwar/Varangian lamellar PBR maps.
+- Applied matching plates to body/rear curtain, neck and brow/nose/cheeks, with source-calibrated section repeat scales.
+- Retained original horse armor geometry and UVs after rejecting a UV overlay that changed evaluated fitting.
+- Preserved the complete rider, grip, limbs, team regions, weapon finishes and original cloth cache.
+- Static review candidate only; author review and later animation/export work remain.

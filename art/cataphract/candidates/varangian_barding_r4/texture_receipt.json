@@ -1,0 +1,76 @@
+{
+  "crop_pixels_top_left": [
+    560,
+    846,
+    1012,
+    1133
+  ],
+  "sources": {
+    "albedo": {
+      "path": "art\\varangian\\gear\\_source\\nordwar_armour\\textures\\Torso_albedo.jpeg",
+      "sha256": "7b449b6a0391403f7d9ba08b5c3e70b9bf74904d7b88681df57d1016a3735b03",
+      "pixels": [
+        4096,
+        4096
+      ]
+    },
+    "metallic": {
+      "path": "art\\varangian\\gear\\_source\\nordwar_armour\\textures\\Torso_metallic.jpeg",
+      "sha256": "20915bd890f6614fd198aa623a6f46f2c6beaa0bc061cd9d4a4f92bfbc79c200",
+      "pixels": [
+        4096,
+        4096
+      ]
+    },
+    "roughness": {
+      "path": "art\\varangian\\gear\\_source\\nordwar_armour\\textures\\Torso_roughness.jpeg",
+      "sha256": "0ea51a59818caeca3331914ef189b22161604562f17ac80c0848cd01f8ebb2c6",
+      "pixels": [
+        4096,
+        4096
+      ]
+    },
+    "normal": {
+      "path": "art\\varangian\\gear\\_source\\nordwar_armour\\textures\\Torso_normal.png",
+      "sha256": "8cbab630878abd253929a947f3ef28a4e304e3fd283eb9acfb2f1cef91cca7ce",
+      "pixels": [
+        4096,
+        4096
+      ]
+    }
+  },
+  "tiles": {
+    "albedo": {
+      "path": "art\\cataphract\\candidates\\varangian_barding_r4\\textures\\albedo.png",
+      "sha256": "566a57bee2e8488e142a960779a9459714f755bb0d5bf9d76888d164359249ff",
+      "pixels": [
+        452,
+        287
+      ]
+    },
+    "metallic": {
+      "path": "art\\cataphract\\candidates\\varangian_barding_r4\\textures\\metallic.png",
+      "sha256": "170bc1b8cd2a4edb6762098fc0da7b9a0a7a5622d0810f4f0f8857f3d5320d06",
+      "pixels": [
+        452,
+        287
+      ]
+    },
+    "roughness": {
+      "path": "art\\cataphract\\candidates\\varangian_barding_r4\\textures\\roughness.png",
+      "sha256": "9376ad361889b427cf5c77b6f0f45897dab78fd9349bfb3afeb020f806925e07",
+      "pixels": [
+        452,
+        287
+      ]
+    },
+    "normal": {
+      "path": "art\\cataphract\\candidates\\varangian_barding_r4\\textures\\normal.png",
+      "sha256": "1c409c75c7df5af15495116f74cdc69ba2f6ad6ee938f68aa183fb02761e1cb5",
+      "pixels": [
+        452,
+        287
+      ]
+    }
+  }
+}

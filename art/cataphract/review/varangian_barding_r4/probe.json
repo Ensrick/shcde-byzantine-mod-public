@@ -1,0 +1,161 @@
+{
+  "scene": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\cataphract\\review\\varangian_limbs_r2\\_work\\cataphract_varangian_limbs_dark_steel_r2.blend",
+  "sha256": "ceae9b78d6f68017c2b90876903c121a113ce43dc4ad00b6f408dcb0ce9b1248",
+  "visible_armor": [
+    {
+      "name": "Cataphract_R3_Full_Croup_Flanks_Tail_Split",
+      "vertices": 4257,
+      "faces": 3086,
+      "bounds": [
+        [
+          -0.2851533591747284,
+          -1.4130462408065796,
+          0.5699999928474426
+        ],
+        [
+          0.28515318036079407,
+          0.6936216354370117,
+          1.8025492429733276
+        ]
+      ],
+      "uv": [
+        {
+          "name": "Fitted_armor_lamellae",
+          "min": [
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            0.84375
+          ]
+        }
+      ],
+      "mats": [
+        "Cataphract_R3_Full_Croup_Flanks_Tail_Split_Steel_Lamellae"
+      ],
+      "mods": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true
+        ],
+        [
+          "Dense_upper_fit",
+          "SUBSURF",
+          true
+        ],
+        [
+          "Evaluated_upper_surface_fit",
+          "SHRINKWRAP",
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R3_Full_Neck_Scale_Hood",
+      "vertices": 1323,
+      "faces": 1012,
+      "bounds": [
+        [
+          -0.20982325077056885,
+          -1.4160618782043457,
+          1.0381044149398804
+        ],
+        [
+          0.20982497930526733,
+          -0.4017636477947235,
+          1.7970216274261475
+        ]
+      ],
+      "uv": [
+        {
+          "name": "Fitted_armor_lamellae",
+          "min": [
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "mats": [
+        "Cataphract_R3_Full_Neck_Scale_Hood_Steel_Lamellae"
+      ],
+      "mods": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true
+        ],
+        [
+          "Dense_neck_fit",
+          "SUBSURF",
+          true
+        ],
+        [
+          "Evaluated_neck_surface_fit",
+          "SHRINKWRAP",
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true
+        ]
+      ]
+    },
+    {
+      "name": "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor",
+      "vertices": 1519,
+      "faces": 1232,
+      "bounds": [
+        [
+          -0.11762942373752594,
+          -1.3530124425888062,
+          1.496225357055664
+        ],
+        [
+          0.11754169315099716,
+          -1.0711032152175903,
+          1.7581554651260376
+        ]
+      ],
+      "uv": [
+        {
+          "name": "Fitted_armor_lamellae",
+          "min": [
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "mats": [
+        "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor_Steel_Lamellae"
+      ],
+      "mods": [
+        [
+          "Follow_verified_horse_skin",
+          "ARMATURE",
+          true
+        ],
+        [
+          "Armor_thickness",
+          "SOLIDIFY",
+          true
+        ]
+      ]
+    }
+  ]
+}

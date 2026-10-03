@@ -1,0 +1,60 @@
+{
+  "source_and_original_download_unchanged": true,
+  "protected_meshes_with_original_UVs_weights": 50,
+  "rig_poses_binds_transforms_modifier_states_preserved": true,
+  "unrelated_material_assignments_preserved": true,
+  "same_Varangian_Principled_defaults_preserved": true,
+  "four_correlated_source_PBR_maps_packed": true,
+  "three_visible_nonempty_armor_selections": {
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": {
+      "uv_loops": 12344,
+      "evaluated_vertices": 27372,
+      "evaluated_triangles": 50744
+    },
+    "Cataphract_R3_Full_Neck_Scale_Hood": {
+      "uv_loops": 4048,
+      "evaluated_vertices": 8914,
+      "evaluated_triangles": 16976
+    },
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": {
+      "uv_loops": 4928,
+      "evaluated_vertices": 3038,
+      "evaluated_triangles": 5424
+    }
+  },
+  "evaluated_world_geometry_drift_m": {
+    "CC0_Eyebrows": 0.0,
+    "CC0_Eyes": 0.0,
+    "CC0_Head_Only": 0.0,
+    "Byzantine_Mail_Gorget": 0.0,
+    "Byzantine_Mail_Front_Slit_Liner": 0.0,
+    "Kenchoo_Body_CC0_Gaits_PROOF": 0.0,
+    "Kenchoo_Sphere": 0.0,
+    "Kenchoo_Sphere.001": 0.0,
+    "BR_Tack": 0.0,
+    "Cataphract_Mace": 0.0,
+    "Cataphract_Reins": 0.0,
+    "Cataphract_Helmet": 0.0,
+    "Cataphract_Plume": 0.0,
+    "Cataphract_Shield": 0.0,
+    "Cataphract_Cloak_Brooch": 0.0,
+    "Cataphract_R3_Full_Croup_Flanks_Tail_Split": 0.0,
+    "Cataphract_R3_Full_Neck_Scale_Hood": 0.0,
+    "Cataphract_R3_Fitted_Brow_Nose_Cheek_Armor": 0.0,
+    "Cataphract_Varangian_Torso_R1": 0.0,
+    "Cataphract_Native_Cloth_Cloak_R1": 0.0,
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0.0,
+    "Cataphract_Varangian_Gloved_Hands_R2": 0.0
+  },
+  "maximum_world_geometry_drift_m": 0.0,
+  "calibration": {
+    "tile_width_m": 0.21285310325313223,
+    "tile_height_m": 0.13398544219317332,
+    "lamella_width_m": 0.026606637906641528,
+    "row_height_m": 0.06699272109658666,
+    "method": "129 samples each across and vertically through the original crop mapped barycentrically onto its original UV triangles, at original preparation scale 90"
+  },
+  "coverage": "One static mounted rest; same armor geometry and inherited animation binding; no new motion validation or deployment",
+  "author_review": "pending",
+  "installed": false
+}
