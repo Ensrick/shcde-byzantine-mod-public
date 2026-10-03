@@ -6,6 +6,7 @@ using SHCDESE.EventAPI.Units;
 using SHCDESE.Interop;
 using SHCDESE.Interop.Enums;
 using System;
+using ByzantinePreview;
 
 static class Program
 {
@@ -15,8 +16,9 @@ static class Program
             r_MaxHealth = 50000, r_CurrentHealth = current, r_CurrentSpeed = 2, r_CurrentSpeed2 = 2,
             r_AIState = 101, r_PathPlanStateBitFlags = 2, r_PathPlanLength = 10 };
 
-    private static void Main()
+    private static void Main(string[] arguments)
     {
+        if (arguments.Length > 0) NativeSpeedChecks.Check(arguments[0]);
         var api = GameUnitManagerAPI.Instance;
         var units = api.GetUnitsAsSpan();
         units.Clear(); units[0] = Unit(101); units[1] = Unit(102); units[2] = Unit(103, current: 12500);
@@ -89,16 +91,57 @@ static class Program
         using (var movement = new HopliteMovementRuntime(log, Resolve))
         {
             GameTimeManagerAPI.Instance.Tick(10);
+            Check(units[0].r_CurrentSpeed == api.GetDefaultSpeed(eChimps.CHIMP_TYPE_SPEARMAN) &&
+                units[0].r_CurrentSpeed2 == 2, "Spearman base with saved pending wait untouched");
             units[0].r_AliveTicks1 = 1; GameTimeManagerAPI.Instance.Tick(11);
             units[0].r_AliveTicks1 = 2; units[1].r_AliveTicks1 = 2; GameTimeManagerAPI.Instance.Tick(12);
-            Check(units[0].r_CurrentSpeed2 == 1 && units[1].r_CurrentSpeed2 == 2, "exact movement isolation");
-            units[0].r_AIState = 104; GameTimeManagerAPI.Instance.Tick(13);
-            Check(units[0].r_CurrentSpeed2 == 1, "climb state untouched by movement runtime");
-            units[0].r_AIState = 101; units[0].r_CurrentSpeed2 = 2;
+            Check(units[0].r_CurrentSpeed == 1 && units[1].r_CurrentSpeed == 2 &&
+                units[0].r_CurrentSpeed2 == 2 && units[1].r_CurrentSpeed2 == 2, "base-only exact movement isolation");
+            // Native recalculation reads the per-unit base, then applies terrain
+            // and the formation maximum. The plugin must not rewrite either wait.
+            units[0].r_CurrentSpeed2 = (ushort)(units[0].r_CurrentSpeed + 4);
+            GameTimeManagerAPI.Instance.Tick(13);
+            Check(units[0].r_CurrentSpeed2 == 5, "native terrain wait retained");
+            units[0].r_CurrentSpeed2 = 6; GameTimeManagerAPI.Instance.Tick(14);
+            Check(units[0].r_CurrentSpeed2 == 6, "formation maximum retained exactly");
+            units[0].r_SpeedBonus = unchecked((ushort)-1); GameTimeManagerAPI.Instance.Tick(15);
+            Check(units[0].r_CurrentSpeed == 1 && units[0].r_CurrentSpeed2 == 6 &&
+                units[0].r_SpeedBonus == unchecked((ushort)-1), "native run modifier retained");
+            foreach (int state in new[]{104,106,107,124,125,110})
+            {
+                units[0] = Unit(101); units[0].r_AIState = (ushort)state;
+                units[0].r_CurrentSpeed2 = 7; GameTimeManagerAPI.Instance.Tick(16);
+                Check(units[0].r_CurrentSpeed == 2 && units[0].r_CurrentSpeed2 == 7,
+                    "all speed fields untouched outside walk: " + state);
+            }
+            units[0] = Unit(101); units[0].r_PathPlanStateBitFlags = 0;
+            GameTimeManagerAPI.Instance.Tick(17); Check(units[0].r_CurrentSpeed == 2, "blocked path untouched");
+            units[0] = Unit(101); units[0].r_CurrentSpeed = 4;
+            GameTimeManagerAPI.Instance.Tick(18); Check(units[0].r_CurrentSpeed == 4, "unknown speed owner retained");
+            units[0] = Unit(101); GameNetworkAPI.Multiplayer = true;
+            GameTimeManagerAPI.Instance.Tick(19); Check(units[0].r_CurrentSpeed == 2, "multiplayer unchanged");
+            GameNetworkAPI.Multiplayer = false;
+            units[0] = Unit(101); units[0].r_CurrentSpeed2 = 7;
             ModSaveDataAPI.Instance.Handlers["ByzantineHopliteBalance.MovementReset"].Load(new byte[0], null);
-            GameTimeManagerAPI.Instance.Tick(14); Check(units[0].r_CurrentSpeed2 == 2, "load scheduler rebased");
+            GameTimeManagerAPI.Instance.Tick(20);
+            Check(units[0].r_CurrentSpeed == 1 && units[0].r_CurrentSpeed2 == 7, "load retains pending native wait");
+            units[0].r_GlobalId = 999; units[0].r_CurrentSpeed = 2;
+            GameTimeManagerAPI.Instance.Tick(21); Check(units[0].r_CurrentSpeed == 2, "recycled identity excluded from speed");
         }
-        Console.WriteLine("PASS: actual runtime against simulated engine: exact identity/stock/reuse isolation, HP/wounds/save-load, melee, arrow/bolt, multiplayer; reflected ABI; 3/2 scheduling, terrain/pause/no compounding and no ladder-state writes.");
+        var gait = new HopliteTravelSequence(); bool sawRun = false; int last = -1;
+        for (uint tick=0;tick<=128;tick++)
+        {
+            Check(gait.TrySlot(3,true,new HopliteTravelSample(tick,(int)tick/2,0,3),out int slot,out bool run) &&
+                slot/8 == (tick/2)%16 && slot%8 == 3,"Spearman-pace gait remains tied to displacement");
+            sawRun |= run; last = slot;
+        }
+        Check(sawRun,"Spearman-pace motion selects approved run");
+        for (uint tick=129;tick<=160;tick++)
+        {
+            gait.TrySlot(3,true,new HopliteTravelSample(tick,64,0,3),out int slot,out _);
+            Check(slot==last,"Spearman-pace stall never runs in place");
+        }
+        Console.WriteLine("PASS: actual runtime against simulated engine; exact/stock/reuse isolation, retained HP/combat; live Spearman base, pending wait/load, terrain/formation/run modifiers, multiplayer and action-state isolation; 2-update displacement gait and stall.");
     }
 
     private sealed class FakePlacement

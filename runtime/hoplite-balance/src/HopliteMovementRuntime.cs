@@ -17,6 +17,8 @@ namespace ByzantineStats
         private readonly object engineLock;
         private bool disposed, faulted;
         internal long SpeedApplications { get; private set; }
+        // Keep the previous diagnostic accessor callable by older source builds.
+        internal long ShortenedSteps => SpeedApplications;
 
         internal HopliteMovementRuntime(ManualLogSource log, Func<int, string> resolve)
         {
