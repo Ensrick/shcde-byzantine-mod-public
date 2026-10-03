@@ -1,0 +1,87 @@
+{
+  "coverage": "Fresh saved STATIC mace rest; no motion or other limbs certified",
+  "protected_geometry": 48,
+  "original_rest_bones": 65,
+  "other_body_and_digit_poses_preserved": true,
+  "tests": [
+    {
+      "test": "six invalid authoring requests rejected without changing pose",
+      "pass": true
+    },
+    {
+      "test": "disabled and widened guards rejected",
+      "pass": true
+    },
+    {
+      "test": "raw elbow side bend and hyperflexion blocked in evaluated rig",
+      "pass": true
+    },
+    {
+      "test": "raw original arm edits cannot translate stretch or twist deform chain",
+      "pass": true
+    },
+    {
+      "test": "raw axial wrist twisting blocked",
+      "pass": true
+    },
+    {
+      "test": "four independent pure hinge angle fixtures",
+      "pass": true
+    },
+    {
+      "test": "actual visible forearm moves and mace follows unchanged palm mount",
+      "pass": true
+    },
+    {
+      "test": "angle-legal but unsafe body-clearance edit rolled back",
+      "pass": true
+    }
+  ],
+  "rest_clearance": {
+    "pass": true,
+    "failures": [],
+    "chest_core_vertices": 692,
+    "elbow_outward_m": 0.10248145619152638,
+    "elbow_below_shoulder_m": 0.2022489309310913,
+    "elbow_sleeve_clearance_m": 0.04460377961397171,
+    "forearm_capsule_clearance_m": 0.05460377961397171,
+    "visible_forearm": {
+      "Male_Peasant_Arms": {
+        "vertices": 205,
+        "inside": 0,
+        "minimum_m": 0.050384946167469025
+      },
+      "Cataphract_Varangian_Torso_R1": {
+        "vertices": 217,
+        "inside": 0,
+        "minimum_m": 0.013547070324420929
+      }
+    }
+  },
+  "independent_hinge_fixtures": [
+    {
+      "requested_degrees": 15,
+      "evaluated_degrees": 15.000015785338661
+    },
+    {
+      "requested_degrees": 45,
+      "evaluated_degrees": 45.00006955413078
+    },
+    {
+      "requested_degrees": 90,
+      "evaluated_degrees": 89.9999273723973
+    },
+    {
+      "requested_degrees": 125,
+      "evaluated_degrees": 124.999920377807
+    }
+  ],
+  "visible_skin_probe": {
+    "source_distal_weighted_vertices": 112,
+    "actual_visible_distal_forearm_vertices": 112,
+    "moving_visible_vertices": 112,
+    "maximum_travel_m": 0.026972611825795707
+  },
+  "scene_sha256": "037e14491481ac3128d45373a64d54a51eee08ec55369105fca6c0a4abe3af16",
+  "source_unchanged": true
+}

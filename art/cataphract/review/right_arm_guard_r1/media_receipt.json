@@ -1,0 +1,88 @@
+{
+  "scene_sha256": "037e14491481ac3128d45373a64d54a51eee08ec55369105fca6c0a4abe3af16",
+  "render": "Cycles, 16 samples, 800x800; hoplite-b lights",
+  "temporarily_hidden": [
+    "shield",
+    "native cloak"
+  ],
+  "views": [
+    {
+      "image": "art\\cataphract\\review\\right_arm_guard_r1\\frames\\before_front.png",
+      "sha256": "282ebcd14514aca3da2f66634a5a7cdabea73e5fee343359add95979f85f2f4c",
+      "version": "before",
+      "facing": 3,
+      "target_m": [
+        -0.1527196764945984,
+        -0.31662067770957947,
+        1.8300000429153442
+      ],
+      "ortho_m": 1.03,
+      "elevation_deg": 10
+    },
+    {
+      "image": "art\\cataphract\\review\\right_arm_guard_r1\\frames\\before_right_side.png",
+      "sha256": "4bd68d06305e886ee72e1391dc1376b129548dafca91e8aa93e5c7f6a1c12b41",
+      "version": "before",
+      "facing": 1,
+      "target_m": [
+        0.31662067770957947,
+        -0.1527196615934372,
+        1.8300000429153442
+      ],
+      "ortho_m": 1.03,
+      "elevation_deg": 10
+    },
+    {
+      "image": "art\\cataphract\\review\\right_arm_guard_r1\\frames\\before_threequarter.png",
+      "sha256": "9519497632f1a6c8dfbe9275e0c2a2a0239afe50c57eaf6c0a8ade8aeef976b7",
+      "version": "before",
+      "facing": 2,
+      "target_m": [
+        0.11589556932449341,
+        -0.3318737745285034,
+        1.8300000429153442
+      ],
+      "ortho_m": 1.03,
+      "elevation_deg": 10
+    },
+    {
+      "image": "art\\cataphract\\review\\right_arm_guard_r1\\frames\\after_front.png",
+      "sha256": "f3438a67ac31fa57fb0ae4137fa60743c525f4e7f3ba6897c5aaf58797b91d18",
+      "version": "after",
+      "facing": 3,
+      "target_m": [
+        -0.1527196764945984,
+        -0.31662067770957947,
+        1.8300000429153442
+      ],
+      "ortho_m": 1.03,
+      "elevation_deg": 10
+    },
+    {
+      "image": "art\\cataphract\\review\\right_arm_guard_r1\\frames\\after_right_side.png",
+      "sha256": "1834de85f9ee1c861d0974beec518559a4baad803d9a79b207d64910fc7ebf54",
+      "version": "after",
+      "facing": 1,
+      "target_m": [
+        0.31662067770957947,
+        -0.1527196615934372,
+        1.8300000429153442
+      ],
+      "ortho_m": 1.03,
+      "elevation_deg": 10
+    },
+    {
+      "image": "art\\cataphract\\review\\right_arm_guard_r1\\frames\\after_threequarter.png",
+      "sha256": "8d48a63e505f1f0e1279c5fe96dd5b3fcc5de6653c3f5140510f9344235e9d4a",
+      "version": "after",
+      "facing": 2,
+      "target_m": [
+        0.11589556932449341,
+        -0.3318737745285034,
+        1.8300000429153442
+      ],
+      "ortho_m": 1.03,
+      "elevation_deg": 10
+    }
+  ]
+}

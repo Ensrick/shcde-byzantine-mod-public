@@ -1,0 +1,9 @@
+{
+  "source": "art/cataphract/review/varangian_torso_r1/_work/cataphract_varangian_native_cloak_PROOF.blend",
+  "source_sha256": "c9d14e86ed774bbe0a81d9626e3186ca93747963aee3a328dfd455e507ead3a0",
+  "correction": "Right upper arm and forearm currently pass into the chest. Open the whole chain with a real calibrated elbow hinge.",
+  "allowed": ["Right-arm pose/control hierarchy", "Progressive right forearm twist weights", "Dependent mace world transform following the unchanged hand-local grip"],
+  "protected": ["Original mesh coordinates, UVs and materials", "Original bone rest matrices and lengths", "Digit local poses", "Other body/horse poses", "Shield and helmet", "Native cloak cache and physics"],
+  "coverage": "Static rest first. Existing animations and native cloak bake are not automatically migrated or approved.",
+  "author_review": "pending"
+}
