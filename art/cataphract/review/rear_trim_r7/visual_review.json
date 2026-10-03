@@ -1,0 +1,15 @@
+{
+  "reviewer": "Codex same-agent independent visual inspection",
+  "opened": ["rear_gap_before_after_r7.jpg", "mounted_review_r7.jpg"],
+  "observations": [
+    "Matched side views show the rear panel shortened at its leading edge, with a modest wider opening beneath the saddle.",
+    "Front plate coverage, saddle silhouette, team blanket and lamellar texture remain visually consistent with R6.",
+    "Front/rear views retain the chest coverage and tail parting; the complete mounted view retains the source rider and equipment.",
+    "The inherited saddle/blanket/rider fitting and cloak remain outside this local edit; their preservation is not a quality verdict."
+  ],
+  "numeric_evidence": "saved_checks.json: +15.015 percent measured gap; zero front-panel coordinate drift; zero changed-hind contacts with nine named surrounding blockers in one mounted rest",
+  "coverage": "Static 3D views only, not motion or in-game testing",
+  "agent_verdict": "Rear-edge correction ready for author visual review",
+  "author_verdict": "pending",
+  "installed": false
+}

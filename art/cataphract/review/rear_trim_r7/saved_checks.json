@@ -1,0 +1,45 @@
+{
+  "before_gap_m": 0.20957255363464355,
+  "after_gap_m": 0.24103975296020508,
+  "gap_increase_percent": 15.014942930179487,
+  "rear_edge_trim_m": 0.03143588304519653,
+  "regions": {
+    "Cataphract_R6_Front_Quarter_Armor": {
+      "used_vertices": 3990,
+      "triangles": 7976,
+      "lower_flank_Y_bounds_m": [
+        -0.8858007192611694,
+        -0.3847951292991638
+      ]
+    },
+    "Cataphract_R7_Hind_Quarter_Armor": {
+      "used_vertices": 15836,
+      "triangles": 31664,
+      "lower_flank_Y_bounds_m": [
+        -0.14375537633895874,
+        0.6961829662322998
+      ]
+    }
+  },
+  "source_meshes_preserved": 61,
+  "source_rigs_materials_assignments_preserved": true,
+  "unchanged_visible_meshes": 28,
+  "maximum_coordinate_drift_m": 0.0,
+  "front_armor_coordinate_drift_m": 0.0,
+  "changed_hind_contacts": {
+    "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+    "Cataphract_R6_Front_Quarter_Armor": 0,
+    "Cataphract_R6_Original_Straps_Stirrups": 0,
+    "Cataphract_R6_Team_Saddle_Blanket": 0,
+    "Cataphract_R6_Curved_Saddle_Seat": 0,
+    "Cataphract_Varangian_Torso_R1": 0,
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+    "Cataphract_Varangian_Gloved_Hands_R2": 0,
+    "Cataphract_Native_Cloth_Cloak_R1": 0
+  },
+  "rear_tail_hem_bounds_unchanged": true,
+  "coverage": "Single saved mounted rest and static contacts around the changed hind armor; no new cloth bake, motion validation, sprite export or game installation",
+  "inherited_limits": "R6 seat/rider and blanket/rider intersections remain; older cloak collider must be updated before a rebake. This rear-edge check does not validate the complete seated assembly or any motion.",
+  "author_review": "pending",
+  "installed": false
+}

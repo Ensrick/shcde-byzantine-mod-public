@@ -1,0 +1,9 @@
+{
+  "source": "art/cataphract/review/saddle_fit_r6/_work/cataphract_curved_saddle_narrow_gap_r6.blend",
+  "source_sha256": "09d0651754442b6cf27a274cc6a9d464801be08f6500966614e00832a97e895a",
+  "request": "Increase the armor gap about 15 percent by removing from the rear section only",
+  "allowed": ["Copy the R6 hind armor and shift its curved leading mask edge toward the rump", "Hide the preserved R6 hind copy in this separate review candidate"],
+  "protected": ["Front armor exactly unchanged", "Horse, rider anatomy, joints, fists, mounted pose and attachments", "All original mesh coordinates, UV layers and bone weights", "Saddle geometry, blanket team material and all source shaders", "Head/neck armor, rump hem and tail split", "Existing cloak cache"],
+  "coverage": "Single saved mounted rest and static contacts around the changed hind armor; no new cloth bake, motion validation, sprite export or game installation",
+  "author_review": "pending"
+}
