@@ -1,6 +1,6 @@
 """Add private attack art only; every installed main/private crop remains byte-identical."""
 from pathlib import Path
-import csv,json,hashlib,shutil,sys,subprocess,time,importlib.util
+import csv,json,hashlib,shutil,sys,subprocess,time,importlib.util,argparse
 HERE=Path(__file__).resolve().parent;HOP=HERE.parent;ROOT=HERE.parents[2]
 def read(p):return json.loads(p.read_text(encoding='utf-8'))
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -8,6 +8,9 @@ def inventory(p):return {f.relative_to(p).as_posix():sha(f) for f in sorted(p.rg
 def write(p,d):p.write_text(json.dumps(d,indent=2)+'\n',encoding='utf-8')
 source=ROOT/'runtime/preview/out/units/Hoplite';dest=HERE/'out/staged/units/Hoplite'
 before=inventory(source)
+args=argparse.ArgumentParser()
+args.add_argument('--prefinished',action='store_true',help='Wait for the two separately started prefinish.py workers for patterned variants.')
+options=args.parse_args()
 if not dest.exists():shutil.copytree(source,dest)
 else:assert all(sha(dest/p)==h for p,h in before.items()),'Staged baseline drift'
 frozen=read(HERE/'inputs.json');blocks=[f'attack_{k}_{p}' for k in frozen['variants'] for p in frozen['pitch_order']]
@@ -28,6 +31,10 @@ for pattern in order:
     assert sha(ROOT/rel)==r['source']['sha256']==frozen['inputs'][rel]
    manifests[(work/'raw'/block/'frames.json').relative_to(ROOT).as_posix()]=sha(work/'raw'/block/'frames.json')
   finished=work/'frames'
+  if options.prefinished and pattern not in ('scalloped_star','plain'):
+   while not all((finished/b/'frames.json').exists() for b in blocks):
+    assert time.monotonic()<deadline,('Parallel finisher did not complete',key)
+    time.sleep(5)
   if not all((finished/b/'frames.json').exists() for b in blocks):
    subprocess.run([sys.executable,str(HOP/'game_ready_r1/finish.py'),'--raw',str(work/'raw'),'--out',str(finished),'--groups',*blocks],check=True)
   track=dest/'variants'/key/'body_pikeman_attack'

@@ -33,6 +33,12 @@ recovered against the installed source SHA inventory; 37 unrelated source files
 remain byte-identical, three existing route/loader files change and one is added.
 Foreign working-tree changes stay outside the implementation commit.
 
+For overlapping finishing, start `prefinish.py` after both canonical star
+appearances have finished, then `package.py --prefinished`. Two workers use the
+same lossless finishing recipe in separate temporary folders and publish each
+folder only after all nine groups complete. The package verifier waits for these
+complete outputs and still checks every packed crop and the entire inventory.
+
 `package.py` adds attack tracks without repacking any existing track. It verifies
 all original unit files unchanged, every new crop round-trips through the packer,
 every PNG/mask/table/pivot and complete inventory, and the default plain copy.
