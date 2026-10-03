@@ -1,0 +1,1923 @@
+{
+  "actions": [
+    {
+      "name": "Border_Rider_Straight_Low_Second_Jab_R47_REVIEW",
+      "frames": [
+        1.0,
+        49.0
+      ]
+    },
+    {
+      "name": "Byzantine_Spear_Guard_Idle",
+      "frames": [
+        0.0,
+        60.0
+      ]
+    },
+    {
+      "name": "Byzantine_Spear_Underarm_Thrust",
+      "frames": [
+        0.0,
+        36.0
+      ]
+    },
+    {
+      "name": "Byzantine_Walk_Carry",
+      "frames": [
+        0.0,
+        32.0
+      ]
+    },
+    {
+      "name": "CANDIDATE_Byzantine_Walk_Carry_Mixed_V2",
+      "frames": [
+        0.0,
+        32.0
+      ]
+    },
+    {
+      "name": "Idle_Loop_Shared_Retargeted",
+      "frames": [
+        0.0,
+        60.0
+      ]
+    },
+    {
+      "name": "Idle_Loop_Shared_Soldier",
+      "frames": [
+        0.0,
+        60.0
+      ]
+    },
+    {
+      "name": "Idle_Loop_Shared_Upright",
+      "frames": [
+        0.0,
+        60.0
+      ]
+    },
+    {
+      "name": "Sentinel_Source_Idle_R6",
+      "frames": [
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "name": "Walk_Loop_Shared_Retargeted",
+      "frames": [
+        0.0,
+        32.0
+      ]
+    },
+    {
+      "name": "Walk_Loop_Shared_Upright",
+      "frames": [
+        0.0,
+        32.0
+      ]
+    }
+  ],
+  "rider": [
+    {
+      "name": "root",
+      "parent": null,
+      "head": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tail": [
+        0.0,
+        0.9500735998153687,
+        0.0
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pelvis",
+      "parent": "root",
+      "head": [
+        -1.0900613744979637e-11,
+        -0.2500000298023224,
+        1.5167070627212524
+      ],
+      "tail": [
+        -1.0746381215454015e-11,
+        -0.2763562500476837,
+        1.5974622964859009
+      ],
+      "constraints": []
+    },
+    {
+      "name": "spine_01",
+      "parent": "pelvis",
+      "head": [
+        -1.0684329289356587e-11,
+        -0.28609997034072876,
+        1.6273167133331299
+      ],
+      "tail": [
+        2.3545421168336134e-10,
+        -0.29889175295829773,
+        1.7222895622253418
+      ],
+      "constraints": []
+    },
+    {
+      "name": "spine_02",
+      "parent": "spine_01",
+      "head": [
+        -2.015420608181273e-10,
+        -0.2988918423652649,
+        1.7222901582717896
+      ],
+      "tail": [
+        -6.525756180053577e-05,
+        -0.3139495253562927,
+        1.8412349224090576
+      ],
+      "constraints": []
+    },
+    {
+      "name": "spine_03",
+      "parent": "spine_02",
+      "head": [
+        -6.525689968839288e-05,
+        -0.3139495849609375,
+        1.841234564781189
+      ],
+      "tail": [
+        -0.0002508639881853014,
+        -0.3019348084926605,
+        2.0111701488494873
+      ],
+      "constraints": []
+    },
+    {
+      "name": "neck_01",
+      "parent": "spine_03",
+      "head": [
+        -0.00027655946905724704,
+        -0.3002713620662689,
+        2.034696340560913
+      ],
+      "tail": [
+        -0.00029187335167080164,
+        -0.32212844491004944,
+        2.106363534927368
+      ],
+      "constraints": []
+    },
+    {
+      "name": "Head",
+      "parent": "neck_01",
+      "head": [
+        -0.0002918761456385255,
+        -0.3221282958984375,
+        2.106362819671631
+      ],
+      "tail": [
+        -0.000827128067612648,
+        -0.3299461305141449,
+        2.1805260181427
+      ],
+      "constraints": []
+    },
+    {
+      "name": "clavicle_l",
+      "parent": "spine_03",
+      "head": [
+        0.031219882890582085,
+        -0.37003567814826965,
+        2.0004773139953613
+      ],
+      "tail": [
+        0.20858483016490936,
+        -0.29498159885406494,
+        1.9966418743133545
+      ],
+      "constraints": []
+    },
+    {
+      "name": "upperarm_l",
+      "parent": "clavicle_l",
+      "head": [
+        0.19775867462158203,
+        -0.2833440601825714,
+        1.9627083539962769
+      ],
+      "tail": [
+        0.2993323504924774,
+        -0.3200860619544983,
+        1.7466416358947754
+      ],
+      "constraints": []
+    },
+    {
+      "name": "lowerarm_l",
+      "parent": "upperarm_l",
+      "head": [
+        0.2993326783180237,
+        -0.32008546590805054,
+        1.7466412782669067
+      ],
+      "tail": [
+        0.3975958824157715,
+        -0.5281835794448853,
+        1.6776591539382935
+      ],
+      "constraints": []
+    },
+    {
+      "name": "hand_l",
+      "parent": "lowerarm_l",
+      "head": [
+        0.39759528636932373,
+        -0.5281842350959778,
+        1.6776591539382935
+      ],
+      "tail": [
+        0.4102705121040344,
+        -0.5697555541992188,
+        1.6869958639144897
+      ],
+      "constraints": []
+    },
+    {
+      "name": "index_01_l",
+      "parent": "hand_l",
+      "head": [
+        0.41077205538749695,
+        -0.6361660957336426,
+        1.7265046834945679
+      ],
+      "tail": [
+        0.38424578309059143,
+        -0.6531245708465576,
+        1.7191709280014038
+      ],
+      "constraints": []
+    },
+    {
+      "name": "index_02_l",
+      "parent": "index_01_l",
+      "head": [
+        0.38424578309059143,
+        -0.6531244516372681,
+        1.7191709280014038
+      ],
+      "tail": [
+        0.3663076162338257,
+        -0.6332926750183105,
+        1.7112736701965332
+      ],
+      "constraints": []
+    },
+    {
+      "name": "index_03_l",
+      "parent": "index_02_l",
+      "head": [
+        0.36630770564079285,
+        -0.633292555809021,
+        1.7112733125686646
+      ],
+      "tail": [
+        0.37900298833847046,
+        -0.6131172776222229,
+        1.7136740684509277
+      ],
+      "constraints": []
+    },
+    {
+      "name": "index_04_leaf_l",
+      "parent": "index_03_l",
+      "head": [
+        0.37900298833847046,
+        -0.6131173372268677,
+        1.7136741876602173
+      ],
+      "tail": [
+        0.39169827103614807,
+        -0.5929420590400696,
+        1.716074824333191
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_01_l",
+      "parent": "hand_l",
+      "head": [
+        0.42103058099746704,
+        -0.6352372169494629,
+        1.7052867412567139
+      ],
+      "tail": [
+        0.39053279161453247,
+        -0.6547548770904541,
+        1.696784257888794
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_02_l",
+      "parent": "middle_01_l",
+      "head": [
+        0.3905327022075653,
+        -0.6547547578811646,
+        1.6967846155166626
+      ],
+      "tail": [
+        0.3710765838623047,
+        -0.6333403587341309,
+        1.6885167360305786
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_03_l",
+      "parent": "middle_02_l",
+      "head": [
+        0.37107670307159424,
+        -0.6333401799201965,
+        1.6885162591934204
+      ],
+      "tail": [
+        0.3871392011642456,
+        -0.607799768447876,
+        1.691574215888977
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_04_leaf_l",
+      "parent": "middle_03_l",
+      "head": [
+        0.38713952898979187,
+        -0.6078001856803894,
+        1.6915738582611084
+      ],
+      "tail": [
+        0.4032020568847656,
+        -0.5822597742080688,
+        1.6946316957473755
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_01_l",
+      "parent": "hand_l",
+      "head": [
+        0.4313308000564575,
+        -0.6236429214477539,
+        1.6596086025238037
+      ],
+      "tail": [
+        0.4032444953918457,
+        -0.637056291103363,
+        1.6546986103057861
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_02_l",
+      "parent": "pinky_01_l",
+      "head": [
+        0.40324434638023376,
+        -0.6370561122894287,
+        1.6546984910964966
+      ],
+      "tail": [
+        0.3876091241836548,
+        -0.6158080697059631,
+        1.6472464799880981
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_03_l",
+      "parent": "pinky_02_l",
+      "head": [
+        0.3876093029975891,
+        -0.6158080101013184,
+        1.6472465991973877
+      ],
+      "tail": [
+        0.40123263001441956,
+        -0.5992380976676941,
+        1.6480422019958496
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_04_leaf_l",
+      "parent": "pinky_03_l",
+      "head": [
+        0.4012325704097748,
+        -0.5992382168769836,
+        1.6480423212051392
+      ],
+      "tail": [
+        0.4148558974266052,
+        -0.5826683640480042,
+        1.648837924003601
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_01_l",
+      "parent": "hand_l",
+      "head": [
+        0.4283905327320099,
+        -0.6316246390342712,
+        1.6809102296829224
+      ],
+      "tail": [
+        0.3990587592124939,
+        -0.650335967540741,
+        1.6729352474212646
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_02_l",
+      "parent": "ring_01_l",
+      "head": [
+        0.39905881881713867,
+        -0.650335967540741,
+        1.6729354858398438
+      ],
+      "tail": [
+        0.38102635741233826,
+        -0.6302579045295715,
+        1.6645430326461792
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_03_l",
+      "parent": "ring_02_l",
+      "head": [
+        0.3810262382030487,
+        -0.6302581429481506,
+        1.6645429134368896
+      ],
+      "tail": [
+        0.3965328633785248,
+        -0.6059432625770569,
+        1.6669881343841553
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_04_leaf_l",
+      "parent": "ring_03_l",
+      "head": [
+        0.39653292298316956,
+        -0.605943500995636,
+        1.6669883728027344
+      ],
+      "tail": [
+        0.41203954815864563,
+        -0.5816286206245422,
+        1.66943359375
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_01_l",
+      "parent": "hand_l",
+      "head": [
+        0.3769131898880005,
+        -0.5589434504508972,
+        1.7006624937057495
+      ],
+      "tail": [
+        0.3595254123210907,
+        -0.5937784910202026,
+        1.7076904773712158
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_02_l",
+      "parent": "thumb_01_l",
+      "head": [
+        0.3595254123210907,
+        -0.5937787294387817,
+        1.707690715789795
+      ],
+      "tail": [
+        0.34995943307876587,
+        -0.6306681036949158,
+        1.7009963989257812
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_03_l",
+      "parent": "thumb_02_l",
+      "head": [
+        0.34995946288108826,
+        -0.6306679844856262,
+        1.7009960412979126
+      ],
+      "tail": [
+        0.3670447766780853,
+        -0.6299490928649902,
+        1.6739888191223145
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_04_leaf_l",
+      "parent": "thumb_03_l",
+      "head": [
+        0.36704501509666443,
+        -0.6299490332603455,
+        1.673988699913025
+      ],
+      "tail": [
+        0.3841303288936615,
+        -0.6292300820350647,
+        1.6469815969467163
+      ],
+      "constraints": []
+    },
+    {
+      "name": "clavicle_r",
+      "parent": "spine_03",
+      "head": [
+        -0.03157992288470268,
+        -0.3700914978981018,
+        2.0004234313964844
+      ],
+      "tail": [
+        -0.19013214111328125,
+        -0.26065894961357117,
+        2.002018451690674
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ANAT_R44_R_Shoulder",
+      "parent": "clavicle_r",
+      "head": [
+        -0.17829090356826782,
+        -0.25115767121315,
+        1.9677941799163818
+      ],
+      "tail": [
+        -0.2251705378293991,
+        -0.18367937207221985,
+        1.8803356885910034
+      ],
+      "constraints": [
+        {
+          "name": "Anatomical bounds R44",
+          "type": "LIMIT_ROTATION",
+          "mute": false
+        },
+        {
+          "name": "No joint translation R44",
+          "type": "LIMIT_LOCATION",
+          "mute": false
+        },
+        {
+          "name": "No limb stretch R44",
+          "type": "LIMIT_SCALE",
+          "mute": false
+        }
+      ]
+    },
+    {
+      "name": "upperarm_r",
+      "parent": "ANAT_R44_R_Shoulder",
+      "head": [
+        -0.17829111218452454,
+        -0.25115761160850525,
+        1.9677941799163818
+      ],
+      "tail": [
+        -0.2669387459754944,
+        -0.12355853617191315,
+        1.8024131059646606
+      ],
+      "constraints": [
+        {
+          "name": "Anatomical bounds R44",
+          "type": "LIMIT_ROTATION",
+          "mute": false
+        },
+        {
+          "name": "No joint translation R44",
+          "type": "LIMIT_LOCATION",
+          "mute": false
+        },
+        {
+          "name": "No limb stretch R44",
+          "type": "LIMIT_SCALE",
+          "mute": false
+        }
+      ]
+    },
+    {
+      "name": "ANAT_R44_R_Elbow_Hinge",
+      "parent": "upperarm_r",
+      "head": [
+        -0.2669389247894287,
+        -0.12355811893939972,
+        1.802412986755371
+      ],
+      "tail": [
+        -0.3205433189868927,
+        -0.2102404236793518,
+        1.7390666007995605
+      ],
+      "constraints": [
+        {
+          "name": "Anatomical bounds R44",
+          "type": "LIMIT_ROTATION",
+          "mute": false
+        },
+        {
+          "name": "No joint translation R44",
+          "type": "LIMIT_LOCATION",
+          "mute": false
+        },
+        {
+          "name": "No limb stretch R44",
+          "type": "LIMIT_SCALE",
+          "mute": false
+        }
+      ]
+    },
+    {
+      "name": "lowerarm_r",
+      "parent": "ANAT_R44_R_Elbow_Hinge",
+      "head": [
+        -0.26693907380104065,
+        -0.1235581710934639,
+        1.8024128675460815
+      ],
+      "tail": [
+        -0.372808575630188,
+        -0.2947569787502289,
+        1.6773029565811157
+      ],
+      "constraints": [
+        {
+          "name": "Anatomical bounds R44",
+          "type": "LIMIT_ROTATION",
+          "mute": false
+        },
+        {
+          "name": "No joint translation R44",
+          "type": "LIMIT_LOCATION",
+          "mute": false
+        },
+        {
+          "name": "No limb stretch R44",
+          "type": "LIMIT_SCALE",
+          "mute": false
+        }
+      ]
+    },
+    {
+      "name": "ANAT_R44_R_Forearm_Twist",
+      "parent": "lowerarm_r",
+      "head": [
+        -0.2669389545917511,
+        -0.12355822324752808,
+        1.802412748336792
+      ],
+      "tail": [
+        -0.3728083372116089,
+        -0.29475700855255127,
+        1.6773027181625366
+      ],
+      "constraints": [
+        {
+          "name": "Anatomical bounds R44",
+          "type": "LIMIT_ROTATION",
+          "mute": false
+        },
+        {
+          "name": "No joint translation R44",
+          "type": "LIMIT_LOCATION",
+          "mute": false
+        },
+        {
+          "name": "No limb stretch R44",
+          "type": "LIMIT_SCALE",
+          "mute": false
+        }
+      ]
+    },
+    {
+      "name": "ANAT_R44_R_Wrist",
+      "parent": "ANAT_R44_R_Forearm_Twist",
+      "head": [
+        -0.3728083074092865,
+        -0.29475709795951843,
+        1.6773028373718262
+      ],
+      "tail": [
+        -0.42155691981315613,
+        -0.3741573393344879,
+        1.6409821510314941
+      ],
+      "constraints": [
+        {
+          "name": "Anatomical bounds R44",
+          "type": "LIMIT_ROTATION",
+          "mute": false
+        },
+        {
+          "name": "No joint translation R44",
+          "type": "LIMIT_LOCATION",
+          "mute": false
+        },
+        {
+          "name": "No limb stretch R44",
+          "type": "LIMIT_SCALE",
+          "mute": false
+        }
+      ]
+    },
+    {
+      "name": "hand_r",
+      "parent": "ANAT_R44_R_Wrist",
+      "head": [
+        -0.37280842661857605,
+        -0.2947571575641632,
+        1.6773029565811157
+      ],
+      "tail": [
+        -0.3974745273590088,
+        -0.3286382257938385,
+        1.66304349899292
+      ],
+      "constraints": [
+        {
+          "name": "Anatomical bounds R44",
+          "type": "LIMIT_ROTATION",
+          "mute": false
+        },
+        {
+          "name": "No joint translation R44",
+          "type": "LIMIT_LOCATION",
+          "mute": false
+        },
+        {
+          "name": "No limb stretch R44",
+          "type": "LIMIT_SCALE",
+          "mute": false
+        }
+      ]
+    },
+    {
+      "name": "index_01_r",
+      "parent": "hand_r",
+      "head": [
+        -0.4115516245365143,
+        -0.40139323472976685,
+        1.6386537551879883
+      ],
+      "tail": [
+        -0.40182092785835266,
+        -0.4039023816585541,
+        1.6079130172729492
+      ],
+      "constraints": []
+    },
+    {
+      "name": "index_02_r",
+      "parent": "index_01_r",
+      "head": [
+        -0.4018210470676422,
+        -0.4039023518562317,
+        1.6079130172729492
+      ],
+      "tail": [
+        -0.382324755191803,
+        -0.3840954005718231,
+        1.6056904792785645
+      ],
+      "constraints": []
+    },
+    {
+      "name": "index_03_r",
+      "parent": "index_02_r",
+      "head": [
+        -0.382324755191803,
+        -0.3840954303741455,
+        1.605690360069275
+      ],
+      "tail": [
+        -0.38199615478515625,
+        -0.37462830543518066,
+        1.627565622329712
+      ],
+      "constraints": []
+    },
+    {
+      "name": "index_04_leaf_r",
+      "parent": "index_03_r",
+      "head": [
+        -0.38199588656425476,
+        -0.37462836503982544,
+        1.627565622329712
+      ],
+      "tail": [
+        -0.38166725635528564,
+        -0.365161269903183,
+        1.649440884590149
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_01_r",
+      "parent": "hand_r",
+      "head": [
+        -0.427768737077713,
+        -0.38427481055259705,
+        1.6363542079925537
+      ],
+      "tail": [
+        -0.4166194796562195,
+        -0.3871143162250519,
+        1.6009669303894043
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_02_r",
+      "parent": "middle_01_r",
+      "head": [
+        -0.41661927103996277,
+        -0.38711443543434143,
+        1.6009668111801147
+      ],
+      "tail": [
+        -0.39539358019828796,
+        -0.3659321963787079,
+        1.598626971244812
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_03_r",
+      "parent": "middle_02_r",
+      "head": [
+        -0.3953937590122223,
+        -0.3659321069717407,
+        1.598626732826233
+      ],
+      "tail": [
+        -0.39496326446533203,
+        -0.3539619445800781,
+        1.6263219118118286
+      ],
+      "constraints": []
+    },
+    {
+      "name": "middle_04_leaf_r",
+      "parent": "middle_03_r",
+      "head": [
+        -0.39496326446533203,
+        -0.3539620637893677,
+        1.6263219118118286
+      ],
+      "tail": [
+        -0.3945327699184418,
+        -0.3419919013977051,
+        1.6540169715881348
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_01_r",
+      "parent": "hand_r",
+      "head": [
+        -0.4492852985858917,
+        -0.34073057770729065,
+        1.6300537586212158
+      ],
+      "tail": [
+        -0.43575552105903625,
+        -0.3429383635520935,
+        1.6016477346420288
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_02_r",
+      "parent": "pinky_01_r",
+      "head": [
+        -0.4357554614543915,
+        -0.34293803572654724,
+        1.6016477346420288
+      ],
+      "tail": [
+        -0.4172080457210541,
+        -0.32279172539711,
+        1.6019740104675293
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_03_r",
+      "parent": "pinky_02_r",
+      "head": [
+        -0.41720816493034363,
+        -0.32279172539711,
+        1.6019742488861084
+      ],
+      "tail": [
+        -0.4198821485042572,
+        -0.31428471207618713,
+        1.621438980102539
+      ],
+      "constraints": []
+    },
+    {
+      "name": "pinky_04_leaf_r",
+      "parent": "pinky_03_r",
+      "head": [
+        -0.41988232731819153,
+        -0.31428465247154236,
+        1.621438980102539
+      ],
+      "tail": [
+        -0.4225563406944275,
+        -0.3057776093482971,
+        1.6409037113189697
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_01_r",
+      "parent": "hand_r",
+      "head": [
+        -0.4418467879295349,
+        -0.3627406656742096,
+        1.6325339078903198
+      ],
+      "tail": [
+        -0.43101316690444946,
+        -0.36559975147247314,
+        1.5986272096633911
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_02_r",
+      "parent": "ring_01_r",
+      "head": [
+        -0.4310135245323181,
+        -0.3655996322631836,
+        1.5986268520355225
+      ],
+      "tail": [
+        -0.4115375876426697,
+        -0.34523245692253113,
+        1.5962824821472168
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_03_r",
+      "parent": "ring_02_r",
+      "head": [
+        -0.4115373492240906,
+        -0.34523239731788635,
+        1.596282720565796
+      ],
+      "tail": [
+        -0.41148483753204346,
+        -0.33347246050834656,
+        1.6225788593292236
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ring_04_leaf_r",
+      "parent": "ring_03_r",
+      "head": [
+        -0.41148510575294495,
+        -0.33347243070602417,
+        1.622578740119934
+      ],
+      "tail": [
+        -0.4114326536655426,
+        -0.321712464094162,
+        1.6488748788833618
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_01_r",
+      "parent": "hand_r",
+      "head": [
+        -0.3612995147705078,
+        -0.33080756664276123,
+        1.6548818349838257
+      ],
+      "tail": [
+        -0.3607487976551056,
+        -0.3565715253353119,
+        1.6249034404754639
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_02_r",
+      "parent": "thumb_01_r",
+      "head": [
+        -0.3607487976551056,
+        -0.3565715551376343,
+        1.6249033212661743
+      ],
+      "tail": [
+        -0.37279799580574036,
+        -0.37296944856643677,
+        1.5925021171569824
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_03_r",
+      "parent": "thumb_02_r",
+      "head": [
+        -0.37279778718948364,
+        -0.37296953797340393,
+        1.592502474784851
+      ],
+      "tail": [
+        -0.39674773812294006,
+        -0.3517478108406067,
+        1.5918235778808594
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thumb_04_leaf_r",
+      "parent": "thumb_03_r",
+      "head": [
+        -0.3967476189136505,
+        -0.35174769163131714,
+        1.5918238162994385
+      ],
+      "tail": [
+        -0.4206975996494293,
+        -0.3305259346961975,
+        1.5911449193954468
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thigh_l",
+      "parent": "pelvis",
+      "head": [
+        0.09060001373291016,
+        -0.25700005888938904,
+        1.5365971326828003
+      ],
+      "tail": [
+        0.24310629069805145,
+        -0.4464343786239624,
+        1.2369282245635986
+      ],
+      "constraints": []
+    },
+    {
+      "name": "calf_l",
+      "parent": "thigh_l",
+      "head": [
+        0.24310632050037384,
+        -0.44643434882164,
+        1.2369282245635986
+      ],
+      "tail": [
+        0.26787951588630676,
+        -0.22888514399528503,
+        0.8861190676689148
+      ],
+      "constraints": []
+    },
+    {
+      "name": "foot_l",
+      "parent": "calf_l",
+      "head": [
+        0.2678794860839844,
+        -0.2288852035999298,
+        0.88611900806427
+      ],
+      "tail": [
+        0.2999998927116394,
+        -0.3799999952316284,
+        0.8644068241119385
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ball_l",
+      "parent": "foot_l",
+      "head": [
+        0.299999862909317,
+        -0.37999987602233887,
+        0.8644066452980042
+      ],
+      "tail": [
+        0.313275009393692,
+        -0.4545888900756836,
+        0.8864392042160034
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ball_leaf_l",
+      "parent": "ball_l",
+      "head": [
+        0.3132750689983368,
+        -0.45458903908729553,
+        0.8864392638206482
+      ],
+      "tail": [
+        0.3265502154827118,
+        -0.5291780233383179,
+        0.9084718227386475
+      ],
+      "constraints": []
+    },
+    {
+      "name": "thigh_r",
+      "parent": "pelvis",
+      "head": [
+        -0.09060002863407135,
+        -0.2569999694824219,
+        1.5365967750549316
+      ],
+      "tail": [
+        -0.24310630559921265,
+        -0.4464343190193176,
+        1.23692786693573
+      ],
+      "constraints": []
+    },
+    {
+      "name": "calf_r",
+      "parent": "thigh_r",
+      "head": [
+        -0.24310635030269623,
+        -0.4464343190193176,
+        1.2369275093078613
+      ],
+      "tail": [
+        -0.2678796648979187,
+        -0.22888503968715668,
+        0.886118471622467
+      ],
+      "constraints": []
+    },
+    {
+      "name": "foot_r",
+      "parent": "calf_r",
+      "head": [
+        -0.2678796350955963,
+        -0.22888517379760742,
+        0.8861184120178223
+      ],
+      "tail": [
+        -0.30000007152557373,
+        -0.3799999952316284,
+        0.8644062280654907
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ball_r",
+      "parent": "foot_r",
+      "head": [
+        -0.3000001013278961,
+        -0.3799999952316284,
+        0.8644062876701355
+      ],
+      "tail": [
+        -0.3132752478122711,
+        -0.45458900928497314,
+        0.8864388465881348
+      ],
+      "constraints": []
+    },
+    {
+      "name": "ball_leaf_r",
+      "parent": "ball_r",
+      "head": [
+        -0.3132753074169159,
+        -0.45458894968032837,
+        0.8864390254020691
+      ],
+      "tail": [
+        -0.3265504539012909,
+        -0.5291779637336731,
+        0.9084715843200684
+      ],
+      "constraints": []
+    }
+  ],
+  "objects": [
+    {
+      "name": "AnimalArmature",
+      "type": "ARMATURE",
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Bow",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_l",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Bow_Case",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Chi_Rho_Shield_Arm",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "lowerarm_l",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Chi_Rho_Shield_Saddle",
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "bone": "Torso2",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Death_Arrow",
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Felt_Cap",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Quiver",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "pelvis",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "BR_R30_Fitted_Harness",
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Harness_follows_horse"
+        }
+      ]
+    },
+    {
+      "name": "BR_R30_Reins",
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "BR_R31_Rear_Saddle_Connections",
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Reins",
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Sentinel_Shield_chi_rho",
+      "type": "EMPTY",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "lowerarm_l",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Sentinel_Shield_Review_Camera",
+      "type": "CAMERA",
+      "parent": null,
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Spear",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_r",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Spear_Strap",
+      "type": "MESH",
+      "parent": "Review_Turntable",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "BR_Tack",
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "bone": "Torso2",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Byzantine_Fitted_Helmet",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "Head",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Byzantine_Left_Forearm_Shield",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "lowerarm_l",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Byzantine_Mail_Front_Slit_Liner",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Shared humanoid skin"
+        }
+      ]
+    },
+    {
+      "name": "Byzantine_Mail_Gorget",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Shared 65 bone skin"
+        }
+      ]
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_L",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Shared humanoid skin"
+        },
+        {
+          "type": "SOLIDIFY",
+          "name": "Thin quilt thickness"
+        },
+        {
+          "type": "SUBSURF",
+          "name": "Smooth sleeve"
+        }
+      ]
+    },
+    {
+      "name": "Byzantine_Padded_Sleeve_R",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Shared humanoid skin"
+        },
+        {
+          "type": "SOLIDIFY",
+          "name": "Thin quilt thickness"
+        },
+        {
+          "type": "SUBSURF",
+          "name": "Smooth sleeve"
+        }
+      ]
+    },
+    {
+      "name": "Byzantine_Quilted_Cuirass",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Shared 65 bone skin"
+        }
+      ]
+    },
+    {
+      "name": "Byzantine_Right_Hand_Spear",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "hand_r",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "CC0_Eyebrows",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        }
+      ]
+    },
+    {
+      "name": "CC0_Eyes",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        }
+      ]
+    },
+    {
+      "name": "CC0_Head_Only",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        }
+      ]
+    },
+    {
+      "name": "Fill",
+      "type": "LIGHT",
+      "parent": null,
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Ground",
+      "type": "MESH",
+      "parent": null,
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Horse_Turntable",
+      "type": "EMPTY",
+      "parent": "Review_Turntable",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "type": "MESH",
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "CC0_Gait_Rig"
+        }
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere",
+      "type": "MESH",
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "CC0_Gait_Rig"
+        }
+      ]
+    },
+    {
+      "name": "Kenchoo_Sphere.001",
+      "type": "MESH",
+      "parent": "Horse_Turntable",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "CC0_Gait_Rig"
+        }
+      ]
+    },
+    {
+      "name": "Key",
+      "type": "LIGHT",
+      "parent": null,
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Male_Peasant_Arms",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        },
+        {
+          "type": "MASK",
+          "name": "Warrior_Hands_Only"
+        }
+      ]
+    },
+    {
+      "name": "Male_Peasant_Body",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        }
+      ]
+    },
+    {
+      "name": "Male_Peasant_Feet",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        }
+      ]
+    },
+    {
+      "name": "Male_Peasant_Legs",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        }
+      ]
+    },
+    {
+      "name": "Review camera",
+      "type": "CAMERA",
+      "parent": null,
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Review_Turntable",
+      "type": "EMPTY",
+      "parent": null,
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Rim",
+      "type": "LIGHT",
+      "parent": null,
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003",
+      "type": "MESH",
+      "parent": "BR_Sentinel_Shield_chi_rho",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+      "type": "MESH",
+      "parent": "BR_Sentinel_Shield_chi_rho",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009",
+      "type": "MESH",
+      "parent": "BR_Sentinel_Shield_chi_rho",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Shared_Humanoid_CC0_Rig",
+      "type": "ARMATURE",
+      "parent": "Shared_Humanoid_Height",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Shared_Humanoid_Height",
+      "type": "EMPTY",
+      "parent": "Review_Turntable",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Shared_Humanoid_Rectangular_Buckle",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Follow shared rig"
+        }
+      ]
+    },
+    {
+      "name": "Shield_Band_lower_Rivet",
+      "type": "MESH",
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Shield_Band_upper_Rivet",
+      "type": "MESH",
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Shield_Leather_Forearm_Band",
+      "type": "MESH",
+      "parent": "Byzantine_Left_Forearm_Shield",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Sprite_Fill",
+      "type": "LIGHT",
+      "parent": null,
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Sprite_Key",
+      "type": "LIGHT",
+      "parent": null,
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Bow_String",
+      "type": "MESH",
+      "parent": "BR_Bow",
+      "bone": "",
+      "visible": true,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Outfit",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Armature"
+        }
+      ]
+    },
+    {
+      "name": "Warrior_Outfit_Draped",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Part_Leg_L",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Part_Leg_L_R44_Live",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Native R44 outfit skin"
+        }
+      ]
+    },
+    {
+      "name": "Warrior_Part_Leg_R",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Part_Leg_R_R44_Live",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Native R44 outfit skin"
+        }
+      ]
+    },
+    {
+      "name": "Warrior_Part_Skirt_L",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Part_Skirt_L_R44_Live",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Native R44 outfit skin"
+        }
+      ]
+    },
+    {
+      "name": "Warrior_Part_Skirt_R",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Part_Skirt_R_R44_Live",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Native R44 outfit skin"
+        }
+      ]
+    },
+    {
+      "name": "Warrior_Part_Upper",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": false,
+      "modifiers": []
+    },
+    {
+      "name": "Warrior_Part_Upper_R44_Live",
+      "type": "MESH",
+      "parent": "Shared_Humanoid_CC0_Rig",
+      "bone": "",
+      "visible": true,
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Native R44 outfit skin"
+        }
+      ]
+    }
+  ],
+  "horse_root": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_chi_rho_R51.blend",
+  "sha256": "8ee56cf55baf5dd6ee83a7eddc62b0adfe585bf6c4d9f16b3593c3af65a50536"
+}
