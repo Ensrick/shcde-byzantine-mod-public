@@ -1,0 +1,55 @@
+{
+  "variants": [
+    {
+      "pattern": "chi_rho",
+      "scene_sha256": "1a2282e9de60c156af05765d00374204f557e6ca33135a43b0e09b535439cdfd",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "eight_facing_board_local_drift_m": [
+        0.0,
+        2.886559162707704e-07,
+        1.2013700229374393e-07,
+        2.886559162707704e-07,
+        1.9824705564454303e-07,
+        1.9082797281243946e-07,
+        6.322027276634104e-08,
+        2.7780276816341515e-07
+      ],
+      "paint_team_colour": false,
+      "board_team_colour": true,
+      "exact_packed_chi_rho_source": true,
+      "cross_source_hash_verified": true
+    },
+    {
+      "pattern": "cross_bs",
+      "scene_sha256": "76f83eb6f3efa5dd0cdcbe1e864b7715bef502dde305e7e1b8c34444698ab286",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "eight_facing_board_local_drift_m": [
+        0.0,
+        2.9897630553295174e-07,
+        1.2377834115800373e-07,
+        2.9897630553295174e-07,
+        2.02266454108033e-07,
+        1.9659511449871602e-07,
+        6.828569911354542e-08,
+        2.924768094180602e-07
+      ],
+      "paint_team_colour": false,
+      "board_team_colour": true,
+      "exact_packed_chi_rho_source": true,
+      "cross_source_hash_verified": true
+    }
+  ],
+  "coverage": "Original geometry/UV/weights, rigs, materials and object states unchanged except old paint hidden. Source motif identity and rigid board-follow checked; no complete action, cloth or runtime/export check.",
+  "author_review": "pending",
+  "installed": false
+}
