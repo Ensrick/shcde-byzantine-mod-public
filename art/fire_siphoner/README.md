@@ -1,5 +1,88 @@
 # Fire Siphoner placeholder
 
+## Current approved art and game assembly — 2026-10-03
+
+The latest accepted source is
+`finish_r1/fire_siphoner_final_art_r1.blend` with the synchronized registry in
+`finish_r1/final_receipt.json`. See [finish_r1/HANDOFF.md](finish_r1/HANDOFF.md).
+It supersedes the historical pending-review notes below. The author now
+authorizes the game build. [game_r1/README.md](game_r1/README.md) tracks export,
+private animation routing, checks and deployment; consult its final install
+receipt to distinguish staged work from installed work.
+
+**Author's latest requirement:** the fire effect is separate from the model.
+No flame geometry or fire frames are baked into the character atlas. The actual
+nozzle rim supplies a separately exported per-frame attachment; the effect's
+appearance, visibility, timing and mechanics are independent work. Preserve the
+completed body/device/plume animations while developing that effect.
+
+The source contains nordwar's Fantasy scaled armor and ghostnoface's Procedural
+helmet test 10. Their CC BY 4.0 attribution and modification records remain in
+`CREDITS.md`. The old generic prepared-gear detector does not identify these
+baked composite meshes; an empty detected list is not a claim of no third-party
+assets. The final model hash and the existing attribution records are retained.
+
+## Current review checklist — 2026-10-02
+
+Latest transition/plume candidate:
+[transition_cloth_r1/README.md](transition_cloth_r1/README.md).
+The separate R2 master adds 18 art joins, a current-grip walking fit and native
+proxy-driven plume Cloth for 27 living clips/joins. Original model data and
+353 actions are preserved. Fresh half-frame checks pass; new visual author
+review and sprite/runtime integration remain separate. No install or game launch.
+
+Current relaxed correction:
+[idle_candidate/downward_r2/README.md](idle_candidate/downward_r2/README.md).
+The author rejects the upward relaxed R1 and reaffirms the approved low,
+point-down carry. R2 starts from that carry; the alert R1 is a separate draft.
+Eight facing directions are a render step, not eight separate idle animations.
+
+Current alert-idle preview: [idle_candidate/alert_review_r1/README.md](idle_candidate/alert_review_r1/README.md).
+This displays the existing alert action on the cleaned inspection checkpoint,
+preserving the downward rest and approved fidget. Alert approval remains pending.
+
+Current cosmetic cleanup: [artifact_cleanup/README.md](artifact_cleanup/README.md).
+Two floating donor-armor fittings beside the waist are removed in a separate
+model copy. The siphon, remaining armor and all animation keys are unchanged.
+Downward R2 uses this cleaned model; its upward idle rerender is superseded.
+Retain the original checkpoints.
+
+Author accepts the second vertical bash preview: "That's great". Preserve both
+melee candidates. This is animation review approval, not runtime/export approval.
+The unit cannot climb ladders or dig moats; those actions are outside its set.
+
+Remaining current-model review/integration:
+- Relaxed and alert idle loops, all eight facings; historical placeholder idles
+  are not approval of the revised model and grips.
+- Existing firing raise/hip-fire/return motion: verify its fit against the current
+  approved model/grips and elevation versions. Do not list a whole new firing
+  cycle as missing. An alert/ready idle draft already exists; review its suitability.
+- R2 ranged and melee deaths with siphon drops approved (checkpoint 384cc90).
+  Trim unnecessary pauses for game timing; preserve synchronized props and final corpse/blood.
+- Victory/cheer R1 accepted: "That'll do" (checkpoint 1cb2241).
+  [cheer_candidate/README.md](cheer_candidate/README.md). Preserve this action;
+  developer-button wiring and game timing remain integration work.
+- Walking reaffirmed as acceptable: "The walking was fine". Preserve the
+  existing gait and carry; no walking redesign requested.
+- Weapon-inspection fidget accepted: "Good" (checkpoint d171d8f).
+  The downward quiet rest is preserved; alert/ready idle remains to review.
+- Plume cloth is staged in the separate transition candidate above, with wind
+  and noise off. Review its previews before sprite export; historical scenes
+  retain their original rigid plume. R2 death scenes remain separate.
+- Check action transitions, then render all required facings, team masks and
+  shadows and wire timing, sounds and state selection. No install yet.
+
+Reserve run R6 was accepted for now. First diagonal bash is preserved as a
+review candidate; the request for a second bash alone does not approve it.
+
+**Current art work (2026-10-01):** the approved revised model/materials live in
+`carry_candidate/r22/`, and the accepted static low firing hold in
+`aim_candidate/r24/`. The separate increased-speed running action is under
+[run_candidate/README.md](run_candidate/README.md), with the R6 carry accepted for now.
+The new two-handed melee bash is under [melee_candidate/README.md](melee_candidate/README.md), pending animation review.
+The older placeholder/action descriptions below are historical; do not rebuild
+over the revised model or treat them as approval of the current animations.
+
 `Fire_Siphoner_Actions.blend` starts from the fitted brass-lamellar outfit on the uniform-scale body. The hand siphon is an editable low-poly brass chamber, long tube, flared nozzle, pump crossbar, and offset support rail. It is a schematic prop rather than a reconstruction of a historical mechanism. The right glove uses the corrected B3 power grip; the left glove wraps the side rail. Both hands stay seated on named sockets in `attachment_frames_fire_siphoner.json`, copied into this folder rather than altering the shared gear manifests.
 
 | Action | CC0 body motion | Fire Thrower carrier | Review |
@@ -51,3 +134,12 @@ The melee action is appended by `build_melee.py`; render and compose it with `-S
 The three deaths are appended by `build_deaths.py`, then reviewed with `render_deaths.py` and `compose_deaths.py`. The copied siphon follows the held grip through phase 4, falls to the ground by phase 12, and replaces the held prop for these review renders. The arrow is drawn at the Hoplite B2 size the author prefers, 14 mm thick with 0.58 m showing
 (`fs_look.b2_arrow`, which `render_deaths.py` and an in-game atlas call; the arrow built into the .blend is 1 m
 long and 44 mm thick). The one death MP4 plays all three exact 249-update carrier blocks at 40 fps.
+
+## Weapon examination fidget — 2026-10-02
+
+The author requests an occasional idle examining the siphon. Separate preview:
+[idle_candidate/inspection_r1/README.md](idle_candidate/inspection_r1/README.md).
+He looks down, gently lifts/turns it with both hands on the grips, then returns
+to the current point-down carry. All current model data and 351 source actions
+are preserved. New body/prop pair only; 481 saved quarter-frame checks passed.
+This is an animation preview awaiting author review, with no game installation.

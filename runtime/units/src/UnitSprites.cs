@@ -3,10 +3,12 @@ using MonoMod.RuntimeDetour;
 using R3;
 using SHCDESE.EventAPI;
 using SHCDESE.EventAPI.Units;
+using SHCDESE.API;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using UnityEngine;
 using GameGM = Enums.GM;
 using ByzantineHorse;
@@ -53,6 +55,8 @@ namespace ByzantineUnits
         private static bool cheerActive;
         private static float cheerStarted;
         private static int lastCheerStep = -1;
+        private static long simulationTick;
+        private static Action<int> simulationTickHandler;
 
         internal static void StartCheer()
         {
@@ -60,7 +64,7 @@ namespace ByzantineUnits
             cheerStarted = Time.realtimeSinceStartup;
             lastCheerStep = -1;
             cheerActive = true;
-            log?.LogInfo("Developer Cheer preview started for idle Archers, Spearmen, Macemen, Swordsmen and Knights, stock and Byzantine.");
+            log?.LogInfo("Developer Cheer preview started for idle Archers, Spearmen, Macemen, Swordsmen and Knights, stock and Byzantine, plus tagged Fire Siphoners.");
         }
 
         internal static void StopCheer()
@@ -104,6 +108,11 @@ namespace ByzantineUnits
                         throw new ArgumentOutOfRangeException(nameof(art), $"GM {gm} is outside the hook's table.");
                     artByVariant[entry.Variant.Index] = entry;
                     coveredFile[gm] = true;
+                    if (entry.Variant.Key == "byzantine:fire_siphoner")
+                        log.LogInfo(entry.HasFrameAt(FireSiphonerAnimation.ReadyFirst) &&
+                            entry.HasFrameAt(FireSiphonerAnimation.MaxSlot)
+                            ? "Fire Siphoner private animation banks present: directional alert/rest/inspection, reserve run, second bash, cheer and low/high aim. Flames are separate."
+                            : "Fire Siphoner uses the native replacement fallback; private animation banks are not installed.");
                     if (entry.IdleClipLengths != null)
                         log.LogInfo(RelaxedIdle.Describe(entry.Variant.DisplayName, entry.Variant.IdleClips,
                             entry.IdleClipLengths, entry.HasFrameAt));
@@ -164,9 +173,16 @@ namespace ByzantineUnits
                     }
                     bindings.Remove(renderer);
                 }));
+                simulationTickHandler = _ => Interlocked.Increment(ref simulationTick);
+                GameTimeManagerAPI.Instance.OnTick += simulationTickHandler;
             }
             catch
             {
+                if (simulationTickHandler != null)
+                {
+                    GameTimeManagerAPI.Instance.OnTick -= simulationTickHandler;
+                    simulationTickHandler = null;
+                }
                 for (int i = subscriptions.Count - 1; i >= 0; i--)
                 {
                     try { subscriptions[i].Dispose(); }
@@ -204,6 +220,7 @@ namespace ByzantineUnits
             // Every way a session can end (another tool, leaving the tab, a map unload) lands here.
             if (ghostRenderer != null && route.ArmedVariant == null) ReleaseGhost();
             RefreshCheer(force: false);
+            RefreshFireAnimations();
             int revision = route.Revision;
             if (revision == lastRefreshRevision) return;
             staleBindings.Clear();
@@ -264,6 +281,8 @@ namespace ByzantineUnits
                 if (!binding.HasFrame || binding.Chimp == null || IsEditorCursor(renderer)) continue;
                 bool eligible = cheerActive && EditorCheerSequence.TrySlot(binding.File,
                     binding.Image - 1, update, binding.Chimp.rotation8TargetFacing & 7, out _);
+                eligible |= cheerActive && binding.DrawnVariant?.Key == "byzantine:fire_siphoner" &&
+                    FireSiphonerAnimation.CanCheer(binding.Image - 1, binding.LastState);
                 if (eligible || binding.CheerDrawn)
                     pendingRefresh.Add(new RefreshRequest(renderer, binding));
             }
@@ -276,6 +295,31 @@ namespace ByzantineUnits
             }
             pendingRefresh.Clear();
             staleBindings.Clear();
+        }
+
+        private static void RefreshFireAnimations()
+        {
+            // A front-only native idle may never change its image when the unit
+            // turns. Re-evaluate our private, simulation-clocked bank separately.
+            pendingRefresh.Clear();
+            foreach (KeyValuePair<SpriteRenderer, Binding> pair in bindings)
+            {
+                Binding binding = pair.Value;
+                if (pair.Key == null || !binding.Drawn || binding.CheerDrawn ||
+                    binding.DrawnVariant?.Key != "byzantine:fire_siphoner") continue;
+                try
+                {
+                    if (RemapChanged(binding)) pendingRefresh.Add(new RefreshRequest(pair.Key, binding));
+                }
+                catch (Exception ex) { LogFailure("Fire Siphoner animation refresh", ex); }
+            }
+            foreach (RefreshRequest request in pendingRefresh)
+            {
+                try { SpriteMapping.SetBodySprite(request.Renderer, request.File, request.Image,
+                    request.Colour, request.Alternate, request.ChopFeet, request.Transparency); }
+                catch (Exception ex) { LogFailure("Fire Siphoner animation paint", ex); }
+            }
+            pendingRefresh.Clear();
         }
 
         /// <summary>Put the editor cursor's native sprite back when our placement session ends.</summary>
@@ -347,6 +391,13 @@ namespace ByzantineUnits
             int owner = SlotRemap.EffectiveState(aiState, binding.LastState);
             if (aiState > 0) binding.LastState = aiState;
             int artSlot = SlotRemap.ArtSlot(binding.File, binding.Image - 1, owner, facing, art.HasFrameAt);
+            if (live.Key == "byzantine:fire_siphoner")
+            {
+                route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
+                    Interlocked.Read(ref simulationTick), global, owner, binding.Image - 1,
+                    facing, speed, aimBand, -1, art.HasFrameAt);
+            }
             if (live.Key == "byzantine:cataphract")
                 artSlot = CataphractWeaponSlots.ArtSlot(artSlot, drawnAppearance.Weapon, art.HasFrameAt);
             if (art.IdleClipLengths != null)
@@ -433,8 +484,18 @@ namespace ByzantineUnits
                 int cheerSlot = -1;
                 bool cheer = !ghost && cheerActive &&
                     EditorCheerSequence.TrySlot(file, slot, CheerUpdate(), facing, out cheerSlot);
-                int artSlot = ghost ? EditorGhostFrame.IdleSlot(variant) : cheer ? cheerSlot :
+                int artSlot = ghost ? EditorGhostFrame.IdleSlot(variant, art.HasFrameAt) : cheer ? cheerSlot :
                     SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt);
+                if (!ghost && binding != null && variant.Key == "byzantine:fire_siphoner")
+                {
+                    route.TryReadFireMotion(binding.UnitId, global, out int speed, out int aimBand);
+                    int fireCheer = cheerActive && FireSiphonerAnimation.CanCheer(slot, aiState) ? CheerUpdate() : -1;
+                    artSlot = FireSiphonerAnimation.ArtSlot(ref binding.FireAnimation,
+                        Interlocked.Read(ref simulationTick), global, aiState, slot, facing, speed,
+                        aimBand, fireCheer, art.HasFrameAt);
+                    cheer = fireCheer >= 0 && artSlot >= FireSiphonerAnimation.CheerFirst &&
+                        artSlot < FireSiphonerAnimation.CheerFirst + FireSiphonerAnimation.CheerPhases * 8;
+                }
                 int[] clipLengths = ghost || cheer || binding == null ? null : art.IdleClipLengths;
                 if (clipLengths != null)
                 {
@@ -460,7 +521,8 @@ namespace ByzantineUnits
                     }
                     return;
                 }
-                if (!ghost && !cheer && !idleClip && artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
+                if (!ghost && !cheer && !idleClip && variant.Key != "byzantine:fire_siphoner" &&
+                    artSlot != slot && loggedOnce.Add($"remap:{variant.Index}:{slot - artSlot}"))
                     log.LogInfo($"{variant.DisplayName}: " + SlotRemap.Describe(file, aiState) +
                         $" request for {variant.File.Name} slot {slot} " +
                         $"(AI state {aiState}) drawn from our slot {artSlot}; later ones like it are not logged.");
@@ -537,6 +599,7 @@ namespace ByzantineUnits
             internal Chimp Chimp;
             // The unit's relaxed-idle clip clock (RelaxedIdle); stepped only by new native images.
             internal RelaxedIdle.State Idle;
+            internal FireSiphonerAnimation.State FireAnimation;
         }
 
         private readonly struct RefreshRequest

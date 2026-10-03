@@ -25,7 +25,7 @@
 #>
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)] [ValidateSet('Vanguard', 'Varangian', 'Sentinel', 'IconBearer')] [string]$Unit,
+    [Parameter(Mandatory)] [ValidateSet('Vanguard', 'Varangian', 'Sentinel', 'IconBearer', 'FireSiphoner')] [string]$Unit,
     [ValidateSet('danish_axe', 'sword_shield', 'one_hand_axe')] [string]$Loadout,
     [Parameter(Mandatory)] [string]$AtlasPath,
     [string]$GamePath,
@@ -38,6 +38,7 @@ if ($Unit -eq 'Varangian' -and -not $Loadout) { throw 'Varangian requires -Loado
 if ($Unit -ne 'Varangian' -and $Loadout) { throw "$Unit does not use -Loadout." }
 $atlasName = switch ($Unit) {
     Vanguard { 'body_skirmisher' } Varangian { 'body_swordsman' } Sentinel { 'body_archer' } IconBearer { 'body_bedouin_healer' }
+    FireSiphoner { 'body_arab_grenadier' }
 }
 $unitFolder = if ($Loadout) { "Varangian\$Loadout" } else { $Unit }
 $atlasRelative = "units\$unitFolder\$atlasName"
@@ -149,7 +150,7 @@ function Read-Atlas([string]$folder) {
             $v += $parsed
         }
         $slot, $alt, $page, $x, $y, $w, $h = $v
-        $maxSlot = switch ($Unit) { Vanguard { 3195 } Varangian { 1087 } Sentinel { 1751 } IconBearer { 1599 } }
+        $maxSlot = switch ($Unit) { Vanguard { 3195 } Varangian { 1087 } Sentinel { 1751 } IconBearer { 1599 } FireSiphoner { 3367 } }
         if ($slot -lt 0 -or $slot -gt $maxSlot -or
             $alt -notin @(0, 1) -or $page -lt 0 -or $page -ge @($m.pages).Count -or
             $x -lt 0 -or $y -lt 0 -or $w -lt 1 -or $h -lt 1 -or
@@ -229,6 +230,18 @@ if ($Unit -eq 'Vanguard' -and $new.Slots.Count -eq 3544) {
         throw 'Vanguard private idle clips lack complete coverage reports.'
     }
 }
+if ($Unit -eq 'FireSiphoner') {
+    if ($new.Slots.Count -ne 3496 -or @($new.Coverage.clips).Count -ne 8 -or
+        @($new.Coverage.clips | Where-Object { $_.status -cne 'complete' }).Count -gt 0) {
+        throw 'Fire Siphoner requires the complete native atlas and all eight private banks (3496 frames).'
+    }
+    foreach ($s in 1256..3367) {
+        if (-not $new.Slots.Contains("$s/0")) { throw "Missing Fire Siphoner private slot $s" }
+    }
+    if (-not $DryRun -and [version]$record.version -lt [version]'0.1.38') {
+        throw 'Fire Siphoner private banks require ByzantineUnits 0.1.38; use install_fire_siphoner_assembly.ps1 for the first install.'
+    }
+}
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $sourceRecordPath = $null
 $sourceRecordSha = $null
@@ -294,7 +307,7 @@ if ($sentinelJogOnly) {
         throw 'Candidate source record and atlas block list differ.'
     }
     if (@($sourceRecord.inputs.PSObject.Properties).Count -lt 1 -or
-        ($Unit -ne 'IconBearer' -and @($sourceRecord.gear).Count -lt 1)) {
+        ($Unit -notin @('IconBearer', 'FireSiphoner') -and @($sourceRecord.gear).Count -lt 1)) {
         throw 'Candidate source record must name its input files and prepared gear.'
     }
     foreach ($property in $sourceRecord.inputs.PSObject.Properties) {

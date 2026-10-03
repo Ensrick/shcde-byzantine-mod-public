@@ -79,6 +79,21 @@ def coverage(folder):
         out.append({"block": name, "slots": f"{a}-{b}" + (f" + {a}x-{b}x" if x else ""), "frames": have + have_x,
                     "of": total, "status": status})
     clips = []
+    if man['unit'] == 'FireSiphoner' and man['file'] == 'body_arab_grenadier':
+        from unit_fire_siphoner_game import BANKS
+        for label, (first, count, _seconds, _cyclic) in BANKS.items():
+            want = set(range(first, first+8*count))
+            known |= want
+            have = prim & want
+            if have == want and not (alt & want):
+                status = 'complete'
+            elif not have and not (alt & want):
+                status = 'absent'
+            else:
+                raise SystemExit(f'{folder}: incomplete Fire Siphoner private {label} bank')
+            clips.append({'clip': 'Fire Siphoner '+label, 'slots': f'{first}-{first+8*count-1}',
+                          'phases': count, 'status': status})
+        top = max([top] + [first+8*count-1 for first,count,_s,_c in BANKS.values()])
     for name, first in CLIPS.get(man["file"], []):
         block = set(range(first, first + 8 * 32))
         known |= block

@@ -95,6 +95,27 @@ namespace ByzantineUnits
             }
         }
 
+        /// <summary>Read only the exact Fire Siphoner's motion and current ranged target height.</summary>
+        internal unsafe bool TryReadFireMotion(int unitId, int global, out int speed, out int aimBand)
+        {
+            speed = 2; aimBand = 0;
+            lock (engineLock)
+            {
+                if (!GameUnitManagerAPI.Instance.TryGetUnitById(unitId, out GameUnit* unit) || unit == null ||
+                    unit->r_GlobalId != (uint)global || !identities.TryGet(global, out UnitVariant variant) ||
+                    variant.Key != "byzantine:fire_siphoner" || (int)unit->r_UnitChimp != variant.Chimp) return false;
+                speed = unit->r_CurrentSpeed;
+                int targetId = unit->r_RangedAttackTargetUnitId;
+                if (targetId > 0 && GameUnitManagerAPI.Instance.TryGetUnitById(targetId, out GameUnit* target) &&
+                    target != null && target->r_AliveState == AliveState.IsAlive)
+                {
+                    int difference = (int)target->r_HeightElevation - (int)unit->r_HeightElevation;
+                    aimBand = difference >= 15 ? 1 : difference <= -15 ? -1 : 0;
+                }
+                return true;
+            }
+        }
+
         /// <summary>
         /// The tag of a live unit owned by the local player, as one engine-locked read; null for every
         /// other unit, an ordinary carrier included. The Varangian voice asks this about a speaker.

@@ -59,6 +59,7 @@ internal static class Program
         CheckEditorMenu(units);
         CheckIdentities();
         CheckSlotRemap();
+        FireSiphonerAnimationChecks.Check(Report);
         CheckRelaxedIdle();
         CheckMoatRule(units);
         CheckAuraRule();
@@ -435,7 +436,8 @@ internal static class Program
                 clips[i].Slot(1, 0) == clips[i].First && clips[i].Slot(32, 7) == clips[i].Last;
         Report(layout, "Relaxed idle: the Vanguard's clips fill whole 32-phase, 8-facing blocks from 2428: javelin spin " +
             "2428-2683, glance at the sword 2684-2939, practice swing 2940-3195");
-        Report(UnitCatalog.Variants.Where(x => !ReferenceEquals(x, vanguard)).All(x => x.IdleClips == null && x.MaxArtSlot == x.File.MaxSlot),
+        Report(UnitCatalog.Variants.Where(x => !ReferenceEquals(x, vanguard)).All(x => x.IdleClips == null &&
+            x.MaxArtSlot == (x.Key == "byzantine:fire_siphoner" ? FireSiphonerAnimation.MaxSlot : x.File.MaxSlot)),
             "Relaxed idle: no other variant has clips or art slots above its carrier's");
         if (!layout) return;
 
@@ -1522,7 +1524,7 @@ internal static class Program
                sprites.Contains("TryDrawStockCheer(renderer, binding, file, image - 1, alternateFrame)") &&
                !sprites.Contains("CHIMP_TYPE"),
             "Sprite hook draws only an exact tag of this file, never by carrier type");
-        Report(sprites.Contains("ghost ? EditorGhostFrame.IdleSlot(variant) :") &&
+        Report(sprites.Contains("ghost ? EditorGhostFrame.IdleSlot(variant, art.HasFrameAt) :") &&
                sprites.Contains("SlotRemap.ArtSlot(file, slot, aiState, facing, art.HasFrameAt)") &&
                sprites.Contains("(!ghost && !cheer && alternateFrame ? art.Alternate[artSlot] : null) ?? art.Normal[artSlot]"),
             "Sprite hook shows one private idle frame on an armed editor cursor and remaps only live tagged units");
@@ -1622,7 +1624,7 @@ internal static class Program
                 }
                 var normal = new SortedSet<int>(verified.Frames.Where(f => !f.Alternate).Select(f => f.Slot));
                 int alternate = verified.Frames.Count(f => f.Alternate);
-                int cursorIdle = EditorGhostFrame.IdleSlot(v);
+                int cursorIdle = EditorGhostFrame.IdleSlot(v, normal.Contains);
                 Report(cursorIdle >= 0 && normal.Contains(cursorIdle),
                     $"{v.DisplayName}: editor ghost idle slot {cursorIdle} exists in the verified private atlas");
                 Report(true, $"{v.DisplayName}/{v.File.Name}: {normal.Count} frames + {alternate} in-betweens on {m.Pages.Count} page(s), " +
