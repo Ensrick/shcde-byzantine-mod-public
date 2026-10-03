@@ -10,10 +10,18 @@
     "saved_scenes": "art/border_rider/review/sentinel_shields_r51/_work/Border_Rider_Sentinel_Shield_<pattern>_R51.blend",
     "preview_team": "red",
     "preview_pattern": "chi_rho",
-    "author_review": "Sentinel designs accepted; new mounted fitting pending",
+    "author_review": "Sentinel designs and shown mounted appearance accepted by Good on 2026-10-02; full-motion grip/clearance remains pending",
     "rebuild_rule": "Apply the approved Sentinel assembly to subsequent shared-mount reviews. Historical R47/R48/R49 scenes retain the obsolete procedural shield; do not treat their equipment as current.",
     "selection_rule": "Later runtime integration: independent shuffled remaining-pattern pool; no preferred default pattern selected",
     "deferred": ["Rear handle fit and full bow/melee contact sweeps", "Shuffled runtime pattern selection", "Sprite export and installation"]
+  },
+  "victory": {
+    "review": "art/border_rider/review/victory_r52/README.md",
+    "candidate": "art/border_rider/review/victory_r52/_work/Border_Rider_Mounted_Lance_Salute_R52_DRAFT.blend",
+    "action": "Border_Rider_Mounted_Lance_Salute_R52_DRAFT",
+    "duration_seconds": 4,
+    "status": "Three-angle Cycles motion draft awaiting author review",
+    "game_mapping": "Not installed; Horse Archer has no native victory art block"
   },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
