@@ -1,0 +1,167 @@
+{
+  "source_sha256": "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697",
+  "aims": {
+    "aim_low": {
+      "samples": 1,
+      "max_grip_error_mm": 0.0013622139198226123,
+      "max_wrist_deg": 18.05319913679357,
+      "max_half_frame_joint_step_deg": 0,
+      "plume_arm_AABB_separation_min_mm": 89.15353239831813,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "rest_to_aim_low": {
+      "samples": 97,
+      "max_grip_error_mm": 0.09177404042329941,
+      "max_wrist_deg": 19.72865820057604,
+      "max_half_frame_joint_step_deg": 1.9241031358934964,
+      "plume_arm_AABB_separation_min_mm": 89.15376650060635,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "aim_low_to_rest": {
+      "samples": 97,
+      "max_grip_error_mm": 0.09183021422969434,
+      "max_wrist_deg": 19.72864795529228,
+      "max_half_frame_joint_step_deg": 1.9245099590359354,
+      "plume_arm_AABB_separation_min_mm": 89.15353239831813,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "ready_to_aim_low": {
+      "samples": 49,
+      "max_grip_error_mm": 0.02129239848969182,
+      "max_wrist_deg": 18.05318718396252,
+      "max_half_frame_joint_step_deg": 0.725233808301038,
+      "plume_arm_AABB_separation_min_mm": 87.21222193570188,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "aim_low_to_ready": {
+      "samples": 49,
+      "max_grip_error_mm": 0.023353599755788514,
+      "max_wrist_deg": 18.05323158019213,
+      "max_half_frame_joint_step_deg": 0.7230721601504347,
+      "plume_arm_AABB_separation_min_mm": 89.15353239831813,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "aim_high": {
+      "samples": 1,
+      "max_grip_error_mm": 0.001530473305011935,
+      "max_wrist_deg": 19.95207710342174,
+      "max_half_frame_joint_step_deg": 0,
+      "plume_arm_AABB_separation_min_mm": 89.15353239831813,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "rest_to_aim_high": {
+      "samples": 97,
+      "max_grip_error_mm": 0.09177404042329941,
+      "max_wrist_deg": 19.999482031356212,
+      "max_half_frame_joint_step_deg": 1.9241031358934964,
+      "plume_arm_AABB_separation_min_mm": 89.15376650060635,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "aim_high_to_rest": {
+      "samples": 97,
+      "max_grip_error_mm": 0.09213677887147065,
+      "max_wrist_deg": 19.999451295504947,
+      "max_half_frame_joint_step_deg": 1.9245099590359354,
+      "plume_arm_AABB_separation_min_mm": 89.15353239831813,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "ready_to_aim_high": {
+      "samples": 49,
+      "max_grip_error_mm": 0.04212328446949983,
+      "max_wrist_deg": 19.95207710342174,
+      "max_half_frame_joint_step_deg": 1.2373119267579644,
+      "plume_arm_AABB_separation_min_mm": 87.21222193570188,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    },
+    "aim_high_to_ready": {
+      "samples": 49,
+      "max_grip_error_mm": 0.041972339088071464,
+      "max_wrist_deg": 19.95192683926,
+      "max_half_frame_joint_step_deg": 1.2379443595864252,
+      "plume_arm_AABB_separation_min_mm": 89.15353239831813,
+      "contacts": {
+        "FS_Fantasy_Scaled_Torso_Skirt": 0,
+        "FS_Scaled_Front_Skirt": 0,
+        "FS_Preserved_Tunic_Shoulders": 0,
+        "FS_Padded_Armhole_Lining": 0,
+        "Male_Peasant_Legs": 0,
+        "non_hand_forearms": 0
+      }
+    }
+  },
+  "aim_endpoint_max_joint_difference_deg": {
+    "rest_to_aim_low": 0.0,
+    "aim_low_to_rest": 0.0,
+    "ready_to_aim_low": 0.0,
+    "aim_low_to_ready": 0.0,
+    "rest_to_aim_high": 0.0,
+    "aim_high_to_rest": 0.0,
+    "ready_to_aim_high": 0.0,
+    "aim_high_to_ready": 0.0
+  },
+  "failures": [],
+  "complete": true
+}

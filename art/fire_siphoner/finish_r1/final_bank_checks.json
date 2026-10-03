@@ -1,0 +1,250 @@
+{
+  "candidate_sha256": "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697",
+  "complete": true,
+  "living_banks": 37,
+  "death_banks": 2,
+  "clips": {
+    "walk": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 2.358200840179175e-05,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "run": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 9.067760167917736e-06,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 4.130706198905022e-05,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "ready": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 4.400330075106319e-05,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "inspection": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 6.923296691781759e-05,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "vertical": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00016445144127351854,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "diagonal": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0005892188108165222,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "cheer": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 6.529848062382173e-05,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 8.965318194456118e-06,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest_to_ready": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0002235312082232881,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "ready_to_rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0002384318749210095,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest_to_aim": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00021934044525429155,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_to_rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00020176885520513274,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "ready_to_aim": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0004758491948148246,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_to_ready": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00033889634900652733,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest_to_walk": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00035324650214611406,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "walk_to_rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0002443840449568687,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "walk_to_run": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0001855911616943066,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "run_to_walk": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0007147161018301484,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest_to_run": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00014032803167900832,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "run_to_rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.000444415491983336,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "ready_to_vertical": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0002214683207752013,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "vertical_to_ready": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00016422227443522943,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "ready_to_diagonal": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00022096818216120457,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "diagonal_to_ready": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0001733892900747576,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest_to_cheer": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0002152055540452665,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "cheer_to_rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0001801864007520676,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_low": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 8.965318194456118e-06,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest_to_aim_low": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00021934044525429155,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_low_to_rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00020176885520513274,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "ready_to_aim_low": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0004758491948148246,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_low_to_ready": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00033889634900652733,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_high": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 8.965318194456118e-06,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "rest_to_aim_high": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00021934044525429155,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_high_to_rest": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00020176885520513274,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "ready_to_aim_high": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.0004758491948148246,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "aim_high_to_ready": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 0.00033889634900652733,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "death_arrow": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 3.3506358397352534e-05,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    },
+    "death_forward": {
+      "samples": 9,
+      "max_saved_plume_error_mm": 3.618792288591997e-05,
+      "finite_geometry": true,
+      "synchronized_visibility": true
+    }
+  },
+  "protected_baseline_preserved": {
+    "meshes": 51,
+    "actions": 395,
+    "materials": 75,
+    "images": 40,
+    "bind": 65
+  },
+  "death_track_time_map": "All owners use source frame 1\u201390; terminal blood visible at 90; preview-only 91\u2013120 omitted"
+}

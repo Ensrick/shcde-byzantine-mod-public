@@ -1,0 +1,23 @@
+{
+  "candidate_sha256": "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697",
+  "animation_art_complete": true,
+  "offline_checks_pass": true,
+  "living_banks": 37,
+  "death_banks": 2,
+  "sprite_sample_count": 16,
+  "sprite_edge_clipping": false,
+  "reviewed": [
+    "review/aim_comparison.png",
+    "review/aim_cycles.gif",
+    "review/all_core_actions.png",
+    "review/death_physics_sheet.png",
+    "review/deaths.gif",
+    "review/sprite_eight_facings.png"
+  ],
+  "native_source_config": "art/hoplite/sprites/sprite_config.json",
+  "agent_visual_review": "Small changes preserve the accepted model and hip-fire stance; complete raised/lowered cycles and both falls reviewed via actual Cycles frames. New angles remain for author QA.",
+  "full_atlas_built": false,
+  "runtime_installed": false,
+  "game_launched": false,
+  "fire_effects_added": false
+}
