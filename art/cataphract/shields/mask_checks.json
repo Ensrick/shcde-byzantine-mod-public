@@ -1,0 +1,62 @@
+{
+  "native_renderer": "runtime\\preview\\tools\\render_identity_sprites.py",
+  "native_renderer_sha256": "fce753b3662079ae3bd847c18ddf59cbf7fb2013bf7bec5efb4c986eb23790d7",
+  "views": [
+    {
+      "key": "long_kite/chi_rho_gold",
+      "views": [
+        {
+          "path": "art\\cataphract\\shields\\_work\\mask_proof\\long_kite_chi_rho_gold_stock.png",
+          "sha256": "a9cb831f6d43d9467b7f77f02c1503ac3b720bba2baa6ed6950dbf13fb048c38",
+          "kind": "stock"
+        },
+        {
+          "path": "art\\cataphract\\shields\\_work\\mask_proof\\long_kite_chi_rho_gold_alpha_preserved.png",
+          "sha256": "3c82bc7f72a0ea1711335bd837528afd6b8c99fb9bf82ad7425b706319561b13",
+          "kind": "alpha_preserved"
+        }
+      ],
+      "stock_red_pixels": 3,
+      "adapter_red_pixels": 4634,
+      "source_geometry_and_material_slots_restored": true
+    },
+    {
+      "key": "almond_kite/chi_rho_gold",
+      "views": [
+        {
+          "path": "art\\cataphract\\shields\\_work\\mask_proof\\almond_kite_chi_rho_gold_stock.png",
+          "sha256": "30df8020d667c853702c3ba58802521d281de3d7a74d9aec79305e5f751f7555",
+          "kind": "stock"
+        },
+        {
+          "path": "art\\cataphract\\shields\\_work\\mask_proof\\almond_kite_chi_rho_gold_alpha_preserved.png",
+          "sha256": "351b1d0c03bbc810452871ec88990a529156baf73c4d58cdaae768ddd2f2bcb6",
+          "kind": "alpha_preserved"
+        }
+      ],
+      "stock_red_pixels": 0,
+      "adapter_red_pixels": 3871,
+      "source_geometry_and_material_slots_restored": true
+    },
+    {
+      "key": "almond_kite/chevrons_white",
+      "views": [
+        {
+          "path": "art\\cataphract\\shields\\_work\\mask_proof\\almond_kite_chevrons_white_stock.png",
+          "sha256": "d1abb1950c7efdf40c2d5f5dc4667876e626a027e9769a4a65d7255663f233cc",
+          "kind": "stock"
+        },
+        {
+          "path": "art\\cataphract\\shields\\_work\\mask_proof\\almond_kite_chevrons_white_alpha_preserved.png",
+          "sha256": "dc3b2be2010c3f3be4b02d306a3bc3ca65a37efc00b3ad13d479545975985232",
+          "kind": "alpha_preserved"
+        }
+      ],
+      "stock_red_pixels": 2480,
+      "adapter_red_pixels": 2480,
+      "source_geometry_and_material_slots_restored": true,
+      "opaque_max_rgba_difference": 0.0
+    }
+  ],
+  "coverage": "Rendered proof on isolated rigid shields: transparent Chi-Rho retains team-coloured background; opaque stripe mask unchanged; geometry/material slots restored. Not a complete unit atlas or game check."
+}

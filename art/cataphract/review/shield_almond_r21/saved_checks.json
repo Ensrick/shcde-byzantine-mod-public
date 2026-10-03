@@ -1,0 +1,109 @@
+{
+  "variants": [
+    {
+      "pattern": "chevrons",
+      "color": "white",
+      "scene_sha256": "a33565dca7d6d6d8fe07ec6ef5edcecd6d2c78cd5f8512e74e70b7c7f9ce7e76",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "inverse_fit_max_vertex_error_m": 1.3739454452626428e-07,
+      "arm_pad_anchor_error_m": 4.656612873077393e-10,
+      "paint_follow_max_matrix_error": 2.384185791015625e-07,
+      "boss_removed": false,
+      "mask_vertex_count": 1784,
+      "board_triangles": 11352
+    },
+    {
+      "pattern": "chevrons",
+      "color": "gold",
+      "scene_sha256": "e1db1137c79a5168cf92bd8200a6df7c871c8103e3a2ccaef61aded61a5ae924",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "inverse_fit_max_vertex_error_m": 1.3739454452626428e-07,
+      "arm_pad_anchor_error_m": 4.656612873077393e-10,
+      "paint_follow_max_matrix_error": 2.384185791015625e-07,
+      "boss_removed": false,
+      "mask_vertex_count": 1784,
+      "board_triangles": 11352
+    },
+    {
+      "pattern": "diagonal",
+      "color": "white",
+      "scene_sha256": "d583fee76306f3dfc37b08d22681b0f7c45bc573f9989bba01632acb84a61936",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "inverse_fit_max_vertex_error_m": 1.3739454452626428e-07,
+      "arm_pad_anchor_error_m": 4.656612873077393e-10,
+      "paint_follow_max_matrix_error": 2.384185791015625e-07,
+      "boss_removed": false,
+      "mask_vertex_count": 1784,
+      "board_triangles": 11352
+    },
+    {
+      "pattern": "diagonal",
+      "color": "gold",
+      "scene_sha256": "0adf495c7a2436977bd4ba6b53ae7a4082b9afc8ca41b0761154bf6d3e537aa7",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "inverse_fit_max_vertex_error_m": 1.3739454452626428e-07,
+      "arm_pad_anchor_error_m": 4.656612873077393e-10,
+      "paint_follow_max_matrix_error": 2.384185791015625e-07,
+      "boss_removed": false,
+      "mask_vertex_count": 1784,
+      "board_triangles": 11352
+    },
+    {
+      "pattern": "chi_rho",
+      "color": "gold",
+      "scene_sha256": "3ec3bfdb2c1d562f77079abbcae92e3323561409174eaad88f58231668117f1a",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "inverse_fit_max_vertex_error_m": 1.3739454452626428e-07,
+      "arm_pad_anchor_error_m": 4.656612873077393e-10,
+      "paint_follow_max_matrix_error": 2.384185791015625e-07,
+      "boss_removed": true,
+      "mask_vertex_count": 1784,
+      "board_triangles": 7994
+    },
+    {
+      "pattern": "cross_bs",
+      "color": "gold",
+      "scene_sha256": "2abcc4630e25c580e68d4552df9c9903b4ee1f8a4f7306a1564097effc54e38a",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "inverse_fit_max_vertex_error_m": 1.3739454452626428e-07,
+      "arm_pad_anchor_error_m": 4.656612873077393e-10,
+      "paint_follow_max_matrix_error": 2.384185791015625e-07,
+      "boss_removed": true,
+      "mask_vertex_count": 1784,
+      "board_triangles": 7994
+    }
+  ],
+  "coverage": "Static model, arm-pad fitting and shield rigid follow only. Original rider, hands, rig, horse, armor and materials unchanged. No full-action, cloth or in-game acceptance.",
+  "author_review": "pending",
+  "installed": false
+}
