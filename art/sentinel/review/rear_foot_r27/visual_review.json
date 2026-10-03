@@ -1,6 +1,6 @@
 {
   "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
-  "reviewer": "Codex agent; decoded sampled pixel review, human approval pending",
+  "reviewer": "Codex agent; decoded sampled pixel review. Author approval recorded separately.",
   "inspected": [
     "out/fixed_views_phases.jpg",
     "out/decoded_footwork_complete.jpg",
@@ -21,7 +21,15 @@
   ],
   "remaining_defects": [],
   "limits": "Decoded sampled image review, not human approval. Existing seam/grip exclusions apply; no clinical twist/skin strain, finger pressure, swept continuous collision, dynamic balance, material stiffness, other shot-height or live-game timing certification. Native measurements separate.",
-  "author_review": "pending",
+  "author_review": "approved",
   "sprite_exported": false,
-  "installed": false
+  "installed": false,
+  "author_verdict": {
+    "date": "2026-10-03",
+    "candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+    "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+    "author_words": "Excellent! what's next?",
+    "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
+    "status": "approved_level_shooting"
+  }
 }

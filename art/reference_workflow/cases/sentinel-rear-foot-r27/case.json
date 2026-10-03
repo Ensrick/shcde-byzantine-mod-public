@@ -184,7 +184,7 @@
         "source_actions": 168,
         "native_matrix_max_error": 9.5367431640625e-07
       },
-      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights.",
       "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
       "report": {
         "path": "art/sentinel/review/rear_foot_r27/saved_scene_audit.json",
@@ -201,7 +201,7 @@
         "shoulder_line_to_shot_deg": 3.6748693614117176,
         "upper_local_max_error": 8.013739716261625e-07
       },
-      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights.",
       "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
       "report": {
         "path": "art/sentinel/review/rear_foot_r27/scope_audit.json",
@@ -219,7 +219,7 @@
         "arrow_pairs": 0,
         "sole_min_m": 0.00015378138050436974
       },
-      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights.",
       "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
       "report": {
         "path": "art/sentinel/review/rear_foot_r27/audit.json",
@@ -246,7 +246,7 @@
   "visual_review": {
     "status": "reviewed",
     "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
-    "reviewer": "Codex agent; human review pending",
+    "reviewer": "Codex agent; decoded sampled pixel review. Author approval recorded separately.",
     "observations": [
       "Opened all101 decoded frames in each of five fixed equipped views and the production camera, eight complete-shot fixed phases, the enlarged complete lower-body temporal sheet, and matched R26/R27 native-frame133 before/after figure and lower-body comparisons. Sampled image review, not watched video.",
       "The right foot lifts and moves a little farther around and behind the current profile base. Left placement/pivot remains near the same anchor; the line between the boots stays nearly parallel to the shot. Both feet plant through draw/release, then return during recovery.",
@@ -256,8 +256,15 @@
     "remaining_defects": []
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "approved",
     "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-03",
+      "candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+      "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+      "author_words": "Excellent! what's next?",
+      "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
+      "status": "approved_level_shooting"
+    }
   }
 }

@@ -2,7 +2,7 @@
   "date": "2026-10-03",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
   "current_candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
-  "current_candidate_note": "R27 right foot an additional small distance around and behind; existing left shift/pivot retained. Supported profile stance, complete draw and corrected arrow preserved. Author review pending.",
+  "current_candidate_note": "R27 complete level shooting approved by author on 2026-10-03; right foot farther around and behind, existing left pivot, complete draw and corrected arrow retained. Next review: upward shooting, then downward shooting.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -175,17 +175,25 @@
     {
       "action": "Sentinel_Rear_Foot_Bow_R27",
       "review": "review/rear_foot_r27",
-      "status": "pending_author_visual_review",
+      "status": "approved_level_shooting",
       "scope": "Further rear-foot placement with preserved left anchor; supported complete legs and common body translation, protected draw and arrow controls",
       "native_samples": 200,
       "contact_samples": 399,
       "duration_s": 3.316666666666667,
       "foot_line_to_shot_deg": 2.520388351496571,
       "shoulder_line_to_shot_deg": 3.6748693614117176,
-      "up_down": "Other shooting heights and installation pending."
+      "up_down": "Next: upward shooting, then downward shooting; separate current-look reviews required.",
+      "author_verdict": {
+        "date": "2026-10-03",
+        "candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+        "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+        "author_words": "Excellent! what's next?",
+        "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
+        "status": "approved_level_shooting"
+      }
     }
   ],
-  "status": "pending_author_visual_review",
+  "status": "approved_level_shooting",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -236,14 +244,14 @@
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-03",
-    "candidate": "review/profile_stance_r26/Sentinel_Profile_Stance_Bow_R26.blend",
-    "candidate_sha256": "517f02c2f578d0aeaac3e93ece9c0241eb3734906c0e373abc00badd7b1c2932",
-    "author_words": "Pretty good, can you bring the foot around the back a bit more",
-    "scope": "R26 favorable with further rear-foot placement revision requested; preserve the complete shot. No broad approval inferred.",
-    "status": "rear_foot_revision_requested"
+    "candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+    "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+    "author_words": "Excellent! what's next?",
+    "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
+    "status": "approved_level_shooting"
   },
   "timing": "R27 native60fps, 200 frames, 3.317s; complete native30fps review GIFs with audited cadence. Game timing pending.",
-  "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Pending author visual review.",
+  "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; measured rigid arrow shaft and palm/bow-pass axes, not finger pressure or all arrow collisions. Half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
@@ -450,13 +458,12 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-03",
-    "candidate": "review/profile_stance_r26/Sentinel_Profile_Stance_Bow_R26.blend",
-    "candidate_sha256": "517f02c2f578d0aeaac3e93ece9c0241eb3734906c0e373abc00badd7b1c2932",
-    "author_words": "Pretty good, can you bring the foot around the back a bit more",
-    "scope": "R26 favorable with further rear-foot placement revision requested; preserve the complete shot. No broad approval inferred.",
-    "status": "rear_foot_revision_requested",
-    "review": "review/profile_stance_r26",
-    "replacement_work": "review/rear_foot_r27"
+    "candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+    "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+    "author_words": "Excellent! what's next?",
+    "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
+    "status": "approved_level_shooting",
+    "review": "review/rear_foot_r27"
   },
   "author_verdict_history": [
     {
@@ -503,6 +510,14 @@
       "follow_up": "To allow his shoulders to rotate enough to shoot",
       "scope": "R25 favorable with stance revision requested: align the feet with the shot to support the shoulder turn. No broad motion approval inferred.",
       "status": "stance_alignment_revision_requested"
+    },
+    {
+      "date": "2026-10-03",
+      "candidate": "review/profile_stance_r26/Sentinel_Profile_Stance_Bow_R26.blend",
+      "candidate_sha256": "517f02c2f578d0aeaac3e93ece9c0241eb3734906c0e373abc00badd7b1c2932",
+      "author_words": "Pretty good, can you bring the foot around the back a bit more",
+      "scope": "R26 favorable with further rear-foot placement revision requested; preserve the complete shot. No broad approval inferred.",
+      "status": "rear_foot_revision_requested"
     }
   ],
   "bow_continuity_refinement": {
@@ -552,6 +567,22 @@
     "scope_audit": "review/rear_foot_r27/scope_audit.json",
     "contacts": "review/rear_foot_r27/audit.json",
     "visual_review": "review/rear_foot_r27/visual_review.json",
-    "author_review": "pending"
+    "author_review": "approved"
+  },
+  "approved_level_shooting": {
+    "date": "2026-10-03",
+    "candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+    "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+    "author_words": "Excellent! what's next?",
+    "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
+    "status": "approved_level_shooting",
+    "action": "Sentinel_Rear_Foot_Bow_R27",
+    "work_commit": "3140c76"
+  },
+  "next_review": {
+    "action": "upward_shooting",
+    "then": "downward_shooting",
+    "basis": "Approved R27 draw, stance, arrow placement and bow mechanics",
+    "queue_source": "review/shot_r16/SHOOTING_REQUIREMENTS.md"
   }
 }

@@ -69,7 +69,7 @@
     "art/tools/grip_enclosure.py": "f04a54acc9050430a8d79a2c94d920f5ca824c2bfd3e573da0bc628879e06a7b",
     "runtime/preview/tools/unit_sentinel.py": "2a51682ef5ac206d009806d6cb4685d5757c898a6d34517361578055e7e547f5"
   },
-  "author_review": "pending",
+  "author_review": "approved",
   "installed": false,
   "helpers_sha256": {
     "alignment_summary.py": "b45fbac4e3666a32a22b455524800c261ae4895d016d69812c4d85b26afed0e3",
@@ -95,5 +95,13 @@
     "alignment_summary.json",
     "support_audit.json",
     "workbench_summary.json"
-  ]
+  ],
+  "author_verdict": {
+    "date": "2026-10-03",
+    "candidate": "review/rear_foot_r27/Sentinel_Rear_Foot_Bow_R27.blend",
+    "candidate_sha256": "ba2227adc37acd2ddf9476bbe76b68357fd286f199c5fe675b0593923a89b5dd",
+    "author_words": "Excellent! what's next?",
+    "scope": "Approval of the displayed R27 complete level shot with current appearance. Up/down shooting, other actions, carrier timing, sprite export and installation remain separate.",
+    "status": "approved_level_shooting"
+  }
 }
