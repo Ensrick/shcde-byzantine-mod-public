@@ -1,0 +1,24 @@
+{
+  "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+  "reviewer": "Codex agent; sampled image review, author motion verdict pending",
+  "inspected": [
+    "out/fixed_views_phases.jpg",
+    "out/decoded_close_complete.jpg",
+    "out/decoded_front_complete.jpg",
+    "out/decoded_left_complete.jpg",
+    "out/decoded_right_complete.jpg",
+    "out/decoded_rear_complete.jpg",
+    "out/decoded_game_complete.jpg"
+  ],
+  "observations": [
+    "Opened all101 decoded frames for each of five fixed equipped views and the production atlas camera as complete temporal strips, plus eight labelled phases from ready through recovery. Original source KayKit strips were separately opened and rejected as firearm poses.",
+    "The bow/whole-arm poses advance progressively through retrieval, raising, nocking, deeper draw, release and follow-through; the late recovery lowers the bow without the source's spin beside the helmet.",
+    "The wider staggered draw base, step/pivot, hip and torso contribution, current appearance, visible string and stronger full-draw limb flex remain. Current skin/armor silhouettes and back equipment remain coherent in the inspected phases.",
+    "Release remains brief, followed by an extended bow arm and recovery; the final pose visibly returns to the opening carry. Fixed front and both side/rear samples show the complete dependent chain rather than a wrist-only correction."
+  ],
+  "remaining_defects": [],
+  "limits": "These are decoded sampled images and numeric temporal inspection, not a watched full-motion video or human approval. Media cadence, saved-native action and equipped contact coverage are separate reports. No continuous collision, full self/arrow/prop contact, cloth strain, dynamic balance, structural force, other shot-height or live-game timing certification.",
+  "author_review": "pending",
+  "sprite_exported": false,
+  "installed": false
+}

@@ -1,0 +1,23 @@
+# Sentinel R23 bow continuity
+
+Request: “The bows motion doesn't look smooth. We have new research on animation that may be of use. Review that and follow it.”
+
+Spatial checkpoint: R22 clean Sentinel, SHA256 `12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e`. R22 motion is rejected for smoothness, not approved. Appearance decisions remain separately tracked.
+
+Apply the new `art/reference_workflow/RUNBOOK.md`, `art/COMBAT_ANIMATION_REFERENCE_GUIDE.md`, checks/RETIMING.md and October 3 research/validation. Doctor, Sentinel routes and Bow/Ranged/Shoot source discovery were run. A local continuity correction preserves the full current action instead of changing its equipment or replacing it with firearm poses. The generic retimer rejects the source's CONSTANT channels and is not a smoothing algorithm.
+
+Observed causes: every R22 pose/control key is CONSTANT; source preview holds 32 poses across 78 updates at 40fps while native scene declares 30fps. Source bow axial rotations jump between carry-clearance choices (45°, −45°, 30° during late recovery), and string returns to brace in one held transition. All are dependent whole-chain/time problems.
+
+Allowed: continuous whole-body pose interpolation, world-foot support solve, synchronized hand/bow/arrow/string controls and explicit complete-action review timing. Peak draw, wider staggered stance, original gear decisions and complete string retained. No claim that the prior motion is human approved.
+
+Protected: clean meshes/materials/UVs/weights/rest rig/mounts and every existing action; local fingers follow the original source poses; current helmet/body, R18 strap, R17 oval quiver and seven shield patterns. Downloaded review gear remains RAM-only. Do not modify the original sources, game carrier/export or install.
+
+Reference audition: installed CC0 KayKit Knight `2H_Ranged_Shooting` and `1H_Ranged_Shooting` rendered separately at source time. Neither has a bow-drawing hand near the jaw or a two-hand draw/release chain: both show firearm aiming/recoil. Rejected as pose donors. No false exact-archery match and no new mocap import claimed. R23 is a bounded continuity correction from the existing complete action, with this source gap recorded.
+
+Human reference: World Archery, Andrea Vasquez, 20 September 2015, [How to shoot like Aida Roman in 7 seconds](https://www.worldarchery.sport/news/131030/how-shoot-aida-roman-7-seconds). Read the primary article and opened its pre-draw, draw/shoulder, release/neck and follow-through photographs in a background browser. Observed the connected shoulder/draw-hand chain, hand behind neck on release and bow-arm extension in follow-through. These are inspected phase stills, not a watched video or proof of transition timing. Modern sighted/stabilized recurve with sling differs from the Sentinel's gripped historical bow; do not transfer the sling-driven bow spin. Keep current peak draw and brief follow-through; smooth the recovery to rest. CMU subject79 site and World Archery PDF could not be fetched with web open; no downloaded motion or unseen footage is claimed.
+
+Two preliminary midpoint checks found recovery crossings. Actual front/side renders showed phases28/29 raising/turning the bow beside the helmet. Replaced that unnecessary left-arm flourish with one connected lowering segment between its existing phases27/30; retained body/right-arm/finger source keys. Removed the experimental wrist translation that still crossed. The next 63 endpoint/midpoint equipped samples were clear. This is preliminary, pending the denser saved-native check and complete render.
+
+First dense native pass detected right arm/torso crossings at0.4083,0.4167,0.4833,0.4917s. Explicit actual-surface diagnosis found a −1° shoulder-to-wrist swivel cleared all four, preserving the hand's position/orientation and retrieval socket. Ease a bounded −2.5° swivel over source3.7–5.3 instead of patching individual frames. No seam permission expanded. Native matrix aggregate error2.527e−5 exceeded2e−5; canonicalize TRS before prop construction, keeping the threshold. It is a mixed matrix error, not metres. Arrow retrieval interpolates its local hand mount instead of an independent world-space path.
+
+Evidence: complete source/candidate separated; native save/reopen preservation; evaluated equipped integer and half-frame transitions; fixed front/rear/both sides/quarter and production atlas camera previews; decoded complete media. Numeric and agent visual checks are preliminary; author motion approval stays pending. Geometric string/limb constraints do not certify material forces, continuous swept collision, dynamic balance, skin strain or other shot heights.

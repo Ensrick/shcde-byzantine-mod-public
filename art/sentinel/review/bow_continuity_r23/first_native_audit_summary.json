@@ -1,0 +1,40 @@
+{
+  "candidate_sha256": "a48302ddda8a341dba3f2113cf783366febcd4b2a962dbb08d2509344717dc14",
+  "source_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+  "sample_count": 399,
+  "sample_fps": 120,
+  "duration_s": 3.316666666666667,
+  "contacts_pass": false,
+  "arm_crossings_total": 11,
+  "contained_total": 1,
+  "prop_crossings_total": 0,
+  "sole_min_all_m": 0.0001513669267296791,
+  "connection_max_m": 8.451730556778451e-07,
+  "planted_ankle_max_drift_m": {
+    "l": 4.743368704857156e-05,
+    "r": 9.256847923921988e-06
+  },
+  "string_length_max_error_m": 9.119816013480886e-12,
+  "limb_centreline_max_error_m": 1.1102230246251565e-16,
+  "max_angular_speed_deg_s": {
+    "bow": 311.12091381714,
+    "pelvis": 91.07803047108864,
+    "upperarm_l": 287.43115400175935,
+    "lowerarm_l": 319.1683793010324,
+    "hand_l": 319.20367430356845,
+    "upperarm_r": 296.959191054299,
+    "lowerarm_r": 394.02049925483055,
+    "hand_r": 393.9918892999447
+  },
+  "max_halfstep_rotation_deg": {
+    "bow": 2.5926742818095,
+    "pelvis": 0.758983587259072,
+    "upperarm_l": 2.395259616681328,
+    "lowerarm_l": 2.65973649417527,
+    "hand_l": 2.660030619196404,
+    "upperarm_r": 2.474659925452492,
+    "lowerarm_r": 3.2835041604569213,
+    "hand_r": 3.283265744166206
+  },
+  "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Angular velocities are per second at explicit native FPS. Pending author visual review."
+}

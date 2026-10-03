@@ -1,0 +1,32 @@
+{
+  "source_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+  "candidate_status": "These preliminary attempts were rejected; this is not the final candidate audit.",
+  "attempts": [
+    {
+      "recipe": "Interpolate R22 local body and bow-grip transforms, preserve all source recovery poses",
+      "sample_count": 63,
+      "prop_surface_pairs": 395,
+      "max_bow_angular_speed_deg_s": 1708.4600334492598,
+      "observed": "Intermediate bow turns at source28.5/29.5 cross the figure; bow angular change omitted from preliminary phase-duration allocation",
+      "status": "rejected"
+    },
+    {
+      "recipe": "Include bow angle in shared phase timing; translate wrist through connected arm IK during late recovery",
+      "sample_count": 63,
+      "prop_surface_pairs": 436,
+      "max_bow_angular_speed_deg_s": 264.23576340276185,
+      "observed": "Front/side proof reveals upper limb/string sweeping beside helmet during the unnecessary source28/29 flourish",
+      "status": "rejected"
+    },
+    {
+      "recipe": "Keep existing source27/30 endpoint carries, replace source28/29 left-arm/prop flourish with a single connected lowering segment; shared whole-action timing",
+      "sample_count": 63,
+      "prop_surface_pairs": 0,
+      "arm_surface_pairs": 0,
+      "contained_points": 0,
+      "status": "initial_sampling_pass_only; dense native audit in audit.json"
+    }
+  ],
+  "package_probe": "An early preservation assertion compared an entire snapshot including the newly added action against the source snapshot. Replaced with protected meshes/rest comparisons plus explicit equality of all 164 prior action digests. First native matrix aggregate error2.5272369384765625e-5 exceeded2e-5; canonicalized interpolated/IK TRS before constructing props. This is mixed matrix error, not metres. No tolerance widened.",
+  "proof_check_limitation": "The first proof logger left the display turntable rotated while using unrotated grip exclusion coordinates. Its extra arm-contact prints are not a valid diagnostic. The actual quick/full audits operate at turntable zero; proof logger corrected to restore zero. Rendered images themselves remained valid."
+}

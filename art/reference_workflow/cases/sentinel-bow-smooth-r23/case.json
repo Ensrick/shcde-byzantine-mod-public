@@ -1,0 +1,248 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-03T20:24:57.274647+00:00",
+  "unit": "sentinel",
+  "request": "Smooth the complete bow draw, release and recovery using the new animation reference workflow; preserve current stance, peak flex and appearance",
+  "action_family": "bow",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/sentinel/review/stance_draw_r22/Sentinel_Full_Body_Flex_Bow_R22.blend",
+    "sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+    "reason": "Current action-specific Sentinel tracker and R22 receipt, latest author rejects bow smoothness; appearance and stance are scoped preservation checkpoints, not general motion approval"
+  },
+  "reference": {
+    "id": "kaykit_knight",
+    "path": "art/reference_workflow/sources/kaykit_adventurers_1_0/Knight.glb",
+    "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+    "license": "CC0-1.0",
+    "actions": [
+      "2H_Ranged_Shooting"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "art/reference_workflow/cases/sentinel-bow-continuity-r23/reference_kaykit/2H_Ranged_Shooting_complete_samples.jpg",
+        "sha256": "126dd31cabc2f0f5327dbb814e3011b4e857979e1e1e7e40f79f8dc3b4b2d3b0",
+        "source_sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ]
+      }
+    ],
+    "equipment_mismatch": "Human-authored KayKit source aims/recoils with both hands forward as for a firearm; no bow draw, jaw anchor or archery release. Original complete sampled sequence opened; not a watched movie.",
+    "adaptation_plan": "Rejected as pose donor. Bounded correction preserves complete R22 action; inspected World Archery phase photographs inform connected draw/release and follow-through. No archery mocap retarget claimed."
+  },
+  "allowed_changes": [
+    "Complete body/arm temporal interpolation and synchronized dependent prop controls",
+    "World-space supported foot solve",
+    "One connected lowering recovery instead of bow-turn flourish"
+  ],
+  "protected_details": [
+    "All clean meshes, materials, UVs, weights, rest bones, mounts and 164 prior actions",
+    "Original finger locals source path; appearance decisions: body/helmet, R18 strap, R17 quiver and seven shield patterns",
+    "Whole level shot including recovery; no game export/install or vendor meshes saved"
+  ],
+  "candidate": {
+    "path": "art/sentinel/review/bow_continuity_r23/Sentinel_Continuous_Bow_R23.blend",
+    "sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "art/sentinel/review/bow_continuity_r23/out/fixed_views_phases.jpg",
+      "sha256": "61595d67fb33a44ad41132d34fa006f9ed7b96358883cbb3799eecf0d556445f",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/bow_continuity_r23/out/decoded_close_complete.jpg",
+      "sha256": "844d39d72b7f759c1df1f35f79ec5f362aaccf921bdcbc1a723cbfc461235bfa",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/bow_continuity_r23/out/decoded_front_complete.jpg",
+      "sha256": "324f13383832e5e51fcba86b88da3e5243e4d593ea273b5bde831ba281b086e5",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "opened": true,
+      "views": [
+        "front"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/bow_continuity_r23/out/decoded_left_complete.jpg",
+      "sha256": "4f3aa7b89b344e2bb0cced0b938fd51abf94fb7c28bc3aa611b247bc5b2b929c",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "opened": true,
+      "views": [
+        "left"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/bow_continuity_r23/out/decoded_right_complete.jpg",
+      "sha256": "4257f7a5cfa5549e1ea2fcdde7d0e681f1f259da98b4bb09d4ff31528bc85a59",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "opened": true,
+      "views": [
+        "right"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    },
+    {
+      "path": "art/sentinel/review/bow_continuity_r23/out/decoded_rear_complete.jpg",
+      "sha256": "ca402f04d8e08e7bf51ee7518628ef2412332b47a318d59ba5899138bcf4cddb",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "opened": true,
+      "views": [
+        "rear"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ]
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 200,
+      "values": {
+        "original_action_count": 164,
+        "native_matrix_max_error": 8.344650268554688e-07
+      },
+      "limitations": "Clean saved-native meshes/materials/rest/mounts/all prior action hashes; vendor gear exists only in RAM review. Source spatial/finger checkpoint is not quality proof.",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "report": {
+        "path": "art/sentinel/review/bow_continuity_r23/saved_scene_audit.json",
+        "sha256": "6bbe42e1322714b9fcec82b100fc141091d9f4b13a5d6559ee28339a5c6b01db"
+      }
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 399,
+      "values": {
+        "duration_s": 3.316666666666667,
+        "max_bow_angular_speed_deg_s": 311.0846711258566,
+        "max_bow_halfstep_rotation_deg": 2.592372259382138
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Angular velocities are per second at explicit native FPS. Pending author visual review.",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "report": {
+        "path": "art/sentinel/review/bow_continuity_r23/audit.json",
+        "sha256": "407cc2f67fa0a3ed55b79da6e774510f4270477846e825a409e1ee007dae39be"
+      }
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 399,
+      "values": {
+        "arm_surface_pairs": 0,
+        "contained_points": 0,
+        "bow_string_surface_pairs": 0,
+        "sole_min_m": 0.0001514032483100891,
+        "connection_max_m": 8.471363893108321e-07,
+        "string_length_max_error_m": 9.166667425120067e-12
+      },
+      "limitations": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Angular velocities are per second at explicit native FPS. Pending author visual review.",
+      "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+      "report": {
+        "path": "art/sentinel/review/bow_continuity_r23/audit.json",
+        "sha256": "407cc2f67fa0a3ed55b79da6e774510f4270477846e825a409e1ee007dae39be"
+      }
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+    "reviewer": "Codex agent; human approval pending",
+    "observations": [
+      "Opened all101 decoded frames for each of five fixed equipped views and the production atlas camera as complete temporal strips, plus eight labelled phases from ready through recovery. Original source KayKit strips were separately opened and rejected as firearm poses.",
+      "The bow/whole-arm poses advance progressively through retrieval, raising, nocking, deeper draw, release and follow-through; the late recovery lowers the bow without the source's spin beside the helmet.",
+      "The wider staggered draw base, step/pivot, hip and torso contribution, current appearance, visible string and stronger full-draw limb flex remain. Current skin/armor silhouettes and back equipment remain coherent in the inspected phases.",
+      "Release remains brief, followed by an extended bow arm and recovery; the final pose visibly returns to the opening carry. Fixed front and both side/rear samples show the complete dependent chain rather than a wrist-only correction."
+    ],
+    "remaining_defects": []
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+    "evidence": null
+  }
+}

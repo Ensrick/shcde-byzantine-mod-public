@@ -1,8 +1,8 @@
 {
   "date": "2026-10-03",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/stance_draw_r22/Sentinel_Full_Body_Flex_Bow_R22.blend",
-  "current_candidate_note": "R22 wider staggered stance, supported left step, coordinated hips/torso and deeper whole-arm draw. R21 is retained as rejected checkpoint. Fixed complete string retained; current body/gear/pattern decisions unchanged. Author review pending.",
+  "current_candidate": "review/bow_continuity_r23/Sentinel_Continuous_Bow_R23.blend",
+  "current_candidate_note": "R23 complete continuous shot with synchronized native prop controls, fixed-length string and lower recovery carry. Source R22 preserved as rejected smoothness checkpoint. Author review pending.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "That bow does not bend enough, He does not use his feet or whole body enough. I can't imagine shooting with my feet together like that.",
+  "request": "The bows motion doesn't look smooth. We have new research on animation that may be of use. Review that and follow it.",
   "changed_actions": [
-    "Sentinel_Full_Body_Flex_Bow_R22"
+    "Sentinel_Continuous_Bow_R23"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/stance_draw_r22/out/all_phases.png",
+  "preview": "review/bow_continuity_r23/out/fixed_views_phases.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/stance_draw_r22/out/side_shot_21.png",
-  "whole_figure": "review/stance_draw_r22/out/close_shot_21.png",
-  "arm_diagnostic": "review/stance_draw_r22/out/unobstructed_shot_21.png",
+  "side_preview": "review/bow_continuity_r23/out/fixed_views_phases.jpg",
+  "whole_figure": "review/bow_continuity_r23/out/fixed_views_phases.jpg",
+  "arm_diagnostic": "review/bow_continuity_r23/out/fixed_views_phases.jpg",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -99,7 +99,7 @@
     {
       "action": "Sentinel_Full_Body_Flex_Bow_R22",
       "review": "review/stance_draw_r22",
-      "status": "pending_author_visual_review",
+      "status": "author_requested_smoothness_revision",
       "unique_phases": 32,
       "source_timing_updates": 78,
       "source_timing_seconds": 1.95,
@@ -108,10 +108,26 @@
       "sampled_contained_arm_points": 0,
       "sampled_bow_string_pairs_outside_12cm_grips": 0,
       "saved_native_world_matrix_max_error": 1.1920928955078125e-06,
-      "up_down": "Other heights/actions and Archer carrier conversion remain pending."
+      "up_down": "Other heights/actions and Archer carrier conversion remain pending.",
+      "replacement": "review/bow_continuity_r23"
+    },
+    {
+      "action": "Sentinel_Continuous_Bow_R23",
+      "review": "review/bow_continuity_r23",
+      "status": "pending_author_visual_review",
+      "scope": "Complete native body/arm/prop interpolation and synchronized timing; world-foot support; remove unnecessary recovery bow turn near head",
+      "native_samples": 200,
+      "sample_fps": 120,
+      "contact_samples": 399,
+      "duration_s": 3.316666666666667,
+      "sampled_unwanted_arm_surface_pairs": 0,
+      "sampled_contained_points": 0,
+      "sampled_bow_string_pairs_outside_12cm_grips": 0,
+      "native_matrix_max_error": 8.344650268554688e-07,
+      "up_down": "Other shot heights, game carrier conversion and installation pending."
     }
   ],
-  "status": "ready_wide_stance_deeper_draw_pending_author_visual_review",
+  "status": "pending_author_visual_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -158,18 +174,18 @@
     "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
     "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
   },
-  "preserved": "Fresh R22 native reopen verifies unchanged original geometry, materials, UVs, weights, rest rig, mounts and every previous action including R21. Original local fingers retained. R18 strap, R17 oval quiver and seven shield-pattern decisions retained; vendor review dressing remains RAM-only.",
+  "preserved": "Fresh R23 native reopen verifies unchanged source meshes/materials/UVs/weights/rest/mounts and all164 earlier action curves. Original finger source path retained. Current helmet/body, R18 strap, R17 oval quiver and seven shield-pattern choices retained. Vendor equipment remains RAM-only; candidate scene stores the new action and dependent prop controls.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-03",
-    "candidate": "review/body_bow_r21/Sentinel_Full_Body_Flex_Bow_R21.blend",
-    "candidate_sha256": "6acbf150ad52cb36241c280a5b72eeb761684687dd2832bb40f95970f611bd59",
-    "author_words": "That bow does not bend enough, He does not use his feet or whole body enough. I can't imagine shooting with my feet together like that.",
-    "scope": "R21 feet too close, insufficient whole-body contribution and bow flex; fixed string requirement retained",
+    "candidate": "review/stance_draw_r22/Sentinel_Full_Body_Flex_Bow_R22.blend",
+    "candidate_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+    "author_words": "The bows motion doesn't look smooth. We have new research on animation that may be of use. Review that and follow it.",
+    "scope": "Bow smoothness correction using newly installed animation research; appearance and other-action approvals remain separate",
     "status": "revision_requested"
   },
-  "timing": "R22 source review cadence: 32 phases / 39 table entries held twice at 40 fps = 78 updates / 1.95 seconds. Sentinel Archer carrier conversion remains pending.",
-  "remaining_fit": "R22 actual 32-phase equipped arm/body/clothing/head/helmet checks clear outside measured sewn permissions; bow/string crossings clear outside 12 cm grip/nock exclusions. 32 selected actual sole vertices per foot remain above floor; source-relative anatomical connections and planted ankles measured. No continuous collision, all prop/self-contact/skin strain, dynamic balance, material-force, other-height or carrier certification.",
+  "timing": "R23 native60fps, 200 keyed samples, 3.317s complete review loop. Current-look media samples actual native action at30fps; GIF timing quantized to10ms. Carrier timing remains pending.",
+  "remaining_fit": "Sampled evaluated equipped skin/contact/sole geometry with existing seam permissions and 12cm grip/nock exclusions; half-frame temporal sampling, not swept continuous collision, force, material stiffness, balance, cloth strain or other shooting heights. Angular velocities are per second at explicit native FPS. Pending author visual review.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
@@ -182,11 +198,11 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/stance_draw_r22",
-  "animation_preview": "review/stance_draw_r22/sentinel_body_bow_close_r22.gif",
-  "animation_game_preview": "review/stance_draw_r22/sentinel_body_bow_game_r22.gif",
+  "active_review": "review/bow_continuity_r23",
+  "animation_preview": "review/bow_continuity_r23/sentinel_bow_close_r23.gif",
+  "animation_game_preview": "review/bow_continuity_r23/sentinel_bow_game_r23.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
-  "shooting_timing": "R22 source preview pace 1.95 seconds; no live-game timing confirmation or Archer resampling.",
+  "shooting_timing": "R23 review duration 3.317s; no live-game/carrier timing claim.",
   "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
   "source_idle_r6_remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
   "geometry_preview": "review/strap_r18/out/strap_comparison.png",
@@ -286,9 +302,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
-  "animation_front_preview": "review/stance_draw_r22/sentinel_body_bow_front_r22.gif",
-  "animation_side_preview": "review/stance_draw_r22/sentinel_body_bow_side_r22.gif",
+  "current_candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+  "animation_front_preview": "review/bow_continuity_r23/sentinel_bow_front_r23.gif",
+  "animation_side_preview": "review/bow_continuity_r23/sentinel_bow_left_r23.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -372,6 +388,35 @@
     "native_preservation": "review/stance_draw_r22/saved_scene_audit.json",
     "visual_review": "review/stance_draw_r22/visual_review.json",
     "original_fingers_preserved": true,
+    "author_review": "pending"
+  },
+  "latest_motion_feedback": {
+    "date": "2026-10-03",
+    "review": "review/stance_draw_r22",
+    "author_quote": "The bows motion doesn't look smooth. We have new research on animation that may be of use. Review that and follow it.",
+    "status": "revision_requested",
+    "replacement_work": "review/bow_continuity_r23",
+    "scope": "Smooth full-shot bow and dependent body/arm/prop timing; no new appearance rejection or approval inferred."
+  },
+  "author_verdict_history": [
+    {
+      "date": "2026-10-03",
+      "candidate": "review/body_bow_r21/Sentinel_Full_Body_Flex_Bow_R21.blend",
+      "candidate_sha256": "6acbf150ad52cb36241c280a5b72eeb761684687dd2832bb40f95970f611bd59",
+      "author_words": "That bow does not bend enough, He does not use his feet or whole body enough. I can't imagine shooting with my feet together like that.",
+      "scope": "R21 feet too close, insufficient whole-body contribution and bow flex; fixed string requirement retained",
+      "status": "revision_requested"
+    }
+  ],
+  "bow_continuity_refinement": {
+    "review": "review/bow_continuity_r23",
+    "candidate_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+    "source_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+    "research": "review/bow_continuity_r23/CONTRACT.md",
+    "native_preservation": "review/bow_continuity_r23/saved_scene_audit.json",
+    "continuity_contact": "review/bow_continuity_r23/audit.json",
+    "visual_review": "review/bow_continuity_r23/visual_review.json",
+    "source_old_actions": 164,
     "author_review": "pending"
   }
 }
