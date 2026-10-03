@@ -1,0 +1,42 @@
+{
+  "source_sha256": "6be9c95d907cfb345426e8d5dbcfa906fafb5b927818bbb3b3864b98b08addba",
+  "scene_sha256": "a985138d17bbf38ed04f30d3fe52d5fded616f9078971b34e2568b16034544eb",
+  "renderer": "Cycles / production hoplite-b / 12 samples / matched shield cameras",
+  "views": [
+    {
+      "path": "art\\cataphract\\review\\shield_stripes_r16\\frames\\chevrons_red.png",
+      "sha256": "7458caf2a85289f43e494ec7664c6082f275e95cc813e2721604e1eb3714b98f",
+      "pattern": "chevrons",
+      "team": "red",
+      "shield_only": true
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_stripes_r16\\frames\\chevrons_blue.png",
+      "sha256": "c6bd218890adcae49a1893c8d7c9b31ef67c48f32def68a93e8e4dd45de3b10d",
+      "pattern": "chevrons",
+      "team": "blue",
+      "shield_only": true
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_stripes_r16\\frames\\stripes_red.png",
+      "sha256": "5357a36e67e22777231c6a29075c6f462510a1329fd1447fe6240c658fb6b75c",
+      "pattern": "stripes",
+      "team": "red",
+      "shield_only": true
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_stripes_r16\\frames\\stripes_blue.png",
+      "sha256": "4dfe6b9ac312cd03b04a70a5cfc8c25d692d18a0e8688492c0a2300df65c204b",
+      "pattern": "stripes",
+      "team": "blue",
+      "shield_only": true
+    },
+    {
+      "path": "art\\cataphract\\review\\shield_stripes_r16\\frames\\mounted_stripes.png",
+      "sha256": "662140ffa91b513e007eacd7fc863f6fd809a8595c921ae47c799ed4becb54a4",
+      "pattern": "stripes",
+      "team": "red",
+      "shield_only": false
+    }
+  ]
+}

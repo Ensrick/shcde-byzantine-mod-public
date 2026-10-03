@@ -1,0 +1,27 @@
+{
+  "scene_sha256": "a985138d17bbf38ed04f30d3fe52d5fded616f9078971b34e2568b16034544eb",
+  "preserved_counts": {
+    "meshes": 81,
+    "states": 94,
+    "rigs": 2,
+    "materials": 67
+  },
+  "old_chevron_visibility": "hidden intact alternative",
+  "white_material_team_mask": false,
+  "board_material_team_mask": true,
+  "eight_facing_board_local_drift_m": [
+    0.0,
+    2.980232238769531e-07,
+    1.2013700229374393e-07,
+    2.980232238769531e-07,
+    2.02266454108033e-07,
+    1.97686242482388e-07,
+    6.143906154658885e-08,
+    2.7837666410609194e-07
+  ],
+  "paint_triangles": 640,
+  "straight_band_formula": "z + .55*(x-center), same slope across both sides",
+  "coverage": "Exact original geometry, materials, rigs and states except chevron visibility; rigid attachment over eight facings. No full-action or game integration check.",
+  "author_review": "pending",
+  "installed": false
+}
