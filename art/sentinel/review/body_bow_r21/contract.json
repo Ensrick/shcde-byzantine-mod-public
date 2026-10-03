@@ -1,0 +1,24 @@
+{
+  "request": "He needs to use his full body, and the bow needs to bend when he uses it.",
+  "followup": "For reference as to how much the bow would have to bend for that shot, the string might be useful all the same, no point removing it. Make sure the bend in the bow is physically possible, rather than making the string more elastic than a rubber band",
+  "source_scene": "art/sentinel/review/border_shot_r20/Sentinel_Border_Rider_Shot_R20.blend",
+  "source_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
+  "allowed": [
+    "New full-body shot action with coordinated pelvis/hip/knee motion and dependent complete arm fits",
+    "Review bow limb deformation; fixed-length string retained",
+    "Dependent bow grip axial alignment, string, arrow and equipment transforms"
+  ],
+  "protected": [
+    "Existing meshes/materials/UVs/weights/rest skeleton and all previous actions",
+    "Original local finger poses",
+    "R18 strap, R17 oval hip quiver, seven shield pattern approvals",
+    "Grip centre and rigid riser"
+  ],
+  "physical_scope": "Inextensible limb-centreline and string geometry with bounded smooth curvature. No source material stiffness, laminate or force data; not a measured structural load certification.",
+  "author_review": "pending",
+  "sprite_exported": false,
+  "installed": false,
+  "candidate": "Sentinel_Full_Body_Flex_Bow_R21.blend",
+  "candidate_sha256": "6acbf150ad52cb36241c280a5b72eeb761684687dd2832bb40f95970f611bd59",
+  "status": "ready_pending_author_visual_review"
+}

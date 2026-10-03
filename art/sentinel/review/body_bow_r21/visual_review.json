@@ -1,0 +1,22 @@
+{
+  "candidate_sha256": "6acbf150ad52cb36241c280a5b72eeb761684687dd2832bb40f95970f611bd59",
+  "frames_sha256": "435104e799c03cb4f5357f1f7c064eec8ff491ecd3bd8bbb31db709a30e4230d",
+  "inspected": [
+    "out/before_after.png",
+    "out/all_phases.png",
+    "out/front_side_phases.png",
+    "out/decoded_gif_phases.png",
+    "out/unobstructed_shot_21.png"
+  ],
+  "findings": "Visible planted-knee/hip/pelvis motion, coherent nocking/draw/release/recovery and complete upper/lower string. Bow limbs flex against constant string lengths and return to brace on release. Final encoded cycle and front/side poses inspected.",
+  "limits": "Static and decoded-phase inspection does not establish author approval, complete anatomy/physical material strength or in-game cadence. Source review pace remains 1.95 seconds.",
+  "source_timing_seconds": 1.95,
+  "media_sha256": {
+    "sentinel_body_bow_close_r21.gif": "861ef1e591c67595406d39599f16067172fb6da2894e2935e84f00e4daea2019",
+    "sentinel_body_bow_front_r21.gif": "f12fc3d4e26739c4db2e53669bfd4d1751315f625e4698028f97361103bb636b",
+    "sentinel_body_bow_game_r21.gif": "d9baa87716dd9f942b98957560e733a00b0385626dabff7ecfde40778719efa3",
+    "sentinel_body_bow_side_r21.gif": "2bfc6b2af0b82a6ad79fd91bc7750f9ee028eccb4ea7a1dcfe84b4999ae7a5c3",
+    "sentinel_body_bow_unobstructed_r21.gif": "a41a1c54f16d5e165d57e063b11af7aae1f47d6af30ec4c222899f3de1a87753"
+  },
+  "author_review": "pending"
+}

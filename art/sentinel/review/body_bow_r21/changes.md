@@ -1,0 +1,5 @@
+- Added coordinated hip turn, pelvis settling/shift and solved planted-leg movement through the shot.
+- Kept the string: fixed upper/lower portions drive inextensible limb bending and release.
+- Refitted both full arms and the bow plane; lowered/advanced nocking and cleared recovery.
+- Checked 32 held poses: 0 unwanted arm/body or bow/string crossings outside named seam/grip exclusions; fixed grip unchanged.
+- Pending author visual review; material-force certification, other shooting heights, carrier conversion and sprite/export/install work are outside this round.

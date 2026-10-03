@@ -1,0 +1,1647 @@
+{
+  "selection": {
+    "wood_vertices": 682,
+    "total_vertices": 8586,
+    "fixed_grip_vertices": 7992,
+    "string_portion_lengths_m": {
+      "upper": 0.5444345136394186,
+      "lower": 0.6460635695841017
+    },
+    "centreline_segments_per_limb": 120
+  },
+  "frames": [
+    {
+      "phase": 1,
+      "hip_turn_deg": -0.0,
+      "pelvis_shift_m": [
+        -0.0,
+        -0.0,
+        -0.004000000189989805
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 12.178254610889415,
+          "ankle_error_m": 2.548650980068336e-05
+        },
+        "r": {
+          "knee_flexion_deg": 12.213269575669486,
+          "ankle_error_m": 3.717832252345875e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 9.187473915503634e-07,
+          "string_length_m": 0.5444345136409269,
+          "string_length_error_m": 1.5082379789532752e-12,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09198018474181881,
+            0.5912999700587219
+          ],
+          "added_curvature_max_per_m": 2.384576701299876e-06
+        },
+        "lower": {
+          "bend_radians": -9.188032709075794e-07,
+          "string_length_m": 0.6460635695865569,
+          "string_length_error_m": 2.455147196656071e-12,
+          "centreline_length_error_m": 7.979727989493313e-17,
+          "tip": [
+            -0.0,
+            -0.09197981524693812,
+            -0.591300029942993
+          ],
+          "added_curvature_max_per_m": -2.5225962411113053e-07
+        }
+      },
+      "nock_bow_local": [
+        -1.4901161193847656e-08,
+        -0.12000001966953278,
+        0.05081447586417198
+      ]
+    },
+    {
+      "phase": 2,
+      "hip_turn_deg": -1.5555555555555556,
+      "pelvis_shift_m": [
+        -0.001970370300114155,
+        -0.0005185185000300407,
+        -0.005814814940094948
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 14.260295199168878,
+          "ankle_error_m": 2.5399017234319906e-05
+        },
+        "r": {
+          "knee_flexion_deg": 14.54816632834376,
+          "ankle_error_m": 3.9768237307913657e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 1.2469035573289998e-06,
+          "string_length_m": 0.5444345136414165,
+          "string_length_error_m": 1.997846332812969e-12,
+          "centreline_length_error_m": 7.979727989493313e-17,
+          "tip": [
+            -0.0,
+            -0.09198025072749241,
+            0.5912999593643362
+          ],
+          "added_curvature_max_per_m": 3.236294545073195e-06
+        },
+        "lower": {
+          "bend_radians": -1.2468709610416277e-06,
+          "string_length_m": 0.6460635695845504,
+          "string_length_error_m": 4.4864112425102576e-13,
+          "centreline_length_error_m": 7.806255641895632e-17,
+          "tip": [
+            -0.0,
+            -0.09197974927904974,
+            -0.5913000406344054
+          ],
+          "added_curvature_max_per_m": -3.423313889999022e-07
+        }
+      },
+      "nock_bow_local": [
+        -5.960464477539063e-08,
+        -0.12000006437301636,
+        0.05081445723772049
+      ]
+    },
+    {
+      "phase": 3,
+      "hip_turn_deg": -4.444444444444445,
+      "pelvis_shift_m": [
+        -0.0056296298280358315,
+        -0.00148148147854954,
+        -0.009185184724628925
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 17.43873141339713,
+          "ankle_error_m": 2.5359594052147113e-05
+        },
+        "r": {
+          "knee_flexion_deg": 18.082929242703344,
+          "ankle_error_m": 3.656102462525754e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -1.7718854360296115e-06,
+          "string_length_m": 0.5444345136397196,
+          "string_length_error_m": 3.0098146197587994e-13,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09197964370907977,
+            0.5913000577440962
+          ],
+          "added_curvature_max_per_m": -4.864753598514949e-07
+        },
+        "lower": {
+          "bend_radians": 1.7719180323169842e-06,
+          "string_length_m": 0.6460635695846205,
+          "string_length_error_m": 5.188072194073357e-13,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09198035629745425,
+            -0.5912999422544437
+          ],
+          "added_curvature_max_per_m": 4.598951256999142e-06
+        }
+      },
+      "nock_bow_local": [
+        8.195638656616211e-08,
+        -0.12000001221895218,
+        0.05081462860107422
+      ]
+    },
+    {
+      "phase": 4,
+      "hip_turn_deg": -6.0,
+      "pelvis_shift_m": [
+        -0.007600000128149986,
+        -0.0020000000949949026,
+        -0.010999999940395355
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 18.908501037871954,
+          "ankle_error_m": 2.5302190355537223e-05
+        },
+        "r": {
+          "knee_flexion_deg": 19.71655339781948,
+          "ankle_error_m": 4.2546664283481937e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -6.563263014095881e-08,
+          "string_length_m": 0.5444345136389884,
+          "string_length_error_m": -4.3021142204224816e-13,
+          "centreline_length_error_m": 7.546047120499111e-17,
+          "tip": [
+            -0.0,
+            -0.09197998680258389,
+            0.5913000021389135
+          ],
+          "added_curvature_max_per_m": -1.801959467389032e-08
+        },
+        "lower": {
+          "bend_radians": 6.557675078374287e-08,
+          "string_length_m": 0.6460635695862645,
+          "string_length_error_m": 2.1628254742722675e-12,
+          "centreline_length_error_m": 7.806255641895632e-17,
+          "tip": [
+            -0.0,
+            -0.09198001318617999,
+            -0.5912999978629073
+          ],
+          "added_curvature_max_per_m": 1.7020216225942233e-07
+        }
+      },
+      "nock_bow_local": [
+        -2.2351741790771484e-08,
+        -0.11999998241662979,
+        0.05081453174352646
+      ]
+    },
+    {
+      "phase": 5,
+      "hip_turn_deg": -4.8,
+      "pelvis_shift_m": [
+        -0.0060800001956522465,
+        -0.0015999999595806003,
+        -0.009600000455975533
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 17.786840542183292,
+          "ankle_error_m": 2.5357644707846043e-05
+        },
+        "r": {
+          "knee_flexion_deg": 18.46964430822571,
+          "ankle_error_m": 3.665201031043781e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -3.281398676349506e-07,
+          "string_length_m": 0.5444345136396238,
+          "string_length_error_m": 2.0516921495072893e-13,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09197993401760067,
+            0.5913000106938028
+          ],
+          "added_curvature_max_per_m": -9.009158094726096e-08
+        },
+        "lower": {
+          "bend_radians": 3.280839882777346e-07,
+          "string_length_m": 0.6460635695865116,
+          "string_length_error_m": 2.4098500972513648e-12,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09198006597116272,
+            -0.5912999893080046
+          ],
+          "added_curvature_max_per_m": 8.515305125701539e-07
+        }
+      },
+      "nock_bow_local": [
+        7.450580596923828e-09,
+        -0.11999998986721039,
+        0.05081454664468765
+      ]
+    },
+    {
+      "phase": 6,
+      "hip_turn_deg": -3.5999999999999996,
+      "pelvis_shift_m": [
+        -0.004559999797493219,
+        -0.0012000000569969416,
+        -0.008200000040233135
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 16.578945493128632,
+          "ankle_error_m": 2.538862384872842e-05
+        },
+        "r": {
+          "knee_flexion_deg": 17.127978296729058,
+          "ankle_error_m": 3.8172866277246174e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 2.034425269810976e-06,
+          "string_length_m": 0.5444345136391249,
+          "string_length_error_m": -2.937650123158164e-13,
+          "centreline_length_error_m": 6.765421556309548e-17,
+          "tip": [
+            -0.0,
+            -0.09198040908243177,
+            0.5912999336994853
+          ],
+          "added_curvature_max_per_m": 5.280279588865734e-06
+        },
+        "lower": {
+          "bend_radians": -2.034392673523603e-06,
+          "string_length_m": 0.6460635695834833,
+          "string_length_error_m": -6.183942247162122e-13,
+          "centreline_length_error_m": 7.719519468096792e-17,
+          "tip": [
+            -0.0,
+            -0.09197959092409136,
+            -0.5913000662989297
+          ],
+          "added_curvature_max_per_m": -5.585473488906673e-07
+        }
+      },
+      "nock_bow_local": [
+        5.960464477539063e-08,
+        -0.12000003457069397,
+        0.05081441253423691
+      ]
+    },
+    {
+      "phase": 7,
+      "hip_turn_deg": -5.622222222222223,
+      "pelvis_shift_m": [
+        -0.007121481467038393,
+        -0.0018740741070359945,
+        -0.010559258982539177
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 18.5638975036773,
+          "ankle_error_m": 2.5289339457261838e-05
+        },
+        "r": {
+          "knee_flexion_deg": 19.333144143855403,
+          "ankle_error_m": 7.271476572730815e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -1.3128155842560386e-07,
+          "string_length_m": 0.5444345136399618,
+          "string_length_error_m": 5.431211036466266e-13,
+          "centreline_length_error_m": 9.454242944073599e-17,
+          "tip": [
+            -0.0,
+            -0.09197997360189045,
+            0.5913000042783574
+          ],
+          "added_curvature_max_per_m": -3.6043664041885264e-08
+        },
+        "lower": {
+          "bend_radians": 1.3122567906838794e-07,
+          "string_length_m": 0.6460635695847157,
+          "string_length_error_m": 6.139533326177116e-13,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09198002638687333,
+            -0.5912999957234615
+          ],
+          "added_curvature_max_per_m": 3.405916586970922e-07
+        }
+      },
+      "nock_bow_local": [
+        7.450580596923828e-09,
+        -0.1199999749660492,
+        0.05081453546881676
+      ]
+    },
+    {
+      "phase": 8,
+      "hip_turn_deg": -9.377777777777778,
+      "pelvis_shift_m": [
+        -0.011878518387675285,
+        -0.00312592601403594,
+        -0.014940740540623665
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 21.71284181484308,
+          "ankle_error_m": 2.519573758423748e-05
+        },
+        "r": {
+          "knee_flexion_deg": 22.848178056797405,
+          "ankle_error_m": 7.866980520360359e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -1.9687437452389582e-06,
+          "string_length_m": 0.544434513637952,
+          "string_length_error_m": -1.4666046155298318e-12,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09197960412478778,
+            0.5913000641595005
+          ],
+          "added_curvature_max_per_m": -5.405232767568706e-07
+        },
+        "lower": {
+          "bend_radians": 1.968776341526331e-06,
+          "string_length_m": 0.6460635695852719,
+          "string_length_error_m": 1.170175067954915e-12,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09198039588174134,
+            -0.5912999358389461
+          ],
+          "added_curvature_max_per_m": 5.109890110872179e-06
+        }
+      },
+      "nock_bow_local": [
+        -9.313225746154785e-10,
+        -0.11999999731779099,
+        0.050814639776945114
+      ]
+    },
+    {
+      "phase": 9,
+      "hip_turn_deg": -11.4,
+      "pelvis_shift_m": [
+        -0.014440000057220459,
+        -0.003800000064074993,
+        -0.01730000041425228
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 23.19932491221693,
+          "ankle_error_m": 2.510824215780414e-05
+        },
+        "r": {
+          "knee_flexion_deg": 24.522610884657077,
+          "ankle_error_m": 4.2579269594638196e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 62.88861373708946,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.22361252336064352,
+          "string_length_m": 0.5444345136422265,
+          "string_length_error_m": 2.8078650515794834e-12,
+          "centreline_length_error_m": 7.632783294297951e-17,
+          "tip": [
+            -0.0,
+            -0.13659597835225315,
+            0.5808539078753557
+          ],
+          "added_curvature_max_per_m": 0.5803784785988507
+        },
+        "lower": {
+          "bend_radians": 0.2000655419635587,
+          "string_length_m": 0.6460635695829604,
+          "string_length_error_m": -1.141309269314661e-12,
+          "centreline_length_error_m": 8.326672684688674e-17,
+          "tip": [
+            -0.0,
+            -0.13194501099590866,
+            -0.5822506203168724
+          ],
+          "added_curvature_max_per_m": 0.5192631142719367
+        }
+      },
+      "nock_bow_local": [
+        -3.889948129653931e-05,
+        -0.2609288692474365,
+        0.05080648511648178
+      ]
+    },
+    {
+      "phase": 10,
+      "hip_turn_deg": -12.466666666666667,
+      "pelvis_shift_m": [
+        -0.015791110694408417,
+        -0.0041555557399988174,
+        -0.01854444481432438
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 23.936978512389135,
+          "ankle_error_m": 2.5095791852262186e-05
+        },
+        "r": {
+          "knee_flexion_deg": 25.358704586242094,
+          "ankle_error_m": 3.665958225769563e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 66.54542482811809,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.2124394597508944,
+          "string_length_m": 0.5444345136424361,
+          "string_length_error_m": 3.017475158628713e-12,
+          "centreline_length_error_m": 7.19910242530375e-17,
+          "tip": [
+            -0.0,
+            -0.13439092441000555,
+            0.5815253107619694
+          ],
+          "added_curvature_max_per_m": 0.5513791830242661
+        },
+        "lower": {
+          "bend_radians": 0.18997539679752662,
+          "string_length_m": 0.6460635695853468,
+          "string_length_error_m": 1.245115122117113e-12,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.1299476324703885,
+            -0.5828278475463771
+          ],
+          "added_curvature_max_per_m": 0.4930744955275693
+        }
+      },
+      "nock_bow_local": [
+        -3.2164156436920166e-05,
+        -0.25593477487564087,
+        0.050831396132707596
+      ]
+    },
+    {
+      "phase": 11,
+      "hip_turn_deg": -15.133333333333335,
+      "pelvis_shift_m": [
+        -0.01916888915002346,
+        -0.005044444464147091,
+        -0.021655555814504623
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 25.661643966499668,
+          "ankle_error_m": 2.5001504230975763e-05
+        },
+        "r": {
+          "knee_flexion_deg": 27.330528973206,
+          "ankle_error_m": 4.325188777953384e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 70.98721059347312,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.19916266331681975,
+          "string_length_m": 0.5444345136420683,
+          "string_length_error_m": 2.6496582705703986e-12,
+          "centreline_length_error_m": 7.979727989493313e-17,
+          "tip": [
+            -0.0,
+            -0.13176638701034357,
+            0.5823027918869398
+          ],
+          "added_curvature_max_per_m": 0.5169197225286366
+        },
+        "lower": {
+          "bend_radians": 0.17778093805303802,
+          "string_length_m": 0.6460635695877623,
+          "string_length_error_m": 3.660627356794066e-12,
+          "centreline_length_error_m": 7.719519468096792e-17,
+          "tip": [
+            -0.0,
+            -0.12753037550695728,
+            -0.5835083930052664
+          ],
+          "added_curvature_max_per_m": 0.46142420451604715
+        }
+      },
+      "nock_bow_local": [
+        -3.0938535928726196e-05,
+        -0.24992777407169342,
+        0.05084552615880966
+      ]
+    },
+    {
+      "phase": 12,
+      "hip_turn_deg": -18.6,
+      "pelvis_shift_m": [
+        -0.023560000583529472,
+        -0.006200000178068876,
+        -0.025699999183416367
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 27.68856748949807,
+          "ankle_error_m": 2.4993362129563924e-05
+        },
+        "r": {
+          "knee_flexion_deg": 29.6868298311918,
+          "ankle_error_m": 4.0767681659175315e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 73.16411660853396,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.1594571858760901,
+          "string_length_m": 0.5444345136395499,
+          "string_length_error_m": 1.312283615106935e-13,
+          "centreline_length_error_m": 8.239936510889834e-17,
+          "tip": [
+            -0.0,
+            -0.12389164380356524,
+            0.5844958456796462
+          ],
+          "added_curvature_max_per_m": 0.4138655454066922
+        },
+        "lower": {
+          "bend_radians": 0.14077056030975654,
+          "string_length_m": 0.6460635695866495,
+          "string_length_error_m": 2.5477397969098092e-12,
+          "centreline_length_error_m": 8.239936510889834e-17,
+          "tip": [
+            -0.0,
+            -0.12017334636331603,
+            -0.5854593186145123
+          ],
+          "added_curvature_max_per_m": 0.36536506400270086
+        }
+      },
+      "nock_bow_local": [
+        -3.280118107795715e-05,
+        -0.2315899282693863,
+        0.050837211310863495
+      ]
+    },
+    {
+      "phase": 13,
+      "hip_turn_deg": -22.066666666666666,
+      "pelvis_shift_m": [
+        -0.027951112017035484,
+        -0.007355555426329374,
+        -0.02974444441497326
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 29.515921422685157,
+          "ankle_error_m": 2.4871099349333074e-05
+        },
+        "r": {
+          "knee_flexion_deg": 31.85877193064791,
+          "ankle_error_m": 4.3616134087000485e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 71.36549050535407,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.15039426090428604,
+          "string_length_m": 0.5444345136413542,
+          "string_length_error_m": 1.935562821131498e-12,
+          "centreline_length_error_m": 7.892991815694472e-17,
+          "tip": [
+            -0.0,
+            -0.12208919722827602,
+            0.5849686194492288
+          ],
+          "added_curvature_max_per_m": 0.3903430408182181
+        },
+        "lower": {
+          "bend_radians": 0.132281911901664,
+          "string_length_m": 0.646063569586175,
+          "string_length_error_m": 2.0732304761850173e-12,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.11848191684782855,
+            -0.5858824524663288
+          ],
+          "added_curvature_max_per_m": 0.34333307406037894
+        }
+      },
+      "nock_bow_local": [
+        -2.8487294912338257e-05,
+        -0.22731277346611023,
+        0.05083230137825012
+      ]
+    },
+    {
+      "phase": 14,
+      "hip_turn_deg": -24.733333333333334,
+      "pelvis_shift_m": [
+        -0.03132889047265053,
+        -0.008244444616138935,
+        -0.0328555554151535
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 30.80677253430421,
+          "ankle_error_m": 2.482628485991907e-05
+        },
+        "r": {
+          "knee_flexion_deg": 33.428024967931265,
+          "ankle_error_m": 3.5144318387123213e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 70.4433456266125,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.26447397181531407,
+          "string_length_m": 0.5444345136384147,
+          "string_length_error_m": -1.003974681168529e-12,
+          "centreline_length_error_m": 7.28583859910259e-17,
+          "tip": [
+            -0.0,
+            -0.14462987348269385,
+            0.5782656119686003
+          ],
+          "added_curvature_max_per_m": 0.6864329380318746
+        },
+        "lower": {
+          "bend_radians": 0.23995573195395997,
+          "string_length_m": 0.6460635695867819,
+          "string_length_error_m": 2.6801894037475904e-12,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.13981514404932352,
+            -0.5798436920137006
+          ],
+          "added_curvature_max_per_m": 0.6227967067137988
+        }
+      },
+      "nock_bow_local": [
+        -1.8648803234100342e-05,
+        -0.27978816628456116,
+        0.05087469890713692
+      ]
+    },
+    {
+      "phase": 15,
+      "hip_turn_deg": -25.8,
+      "pelvis_shift_m": [
+        -0.032680001109838486,
+        -0.00860000029206276,
+        -0.0340999998152256
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 31.298044135641128,
+          "ankle_error_m": 2.486207057230122e-05
+        },
+        "r": {
+          "knee_flexion_deg": 34.03436476621539,
+          "ankle_error_m": 4.2657420659958233e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 63.09410968879265,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.42060893190326176,
+          "string_length_m": 0.5444345136431696,
+          "string_length_error_m": 3.750999510998554e-12,
+          "centreline_length_error_m": 8.239936510889834e-17,
+          "tip": [
+            -0.0,
+            -0.17479295801195985,
+            0.5664725240215381
+          ],
+          "added_curvature_max_per_m": 1.091675762673629
+        },
+        "lower": {
+          "bend_radians": 0.38707246585050603,
+          "string_length_m": 0.6460635695784408,
+          "string_length_error_m": -5.660916180261211e-12,
+          "centreline_length_error_m": 8.239936510889834e-17,
+          "tip": [
+            -0.0,
+            -0.1683958161182148,
+            -0.5692575868447408
+          ],
+          "added_curvature_max_per_m": 1.0046330422210543
+        }
+      },
+      "nock_bow_local": [
+        -1.6802921891212463e-05,
+        -0.3496147394180298,
+        0.050869688391685486
+      ]
+    },
+    {
+      "phase": 16,
+      "hip_turn_deg": -26.2368,
+      "pelvis_shift_m": [
+        -0.03323328122496605,
+        -0.008745599538087845,
+        -0.0346096009016037
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 31.495347810195288,
+          "ankle_error_m": 2.4825192558187616e-05
+        },
+        "r": {
+          "knee_flexion_deg": 34.27940463287877,
+          "ankle_error_m": 3.797604124955731e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 57.99734925324344,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.5012132891896182,
+          "string_length_m": 0.5444345136337511,
+          "string_length_error_m": -5.667577518408962e-12,
+          "centreline_length_error_m": 7.892991815694472e-17,
+          "tip": [
+            -0.0,
+            -0.18995336540259136,
+            0.5592242133285975
+          ],
+          "added_curvature_max_per_m": 1.3008815510938265
+        },
+        "lower": {
+          "bend_radians": 0.462545830749441,
+          "string_length_m": 0.6460635695789531,
+          "string_length_error_m": -5.1486592766991635e-12,
+          "centreline_length_error_m": 7.892991815694472e-17,
+          "tip": [
+            -0.0,
+            -0.1827203253329119,
+            -0.5627984913634665
+          ],
+          "added_curvature_max_per_m": 1.2005215201536514
+        }
+      },
+      "nock_bow_local": [
+        -1.2994743883609772e-05,
+        -0.38479626178741455,
+        0.05084916949272156
+      ]
+    },
+    {
+      "phase": 17,
+      "hip_turn_deg": -27.278399999999998,
+      "pelvis_shift_m": [
+        -0.034552641212940216,
+        -0.009092800319194794,
+        -0.03582480177283287
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 31.956983220723522,
+          "ankle_error_m": 2.4755732138813963e-05
+        },
+        "r": {
+          "knee_flexion_deg": 34.856432674339786,
+          "ankle_error_m": 4.131546805206469e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 55.2232717245187,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.5596743388776669,
+          "string_length_m": 0.5444345136427273,
+          "string_length_error_m": 3.3086866579878915e-12,
+          "centreline_length_error_m": 7.892991815694472e-17,
+          "tip": [
+            -0.0,
+            -0.20073845254438455,
+            0.5534844652678582
+          ],
+          "added_curvature_max_per_m": 1.4526151595935697
+        },
+        "lower": {
+          "bend_radians": 0.5173377429903486,
+          "string_length_m": 0.6460635695815911,
+          "string_length_error_m": -2.510658347887329e-12,
+          "centreline_length_error_m": 7.806255641895632e-17,
+          "tip": [
+            -0.0,
+            -0.19294669180446916,
+            -0.5576812635489874
+          ],
+          "added_curvature_max_per_m": 1.3427320113151626
+        }
+      },
+      "nock_bow_local": [
+        -1.1300668120384216e-05,
+        -0.4099447429180145,
+        0.05084973946213722
+      ]
+    },
+    {
+      "phase": 18,
+      "hip_turn_deg": -28.5216,
+      "pelvis_shift_m": [
+        -0.03612735867500305,
+        -0.009507199749350548,
+        -0.037275198847055435
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 32.492254900693666,
+          "ankle_error_m": 2.4798814025955145e-05
+        },
+        "r": {
+          "knee_flexion_deg": 35.53233794932049,
+          "ankle_error_m": 3.373393840393952e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 50.50077875944923,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.6808038366609254,
+          "string_length_m": 0.5444345136360307,
+          "string_length_error_m": -3.3879565819461277e-12,
+          "centreline_length_error_m": 7.28583859910259e-17,
+          "tip": [
+            -0.0,
+            -0.2224404926720799,
+            0.5403344917813795
+          ],
+          "added_curvature_max_per_m": 1.7670025319121778
+        },
+        "lower": {
+          "bend_radians": 0.6306017800350673,
+          "string_length_m": 0.6460635695836422,
+          "string_length_error_m": -4.595213098923523e-13,
+          "centreline_length_error_m": 7.112366251504909e-17,
+          "tip": [
+            -0.0,
+            -0.21355804794003203,
+            -0.5459872582176366
+          ],
+          "added_curvature_max_per_m": 1.636704856581869
+        }
+      },
+      "nock_bow_local": [
+        -1.2755393981933594e-05,
+        -0.460849404335022,
+        0.050875473767519
+      ]
+    },
+    {
+      "phase": 19,
+      "hip_turn_deg": -29.5632,
+      "pelvis_shift_m": [
+        -0.03744671866297722,
+        -0.009854399599134922,
+        -0.03849039971828461
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 32.9280619508755,
+          "ankle_error_m": 2.4735451817245915e-05
+        },
+        "r": {
+          "knee_flexion_deg": 36.08851000815088,
+          "ankle_error_m": 3.846982313223358e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 46.54807656379454,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.8140506078326141,
+          "string_length_m": 0.544434513635201,
+          "string_length_error_m": -4.217626248248507e-12,
+          "centreline_length_error_m": 7.546047120499111e-17,
+          "tip": [
+            -0.0,
+            -0.24516276213636576,
+            0.5239852785690745
+          ],
+          "added_curvature_max_per_m": 2.1128398632413936
+        },
+        "lower": {
+          "bend_radians": 0.7540953169600105,
+          "string_length_m": 0.6460635695809188,
+          "string_length_error_m": -3.1828983892978613e-12,
+          "centreline_length_error_m": 6.591949208711867e-17,
+          "tip": [
+            -0.0,
+            -0.2350994460426402,
+            -0.5315792793737466
+          ],
+          "added_curvature_max_per_m": 1.9572280108778812
+        }
+      },
+      "nock_bow_local": [
+        -8.802395313978195e-06,
+        -0.5145991444587708,
+        0.05089651793241501
+      ]
+    },
+    {
+      "phase": 20,
+      "hip_turn_deg": -30.0,
+      "pelvis_shift_m": [
+        -0.03799999877810478,
+        -0.009999999776482582,
+        -0.039000000804662704
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 33.10746369961506,
+          "ankle_error_m": 2.4749457232966068e-05
+        },
+        "r": {
+          "knee_flexion_deg": 36.319090364341335,
+          "ankle_error_m": 4.172990311664476e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 44.232434475946995,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.8749145749839953,
+          "string_length_m": 0.5444345136350516,
+          "string_length_error_m": -4.367062267363053e-12,
+          "centreline_length_error_m": 7.45931094670027e-17,
+          "tip": [
+            -0.0,
+            -0.2550910396309505,
+            0.5158909270831662
+          ],
+          "added_curvature_max_per_m": 2.270810159922124
+        },
+        "lower": {
+          "bend_radians": 0.8100164900370873,
+          "string_length_m": 0.6460635695869269,
+          "string_length_error_m": 2.825184530763636e-12,
+          "centreline_length_error_m": 7.28583859910259e-17,
+          "tip": [
+            -0.0,
+            -0.24449428241789828,
+            -0.5245081935743203
+          ],
+          "added_curvature_max_per_m": 2.102369459029061
+        }
+      },
+      "nock_bow_local": [
+        -1.3225013390183449e-05,
+        -0.5382714867591858,
+        0.05089869722723961
+      ]
+    },
+    {
+      "phase": 21,
+      "hip_turn_deg": -30.0,
+      "pelvis_shift_m": [
+        -0.03799999877810478,
+        -0.009999999776482582,
+        -0.039000000804662704
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 33.10746369961506,
+          "ankle_error_m": 2.4749457232966068e-05
+        },
+        "r": {
+          "knee_flexion_deg": 36.319090364341335,
+          "ankle_error_m": 4.172990311664476e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 44.232434475946995,
+      "bow": {
+        "upper": {
+          "bend_radians": 0.8750703066284767,
+          "string_length_m": 0.5444345136325351,
+          "string_length_error_m": -6.883493774978433e-12,
+          "centreline_length_error_m": 7.45931094670027e-17,
+          "tip": [
+            -0.0,
+            -0.2551160567447453,
+            0.5158697288113027
+          ],
+          "added_curvature_max_per_m": 2.2712143559552196
+        },
+        "lower": {
+          "bend_radians": 0.8098865258623847,
+          "string_length_m": 0.6460635695890774,
+          "string_length_error_m": 4.975686529462564e-12,
+          "centreline_length_error_m": 6.591949208711867e-17,
+          "tip": [
+            -0.0,
+            -0.24447272537295098,
+            -0.524525011553141
+          ],
+          "added_curvature_max_per_m": 2.102032141560803
+        }
+      },
+      "nock_bow_local": [
+        -1.3419659808278084e-05,
+        -0.5382791757583618,
+        0.05086694657802582
+      ]
+    },
+    {
+      "phase": 22,
+      "hip_turn_deg": -30.0,
+      "pelvis_shift_m": [
+        -0.03799999877810478,
+        -0.009999999776482582,
+        -0.039000000804662704
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 33.10746369961506,
+          "ankle_error_m": 2.4749457232966068e-05
+        },
+        "r": {
+          "knee_flexion_deg": 36.319090364341335,
+          "ankle_error_m": 4.172990311664476e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -9.187147952629909e-07,
+          "string_length_m": 0.5444345136393268,
+          "string_length_error_m": -9.181544413650045e-14,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09197981526472973,
+            0.5913000299401092
+          ],
+          "added_curvature_max_per_m": -2.522353316633881e-07
+        },
+        "lower": {
+          "bend_radians": 9.188358671949519e-07,
+          "string_length_m": 0.6460635695824118,
+          "string_length_error_m": -1.6898704657819508e-12,
+          "centreline_length_error_m": 8.239936510889834e-17,
+          "tip": [
+            -0.0,
+            -0.09198018475961041,
+            -0.5912999700558383
+          ],
+          "added_curvature_max_per_m": 2.384806345069241e-06
+        }
+      },
+      "nock_bow_local": [
+        -7.450580596923828e-09,
+        -0.12000004947185516,
+        0.05081458017230034
+      ]
+    },
+    {
+      "phase": 23,
+      "hip_turn_deg": -29.4,
+      "pelvis_shift_m": [
+        -0.03723999857902527,
+        -0.009800000116229057,
+        -0.03830000013113022
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 32.8605045497949,
+          "ankle_error_m": 2.4766609657768154e-05
+        },
+        "r": {
+          "knee_flexion_deg": 36.00193394532638,
+          "ankle_error_m": 3.9684396939235254e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 2.887507434933008e-06,
+          "string_length_m": 0.5444345136374026,
+          "string_length_error_m": -2.0160539904168218e-12,
+          "centreline_length_error_m": 8.413408858487514e-17,
+          "tip": [
+            -0.0,
+            -0.09198058062026801,
+            0.5912999058979707
+          ],
+          "added_curvature_max_per_m": 7.494424493061533e-06
+        },
+        "lower": {
+          "bend_radians": -2.887651789934812e-06,
+          "string_length_m": 0.6460635695860811,
+          "string_length_error_m": 1.9794166306041916e-12,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09197941935064301,
+            -0.5913000941056796
+          ],
+          "added_curvature_max_per_m": -7.92811669437408e-07
+        }
+      },
+      "nock_bow_local": [
+        -4.470348358154297e-08,
+        -0.11999993771314621,
+        0.05081436410546303
+      ]
+    },
+    {
+      "phase": 24,
+      "hip_turn_deg": -28.799999999999997,
+      "pelvis_shift_m": [
+        -0.036479998379945755,
+        -0.009600000455975533,
+        -0.03759999945759773
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 32.60982977706627,
+          "ankle_error_m": 2.480728403105787e-05
+        },
+        "r": {
+          "knee_flexion_deg": 35.681864450630414,
+          "ankle_error_m": 3.614107619415195e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 1.574971247463049e-06,
+          "string_length_m": 0.5444345136409576,
+          "string_length_error_m": 1.538991156735392e-12,
+          "centreline_length_error_m": 7.892991815694472e-17,
+          "tip": [
+            -0.0,
+            -0.09198031669537467,
+            0.5912999486728204
+          ],
+          "added_curvature_max_per_m": 4.087782753407386e-06
+        },
+        "lower": {
+          "bend_radians": -1.5750271268202643e-06,
+          "string_length_m": 0.6460635695826841,
+          "string_length_error_m": -1.4176437801438624e-12,
+          "centreline_length_error_m": 9.71445146547012e-17,
+          "tip": [
+            -0.0,
+            -0.09197968329336988,
+            -0.5913000513286873
+          ],
+          "added_curvature_max_per_m": -4.324274450874032e-07
+        }
+      },
+      "nock_bow_local": [
+        2.2351741790771484e-08,
+        -0.11999998241662979,
+        0.050814438611269
+      ]
+    },
+    {
+      "phase": 25,
+      "hip_turn_deg": -26.26875,
+      "pelvis_shift_m": [
+        -0.03327374905347824,
+        -0.008756250143051147,
+        -0.03464687615633011
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 31.509698037641485,
+          "ankle_error_m": 2.478759456535204e-05
+        },
+        "r": {
+          "knee_flexion_deg": 34.29723825680167,
+          "ankle_error_m": 3.18637561505185e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -9.188032709075794e-07,
+          "string_length_m": 0.5444345136393905,
+          "string_length_error_m": -2.808864252301646e-14,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09197981524693903,
+            0.5913000299429926
+          ],
+          "added_curvature_max_per_m": -2.5225962286199723e-07
+        },
+        "lower": {
+          "bend_radians": 9.187473915503634e-07,
+          "string_length_m": 0.6460635695834746,
+          "string_length_error_m": -6.271649866107509e-13,
+          "centreline_length_error_m": 8.326672684688674e-17,
+          "tip": [
+            -0.0,
+            -0.09198018474181974,
+            -0.5912999700587215
+          ],
+          "added_curvature_max_per_m": 2.38457670962929e-06
+        }
+      },
+      "nock_bow_local": [
+        4.470348358154297e-08,
+        -0.1199999451637268,
+        0.05081458017230034
+      ]
+    },
+    {
+      "phase": 26,
+      "hip_turn_deg": -20.7,
+      "pelvis_shift_m": [
+        -0.02621999941766262,
+        -0.006899999920278788,
+        -0.028149999678134918
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 28.817032561147357,
+          "ankle_error_m": 2.4994880161410123e-05
+        },
+        "r": {
+          "knee_flexion_deg": 31.02186202145708,
+          "ankle_error_m": 4.0122604423273384e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 2.1657231263802662e-06,
+          "string_length_m": 0.5444345136389106,
+          "string_length_error_m": -5.080380560684716e-13,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09198043548381653,
+            0.5912999294205605
+          ],
+          "added_curvature_max_per_m": 5.621058580550712e-06
+        },
+        "lower": {
+          "bend_radians": -2.165602054448305e-06,
+          "string_length_m": 0.6460635695830004,
+          "string_length_error_m": -1.1013412404281553e-12,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09197956454049314,
+            -0.5913000705749009
+          ],
+          "added_curvature_max_per_m": -5.945711966064302e-07
+        }
+      },
+      "nock_bow_local": [
+        -2.9802322387695312e-08,
+        -0.12000008672475815,
+        0.05081440508365631
+      ]
+    },
+    {
+      "phase": 27,
+      "hip_turn_deg": -15.131249999999998,
+      "pelvis_shift_m": [
+        -0.019166249781847,
+        -0.005043750163167715,
+        -0.021653125062584877
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 25.660351353199243,
+          "ankle_error_m": 2.509196595765187e-05
+        },
+        "r": {
+          "knee_flexion_deg": 27.32903486932506,
+          "ankle_error_m": 4.2389809687657434e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -2.2968999110175948e-06,
+          "string_length_m": 0.5444345136406213,
+          "string_length_error_m": 1.202704602576432e-12,
+          "centreline_length_error_m": 7.112366251504909e-17,
+          "tip": [
+            -0.0,
+            -0.09197953813910666,
+            0.591300074853753
+          ],
+          "added_curvature_max_per_m": -6.306193323982362e-07
+        },
+        "lower": {
+          "bend_radians": 2.296932507304968e-06,
+          "string_length_m": 0.646063569584798,
+          "string_length_error_m": 6.963318810448982e-13,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09198046186741288,
+            -0.5912999251445169
+          ],
+          "added_curvature_max_per_m": 5.961607957620624e-06
+        }
+      },
+      "nock_bow_local": [
+        1.1175870895385742e-08,
+        -0.12000001966953278,
+        0.050814658403396606
+      ]
+    },
+    {
+      "phase": 28,
+      "hip_turn_deg": -12.599999999999998,
+      "pelvis_shift_m": [
+        -0.015960000455379486,
+        -0.00419999985024333,
+        -0.018699999898672104
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 24.027135301886013,
+          "ankle_error_m": 2.514438603591704e-05
+        },
+        "r": {
+          "knee_flexion_deg": 25.461176206812503,
+          "ankle_error_m": 4.178972143644142e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": -45.0,
+      "bow": {
+        "upper": {
+          "bend_radians": 3.0843657441423552e-06,
+          "string_length_m": 0.5444345136408691,
+          "string_length_error_m": 1.450506381672767e-12,
+          "centreline_length_error_m": 7.979727989493313e-17,
+          "tip": [
+            -0.0,
+            -0.09198062020455329,
+            0.5912998994824453
+          ],
+          "added_curvature_max_per_m": 8.005363345149873e-06
+        },
+        "lower": {
+          "bend_radians": -3.0844216234995705e-06,
+          "string_length_m": 0.6460635695818384,
+          "string_length_error_m": -2.263300658000844e-12,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09197937978413995,
+            -0.5913001005181733
+          ],
+          "added_curvature_max_per_m": -8.468352954116874e-07
+        }
+      },
+      "nock_bow_local": [
+        -1.043081283569336e-07,
+        -0.11999998986721039,
+        0.05081435292959213
+      ]
+    },
+    {
+      "phase": 29,
+      "hip_turn_deg": -10.63125,
+      "pelvis_shift_m": [
+        -0.013466250151395798,
+        -0.0035437499172985554,
+        -0.01640312559902668
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 22.648535042452515,
+          "ankle_error_m": 2.519063777070179e-05
+        },
+        "r": {
+          "knee_flexion_deg": 23.90071703808554,
+          "ankle_error_m": 4.021243384037505e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": -45.0,
+      "bow": {
+        "upper": {
+          "bend_radians": -5.249981768442974e-07,
+          "string_length_m": 0.5444345136392927,
+          "string_length_error_m": -1.2589929099249275e-13,
+          "centreline_length_error_m": 8.239936510889834e-17,
+          "tip": [
+            -0.0,
+            -0.09197989443331063,
+            0.5913000171092433
+          ],
+          "added_curvature_max_per_m": -1.4413949785263665e-07
+        },
+        "lower": {
+          "bend_radians": 5.2503077313167e-07,
+          "string_length_m": 0.6460635695832881,
+          "string_length_error_m": -8.135714324453147e-13,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09198010557324242,
+            -0.5912999828896595
+          ],
+          "added_curvature_max_per_m": 1.3626990018831667e-06
+        }
+      },
+      "nock_bow_local": [
+        7.916241884231567e-08,
+        -0.12000000476837158,
+        0.05081455782055855
+      ]
+    },
+    {
+      "phase": 30,
+      "hip_turn_deg": -6.3,
+      "pelvis_shift_m": [
+        -0.007980000227689743,
+        -0.002099999925121665,
+        -0.011350000277161598
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 19.177238245860693,
+          "ankle_error_m": 2.5279951717107584e-05
+        },
+        "r": {
+          "knee_flexion_deg": 20.015601277797444,
+          "ankle_error_m": 4.07199961600891e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": -9.188032709075794e-07,
+          "string_length_m": 0.5444345136411748,
+          "string_length_error_m": 1.7561507803520726e-12,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09197981524693903,
+            0.5913000299429926
+          ],
+          "added_curvature_max_per_m": -2.5225962286199723e-07
+        },
+        "lower": {
+          "bend_radians": 9.187473915503634e-07,
+          "string_length_m": 0.6460635695849,
+          "string_length_error_m": 7.982503547054876e-13,
+          "centreline_length_error_m": 8.326672684688674e-17,
+          "tip": [
+            -0.0,
+            -0.09198018474181974,
+            -0.5912999700587215
+          ],
+          "added_curvature_max_per_m": 2.38457670962929e-06
+        }
+      },
+      "nock_bow_local": [
+        -1.3783574104309082e-07,
+        -0.11999998241662979,
+        0.05081458017230034
+      ]
+    },
+    {
+      "phase": 31,
+      "hip_turn_deg": -1.9687499999999996,
+      "pelvis_shift_m": [
+        -0.0024937500711530447,
+        -0.0006562499911524355,
+        -0.006296874955296516
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 14.76098990023948,
+          "ankle_error_m": 2.5430408746228815e-05
+        },
+        "r": {
+          "knee_flexion_deg": 15.10634134014825,
+          "ankle_error_m": 3.5871276608737477e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 1.9687460735303298e-07,
+          "string_length_m": 0.5444345136376516,
+          "string_length_error_m": -1.7670309659933991e-12,
+          "centreline_length_error_m": 7.546047120499111e-17,
+          "tip": [
+            -0.0,
+            -0.09198003958756655,
+            0.5912999935840154
+          ],
+          "added_curvature_max_per_m": 5.109811533498834e-07
+        },
+        "lower": {
+          "bend_radians": -1.9693048671024895e-07,
+          "string_length_m": 0.6460635695854482,
+          "string_length_error_m": 1.3464784842653899e-12,
+          "centreline_length_error_m": 8.066464163292153e-17,
+          "tip": [
+            -0.0,
+            -0.09197996040119677,
+            -0.5913000064178008
+          ],
+          "added_curvature_max_per_m": -5.4067733677611564e-08
+        }
+      },
+      "nock_bow_local": [
+        5.960464477539063e-08,
+        -0.119999960064888,
+        0.050814516842365265
+      ]
+    },
+    {
+      "phase": 32,
+      "hip_turn_deg": -0.0,
+      "pelvis_shift_m": [
+        -0.0,
+        -0.0,
+        -0.004000000189989805
+      ],
+      "legs": {
+        "l": {
+          "knee_flexion_deg": 12.178254610889415,
+          "ankle_error_m": 2.548650980068336e-05
+        },
+        "r": {
+          "knee_flexion_deg": 12.213269575669486,
+          "ankle_error_m": 3.717832252345875e-07
+        }
+      },
+      "bow_grip_axial_roll_deg": 29.999999999999996,
+      "bow": {
+        "upper": {
+          "bend_radians": 9.187473915503634e-07,
+          "string_length_m": 0.5444345136409269,
+          "string_length_error_m": 1.5082379789532752e-12,
+          "centreline_length_error_m": 8.153200337090993e-17,
+          "tip": [
+            -0.0,
+            -0.09198018474181881,
+            0.5912999700587219
+          ],
+          "added_curvature_max_per_m": 2.384576701299876e-06
+        },
+        "lower": {
+          "bend_radians": -9.188032709075794e-07,
+          "string_length_m": 0.6460635695865569,
+          "string_length_error_m": 2.455147196656071e-12,
+          "centreline_length_error_m": 7.979727989493313e-17,
+          "tip": [
+            -0.0,
+            -0.09197981524693812,
+            -0.591300029942993
+          ],
+          "added_curvature_max_per_m": -2.5225962411113053e-07
+        }
+      },
+      "nock_bow_local": [
+        -1.4901161193847656e-08,
+        -0.12000001966953278,
+        0.05081447586417198
+      ]
+    }
+  ],
+  "model": "Inextensible centreline segments, fixed string portions, smooth distributed limb curvature; geometric approximation, no measured laminate/stiffness/draw-weight certification."
+}
