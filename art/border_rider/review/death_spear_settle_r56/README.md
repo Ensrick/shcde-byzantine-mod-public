@@ -13,7 +13,8 @@ Source/candidate hashes and actual preservation/ground results are in receipts.
 
 The spear remains held through the original release, falls to evaluated ground
 contact, levels and settles fully by frame 60. Both ends remain on the ground
-through the held corpse pose. Native three-angle review pending; not installed.
+through the held corpse pose. Author accepted the shown three-angle R56 clip on
+2026-10-02: "That will do." Not exported or installed.
 
 Fresh saved audit passes inherited 449 quarter-frame poses and 213 extra settled
 spear samples. All 16 other source actions, 54 meshes, materials and original
@@ -23,4 +24,4 @@ with a level shaft and a static world transform from frame 60 through frame 113.
 All 111 native full-motion frames pass full-figure alpha bounds. Each GIF decodes
 to 37 frames and 2,800 ms; the combined three-angle GIF is 1.49 MB. Three final
 pose proofs and the six-phase sheet were inspected for the grounded spear.
-Author approval remains pending.
+Approval covers the shown clip; eight-facing production export and live QA remain.

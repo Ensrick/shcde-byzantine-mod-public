@@ -35,7 +35,9 @@ sample 213 poses from frames 60–113 for supported spear contact, horizontal sh
 whole-mesh height and static final transform. Full-body self-contact and continuous
 collisions remain outside this coverage.
 
-Native three-angle motion review pending. Nothing exported or installed.
+Author accepted the shown R56 three-angle ordinary and arrow-death clips on
+2026-10-02: "That will do." Nothing exported or installed. Acceptance covers
+the displayed motion, not an unreviewed eight-facing production export.
 
 Fresh saved-scene checks pass: all 19 protected source actions remain unchanged,
 both arrows match 1.1x source geometry, and inherited 449-pose checks pass. Across
@@ -56,4 +58,4 @@ Review media: all 111 full-motion frames pass full-figure alpha bounds. Each GIF
 decodes to 37 frames, 2,800 ms including the one-second hold; the three-view file
 is 1.50 MB. Game, side and opposite final/landing proofs and the six-phase sheet
 were inspected. The spear remains flat as both blood pools grow. This local
-inspection is separate from the author's still-pending motion verdict.
+inspection is separate from the author's acceptance of the shown motion.

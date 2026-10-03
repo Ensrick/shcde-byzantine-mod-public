@@ -1,5 +1,41 @@
 # Border Rider animation completion audit
 
+## Current shared-mount review — 2026-10-02
+
+The September 26 inventory below describes an older staged atlas. It does not
+mean the latest shared-horse model or accepted clips are exported or installed.
+The author accepted both shown R56 deaths, grounded spear and larger embedded
+arrows with "That will do." Current scene pointers: `CURRENT_ART.json`.
+
+Every core action type now has a draft: relaxed idle (R28), upright selected
+pose (R34, static), riding (R35), standing and moving bow shots with independent
+horse/aim headings (R38/R48), earlier upper spear cycle (R40), corrected low
+thrust (R47/R48), accepted victory (R53), and accepted ordinary/arrow deaths
+(R56). This inventory is not blanket approval of their anatomy, equipment or
+game timing. The selected stance is a pose, not a second native idle block.
+
+Remaining art and integration work:
+
+- Carry the current seven-pattern Sentinel shield into the living actions and
+  inspect grip/clearance during shots and melee. R38 bow previews hide the shield;
+  bow deformation, arrow/string contacts and extreme rear turns remain open.
+- Assemble the chosen two spear strikes into the carrier's 18-phase cycle with
+  hits at phases 8/17, proper recovery and a clean repeat. Resolve the instant
+  bow/spear equipment swap separately; a one-shot entry transition needs routing.
+- Export the latest approved assembly, six coats and shield options in all eight
+  facings; check all 64 horse/aim combinations at independent gait/shot phases,
+  seat joins, team masks, corpse occlusion and held blood/props at native size.
+- Wire private art without affecting ordinary Horse Archers, including selected
+  stance, victory, upper-layer offsets and the independent variant pools. Check
+  release/hit timing, slower movement cases and transitions in-game after install.
+
+The Horse Archer carrier has no separate digging, ladder, flinch, high/low shot,
+or independent jog art block. Mounted wall-climbing/digging are not missing
+Border Rider clips. Victory and selected stance are custom additions requiring
+explicit routing rather than assuming native blocks exist.
+
+## Historical carrier coverage — 2026-09-26
+
 2026-09-26, source-only. No game launch or installation was performed. This is
 about the Horse Archer carrier's animation contract, not the Border Rider's
 recruitment, statistics, sound or special stealth logic. The carrier findings
