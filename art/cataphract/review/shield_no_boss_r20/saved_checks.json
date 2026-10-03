@@ -1,0 +1,67 @@
+{
+  "variants": [
+    {
+      "pattern": "chi_rho",
+      "scene_sha256": "9c1b57cf45061ac5e7cd2262306e8f8f0f47735011c57316e376bcfbda0f68ea",
+      "preserved_counts": {
+        "meshes": 83,
+        "states": 96,
+        "rigs": 2,
+        "materials": 69
+      },
+      "boss_front_rivet_vertices_masked": 281,
+      "steel_faces_removed": 228,
+      "remaining_triangles": 3584,
+      "board_paint_geometry_and_other_hardware_exact": true,
+      "shader_only_baked_shadow_repair": {
+        "center_xz": [
+          0.488303774,
+          0.195656397
+        ],
+        "inner_outer_radius_m": [
+          0.064,
+          0.08
+        ],
+        "adjacent_local_x_offset_m": 0.145,
+        "uv_offset": [
+          0.12568774142974282,
+          -1.0531349390108247e-05
+        ],
+        "original_images_unchanged": true
+      }
+    },
+    {
+      "pattern": "cross_bs",
+      "scene_sha256": "8977de0f49ea0c0dfc21ce5de61b2240d93f77da66ae1eb312bd5107d09529fa",
+      "preserved_counts": {
+        "meshes": 83,
+        "states": 96,
+        "rigs": 2,
+        "materials": 69
+      },
+      "boss_front_rivet_vertices_masked": 281,
+      "steel_faces_removed": 228,
+      "remaining_triangles": 3584,
+      "board_paint_geometry_and_other_hardware_exact": true,
+      "shader_only_baked_shadow_repair": {
+        "center_xz": [
+          0.488303774,
+          0.195656397
+        ],
+        "inner_outer_radius_m": [
+          0.064,
+          0.08
+        ],
+        "adjacent_local_x_offset_m": 0.145,
+        "uv_offset": [
+          0.12568774142974282,
+          -1.0531349390108247e-05
+        ],
+        "original_images_unchanged": true
+      }
+    }
+  ],
+  "author_review": "pending",
+  "installed": false,
+  "coverage": "All original meshes/UVs/weights, rigs and original materials preserved. State exceptions: hidden original board and active paint private material override. Private board mask removes 228 central steel faces; two private shaders repair the baked boss shadow only, using unchanged adjacent original texture grain. Static correction only, no whole-unit animation or game check."
+}
