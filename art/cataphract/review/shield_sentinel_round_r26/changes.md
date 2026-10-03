@@ -1,0 +1,5 @@
+- Reused seven Sentinel round shields on the existing Cataphract forearm carrier.
+- Preserved source shield art, rider, horse, pose, armor and materials.
+- Compared all fourteen accepted kite designs on the same Cataphract source.
+- Added actual mounted and close renders; no game or atlas changes.
+- Mounted round fitting pending author review; full-action and native-mask checks remain.
