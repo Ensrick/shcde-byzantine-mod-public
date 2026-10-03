@@ -58,7 +58,7 @@ for source_shape,review in reviews:
   dest=HERE/'_work'/shape/f'{pattern}_{color}.blend';dest.parent.mkdir(parents=True,exist_ok=True)
   bpy.data.libraries.write(str(dest),{root,*copies},fake_user=True,compress=True)
   assert c.sha(scene)==v['scene_sha256']
-  verdict='R25 smaller discs and narrower cross pending review' if review=='shield_four_discs_r25' else 'R24 four-disc cross pending review' if review=='shield_four_discs_r24' else 'R23 B cross accepted' if review=='shield_cross_border_r23' else 'R22 raised cross and square glyph layout pending review' if review=='shield_cross_center_r22' else 'static shape and paint accepted'
+  verdict='R25 smaller discs and narrower cross accepted (2026-10-03)' if review=='shield_four_discs_r25' else 'R24 four-disc cross pending review' if review=='shield_four_discs_r24' else 'R23 B cross accepted' if review=='shield_cross_border_r23' else 'R22 raised cross and square glyph layout pending review' if review=='shield_cross_center_r22' else 'static shape and paint accepted'
   entries.append({'key':key,'shape':shape,'pattern':pattern,'paint_color':color,'boss_removed':pattern in ['chi_rho','cross_bs','four_discs'],'source_scene':str(scene.relative_to(R)),'source_scene_sha256':v['scene_sha256'],'geometry_checks':str((path.parent/'saved_checks.json').relative_to(R)),'library':str(dest.relative_to(R)),'library_sha256':c.sha(dest),'objects':{'anchor':root.name,'board':copies[0].name,'paint':copies[1].name},'meshes':{o.name:c.mesh_hash(o) for o in copies},'materials':{m.name:c.material_hash(m) for m in mats.values()},'author_review':verdict,'atlas_exported':False,'installed':False})
   print('## shield package',key,flush=True)
 assert len(entries)==2*len(designs) and len(set(v['key'] for v in entries))==len(entries)

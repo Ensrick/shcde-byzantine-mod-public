@@ -19,6 +19,16 @@ existing 1.0046 m local shield height (1.30 m carried size). Its native padded
 strap attachment stays at the old arm-pad anchor. Shape is a separate proposed
 appearance choice; it does not change troop stats, weapon or armour tier.
 
+The author also requested the **Sentinel small round shield and all seven of
+its approved art styles**, 2026-10-03. `sentinel_round_sources.json` freezes the
+exact approved source scenes and hashes from the Sentinel R15 registry:
+Chi-Rho, flower/border, crescent/star, four-B cross, four-disc cross, scalloped
+star and diamond ring. Run `register_sentinel_round.py` with bundled Python to
+verify/refresh that inventory. Preserve those appearances, team assignments,
+grain and small round shape; Sentinel sources remain read-only. These seven
+sources are queued for Cataphract mounting/action review, **not yet isolated
+Cataphract libraries**. The fourteen prepared kite libraries stay unchanged.
+
 `catalog.json` records fourteen isolated gear libraries, exact source scene hashes,
 checks and review/export/install status. `_work/` contains the generated libraries
 and stays ignored: downloaded 3D model geometry does not enter Git. Each library
@@ -99,9 +109,10 @@ entries with datablocks when loading finishes.
 
 This is prepared 3D equipment, **not installed sprite variants**.
 
-- **C-SH-01:** R20 boss removal and R21 shield shape/fitting accepted by the
-  author; R23 complete B design also accepted. Review R25's smaller four-disc
-  design on both shapes next; R24's disc/cross sizing was rejected.
+- **C-SH-01:** R20 boss removal, R21 shield shape/fitting, R23 complete B design
+  and R25 smaller four-disc design accepted. R24 sizing superseded. Fit the
+  requested Sentinel round shield/all seven patterns on Cataphract next;
+  Sentinel pattern approval does not establish mounted action clearance.
 - **C-SH-02:** carry these assets into the final approved Cataphract assembly;
   review each complete action. Recompute shield collision outline, drop geometry
   and cloak-cache fingerprint for the almond board. An unchanged hand/rig hash

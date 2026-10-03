@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "unit_key": "byzantine:cataphract",
+  "author_request_date": "2026-10-03",
+  "author_request": "Cataphract can also use the Sentinel small round shield and all its art styles.",
+  "source_registry": "art/sentinel/shield_patterns_r15/APPROVED_PATTERNS.json",
+  "source_registry_sha256": "94bf2ee7f94e786c2c0a6fbadd9533ac93703f128f9f65f3ed93cac8253bba9e",
+  "source_authority": "art/sentinel/CURRENT_REVIEW.json",
+  "geometry_family": "Sentinel accepted R10 boss-free small round shield; current seven approved paint scenes",
+  "entries": [
+    {
+      "key": "sentinel_round/chi_rho",
+      "shape": "sentinel_small_round",
+      "pattern": "chi_rho",
+      "source_scene": "art/sentinel/shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "source_scene_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "sentinel_pattern_status": "approved current shield pattern",
+      "cataphract_fitting_status": "pending mounted 3D fitting and complete-action review",
+      "team_colour": "Preserve Sentinel team field and fixed artwork assignments",
+      "atlas_exported": false,
+      "installed": false
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "shape": "sentinel_small_round",
+      "pattern": "flower_border",
+      "source_scene": "art/sentinel/shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
+      "source_scene_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+      "sentinel_pattern_status": "approved current shield pattern",
+      "cataphract_fitting_status": "pending mounted 3D fitting and complete-action review",
+      "team_colour": "Preserve Sentinel team field and fixed artwork assignments",
+      "atlas_exported": false,
+      "installed": false
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "shape": "sentinel_small_round",
+      "pattern": "crescent_star",
+      "source_scene": "art/sentinel/shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "source_scene_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "sentinel_pattern_status": "approved current shield pattern",
+      "cataphract_fitting_status": "pending mounted 3D fitting and complete-action review",
+      "team_colour": "Preserve Sentinel team field and fixed artwork assignments",
+      "atlas_exported": false,
+      "installed": false
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "shape": "sentinel_small_round",
+      "pattern": "tetragrammatic_cross",
+      "source_scene": "art/sentinel/shield_patterns_r12/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R12.blend",
+      "source_scene_sha256": "5ac379ce2f5e028f9e41614b3159a69ae8ab78392a3f0c17f7eff4633beb3841",
+      "sentinel_pattern_status": "approved current shield pattern",
+      "cataphract_fitting_status": "pending mounted 3D fitting and complete-action review",
+      "team_colour": "Preserve Sentinel team field and fixed artwork assignments",
+      "atlas_exported": false,
+      "installed": false
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "shape": "sentinel_small_round",
+      "pattern": "four_discs_cross",
+      "source_scene": "art/sentinel/shield_patterns_r12/four_discs_cross/Sentinel_four_discs_cross_R12.blend",
+      "source_scene_sha256": "4bb95d914841cd2af3c25d9fb37f9b89079a7e81d2a1a3fa094ae0f85289c5a0",
+      "sentinel_pattern_status": "approved current shield pattern",
+      "cataphract_fitting_status": "pending mounted 3D fitting and complete-action review",
+      "team_colour": "Preserve Sentinel team field and fixed artwork assignments",
+      "atlas_exported": false,
+      "installed": false
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "shape": "sentinel_small_round",
+      "pattern": "scalloped_star",
+      "source_scene": "art/sentinel/shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "source_scene_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "sentinel_pattern_status": "approved current shield pattern",
+      "cataphract_fitting_status": "pending mounted 3D fitting and complete-action review",
+      "team_colour": "Preserve Sentinel team field and fixed artwork assignments",
+      "atlas_exported": false,
+      "installed": false
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "shape": "sentinel_small_round",
+      "pattern": "diamond_ring",
+      "source_scene": "art/sentinel/shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
+      "source_scene_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+      "sentinel_pattern_status": "approved current shield pattern",
+      "cataphract_fitting_status": "pending mounted 3D fitting and complete-action review",
+      "team_colour": "Preserve Sentinel team field and fixed artwork assignments",
+      "atlas_exported": false,
+      "installed": false
+    }
+  ],
+  "preserve_existing_kite_variants": true,
+  "selection_policy": "Add round shape with its seven eligible patterns to independent saved shield choices; first draw random, consume remaining pool before reshuffle. Preserve weapon, coat and armour cycles.",
+  "next_steps": [
+    "Isolate board, rim and rear straps/grip from read-only Sentinel sources.",
+    "Fit round shield to Cataphract forearm carrier at Sentinel size; review front/side/back and equipped full-action clearance.",
+    "Pack isolated gear and verify team/paint masks, then include approved choice in final unit sprite export.",
+    "Implement persisted shield variants and deploy with game closed after the complete unit review."
+  ],
+  "status": "Requested option sources verified; not fitted, exported or installed"
+}

@@ -21,5 +21,7 @@ identical, including both B designs. B acceptance is recorded as catalog metadat
 only, then all unselected entries are checked against that baseline.
 These are static gear checks, not animation
 or game acceptance. Review `discs_before_after_r25.jpg` and
-`discs_smaller_red_blue_r25.jpg`. New disc size pending author review.
+`discs_smaller_red_blue_r25.jpg`. Author accepted the shown disc size and
+cross width with “Perfect” on 2026-10-03. Approval covers these shield designs;
+it does not certify the full unit's animations or in-game appearance.
 Nothing exported as sprites or installed in-game.
