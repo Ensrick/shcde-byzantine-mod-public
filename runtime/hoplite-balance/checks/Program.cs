@@ -107,6 +107,13 @@ static class Program
             units[0].r_SpeedBonus = unchecked((ushort)-1); GameTimeManagerAPI.Instance.Tick(15);
             Check(units[0].r_CurrentSpeed == 1 && units[0].r_CurrentSpeed2 == 6 &&
                 units[0].r_SpeedBonus == unchecked((ushort)-1), "native run modifier retained");
+            foreach(int state in new[]{101,105,122})
+            {
+                units[0]=Unit(101);units[0].r_AIState=(ushort)state;
+                GameTimeManagerAPI.Instance.Tick(16);
+                Check(units[0].r_CurrentSpeed==1 && units[0].r_CurrentSpeed2==2,
+                    "Spearman base for ordinary/pursuit/formation walking: "+state);
+            }
             foreach (int state in new[]{104,106,107,124,125,110})
             {
                 units[0] = Unit(101); units[0].r_AIState = (ushort)state;

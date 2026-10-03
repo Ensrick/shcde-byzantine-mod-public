@@ -51,7 +51,8 @@ namespace ByzantineStats
                             unit.r_UnitChimp != eChimps.CHIMP_TYPE_PIKEMAN || resolve(index + 1) != "byzantine:hoplite") continue;
                         int carrierBase = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_PIKEMAN);
                         int targetBase = GameUnitManagerAPI.Instance.GetDefaultSpeed(eChimps.CHIMP_TYPE_SPEARMAN);
-                        bool eligible = unit.r_AIState == 101 && targetBase >= 0 && targetBase <= 6 &&
+                        bool walking = unit.r_AIState == 101 || unit.r_AIState == 105 || unit.r_AIState == 122;
+                        bool eligible = walking && targetBase >= 0 && targetBase <= 6 &&
                             (unit.r_PathPlanStateBitFlags == 2 || unit.r_PathPlanStateBitFlags == 4) &&
                             unit.r_CurrentPathPlanIndex < unit.r_PathPlanLength &&
                             (unit.r_CurrentSpeed == carrierBase || unit.r_CurrentSpeed == targetBase);
