@@ -8,6 +8,14 @@ using System.Reflection.PortableExecutable;
 using System.Text.Json;
 
 void Check(bool pass, string label) { if (!pass) throw new Exception(label); }
+var cadence = new SpearImpactCadence();
+for (int contact = 0; contact < 100; contact++)
+    for (uint attacker = 1; attacker <= 20; attacker++)
+        Check(cadence.ShouldPlay(attacker) == (contact % 2 == 0), "cadence must alternate independently per attacker");
+Check(cadence.ShouldPlay(501) && !cadence.ShouldPlay(501) && cadence.ShouldPlay(502), "new/recycled identities share cadence");
+cadence.Clear();
+Check(cadence.ShouldPlay(502), "map reset must reset cadence");
+Console.WriteLine("PASS: 2,000 interleaved contacts alternate per attacker; new identities and map resets start with playback.");
 var hits = new SpearHitShuffle(17);
 int previous = -1;
 for (int bag = 0; bag < 1000; bag++)

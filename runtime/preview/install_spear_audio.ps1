@@ -1,12 +1,12 @@
 <# DLL-only audio update from the isolated, installed-source candidate. Never starts the game. #>
 [CmdletBinding()]
-param([string]$GamePath, [switch]$DryRun)
+param([string]$GamePath, [ValidateSet(3,4)][int]$Revision = 4, [switch]$DryRun)
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'common.ps1')
 if (-not $GamePath) { $GamePath = $DefaultGamePath }
 $paths = Get-PreviewPaths $GamePath
 Assert-GameClosed
-$out = Join-Path $PSScriptRoot 'out/spear_audio_r3'
+$out = Join-Path $PSScriptRoot "out/spear_audio_r$Revision"
 $proof = Get-Content -LiteralPath (Join-Path $out 'validation.json') -Raw | ConvertFrom-Json
 $candidate = Join-Path $out 'runtime_snapshot/runtime/preview/bin/Release/net481/ByzantinePreview.dll'
 $target = Join-Path $paths.Target 'ByzantinePreview.dll'
@@ -15,7 +15,9 @@ $recordHash = Get-Sha $RecordPath
 if (-not $record.installed -or $record.schema -cne 'byzantine_preview_installed/1' -or $record.game -ine $paths.Game) { throw 'Preview receipt/game mismatch.' }
 $entry = @($record.files | Where-Object { $_.path -ceq 'ByzantinePreview.dll' })
 if ($entry.Count -ne 1 -or $entry[0].sha256 -ine $proof.baselineDllSha256 -or (Get-Sha $target) -ine $proof.baselineDllSha256) { throw 'Installed DLL changed since the audio baseline was verified.' }
-if ($proof.protectedSourceFiles -ne 39 -or $proof.baselineMethodsVerified -ne 515 -or
+$expectedProtected = if ($Revision -eq 4) { 44 } else { 39 }
+$expectedMethods = if ($Revision -eq 4) { 556 } else { 515 }
+if ($proof.protectedSourceFiles -ne $expectedProtected -or $proof.baselineMethodsVerified -ne $expectedMethods -or
     $proof.checks -cne 'ALL CHECKS PASSED' -or (Get-Sha $candidate) -ine $proof.candidateDllSha256 -or
     (Get-Sha (Join-Path $out 'preview-checks.log')) -ine $proof.previewChecksSha256) { throw 'Audio candidate validation mismatch.' }
 foreach ($source in $proof.candidateSources.PSObject.Properties) {
@@ -34,7 +36,7 @@ Write-Host "Preflight passed: DLL-only spear audio update; $($retained.Count) re
 if ($DryRun) { Write-Host 'Dry run: no installed files changed.'; return }
 Assert-GameClosed
 if ((Get-Sha $RecordPath) -cne $recordHash -or (Get-Sha $target) -ine $proof.baselineDllSha256) { throw 'Deployment changed during preflight.' }
-$backup = New-BackupFolder 'spear-audio-r3'
+$backup = New-BackupFolder "spear-audio-r$Revision"
 Copy-Item -LiteralPath $target -Destination (Join-Path $backup 'ByzantinePreview.dll')
 Copy-Item -LiteralPath $RecordPath -Destination (Join-Path $backup 'installed.json')
 $started = $false
@@ -48,16 +50,17 @@ try {
     $update = [ordered]@{
         schema='spear_audio_install/1'; at=[DateTimeOffset]::Now.ToString('o'); backup=$backup
         baselineDllSha256=$proof.baselineDllSha256; dllSha256=$candidateHash
-        protectedSourceFiles=39; baselineMethodsVerified=515; retainedPluginConfigFiles=$retained.Count
+        protectedSourceFiles=$expectedProtected; baselineMethodsVerified=$expectedMethods; retainedPluginConfigFiles=$retained.Count
         customImpacts=16; sourceRecordings=6; nativeSpearDeathClips=16
         killMix='two spear / one native Pikeman per shuffled group of three eligible exact-Hoplite kill cues'
         impactShuffle='shared across rendered contacts; selection after visibility, volume and free-channel checks'
+        impactCadence=$(if ($Revision -eq 4) { 'first contact plays; then skip/play alternately per attacker; includes reviewed visual overhead contacts; map unload resets cadence' } else { 'every eligible contact' })
         validation=$proof.checks; gameLaunched=$false; liveListeningVerified=$false
         spritesChanged=$false; voicesChanged=$false; configChanged=$false; spearBankChanged=$false
     }
     $record.installedAt=$update.at
     $record | Add-Member -NotePropertyName runtimeDllSha256 -NotePropertyValue $candidateHash -Force
-    $record | Add-Member -NotePropertyName spearAudioR3 -NotePropertyValue $update -Force
+    $record | Add-Member -NotePropertyName "spearAudioR$Revision" -NotePropertyValue $update -Force
     [IO.File]::WriteAllText($RecordPath, ($record | ConvertTo-Json -Depth 32), $Utf8NoBom)
     Write-Json (Join-Path $PSScriptRoot 'spear_audio_install.json') $update
     Write-Host "Installed spear audio update. Rollback DLL and receipt: $backup. Restart game for the update."

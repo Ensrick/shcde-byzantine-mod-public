@@ -1,8 +1,25 @@
-# Spear audio — installed revision 3, 2026-10-02
+# Spear audio — installed revision 4, 2026-10-03
 
 The author reported repetitive spear impacts and an axe/halberd sound on every
 Hoplite kill. They requested two-thirds spear kill sounds and one-third the native
-Pikeman chop. This revision is installed; listening acceptance remains pending.
+Pikeman chop. On 2026-10-03 the author reported "Seems pretty good" and requested
+more spacing, suggesting every other hit. Revision 4 is installed; listening to
+the reduced cadence remains pending.
+
+Revision 4 plays the first eligible custom contact for each attacker, then skips
+and plays alternately. Confirmed nonfatal native hits and the reviewed cosmetic
+Hoplite overhead contact share that attacker cadence; map unload resets it. Duplicate
+native contact callbacks are still discarded before the cadence advances. The
+2:1 native kill-sound mix is independent. The newer combat R6 runtime is retained.
+
+The author listening folder is
+[Downloads/Spear Strike Sounds](<C:/Users/danjo/Downloads/Spear Strike Sounds>):
+16 numbered individual WAVs in `Strike Clips`, six complete source recordings in
+`Original Recordings`, and `Clip Index.csv` linking every crop to its source/time.
+Exported strike PCM was compared byte-for-byte to the installed bank. No clip has
+been removed yet; the author can name clip numbers to exclude in a later update.
+The [export script](../../art/sfx/export_spear_review.py) preserves differing existing
+review files instead of overwriting them.
 
 The installed custom bank already contained 16 distinct crops from all six supplied
 recordings. Its SHA256 is `A8A01C84C78569A576E5FA76E7C1B8DB4625FE812C10A23588964EA62505B064`.
@@ -10,7 +27,8 @@ No recordings or crop boundaries changed. Previously, each attacker owned a
 separate shuffle, allowing neighboring soldiers to repeat the same sample.
 Off-screen and busy-channel requests could also consume a sample without playback.
 
-The runtime now shares one shuffled 16-clip bag across rendered contacts. It checks
+The runtime shares one shuffled 16-clip bag across rendered contacts that pass the
+every-other-contact cadence. It checks
 visibility, audio volume and the native 20-channel SFX pool before selecting a clip.
 Every complete bag visits every sample, with no identical adjacent sample across
 bag boundaries. Native channels are not forced or interrupted. The observer queues
@@ -40,17 +58,18 @@ or hook conflicts retain native kill audio and log the reason.
 
 Validation passed: all 16 installed custom PCM hashes and six source identities;
 both native spear death banks (16 clips); 16,000 impact selections without adjacent
-repeats; 30,000 kill choices with exact 2:1 groups; complete offline PreviewChecks;
-Release build with zero warnings/errors. All 515 methods in the isolated rebuilt
-baseline matched the installed baseline methods/signatures; 39 unrelated source
+repeats; 30,000 kill choices with exact 2:1 groups; 2,000 interleaved contacts with
+independent alternating attacker cadence and reset checks; complete offline PreviewChecks;
+Release build with zero warnings/errors. All 556 methods in the isolated rebuilt
+baseline matched the installed baseline methods/signatures; 44 unrelated source
 files were retained byte-for-byte. Build metadata differs, so this is method/source
 equivalence, not an identical rebuild hash.
 
 The [installer](install_spear_audio.ps1) changed only the preview DLL and verified
-1,951 retained plugin/config files by SHA256. Sprites, voices, spear DAT and config
+2,062 retained plugin/config files by SHA256. Sprites, voices, spear DAT and config
 were retained. [Receipt](spear_audio_install.json) records the installed DLL hash and
 rollback folder. The isolated candidate and validation are in
-`out/spear_audio_r3/`; pending Lord edits in this checkout were excluded.
+`out/spear_audio_r4/`; pending Lord and other unrelated edits in this checkout were excluded.
 
 Run offline policy and native/bank checks with:
 

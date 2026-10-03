@@ -33,6 +33,7 @@ namespace ByzantinePreview
         private readonly object pendingLock = new object();
         private readonly Dictionary<int, Phase> lastBeat = new Dictionary<int, Phase>();
         private readonly SpearHitShuffle variants = new SpearHitShuffle(Environment.TickCount);
+        private readonly SpearImpactCadence cadence = new SpearImpactCadence();
         private readonly ThreadLocal<Contact> contact = new ThreadLocal<Contact>();
         private readonly SpearKillAudioRoute kills;
         private readonly FieldInfo sfxChannels = typeof(MyAudioManager).GetField("sfxSource", BindingFlags.Instance | BindingFlags.NonPublic)
@@ -66,7 +67,7 @@ namespace ByzantinePreview
             subscriptions.Add(UnitR3EventHooks.OnUnitTakeMeleeDamage.Observable.Subscribe(OnMelee));
             subscriptions.Add(MapLoaderR3EventHooks.OnUnloadMap.Observable.Subscribe(_ => ClearPending()));
             installed = true;
-            log.LogInfo("Wooden spear impacts armed: " + samples.Length + " clips shuffled across rendered contacts; actual nonfatal HP loss required. Spearmen, Pikemen/Hoplites, Camel Lancers and exact Border Riders.");
+            log.LogInfo("Wooden spear impacts armed: " + samples.Length + " clips shuffled across rendered contacts; every other eligible contact per attacker. Native hits require nonfatal HP loss. Spearmen, Pikemen/Hoplites, Camel Lancers and exact Border Riders.");
         }
 
         private void OnMelee(UnitTakeDamageByMeleeEventArgs args)
@@ -94,7 +95,8 @@ namespace ByzantinePreview
                         }
                         lock (pendingLock)
                         {
-                            if (pending.Count < MaxPending) pending.Enqueue(new Hit(observed.Attacker, observed.Global));
+                            if (cadence.ShouldPlay(observed.Global) && pending.Count < MaxPending)
+                                pending.Enqueue(new Hit(observed.Attacker, observed.Global));
                         }
                         return;
                     }
@@ -150,7 +152,7 @@ namespace ByzantinePreview
             if (!installed || disposed || silent || unitId <= 0 || global == 0 ||
                 GameNetworkAPI.IsMultiplayerGame()) return;
             lock (pendingLock)
-                if (pending.Count < MaxPending) pending.Enqueue(new Hit(unitId, global));
+                if (cadence.ShouldPlay(global) && pending.Count < MaxPending) pending.Enqueue(new Hit(unitId, global));
         }
 
         internal void Tick()
@@ -255,7 +257,7 @@ namespace ByzantinePreview
 
         private void ClearPending()
         {
-            lock (pendingLock) pending.Clear();
+            lock (pendingLock) { pending.Clear(); cadence.Clear(); }
             lock (beatLock) lastBeat.Clear();
         }
 
