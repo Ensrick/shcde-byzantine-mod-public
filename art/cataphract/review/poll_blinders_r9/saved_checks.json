@@ -1,0 +1,111 @@
+{
+  "source_meshes_preserved": 64,
+  "source_rigs_materials_assignments_preserved": true,
+  "unchanged_visible_meshes": 28,
+  "maximum_coordinate_drift_m": 0.0,
+  "R8_neck_evaluated_drift_m": 0.0,
+  "approved_R7_gap_m": 0.24103975296020508,
+  "new_parts": {
+    "Cataphract_R9_Joined_Poll_Face_Armor": {
+      "evaluated_used_vertices": 36358,
+      "evaluated_triangles": 72728,
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Kenchoo_Sphere": 0,
+        "Kenchoo_Sphere.001": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R6_Team_Saddle_Blanket": 0,
+        "Cataphract_Varangian_Torso_R1": 0
+      }
+    },
+    "Cataphract_R9_Eye_Blinder_L": {
+      "evaluated_used_vertices": 1558,
+      "evaluated_triangles": 3112,
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Kenchoo_Sphere": 0,
+        "Kenchoo_Sphere.001": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R6_Team_Saddle_Blanket": 0,
+        "Cataphract_Varangian_Torso_R1": 0
+      }
+    },
+    "Cataphract_R9_Eye_Blinder_R": {
+      "evaluated_used_vertices": 1558,
+      "evaluated_triangles": 3112,
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Kenchoo_Sphere": 0,
+        "Kenchoo_Sphere.001": 0,
+        "Cataphract_R8_Fitted_Throat_Neck_Armor": 0,
+        "Cataphract_R6_Front_Quarter_Armor": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R6_Team_Saddle_Blanket": 0,
+        "Cataphract_Varangian_Torso_R1": 0
+      }
+    }
+  },
+  "head_aperture_boundary_loops": [
+    {
+      "vertices": 290,
+      "centroid_head_local": [
+        9.371978954283318e-06,
+        0.0858847215771675,
+        -0.04233075011509535
+      ]
+    },
+    {
+      "vertices": 44,
+      "centroid_head_local": [
+        -0.10238991118967533,
+        0.11601705849170685,
+        0.011280063505347987
+      ]
+    },
+    {
+      "vertices": 44,
+      "centroid_head_local": [
+        0.10240931910547343,
+        0.11601706797426398,
+        0.011279900296358392
+      ]
+    },
+    {
+      "vertices": 86,
+      "centroid_head_local": [
+        -0.06664740129612214,
+        -0.0567508093839468,
+        0.05546857009446898
+      ]
+    },
+    {
+      "vertices": 86,
+      "centroid_head_local": [
+        0.0667197318141197,
+        -0.05675080591856047,
+        0.05550738153329422
+      ]
+    }
+  ],
+  "between_ears_used_evaluated_vertices": 3994,
+  "eye_sightlines": {
+    "Kenchoo_Sphere": {
+      "lateral_rays_blocked_by_blinder": 5,
+      "forward_diagonal_rays_clear": 5
+    },
+    "Kenchoo_Sphere.001": {
+      "lateral_rays_blocked_by_blinder": 5,
+      "forward_diagonal_rays_clear": 5
+    }
+  },
+  "joined_seam_vertices": 73,
+  "connected_head_surface_components": 1,
+  "coverage": "Single saved mounted rest and static fitting review; no motion, cloth rebake, sprite export or installation",
+  "author_review": "pending",
+  "installed": false,
+  "remaining_limits": "Saved mounted rest only. Ear and head motion, inherited saddle/neck and rider contacts, cloak collider and cloth rebake remain outside this correction."
+}
