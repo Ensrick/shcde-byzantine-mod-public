@@ -1,0 +1,2116 @@
+{
+  "source_hashes": {
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\render_shoot_outward_r63.py": "a1c3bead9b443a14657293d35b0c7f54141d5b13463c9a505f7b767d4a5be906",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\shoot_outward_r63.py": "0b3b891d367a2c897062c43c0658c1f00f077fe1eafd5df5e45d8d36997c997b",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\render_shoot_arm_r62.py": "c0075e111e80c4d91aaf79a1aa796d445679ecb5dc9ce97addc10ad26e1aa6bc",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\shoot_arm_r62.py": "aef9cc7e7ed8714c478f91040001f02d12028fcef3efc5a7a881caca8c2ea014",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\shoot_shield_r57.py": "17dc93b09e75cb8967ba5fa15e4c339728eb913e5110599e6b11900b88abf76a",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\shared_humanoid\\candidates\\uniform_scale\\Byzantine_Spearman_UniformScale_CANDIDATE.blend": "7da826f551e5e2859bbedec744caa57f51461210426a79d30a64e22b63fd8c54",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_chi_rho_R51.blend": "8ee56cf55baf5dd6ee83a7eddc62b0adfe585bf6c4d9f16b3593c3af65a50536",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\data\\actions.json": "f07199af0bf7917589ad38aed5d09857753e30754008eb87b04cb2edcbac8719",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\shoot_outward_r63\\fit_probe.json": "908f6dfc42a8f180149e5eb7ac956a4c66d8a03d716072358f264759693eb6c7",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\shoot_arm_r62\\fit_probe.json": "5c1718166b8e1a1d90199f3fc51c0da1bbace7e8be2e1d249d183ab65971a9f2",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\shoot_outward_r63\\shield_fit.json": "ef7a574586b61d9c0e75f2b9e3a1802bf7b2f91c99a8382aa2d633df6a8975af",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\shoot_outward_r63\\shield_fit_trials.json": "b7e4e89aaac27c56bec1ec8741349817a7fb480c929cccb42f665648fc096c19",
+    "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\candidates\\shared_mount\\fit_shield_outward_r63.py": "06c887409027f522d57d80097d6e0b5dfd5ad4859733311da18081f93a28a67c"
+  },
+  "source_meshes": {
+    "Warrior_Outfit": "ff43a10a886a234cbb9dbd8a476c7c2dd063e2e2727dc074bae339d2a2ca6e80",
+    "Male_Peasant_Arms": "897ae0342ab52752f96472a78eaa2151e5cf7cb49afbdb3011237a5e723754ec",
+    "Kenchoo_Body_CC0_Gaits_PROOF": "078718325ee1070d56352159112e35afabd10ff53b4f9c12d6c7858ed0686652",
+    "BR_Bow": "3c1bec88644128943bc67060d1821f730f275fd32641384e3e82d9fa08b081a4",
+    "Sentinel_Alt_Round_R8_VikingShieldHandle_Circle.003": "2aa387080f499e01888917b7b38ea73c84d9d5a79caf79fe4c9b371b963733ed",
+    "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000": "a611a3a4f1c9f9298778acaf88a4a4277f48e85365cbc9f9f0417c9863a8a613",
+    "Sentinel_Alt_Round_R8_VikingShielRIm_Circle.009": "7b174186f3b152d2418faa3e00075725efc3b24396ab2392b8a9df32a0f87adb"
+  },
+  "protected_materials": 71,
+  "checks": [
+    {
+      "phase": 1,
+      "physical_wrist": {
+        "bend_deg": 28.49540919841521,
+        "twist_deg": 61.846661099077366
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -1.0055218764968856,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.8735303282737732,
+        0.4469849169254303,
+        0.1927412450313568
+      ],
+      "anatomical_outward": [
+        0.9964012503623962,
+        -0.08476138859987259,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22383952140808105,
+      "original_fist_error_m": 8.791685104370117e-07,
+      "connection_gap_m": 3.2236140449023154e-07,
+      "non_arm_matrix_error": 3.5762786865234375e-07,
+      "step_deg": {},
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 2,
+      "physical_wrist": {
+        "bend_deg": 28.495294792746613,
+        "twist_deg": 61.75603870743403
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -0.9147346594696728,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9103394746780396,
+        0.36106395721435547,
+        0.2022744119167328
+      ],
+      "anatomical_outward": [
+        0.9845199584960938,
+        -0.1752726435661316,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.2244657278060913,
+      "original_fist_error_m": 8.828938007354736e-07,
+      "connection_gap_m": 3.2098083538618706e-07,
+      "non_arm_matrix_error": 3.5762786865234375e-07,
+      "step_deg": {
+        "upperarm_l": 5.351088226471218,
+        "lowerarm_l": 5.3868173729063775,
+        "hand_l": 5.35123464865155
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 3,
+      "physical_wrist": {
+        "bend_deg": 28.495508236158177,
+        "twist_deg": 61.593243783009726
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -0.7520775137694216,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9561334848403931,
+        0.193812295794487,
+        0.21964885294437408
+      ],
+      "anatomical_outward": [
+        0.9408376216888428,
+        -0.33885782957077026,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.225433349609375,
+      "original_fist_error_m": 7.82310962677002e-07,
+      "connection_gap_m": 3.1680303253932744e-07,
+      "non_arm_matrix_error": 3.5762786865234375e-07,
+      "step_deg": {
+        "upperarm_l": 9.937946586709709,
+        "lowerarm_l": 10.005141987764294,
+        "hand_l": 9.937946586709709
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 4,
+      "physical_wrist": {
+        "bend_deg": 28.495422858793553,
+        "twist_deg": 61.50896364111802
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -0.6680033786846309,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9681992530822754,
+        0.1011630967259407,
+        0.22881515324115753
+      ],
+      "anatomical_outward": [
+        0.9060490727424622,
+        -0.42317262291908264,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22584879398345947,
+      "original_fist_error_m": 7.897615432739258e-07,
+      "connection_gap_m": 3.4240261593687705e-07,
+      "non_arm_matrix_error": 7.152557373046875e-07,
+      "step_deg": {
+        "upperarm_l": 5.35123464865155,
+        "lowerarm_l": 5.387543934279337,
+        "hand_l": 5.351388555278959
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 5,
+      "physical_wrist": {
+        "bend_deg": 27.53351024250773,
+        "twist_deg": 63.25203904064695
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -7.535148386827814,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9762800931930542,
+        0.07772020250558853,
+        0.20208114385604858
+      ],
+      "anatomical_outward": [
+        0.9202895760536194,
+        -0.39123788475990295,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22041726112365723,
+      "original_fist_error_m": 1.210719347000122e-06,
+      "connection_gap_m": 3.264680847556389e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 6.180443519553193,
+        "lowerarm_l": 2.089104071098314,
+        "hand_l": 2.257998214130039
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 6,
+      "physical_wrist": {
+        "bend_deg": 28.361088405745033,
+        "twist_deg": 66.170190363675
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -20.681967341777977,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9862414598464966,
+        -0.00660890294238925,
+        0.16517911851406097
+      ],
+      "anatomical_outward": [
+        0.9334140419960022,
+        -0.35880106687545776,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.2062849998474121,
+      "original_fist_error_m": 9.164214134216309e-07,
+      "connection_gap_m": 3.264680847556389e-07,
+      "non_arm_matrix_error": 1.0728836059570312e-06,
+      "step_deg": {
+        "upperarm_l": 14.137655737526714,
+        "lowerarm_l": 5.548492219428811,
+        "hand_l": 2.2583510500170405
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 7,
+      "physical_wrist": {
+        "bend_deg": 26.84730162716406,
+        "twist_deg": 65.90042344999561
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -22.070658255492162,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9850926995277405,
+        -0.06647070497274399,
+        0.15866351127624512
+      ],
+      "anatomical_outward": [
+        0.9020088911056519,
+        -0.43171751499176025,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.20296132564544678,
+      "original_fist_error_m": 7.599592208862305e-07,
+      "connection_gap_m": 3.264680847556389e-07,
+      "non_arm_matrix_error": 5.364418029785156e-07,
+      "step_deg": {
+        "upperarm_l": 4.410625392386999,
+        "lowerarm_l": 4.271767219673817,
+        "hand_l": 3.6461088855802473
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 8,
+      "physical_wrist": {
+        "bend_deg": 22.742766039789306,
+        "twist_deg": 65.24486239158533
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -26.091127537107155,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9770117402076721,
+        -0.16628770530223846,
+        0.1334032118320465
+      ],
+      "anatomical_outward": [
+        0.8287782073020935,
+        -0.5595772862434387,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.19310808181762695,
+      "original_fist_error_m": 1.1026859283447266e-06,
+      "connection_gap_m": 3.816559456248789e-07,
+      "non_arm_matrix_error": 4.861503839492798e-07,
+      "step_deg": {
+        "upperarm_l": 8.518850989460853,
+        "lowerarm_l": 8.539611576814195,
+        "hand_l": 6.444914847518434
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 9,
+      "physical_wrist": {
+        "bend_deg": 16.71281720086088,
+        "twist_deg": 64.45813567138524
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -32.62163474824024,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9778030514717102,
+        -0.19423015415668488,
+        0.07858692854642868
+      ],
+      "anatomical_outward": [
+        0.7817752361297607,
+        -0.6235603094100952,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.1764976978302002,
+      "original_fist_error_m": 9.220093488693237e-07,
+      "connection_gap_m": 3.701371654383606e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 7.369654586133283,
+        "lowerarm_l": 8.683257057877645,
+        "hand_l": 4.346616701467048
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 10,
+      "physical_wrist": {
+        "bend_deg": 9.477783935721256,
+        "twist_deg": 63.74319542495878
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -41.31525341093965,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9668198227882385,
+        -0.25531208515167236,
+        -0.008674769662320614
+      ],
+      "anatomical_outward": [
+        0.7213789224624634,
+        -0.6925406455993652,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.15312457084655762,
+      "original_fist_error_m": 1.2367963790893555e-06,
+      "connection_gap_m": 3.5294053799888523e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 9.003259104455559,
+        "lowerarm_l": 11.442916444845842,
+        "hand_l": 7.009962737175249
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 11,
+      "physical_wrist": {
+        "bend_deg": 2.741383081409712,
+        "twist_deg": 63.21808351976739
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -51.236501517215316,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.8976109623908997,
+        -0.42737719416618347,
+        -0.10790377110242844
+      ],
+      "anatomical_outward": [
+        0.5935523509979248,
+        -0.8047953844070435,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.1243133544921875,
+      "original_fist_error_m": 1.043081283569336e-06,
+      "connection_gap_m": 3.6378370570342845e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 11.778985657672564,
+        "lowerarm_l": 15.59605053571253,
+        "hand_l": 12.74719741592043
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 12,
+      "physical_wrist": {
+        "bend_deg": 7.371448364564058,
+        "twist_deg": 62.928317657731064
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -61.001735926054295,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.8125682473182678,
+        -0.5533505082130432,
+        -0.1831286996603012
+      ],
+      "anatomical_outward": [
+        0.5173526406288147,
+        -0.8557723760604858,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.09316885471343994,
+      "original_fist_error_m": 9.778887033462524e-07,
+      "connection_gap_m": 3.6568615412139974e-07,
+      "non_arm_matrix_error": 7.152557373046875e-07,
+      "step_deg": {
+        "upperarm_l": 9.59681108106613,
+        "lowerarm_l": 13.323591103562283,
+        "hand_l": 10.326312850463927
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 13,
+      "physical_wrist": {
+        "bend_deg": 14.533298714067934,
+        "twist_deg": 62.862491544611125
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -69.41148094853163,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.7304955124855042,
+        -0.648129403591156,
+        -0.2151850014925003
+      ],
+      "anatomical_outward": [
+        0.47909584641456604,
+        -0.8777625560760498,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.06345152854919434,
+      "original_fist_error_m": 7.264316082000732e-07,
+      "connection_gap_m": 3.5762786865234375e-07,
+      "non_arm_matrix_error": 4.172325134277344e-07,
+      "step_deg": {
+        "upperarm_l": 8.252418970316995,
+        "lowerarm_l": 10.62181586226265,
+        "hand_l": 7.920840606869557
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 14,
+      "physical_wrist": {
+        "bend_deg": 20.549272985954513,
+        "twist_deg": 62.96036357555419
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -75.79913709843227,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.6072259545326233,
+        -0.7655824422836304,
+        -0.21250903606414795
+      ],
+      "anatomical_outward": [
+        0.3917583227157593,
+        -0.9200681447982788,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.038586974143981934,
+      "original_fist_error_m": 1.298263669013977e-06,
+      "connection_gap_m": 3.3922649734712273e-07,
+      "non_arm_matrix_error": 7.152557373046875e-07,
+      "step_deg": {
+        "upperarm_l": 7.553040896479894,
+        "lowerarm_l": 10.843829453686622,
+        "hand_l": 10.266407822574683
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 8,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 15,
+      "physical_wrist": {
+        "bend_deg": 24.649631912651806,
+        "twist_deg": 63.11251000128035
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -79.84413092723379,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4878743588924408,
+        -0.8505293726921082,
+        -0.19641365110874176
+      ],
+      "anatomical_outward": [
+        0.3007332980632782,
+        -0.953708291053772,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.021687030792236328,
+      "original_fist_error_m": 1.3206154108047485e-06,
+      "connection_gap_m": 3.817695600812346e-07,
+      "non_arm_matrix_error": 1.1920928955078125e-06,
+      "step_deg": {
+        "upperarm_l": 6.143335528679337,
+        "lowerarm_l": 8.794067485650993,
+        "hand_l": 8.890204105766216
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 20,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 16,
+      "physical_wrist": {
+        "bend_deg": 26.16213120057423,
+        "twist_deg": 63.18812907990899
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -81.2767464386437,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.43401598930358887,
+        -0.8811185359954834,
+        -0.18777738511562347
+      ],
+      "anatomical_outward": [
+        0.25837042927742004,
+        -0.9660458564758301,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.01548159122467041,
+      "original_fist_error_m": 1.2079253792762756e-06,
+      "connection_gap_m": 3.82817762454305e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 2.6110257194488455,
+        "lowerarm_l": 3.65726747976564,
+        "hand_l": 3.769004251945171
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 17,
+      "physical_wrist": {
+        "bend_deg": 23.65778940742299,
+        "twist_deg": 62.53437125848438
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -81.16817069563716,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4430820643901825,
+        -0.8725098967552185,
+        -0.20592428743839264
+      ],
+      "anatomical_outward": [
+        0.2477371245622635,
+        -0.9688273072242737,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.01381075382232666,
+      "original_fist_error_m": 1.2833625078201294e-06,
+      "connection_gap_m": 3.825457782192916e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 1.1836440355197066,
+        "lowerarm_l": 1.3614010960514635,
+        "hand_l": 2.4998362161765617
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 18,
+      "physical_wrist": {
+        "bend_deg": 17.17078479980482,
+        "twist_deg": 62.39936177811269
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.84692646328256,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4218135178089142,
+        -0.8839757442474365,
+        -0.20164421200752258
+      ],
+      "anatomical_outward": [
+        0.22424158453941345,
+        -0.9745335578918457,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.01310431957244873,
+      "original_fist_error_m": 1.3951212167739868e-06,
+      "connection_gap_m": 3.384893146634265e-07,
+      "non_arm_matrix_error": 9.5367431640625e-07,
+      "step_deg": {
+        "upperarm_l": 2.081221179022473,
+        "lowerarm_l": 1.6284260609926426,
+        "hand_l": 11.409364848095446
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 19,
+      "physical_wrist": {
+        "bend_deg": 10.75343275379515,
+        "twist_deg": 60.78496282098347
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.60880274240864,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4479812681674957,
+        -0.8600425124168396,
+        -0.24421238899230957
+      ],
+      "anatomical_outward": [
+        0.20061726868152618,
+        -0.9796696305274963,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.0072928667068481445,
+      "original_fist_error_m": 1.4211982488632202e-06,
+      "connection_gap_m": 3.379148385062387e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 3.2163029964302123,
+        "lowerarm_l": 3.3907037660368484,
+        "hand_l": 5.49987621357713
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 20,
+      "physical_wrist": {
+        "bend_deg": 7.821874580890658,
+        "twist_deg": 59.89868285621883
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.49064380400179,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4616268575191498,
+        -0.8468599319458008,
+        -0.2640620172023773
+      ],
+      "anatomical_outward": [
+        0.189840629696846,
+        -0.981814980506897,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.004043221473693848,
+      "original_fist_error_m": 1.4044344425201416e-06,
+      "connection_gap_m": 3.375038997204937e-07,
+      "non_arm_matrix_error": 7.152557373046875e-07,
+      "step_deg": {
+        "upperarm_l": 1.64516290594523,
+        "lowerarm_l": 1.6725295529587672,
+        "hand_l": 2.4998362161765617
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 21,
+      "physical_wrist": {
+        "bend_deg": 7.821874580890658,
+        "twist_deg": 59.89868285621883
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.49064380400179,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4616268575191498,
+        -0.8468599319458008,
+        -0.2640620172023773
+      ],
+      "anatomical_outward": [
+        0.189840629696846,
+        -0.981814980506897,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.004043221473693848,
+      "original_fist_error_m": 1.4044344425201416e-06,
+      "connection_gap_m": 3.375038997204937e-07,
+      "non_arm_matrix_error": 7.152557373046875e-07,
+      "step_deg": {
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 22,
+      "physical_wrist": {
+        "bend_deg": 7.821900194100045,
+        "twist_deg": 59.89875557417095
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.49060529957949,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4616278111934662,
+        -0.8468591570854187,
+        -0.26406317949295044
+      ],
+      "anatomical_outward": [
+        0.1898404210805893,
+        -0.981814980506897,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.004043221473693848,
+      "original_fist_error_m": 1.4938414096832275e-06,
+      "connection_gap_m": 3.375038997204937e-07,
+      "non_arm_matrix_error": 7.152557373046875e-07,
+      "step_deg": {
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 23,
+      "physical_wrist": {
+        "bend_deg": 15.171764307113216,
+        "twist_deg": 61.67198473075521
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -83.26221138974893,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.43906140327453613,
+        -0.8663591742515564,
+        -0.23800617456436157
+      ],
+      "anatomical_outward": [
+        0.22424155473709106,
+        -0.9745335578918457,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": 0.022765517234802246,
+      "original_fist_error_m": 1.2852251529693604e-06,
+      "connection_gap_m": 3.82817762454305e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 6.593031341651568,
+        "lowerarm_l": 4.362976285189697,
+        "hand_l": 3.999955572784928
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 24,
+      "physical_wrist": {
+        "bend_deg": 17.134806778351777,
+        "twist_deg": 60.63575235753015
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -79.02270044412803,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4313143789768219,
+        -0.8853597044944763,
+        -0.1735108196735382
+      ],
+      "anatomical_outward": [
+        0.258370578289032,
+        -0.9660458564758301,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.012410640716552734,
+      "original_fist_error_m": 1.344829797744751e-06,
+      "connection_gap_m": 3.825457782192916e-07,
+      "non_arm_matrix_error": 9.5367431640625e-07,
+      "step_deg": {
+        "upperarm_l": 9.352508874833113,
+        "lowerarm_l": 4.498499191153798,
+        "hand_l": 3.999955572784928
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 25,
+      "physical_wrist": {
+        "bend_deg": 15.175625071541566,
+        "twist_deg": 60.89746949007068
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -76.66941576352673,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.5432666540145874,
+        -0.8167206645011902,
+        -0.1944960057735443
+      ],
+      "anatomical_outward": [
+        0.352914959192276,
+        -0.935655415058136,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.02409529685974121,
+      "original_fist_error_m": 2.479180693626404e-06,
+      "connection_gap_m": 3.818629826358781e-07,
+      "non_arm_matrix_error": 3.5762786865234375e-07,
+      "step_deg": {
+        "upperarm_l": 6.064568079623458,
+        "lowerarm_l": 7.626518364023599,
+        "hand_l": 7.216406485499353
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 26,
+      "physical_wrist": {
+        "bend_deg": 10.012370889227107,
+        "twist_deg": 61.48438846850914
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -70.03201405375832,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.7615842819213867,
+        -0.6040570139884949,
+        -0.23474347591400146
+      ],
+      "anatomical_outward": [
+        0.5474016666412354,
+        -0.8368698954582214,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.05461728572845459,
+      "original_fist_error_m": 9.424984455108643e-07,
+      "connection_gap_m": 3.508108069596754e-07,
+      "non_arm_matrix_error": 5.960464477539062e-07,
+      "step_deg": {
+        "upperarm_l": 13.802522260616284,
+        "lowerarm_l": 17.716943801311967,
+        "hand_l": 16.478712467058692
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 27,
+      "physical_wrist": {
+        "bend_deg": 2.7406688997546227,
+        "twist_deg": 62.083065526683434
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -59.32934548687068,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9219595193862915,
+        -0.29967552423477173,
+        -0.24532662332057953
+      ],
+      "anatomical_outward": [
+        0.7158424854278564,
+        -0.6982617974281311,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.09625434875488281,
+      "original_fist_error_m": 1.296401023864746e-06,
+      "connection_gap_m": 3.129243850708008e-07,
+      "non_arm_matrix_error": 8.344650268554688e-07,
+      "step_deg": {
+        "upperarm_l": 15.34761948012624,
+        "lowerarm_l": 20.188410186440645,
+        "hand_l": 17.752081709497094
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 28,
+      "physical_wrist": {
+        "bend_deg": 5.704751152826247,
+        "twist_deg": 62.466944072185065
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -44.86969955257058,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9808687567710876,
+        -0.07834529876708984,
+        -0.17820927500724792
+      ],
+      "anatomical_outward": [
+        0.7815731763839722,
+        -0.6238136887550354,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.14022493362426758,
+      "original_fist_error_m": 7.059425115585327e-07,
+      "connection_gap_m": 3.4240261593687705e-07,
+      "non_arm_matrix_error": 4.76837158203125e-07,
+      "step_deg": {
+        "upperarm_l": 12.723241381180257,
+        "lowerarm_l": 16.261918847707904,
+        "hand_l": 11.589961879939754
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 29,
+      "physical_wrist": {
+        "bend_deg": 14.066657628651724,
+        "twist_deg": 62.53794808079734
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -28.534672885471707,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.996080756187439,
+        0.07877901941537857,
+        -0.04021083191037178
+      ],
+      "anatomical_outward": [
+        0.8355724215507507,
+        -0.549380362033844,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.1780644655227661,
+      "original_fist_error_m": 9.164214134216309e-07,
+      "connection_gap_m": 3.6378370570342845e-07,
+      "non_arm_matrix_error": 9.5367431640625e-07,
+      "step_deg": {
+        "upperarm_l": 12.577113752756064,
+        "lowerarm_l": 16.17256654035691,
+        "hand_l": 11.062191682596676
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 30,
+      "physical_wrist": {
+        "bend_deg": 21.369416488280255,
+        "twist_deg": 62.32926277857833
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -14.033145849234955,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9615429043769836,
+        0.25800395011901855,
+        0.09417638927698135
+      ],
+      "anatomical_outward": [
+        0.9289457201957703,
+        -0.3702159523963928,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.2045903205871582,
+      "original_fist_error_m": 5.438923835754395e-07,
+      "connection_gap_m": 3.6378370570342845e-07,
+      "non_arm_matrix_error": 7.152557373046875e-07,
+      "step_deg": {
+        "upperarm_l": 14.589854387942932,
+        "lowerarm_l": 16.668084584439175,
+        "hand_l": 11.589894431821701
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 31,
+      "physical_wrist": {
+        "bend_deg": 26.535652048167425,
+        "twist_deg": 62.009939542147514
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -4.419430979606631,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9039255976676941,
+        0.3921142518520355,
+        0.17077729105949402
+      ],
+      "anatomical_outward": [
+        0.9844014644622803,
+        -0.17593666911125183,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.21923553943634033,
+      "original_fist_error_m": 8.279457688331604e-07,
+      "connection_gap_m": 3.43697148402655e-07,
+      "non_arm_matrix_error": 3.5762786865234375e-07,
+      "step_deg": {
+        "upperarm_l": 12.87831741119081,
+        "lowerarm_l": 12.612171406218447,
+        "hand_l": 8.415876496212803
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    },
+    {
+      "phase": 32,
+      "physical_wrist": {
+        "bend_deg": 28.49542968898272,
+        "twist_deg": 61.8465771311326
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -1.0055399117708816,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.8735304474830627,
+        0.4469849169254303,
+        0.19274099171161652
+      ],
+      "anatomical_outward": [
+        0.996401309967041,
+        -0.08476162701845169,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22383952140808105,
+      "original_fist_error_m": 7.562339305877686e-07,
+      "connection_gap_m": 3.2098083538618706e-07,
+      "non_arm_matrix_error": 8.344650268554688e-07,
+      "step_deg": {
+        "upperarm_l": 5.612752346687583,
+        "lowerarm_l": 5.109325143062154,
+        "hand_l": 3.4345162279113066
+      },
+      "shield_contacts": {
+        "bow": 0,
+        "string": 0,
+        "arrow": 0,
+        "torso": 0,
+        "horse": 0
+      }
+    }
+  ],
+  "half_phase_sweep": [
+    {
+      "phase": 1.5,
+      "physical_wrist": {
+        "bend_deg": 28.495357971996437,
+        "twist_deg": 61.80122575143146
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -0.9601200459779307,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.8929284811019897,
+        0.4044705927371979,
+        0.19769258797168732
+      ],
+      "anatomical_outward": [
+        0.9914931058883667,
+        -0.13015885651111603,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22414398193359375
+    },
+    {
+      "phase": 2.5,
+      "physical_wrist": {
+        "bend_deg": 28.49540919841521,
+        "twist_deg": 61.674651095640435
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -0.8334317925663584,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.04423465961263638,
+      "shield_face_normal": [
+        0.9368377923965454,
+        0.2784915268421173,
+        0.21160663664340973
+      ],
+      "anatomical_outward": [
+        0.9661412835121155,
+        -0.2580135762691498,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22491955757141113
+    },
+    {
+      "phase": 3.5,
+      "physical_wrist": {
+        "bend_deg": 28.495422858793553,
+        "twist_deg": 61.550992982611575
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -0.7100295455195749,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9632421135902405,
+        0.14764681458473206,
+        0.22442160546779633
+      ],
+      "anatomical_outward": [
+        0.9244024753570557,
+        -0.3814184069633484,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.2256324291229248
+    },
+    {
+      "phase": 4.5,
+      "physical_wrist": {
+        "bend_deg": 27.95869293343561,
+        "twist_deg": 62.381701797150875
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -4.101549082951806,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.03426402083239251,
+      "shield_face_normal": [
+        0.9724227786064148,
+        0.08937615901231766,
+        0.2154199331998825
+      ],
+      "anatomical_outward": [
+        0.9133076071739197,
+        -0.4072703421115875,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22327876091003418
+    },
+    {
+      "phase": 5.5,
+      "physical_wrist": {
+        "bend_deg": 27.701220414935516,
+        "twist_deg": 64.69158418827983
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -14.108560264893214,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.06561060373405075,
+      "shield_face_normal": [
+        0.9823676347732544,
+        0.034519683569669724,
+        0.18374501168727875
+      ],
+      "anatomical_outward": [
+        0.926992654800415,
+        -0.3750797212123871,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.21392512321472168
+    },
+    {
+      "phase": 6.5,
+      "physical_wrist": {
+        "bend_deg": 27.604141228714834,
+        "twist_deg": 66.0332467281276
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -21.377363821294153,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.9861178994178772,
+        -0.03642117232084274,
+        0.16200284659862518
+      ],
+      "anatomical_outward": [
+        0.918435275554657,
+        -0.39557144045829773,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.20464348793029785
+    },
+    {
+      "phase": 7.5,
+      "physical_wrist": {
+        "bend_deg": 24.79416896077303,
+        "twist_deg": 65.55916190760352
+      },
+      "elbow_hinge_error_deg": 0.01978234059262607,
+      "forearm_axial_roll_deg": -24.088671471006393,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.04423465961263638,
+      "shield_face_normal": [
+        0.9824406504631042,
+        -0.11543404310941696,
+        0.14657872915267944
+      ],
+      "anatomical_outward": [
+        0.8677511215209961,
+        -0.4969989061355591,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.19818127155303955
+    },
+    {
+      "phase": 8.5,
+      "physical_wrist": {
+        "bend_deg": 19.72401367194043,
+        "twist_deg": 64.8268535108211
+      },
+      "elbow_hinge_error_deg": 0.03426402083239251,
+      "forearm_axial_roll_deg": -29.37379744400775,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.09065408596539092,
+      "shield_face_normal": [
+        0.9782723784446716,
+        -0.177689328789711,
+        0.10681615769863129
+      ],
+      "anatomical_outward": [
+        0.8059118986129761,
+        -0.5920355916023254,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.18510079383850098
+    },
+    {
+      "phase": 9.5,
+      "physical_wrist": {
+        "bend_deg": 13.074664859261167,
+        "twist_deg": 64.07055402113583
+      },
+      "elbow_hinge_error_deg": 0.05233915597547922,
+      "forearm_axial_roll_deg": -36.99419532996109,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.09891171797087021,
+      "shield_face_normal": [
+        0.9747353792190552,
+        -0.2205878347158432,
+        0.035100020468235016
+      ],
+      "anatomical_outward": [
+        0.7523685097694397,
+        -0.6587424874305725,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.16521000862121582
+    },
+    {
+      "phase": 10.5,
+      "physical_wrist": {
+        "bend_deg": 5.703514034812828,
+        "twist_deg": 63.450010278239795
+      },
+      "elbow_hinge_error_deg": 0.06561060373405075,
+      "forearm_axial_roll_deg": -46.30456489184172,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.05233915597547922,
+      "shield_face_normal": [
+        0.9391643404960632,
+        -0.33818453550338745,
+        -0.060011912137269974
+      ],
+      "anatomical_outward": [
+        0.6598586440086365,
+        -0.7513898015022278,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.13911747932434082
+    },
+    {
+      "phase": 11.5,
+      "physical_wrist": {
+        "bend_deg": 3.8450669460897258,
+        "twist_deg": 63.04477966453396
+      },
+      "elbow_hinge_error_deg": 0.06255725571100383,
+      "forearm_axial_roll_deg": -56.144118089189504,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.01978234059262607,
+      "shield_face_normal": [
+        0.8599997758865356,
+        -0.4881526529788971,
+        -0.1486857533454895
+      ],
+      "anatomical_outward": [
+        0.5560370683670044,
+        -0.8311575055122375,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.10900735855102539
+    },
+    {
+      "phase": 12.5,
+      "physical_wrist": {
+        "bend_deg": 10.915619010731687,
+        "twist_deg": 62.87102527443155
+      },
+      "elbow_hinge_error_deg": 0.048456643664523236,
+      "forearm_axial_roll_deg": -65.22402318996795,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.06255725571100383,
+      "shield_face_normal": [
+        0.7742319107055664,
+        -0.5996814370155334,
+        -0.2023540437221527
+      ],
+      "anatomical_outward": [
+        0.4983450174331665,
+        -0.8669787645339966,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.07843661308288574
+    },
+    {
+      "phase": 13.5,
+      "physical_wrist": {
+        "bend_deg": 17.535878901509513,
+        "twist_deg": 62.893452786457615
+      },
+      "elbow_hinge_error_deg": 0.027976454840372228,
+      "forearm_axial_roll_deg": -72.61493116523101,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.055952909680744456,
+      "shield_face_normal": [
+        0.6718106269836426,
+        -0.708541750907898,
+        -0.21596074104309082
+      ],
+      "anatomical_outward": [
+        0.43593958020210266,
+        -0.8999760150909424,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.05104029178619385
+    },
+    {
+      "phase": 14.5,
+      "physical_wrist": {
+        "bend_deg": 22.598348519978554,
+        "twist_deg": 63.027228960695524
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -77.82539113786436,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.027976454840372228,
+      "shield_face_normal": [
+        0.5492625832557678,
+        -0.8100329637527466,
+        -0.20532216131687164
+      ],
+      "anatomical_outward": [
+        0.3466532230377197,
+        -0.9379933476448059,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.030119776725769043
+    },
+    {
+      "phase": 15.5,
+      "physical_wrist": {
+        "bend_deg": 25.40579020283287,
+        "twist_deg": 63.14904909099349
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.5609238972569,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4612022340297699,
+        -0.8662288188934326,
+        -0.19219812750816345
+      ],
+      "anatomical_outward": [
+        0.279619425535202,
+        -0.9601109027862549,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.01857924461364746
+    },
+    {
+      "phase": 16.5,
+      "physical_wrist": {
+        "bend_deg": 24.899890043841072,
+        "twist_deg": 62.86207193485221
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -81.2226608139226,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.43854090571403503,
+        -0.876876950263977,
+        -0.19689786434173584
+      ],
+      "anatomical_outward": [
+        0.2530575394630432,
+        -0.9674512147903442,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.01464390754699707
+    },
+    {
+      "phase": 17.5,
+      "physical_wrist": {
+        "bend_deg": 19.65413400654203,
+        "twist_deg": 62.317948492744605
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -81.00767397780525,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4324943423271179,
+        -0.8783093690872192,
+        -0.20376789569854736
+      ],
+      "anatomical_outward": [
+        0.23600663244724274,
+        -0.9717514514923096,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.013448476791381836
+    },
+    {
+      "phase": 18.5,
+      "physical_wrist": {
+        "bend_deg": 13.960546371027345,
+        "twist_deg": 61.60869939265028
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.72920429177536,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.43487468361854553,
+        -0.8723871111869812,
+        -0.2232147604227066
+      ],
+      "anatomical_outward": [
+        0.2124449908733368,
+        -0.9771730303764343,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.010185480117797852
+    },
+    {
+      "phase": 19.5,
+      "physical_wrist": {
+        "bend_deg": 9.283830468954989,
+        "twist_deg": 60.34693936093478
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.55018009666658,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.4548042416572571,
+        -0.8535405397415161,
+        -0.25420814752578735
+      ],
+      "anatomical_outward": [
+        0.19523173570632935,
+        -0.9807571768760681,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.005664825439453125
+    },
+    {
+      "phase": 20.5,
+      "physical_wrist": {
+        "bend_deg": 7.821874580890658,
+        "twist_deg": 59.89878796700899
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.49068752180719,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.46162664890289307,
+        -0.8468601107597351,
+        -0.2640620768070221
+      ],
+      "anatomical_outward": [
+        0.1898404359817505,
+        -0.9818149209022522,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.004042983055114746
+    },
+    {
+      "phase": 21.5,
+      "physical_wrist": {
+        "bend_deg": 7.821849821454916,
+        "twist_deg": 59.89877634155096
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -80.49070236129351,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.46162721514701843,
+        -0.8468595743179321,
+        -0.26406270265579224
+      ],
+      "anatomical_outward": [
+        0.18984031677246094,
+        -0.9818149209022522,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.004042983055114746
+    },
+    {
+      "phase": 22.5,
+      "physical_wrist": {
+        "bend_deg": 11.497197665727226,
+        "twist_deg": 60.793708542818976
+      },
+      "elbow_hinge_error_deg": 0.01978234059262607,
+      "forearm_axial_roll_deg": -81.86891533405479,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.048456643664523236,
+      "shield_face_normal": [
+        0.4504225552082062,
+        -0.8566108345985413,
+        -0.2516691982746124
+      ],
+      "anatomical_outward": [
+        0.20707303285598755,
+        -0.9783254861831665,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": 0.009337663650512695
+    },
+    {
+      "phase": 23.5,
+      "physical_wrist": {
+        "bend_deg": 16.123890969865702,
+        "twist_deg": 61.163504126020754
+      },
+      "elbow_hinge_error_deg": 0.11869406690112955,
+      "forearm_axial_roll_deg": -81.09287783119333,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.05233915597547922,
+      "shield_face_normal": [
+        0.43707141280174255,
+        -0.8757836818695068,
+        -0.20486928522586823
+      ],
+      "anatomical_outward": [
+        0.2413434535264969,
+        -0.9704397320747375,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": 0.005184054374694824
+    },
+    {
+      "phase": 24.5,
+      "physical_wrist": {
+        "bend_deg": 16.155169821169775,
+        "twist_deg": 60.76949500749994
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -77.84725224698418,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.0,
+      "shield_face_normal": [
+        0.48849815130233765,
+        -0.8529080748558044,
+        -0.18416625261306763
+      ],
+      "anatomical_outward": [
+        0.30601948499679565,
+        -0.9520252346992493,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.018246054649353027
+    },
+    {
+      "phase": 25.5,
+      "physical_wrist": {
+        "bend_deg": 12.59358475393955,
+        "twist_deg": 61.2090846920187
+      },
+      "elbow_hinge_error_deg": 0.027976454840372228,
+      "forearm_axial_roll_deg": -73.36001559118873,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.08622923062092014,
+      "shield_face_normal": [
+        0.6610626578330994,
+        -0.7185280919075012,
+        -0.21613340079784393
+      ],
+      "anatomical_outward": [
+        0.4528566300868988,
+        -0.8915833234786987,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.03938102722167969
+    },
+    {
+      "phase": 26.5,
+      "physical_wrist": {
+        "bend_deg": 6.36670405887991,
+        "twist_deg": 61.815898876623294
+      },
+      "elbow_hinge_error_deg": 0.06255725571100383,
+      "forearm_axial_roll_deg": -64.70430120081687,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.19583527726409816,
+      "shield_face_normal": [
+        0.8554860949516296,
+        -0.4567314684391022,
+        -0.24400782585144043
+      ],
+      "anatomical_outward": [
+        0.6354097723960876,
+        -0.772175133228302,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.07569742202758789
+    },
+    {
+      "phase": 27.5,
+      "physical_wrist": {
+        "bend_deg": 1.5783038917072678,
+        "twist_deg": 62.314133616169556
+      },
+      "elbow_hinge_error_deg": 0.09891171797087021,
+      "forearm_axial_roll_deg": -52.141059327912515,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.24549258013930236,
+      "shield_face_normal": [
+        0.958488404750824,
+        -0.184522345662117,
+        -0.2173740267753601
+      ],
+      "anatomical_outward": [
+        0.7496321201324463,
+        -0.6618547439575195,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.1188802719116211
+    },
+    {
+      "phase": 28.5,
+      "physical_wrist": {
+        "bend_deg": 9.882902092188576,
+        "twist_deg": 62.54204063242076
+      },
+      "elbow_hinge_error_deg": 0.11364091419429694,
+      "forearm_axial_roll_deg": -36.755256859986076,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.11190583270170214,
+      "shield_face_normal": [
+        0.9935848712921143,
+        0.009602964855730534,
+        -0.11268050968647003
+      ],
+      "anatomical_outward": [
+        0.8094283938407898,
+        -0.5872186422348022,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.16001594066619873
+    },
+    {
+      "phase": 29.5,
+      "physical_wrist": {
+        "bend_deg": 17.717754886275905,
+        "twist_deg": 62.466961245310586
+      },
+      "elbow_hinge_error_deg": 0.09065408596539092,
+      "forearm_axial_roll_deg": -21.329666916495114,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.07661667984915939,
+      "shield_face_normal": [
+        0.98372882604599,
+        0.17757679522037506,
+        0.02727937512099743
+      ],
+      "anatomical_outward": [
+        0.8867936134338379,
+        -0.4621656835079193,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.19209778308868408
+    },
+    {
+      "phase": 30.5,
+      "physical_wrist": {
+        "bend_deg": 23.952469381426727,
+        "twist_deg": 62.18884458072099
+      },
+      "elbow_hinge_error_deg": 0.04423465961263638,
+      "forearm_axial_roll_deg": -9.24957058874827,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.09278741284332243,
+      "shield_face_normal": [
+        0.9345126748085022,
+        0.32986870408058167,
+        0.13368861377239227
+      ],
+      "anatomical_outward": [
+        0.9615916013717651,
+        -0.27448394894599915,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.21233069896697998
+    },
+    {
+      "phase": 31.5,
+      "physical_wrist": {
+        "bend_deg": 27.515478543098897,
+        "twist_deg": 61.93132672090485
+      },
+      "elbow_hinge_error_deg": 0.0,
+      "forearm_axial_roll_deg": -2.7157977692129407,
+      "forearm_off_axis_swing_deg": 0.0,
+      "shield_outward_error_deg": 0.01978234059262607,
+      "shield_face_normal": [
+        0.8889794945716858,
+        0.42023083567619324,
+        0.18199267983436584
+      ],
+      "anatomical_outward": [
+        0.9914498925209045,
+        -0.1304878443479538,
+        0.0
+      ],
+      "shoulder_relative_elbow_height_m": -0.22159945964813232
+    }
+  ],
+  "shield_fitting": {
+    "proximal_shift_m": 0.04,
+    "source_mount_sha256": "d0a140ce4ab94726436a9878038ee265c2c6d435bcbd891a5ed553e5320fa978",
+    "trial_receipt_sha256": "b7e4e89aaac27c56bec1ec8741349817a7fb480c929cccb42f665648fc096c19",
+    "scope": "Rigid board and unchanged native rear handle shift along the actual supported forearm toward elbow; no independent shield rotation or geometry changes.",
+    "limitations": [
+      "Four critical keyed poses only; full action sweep and visual support review pending."
+    ]
+  },
+  "loop_closure_deg": {
+    "upperarm_l": 0.0,
+    "lowerarm_l": 0.0,
+    "hand_l": 0.0
+  },
+  "rejected_R62_direction_fixture": {
+    "physical_wrist": {
+      "bend_deg": 4.769701243659263,
+      "twist_deg": -41.262021756361136
+    },
+    "elbow_hinge_error_deg": 0.0,
+    "forearm_axial_roll_deg": -3.9487034399599e-05,
+    "forearm_off_axis_swing_deg": 0.0,
+    "shield_outward_error_deg": 95.83266303677807,
+    "shield_face_normal": [
+      0.416544109582901,
+      0.1755342036485672,
+      0.8920083045959473
+    ],
+    "anatomical_outward": [
+      0.189840629696846,
+      -0.981814980506897,
+      0.0
+    ],
+    "shoulder_relative_elbow_height_m": 0.03805887699127197
+  },
+  "frames": {
+    "_frames\\front\\01.png": "e65a57d7d0ec6160b7f98c970c3667ffb379be0363c17b684f104edf2d5b4bdf",
+    "_frames\\side\\01.png": "fb74443f1beb345fbc7c6f8b796f2fab5fc8446aaca2c99edb1edba993eff45b",
+    "_frames\\quarter\\01.png": "98151e34b231506e9e37d27090062d35e014a883721705dd9dfa004c18926982",
+    "_frames\\game\\01.png": "a15ea9e2fc04c68f3d0aec7a22a064e6b2f3550efe5181cbba45c772909047f3",
+    "_frames\\front\\02.png": "07fad4e8390e979bc376fd6346c4ecd5ab9476d628c45099beacea57ec76d065",
+    "_frames\\side\\02.png": "fa5b5a6032a13953798cdb9fca7c059c164e6bc09e662b1730a2cff1241e6f7f",
+    "_frames\\quarter\\02.png": "e8bb542a9ed9a53392172a1ad9acabb14d34bb92d975e6933bd519ab9c6920ed",
+    "_frames\\game\\02.png": "022aa9e49917c7c339661ea7edb7c8e87423b8bc357d166f87aeb78e374f7f6d",
+    "_frames\\front\\03.png": "71b8d453362c88a94381ab4b62e757fd602ab3e071539f5c868576d5635742bd",
+    "_frames\\side\\03.png": "9fcc51483d90446fdfb78b03a85f0ba1565d4ce1575a6bae0991c254948b47ad",
+    "_frames\\quarter\\03.png": "8e30be1db2a9ddda5d399a20ca5a0eec8b43b48f9395b6bcc5ecac09b47eeb75",
+    "_frames\\game\\03.png": "23d316477844ecb4b07b2e4f0be3006ffbe82be4c5541fa8e8ff247b782eff9f",
+    "_frames\\front\\04.png": "557a90561dd87f29c95ceaa736b403771076095e6e7df6bdb0f125000568d9b0",
+    "_frames\\side\\04.png": "8fb0cb91570051c87b977442557a8ab14af5927d4bea7dfd4cfde3c19054579c",
+    "_frames\\quarter\\04.png": "a790c717ef39477ea6cc1c1e8c0108e11d9a332da834b8ebe8f3b333fdfb1a9a",
+    "_frames\\game\\04.png": "a69887f6050127f430f634dd4b5eb512db911ec2901972e7ee93cc6f265f5c35",
+    "_frames\\front\\05.png": "c2091f0bc9c86ff614bf0254bbbd888be13af24d4c3680b07cd295de6b73ca79",
+    "_frames\\side\\05.png": "a2033f7c8e7adb7cca8b257eb0eaace440d6d315738ce5d42219b32f84165c98",
+    "_frames\\quarter\\05.png": "9fcf65acdbb2ee450ddf69dd610d2096f7906d29f95e477b86e5bf67a0f31cae",
+    "_frames\\game\\05.png": "48faff8c107068b62f114ddea462538e12a7daa7bc4c0ee0ff8b368f3f255036",
+    "_frames\\front\\06.png": "9d0c162b26d302fd7c5ec2f5448ba5435de58611e0509b8cf7c7f8ff18b48a0a",
+    "_frames\\side\\06.png": "0ff03f43bef34de9f7a0fa7012a436947a7ab8ed6a2279fa368cb675d4933edc",
+    "_frames\\quarter\\06.png": "dd79de00fe8b9d8486568d7178dcd4eb2deea110ba2288a91e915eff68601786",
+    "_frames\\game\\06.png": "de02730808087b450bf7c64ef5d2d3dacd2bb3019d8a0f92223eb577acc2e88d",
+    "_frames\\front\\07.png": "061f018df590f36e3c16fccc176cb59475ed0901768267338c259141179d62e3",
+    "_frames\\side\\07.png": "90c1416ff07a1b38a4c05af04557cdcc887b8e4dd7c640d41c30c01c51af087f",
+    "_frames\\quarter\\07.png": "b599e39e4322b51dea6876f1eea11f8c36ca415baabe69f61de7696cf69f23c1",
+    "_frames\\game\\07.png": "348b1bbf9d6d7c071112c16af61ad1c9f8c456939cb52c4c6b44694de8379d67",
+    "_frames\\front\\08.png": "6939a4e21759fa2097f11ab4d3cc2d4486df21c95bf08f3d3ebe3cfd432ad128",
+    "_frames\\side\\08.png": "3a53ba01c13b289099df30431bca0cce94e115cb3c7db95c1926a5da38a6a34a",
+    "_frames\\quarter\\08.png": "2018ef560434843e06f72485020535d59b52f1008d5bf5423b0e07b9965445b4",
+    "_frames\\game\\08.png": "3c83a93760dc74ff36660056e11fad37f7221214b0d1f6bbc1115c608091d936",
+    "_frames\\front\\09.png": "787f4191c602e80803046bbc1e8ac5e0ce85a125b9e369b21213504b19c6085b",
+    "_frames\\side\\09.png": "846cdf21f57d3d6427772505de30d471b2aa36199da3fc61b29049ac5a96fec5",
+    "_frames\\quarter\\09.png": "c4fe932c58b5f96594563ea9520903f7eceed85433776d1a4fc779bf5a8922c8",
+    "_frames\\game\\09.png": "225f10937bfa96abe9fb413f301cc5d070a495e9412f0835f67e6f7116ca95ab",
+    "_frames\\before_quarter\\09.png": "f86e537ba509e3ccc18523ac1fb4c6964a582a1c20892fd28f24496a0f352903",
+    "_frames\\front\\10.png": "f3f0385a7317c1deccada2810f2ead3aa797097b33392d4bc62350cd9fdfe88c",
+    "_frames\\side\\10.png": "98e68d077fa0199d9cc7708cb32df903d54a99e610d55f179ae0c6a6c1f85fe7",
+    "_frames\\quarter\\10.png": "51100ca19994be5218adc09460276e39b49d96b61ae6a69313188f0dda12ade6",
+    "_frames\\game\\10.png": "e38322755306a5a3ecc1e59d52688675a177d6a0ce9ac90ecc37ed5834c1a524",
+    "_frames\\front\\11.png": "447b9daa0a16f6ee915e02711565119b157179aecd968229888dbc4c27513687",
+    "_frames\\side\\11.png": "db40257052be313c9a12e63a64a906fc36ea12edd61120c4ac1ec32736cdd9e8",
+    "_frames\\quarter\\11.png": "7fc942d2fe21c735ebfbc8898554bba88f25871335af9ec59f69efedda518f8a",
+    "_frames\\game\\11.png": "2e7b391dfb9dcc29dc50c4c82605745df880e5d3fec2e4f5e6c4ed43f0d26803",
+    "_frames\\front\\12.png": "046d55e3f67b93d411262e76998f4876bf81cd043e6867f31eae2be91639afd0",
+    "_frames\\side\\12.png": "39292a35a8ff7c5180d742b6b9f76f6ce04414f10b2fef35c8e5037e65fbd3c3",
+    "_frames\\quarter\\12.png": "60e68c29f4295947ecbd15d74013a09f733223a805f019cf1e1b00858cdaa75e",
+    "_frames\\game\\12.png": "c6d03d8b9f82745a6d8bb071b0e2b8d0f65a5605aa33234b9b06934f61562c40",
+    "_frames\\front\\13.png": "a0b6506a7ccc84cd85006becc554baa4bf86f86c84ee325b26e845f43acd0c63",
+    "_frames\\side\\13.png": "666f1d56c07f8617645fe783097fe21396205b783397402fcd94e4e6c7a3a3fd",
+    "_frames\\quarter\\13.png": "5b76321a716599007a191d7df6ed35ff28acd599a14d90d730b55bc0ccc3eb78",
+    "_frames\\game\\13.png": "c910e87a9f0b591c8aeb0f0cfc9c372dddfaf2715a00ecb45f55e7166f029e77",
+    "_frames\\front\\14.png": "504306a0b48fb6003e4735982945330c68ff85f350b4d2790e014ab98d8a2dbf",
+    "_frames\\side\\14.png": "19ab5cd03962d8a7498499756c3952e35bab205dc33a5d16a243ec07a91f832c",
+    "_frames\\quarter\\14.png": "b849f193ecd1c2f5cd898dff91fa9edae8d14f0d034b245dcd3fd1cc5db07200",
+    "_frames\\game\\14.png": "4de18652462acf724d23af7346e5fdcbfcf54c3a3ca30341960eefa16d5696f9",
+    "_frames\\front\\15.png": "8833f692f402d84ee59786f96979464614d75e534b2fb017a9d044673226fec8",
+    "_frames\\side\\15.png": "9d5e3c3580c51254ac57e91cc0fd520bef46f6a3c4f05524d14cc523a45bd6ae",
+    "_frames\\quarter\\15.png": "f7108f6f08b888ae42bcf93adcd76075a699fd399cd33aebb91cc8f7ca2402eb",
+    "_frames\\game\\15.png": "88f500ebed84e474e3b16f33382f8f0ce7120397d768344af02484e160f7bdad",
+    "_frames\\front\\16.png": "7abee914c041e24e8dcf546b35edd8a4a2c102b3d053d511e866b5d6d5dcce76",
+    "_frames\\side\\16.png": "0f42f52106ddf4a3248aae3814a33c6c525581a02089be2fe4e1a02aa5d9071b",
+    "_frames\\quarter\\16.png": "3f54e754fd594139311834a71981e1ad1fd46a1367aa61553084a15778dd1b1c",
+    "_frames\\game\\16.png": "524168ee4a6eee7a3db2976db7796ce3f3ec2082a9d5bed38c011c1d05a848ec",
+    "_frames\\front\\17.png": "7abd3bc138d0258e01f913ea0560097cdd75e07be29919dfa2301f70b585e17d",
+    "_frames\\side\\17.png": "df64c41e915ced9aeb62108c46c864b3036bf68a756c5aacf477d22b192c1b91",
+    "_frames\\quarter\\17.png": "3803c81454b5f19abee432cc162317a526cd50c4483e87d372230425a0ce63b9",
+    "_frames\\game\\17.png": "0f95efea6967e8c7a602e6005e2b6ac6af00b73cc0406970ddd328e3e036ea72",
+    "_frames\\front\\18.png": "fbd925ebd6741f1aa2d34616da970743db6f8149a23d0e4965fecb64605422c2",
+    "_frames\\side\\18.png": "5267e520652d4f4778f3b10ab6e7755d93c1d00f12dad61a1df8750ecb0185b0",
+    "_frames\\quarter\\18.png": "d886fe9dd7544e2d62476e24d5e9282683d20952ac5e7d31b850f193cb0eb7cf",
+    "_frames\\game\\18.png": "821cd3eb9ad14843396f5f1b3d2d43e67a0d80cfa087e239d44fe7a4eb386778",
+    "_frames\\front\\19.png": "375948ed52171f9b3a536ce7382cd7948f1d7f278bfcb55b0e4e95e2924cdac7",
+    "_frames\\side\\19.png": "c408336b0d0202c1765fe8e7ac16a13a99508db622c2974a545a2ed22bf8bae6",
+    "_frames\\quarter\\19.png": "1c9762bd9d8f088768aa47841e94a253f85ad3379a3c22382b11a3d6477de0f2",
+    "_frames\\game\\19.png": "e9c9ae72db26e58ab0368861cdeb896b4ebf494d922a4f1f4ca0039a7defb5c1",
+    "_frames\\front\\20.png": "837ba03d7169da41c71300cc59ae4de0ed26569236871aeefedc89ef61aa1920",
+    "_frames\\side\\20.png": "73ced17663547bcc6a88c8d2925711293a22546ca8f7e98a2441d5479a717218",
+    "_frames\\quarter\\20.png": "35de5b0dcd137f0964fdd498eb57fa16063d34b8243a9340ce5a42d166084431",
+    "_frames\\game\\20.png": "ac17578ee00b730dea6133406814cf8ec4712489ba28d12b8a4d31a6728b32fa",
+    "_frames\\front\\21.png": "0fa2bd7e13ae2ecd9bd884fa36a5d279aa1021c3b7c3f94b7f8e88d57799ea04",
+    "_frames\\side\\21.png": "4655f28486e7bd2d2ded7a839512f9de6a03a96c6b50222f612d7dfa443e166e",
+    "_frames\\quarter\\21.png": "fd01cc9dc4010f9e94e0372ea722c617601f5ebfd00ff4150f626526ae4d3641",
+    "_frames\\game\\21.png": "c19d9f4a16b9cd794096f5a8c2dc0effc9344213be95b52a71ee7b220b89dafb",
+    "_frames\\before_quarter\\21.png": "ccdb2cbf5dd216afedc93da744815970fecda258644693248ac6eee26dc1fdf7",
+    "_frames\\unobstructed_front\\21.png": "94163dd229c08ac1e9086f6c595a2e940f864293b6abf7812b120363eb08269e",
+    "_frames\\unobstructed_side\\21.png": "5bbe069213385026dba7665357d9284cacf73c75aee24adb98f2f1129e5075eb",
+    "_frames\\unobstructed_quarter\\21.png": "8ee2845a218081d0df60a83f875337641749430fa48e3cd9f2478458abf56588",
+    "_frames\\front\\22.png": "61de0e0e7f3105526df523efcf4f826894dee1b390879c03e46482cd231dc11c",
+    "_frames\\side\\22.png": "2c5bccdb1a616520ee25dccfd779ae8e7c544eeef0a4b7230fff2f0e02a1fbb6",
+    "_frames\\quarter\\22.png": "5ee60823f591c876cd52937ec1d044fb84785b88d8052cd6361008bda4589939",
+    "_frames\\game\\22.png": "fc39765ee937dd49dd8d645fc85c3987d4b889b12d471238fb1ff778597e0023",
+    "_frames\\front\\23.png": "38ea0eb064fb6fa232280e7f50963675188b27d91bcfc5800bd3b7e181ab228b",
+    "_frames\\side\\23.png": "3487ca0ca10ffd8784414f11ec4c8e16476996b083c257a833ccc977ae8ef391",
+    "_frames\\quarter\\23.png": "4ed6b98251b97e7dba00fe7ae53b12c1ce5bf686c48b7cab4f5577c456ae4c3a",
+    "_frames\\game\\23.png": "bed5e854ae774950ec866d0bcdf76ff92fe1ac29b43bcc5c1eae20319cd98bd3",
+    "_frames\\front\\24.png": "ead6d1e9a38b7f0dc9a7a3f5fbf8830afee54ff44cac2ee8f42c037a019b2c73",
+    "_frames\\side\\24.png": "a45dd9331b73d8257ecd0b09164f58fb53718ec1b41d50ed315e7c1c9baf4e3b",
+    "_frames\\quarter\\24.png": "19d5e1d75be84257e39155b514ce3571ff3969f91383e7de71c79aa4e1f2f619",
+    "_frames\\game\\24.png": "39b89e348027ffdda5e47e0116cfd39e7d481762a9587229734b516f0ff6a2ca",
+    "_frames\\front\\25.png": "f48fd569237119882d9b5dd09b77a753be23d0af34e19967147baba070499559",
+    "_frames\\side\\25.png": "7ab735832f88fd22a1b67293be6c95fe876c243f477b2eb78f628bb11b0d8068",
+    "_frames\\quarter\\25.png": "85ec8a61eff732b1bdfe7ff3ef7c6d887564f0a38ef3b06a7d06897e690b2320",
+    "_frames\\game\\25.png": "051999a79a0ff0e720cff6aed44deb98776c0ad3beab19116cf3110373bef173",
+    "_frames\\front\\26.png": "e660f54afc945b0bc1164b9418d3e167e252c50393de39c461e02cb0ef4b7980",
+    "_frames\\side\\26.png": "57d54051f5be989e97128f45eb4329b40ced3cc27f258799fb5ffc13c364f3fc",
+    "_frames\\quarter\\26.png": "05319071c3a25a4c3422e78de3d0942a646d5d66dafa3f77f838d23c2429d402",
+    "_frames\\game\\26.png": "4af039b65ca2942de0ec3fc2425fdc8d2bcac22be47c6854ede1df0482bc1d14",
+    "_frames\\front\\27.png": "729ea6ec9c5cfe3fcf9b2e8dbeac0cff2a55e004f27587adc6ac467530c37b13",
+    "_frames\\side\\27.png": "01ebb590cfc2e19b2314a367a60090526ac115ad38b7d4efee58d8973841d4f0",
+    "_frames\\quarter\\27.png": "ee509679213fabcbb3aaa4babc84f25b8539aaac8c4a89ac4e7ef3947efb4514",
+    "_frames\\game\\27.png": "3cdb0794e833dd384740817b3c8790c7d656465e621d054e2961a4b2f851c870",
+    "_frames\\front\\28.png": "d461ec4e1754e8d2c7976ce84698b0d94601c04d6d4667fedf82446c6d29ff9b",
+    "_frames\\side\\28.png": "ff0caa3ab796a29be0b341bdca483199d4a1a938e11104607c6d360024aef12c",
+    "_frames\\quarter\\28.png": "26996ff816ee74957e8f39201d677340047c1e3afb156a680673006312aab87b",
+    "_frames\\game\\28.png": "0199c27614e9dfbf57d83fcfce9758bcc87593a36a298c31d2afd367821c6506",
+    "_frames\\before_quarter\\28.png": "e99866ac3932585664c028903db566aa75c5c71ec601cc93405443d740721237",
+    "_frames\\front\\29.png": "e571b05be01624ec1d77c311868882a920fde9ef7d9caff2b3b5b6e093ede82c",
+    "_frames\\side\\29.png": "de2f34ff832eff4abee733e97da385e8818ffacb5ad4120503d67ceb66243d76",
+    "_frames\\quarter\\29.png": "6b696ced882894edf58029a3cb6964005a8ad3f34353f59045d6d5a65542e758",
+    "_frames\\game\\29.png": "8369f9f625b34de38da235a8ef24bea54f724eed6a73628c95ab50b0cee031f6",
+    "_frames\\front\\30.png": "81aefa72b11ccb9a942606b7e3cf9e72f5e7ab4fc6199dee15e87ac8411dae8a",
+    "_frames\\side\\30.png": "c277afabcc274765ba691cf37d3f82029666a171e7d6c366ccd76f7dd16662f8",
+    "_frames\\quarter\\30.png": "7ecf51888b047eb2a95119de07a8624ea9fb541d3bdf319590d6002aa88eca6a",
+    "_frames\\game\\30.png": "700fc4bd2115d0bfc565f9693febc9beca4e1e98c45a25e5d3f5faf2050d99e0",
+    "_frames\\front\\31.png": "cf1d3902045cfdf52821d99091808ed42ce78e0b1a27a24abb48329723554b6e",
+    "_frames\\side\\31.png": "4d10268ad66998fe14785fef755c56c97021856d915a7bbad6dd17dacc82e8fe",
+    "_frames\\quarter\\31.png": "901dc8f6aa82cf0b0488641c8a8c14e570ccdfec3a8d105b13ce9d4f296ed3d4",
+    "_frames\\game\\31.png": "5fdfe09f224d06d06be10c7351077167deb12eef4e6b48970ce2f4d1e520bc6a",
+    "_frames\\front\\32.png": "6d3913e85d27c5c26a8c20bb3df272ce4b2e4840edf0923e78d92afd4db506fe",
+    "_frames\\side\\32.png": "c1e2c7a506db0d46fe024e04d521f36e2f5dffaa9cade718a7bc85f371f4de2c",
+    "_frames\\quarter\\32.png": "467379f1594714dcfd30dca301d459643d831526e8b4999495e8c27106d52f21",
+    "_frames\\game\\32.png": "d844e2174e279703f7f8e06fa442920f03d6931e9d259f9b503d17f47b1c97c9"
+  },
+  "cycles_backend": "OPTIX",
+  "shot_table": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    21,
+    22,
+    22,
+    22,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    32,
+    32,
+    32
+  ],
+  "shot_entry_ms": 50,
+  "author_review": "pending",
+  "installed": false,
+  "scope": "Single stationary horse/aim action. Original geometry, fingers, non-left-arm motion and timing preserved. Outward forearm plus supported native shield; calibrated flexion and axial roll measured separately.",
+  "limitations": [
+    "No clinical anatomical envelope certification.",
+    "No moving gait or eight independent aim headings.",
+    "Shield surface pairs remain raw diagnostics; clearance is not assumed.",
+    "No cloth mantle integration or sprite deployment."
+  ]
+}
