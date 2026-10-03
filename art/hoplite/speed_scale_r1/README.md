@@ -10,7 +10,9 @@ byte-identical. Image and motion source assets are not edited or re-rendered.
 
 The installed movement-only owner becomes v0.3.0. It reads Spearman's live speed
 through the extender API and writes only an eligible exact Hoplite's base field
-in ordinary walking state101. Native0x19B260 starts its wait recalculation from
+in walking states101/105/122 (ordinary, pursuit and formation travel). The
+existing preview's `TryReadTravel` and native Pikeman carrier notes identify
+these as foot-travel states. Native0x19B260 starts its wait recalculation from
 that field and applies terrain and a formation maximum. The active wait is never
 edited. The old alternating3/2 scheduler is no longer used; its legacy class is
 retained as history. The first already-pending/saved attempt remains native;

@@ -95,7 +95,7 @@ try{
  }
  if((Get-Sha $taskBalanceDll) -ine $taskValidation.candidateDllSha256 -or (TaskOtherFiles) -cne $taskOthers){throw 'Movement DLL or unrelated files changed'}
  $taskAt=(Get-Date).ToString('yyyy-MM-ddTHH:mm:sszzz')
- $taskReceipt=[ordered]@{schema='hoplite_speed_scale_install/1';at=$taskAt;backup=$taskBackup;displayMultiplier=1.1;oldDisplayScale=.9;newDisplayScale=.99;ladderMultiplier=1.0;ladderFilesUnchanged=60;appearances=14;tracksEnlarged=105;changedMetadataFiles=211;imagePixelsChanged=$false;pivotsChanged=$false;animationChanged=$false;combatTimingChanged=$false;previewDllChanged=$false;retainedPreviewDllSha256=$taskBaseline.installed_preview_dll_sha256;movementDllSha256=$taskValidation.candidateDllSha256;priorMovementDllSha256=$taskBaseline.movement.dllSha256;movement='live Spearman base; ordinary walking state101; native pending wait, terrain/formation/run modifiers retained';activeWaitEdited=$false;rosterCombatChanged=$false;configChanged=$false;checks='ALL CHECKS PASSED';liveSpeedAndSizeVerified=$false;gameLaunched=$false}
+ $taskReceipt=[ordered]@{schema='hoplite_speed_scale_install/1';at=$taskAt;backup=$taskBackup;displayMultiplier=1.1;oldDisplayScale=.9;newDisplayScale=.99;ladderMultiplier=1.0;ladderFilesUnchanged=60;appearances=14;tracksEnlarged=105;changedMetadataFiles=211;imagePixelsChanged=$false;pivotsChanged=$false;animationChanged=$false;combatTimingChanged=$false;previewDllChanged=$false;retainedPreviewDllSha256=$taskBaseline.installed_preview_dll_sha256;movementDllSha256=$taskValidation.candidateDllSha256;priorMovementDllSha256=$taskBaseline.movement.dllSha256;movement='live Spearman base; walking states101/105/122; native pending wait, terrain/formation/run modifiers retained';activeWaitEdited=$false;rosterCombatChanged=$false;configChanged=$false;checks='ALL CHECKS PASSED';liveSpeedAndSizeVerified=$false;gameLaunched=$false}
  foreach($taskFile in $taskPreview.files){
   $taskRelative=$taskFile.path.Replace('\','/')
   if($taskRelative.StartsWith('units/Hoplite/') -and $taskChanged -contains $taskRelative.Substring(14)){
@@ -107,7 +107,7 @@ try{
  $taskBalance.installedAt=$taskAt;$taskBalance.dllSha256=$taskValidation.candidateDllSha256;$taskBalance.backup=$taskBackup
  $taskBalance.configSha256=Get-Sha $taskBalanceConfig
  $taskBalance | Add-Member -NotePropertyName pluginVersion -NotePropertyValue '0.3.0' -Force
- $taskBalance.profile.walking='live Spearman base delay, ordinary state101; native active waits and modifiers untouched'
+ $taskBalance.profile.walking='live Spearman base delay, walking states101/105/122; native active waits and modifiers untouched'
  $taskBalance | Add-Member -NotePropertyName hopliteSpeedScaleR1 -NotePropertyValue ([pscustomobject]$taskReceipt) -Force
  $taskBalance.sourceInputs=@($taskBaseline.movement.sourceInputs | ForEach-Object {
   $taskRelative=$_.path.Substring($taskRepo.Length+1)
