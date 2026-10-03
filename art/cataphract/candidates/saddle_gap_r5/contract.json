@@ -1,0 +1,14 @@
+{
+  "source": "art/cataphract/review/varangian_barding_r4/_work/cataphract_varangian_horse_lamellar_r4.blend",
+  "source_sha256": "fbda4924eed42bcf884b04d6b896277f90edd386d1abefc1837c23e2d52d40c3",
+  "request": "The saddle portion in the middle should be a gap; have front and hind armor without covering the saddle area",
+  "original_body": "Cataphract_R3_Full_Croup_Flanks_Tail_Split",
+  "saddle_blanket_Y_bounds_m": [-0.5900000333786011, 0.030000001192092896],
+  "gap_Y_bounds_m": [-0.62, 0.06],
+  "front": "Cataphract_R5_Front_Quarter_Armor",
+  "hind": "Cataphract_R5_Hind_Quarter_Armor",
+  "allowed": ["Duplicate the original body armor as two independently masked front/hind sections", "Hide the preserved original full body armor", "Add fixed rest-space keep groups and MASK modifiers to the two new copies"],
+  "protected": ["All original mesh geometry, UVs and weights", "All other visibility, material assignments, modifiers and attachment transforms", "All joint/digit poses and binds", "Existing front neck/head defenses and rear tail split", "Varangian lamellar maps and pattern scale", "Rider, mace finish, horse skin, saddle/blanket/stirrups and cloak cache"],
+  "coverage": "Static mounted rest and saved-scene checks; no gait/combat/death/cloth rebake or game deployment",
+  "author_review": "pending"
+}

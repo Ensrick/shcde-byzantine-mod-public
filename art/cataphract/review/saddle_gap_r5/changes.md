@@ -1,0 +1,5 @@
+- Opened the full-height saddle band, leaving independently visible front and hind body armor.
+- Measured gap from the actual blanket: 698.2 mm between rendered body sections.
+- Retained head/neck armor, tail split, original lamellar PBR textures and source UVs/weights.
+- Protected all 50 original meshes and unrelated equipment/poses; static skin/tack/rider/cloak intersections are zero.
+- Author review and later motion/cloth checks remain; update the old full-shell collider before a new cloak bake.

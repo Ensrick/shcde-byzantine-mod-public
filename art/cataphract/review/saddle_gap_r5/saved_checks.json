@@ -1,0 +1,53 @@
+{
+  "source_unchanged": true,
+  "original_meshes_preserved": 50,
+  "all_original_rig_poses_binds_equipment_materials_preserved": true,
+  "sections": {
+    "Cataphract_R5_Front_Quarter_Armor": {
+      "retained_source_vertices_UVs_weights": true,
+      "used_vertices": 2102,
+      "triangles": 4200,
+      "Y_bounds_m": [
+        -0.888371467590332,
+        -0.6392308473587036
+      ],
+      "rest_selection_vertices": 326
+    },
+    "Cataphract_R5_Hind_Quarter_Armor": {
+      "retained_source_vertices_UVs_weights": true,
+      "used_vertices": 10324,
+      "triangles": 20640,
+      "Y_bounds_m": [
+        0.05896395817399025,
+        0.6961829662322998
+      ],
+      "rest_selection_vertices": 1456
+    }
+  },
+  "contacts": {
+    "Cataphract_R5_Front_Quarter_Armor": {
+      "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+      "BR_Tack": 0,
+      "Cataphract_Varangian_Torso_R1": 0,
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+      "Cataphract_Varangian_Gloved_Hands_R2": 0,
+      "Cataphract_Native_Cloth_Cloak_R1": 0
+    },
+    "Cataphract_R5_Hind_Quarter_Armor": {
+      "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+      "BR_Tack": 0,
+      "Cataphract_Varangian_Torso_R1": 0,
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+      "Cataphract_Varangian_Gloved_Hands_R2": 0,
+      "Cataphract_Native_Cloth_Cloak_R1": 0
+    }
+  },
+  "actual_body_armor_gap_m": 0.6981948055326939,
+  "saddle_blanket_inside_gap": true,
+  "zero_skin_and_tack_intersections": true,
+  "unchanged_visible_geometry_max_drift_m": 0.0,
+  "unchanged_visible_meshes": 21,
+  "coverage": "Static mounted rest and saved-scene checks; no gait/combat/death/cloth rebake or game deployment",
+  "author_review": "pending",
+  "installed": false
+}

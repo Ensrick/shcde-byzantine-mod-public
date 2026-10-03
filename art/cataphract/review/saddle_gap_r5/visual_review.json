@@ -1,0 +1,22 @@
+{
+  "candidate_sha256": "0506067355953b09eaf910e088c0e4450b526facc5d87ca6d2f7abb3bee3be3a",
+  "reviewer": "Codex",
+  "method": "Direct visual inspection of both composed review images containing all seven real Blender render views",
+  "images": [
+    "horse_saddle_gap_before_after_r5.jpg",
+    "cataphract_front_hind_armor_r5.jpg"
+  ],
+  "observations": [
+    "The side comparison shows bare horse skin beneath the saddle blanket between separate front and hind armor",
+    "The matched overhead view shows the gap around the saddle without removing the horse body",
+    "Front protection, neck/head armor and rear tail parting are retained",
+    "The complete mounted view retains the rider, equipment and Varangian plate pattern"
+  ],
+  "agent_verdict": "Ready for author review of this static saddle-gap correction",
+  "author_review": "pending",
+  "limits": [
+    "One static mounted rest; no motion or in-game approval",
+    "Old cloak bake retained; update its horse/barding collision proxy before rebaking"
+  ],
+  "installed": false
+}
