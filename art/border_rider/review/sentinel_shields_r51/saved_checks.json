@@ -1,0 +1,159 @@
+{
+  "checks": [
+    {
+      "key": "chi_rho",
+      "protected_counts": {
+        "meshes": 50,
+        "materials": 65,
+        "rigs": 2,
+        "actions": 10,
+        "attachments": 52
+      },
+      "native_attachment": {
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "bone": "lowerarm_l"
+      },
+      "team_region": {
+        "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "material": "Sentinel_Shield_Pattern_R11.001",
+        "expected_faces": 178,
+        "pixel_mask_node": "Sprite_Team_Mask_R11"
+      },
+      "source_actions_geometry_materials_pose_mounts_unchanged": true,
+      "fixed_pattern_and_team_mask_packed": true
+    },
+    {
+      "key": "flower_border",
+      "protected_counts": {
+        "meshes": 50,
+        "materials": 65,
+        "rigs": 2,
+        "actions": 10,
+        "attachments": 52
+      },
+      "native_attachment": {
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "bone": "lowerarm_l"
+      },
+      "team_region": {
+        "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "material": "Sentinel_Shield_Pattern_R11.003",
+        "expected_faces": 178,
+        "pixel_mask_node": "Sprite_Team_Mask_R11"
+      },
+      "source_actions_geometry_materials_pose_mounts_unchanged": true,
+      "fixed_pattern_and_team_mask_packed": true
+    },
+    {
+      "key": "crescent_star",
+      "protected_counts": {
+        "meshes": 50,
+        "materials": 65,
+        "rigs": 2,
+        "actions": 10,
+        "attachments": 52
+      },
+      "native_attachment": {
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "bone": "lowerarm_l"
+      },
+      "team_region": {
+        "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "material": "Sentinel_Shield_Pattern_R12.001",
+        "expected_faces": 178,
+        "pixel_mask_node": "Sprite_Team_Mask_R12"
+      },
+      "source_actions_geometry_materials_pose_mounts_unchanged": true,
+      "fixed_pattern_and_team_mask_packed": true
+    },
+    {
+      "key": "tetragrammatic_cross",
+      "protected_counts": {
+        "meshes": 50,
+        "materials": 65,
+        "rigs": 2,
+        "actions": 10,
+        "attachments": 52
+      },
+      "native_attachment": {
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "bone": "lowerarm_l"
+      },
+      "team_region": {
+        "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "material": "Sentinel_Shield_Pattern_R12.003",
+        "expected_faces": 178,
+        "pixel_mask_node": "Sprite_Team_Mask_R12"
+      },
+      "source_actions_geometry_materials_pose_mounts_unchanged": true,
+      "fixed_pattern_and_team_mask_packed": true
+    },
+    {
+      "key": "four_discs_cross",
+      "protected_counts": {
+        "meshes": 50,
+        "materials": 65,
+        "rigs": 2,
+        "actions": 10,
+        "attachments": 52
+      },
+      "native_attachment": {
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "bone": "lowerarm_l"
+      },
+      "team_region": {
+        "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "material": "Sentinel_Shield_Pattern_R12.005",
+        "expected_faces": 178,
+        "pixel_mask_node": "Sprite_Team_Mask_R12"
+      },
+      "source_actions_geometry_materials_pose_mounts_unchanged": true,
+      "fixed_pattern_and_team_mask_packed": true
+    },
+    {
+      "key": "scalloped_star",
+      "protected_counts": {
+        "meshes": 50,
+        "materials": 65,
+        "rigs": 2,
+        "actions": 10,
+        "attachments": 52
+      },
+      "native_attachment": {
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "bone": "lowerarm_l"
+      },
+      "team_region": {
+        "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "material": "Sentinel_Shield_Pattern_R11.005",
+        "expected_faces": 178,
+        "pixel_mask_node": "Sprite_Team_Mask_R11"
+      },
+      "source_actions_geometry_materials_pose_mounts_unchanged": true,
+      "fixed_pattern_and_team_mask_packed": true
+    },
+    {
+      "key": "diamond_ring",
+      "protected_counts": {
+        "meshes": 50,
+        "materials": 65,
+        "rigs": 2,
+        "actions": 10,
+        "attachments": 52
+      },
+      "native_attachment": {
+        "parent": "Shared_Humanoid_CC0_Rig",
+        "bone": "lowerarm_l"
+      },
+      "team_region": {
+        "object": "Sentinel_Alt_Round_R8_VikingShieldWood_Circle.000",
+        "material": "Sentinel_Shield_Pattern_R15.001",
+        "expected_faces": 178,
+        "pixel_mask_node": "Sprite_Team_Mask_R15"
+      },
+      "source_actions_geometry_materials_pose_mounts_unchanged": true,
+      "fixed_pattern_and_team_mask_packed": true
+    }
+  ],
+  "coverage": "Fresh saved frame-1 mesh/UV/weight/material/rig-pose/action-key/attachment comparisons; three-part bone mounting, packed pattern and explicit 178-face team region. No full-motion collision audit or runtime checks."
+}

@@ -1,5 +1,9 @@
 # Border Rider red Chi-Rho shield view — R50
 
+**Rejected 2026-10-02:** this is the obsolete temporary procedural shield.
+The author requires the current Sentinel shield and all seven approved patterns.
+Replacement review: `../sentinel_shields_r51/`. Do not use R50 as current art.
+
 Author request: show the existing shield with team color set to red.
 The gold Chi-Rho, iron boss/rim and original board geometry are unchanged.
 

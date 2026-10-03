@@ -357,3 +357,15 @@ overlay retains R46's human-authored donor turn underneath. Original fingers,
 rigid palm fitting, live outfit, textures, horse/seat, native arm guards and first
 attack remain preserved. Direction and continuity are separate gates; matched
 multi-angle Cycles review is pending. No sprite export or installation.
+
+**Current shield correction R51:** the author rejected the procedural shield
+shown in R50. Use the exact approved Sentinel shield and all seven current paint
+patterns from its `APPROVED_PATTERNS.json`. See
+[the mounted red review](../../review/sentinel_shields_r51/README.md) and
+`../../CURRENT_ART.json`. The saved R51 scenes carry the new assembly on the
+native left forearm; body/horse/actions are preserved. For later review rebuilds,
+reuse `sentinel_shields_r51.append_pattern(row)` and its returned fitting matrix
+at the existing carrier transform, then rigidly parent its root to `lowerarm_l`.
+Do not rebuild `chi_rho_shield.py` as the current visible shield. Old scenes and
+previews remain historical checkpoints, not current equipment. Mounted grip and
+full-motion contact review, shuffled runtime selection and export remain pending.

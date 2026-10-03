@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-02",
+  "scope": "Current shared-mount art review; separate from installed production sprites",
+  "shield": {
+    "model": "Approved Sentinel three-piece round shield, no central boss",
+    "inventory": "art/sentinel/shield_patterns_r15/APPROVED_PATTERNS.json",
+    "patterns": ["chi_rho", "flower_border", "crescent_star", "tetragrammatic_cross", "four_discs_cross", "scalloped_star", "diamond_ring"],
+    "adapter": "art/border_rider/candidates/shared_mount/sentinel_shields_r51.py",
+    "review": "art/border_rider/review/sentinel_shields_r51/README.md",
+    "saved_scenes": "art/border_rider/review/sentinel_shields_r51/_work/Border_Rider_Sentinel_Shield_<pattern>_R51.blend",
+    "preview_team": "red",
+    "preview_pattern": "chi_rho",
+    "author_review": "Sentinel designs accepted; new mounted fitting pending",
+    "rebuild_rule": "Apply the approved Sentinel assembly to subsequent shared-mount reviews. Historical R47/R48/R49 scenes retain the obsolete procedural shield; do not treat their equipment as current.",
+    "selection_rule": "Later runtime integration: independent shuffled remaining-pattern pool; no preferred default pattern selected",
+    "deferred": ["Rear handle fit and full bow/melee contact sweeps", "Shuffled runtime pattern selection", "Sprite export and installation"]
+  },
+  "horse_coats": {
+    "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
+    "patterns_independent_from_coats": true,
+    "palomino_white_appearance": "accepted in the shown R49 preview",
+    "six_color_runtime_pool": "not installed"
+  }
+}

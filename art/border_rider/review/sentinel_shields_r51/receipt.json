@@ -1,0 +1,95 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\straight_jab_r47\\_work\\Border_Rider_Straight_Low_Second_Jab_R47.blend",
+  "source_sha256": "57ab1a783d41278846de1b9c5559bd583fa47adc42004ded57e5842b8b870ec7",
+  "patterns": [
+    {
+      "number": 1,
+      "key": "chi_rho",
+      "donor": "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
+      "donor_sha256": "5e53580a1cc25ba37bd98dded52e05368a9858b0c42b87941d575e627113529d",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_chi_rho_R51.blend",
+      "candidate_sha256": "8ee56cf55baf5dd6ee83a7eddc62b0adfe585bf6c4d9f16b3593c3af65a50536",
+      "diameter_m": 0.55,
+      "donor_parts": 3,
+      "donor_geometry_preserved": true
+    },
+    {
+      "number": 2,
+      "key": "flower_border",
+      "donor": "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
+      "donor_sha256": "a0edded36cf32d775e44e45f134fa3b27b9a8503838aef44f0dbd6f54eb86462",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_flower_border_R51.blend",
+      "candidate_sha256": "ed299bb42167d10cf727cd16b844b227265dd11c1fb40bc96e0af243b6a9cf3b",
+      "diameter_m": 0.55,
+      "donor_parts": 3,
+      "donor_geometry_preserved": true
+    },
+    {
+      "number": 3,
+      "key": "crescent_star",
+      "donor": "shield_patterns_r12/crescent_star/Sentinel_crescent_star_R12.blend",
+      "donor_sha256": "261337f7dcbaad70ac000761522b7f1a51557d49e055924bdde35f315cbc7104",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_crescent_star_R51.blend",
+      "candidate_sha256": "022b48a719b4eb4a327d38253ed41e326baed89e4dc490e6b33864c6193b44d4",
+      "diameter_m": 0.55,
+      "donor_parts": 3,
+      "donor_geometry_preserved": true
+    },
+    {
+      "number": 4,
+      "key": "tetragrammatic_cross",
+      "donor": "shield_patterns_r12/tetragrammatic_cross/Sentinel_tetragrammatic_cross_R12.blend",
+      "donor_sha256": "5ac379ce2f5e028f9e41614b3159a69ae8ab78392a3f0c17f7eff4633beb3841",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_tetragrammatic_cross_R51.blend",
+      "candidate_sha256": "493e4fe944af972f6e2bab86243407a543e4ab44914ea631ffe86ab9632fd9b4",
+      "diameter_m": 0.55,
+      "donor_parts": 3,
+      "donor_geometry_preserved": true
+    },
+    {
+      "number": 5,
+      "key": "four_discs_cross",
+      "donor": "shield_patterns_r12/four_discs_cross/Sentinel_four_discs_cross_R12.blend",
+      "donor_sha256": "4bb95d914841cd2af3c25d9fb37f9b89079a7e81d2a1a3fa094ae0f85289c5a0",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_four_discs_cross_R51.blend",
+      "candidate_sha256": "cff6eb4942c5e6cf37bfe780b808ba774a01350406ca842f2b7b7bf1179d3062",
+      "diameter_m": 0.55,
+      "donor_parts": 3,
+      "donor_geometry_preserved": true
+    },
+    {
+      "number": 6,
+      "key": "scalloped_star",
+      "donor": "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
+      "donor_sha256": "ad7f28cb010b7242f09ed6f580f9c5fd947057b0952b6a0bfcebbabd45ff2877",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_scalloped_star_R51.blend",
+      "candidate_sha256": "8a7de86fde63d4f9ae09b1f6da5b93d149c0a1ac2c679b60c0dd24a34158c59d",
+      "diameter_m": 0.55,
+      "donor_parts": 3,
+      "donor_geometry_preserved": true
+    },
+    {
+      "number": 7,
+      "key": "diamond_ring",
+      "donor": "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend",
+      "donor_sha256": "407f55fb2f3dbfba910de23b39e1f896afb09f25b394c9db7b43b07123df4d0e",
+      "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\border_rider\\review\\sentinel_shields_r51\\_work\\Border_Rider_Sentinel_Shield_diamond_ring_R51.blend",
+      "candidate_sha256": "d5fe3f177aa02612b2cc466adc7bdc8dcf4ee5e6da883420651cd74824ba9096",
+      "diameter_m": 0.55,
+      "donor_parts": 3,
+      "donor_geometry_preserved": true
+    }
+  ],
+  "protected_meshes": 50,
+  "protected_materials": 65,
+  "protected_rigs": 2,
+  "source_and_donors_unchanged": true,
+  "renderer": "Atlas Cycles lights, 24 samples",
+  "author_review": "pending",
+  "installed": false,
+  "scope": "Seven approved Sentinel shield assemblies/materials; rigid lowerarm attachment; no anatomy or animation edits.",
+  "limitations": [
+    "Static frame 1 fit only. New rear grip contact and full bow/melee collision sweeps still need review.",
+    "No runtime shuffled pool or sprite export added."
+  ]
+}
