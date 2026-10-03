@@ -14,7 +14,10 @@ Sources and SHA-256 values: `build_receipt.json`. The R52 reference provenance
 remains Quaternius CC0 UAL1 `Dance_Loop` for coordinated body rhythm. This head-only
 correction is a small directional edit, not a new whole-body animation or mocap.
 The previous salute received qualified positive feedback; this revised head
-motion is awaiting author review. No sprites or game installation.
+motion was accepted by the author on 2026-10-02: "That's good, what animations
+are we missing?" Acceptance covers the displayed three-angle motion. Eight-facing
+sprite generation, full equipment contact review and runtime routing remain
+separate. No sprites or game installation.
 
 ## Reproduction
 
@@ -51,7 +54,7 @@ does not establish convincing motion; the author reviews the three-view GIF.
 All 144 native frame renders passed full-figure alpha bounds. Each GIF decodes
 to 48 frames and exactly 4,000 ms; the combined three-view GIF is 2.71 MB.
 The three-angle keyframe sheet and single-view salute poses were visually
-inspected, and the GIF decoded successfully. Final motion review remains pending.
+inspected, and the GIF decoded successfully. The displayed motion is author-accepted.
 
 Repeatable lesson: for a head-only amplitude correction, copy the saved action
 and replace its explicit rotation channels. Calibrate pitch in the neutral
