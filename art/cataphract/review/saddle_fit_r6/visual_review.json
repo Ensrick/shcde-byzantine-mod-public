@@ -1,0 +1,23 @@
+{
+  "candidate_sha256": "09d0651754442b6cf27a274cc6a9d464801be08f6500966614e00832a97e895a",
+  "reviewer": "Codex",
+  "method": "Direct inspection of all three composed sheets containing eleven real Cycles views; ID sheet reinspected after legacy non-node material correction",
+  "images": ["horse_gap_and_saddle_r6.jpg", "cataphract_model_r6.jpg", "saddle_team_colour_r6.jpg"],
+  "observations": [
+    "Lower saddle gap is visibly narrower; front curtain wraps around shoulder/foreleg and rear curtain reaches saddle blanket",
+    "Front/rear armor silhouette, neck/head protection and tail parting retained",
+    "Seat, pommel/cantle and exposed leather flaps have curved outlines instead of box geometry",
+    "Blanket changes between red and blue; leather stays brown",
+    "Blanket-only native 3D ID is white on cloth and black on leather, metal and horse",
+    "Complete mounted view preserves the original rider, equipment and lamellar texture"
+  ],
+  "agent_verdict": "Static appearance correction ready for author review",
+  "author_review": "pending",
+  "remaining_limits": [
+    "Seated saddle support, skirt and leg intersections are recorded, not cleared by this shape pass",
+    "Forequarter curtain coverage; no separate articulated lower-leg defenses added",
+    "Gait/combat/death and native blanket dynamics untested",
+    "Update old cloak collision proxy before a new bake; register blanket in future atlas team passes"
+  ],
+  "installed": false
+}

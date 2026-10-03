@@ -1,0 +1,9 @@
+{
+  "source": "art/cataphract/review/saddle_gap_r5/_work/cataphract_front_hind_saddle_gap_r5.blend",
+  "source_sha256": "0506067355953b09eaf910e088c0e4450b526facc5d87ca6d2f7abb3bee3be3a",
+  "request": "Narrow the saddle gap, extend hind armor to the saddle and front armor around the front leg, round the blocky saddle, team color only its blanket",
+  "allowed": ["New fixed front/hind armor selections on copies of preserved shell", "Replace the box saddle and blanket with curved fitted geometry", "Team-color only the new saddle blanket material", "Preserve original full tack hidden as a checkpoint"],
+  "protected": ["All original mesh data and material nodes", "Rider pose, joints, original fists, equipment attachments", "Horse skin and animations", "Head/neck armor and original lamellar textures/scale", "Original stirrup and strap geometry", "Original cloak cache"],
+  "coverage": "Saved mounted rest; no game deployment, complete motion validation or new cloth bake",
+  "author_review": "pending"
+}

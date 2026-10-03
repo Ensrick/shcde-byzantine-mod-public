@@ -1,0 +1,86 @@
+{
+  "new_contact_regions": [
+    {
+      "a": "Cataphract_R6_Team_Saddle_Blanket",
+      "b": "Cataphract_R6_Front_Quarter_Armor",
+      "pairs": 0,
+      "contact_vertices_bounds": null,
+      "contact_face_centroid_nearest_distance_m": null
+    },
+    {
+      "a": "Cataphract_R6_Team_Saddle_Blanket",
+      "b": "Cataphract_R6_Hind_Quarter_Armor",
+      "pairs": 0,
+      "contact_vertices_bounds": null,
+      "contact_face_centroid_nearest_distance_m": null
+    },
+    {
+      "a": "Cataphract_R6_Team_Saddle_Blanket",
+      "b": "Cataphract_Varangian_Torso_R1",
+      "pairs": 864,
+      "contact_vertices_bounds": [
+        [
+          -0.2909896457110924,
+          -0.5083140985939036,
+          1.1509878383854366
+        ],
+        [
+          0.29098964532699967,
+          -0.15083333129064205,
+          1.3915611276075295
+        ]
+      ],
+      "contact_face_centroid_nearest_distance_m": [
+        2.5473385903751478e-05,
+        0.017300866544246674
+      ]
+    },
+    {
+      "a": "Cataphract_R6_Curved_Saddle_Seat",
+      "b": "Kenchoo_Body_CC0_Gaits_PROOF",
+      "pairs": 108,
+      "contact_vertices_bounds": [
+        [
+          -0.11367878511284549,
+          -0.5099998637335967,
+          1.3694070295896388
+        ],
+        [
+          0.11367870679561402,
+          -0.33397083568023994,
+          1.4454070047941066
+        ]
+      ],
+      "contact_face_centroid_nearest_distance_m": [
+        2.383853825449478e-05,
+        0.03938145935535431
+      ]
+    },
+    {
+      "a": "Cataphract_R6_Curved_Saddle_Seat",
+      "b": "Cataphract_Varangian_Torso_R1",
+      "pairs": 462,
+      "contact_vertices_bounds": [
+        [
+          -0.1500000296614654,
+          -0.4398138258335526,
+          1.3694070343877096
+        ],
+        [
+          0.14942186509579117,
+          -0.1162110825830807,
+          1.4352633942607624
+        ]
+      ],
+      "contact_face_centroid_nearest_distance_m": [
+        1.336316199740395e-05,
+        0.0326215997338295
+      ]
+    }
+  ],
+  "inherited_old_tack_contacts": {
+    "Kenchoo_Body_CC0_Gaits_PROOF": 403,
+    "Cataphract_Varangian_Torso_R1": 794,
+    "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 239
+  }
+}
