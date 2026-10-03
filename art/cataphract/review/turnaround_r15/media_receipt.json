@@ -1,0 +1,405 @@
+{
+  "scene": "art\\cataphract\\review\\front_split_r15\\_work\\cataphract_front_split_r15.blend",
+  "scene_sha256": "6be9c95d907cfb345426e8d5dbcfa906fafb5b927818bbb3b3864b98b08addba",
+  "source_review_commit": "07383fb5",
+  "frame": 0,
+  "renderer": "Cycles / production hoplite-b lighting / samples recorded per view",
+  "camera_method": "Eight orbital cameras; actor pose, transforms and evaluation unchanged",
+  "views": [
+    {
+      "name": "full_0",
+      "label": "Front",
+      "angle_deg": 0,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_0.png",
+      "sha256": "9e4e945bffa5d59fa2bf1ed3985c47a752ed855a9fb8c2322cab4fb2e107fc6d",
+      "target": [
+        0.07473555207252502,
+        -0.3178098201751709,
+        1.2100600004196167
+      ],
+      "direction": [
+        0.0,
+        0.9901486039161682,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "full_1",
+      "label": "Front right",
+      "angle_deg": 45,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_1.png",
+      "sha256": "6e86b7673e1c55a2435bc0291522c2e27a59aee3aa51aa9d86983650704e9b3b",
+      "target": [
+        0.028401769697666168,
+        -0.26806026697158813,
+        1.2060738801956177
+      ],
+      "direction": [
+        0.7001407742500305,
+        0.7001407742500305,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "full_2",
+      "label": "Right side",
+      "angle_deg": 90,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_2.png",
+      "sha256": "25352d51cd8921e9ab40b54df657cf01e13cf0ba43762ee73f96160251de559f",
+      "target": [
+        0.127531960606575,
+        -0.34631338715553284,
+        1.2152953147888184
+      ],
+      "direction": [
+        0.9901486039161682,
+        6.062911620447042e-17,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "full_3",
+      "label": "Rear right",
+      "angle_deg": 135,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_3.png",
+      "sha256": "3939ade664ed0b2a3aa27bc78cb2629cfcf48186d4224b31f2a3c8ecef1690db",
+      "target": [
+        0.0004983628750778735,
+        -0.2973423898220062,
+        1.2012525796890259
+      ],
+      "direction": [
+        0.7001407742500305,
+        -0.7001407742500305,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "full_4",
+      "label": "Back",
+      "angle_deg": 180,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_4.png",
+      "sha256": "2ade20718b253f1baf37d24e9a28b09841ee6740ae883fcd32b21bd952b9b447",
+      "target": [
+        0.07473558187484741,
+        -0.34428322315216064,
+        1.1871036291122437
+      ],
+      "direction": [
+        1.2125823240894084e-16,
+        -0.9901486039161682,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "full_5",
+      "label": "Rear left",
+      "angle_deg": 225,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_5.png",
+      "sha256": "15ed646ea50177ec1159c1441ddd6892c0920077f6ee6f1b3302893e7d694e8e",
+      "target": [
+        -0.0007453557918779552,
+        -0.297207236289978,
+        1.2018146514892578
+      ],
+      "direction": [
+        -0.7001407742500305,
+        -0.7001407742500305,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "full_6",
+      "label": "Left side",
+      "angle_deg": 270,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_6.png",
+      "sha256": "4518ec6544badebadf12bfa2c54efc3ddfcce56d0a28e1995c01176c03435565",
+      "target": [
+        0.026412755250930786,
+        -0.34631338715553284,
+        1.2378480434417725
+      ],
+      "direction": [
+        -0.9901486039161682,
+        -1.8188734199596637e-16,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "full_7",
+      "label": "Front left",
+      "angle_deg": 315,
+      "kind": "complete",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\full_7.png",
+      "sha256": "c89d7016c92f879323f3ef5f7925e9b9c2114829bbda92338297904cdb0a12f2",
+      "target": [
+        -0.028641166165471077,
+        -0.2682030498981476,
+        1.2066047191619873
+      ],
+      "direction": [
+        -0.7001407742500305,
+        0.7001407742500305,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.8036263873026166,
+      "resolution": [
+        920,
+        1040
+      ],
+      "samples": 20
+    },
+    {
+      "name": "rider_0",
+      "label": "Front",
+      "angle_deg": 0,
+      "kind": "rider detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\rider_0.png",
+      "sha256": "758dcd03ab068e91ca479f7813f260395e2d8470e66bbd4c0e842ebb66484410",
+      "target": [
+        0.0828908234834671,
+        -0.11938600987195969,
+        1.8793014287948608
+      ],
+      "direction": [
+        0.0,
+        0.9901486039161682,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 1.2123536742180359,
+      "resolution": [
+        900,
+        940
+      ],
+      "samples": 20
+    },
+    {
+      "name": "rider_2",
+      "label": "Right side",
+      "angle_deg": 90,
+      "kind": "rider detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\rider_2.png",
+      "sha256": "ca7d5c04f6869a3bfa7ccdbb525c026b1411658bca1caae4db05088a28247722",
+      "target": [
+        0.12851852178573608,
+        -0.14324431121349335,
+        1.9107764959335327
+      ],
+      "direction": [
+        0.9901486039161682,
+        6.062911620447042e-17,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 1.4678968178214666,
+      "resolution": [
+        900,
+        940
+      ],
+      "samples": 20
+    },
+    {
+      "name": "rider_4",
+      "label": "Back",
+      "angle_deg": 180,
+      "kind": "rider detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\rider_4.png",
+      "sha256": "37fe215856d21848092f359de5844953c9a968b92f288f480a26d1327f692be8",
+      "target": [
+        0.08289086073637009,
+        -0.21406510472297668,
+        1.9144209623336792
+      ],
+      "direction": [
+        1.2125823240894084e-16,
+        -0.9901486039161682,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 1.301520407480383,
+      "resolution": [
+        900,
+        940
+      ],
+      "samples": 20
+    },
+    {
+      "name": "rider_6",
+      "label": "Left side",
+      "angle_deg": 270,
+      "kind": "rider detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\rider_6.png",
+      "sha256": "88aff4893c09a21d4746424341f416fabc4d144b1fb40481d34f47a11953aff7",
+      "target": [
+        0.03710407018661499,
+        -0.14324431121349335,
+        1.9209247827529907
+      ],
+      "direction": [
+        -0.9901486039161682,
+        -1.8188734199596637e-16,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 1.4678968164342538,
+      "resolution": [
+        900,
+        940
+      ],
+      "samples": 20
+    },
+    {
+      "name": "horse_0",
+      "label": "Front",
+      "angle_deg": 0,
+      "kind": "horse armor detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\horse_0.png",
+      "sha256": "1f3a3d37d811488b9710d4f61d2e3a7c86bd7e50e52db803c68f4d2ba66c1b4f",
+      "target": [
+        0.07473555207252502,
+        -0.3575517237186432,
+        0.929027795791626
+      ],
+      "direction": [
+        0.0,
+        0.9901486039161682,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.518354461902281,
+      "resolution": [
+        1040,
+        860
+      ],
+      "samples": 12
+    },
+    {
+      "name": "horse_1",
+      "label": "Front right",
+      "angle_deg": 45,
+      "kind": "horse armor detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\horse_1.png",
+      "sha256": "7a101be09f93ce96e45b5e7171a2638e534912e9a7a2abf09b14968cfcf68773",
+      "target": [
+        0.0006101896287873387,
+        -0.29585182666778564,
+        0.9281440377235413
+      ],
+      "direction": [
+        0.7001407742500305,
+        0.7001407742500305,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.5290665390021734,
+      "resolution": [
+        1040,
+        860
+      ],
+      "samples": 12
+    },
+    {
+      "name": "horse_4",
+      "label": "Back",
+      "angle_deg": 180,
+      "kind": "horse armor detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\horse_4.png",
+      "sha256": "31a7a0ab702b0afcd51697b5d729f143cc00a2cda79172b3e51bdbdbbefce61c",
+      "target": [
+        0.0747356042265892,
+        -0.30667704343795776,
+        0.9211745858192444
+      ],
+      "direction": [
+        1.2125823240894084e-16,
+        -0.9901486039161682,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.6953850877583188,
+      "resolution": [
+        1040,
+        860
+      ],
+      "samples": 12
+    },
+    {
+      "name": "horse_6",
+      "label": "Left side",
+      "angle_deg": 270,
+      "kind": "horse armor detail",
+      "path": "art\\cataphract\\review\\turnaround_r15\\frames\\horse_6.png",
+      "sha256": "bdb4a0f113eece485ff98fcad01ca4106ee396b515c0ae22c74ab21de2a59383",
+      "target": [
+        0.06825539469718933,
+        -0.34631338715553284,
+        0.9419608116149902
+      ],
+      "direction": [
+        -0.9901486039161682,
+        -1.8188734199596637e-16,
+        -0.14002101123332977
+      ],
+      "ortho_scale": 2.465331696490517,
+      "resolution": [
+        1040,
+        860
+      ],
+      "samples": 12
+    }
+  ],
+  "preservation": {
+    "exact_mesh_hashes": 81,
+    "exact_rigs": 2,
+    "exact_materials": 67,
+    "exact_visible_actor_states": 39,
+    "source_file_unchanged": true
+  },
+  "author_review": "Latest shield/seam first look accepted; complete turnaround requested for further inspection",
+  "limitations": "Static R15 scene only; heavy armor cloth simulation and deeper Hoplite-like team tint remain pending. Mace/steel/bay appearance only.",
+  "installed": false,
+  "framing_correction": "Horse crop raised through 1.86 m and landscape orthographic scale corrected; original eight full views and four rider views retained byte-identical."
+}
