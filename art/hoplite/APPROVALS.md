@@ -537,3 +537,22 @@ or selected forearm/cuirass crossings. Author acting review remains pending.
 Recipe and audit: `art/hoplite/actions/overhand_pacing_r4/`. Full-cycle previews:
 `art/hoplite/review/overhand_pacing_r4_2026-10-02/`. No sprite export or install;
 paired-pass runtime routing and additional overhead sound remain unimplemented.
+
+### Hoplite overhead still fast; stronger pacing adjustment R5 — 2026-10-03
+
+Author: "Ok, the overhead jab is a bit fast still." R4's speed is not approved;
+retain the approved R3 low/high double pokes and keep the overhead spatial path.
+R5 increases the drive from 125 to 200 ms (5 to 8 updates), leaving preparation
+at 5 and assigning the remaining 8 updates to the direct return. Contact13;
+overhead21 and full cycle132 / 3.3 seconds remain unchanged.
+
+R5 PENDING AUTHOR REVIEW, including the shortened recovery. Fresh saved-file
+checks preserve all 30 R4 actions and the source geometry/materials/fingers/rest/
+scales. Three aimed actions pass 129 half-tick pose and 66 integer-tick contact
+samples, with no sampled weapon/body/shield or selected forearm/cuirass crossings.
+Natural acting remains the author's visual judgment.
+
+Sources: `art/hoplite/actions/overhand_pacing_r5/`. Cycles game/side previews:
+`art/hoplite/review/overhand_pacing_r5_2026-10-03/`. No sprite export, runtime/audio
+edit, install or game launch. Additional overhead sound remains a proposed
+motif-update58 event for later implementation.
