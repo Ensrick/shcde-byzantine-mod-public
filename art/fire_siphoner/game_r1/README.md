@@ -49,3 +49,48 @@ effect can consume `attachments.json` plus the final displayed slot and firing
 phase. Native projectile phase 19 is an event reference, not a baked flame.
 
 Status: assembly in progress; no game launch or live QA performed in this pass.
+
+## Reproduce this assembly
+
+Use the repository's Python environment (Pillow/numpy) and headless Blender 4.4.
+The examples below use `py -3.13`; in a shell without the Windows launcher, use
+the configured Python executable instead. Run from the repository root and keep
+the model, adapters, render wrappers, camera and finishing inputs frozen.
+
+1. Run `py -3.13 -B art/fire_siphoner/game_r1/check_export_mapping.py`.
+2. Run `art/fire_siphoner/run_blender.ps1` with the final blend, script
+   `art/fire_siphoner/game_r1/render_game_sprites_gpu.py`, and `-ScriptArgs`
+   containing `--unit fire_siphoner_gpu_game --out
+   runtime/preview/out/fire_siphoner_gpu_game --blocks walk melee aim idle
+   death_arrow death_back death_forward private_ready private_rest
+   private_inspection private_run private_vertical private_cheer --resume`.
+   These thirteen banks use the original frozen module. Use one hidden worker.
+3. Run the same renderer/output with `--unit fire_siphoner_gpu_game_r2 --blocks
+   private_aim_low private_aim_high --resume`. Only these two corrected banks use
+   the revision module. Do not render them with the original adapter.
+4. Finish all complete banks with `py -3.13 -B
+   art/fire_siphoner/game_r1/finish_completed_banks.py --raw
+   runtime/preview/out/fire_siphoner_gpu_game/raw --out
+   runtime/preview/out/fire_siphoner_gpu_game/frames`. This checks the source
+   module separately for each bank and uses the unchanged native finisher.
+5. Pack exactly those finished banks:
+
+```powershell
+py -3.13 -B runtime/preview/tools/build_preview_assets.py --unit FireSiphoner --replace runtime/preview/out/fire_siphoner_gpu_game/frames --max-slot 3367 --out runtime/preview/out/identity_units --preserve-team-colour --team-mask-strength 0.76
+py -3.13 -B runtime/preview/tools/identity_coverage.py runtime/preview/out/identity_units/FireSiphoner/body_arab_grenadier
+./runtime/preview/tools/build_identity.ps1 -Unit fire_siphoner_gpu_game -AlsoUnits fire_siphoner_gpu_game_r2 -SourcesOnly -TeamColour -Blocks walk,melee,aim,idle,death_arrow,death_back,death_forward,private_ready,private_rest,private_inspection,private_run,private_vertical,private_cheer,private_aim_low,private_aim_high -Note '13 original GPU banks, 2 corrected aim banks; same approved art, camera and 64 samples. Flames separate. Composite third-party attribution in CREDITS.md; empty gear registry is not absence of assets.'
+py -3.13 -B art/fire_siphoner/game_r1/build_attachments.py --unit fire_siphoner_gpu_game --raw runtime/preview/out/fire_siphoner_gpu_game/raw --atlas runtime/preview/out/identity_units/FireSiphoner/body_arab_grenadier --out runtime/preview/out/identity_units/FireSiphoner/siphon_attachments.json
+```
+
+6. Build `runtime/units/ByzantineUnits.csproj` and its checks in Release. For the
+   first install, use `install_fire_siphoner_assembly.ps1` with that atlas and
+   attachment file: first `-DryRun`, then the same command without it while the
+   game is closed. It backs up the old runtime/Fire atlas, checks the inventory,
+   preserves other art/config/audio and runs the installed offline checks.
+7. Run the [author's live QA checklist](IN_GAME_QA.md). Later atlas-only revisions
+   can use `runtime/units/install_unit_art.ps1 -Unit FireSiphoner` on runtime 0.1.38
+   or newer. No script in this procedure launches or closes the game.
+
+`review_packed.py` produces diagnostic direction/action contact sheets from the
+exact packed crops and the native palette equation. They are offline predictions,
+not game screenshots, and never modify installed images or masks.

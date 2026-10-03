@@ -2,6 +2,20 @@
 
 > **Deployment/QA status:** see [CURRENT_STATUS.md](../../CURRENT_STATUS.md). This implementation guide contains historical status prose; the installed receipt and the author's live observations determine what is actually visible and accepted.
 
+Fire Siphoner combat planning: [stream, ground ignition and fuel research](../FIRE_SIPHONER_RESEARCH.md)
+(2026-10-01; proposed behavior and verification steps, not an installed feature).
+
+Fire Siphoner's accepted art now has a separate
+[first game assembly and QA guide](../../art/fire_siphoner/game_r1/README.md).
+Version 0.1.38 adds exact-identity private animation routing through slots
+1256–3367; the native carrier still ends at 1255. Flames remain a separate effect,
+with per-frame nozzle positions in `units/FireSiphoner/siphon_attachments.json`.
+Consult that assembly's receipt for installation status, rather than the historical
+status/version paragraphs below. Live author review is required.
+
+AI integration planning: [custom lords, castle AIVs, Garrison recruitment and Medium armor](../AI_LORDS_CASTLES_RESEARCH.md)
+(2026-10-02; source audit, proposed architecture and L-03 subtasks; not installed).
+
 A separate BepInEx plugin, GUID `ByzantineUnits`, for Claude's six units: Vanguard, Sentinel,
 Fire Siphoner, Varangian (three loadouts), Cataphract and Icon Bearer. It adds a native-size Map
 Editor troop tab with ten unit choices, including external Hoplite and Border Rider callbacks. It
@@ -47,7 +61,7 @@ from `spriteLoader.addGMFile` in the game's IL.
 |---|---|---|---|---|---|---|---|
 | Vanguard | `byzantine:vanguard` | Bedouin Skirmisher | 82 `CHIMP_TYPE_BEDOUIN_SKIRMISHER` | 404 `MAPPER_PEOPLE_BEDOUIN_SKIRMISHER` | 212 `body_skirmisher` | 0-2427, plus idle clips 2428-3195 | `Vanguard/` |
 | Sentinel | `byzantine:sentinel` | Archer | 22 `CHIMP_TYPE_ARCHER` | 270 `MAPPER_PEOPLE_ARCHERS` | 18 `body_archer` | 0-1751 | `Sentinel/` |
-| Fire Siphoner | `byzantine:fire_siphoner` | Arabian grenadier | 76 `CHIMP_TYPE_ARAB_GRENADIER` | 356 `MAPPER_PEOPLE_ARAB_GRENADIER` | 196 `body_arab_grenadier` | 0-1255 | `FireSiphoner/` |
+| Fire Siphoner | `byzantine:fire_siphoner` | Arabian grenadier | 76 `CHIMP_TYPE_ARAB_GRENADIER` | 356 `MAPPER_PEOPLE_ARAB_GRENADIER` | 196 `body_arab_grenadier` | 0-1255 native, 1256-3367 private art | `FireSiphoner/` |
 | Cataphract | `byzantine:cataphract` | Knight | 28 `CHIMP_TYPE_KNIGHT` | 276 `MAPPER_PEOPLE_KNIGHTS` | 44 `body_knight` | 0-1823 | `Cataphract/` |
 | Icon Bearer | `byzantine:icon_bearer` | Bedouin healer | 79 `CHIMP_TYPE_BEDOUIN_HEALER` | 401 `MAPPER_PEOPLE_BEDOUIN_HEALER` | 209 `body_bedouin_healer` | 0-1599 | `IconBearer/` |
 | Varangian, Danish axe | `byzantine:varangian` + `danish_axe` | Swordsman | 27 `CHIMP_TYPE_SWORDSMAN` | 275 `MAPPER_PEOPLE_SWORDSMEN` | 42 `body_swordsman` | 0-1087 | `Varangian/danish_axe/` |
