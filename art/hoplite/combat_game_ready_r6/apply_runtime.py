@@ -14,7 +14,22 @@ if 'HopliteCombatChecks.cs' not in code:
 program=SNAP/'checks/Program.cs';code=program.read_text()
 if 'HopliteCombatChecks.Check' not in code:
  code=code.replace('HopliteAttackChecks.Check(Report);','HopliteAttackChecks.Check(Report);\n        HopliteCombatChecks.Check(Report);')
- program.write_text(code)
+if 'bool privateCombat =' not in code:
+ old='                if (privateAttack) file = new CarrierFile("body_pikeman_attack", "GM_BODY_PIKEMAN", 40, HopliteAttackSequence.TotalSlots - 1);'
+ assert code.count(old)==1
+ code=code.replace(old,old+'\n                bool privateCombat = unit.Name == "Hoplite" && Path.GetFileName(fileDir) == "body_pikeman_combat";\n                if (privateCombat) file = new CarrierFile("body_pikeman_combat", "GM_BODY_PIKEMAN", 40, HopliteCombatSequence.TotalSlots - 1);')
+ code=code.replace('!privateRun && !privateAttack &&','!privateRun && !privateAttack && !privateCombat &&')
+ old='                    if (unit.Name == "Lord")'
+ assert code.count(old)==1
+ code=code.replace(old,'                    if (privateCombat) Report(HopliteCombatSequence.IsCompleteAtlas(frames),\n                        "Hoplite private combat atlas has exactly 2304 normal frames and no alternates");\n'+old)
+ old='            if (Directory.Exists(Path.Combine(root, expected[0], "body_pikeman_attack"))) names = names.Append("body_pikeman_attack").ToArray();'
+ assert code.count(old)==1
+ code=code.replace(old,old+'\n            if (Directory.Exists(Path.Combine(root, expected[0], "body_pikeman_combat"))) names = names.Append("body_pikeman_combat").ToArray();')
+ code=code.replace('name.EndsWith("attack") ? HopliteAttackSequence.TotalSlots - 1 : 95;',
+  'name.EndsWith("attack") ? HopliteAttackSequence.TotalSlots - 1 : name.EndsWith("combat") ? HopliteCombatSequence.TotalSlots - 1 : 95;')
+ code=code.replace(': name.EndsWith("attack") ? HopliteAttackSequence.IsCompleteAtlas(frames)',
+  ': name.EndsWith("combat") ? HopliteCombatSequence.IsCompleteAtlas(frames)\n                        : name.EndsWith("attack") ? HopliteAttackSequence.IsCompleteAtlas(frames)')
+program.write_text(code)
 protected={n:h for n,h in baseline['sources'].items() if n not in baseline['changed_existing_sources']}
 assert all(sha(SNAP/'src'/n)==h for n,h in protected.items())
 proof={'baseline_dll_sha256':baseline['baseline_dll_sha256'],'changed_existing_sources':baseline['changed_existing_sources'],'added_sources':['HopliteCombatSequence.cs','HopliteCombatRuntime.cs'],'protected_source_files_identical':len(protected),'candidate_sources':{p.name:sha(p) for p in sorted((SNAP/'src').glob('*.cs'))},'snapshot':str(SNAP.parent.parent)}
