@@ -1,0 +1,2561 @@
+{
+  "candidate_fit_sha256": "5c1718166b8e1a1d90199f3fc51c0da1bbace7e8be2e1d249d183ab65971a9f2",
+  "render_receipt_sha256": "dd0f43f008ead6e5114fb37fbd6edeb688325edabbc6f0984e58894cd8cebb3c",
+  "script_sha256": "619aeb7aaa04a3080ae5705e7d88bfdaf0170836132bde6acf7d2f0bf8f3f64a",
+  "samples": [
+    {
+      "phase": 1.0,
+      "physical_wrist": {
+        "bend_deg": 28.361146462352977,
+        "twist_deg": 45.48843129709986
+      },
+      "anatomy": {
+        "elbow_flex_deg": 55.90587016793058,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -6.010848451712064,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 50.864236486610025,
+        "wrist_local_swing_deg": 99.38798823563397,
+        "upper_basis_wxyz": [
+          0.8058714270591736,
+          -0.23307158052921295,
+          -0.4445994794368744,
+          0.3139749765396118
+        ],
+        "lower_basis_wxyz": [
+          0.9986246228218079,
+          -0.03816349431872368,
+          -2.108270678036206e-07,
+          0.03595134988427162
+        ],
+        "hand_basis_wxyz": [
+          0.5841845870018005,
+          -0.21789692342281342,
+          0.27779266238212585,
+          0.7308081388473511
+        ]
+      },
+      "connection_gap_m": 3.2098083538618706e-07,
+      "original_fist_error_m": 8.028000593185425e-07,
+      "shortest_step_deg": {}
+    },
+    {
+      "phase": 1.5,
+      "physical_wrist": {
+        "bend_deg": 28.059921459577076,
+        "twist_deg": 46.76325285634076
+      },
+      "anatomy": {
+        "elbow_flex_deg": 55.905730149052594,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -6.010959860882679,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 50.51143500629317,
+        "wrist_local_swing_deg": 98.20493116949606,
+        "upper_basis_wxyz": [
+          0.7987567782402039,
+          -0.23159058392047882,
+          -0.46015211939811707,
+          0.31082722544670105
+        ],
+        "lower_basis_wxyz": [
+          0.9986245632171631,
+          -0.03816420957446098,
+          -1.995192491222042e-07,
+          0.03595201298594475
+        ],
+        "hand_basis_wxyz": [
+          0.5921263694763184,
+          -0.22922927141189575,
+          0.27933716773986816,
+          0.7202854156494141
+        ]
+      },
+      "connection_gap_m": 3.488272401904948e-07,
+      "original_fist_error_m": 8.530914783477783e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 1.7017569996343094,
+        "lowerarm_l": 1.7008368450870617,
+        "hand_l": 2.675288621471968
+      }
+    },
+    {
+      "phase": 2.0,
+      "physical_wrist": {
+        "bend_deg": 27.812878639939594,
+        "twist_deg": 48.039479294492224
+      },
+      "anatomy": {
+        "elbow_flex_deg": 55.905668677350064,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -6.011070630605815,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 50.16688884516938,
+        "wrist_local_swing_deg": 97.04079372735909,
+        "upper_basis_wxyz": [
+          0.7913987636566162,
+          -0.23003903031349182,
+          -0.47556453943252563,
+          0.3075847625732422
+        ],
+        "lower_basis_wxyz": [
+          0.9986245036125183,
+          -0.03816491737961769,
+          -1.7906022264924104e-07,
+          0.03595266491174698
+        ],
+        "hand_basis_wxyz": [
+          0.5998877286911011,
+          -0.2404918521642685,
+          0.280796617269516,
+          0.7095432877540588
+        ]
+      },
+      "connection_gap_m": 3.6863436927953305e-07,
+      "original_fist_error_m": 8.083879947662354e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 1.7008368450870617,
+        "lowerarm_l": 1.7003765543700264,
+        "hand_l": 2.675288621471968
+      }
+    },
+    {
+      "phase": 2.5,
+      "physical_wrist": {
+        "bend_deg": 27.393235232428594,
+        "twist_deg": 53.155188273971994
+      },
+      "anatomy": {
+        "elbow_flex_deg": 55.90568575282299,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -6.011026721744429,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 48.861732730046754,
+        "wrist_local_swing_deg": 92.58942284147838,
+        "upper_basis_wxyz": [
+          0.7595788240432739,
+          -0.2231380194425583,
+          -0.5357201099395752,
+          0.2936892807483673
+        ],
+        "lower_basis_wxyz": [
+          0.9986245036125183,
+          -0.03816462680697441,
+          -1.735228778443343e-07,
+          0.03595241904258728
+        ],
+        "hand_basis_wxyz": [
+          0.6290823221206665,
+          -0.28477761149406433,
+          0.2857731282711029,
+          0.6644479036331177
+        ]
+      },
+      "connection_gap_m": 3.538829710196828e-07,
+      "original_fist_error_m": 7.748603820800781e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 5.121263886844513,
+        "lowerarm_l": 5.121111061361834,
+        "hand_l": 4.968869132970012
+      }
+    },
+    {
+      "phase": 3.0,
+      "physical_wrist": {
+        "bend_deg": 27.90442878802715,
+        "twist_deg": 58.27961807425549
+      },
+      "anatomy": {
+        "elbow_flex_deg": 55.905730149052594,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -6.010981602163838,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 47.65481515246893,
+        "wrist_local_swing_deg": 88.50667043491408,
+        "upper_basis_wxyz": [
+          0.7240583896636963,
+          -0.21514977514743805,
+          -0.5932656526565552,
+          0.2783629894256592
+        ],
+        "lower_basis_wxyz": [
+          0.9986245632171631,
+          -0.038164325058460236,
+          -1.5860119617627788e-07,
+          0.035952165722846985
+        ],
+        "hand_basis_wxyz": [
+          0.655211865901947,
+          -0.3276759386062622,
+          0.28935733437538147,
+          0.6161154508590698
+        ]
+      },
+      "connection_gap_m": 3.6863436927953305e-07,
+      "original_fist_error_m": 1.0728836059570312e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 5.118358495126319,
+        "lowerarm_l": 5.118511320608998,
+        "hand_l": 4.968869132970012
+      }
+    },
+    {
+      "phase": 3.5,
+      "physical_wrist": {
+        "bend_deg": 27.507707495370717,
+        "twist_deg": 62.60489085358922
+      },
+      "anatomy": {
+        "elbow_flex_deg": 56.57861306532557,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -5.338120508335862,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 53.946230966229734,
+        "wrist_local_swing_deg": 89.76458637435533,
+        "upper_basis_wxyz": [
+          0.7096232175827026,
+          -0.2201043665409088,
+          -0.614503800868988,
+          0.26528117060661316
+        ],
+        "lower_basis_wxyz": [
+          0.9989151358604431,
+          -0.03389560803771019,
+          -1.3617903960039257e-07,
+          0.03193075582385063
+        ],
+        "hand_basis_wxyz": [
+          0.6314806342124939,
+          -0.33985766768455505,
+          0.3213823139667511,
+          0.618419349193573
+        ]
+      },
+      "connection_gap_m": 4.2252084251516537e-07,
+      "original_fist_error_m": 8.344650268554688e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 2.8010703970191613,
+        "lowerarm_l": 2.8072115908566486,
+        "hand_l": 2.5763196072853063
+      }
+    },
+    {
+      "phase": 4.0,
+      "physical_wrist": {
+        "bend_deg": 27.5694592356568,
+        "twist_deg": 66.9377499943066
+      },
+      "anatomy": {
+        "elbow_flex_deg": 57.25146524574728,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -4.665259428016697,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 60.36738685888221,
+        "wrist_local_swing_deg": 90.85667215093784,
+        "upper_basis_wxyz": [
+          0.6945812702178955,
+          -0.22487054765224457,
+          -0.635216474533081,
+          0.2519724667072296
+        ],
+        "lower_basis_wxyz": [
+          0.9991713762283325,
+          -0.029625728726387024,
+          -1.3614412353035732e-07,
+          0.027908243238925934
+        ],
+        "hand_basis_wxyz": [
+          0.6066492199897766,
+          -0.35144713521003723,
+          0.3528471887111664,
+          0.6196455359458923
+        ]
+      },
+      "connection_gap_m": 3.4240261593687705e-07,
+      "original_fist_error_m": 7.636845111846924e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 2.8010703970191613,
+        "lowerarm_l": 2.7766518304061307,
+        "hand_l": 2.558637314741201
+      }
+    },
+    {
+      "phase": 4.5,
+      "physical_wrist": {
+        "bend_deg": 27.569495094149943,
+        "twist_deg": 66.93777858989124
+      },
+      "anatomy": {
+        "elbow_flex_deg": 57.2514379249906,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -4.665267958678584,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 60.36738685888221,
+        "wrist_local_swing_deg": 90.85666532074868,
+        "upper_basis_wxyz": [
+          0.6945812106132507,
+          -0.224870502948761,
+          -0.6352165937423706,
+          0.2519724369049072
+        ],
+        "lower_basis_wxyz": [
+          0.9991713762283325,
+          -0.029625780880451202,
+          -1.1563803070657741e-07,
+          0.02790829911828041
+        ],
+        "hand_basis_wxyz": [
+          0.6066492795944214,
+          -0.35144710540771484,
+          0.3528471887111664,
+          0.6196454763412476
+        ]
+      },
+      "connection_gap_m": 4.172325134277344e-07,
+      "original_fist_error_m": 9.424984455108643e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 1.1288120239147847,
+        "lowerarm_l": 1.1288120239147847,
+        "hand_l": 1.1295051813938353
+      }
+    },
+    {
+      "phase": 5.0,
+      "physical_wrist": {
+        "bend_deg": 27.569488263960775,
+        "twist_deg": 66.93779572984006
+      },
+      "anatomy": {
+        "elbow_flex_deg": 57.25146524574728,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -4.665277342406625,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 60.36738685888221,
+        "wrist_local_swing_deg": 90.85666532074868,
+        "upper_basis_wxyz": [
+          0.6945812106132507,
+          -0.2248704880475998,
+          -0.6352166533470154,
+          0.25197240710258484
+        ],
+        "lower_basis_wxyz": [
+          0.9991713762283325,
+          -0.029625846073031425,
+          -1.1083191253646874e-07,
+          0.02790834940969944
+        ],
+        "hand_basis_wxyz": [
+          0.6066492795944214,
+          -0.35144710540771484,
+          0.3528471887111664,
+          0.6196454763412476
+        ]
+      },
+      "connection_gap_m": 3.998401124775034e-07,
+      "original_fist_error_m": 9.98377799987793e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 1.1295051813938353,
+        "lowerarm_l": 1.1288120239147847,
+        "hand_l": 1.1288120239147847
+      }
+    },
+    {
+      "phase": 5.5,
+      "physical_wrist": {
+        "bend_deg": 27.569503631886406,
+        "twist_deg": 66.9379002509829
+      },
+      "anatomy": {
+        "elbow_flex_deg": 57.25143109480143,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -4.665268171945144,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 60.36736571242585,
+        "wrist_local_swing_deg": 90.85666532074868,
+        "upper_basis_wxyz": [
+          0.6945810914039612,
+          -0.22487042844295502,
+          -0.6352167725563049,
+          0.25197237730026245
+        ],
+        "lower_basis_wxyz": [
+          0.9991713762283325,
+          -0.029625780880451202,
+          -1.1557977330767244e-07,
+          0.027908306568861008
+        ],
+        "hand_basis_wxyz": [
+          0.6066492795944214,
+          -0.3514472544193268,
+          0.35284706950187683,
+          0.6196454763412476
+        ]
+      },
+      "connection_gap_m": 3.6863436927953305e-07,
+      "original_fist_error_m": 1.1771917343139648e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 1.1288120239147847,
+        "lowerarm_l": 1.128118439548911,
+        "hand_l": 1.1288120239147847
+      }
+    },
+    {
+      "phase": 6.0,
+      "physical_wrist": {
+        "bend_deg": 27.5694592356568,
+        "twist_deg": 66.93788948966802
+      },
+      "anatomy": {
+        "elbow_flex_deg": 57.25147890612562,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -4.665256590823958,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 60.367341131928725,
+        "wrist_local_swing_deg": 90.85667215093784,
+        "upper_basis_wxyz": [
+          0.6945810914039612,
+          -0.22487035393714905,
+          -0.6352168321609497,
+          0.25197237730026245
+        ],
+        "lower_basis_wxyz": [
+          0.9991714358329773,
+          -0.029625698924064636,
+          -7.916980848676758e-08,
+          0.027908246964216232
+        ],
+        "hand_basis_wxyz": [
+          0.6066493391990662,
+          -0.3514474034309387,
+          0.3528469204902649,
+          0.6196454167366028
+        ]
+      },
+      "connection_gap_m": 3.7814907850174666e-07,
+      "original_fist_error_m": 8.717179298400879e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 1.1288120239147847,
+        "lowerarm_l": 1.1288120239147847,
+        "hand_l": 1.1288120239147847
+      }
+    },
+    {
+      "phase": 6.5,
+      "physical_wrist": {
+        "bend_deg": 26.632212140011188,
+        "twist_deg": 62.07892985291535
+      },
+      "anatomy": {
+        "elbow_flex_deg": 58.754571316013646,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -3.1621629250372507,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 55.86695518140971,
+        "wrist_local_swing_deg": 92.15316499881132,
+        "upper_basis_wxyz": [
+          0.702063798904419,
+          -0.21285216510295868,
+          -0.6200624108314514,
+          0.2780701816082001
+        ],
+        "lower_basis_wxyz": [
+          0.9996193051338196,
+          -0.020083794370293617,
+          -1.0431874386540585e-07,
+          0.018919166177511215
+        ],
+        "hand_basis_wxyz": [
+          0.6128751635551453,
+          -0.333770751953125,
+          0.32495933771133423,
+          0.6382653117179871
+        ]
+      },
+      "connection_gap_m": 3.2098083538618706e-07,
+      "original_fist_error_m": 6.631016731262207e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 4.464959974121274,
+        "lowerarm_l": 5.1350045199072865,
+        "hand_l": 3.100814742849052
+      }
+    },
+    {
+      "phase": 7.0,
+      "physical_wrist": {
+        "bend_deg": 25.679264147011008,
+        "twist_deg": 57.288326228010426
+      },
+      "anatomy": {
+        "elbow_flex_deg": 60.25763640514499,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -1.6590663190252144,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 51.26058686549976,
+        "wrist_local_swing_deg": 93.42443395807994,
+        "upper_basis_wxyz": [
+          0.7087665796279907,
+          -0.2005973607301712,
+          -0.6042189002037048,
+          0.30385899543762207
+        ],
+        "lower_basis_wxyz": [
+          0.9998952150344849,
+          -0.010538417845964432,
+          -1.248102989848121e-07,
+          0.009926815517246723
+        ],
+        "hand_basis_wxyz": [
+          0.6181966066360474,
+          -0.3156015872955322,
+          0.29659217596054077,
+          0.6559433937072754
+        ]
+      },
+      "connection_gap_m": 3.4240261593687705e-07,
+      "original_fist_error_m": 8.270144462585449e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 4.464959974121274,
+        "lowerarm_l": 5.175706044058216,
+        "hand_l": 3.2448948086261202
+      }
+    },
+    {
+      "phase": 7.5,
+      "physical_wrist": {
+        "bend_deg": 23.254719453933024,
+        "twist_deg": 45.65075362274737
+      },
+      "anatomy": {
+        "elbow_flex_deg": 64.0153810902434,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 2.0986763248387206,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 39.266714033036294,
+        "wrist_local_swing_deg": 96.44671753372972,
+        "upper_basis_wxyz": [
+          0.7220637202262878,
+          -0.16901560127735138,
+          -0.5617128610610962,
+          0.36679205298423767
+        ],
+        "lower_basis_wxyz": [
+          0.9998323321342468,
+          0.013329369947314262,
+          -1.6278319492357696e-07,
+          -0.01255815289914608
+        ],
+        "hand_basis_wxyz": [
+          0.627495288848877,
+          -0.2682015895843506,
+          0.22385273873806,
+          0.6958502531051636
+        ]
+      },
+      "connection_gap_m": 3.0538293021796936e-07,
+      "original_fist_error_m": 8.121132850646973e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 10.478656804806477,
+        "lowerarm_l": 12.352569576244603,
+        "hand_l": 7.312253903719579
+      }
+    },
+    {
+      "phase": 8.0,
+      "physical_wrist": {
+        "bend_deg": 20.832829996894883,
+        "twist_deg": 34.52449751623096
+      },
+      "anatomy": {
+        "elbow_flex_deg": 67.77311211496347,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 5.856416301600461,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 26.58030770827466,
+        "wrist_local_swing_deg": 99.1616016155939,
+        "upper_basis_wxyz": [
+          0.7303485870361328,
+          -0.13626067340373993,
+          -0.5153077244758606,
+          0.4271790683269501
+        ],
+        "lower_basis_wxyz": [
+          0.9986943602561951,
+          0.03718280419707298,
+          -1.8359384057475836e-07,
+          -0.03502960875630379
+        ],
+        "hand_basis_wxyz": [
+          0.6310104727745056,
+          -0.21832960844039917,
+          0.1490500569343567,
+          0.729343593120575
+        ]
+      },
+      "connection_gap_m": 3.2782554626464844e-07,
+      "original_fist_error_m": 9.611248970031738e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 10.478731936887346,
+        "lowerarm_l": 12.531136334358123,
+        "hand_l": 7.966693374315145
+      }
+    },
+    {
+      "phase": 8.5,
+      "physical_wrist": {
+        "bend_deg": 17.85926445304752,
+        "twist_deg": 20.762455975380874
+      },
+      "anatomy": {
+        "elbow_flex_deg": 72.65818635276165,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 10.741481185034274,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 9.094537699974438,
+        "wrist_local_swing_deg": 102.06687722057218,
+        "upper_basis_wxyz": [
+          0.7335353493690491,
+          -0.09229998290538788,
+          -0.4496847093105316,
+          0.5011888742446899
+        ],
+        "lower_basis_wxyz": [
+          0.9956098794937134,
+          0.06812869012355804,
+          -2.125762819105148e-07,
+          -0.0641825944185257
+        ],
+        "hand_basis_wxyz": [
+          0.6268872618675232,
+          -0.1505587249994278,
+          0.04985751584172249,
+          0.7627966403961182
+        ]
+      },
+      "connection_gap_m": 3.488272401904948e-07,
+      "original_fist_error_m": 7.618218660354614e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 12.642977266922498,
+        "lowerarm_l": 15.010232268160792,
+        "hand_l": 7.922225427723777
+      }
+    },
+    {
+      "phase": 9.0,
+      "physical_wrist": {
+        "bend_deg": 15.387815143391768,
+        "twist_deg": 7.595941854333836
+      },
+      "anatomy": {
+        "elbow_flex_deg": 77.54323326980314,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 15.626541258624286,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -9.346717642067148,
+        "wrist_local_swing_deg": 104.08900253567865,
+        "upper_basis_wxyz": [
+          0.7281202673912048,
+          -0.0472569577395916,
+          -0.378788560628891,
+          0.5693215131759644
+        ],
+        "lower_basis_wxyz": [
+          0.9907163977622986,
+          0.09895076602697372,
+          -2.373625278551117e-07,
+          -0.09321893006563187
+        ],
+        "hand_basis_wxyz": [
+          0.6130044460296631,
+          -0.08044393360614777,
+          -0.05011118948459625,
+          0.7843744158744812
+        ]
+      },
+      "connection_gap_m": 3.538829710196828e-07,
+      "original_fist_error_m": 9.015202522277832e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 12.642852615970146,
+        "lowerarm_l": 15.106249132594453,
+        "hand_l": 8.578691984326628
+      }
+    },
+    {
+      "phase": 9.5,
+      "physical_wrist": {
+        "bend_deg": 13.862193354526454,
+        "twist_deg": -5.263268575577768
+      },
+      "anatomy": {
+        "elbow_flex_deg": 82.42829384722299,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 20.511606257105967,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -28.420735390185087,
+        "wrist_local_swing_deg": 105.08275407878048,
+        "upper_basis_wxyz": [
+          0.7141669392585754,
+          -0.0016597557114437222,
+          -0.3034503757953644,
+          0.6307778358459473
+        ],
+        "lower_basis_wxyz": [
+          0.9840227365493774,
+          0.12959305942058563,
+          -2.848796896159911e-07,
+          -0.12208589911460876
+        ],
+        "hand_basis_wxyz": [
+          0.5895783305168152,
+          -0.009076797403395176,
+          -0.1492997705936432,
+          0.7937409281730652
+        ]
+      },
+      "connection_gap_m": 3.7814907850174666e-07,
+      "original_fist_error_m": 1.1436641216278076e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 12.679832967683886,
+        "lowerarm_l": 15.319101732794145,
+        "hand_l": 9.390718660597457
+      }
+    },
+    {
+      "phase": 10.0,
+      "physical_wrist": {
+        "bend_deg": 13.696372583177823,
+        "twist_deg": -18.12804280729784
+      },
+      "anatomy": {
+        "elbow_flex_deg": 87.31332027369697,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 25.396667455943515,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -47.68769790681972,
+        "wrist_local_swing_deg": 104.97321150487181,
+        "upper_basis_wxyz": [
+          0.6918389797210693,
+          0.043956853449344635,
+          -0.22455379366874695,
+          0.6848374009132385
+        ],
+        "lower_basis_wxyz": [
+          0.9755409955978394,
+          0.15999984741210938,
+          -3.0358597769009066e-07,
+          -0.15073102712631226
+        ],
+        "hand_basis_wxyz": [
+          0.5569735765457153,
+          0.06243167817592621,
+          -0.2461639642715454,
+          0.7907503247261047
+        ]
+      },
+      "connection_gap_m": 3.2236140449023154e-07,
+      "original_fist_error_m": 1.0691583156585693e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 12.67977064220771,
+        "lowerarm_l": 15.351352178507653,
+        "hand_l": 9.76910516420064
+      }
+    },
+    {
+      "phase": 10.5,
+      "physical_wrist": {
+        "bend_deg": 14.545500847020161,
+        "twist_deg": -28.217135096070333
+      },
+      "anatomy": {
+        "elbow_flex_deg": 91.07111277011957,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 29.154409165659843,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -62.337928429741794,
+        "wrist_local_swing_deg": 104.14038604880466,
+        "upper_basis_wxyz": [
+          0.6691257357597351,
+          0.07872367650270462,
+          -0.1620226800441742,
+          0.7209868431091309
+        ],
+        "lower_basis_wxyz": [
+          0.9678094387054443,
+          0.18319474160671234,
+          -3.425786587740731e-07,
+          -0.17258210480213165
+        ],
+        "hand_basis_wxyz": [
+          0.5259610414505005,
+          0.11683467775583267,
+          -0.3181440830230713,
+          0.7800635099411011
+        ]
+      },
+      "connection_gap_m": 3.47551816394645e-07,
+      "original_fist_error_m": 1.0188668966293335e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 10.679585602262618,
+        "lowerarm_l": 13.383628466366694,
+        "hand_l": 9.650064358477426
+      }
+    },
+    {
+      "phase": 11.0,
+      "physical_wrist": {
+        "bend_deg": 16.082768108420346,
+        "twist_deg": -38.6050917423737
+      },
+      "anatomy": {
+        "elbow_flex_deg": 94.82883013446128,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 32.91214771207373,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -76.61923747372637,
+        "wrist_local_swing_deg": 102.69534341667257,
+        "upper_basis_wxyz": [
+          0.6417677402496338,
+          0.11294403672218323,
+          -0.098366878926754,
+          0.7521315217018127
+        ],
+        "lower_basis_wxyz": [
+          0.9590373039245605,
+          0.20619262754917145,
+          -3.6124976077189785e-07,
+          -0.1942475587129593
+        ],
+        "hand_basis_wxyz": [
+          0.4901008903980255,
+          0.17016084492206573,
+          -0.3871919810771942,
+          0.7621868848800659
+        ]
+      },
+      "connection_gap_m": 2.980232238769531e-07,
+      "original_fist_error_m": 9.611248970031738e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 10.678925635234066,
+        "lowerarm_l": 13.339771821706043,
+        "hand_l": 9.381452655214689
+      }
+    },
+    {
+      "phase": 11.5,
+      "physical_wrist": {
+        "bend_deg": 16.841410879912004,
+        "twist_deg": -42.86441784885156
+      },
+      "anatomy": {
+        "elbow_flex_deg": 96.33192937453849,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 34.41524899072593,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -82.19151582738792,
+        "wrist_local_swing_deg": 101.95916513736108,
+        "upper_basis_wxyz": [
+          0.6295654773712158,
+          0.12642580270767212,
+          -0.07268837839365005,
+          0.7631384134292603
+        ],
+        "lower_basis_wxyz": [
+          0.9552391171455383,
+          0.21533112227916718,
+          -3.685359217797668e-07,
+          -0.2028566151857376
+        ],
+        "hand_basis_wxyz": [
+          0.4744721055030823,
+          0.1910792738199234,
+          -0.41384652256965637,
+          0.7530577778816223
+        ]
+      },
+      "connection_gap_m": 3.816559456248789e-07,
+      "original_fist_error_m": 8.977949619293213e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 4.601223955610321,
+        "lowerarm_l": 5.743616209864089,
+        "hand_l": 4.064220395798754
+      }
+    },
+    {
+      "phase": 12.0,
+      "physical_wrist": {
+        "bend_deg": 17.66132386335326,
+        "twist_deg": -47.18955023335375
+      },
+      "anatomy": {
+        "elbow_flex_deg": 97.83500129385901,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 35.91833719212059,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -87.67121273135666,
+        "wrist_local_swing_deg": 101.13975417282383,
+        "upper_basis_wxyz": [
+          0.6166636347770691,
+          0.1397670954465866,
+          -0.046929147094488144,
+          0.7732973098754883
+        ],
+        "lower_basis_wxyz": [
+          0.9512766003608704,
+          0.22443248331546783,
+          -3.876934897562023e-07,
+          -0.21143068373203278
+        ],
+        "hand_basis_wxyz": [
+          0.45814308524131775,
+          0.2117157280445099,
+          -0.4398902952671051,
+          0.7428175210952759
+        ]
+      },
+      "connection_gap_m": 3.911377414586153e-07,
+      "original_fist_error_m": 9.94652509689331e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 4.601054054654717,
+        "lowerarm_l": 5.725319413738094,
+        "hand_l": 3.968912789894043
+      }
+    },
+    {
+      "phase": 12.5,
+      "physical_wrist": {
+        "bend_deg": 17.7777273622832,
+        "twist_deg": -45.57486473300746
+      },
+      "anatomy": {
+        "elbow_flex_deg": 97.16142169829068,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 35.24470720868075,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -87.72638370940125,
+        "wrist_local_swing_deg": 101.51905506800215,
+        "upper_basis_wxyz": [
+          0.6266265511512756,
+          0.13638083636760712,
+          -0.07780560106039047,
+          0.7633385062217712
+        ],
+        "lower_basis_wxyz": [
+          0.953072726726532,
+          0.2203582525253296,
+          -3.8500849086631206e-07,
+          -0.20759248733520508
+        ],
+        "hand_basis_wxyz": [
+          0.4560854136943817,
+          0.19460135698318481,
+          -0.4383368194103241,
+          0.7496513724327087
+        ]
+      },
+      "connection_gap_m": 4.854647896596179e-07,
+      "original_fist_error_m": 6.295740604400635e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 4.21828598469897,
+        "lowerarm_l": 4.230887256830821,
+        "hand_l": 2.838269741673166
+      }
+    },
+    {
+      "phase": 13.0,
+      "physical_wrist": {
+        "bend_deg": 17.97810120686928,
+        "twist_deg": -43.9636232233378
+      },
+      "anatomy": {
+        "elbow_flex_deg": 96.48772598950647,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 34.5710714492576,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -87.78200327508384,
+        "wrist_local_swing_deg": 101.9296177390116,
+        "upper_basis_wxyz": [
+          0.6358606219291687,
+          0.13283589482307434,
+          -0.10859155654907227,
+          0.7524917721748352
+        ],
+        "lower_basis_wxyz": [
+          0.9548359513282776,
+          0.2162764072418213,
+          -4.0185426541938796e-07,
+          -0.20374710857868195
+        ],
+        "hand_basis_wxyz": [
+          0.45386993885040283,
+          0.17741964757442474,
+          -0.43663153052330017,
+          0.7562257051467896
+        ]
+      },
+      "connection_gap_m": 3.7814907850174666e-07,
+      "original_fist_error_m": 1.123175024986267e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 4.21828598469897,
+        "lowerarm_l": 4.228296053814447,
+        "hand_l": 2.789869953997398
+      }
+    },
+    {
+      "phase": 13.5,
+      "physical_wrist": {
+        "bend_deg": 19.143994007622947,
+        "twist_deg": -46.353212726036894
+      },
+      "anatomy": {
+        "elbow_flex_deg": 90.13113530635324,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 28.21439487674769,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -94.751731202165,
+        "wrist_local_swing_deg": 102.61111352382797,
+        "upper_basis_wxyz": [
+          0.6235896944999695,
+          0.17800965905189514,
+          -0.12626071274280548,
+          0.750670850276947
+        ],
+        "lower_basis_wxyz": [
+          0.969841480255127,
+          0.17740994691848755,
+          -3.7643104633389157e-07,
+          -0.1671324521303177
+        ],
+        "hand_basis_wxyz": [
+          0.42335426807403564,
+          0.17046283185482025,
+          -0.4600052535533905,
+          0.7616487145423889
+        ]
+      },
+      "connection_gap_m": 5.234563132912245e-07,
+      "original_fist_error_m": 1.0095536708831787e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 7.113106704492081,
+        "lowerarm_l": 7.148801273094567,
+        "hand_l": 7.895881388095038
+      }
+    },
+    {
+      "phase": 14.0,
+      "physical_wrist": {
+        "bend_deg": 21.081959439323807,
+        "twist_deg": -48.885311001479806
+      },
+      "anatomy": {
+        "elbow_flex_deg": 83.77439435903827,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 21.857713197012572,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -101.80996370025852,
+        "wrist_local_swing_deg": 103.08880329400033,
+        "upper_basis_wxyz": [
+          0.6097556352615356,
+          0.22273722290992737,
+          -0.1436133235692978,
+          0.7469682097434998
+        ],
+        "lower_basis_wxyz": [
+          0.9818634390830994,
+          0.13799767196178436,
+          -3.357780542501132e-07,
+          -0.13000361621379852
+        ],
+        "hand_basis_wxyz": [
+          0.39218032360076904,
+          0.16324099898338318,
+          -0.4826635420322418,
+          0.7658870220184326
+        ]
+      },
+      "connection_gap_m": 2.9351883535969567e-07,
+      "original_fist_error_m": 1.7825514078140259e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 7.112005763375239,
+        "lowerarm_l": 7.237430661538299,
+        "hand_l": 8.072864396094761
+      }
+    },
+    {
+      "phase": 14.5,
+      "physical_wrist": {
+        "bend_deg": 15.936144437507682,
+        "twist_deg": -49.914842429726896
+      },
+      "anatomy": {
+        "elbow_flex_deg": 80.11910934167922,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 18.202396443675724,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -99.78164692688283,
+        "wrist_local_swing_deg": 107.20853434473106,
+        "upper_basis_wxyz": [
+          0.6118332147598267,
+          0.20943810045719147,
+          -0.14405862987041473,
+          0.7490279674530029
+        ],
+        "lower_basis_wxyz": [
+          0.9874105453491211,
+          0.11513411998748779,
+          -2.9333421025512507e-07,
+          -0.10846472531557083
+        ],
+        "hand_basis_wxyz": [
+          0.3822692036628723,
+          0.19561269879341125,
+          -0.45381176471710205,
+          0.7808078527450562
+        ]
+      },
+      "connection_gap_m": 5.127385417844431e-07,
+      "original_fist_error_m": 1.0132789611816406e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 2.378205914984267,
+        "lowerarm_l": 2.5457560048533803,
+        "hand_l": 6.2635075844838335
+      }
+    },
+    {
+      "phase": 15.0,
+      "physical_wrist": {
+        "bend_deg": 10.860221907694653,
+        "twist_deg": -50.95220167669324
+      },
+      "anatomy": {
+        "elbow_flex_deg": 76.46376285261765,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 14.547084234696143,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -97.54388696882351,
+        "wrist_local_swing_deg": 111.37466970068287,
+        "upper_basis_wxyz": [
+          0.6137974262237549,
+          0.19610010087490082,
+          -0.14447711408138275,
+          0.7509486675262451
+        ],
+        "lower_basis_wxyz": [
+          0.9919530153274536,
+          0.09215345233678818,
+          -2.7086622367278324e-07,
+          -0.0868154987692833
+        ],
+        "hand_basis_wxyz": [
+          0.371516615152359,
+          0.2275538295507431,
+          -0.42396095395088196,
+          0.7940099239349365
+        ]
+      },
+      "connection_gap_m": 2.996022889447674e-07,
+      "original_fist_error_m": 1.239590346813202e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 2.379850923357182,
+        "lowerarm_l": 2.502339907394194,
+        "hand_l": 6.114460903963108
+      }
+    },
+    {
+      "phase": 15.5,
+      "physical_wrist": {
+        "bend_deg": 7.048318091346278,
+        "twist_deg": -49.69276093527362
+      },
+      "anatomy": {
+        "elbow_flex_deg": 77.61703346378513,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 15.700364288495194,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -94.18859226827998,
+        "wrist_local_swing_deg": 115.8252414544307,
+        "upper_basis_wxyz": [
+          0.621630847454071,
+          0.16644787788391113,
+          -0.15517030656337738,
+          0.749528169631958
+        ],
+        "lower_basis_wxyz": [
+          0.9906286001205444,
+          0.09941527992486954,
+          -2.6840797318072873e-07,
+          -0.09365657716989517
+        ],
+        "hand_basis_wxyz": [
+          0.36164578795433044,
+          0.2378937155008316,
+          -0.3890995383262634,
+          0.8131546378135681
+        ]
+      },
+      "connection_gap_m": 2.893282151065409e-07,
+      "original_fist_error_m": 1.1939555406570435e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 3.4610803276973674,
+        "lowerarm_l": 3.4454389810546266,
+        "hand_l": 2.820841660232232
+      }
+    },
+    {
+      "phase": 16.0,
+      "physical_wrist": {
+        "bend_deg": 5.084806471489101,
+        "twist_deg": -48.40699204660829
+      },
+      "anatomy": {
+        "elbow_flex_deg": 78.77033822589846,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 16.853645451325576,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -90.39256142836852,
+        "wrist_local_swing_deg": 120.22727105374723,
+        "upper_basis_wxyz": [
+          0.6288071274757385,
+          0.1366197019815445,
+          -0.16569942235946655,
+          0.7473154664039612
+        ],
+        "lower_basis_wxyz": [
+          0.9892038702964783,
+          0.10666704177856445,
+          -2.8244610916772217e-07,
+          -0.10048816353082657
+        ],
+        "hand_basis_wxyz": [
+          0.35112905502319336,
+          0.24780866503715515,
+          -0.35354310274124146,
+          0.830846905708313
+        ]
+      },
+      "connection_gap_m": 5.077339719951397e-07,
+      "original_fist_error_m": 1.3504177331924438e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 3.461532614286469,
+        "lowerarm_l": 3.4556477659862685,
+        "hand_l": 2.8060959221444097
+      }
+    },
+    {
+      "phase": 16.5,
+      "physical_wrist": {
+        "bend_deg": 5.129232583171802,
+        "twist_deg": -47.24533752792656
+      },
+      "anatomy": {
+        "elbow_flex_deg": 77.66594444843159,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 15.749269261109163,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -89.12974242154594,
+        "wrist_local_swing_deg": 120.31039445594628,
+        "upper_basis_wxyz": [
+          0.6347953677177429,
+          0.14230728149414062,
+          -0.1784803569316864,
+          0.738192617893219
+        ],
+        "lower_basis_wxyz": [
+          0.9905702471733093,
+          0.09972302615642548,
+          -2.7829577220472856e-07,
+          -0.0939464345574379
+        ],
+        "hand_basis_wxyz": [
+          0.3545556664466858,
+          0.23971764743328094,
+          -0.34921085834503174,
+          0.8335931897163391
+        ]
+      },
+      "connection_gap_m": 5.042232369091699e-07,
+      "original_fist_error_m": 1.2069940567016602e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 2.1796841188803193,
+        "lowerarm_l": 2.1188657666329984,
+        "hand_l": 1.2598789784973923
+      }
+    },
+    {
+      "phase": 17.0,
+      "physical_wrist": {
+        "bend_deg": 5.173316758509181,
+        "twist_deg": -46.083679896333024
+      },
+      "anatomy": {
+        "elbow_flex_deg": 76.56157799172139,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 14.644885742398145,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -87.86376984951264,
+        "wrist_local_swing_deg": 120.39226110333806,
+        "upper_basis_wxyz": [
+          0.6405837535858154,
+          0.14794999361038208,
+          -0.19120509922504425,
+          0.7288374304771423
+        ],
+        "lower_basis_wxyz": [
+          0.991844654083252,
+          0.09276968240737915,
+          -2.779381702566752e-07,
+          -0.08739598095417023
+        ],
+        "hand_basis_wxyz": [
+          0.3579455316066742,
+          0.2316017895936966,
+          -0.3448425531387329,
+          0.8362531065940857
+        ]
+      },
+      "connection_gap_m": 3.03925246810483e-07,
+      "original_fist_error_m": 1.1026859283447266e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 2.1793251070620703,
+        "lowerarm_l": 2.1196044942804178,
+        "hand_l": 1.2398397370811038
+      }
+    },
+    {
+      "phase": 17.5,
+      "physical_wrist": {
+        "bend_deg": 4.827792429437045,
+        "twist_deg": -43.78241437772322
+      },
+      "anatomy": {
+        "elbow_flex_deg": 73.87052443987139,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 11.95381231433143,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -84.5485077954332,
+        "wrist_local_swing_deg": 120.6005682126451,
+        "upper_basis_wxyz": [
+          0.6516135931015015,
+          0.1610710322856903,
+          -0.21568402647972107,
+          0.7091800570487976
+        ],
+        "lower_basis_wxyz": [
+          0.9945639967918396,
+          0.07579157501459122,
+          -2.547043322920217e-07,
+          -0.07140149921178818
+        ],
+        "hand_basis_wxyz": [
+          0.36660322546958923,
+          0.21810489892959595,
+          -0.3332822620868683,
+          0.8408063054084778
+        ]
+      },
+      "connection_gap_m": 3.671443217282569e-07,
+      "original_fist_error_m": 1.451931893825531e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 4.443517022108842,
+        "lowerarm_l": 4.303719271497959,
+        "hand_l": 2.8058169516054967
+      }
+    },
+    {
+      "phase": 18.0,
+      "physical_wrist": {
+        "bend_deg": 4.4892553838858325,
+        "twist_deg": -41.48211136257374
+      },
+      "anatomy": {
+        "elbow_flex_deg": 71.17943673707555,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 9.262730193643876,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -81.21348627635939,
+        "wrist_local_swing_deg": 120.7805300368966,
+        "upper_basis_wxyz": [
+          0.661809504032135,
+          0.17398601770401,
+          -0.2398870438337326,
+          0.6886154413223267
+        ],
+        "lower_basis_wxyz": [
+          0.9967348575592041,
+          0.05877159908413887,
+          -2.3195821086119395e-07,
+          -0.055367618799209595
+        ],
+        "hand_basis_wxyz": [
+          0.3751102387905121,
+          0.20451833307743073,
+          -0.32158493995666504,
+          0.845013439655304
+        ]
+      },
+      "connection_gap_m": 3.407978963602903e-07,
+      "original_fist_error_m": 1.7853453755378723e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 4.443869630624744,
+        "lowerarm_l": 4.312623276854717,
+        "hand_l": 2.7000440017884446
+      }
+    },
+    {
+      "phase": 18.5,
+      "physical_wrist": {
+        "bend_deg": 3.650392040592376,
+        "twist_deg": -40.82368998637932
+      },
+      "anatomy": {
+        "elbow_flex_deg": 68.0633746641215,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 6.146628505741461,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -77.86966596013326,
+        "wrist_local_swing_deg": 121.37307626815189,
+        "upper_basis_wxyz": [
+          0.6692171096801758,
+          0.18373063206672668,
+          -0.2488466501235962,
+          0.67562335729599
+        ],
+        "lower_basis_wxyz": [
+          0.9985617995262146,
+          0.03902367129921913,
+          -2.3683834626808675e-07,
+          -0.03676384687423706
+        ],
+        "hand_basis_wxyz": [
+          0.3808310329914093,
+          0.20906227827072144,
+          -0.3076743483543396,
+          0.8465206623077393
+        ]
+      },
+      "connection_gap_m": 3.5294053799888523e-07,
+      "original_fist_error_m": 7.525086402893066e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 2.7960356938272155,
+        "lowerarm_l": 2.561694678168428,
+        "hand_l": 2.7879052073939614
+      }
+    },
+    {
+      "phase": 19.0,
+      "physical_wrist": {
+        "bend_deg": 3.5069358699073057,
+        "twist_deg": -40.18709474381171
+      },
+      "anatomy": {
+        "elbow_flex_deg": 64.9472306288974,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 3.030528518767653,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -74.46588337572132,
+        "wrist_local_swing_deg": 121.92428619455025,
+        "upper_basis_wxyz": [
+          0.6763576865196228,
+          0.19340196251869202,
+          -0.2577069103717804,
+          0.6623618006706238
+        ],
+        "lower_basis_wxyz": [
+          0.9996502995491028,
+          0.0192469023168087,
+          -2.0681139289990824e-07,
+          -0.018132895231246948
+        ],
+        "hand_basis_wxyz": [
+          0.38645678758621216,
+          0.21355408430099487,
+          -0.29368701577186584,
+          0.847817063331604
+        ]
+      },
+      "connection_gap_m": 3.527045362754054e-07,
+      "original_fist_error_m": 1.125037670135498e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 2.796315731583186,
+        "lowerarm_l": 2.573279746217828,
+        "hand_l": 2.712481349380215
+      }
+    },
+    {
+      "phase": 19.5,
+      "physical_wrist": {
+        "bend_deg": 3.9931176996520987,
+        "twist_deg": -40.71850973306655
+      },
+      "anatomy": {
+        "elbow_flex_deg": 63.359266288382805,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 1.4425051909939839,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -73.1679571967673,
+        "wrist_local_swing_deg": 122.37914947251642,
+        "upper_basis_wxyz": [
+          0.679124116897583,
+          0.19586262106895447,
+          -0.25491783022880554,
+          0.6598827838897705
+        ],
+        "lower_basis_wxyz": [
+          0.9999207854270935,
+          0.009161904454231262,
+          -1.8069454199576285e-07,
+          -0.008632174693048
+        ],
+        "hand_basis_wxyz": [
+          0.38696861267089844,
+          0.22356145083904266,
+          -0.28722041845321655,
+          0.8472189903259277
+        ]
+      },
+      "connection_gap_m": 4.4858435462386515e-07,
+      "original_fist_error_m": 1.0170042514801025e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 0.9168451071513726,
+        "lowerarm_l": 0.7412453725411347,
+        "hand_l": 1.2524018423469325
+      }
+    },
+    {
+      "phase": 20.0,
+      "physical_wrist": {
+        "bend_deg": 4.769701243659263,
+        "twist_deg": -41.262021756361136
+      },
+      "anatomy": {
+        "elbow_flex_deg": 61.77119266484148,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -0.14552036775737065,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -71.85115019178996,
+        "wrist_local_swing_deg": 122.83379418442915,
+        "upper_basis_wxyz": [
+          0.681871771812439,
+          0.19831782579421997,
+          -0.2521216869354248,
+          0.6573854088783264
+        ],
+        "lower_basis_wxyz": [
+          0.9999991655349731,
+          -0.0009248655987903476,
+          -1.6763826238275215e-07,
+          0.0008702173363417387
+        ],
+        "hand_basis_wxyz": [
+          0.38742533326148987,
+          0.23353692889213562,
+          -0.2807128131389618,
+          0.8465000987052917
+        ]
+      },
+      "connection_gap_m": 3.527045362754054e-07,
+      "original_fist_error_m": 1.8589198589324951e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 0.9159910133400037,
+        "lowerarm_l": 0.7412453725411347,
+        "hand_l": 1.2473922187558455
+      }
+    },
+    {
+      "phase": 20.5,
+      "physical_wrist": {
+        "bend_deg": 4.769701243659263,
+        "twist_deg": -41.26194886065231
+      },
+      "anatomy": {
+        "elbow_flex_deg": 61.77125413654401,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -0.1455224841830045,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -71.85114466084042,
+        "wrist_local_swing_deg": 122.83379418442915,
+        "upper_basis_wxyz": [
+          0.681871771812439,
+          0.19831784069538116,
+          -0.2521216869354248,
+          0.6573854088783264
+        ],
+        "lower_basis_wxyz": [
+          0.9999992251396179,
+          -0.0009248841088265181,
+          -1.7508872929283825e-07,
+          0.0008702247869223356
+        ],
+        "hand_basis_wxyz": [
+          0.38742539286613464,
+          0.23353692889213562,
+          -0.2807128131389618,
+          0.8465000987052917
+        ]
+      },
+      "connection_gap_m": 5.481116222664571e-07,
+      "original_fist_error_m": 1.8998980522155762e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0
+      }
+    },
+    {
+      "phase": 21.0,
+      "physical_wrist": {
+        "bend_deg": 4.769701243659263,
+        "twist_deg": -41.262021756361136
+      },
+      "anatomy": {
+        "elbow_flex_deg": 61.77119266484148,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -0.14552036775737065,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -71.85115019178996,
+        "wrist_local_swing_deg": 122.83379418442915,
+        "upper_basis_wxyz": [
+          0.681871771812439,
+          0.19831782579421997,
+          -0.2521216869354248,
+          0.6573854088783264
+        ],
+        "lower_basis_wxyz": [
+          0.9999991655349731,
+          -0.0009248655987903476,
+          -1.6763826238275215e-07,
+          0.0008702173363417387
+        ],
+        "hand_basis_wxyz": [
+          0.38742533326148987,
+          0.23353692889213562,
+          -0.2807128131389618,
+          0.8465000987052917
+        ]
+      },
+      "connection_gap_m": 3.527045362754054e-07,
+      "original_fist_error_m": 1.8589198589324951e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 0.0,
+        "lowerarm_l": 0.0,
+        "hand_l": 0.0
+      }
+    },
+    {
+      "phase": 21.5,
+      "physical_wrist": {
+        "bend_deg": 6.653724402616302,
+        "twist_deg": -44.72564883041259
+      },
+      "anatomy": {
+        "elbow_flex_deg": 61.77124730635484,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -0.14552078797370882,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -73.68343120446137,
+        "wrist_local_swing_deg": 124.21876530281098,
+        "upper_basis_wxyz": [
+          0.6794827580451965,
+          0.18603213131427765,
+          -0.2238035500049591,
+          0.6735036969184875
+        ],
+        "lower_basis_wxyz": [
+          0.9999991655349731,
+          -0.0009248637361451983,
+          -1.8253943778745452e-07,
+          0.0008702247869223356
+        ],
+        "hand_basis_wxyz": [
+          0.37436607480049133,
+          0.2657114863395691,
+          -0.28048694133758545,
+          0.8429558277130127
+        ]
+      },
+      "connection_gap_m": 4.544854164123535e-07,
+      "original_fist_error_m": 1.2665987014770508e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 3.999955572784928,
+        "lowerarm_l": 3.999955572784928,
+        "hand_l": 0.0
+      }
+    },
+    {
+      "phase": 22.0,
+      "physical_wrist": {
+        "bend_deg": 8.582542503471222,
+        "twist_deg": -48.21802357334395
+      },
+      "anatomy": {
+        "elbow_flex_deg": 61.77119266484148,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -0.14552112147876528,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -75.6029425121234,
+        "wrist_local_swing_deg": 125.6522307642999,
+        "upper_basis_wxyz": [
+          0.6762657761573792,
+          0.17351984977722168,
+          -0.19521275162696838,
+          0.6888014674186707
+        ],
+        "lower_basis_wxyz": [
+          0.9999991655349731,
+          -0.0009248711867257953,
+          -2.1234177438600454e-07,
+          0.0008702210616320372
+        ],
+        "hand_basis_wxyz": [
+          0.36085066199302673,
+          0.2975623309612274,
+          -0.279919296503067,
+          0.8383845686912537
+        ]
+      },
+      "connection_gap_m": 3.384893146634265e-07,
+      "original_fist_error_m": 1.2814998626708984e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 3.999760058619936,
+        "lowerarm_l": 3.999955572784928,
+        "hand_l": 0.0
+      }
+    },
+    {
+      "phase": 22.5,
+      "physical_wrist": {
+        "bend_deg": 6.523176862575732,
+        "twist_deg": -52.344519658416075
+      },
+      "anatomy": {
+        "elbow_flex_deg": 60.66054926428404,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -1.2561659398908773,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -82.36724146299031,
+        "wrist_local_swing_deg": 123.80536127310678,
+        "upper_basis_wxyz": [
+          0.6663158535957336,
+          0.18544764816761017,
+          -0.15589268505573273,
+          0.7052161693572998
+        ],
+        "lower_basis_wxyz": [
+          0.9999399185180664,
+          -0.007979455403983593,
+          -2.1235067038105626e-07,
+          0.007516065146774054
+        ],
+        "hand_basis_wxyz": [
+          0.3544539213180542,
+          0.31757110357284546,
+          -0.310122013092041,
+          0.823003888130188
+        ]
+      },
+      "connection_gap_m": 4.023313522338867e-07,
+      "original_fist_error_m": 8.67992639541626e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 5.256610488550662,
+        "lowerarm_l": 5.21353760809727,
+        "hand_l": 2.0053734223933626
+      }
+    },
+    {
+      "phase": 23.0,
+      "physical_wrist": {
+        "bend_deg": 4.456939624488386,
+        "twist_deg": -56.44006188932821
+      },
+      "anatomy": {
+        "elbow_flex_deg": 59.54991269391578,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -2.3668095497662023,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -88.7226071601755,
+        "wrist_local_swing_deg": 121.83838973554818,
+        "upper_basis_wxyz": [
+          0.6549955606460571,
+          0.19699397683143616,
+          -0.11625201255083084,
+          0.720180332660675
+        ],
+        "lower_basis_wxyz": [
+          0.9997867345809937,
+          -0.015033273957669735,
+          -1.825927142817818e-07,
+          0.014161204919219017
+        ],
+        "hand_basis_wxyz": [
+          0.3474937975406647,
+          0.33707499504089355,
+          -0.3398316204547882,
+          0.8063144683837891
+        ]
+      },
+      "connection_gap_m": 3.129243850708008e-07,
+      "original_fist_error_m": 1.4863908290863037e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 5.256312521548121,
+        "lowerarm_l": 5.214588603455805,
+        "hand_l": 1.9979438841236812
+      }
+    },
+    {
+      "phase": 23.5,
+      "physical_wrist": {
+        "bend_deg": 9.684603771336535,
+        "twist_deg": -60.68569963960216
+      },
+      "anatomy": {
+        "elbow_flex_deg": 65.39776356692978,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 3.4810926965901956,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -90.98074468362914,
+        "wrist_local_swing_deg": 126.65845423282617,
+        "upper_basis_wxyz": [
+          0.6432276368141174,
+          0.15144403278827667,
+          -0.0711681991815567,
+          0.7471666932106018
+        ],
+        "lower_basis_wxyz": [
+          0.9995386004447937,
+          0.022107694298028946,
+          -2.1430307128866843e-07,
+          -0.020827941596508026
+        ],
+        "hand_basis_wxyz": [
+          0.3146662414073944,
+          0.3817098140716553,
+          -0.3200990855693817,
+          0.8079724311828613
+        ]
+      },
+      "connection_gap_m": 3.268079787412481e-07,
+      "original_fist_error_m": 8.195638656616211e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 8.556471671409284,
+        "lowerarm_l": 8.754064775229521,
+        "hand_l": 2.0447979146129107
+      }
+    },
+    {
+      "phase": 24.0,
+      "physical_wrist": {
+        "bend_deg": 14.909389420336346,
+        "twist_deg": -65.00671499061238
+      },
+      "anatomy": {
+        "elbow_flex_deg": 71.24568957202466,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 9.32898871240721,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -93.65557146899005,
+        "wrist_local_swing_deg": 131.54810469736827,
+        "upper_basis_wxyz": [
+          0.6282602548599243,
+          0.10514076799154282,
+          -0.02573034167289734,
+          0.7704365849494934
+        ],
+        "lower_basis_wxyz": [
+          0.9966880083084106,
+          0.059191055595874786,
+          -2.4505095552740386e-07,
+          -0.05576283484697342
+        ],
+        "hand_basis_wxyz": [
+          0.28074929118156433,
+          0.42502304911613464,
+          -0.2992583215236664,
+          0.8068331480026245
+        ]
+      },
+      "connection_gap_m": 4.909616038285777e-07,
+      "original_fist_error_m": 9.164214134216309e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 8.555922694954743,
+        "lowerarm_l": 8.745290543466993,
+        "hand_l": 2.0740631407723
+      }
+    },
+    {
+      "phase": 24.5,
+      "physical_wrist": {
+        "bend_deg": 15.19498695029126,
+        "twist_deg": -62.736914372258276
+      },
+      "anatomy": {
+        "elbow_flex_deg": 70.91608513324736,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 8.999421480318944,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -89.32238327062232,
+        "wrist_local_swing_deg": 131.6485631196808,
+        "upper_basis_wxyz": [
+          0.6363011002540588,
+          0.09780053049325943,
+          -0.035776183009147644,
+          0.7643795609474182
+        ],
+        "lower_basis_wxyz": [
+          0.996917724609375,
+          0.05710437521338463,
+          -2.2420849177251512e-07,
+          -0.05379701778292656
+        ],
+        "hand_basis_wxyz": [
+          0.29129335284233093,
+          0.4132855534553528,
+          -0.28786852955818176,
+          0.8133111000061035
+        ]
+      },
+      "connection_gap_m": 3.5294053799888523e-07,
+      "original_fist_error_m": 1.7741695046424866e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 3.335774744401371,
+        "lowerarm_l": 3.602055645609842,
+        "hand_l": 3.3174203185542543
+      }
+    },
+    {
+      "phase": 25.0,
+      "physical_wrist": {
+        "bend_deg": 15.490505330015615,
+        "twist_deg": -60.46513089551283
+      },
+      "anatomy": {
+        "elbow_flex_deg": 70.5865148454159,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 8.669847225032868,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -84.97665205206619,
+        "wrist_local_swing_deg": 131.6968115759778,
+        "upper_basis_wxyz": [
+          0.6441789865493774,
+          0.09043526649475098,
+          -0.04581286758184433,
+          0.7581266760826111
+        ],
+        "lower_basis_wxyz": [
+          0.9971392750740051,
+          0.05501716211438179,
+          -2.3735132970159611e-07,
+          -0.051830731332302094
+        ],
+        "hand_basis_wxyz": [
+          0.3017149567604065,
+          0.40137431025505066,
+          -0.2763577401638031,
+          0.819446861743927
+        ]
+      },
+      "connection_gap_m": 3.677297436968406e-07,
+      "original_fist_error_m": 1.8775463104248047e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 3.3367132550820133,
+        "lowerarm_l": 3.606182360528999,
+        "hand_l": 3.3188358752597393
+      }
+    },
+    {
+      "phase": 25.5,
+      "physical_wrist": {
+        "bend_deg": 16.309837747377422,
+        "twist_deg": -54.46503409865842
+      },
+      "anatomy": {
+        "elbow_flex_deg": 69.71770112261194,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 7.800985510162292,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -73.52498160912816,
+        "wrist_local_swing_deg": 131.57313051048718,
+        "upper_basis_wxyz": [
+          0.6641517877578735,
+          0.07091158628463745,
+          -0.07221032679080963,
+          0.7407156825065613
+        ],
+        "lower_basis_wxyz": [
+          0.9976837038993835,
+          0.04951247572898865,
+          -2.221693904402855e-07,
+          -0.046644967049360275
+        ],
+        "hand_basis_wxyz": [
+          0.3285702168941498,
+          0.36917585134506226,
+          -0.24546660482883453,
+          0.8339645862579346
+        ]
+      },
+      "connection_gap_m": 5.042232369091699e-07,
+      "original_fist_error_m": 1.3927929103374481e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 7.766855699578912,
+        "lowerarm_l": 8.458031569996475,
+        "hand_l": 7.530088899547713
+      }
+    },
+    {
+      "phase": 26.0,
+      "physical_wrist": {
+        "bend_deg": 17.173815696249015,
+        "twist_deg": -48.4463040058954
+      },
+      "anatomy": {
+        "elbow_flex_deg": 68.84882592810546,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 6.932124823660985,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -62.20732732814139,
+        "wrist_local_swing_deg": 131.08960775876363,
+        "upper_basis_wxyz": [
+          0.6829423308372498,
+          0.051261693239212036,
+          -0.09847919642925262,
+          0.7219861149787903
+        ],
+        "lower_basis_wxyz": [
+          0.998170793056488,
+          0.04400495067238808,
+          -2.0340038986432774e-07,
+          -0.04145652800798416
+        ],
+        "hand_basis_wxyz": [
+          0.354465126991272,
+          0.33589839935302734,
+          -0.21385794878005981,
+          0.846044659614563
+        ]
+      },
+      "connection_gap_m": 2.980232238769531e-07,
+      "original_fist_error_m": 9.424984455108643e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 7.770988817800416,
+        "lowerarm_l": 8.47644319867789,
+        "hand_l": 7.518221445864816
+      }
+    },
+    {
+      "phase": 26.5,
+      "physical_wrist": {
+        "bend_deg": 18.4424055138157,
+        "twist_deg": -39.897834321149645
+      },
+      "anatomy": {
+        "elbow_flex_deg": 67.62043689644617,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 5.703727279443797,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -46.71681125479887,
+        "wrist_local_swing_deg": 129.81972532789652,
+        "upper_basis_wxyz": [
+          0.7074264287948608,
+          0.023333406075835228,
+          -0.1353078931570053,
+          0.6933218836784363
+        ],
+        "lower_basis_wxyz": [
+          0.9987615346908569,
+          0.03621415048837662,
+          -1.836397700571979e-07,
+          -0.03411711007356644
+        ],
+        "hand_basis_wxyz": [
+          0.38929006457328796,
+          0.2871990501880646,
+          -0.1681254357099533,
+          0.8588968515396118
+        ]
+      },
+      "connection_gap_m": 3.43697148402655e-07,
+      "original_fist_error_m": 1.0831281542778015e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 9.066304311815715,
+        "lowerarm_l": 9.96086699401698,
+        "hand_l": 8.058101795977425
+      }
+    },
+    {
+      "phase": 27.0,
+      "physical_wrist": {
+        "bend_deg": 19.73249164424771,
+        "twist_deg": -31.293288839562877
+      },
+      "anatomy": {
+        "elbow_flex_deg": 66.39203420440855,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 4.475328722309115,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -32.11287247412511,
+        "wrist_local_swing_deg": 127.92422488981293,
+        "upper_basis_wxyz": [
+          0.7293940782546997,
+          -0.004677861463278532,
+          -0.17165517807006836,
+          0.6621910333633423
+        ],
+        "lower_basis_wxyz": [
+          0.9992374777793884,
+          0.028419187292456627,
+          -2.2741610905541165e-07,
+          -0.026773758232593536
+        ],
+        "hand_basis_wxyz": [
+          0.42184120416641235,
+          0.23682214319705963,
+          -0.12141082435846329,
+          0.8667322397232056
+        ]
+      },
+      "connection_gap_m": 3.2236140449023154e-07,
+      "original_fist_error_m": 1.2889504432678223e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 9.069760387535743,
+        "lowerarm_l": 9.971090079657197,
+        "hand_l": 7.963349142942778
+      }
+    },
+    {
+      "phase": 27.5,
+      "physical_wrist": {
+        "bend_deg": 21.19910059868411,
+        "twist_deg": -21.34594256396169
+      },
+      "anatomy": {
+        "elbow_flex_deg": 64.98387459379452,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 3.067168140302357,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -16.71419179037099,
+        "wrist_local_swing_deg": 125.09552936580883,
+        "upper_basis_wxyz": [
+          0.7513800263404846,
+          -0.03676193580031395,
+          -0.21256279945373535,
+          0.6236134171485901
+        ],
+        "lower_basis_wxyz": [
+          0.9996418356895447,
+          0.019479554146528244,
+          -1.8120715594704961e-07,
+          -0.01835206337273121
+        ],
+        "hand_basis_wxyz": [
+          0.4561137855052948,
+          0.17738932371139526,
+          -0.06700406968593597,
+          0.8694847822189331
+        ]
+      },
+      "connection_gap_m": 3.8628224721001747e-07,
+      "original_fist_error_m": 8.717179298400879e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 8.207587316152324,
+        "lowerarm_l": 8.813200553063492,
+        "hand_l": 5.061134743373129
+      }
+    },
+    {
+      "phase": 28.0,
+      "physical_wrist": {
+        "bend_deg": 22.616214587300018,
+        "twist_deg": -11.294947102609596
+      },
+      "anatomy": {
+        "elbow_flex_deg": 63.57570132280217,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 1.6590067745554222,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": -2.843242315533672,
+        "wrist_local_swing_deg": 121.708097046941,
+        "upper_basis_wxyz": [
+          0.7698537111282349,
+          -0.06867417693138123,
+          -0.2524767518043518,
+          0.5821207761764526
+        ],
+        "lower_basis_wxyz": [
+          0.9998952150344849,
+          0.010536975227296352,
+          -1.8487962449853512e-07,
+          -0.009927588514983654
+        ],
+        "hand_basis_wxyz": [
+          0.48688602447509766,
+          0.11659514158964157,
+          -0.012083080597221851,
+          0.8655643463134766
+        ]
+      },
+      "connection_gap_m": 3.6378370570342845e-07,
+      "original_fist_error_m": 7.599592208862305e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 8.20835144356572,
+        "lowerarm_l": 8.802793906089331,
+        "hand_l": 4.931701804827741
+      }
+    },
+    {
+      "phase": 28.5,
+      "physical_wrist": {
+        "bend_deg": 23.95323607016106,
+        "twist_deg": -1.1279844103470633
+      },
+      "anatomy": {
+        "elbow_flex_deg": 62.16754171218815,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": 0.2508450978566543,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 9.550273794969712,
+        "wrist_local_swing_deg": 117.9099244721453,
+        "upper_basis_wxyz": [
+          0.7847287654876709,
+          -0.10026538372039795,
+          -0.29121050238609314,
+          0.5379071831703186
+        ],
+        "lower_basis_wxyz": [
+          0.999997615814209,
+          0.0015928104985505342,
+          -1.6833695326567977e-07,
+          -0.0015016058459877968
+        ],
+        "hand_basis_wxyz": [
+          0.5139216184616089,
+          0.05490611121058464,
+          0.04293062537908554,
+          0.8550010919570923
+        ]
+      },
+      "connection_gap_m": 3.8628224721001747e-07,
+      "original_fist_error_m": 6.183981895446777e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 8.140215183952966,
+        "lowerarm_l": 8.68749689780493,
+        "hand_l": 4.6154943552205925
+      }
+    },
+    {
+      "phase": 29.0,
+      "physical_wrist": {
+        "bend_deg": 25.185036781310764,
+        "twist_deg": 9.161502654372894
+      },
+      "anatomy": {
+        "elbow_flex_deg": 60.7593889317633,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -1.1573163340241877,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 20.604761972146434,
+        "wrist_local_swing_deg": 113.83955519854624,
+        "upper_basis_wxyz": [
+          0.7959356307983398,
+          -0.131387859582901,
+          -0.3285830318927765,
+          0.49117910861968994
+        ],
+        "lower_basis_wxyz": [
+          0.9999489784240723,
+          -0.007351596839725971,
+          -1.6928015611483715e-07,
+          0.006924598943442106
+        ],
+        "hand_basis_wxyz": [
+          0.5370129942893982,
+          -0.007204277440905571,
+          0.09761485457420349,
+          0.8378762006759644
+        ]
+      },
+      "connection_gap_m": 3.538829710196828e-07,
+      "original_fist_error_m": 8.568167686462402e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 8.140793188711477,
+        "lowerarm_l": 8.662300329956754,
+        "hand_l": 4.425686813280524
+      }
+    },
+    {
+      "phase": 29.5,
+      "physical_wrist": {
+        "bend_deg": 26.156964162467116,
+        "twist_deg": 18.23749869453877
+      },
+      "anatomy": {
+        "elbow_flex_deg": 59.530972579347335,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -2.3857126918678944,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 29.29060464362064,
+        "wrist_local_swing_deg": 110.16539153832129,
+        "upper_basis_wxyz": [
+          0.8026748299598694,
+          -0.15804076194763184,
+          -0.3599361479282379,
+          0.44853338599205017
+        ],
+        "lower_basis_wxyz": [
+          0.9997833371162415,
+          -0.015153310261666775,
+          -1.5985831680609408e-07,
+          0.014274305664002895
+        ],
+        "hand_basis_wxyz": [
+          0.5537962317466736,
+          -0.06135711073875427,
+          0.14472079277038574,
+          0.8176802396774292
+        ]
+      },
+      "connection_gap_m": 4.2981520598697533e-07,
+      "original_fist_error_m": 1.0207295417785645e-06,
+      "shortest_step_deg": {
+        "upperarm_l": 8.718103829249404,
+        "lowerarm_l": 9.438491792344564,
+        "hand_l": 6.181966879109211
+      }
+    },
+    {
+      "phase": 30.0,
+      "physical_wrist": {
+        "bend_deg": 27.02103944153438,
+        "twist_deg": 27.401082768107774
+      },
+      "anatomy": {
+        "elbow_flex_deg": 58.30259037787722,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -3.6141083562546044,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 37.2088461978158,
+        "wrist_local_swing_deg": 106.45677640392277,
+        "upper_basis_wxyz": [
+          0.8065585494041443,
+          -0.1841314136981964,
+          -0.390008807182312,
+          0.4042920172214508
+        ],
+        "lower_basis_wxyz": [
+          0.9995027184486389,
+          -0.022953273728489876,
+          -1.6073308017894306e-07,
+          0.021622372791171074
+        ],
+        "hand_basis_wxyz": [
+          0.5673448443412781,
+          -0.115151546895504,
+          0.19098138809204102,
+          0.7927080988883972
+        ]
+      },
+      "connection_gap_m": 3.332000937312528e-07,
+      "original_fist_error_m": 8.270144462585449e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 8.719271791597476,
+        "lowerarm_l": 9.381368985397357,
+        "hand_l": 5.805043943051421
+      }
+    },
+    {
+      "phase": 30.5,
+      "physical_wrist": {
+        "bend_deg": 27.56187943322538,
+        "twist_deg": 33.92992850568763
+      },
+      "anatomy": {
+        "elbow_flex_deg": 57.43370835318156,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -4.482973770966709,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 42.40752084694549,
+        "wrist_local_swing_deg": 103.85181055637162,
+        "upper_basis_wxyz": [
+          0.8075735569000244,
+          -0.20219561457633972,
+          -0.4104481041431427,
+          0.3721213936805725
+        ],
+        "lower_basis_wxyz": [
+          0.9992348551750183,
+          -0.02846878580749035,
+          -1.529121078647222e-07,
+          0.02681833505630493
+        ],
+        "hand_basis_wxyz": [
+          0.5749308466911316,
+          -0.15281350910663605,
+          0.22304438054561615,
+          0.7722394466400146
+        ]
+      },
+      "connection_gap_m": 4.0535540904806387e-07,
+      "original_fist_error_m": 9.369105100631714e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 7.322636417660561,
+        "lowerarm_l": 7.807492763819549,
+        "hand_l": 5.326303177520534
+      }
+    },
+    {
+      "phase": 31.0,
+      "physical_wrist": {
+        "bend_deg": 28.040684231779736,
+        "twist_deg": 40.49204750286064
+      },
+      "anatomy": {
+        "elbow_flex_deg": 56.56488096999926,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -5.351838606726773,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 47.31495940743753,
+        "wrist_local_swing_deg": 101.28929433451208,
+        "upper_basis_wxyz": [
+          0.8071509599685669,
+          -0.21989989280700684,
+          -0.4301567077636719,
+          0.3392883241176605
+        ],
+        "lower_basis_wxyz": [
+          0.9989096522331238,
+          -0.03398265689611435,
+          -1.4730957786923682e-07,
+          0.03201274946331978
+        ],
+        "hand_basis_wxyz": [
+          0.5808364152908325,
+          -0.1900288462638855,
+          0.25445541739463806,
+          0.749513566493988
+        ]
+      },
+      "connection_gap_m": 3.6863436927953305e-07,
+      "original_fist_error_m": 6.92903995513916e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 7.322957436551552,
+        "lowerarm_l": 7.765242067387496,
+        "hand_l": 5.092133556921232
+      }
+    },
+    {
+      "phase": 31.5,
+      "physical_wrist": {
+        "bend_deg": 28.205754536093313,
+        "twist_deg": 42.98851051495352
+      },
+      "anatomy": {
+        "elbow_flex_deg": 56.235297021789464,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -5.681408445425149,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 49.10729060169845,
+        "wrist_local_swing_deg": 100.33326592619623,
+        "upper_basis_wxyz": [
+          0.8066146969795227,
+          -0.22651460766792297,
+          -0.43743395805358887,
+          0.32667332887649536
+        ],
+        "lower_basis_wxyz": [
+          0.9987711906433105,
+          -0.036073632538318634,
+          -1.4546507998147717e-07,
+          0.03398258239030838
+        ],
+        "hand_basis_wxyz": [
+          0.5826330780982971,
+          -0.20400553941726685,
+          0.26618027687072754,
+          0.7403165102005005
+        ]
+      },
+      "connection_gap_m": 3.538829710196828e-07,
+      "original_fist_error_m": 9.462237358093262e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 3.1129084465482055,
+        "lowerarm_l": 3.2756274582400042,
+        "hand_l": 2.2676836358165287
+      }
+    },
+    {
+      "phase": 32.0,
+      "physical_wrist": {
+        "bend_deg": 28.361303556703888,
+        "twist_deg": 45.488366511366294
+      },
+      "anatomy": {
+        "elbow_flex_deg": 55.905730149052594,
+        "hinge_plane_error_deg": 0.0,
+        "lower_local_hinge_delta_deg": -6.010978549884754,
+        "lower_off_hinge_swing_deg": 0.0,
+        "wrist_local_axial_roll_deg": 50.864319154811824,
+        "wrist_local_swing_deg": 99.38793359412061,
+        "upper_basis_wxyz": [
+          0.8058717250823975,
+          -0.23307131230831146,
+          -0.4445992410182953,
+          0.31397464871406555
+        ],
+        "lower_basis_wxyz": [
+          0.9986245036125183,
+          -0.03816432133316994,
+          -1.380255838512312e-07,
+          0.035952128469944
+        ],
+        "hand_basis_wxyz": [
+          0.5841847062110901,
+          -0.21789638698101044,
+          0.2777932286262512,
+          0.7308080196380615
+        ]
+      },
+      "connection_gap_m": 3.488272401904948e-07,
+      "original_fist_error_m": 7.301568984985352e-07,
+      "shortest_step_deg": {
+        "upperarm_l": 3.1126570102093845,
+        "lowerarm_l": 3.2684504235262017,
+        "hand_l": 2.2325493561693945
+      }
+    }
+  ],
+  "negative_controls": {
+    "wrist_half_turn": {
+      "bend_deg": 4.769742224794284,
+      "twist_deg": 138.7379719119289
+    },
+    "rejected_source_hinge": {
+      "elbow_flex_deg": 23.910578123699747,
+      "hinge_plane_error_deg": 55.79743408466746,
+      "lower_local_hinge_delta_deg": -46.40538157855565,
+      "lower_off_hinge_swing_deg": 21.389959989756363,
+      "wrist_local_axial_roll_deg": 155.83937975096717,
+      "wrist_local_swing_deg": 12.666836825240644,
+      "upper_basis_wxyz": [
+        0.1707930713891983,
+        -0.31838667392730713,
+        0.7172891497612,
+        0.5957818031311035
+      ],
+      "lower_basis_wxyz": [
+        0.9031509757041931,
+        -0.15453700721263885,
+        -7.424586812021516e-08,
+        0.4005454182624817
+      ],
+      "hand_basis_wxyz": [
+        0.20800521969795227,
+        -0.04977035894989967,
+        0.9718870520591736,
+        -0.09844934195280075
+      ]
+    }
+  },
+  "coverage": "Fresh 32 keyed poses plus 31 half-phase FK interpolations: physical knuckle frame, actual rest hinge, connected lengths and nonempty original fist geometry. No files saved or rendering.",
+  "limitations": [
+    "This does not install native limit constraints or certify a clinical motion envelope.",
+    "Half-phase FK is a continuity diagnostic, not extra native sprite frames.",
+    "Cloth, equipment clearance, moving gait and author acceptance remain separate."
+  ]
+}
