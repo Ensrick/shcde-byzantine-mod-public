@@ -1,8 +1,8 @@
 {
   "date": "2026-10-03",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "review/body_bow_r21/Sentinel_Full_Body_Flex_Bow_R21.blend",
-  "current_candidate_note": "R21 coordinated hip/pelvis/knee motion and both full arm fits, with physically constrained inextensible centreline/fixed-string bow deformation. Current body/gear, R18 strap, R17 quiver and seven shield paint approvals retained. Local dressing/flex adapter required; motion pending author visual review.",
+  "current_candidate": "review/stance_draw_r22/Sentinel_Full_Body_Flex_Bow_R22.blend",
+  "current_candidate_note": "R22 wider staggered stance, supported left step, coordinated hips/torso and deeper whole-arm draw. R21 is retained as rejected checkpoint. Fixed complete string retained; current body/gear/pattern decisions unchanged. Author review pending.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "He needs to use his full body, and the bow needs to bend when he uses it. For reference as to how much the bow would have to bend for that shot, the string might be useful all the same, no point removing it. Make sure the bend in the bow is physically possible, rather than making the string more elastic than a rubber band",
+  "request": "That bow does not bend enough, He does not use his feet or whole body enough. I can't imagine shooting with my feet together like that.",
   "changed_actions": [
-    "Sentinel_Full_Body_Flex_Bow_R21"
+    "Sentinel_Full_Body_Flex_Bow_R22"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "review/body_bow_r21/out/all_phases.png",
+  "preview": "review/stance_draw_r22/out/all_phases.png",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "review/body_bow_r21/out/side_shot_21.png",
-  "whole_figure": "review/body_bow_r21/out/close_shot_21.png",
-  "arm_diagnostic": "review/body_bow_r21/out/unobstructed_shot_21.png",
+  "side_preview": "review/stance_draw_r22/out/side_shot_21.png",
+  "whole_figure": "review/stance_draw_r22/out/close_shot_21.png",
+  "arm_diagnostic": "review/stance_draw_r22/out/unobstructed_shot_21.png",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -84,7 +84,7 @@
     {
       "action": "Sentinel_Full_Body_Flex_Bow_R21",
       "review": "review/body_bow_r21",
-      "status": "pending_author_visual_review",
+      "status": "author_requested_wider_stance_whole_body_and_more_bow_flex",
       "unique_phases": 32,
       "scope": "Coordinated supported full-body shot, complete arm fits and bow plane/grip-axis alignment, inextensible centreline limb bending with complete fixed-length string",
       "source_timing_updates": 78,
@@ -93,10 +93,25 @@
       "sampled_contained_arm_points": 0,
       "sampled_bow_string_surface_pairs_outside_12cm_grips": 0,
       "saved_native_world_matrix_max_error": 1.519918441772461e-05,
-      "up_down": "Other heights/actions and carrier conversion remain pending."
+      "up_down": "Other heights/actions and carrier conversion remain pending.",
+      "replacement": "review/stance_draw_r22"
+    },
+    {
+      "action": "Sentinel_Full_Body_Flex_Bow_R22",
+      "review": "review/stance_draw_r22",
+      "status": "pending_author_visual_review",
+      "unique_phases": 32,
+      "source_timing_updates": 78,
+      "source_timing_seconds": 1.95,
+      "scope": "Wider staggered feet, complete supported leg solves, step/plant/recovery, hip/torso contribution and deeper arm draw with inextensible limb/string geometry",
+      "sampled_unwanted_arm_surface_pairs": 0,
+      "sampled_contained_arm_points": 0,
+      "sampled_bow_string_pairs_outside_12cm_grips": 0,
+      "saved_native_world_matrix_max_error": 1.1920928955078125e-06,
+      "up_down": "Other heights/actions and Archer carrier conversion remain pending."
     }
   ],
-  "status": "ready_full_body_fixed_string_shot_pending_author_visual_review",
+  "status": "ready_wide_stance_deeper_draw_pending_author_visual_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -143,23 +158,22 @@
     "candidate": "relaxed_r5/Sentinel_Relaxed_Idle_R5.blend",
     "reason": "Pelvis/knee forward; right arm visually under quiver; user requests normal Quaternius reset"
   },
-  "preserved": "Fresh native reopen verifies unchanged original geometry, materials, UVs, weights, rest rig, mounts and every previous action. Original local fingers retained; native max difference 6.93e-7. R18 strap, R17 oval quiver and seven shield-pattern approvals retained. Borrowed review models are RAM-only.",
+  "preserved": "Fresh R22 native reopen verifies unchanged original geometry, materials, UVs, weights, rest rig, mounts and every previous action including R21. Original local fingers retained. R18 strap, R17 oval quiver and seven shield-pattern decisions retained; vendor review dressing remains RAM-only.",
   "helmet_fit_status": "R4 rear fitting accepted as Better; R6 dependent drape clears selected static surfaces. R6 visual approval pending.",
   "last_author_verdict": {
     "date": "2026-10-03",
-    "candidate": "review/border_shot_r20/Sentinel_Border_Rider_Shot_R20.blend",
-    "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
-    "author_words": "He needs to use his full body, and the bow needs to bend when he uses it.",
-    "followup": "For reference as to how much the bow would have to bend for that shot, the string might be useful all the same, no point removing it. Make sure the bend in the bow is physically possible, rather than making the string more elastic than a rubber band",
-    "scope": "R20 requires full body movement and physically feasible bow flex; retain string",
+    "candidate": "review/body_bow_r21/Sentinel_Full_Body_Flex_Bow_R21.blend",
+    "candidate_sha256": "6acbf150ad52cb36241c280a5b72eeb761684687dd2832bb40f95970f611bd59",
+    "author_words": "That bow does not bend enough, He does not use his feet or whole body enough. I can't imagine shooting with my feet together like that.",
+    "scope": "R21 feet too close, insufficient whole-body contribution and bow flex; fixed string requirement retained",
     "status": "revision_requested"
   },
-  "timing": "R21 source review cadence: 32 phases / 39 table entries held twice at 40 fps = 78 updates / 1.95 seconds. Existing Sentinel Archer carrier 17-phase/129-update (3.225 second) conversion remains pending.",
-  "remaining_fit": "R21 all 32 sampled equipped arm/body/clothing/head/helmet checks clear outside existing measured sewn permissions; bow/string checks clear outside 12 cm grip/nock exclusions. Geometric limb/string constraints verified, not a material-force model. Continuous collision, all prop/self-contact/skin strain, other heights/actions and carrier integration remain pending.",
+  "timing": "R22 source review cadence: 32 phases / 39 table entries held twice at 40 fps = 78 updates / 1.95 seconds. Sentinel Archer carrier conversion remains pending.",
+  "remaining_fit": "R22 actual 32-phase equipped arm/body/clothing/head/helmet checks clear outside measured sewn permissions; bow/string crossings clear outside 12 cm grip/nock exclusions. 32 selected actual sole vertices per foot remain above floor; source-relative anatomical connections and planted ankles measured. No continuous collision, all prop/self-contact/skin strain, dynamic balance, material-force, other-height or carrier certification.",
   "other_animation_approvals": "Unchanged historical decisions, not re-certified by this carry correction",
   "sprite_exported": false,
   "installed": false,
-  "before_after": "review/body_bow_r21/out/before_after.png",
+  "before_after": "review/stance_draw_r22/out/before_after.png",
   "rejected_diamond_layout": {
     "date": "2026-10-02",
     "candidate": "shield_patterns_r14/diamond_ring/Sentinel_diamond_ring_R14.blend",
@@ -168,11 +182,11 @@
     "words": "Slirhglty too big",
     "status": "Size revision requested; replaced by R15 pending visual review. Geometry preservation passes did not establish appearance approval."
   },
-  "active_review": "review/body_bow_r21",
-  "animation_preview": "review/body_bow_r21/sentinel_body_bow_close_r21.gif",
-  "animation_game_preview": "review/body_bow_r21/sentinel_body_bow_game_r21.gif",
+  "active_review": "review/stance_draw_r22",
+  "animation_preview": "review/stance_draw_r22/sentinel_body_bow_close_r22.gif",
+  "animation_game_preview": "review/stance_draw_r22/sentinel_body_bow_game_r22.gif",
   "shooting_requirements": "review/shot_r16/SHOOTING_REQUIREMENTS.md",
-  "shooting_timing": "R21 preview uses source cadence 1.95 seconds; no live-game timing confirmation or Archer resampling.",
+  "shooting_timing": "R22 source preview pace 1.95 seconds; no live-game timing confirmation or Archer resampling.",
   "source_idle_r6_timing": "Static source reset study, no new loop; game timing unverified",
   "source_idle_r6_remaining_fit": "Static right forearm/chest 24 triangle pairs; bow/body 18 and bow/legs 78. Quiver contacts clear. No claim of complete gear fit; retain source-body reset while reviewing next fittings.",
   "geometry_preview": "review/strap_r18/out/strap_comparison.png",
@@ -272,9 +286,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "6acbf150ad52cb36241c280a5b72eeb761684687dd2832bb40f95970f611bd59",
-  "animation_front_preview": "review/body_bow_r21/sentinel_body_bow_front_r21.gif",
-  "animation_side_preview": "review/body_bow_r21/sentinel_body_bow_side_r21.gif",
+  "current_candidate_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+  "animation_front_preview": "review/stance_draw_r22/sentinel_body_bow_front_r22.gif",
+  "animation_side_preview": "review/stance_draw_r22/sentinel_body_bow_side_r22.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -316,6 +330,47 @@
     "source_and_helper_provenance": "review/body_bow_r21/review_inputs.json",
     "native_preservation": "review/body_bow_r21/saved_scene_audit.json",
     "visual_review": "review/body_bow_r21/visual_review.json",
+    "original_fingers_preserved": true,
+    "author_review": "revision_requested"
+  },
+  "stance_and_draw_refinement": {
+    "review": "review/stance_draw_r22",
+    "candidate_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+    "motion_sha256": "e6281ea59838b5c3428491e6d85f4d099f4b2675c27119ec201380665e14b8ad",
+    "native_action": "Sentinel_Full_Body_Flex_Bow_R22",
+    "draw_depth_m_before_after": [
+      0.5382791757583618,
+      0.6186737418174744
+    ],
+    "ankle_separation_m_before_after": [
+      0.181201548029801,
+      0.5220210924504795
+    ],
+    "limb_bend_radians_before_after": {
+      "upper": [
+        0.8750703066284767,
+        1.0948900318867532
+      ],
+      "lower": [
+        0.8098865258623847,
+        1.0090349514852277
+      ]
+    },
+    "left_step_m": 0.23691805742226058,
+    "left_sole_lift_max_m": 0.05249009653925896,
+    "hips_yaw_deg_ready_draw": [
+      -20,
+      -65
+    ],
+    "extra_torso_yaw_max_deg": -8,
+    "fixed_string_portions_m": {
+      "upper": 0.5444345136394186,
+      "lower": 0.6460635695841017
+    },
+    "string_retained": true,
+    "source_and_helper_provenance": "review/stance_draw_r22/review_inputs.json",
+    "native_preservation": "review/stance_draw_r22/saved_scene_audit.json",
+    "visual_review": "review/stance_draw_r22/visual_review.json",
     "original_fingers_preserved": true,
     "author_review": "pending"
   }

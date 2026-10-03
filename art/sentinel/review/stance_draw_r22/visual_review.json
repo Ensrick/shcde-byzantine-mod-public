@@ -1,0 +1,43 @@
+{
+  "candidate_sha256": "12fac55878b15b520a1048361f7bb32e32310743baf818800cb320a25fda6e6e",
+  "frames_sha256": "e6281ea59838b5c3428491e6d85f4d099f4b2675c27119ec201380665e14b8ad",
+  "inspected": [
+    "out/before_after.png",
+    "out/all_phases.png",
+    "out/front_side_phases.png",
+    "out/decoded_gif_phases.png",
+    "out/unobstructed_shot_21.png",
+    "out/side_shot_21.png",
+    "out/decoded_all_views.png"
+  ],
+  "findings": "Clearly wider staggered base, visible lift/step and return, hips/torso turn over the planted base. More extended bow arm and deeper bending upper/lower bow limbs with complete fixed string. Multi-angle equipped poses and decoded loop inspected.",
+  "comparison": {
+    "draw_depth_m_before_after": [
+      0.5382791757583618,
+      0.6186737418174744
+    ],
+    "ankle_separation_m_before_after": [
+      0.181201548029801,
+      0.5220210924504795
+    ],
+    "limb_bend_radians_before_after": {
+      "upper": [
+        0.8750703066284767,
+        1.0948900318867532
+      ],
+      "lower": [
+        0.8098865258623847,
+        1.0090349514852277
+      ]
+    }
+  },
+  "limits": "Author verdict pending; held source preview cadence 1.95 seconds. No continuous collision, all prop/self-contact, full skin-strain, dynamic balance or material-force certification.",
+  "media_sha256": {
+    "sentinel_body_bow_close_r22.gif": "c0c07e7408195bee98c69288f0e3a358220423dd87b68d94e613c0d422d1a9d1",
+    "sentinel_body_bow_front_r22.gif": "de62b7270653196e9a70fb6a979bc1a49e2b6266f65b348881ebfe54d2ac279c",
+    "sentinel_body_bow_side_r22.gif": "fab23b941ea292f4257d5da1415f814d17fc803ef03afd0545dc909c8c492e20",
+    "sentinel_body_bow_unobstructed_r22.gif": "2f831924d14f97dd8bb5c86950b6b59708eef04f3c17a93f78ef5417dea586d4",
+    "sentinel_body_bow_game_r22.gif": "da211b6088ef88acc407072b1aa2b36361c3ceccb40cd6da973b1e22a40b2184"
+  },
+  "author_review": "pending"
+}
