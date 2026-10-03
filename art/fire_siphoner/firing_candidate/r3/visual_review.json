@@ -1,0 +1,47 @@
+{
+  "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+  "opened": {
+    "candidate_all_phases.jpg": [
+      "front",
+      "left",
+      "right",
+      "rear",
+      "quarter"
+    ],
+    "step_before_after.jpg": [
+      "quarter"
+    ],
+    "entry_detail.jpg": [
+      "front",
+      "left",
+      "right",
+      "rear",
+      "quarter"
+    ],
+    "low_phases.jpg": [
+      "right",
+      "quarter"
+    ],
+    "high_phases.jpg": [
+      "right",
+      "quarter"
+    ],
+    "ready_phases.jpg": [
+      "right",
+      "quarter"
+    ],
+    "aim_angles.jpg": [
+      "right",
+      "quarter"
+    ]
+  },
+  "observations": [
+    "Five-view middle entry and full recovery inspected. Anatomical right foot moves back first, landing by 0.6 seconds; left remains planted until that landing, then moves forward.",
+    "Eight closer entry samples in five views and seven source/candidate knee comparisons inspected; no new knee inversion or late planted-foot twisting observed in those samples.",
+    "Low/high and ready complete side/quarter cycles inspected including returns; hands stay on both actual grips and the device remains carried below shoulder height.",
+    "Low/middle/high exact holds inspected; wider 18-degree offsets and source model proportions/appearance are preserved.",
+    "Helmet, scale armor, red shoulder padding/plume, black sleeves/gloves, boots, beard and siphon finish retain the source appearance.",
+    "Source head-local plume motion remains visually continuous at the joins. This is not a fresh translational-inertia physics certification; rejected native bakes are not integrated.",
+    "The small original aim sole penetration around 6.7 mm remains a source limitation. Review is sampled actual Cycles geometry, not universal anatomy approval."
+  ]
+}

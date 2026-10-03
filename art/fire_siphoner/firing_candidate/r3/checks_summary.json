@@ -1,0 +1,39 @@
+{
+  "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+  "source_sha256": "ff9947c5936ce51b2b0dc0b39736de635cbbeede18b81b465f13efd912cb3938",
+  "motion": {
+    "samples": 776,
+    "grip_mm": 0.13374841354704362,
+    "finger_matrix_delta": 0.0,
+    "contact_count": 0,
+    "surface_samples": 104,
+    "maximum_half_frame_leg_deg": 3.947751156298051,
+    "maximum_half_frame_arm_deg": 1.9483579914098579,
+    "nonleg_rotation_delta_deg": 0.03956468118525214,
+    "device_relative_pelvis_delta": 7.876753807067871e-05,
+    "device_relative_pelvis_translation_mm": 0.03184734182693526,
+    "device_relative_pelvis_rotation_deg": 0.0,
+    "source_recovery_rotation_difference_deg": 1.5008634203410747,
+    "sole_min": -0.006688153371214867,
+    "endpoint_delta": 0.03956468118525214,
+    "plume_endpoint_delta_mm": 4.501625038622019e-05,
+    "maximum_planted_foot_xy_error_mm": 0.07586734632025013
+  },
+  "asset_preservation": {
+    "difference_count": 0,
+    "reported_differences": 0,
+    "differences_truncated": false,
+    "coverage_complete": true,
+    "source_mesh_count": 56,
+    "candidate_mesh_count": 56,
+    "source_bone_count": 65,
+    "candidate_bone_count": 65
+  },
+  "plume_clearance_samples": 72,
+  "plume_min_separation_mm": 89.15351520825877,
+  "maximum_wrist_deg": 19.999500814376432,
+  "review_frames": 644,
+  "native_physics_status": "Rejected new bakes are not integrated. Approved source head-local plume movement retained for complete footwork review; changed translation inertia is not rebaked.",
+  "author_review": "pending",
+  "installed": false
+}

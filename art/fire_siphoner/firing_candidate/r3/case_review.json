@@ -1,0 +1,395 @@
+{
+  "schema": "byzantine_animation_case/1",
+  "created_utc": "2026-10-03T21:38:59.555251+00:00",
+  "unit": "fire_siphoner",
+  "request": "RIGHT leg back first, then left foot into firing position. Preserve the wider aim angles and accepted model.",
+  "action_family": "two_hand_siphon",
+  "scope": "complete_action",
+  "source_resolution": {
+    "scene": "art/fire_siphoner/firing_candidate/r2/fire_siphoner_firing_r2.blend",
+    "sha256": "ff9947c5936ce51b2b0dc0b39736de635cbbeede18b81b465f13efd912cb3938",
+    "reason": "R2 receipt and latest author correction: reverse actual step order, not merely knee timing."
+  },
+  "reference": {
+    "id": "ual1",
+    "path": "art/shared_humanoid/assets/UAL1_Standard.glb",
+    "sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+    "license": "CC0-1.0",
+    "actions": [
+      "Walk_Loop"
+    ],
+    "exact_equipment_match": false,
+    "visual_audition": "reviewed",
+    "evidence": [
+      {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\fire-siphoner-step-aim-20261003\\donor_walk\\Walk_Loop_all_frames_0.jpg",
+        "sha256": "b7ad791e727d0175834e052a51452b2f23091a5cd09b64bc80b81b830fb48ae6",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "scope": "Prior inspected original unarmed five-view source; all nine times."
+      },
+      {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\fire-siphoner-step-aim-20261003\\donor_walk\\Walk_Loop_all_frames_1.jpg",
+        "sha256": "7e79953e9dd621e91438442220f873dcfcde78fc965ce89ceeb01fdec8d73a46",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "scope": "Prior inspected original unarmed five-view source; all nine times."
+      },
+      {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\fire-siphoner-step-aim-20261003\\donor_walk\\Walk_Loop_all_frames_2.jpg",
+        "sha256": "898cceea00064f951dcc7de8e74c04c463f016da215cb118801890e396604bc0",
+        "source_sha256": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+        "opened": true,
+        "phases": [
+          "ready",
+          "preparation",
+          "drive",
+          "contact",
+          "follow_through",
+          "recovery"
+        ],
+        "scope": "Prior inspected original unarmed five-view source; all nine times."
+      }
+    ],
+    "equipment_mismatch": "Unarmed Quaternius cyclic walk informs complete leg mechanics; it is not a two-handed firing stance/grip reference.",
+    "adaptation_plan": "Local whole-leg/support edit of the complete equipped action; no unrelated raw donor transfer.",
+    "observations": [
+      "Reuse actual five-view inspection of all nine source Walk_Loop times from the R2 case. Whole-leg flexion/support, not a firing technique, was observed."
+    ]
+  },
+  "allowed_changes": [
+    "Actual RIGHT-back-first ankle paths with synchronized whole leg hinges/axial frames, followed by LEFT forward.",
+    "Pelvis support translation with the same paired device translation; forward upper-body rotations preserved.",
+    "Full action recovery reverses the edited complete entry, with measured differences from R2 independent low/high arm recoveries."
+  ],
+  "protected_details": [
+    "Immutable R2 source and accepted final master.",
+    "All 56 meshes, geometry/UV/weights, 91 materials, 40 packed images and 65 rest bones.",
+    "Original fingers, real palm sockets/device geometry, source actions and original plume shapes/tracks.",
+    "Static holds, +/-18-degree pitch and existing ready-to-aim joins.",
+    "Death banks, installed sprites and runtime package."
+  ],
+  "candidate": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\fire_siphoner_firing_r3.blend",
+    "sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094"
+  },
+  "required_views": [
+    "front",
+    "left",
+    "right",
+    "rear",
+    "quarter"
+  ],
+  "required_phases": [
+    "ready",
+    "preparation",
+    "drive",
+    "contact",
+    "follow_through",
+    "recovery"
+  ],
+  "evidence": [
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\review\\candidate_all_phases.jpg",
+      "sha256": "549b7b0b6e55eb092dff893237eb688f1d3ae829f750c9a39a9b0ecf3adc00aa",
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "scope": "Actual production Cycles pixels, complete entry and recovery sampled."
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\review\\step_before_after.jpg",
+      "sha256": "c95f6b11f328b48fd9f025d562522c9d6cb910f0a0a7efa668edb5e1b102e3a7",
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "opened": true,
+      "views": [
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "scope": "Actual production Cycles pixels, complete entry and recovery sampled."
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\review\\entry_detail.jpg",
+      "sha256": "dd52c5719a4d7f6e8d737cef08e83c91474d8315a411fe06bed09dbb7acdc9bb",
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "opened": true,
+      "views": [
+        "front",
+        "left",
+        "right",
+        "rear",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "scope": "Actual production Cycles pixels, complete entry and recovery sampled."
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\review\\low_phases.jpg",
+      "sha256": "afb4881d4cfff05520de277177809c83ab4b77157e030ac4463b4804333c8b55",
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "opened": true,
+      "views": [
+        "right",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "scope": "Actual production Cycles pixels, complete entry and recovery sampled."
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\review\\high_phases.jpg",
+      "sha256": "48410dc2265fde10b27bfaac5998e8eabd9226d11b5ee210f2764a74286099b6",
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "opened": true,
+      "views": [
+        "right",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "scope": "Actual production Cycles pixels, complete entry and recovery sampled."
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\review\\ready_phases.jpg",
+      "sha256": "f18213bd66564c05a6c4be525c9a03cd1693cffb2b3fe491ce8ac6ef9e9afc37",
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "opened": true,
+      "views": [
+        "right",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "scope": "Actual production Cycles pixels, complete entry and recovery sampled."
+    },
+    {
+      "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\review\\aim_angles.jpg",
+      "sha256": "1fa293c7f7047e3a341f0c84e91e6fc1ab7df3fca4cdd1bbb87f779ef449b416",
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "opened": true,
+      "views": [
+        "right",
+        "quarter"
+      ],
+      "phases": [
+        "ready",
+        "preparation",
+        "drive",
+        "contact",
+        "follow_through",
+        "recovery"
+      ],
+      "scope": "Actual production Cycles pixels, complete entry and recovery sampled."
+    }
+  ],
+  "measurements": [
+    {
+      "category": "protected_assets",
+      "status": "pass",
+      "sample_count": 121,
+      "values": {
+        "differences": 0,
+        "meshes": 56,
+        "bones": 65
+      },
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "report": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\fire-siphoner-right-first-20261003\\preservation_final.json",
+        "sha256": "12da5b07a43616e0108e59be6657dbea65d433d10c4378e4e2a4ab09311b7e1b"
+      },
+      "limitations": [
+        "Compares all saved mesh objects/materials/images and the named rig; it does not evaluate deformation or render pixels.",
+        "Mesh corner normals, arbitrary mesh attributes/color layers, simulation caches, modifier settings and constraint settings are not covered.",
+        "Nested non-ID shader RNA is bounded to eight levels. Unhandled payloads and unpacked/generated image pixels block coverage_complete.",
+        "Referenced shader IDs use names/library paths; non-image external resources and arbitrary referenced datablock contents are not hashed.",
+        "Animated shader values are compared as saved. An animation that changes those saved values may require a phase-aligned comparator.",
+        "Static object transform vectors are compared only when no component is animated in any scanned action slot; unkeyed components of partly animated vectors and constrained object transforms are excluded. Mapped evaluated pose checks remain required.",
+        "Linked libraries block coverage_complete; this comparator does not resolve duplicate linked datablock names or external library contents.",
+        "ID custom properties, asset metadata and UI layout are excluded; no contact, anatomical, visual-quality or author-approval claim is made.",
+        "Differences are counted in full and the first 200 are reported; large added/removed values receive a hash and preview."
+      ]
+    },
+    {
+      "category": "motion_continuity",
+      "status": "pass",
+      "sample_count": 776,
+      "values": {
+        "endpoint_delta": 0.03956468118525214,
+        "maximum_half_frame_leg_deg": 3.947751156298051,
+        "maximum_half_frame_arm_deg": 1.9483579914098579,
+        "nonleg_rotation_delta_deg": 0.03956468118525214,
+        "source_recovery_rotation_difference_deg": 1.5008634203410747
+      },
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "report": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\validation.json",
+        "sha256": "e427acc3a3b3f77cb99a992a99702631527dde10fbadb107540356b3ca113ae8"
+      },
+      "limitations": [
+        "Half-frame rig/palm/socket/sole checks; real non-hand device/body BVH contacts every four integer frames.",
+        "Forward upper-body rotations compare against R2 entry. Returns reverse the complete edited entry, so compare against the reversed R2 entry, with differences from old independently fitted recoveries retained separately.",
+        "Relative device translation checked to 0.5 mm between integer fits, orientation to 0.05 degrees; component-wise mixed metre/rotation matrix delta remains reported, not used as an anatomical tolerance.",
+        "Angles diagnose continuity, not universal human limits. Actual boot skin/weight transfer still require multi-angle visual review.",
+        "The inherited aim left-sole penetration around 6.7 mm is not a complete floor-contact certificate.",
+        "No game test or deployment."
+      ]
+    },
+    {
+      "category": "contact_geometry",
+      "status": "pass",
+      "sample_count": 776,
+      "values": {
+        "grip_mm": 0.13374841354704362,
+        "finger_matrix_delta": 0.0,
+        "contact_count": 0,
+        "surface_samples": 104,
+        "sole_min": -0.006688153371214867,
+        "maximum_planted_foot_xy_error_mm": 0.07586734632025013,
+        "plume_endpoint_delta_mm": 4.501625038622019e-05
+      },
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "report": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\validation.json",
+        "sha256": "e427acc3a3b3f77cb99a992a99702631527dde10fbadb107540356b3ca113ae8"
+      },
+      "limitations": [
+        "Half-frame rig/palm/socket/sole checks; real non-hand device/body BVH contacts every four integer frames.",
+        "Forward upper-body rotations compare against R2 entry. Returns reverse the complete edited entry, so compare against the reversed R2 entry, with differences from old independently fitted recoveries retained separately.",
+        "Relative device translation checked to 0.5 mm between integer fits, orientation to 0.05 degrees; component-wise mixed metre/rotation matrix delta remains reported, not used as an anatomical tolerance.",
+        "Angles diagnose continuity, not universal human limits. Actual boot skin/weight transfer still require multi-angle visual review.",
+        "The inherited aim left-sole penetration around 6.7 mm is not a complete floor-contact certificate.",
+        "No game test or deployment."
+      ]
+    },
+    {
+      "category": "plume_clearance",
+      "status": "pass",
+      "sample_count": 72,
+      "values": {
+        "minimum_AABB_separation_mm": 89.15351520825877
+      },
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "report": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\plume_clearance.json",
+        "sha256": "44cb91c32214cd524eabc6f26ccb0b7bbbdd48e9c0edcb1f0fce95b02e0cb6e3"
+      },
+      "limitations": [
+        "Positive axis-aligned bound separation establishes disjoint surfaces at sampled times only.",
+        "Source head-local animated plume retained; new translational inertia is not rebaked or certified. Bounds checks cover sampled times only."
+      ]
+    },
+    {
+      "category": "review_framing",
+      "status": "pass",
+      "sample_count": 644,
+      "values": {
+        "clipped_or_tight_frames": 0
+      },
+      "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+      "report": {
+        "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r3\\framing.json",
+        "sha256": "a574f0e45f5bd227f5644d34f1e322d03a7b6fd29351a4beaff9ad78a8dd236a"
+      },
+      "limitations": [
+        "Alpha-edge check certifies framing for these sampled render pixels, not an anatomical or animation-quality pass."
+      ]
+    }
+  ],
+  "visual_review": {
+    "status": "reviewed",
+    "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+    "reviewer": "Codex, actual multi-angle entry/return and joint close-up sheets",
+    "observations": [
+      "Five-view middle entry and full recovery inspected. Anatomical right foot moves back first, landing by 0.6 seconds; left remains planted until that landing, then moves forward.",
+      "Eight closer entry samples in five views and seven source/candidate knee comparisons inspected; no new knee inversion or late planted-foot twisting observed in those samples.",
+      "Low/high and ready complete side/quarter cycles inspected including returns; hands stay on both actual grips and the device remains carried below shoulder height.",
+      "Low/middle/high exact holds inspected; wider 18-degree offsets and source model proportions/appearance are preserved.",
+      "Helmet, scale armor, red shoulder padding/plume, black sleeves/gloves, boots, beard and siphon finish retain the source appearance.",
+      "Source head-local plume motion remains visually continuous at the joins. This is not a fresh translational-inertia physics certification; rejected native bakes are not integrated.",
+      "The small original aim sole penetration around 6.7 mm remains a source limitation. Review is sampled actual Cycles geometry, not universal anatomy approval."
+    ],
+    "remaining_defects": [
+      "Fresh native plume response to the changed translation failed held-shape joining. Approved source plume animation is retained for footwork review; this is not a completed physics/deployment package."
+    ],
+    "limitations": [
+      "Review is for corrected footwork with approved source plume animation. New translational-inertia cloth bakes failed held-shape matching and were not integrated.",
+      "Pixel review and numerical safeguards do not certify anatomical correctness at unsampled times or every future animation.",
+      "No new game build or deployment; native rest/ready runtime routing still needs later integration."
+    ]
+  },
+  "author_review": {
+    "status": "not_reviewed",
+    "candidate_sha256": "749f979015cb463a20c1629553f6f1eca32e1e83cb8699ea4cc894e7ce884094",
+    "evidence": null
+  },
+  "phase_mapping": {
+    "ready": "rest opening",
+    "preparation": "planted support before right swing",
+    "drive": "right foot back, then left forward",
+    "contact": "foot landings and maintained palm contact, not a discharge impact",
+    "follow_through": "held firing posture",
+    "recovery": "complete reversed entry to rest"
+  }
+}

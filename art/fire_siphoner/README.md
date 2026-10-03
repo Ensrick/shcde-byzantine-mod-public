@@ -17,6 +17,13 @@ See [game_r1/install_receipt.json](game_r1/install_receipt.json) and
 [the test checklist](game_r1/IN_GAME_QA.md). It uses the saved bearded option;
 the independent clean/bearded spawn bag and flame stream are still pending.
 
+The latest **footwork review candidate** is [firing_candidate/r3](firing_candidate/r3/README.md):
+RIGHT foot steps back first, then LEFT moves forward; the wider +/-18-degree aim
+poses remain. It supersedes R2's left-first request, but is **not installed**.
+It retains the approved head-local plume animation for review. New native plume
+bakes failed held-shape matching and are not integrated; their physics dependency
+remains unresolved. Review the candidate before further sprite/export changes.
+
 **Author's latest requirement:** the fire effect is separate from the model.
 No flame geometry or fire frames are baked into the character atlas. The actual
 nozzle rim supplies a separately exported per-frame attachment; the effect's
