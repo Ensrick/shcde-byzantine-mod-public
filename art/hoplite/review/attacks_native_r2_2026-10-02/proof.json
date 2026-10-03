@@ -1,0 +1,707 @@
+{
+  "source": "actual finished scalloped_star/clean exported sprites",
+  "native_damage_unchanged": true,
+  "clipping": "all crops fit the same feet pivot canvas",
+  "tracks": [
+    {
+      "variant": "low",
+      "native_updates": 21,
+      "native_seconds": 0.525,
+      "gif_duration_ms": 520,
+      "gif_timing_quantization": "GIF requires whole centiseconds; 20/30-ms delays differ from the 25-ms engine by at most 5ms",
+      "timeline": [
+        {
+          "update": 0,
+          "counter": 0,
+          "substep": 0,
+          "phase": 0
+        },
+        {
+          "update": 1,
+          "counter": 0,
+          "substep": 1,
+          "phase": 1
+        },
+        {
+          "update": 2,
+          "counter": 0,
+          "substep": 2,
+          "phase": 2
+        },
+        {
+          "update": 3,
+          "counter": 1,
+          "substep": 0,
+          "phase": 3
+        },
+        {
+          "update": 4,
+          "counter": 1,
+          "substep": 1,
+          "phase": 4
+        },
+        {
+          "update": 5,
+          "counter": 1,
+          "substep": 2,
+          "phase": 5
+        },
+        {
+          "update": 6,
+          "counter": 2,
+          "substep": 0,
+          "phase": 6
+        },
+        {
+          "update": 7,
+          "counter": 2,
+          "substep": 1,
+          "phase": 7
+        },
+        {
+          "update": 8,
+          "counter": 2,
+          "substep": 2,
+          "phase": 8
+        },
+        {
+          "update": 9,
+          "counter": 3,
+          "substep": 0,
+          "phase": 9
+        },
+        {
+          "update": 10,
+          "counter": 3,
+          "substep": 1,
+          "phase": 11
+        },
+        {
+          "update": 11,
+          "counter": 3,
+          "substep": 2,
+          "phase": 13
+        },
+        {
+          "update": 12,
+          "counter": 4,
+          "substep": 0,
+          "phase": 15
+        },
+        {
+          "update": 13,
+          "counter": 4,
+          "substep": 1,
+          "phase": 17
+        },
+        {
+          "update": 14,
+          "counter": 4,
+          "substep": 2,
+          "phase": 19
+        },
+        {
+          "update": 15,
+          "counter": 5,
+          "substep": 0,
+          "phase": 21
+        },
+        {
+          "update": 16,
+          "counter": 5,
+          "substep": 1,
+          "phase": 23
+        },
+        {
+          "update": 17,
+          "counter": 5,
+          "substep": 2,
+          "phase": 25
+        },
+        {
+          "update": 18,
+          "counter": 6,
+          "substep": 0,
+          "phase": 27
+        },
+        {
+          "update": 19,
+          "counter": 6,
+          "substep": 1,
+          "phase": 29
+        },
+        {
+          "update": 20,
+          "counter": 6,
+          "substep": 2,
+          "phase": 31
+        }
+      ],
+      "file": "hoplite_low_native.gif",
+      "sha256": "d288a17b3b268139213dc3c9a02c00878c4b20f34cf8d350c3ae11364b427765"
+    },
+    {
+      "variant": "high",
+      "native_updates": 45,
+      "native_seconds": 1.125,
+      "gif_duration_ms": 1120,
+      "gif_timing_quantization": "GIF requires whole centiseconds; 20/30-ms delays differ from the 25-ms engine by at most 5ms",
+      "timeline": [
+        {
+          "update": 0,
+          "counter": 0,
+          "substep": 0,
+          "phase": 0
+        },
+        {
+          "update": 1,
+          "counter": 0,
+          "substep": 1,
+          "phase": 1
+        },
+        {
+          "update": 2,
+          "counter": 0,
+          "substep": 2,
+          "phase": 2
+        },
+        {
+          "update": 3,
+          "counter": 1,
+          "substep": 0,
+          "phase": 3
+        },
+        {
+          "update": 4,
+          "counter": 1,
+          "substep": 1,
+          "phase": 4
+        },
+        {
+          "update": 5,
+          "counter": 1,
+          "substep": 2,
+          "phase": 5
+        },
+        {
+          "update": 6,
+          "counter": 2,
+          "substep": 0,
+          "phase": 6
+        },
+        {
+          "update": 7,
+          "counter": 2,
+          "substep": 1,
+          "phase": 7
+        },
+        {
+          "update": 8,
+          "counter": 2,
+          "substep": 2,
+          "phase": 8
+        },
+        {
+          "update": 9,
+          "counter": 3,
+          "substep": 0,
+          "phase": 9
+        },
+        {
+          "update": 10,
+          "counter": 3,
+          "substep": 1,
+          "phase": 10
+        },
+        {
+          "update": 11,
+          "counter": 3,
+          "substep": 2,
+          "phase": 10
+        },
+        {
+          "update": 12,
+          "counter": 4,
+          "substep": 0,
+          "phase": 11
+        },
+        {
+          "update": 13,
+          "counter": 4,
+          "substep": 1,
+          "phase": 12
+        },
+        {
+          "update": 14,
+          "counter": 4,
+          "substep": 2,
+          "phase": 12
+        },
+        {
+          "update": 15,
+          "counter": 5,
+          "substep": 0,
+          "phase": 13
+        },
+        {
+          "update": 16,
+          "counter": 5,
+          "substep": 1,
+          "phase": 13
+        },
+        {
+          "update": 17,
+          "counter": 5,
+          "substep": 2,
+          "phase": 14
+        },
+        {
+          "update": 18,
+          "counter": 6,
+          "substep": 0,
+          "phase": 15
+        },
+        {
+          "update": 19,
+          "counter": 6,
+          "substep": 1,
+          "phase": 15
+        },
+        {
+          "update": 20,
+          "counter": 6,
+          "substep": 2,
+          "phase": 16
+        },
+        {
+          "update": 21,
+          "counter": 7,
+          "substep": 0,
+          "phase": 17
+        },
+        {
+          "update": 22,
+          "counter": 7,
+          "substep": 1,
+          "phase": 17
+        },
+        {
+          "update": 23,
+          "counter": 7,
+          "substep": 2,
+          "phase": 18
+        },
+        {
+          "update": 24,
+          "counter": 8,
+          "substep": 0,
+          "phase": 18
+        },
+        {
+          "update": 25,
+          "counter": 8,
+          "substep": 1,
+          "phase": 19
+        },
+        {
+          "update": 26,
+          "counter": 8,
+          "substep": 2,
+          "phase": 20
+        },
+        {
+          "update": 27,
+          "counter": 9,
+          "substep": 0,
+          "phase": 20
+        },
+        {
+          "update": 28,
+          "counter": 9,
+          "substep": 1,
+          "phase": 21
+        },
+        {
+          "update": 29,
+          "counter": 9,
+          "substep": 2,
+          "phase": 22
+        },
+        {
+          "update": 30,
+          "counter": 10,
+          "substep": 0,
+          "phase": 22
+        },
+        {
+          "update": 31,
+          "counter": 10,
+          "substep": 1,
+          "phase": 23
+        },
+        {
+          "update": 32,
+          "counter": 10,
+          "substep": 2,
+          "phase": 23
+        },
+        {
+          "update": 33,
+          "counter": 11,
+          "substep": 0,
+          "phase": 24
+        },
+        {
+          "update": 34,
+          "counter": 11,
+          "substep": 1,
+          "phase": 25
+        },
+        {
+          "update": 35,
+          "counter": 11,
+          "substep": 2,
+          "phase": 25
+        },
+        {
+          "update": 36,
+          "counter": 12,
+          "substep": 0,
+          "phase": 26
+        },
+        {
+          "update": 37,
+          "counter": 12,
+          "substep": 1,
+          "phase": 27
+        },
+        {
+          "update": 38,
+          "counter": 12,
+          "substep": 2,
+          "phase": 27
+        },
+        {
+          "update": 39,
+          "counter": 13,
+          "substep": 0,
+          "phase": 28
+        },
+        {
+          "update": 40,
+          "counter": 13,
+          "substep": 1,
+          "phase": 28
+        },
+        {
+          "update": 41,
+          "counter": 13,
+          "substep": 2,
+          "phase": 29
+        },
+        {
+          "update": 42,
+          "counter": 14,
+          "substep": 0,
+          "phase": 30
+        },
+        {
+          "update": 43,
+          "counter": 14,
+          "substep": 1,
+          "phase": 30
+        },
+        {
+          "update": 44,
+          "counter": 14,
+          "substep": 2,
+          "phase": 31
+        }
+      ],
+      "file": "hoplite_high_native.gif",
+      "sha256": "755c64de71ce89a0f7d982b83b290f0a7442d7d22c85b7370a751df283e9a250"
+    },
+    {
+      "variant": "overhand",
+      "native_updates": 45,
+      "native_seconds": 1.125,
+      "gif_duration_ms": 1120,
+      "gif_timing_quantization": "GIF requires whole centiseconds; 20/30-ms delays differ from the 25-ms engine by at most 5ms",
+      "timeline": [
+        {
+          "update": 0,
+          "counter": 0,
+          "substep": 0,
+          "phase": 0
+        },
+        {
+          "update": 1,
+          "counter": 0,
+          "substep": 1,
+          "phase": 1
+        },
+        {
+          "update": 2,
+          "counter": 0,
+          "substep": 2,
+          "phase": 2
+        },
+        {
+          "update": 3,
+          "counter": 1,
+          "substep": 0,
+          "phase": 3
+        },
+        {
+          "update": 4,
+          "counter": 1,
+          "substep": 1,
+          "phase": 4
+        },
+        {
+          "update": 5,
+          "counter": 1,
+          "substep": 2,
+          "phase": 5
+        },
+        {
+          "update": 6,
+          "counter": 2,
+          "substep": 0,
+          "phase": 6
+        },
+        {
+          "update": 7,
+          "counter": 2,
+          "substep": 1,
+          "phase": 7
+        },
+        {
+          "update": 8,
+          "counter": 2,
+          "substep": 2,
+          "phase": 8
+        },
+        {
+          "update": 9,
+          "counter": 3,
+          "substep": 0,
+          "phase": 9
+        },
+        {
+          "update": 10,
+          "counter": 3,
+          "substep": 1,
+          "phase": 10
+        },
+        {
+          "update": 11,
+          "counter": 3,
+          "substep": 2,
+          "phase": 10
+        },
+        {
+          "update": 12,
+          "counter": 4,
+          "substep": 0,
+          "phase": 11
+        },
+        {
+          "update": 13,
+          "counter": 4,
+          "substep": 1,
+          "phase": 12
+        },
+        {
+          "update": 14,
+          "counter": 4,
+          "substep": 2,
+          "phase": 12
+        },
+        {
+          "update": 15,
+          "counter": 5,
+          "substep": 0,
+          "phase": 13
+        },
+        {
+          "update": 16,
+          "counter": 5,
+          "substep": 1,
+          "phase": 13
+        },
+        {
+          "update": 17,
+          "counter": 5,
+          "substep": 2,
+          "phase": 14
+        },
+        {
+          "update": 18,
+          "counter": 6,
+          "substep": 0,
+          "phase": 15
+        },
+        {
+          "update": 19,
+          "counter": 6,
+          "substep": 1,
+          "phase": 15
+        },
+        {
+          "update": 20,
+          "counter": 6,
+          "substep": 2,
+          "phase": 16
+        },
+        {
+          "update": 21,
+          "counter": 7,
+          "substep": 0,
+          "phase": 17
+        },
+        {
+          "update": 22,
+          "counter": 7,
+          "substep": 1,
+          "phase": 17
+        },
+        {
+          "update": 23,
+          "counter": 7,
+          "substep": 2,
+          "phase": 18
+        },
+        {
+          "update": 24,
+          "counter": 8,
+          "substep": 0,
+          "phase": 18
+        },
+        {
+          "update": 25,
+          "counter": 8,
+          "substep": 1,
+          "phase": 19
+        },
+        {
+          "update": 26,
+          "counter": 8,
+          "substep": 2,
+          "phase": 20
+        },
+        {
+          "update": 27,
+          "counter": 9,
+          "substep": 0,
+          "phase": 20
+        },
+        {
+          "update": 28,
+          "counter": 9,
+          "substep": 1,
+          "phase": 21
+        },
+        {
+          "update": 29,
+          "counter": 9,
+          "substep": 2,
+          "phase": 22
+        },
+        {
+          "update": 30,
+          "counter": 10,
+          "substep": 0,
+          "phase": 22
+        },
+        {
+          "update": 31,
+          "counter": 10,
+          "substep": 1,
+          "phase": 23
+        },
+        {
+          "update": 32,
+          "counter": 10,
+          "substep": 2,
+          "phase": 23
+        },
+        {
+          "update": 33,
+          "counter": 11,
+          "substep": 0,
+          "phase": 24
+        },
+        {
+          "update": 34,
+          "counter": 11,
+          "substep": 1,
+          "phase": 25
+        },
+        {
+          "update": 35,
+          "counter": 11,
+          "substep": 2,
+          "phase": 25
+        },
+        {
+          "update": 36,
+          "counter": 12,
+          "substep": 0,
+          "phase": 26
+        },
+        {
+          "update": 37,
+          "counter": 12,
+          "substep": 1,
+          "phase": 27
+        },
+        {
+          "update": 38,
+          "counter": 12,
+          "substep": 2,
+          "phase": 27
+        },
+        {
+          "update": 39,
+          "counter": 13,
+          "substep": 0,
+          "phase": 28
+        },
+        {
+          "update": 40,
+          "counter": 13,
+          "substep": 1,
+          "phase": 28
+        },
+        {
+          "update": 41,
+          "counter": 13,
+          "substep": 2,
+          "phase": 29
+        },
+        {
+          "update": 42,
+          "counter": 14,
+          "substep": 0,
+          "phase": 30
+        },
+        {
+          "update": 43,
+          "counter": 14,
+          "substep": 1,
+          "phase": 30
+        },
+        {
+          "update": 44,
+          "counter": 14,
+          "substep": 2,
+          "phase": 31
+        }
+      ],
+      "file": "hoplite_overhand_native.gif",
+      "sha256": "454200d06a0da8fc54a5e44ad2830a147cf8246f55cd379e8ef3f3276d6e66e8"
+    }
+  ],
+  "live_game_observed": false
+}

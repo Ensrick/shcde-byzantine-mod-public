@@ -222,7 +222,7 @@ namespace ByzantinePreview
                 if (state != 106 && state != 107) return false;
                 int delay = *(int*)((byte*)unit + 0x40);
                 if (delay != (state == 106 ? 2 : 3)) return false;
-                variant = *(int*)((byte*)unit + 0x37C);
+                variant = *(ushort*)((byte*)unit + 0x37C); // PikemanUpdate reads/writes a 16-bit variant.
                 counter = (int)unit->r_AnimationTimer;
                 // Last/current native clock. Counter advancement resets last to current.
                 // Reading their difference supplies the two intermediate poses per melee entry.

@@ -90,6 +90,8 @@ namespace ByzantinePreview
             hopliteLadderRoute = placement == null ? null : ladderRoute;
             hopliteAppearances = placement == null ? null : appearanceArt;
             hopliteRunArt = hopliteAppearances?.Default.Run;
+            if (hopliteAppearances?.Default.Attack != null)
+                log.LogInfo("Hoplite attacks ready: three single-strike styles, native 21/45-update windows, hit counter 3; exact identities only.");
             borderRiders = borderRoute;
             if (horseCoats != null && (horseCoats.Length != 4 || Array.Exists(horseCoats,
                 a => a == null || a.File.Gm != 199 || a.Unit.Name != "BorderRider")))
@@ -563,7 +565,14 @@ namespace ByzantinePreview
                 hoplites.TryReadAttack(binding.UnitId, binding.Global, out int state, out int attackVariant,
                     out int attackCounter, out int substep) &&
                 HopliteAttackSequence.TrySlot(native, state, attackVariant, attackCounter, substep, out slot))
-            { kind = 3; return true; }
+            {
+                kind = 3;
+                int style = slot / (HopliteAttackSequence.Phases * HopliteAttackSequence.Facings * HopliteAttackSequence.Pitches);
+                if (loggedOnce.Add("hoplite-attack-style:" + state + ":" + style))
+                    log.LogInfo("Hoplite attack playback: state=" + state + ", style=" +
+                        (style == 0 ? "underarm" : style == 1 ? "higher" : "overhand") + "; native clock drives intermediate poses.");
+                return true;
+            }
             if (hoplites.TryReadMelee(binding.UnitId, binding.Global, out int variant, out int counter) &&
                 HopliteMeleeSequence.TrySlot(native, variant, counter, out slot))
             { kind = 2; return true; }
