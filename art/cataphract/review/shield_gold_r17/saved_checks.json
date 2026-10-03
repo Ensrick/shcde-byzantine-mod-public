@@ -1,0 +1,39 @@
+{
+  "variants": [
+    {
+      "pattern": "chevrons",
+      "scene_sha256": "95dbf71dcfb963d6f17094a1c2d5df8a088fb9db06ee9941a959d795ca6fb859",
+      "preserved_counts": {
+        "meshes": 81,
+        "states": 94,
+        "rigs": 2,
+        "materials": 67
+      },
+      "all_original_meshes_uv_weights": true,
+      "all_original_rigs_states_materials": true,
+      "only_slot_override": "Cataphract_White_Chevrons_R14",
+      "gold_paint_team_colour": false,
+      "board_team_colour": true,
+      "node_graph_identical_except_tint": true
+    },
+    {
+      "pattern": "diagonal",
+      "scene_sha256": "62df0287abafc0b534c4a03b053cfea6907212de9a51096420e0cc7b7b45cdc1",
+      "preserved_counts": {
+        "meshes": 82,
+        "states": 95,
+        "rigs": 2,
+        "materials": 68
+      },
+      "all_original_meshes_uv_weights": true,
+      "all_original_rigs_states_materials": true,
+      "only_slot_override": "Cataphract_White_Diagonal_Stripes_R16",
+      "gold_paint_team_colour": false,
+      "board_team_colour": true,
+      "node_graph_identical_except_tint": true
+    }
+  ],
+  "coverage": "Reopened saved scenes: exact geometry/UV/weights, rig pose/rest, object state and original materials; private paint color and material-slot override only. No new motion, cloth or runtime/export verification.",
+  "author_review": "pending",
+  "installed": false
+}
