@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "status": "semantic_preservation_comparison_not_animation_approval",
+  "all_passed": true,
+  "source": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\finish_r1\\fire_siphoner_final_art_r1.blend",
+    "sha256_before": "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697",
+    "sha256_after": "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697"
+  },
+  "candidate": {
+    "path": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\fire_siphoner\\firing_candidate\\r2\\fire_siphoner_firing_r2.blend",
+    "sha256_before": "ff9947c5936ce51b2b0dc0b39736de635cbbeede18b81b465f13efd912cb3938",
+    "sha256_after": "ff9947c5936ce51b2b0dc0b39736de635cbbeede18b81b465f13efd912cb3938"
+  },
+  "armature": "Shared_Humanoid_CC0_Rig",
+  "input_files_unchanged": true,
+  "summary": {
+    "difference_count": 0,
+    "reported_differences": 0,
+    "differences_truncated": false,
+    "coverage_complete": true,
+    "source_mesh_count": 56,
+    "candidate_mesh_count": 56,
+    "source_bone_count": 65,
+    "candidate_bone_count": 65
+  },
+  "category_hashes": {
+    "meshes": {
+      "source": "e414ef04ab200d0f37920eeacfbfa14fd349e79c9ae94dbb2fd822b38f9fde22",
+      "candidate": "e414ef04ab200d0f37920eeacfbfa14fd349e79c9ae94dbb2fd822b38f9fde22"
+    },
+    "materials": {
+      "source": "74b960163775927ddf50abce0b62230f031b3a8da06e97a73a93b20ef5f6e79d",
+      "candidate": "74b960163775927ddf50abce0b62230f031b3a8da06e97a73a93b20ef5f6e79d"
+    },
+    "images": {
+      "source": "95cbe3d1c5ad3b97fb4aa476b4ff426a75b4ed7a6c14c0f533285475625e2580",
+      "candidate": "95cbe3d1c5ad3b97fb4aa476b4ff426a75b4ed7a6c14c0f533285475625e2580"
+    },
+    "object_hierarchy": {
+      "source": "92cd6d3735d38a4a94304286ffcdbe54312e283269a383ed40514b8500e1ee13",
+      "candidate": "92cd6d3735d38a4a94304286ffcdbe54312e283269a383ed40514b8500e1ee13"
+    },
+    "rig": {
+      "source": "f6a1af10d9ce1356a031b08760193ceb4fb8c9051cbf11c8c415ac0e59d82644",
+      "candidate": "f6a1af10d9ce1356a031b08760193ceb4fb8c9051cbf11c8c415ac0e59d82644"
+    }
+  },
+  "differences": [],
+  "unsupported_features": {
+    "source": [],
+    "candidate": []
+  },
+  "exclusions": {
+    "RNA_bookkeeping": [
+      "asset_data",
+      "id_data",
+      "is_editable",
+      "is_evaluated",
+      "is_library_indirect",
+      "is_missing",
+      "is_runtime_data",
+      "is_updated",
+      "is_updated_data",
+      "is_updated_shading",
+      "original",
+      "override_library",
+      "preview",
+      "rna_type",
+      "session_uid",
+      "tag",
+      "use_fake_user",
+      "users"
+    ],
+    "node_editor_UI": [
+      "dimensions",
+      "height",
+      "hide",
+      "location",
+      "parent",
+      "select",
+      "show_options",
+      "show_preview",
+      "show_texture",
+      "width"
+    ],
+    "animation": [
+      "Action assignment, keyframes, drivers, NLA and scene timing",
+      "Pose-bone transforms and transform channels with action/driver/NLA curves",
+      "Current shape-key values"
+    ],
+    "intent": "Allow intended action/time changes while comparing authored asset data"
+  },
+  "limitations": [
+    "Compares all saved mesh objects/materials/images and the named rig; it does not evaluate deformation or render pixels.",
+    "Mesh corner normals, arbitrary mesh attributes/color layers, simulation caches, modifier settings and constraint settings are not covered.",
+    "Nested non-ID shader RNA is bounded to eight levels. Unhandled payloads and unpacked/generated image pixels block coverage_complete.",
+    "Referenced shader IDs use names/library paths; non-image external resources and arbitrary referenced datablock contents are not hashed.",
+    "Animated shader values are compared as saved. An animation that changes those saved values may require a phase-aligned comparator.",
+    "Static object transform vectors are compared only when no component is animated in any scanned action slot; unkeyed components of partly animated vectors and constrained object transforms are excluded. Mapped evaluated pose checks remain required.",
+    "Linked libraries block coverage_complete; this comparator does not resolve duplicate linked datablock names or external library contents.",
+    "ID custom properties, asset metadata and UI layout are excluded; no contact, anatomical, visual-quality or author-approval claim is made.",
+    "Differences are counted in full and the first 200 are reported; large added/removed values receive a hash and preview."
+  ],
+  "author_approval": "not_reviewed"
+}

@@ -1,0 +1,41 @@
+{
+  "candidate_sha256": "ff9947c5936ce51b2b0dc0b39736de635cbbeede18b81b465f13efd912cb3938",
+  "source_sha256": "11969ba175f1a475566fc3b1b3c9852b703369d36603a88f59381430af7f6697",
+  "motion": {
+    "grip_mm": 0.30682379020538963,
+    "nonleg_pose_delta": 0.03956468118525214,
+    "finger_matrix_delta": 0.0,
+    "sole_min": -0.006688244175165892,
+    "sole_max": 0.05263484874740243,
+    "source_sole_min": -0.006688210181891918,
+    "source_sole_max": 0.05263036722317338,
+    "sole_change_mm": 0.07187388837337494,
+    "planted_ankle_delta_mm": 0.26686667099073713,
+    "contact_count": 0,
+    "samples": 1072,
+    "endpoint_delta": 0.03956468118525214,
+    "maximum_half_frame_leg_deg": 3.9964311951732014,
+    "maximum_half_frame_arm_deg": 2.9093604849887744
+  },
+  "asset_preservation": {
+    "difference_count": 0,
+    "reported_differences": 0,
+    "differences_truncated": false,
+    "coverage_complete": true,
+    "source_mesh_count": 56,
+    "candidate_mesh_count": 56,
+    "source_bone_count": 65,
+    "candidate_bone_count": 65
+  },
+  "plume_min_separation_mm": 87.39069407990362,
+  "plume_samples": 128,
+  "surface_contact_samples": 148,
+  "author_review": "pending",
+  "installed": false,
+  "case": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\reference_workflow\\cases\\fire-siphoner-step-aim-20261003\\case.json",
+  "review_framing": {
+    "frames": 528,
+    "clipped_or_tight": 0
+  },
+  "maximum_measured_wrist_deg": 19.999500814376432
+}

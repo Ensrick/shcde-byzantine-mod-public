@@ -1,0 +1,11 @@
+{
+  "candidate_sha256": "ff9947c5936ce51b2b0dc0b39736de635cbbeede18b81b465f13efd912cb3938",
+  "sample_count": 528,
+  "clipped_or_tight_frames": [],
+  "threshold_alpha": 10,
+  "minimum_margin_pixels": 3,
+  "previous_failure": "123 side-view frames/holds cropped or touched the canvas. Reframed by wider aspect; orthographic scale, camera direction and motion unchanged.",
+  "limitations": [
+    "Alpha-edge check certifies framing for these sampled render pixels, not an anatomical or animation-quality pass."
+  ]
+}
