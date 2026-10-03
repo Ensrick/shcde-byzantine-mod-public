@@ -39,6 +39,7 @@ namespace ByzantinePreview
         private static HopliteAudioRuntime voices;
         private static HopliteMovementTrace movementTrace;
         private static HopliteLadderRoute ladderRoute;
+        private static HopliteCombatRuntime combatRoute;
         private static HopliteAppearanceArt hopliteAppearances;
         private static SpearImpactAudioRuntime spearAudio;
         private static LordAppearanceRoute lordRoute;
@@ -365,6 +366,21 @@ namespace ByzantinePreview
                 }
                 SpriteSwap.Install(logSource, loaded, hoplites, alert, rest, dig, ladder, ladderRoute, lordRoute, lordArt,
                     borderRiders, borderHorseCoats, hopliteAppearances);
+                if (hoplites != null && hopliteAppearances?.Default.Combat != null)
+                {
+                    try
+                    {
+                        combatRoute = new HopliteCombatRuntime(logSource, hoplites);
+                        combatRoute.VisualOverheadContact += (id, global) => spearAudio?.QueueHopliteVisualImpact(id, global);
+                        combatRoute.Install(libraryHandle, originalImage, true);
+                        SpriteSwap.CombatRoute = combatRoute;
+                    }
+                    catch (Exception ex)
+                    {
+                        combatRoute?.Dispose(); combatRoute = null; SpriteSwap.CombatRoute = null;
+                        logSource.LogError("Hoplite combat R6 unavailable; prior attack route retained. " + ex);
+                    }
+                }
                 logSource.LogInfo("Preview ready: SetBodySprite hook installed after the stock drawing code.");
                 if (ladderRoute != null)
                 {
@@ -448,6 +464,7 @@ namespace ByzantinePreview
                 // handler and editor detours too. A failed startup must not leave partial hooks.
                 ladderRoute?.Dispose();
                 ladderRoute = null;
+                combatRoute?.Dispose(); combatRoute = null; SpriteSwap.CombatRoute = null;
                 hoplites?.Dispose();
                 hoplites = null;
                 borderRiders?.Dispose();

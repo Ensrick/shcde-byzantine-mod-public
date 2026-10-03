@@ -140,6 +140,19 @@ namespace ByzantinePreview
         }
 
         /// <summary>Called from PreviewDriver on the Unity main thread.</summary>
+        /// <summary>
+        /// Cosmetic contact of the reviewed overhead, not an additional damage event.
+        /// Caller has verified an exact Hoplite, live melee target and the unique simulation beat.
+        /// Retain the shared visibility/channel-gated shuffle used by actual native hits.
+        /// </summary>
+        internal void QueueHopliteVisualImpact(int unitId, uint global)
+        {
+            if (!installed || disposed || silent || unitId <= 0 || global == 0 ||
+                GameNetworkAPI.IsMultiplayerGame()) return;
+            lock (pendingLock)
+                if (pending.Count < MaxPending) pending.Enqueue(new Hit(unitId, global));
+        }
+
         internal void Tick()
         {
             if (!installed || disposed || silent) return;

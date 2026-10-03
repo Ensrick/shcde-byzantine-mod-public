@@ -8,7 +8,7 @@ namespace ByzantinePreview
 {
     internal sealed class HopliteAppearanceTracks
     {
-        internal FileArt Main, Alert, Rest, Dig, Run, Ladder, Attack;
+        internal FileArt Main, Alert, Rest, Dig, Run, Ladder, Attack, Combat;
     }
 
     /// <summary>All appearance tracks are checked before allocating variant art.</summary>
@@ -19,6 +19,7 @@ namespace ByzantinePreview
         internal HopliteAppearanceTracks Default => tracks[0];
         internal static readonly CarrierFile RunFile = new CarrierFile("body_pikeman_run", "GM_BODY_PIKEMAN", 40, 127);
         internal static readonly CarrierFile AttackFile = new CarrierFile("body_pikeman_attack", "GM_BODY_PIKEMAN", 40, HopliteAttackSequence.TotalSlots - 1);
+        internal static readonly CarrierFile CombatFile = new CarrierFile("body_pikeman_combat", "GM_BODY_PIKEMAN", 40, HopliteCombatSequence.TotalSlots - 1);
         private static readonly CarrierFile[] Files = { PreviewCatalog.Units[0].Files[0],
             PreviewCatalog.HopliteAlertFile, PreviewCatalog.HopliteRestFile,
             PreviewCatalog.HopliteDigFile, RunFile, PreviewCatalog.HopliteLadderFile };
@@ -35,6 +36,7 @@ namespace ByzantinePreview
                 throw new InvalidDataException("Hoplite appearance order does not match the stable identity selector.");
             VerifyHashes(directory);
             bool attacks = Directory.Exists(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(0), AttackFile.Name));
+            bool combat = Directory.Exists(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(0), CombatFile.Name));
             for (int index = 0; index < HopliteAppearance.Count; index++)
                 foreach (CarrierFile file in Files)
                     Preflight(Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), file.Name), file);
@@ -43,6 +45,9 @@ namespace ByzantinePreview
                 string folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), AttackFile.Name);
                 if (Directory.Exists(folder) != attacks) throw new InvalidDataException("Partial Hoplite attack appearance package.");
                 if (attacks) Preflight(folder, AttackFile);
+                folder = Path.Combine(directory, "variants", HopliteAppearance.DirectoryName(index), CombatFile.Name);
+                if (Directory.Exists(folder) != combat) throw new InvalidDataException("Partial Hoplite combat appearance package.");
+                if (combat) Preflight(folder, CombatFile);
             }
             var result = new HopliteAppearanceArt();
             var made = new List<FileArt>();
@@ -59,6 +64,7 @@ namespace ByzantinePreview
                     bundle.Run = Load(folder, Files[4], unit, shader, made);
                     bundle.Ladder = Load(folder, Files[5], unit, shader, made);
                     if (attacks) bundle.Attack = Load(folder, AttackFile, unit, shader, made);
+                    if (combat) bundle.Combat = Load(folder, CombatFile, unit, shader, made);
                     result.tracks[i] = bundle;
                 }
                 return result;
@@ -91,6 +97,7 @@ namespace ByzantinePreview
                 : file.Name == "body_pikeman_dig" ? HopliteDigSequence.IsCompleteAtlas(frames)
                 : file.Name == "body_pikeman_run" ? HopliteRunSequence.IsCompleteAtlas(frames)
                 : file.Name == "body_pikeman_attack" ? HopliteAttackSequence.IsCompleteAtlas(frames)
+                : file.Name == "body_pikeman_combat" ? HopliteCombatSequence.IsCompleteAtlas(frames)
                 : HopliteLadderSequence.IsCompleteAtlas(frames);
             if (!complete) throw new InvalidDataException("Incomplete appearance track: " + folder);
         }
@@ -143,7 +150,7 @@ namespace ByzantinePreview
         }
 
         internal void Dispose() { var made = new List<FileArt>(); foreach (var b in tracks)
-            if (b != null) { made.AddRange(new[] { b.Main, b.Alert, b.Rest, b.Dig, b.Run, b.Ladder }); if (b.Attack != null) made.Add(b.Attack); } Release(made); }
+            if (b != null) { made.AddRange(new[] { b.Main, b.Alert, b.Rest, b.Dig, b.Run, b.Ladder }); if (b.Attack != null) made.Add(b.Attack); if (b.Combat != null) made.Add(b.Combat); } Release(made); }
         private static void Release(List<FileArt> files)
         {
             var objects = new HashSet<UnityEngine.Object>();
