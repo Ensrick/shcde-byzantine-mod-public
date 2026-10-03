@@ -48,7 +48,8 @@ for later installation drift before restoring backup `{receipt['backup']}`.
 '''
 owned = ['art/hoplite/attacks_game_ready_r2', 'art/hoplite/APPROVALS.md',
          'runtime/preview/installed.json']
-owned += ['runtime/preview/out/units/Hoplite/' + p for p in export['changed']]
+# Generated runtime/out art is intentionally ignored, as in prior installs.
+# The checked export receipt records all before/after hashes of these local files.
 staged = git('diff', '--cached', '--name-only').splitlines()
 source_head = git('rev-parse', 'HEAD').strip()
 assert not any(any(p == own or p.startswith(own + '/') for own in owned) for p in staged), staged

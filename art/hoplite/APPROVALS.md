@@ -462,3 +462,29 @@ Recipes and installation receipts: `art/hoplite/attacks_game_ready_r2/`.
 The approved source has three styles and three aims, with sampled preservation
 and contact checks. Game-scale smoothness and live interrupted-action behavior
 remain author QA after installation. The game is not launched by this work.
+
+
+### Hoplite three single attacks installed — 2026-10-02
+
+Author approved all three R2 stabs and requested smooth, fast native-window
+playback. Installed source `ad6918e4` retains the four
+native melee passes as low / high / low / overhand: 21 / 45 / 21 / 45 updates
+(0.525 / 1.125 seconds at normal speed). The 32 sampled sprite poses reach full
+extension at native hit counter 3 and recover to guard within the same window;
+speed and pause follow the engine clock. Damage and sound banks are unchanged.
+
+All seven shields and both beard appearances passed crop round-trip, decoded
+PNG/mask, slot, pivot and inventory checks: 32,256 unique frames. The 288 exported
+geometry samples passed the scoped wrist and clearance checks. The twelve native
+style/aim transitions share the same exported guard pose. Complete runtime
+checks and the actual installer against workspace copies passed, including an
+injected post-write failure that restored original art, runtime and receipt.
+The game was closed during installation and was not launched by this task;
+live combat QA remains unverified.
+
+Receipt: `art/hoplite/attacks_game_ready_r2/installation.json`. Runtime startup
+marker: `Hoplite attacks ready: three single-strike styles`; first-use markers
+name each style. Existing movement, shadow-free climbing, deaths, audio,
+configuration and all unrelated installed files were retained. For rollback,
+close the game and use `art/hoplite/attacks_game_ready_r2/rollback.ps1`; it checks
+for later installation drift before restoring backup `C:\Users\danjo\source\repos\shcde-byzantine-mod\runtime\preview\backups\20261002-203741-hoplite-three-attacks-r2`.
