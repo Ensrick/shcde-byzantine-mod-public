@@ -1,0 +1,13 @@
+# Sentinel R24 step and arrow placement
+
+Candidate `Sentinel_Step_Arrow_R24.blend`, native action of the same name. Human review pending. Uses the R23 complete smooth action, current appearance, fixed string and full-draw bow bend. Wider supported step moves the left foot farther out with a small pelvis support shift. Both complete legs are solved to their world targets; the rear foot remains planted.
+
+During late placement the rigid arrow now pivots at the actual palm contact and aims through the moving bow pass, then joins the existing loaded path. The hand and original finger poses remain natural. An initial fixed mount experiment required excessive wrist bend and was rejected. The successful correction adjusts the dependent shaft direction, without that wrist rotation. No arrow mesh deformation, limb length change, appearance change or donor replacement.
+
+Source scene R23 and all 165 prior actions stay unchanged. The saved candidate contains native dense body and dependent prop controls, 200 samples at 60fps over 3.3167 seconds. Downloaded equipment is dressed in RAM only; use the local fixed-string/dressing adapter. This is a review candidate, not a game export.
+
+Recreate with headless Blender 4.4: `--python art/sentinel/review/step_arrow_r24/package.py -- build`, then `-- fresh`; `scope_audit.py`; `audit.py -- full`; `audit.py -- clips`. Run `compose.py` with workspace Python/PIL. Inspect all complete decoded fixed views and the placement closeup before recording visual review and running `finish.py`. Run the animation workbench case check for `sentinel-step-arrow-r24` afterward.
+
+Native save/reopen, source-channel comparison, actual equipped integer/half-frame arm/body/bow/string checks, nonempty actual sole selection, actual arrow wood-shaft selection and palm/bow alignment are separate evidence. No claim of finger pressure, continuous swept collision, dynamic balance, physical draw weight, cloth strain, other shooting heights or live-game timing. Human approval remains distinct from measurements and agent image review.
+
+The full399-frame audit retains all raw alignment measurements. Completed placement is measured from source phase7 through release; the preceding direction handoff is kept separately, including1.30mm bow-pass axis error on its first native half frame after phase6.75. `alignment_summary.py` derives that explicit phase summary without deleting samples or changing tolerances. During completed placement the shaft direction is within the original1mm geometric review bound. This remains a sampled animation review, not a physical accuracy certification.

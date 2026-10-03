@@ -1,0 +1,20 @@
+{
+  "input_sha256": "09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc",
+  "action": "Sentinel_Step_Arrow_R24",
+  "source_file_unchanged": true,
+  "sample_count": 399,
+  "fps": 60.0,
+  "rotation_jump_review": {
+    "status": "within_configured_threshold",
+    "threshold_degrees_per_sample": 30,
+    "events": []
+  },
+  "contacts": [
+    {
+      "status": "not_checked",
+      "reason": "no_contact_schedule_or_calibrated_anchors"
+    }
+  ],
+  "status": "observations_only_not_animation_approval",
+  "bone_count": 65
+}

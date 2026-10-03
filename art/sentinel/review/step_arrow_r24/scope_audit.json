@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": "09cc5977782052667cdcbb520e3689b3e9f91358928957930255b9d3c004c1dc",
+  "source_sha256": "538de8d0ebe3a053f9813cfc8ded63d721c9319be250e0ebcb66d2642ca988e2",
+  "native_samples": 200,
+  "unchanged_non_leg_non_pelvis_local_channels_max_error": 6.09084963798523e-07,
+  "unchanged_bow_nock_loaded_phase_controls_max_error": 7.078051567077637e-07,
+  "original_finger_channels_included": true,
+  "step_comparison": {
+    "R23": {
+      "left_step_travel_m": 0.23686312818923846,
+      "full_draw_ankle_separation_m": 0.5220272129916061,
+      "closing_foot_error_m": 0.0
+    },
+    "R24": {
+      "left_step_travel_m": 0.36524968638597727,
+      "full_draw_ankle_separation_m": 0.654636654304093,
+      "closing_foot_error_m": 0.0
+    }
+  },
+  "limits": "Actual saved native channels at integer frames. Contact/sole and shaft-placement checks are separate. No author approval."
+}
