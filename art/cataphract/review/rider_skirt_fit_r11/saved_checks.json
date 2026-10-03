@@ -1,0 +1,79 @@
+{
+  "before": {
+    "pants_skirt_contacts": 306,
+    "contacts_below_belt": 181,
+    "local_upper_thigh_skirt_triangles": 1087,
+    "local_blocker_contacts": {
+      "Cataphract_Native_Cloth_Cloak_R1": 0,
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+      "Cataphract_Varangian_Gloved_Hands_R2": 0,
+      "Cataphract_R6_Curved_Saddle_Seat": 462,
+      "Cataphract_R6_Team_Saddle_Blanket": 272,
+      "Kenchoo_Body_CC0_Gaits_PROOF": 32
+    }
+  },
+  "after": {
+    "pants_skirt_contacts": 118,
+    "contacts_below_belt": 0,
+    "local_upper_thigh_skirt_triangles": 1087,
+    "local_blocker_contacts": {
+      "Cataphract_Native_Cloth_Cloak_R1": 0,
+      "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+      "Cataphract_Varangian_Gloved_Hands_R2": 0,
+      "Cataphract_R6_Curved_Saddle_Seat": 438,
+      "Cataphract_R6_Team_Saddle_Blanket": 226,
+      "Kenchoo_Body_CC0_Gaits_PROOF": 27
+    }
+  },
+  "protected": {
+    "unrelated_meshes": 72,
+    "rigs": 2,
+    "materials": 66,
+    "target_topology_uvs_weights_materials": "exact source match",
+    "protected_target_vertices": 3259,
+    "waist_fixed_vertices": 2375,
+    "knee_and_lower_fixed_vertices": 523,
+    "raw_max_drift_m": 0.025797112751971874,
+    "evaluated_changed_max_drift_m": 0.024736889170898956,
+    "unrelated_visible_mesh_max_drift_m": 0.0
+  },
+  "facings": [
+    {
+      "facing": 0,
+      "local_eval_drift_m": 2.950279395762582e-07
+    },
+    {
+      "facing": 1,
+      "local_eval_drift_m": 0.0
+    },
+    {
+      "facing": 2,
+      "local_eval_drift_m": 2.950279395762582e-07
+    },
+    {
+      "facing": 3,
+      "local_eval_drift_m": 0.0
+    },
+    {
+      "facing": 4,
+      "local_eval_drift_m": 2.950279395762582e-07
+    },
+    {
+      "facing": 5,
+      "local_eval_drift_m": 0.0
+    },
+    {
+      "facing": 6,
+      "local_eval_drift_m": 2.950279395762582e-07
+    },
+    {
+      "facing": 7,
+      "local_eval_drift_m": 0.0
+    }
+  ],
+  "scope": "Static mounted rest, actual evaluated geometry, eight rigid viewing facings; gait/attack deformation and author review pending.",
+  "source_sha256": "0dc075a657c5680f3157c8b5231f853c5fc49629261eef697f84f98b7905cf80",
+  "scene_sha256": "498f51fd1b3e48757075344e5126870f71f6e98d43fcbc84f49678baa2e303e2",
+  "author_review": "pending",
+  "installed": false
+}
