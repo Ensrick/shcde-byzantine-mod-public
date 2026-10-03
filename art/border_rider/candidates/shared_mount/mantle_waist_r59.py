@@ -15,10 +15,11 @@ def protected():
         if o.type!='MESH' or o.name.startswith('BR_R58_Mantle'):continue
         if o.get('proxy_region'):continue
         points=np.array([[tuple(v.co) for v in k.data] for k in o.data.shape_keys.key_blocks],dtype=np.float32) if o.data.shape_keys else np.array([tuple(v.co) for v in o.data.vertices],dtype=np.float32)
-        rows[o.name]=dict(geometry=prior.shot.prior.cloth.geometry_digest(o),
+        data=dict(geometry=prior.shot.prior.cloth.geometry_digest(o),
             samples=hashlib.sha256(points.tobytes()).hexdigest(),matrix=[list(v) for v in o.matrix_world],
             material_indices=[p.material_index for p in o.data.polygons],
             materials=[prior.shot.prior.r14.r6.material_signature(m) if m.node_tree else dict(diffuse=list(m.diffuse_color),roughness=m.roughness,metallic=m.metallic) for m in o.data.materials if m])
+        rows[o.name]=hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
     assert len(rows)>28
     return rows
 
