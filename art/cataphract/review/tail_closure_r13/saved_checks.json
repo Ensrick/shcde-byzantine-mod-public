@@ -1,0 +1,140 @@
+{
+  "source_sha256": "81d22672b8da4dda8123694975525f53e7e2f97f2f21e8644ea9888813f7363d",
+  "scene_sha256": "c2d1a91f4434cab17a59dfa7b37c84bfe45c278dd876e59842d86ca85d66cdf8",
+  "preserved": {
+    "exact_unmodified_meshes": 74,
+    "exact_original_rigs": 2,
+    "exact_original_materials": 66,
+    "exact_visible_meshes": 35,
+    "maximum_visible_drift_m": 0.0,
+    "saddle_gap_m": 0.24103975296020508,
+    "old_trim_coordinates_uvs_original_weights": "exact",
+    "remaining_lower_binding_maximum_drift_m": 0.0
+  },
+  "new_geometry": {
+    "Cataphract_R13_Upper_Tail_Lamellar_Closure": {
+      "used_vertices": 2660,
+      "triangles": 5316,
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 0
+      }
+    },
+    "Cataphract_R13_Arched_Tail_Opening_Leather": {
+      "used_vertices": 590,
+      "triangles": 1176,
+      "contacts": {
+        "Kenchoo_Body_CC0_Gaits_PROOF": 0,
+        "Cataphract_Varangian_Torso_R1": 0,
+        "Cataphract_Varangian_Bracers_Greaves_Boots_R2": 0,
+        "Cataphract_Native_Cloth_Cloak_R1": 0,
+        "Cataphract_R7_Hind_Quarter_Armor": 0,
+        "Cataphract_R12_Leather_Tail_Parting_Edges": 0
+      }
+    }
+  },
+  "closed_center_rays": [
+    {
+      "z": 1.27,
+      "hit": [
+        0.0,
+        0.6349116563796997,
+        1.2699999809265137
+      ]
+    },
+    {
+      "z": 1.3,
+      "hit": [
+        0.0,
+        0.6230480670928955,
+        1.2999999523162842
+      ]
+    },
+    {
+      "z": 1.34,
+      "hit": [
+        0.0,
+        0.5808844566345215,
+        1.340000033378601
+      ]
+    },
+    {
+      "z": 1.38,
+      "hit": [
+        0.0,
+        0.5037305355072021,
+        1.3799999952316284
+      ]
+    }
+  ],
+  "tail_open_center_rays": [
+    1.19,
+    1.21,
+    1.225
+  ],
+  "facings": [
+    {
+      "facing": 0,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 2.443972150513042e-07,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 1.3657139822709083e-07
+      }
+    },
+    {
+      "facing": 1,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 3.552713678800501e-15,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 1.3322676295501878e-15
+      }
+    },
+    {
+      "facing": 2,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 2.443972150513042e-07,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 1.3657139822709083e-07
+      }
+    },
+    {
+      "facing": 3,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 0.0,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 0.0
+      }
+    },
+    {
+      "facing": 4,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 2.443972150513042e-07,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 1.3657139822709083e-07
+      }
+    },
+    {
+      "facing": 5,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 1.230509401023152e-07,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 1.1920928955078125e-07
+      }
+    },
+    {
+      "facing": 6,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 2.443972150513042e-07,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 1.3657139822709083e-07
+      }
+    },
+    {
+      "facing": 7,
+      "local_evaluated_drift_m": {
+        "Cataphract_R13_Upper_Tail_Lamellar_Closure": 1.192238405779396e-07,
+        "Cataphract_R13_Arched_Tail_Opening_Leather": 1.1920928955078125e-07
+      }
+    }
+  ],
+  "coverage": "Saved rest; original lower trim preservation, center closure rays, native bindings and eight rigid facings. No gait/attack/cloth certification.",
+  "author_review": "pending",
+  "installed": false
+}
