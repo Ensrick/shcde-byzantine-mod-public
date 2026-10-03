@@ -1,0 +1,30 @@
+{
+  "files": {
+    "hoplite_combat_level.gif": {
+      "sha256": "43c6dc274017a504a4bde9b607b15d021308922274be37e117f52860ca6bfb83",
+      "decoded_frames": 68,
+      "duration_ms": 3300
+    },
+    "hoplite_combat_up.gif": {
+      "sha256": "99eeb85fb9119977cd90da44a8af809394e407beb032ac19b44e4fffadf7b53c",
+      "decoded_frames": 68,
+      "duration_ms": 3300
+    },
+    "hoplite_combat_down.gif": {
+      "sha256": "410f00f06255cac34ecf29ece192e472975944314b5a4430fb84fc5fbb70c5a5",
+      "decoded_frames": 68,
+      "duration_ms": 3300
+    }
+  },
+  "approved_baseline_commit": "9c51df6",
+  "source_sha256": {
+    "hoplite_overhand_pacing.blend": "e31122159b3a4886c80de05916801982dcd5bfae62d6805eecf59aedc29cce34",
+    "audit.json": "7fc0057e39dc474812f8b159242146ff28999ced0f0570f2f3647dc3885c9d70",
+    "edit_contract.json": "256e12b7518e26805393da5dbbecefbd9f4006df5e7e3faeafd2bb3da9de6678",
+    "overhand_down.json": "acbf04529b1c338652ea7a667a0ced13dde63263193ad0691f99ce32b7a34cbd",
+    "overhand_level.json": "47b0df101eb0b09d6c58b775e92729f98e3c05514f50572641320b1b6776eb3b",
+    "overhand_up.json": "9fe82515d779c4d82501e8f8cfe502ce4b7e634f3b83dfae3032b885a98f1d96"
+  },
+  "timing": "Overhead drive 4 -> 5 updates; contact10; recovery11; overhead21 and full cycle132 unchanged. Low/high renders reused from approved R3.",
+  "status": "Overhead speed adjustment pending author review; no export/install"
+}

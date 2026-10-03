@@ -1,0 +1,10 @@
+{
+  "request": "That's good, the jab overhand is a bit fast",
+  "baseline": "C:\\Users\\danjo\\source\\repos\\shcde-byzantine-mod\\art\\hoplite\\actions\\double_thrust_r3\\out\\hoplite_double_thrusts.blend",
+  "baseline_sha256": "fea6caed94e4e64ca45b165e44c7648412f3569e99cfe3eb25b5e606bb861dde",
+  "allowed": "Retiming of three overhead aim actions only; no spatial pose edits.",
+  "protected": "Approved low/high double-poke poses and timing; all original actions, geometry, materials, fingers, equipment mount, rest skeleton, scales and installed game files.",
+  "timing": "Raise remains 5 updates; jab 4 -> 5 updates (100 -> 125 ms, 25% longer). Contact 9 -> 10. Recovery 12 -> 11 updates (300 -> 275 ms). Overall overhead 21 and full cycle 132 updates unchanged.",
+  "runtime": "Still unimplemented. Proposed extra overhead sound moves from motif update54 to55. Native damage clock unchanged.",
+  "status": "Candidate for author review; no sprite export/install"
+}

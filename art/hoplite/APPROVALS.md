@@ -519,3 +519,21 @@ and comparison to authored poses guard the preview/audit playback. Check coverag
 is 675 half-tick poses and 342 integer-tick contact samples across nine actions;
 original geometry/materials, fingers, rest bones, scales and 18 existing actions
 are preserved. Author visual review remains the quality gate.
+
+### Hoplite cycle accepted; overhead speed adjustment R4 — 2026-10-02
+
+Author: "That's good, the jab overhand is a bit fast." ACCEPT R3's low/high
+double-poke motion, recovery and overall variety at source `9c51df6`; retain its
+geometry and choreography. Adjust only the overhead drive speed, then review it.
+
+R4 PENDING AUTHOR REVIEW: overhead preparation remains 5 updates; drive grows
+from 4 to 5 updates (25% longer), contact moves to update10, and quick recovery
+takes 11 instead of 12. Overhead stays 21 updates and the complete cycle stays
+132 updates / 3.3 seconds. All 27 R3 actions remain unchanged in the new scene.
+The three retimed aims pass 129 half-tick pose and 66 contact samples, with the
+same protected source look/fingers/rest/scales and no sampled weapon/body/shield
+or selected forearm/cuirass crossings. Author acting review remains pending.
+
+Recipe and audit: `art/hoplite/actions/overhand_pacing_r4/`. Full-cycle previews:
+`art/hoplite/review/overhand_pacing_r4_2026-10-02/`. No sprite export or install;
+paired-pass runtime routing and additional overhead sound remain unimplemented.
