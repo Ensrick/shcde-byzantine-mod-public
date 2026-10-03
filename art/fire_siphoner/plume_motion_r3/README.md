@@ -119,7 +119,8 @@ only combines real rendered frames and preserves their recorded duration.
 
 All body/prop actions, fingers, grips, armor, helmet, team color and original
 materials stay unchanged. The approved separate R2 death scenes remain untouched.
-All saved living plume tracks are new candidate art; review is still pending.
+The author accepted the revised plume preview: "Ok, great!" This records plume
+appearance approval; final sprite/runtime review remains separate.
 No sprites, runtime changes, install, desktop control or game launch.
 
 The detailed hair already contacts/embeds in the helmet in places. The inspection
@@ -146,9 +147,27 @@ the prior R1/R2 motion work; it is not the original 353-action inspection count.
 Body/weapon contact checks from the unchanged R2 actions remain relevant, but no
 new continuous garment/contact certification is implied.
 
-Status: complete living-bank candidate, fresh saved-playback checks and local
-review of the authentic comparison/gait/bash sheets. `review_receipt.json`
-identifies the exact media and keeps author approval pending. No install.
+Status: complete living-bank candidate, fresh saved-playback checks, local
+review of the authentic comparison/gait/bash sheets, and author acceptance of
+the revised plume preview. `review_receipt.json` identifies the exact media.
+No install or final sprite/runtime approval.
+
+## Remaining work after plume acceptance
+
+- Fit low/high aiming to the approved R24 forward hip-fire hold and current
+  grips. Rejected earlier high-elbow/sideways aiming clips are not ready variants.
+- Bring the approved separate R2 deaths into the current model, add their plume
+  baking, and remove the game-only pauses with synchronized body/device/arrow/blood
+  timing. Preserve the approved drops and final corpse.
+- Export all required eight-direction sprites, team-color masks and shadows;
+  route the new idles/actions/bashes/deaths and verify their in-game cadence.
+- Implement and test the flame effect/behavior, muzzle/elevation alignment,
+  associated sounds, obstruction and the planned damage/fuel/refill rules. The
+  old Fire Thrower carrier/projectile is a placeholder, not completed spray logic.
+
+The main relaxed/alert/inspection, walking, reserve running, two bashes, cheer,
+and carry-to-aim/return performances exist. Do not invent another whole firing
+cycle as a missing animation. This unit has no ladder-climbing or digging set.
 
 Final master SHA256:
 `ab0eee890b91376f8019039b6074800ef8d93d81574080122e04dfdb0c6decf7`.
