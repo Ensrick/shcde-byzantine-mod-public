@@ -60,8 +60,13 @@ views. The raised centre and Bs were accepted; R23's border extensions await
 visual review. R24 adds the Hoplite four-disc alternative with unchanged
 58.8 mm radius discs and 84 mm cross width, positioned in a square around that
 same raised centre. See `../review/shield_four_discs_r24/cross_bs_and_discs_r24.jpg`.
-Run R24 `finalize.py` to add only those two libraries and verify all fourteen,
-preserving the existing twelve catalog entries and library bytes.
+R25 supersedes R24's oversized discs/cross: disc diameter reduces 40% and the
+cross narrows from 84 to 50 mm, retaining its reach to the face borders. The
+author explicitly approves the B design, which remains unchanged. Build R25
+(`shield_four_discs_r25`) and run its `finalize.py` to update only the two disc
+libraries. All fourteen isolated libraries are checked; both B asset bytes
+and the other twelve libraries remain unchanged. B approval is metadata only.
+See `../review/shield_four_discs_r25/discs_before_after_r25.jpg`.
 
 The loader checks hashes and refuses a library with actor dependencies. A
 production render must freeze the chosen library, catalog and loader as inputs.
@@ -95,8 +100,8 @@ entries with datablocks when loading finishes.
 This is prepared 3D equipment, **not installed sprite variants**.
 
 - **C-SH-01:** R20 boss removal and R21 shield shape/fitting accepted by the
-  author; R22 cross centre/B arrangement also accepted. Review R23 cross
-  extensions and the newly added R24 four-disc design on both shapes next.
+  author; R23 complete B design also accepted. Review R25's smaller four-disc
+  design on both shapes next; R24's disc/cross sizing was rejected.
 - **C-SH-02:** carry these assets into the final approved Cataphract assembly;
   review each complete action. Recompute shield collision outline, drop geometry
   and cloak-cache fingerprint for the almond board. An unchanged hand/rig hash

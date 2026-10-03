@@ -192,7 +192,7 @@
         "CatShield_Cataphract_Shield_Leather": "cc93a4a28ccf0c05f76f52fbce8d773cb744cdeb4639e60c8fed361abddedcb4",
         "CatShield_Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R": "58e991fc0facee6bb14aff58922ba68668a727b9357e8fdd90b7e815773a3b6b"
       },
-      "author_review": "R23 border-to-border cross pending review; R22 centre and glyph arrangement accepted",
+      "author_review": "R23 B cross accepted; preserve unchanged (2026-10-03)",
       "atlas_exported": false,
       "installed": false
     },
@@ -202,11 +202,11 @@
       "pattern": "four_discs",
       "paint_color": "gold",
       "boss_removed": true,
-      "source_scene": "art\\cataphract\\review\\shield_four_discs_r24\\_work\\cataphract_long_kite_four_discs_r24.blend",
-      "source_scene_sha256": "c60e9c3fab8e821766f21b36c909ccd06bb2452755e059e26ab2973d9350e020",
-      "geometry_checks": "art\\cataphract\\review\\shield_four_discs_r24\\saved_checks.json",
+      "source_scene": "art\\cataphract\\review\\shield_four_discs_r25\\_work\\cataphract_long_kite_four_discs_r25.blend",
+      "source_scene_sha256": "f3a37a9d3377637f0960d95695b9b2445faaa260d120ded4e43806f63d10f54f",
+      "geometry_checks": "art\\cataphract\\review\\shield_four_discs_r25\\saved_checks.json",
       "library": "art\\cataphract\\shields\\_work\\long_kite\\four_discs_gold.blend",
-      "library_sha256": "335a66498a4f7b600868d4681576a90709033885e234307d35ec28455c70c8f3",
+      "library_sha256": "5dd15771e5677e870a514c0f1b890753202e3b08157f224b425aa6376cbaad0b",
       "objects": {
         "anchor": "Cataphract_Shield_Anchor",
         "board": "Cataphract_Variant_Board",
@@ -214,7 +214,7 @@
       },
       "meshes": {
         "Cataphract_Variant_Board": "69b080d69e5e9a1c33aa95b565c49e7b9db10fcb9622625134e751a26d98b717",
-        "Cataphract_Variant_Paint": "286d133d145e92eee1962fc9bb4cc065acef3c1fcdaf4e78ddf721bdec0991f8"
+        "Cataphract_Variant_Paint": "3d07f9c7ae4efd54501eb99b08aba45c7955e5b6e7d3aa6234fcd5f0a04070f6"
       },
       "materials": {
         "CatShield_Cataphract_Shield_Team.001_No_Boss_R20": "22da597cc5c1bb3f1f4104ddc654f629694c973858c58885d798abd95e37832f",
@@ -222,7 +222,7 @@
         "CatShield_Cataphract_Shield_Leather": "cc93a4a28ccf0c05f76f52fbce8d773cb744cdeb4639e60c8fed361abddedcb4",
         "CatShield_Cataphract_Hoplite_Cross_Gold_Paint_R19.001_No_Boss_R": "58e991fc0facee6bb14aff58922ba68668a727b9357e8fdd90b7e815773a3b6b"
       },
-      "author_review": "R24 four-disc cross pending review",
+      "author_review": "R25 smaller discs and narrower cross pending review",
       "atlas_exported": false,
       "installed": false
     },
@@ -420,7 +420,7 @@
         "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21": "ead012226902a1494bcbef1dd75a345ad4173bfd3220cf4a060ea51a208d7155",
         "CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_Mark": "514eb8ffc67126a32687dd0b2d3a861fe792f9d583d63f4d00d1ea954635e222"
       },
-      "author_review": "R23 border-to-border cross pending review; R22 centre and glyph arrangement accepted",
+      "author_review": "R23 B cross accepted; preserve unchanged (2026-10-03)",
       "atlas_exported": false,
       "installed": false
     },
@@ -430,11 +430,11 @@
       "pattern": "four_discs",
       "paint_color": "gold",
       "boss_removed": true,
-      "source_scene": "art\\cataphract\\review\\shield_four_discs_r24\\_work\\cataphract_almond_kite_four_discs_r24.blend",
-      "source_scene_sha256": "da562213e0e3c6b3d8eb085d4af31b9636121b5d16a4ff01eebf1846ef2205ec",
-      "geometry_checks": "art\\cataphract\\review\\shield_four_discs_r24\\saved_checks.json",
+      "source_scene": "art\\cataphract\\review\\shield_four_discs_r25\\_work\\cataphract_almond_kite_four_discs_r25.blend",
+      "source_scene_sha256": "419e55353d960b3f309c74168412263043c645dda059dff29782b59a2038b57c",
+      "geometry_checks": "art\\cataphract\\review\\shield_four_discs_r25\\saved_checks.json",
       "library": "art\\cataphract\\shields\\_work\\almond_kite\\four_discs_gold.blend",
-      "library_sha256": "decd721703b171ac059f6590b0703af53eb5875d775fa7fe84d0024a427d6e6d",
+      "library_sha256": "6134124cdd87743d3c22a03ceefd4d322d785443221a1146fc55a0df5212ea9a",
       "objects": {
         "anchor": "Cataphract_Shield_Anchor",
         "board": "Cataphract_Variant_Board",
@@ -442,7 +442,7 @@
       },
       "meshes": {
         "Cataphract_Variant_Board": "3ead60cb7d22f3cc6e80124c3803b5e8b84575f75108c96e70243590123dc532",
-        "Cataphract_Variant_Paint": "5c81ca372d37a119635008f31166a6a6edff749a3bf498a872f5efd1661edcba"
+        "Cataphract_Variant_Paint": "a2833192f5dea630dafd81264b4dac58797717b7b4f035c98f80a241a2be8b80"
       },
       "materials": {
         "CatShield_Cataphract_Almond_Kite_Shield_Boss_R21": "416f6450c527c17e79934be180824d20085b81411f788bb9405434dbcd66faca",
@@ -453,7 +453,7 @@
         "CatShield_Cataphract_Almond_Kite_Shield_Straps_R21": "ead012226902a1494bcbef1dd75a345ad4173bfd3220cf4a060ea51a208d7155",
         "CatShield_Cataphract_Almond_Gold_Paint_R21_Clean_Boss_Mark": "514eb8ffc67126a32687dd0b2d3a861fe792f9d583d63f4d00d1ea954635e222"
       },
-      "author_review": "R24 four-disc cross pending review",
+      "author_review": "R25 smaller discs and narrower cross pending review",
       "atlas_exported": false,
       "installed": false
     }
