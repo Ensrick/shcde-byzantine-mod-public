@@ -4,7 +4,15 @@
   "shield": {
     "model": "Approved Sentinel three-piece round shield, no central boss",
     "inventory": "art/sentinel/shield_patterns_r15/APPROVED_PATTERNS.json",
-    "patterns": ["chi_rho", "flower_border", "crescent_star", "tetragrammatic_cross", "four_discs_cross", "scalloped_star", "diamond_ring"],
+    "patterns": [
+      "chi_rho",
+      "flower_border",
+      "crescent_star",
+      "tetragrammatic_cross",
+      "four_discs_cross",
+      "scalloped_star",
+      "diamond_ring"
+    ],
     "adapter": "art/border_rider/candidates/shared_mount/sentinel_shields_r51.py",
     "review": "art/border_rider/review/sentinel_shields_r51/README.md",
     "saved_scenes": "art/border_rider/review/sentinel_shields_r51/_work/Border_Rider_Sentinel_Shield_<pattern>_R51.blend",
@@ -13,7 +21,11 @@
     "author_review": "Sentinel designs and shown mounted appearance accepted by Good on 2026-10-02; full-motion grip/clearance remains pending",
     "rebuild_rule": "Apply the approved Sentinel assembly to subsequent shared-mount reviews. Historical R47/R48/R49 scenes retain the obsolete procedural shield; do not treat their equipment as current.",
     "selection_rule": "Later runtime integration: independent shuffled remaining-pattern pool; no preferred default pattern selected",
-    "deferred": ["Rear handle fit and full bow/melee contact sweeps", "Shuffled runtime pattern selection", "Sprite export and installation"]
+    "deferred": [
+      "Rear handle fit and full bow/melee contact sweeps",
+      "Shuffled runtime pattern selection",
+      "Sprite export and installation"
+    ]
   },
   "victory": {
     "review": "art/border_rider/review/victory_head_r53/README.md",
@@ -48,7 +60,13 @@
     "status": "Stationary native cloth fitting only; author review pending; not installed",
     "protected": "Original source files and 28 body/horse/equipment review mesh datasets, UVs and material mappings preserved",
     "carry_fit": "Slung spear review position 0.065m rearward; active melee/palm mounts unchanged; sling/moving carry integration pending",
-    "pending": ["Armor clearance", "Animated chest binding and motion cloth caches", "Sling regeneration", "Team tint/mask export", "Full directional review"]
+    "pending": [
+      "Armor clearance",
+      "Animated chest binding and motion cloth caches",
+      "Sling regeneration",
+      "Team tint/mask export",
+      "Full directional review"
+    ]
   },
   "shooting_shield": {
     "review": "art/border_rider/review/shoot_shield_r57/README.md",
@@ -77,7 +95,12 @@
     "status": "R66 smoothing is incorporated into the author-approved R67 stationary shooting loop on 2026-10-03. R67 is the current corrected motion; not exported or installed",
     "changes": "Continuous connected right-arm retrieval/draw/release/recovery, coherent wrist, actual palm-bound nock and smoothed arrow orientation; source-calibrated elbow hinge",
     "preserved": "Accepted left arm/outward shield, R65 bow recipe and full-draw profile, R64 arrowhead, original fists, other body/horse poses and source geometry/materials, original 1.95-second playback",
-    "pending": ["Author review", "Independent aim headings and moving shooting", "Mantle integration", "Sprite export and installation"]
+    "pending": [
+      "Author review",
+      "Independent aim headings and moving shooting",
+      "Mantle integration",
+      "Sprite export and installation"
+    ]
   },
   "shooting_elbow_clearance": {
     "review": "art/border_rider/review/bow_elbow_r67/README.md",
@@ -88,7 +111,12 @@
     "coverage": "32 native phases of one stationary relative aim, front/left/left rear/right/game cameras; actual elbow-sleeve vs padded torso crossings and conservative closed torso envelope; sampled shield contacts",
     "preserved": "Both palm targets, left-hand matrix, bow/nock/arrow placement, accepted bow recipe, source fists, non-arm body/horse poses, mesh/UV/material data and original playback timing",
     "status": "Shown R67 stationary shooting loop accepted by author on 2026-10-03: Good! All 32 native phases checked and five camera views inspected. Acceptance covers this one relative-aim cycle; not exported or installed",
-    "pending": ["Independent aim headings and moving shooting", "Transitions from other actions", "Mantle integration", "Sprite export and installation"]
+    "pending": [
+      "Independent aim headings and moving shooting",
+      "Transitions from other actions",
+      "Mantle integration",
+      "Sprite export and installation"
+    ]
   },
   "shooting_directions_review": {
     "review": "art/border_rider/review/shoot_directions_r68/README.md",
@@ -96,7 +124,13 @@
     "coverage": "32 phases for each of eight relative aims with one fixed horse facing; full native cycles including recovery; connected spine and complete calibrated arms",
     "status": "R68 directional audition for author review, 2026-10-03. Sampled palm, fist, elbow and shield checks pass. Turn/recovery timing still needs polishing; not approved, exported or installed. Approved R67 forward loop remains the accepted checkpoint",
     "preserved": "Horse, seat, legs, original fist geometry/local poses, source meshes/UV/materials, accepted bow/string recipe and original playback table",
-    "pending": ["Author review and smoother directional turn/recovery", "Mantle integration", "Moving shooting", "All 8-by-8 horse-facing and firing combinations", "Sprite export and installation"]
+    "pending": [
+      "Author review and smoother directional turn/recovery",
+      "Mantle integration",
+      "Moving shooting",
+      "All 8-by-8 horse-facing and firing combinations",
+      "Sprite export and installation"
+    ]
   },
   "shooting_shield_tilt_review": {
     "review": "art/border_rider/review/shield_tilt_r69/README.md",
@@ -105,7 +139,12 @@
     "apply_rule": "Apply the rigid display fitting after unchanged R68 pose/weapon evaluation; keep original s.mount for the outward-arm solver; derive each fitting from the original mount",
     "coverage": "32 phases by eight relative aims, one horse facing and Chi-Rho shield; selected shield has zero sampled crossings; complete forward cycle from two close cameras and matched fitting comparisons",
     "status": "R69 upward shield fitting for author review, 2026-10-03; original rig, fingers, geometry and materials preserved; not approved, exported or installed",
-    "pending": ["Author review", "Other actions, moving shots and equipment combinations", "R68 directional turn/recovery timing", "Sprite export and installation"]
+    "pending": [
+      "Author review",
+      "Other actions, moving shots and equipment combinations",
+      "R68 directional turn/recovery timing",
+      "Sprite export and installation"
+    ]
   },
   "horse_coats": {
     "review": "art/horse/kenchoo_coats/six_coats_r49/README.md",
@@ -130,6 +169,26 @@
     ]
   },
   "shooting_shield_top_review": {
+    "review": "art/border_rider/review/shield_top_r72/README.md",
+    "adapter": "art/border_rider/candidates/shared_mount/shield_top_r72.py",
+    "additional_top_pitch_degrees": 6,
+    "additional_since_accepted_r71_degrees": 2,
+    "total_forearm_roll_degrees": 14,
+    "face_cant_degrees": -4,
+    "distal_slide_metres": 0.011,
+    "accepted_checkpoint": "art/border_rider/review/shield_top_r71/README.md",
+    "apply_rule": "Apply after unchanged R68 evaluation, deriving from original s.mount. Keep the outward-arm proxy unchanged. Upper rim tips toward forearm; do not substitute a vertical-axis face swivel.",
+    "coverage": "32 phases by eight relative aims, one stationary horse facing and Chi-Rho shield; zero sampled shield crossings. Upper-edge witness moves about 8.9mm farther inward relative to R71 centre. Unchanged source rig/body/fists/bow/geometry/materials. Complete forward loop from two close cameras; fixed R71 edge comparison; eight full-draw stills.",
+    "status": "R72 stronger upper-edge fitting for author review, 2026-10-04. R71 accepted checkpoint preserved. Not exported or installed.",
+    "pending": [
+      "Author review",
+      "Mantle integration and action cloth baking",
+      "Other actions, moving shots and equipment combinations",
+      "R68 directional turn/recovery timing",
+      "Sprite export and installation"
+    ]
+  },
+  "shooting_shield_top_review_r71_accepted_checkpoint": {
     "review": "art/border_rider/review/shield_top_r71/README.md",
     "adapter": "art/border_rider/candidates/shared_mount/shield_top_r71.py",
     "additional_top_pitch_degrees": 4,
