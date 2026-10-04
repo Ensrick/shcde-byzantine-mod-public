@@ -2,12 +2,11 @@
 
 ## Current author direction
 
-**Latest helmet correction:** “The helmet is huge.” `design_r6/` refits the
-current Seljuk eagle helmet against the actual scalp and brow, shortening its
-crown/mail and aligning it to the head. R5 belt removal and R4 sash are retained.
-Front/side/rear/quarter renders and a saved-scene receipt are ready for author
-review. No sprite export or game deployment; other equipment corrections below
-remain pending.
+**Latest helmet correction:** original proportions MUST remain unchanged;
+shrink the whole helmet uniformly. R6's nonuniform fit is rejected. `design_r7/`
+starts from the original helmet retained in R5, using uniform scale and rigid
+placement only. R5 belt removal and R4 sash remain. Static multi-angle author
+review pending; no sprites or deployment. Other corrections remain pending.
 
 **Latest belt correction:** remove the belt over the back as well as the
 previously requested front strap. `design_r5/` masks the complete diagonal
