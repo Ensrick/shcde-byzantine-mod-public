@@ -24,7 +24,7 @@ Use headless `art/varangian/gear/run_blender.ps1` with the shared uniform-scale 
 
 Process lesson: measure pronation/supination and hand-relative axial twist separately from wrist bend and elbow flexion. Do not continually point a strapped shield toward an unrelated shoulder-derived world direction while preserving a counter-rotated hand. Check the whole recovery, actual skinned arm silhouette and equipped contacts. A limit or contact pass alone does not establish acceptable motion; author review remains required.
 
-Status: verified review candidate, pending author playback review; not approved, exported or installed.
+Status: shown action accepted by author on 2026-10-04, with back-spear clipping accepted at the game angle; not exported or installed.
 
 ## Release-string trial
 
@@ -56,3 +56,7 @@ $taskPython = 'C:\Users\danjo\.cache\codex-runtimes\codex-primary-runtime\depend
 ```
 
 This is only the rear aim with one stationary horse facing. Seven other aims remain at their existing checkpoint and are not certified by this correction. Moving shots, full horse/firing-facing coverage, mantle, transitions, runtime release/timing integration and game export remain pending.
+
+## Author verdict, 2026-10-04
+
+Accepted the shown stationary rear shooting and arm correction: the shield clips with the spear on his back, but the author considers it acceptable and unnoticeable at the game angle. Preserve this checkpoint and move on. Earlier zero bow/string observations do not test that slung spear; do not claim all equipment contacts are zero. This approval does not cover moving shots, other facings, mantle integration or game deployment.

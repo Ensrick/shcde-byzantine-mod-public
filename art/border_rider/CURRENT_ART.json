@@ -131,10 +131,9 @@
       0.002
     ],
     "coverage": "R79 rear-only: 108 complete-action native poses at 30fps, 216 native PNGs from two fixed close cameras, plus 48 matched front/side/quarter anatomical proofs. Both complete phase banks and anatomical comparisons inspected. One stationary horse facing; seven other aims unchanged.",
-    "status": "R78 rejected by author 2026-10-04 for forearm deformation and shield rotation. R79 corrects axial forearm orientation while preserving actual hand/bow transforms. All 108 sampled pose/twist/source checks pass; bow/string crossings and turn/return shield/body crossings are zero. Author playback review pending; no export or installation.",
+    "status": "Shown R79 rear shooting accepted by author 2026-10-04: back-spear clipping is acceptable at the game angle. Acceptance covers this stationary rear action and arm correction only. No export or installation.",
     "preserved": "R78 complete motion/timing, actual left hand/bow transforms and shoulder/elbow/wrist positions, native arm lengths, original fist/finger local poses, source meshes/UVs/materials, horse/seat/legs and seven other aims. Exact R74 shield recipe and original arm-solver mount retained; no independent shield counter-rotation.",
     "pending": [
-      "Author playback review of complete R79 rear shooting/recovery and arm shape",
       "Unchanged entry/rest shield-fitting body contact observations (maximum94 pairs)",
       "Runtime integration of rear timing/release event (arrow hidden from native frame63)",
       "Moving shooting",
@@ -172,6 +171,12 @@
         3.0
       ],
       "unchanged_entry_rest_max_torso_pairs": 94
+    },
+    "author_review": {
+      "status": "accepted_shown_action",
+      "date": "2026-10-04",
+      "verdict": "Clips with the spear on his back, but good enough; not noticeable at the game angle. Next.",
+      "accepted_residual": "Back-spear overlap in the shown preview; keep accepted action rather than reopen this detail."
     }
   },
   "shooting_shield_tilt_review": {
