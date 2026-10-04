@@ -1,0 +1,50 @@
+{
+  "source": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r13\\_work\\Mameluke_Complete_Nasal_Outward_Bend_R13.blend",
+  "source_sha256": "b7e00c45d482bea99c11d0de4abf324739cc237d3c94f240ac12c0b7d260b129",
+  "candidate": "C:\\Users\\danjo\\source\\repos\\shcde-mameluke-design\\art\\mameluke\\design_r14\\_work\\Mameluke_Lower_Helmet_Deeper_Skin_R14.blend",
+  "candidate_sha256": "3e7e7492793dc951aab090b4e7ae919a62b76793cd059f3c818d23074729fdea",
+  "active_helmet": "Mameluke_Lower_Helmet_R14",
+  "old_helmet": "Mameluke_Complete_Nasal_Outward_Bend_R13",
+  "helmet_translation_head_local_m": [
+    0.0,
+    0.0,
+    -0.00800000037997961
+  ],
+  "helmet_translation_world_m": [
+    5.7418157666688785e-05,
+    0.0008386442787013948,
+    -0.00795571506023407
+  ],
+  "helmet_size_and_mesh_shared_unchanged": true,
+  "nasal_r13_bend_preserved": true,
+  "skin_tint_before": [
+    0.7200000286102295,
+    0.6800000071525574,
+    0.6499999761581421,
+    1.0
+  ],
+  "skin_tint_after": [
+    0.46,
+    0.4,
+    0.36,
+    1
+  ],
+  "before": {
+    "nasal_head_triangle_pairs": 0,
+    "nose_ray_samples": 557,
+    "min_signed_forward_clearance_m": 0.01252506673336029,
+    "helmet_eye_triangle_pairs": 0
+  },
+  "after": {
+    "nasal_head_triangle_pairs": 0,
+    "nose_ray_samples": 440,
+    "min_signed_forward_clearance_m": 0.010893821716308594,
+    "helmet_eye_triangle_pairs": 0
+  },
+  "original_mesh_uv_weights_preserved": 108,
+  "original_world_transforms_preserved": 121,
+  "rig_poses_preserved": true,
+  "other_material_bindings_preserved": 107,
+  "coverage": "Static saved-scene preservation, nose/eye checks and multi-angle Cycles review; no animation, sprites or game deployment",
+  "author_review": "pending"
+}

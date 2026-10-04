@@ -84,6 +84,13 @@ authorize new animation authoring or replacing the two source units.
 
 ## Latest bounded design corrections
 
+R14 (`design_r14/`) follows the author's acceptance of the R13 nasal correction:
+darken the skin further and lower the helmet a little more. Translate the
+unchanged shared helmet mesh 8 mm down the anatomical head axis, retaining
+its size and approved guard bend. Replace the existing source-atlas tint with
+0.46/0.40/0.36 linear RGB. Static matched multi-angle review remains pending;
+recheck nose and eyes at the new seat before presenting it. No motion or export.
+
 R13 (`design_r13/`) supersedes R12's incomplete nasal correction. The author's
 feedback exposed the integrated shell rim omitted from R12's two-piece overlap
 check. A complete bounded guard selection now includes that rim; one broad
