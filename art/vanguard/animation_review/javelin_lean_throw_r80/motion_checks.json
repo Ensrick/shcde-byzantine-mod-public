@@ -1,0 +1,1469 @@
+{
+  "scene_sha256": "769b14ebd72064c58b6dfed64021d65a9fa5813dfc8102b48e3cc93026e6b494",
+  "source_sha256": "05b068325010d5ec915aa26237c5c3d2cceafaac0891476186d8153f5e300237",
+  "protected_animation_channels_exact": 624,
+  "foot_support_samples": 97,
+  "source_end_poses_exact": [
+    1,
+    97
+  ],
+  "windup_to_last_held_forward_hand_travel_m": 0.6479639261960983,
+  "rows": [
+    {
+      "frame": 1,
+      "torso_lean_deg": -7.937551948054403,
+      "torso_lean_change_from_r79_deg": 0.0,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2824609875679016,
+        -0.28900325298309326,
+        1.1650006771087646
+      ],
+      "held_grip_error_m": 0.0,
+      "wrist_deg": 23.467590837152937,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 102.40656301856443
+    },
+    {
+      "frame": 2,
+      "torso_lean_deg": -7.952430142451397,
+      "torso_lean_change_from_r79_deg": -0.014375602151284639,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2899039685726166,
+        -0.28455767035484314,
+        1.1599088907241821
+      ],
+      "held_grip_error_m": 8.940696716308594e-08,
+      "wrist_deg": 23.33874273355523,
+      "hinge_error_deg": 0.35608270763149114,
+      "elbow_flex_deg": 102.16232911422311
+    },
+    {
+      "frame": 3,
+      "torso_lean_deg": -7.996351085968886,
+      "torso_lean_change_from_r79_deg": -0.05649775507279475,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.311448335647583,
+        -0.2706966996192932,
+        1.1466037034988403
+      ],
+      "held_grip_error_m": 1.2644054553268208e-07,
+      "wrist_deg": 22.973551301654865,
+      "hinge_error_deg": 1.3421717656603505,
+      "elbow_flex_deg": 101.42940200495656
+    },
+    {
+      "frame": 4,
+      "torso_lean_deg": -8.06743085183102,
+      "torso_lean_change_from_r79_deg": -0.12470197387802529,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.34594371914863586,
+        -0.24556864798069,
+        1.1294679641723633
+      ],
+      "held_grip_error_m": 3.332000937312528e-08,
+      "wrist_deg": 22.404413836232507,
+      "hinge_error_deg": 2.8082587442337763,
+      "elbow_flex_deg": 100.1697785182228
+    },
+    {
+      "frame": 5,
+      "torso_lean_deg": -8.163320135789444,
+      "torso_lean_change_from_r79_deg": -0.2173179957631639,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3914053440093994,
+        -0.20691455900669098,
+        1.1144684553146362
+      ],
+      "held_grip_error_m": 9.06402249678704e-08,
+      "wrist_deg": 21.66418183964862,
+      "hinge_error_deg": 4.5689184414966295,
+      "elbow_flex_deg": 98.32690468769415
+    },
+    {
+      "frame": 6,
+      "torso_lean_deg": -8.281164017475644,
+      "torso_lean_change_from_r79_deg": -0.332480736311644,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4440974295139313,
+        -0.15342414379119873,
+        1.1084791421890259
+      ],
+      "held_grip_error_m": 1.228781230931777e-07,
+      "wrist_deg": 20.785845125594367,
+      "hinge_error_deg": 6.414231503332621,
+      "elbow_flex_deg": 95.86113809542785
+    },
+    {
+      "frame": 7,
+      "torso_lean_deg": -8.417833861687877,
+      "torso_lean_change_from_r79_deg": -0.4682819020996387,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.49819523096084595,
+        -0.08602152019739151,
+        1.118072271347046
+      ],
+      "held_grip_error_m": 1.2644054553268208e-07,
+      "wrist_deg": 19.8028972342122,
+      "hinge_error_deg": 8.127167815090948,
+      "elbow_flex_deg": 92.77836636448845
+    },
+    {
+      "frame": 8,
+      "torso_lean_deg": -8.569960577570374,
+      "torso_lean_change_from_r79_deg": -0.6225994097075036,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.5463677048683167,
+        -0.00867482740432024,
+        1.147877812385559
+      ],
+      "held_grip_error_m": 1.402838924225404e-07,
+      "wrist_deg": 18.749048564150716,
+      "hinge_error_deg": 9.50526605562045,
+      "elbow_flex_deg": 89.1458600280114
+    },
+    {
+      "frame": 9,
+      "torso_lean_deg": -8.73397542071045,
+      "torso_lean_change_from_r79_deg": -0.7931784849053383,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.5812765955924988,
+        0.07172191143035889,
+        1.1990158557891846
+      ],
+      "held_grip_error_m": 1.4600096599955427e-07,
+      "wrist_deg": 17.657855834802184,
+      "hinge_error_deg": 10.38150077895763,
+      "elbow_flex_deg": 85.09473822749342
+    },
+    {
+      "frame": 10,
+      "torso_lean_deg": -8.906150127875502,
+      "torso_lean_change_from_r79_deg": -0.9775311176092414,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.597545862197876,
+        0.1466134637594223,
+        1.268270492553711
+      ],
+      "held_grip_error_m": 7.450580596923828e-08,
+      "wrist_deg": 16.563002124058528,
+      "hinge_error_deg": 10.640482769264295,
+      "elbow_flex_deg": 80.80936142901155
+    },
+    {
+      "frame": 11,
+      "torso_lean_deg": -9.09771297958918,
+      "torso_lean_change_from_r79_deg": -1.1730730136201064,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.5933271050453186,
+        0.20827192068099976,
+        1.3484896421432495
+      ],
+      "held_grip_error_m": 5.960464477539063e-08,
+      "wrist_deg": 15.497325273901874,
+      "hinge_error_deg": 10.230258192618745,
+      "elbow_flex_deg": 76.50783806333173
+    },
+    {
+      "frame": 12,
+      "torso_lean_deg": -9.293576712459895,
+      "torso_lean_change_from_r79_deg": -1.3770992513432514,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.5710744261741638,
+        0.2512141466140747,
+        1.4303984642028809
+      ],
+      "held_grip_error_m": 8.940696716308594e-08,
+      "wrist_deg": 14.492546390385053,
+      "hinge_error_deg": 9.172283234524926,
+      "elbow_flex_deg": 72.41590588252295
+    },
+    {
+      "frame": 13,
+      "torso_lean_deg": -9.48888456375246,
+      "torso_lean_change_from_r79_deg": -1.5869450718465243,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.5366343855857849,
+        0.2744813561439514,
+        1.504977822303772
+      ],
+      "held_grip_error_m": 6.664001874625056e-08,
+      "wrist_deg": 13.578628659623266,
+      "hinge_error_deg": 7.570590213778596,
+      "elbow_flex_deg": 68.73933799571014
+    },
+    {
+      "frame": 14,
+      "torso_lean_deg": -9.680097762126456,
+      "torso_lean_change_from_r79_deg": -1.7998033088087482,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.49737000465393066,
+        0.28165438771247864,
+        1.565698266029358
+      ],
+      "held_grip_error_m": 1.6049041769309353e-07,
+      "wrist_deg": 12.782895399617502,
+      "hinge_error_deg": 5.615135228934271,
+      "elbow_flex_deg": 65.63784471625574
+    },
+    {
+      "frame": 15,
+      "torso_lean_deg": -9.8731642728711,
+      "torso_lean_change_from_r79_deg": -2.012820729177535,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.45994338393211365,
+        0.27985602617263794,
+        1.6096763610839844
+      ],
+      "held_grip_error_m": 1.6858739404357614e-07,
+      "wrist_deg": 12.129445225306858,
+      "hinge_error_deg": 3.571660663473051,
+      "elbow_flex_deg": 63.20777952278109
+    },
+    {
+      "frame": 16,
+      "torso_lean_deg": -10.064715817568676,
+      "torso_lean_change_from_r79_deg": -2.223389184871716,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4290449917316437,
+        0.27733203768730164,
+        1.6374900341033936
+      ],
+      "held_grip_error_m": 2.9802322387695312e-08,
+      "wrist_deg": 11.638970194781889,
+      "hinge_error_deg": 1.7524532249750828,
+      "elbow_flex_deg": 61.48138773835784
+    },
+    {
+      "frame": 17,
+      "torso_lean_deg": -10.244735007492467,
+      "torso_lean_change_from_r79_deg": -2.4293052906231685,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4069896936416626,
+        0.2816958427429199,
+        1.65171480178833
+      ],
+      "held_grip_error_m": 2.9802322387695312e-08,
+      "wrist_deg": 11.330277233922223,
+      "hinge_error_deg": 0.47229824295712586,
+      "elbow_flex_deg": 60.44854702263602
+    },
+    {
+      "frame": 18,
+      "torso_lean_deg": -10.41160769783446,
+      "torso_lean_change_from_r79_deg": -2.628630480046848,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4038749635219574,
+        0.28223690390586853,
+        1.6502354145050049
+      ],
+      "held_grip_error_m": 1.3657139822709083e-07,
+      "wrist_deg": 2.67938182577551,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 64.15224442083212
+    },
+    {
+      "frame": 19,
+      "torso_lean_deg": -10.63015343405213,
+      "torso_lean_change_from_r79_deg": -2.8757186925006986,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.39635878801345825,
+        0.30664098262786865,
+        1.6476514339447021
+      ],
+      "held_grip_error_m": 2.5288109106536417e-07,
+      "wrist_deg": 0.9634658439917639,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 64.78869510807225
+    },
+    {
+      "frame": 20,
+      "torso_lean_deg": -10.933833189315367,
+      "torso_lean_change_from_r79_deg": -3.2096997362503217,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3880194425582886,
+        0.3305673897266388,
+        1.6448992490768433
+      ],
+      "held_grip_error_m": 2.4755668231600746e-07,
+      "wrist_deg": 1.3128155058859299,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 65.13691864252701
+    },
+    {
+      "frame": 21,
+      "torso_lean_deg": -11.29698117748903,
+      "torso_lean_change_from_r79_deg": -3.6068119432678545,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3790673613548279,
+        0.3536025881767273,
+        1.6420068740844727
+      ],
+      "held_grip_error_m": 1.3657139822709083e-07,
+      "wrist_deg": 2.5411398641915097,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 65.42873164462662
+    },
+    {
+      "frame": 22,
+      "torso_lean_deg": -11.69971591527113,
+      "torso_lean_change_from_r79_deg": -4.045098570115152,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3696568012237549,
+        0.37546026706695557,
+        1.6390008926391602
+      ],
+      "held_grip_error_m": 2.7314279645418166e-07,
+      "wrist_deg": 3.78454976249612,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 65.66198943497173
+    },
+    {
+      "frame": 23,
+      "torso_lean_deg": -12.12484990498974,
+      "torso_lean_change_from_r79_deg": -4.504378105753955,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3597581684589386,
+        0.39595532417297363,
+        1.6358942985534668
+      ],
+      "held_grip_error_m": 2.457562461863554e-07,
+      "wrist_deg": 4.973278873852902,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 65.85761288299007
+    },
+    {
+      "frame": 24,
+      "torso_lean_deg": -12.557251380384756,
+      "torso_lean_change_from_r79_deg": -4.968755245001484,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.34987640380859375,
+        0.41471925377845764,
+        1.6327353715896606
+      ],
+      "held_grip_error_m": 2.5636927089222153e-07,
+      "wrist_deg": 6.0697304219755175,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.00325300666225
+    },
+    {
+      "frame": 25,
+      "torso_lean_deg": -12.986176038097675,
+      "torso_lean_change_from_r79_deg": -5.424292468233548,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3402775526046753,
+        0.4315294623374939,
+        1.629564642906189
+      ],
+      "held_grip_error_m": 1.4901161193847656e-07,
+      "wrist_deg": 7.069149314541171,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.10286448551771
+    },
+    {
+      "frame": 26,
+      "torso_lean_deg": -13.400562288629219,
+      "torso_lean_change_from_r79_deg": -5.8592558763777625,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3312167823314667,
+        0.44613367319107056,
+        1.6264220476150513
+      ],
+      "held_grip_error_m": 2.4027400458748785e-07,
+      "wrist_deg": 7.970526817986815,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.16424056539945
+    },
+    {
+      "frame": 27,
+      "torso_lean_deg": -13.791720493653663,
+      "torso_lean_change_from_r79_deg": -6.26391079848868,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3229595124721527,
+        0.45830291509628296,
+        1.6233515739440918
+      ],
+      "held_grip_error_m": 2.457562461863554e-07,
+      "wrist_deg": 8.777838102409397,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.20005124721783
+    },
+    {
+      "frame": 28,
+      "torso_lean_deg": -14.160463407994,
+      "torso_lean_change_from_r79_deg": -6.629651556143352,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.31582874059677124,
+        0.4679691195487976,
+        1.6204164028167725
+      ],
+      "held_grip_error_m": 2.421152116249788e-07,
+      "wrist_deg": 9.491393087642507,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.19438219020671
+    },
+    {
+      "frame": 29,
+      "torso_lean_deg": -14.502722328427035,
+      "torso_lean_change_from_r79_deg": -6.948403516654597,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3100992739200592,
+        0.474967896938324,
+        1.6176731586456299
+      ],
+      "held_grip_error_m": 4.0094924113374084e-07,
+      "wrist_deg": 9.776081348664162,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.18473796309866
+    },
+    {
+      "frame": 30,
+      "torso_lean_deg": -14.814000355059342,
+      "torso_lean_change_from_r79_deg": -7.211794958879976,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3060300052165985,
+        0.4791267216205597,
+        1.6151808500289917
+      ],
+      "held_grip_error_m": 1.4600096599955427e-07,
+      "wrist_deg": 9.967080758614399,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.15793630079553
+    },
+    {
+      "frame": 31,
+      "torso_lean_deg": -15.10346441241258,
+      "torso_lean_change_from_r79_deg": -7.449178685125223,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3028610944747925,
+        0.4816149175167084,
+        1.6127525568008423
+      ],
+      "held_grip_error_m": 2.421152116249788e-07,
+      "wrist_deg": 10.098233197283337,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.12366241154041
+    },
+    {
+      "frame": 32,
+      "torso_lean_deg": -15.39364608877407,
+      "torso_lean_change_from_r79_deg": -7.68728958171711,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2996498644351959,
+        0.48410359025001526,
+        1.610214352607727
+      ],
+      "held_grip_error_m": 1.3328003749250113e-07,
+      "wrist_deg": 10.342542233705522,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.32607506759373
+    },
+    {
+      "frame": 33,
+      "torso_lean_deg": -15.673342151351559,
+      "torso_lean_change_from_r79_deg": -7.915157752150739,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2964484691619873,
+        0.48654472827911377,
+        1.6076022386550903
+      ],
+      "held_grip_error_m": 3.7342202920143806e-07,
+      "wrist_deg": 10.473045804403311,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.29539385784203
+    },
+    {
+      "frame": 34,
+      "torso_lean_deg": -15.93139616497534,
+      "torso_lean_change_from_r79_deg": -8.121848730545423,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.29330974817276,
+        0.4888928532600403,
+        1.6049526929855347
+      ],
+      "held_grip_error_m": 2.457562461863554e-07,
+      "wrist_deg": 10.612070889864334,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.28197936631213
+    },
+    {
+      "frame": 35,
+      "torso_lean_deg": -16.155313521980773,
+      "torso_lean_change_from_r79_deg": -8.29660741231105,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2903019189834595,
+        0.4910658597946167,
+        1.6023024320602417
+      ],
+      "held_grip_error_m": 2.7314279645418166e-07,
+      "wrist_deg": 10.744635470144173,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.2636266480123
+    },
+    {
+      "frame": 36,
+      "torso_lean_deg": -16.326476672176803,
+      "torso_lean_change_from_r79_deg": -8.429988910186562,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.28756409883499146,
+        0.49280205368995667,
+        1.5996793508529663
+      ],
+      "held_grip_error_m": 2.7314279645418166e-07,
+      "wrist_deg": 10.762056721395938,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.03411180133237
+    },
+    {
+      "frame": 37,
+      "torso_lean_deg": -16.442682063453372,
+      "torso_lean_change_from_r79_deg": -8.509548934743634,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.28505197167396545,
+        0.4943138062953949,
+        1.5971400737762451
+      ],
+      "held_grip_error_m": 4.887944301026084e-07,
+      "wrist_deg": 10.891362447668033,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.0621907090103
+    },
+    {
+      "frame": 38,
+      "torso_lean_deg": -16.4929998173119,
+      "torso_lean_change_from_r79_deg": -8.524507800461276,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.282818078994751,
+        0.49556031823158264,
+        1.594726324081421
+      ],
+      "held_grip_error_m": 5.960464477539063e-08,
+      "wrist_deg": 11.030317523690066,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.1188129772297
+    },
+    {
+      "frame": 39,
+      "torso_lean_deg": -16.422875781598915,
+      "torso_lean_change_from_r79_deg": -8.42044126817263,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2809642255306244,
+        0.4956568479537964,
+        1.592373251914978
+      ],
+      "held_grip_error_m": 1.6049041769309353e-07,
+      "wrist_deg": 11.158772037636849,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 66.40654835639482
+    },
+    {
+      "frame": 40,
+      "torso_lean_deg": -16.203349455619417,
+      "torso_lean_change_from_r79_deg": -8.168565127070693,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.27950820326805115,
+        0.4937971532344818,
+        1.5899572372436523
+      ],
+      "held_grip_error_m": 3.0538293021796936e-07,
+      "wrist_deg": 11.26351896497452,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 67.11158780328022
+    },
+    {
+      "frame": 41,
+      "torso_lean_deg": -15.958019410937604,
+      "torso_lean_change_from_r79_deg": -7.856276101110014,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.28104645013809204,
+        0.48635298013687134,
+        1.587384581565857
+      ],
+      "held_grip_error_m": 1.7120130796843852e-07,
+      "wrist_deg": 10.84628746801418,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 67.64868655885334
+    },
+    {
+      "frame": 42,
+      "torso_lean_deg": -15.808212004656161,
+      "torso_lean_change_from_r79_deg": -7.5394666908339705,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2868349552154541,
+        0.4713311195373535,
+        1.5846513509750366
+      ],
+      "held_grip_error_m": 4.0535540904806387e-07,
+      "wrist_deg": 10.16699185788421,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 68.37946215853134
+    },
+    {
+      "frame": 43,
+      "torso_lean_deg": -15.72945555514678,
+      "torso_lean_change_from_r79_deg": -7.209691124354229,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.29589951038360596,
+        0.44950157403945923,
+        1.581692099571228
+      ],
+      "held_grip_error_m": 1.1920928955078125e-07,
+      "wrist_deg": 9.345217647894126,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 69.24216969221732
+    },
+    {
+      "frame": 44,
+      "torso_lean_deg": -15.694310771515909,
+      "torso_lean_change_from_r79_deg": -6.85844182857941,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.30717238783836365,
+        0.42162781953811646,
+        1.578444242477417
+      ],
+      "held_grip_error_m": 3.919883500923486e-07,
+      "wrist_deg": 8.069564560952,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 70.16702511716123
+    },
+    {
+      "frame": 45,
+      "torso_lean_deg": -15.434959314576846,
+      "torso_lean_change_from_r79_deg": -6.238372569088341,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3203263282775879,
+        0.3876231610774994,
+        1.5752990245819092
+      ],
+      "held_grip_error_m": 2.2302015940987714e-07,
+      "wrist_deg": 6.950385131479343,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 71.1583997544319
+    },
+    {
+      "frame": 46,
+      "torso_lean_deg": -14.731325170880918,
+      "torso_lean_change_from_r79_deg": -5.149956241686462,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3347175121307373,
+        0.3475886583328247,
+        1.5724581480026245
+      ],
+      "held_grip_error_m": 1.7120130796843852e-07,
+      "wrist_deg": 6.18879982911588,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 72.22749511426815
+    },
+    {
+      "frame": 47,
+      "torso_lean_deg": -13.639386723551066,
+      "torso_lean_change_from_r79_deg": -3.676471779445537,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3489898145198822,
+        0.3025365471839905,
+        1.5695565938949585
+      ],
+      "held_grip_error_m": 1.6049041769309353e-07,
+      "wrist_deg": 6.222994744308727,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 73.2483010366724
+    },
+    {
+      "frame": 48,
+      "torso_lean_deg": -12.246890461128391,
+      "torso_lean_change_from_r79_deg": -1.924613886166041,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.361828088760376,
+        0.2539083659648895,
+        1.566285252571106
+      ],
+      "held_grip_error_m": 2.6151431761360534e-07,
+      "wrist_deg": 7.3415440888304495,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 74.15104030908383
+    },
+    {
+      "frame": 49,
+      "torso_lean_deg": -10.680486366355446,
+      "torso_lean_change_from_r79_deg": -0.02834250306010233,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.37211868166923523,
+        0.2035912573337555,
+        1.5624247789382935
+      ],
+      "held_grip_error_m": 1.9082797281243946e-07,
+      "wrist_deg": 9.369585201531791,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 74.90943719376536
+    },
+    {
+      "frame": 50,
+      "torso_lean_deg": -9.09118896596635,
+      "torso_lean_change_from_r79_deg": 1.8510944591246616,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.37923431396484375,
+        0.15343539416790009,
+        1.5578123331069946
+      ],
+      "held_grip_error_m": 1.4901161193847656e-07,
+      "wrist_deg": 11.958937236640306,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 75.53395554052547
+    },
+    {
+      "frame": 51,
+      "torso_lean_deg": -7.261941106622113,
+      "torso_lean_change_from_r79_deg": 3.924999243105151,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.38351744413375854,
+        0.1037193015217781,
+        1.552692174911499
+      ],
+      "held_grip_error_m": 2.5636927089222153e-07,
+      "wrist_deg": 13.74367847336933,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 76.57803191743196
+    },
+    {
+      "frame": 52,
+      "torso_lean_deg": -4.986410861558575,
+      "torso_lean_change_from_r79_deg": 6.398395755521275,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3852854371070862,
+        0.05461554601788521,
+        1.5471625328063965
+      ],
+      "held_grip_error_m": 3.1680303253932744e-07,
+      "wrist_deg": 15.591014978746939,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 77.65870444791138
+    },
+    {
+      "frame": 53,
+      "torso_lean_deg": -2.245697739437001,
+      "torso_lean_change_from_r79_deg": 9.081216458093612,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.38463225960731506,
+        0.0042641423642635345,
+        1.5411936044692993
+      ],
+      "held_grip_error_m": 1.5778979272740402e-07,
+      "wrist_deg": 17.751197199999577,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 78.60911161054031
+    },
+    {
+      "frame": 54,
+      "torso_lean_deg": 0.5479916015601283,
+      "torso_lean_change_from_r79_deg": 11.748431764212532,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3811858594417572,
+        -0.04208657145500183,
+        1.5343223810195923
+      ],
+      "held_grip_error_m": 2.2152168672261396e-07,
+      "wrist_deg": 19.778773006063712,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 79.68194991404172
+    },
+    {
+      "frame": 55,
+      "torso_lean_deg": 3.163757220439038,
+      "torso_lean_change_from_r79_deg": 14.179910488483502,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3755302429199219,
+        -0.08273134380578995,
+        1.5265313386917114
+      ],
+      "held_grip_error_m": 4.969598694340078e-07,
+      "wrist_deg": 20.93535967407324,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 81.34358467494408
+    },
+    {
+      "frame": 56,
+      "torso_lean_deg": 5.703143729410012,
+      "torso_lean_change_from_r79_deg": 16.174253840413293,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.36796125769615173,
+        -0.12041279673576355,
+        1.5181503295898438
+      ],
+      "held_grip_error_m": 1.4901161193847656e-08,
+      "wrist_deg": 22.223296002463986,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 83.00448177541608
+    },
+    {
+      "frame": 57,
+      "torso_lean_deg": 7.9116175771478625,
+      "torso_lean_change_from_r79_deg": 17.51540815110969,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.35909098386764526,
+        -0.15240360796451569,
+        1.5091623067855835
+      ],
+      "held_grip_error_m": 1.7120130796843852e-07,
+      "wrist_deg": 23.071643063420005,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 84.9357860651289
+    },
+    {
+      "frame": 58,
+      "torso_lean_deg": 9.333722987798474,
+      "torso_lean_change_from_r79_deg": 18.00116462212935,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3503355383872986,
+        -0.17391352355480194,
+        1.499674916267395
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 21.122839829053625,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 88.05850074233453
+    },
+    {
+      "frame": 59,
+      "torso_lean_deg": 10.488347796182817,
+      "torso_lean_change_from_r79_deg": 17.972056912356738,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.34983840584754944,
+        -0.19428536295890808,
+        1.4918608665466309
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 19.558188631723567,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 89.16656916157487
+    },
+    {
+      "frame": 60,
+      "torso_lean_deg": 11.744909456446287,
+      "torso_lean_change_from_r79_deg": 17.890103940680245,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.34854742884635925,
+        -0.21893742680549622,
+        1.4685994386672974
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 15.646559784624776,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 93.9116245213878
+    },
+    {
+      "frame": 61,
+      "torso_lean_deg": 12.859674262352922,
+      "torso_lean_change_from_r79_deg": 17.761607528854846,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3466440439224243,
+        -0.2479766607284546,
+        1.432862401008606
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 10.561430159810568,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 100.55507631949239
+    },
+    {
+      "frame": 62,
+      "torso_lean_deg": 13.930139605101957,
+      "torso_lean_change_from_r79_deg": 17.59100642537047,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.34813249111175537,
+        -0.2813989818096161,
+        1.385736346244812
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 5.476192959516934,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 106.64910770076116
+    },
+    {
+      "frame": 63,
+      "torso_lean_deg": 14.896020109463219,
+      "torso_lean_change_from_r79_deg": 17.386413067913523,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3500543236732483,
+        -0.31740862131118774,
+        1.32833993434906
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 1.5646939927340768,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 111.04066662008007
+    },
+    {
+      "frame": 64,
+      "torso_lean_deg": 15.630988981414282,
+      "torso_lean_change_from_r79_deg": 17.161900763061162,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3458547294139862,
+        -0.35369783639907837,
+        1.2652497291564941
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 112.6941529653026
+    },
+    {
+      "frame": 65,
+      "torso_lean_deg": 16.029036907418025,
+      "torso_lean_change_from_r79_deg": 16.94067358606848,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.34854695200920105,
+        -0.3878549337387085,
+        1.1962227821350098
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 108.26584079805987
+    },
+    {
+      "frame": 66,
+      "torso_lean_deg": 16.142943279066365,
+      "torso_lean_change_from_r79_deg": 16.726469007349216,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3511638939380646,
+        -0.41523081064224243,
+        1.1234890222549438
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 100.48252605012851
+    },
+    {
+      "frame": 67,
+      "torso_lean_deg": 15.883911339578653,
+      "torso_lean_change_from_r79_deg": 16.330204119013,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3750433921813965,
+        -0.4275535047054291,
+        1.0510847568511963
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 88.01389277686518
+    },
+    {
+      "frame": 68,
+      "torso_lean_deg": 15.160637528668353,
+      "torso_lean_change_from_r79_deg": 15.605232978872289,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4041594862937927,
+        -0.4268297851085663,
+        0.984496533870697
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 73.71916061767475
+    },
+    {
+      "frame": 69,
+      "torso_lean_deg": 14.132456605594186,
+      "torso_lean_change_from_r79_deg": 14.606827696511488,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.42178431153297424,
+        -0.42876213788986206,
+        0.9280672669410706
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 58.044491189520784
+    },
+    {
+      "frame": 70,
+      "torso_lean_deg": 12.869651289116758,
+      "torso_lean_change_from_r79_deg": 13.398648598060081,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4190211892127991,
+        -0.4268445372581482,
+        0.8776638507843018
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 44.45513998667424
+    },
+    {
+      "frame": 71,
+      "torso_lean_deg": 11.442650257851874,
+      "torso_lean_change_from_r79_deg": 12.044829769611052,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.40395456552505493,
+        -0.4198000729084015,
+        0.8415153622627258
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 35.095294634898885
+    },
+    {
+      "frame": 72,
+      "torso_lean_deg": 9.921791821760499,
+      "torso_lean_change_from_r79_deg": 10.610049516046685,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3958919644355774,
+        -0.4112801253795624,
+        0.8299439549446106
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.0,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 31.883087404093157
+    },
+    {
+      "frame": 73,
+      "torso_lean_deg": 8.37320389601296,
+      "torso_lean_change_from_r79_deg": 9.160099238392291,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3980945348739624,
+        -0.41063180565834045,
+        0.8400123119354248
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.11190581936148891,
+      "hinge_error_deg": 0.34661513162692786,
+      "elbow_flex_deg": 32.17580882135239
+    },
+    {
+      "frame": 74,
+      "torso_lean_deg": 6.866209323639744,
+      "torso_lean_change_from_r79_deg": 7.760543628131252,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4012618064880371,
+        -0.4086015820503235,
+        0.8510633111000061
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.4242841742064783,
+      "hinge_error_deg": 1.3037128914347127,
+      "elbow_flex_deg": 33.03157688284163
+    },
+    {
+      "frame": 75,
+      "torso_lean_deg": 5.4656506532732765,
+      "torso_lean_change_from_r79_deg": 6.476556522274689,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4050867259502411,
+        -0.40490245819091797,
+        0.8623260259628296
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 0.9329240127878172,
+      "hinge_error_deg": 2.7018258273881717,
+      "elbow_flex_deg": 34.425908775480956
+    },
+    {
+      "frame": 76,
+      "torso_lean_deg": 4.237760574052635,
+      "torso_lean_change_from_r79_deg": 5.373529070972633,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4090743362903595,
+        -0.39934399724006653,
+        0.872968316078186
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 1.6095714305105282,
+      "hinge_error_deg": 4.3442444913909375,
+      "elbow_flex_deg": 36.33821147892279
+    },
+    {
+      "frame": 77,
+      "torso_lean_deg": 3.2499857904950478,
+      "torso_lean_change_from_r79_deg": 4.517194717488708,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4125586748123169,
+        -0.39193519949913025,
+        0.8821964263916016
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 2.440260104584537,
+      "hinge_error_deg": 6.043772714921707,
+      "elbow_flex_deg": 38.743469425331945
+    },
+    {
+      "frame": 78,
+      "torso_lean_deg": 2.568896109639449,
+      "torso_lean_change_from_r79_deg": 3.973620381032485,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.41481292247772217,
+        -0.3828282654285431,
+        0.8893612027168274
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 3.4063664570207455,
+      "hinge_error_deg": 7.64714041267516,
+      "elbow_flex_deg": 41.60718674430529
+    },
+    {
+      "frame": 79,
+      "torso_lean_deg": 2.066476490833467,
+      "torso_lean_change_from_r79_deg": 3.614083977615279,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4150600731372833,
+        -0.37261152267456055,
+        0.895051121711731
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 4.489091459345752,
+      "hinge_error_deg": 9.044852395179998,
+      "elbow_flex_deg": 44.884198809956104
+    },
+    {
+      "frame": 80,
+      "torso_lean_deg": 1.5735963518524398,
+      "torso_lean_change_from_r79_deg": 3.266321021250781,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4127092957496643,
+        -0.36193591356277466,
+        0.9002809524536133
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 5.671316949952211,
+      "hinge_error_deg": 10.169315829749307,
+      "elbow_flex_deg": 48.519662618343766
+    },
+    {
+      "frame": 81,
+      "torso_lean_deg": 1.0900450444390282,
+      "torso_lean_change_from_r79_deg": 2.9310852910700635,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.4073464572429657,
+        -0.35151660442352295,
+        0.9054155349731445
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 6.934479328449676,
+      "hinge_error_deg": 10.987201100780714,
+      "elbow_flex_deg": 52.45140637254825
+    },
+    {
+      "frame": 82,
+      "torso_lean_deg": 0.6158910182512551,
+      "torso_lean_change_from_r79_deg": 2.6092572924696693,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3989377021789551,
+        -0.3419625163078308,
+        0.9110422134399414
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 8.260673253928957,
+      "hinge_error_deg": 11.489553830272335,
+      "elbow_flex_deg": 56.61210831301531
+    },
+    {
+      "frame": 83,
+      "torso_lean_deg": 0.1507364332906991,
+      "torso_lean_change_from_r79_deg": 2.3017287153663615,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.38778820633888245,
+        -0.33379530906677246,
+        0.9178982377052307
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 9.631939597741152,
+      "hinge_error_deg": 11.683157249843639,
+      "elbow_flex_deg": 60.931741925279404
+    },
+    {
+      "frame": 84,
+      "torso_lean_deg": -0.2916599665992506,
+      "torso_lean_change_from_r79_deg": 2.009466720947458,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.37486621737480164,
+        -0.3266046941280365,
+        0.9272093772888184
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 11.030246660477427,
+      "hinge_error_deg": 11.584526756907717,
+      "elbow_flex_deg": 65.33883269477091
+    },
+    {
+      "frame": 85,
+      "torso_lean_deg": -0.7369714836379506,
+      "torso_lean_change_from_r79_deg": 1.7330719447861709,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.36055105924606323,
+        -0.3211284279823303,
+        0.9395871162414551
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 12.437538837066855,
+      "hinge_error_deg": 11.215839975699598,
+      "elbow_flex_deg": 69.76214516354122
+    },
+    {
+      "frame": 86,
+      "torso_lean_deg": -1.203042080940421,
+      "torso_lean_change_from_r79_deg": 1.4735195581364962,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.34564411640167236,
+        -0.317498117685318,
+        0.9551879167556763
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 13.835792112063416,
+      "hinge_error_deg": 10.603167738281224,
+      "elbow_flex_deg": 74.13149913786842
+    },
+    {
+      "frame": 87,
+      "torso_lean_deg": -1.6990388980246582,
+      "torso_lean_change_from_r79_deg": 1.2317953190734439,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.33103474974632263,
+        -0.31543800234794617,
+        0.9738550186157227
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 15.207084922858645,
+      "hinge_error_deg": 9.776017315640694,
+      "elbow_flex_deg": 78.37898204683508
+    },
+    {
+      "frame": 88,
+      "torso_lean_deg": -2.2300486777742496,
+      "torso_lean_change_from_r79_deg": 1.0089336319549278,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.31749221682548523,
+        -0.31447306275367737,
+        0.995140016078949
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 16.533242989844783,
+      "hinge_error_deg": 8.767908714903491,
+      "elbow_flex_deg": 82.4399529801362
+    },
+    {
+      "frame": 89,
+      "torso_lean_deg": -2.807742767767153,
+      "torso_lean_change_from_r79_deg": 0.8058523665869841,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.3055821657180786,
+        -0.3140523433685303,
+        1.018367886543274
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 17.796382316453798,
+      "hinge_error_deg": 7.617441042616652,
+      "elbow_flex_deg": 86.25383499002294
+    },
+    {
+      "frame": 90,
+      "torso_lean_deg": -3.386460151444408,
+      "torso_lean_change_from_r79_deg": 0.6235620274588283,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.29563769698143005,
+        -0.3137071430683136,
+        1.0424399375915527
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 18.978409731574327,
+      "hinge_error_deg": 6.369474981248819,
+      "elbow_flex_deg": 89.76531720459653
+    },
+    {
+      "frame": 91,
+      "torso_lean_deg": -3.94757737820419,
+      "torso_lean_change_from_r79_deg": 0.46292379000895556,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.28785520792007446,
+        -0.31290486454963684,
+        1.066333532333374
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 20.06128329051378,
+      "hinge_error_deg": 5.076090723221341,
+      "elbow_flex_deg": 92.92493539388775
+    },
+    {
+      "frame": 92,
+      "torso_lean_deg": -4.495491661153043,
+      "torso_lean_change_from_r79_deg": 0.3248233201837225,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.28217536211013794,
+        -0.31145426630973816,
+        1.0890718698501587
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 21.027005444809177,
+      "hinge_error_deg": 3.7969461289528703,
+      "elbow_flex_deg": 95.68952276234211
+    },
+    {
+      "frame": 93,
+      "torso_lean_deg": -5.022473508243711,
+      "torso_lean_change_from_r79_deg": 0.21000518769748044,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.278429239988327,
+        -0.30926284193992615,
+        1.109728217124939
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 21.857553032788143,
+      "hinge_error_deg": 2.59811922323846,
+      "elbow_flex_deg": 98.02195040163143
+    },
+    {
+      "frame": 94,
+      "torso_lean_deg": -5.540711386067454,
+      "torso_lean_change_from_r79_deg": 0.11932715287544404,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2763887047767639,
+        -0.3064288794994354,
+        1.1275851726531982
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 22.534896062589137,
+      "hinge_error_deg": 1.5502812263682921,
+      "elbow_flex_deg": 99.88991151698153
+    },
+    {
+      "frame": 95,
+      "torso_lean_deg": -6.063446322874718,
+      "torso_lean_change_from_r79_deg": 0.053546682816907776,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.27587956190109253,
+        -0.30296286940574646,
+        1.1421090364456177
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 23.041021617823546,
+      "hinge_error_deg": 0.7246976384511921,
+      "elbow_flex_deg": 101.2639611628805
+    },
+    {
+      "frame": 96,
+      "torso_lean_deg": -6.653370243298196,
+      "torso_lean_change_from_r79_deg": 0.01352782128547858,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.27696481347084045,
+        -0.29866817593574524,
+        1.1532080173492432
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 23.357915074555457,
+      "hinge_error_deg": 0.1887115900629732,
+      "elbow_flex_deg": 102.11423775227705
+    },
+    {
+      "frame": 97,
+      "torso_lean_deg": -7.937551948054403,
+      "torso_lean_change_from_r79_deg": 0.0,
+      "foot_error_m": 0.0,
+      "grip": [
+        -0.2824609875679016,
+        -0.2890032231807709,
+        1.1650006771087646
+      ],
+      "held_grip_error_m": null,
+      "wrist_deg": 23.467590837152937,
+      "hinge_error_deg": 0.0,
+      "elbow_flex_deg": 102.40656984875359
+    }
+  ],
+  "scope": "Actual saved support/end poses/curve preservation, grip, measured chest lean and forward travel. Hinge/wrist observations are local calibration, not clinical or artistic certification."
+}
