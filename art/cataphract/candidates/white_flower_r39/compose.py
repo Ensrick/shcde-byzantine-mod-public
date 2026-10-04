@@ -35,7 +35,7 @@ r37=json.loads((R/'art/cataphract/review/teardrop_designs_r37/manifest.json').re
 entries=[{'key':v['key'],'scene':v['candidate'],'scene_sha256':v['candidate_sha256'],'review':'R37 seven-design previews accepted'} for v in r37['variants']]
 entries.extend([
     {'key':'almond_kite/crescent_star','scene':crescent['candidate'],'scene_sha256':crescent['candidate_sha256'],'review':'R38 crescent/star accepted 2026-10-04'},
-    {'key':'almond_kite/flower_border','scene':rec['candidate'],'scene_sha256':rec['candidate_sha256'],'review':'R39 white flower and border pending author review'}
+    {'key':'almond_kite/flower_border','scene':rec['candidate'],'scene_sha256':rec['candidate_sha256'],'review':'R39 white flower and border accepted 2026-10-04'}
 ])
 assert len(entries)==9 and len({v['key'] for v in entries})==9
 (R/'art/cataphract/shields/teardrop_review_catalog.json').write_text(json.dumps({

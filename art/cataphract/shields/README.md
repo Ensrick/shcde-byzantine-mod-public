@@ -1,5 +1,7 @@
 # Cataphract shield appearance set
 
+**Current corrected-rider review (2026-10-04):** use `CURRENT_REVIEW.json` and `current_review_catalog.json`. Nine teardrop appearances are accepted (including white flower/border and crescent/star; blank and scalloped teardrop star excluded). R40 adds the seven Sentinel small round styles to the R36 rider, with R28 white floral/diamond ink and deeper team fields. Do not import the older R26/R28 riders. See `../review/current_round_r40/README.md` for reproduction and mask requirements. This recent-review catalog covers these two shape families; the original long-kite libraries below remain preserved. No production/runtime changes or installation have occurred.
+
 The author requested these designs as **new Cataphract variants** on 2026-10-03:
 
 | Design key | Fixed paint | Team-coloured background | Boss |

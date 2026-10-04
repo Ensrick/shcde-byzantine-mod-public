@@ -30,7 +30,12 @@
     "white_flower_r39": {
       "manifest": "art/cataphract/review/white_flower_r39/manifest.json",
       "review_directory": "art/cataphract/review/white_flower_r39",
-      "status": "White flower and border pending author review; nine eligible designs in review catalog"
+      "status": "White flower and border accepted 2026-10-04; nine teardrop designs accepted"
+    },
+    "current_round_r40": {
+      "manifest": "art/cataphract/review/current_round_r40/manifest.json",
+      "review_directory": "art/cataphract/review/current_round_r40",
+      "status": "Seven small round shield styles on the corrected R36 rider pending current fitting/color review; native 0.55 m diameter retained"
     },
     "shield_local_fillet_r31": {
       "manifest": "art\\cataphract\\review\\shield_local_fillet_r31\\manifest.json",
@@ -40,13 +45,15 @@
   },
   "production_catalog_changed": false,
   "current_teardrop_design_review": "art/cataphract/review/white_flower_r39/README.md",
+  "current_round_design_review": "art/cataphract/review/current_round_r40/README.md",
+  "current_rider_catalog": "art/cataphract/shields/current_review_catalog.json",
   "teardrop_review_catalog": "art/cataphract/shields/teardrop_review_catalog.json",
   "installed": false,
   "complete_action_and_native_masks": "pending",
   "rider_known_issues": {
     "review": "art/cataphract/review/deeper_team_r36/README.md",
     "shield_hand": "R35 inward shield-carry forearm roll accepted by author; R34 fist and neutral wrist retained.",
-    "team_depth": "R36 deeper model colors retained on nine eligible designs: seven R37 designs, accepted crescent/star, white R39 flower pending. Star/blank excluded. No atlas export.",
+    "team_depth": "Nine selected teardrop designs accepted; R40 mounts seven round patterns with deeper team field on current rider. Teardrop star/blank excluded. No atlas export.",
     "collar_patch": "R33 hides old gorget bib; padded neck/helmet coverage reviewed in static front and quarter",
     "helmet_finish": "R33 local worn-steel material copies retain native UV and normal detail; pending author review",
     "scope": "Static rider candidate verified. Full action and game acceptance remain pending."

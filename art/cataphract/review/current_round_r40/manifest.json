@@ -1,0 +1,475 @@
+{
+  "source": "art\\cataphract\\review\\deeper_team_r36\\_work\\cataphract_deeper_team_r36.blend",
+  "source_sha256": "df77f6b93bf516e29be479645c1c5e445f789d6d09f181d2e9f9e2c9cc2f54b4",
+  "variants": [
+    {
+      "key": "sentinel_round/chi_rho",
+      "scene": "art\\cataphract\\review\\current_round_r40\\_work\\chi_rho.blend",
+      "scene_sha256": "ffa177438074f299984504953a30f24afd361bf7aa553683700e72afe56af850",
+      "donor_scene": "art\\cataphract\\review\\shield_sentinel_round_r26\\_work\\cataphract_sentinel_round_chi_rho_r26.blend",
+      "donor_sha256": "222faf5c1f02c1672c207fa1bf06e5b0fc0461cecc4be5b76f91123c4c5f9e5c",
+      "objects": {
+        "board": "Cataphract_Round_chi_rho_board_R40",
+        "rim": "Cataphract_Round_chi_rho_rim_R40",
+        "grip": "Cataphract_Round_chi_rho_grip_R40"
+      },
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "diameter_m": 0.55,
+      "team_field_linear_multiplier": 0.37520000000000003,
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\current_round_r40\\chi_rho_mounted.png",
+          "sha256": "3a6087acc9ced671ab34e7067580b6560fbe4ae26124781a5d167889fc7ab504"
+        },
+        "red": {
+          "path": "art\\cataphract\\review\\current_round_r40\\chi_rho_red.png",
+          "sha256": "791acd2b7df27ca4feba0d662b985f73f28a5a216a84dc9a1cf69fd49738c511"
+        },
+        "blue": {
+          "path": "art\\cataphract\\review\\current_round_r40\\chi_rho_blue.png",
+          "sha256": "ba8ab9cdd498174865570c694d54e0a3bd2a23f6a15347c10517dd6939e87f7d"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\current_round_r40\\chi_rho_mask.png",
+          "sha256": "ef40c2cf20d38aea4cbcaccf763d8ca40bb4ed01e5af5ba297316a42bfd30904"
+        }
+      },
+      "checks": {
+        "rider_horse_pose_rigs_materials_exact": true,
+        "donor_geometry_uv_normals_attributes_exact": true,
+        "saved_candidate_reloaded": true,
+        "only_old_visible_shield_hidden": true
+      },
+      "review": "Current rider mount and team depth pending author review"
+    },
+    {
+      "key": "sentinel_round/flower_border",
+      "scene": "art\\cataphract\\review\\current_round_r40\\_work\\flower_border.blend",
+      "scene_sha256": "9c0c5319970f2b50f0cce99f2fabe18a1796552f7940d00cb591e697fe217b40",
+      "donor_scene": "art\\cataphract\\review\\shield_white_round_r28\\_work\\cataphract_flower_border_white_r28.blend",
+      "donor_sha256": "196520dba91faad64e6309afa785b05742c0280c0abfcf6d8bb869223885882c",
+      "objects": {
+        "board": "Cataphract_Round_flower_border_board_R40",
+        "rim": "Cataphract_Round_flower_border_rim_R40",
+        "grip": "Cataphract_Round_flower_border_grip_R40"
+      },
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "diameter_m": 0.55,
+      "team_field_linear_multiplier": 0.37520000000000003,
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\current_round_r40\\flower_border_mounted.png",
+          "sha256": "7b7ca95d4106f26811367e9bea230eff169f445d5b99c3f17844351c9d678bad"
+        },
+        "front": {
+          "path": "art\\cataphract\\review\\current_round_r40\\flower_border_front.png",
+          "sha256": "9aea5994148f9912daac16b08d2b02522c63fa69533b2652226cf21c83adf083"
+        },
+        "side": {
+          "path": "art\\cataphract\\review\\current_round_r40\\flower_border_side.png",
+          "sha256": "fa0c329292129d88843522d6c50e04d350d4fc1feccf7c4396f1bbbe811f81fe"
+        },
+        "back": {
+          "path": "art\\cataphract\\review\\current_round_r40\\flower_border_back.png",
+          "sha256": "026e2be40ec0cf2c62d2ec24780052b032187ddc0e8fd14604162b8aa435359b"
+        },
+        "red": {
+          "path": "art\\cataphract\\review\\current_round_r40\\flower_border_red.png",
+          "sha256": "997ba22dff5cea319be140d6eae6826c7adaa731a58c11bf40d1c718e013a907"
+        },
+        "blue": {
+          "path": "art\\cataphract\\review\\current_round_r40\\flower_border_blue.png",
+          "sha256": "2337464d8f12d6126250287f8096ca48f15b4662108e1173f4654b2b9a544617"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\current_round_r40\\flower_border_mask.png",
+          "sha256": "33e77637e698f0b7ce5372090788c1a75c4e0c8c754489f85638acce7016f76b"
+        }
+      },
+      "checks": {
+        "rider_horse_pose_rigs_materials_exact": true,
+        "donor_geometry_uv_normals_attributes_exact": true,
+        "saved_candidate_reloaded": true,
+        "only_old_visible_shield_hidden": true
+      },
+      "review": "Current rider mount and team depth pending author review"
+    },
+    {
+      "key": "sentinel_round/crescent_star",
+      "scene": "art\\cataphract\\review\\current_round_r40\\_work\\crescent_star.blend",
+      "scene_sha256": "b935c9a04cf5004f60b9d4f8220b036a6a14572260310ac1e8161ed02c848cb6",
+      "donor_scene": "art\\cataphract\\review\\shield_sentinel_round_r26\\_work\\cataphract_sentinel_round_crescent_star_r26.blend",
+      "donor_sha256": "62053317d75e1c96a8edbc85f112ce3745dcb279cecb3e86a3c745b929b42ea4",
+      "objects": {
+        "board": "Cataphract_Round_crescent_star_board_R40",
+        "rim": "Cataphract_Round_crescent_star_rim_R40",
+        "grip": "Cataphract_Round_crescent_star_grip_R40"
+      },
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "diameter_m": 0.55,
+      "team_field_linear_multiplier": 0.37520000000000003,
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\current_round_r40\\crescent_star_mounted.png",
+          "sha256": "f5d3a7d28f52fb0c38996fbde79b1584ea91b5836c18ae134764e9b0cad234f4"
+        },
+        "red": {
+          "path": "art\\cataphract\\review\\current_round_r40\\crescent_star_red.png",
+          "sha256": "c1cd7299b6c54916ee8d832e318c627a319210c5a9e78773f10a8e1041a1e703"
+        },
+        "blue": {
+          "path": "art\\cataphract\\review\\current_round_r40\\crescent_star_blue.png",
+          "sha256": "17f78fd0d51b364e12801d26687deca50ab30bf8a83063fcc912f5d2e47abdc1"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\current_round_r40\\crescent_star_mask.png",
+          "sha256": "cbce15aa7869a8e007e8193c84b3e5fcb3154d0d4caa397770c7d392b54df174"
+        }
+      },
+      "checks": {
+        "rider_horse_pose_rigs_materials_exact": true,
+        "donor_geometry_uv_normals_attributes_exact": true,
+        "saved_candidate_reloaded": true,
+        "only_old_visible_shield_hidden": true
+      },
+      "review": "Current rider mount and team depth pending author review"
+    },
+    {
+      "key": "sentinel_round/tetragrammatic_cross",
+      "scene": "art\\cataphract\\review\\current_round_r40\\_work\\tetragrammatic_cross.blend",
+      "scene_sha256": "fe4b3e9772300de57640a5da1e0e23c7c1a4e6a09bcbc5a659160de270d53d78",
+      "donor_scene": "art\\cataphract\\review\\shield_sentinel_round_r26\\_work\\cataphract_sentinel_round_tetragrammatic_cross_r26.blend",
+      "donor_sha256": "60ad1f17c4a01aa3aedde964ca877b0d2f68e377052f83f61c5c10047ad8c0df",
+      "objects": {
+        "board": "Cataphract_Round_tetragrammatic_cross_board_R40",
+        "rim": "Cataphract_Round_tetragrammatic_cross_rim_R40",
+        "grip": "Cataphract_Round_tetragrammatic_cross_grip_R40"
+      },
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "diameter_m": 0.55,
+      "team_field_linear_multiplier": 0.37520000000000003,
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\current_round_r40\\tetragrammatic_cross_mounted.png",
+          "sha256": "781edb704cc671230a8ee4fc07628916741f00d8ad4ee743a306682289a14155"
+        },
+        "red": {
+          "path": "art\\cataphract\\review\\current_round_r40\\tetragrammatic_cross_red.png",
+          "sha256": "9769483be74b0a7a9d6c4bff5a1a4f6978d2fc7d4a5613c8311588dccb1d52fc"
+        },
+        "blue": {
+          "path": "art\\cataphract\\review\\current_round_r40\\tetragrammatic_cross_blue.png",
+          "sha256": "c4eeafe4b601d64f9a3cc5a2aafe1b8aa319b433e2282b008ae503fa3cc98227"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\current_round_r40\\tetragrammatic_cross_mask.png",
+          "sha256": "ab9d34dd6640765f5e854b8cc3a71d6c5e89339fcee78ceb3f50cffb10c084e8"
+        }
+      },
+      "checks": {
+        "rider_horse_pose_rigs_materials_exact": true,
+        "donor_geometry_uv_normals_attributes_exact": true,
+        "saved_candidate_reloaded": true,
+        "only_old_visible_shield_hidden": true
+      },
+      "review": "Current rider mount and team depth pending author review"
+    },
+    {
+      "key": "sentinel_round/four_discs_cross",
+      "scene": "art\\cataphract\\review\\current_round_r40\\_work\\four_discs_cross.blend",
+      "scene_sha256": "1a60286bfc038913985dfc075cbd04e5b878abe1971d0b3fbf363b2ea0ae02aa",
+      "donor_scene": "art\\cataphract\\review\\shield_sentinel_round_r26\\_work\\cataphract_sentinel_round_four_discs_cross_r26.blend",
+      "donor_sha256": "f1b6ac38d89c07a58188c040caee09028d4917592ca601a098cc30fac998b657",
+      "objects": {
+        "board": "Cataphract_Round_four_discs_cross_board_R40",
+        "rim": "Cataphract_Round_four_discs_cross_rim_R40",
+        "grip": "Cataphract_Round_four_discs_cross_grip_R40"
+      },
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "diameter_m": 0.55,
+      "team_field_linear_multiplier": 0.37520000000000003,
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\current_round_r40\\four_discs_cross_mounted.png",
+          "sha256": "3dbe9b923dc744b82a25713e163897b6cdc818c15b1daa3a3557080d75f657cf"
+        },
+        "red": {
+          "path": "art\\cataphract\\review\\current_round_r40\\four_discs_cross_red.png",
+          "sha256": "db051a9ad6e2b8a1a3dbc60aec9adfa2879bfc7982455c047154dbed9dbbc58b"
+        },
+        "blue": {
+          "path": "art\\cataphract\\review\\current_round_r40\\four_discs_cross_blue.png",
+          "sha256": "fb30c869d5cc20514f03bae0cc206d67a9a386a9c082f6369ce94c02d4786f12"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\current_round_r40\\four_discs_cross_mask.png",
+          "sha256": "f788a5b755a5af3fb3e11187298cd25fbcde11bcb03526158295dd13d983deed"
+        }
+      },
+      "checks": {
+        "rider_horse_pose_rigs_materials_exact": true,
+        "donor_geometry_uv_normals_attributes_exact": true,
+        "saved_candidate_reloaded": true,
+        "only_old_visible_shield_hidden": true
+      },
+      "review": "Current rider mount and team depth pending author review"
+    },
+    {
+      "key": "sentinel_round/scalloped_star",
+      "scene": "art\\cataphract\\review\\current_round_r40\\_work\\scalloped_star.blend",
+      "scene_sha256": "7ba7a5564f9edd8b76d7132cc4c8dacf1c045f9c66ec2b00577db240b1cac844",
+      "donor_scene": "art\\cataphract\\review\\shield_sentinel_round_r26\\_work\\cataphract_sentinel_round_scalloped_star_r26.blend",
+      "donor_sha256": "e324adb0601418d6cba39b08d27beedd34aab027188857966b62fd533244d5ee",
+      "objects": {
+        "board": "Cataphract_Round_scalloped_star_board_R40",
+        "rim": "Cataphract_Round_scalloped_star_rim_R40",
+        "grip": "Cataphract_Round_scalloped_star_grip_R40"
+      },
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "diameter_m": 0.55,
+      "team_field_linear_multiplier": 0.37520000000000003,
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\current_round_r40\\scalloped_star_mounted.png",
+          "sha256": "27fefa71e55d22376cc7ced2375ebf30718639c90445c43a97a0f6b55b39c491"
+        },
+        "red": {
+          "path": "art\\cataphract\\review\\current_round_r40\\scalloped_star_red.png",
+          "sha256": "a8478695881a6bbac9dc408f2f4a5407824ba4f0bb931f745b1667cfed5b94a3"
+        },
+        "blue": {
+          "path": "art\\cataphract\\review\\current_round_r40\\scalloped_star_blue.png",
+          "sha256": "4e85c3c462274729f09bb46c60d68a5f371f78c2701557ac9e3a879f2bf4832c"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\current_round_r40\\scalloped_star_mask.png",
+          "sha256": "4acfb7fcd827ca5bda3d29f0c200939d9777c30a0ec395cf65b9c6465ebe36fa"
+        }
+      },
+      "checks": {
+        "rider_horse_pose_rigs_materials_exact": true,
+        "donor_geometry_uv_normals_attributes_exact": true,
+        "saved_candidate_reloaded": true,
+        "only_old_visible_shield_hidden": true
+      },
+      "review": "Current rider mount and team depth pending author review"
+    },
+    {
+      "key": "sentinel_round/diamond_ring",
+      "scene": "art\\cataphract\\review\\current_round_r40\\_work\\diamond_ring.blend",
+      "scene_sha256": "89d9140ab654f6bc65de899bd1d6965778ad4b03c18b6227e5b12801e2a801db",
+      "donor_scene": "art\\cataphract\\review\\shield_white_round_r28\\_work\\cataphract_diamond_ring_white_r28.blend",
+      "donor_sha256": "f8c5c98dd16c9816aed14a452c497dea6ecd670e1349bfeb559b0af7141c5544",
+      "objects": {
+        "board": "Cataphract_Round_diamond_ring_board_R40",
+        "rim": "Cataphract_Round_diamond_ring_rim_R40",
+        "grip": "Cataphract_Round_diamond_ring_grip_R40"
+      },
+      "fit_matrix": [
+        [
+          0.4950602650642395,
+          0.0,
+          0.0,
+          0.43320000171661377
+        ],
+        [
+          0.0,
+          3.7376011619016936e-08,
+          -0.4950602650642395,
+          -0.01038870308548212
+        ],
+        [
+          0.0,
+          0.4950602650642395,
+          3.7376011619016936e-08,
+          0.2967011034488678
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "diameter_m": 0.55,
+      "team_field_linear_multiplier": 0.37520000000000003,
+      "views": {
+        "mounted": {
+          "path": "art\\cataphract\\review\\current_round_r40\\diamond_ring_mounted.png",
+          "sha256": "be54bd7d44bd740a93de6abff5abdd86595f07a0822a4b57ef99ee78387746eb"
+        },
+        "red": {
+          "path": "art\\cataphract\\review\\current_round_r40\\diamond_ring_red.png",
+          "sha256": "fe7c132d6fc08a2c4a95b62db12bc6cb06e31f4ccd45bdbb92c9eb02e4066a12"
+        },
+        "blue": {
+          "path": "art\\cataphract\\review\\current_round_r40\\diamond_ring_blue.png",
+          "sha256": "3feea9b9366ba94eafa1f8831cdeac6b3942697109e8bdbc5270dbf773bba235"
+        },
+        "mask": {
+          "path": "art\\cataphract\\review\\current_round_r40\\diamond_ring_mask.png",
+          "sha256": "d0794951676eb9a986a6b5d2f2a8bd900f29fd893d326fd13b41495ca0fafa44"
+        }
+      },
+      "checks": {
+        "rider_horse_pose_rigs_materials_exact": true,
+        "donor_geometry_uv_normals_attributes_exact": true,
+        "saved_candidate_reloaded": true,
+        "only_old_visible_shield_hidden": true
+      },
+      "review": "Current rider mount and team depth pending author review"
+    }
+  ],
+  "scope": "Round shields only on accepted R36 rider; no anatomy or pose edits; static mask and fitting review only",
+  "installed": false
+}
