@@ -503,7 +503,9 @@
       "Diagonal upper bow limb overlaps helmet/face in front projection; side and quarter show forward separation, and actual selected bow/string contacts remain zero. Overall carry preference remains author judgment.",
       "Native 241-frame preservation, protected-channel, signed right elbow/palm, support and selected dressed/prop contact reports read; no empty sole selections. Numerical passes are scoped regressions, not proof of complete human anatomy."
     ],
-    "remaining_defects": [],
+    "remaining_defects": [
+      "Author requests lower bow arm; R36 complete action not approved. R35 right-elbow approval remains separate."
+    ],
     "limits": "Static decoded-frame review, not GIF playback or live game review; no continuous collision, cloth/balance simulation or all strap/leg self-contact. Complete new stance and carry awaiting author acceptance.",
     "opened_evidence": [
       {
@@ -570,12 +572,17 @@
         "path": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/decoded_game_complete.jpg",
         "sha256": "5e4fc484fc19adc193417b5baa0388682089f38669902f25c36584dbf8f37744"
       }
-    ]
+    ],
+    "author_addendum": "Original static review observations retained as history; author feedback supersedes carry-height quality conclusion."
   },
   "author_review": {
-    "status": "not_reviewed",
+    "status": "changes_requested",
     "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
-    "evidence": null
+    "evidence": {
+      "date": "2026-10-04",
+      "author_words": "Bring the bow arm down more"
+    },
+    "scope": "Left bow arm still too high. No additional complete-stance or alert-action approval inferred."
   },
   "phase_mapping": {
     "ready": "forward entry/closure",

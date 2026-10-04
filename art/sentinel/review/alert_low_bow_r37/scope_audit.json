@@ -1,0 +1,21 @@
+{
+  "candidate_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87",
+  "source_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+  "samples": 241,
+  "values": {
+    "protected_local_matrix_error": 8.292186066682916e-07,
+    "protected_world_matrix_error": 2.086162567138672e-06,
+    "hand_finger_local_error": 7.748603820800781e-07,
+    "right_chain_local_error": 7.194830686785281e-07,
+    "hand_lower_min_m": 0.1821029782295227,
+    "hand_lower_max_m": 0.19511139392852783,
+    "elbow_lower_min_m": 0.04164385795593262,
+    "elbow_lower_max_m": 0.04944288730621338,
+    "source_left_signed_min_deg": 64.21123673689135,
+    "source_left_signed_max_deg": 64.21137379480419,
+    "candidate_left_signed_min_deg": 41.518598432098635,
+    "candidate_left_signed_max_deg": 41.518739742926456
+  },
+  "pass": true,
+  "limitations": "Original R36 native action compared at every frame. Only left upper/lower arm local matrices may change; original hand and all fingers, complete stance, scan/breathing, accepted right chain and all worlds outside left arm preserved. Lower actual hand/elbow independently measured and original elbow-sign branch retained. Not anatomical certification."
+}

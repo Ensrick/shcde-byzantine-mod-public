@@ -1,8 +1,8 @@
 {
   "date": "2026-10-04",
   "body_geometry": "hoplite_body_candidate/Sentinel_Hoplite_Body.blend",
-  "current_candidate": "D:/CodexArtReviews/sentinel_alert_stance_r36/Sentinel_Alert_Idle_R36.blend",
-  "current_candidate_note": "R36 wide staggered soft-knee alert stance with bow closer in front; accepted R35 right elbow and original slow scan preserved. Complete alert idle pending author review. Native/review media on D:. Accepted shooting checkpoints retained.",
+  "current_candidate": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/Sentinel_Alert_Idle_R37.blend",
+  "current_candidate_note": "R37 relaxed low bow carry: hand about 19cm lower and elbow about 4.6cm lower than displayed R36. Original wrist/fingers, accepted right elbow, wide grounded stance and slow scan preserved. New complete alert action pending author review; native/media on D:.",
   "current_candidates": [
     "shield_patterns_r11/chi_rho/Sentinel_chi_rho_R11.blend",
     "shield_patterns_r11/flower_border/Sentinel_flower_border_R11.blend",
@@ -12,16 +12,16 @@
     "shield_patterns_r11/scalloped_star/Sentinel_scalloped_star_R11.blend",
     "shield_patterns_r15/diamond_ring/Sentinel_diamond_ring_R15.blend"
   ],
-  "request": "Is this an alert pose? It looks like he's standing at attention, heels together, with his bow awkwardly off to the side. The elbow seems fixed, let's get a proper alert stance.",
+  "request": "Bring the bow arm down more",
   "changed_actions": [
-    "Sentinel_Alert_Idle_R36"
+    "Sentinel_Alert_Idle_R37"
   ],
   "standing_action": "Sentinel_Source_Idle_R6",
-  "preview": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/stance_before_after.jpg",
+  "preview": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/out/stance_before_after.jpg",
   "blue_preview": "shield_patterns_r15/out/red_blue_close.png",
-  "side_preview": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/left_0001.png",
-  "whole_figure": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/fixed_views_cycle.jpg",
-  "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_stance_r36/out/left_carry_before_after.jpg",
+  "side_preview": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/out/right_0001.png",
+  "whole_figure": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/out/fixed_views_cycle.jpg",
+  "arm_diagnostic": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/out/left_carry_before_after.jpg",
   "motion_reviews": [
     {
       "action": "level_shooting",
@@ -303,13 +303,25 @@
       "review": "review/alert_stance_r36",
       "candidate": "D:/CodexArtReviews/sentinel_alert_stance_r36/Sentinel_Alert_Idle_R36.blend",
       "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "status": "author_requested_lower_bow_arm",
+      "duration_s": 8,
+      "contact_samples": 241,
+      "scope": "40cm ankle width, 13cm stagger, soft knees and grounded boots; low diagonal front bow carry. Accepted right elbow and original slow scan protected. Full-cycle selected dressed contacts, support and protected-channel checks; six complete views.",
+      "author_note": "Bring the bow arm down more",
+      "replacement": "review/alert_low_bow_r37"
+    },
+    {
+      "action": "Sentinel_Alert_Idle_R37",
+      "review": "review/alert_low_bow_r37",
+      "candidate": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/Sentinel_Alert_Idle_R37.blend",
+      "candidate_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87",
       "status": "pending_author_visual_review",
       "duration_s": 8,
       "contact_samples": 241,
-      "scope": "40cm ankle width, 13cm stagger, soft knees and grounded boots; low diagonal front bow carry. Accepted right elbow and original slow scan protected. Full-cycle selected dressed contacts, support and protected-channel checks; six complete views."
+      "scope": "Lower complete left arm with protected hand/wrist/fingers and bow mount; wider stance, slow scan and accepted right elbow preserved. Full native selected dressed contacts/support/scope and six complete fixed views."
     }
   ],
-  "status": "pending_author_alert_stance_review",
+  "status": "pending_author_lower_bow_arm_review",
   "shield_fit": "Accepted R10 geometry/gear plus all seven current shield paint layouts: R11 1/2/6, R12 3/4/5, R15 7. Approvals are shield-specific; prior pose/gear/motion limitations remain as recorded. No sprite/runtime changes.",
   "pattern_selection": {
     "chosen": [
@@ -484,9 +496,9 @@
     "source_and_helper_provenance": "review/posture_r19/review_inputs.json",
     "author_review": "rejected"
   },
-  "current_candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
-  "animation_front_preview": "D:/CodexArtReviews/sentinel_alert_stance_r36/sentinel_alert_front_r36.gif",
-  "animation_side_preview": "D:/CodexArtReviews/sentinel_alert_stance_r36/sentinel_alert_left_r36.gif",
+  "current_candidate_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87",
+  "animation_front_preview": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/sentinel_alert_front_r37.gif",
+  "animation_side_preview": "D:/CodexArtReviews/sentinel_alert_low_bow_r37/sentinel_alert_right_r37.gif",
   "source_shooting_adaptation": {
     "review": "review/border_shot_r20",
     "candidate_sha256": "6d38246f200b7764d74657487e4d769b5f81a922e531750397579c73e77e597a",
@@ -574,11 +586,11 @@
   },
   "latest_motion_feedback": {
     "date": "2026-10-04",
-    "author_words": "Is this an alert pose? It looks like he's standing at attention, heels together, with his bow awkwardly off to the side. The elbow seems fixed, let's get a proper alert stance.",
-    "status": "right_elbow_accepted_alert_stance_changes_requested",
-    "candidate": "D:/CodexArtReviews/sentinel_alert_elbow_r35/Sentinel_Alert_Idle_R35.blend",
-    "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
-    "scope": "Accepted right elbow only. Whole alert stance and bow carry require R36 review."
+    "author_words": "Bring the bow arm down more",
+    "status": "alert_bow_arm_lowering_requested",
+    "candidate": "D:/CodexArtReviews/sentinel_alert_stance_r36/Sentinel_Alert_Idle_R36.blend",
+    "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+    "scope": "Left bow arm only; no further stance/action approval inferred."
   },
   "author_verdict_history": [
     {
@@ -657,6 +669,14 @@
       "candidate": "D:/CodexArtReviews/sentinel_alert_elbow_r35/Sentinel_Alert_Idle_R35.blend",
       "candidate_sha256": "85ecb1855e697dcac6ee092a8cd63eca8ac9413a52c1e9e49b5dfb5ecff4bfaa",
       "scope": "Accepted right elbow only. Whole alert stance and bow carry require R36 review."
+    },
+    {
+      "date": "2026-10-04",
+      "author_words": "Bring the bow arm down more",
+      "status": "alert_bow_arm_lowering_requested",
+      "candidate": "D:/CodexArtReviews/sentinel_alert_stance_r36/Sentinel_Alert_Idle_R36.blend",
+      "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210",
+      "scope": "Left bow arm only; no further stance/action approval inferred."
     }
   ],
   "bow_continuity_refinement": {
@@ -721,8 +741,8 @@
   "next_review": {
     "action": "alert_idle",
     "status": "ready_for_author_review",
-    "review": "review/alert_stance_r36",
-    "candidate_sha256": "81c62317a931343dc17bcf479623f1da97d624bb145a3d59bc460bcfc72b0210"
+    "review": "review/alert_low_bow_r37",
+    "candidate_sha256": "7117c735a3857dc5717d1fea16918ce30ddecee8d989b70ea44bf11ee8169f87"
   },
   "upward_shooting": {
     "review": "review/recurve_unwind_r29",
